@@ -112,12 +112,12 @@ export default {
       // Get embed color from settings
       const embedColor = parseInt(settings.embedColor.replace("#", ""), 16);
 
-      // Check if this is a playlist - use multiple detection methods
-      const totalTracks = searchResult.tracks.length;
+      // Check if this is a playlist - only treat as playlist if it's actually a playlist link
       const isSpotifyPlaylist = query.includes("spotify.com") && query.includes("/playlist/");
       const isYouTubePlaylist = query.includes("youtube.com") && query.includes("list=");
-      const hasMultipleTracks = totalTracks > 1;
-      const isPlaylist = playlist !== null || isSpotifyPlaylist || isYouTubePlaylist || hasMultipleTracks;
+      const isSoundCloudPlaylist = query.includes("soundcloud.com") && query.includes("/sets/");
+      const isPlaylist = playlist !== null && (isSpotifyPlaylist || isYouTubePlaylist || isSoundCloudPlaylist);
+      const totalTracks = isPlaylist ? searchResult.tracks.length : 1;
 
       let embed: EmbedBuilder;
 
