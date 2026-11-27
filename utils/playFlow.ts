@@ -32,10 +32,16 @@ export interface PlayRequest {
   ephemeral?: boolean;
   /** /playnow: skip the current song once this is queued next (applied by a fleet instance it is handed to). */
   now?: boolean;
-  /** /radio: autoplay on afterwards (applied by a fleet instance it is handed to). */
-  radio?: boolean;
+  /**
+   * /radio: autoplay on afterwards; a RadioRequest also starts that radio
+   * session (station anchors, AI batch). Applied by a fleet instance it is
+   * handed to as well.
+   */
+  radio?: boolean | import("../services/radio").RadioRequest;
   /** Play here, skipping fleet routing: the caller already routed the request. */
   local?: boolean;
+  /** Set when fleet routing handed the request to another instance and it played there. */
+  outcome?: { handedOff: boolean };
 }
 
 /**

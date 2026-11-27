@@ -27,6 +27,7 @@ import {
 } from "../utils/playFlow";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
+import { RadioRequest, startRadio } from "./radio";
 import { DiscordPlayerService, isGuessGameQueue, PlayError, QueueMetadata } from "./discordPlayer";
 import { clearEffects, resolveEffect, setBassBoost, setEffect } from "./effects";
 import { clearPlayback, ensurePlaybackIndexes, publishPlayback, startPlaybackRefresher, toLiveTrack } from "./fleet/playbackState";
@@ -512,6 +513,7 @@ export class DashboardSyncService {
         if (enabled) {
           void ensureAutoplayNext(queue).then((added) => added && panel.refresh(queue));
         } else {
+          delete metadata.radio;
           for (const t of queue.tracks.toArray().filter(isAutoplayTrack)) queue.removeTrack(t);
         }
         panel.refresh(queue, true);
@@ -724,7 +726,11 @@ export class DashboardSyncService {
       const result = await play(query);
 
       if (replacing && result.position === 1) result.queue.node.skip();
-      if (params.autoplay) {
+      if (params.radio && typeof params.radio === "object") {
+        // /radio station or AI DJ handed over by the primary: start the same session here.
+        startRadio(result.queue, params.radio as unknown as RadioRequest, result.track, member.user);
+        void ensureAutoplayNext(result.queue).then((added) => added && PlayerPanelService.getInstance().refresh(result.queue));
+      } else if (params.autoplay) {
         // /radio: keep going with related songs.
         const metadata = (result.queue.metadata || {}) as QueueMetadata;
         metadata.autoplay = true;

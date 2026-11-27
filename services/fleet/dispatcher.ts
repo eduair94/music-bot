@@ -62,7 +62,7 @@ const FORWARDED = new Set([
 /** Read-only commands answered from that instance's playback state. */
 const INFO = new Set(["queue", "nowplaying"]);
 /** Commands whose play request may be dispatched to another instance. */
-const PLAY = new Set(["play", "playnext", "playnow", "radio", "search"]);
+const PLAY = new Set(["play", "playnext", "playnow", "radio", "search", "ai"]);
 
 const ACTION_LOG: Partial<Record<string, ActionType>> = {
   skip: "skip", pause: "pause", resume: "resume", stop: "stop", volume: "volume_change", loop: "loop",
@@ -301,8 +301,8 @@ export interface DispatchRequest {
   ephemeral?: boolean;
   /** /playnow: skip the current song once queued next. */
   now?: boolean;
-  /** /radio: turn autoplay on afterwards. */
-  radio?: boolean;
+  /** /radio: turn autoplay on afterwards; a RadioRequest also starts that radio session. */
+  radio?: boolean | import("../radio").RadioRequest;
   /** Several songs (a saved collection, history picks): `query` is the first, these follow it on the same instance. */
   collection?: { name: string; tracks: BusCollectionTrack[] };
   /**
@@ -310,6 +310,8 @@ export interface DispatchRequest {
    * answer only with a private follow-up once the instance has answered.
    */
   followUp?: boolean;
+  /** Filled in when the request was handed to another instance: whether that instance played it. */
+  outcome?: { handedOff: boolean };
 }
 
 /**
@@ -361,7 +363,8 @@ async function handOff(request: DispatchRequest, instance: number, voice: VoiceB
       textChannelId: interaction.channelId ?? undefined,
       next: request.next || undefined,
       now: request.now || undefined,
-      autoplay: request.radio || undefined,
+      autoplay: request.radio ? true : undefined,
+      radio: typeof request.radio === "object" ? { ...request.radio } : undefined,
       source: request.searchEngine === QueryType.SOUNDCLOUD_SEARCH ? "soundcloud" : undefined,
       savedCollection: request.collection
         ? {
@@ -376,6 +379,7 @@ async function handOff(request: DispatchRequest, instance: number, voice: VoiceB
     timeoutMs: 25_000
   });
 
+  if (request.outcome) request.outcome.handedOff = result.status === "completed";
   let content = resultLine(name, result, "🎶");
   if (result.status === "completed" && request.radio) content += `\n-# 📻 ${i18n.__("player.autoplayEnabled")}`;
   if (followUp) await privately(interaction, content);
