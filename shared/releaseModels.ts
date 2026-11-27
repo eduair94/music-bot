@@ -48,6 +48,7 @@ export const RELEASE_MODELS = {
       knownReleaseIds: { type: [String], default: [] },
       knownFeatureIds: { type: [String], default: [] },
       baselined: { type: Boolean, default: false },
+      featuresBaselined: { type: Boolean, default: false },
       latest: { type: Object, default: null },
       lastCheckedAt: { type: Date, default: null },
       nextCheckAt: { type: Date, required: true },

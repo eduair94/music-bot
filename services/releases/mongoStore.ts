@@ -47,6 +47,7 @@ function toTracked(doc: any): TrackedArtistRecord {
     knownReleaseIds: t.knownReleaseIds ?? [],
     knownFeatureIds: t.knownFeatureIds ?? [],
     baselined: Boolean(t.baselined),
+    featuresBaselined: Boolean(t.featuresBaselined),
     latest: t.latest ?? null,
     lastCheckedAt: t.lastCheckedAt ?? null,
     lastFullCheckAt: t.lastFullCheckAt ?? null,

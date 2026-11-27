@@ -33,6 +33,8 @@ export interface TrackedArtistRecord {
   knownFeatureIds: string[];
   /** False until the first check stored what already exists (no alerts before that). */
   baselined: boolean;
+  /** Same for features, which are only fetched once a follower wants them. */
+  featuresBaselined: boolean;
   latest: ReleaseSummary | null;
   lastCheckedAt: Date | null;
   nextCheckAt: Date;
@@ -147,6 +149,7 @@ export function newTracked(artist: ArtistSummary, now: Date): TrackedArtistRecor
     knownReleaseIds: [],
     knownFeatureIds: [],
     baselined: false,
+    featuresBaselined: false,
     latest: null,
     lastCheckedAt: null,
     nextCheckAt: now,
