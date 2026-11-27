@@ -47,6 +47,8 @@ export interface ReleaseRecord extends ReleaseSummary {
   artistIds: string[];
   /** Same-day versions folded into this one (clean/explicit/deluxe). */
   variants: number;
+  /** False until the notifier confirmed its alerts (the watcher's outbox). */
+  notified?: boolean;
   detectedAt: Date;
 }
 
@@ -112,8 +114,13 @@ export interface ReleaseStore {
   removeTracked(artistId: string): Promise<void>;
   countTracked(): Promise<number>;
 
-  /** False when (id, kind) already exists. */
+  /** False when (id, kind) already exists; a new artist id is merged in and puts it back in the outbox. */
   insertRelease(r: Omit<ReleaseRecord, "detectedAt">, now: Date): Promise<boolean>;
+  /** Outbox: releases detected since `since` whose alerts weren't confirmed. */
+  pendingReleases(since: Date, limit: number): Promise<ReleaseRecord[]>;
+  markNotified(releaseId: string, kind: ReleaseKind): Promise<void>;
+  /** Followed artists with no tracking record (self-heal after races). */
+  untrackedFollows(limit: number): Promise<ArtistSummary[]>;
   recentReleasesFor(artistIds: string[], since: Date): Promise<ReleaseRecord[]>;
   /** False when (releaseId, kind, target) already exists: the dedupe gate. */
   insertDelivery(d: Omit<DeliveryRecord, "createdAt">, now: Date): Promise<boolean>;

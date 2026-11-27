@@ -65,7 +65,7 @@ export function createDiscordTransport(
         await runWithLocale(locale, async () => {
           const components: unknown[] = [];
           if (feed.roleId) components.push(new TextDisplayBuilder().setContent(`<@&${feed.roleId}>`));
-          components.push(buildReleaseCard(releases, { surface: "channel", now: new Date() }));
+          components.push(buildReleaseCard(releases, { surface: "channel", now: new Date(), guildId: feed.guildId }));
           await (channel as SendableChannels).send({
             components,
             flags: V2,

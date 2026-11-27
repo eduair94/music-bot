@@ -2278,7 +2278,8 @@
       "mute": "Ztlumit interpreta",
       "openInbox": "Otevřít schránku",
       "spotify": "Spotify",
-      "footer": "Upozornění na vydání od Bypass · spravuj přes /releases"
+      "footer": "Upozornění na vydání od Bypass · spravuj přes /releases",
+      "openFeed": "Serverový kanál novinek"
     },
     "description": "Sleduj interprety a dostávej upozornění, když vydají novou hudbu",
     "sub": {

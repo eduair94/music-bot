@@ -2280,7 +2280,8 @@
       "mute": "Mettre l'artiste en sourdine",
       "openInbox": "Ouvrir la boîte de réception",
       "spotify": "Spotify",
-      "footer": "Alertes de sorties par Bypass · /releases pour gérer"
+      "footer": "Alertes de sorties par Bypass · /releases pour gérer",
+      "openFeed": "Flux des sorties du serveur"
     },
     "description": "Suis des artistes et reçois une alerte quand ils sortent de la nouvelle musique",
     "sub": {

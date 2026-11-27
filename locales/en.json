@@ -2278,7 +2278,8 @@
       "mute": "Mute artist",
       "openInbox": "Open inbox",
       "spotify": "Spotify",
-      "footer": "Release alerts by Bypass · /releases to manage"
+      "footer": "Release alerts by Bypass · /releases to manage",
+      "openFeed": "Server release feed"
     },
     "description": "Follow artists and get alerts when they release new music",
     "sub": {

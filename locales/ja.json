@@ -2278,7 +2278,8 @@
       "mute": "アーティストをミュート",
       "openInbox": "受信箱を開く",
       "spotify": "Spotify",
-      "footer": "Bypass のリリース通知 · /releases で管理"
+      "footer": "Bypass のリリース通知 · /releases で管理",
+      "openFeed": "サーバーのリリースフィード"
     },
     "description": "アーティストをフォローして、新曲のリリース通知を受け取ろう",
     "sub": {

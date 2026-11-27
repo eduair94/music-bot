@@ -107,11 +107,34 @@ export class MemoryReleaseStore implements ReleaseStore {
   async insertRelease(r: Omit<ReleaseRecord, "detectedAt">, now: Date): Promise<boolean> {
     const existing = this.releases.find((x) => x.id === r.id && x.kind === r.kind);
     if (existing) {
-      existing.artistIds = [...new Set([...existing.artistIds, ...r.artistIds])];
+      const added = r.artistIds.filter((id) => !existing.artistIds.includes(id));
+      if (added.length) {
+        existing.artistIds = [...existing.artistIds, ...added];
+        existing.notified = false;
+      }
       return false;
     }
-    this.releases.push({ ...clone(r), detectedAt: now });
+    this.releases.push({ ...clone(r), notified: false, detectedAt: now });
     return true;
+  }
+
+  async pendingReleases(since: Date, limit: number): Promise<ReleaseRecord[]> {
+    return clone(this.releases.filter((r) => !r.notified && r.detectedAt >= since).slice(0, limit));
+  }
+
+  async markNotified(releaseId: string, kind: ReleaseKind): Promise<void> {
+    const r = this.releases.find((x) => x.id === releaseId && x.kind === kind);
+    if (r) r.notified = true;
+  }
+
+  async untrackedFollows(limit: number): Promise<ArtistSummary[]> {
+    const out: ArtistSummary[] = [];
+    for (const f of this.follows) {
+      if (this.tracked.has(f.artistId) || out.some((a) => a.id === f.artistId)) continue;
+      out.push({ id: f.artistId, name: f.artistName, image: f.artistImage, verified: false });
+      if (out.length >= limit) break;
+    }
+    return out;
   }
 
   async recentReleasesFor(artistIds: string[], since: Date): Promise<ReleaseRecord[]> {

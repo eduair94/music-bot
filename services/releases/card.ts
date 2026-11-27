@@ -79,7 +79,7 @@ function single(release: ReleaseRecord, surface: CardSurface, now: Date): Contai
   return container;
 }
 
-function digest(releases: ReleaseRecord[]): ContainerBuilder {
+function digest(releases: ReleaseRecord[], surface: CardSurface, guildId?: string): ContainerBuilder {
   const container = new ContainerBuilder().setAccentColor(RELEASE_ACCENT);
   container.addTextDisplayComponents((t) => t.setContent(`### 🎵 ${i18n.__mf("releases.card.digestTitle", { count: releases.length })}`));
   container.addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small));
@@ -90,14 +90,17 @@ function digest(releases: ReleaseRecord[]): ContainerBuilder {
   });
   if (releases.length > DIGEST_LINES) lines.push(`-# ${i18n.__mf("releases.card.andMore", { count: releases.length - DIGEST_LINES })}`);
   container.addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
-  container.addActionRowComponents((r) =>
-    r.setComponents(new ButtonBuilder().setStyle(ButtonStyle.Link).setURL(`${SITE_URL}/releases`).setLabel(i18n.__("releases.card.openInbox")))
-  );
+  // A server channel links its own feed page; a DM links the reader's inbox.
+  const link =
+    surface !== "dm" && guildId
+      ? new ButtonBuilder().setStyle(ButtonStyle.Link).setURL(`${SITE_URL}/servers/${guildId}/releases`).setLabel(i18n.__("releases.card.openFeed"))
+      : new ButtonBuilder().setStyle(ButtonStyle.Link).setURL(`${SITE_URL}/releases`).setLabel(i18n.__("releases.card.openInbox"));
+  container.addActionRowComponents((r) => r.setComponents(link));
   container.addTextDisplayComponents((t) => t.setContent(`-# ${i18n.__("releases.card.footer")}`));
   return container;
 }
 
 /** One release, or a digest of several (rendered in the current i18n locale). */
-export function buildReleaseCard(releases: ReleaseRecord[], opts: { surface: CardSurface; now: Date }): ContainerBuilder {
-  return releases.length > 1 ? digest(releases) : single(releases[0], opts.surface, opts.now);
+export function buildReleaseCard(releases: ReleaseRecord[], opts: { surface: CardSurface; now: Date; guildId?: string }): ContainerBuilder {
+  return releases.length > 1 ? digest(releases, opts.surface, opts.guildId) : single(releases[0], opts.surface, opts.now);
 }

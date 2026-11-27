@@ -97,3 +97,9 @@ export async function resolveArtistQuery(
   const artist = await deps.lookup(id);
   return artist ? [artist] : [];
 }
+
+/** Why a ping role won't ping, or null. Bypass needs a mentionable role (or the Mention Everyone permission). */
+export function pingWarning(role: { mentionable?: boolean; name: string } | undefined): string | null {
+  if (!role || role.mentionable !== false) return null;
+  return `Bypass can't ping @${role.name}: make the role mentionable (Server Settings → Roles), or give Bypass the Mention Everyone permission.`;
+}

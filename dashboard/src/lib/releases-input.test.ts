@@ -65,3 +65,12 @@ describe("resolveArtistQuery", () => {
     expect((await resolveArtistQuery("bad bunny", deps))[0].name).toBe("Bvlly");
   });
 });
+
+describe("pingWarning", () => {
+  it("warns about roles that can't be mentioned", async () => {
+    const { pingWarning } = await import("./releases-input");
+    expect(pingWarning({ mentionable: false, name: "fans" })).toMatch(/can't ping @fans/);
+    expect(pingWarning({ mentionable: true, name: "fans" })).toBeNull();
+    expect(pingWarning(undefined)).toBeNull();
+  });
+});

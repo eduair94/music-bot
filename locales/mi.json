@@ -2278,7 +2278,8 @@
       "mute": "Whakangū i te kaitoi",
       "openInbox": "Huakina te pouakaroto",
       "spotify": "Spotify",
-      "footer": "Ngā matohi tukunga nā Bypass · /releases hei whakahaere"
+      "footer": "Ngā matohi tukunga nā Bypass · /releases hei whakahaere",
+      "openFeed": "Whāngai putanga o te tūmau"
     },
     "description": "Whaia ngā kaitoi, ka whiwhi matohi ina tukuna he waiata hou",
     "sub": {

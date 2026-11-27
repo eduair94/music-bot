@@ -85,7 +85,10 @@ export async function lookupArtist(ref: string): Promise<ArtistSummary | null> {
 export async function followArtist(owner: { type: OwnerType; id: string }, artist: ArtistSummary, by: string, filters?: ReleaseFilters): Promise<"added" | "exists" | "limit"> {
   await connectToDatabase();
   const query = { ownerType: owner.type, ownerId: owner.id, artistId: artist.id };
-  if (await ArtistFollowModel.exists(query)) return "exists";
+  if (await ArtistFollowModel.exists(query)) {
+    await ensureTracked(artist);
+    return "exists";
+  }
   const limit = owner.type === "user" ? LIMITS.personalFollows : LIMITS.serverArtists;
   if ((await ArtistFollowModel.countDocuments({ ownerType: owner.type, ownerId: owner.id })) >= limit) return "limit";
   try {
@@ -102,6 +105,12 @@ export async function followArtist(owner: { type: OwnerType; id: string }, artis
     if ((error as { code?: number }).code === 11000) return "exists";
     throw error;
   }
+  await ensureTracked(artist);
+  return "added";
+}
+
+/** Make sure the bot's watcher tracks this artist (new ones are baselined within a minute). */
+async function ensureTracked(artist: ArtistSummary): Promise<void> {
   const now = new Date();
   await TrackedArtistModel.updateOne(
     { artistId: artist.id },
@@ -124,13 +133,13 @@ export async function followArtist(owner: { type: OwnerType; id: string }, artis
     },
     { upsert: true }
   );
-  return "added";
 }
 
 export async function unfollowArtist(owner: { type: OwnerType; id: string }, artistId: string): Promise<boolean> {
   await connectToDatabase();
+  // The bot's watcher drops artists nobody follows; deleting the tracking here
+  // could race with someone else following them at the same moment.
   const res = await ArtistFollowModel.deleteOne({ ownerType: owner.type, ownerId: owner.id, artistId });
-  if (res.deletedCount && !(await ArtistFollowModel.exists({ artistId }))) await TrackedArtistModel.deleteOne({ artistId });
   return res.deletedCount > 0;
 }
 

@@ -73,10 +73,12 @@ export const RELEASE_MODELS = {
       artists: { type: [Object], default: [] },
       artistIds: { type: [String], default: [] },
       variants: { type: Number, default: 0 },
+      notified: { type: Boolean, default: false },
       detectedAt: { type: Date, default: Date.now }
     },
     indexes: [
       { fields: { id: 1, kind: 1 }, options: { unique: true } },
+      { fields: { notified: 1, detectedAt: 1 } },
       { fields: { artistIds: 1, detectedAt: -1 } },
       { fields: { detectedAt: 1 }, options: { expireAfterSeconds: RELEASE_TTL_SECONDS } }
     ]

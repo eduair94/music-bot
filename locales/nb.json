@@ -2278,7 +2278,8 @@
       "mute": "Demp artist",
       "openInbox": "Åpne innboks",
       "spotify": "Spotify",
-      "footer": "Utgivelsesvarsler fra Bypass · /releases for å administrere"
+      "footer": "Utgivelsesvarsler fra Bypass · /releases for å administrere",
+      "openFeed": "Serverens utgivelsesfeed"
     },
     "description": "Følg artister og få varsler når de gir ut ny musikk",
     "sub": {

@@ -80,6 +80,13 @@ describe("buildReleaseCard", () => {
     expect(buttons(json).map((b) => b.url)).toContain("https://music-bot.checkleaked.com/releases");
   });
 
+  it("channel digest links to the server's release feed, not the personal inbox", () => {
+    const json = buildReleaseCard([record(1), record(2), record(3), record(4)], { surface: "channel", now: NOW, guildId: "123456789012345678" }).toJSON();
+    const urls = buttons(json).map((b) => b.url);
+    expect(urls).toContain("https://music-bot.checkleaked.com/servers/123456789012345678/releases");
+    expect(urls).not.toContain("https://music-bot.checkleaked.com/releases");
+  });
+
   it("escapes markdown in release names", () => {
     expect(text(buildReleaseCard([record(5, { name: "**bold** _x_" })], { surface: "dm", now: NOW }).toJSON())).toContain("\\*\\*bold\\*\\*");
   });

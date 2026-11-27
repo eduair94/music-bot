@@ -2279,7 +2279,8 @@
       "mute": "Dezactivează artistul",
       "openInbox": "Deschide inboxul",
       "spotify": "Spotify",
-      "footer": "Alerte de lansări de la Bypass · /releases pentru gestionare"
+      "footer": "Alerte de lansări de la Bypass · /releases pentru gestionare",
+      "openFeed": "Feed-ul de lansări al serverului"
     },
     "description": "Urmărește artiști și primește alerte când lansează muzică nouă",
     "sub": {

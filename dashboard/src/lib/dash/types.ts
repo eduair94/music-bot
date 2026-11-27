@@ -136,6 +136,8 @@ export interface GuildRole {
   color: number;
   position: number;
   managed: boolean;
+  /** Can be @mentioned by anyone (release feed pings need it, or the bot's Mention Everyone). */
+  mentionable?: boolean;
 }
 
 export interface GuildMeta {

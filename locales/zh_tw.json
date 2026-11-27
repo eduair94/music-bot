@@ -2278,7 +2278,8 @@
       "mute": "將歌手設為靜音",
       "openInbox": "開啟收件匣",
       "spotify": "Spotify",
-      "footer": "Bypass 新作通知 · 使用 /releases 管理"
+      "footer": "Bypass 新作通知 · 使用 /releases 管理",
+      "openFeed": "伺服器新歌發布動態"
     },
     "description": "追蹤歌手，在他們發行新音樂時收到通知",
     "sub": {

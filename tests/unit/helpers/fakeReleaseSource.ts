@@ -11,9 +11,12 @@ export class FakeReleaseSource implements ReleaseSource {
   preReleaseById = new Map<string, ReleaseSummary>();
   /** Thrown (once) by the next call. */
   failNext: Error | null = null;
+  /** Thrown by every call about this artist. */
+  failFor = new Map<string, Error>();
   calls: string[] = [];
 
-  private maybeFail(): void {
+  private maybeFail(artistId?: string): void {
+    if (artistId && this.failFor.has(artistId)) throw this.failFor.get(artistId)!;
     if (this.failNext) {
       const error = this.failNext;
       this.failNext = null;
@@ -36,19 +39,19 @@ export class FakeReleaseSource implements ReleaseSource {
 
   async counts(artistId: string): Promise<DiscographyCounts | null> {
     this.calls.push(`counts:${artistId}`);
-    this.maybeFail();
+    this.maybeFail(artistId);
     return this.countsById.get(artistId) ?? null;
   }
 
   async latest(artistId: string, list: "albums" | "singles"): Promise<ReleaseSummary[]> {
     this.calls.push(`latest:${list}:${artistId}`);
-    this.maybeFail();
+    this.maybeFail(artistId);
     return this.latestById.get(artistId)?.[list] ?? [];
   }
 
   async appearsOn(artistId: string): Promise<ReleaseSummary[]> {
     this.calls.push(`appearsOn:${artistId}`);
-    this.maybeFail();
+    this.maybeFail(artistId);
     return this.appearsOnById.get(artistId) ?? [];
   }
 
@@ -60,7 +63,7 @@ export class FakeReleaseSource implements ReleaseSource {
 
   async preRelease(artistId: string): Promise<ReleaseSummary | null> {
     this.calls.push(`preRelease:${artistId}`);
-    this.maybeFail();
+    this.maybeFail(artistId);
     return this.preReleaseById.get(artistId) ?? null;
   }
 }

@@ -96,7 +96,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
   return NextResponse.json({
     roles: [...roles]
       .sort((a, b) => b.position - a.position)
-      .map((r) => ({ id: r.id, name: r.name, color: r.color, position: r.position, managed: r.managed })),
+      .map((r) => ({ id: r.id, name: r.name, color: r.color, position: r.position, managed: r.managed, mentionable: Boolean((r as { mentionable?: boolean }).mentionable) })),
     voiceChannels: channels
       .filter((c) => VOICE_TYPES.has(c.type) && visible(c))
       .sort(byPosition)

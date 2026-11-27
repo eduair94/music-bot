@@ -2278,7 +2278,8 @@
       "mute": "Tysta artist",
       "openInbox": "Öppna inkorgen",
       "spotify": "Spotify",
-      "footer": "Släppaviseringar från Bypass · /releases för att hantera"
+      "footer": "Släppaviseringar från Bypass · /releases för att hantera",
+      "openFeed": "Serverns releaseflöde"
     },
     "description": "Följ artister och få aviseringar när de släpper ny musik",
     "sub": {

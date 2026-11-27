@@ -4,6 +4,7 @@ import { AlertTriangle, CheckCircle2, Send } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FeedView, FollowView } from "@/lib/releases";
 import { guildApi } from "@/lib/dash/api";
+import { pingWarning } from "@/lib/releases-input";
 import { isDemo } from "@/lib/dash/demo";
 import { useGuildMeta } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
@@ -161,6 +162,7 @@ export function FeedScreen() {
   const followedIds = useMemo(() => new Set((data?.follows ?? []).map((f) => f.artistId)), [data?.follows]);
   const roles = (meta.data?.roles ?? []).filter((r) => r.id !== guildId && !r.managed);
   const channelName = meta.data?.textChannels.find((c) => c.id === feed?.channelId)?.name;
+  const pingProblem = pingWarning(roles.find((r) => r.id === feed?.roleId));
 
   const status = !data
     ? error ?? "Loading…"
@@ -228,6 +230,12 @@ export function FeedScreen() {
                     </option>
                   ))}
                 </Select>
+                {pingProblem ? (
+                  <span role="status" className="mt-1.5 flex items-start gap-1.5 text-[13px] text-now">
+                    <AlertTriangle size={14} aria-hidden className="mt-0.5 shrink-0" />
+                    {pingProblem}
+                  </span>
+                ) : null}
               </label>
               <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
                 <div>

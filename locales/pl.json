@@ -2285,7 +2285,8 @@
       "mute": "Wycisz artystę",
       "openInbox": "Otwórz skrzynkę",
       "spotify": "Spotify",
-      "footer": "Powiadomienia o wydaniach od Bypass · /releases, by zarządzać"
+      "footer": "Powiadomienia o wydaniach od Bypass · /releases, by zarządzać",
+      "openFeed": "Kanał nowości serwera"
     },
     "description": "Obserwuj artystów i dostawaj powiadomienia o ich nowej muzyce",
     "sub": {

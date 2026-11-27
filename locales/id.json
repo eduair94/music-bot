@@ -2278,7 +2278,8 @@
       "mute": "Bisukan artis",
       "openInbox": "Buka kotak masuk",
       "spotify": "Spotify",
-      "footer": "Notifikasi rilisan dari Bypass · /releases untuk mengatur"
+      "footer": "Notifikasi rilisan dari Bypass · /releases untuk mengatur",
+      "openFeed": "Feed rilis server"
     },
     "description": "Ikuti artis dan dapatkan notifikasi saat mereka merilis musik baru",
     "sub": {

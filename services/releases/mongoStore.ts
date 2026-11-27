@@ -150,13 +150,36 @@ export function createMongoReleaseStore(): ReleaseStore {
 
     async insertRelease(r, now) {
       try {
-        await ReleaseModel.create({ ...r, detectedAt: now });
+        await ReleaseModel.create({ ...r, notified: false, detectedAt: now });
         return true;
       } catch (error) {
         if (!isDuplicate(error)) throw error;
-        await ReleaseModel.updateOne({ id: r.id, kind: r.kind }, { $addToSet: { artistIds: { $each: r.artistIds } } });
+        // Only when this brings a new artist: merge it and put the release back in the outbox.
+        await ReleaseModel.updateOne(
+          { id: r.id, kind: r.kind, artistIds: { $not: { $all: r.artistIds } } },
+          { $addToSet: { artistIds: { $each: r.artistIds } }, $set: { notified: false } }
+        );
         return false;
       }
+    },
+
+    async pendingReleases(since, limit) {
+      const docs = await ReleaseModel.find({ notified: false, detectedAt: { $gte: since } }).sort({ detectedAt: 1 }).limit(limit).lean();
+      return docs.map((d) => strip<ReleaseRecord>(d));
+    },
+
+    async markNotified(releaseId, kind) {
+      await ReleaseModel.updateOne({ id: releaseId, kind }, { $set: { notified: true } });
+    },
+
+    async untrackedFollows(limit) {
+      const rows = await ArtistFollowModel.aggregate([
+        { $group: { _id: "$artistId", name: { $first: "$artistName" }, image: { $first: "$artistImage" } } },
+        { $lookup: { from: "trackedartists", localField: "_id", foreignField: "artistId", as: "tracked" } },
+        { $match: { tracked: { $size: 0 } } },
+        { $limit: limit }
+      ]);
+      return rows.map((r: any) => ({ id: r._id, name: r.name ?? "", image: r.image ?? null, verified: false }));
     },
 
     async recentReleasesFor(artistIds, since) {

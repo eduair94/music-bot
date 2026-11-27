@@ -79,9 +79,9 @@ export class FollowService {
 
   async unfollow(owner: Owner, artistId: string): Promise<boolean> {
     const { store } = this.deps;
-    const removed = await store.removeFollow(owner.type, owner.id, artistId);
-    if (removed && (await store.countFollowers(artistId)) === 0) await store.removeTracked(artistId);
-    return removed;
+    // The watcher drops artists nobody follows on its next pass; removing the
+    // tracking here could race with someone else following them right now.
+    return store.removeFollow(owner.type, owner.id, artistId);
   }
 
   async list(owner: Owner): Promise<(FollowRecord & { latest: ReleaseSummary | null })[]> {

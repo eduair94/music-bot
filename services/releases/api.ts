@@ -17,7 +17,8 @@ import {
 
 /** The API (or Spotify behind it) asked us to slow down; retry after `retryAfterMs`. */
 export class ApiBackoff extends Error {
-  constructor(public readonly retryAfterMs: number) {
+  /** `status`: 429 = we are rate limited (back off everything); 5xx / null (network) = this call failed. */
+  constructor(public readonly retryAfterMs: number, public readonly status: number | null = null) {
     super(`Release API backoff for ${Math.round(retryAfterMs / 1000)} s`);
     this.name = "ApiBackoff";
   }
@@ -89,9 +90,9 @@ export function createReleaseSource(get: HttpGet = defaultGet()): ReleaseSource 
     try {
       res = await get(path, fresh ? { ...params, cache: "false" } : params, timeoutMs);
     } catch {
-      throw new ApiBackoff(NETWORK_RETRY_MS);
+      throw new ApiBackoff(NETWORK_RETRY_MS, null);
     }
-    if (res.status === 429 || res.status >= 500) throw new ApiBackoff(retryAfterMs(res.headers));
+    if (res.status === 429 || res.status >= 500) throw new ApiBackoff(retryAfterMs(res.headers), res.status);
     if (res.status < 200 || res.status >= 300) return null;
     return res.data;
   }
@@ -168,6 +169,12 @@ export class FreshBudget {
     if (this.tokens < 1) return false;
     this.tokens -= 1;
     return true;
+  }
+
+  /** Spend tokens for calls already made; the balance may go negative (repaid by the refill). */
+  spend(n = 1): void {
+    this.refill();
+    this.tokens = Math.max(-this.perMinute * 10, this.tokens - n);
   }
 
   available(): number {

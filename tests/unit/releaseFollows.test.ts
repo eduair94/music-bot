@@ -66,19 +66,18 @@ describe("FollowService", () => {
   });
 
   it("still follows when the baseline fails", async () => {
-    await follows.follow(user, A.id, "u1"); // warm: artist known
-    await follows.unfollow(user, A.id);
-    source.countsById.delete(A.id);
-    source.failNext = null;
+    const B: ArtistSummary = { id: "06HL4z0CvFAxyc27GXpf02", name: "Taylor Swift", image: null, verified: true };
+    source.artists.set(B.id, B); // never tracked before
     const watcherFail = new FollowService({ store, source, baseline: async () => { throw new Error("down"); }, now: () => NOW });
-    const outcome = await watcherFail.follow(user, A.id, "u1");
+    const outcome = await watcherFail.follow(user, B.id, "u1");
     expect(outcome).toMatchObject({ ok: true, status: "added", latest: null });
   });
 
-  it("unfollow removes the follow and the tracked artist when nobody else follows", async () => {
+  it("unfollow removes the follow; the watcher drops the tracked artist later (no race with a new follow)", async () => {
     await follows.follow(user, A.id, "u1");
     expect(await follows.unfollow(user, A.id)).toBe(true);
-    expect(await store.getTracked(A.id)).toBeNull();
+    expect(store.follows).toHaveLength(0);
+    expect(await store.getTracked(A.id)).not.toBeNull();
     expect(await follows.unfollow(user, A.id)).toBe(false);
   });
 

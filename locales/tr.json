@@ -2278,7 +2278,8 @@
       "mute": "Sanatçıyı sessize al",
       "openInbox": "Gelen kutusunu aç",
       "spotify": "Spotify",
-      "footer": "Bypass yayın bildirimleri · Yönetmek için /releases"
+      "footer": "Bypass yayın bildirimleri · Yönetmek için /releases",
+      "openFeed": "Sunucu yayın akışı"
     },
     "description": "Sanatçıları takip et, yeni müzik çıkardıklarında haberin olsun",
     "sub": {

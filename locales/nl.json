@@ -2278,7 +2278,8 @@
       "mute": "Artiest dempen",
       "openInbox": "Inbox openen",
       "spotify": "Spotify",
-      "footer": "Release-meldingen van Bypass · /releases om te beheren"
+      "footer": "Release-meldingen van Bypass · /releases om te beheren",
+      "openFeed": "Release-feed van de server"
     },
     "description": "Volg artiesten en krijg een melding als ze nieuwe muziek uitbrengen",
     "sub": {

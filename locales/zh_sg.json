@@ -2278,7 +2278,8 @@
       "mute": "静音艺人",
       "openInbox": "打开收件箱",
       "spotify": "Spotify",
-      "footer": "Bypass 新歌提醒 · 用 /releases 管理"
+      "footer": "Bypass 新歌提醒 · 用 /releases 管理",
+      "openFeed": "服务器新歌发布动态"
     },
     "description": "关注艺人，在他们发布新音乐时收到提醒",
     "sub": {

@@ -2278,7 +2278,8 @@
       "mute": "Tắt thông báo nghệ sĩ",
       "openInbox": "Mở hộp thư",
       "spotify": "Spotify",
-      "footer": "Thông báo phát hành bởi Bypass · /releases để quản lý"
+      "footer": "Thông báo phát hành bởi Bypass · /releases để quản lý",
+      "openFeed": "Bảng tin phát hành của server"
     },
     "description": "Theo dõi nghệ sĩ và nhận thông báo khi họ ra nhạc mới",
     "sub": {

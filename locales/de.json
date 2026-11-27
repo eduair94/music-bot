@@ -2278,7 +2278,8 @@
       "mute": "Künstler stummschalten",
       "openInbox": "Posteingang öffnen",
       "spotify": "Spotify",
-      "footer": "Release-Benachrichtigungen von Bypass · /releases zum Verwalten"
+      "footer": "Release-Benachrichtigungen von Bypass · /releases zum Verwalten",
+      "openFeed": "Release-Feed des Servers"
     },
     "description": "Folge Künstlern und werde benachrichtigt, wenn sie neue Musik veröffentlichen",
     "sub": {

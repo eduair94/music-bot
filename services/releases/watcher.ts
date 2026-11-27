@@ -21,6 +21,8 @@ export interface DetectedRelease {
   artistId: string;
   /** Same-day versions folded into `release`. */
   variants: ReleaseSummary[];
+  /** Other followed artists already known to be on it (collab merges, replayed from the outbox). */
+  artistIds?: string[];
 }
 
 export interface ReleaseSink {
@@ -36,8 +38,20 @@ export interface WatcherDeps {
   random?: () => number;
 }
 
-const CONCURRENCY = 2;
+/**
+ * Artists are checked one at a time: every fresh API call spends a budget
+ * token, and parallel checks would all see tokens before any were spent.
+ * At a few calls a minute that is fast enough.
+ */
+const CONCURRENCY = 1;
 const MAX_CLAIM = 10;
+/** Server errors (5xx / network) in one pass that mean the API itself is down. */
+const API_DOWN_ERRORS = 3;
+/** How far back unconfirmed alerts are retried. */
+const OUTBOX_WINDOW_MS = 24 * 3600_000;
+const OUTBOX_BATCH = 50;
+/** How often followed artists without a tracking record are looked for. */
+const HEAL_INTERVAL_MS = 3600_000;
 const LIST_LIMIT = 10;
 const NO_TOKEN_RETRY_MS = 60_000;
 const PRE_PREFIX = "pre:";
@@ -45,8 +59,14 @@ const PRE_PREFIX = "pre:";
 /** The stored form of a detection; the notifier rebuilds it the same way. */
 export function releaseRecordFor(detected: DetectedRelease): Omit<ReleaseRecord, "detectedAt"> {
   // The followed artist first: cards put the first ids on their Follow/Mute buttons.
-  const artistIds = [...new Set([detected.artistId, ...detected.release.artists.map((a) => a.id)])];
+  const artistIds = [...new Set([detected.artistId, ...(detected.artistIds ?? []), ...detected.release.artists.map((a) => a.id)])];
   return { ...detected.release, kind: detected.kind, artistIds, variants: detected.variants.length };
+}
+
+/** A stored release back as a detection (outbox replay). */
+function detectionFromRecord(record: ReleaseRecord): DetectedRelease {
+  const { kind, artistIds, variants: _variants, notified: _notified, detectedAt: _detectedAt, ...release } = record;
+  return { release, kind, artistId: artistIds[0], artistIds, variants: [] };
 }
 
 function newestDated(releases: ReleaseSummary[]): ReleaseSummary | null {
@@ -70,11 +90,26 @@ function newestDated(releases: ReleaseSummary[]): ReleaseSummary | null {
 export class ReleaseWatcher {
   pausedUntil = 0;
   private readonly budget: FreshBudget;
+  /** The API with every fresh (uncached) call charged to the budget. */
+  private readonly src: ReleaseSource;
   private timer: NodeJS.Timeout | null = null;
   private running = false;
+  private serverErrors = 0;
+  private lastHealAt = -Infinity;
 
   constructor(private readonly deps: WatcherDeps) {
     this.budget = new FreshBudget(deps.freshPerMin, () => this.now().getTime());
+    const source = deps.source;
+    const spend = () => this.budget.spend(1);
+    this.src = {
+      searchArtists: (query, limit, timeoutMs) => source.searchArtists(query, limit, timeoutMs),
+      artist: (artistId) => source.artist(artistId),
+      albumDates: (ids) => source.albumDates(ids),
+      counts: (artistId) => (spend(), source.counts(artistId)),
+      latest: (artistId, list, limit) => (spend(), source.latest(artistId, list, limit)),
+      appearsOn: (artistId) => (spend(), source.appearsOn(artistId)),
+      preRelease: (artistId) => (spend(), source.preRelease(artistId))
+    };
   }
 
   private now(): Date {
@@ -105,10 +140,13 @@ export class ReleaseWatcher {
       const now = this.now();
       if (now.getTime() < this.pausedUntil) return [];
       const { store, freshPerMin } = this.deps;
+      await this.heal(now);
+      await this.flushOutbox(now);
       const cadence = cadenceMs(await store.countTracked(), freshPerMin);
       const limit = Math.min(this.budget.available(), MAX_CLAIM);
       if (limit <= 0) return [];
       const due = await store.claimDue(now, limit);
+      this.serverErrors = 0;
 
       const detected: DetectedRelease[] = [];
       let next = 0;
@@ -119,7 +157,7 @@ export class ReleaseWatcher {
         }
       };
       await Promise.all(Array.from({ length: CONCURRENCY }, worker));
-      await this.hand(detected);
+      await this.deliver(detected);
       return detected;
     } catch (error) {
       console.error("[Releases] Watcher tick failed:", (error as Error)?.message ?? error);
@@ -134,8 +172,10 @@ export class ReleaseWatcher {
     const rec = await this.deps.store.getTracked(artistId);
     if (!rec) return null;
     if (rec.baselined) return rec;
+    // User-triggered (a follow): only while the budget allows; otherwise the
+    // watcher baselines it on its next pass and the reply shows no latest yet.
+    if (this.budget.available() < 1) return rec;
     const now = this.now();
-    this.budget.tryTake(); // user-triggered: never refused, but it counts
     await this.runBaseline(rec, now, cadenceMs(await this.deps.store.countTracked(), this.deps.freshPerMin));
     return this.deps.store.getTracked(artistId);
   }
@@ -151,17 +191,38 @@ export class ReleaseWatcher {
       return [];
     }
     const detected = await this.check({ ...rec, lastFullCheckAt: null }, now, cadence);
-    await this.hand(detected);
+    await this.deliver(detected);
     return detected;
   }
 
-  private async hand(detected: DetectedRelease[]): Promise<void> {
-    if (detected.length === 0) return;
+  /**
+   * Hand detections to the notifier and mark them sent. A failure (or a
+   * crash before this) leaves them in the outbox for the next pass; the
+   * notifier's delivery gate keeps a retry from alerting anyone twice.
+   */
+  private async deliver(detected: DetectedRelease[]): Promise<boolean> {
+    if (detected.length === 0) return true;
     try {
       await this.deps.sink.notify(detected);
     } catch (error) {
-      console.error("[Releases] Notifier failed:", (error as Error)?.message ?? error);
+      console.error("[Releases] Notifier failed; will retry next pass:", (error as Error)?.message ?? error);
+      return false;
     }
+    for (const d of detected) await this.deps.store.markNotified(d.release.id, d.kind).catch(() => {});
+    return true;
+  }
+
+  /** Retry alerts that were detected but never confirmed (notifier error, restart). */
+  private async flushOutbox(now: Date): Promise<void> {
+    const pending = await this.deps.store.pendingReleases(new Date(now.getTime() - OUTBOX_WINDOW_MS), OUTBOX_BATCH);
+    if (pending.length) await this.deliver(pending.map(detectionFromRecord));
+  }
+
+  /** Track followed artists that lost their tracking record (an unfollow racing a follow). */
+  private async heal(now: Date): Promise<void> {
+    if (now.getTime() - this.lastHealAt < HEAL_INTERVAL_MS) return;
+    this.lastHealAt = now.getTime();
+    for (const artist of await this.deps.store.untrackedFollows(50)) await this.deps.store.ensureTracked(artist, now);
   }
 
   private async process(rec: TrackedArtistRecord, now: Date, cadence: number): Promise<DetectedRelease[]> {
@@ -171,7 +232,7 @@ export class ReleaseWatcher {
         await store.removeTracked(rec.artistId);
         return [];
       }
-      if (!this.budget.tryTake()) {
+      if (this.budget.available() < 1) {
         await store.saveTracked({ ...rec, nextCheckAt: new Date(now.getTime() + NO_TOKEN_RETRY_MS) });
         return [];
       }
@@ -181,9 +242,17 @@ export class ReleaseWatcher {
       }
       return await this.check(rec, now, cadence);
     } catch (error) {
-      if (error instanceof ApiBackoff) {
+      if (error instanceof ApiBackoff && error.status === 429) {
+        // We are rate limited: everything waits.
         this.pausedUntil = Math.max(this.pausedUntil, now.getTime() + error.retryAfterMs);
         await store.saveTracked({ ...rec, nextCheckAt: new Date(now.getTime() + error.retryAfterMs) }).catch(() => {});
+      } else if (error instanceof ApiBackoff) {
+        // A server or network error for this artist: back off this artist only,
+        // unless several fail in one pass (then the API is down: pause).
+        const failures = rec.failures + 1;
+        const wait = Math.max(error.retryAfterMs, backoffMs(failures - 1));
+        await store.saveTracked({ ...rec, failures, nextCheckAt: new Date(now.getTime() + wait) }).catch(() => {});
+        if (++this.serverErrors >= API_DOWN_ERRORS) this.pausedUntil = Math.max(this.pausedUntil, now.getTime() + error.retryAfterMs);
       } else {
         const failures = rec.failures + 1;
         console.warn(`[Releases] Check of ${rec.name} (${rec.artistId}) failed:`, (error as Error)?.message ?? error);
@@ -195,7 +264,7 @@ export class ReleaseWatcher {
 
   /** Albums + singles, newest first, with the artist filled in where the list omits it. */
   private async fetchLists(rec: TrackedArtistRecord): Promise<ReleaseSummary[]> {
-    const { source } = this.deps;
+    const source = this.src;
     const [albums, singles] = await Promise.all([
       source.latest(rec.artistId, "albums", LIST_LIMIT),
       source.latest(rec.artistId, "singles", LIST_LIMIT)
@@ -207,7 +276,7 @@ export class ReleaseWatcher {
 
   /** Releases the artist appears on; dates filled for unseen ids only when `dateUnseen`. */
   private async fetchFeatures(rec: TrackedArtistRecord, dateUnseen: boolean): Promise<{ ids: string[]; unseen: ReleaseSummary[] }> {
-    const { source } = this.deps;
+    const source = this.src;
     const all = await source.appearsOn(rec.artistId);
     const known = new Set(rec.knownFeatureIds);
     const unseen = all.filter((release) => !known.has(release.id));
@@ -225,7 +294,8 @@ export class ReleaseWatcher {
   }
 
   private async runBaseline(rec: TrackedArtistRecord, now: Date, cadence: number): Promise<void> {
-    const { source, store } = this.deps;
+    const { store } = this.deps;
+    const source = this.src;
     const counts = await source.counts(rec.artistId);
     // No counts = the API had nothing for this artist right now; baselining on
     // empty lists would alert their existing releases later.
@@ -257,12 +327,16 @@ export class ReleaseWatcher {
   }
 
   private async check(rec: TrackedArtistRecord, now: Date, cadence: number): Promise<DetectedRelease[]> {
-    const { source, store } = this.deps;
+    const { store } = this.deps;
+    const source = this.src;
     const counts = await source.counts(rec.artistId);
+    // No counts: Spotify no longer knows the artist (or the API had nothing):
+    // count it as a failure so it backs off instead of being polled forever.
+    if (!counts) throw new Error("no discography counts");
     const fullDue = !rec.lastFullCheckAt || now.getTime() - rec.lastFullCheckAt.getTime() >= FULL_CHECK_MS;
-    const changed = counts ? countsChanged(rec.counts, counts) : false;
+    const changed = countsChanged(rec.counts, counts);
     if (!changed && !fullDue) {
-      await store.saveTracked({ ...rec, counts: counts ?? rec.counts, lastCheckedAt: now, failures: 0, nextCheckAt: this.nextCheck(now, cadence) });
+      await store.saveTracked({ ...rec, counts, lastCheckedAt: now, failures: 0, nextCheckAt: this.nextCheck(now, cadence) });
       return [];
     }
 

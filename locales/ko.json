@@ -2278,7 +2278,8 @@
       "mute": "아티스트 알림 끄기",
       "openInbox": "받은 알림 열기",
       "spotify": "Spotify",
-      "footer": "Bypass 발매 알림 · /releases 로 관리"
+      "footer": "Bypass 발매 알림 · /releases 로 관리",
+      "openFeed": "서버 릴리스 피드"
     },
     "description": "아티스트를 팔로우하고 신곡 발매 알림을 받아 보세요",
     "sub": {

@@ -87,6 +87,32 @@ describe.runIf(enabled)(`ReleaseStore contract (${name})`, () => {
     expect(inbox[0].release?.name).toBe("Song");
   });
 
+  it("keeps an outbox of releases whose alerts were not confirmed", async () => {
+    const release = {
+      id: "o".repeat(22), name: "Song", type: "SINGLE" as const, date: "2026-11-20", precision: "DAY" as const,
+      cover: { small: null, medium: null, large: null }, url: "https://open.spotify.com/album/x", trackCount: 1,
+      artists: [], kind: "release" as const, artistIds: [artist(1).id], variants: 0
+    };
+    await store.insertRelease(release, now);
+    expect((await store.pendingReleases(new Date(now.getTime() - 3600_000), 10)).map((r) => r.id)).toEqual([release.id]);
+    await store.markNotified(release.id, "release");
+    expect(await store.pendingReleases(new Date(0), 10)).toEqual([]);
+    // A second followed artist on the same release puts it back in the outbox.
+    await store.insertRelease({ ...release, artistIds: [artist(2).id] }, now);
+    expect((await store.pendingReleases(new Date(0), 10)).map((r) => r.id)).toEqual([release.id]);
+    await store.markNotified(release.id, "release");
+    await store.insertRelease({ ...release, artistIds: [artist(2).id] }, now);
+    expect(await store.pendingReleases(new Date(0), 10)).toEqual([]);
+  });
+
+  it("lists followed artists that have no tracking record", async () => {
+    await store.addFollow(follow("user", "u1", 1));
+    await store.addFollow(follow("guild", "g1", 1));
+    await store.addFollow(follow("user", "u1", 2));
+    await store.ensureTracked(artist(2), now);
+    expect(await store.untrackedFollows(10)).toEqual([{ id: artist(1).id, name: artist(1).name, image: null, verified: false }]);
+  });
+
   it("getPrefs returns defaults without persisting them", async () => {
     expect(await store.getPrefs("u1")).toEqual({ userId: "u1", dm: true, push: false, dmBlockedAt: null, digestThreshold: 4, locale: null });
     const updated = await store.updatePrefs("u1", { push: true });

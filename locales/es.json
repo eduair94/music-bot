@@ -2278,7 +2278,8 @@
       "mute": "Silenciar artista",
       "openInbox": "Abrir bandeja",
       "spotify": "Spotify",
-      "footer": "Alertas de lanzamientos de Bypass · /releases para gestionarlas"
+      "footer": "Alertas de lanzamientos de Bypass · /releases para gestionarlas",
+      "openFeed": "Feed de lanzamientos del servidor"
     },
     "description": "Sigue artistas y recibe alertas cuando saquen música nueva",
     "sub": {
