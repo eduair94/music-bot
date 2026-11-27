@@ -1,0 +1,137 @@
+{
+ "artists": {
+  "items": [
+   {
+    "__typename": "ArtistResponseWrapper",
+    "data": {
+     "onPlatformReputationTrait": {
+      "verification": {
+       "aiPersona": null,
+       "isVerified": true
+      }
+     },
+     "profile": {
+      "name": "Bad Bunny"
+     },
+     "uri": "spotify:artist:4q3ewBCX7sLwd24euuV69X",
+     "visuals": {
+      "avatarImage": {
+       "extractedColors": {
+        "colorDark": {
+         "hex": "#2B8737",
+         "isFallback": false
+        }
+       },
+       "sources": [
+        {
+         "height": 640,
+         "url": "https://i.scdn.co/image/ab6761610000e5eb81f47f44084e0a09b5f0fa13",
+         "width": 640
+        },
+        {
+         "height": 160,
+         "url": "https://i.scdn.co/image/ab6761610000f17881f47f44084e0a09b5f0fa13",
+         "width": 160
+        },
+        {
+         "height": 320,
+         "url": "https://i.scdn.co/image/ab6761610000517481f47f44084e0a09b5f0fa13",
+         "width": 320
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "__typename": "ArtistResponseWrapper",
+    "data": {
+     "onPlatformReputationTrait": {
+      "verification": {
+       "aiPersona": null,
+       "isVerified": true
+      }
+     },
+     "profile": {
+      "name": "KAROL G"
+     },
+     "uri": "spotify:artist:790FomKkXshlbRYZFtlgla",
+     "visuals": {
+      "avatarImage": {
+       "extractedColors": {
+        "colorDark": {
+         "hex": "#427E90",
+         "isFallback": false
+        }
+       },
+       "sources": [
+        {
+         "height": 640,
+         "url": "https://i.scdn.co/image/ab6761610000e5eb3869e286c9043f85e8e4bc06",
+         "width": 640
+        },
+        {
+         "height": 160,
+         "url": "https://i.scdn.co/image/ab6761610000f1783869e286c9043f85e8e4bc06",
+         "width": 160
+        },
+        {
+         "height": 320,
+         "url": "https://i.scdn.co/image/ab676161000051743869e286c9043f85e8e4bc06",
+         "width": 320
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "__typename": "ArtistResponseWrapper",
+    "data": {
+     "onPlatformReputationTrait": {
+      "verification": {
+       "aiPersona": null,
+       "isVerified": false
+      }
+     },
+     "profile": {
+      "name": "Milky Bunny"
+     },
+     "uri": "spotify:artist:2KIBBJxjAWfPCGMH0WgjVM",
+     "visuals": {
+      "avatarImage": {
+       "extractedColors": {
+        "colorDark": {
+         "hex": "#A86369",
+         "isFallback": false
+        }
+       },
+       "sources": [
+        {
+         "height": 640,
+         "url": "https://i.scdn.co/image/ab67616d0000b273d190bcb022462ce73c8eed15",
+         "width": 640
+        },
+        {
+         "height": 64,
+         "url": "https://i.scdn.co/image/ab67616d00004851d190bcb022462ce73c8eed15",
+         "width": 64
+        },
+        {
+         "height": 300,
+         "url": "https://i.scdn.co/image/ab67616d00001e02d190bcb022462ce73c8eed15",
+         "width": 300
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "pagingInfo": {
+   "limit": 3,
+   "nextOffset": 3
+  },
+  "totalCount": 124
+ }
+}

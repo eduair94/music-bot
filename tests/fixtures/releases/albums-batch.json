@@ -1,0 +1,104 @@
+{
+ "albums": [
+  {
+   "album_type": "album",
+   "total_tracks": 12,
+   "external_urls": {
+    "spotify": "https://open.spotify.com/album/6Zk9W9Ab3CnhttW5nBOUnY"
+   },
+   "href": "https://api.spotify.com/v1/albums/6Zk9W9Ab3CnhttW5nBOUnY",
+   "id": "6Zk9W9Ab3CnhttW5nBOUnY",
+   "images": [
+    {
+     "url": "https://i.scdn.co/image/ab67616d0000b27385970fcddb682441dfa7bcf7",
+     "height": 640,
+     "width": 640
+    },
+    {
+     "url": "https://i.scdn.co/image/ab67616d00001e0285970fcddb682441dfa7bcf7",
+     "height": 300,
+     "width": 300
+    },
+    {
+     "url": "https://i.scdn.co/image/ab67616d0000485185970fcddb682441dfa7bcf7",
+     "height": 64,
+     "width": 64
+    }
+   ],
+   "name": "El Comienzo",
+   "release_date": "2023-08-25",
+   "release_date_precision": "day",
+   "type": "album",
+   "uri": "spotify:album:6Zk9W9Ab3CnhttW5nBOUnY",
+   "artists": [
+    {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/artist/6XkjpgcEsYab502Vr1bBeW"
+     },
+     "href": "https://api.spotify.com/v1/artists/6XkjpgcEsYab502Vr1bBeW",
+     "id": "6XkjpgcEsYab502Vr1bBeW",
+     "name": "Grupo Frontera",
+     "type": "artist",
+     "uri": "spotify:artist:6XkjpgcEsYab502Vr1bBeW"
+    }
+   ],
+   "external_ids": {
+    "upc": "3617226575433"
+   },
+   "genres": [],
+   "label": "BorderTown Records",
+   "popularity": 89
+  },
+  {
+   "album_type": "album",
+   "total_tracks": 18,
+   "external_urls": {
+    "spotify": "https://open.spotify.com/album/0aX0UXrHG2ceYIxTQcqJdA"
+   },
+   "href": "https://api.spotify.com/v1/albums/0aX0UXrHG2ceYIxTQcqJdA",
+   "id": "0aX0UXrHG2ceYIxTQcqJdA",
+   "images": [
+    {
+     "url": "https://i.scdn.co/image/ab67616d0000b273a6224f2f93c0ab4b2e01b44b",
+     "height": 640,
+     "width": 640
+    },
+    {
+     "url": "https://i.scdn.co/image/ab67616d00001e02a6224f2f93c0ab4b2e01b44b",
+     "height": 300,
+     "width": 300
+    },
+    {
+     "url": "https://i.scdn.co/image/ab67616d00004851a6224f2f93c0ab4b2e01b44b",
+     "height": 64,
+     "width": 64
+    }
+   ],
+   "name": "Cosa Nuestra",
+   "release_date": "2024-11-15",
+   "release_date_precision": "day",
+   "type": "album",
+   "uri": "spotify:album:0aX0UXrHG2ceYIxTQcqJdA",
+   "artists": [
+    {
+     "external_urls": {
+      "spotify": "https://open.spotify.com/artist/1mcTU81TzQhprhouKaTkpq"
+     },
+     "href": "https://api.spotify.com/v1/artists/1mcTU81TzQhprhouKaTkpq",
+     "id": "1mcTU81TzQhprhouKaTkpq",
+     "name": "Rauw Alejandro",
+     "type": "artist",
+     "uri": "spotify:artist:1mcTU81TzQhprhouKaTkpq"
+    }
+   ],
+   "external_ids": {
+    "upc": "196872401516"
+   },
+   "genres": [],
+   "label": "Sony Music Latin/Duars Entertainment",
+   "popularity": 89
+  }
+ ],
+ "missing": [],
+ "unavailable": []
+}
