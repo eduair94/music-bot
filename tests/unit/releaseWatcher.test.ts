@@ -125,6 +125,8 @@ describe("ReleaseWatcher", () => {
     expect(detected).toHaveLength(1);
     expect(detected[0]).toMatchObject({ kind: "feature", artistId: A.id });
     expect(detected[0].release).toMatchObject({ id: rel(6, null).id, date: "2026-11-28", type: "SINGLE", trackCount: 1 });
+    // The card names both: the release's own artist and the followed one featured on it.
+    expect(detected[0].release.artists).toEqual([{ id: B.id, name: B.name }, { id: A.id, name: A.name }]);
   });
 
   it("clean and explicit versions arrive as one detection with variants", async () => {

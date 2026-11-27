@@ -214,7 +214,11 @@ export class ReleaseWatcher {
     const dates = await source.albumDates(unseen.map((r) => r.id));
     const dated = unseen.map((release) => {
       const d = dates.get(release.id);
-      return d ? { ...release, date: d.date, precision: d.precision, type: d.type, trackCount: d.trackCount ?? release.trackCount } : release;
+      const withDate = d ? { ...release, date: d.date, precision: d.precision, type: d.type, trackCount: d.trackCount ?? release.trackCount } : release;
+      // Name the followed artist next to the release's own artists.
+      return withDate.artists.some((a) => a.id === rec.artistId)
+        ? withDate
+        : { ...withDate, artists: [...withDate.artists, { id: rec.artistId, name: rec.name }] };
     });
     return { ids: all.map((r) => r.id), unseen: dated };
   }

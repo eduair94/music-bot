@@ -2095,5 +2095,27 @@
       "more": "and {count} more",
       "card": "The player card with the buttons is in {channel}."
     }
+  },
+  "releases": {
+    "card": {
+      "album": "New album",
+      "single": "New single",
+      "ep": "New EP",
+      "compilation": "New compilation",
+      "feature": "New feature",
+      "prerelease": "Coming soon",
+      "outOn": "Out {date}",
+      "released": "Released {date}",
+      "tracks": "Tracks: {count}",
+      "moreVersions": "+{count} more versions",
+      "digestTitle": "{count} new releases from artists you follow",
+      "andMore": "…and {count} more",
+      "play": "Play",
+      "follow": "Follow",
+      "mute": "Mute artist",
+      "openInbox": "Open inbox",
+      "spotify": "Spotify",
+      "footer": "Release alerts by Bypass · /releases to manage"
+    }
   }
 }
