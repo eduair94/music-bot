@@ -264,7 +264,8 @@
       "positionInQueue": "Vị trí trong hàng chờ",
       "status": "Trạng thái",
       "tier": "Cấp"
-    }
+    },
+    "poweredBy": "⚡ Được hỗ trợ bởi {provider}"
   },
   "Invite me to your server!": "Mời tôi vào máy chủ của bạn!",
   "Invite": "Mời",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Lời bài hát",
     "saveButton": "Lưu",
     "trackFailed": "Không phát được **{title}**, bỏ qua bài này. Thử link khác hoặc tìm lại nhé.",
-    "guessRunning": "Đang có trò đoán bài hát ở đây. Trình phát sẽ quay lại khi trò chơi kết thúc."
+    "guessRunning": "Đang có trò đoán bài hát ở đây. Trình phát sẽ quay lại khi trò chơi kết thúc.",
+    "followButton": "Theo dõi nghệ sĩ"
   },
   "queueView": {
     "title": "Hàng chờ",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Bot riêng này chưa được bật trong máy chủ này. Chủ sở hữu có thể thay đổi điều đó trong bảng điều khiển Bypass."
+  },
+  "releases": {
+    "card": {
+      "album": "Album mới",
+      "single": "Single mới",
+      "ep": "EP mới",
+      "compilation": "Tuyển tập mới",
+      "feature": "Màn kết hợp mới",
+      "prerelease": "Sắp ra mắt",
+      "outOn": "Ra mắt {date}",
+      "released": "Đã phát hành {date}",
+      "tracks": "Số bài: {count}",
+      "moreVersions": "+{count} phiên bản khác",
+      "digestTitle": "{count} bản phát hành mới từ nghệ sĩ bạn theo dõi",
+      "andMore": "…và {count} bản khác",
+      "play": "Phát",
+      "follow": "Theo dõi",
+      "mute": "Tắt thông báo nghệ sĩ",
+      "openInbox": "Mở hộp thư",
+      "spotify": "Spotify",
+      "footer": "Thông báo phát hành bởi Bypass · /releases để quản lý"
+    },
+    "description": "Theo dõi nghệ sĩ và nhận thông báo khi họ ra nhạc mới",
+    "sub": {
+      "follow": "Theo dõi một nghệ sĩ để biết khi họ ra nhạc mới",
+      "unfollow": "Bỏ theo dõi một nghệ sĩ",
+      "list": "Xem các nghệ sĩ bạn theo dõi và chỉnh thông báo",
+      "latest": "Nhạc mới từ các nghệ sĩ bạn theo dõi",
+      "alerts": "Bật hoặc tắt DM thông báo phát hành"
+    },
+    "opt": {
+      "artist": "Tên nghệ sĩ hoặc link nghệ sĩ Spotify",
+      "followed": "Một nghệ sĩ bạn đang theo dõi",
+      "dm": "Gửi thông báo phát hành qua DM"
+    },
+    "followed": "🔔 Bạn đang theo dõi **{artist}**.",
+    "alreadyFollowing": "Bạn đã theo dõi **{artist}** rồi.",
+    "latestRelease": "Mới nhất: {name} · {date}",
+    "noLatest": "Chưa tìm thấy bản phát hành nào.",
+    "hintDm": "Mình sẽ DM bạn khi họ ra nhạc mới.",
+    "hintDmOff": "DM thông báo phát hành đang tắt. Bật lại bằng /releases alerts.",
+    "hintPush": "Muốn nhận cả thông báo trên trình duyệt? Bật tại {url}",
+    "unfollowed": "Bạn đã bỏ theo dõi **{artist}**.",
+    "notFollowing": "Bạn không theo dõi nghệ sĩ đó.",
+    "notFound": "Mình không tìm thấy nghệ sĩ đó trên Spotify. Hãy chọn từ danh sách hoặc dán link Spotify của họ.",
+    "limit": "Bạn chỉ được theo dõi tối đa {limit} nghệ sĩ. Hãy bỏ theo dõi ai đó trước.",
+    "unavailable": "Spotify hiện không phản hồi. Thử lại sau một phút nhé.",
+    "empty": "Bạn chưa theo dõi nghệ sĩ nào. Dùng /releases follow để thêm.",
+    "suggestTitle": "Nghệ sĩ bạn hay nghe. Nhấn để theo dõi:",
+    "listTitle": "Nghệ sĩ bạn theo dõi ({count}/{limit})",
+    "latestTitle": "Nhạc mới từ nghệ sĩ bạn theo dõi",
+    "latestEmpty": "Không có gì mới từ các nghệ sĩ bạn theo dõi trong 30 ngày qua.",
+    "dmOn": "🔔 DM thông báo phát hành đã bật.",
+    "dmOff": "🔕 DM thông báo phát hành đã tắt. Bạn vẫn có thể xem bản phát hành mới tại {url}",
+    "dmBlocked": "⚠️ Mình không thể DM bạn. Hãy cho phép DM từ thành viên server (menu server → Cài đặt quyền riêng tư), hoặc bật thông báo trình duyệt tại {url}",
+    "muted": "🔕 Đã tắt thông báo {artists}. Bạn sẽ không nhận thông báo từ họ.",
+    "unmuted": "🔔 Đã bật lại thông báo cho {artists}.",
+    "mutedTag": "đã tắt",
+    "manageTitle": "Thông báo cho {artist}",
+    "manageHint": "Chọn những gì bạn muốn nhận thông báo.",
+    "filters": {
+      "albums": "Album",
+      "singles": "Single & EP",
+      "compilations": "Tuyển tập",
+      "features": "Kết hợp"
+    },
+    "playInServer": "Nghe trên Spotify: {url}\nĐể phát cho mọi người, dùng /play với link đó trong server.",
+    "playUnknown": "Bản phát hành này không còn khả dụng.",
+    "trackNoArtist": "Mình không thể khớp bài này với nghệ sĩ nào trên Spotify.",
+    "undo": "Hoàn tác",
+    "undone": "Xong. Bạn đã bỏ theo dõi **{artist}**.",
+    "manage": "Quản lý",
+    "unfollowButton": "Bỏ theo dõi",
+    "muteButton": "Tắt thông báo",
+    "unmuteButton": "Bật thông báo",
+    "dmButtonOn": "Thông báo DM: bật",
+    "dmButtonOff": "Thông báo DM: tắt",
+    "openDashboard": "Mở bảng điều khiển",
+    "pickArtist": "Bạn muốn theo dõi nghệ sĩ nào?",
+    "error": "Đã xảy ra lỗi với thông báo phát hành. Thử lại sau chút nhé."
+  },
+  "releasefeed": {
+    "description": "Đăng bản phát hành mới của nghệ sĩ đã chọn vào một kênh trong server",
+    "sub": {
+      "channel": "Chọn kênh để đăng bản phát hành mới",
+      "follow": "Thêm nghệ sĩ vào feed phát hành của server",
+      "unfollow": "Xóa nghệ sĩ khỏi feed phát hành của server",
+      "list": "Xem feed phát hành của server",
+      "test": "Đăng thẻ thử nghiệm vào kênh feed",
+      "off": "Tạm dừng feed phát hành của server"
+    },
+    "opt": {
+      "channel": "Kênh văn bản để đăng bản phát hành mới",
+      "role": "Vai trò sẽ được ping mỗi bài đăng (không bắt buộc)",
+      "artist": "Tên nghệ sĩ hoặc link nghệ sĩ Spotify",
+      "followed": "Một nghệ sĩ trong feed của server"
+    },
+    "channelSet": "📣 Bản phát hành mới sẽ được đăng trong {channel}.",
+    "roleSet": "Mỗi bài đăng sẽ ping {role}.",
+    "followed": "📣 Đã thêm **{artist}** vào feed phát hành của server.",
+    "alreadyFollowing": "**{artist}** đã có trong feed phát hành của server.",
+    "unfollowed": "Đã xóa **{artist}** khỏi feed phát hành của server.",
+    "notFollowing": "Nghệ sĩ đó không có trong feed phát hành của server.",
+    "limit": "Feed của server chỉ theo dõi được tối đa {limit} nghệ sĩ.",
+    "noChannel": "Chưa có kênh feed. Chọn một kênh bằng /releasefeed channel.",
+    "testSent": "✅ Đã đăng thẻ thử nghiệm trong {channel}.",
+    "testFailed": "Mình không thể đăng trong {channel}: {reason}",
+    "off": "⏸️ Feed phát hành đang tạm dừng. Bật lại bằng /releasefeed channel.",
+    "listTitle": "Feed phát hành ({count}/{limit})",
+    "channelLine": "Kênh: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Đã tạm dừng",
+    "empty": "Chưa có nghệ sĩ nào trong feed. Thêm một nghệ sĩ bằng /releasefeed follow.",
+    "lastPost": "Bài đăng gần nhất: {when}",
+    "error": {
+      "missing_access": "Mình không thấy kênh đó. Hãy cấp cho Bypass quyền Xem Kênh ở đó.",
+      "missing_send": "Mình không thể gửi tin nhắn trong kênh đó. Hãy cấp cho Bypass quyền Gửi Tin Nhắn ở đó.",
+      "missing_embed": "Mình không thể nhúng liên kết trong kênh đó. Hãy cấp cho Bypass quyền Nhúng Liên Kết ở đó.",
+      "channel_gone": "Kênh feed không còn tồn tại. Chọn kênh mới bằng /releasefeed channel.",
+      "bot_not_in_guild": "Bypass không còn ở trong server này nữa.",
+      "no_channel": "Chưa có kênh feed. Chọn một kênh bằng /releasefeed channel.",
+      "failed": "Discord không chấp nhận bài đăng. Thử lại sau giây lát nhé.",
+      "not_running": "Thông báo phát hành hiện không hoạt động. Thử lại sau một phút nhé."
+    },
+    "roleNotMentionable": "⚠️ Không thể ping {role}: hãy cho phép nhắc đến vai trò này hoặc cấp cho Bypass quyền Nhắc Đến Mọi Người.",
+    "noEveryone": "Hãy chọn một vai trò cụ thể để ping, không phải @everyone.",
+    "openDashboard": "Quản lý trên dashboard"
   }
 }

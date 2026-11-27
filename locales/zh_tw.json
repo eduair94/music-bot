@@ -264,7 +264,8 @@
       "positionInQueue": "佇列位置",
       "status": "狀態",
       "tier": "方案等級"
-    }
+    },
+    "poweredBy": "⚡ 由 {provider} 提供"
   },
   "seek": {
     "description": "跳到歌曲的指定時間",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "歌詞",
     "saveButton": "儲存",
     "trackFailed": "無法播放 **{title}**，已跳過。試試其他連結或搜尋。",
-    "guessRunning": "這裡正在進行猜歌遊戲，遊戲結束後播放器就會回來。"
+    "guessRunning": "這裡正在進行猜歌遊戲，遊戲結束後播放器就會回來。",
+    "followButton": "追蹤歌手"
   },
   "queueView": {
     "title": "播放佇列",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "這個私人機器人尚未在此伺服器啟用。擁有者可以在 Bypass 控制面板中變更設定。"
+  },
+  "releases": {
+    "card": {
+      "album": "新專輯",
+      "single": "新單曲",
+      "ep": "新 EP",
+      "compilation": "新合輯",
+      "feature": "新客串作品",
+      "prerelease": "即將推出",
+      "outOn": "{date} 推出",
+      "released": "{date} 發行",
+      "tracks": "曲目：{count}",
+      "moreVersions": "還有 {count} 個版本",
+      "digestTitle": "你追蹤的歌手有 {count} 個新作品",
+      "andMore": "…還有 {count} 個",
+      "play": "播放",
+      "follow": "追蹤",
+      "mute": "將歌手設為靜音",
+      "openInbox": "開啟收件匣",
+      "spotify": "Spotify",
+      "footer": "Bypass 新作通知 · 使用 /releases 管理"
+    },
+    "description": "追蹤歌手，在他們發行新音樂時收到通知",
+    "sub": {
+      "follow": "追蹤歌手，掌握他們的新作品",
+      "unfollow": "取消追蹤歌手",
+      "list": "查看你追蹤的歌手並調整通知",
+      "latest": "你追蹤的歌手的新音樂",
+      "alerts": "開啟或關閉新作私訊通知"
+    },
+    "opt": {
+      "artist": "歌手名稱或 Spotify 歌手連結",
+      "followed": "你追蹤的歌手",
+      "dm": "透過私訊傳送新作通知"
+    },
+    "followed": "🔔 你已追蹤 **{artist}**。",
+    "alreadyFollowing": "你已經追蹤 **{artist}** 了。",
+    "latestRelease": "最新：{name} · {date}",
+    "noLatest": "目前還沒有找到作品。",
+    "hintDm": "他們發行新作品時，我會私訊你。",
+    "hintDmOff": "新作私訊通知已關閉。可用 /releases alerts 開啟。",
+    "hintPush": "也想收到瀏覽器通知嗎？到 {url} 開啟",
+    "unfollowed": "你已取消追蹤 **{artist}**。",
+    "notFollowing": "你沒有追蹤這位歌手。",
+    "notFound": "在 Spotify 上找不到這位歌手。請從清單中選擇，或貼上他們的 Spotify 連結。",
+    "limit": "你最多可以追蹤 {limit} 位歌手。請先取消追蹤其他人。",
+    "unavailable": "Spotify 目前沒有回應，請稍後再試。",
+    "empty": "你還沒有追蹤任何歌手。使用 /releases follow 來新增。",
+    "suggestTitle": "你常聽的歌手，點一下即可追蹤：",
+    "listTitle": "你追蹤的歌手（{count}/{limit}）",
+    "latestTitle": "你追蹤的歌手的新音樂",
+    "latestEmpty": "過去 30 天內，你追蹤的歌手沒有新作品。",
+    "dmOn": "🔔 新作私訊通知已開啟。",
+    "dmOff": "🔕 新作私訊通知已關閉。你仍可在 {url} 查看新作品",
+    "dmBlocked": "⚠️ 我無法私訊你。請允許來自伺服器成員的私訊（伺服器選單 → 隱私設定），或到 {url} 開啟瀏覽器通知",
+    "muted": "🔕 已將 {artists} 設為靜音，你不會再收到他們的通知。",
+    "unmuted": "🔔 已重新開啟 {artists} 的通知。",
+    "mutedTag": "已靜音",
+    "manageTitle": "{artist} 的通知",
+    "manageHint": "選擇你想收到哪些通知。",
+    "filters": {
+      "albums": "專輯",
+      "singles": "單曲與 EP",
+      "compilations": "合輯",
+      "features": "客串作品"
+    },
+    "playInServer": "在 Spotify 上收聽：{url}\n想讓大家一起聽，請在伺服器中用 /play 搭配該連結。",
+    "playUnknown": "這個作品已無法取得。",
+    "trackNoArtist": "無法將這首歌對應到 Spotify 歌手。",
+    "undo": "復原",
+    "undone": "完成，你已取消追蹤 **{artist}**。",
+    "manage": "管理",
+    "unfollowButton": "取消追蹤",
+    "muteButton": "靜音",
+    "unmuteButton": "取消靜音",
+    "dmButtonOn": "私訊通知：開",
+    "dmButtonOff": "私訊通知：關",
+    "openDashboard": "開啟控制台",
+    "pickArtist": "你想追蹤哪位歌手？",
+    "error": "新作通知發生錯誤，請稍後再試。"
+  },
+  "releasefeed": {
+    "description": "在伺服器頻道中發布指定歌手的新作品",
+    "sub": {
+      "channel": "選擇發布新作品的頻道",
+      "follow": "將歌手加入此伺服器的新作動態",
+      "unfollow": "從此伺服器的新作動態移除歌手",
+      "list": "查看此伺服器的新作動態",
+      "test": "在動態頻道發布測試卡片",
+      "off": "暫停此伺服器的新作動態"
+    },
+    "opt": {
+      "channel": "發布新作品的文字頻道",
+      "role": "每次發布時要提及的身分組（選填）",
+      "artist": "歌手名稱或 Spotify 歌手連結",
+      "followed": "此伺服器動態中的歌手"
+    },
+    "channelSet": "📣 新作品將發布在 {channel}。",
+    "roleSet": "每次發布都會提及 {role}。",
+    "followed": "📣 已將 **{artist}** 加入此伺服器的新作動態。",
+    "alreadyFollowing": "**{artist}** 已在此伺服器的新作動態中。",
+    "unfollowed": "已將 **{artist}** 從此伺服器的新作動態移除。",
+    "notFollowing": "這位歌手不在此伺服器的新作動態中。",
+    "limit": "伺服器動態最多可追蹤 {limit} 位歌手。",
+    "noChannel": "還沒有設定動態頻道。用 /releasefeed channel 選一個吧。",
+    "testSent": "✅ 測試卡片已發布到 {channel}。",
+    "testFailed": "我無法在 {channel} 發文：{reason}",
+    "off": "⏸️ 新作動態已暫停。用 /releasefeed channel 重新開啟。",
+    "listTitle": "新作動態（{count}/{limit}）",
+    "channelLine": "頻道：{channel}",
+    "roleLine": "通知：{role}",
+    "paused": "已暫停",
+    "empty": "動態中還沒有任何藝人。用 /releasefeed follow 新增一位吧。",
+    "lastPost": "上次發文：{when}",
+    "error": {
+      "missing_access": "我看不到那個頻道。請在該頻道給 Bypass「檢視頻道」權限。",
+      "missing_send": "我無法在那個頻道傳送訊息。請在該頻道給 Bypass「傳送訊息」權限。",
+      "missing_embed": "我無法在那個頻道嵌入連結。請在該頻道給 Bypass「嵌入連結」權限。",
+      "channel_gone": "動態頻道已不存在。用 /releasefeed channel 選一個新的。",
+      "bot_not_in_guild": "Bypass 已經不在這個伺服器了。",
+      "no_channel": "還沒有設定動態頻道。用 /releasefeed channel 選一個吧。",
+      "failed": "Discord 沒有接受這則貼文。請稍後再試。",
+      "not_running": "新作通知目前沒有在運作。請過一分鐘再試。"
+    },
+    "roleNotMentionable": "⚠️ 無法通知 {role}：請將該身分組設為可提及，或給 Bypass「提及所有人」權限。",
+    "noEveryone": "請選擇特定的身分組來通知，不要用 @everyone。",
+    "openDashboard": "在控制台管理"
   }
 }

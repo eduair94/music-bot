@@ -264,7 +264,8 @@
       "positionInQueue": "Tūnga i te Rārangi",
       "status": "Tūnga",
       "tier": "Taumata"
-    }
+    },
+    "poweredBy": "⚡ Nā {provider} i whakakaha"
   },
   "seek": {
     "description": "Peke ki tētahi wā motuhake o te waiata",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Kupu waiata",
     "saveButton": "Tiaki",
     "trackFailed": "Kāore i taea te pūrei i **{title}**, ka peke. Whakamātauria he hono kē, he rapunga kē rānei.",
-    "guessRunning": "He kēmu matapae waiata e haere ana i konei. Ka hoki mai te pūrei ina mutu."
+    "guessRunning": "He kēmu matapae waiata e haere ana i konei. Ka hoki mai te pūrei ina mutu.",
+    "followButton": "Whai i te kaitoi"
   },
   "queueView": {
     "title": "Rārangi",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Kāore tēnei bot tūmataiti i whakahohea i tēnei tūmau. Ka taea e tōna kaipupuri te huri i tēnā i te papatohu Bypass."
+  },
+  "releases": {
+    "card": {
+      "album": "Pukaemi hou",
+      "single": "Waiata takitahi hou",
+      "ep": "EP hou",
+      "compilation": "Kohinga hou",
+      "feature": "Mahi tahi hou",
+      "prerelease": "Ā tōna wā",
+      "outOn": "Ka puta {date}",
+      "released": "I tukuna {date}",
+      "tracks": "Ngā waiata: {count}",
+      "moreVersions": "+{count} ētahi atu putanga",
+      "digestTitle": "{count} tukunga hou mai i ngā kaitoi e whaia ana e koe",
+      "andMore": "…me ētahi atu {count}",
+      "play": "Pūrei",
+      "follow": "Whai",
+      "mute": "Whakangū i te kaitoi",
+      "openInbox": "Huakina te pouakaroto",
+      "spotify": "Spotify",
+      "footer": "Ngā matohi tukunga nā Bypass · /releases hei whakahaere"
+    },
+    "description": "Whaia ngā kaitoi, ka whiwhi matohi ina tukuna he waiata hou",
+    "sub": {
+      "follow": "Whaia tētahi kaitoi kia rongo koe i ā rātou tukunga hou",
+      "unfollow": "Kāti te whai i tētahi kaitoi",
+      "list": "Tirohia ngā kaitoi e whaia ana e koe, ka huri i ā rātou matohi",
+      "latest": "Waiata hou mai i ngā kaitoi e whaia ana e koe",
+      "alerts": "Whakakā, whakaweto rānei i ngā DM tukunga"
+    },
+    "opt": {
+      "artist": "Ingoa kaitoi, hononga kaitoi Spotify rānei",
+      "followed": "He kaitoi e whaia ana e koe",
+      "dm": "Tukuna ngā matohi tukunga mā te DM"
+    },
+    "followed": "🔔 Kei te whai koe i a **{artist}**.",
+    "alreadyFollowing": "Kei te whai kē koe i a **{artist}**.",
+    "latestRelease": "Hōu rawa: {name} · {date}",
+    "noLatest": "Kāore anō kia kitea he tukunga.",
+    "hintDm": "Ka DM atu ahau ki a koe ina tukuna he mea hou.",
+    "hintDmOff": "Kua weto ngā DM tukunga. Whakakāngia mā /releases alerts.",
+    "hintPush": "Kei te hiahia matohi pūtirotiro hoki? Whakakāngia ki {url}",
+    "unfollowed": "Kua kore koe e whai i a **{artist}**.",
+    "notFollowing": "Kāore koe e whai ana i taua kaitoi.",
+    "notFound": "Kāore i kitea e au taua kaitoi i Spotify. Kōwhiria tētahi i te rārangi, whakapiri rānei i tōna hononga Spotify.",
+    "limit": "Ka taea e koe te whai kia {limit} kaitoi. Kāti te whai i tētahi i te tuatahi.",
+    "unavailable": "Kāore a Spotify e whakautu ana ināianei. Ngana anō ā tētahi meneti.",
+    "empty": "Kāore anō koe kia whai i tētahi kaitoi. Whakamahia /releases follow hei tāpiri.",
+    "suggestTitle": "Ngā kaitoi ka pūreitia nuitia e koe. Pāwhiria hei whai:",
+    "listTitle": "Ngā kaitoi e whaia ana e koe ({count}/{limit})",
+    "latestTitle": "Waiata hou mai i ngā kaitoi e whaia ana e koe",
+    "latestEmpty": "Kāore he mea hou mai i ō kaitoi i ngā rā 30 kua hipa.",
+    "dmOn": "🔔 Kua kā ngā DM tukunga.",
+    "dmOff": "🔕 Kua weto ngā DM tukunga. Ka taea tonu te kite i ngā tukunga hou ki {url}",
+    "dmBlocked": "⚠️ Kāore e taea e au te DM atu. Whakaaetia ngā DM mai i ngā mema tūmau (tahua tūmau → Privacy Settings), whakakā rānei i ngā matohi pūtirotiro ki {url}",
+    "muted": "🔕 Kua whakangūngia {artists}. Kāore koe e whiwhi matohi mō rātou.",
+    "unmuted": "🔔 Kua kā anō ngā matohi mō {artists}.",
+    "mutedTag": "kua whakangūngia",
+    "manageTitle": "Ngā matohi mō {artist}",
+    "manageHint": "Kōwhiria ngā mea e hiahia ana koe kia rongo.",
+    "filters": {
+      "albums": "Ngā pukaemi",
+      "singles": "Ngā waiata takitahi me ngā EP",
+      "compilations": "Ngā kohinga",
+      "features": "Ngā mahi tahi"
+    },
+    "playInServer": "Whakarongo i Spotify: {url}\nHei pūrei mā te katoa, whakamahia /play me taua hononga i tētahi tūmau.",
+    "playUnknown": "Kua kore e wātea taua tukunga.",
+    "trackNoArtist": "Kāore i taea e au te hono i tēnei waiata ki tētahi kaitoi Spotify.",
+    "undo": "Wetekina",
+    "undone": "Kua oti. Kua kore koe e whai i a **{artist}**.",
+    "manage": "Whakahaere",
+    "unfollowButton": "Kāti te whai",
+    "muteButton": "Whakangū",
+    "unmuteButton": "Whakakore whakangū",
+    "dmButtonOn": "Matohi DM: kā",
+    "dmButtonOff": "Matohi DM: weto",
+    "openDashboard": "Huakina te papatohu",
+    "pickArtist": "Ko tēhea kaitoi e hiahia ana koe ki te whai?",
+    "error": "I hē tētahi mea ki ngā matohi tukunga. Ngana anō ā kō ake nei."
+  },
+  "releasefeed": {
+    "description": "Pānuitia ngā tukunga hou a ngā kaitoi kua kōwhiria ki tētahi hongere tūmau",
+    "sub": {
+      "channel": "Kōwhiria te hongere ka pānuitia ai ngā tukunga hou",
+      "follow": "Tāpiritia he kaitoi ki te whāngai tukunga o tēnei tūmau",
+      "unfollow": "Tangohia he kaitoi i te whāngai tukunga o tēnei tūmau",
+      "list": "Tirohia te whāngai tukunga o tēnei tūmau",
+      "test": "Pānuitia he kāri whakamātau ki te hongere whāngai",
+      "off": "Whakatārewatia te whāngai tukunga o tēnei tūmau"
+    },
+    "opt": {
+      "channel": "Hongere kuputuhi mō ngā pānui tukunga hou",
+      "role": "Tūranga hei ping i ia pānui (kōwhiringa)",
+      "artist": "Ingoa kaitoi, hononga kaitoi Spotify rānei",
+      "followed": "He kaitoi kei te whāngai o tēnei tūmau"
+    },
+    "channelSet": "📣 Ka pānuitia ngā tukunga hou ki {channel}.",
+    "roleSet": "Ka ping ia pānui i a {role}.",
+    "followed": "📣 Kua tāpiritia a **{artist}** ki te whāngai tukunga o tēnei tūmau.",
+    "alreadyFollowing": "Kei te whāngai tukunga o tēnei tūmau kē a **{artist}**.",
+    "unfollowed": "Kua tangohia a **{artist}** i te whāngai tukunga o tēnei tūmau.",
+    "notFollowing": "Kāore taua kaitoi i te whāngai tukunga o tēnei tūmau.",
+    "limit": "Ka taea e te whāngai tūmau te whai kia {limit} kaitoi.",
+    "noChannel": "Kāore anō he hongere whāngai. Kōwhiria tētahi mā /releasefeed channel.",
+    "testSent": "✅ Kua whakairia he kāri whakamātautau ki {channel}.",
+    "testFailed": "Kāore i taea e au te whakairi ki {channel}: {reason}",
+    "off": "⏸️ Kua okioki te whāngai tukunga. Whakakāngia anō mā /releasefeed channel.",
+    "listTitle": "Whāngai tukunga ({count}/{limit})",
+    "channelLine": "Hongere: {channel}",
+    "roleLine": "Pānui: {role}",
+    "paused": "Kua okioki",
+    "empty": "Kāore anō he kaitoi i te whāngai. Tāpirihia tētahi mā /releasefeed follow.",
+    "lastPost": "Pou whakamutunga: {when}",
+    "error": {
+      "missing_access": "Kāore e kitea e au taua hongere. Hoatu ki a Bypass te whakaaetanga View Channel ki reira.",
+      "missing_send": "Kāore e taea e au te tuku karere ki taua hongere. Hoatu ki a Bypass te whakaaetanga Send Messages ki reira.",
+      "missing_embed": "Kāore e taea e au te tāmau hono ki taua hongere. Hoatu ki a Bypass te whakaaetanga Embed Links ki reira.",
+      "channel_gone": "Kua kore te hongere whāngai. Kōwhiria he mea hou mā /releasefeed channel.",
+      "bot_not_in_guild": "Kua kore a Bypass i tēnei tūmau.",
+      "no_channel": "Kāore anō he hongere whāngai. Kōwhiria tētahi mā /releasefeed channel.",
+      "failed": "Kāore a Discord i whakaae ki te pou. Whakamātauria anō ā tōna wā.",
+      "not_running": "Kāore ngā matohi tukunga i te haere ināianei. Whakamātauria anō ā tētahi meneti."
+    },
+    "roleNotMentionable": "⚠️ Kāore e taea te pānui i a {role}: me whakaae kia whakahuatia te tūranga, me hoatu rānei ki a Bypass te whakaaetanga Mention Everyone.",
+    "noEveryone": "Kōwhiria he tūranga motuhake hei pānui, kaua ko @everyone.",
+    "openDashboard": "Whakahaere ki te papatohu"
   }
 }

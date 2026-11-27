@@ -264,7 +264,8 @@
       "positionInQueue": "Positie in wachtrij",
       "status": "Status",
       "tier": "Niveau"
-    }
+    },
+    "poweredBy": "⚡ Mogelijk gemaakt door {provider}"
   },
   "seek": {
     "description": "Spring naar een bepaald tijdstip in het nummer",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Songtekst",
     "saveButton": "Opslaan",
     "trackFailed": "Kon **{title}** niet afspelen, wordt overgeslagen. Probeer een andere link of zoekopdracht.",
-    "guessRunning": "Er is hier een raad-het-nummer-spel bezig. De speler komt terug als het afgelopen is."
+    "guessRunning": "Er is hier een raad-het-nummer-spel bezig. De speler komt terug als het afgelopen is.",
+    "followButton": "Volg artiest"
   },
   "queueView": {
     "title": "Wachtrij",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Deze privébot is niet ingeschakeld in deze server. De eigenaar kan dat aanpassen in het Bypass-dashboard."
+  },
+  "releases": {
+    "card": {
+      "album": "Nieuw album",
+      "single": "Nieuwe single",
+      "ep": "Nieuwe EP",
+      "compilation": "Nieuwe compilatie",
+      "feature": "Nieuwe feature",
+      "prerelease": "Binnenkort",
+      "outOn": "Verschijnt {date}",
+      "released": "Uitgebracht {date}",
+      "tracks": "Nummers: {count}",
+      "moreVersions": "+{count} andere versies",
+      "digestTitle": "{count} nieuwe releases van artiesten die je volgt",
+      "andMore": "…en nog {count}",
+      "play": "Afspelen",
+      "follow": "Volgen",
+      "mute": "Artiest dempen",
+      "openInbox": "Inbox openen",
+      "spotify": "Spotify",
+      "footer": "Release-meldingen van Bypass · /releases om te beheren"
+    },
+    "description": "Volg artiesten en krijg een melding als ze nieuwe muziek uitbrengen",
+    "sub": {
+      "follow": "Volg een artiest om te horen over nieuwe releases",
+      "unfollow": "Stop met het volgen van een artiest",
+      "list": "Bekijk de artiesten die je volgt en pas hun meldingen aan",
+      "latest": "Nieuwe muziek van de artiesten die je volgt",
+      "alerts": "Zet release-DM's aan of uit"
+    },
+    "opt": {
+      "artist": "Artiestnaam of Spotify-artiestlink",
+      "followed": "Een artiest die je volgt",
+      "dm": "Release-meldingen via DM sturen"
+    },
+    "followed": "🔔 Je volgt nu **{artist}**.",
+    "alreadyFollowing": "Je volgt **{artist}** al.",
+    "latestRelease": "Nieuwste: {name} · {date}",
+    "noLatest": "Nog geen releases gevonden.",
+    "hintDm": "Ik stuur je een DM zodra er iets nieuws uitkomt.",
+    "hintDmOff": "Release-DM's staan uit. Zet ze aan met /releases alerts.",
+    "hintPush": "Ook browsermeldingen? Zet ze aan op {url}",
+    "unfollowed": "Je volgt **{artist}** niet meer.",
+    "notFollowing": "Je volgt die artiest niet.",
+    "notFound": "Ik kon die artiest niet vinden op Spotify. Kies er een uit de lijst of plak de Spotify-link.",
+    "limit": "Je kunt maximaal {limit} artiesten volgen. Ontvolg eerst iemand.",
+    "unavailable": "Spotify reageert nu niet. Probeer het over een minuutje opnieuw.",
+    "empty": "Je volgt nog geen artiesten. Gebruik /releases follow om er een toe te voegen.",
+    "suggestTitle": "Artiesten die je vaak afspeelt. Tik om te volgen:",
+    "listTitle": "Artiesten die je volgt ({count}/{limit})",
+    "latestTitle": "Nieuwe muziek van artiesten die je volgt",
+    "latestEmpty": "Niets nieuws van je gevolgde artiesten in de afgelopen 30 dagen.",
+    "dmOn": "🔔 Release-DM's staan aan.",
+    "dmOff": "🔕 Release-DM's staan uit. Je kunt nieuwe releases nog steeds zien op {url}",
+    "dmBlocked": "⚠️ Ik kan je geen DM sturen. Sta DM's van serverleden toe (servermenu → Privacyinstellingen), of zet browsermeldingen aan op {url}",
+    "muted": "🔕 {artists} gedempt. Je krijgt geen meldingen meer voor ze.",
+    "unmuted": "🔔 Meldingen voor {artists} staan weer aan.",
+    "mutedTag": "gedempt",
+    "manageTitle": "Meldingen voor {artist}",
+    "manageHint": "Kies waarover je wilt horen.",
+    "filters": {
+      "albums": "Albums",
+      "singles": "Singles & EP's",
+      "compilations": "Compilaties",
+      "features": "Features"
+    },
+    "playInServer": "Luister op Spotify: {url}\nOm het voor iedereen af te spelen, gebruik je /play met die link in een server.",
+    "playUnknown": "Die release is niet meer beschikbaar.",
+    "trackNoArtist": "Ik kon dit nummer niet koppelen aan een Spotify-artiest.",
+    "undo": "Ongedaan maken",
+    "undone": "Klaar. Je volgt **{artist}** niet meer.",
+    "manage": "Beheren",
+    "unfollowButton": "Ontvolgen",
+    "muteButton": "Dempen",
+    "unmuteButton": "Dempen opheffen",
+    "dmButtonOn": "DM-meldingen: aan",
+    "dmButtonOff": "DM-meldingen: uit",
+    "openDashboard": "Dashboard openen",
+    "pickArtist": "Welke artiest wil je volgen?",
+    "error": "Er ging iets mis met release-meldingen. Probeer het zo opnieuw."
+  },
+  "releasefeed": {
+    "description": "Plaats nieuwe releases van gekozen artiesten in een serverkanaal",
+    "sub": {
+      "channel": "Kies het kanaal waar nieuwe releases worden geplaatst",
+      "follow": "Voeg een artiest toe aan de releasefeed van deze server",
+      "unfollow": "Verwijder een artiest uit de releasefeed van deze server",
+      "list": "Bekijk de releasefeed van deze server",
+      "test": "Plaats een testkaart in het feedkanaal",
+      "off": "Pauzeer de releasefeed van deze server"
+    },
+    "opt": {
+      "channel": "Tekstkanaal voor nieuwe releaseberichten",
+      "role": "Rol om bij elk bericht te pingen (optioneel)",
+      "artist": "Artiestnaam of Spotify-artiestlink",
+      "followed": "Een artiest in de feed van deze server"
+    },
+    "channelSet": "📣 Nieuwe releases worden geplaatst in {channel}.",
+    "roleSet": "Elk bericht pingt {role}.",
+    "followed": "📣 **{artist}** is toegevoegd aan de releasefeed van deze server.",
+    "alreadyFollowing": "**{artist}** staat al in de releasefeed van deze server.",
+    "unfollowed": "**{artist}** is verwijderd uit de releasefeed van deze server.",
+    "notFollowing": "Die artiest staat niet in de releasefeed van deze server.",
+    "limit": "Een serverfeed kan maximaal {limit} artiesten volgen.",
+    "noChannel": "Nog geen feedkanaal. Kies er een met /releasefeed channel.",
+    "testSent": "✅ Testkaart geplaatst in {channel}.",
+    "testFailed": "Ik kon niet posten in {channel}: {reason}",
+    "off": "⏸️ De releasefeed is gepauzeerd. Zet hem weer aan met /releasefeed channel.",
+    "listTitle": "Releasefeed ({count}/{limit})",
+    "channelLine": "Kanaal: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Gepauzeerd",
+    "empty": "Nog geen artiesten in de feed. Voeg er een toe met /releasefeed follow.",
+    "lastPost": "Laatste post: {when}",
+    "error": {
+      "missing_access": "Ik kan dat kanaal niet zien. Geef Bypass daar de permissie Kanaal bekijken.",
+      "missing_send": "Ik kan geen berichten sturen in dat kanaal. Geef Bypass daar de permissie Berichten versturen.",
+      "missing_embed": "Ik kan geen links insluiten in dat kanaal. Geef Bypass daar de permissie Links insluiten.",
+      "channel_gone": "Het feedkanaal bestaat niet meer. Kies een nieuw kanaal met /releasefeed channel.",
+      "bot_not_in_guild": "Bypass zit niet meer in deze server.",
+      "no_channel": "Nog geen feedkanaal. Kies er een met /releasefeed channel.",
+      "failed": "Discord heeft de post niet geaccepteerd. Probeer het zo opnieuw.",
+      "not_running": "Releasemeldingen draaien op dit moment niet. Probeer het over een minuutje opnieuw."
+    },
+    "roleNotMentionable": "⚠️ {role} kan niet gepingd worden: maak de rol vermeldbaar of geef Bypass de permissie Iedereen vermelden.",
+    "noEveryone": "Kies een specifieke rol om te pingen, niet @everyone.",
+    "openDashboard": "Beheren op het dashboard"
   }
 }

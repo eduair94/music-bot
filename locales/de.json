@@ -264,7 +264,8 @@
       "positionInQueue": "Position in der Warteschlange",
       "status": "Status",
       "tier": "Stufe"
-    }
+    },
+    "poweredBy": "⚡ Powered by {provider}"
   },
   "seek": {
     "description": "Zu einer bestimmten Stelle im Track springen",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Songtext",
     "saveButton": "Speichern",
     "trackFailed": "**{title}** konnte nicht abgespielt werden und wird übersprungen. Probier einen anderen Link oder eine andere Suche.",
-    "guessRunning": "Hier läuft gerade ein Song-Raten-Spiel. Der Player kommt zurück, wenn es vorbei ist."
+    "guessRunning": "Hier läuft gerade ein Song-Raten-Spiel. Der Player kommt zurück, wenn es vorbei ist.",
+    "followButton": "Künstler folgen"
   },
   "queueView": {
     "title": "Warteschlange",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Dieser private Bot ist auf diesem Server nicht aktiviert. Sein Besitzer kann das im Bypass-Dashboard ändern."
+  },
+  "releases": {
+    "card": {
+      "album": "Neues Album",
+      "single": "Neue Single",
+      "ep": "Neue EP",
+      "compilation": "Neue Compilation",
+      "feature": "Neues Feature",
+      "prerelease": "Bald verfügbar",
+      "outOn": "Erscheint am {date}",
+      "released": "Erschienen am {date}",
+      "tracks": "Tracks: {count}",
+      "moreVersions": "+{count} weitere Versionen",
+      "digestTitle": "{count} neue Releases von Künstlern, denen du folgst",
+      "andMore": "…und {count} weitere",
+      "play": "Abspielen",
+      "follow": "Folgen",
+      "mute": "Künstler stummschalten",
+      "openInbox": "Posteingang öffnen",
+      "spotify": "Spotify",
+      "footer": "Release-Benachrichtigungen von Bypass · /releases zum Verwalten"
+    },
+    "description": "Folge Künstlern und werde benachrichtigt, wenn sie neue Musik veröffentlichen",
+    "sub": {
+      "follow": "Folge einem Künstler, um von neuen Releases zu erfahren",
+      "unfollow": "Einem Künstler nicht mehr folgen",
+      "list": "Sieh dir an, welchen Künstlern du folgst, und passe ihre Benachrichtigungen an",
+      "latest": "Neue Musik von Künstlern, denen du folgst",
+      "alerts": "Release-DMs ein- oder ausschalten"
+    },
+    "opt": {
+      "artist": "Künstlername oder Spotify-Künstlerlink",
+      "followed": "Ein Künstler, dem du folgst",
+      "dm": "Release-Benachrichtigungen per DM senden"
+    },
+    "followed": "🔔 Du folgst jetzt **{artist}**.",
+    "alreadyFollowing": "Du folgst **{artist}** bereits.",
+    "latestRelease": "Neuestes: {name} · {date}",
+    "noLatest": "Noch keine Releases gefunden.",
+    "hintDm": "Ich schreibe dir eine DM, wenn etwas Neues erscheint.",
+    "hintDmOff": "Release-DMs sind aus. Schalte sie mit /releases alerts ein.",
+    "hintPush": "Willst du auch Browser-Benachrichtigungen? Schalte sie unter {url} ein",
+    "unfollowed": "Du folgst **{artist}** nicht mehr.",
+    "notFollowing": "Du folgst diesem Künstler nicht.",
+    "notFound": "Ich konnte diesen Künstler auf Spotify nicht finden. Wähle einen aus der Liste oder füge seinen Spotify-Link ein.",
+    "limit": "Du kannst bis zu {limit} Künstlern folgen. Entfolge zuerst jemandem.",
+    "unavailable": "Spotify antwortet gerade nicht. Versuch es in einer Minute nochmal.",
+    "empty": "Du folgst noch keinen Künstlern. Nutze /releases follow, um einen hinzuzufügen.",
+    "suggestTitle": "Künstler, die du oft hörst. Tippe zum Folgen:",
+    "listTitle": "Künstler, denen du folgst ({count}/{limit})",
+    "latestTitle": "Neue Musik von Künstlern, denen du folgst",
+    "latestEmpty": "Nichts Neues von deinen Künstlern in den letzten 30 Tagen.",
+    "dmOn": "🔔 Release-DMs sind an.",
+    "dmOff": "🔕 Release-DMs sind aus. Neue Releases findest du trotzdem unter {url}",
+    "dmBlocked": "⚠️ Ich kann dir keine DM schicken. Erlaube DMs von Servermitgliedern (Servermenü → Privatsphäreeinstellungen) oder aktiviere Browser-Benachrichtigungen unter {url}",
+    "muted": "🔕 {artists} stummgeschaltet. Du bekommst keine Benachrichtigungen mehr für sie.",
+    "unmuted": "🔔 Benachrichtigungen für {artists} sind wieder an.",
+    "mutedTag": "stumm",
+    "manageTitle": "Benachrichtigungen für {artist}",
+    "manageHint": "Wähle, worüber du informiert werden willst.",
+    "filters": {
+      "albums": "Alben",
+      "singles": "Singles & EPs",
+      "compilations": "Compilations",
+      "features": "Features"
+    },
+    "playInServer": "Auf Spotify anhören: {url}\nUm es für alle abzuspielen, nutze /play mit diesem Link auf einem Server.",
+    "playUnknown": "Dieses Release ist nicht mehr verfügbar.",
+    "trackNoArtist": "Ich konnte diesen Song keinem Spotify-Künstler zuordnen.",
+    "undo": "Rückgängig",
+    "undone": "Erledigt. Du folgst **{artist}** nicht mehr.",
+    "manage": "Verwalten",
+    "unfollowButton": "Entfolgen",
+    "muteButton": "Stummschalten",
+    "unmuteButton": "Stumm aufheben",
+    "dmButtonOn": "DM-Benachrichtigungen: an",
+    "dmButtonOff": "DM-Benachrichtigungen: aus",
+    "openDashboard": "Dashboard öffnen",
+    "pickArtist": "Welchem Künstler willst du folgen?",
+    "error": "Bei den Release-Benachrichtigungen ist etwas schiefgelaufen. Versuch es gleich nochmal."
+  },
+  "releasefeed": {
+    "description": "Neue Releases ausgewählter Künstler in einem Serverkanal posten",
+    "sub": {
+      "channel": "Wähle den Kanal, in dem neue Releases gepostet werden",
+      "follow": "Einen Künstler zum Release-Feed dieses Servers hinzufügen",
+      "unfollow": "Einen Künstler aus dem Release-Feed dieses Servers entfernen",
+      "list": "Release-Feed dieses Servers ansehen",
+      "test": "Eine Testkarte im Feed-Kanal posten",
+      "off": "Release-Feed dieses Servers pausieren"
+    },
+    "opt": {
+      "channel": "Textkanal für neue Release-Posts",
+      "role": "Rolle, die bei jedem Post gepingt wird (optional)",
+      "artist": "Künstlername oder Spotify-Künstlerlink",
+      "followed": "Ein Künstler im Feed dieses Servers"
+    },
+    "channelSet": "📣 Neue Releases werden in {channel} gepostet.",
+    "roleSet": "Jeder Post pingt {role}.",
+    "followed": "📣 **{artist}** wurde zum Release-Feed dieses Servers hinzugefügt.",
+    "alreadyFollowing": "**{artist}** ist bereits im Release-Feed dieses Servers.",
+    "unfollowed": "**{artist}** wurde aus dem Release-Feed dieses Servers entfernt.",
+    "notFollowing": "Dieser Künstler ist nicht im Release-Feed dieses Servers.",
+    "limit": "Ein Server-Feed kann bis zu {limit} Künstlern folgen.",
+    "noChannel": "Noch kein Feed-Kanal. Wähle einen mit /releasefeed channel.",
+    "testSent": "✅ Testkarte in {channel} gepostet.",
+    "testFailed": "Ich konnte nicht in {channel} posten: {reason}",
+    "off": "⏸️ Der Release-Feed ist pausiert. Schalte ihn mit /releasefeed channel wieder ein.",
+    "listTitle": "Release-Feed ({count}/{limit})",
+    "channelLine": "Kanal: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Pausiert",
+    "empty": "Noch keine Künstler im Feed. Füge einen mit /releasefeed follow hinzu.",
+    "lastPost": "Letzter Post: {when}",
+    "error": {
+      "missing_access": "Ich kann diesen Kanal nicht sehen. Gib Bypass dort die Berechtigung „Kanal ansehen“.",
+      "missing_send": "Ich kann in diesem Kanal keine Nachrichten senden. Gib Bypass dort die Berechtigung „Nachrichten senden“.",
+      "missing_embed": "Ich kann in diesem Kanal keine Links einbetten. Gib Bypass dort die Berechtigung „Links einbetten“.",
+      "channel_gone": "Der Feed-Kanal existiert nicht mehr. Wähle einen neuen mit /releasefeed channel.",
+      "bot_not_in_guild": "Bypass ist nicht mehr auf diesem Server.",
+      "no_channel": "Noch kein Feed-Kanal. Wähle einen mit /releasefeed channel.",
+      "failed": "Discord hat den Post nicht angenommen. Versuch es gleich noch mal.",
+      "not_running": "Release-Benachrichtigungen laufen gerade nicht. Versuch es in einer Minute noch mal."
+    },
+    "roleNotMentionable": "⚠️ {role} kann nicht gepingt werden: Mach die Rolle erwähnbar oder gib Bypass die Berechtigung „Erwähne @everyone, @here und alle Rollen“.",
+    "noEveryone": "Wähle eine bestimmte Rolle zum Pingen, nicht @everyone.",
+    "openDashboard": "Im Dashboard verwalten"
   }
 }

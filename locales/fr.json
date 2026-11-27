@@ -264,7 +264,8 @@
       "positionInQueue": "Position dans la file",
       "status": "Statut",
       "tier": "Niveau"
-    }
+    },
+    "poweredBy": "⚡ Propulsé par {provider}"
   },
   "Invitez-moi sur votre serveur !": "Invitez-moi sur votre serveur !",
   "Inviter": "Inviter",
@@ -1219,7 +1220,8 @@
     "lyricsButton": "Paroles",
     "saveButton": "Sauvegarder",
     "trackFailed": "Impossible de lire **{title}**, on passe au suivant. Essaie un autre lien ou une autre recherche.",
-    "guessRunning": "Une partie de blind test est en cours ici. Le lecteur reviendra à la fin."
+    "guessRunning": "Une partie de blind test est en cours ici. Le lecteur reviendra à la fin.",
+    "followButton": "Suivre l'artiste"
   },
   "queueView": {
     "title": "File d'attente",
@@ -2106,5 +2108,132 @@
   },
   "linkedBot": {
     "notHere": "Ce bot privé n’est pas activé sur ce serveur. Son propriétaire peut changer ça dans le tableau de bord Bypass."
+  },
+  "releases": {
+    "card": {
+      "album": "Nouvel album",
+      "single": "Nouveau single",
+      "ep": "Nouvel EP",
+      "compilation": "Nouvelle compilation",
+      "feature": "Nouveau featuring",
+      "prerelease": "Bientôt disponible",
+      "outOn": "Sortie le {date}",
+      "released": "Sorti le {date}",
+      "tracks": "Titres : {count}",
+      "moreVersions": "+{count} autres versions",
+      "digestTitle": "{count} nouvelles sorties des artistes que tu suis",
+      "andMore": "…et {count} de plus",
+      "play": "Écouter",
+      "follow": "Suivre",
+      "mute": "Mettre l'artiste en sourdine",
+      "openInbox": "Ouvrir la boîte de réception",
+      "spotify": "Spotify",
+      "footer": "Alertes de sorties par Bypass · /releases pour gérer"
+    },
+    "description": "Suis des artistes et reçois une alerte quand ils sortent de la nouvelle musique",
+    "sub": {
+      "follow": "Suis un artiste pour être au courant de ses nouvelles sorties",
+      "unfollow": "Ne plus suivre un artiste",
+      "list": "Vois les artistes que tu suis et modifie leurs alertes",
+      "latest": "Nouveautés des artistes que tu suis",
+      "alerts": "Active ou désactive les MP de sorties"
+    },
+    "opt": {
+      "artist": "Nom de l'artiste ou lien d'artiste Spotify",
+      "followed": "Un artiste que tu suis",
+      "dm": "Recevoir les alertes de sorties en MP"
+    },
+    "followed": "🔔 Tu suis maintenant **{artist}**.",
+    "alreadyFollowing": "Tu suis déjà **{artist}**.",
+    "latestRelease": "Dernière sortie : {name} · {date}",
+    "noLatest": "Aucune sortie trouvée pour l'instant.",
+    "hintDm": "Je t'enverrai un MP quand il y aura du nouveau.",
+    "hintDmOff": "Les MP de sorties sont désactivés. Active-les avec /releases alerts.",
+    "hintPush": "Tu veux aussi des alertes dans ton navigateur ? Active-les sur {url}",
+    "unfollowed": "Tu ne suis plus **{artist}**.",
+    "notFollowing": "Tu ne suis pas cet artiste.",
+    "notFound": "Je n'ai pas trouvé cet artiste sur Spotify. Choisis-en un dans la liste ou colle son lien Spotify.",
+    "limit": "Tu peux suivre jusqu'à {limit} artistes. Arrête d'abord d'en suivre un.",
+    "unavailable": "Spotify ne répond pas pour le moment. Réessaie dans une minute.",
+    "empty": "Tu ne suis encore aucun artiste. Utilise /releases follow pour en ajouter un.",
+    "suggestTitle": "Des artistes que tu écoutes souvent. Appuie pour suivre :",
+    "listTitle": "Artistes que tu suis ({count}/{limit})",
+    "latestTitle": "Nouveautés des artistes que tu suis",
+    "latestEmpty": "Rien de nouveau chez les artistes que tu suis ces 30 derniers jours.",
+    "dmOn": "🔔 Les MP de sorties sont activés.",
+    "dmOff": "🔕 Les MP de sorties sont désactivés. Tu peux toujours voir les nouvelles sorties sur {url}",
+    "dmBlocked": "⚠️ Je ne peux pas t'envoyer de MP. Autorise les MP des membres du serveur (menu du serveur → Paramètres de confidentialité), ou active les alertes navigateur sur {url}",
+    "muted": "🔕 {artists} en sourdine. Tu ne recevras plus d'alertes pour eux.",
+    "unmuted": "🔔 Les alertes pour {artists} sont réactivées.",
+    "mutedTag": "en sourdine",
+    "manageTitle": "Alertes pour {artist}",
+    "manageHint": "Choisis ce dont tu veux être informé.",
+    "filters": {
+      "albums": "Albums",
+      "singles": "Singles et EP",
+      "compilations": "Compilations",
+      "features": "Featurings"
+    },
+    "playInServer": "Écoute sur Spotify : {url}\nPour la jouer pour tout le monde, utilise /play avec ce lien dans un serveur.",
+    "playUnknown": "Cette sortie n'est plus disponible.",
+    "trackNoArtist": "Je n'ai pas pu associer ce titre à un artiste Spotify.",
+    "undo": "Annuler",
+    "undone": "C'est fait. Tu ne suis plus **{artist}**.",
+    "manage": "Gérer",
+    "unfollowButton": "Ne plus suivre",
+    "muteButton": "Sourdine",
+    "unmuteButton": "Réactiver",
+    "dmButtonOn": "Alertes MP : activées",
+    "dmButtonOff": "Alertes MP : désactivées",
+    "openDashboard": "Ouvrir le tableau de bord",
+    "pickArtist": "Quel artiste veux-tu suivre ?",
+    "error": "Un problème est survenu avec les alertes de sorties. Réessaie dans un instant."
+  },
+  "releasefeed": {
+    "description": "Publie les nouvelles sorties d'artistes choisis dans un salon du serveur",
+    "sub": {
+      "channel": "Choisis le salon où publier les nouvelles sorties",
+      "follow": "Ajoute un artiste au fil de sorties du serveur",
+      "unfollow": "Retire un artiste du fil de sorties du serveur",
+      "list": "Voir le fil de sorties du serveur",
+      "test": "Publie une carte de test dans le salon du fil",
+      "off": "Mettre en pause le fil de sorties du serveur"
+    },
+    "opt": {
+      "channel": "Salon textuel pour les nouvelles sorties",
+      "role": "Rôle à mentionner à chaque publication (facultatif)",
+      "artist": "Nom de l'artiste ou lien d'artiste Spotify",
+      "followed": "Un artiste du fil de ce serveur"
+    },
+    "channelSet": "📣 Les nouvelles sorties seront publiées dans {channel}.",
+    "roleSet": "Chaque publication mentionnera {role}.",
+    "followed": "📣 **{artist}** a été ajouté au fil de sorties du serveur.",
+    "alreadyFollowing": "**{artist}** est déjà dans le fil de sorties du serveur.",
+    "unfollowed": "**{artist}** a été retiré du fil de sorties du serveur.",
+    "notFollowing": "Cet artiste n'est pas dans le fil de sorties du serveur.",
+    "limit": "Le fil d'un serveur peut suivre jusqu'à {limit} artistes.",
+    "noChannel": "Aucun salon de flux pour l'instant. Choisis-en un avec /releasefeed channel.",
+    "testSent": "✅ Carte de test publiée dans {channel}.",
+    "testFailed": "Je n'ai pas pu publier dans {channel} : {reason}",
+    "off": "⏸️ Le flux de sorties est en pause. Réactive-le avec /releasefeed channel.",
+    "listTitle": "Flux de sorties ({count}/{limit})",
+    "channelLine": "Salon : {channel}",
+    "roleLine": "Mention : {role}",
+    "paused": "En pause",
+    "empty": "Aucun artiste dans le flux pour l'instant. Ajoutes-en un avec /releasefeed follow.",
+    "lastPost": "Dernière publication : {when}",
+    "error": {
+      "missing_access": "Je ne vois pas ce salon. Donne à Bypass la permission Voir le salon.",
+      "missing_send": "Je ne peux pas envoyer de messages dans ce salon. Donne à Bypass la permission Envoyer des messages.",
+      "missing_embed": "Je ne peux pas intégrer de liens dans ce salon. Donne à Bypass la permission Intégrer des liens.",
+      "channel_gone": "Le salon du flux n'existe plus. Choisis-en un nouveau avec /releasefeed channel.",
+      "bot_not_in_guild": "Bypass n'est plus sur ce serveur.",
+      "no_channel": "Aucun salon de flux pour l'instant. Choisis-en un avec /releasefeed channel.",
+      "failed": "Discord n'a pas accepté la publication. Réessaie dans un instant.",
+      "not_running": "Les alertes de sorties ne fonctionnent pas pour le moment. Réessaie dans une minute."
+    },
+    "roleNotMentionable": "⚠️ {role} ne peut pas être mentionné : rends le rôle mentionnable ou donne à Bypass la permission Mentionner @everyone.",
+    "noEveryone": "Choisis un rôle précis à mentionner, pas @everyone.",
+    "openDashboard": "Gérer sur le dashboard"
   }
 }

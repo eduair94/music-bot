@@ -264,7 +264,8 @@
       "positionInQueue": "대기열 순서",
       "status": "상태",
       "tier": "등급"
-    }
+    },
+    "poweredBy": "⚡ {provider} 제공"
   },
   "seek": {
     "description": "곡의 특정 시간으로 이동",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "가사",
     "saveButton": "저장",
     "trackFailed": "**{title}**을(를) 재생할 수 없어서 건너뛸게요. 다른 링크나 검색어로 시도해 보세요.",
-    "guessRunning": "여기서 노래 맞히기 게임이 진행 중이에요. 게임이 끝나면 플레이어가 돌아와요."
+    "guessRunning": "여기서 노래 맞히기 게임이 진행 중이에요. 게임이 끝나면 플레이어가 돌아와요.",
+    "followButton": "아티스트 팔로우"
   },
   "queueView": {
     "title": "대기열",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "이 개인 봇은 이 서버에서 활성화되어 있지 않아요. 봇 소유자가 Bypass 대시보드에서 변경할 수 있어요."
+  },
+  "releases": {
+    "card": {
+      "album": "새 앨범",
+      "single": "새 싱글",
+      "ep": "새 EP",
+      "compilation": "새 컴필레이션",
+      "feature": "새 피처링",
+      "prerelease": "발매 예정",
+      "outOn": "{date} 발매",
+      "released": "{date} 발매됨",
+      "tracks": "트랙: {count}곡",
+      "moreVersions": "+{count}개 버전 더 있음",
+      "digestTitle": "팔로우한 아티스트의 신곡 {count}개",
+      "andMore": "…외 {count}개",
+      "play": "재생",
+      "follow": "팔로우",
+      "mute": "아티스트 알림 끄기",
+      "openInbox": "받은 알림 열기",
+      "spotify": "Spotify",
+      "footer": "Bypass 발매 알림 · /releases 로 관리"
+    },
+    "description": "아티스트를 팔로우하고 신곡 발매 알림을 받아 보세요",
+    "sub": {
+      "follow": "아티스트를 팔로우하고 신곡 소식을 받아요",
+      "unfollow": "아티스트 팔로우 취소",
+      "list": "팔로우한 아티스트를 보고 알림 설정을 바꿔요",
+      "latest": "팔로우한 아티스트의 신곡",
+      "alerts": "발매 DM 알림 켜기/끄기"
+    },
+    "opt": {
+      "artist": "아티스트 이름 또는 Spotify 아티스트 링크",
+      "followed": "팔로우 중인 아티스트",
+      "dm": "발매 알림을 DM으로 받기"
+    },
+    "followed": "🔔 **{artist}**을(를) 팔로우했어요.",
+    "alreadyFollowing": "이미 **{artist}**을(를) 팔로우하고 있어요.",
+    "latestRelease": "최신: {name} · {date}",
+    "noLatest": "아직 발매된 음악이 없어요.",
+    "hintDm": "새 음악이 나오면 DM으로 알려 드릴게요.",
+    "hintDmOff": "발매 DM 알림이 꺼져 있어요. /releases alerts 로 켤 수 있어요.",
+    "hintPush": "브라우저 알림도 받고 싶나요? {url} 에서 켜 보세요",
+    "unfollowed": "**{artist}** 팔로우를 취소했어요.",
+    "notFollowing": "팔로우하지 않은 아티스트예요.",
+    "notFound": "Spotify에서 해당 아티스트를 찾지 못했어요. 목록에서 고르거나 Spotify 링크를 붙여 넣어 주세요.",
+    "limit": "아티스트는 최대 {limit}명까지 팔로우할 수 있어요. 먼저 다른 아티스트를 언팔로우해 주세요.",
+    "unavailable": "지금 Spotify가 응답하지 않아요. 잠시 후 다시 시도해 주세요.",
+    "empty": "아직 팔로우한 아티스트가 없어요. /releases follow 로 추가해 보세요.",
+    "suggestTitle": "자주 듣는 아티스트예요. 눌러서 팔로우하세요:",
+    "listTitle": "팔로우한 아티스트 ({count}/{limit})",
+    "latestTitle": "팔로우한 아티스트의 신곡",
+    "latestEmpty": "최근 30일 동안 팔로우한 아티스트의 신곡이 없어요.",
+    "dmOn": "🔔 발매 DM 알림이 켜졌어요.",
+    "dmOff": "🔕 발매 DM 알림이 꺼졌어요. 신곡은 {url} 에서 계속 볼 수 있어요",
+    "dmBlocked": "⚠️ DM을 보낼 수 없어요. 서버 멤버의 DM을 허용하거나(서버 메뉴 → 개인정보 보호 설정), {url} 에서 브라우저 알림을 켜 주세요",
+    "muted": "🔕 {artists} 알림을 껐어요. 더 이상 알림이 오지 않아요.",
+    "unmuted": "🔔 {artists} 알림을 다시 켰어요.",
+    "mutedTag": "알림 끔",
+    "manageTitle": "{artist} 알림 설정",
+    "manageHint": "받고 싶은 알림을 골라 주세요.",
+    "filters": {
+      "albums": "앨범",
+      "singles": "싱글 & EP",
+      "compilations": "컴필레이션",
+      "features": "피처링"
+    },
+    "playInServer": "Spotify에서 듣기: {url}\n모두와 함께 들으려면 서버에서 이 링크로 /play 를 사용하세요.",
+    "playUnknown": "더 이상 이용할 수 없는 음악이에요.",
+    "trackNoArtist": "이 곡과 일치하는 Spotify 아티스트를 찾지 못했어요.",
+    "undo": "실행 취소",
+    "undone": "완료! **{artist}** 팔로우를 취소했어요.",
+    "manage": "관리",
+    "unfollowButton": "언팔로우",
+    "muteButton": "알림 끄기",
+    "unmuteButton": "알림 켜기",
+    "dmButtonOn": "DM 알림: 켜짐",
+    "dmButtonOff": "DM 알림: 꺼짐",
+    "openDashboard": "대시보드 열기",
+    "pickArtist": "어떤 아티스트를 팔로우할까요?",
+    "error": "발매 알림에 문제가 생겼어요. 잠시 후 다시 시도해 주세요."
+  },
+  "releasefeed": {
+    "description": "선택한 아티스트의 신곡을 서버 채널에 게시해요",
+    "sub": {
+      "channel": "신곡을 게시할 채널을 선택해요",
+      "follow": "이 서버의 발매 피드에 아티스트 추가",
+      "unfollow": "이 서버의 발매 피드에서 아티스트 제거",
+      "list": "이 서버의 발매 피드 보기",
+      "test": "피드 채널에 테스트 카드 게시",
+      "off": "이 서버의 발매 피드 일시 중지"
+    },
+    "opt": {
+      "channel": "신곡을 게시할 텍스트 채널",
+      "role": "게시할 때마다 멘션할 역할 (선택)",
+      "artist": "아티스트 이름 또는 Spotify 아티스트 링크",
+      "followed": "이 서버 피드에 있는 아티스트"
+    },
+    "channelSet": "📣 신곡이 {channel}에 게시돼요.",
+    "roleSet": "게시할 때마다 {role}을(를) 멘션해요.",
+    "followed": "📣 **{artist}**을(를) 이 서버의 발매 피드에 추가했어요.",
+    "alreadyFollowing": "**{artist}**은(는) 이미 이 서버의 발매 피드에 있어요.",
+    "unfollowed": "**{artist}**을(를) 이 서버의 발매 피드에서 제거했어요.",
+    "notFollowing": "이 서버의 발매 피드에 없는 아티스트예요.",
+    "limit": "서버 피드는 최대 {limit}명의 아티스트를 팔로우할 수 있어요.",
+    "noChannel": "아직 피드 채널이 없어요. /releasefeed channel 로 채널을 골라 주세요.",
+    "testSent": "✅ {channel}에 테스트 카드를 올렸어요.",
+    "testFailed": "{channel}에 글을 올릴 수 없었어요: {reason}",
+    "off": "⏸️ 발매 피드가 일시정지됐어요. /releasefeed channel 로 다시 켤 수 있어요.",
+    "listTitle": "발매 피드 ({count}/{limit})",
+    "channelLine": "채널: {channel}",
+    "roleLine": "알림: {role}",
+    "paused": "일시정지됨",
+    "empty": "아직 피드에 아티스트가 없어요. /releasefeed follow 로 추가해 보세요.",
+    "lastPost": "마지막 게시: {when}",
+    "error": {
+      "missing_access": "그 채널을 볼 수 없어요. 해당 채널에서 Bypass에게 채널 보기 권한을 주세요.",
+      "missing_send": "그 채널에 메시지를 보낼 수 없어요. 해당 채널에서 Bypass에게 메시지 보내기 권한을 주세요.",
+      "missing_embed": "그 채널에 링크를 임베드할 수 없어요. 해당 채널에서 Bypass에게 링크 첨부 권한을 주세요.",
+      "channel_gone": "피드 채널이 더 이상 존재하지 않아요. /releasefeed channel 로 새 채널을 골라 주세요.",
+      "bot_not_in_guild": "Bypass가 더 이상 이 서버에 없어요.",
+      "no_channel": "아직 피드 채널이 없어요. /releasefeed channel 로 채널을 골라 주세요.",
+      "failed": "Discord가 게시를 받아들이지 않았어요. 잠시 후 다시 시도해 주세요.",
+      "not_running": "지금은 발매 알림이 작동하지 않아요. 1분 후 다시 시도해 주세요."
+    },
+    "roleNotMentionable": "⚠️ {role} 역할을 멘션할 수 없어요: 역할을 멘션 가능하게 설정하거나 Bypass에게 모두 멘션하기 권한을 주세요.",
+    "noEveryone": "@everyone 말고 멘션할 특정 역할을 골라 주세요.",
+    "openDashboard": "대시보드에서 관리하기"
   }
 }

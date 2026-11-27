@@ -264,7 +264,8 @@
       "positionInQueue": "队列位置",
       "status": "状态",
       "tier": "等级"
-    }
+    },
+    "poweredBy": "⚡ 由 {provider} 提供支持"
   },
   "seek": {
     "description": "跳转到歌曲的指定时间",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "歌词",
     "saveButton": "保存",
     "trackFailed": "无法播放 **{title}**，已跳过。试试别的链接或搜索。",
-    "guessRunning": "这里正在进行猜歌游戏，游戏结束后播放器就会回来。"
+    "guessRunning": "这里正在进行猜歌游戏，游戏结束后播放器就会回来。",
+    "followButton": "关注艺人"
   },
   "queueView": {
     "title": "播放队列",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "这个私人机器人未在此服务器启用。它的拥有者可以在 Bypass 控制面板中更改设置。"
+  },
+  "releases": {
+    "card": {
+      "album": "新专辑",
+      "single": "新单曲",
+      "ep": "新 EP",
+      "compilation": "新合辑",
+      "feature": "新合作曲",
+      "prerelease": "即将推出",
+      "outOn": "{date} 发行",
+      "released": "已于 {date} 发行",
+      "tracks": "曲目：{count}",
+      "moreVersions": "+{count} 个其他版本",
+      "digestTitle": "你关注的艺人有 {count} 个新发行",
+      "andMore": "……还有 {count} 个",
+      "play": "播放",
+      "follow": "关注",
+      "mute": "静音艺人",
+      "openInbox": "打开收件箱",
+      "spotify": "Spotify",
+      "footer": "Bypass 新歌提醒 · 用 /releases 管理"
+    },
+    "description": "关注艺人，在他们发布新音乐时收到提醒",
+    "sub": {
+      "follow": "关注艺人，获取他们的新发行消息",
+      "unfollow": "取消关注艺人",
+      "list": "查看你关注的艺人并修改提醒设置",
+      "latest": "你关注的艺人的新音乐",
+      "alerts": "开启或关闭新歌私信提醒"
+    },
+    "opt": {
+      "artist": "艺人名称或 Spotify 艺人链接",
+      "followed": "你关注的艺人",
+      "dm": "通过私信发送新歌提醒"
+    },
+    "followed": "🔔 你已关注 **{artist}**。",
+    "alreadyFollowing": "你已经关注了 **{artist}**。",
+    "latestRelease": "最新：{name} · {date}",
+    "noLatest": "暂时还没有发行作品。",
+    "hintDm": "他们发布新作品时我会私信你。",
+    "hintDmOff": "新歌私信提醒已关闭。可用 /releases alerts 开启。",
+    "hintPush": "也想要浏览器提醒？在 {url} 开启",
+    "unfollowed": "你已取消关注 **{artist}**。",
+    "notFollowing": "你没有关注这位艺人。",
+    "notFound": "在 Spotify 上找不到这位艺人。请从列表中选择，或粘贴其 Spotify 链接。",
+    "limit": "你最多可以关注 {limit} 位艺人。请先取消关注一些。",
+    "unavailable": "Spotify 暂时没有响应，请稍后再试。",
+    "empty": "你还没有关注任何艺人。用 /releases follow 添加一位吧。",
+    "suggestTitle": "你常听的艺人，点击即可关注：",
+    "listTitle": "你关注的艺人（{count}/{limit}）",
+    "latestTitle": "你关注的艺人的新音乐",
+    "latestEmpty": "过去 30 天内你关注的艺人没有新作品。",
+    "dmOn": "🔔 新歌私信提醒已开启。",
+    "dmOff": "🔕 新歌私信提醒已关闭。你仍可在 {url} 查看新发行",
+    "dmBlocked": "⚠️ 我无法私信你。请允许来自服务器成员的私信（服务器菜单 → 隐私设置），或在 {url} 开启浏览器提醒",
+    "muted": "🔕 已静音 {artists}，你不会再收到他们的提醒。",
+    "unmuted": "🔔 已恢复 {artists} 的提醒。",
+    "mutedTag": "已静音",
+    "manageTitle": "{artist} 的提醒",
+    "manageHint": "选择你想收到哪些提醒。",
+    "filters": {
+      "albums": "专辑",
+      "singles": "单曲和 EP",
+      "compilations": "合辑",
+      "features": "合作曲"
+    },
+    "playInServer": "在 Spotify 上收听：{url}\n想让大家一起听，请在服务器中用 /play 加上该链接。",
+    "playUnknown": "该作品已无法获取。",
+    "trackNoArtist": "无法将这首歌匹配到 Spotify 艺人。",
+    "undo": "撤销",
+    "undone": "完成。你已取消关注 **{artist}**。",
+    "manage": "管理",
+    "unfollowButton": "取消关注",
+    "muteButton": "静音",
+    "unmuteButton": "取消静音",
+    "dmButtonOn": "私信提醒：开",
+    "dmButtonOff": "私信提醒：关",
+    "openDashboard": "打开控制面板",
+    "pickArtist": "你想关注哪位艺人？",
+    "error": "新歌提醒出了点问题，请稍后再试。"
+  },
+  "releasefeed": {
+    "description": "在服务器频道中发布所选艺人的新作品",
+    "sub": {
+      "channel": "选择发布新作品的频道",
+      "follow": "将艺人添加到本服务器的新歌动态",
+      "unfollow": "从本服务器的新歌动态中移除艺人",
+      "list": "查看本服务器的新歌动态",
+      "test": "在动态频道中发布一张测试卡片",
+      "off": "暂停本服务器的新歌动态"
+    },
+    "opt": {
+      "channel": "发布新作品的文字频道",
+      "role": "每次发布时提及的身份组（可选）",
+      "artist": "艺人名称或 Spotify 艺人链接",
+      "followed": "本服务器动态中的艺人"
+    },
+    "channelSet": "📣 新作品将发布在 {channel}。",
+    "roleSet": "每次发布都会提及 {role}。",
+    "followed": "📣 **{artist}** 已添加到本服务器的新歌动态。",
+    "alreadyFollowing": "**{artist}** 已在本服务器的新歌动态中。",
+    "unfollowed": "**{artist}** 已从本服务器的新歌动态中移除。",
+    "notFollowing": "该艺人不在本服务器的新歌动态中。",
+    "limit": "服务器动态最多可关注 {limit} 位艺人。",
+    "noChannel": "还没有设置动态频道。用 /releasefeed channel 选一个吧。",
+    "testSent": "✅ 测试卡片已发送到 {channel}。",
+    "testFailed": "我无法在 {channel} 发帖：{reason}",
+    "off": "⏸️ 新歌动态已暂停。用 /releasefeed channel 重新开启。",
+    "listTitle": "新歌动态（{count}/{limit}）",
+    "channelLine": "频道：{channel}",
+    "roleLine": "提及：{role}",
+    "paused": "已暂停",
+    "empty": "动态里还没有艺人。用 /releasefeed follow 添加一个吧。",
+    "lastPost": "上次发布：{when}",
+    "error": {
+      "missing_access": "我看不到那个频道。请在那里给 Bypass「查看频道」权限。",
+      "missing_send": "我无法在那个频道发消息。请在那里给 Bypass「发送消息」权限。",
+      "missing_embed": "我无法在那个频道嵌入链接。请在那里给 Bypass「嵌入链接」权限。",
+      "channel_gone": "动态频道已不存在。用 /releasefeed channel 选一个新的吧。",
+      "bot_not_in_guild": "Bypass 已不在这个服务器里了。",
+      "no_channel": "还没有设置动态频道。用 /releasefeed channel 选一个吧。",
+      "failed": "Discord 没有接受这条帖子。请稍后再试。",
+      "not_running": "新歌提醒目前没有运行。请过一分钟再试。"
+    },
+    "roleNotMentionable": "⚠️ 无法提及 {role}：请将该身份组设为可提及，或给 Bypass「提及所有人」权限。",
+    "noEveryone": "请选择一个具体的身份组来提及，不要用 @everyone。",
+    "openDashboard": "在控制面板中管理"
   }
 }

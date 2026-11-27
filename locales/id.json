@@ -264,7 +264,8 @@
       "positionInQueue": "Posisi di Antrean",
       "status": "Status",
       "tier": "Tier"
-    }
+    },
+    "poweredBy": "⚡ Didukung oleh {provider}"
   },
   "seek": {
     "description": "Lompat ke waktu tertentu dalam lagu",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Lirik",
     "saveButton": "Simpan",
     "trackFailed": "Tidak bisa memutar **{title}**, dilewati. Coba link atau pencarian lain.",
-    "guessRunning": "Game tebak lagu sedang berlangsung di sini. Pemutar akan kembali setelah selesai."
+    "guessRunning": "Game tebak lagu sedang berlangsung di sini. Pemutar akan kembali setelah selesai.",
+    "followButton": "Ikuti artis"
   },
   "queueView": {
     "title": "Antrean",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Bot pribadi ini tidak diaktifkan di server ini. Pemiliknya bisa mengubahnya di dashboard Bypass."
+  },
+  "releases": {
+    "card": {
+      "album": "Album baru",
+      "single": "Single baru",
+      "ep": "EP baru",
+      "compilation": "Kompilasi baru",
+      "feature": "Kolaborasi baru",
+      "prerelease": "Segera hadir",
+      "outOn": "Rilis {date}",
+      "released": "Dirilis {date}",
+      "tracks": "Lagu: {count}",
+      "moreVersions": "+{count} versi lainnya",
+      "digestTitle": "{count} rilisan baru dari artis yang kamu ikuti",
+      "andMore": "…dan {count} lainnya",
+      "play": "Putar",
+      "follow": "Ikuti",
+      "mute": "Bisukan artis",
+      "openInbox": "Buka kotak masuk",
+      "spotify": "Spotify",
+      "footer": "Notifikasi rilisan dari Bypass · /releases untuk mengatur"
+    },
+    "description": "Ikuti artis dan dapatkan notifikasi saat mereka merilis musik baru",
+    "sub": {
+      "follow": "Ikuti artis untuk tahu rilisan baru mereka",
+      "unfollow": "Berhenti mengikuti artis",
+      "list": "Lihat artis yang kamu ikuti dan ubah notifikasinya",
+      "latest": "Musik baru dari artis yang kamu ikuti",
+      "alerts": "Nyalakan atau matikan DM rilisan"
+    },
+    "opt": {
+      "artist": "Nama artis atau link artis Spotify",
+      "followed": "Artis yang kamu ikuti",
+      "dm": "Kirim notifikasi rilisan lewat DM"
+    },
+    "followed": "🔔 Kamu sekarang mengikuti **{artist}**.",
+    "alreadyFollowing": "Kamu sudah mengikuti **{artist}**.",
+    "latestRelease": "Terbaru: {name} · {date}",
+    "noLatest": "Belum ada rilisan.",
+    "hintDm": "Aku akan DM kamu saat mereka merilis sesuatu yang baru.",
+    "hintDmOff": "DM rilisan mati. Nyalakan dengan /releases alerts.",
+    "hintPush": "Mau notifikasi browser juga? Nyalakan di {url}",
+    "unfollowed": "Kamu tidak lagi mengikuti **{artist}**.",
+    "notFollowing": "Kamu tidak mengikuti artis itu.",
+    "notFound": "Aku tidak menemukan artis itu di Spotify. Pilih dari daftar atau tempel link Spotify-nya.",
+    "limit": "Kamu bisa mengikuti hingga {limit} artis. Berhenti ikuti seseorang dulu.",
+    "unavailable": "Spotify sedang tidak merespons. Coba lagi sebentar lagi.",
+    "empty": "Kamu belum mengikuti artis apa pun. Pakai /releases follow untuk menambahkan.",
+    "suggestTitle": "Artis yang sering kamu putar. Ketuk untuk mengikuti:",
+    "listTitle": "Artis yang kamu ikuti ({count}/{limit})",
+    "latestTitle": "Musik baru dari artis yang kamu ikuti",
+    "latestEmpty": "Tidak ada yang baru dari artis yang kamu ikuti dalam 30 hari terakhir.",
+    "dmOn": "🔔 DM rilisan menyala.",
+    "dmOff": "🔕 DM rilisan mati. Kamu tetap bisa lihat rilisan baru di {url}",
+    "dmBlocked": "⚠️ Aku tidak bisa DM kamu. Izinkan DM dari anggota server (menu server → Pengaturan Privasi), atau nyalakan notifikasi browser di {url}",
+    "muted": "🔕 {artists} dibisukan. Kamu tidak akan dapat notifikasi dari mereka.",
+    "unmuted": "🔔 Notifikasi untuk {artists} menyala lagi.",
+    "mutedTag": "dibisukan",
+    "manageTitle": "Notifikasi untuk {artist}",
+    "manageHint": "Pilih apa yang ingin kamu ketahui.",
+    "filters": {
+      "albums": "Album",
+      "singles": "Single & EP",
+      "compilations": "Kompilasi",
+      "features": "Kolaborasi"
+    },
+    "playInServer": "Dengarkan di Spotify: {url}\nUntuk memutarnya bagi semua orang, pakai /play dengan link itu di server.",
+    "playUnknown": "Rilisan itu sudah tidak tersedia.",
+    "trackNoArtist": "Aku tidak bisa mencocokkan lagu ini dengan artis Spotify.",
+    "undo": "Urungkan",
+    "undone": "Beres. Kamu tidak lagi mengikuti **{artist}**.",
+    "manage": "Kelola",
+    "unfollowButton": "Berhenti ikuti",
+    "muteButton": "Bisukan",
+    "unmuteButton": "Bunyikan",
+    "dmButtonOn": "Notifikasi DM: nyala",
+    "dmButtonOff": "Notifikasi DM: mati",
+    "openDashboard": "Buka dashboard",
+    "pickArtist": "Artis mana yang ingin kamu ikuti?",
+    "error": "Ada masalah dengan notifikasi rilisan. Coba lagi sebentar lagi."
+  },
+  "releasefeed": {
+    "description": "Posting rilisan baru dari artis pilihan di channel server",
+    "sub": {
+      "channel": "Pilih channel tempat rilisan baru diposting",
+      "follow": "Tambahkan artis ke feed rilisan server ini",
+      "unfollow": "Hapus artis dari feed rilisan server ini",
+      "list": "Lihat feed rilisan server ini",
+      "test": "Posting kartu uji di channel feed",
+      "off": "Jeda feed rilisan server ini"
+    },
+    "opt": {
+      "channel": "Channel teks untuk postingan rilisan baru",
+      "role": "Role yang di-ping di setiap postingan (opsional)",
+      "artist": "Nama artis atau link artis Spotify",
+      "followed": "Artis di feed server ini"
+    },
+    "channelSet": "📣 Rilisan baru akan diposting di {channel}.",
+    "roleSet": "Setiap postingan akan ping {role}.",
+    "followed": "📣 **{artist}** ditambahkan ke feed rilisan server ini.",
+    "alreadyFollowing": "**{artist}** sudah ada di feed rilisan server ini.",
+    "unfollowed": "**{artist}** dihapus dari feed rilisan server ini.",
+    "notFollowing": "Artis itu tidak ada di feed rilisan server ini.",
+    "limit": "Feed server bisa mengikuti hingga {limit} artis.",
+    "noChannel": "Belum ada channel feed. Pilih dengan /releasefeed channel.",
+    "testSent": "✅ Kartu tes sudah dikirim di {channel}.",
+    "testFailed": "Aku nggak bisa mengirim di {channel}: {reason}",
+    "off": "⏸️ Feed rilisan sedang dijeda. Aktifkan lagi dengan /releasefeed channel.",
+    "listTitle": "Feed rilisan ({count}/{limit})",
+    "channelLine": "Channel: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Dijeda",
+    "empty": "Belum ada artis di feed. Tambahkan dengan /releasefeed follow.",
+    "lastPost": "Postingan terakhir: {when}",
+    "error": {
+      "missing_access": "Aku nggak bisa melihat channel itu. Berikan izin View Channel ke Bypass di sana.",
+      "missing_send": "Aku nggak bisa mengirim pesan di channel itu. Berikan izin Send Messages ke Bypass di sana.",
+      "missing_embed": "Aku nggak bisa menyematkan link di channel itu. Berikan izin Embed Links ke Bypass di sana.",
+      "channel_gone": "Channel feed sudah tidak ada. Pilih yang baru dengan /releasefeed channel.",
+      "bot_not_in_guild": "Bypass sudah tidak ada di server ini.",
+      "no_channel": "Belum ada channel feed. Pilih dengan /releasefeed channel.",
+      "failed": "Discord menolak postingan. Coba lagi sebentar lagi.",
+      "not_running": "Notifikasi rilisan sedang tidak berjalan. Coba lagi dalam semenit."
+    },
+    "roleNotMentionable": "⚠️ {role} nggak bisa di-ping: jadikan role itu bisa di-mention atau berikan izin Mention Everyone ke Bypass.",
+    "noEveryone": "Pilih role tertentu untuk di-ping, bukan @everyone.",
+    "openDashboard": "Kelola di dashboard"
   }
 }

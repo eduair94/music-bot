@@ -264,7 +264,8 @@
       "positionInQueue": "Plass i køen",
       "status": "Status",
       "tier": "Nivå"
-    }
+    },
+    "poweredBy": "⚡ Drevet av {provider}"
   },
   "Invite me to your server!": "Inviter meg til serveren din!",
   "Invite": "Inviter",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Sangtekst",
     "saveButton": "Lagre",
     "trackFailed": "Klarte ikke å spille **{title}**, hopper over. Prøv en annen lenke eller et annet søk.",
-    "guessRunning": "Et gjett sangen-spill pågår her. Spilleren kommer tilbake når det er ferdig."
+    "guessRunning": "Et gjett sangen-spill pågår her. Spilleren kommer tilbake når det er ferdig.",
+    "followButton": "Følg artist"
   },
   "queueView": {
     "title": "Kø",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Denne private boten er ikke aktivert på denne serveren. Eieren kan endre det i Bypass-dashbordet."
+  },
+  "releases": {
+    "card": {
+      "album": "Nytt album",
+      "single": "Ny singel",
+      "ep": "Ny EP",
+      "compilation": "Ny samling",
+      "feature": "Ny gjesteopptreden",
+      "prerelease": "Kommer snart",
+      "outOn": "Ute {date}",
+      "released": "Utgitt {date}",
+      "tracks": "Spor: {count}",
+      "moreVersions": "+{count} versjoner til",
+      "digestTitle": "{count} nye utgivelser fra artister du følger",
+      "andMore": "…og {count} til",
+      "play": "Spill",
+      "follow": "Følg",
+      "mute": "Demp artist",
+      "openInbox": "Åpne innboks",
+      "spotify": "Spotify",
+      "footer": "Utgivelsesvarsler fra Bypass · /releases for å administrere"
+    },
+    "description": "Følg artister og få varsler når de gir ut ny musikk",
+    "sub": {
+      "follow": "Følg en artist for å høre om nye utgivelser",
+      "unfollow": "Slutt å følge en artist",
+      "list": "Se artistene du følger og endre varslene",
+      "latest": "Ny musikk fra artistene du følger",
+      "alerts": "Slå utgivelses-DM-er på eller av"
+    },
+    "opt": {
+      "artist": "Artistnavn eller Spotify-artistlenke",
+      "followed": "En artist du følger",
+      "dm": "Send utgivelsesvarsler på DM"
+    },
+    "followed": "🔔 Du følger nå **{artist}**.",
+    "alreadyFollowing": "Du følger allerede **{artist}**.",
+    "latestRelease": "Siste: {name} · {date}",
+    "noLatest": "Ingen utgivelser funnet ennå.",
+    "hintDm": "Jeg sender deg en DM når de gir ut noe nytt.",
+    "hintDmOff": "Utgivelses-DM-er er av. Slå dem på med /releases alerts.",
+    "hintPush": "Vil du ha nettleservarsler også? Slå dem på på {url}",
+    "unfollowed": "Du følger ikke lenger **{artist}**.",
+    "notFollowing": "Du følger ikke den artisten.",
+    "notFound": "Fant ikke den artisten på Spotify. Velg en fra listen eller lim inn Spotify-lenken.",
+    "limit": "Du kan følge opptil {limit} artister. Slutt å følge noen først.",
+    "unavailable": "Spotify svarer ikke akkurat nå. Prøv igjen om et minutt.",
+    "empty": "Du følger ingen artister ennå. Bruk /releases follow for å legge til en.",
+    "suggestTitle": "Artister du spiller mye. Trykk for å følge:",
+    "listTitle": "Artister du følger ({count}/{limit})",
+    "latestTitle": "Ny musikk fra artister du følger",
+    "latestEmpty": "Ingenting nytt fra artistene du følger de siste 30 dagene.",
+    "dmOn": "🔔 Utgivelses-DM-er er på.",
+    "dmOff": "🔕 Utgivelses-DM-er er av. Du kan fortsatt se nye utgivelser på {url}",
+    "dmBlocked": "⚠️ Jeg kan ikke sende deg DM. Tillat DM-er fra servermedlemmer (servermeny → Personvernsinnstillinger), eller slå på nettleservarsler på {url}",
+    "muted": "🔕 Dempet {artists}. Du får ikke varsler for dem.",
+    "unmuted": "🔔 Varsler for {artists} er på igjen.",
+    "mutedTag": "dempet",
+    "manageTitle": "Varsler for {artist}",
+    "manageHint": "Velg hva du vil høre om.",
+    "filters": {
+      "albums": "Album",
+      "singles": "Singler og EP-er",
+      "compilations": "Samlinger",
+      "features": "Gjesteopptredener"
+    },
+    "playInServer": "Lytt på Spotify: {url}\nFor å spille den for alle, bruk /play med lenken i en server.",
+    "playUnknown": "Den utgivelsen er ikke lenger tilgjengelig.",
+    "trackNoArtist": "Jeg klarte ikke å koble denne sangen til en Spotify-artist.",
+    "undo": "Angre",
+    "undone": "Ferdig. Du følger ikke lenger **{artist}**.",
+    "manage": "Administrer",
+    "unfollowButton": "Slutt å følge",
+    "muteButton": "Demp",
+    "unmuteButton": "Opphev demping",
+    "dmButtonOn": "DM-varsler: på",
+    "dmButtonOff": "DM-varsler: av",
+    "openDashboard": "Åpne dashbord",
+    "pickArtist": "Hvilken artist vil du følge?",
+    "error": "Noe gikk galt med utgivelsesvarslene. Prøv igjen om litt."
+  },
+  "releasefeed": {
+    "description": "Post nye utgivelser fra valgte artister i en serverkanal",
+    "sub": {
+      "channel": "Velg kanalen der nye utgivelser postes",
+      "follow": "Legg til en artist i serverens utgivelsesfeed",
+      "unfollow": "Fjern en artist fra serverens utgivelsesfeed",
+      "list": "Se serverens utgivelsesfeed",
+      "test": "Post et testkort i feed-kanalen",
+      "off": "Sett serverens utgivelsesfeed på pause"
+    },
+    "opt": {
+      "channel": "Tekstkanal for nye utgivelser",
+      "role": "Rolle som pinges ved hvert innlegg (valgfritt)",
+      "artist": "Artistnavn eller Spotify-artistlenke",
+      "followed": "En artist i serverens feed"
+    },
+    "channelSet": "📣 Nye utgivelser postes i {channel}.",
+    "roleSet": "Hvert innlegg pinger {role}.",
+    "followed": "📣 **{artist}** ble lagt til i serverens utgivelsesfeed.",
+    "alreadyFollowing": "**{artist}** er allerede i serverens utgivelsesfeed.",
+    "unfollowed": "**{artist}** ble fjernet fra serverens utgivelsesfeed.",
+    "notFollowing": "Den artisten er ikke i serverens utgivelsesfeed.",
+    "limit": "En serverfeed kan følge opptil {limit} artister.",
+    "noChannel": "Ingen feed-kanal ennå. Velg en med /releasefeed channel.",
+    "testSent": "✅ Testkort lagt ut i {channel}.",
+    "testFailed": "Jeg kunne ikke poste i {channel}: {reason}",
+    "off": "⏸️ Utgivelsesfeeden er satt på pause. Slå den på igjen med /releasefeed channel.",
+    "listTitle": "Utgivelsesfeed ({count}/{limit})",
+    "channelLine": "Kanal: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "På pause",
+    "empty": "Ingen artister i feeden ennå. Legg til en med /releasefeed follow.",
+    "lastPost": "Siste innlegg: {when}",
+    "error": {
+      "missing_access": "Jeg kan ikke se den kanalen. Gi Bypass tillatelsen Vis kanal der.",
+      "missing_send": "Jeg kan ikke sende meldinger i den kanalen. Gi Bypass tillatelsen Send meldinger der.",
+      "missing_embed": "Jeg kan ikke bygge inn lenker i den kanalen. Gi Bypass tillatelsen Bygg inn lenker der.",
+      "channel_gone": "Feed-kanalen finnes ikke lenger. Velg en ny med /releasefeed channel.",
+      "bot_not_in_guild": "Bypass er ikke lenger på denne serveren.",
+      "no_channel": "Ingen feed-kanal ennå. Velg en med /releasefeed channel.",
+      "failed": "Discord godtok ikke innlegget. Prøv igjen om litt.",
+      "not_running": "Utgivelsesvarsler kjører ikke akkurat nå. Prøv igjen om et minutt."
+    },
+    "roleNotMentionable": "⚠️ {role} kan ikke pinges: gjør rollen nevnbar eller gi Bypass tillatelsen Nevn alle.",
+    "noEveryone": "Velg en bestemt rolle å pinge, ikke @everyone.",
+    "openDashboard": "Administrer i dashbordet"
   }
 }

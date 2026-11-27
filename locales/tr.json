@@ -264,7 +264,8 @@
       "positionInQueue": "Kuyruktaki Sıra",
       "status": "Durum",
       "tier": "Seviye"
-    }
+    },
+    "poweredBy": "⚡ {provider} desteğiyle"
   },
   "seek": {
     "description": "Parçada belirli bir zamana git",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Şarkı Sözleri",
     "saveButton": "Kaydet",
     "trackFailed": "**{title}** çalınamadı, atlanıyor. Başka bir link veya arama dene.",
-    "guessRunning": "Burada bir şarkı tahmin oyunu sürüyor. Oyun bitince oynatıcı geri gelecek."
+    "guessRunning": "Burada bir şarkı tahmin oyunu sürüyor. Oyun bitince oynatıcı geri gelecek.",
+    "followButton": "Sanatçıyı takip et"
   },
   "queueView": {
     "title": "Sıra",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Bu özel bot bu sunucuda etkin değil. Sahibi bunu Bypass panelinden değiştirebilir."
+  },
+  "releases": {
+    "card": {
+      "album": "Yeni albüm",
+      "single": "Yeni single",
+      "ep": "Yeni EP",
+      "compilation": "Yeni derleme",
+      "feature": "Yeni düet",
+      "prerelease": "Yakında",
+      "outOn": "Çıkış: {date}",
+      "released": "Yayınlandı: {date}",
+      "tracks": "Parça: {count}",
+      "moreVersions": "+{count} sürüm daha",
+      "digestTitle": "Takip ettiğin sanatçılardan {count} yeni yayın",
+      "andMore": "…ve {count} tane daha",
+      "play": "Oynat",
+      "follow": "Takip et",
+      "mute": "Sanatçıyı sessize al",
+      "openInbox": "Gelen kutusunu aç",
+      "spotify": "Spotify",
+      "footer": "Bypass yayın bildirimleri · Yönetmek için /releases"
+    },
+    "description": "Sanatçıları takip et, yeni müzik çıkardıklarında haberin olsun",
+    "sub": {
+      "follow": "Yeni yayınlarından haberdar olmak için bir sanatçıyı takip et",
+      "unfollow": "Bir sanatçıyı takipten çık",
+      "list": "Takip ettiğin sanatçıları gör ve bildirimlerini değiştir",
+      "latest": "Takip ettiğin sanatçılardan yeni müzikler",
+      "alerts": "Yayın DM'lerini aç veya kapat"
+    },
+    "opt": {
+      "artist": "Sanatçı adı veya Spotify sanatçı bağlantısı",
+      "followed": "Takip ettiğin bir sanatçı",
+      "dm": "Yayın bildirimlerini DM ile gönder"
+    },
+    "followed": "🔔 Artık **{artist}** sanatçısını takip ediyorsun.",
+    "alreadyFollowing": "**{artist}** sanatçısını zaten takip ediyorsun.",
+    "latestRelease": "En son: {name} · {date}",
+    "noLatest": "Henüz yayın bulunamadı.",
+    "hintDm": "Yeni bir şey çıkardıklarında sana DM atacağım.",
+    "hintDmOff": "Yayın DM'leri kapalı. /releases alerts ile açabilirsin.",
+    "hintPush": "Tarayıcı bildirimleri de ister misin? {url} adresinden açabilirsin",
+    "unfollowed": "Artık **{artist}** sanatçısını takip etmiyorsun.",
+    "notFollowing": "Bu sanatçıyı takip etmiyorsun.",
+    "notFound": "Bu sanatçıyı Spotify'da bulamadım. Listeden birini seç ya da Spotify bağlantısını yapıştır.",
+    "limit": "En fazla {limit} sanatçı takip edebilirsin. Önce birini takipten çık.",
+    "unavailable": "Spotify şu an yanıt vermiyor. Bir dakika sonra tekrar dene.",
+    "empty": "Henüz hiçbir sanatçıyı takip etmiyorsun. Eklemek için /releases follow kullan.",
+    "suggestTitle": "Çok dinlediğin sanatçılar. Takip etmek için dokun:",
+    "listTitle": "Takip ettiğin sanatçılar ({count}/{limit})",
+    "latestTitle": "Takip ettiğin sanatçılardan yeni müzikler",
+    "latestEmpty": "Takip ettiğin sanatçılardan son 30 günde yeni bir şey yok.",
+    "dmOn": "🔔 Yayın DM'leri açık.",
+    "dmOff": "🔕 Yayın DM'leri kapalı. Yeni yayınları yine de {url} adresinde görebilirsin",
+    "dmBlocked": "⚠️ Sana DM atamıyorum. Sunucu üyelerinden DM'lere izin ver (sunucu menüsü → Gizlilik Ayarları) ya da {url} adresinden tarayıcı bildirimlerini aç",
+    "muted": "🔕 {artists} sessize alındı. Onlar için bildirim almayacaksın.",
+    "unmuted": "🔔 {artists} için bildirimler tekrar açık.",
+    "mutedTag": "sessizde",
+    "manageTitle": "{artist} için bildirimler",
+    "manageHint": "Neyden haberdar olmak istediğini seç.",
+    "filters": {
+      "albums": "Albümler",
+      "singles": "Single'lar ve EP'ler",
+      "compilations": "Derlemeler",
+      "features": "Düetler"
+    },
+    "playInServer": "Spotify'da dinle: {url}\nHerkes için çalmak istersen bir sunucuda bu bağlantıyla /play kullan.",
+    "playUnknown": "Bu yayın artık mevcut değil.",
+    "trackNoArtist": "Bu şarkıyı bir Spotify sanatçısıyla eşleştiremedim.",
+    "undo": "Geri al",
+    "undone": "Tamam. Artık **{artist}** sanatçısını takip etmiyorsun.",
+    "manage": "Yönet",
+    "unfollowButton": "Takipten çık",
+    "muteButton": "Sessize al",
+    "unmuteButton": "Sesi aç",
+    "dmButtonOn": "DM bildirimleri: açık",
+    "dmButtonOff": "DM bildirimleri: kapalı",
+    "openDashboard": "Paneli aç",
+    "pickArtist": "Hangi sanatçıyı takip etmek istiyorsun?",
+    "error": "Yayın bildirimlerinde bir sorun oluştu. Birazdan tekrar dene."
+  },
+  "releasefeed": {
+    "description": "Seçilen sanatçıların yeni yayınlarını bir sunucu kanalında paylaş",
+    "sub": {
+      "channel": "Yeni yayınların paylaşılacağı kanalı seç",
+      "follow": "Bu sunucunun yayın akışına sanatçı ekle",
+      "unfollow": "Bu sunucunun yayın akışından sanatçı çıkar",
+      "list": "Bu sunucunun yayın akışını gör",
+      "test": "Akış kanalına bir test kartı gönder",
+      "off": "Bu sunucunun yayın akışını duraklat"
+    },
+    "opt": {
+      "channel": "Yeni yayın paylaşımları için metin kanalı",
+      "role": "Her paylaşımda etiketlenecek rol (isteğe bağlı)",
+      "artist": "Sanatçı adı veya Spotify sanatçı bağlantısı",
+      "followed": "Bu sunucunun akışındaki bir sanatçı"
+    },
+    "channelSet": "📣 Yeni yayınlar {channel} kanalında paylaşılacak.",
+    "roleSet": "Her paylaşımda {role} etiketlenecek.",
+    "followed": "📣 **{artist}** bu sunucunun yayın akışına eklendi.",
+    "alreadyFollowing": "**{artist}** zaten bu sunucunun yayın akışında.",
+    "unfollowed": "**{artist}** bu sunucunun yayın akışından çıkarıldı.",
+    "notFollowing": "Bu sanatçı bu sunucunun yayın akışında değil.",
+    "limit": "Bir sunucu akışı en fazla {limit} sanatçı takip edebilir.",
+    "noChannel": "Henüz bir akış kanalı yok. /releasefeed channel ile bir tane seç.",
+    "testSent": "✅ Test kartı {channel} kanalına gönderildi.",
+    "testFailed": "{channel} kanalına gönderemedim: {reason}",
+    "off": "⏸️ Yayın akışı duraklatıldı. /releasefeed channel ile tekrar aç.",
+    "listTitle": "Yayın akışı ({count}/{limit})",
+    "channelLine": "Kanal: {channel}",
+    "roleLine": "Etiket: {role}",
+    "paused": "Duraklatıldı",
+    "empty": "Akışta henüz sanatçı yok. /releasefeed follow ile bir tane ekle.",
+    "lastPost": "Son gönderi: {when}",
+    "error": {
+      "missing_access": "Bu kanalı göremiyorum. Bypass'a orada Kanalı Görüntüle iznini ver.",
+      "missing_send": "Bu kanala mesaj gönderemiyorum. Bypass'a orada Mesaj Gönder iznini ver.",
+      "missing_embed": "Bu kanalda bağlantı yerleştiremiyorum. Bypass'a orada Bağlantı Yerleştir iznini ver.",
+      "channel_gone": "Akış kanalı artık mevcut değil. /releasefeed channel ile yeni bir tane seç.",
+      "bot_not_in_guild": "Bypass artık bu sunucuda değil.",
+      "no_channel": "Henüz bir akış kanalı yok. /releasefeed channel ile bir tane seç.",
+      "failed": "Discord gönderiyi kabul etmedi. Birazdan tekrar dene.",
+      "not_running": "Yayın bildirimleri şu anda çalışmıyor. Bir dakika sonra tekrar dene."
+    },
+    "roleNotMentionable": "⚠️ {role} etiketlenemiyor: rolü bahsedilebilir yap ya da Bypass'a Herkesten Bahset iznini ver.",
+    "noEveryone": "@everyone yerine etiketlenecek belirli bir rol seç.",
+    "openDashboard": "Panelden yönet"
   }
 }

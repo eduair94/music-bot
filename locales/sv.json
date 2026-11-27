@@ -264,7 +264,8 @@
       "positionInQueue": "Plats i kön",
       "status": "Status",
       "tier": "Nivå"
-    }
+    },
+    "poweredBy": "⚡ Drivs av {provider}"
   },
   "seek": {
     "description": "Spola till en viss tid i låten",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Låttext",
     "saveButton": "Spara",
     "trackFailed": "Kunde inte spela **{title}**, hoppar över den. Testa en annan länk eller sökning.",
-    "guessRunning": "Ett gissa låten-spel pågår här. Spelaren kommer tillbaka när det är slut."
+    "guessRunning": "Ett gissa låten-spel pågår här. Spelaren kommer tillbaka när det är slut.",
+    "followButton": "Följ artist"
   },
   "queueView": {
     "title": "Kö",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Den här privata boten är inte aktiverad på den här servern. Ägaren kan ändra det i Bypass-dashboarden."
+  },
+  "releases": {
+    "card": {
+      "album": "Nytt album",
+      "single": "Ny singel",
+      "ep": "Ny EP",
+      "compilation": "Ny samling",
+      "feature": "Nytt gästspel",
+      "prerelease": "Kommer snart",
+      "outOn": "Släpps {date}",
+      "released": "Släppt {date}",
+      "tracks": "Låtar: {count}",
+      "moreVersions": "+{count} versioner till",
+      "digestTitle": "{count} nya släpp från artister du följer",
+      "andMore": "…och {count} till",
+      "play": "Spela",
+      "follow": "Följ",
+      "mute": "Tysta artist",
+      "openInbox": "Öppna inkorgen",
+      "spotify": "Spotify",
+      "footer": "Släppaviseringar från Bypass · /releases för att hantera"
+    },
+    "description": "Följ artister och få aviseringar när de släpper ny musik",
+    "sub": {
+      "follow": "Följ en artist för att höra om deras nya släpp",
+      "unfollow": "Sluta följa en artist",
+      "list": "Se artisterna du följer och ändra deras aviseringar",
+      "latest": "Ny musik från artisterna du följer",
+      "alerts": "Slå på eller av DM om släpp"
+    },
+    "opt": {
+      "artist": "Artistnamn eller Spotify-artistlänk",
+      "followed": "En artist du följer",
+      "dm": "Skicka släppaviseringar via DM"
+    },
+    "followed": "🔔 Du följer nu **{artist}**.",
+    "alreadyFollowing": "Du följer redan **{artist}**.",
+    "latestRelease": "Senaste: {name} · {date}",
+    "noLatest": "Inga släpp hittade än.",
+    "hintDm": "Jag skickar ett DM när de släpper något nytt.",
+    "hintDmOff": "DM om släpp är avstängda. Slå på dem med /releases alerts.",
+    "hintPush": "Vill du ha aviseringar i webbläsaren också? Slå på dem på {url}",
+    "unfollowed": "Du följer inte längre **{artist}**.",
+    "notFollowing": "Du följer inte den artisten.",
+    "notFound": "Jag hittade inte den artisten på Spotify. Välj en i listan eller klistra in deras Spotify-länk.",
+    "limit": "Du kan följa upp till {limit} artister. Sluta följa någon först.",
+    "unavailable": "Spotify svarar inte just nu. Försök igen om en minut.",
+    "empty": "Du följer inga artister än. Använd /releases follow för att lägga till en.",
+    "suggestTitle": "Artister du spelar mycket. Tryck för att följa:",
+    "listTitle": "Artister du följer ({count}/{limit})",
+    "latestTitle": "Ny musik från artister du följer",
+    "latestEmpty": "Inget nytt från artisterna du följer de senaste 30 dagarna.",
+    "dmOn": "🔔 DM om släpp är på.",
+    "dmOff": "🔕 DM om släpp är av. Du kan fortfarande se nya släpp på {url}",
+    "dmBlocked": "⚠️ Jag kan inte skicka DM till dig. Tillåt DM från servermedlemmar (servermenyn → Sekretessinställningar), eller slå på webbläsaraviseringar på {url}",
+    "muted": "🔕 Tystade {artists}. Du får inga aviseringar för dem.",
+    "unmuted": "🔔 Aviseringar för {artists} är på igen.",
+    "mutedTag": "tystad",
+    "manageTitle": "Aviseringar för {artist}",
+    "manageHint": "Välj vad du vill höra om.",
+    "filters": {
+      "albums": "Album",
+      "singles": "Singlar & EP",
+      "compilations": "Samlingar",
+      "features": "Gästspel"
+    },
+    "playInServer": "Lyssna på Spotify: {url}\nFör att spela det för alla, använd /play med länken i en server.",
+    "playUnknown": "Det släppet finns inte längre.",
+    "trackNoArtist": "Jag kunde inte koppla den här låten till en Spotify-artist.",
+    "undo": "Ångra",
+    "undone": "Klart. Du följer inte längre **{artist}**.",
+    "manage": "Hantera",
+    "unfollowButton": "Sluta följa",
+    "muteButton": "Tysta",
+    "unmuteButton": "Slå på ljud",
+    "dmButtonOn": "DM-aviseringar: på",
+    "dmButtonOff": "DM-aviseringar: av",
+    "openDashboard": "Öppna dashboard",
+    "pickArtist": "Vilken artist vill du följa?",
+    "error": "Något gick fel med släppaviseringarna. Försök igen om en stund."
+  },
+  "releasefeed": {
+    "description": "Posta nya släpp från valda artister i en serverkanal",
+    "sub": {
+      "channel": "Välj kanalen där nya släpp postas",
+      "follow": "Lägg till en artist i serverns släppflöde",
+      "unfollow": "Ta bort en artist från serverns släppflöde",
+      "list": "Se serverns släppflöde",
+      "test": "Posta ett testkort i flödeskanalen",
+      "off": "Pausa serverns släppflöde"
+    },
+    "opt": {
+      "channel": "Textkanal för inlägg om nya släpp",
+      "role": "Roll att pinga vid varje inlägg (valfritt)",
+      "artist": "Artistnamn eller Spotify-artistlänk",
+      "followed": "En artist i serverns flöde"
+    },
+    "channelSet": "📣 Nya släpp postas i {channel}.",
+    "roleSet": "Varje inlägg pingar {role}.",
+    "followed": "📣 **{artist}** har lagts till i serverns släppflöde.",
+    "alreadyFollowing": "**{artist}** finns redan i serverns släppflöde.",
+    "unfollowed": "**{artist}** har tagits bort från serverns släppflöde.",
+    "notFollowing": "Den artisten finns inte i serverns släppflöde.",
+    "limit": "Ett serverflöde kan följa upp till {limit} artister.",
+    "noChannel": "Ingen flödeskanal än. Välj en med /releasefeed channel.",
+    "testSent": "✅ Testkort postat i {channel}.",
+    "testFailed": "Jag kunde inte posta i {channel}: {reason}",
+    "off": "⏸️ Släppflödet är pausat. Slå på det igen med /releasefeed channel.",
+    "listTitle": "Släppflöde ({count}/{limit})",
+    "channelLine": "Kanal: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Pausat",
+    "empty": "Inga artister i flödet än. Lägg till en med /releasefeed follow.",
+    "lastPost": "Senaste inlägg: {when}",
+    "error": {
+      "missing_access": "Jag kan inte se den kanalen. Ge Bypass behörigheten Visa kanal där.",
+      "missing_send": "Jag kan inte skicka meddelanden i den kanalen. Ge Bypass behörigheten Skicka meddelanden där.",
+      "missing_embed": "Jag kan inte bädda in länkar i den kanalen. Ge Bypass behörigheten Bädda in länkar där.",
+      "channel_gone": "Flödeskanalen finns inte längre. Välj en ny med /releasefeed channel.",
+      "bot_not_in_guild": "Bypass finns inte längre på den här servern.",
+      "no_channel": "Ingen flödeskanal än. Välj en med /releasefeed channel.",
+      "failed": "Discord godtog inte inlägget. Försök igen om en stund.",
+      "not_running": "Släppaviseringar körs inte just nu. Försök igen om en minut."
+    },
+    "roleNotMentionable": "⚠️ {role} kan inte pingas: gör rollen nämnbar eller ge Bypass behörigheten Nämn alla.",
+    "noEveryone": "Välj en specifik roll att pinga, inte @everyone.",
+    "openDashboard": "Hantera på kontrollpanelen"
   }
 }

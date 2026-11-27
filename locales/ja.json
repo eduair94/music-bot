@@ -264,7 +264,8 @@
       "positionInQueue": "キュー内の位置",
       "status": "ステータス",
       "tier": "ティア"
-    }
+    },
+    "poweredBy": "⚡ Powered by {provider}"
   },
   "seek": {
     "description": "曲の指定した時間に移動",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "歌詞",
     "saveButton": "保存",
     "trackFailed": "**{title}** を再生できなかったのでスキップします。別のリンクや検索を試してね。",
-    "guessRunning": "ここで曲当てゲームが進行中です。終了するとプレイヤーが戻ります。"
+    "guessRunning": "ここで曲当てゲームが進行中です。終了するとプレイヤーが戻ります。",
+    "followButton": "アーティストをフォロー"
   },
   "queueView": {
     "title": "キュー",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "このプライベートボットはこのサーバーで有効になっていないよ。オーナーがBypassダッシュボードで変更できるよ。"
+  },
+  "releases": {
+    "card": {
+      "album": "新しいアルバム",
+      "single": "新しいシングル",
+      "ep": "新しいEP",
+      "compilation": "新しいコンピレーション",
+      "feature": "新しい参加作品",
+      "prerelease": "近日リリース",
+      "outOn": "{date} リリース予定",
+      "released": "{date} リリース",
+      "tracks": "曲数: {count}",
+      "moreVersions": "他 {count} バージョン",
+      "digestTitle": "フォロー中のアーティストから {count} 件の新作",
+      "andMore": "…他 {count} 件",
+      "play": "再生",
+      "follow": "フォロー",
+      "mute": "アーティストをミュート",
+      "openInbox": "受信箱を開く",
+      "spotify": "Spotify",
+      "footer": "Bypass のリリース通知 · /releases で管理"
+    },
+    "description": "アーティストをフォローして、新曲のリリース通知を受け取ろう",
+    "sub": {
+      "follow": "アーティストをフォローして新作の情報を受け取る",
+      "unfollow": "アーティストのフォローを解除する",
+      "list": "フォロー中のアーティストと通知設定を確認・変更する",
+      "latest": "フォロー中のアーティストの新曲",
+      "alerts": "リリースのDM通知をオン/オフする"
+    },
+    "opt": {
+      "artist": "アーティスト名または Spotify のアーティストリンク",
+      "followed": "フォロー中のアーティスト",
+      "dm": "リリース通知をDMで送る"
+    },
+    "followed": "🔔 **{artist}** をフォローしました。",
+    "alreadyFollowing": "**{artist}** はすでにフォロー中です。",
+    "latestRelease": "最新: {name} · {date}",
+    "noLatest": "まだリリースが見つかりません。",
+    "hintDm": "新作が出たらDMでお知らせするね。",
+    "hintDmOff": "リリースのDM通知はオフです。/releases alerts でオンにできます。",
+    "hintPush": "ブラウザ通知も欲しい？ {url} でオンにできます",
+    "unfollowed": "**{artist}** のフォローを解除しました。",
+    "notFollowing": "そのアーティストはフォローしていません。",
+    "notFound": "Spotify でそのアーティストが見つかりませんでした。リストから選ぶか、Spotify のリンクを貼り付けてね。",
+    "limit": "フォームできるアーティストは最大 {limit} 人です。先に誰かのフォローを解除してね。",
+    "unavailable": "Spotify が今応答していません。少し待ってからもう一度試してね。",
+    "empty": "まだアーティストをフォローしていません。/releases follow で追加しよう。",
+    "suggestTitle": "よく聴いているアーティスト。タップでフォロー:",
+    "listTitle": "フォロー中のアーティスト ({count}/{limit})",
+    "latestTitle": "フォロー中のアーティストの新曲",
+    "latestEmpty": "過去30日間、フォロー中のアーティストに新作はありません。",
+    "dmOn": "🔔 リリースのDM通知をオンにしました。",
+    "dmOff": "🔕 リリースのDM通知をオフにしました。新作は {url} でも確認できます",
+    "dmBlocked": "⚠️ DMを送れません。サーバーメンバーからのDMを許可するか（サーバーメニュー → プライバシー設定）、{url} でブラウザ通知をオンにしてね",
+    "muted": "🔕 {artists} をミュートしました。通知は届きません。",
+    "unmuted": "🔔 {artists} の通知を再開しました。",
+    "mutedTag": "ミュート中",
+    "manageTitle": "{artist} の通知",
+    "manageHint": "通知を受け取りたい内容を選んでね。",
+    "filters": {
+      "albums": "アルバム",
+      "singles": "シングル & EP",
+      "compilations": "コンピレーション",
+      "features": "参加作品"
+    },
+    "playInServer": "Spotify で聴く: {url}\nみんなで聴くには、サーバーでそのリンクを使って /play してね。",
+    "playUnknown": "そのリリースはもう利用できません。",
+    "trackNoArtist": "この曲に対応する Spotify のアーティストが見つかりませんでした。",
+    "undo": "元に戻す",
+    "undone": "完了。**{artist}** のフォローを解除しました。",
+    "manage": "管理",
+    "unfollowButton": "フォロー解除",
+    "muteButton": "ミュート",
+    "unmuteButton": "ミュート解除",
+    "dmButtonOn": "DM通知: オン",
+    "dmButtonOff": "DM通知: オフ",
+    "openDashboard": "ダッシュボードを開く",
+    "pickArtist": "どのアーティストをフォローする？",
+    "error": "リリース通知で問題が発生しました。少し待ってからもう一度試してね。"
+  },
+  "releasefeed": {
+    "description": "選んだアーティストの新作をサーバーのチャンネルに投稿する",
+    "sub": {
+      "channel": "新作を投稿するチャンネルを選ぶ",
+      "follow": "このサーバーのリリースフィードにアーティストを追加",
+      "unfollow": "このサーバーのリリースフィードからアーティストを削除",
+      "list": "このサーバーのリリースフィードを見る",
+      "test": "フィードのチャンネルにテストカードを投稿",
+      "off": "このサーバーのリリースフィードを一時停止"
+    },
+    "opt": {
+      "channel": "新作を投稿するテキストチャンネル",
+      "role": "投稿ごとにメンションするロール（任意）",
+      "artist": "アーティスト名または Spotify のアーティストリンク",
+      "followed": "このサーバーのフィードにいるアーティスト"
+    },
+    "channelSet": "📣 新作は {channel} に投稿されます。",
+    "roleSet": "投稿ごとに {role} をメンションします。",
+    "followed": "📣 **{artist}** をこのサーバーのリリースフィードに追加しました。",
+    "alreadyFollowing": "**{artist}** はすでにこのサーバーのリリースフィードにいます。",
+    "unfollowed": "**{artist}** をこのサーバーのリリースフィードから削除しました。",
+    "notFollowing": "そのアーティストはこのサーバーのリリースフィードにいません。",
+    "limit": "サーバーのフィードでフォローできるアーティストは最大 {limit} 人です。",
+    "noChannel": "フィードチャンネルがまだ設定されていません。/releasefeed channel で選んでください。",
+    "testSent": "✅ {channel} にテストカードを投稿しました。",
+    "testFailed": "{channel} に投稿できませんでした: {reason}",
+    "off": "⏸️ リリースフィードは一時停止中です。/releasefeed channel で再開できます。",
+    "listTitle": "リリースフィード ({count}/{limit})",
+    "channelLine": "チャンネル: {channel}",
+    "roleLine": "通知: {role}",
+    "paused": "一時停止中",
+    "empty": "フィードにアーティストがまだいません。/releasefeed follow で追加してね。",
+    "lastPost": "最終投稿: {when}",
+    "error": {
+      "missing_access": "そのチャンネルが見えません。Bypass に「チャンネルを見る」権限を付与してください。",
+      "missing_send": "そのチャンネルでメッセージを送信できません。Bypass に「メッセージを送信」権限を付与してください。",
+      "missing_embed": "そのチャンネルでリンクを埋め込めません。Bypass に「埋め込みリンク」権限を付与してください。",
+      "channel_gone": "フィードチャンネルが存在しません。/releasefeed channel で新しいチャンネルを選んでください。",
+      "bot_not_in_guild": "Bypass はもうこのサーバーにいません。",
+      "no_channel": "フィードチャンネルがまだ設定されていません。/releasefeed channel で選んでください。",
+      "failed": "Discord が投稿を受け付けませんでした。少し待ってからもう一度試してください。",
+      "not_running": "リリース通知は現在動作していません。1分後にもう一度試してください。"
+    },
+    "roleNotMentionable": "⚠️ {role} にメンションできません: ロールをメンション可能にするか、Bypass に「@everyone、@here、全てのロールにメンション」権限を付与してください。",
+    "noEveryone": "@everyone ではなく、特定のロールを選んでください。",
+    "openDashboard": "ダッシュボードで管理"
   }
 }

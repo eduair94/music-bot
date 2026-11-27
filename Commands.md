@@ -212,6 +212,23 @@ This document tracks all expected commands from the Jockie Music API compared ag
 
 ---
 
+## Release Alert Commands
+
+Follow Spotify artists and get told when they release new music (DM, browser push, or a server channel).
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `releases follow` | Follow an artist (autocomplete or Spotify link) | Personal; works in DMs and user installs |
+| [x] | `releases unfollow` | Stop following an artist | Autocomplete over your follows |
+| [x] | `releases list` | Followed artists, latest release, per-artist filters, mute | Paged, DM on/off toggle |
+| [x] | `releases latest` | New music from followed artists (30 days) | |
+| [x] | `releases alerts` | Turn release DMs on or off | Browser alerts: dashboard /releases |
+| [x] | `releasefeed channel` | Set the server feed channel and optional ping role | Manage Server + `settings` permission rule; posts a test card |
+| [x] | `releasefeed follow` / `unfollow` | Add or remove server feed artists (max 50) | |
+| [x] | `releasefeed list` / `test` / `off` | Show the feed, post a test card, pause | Shows missing channel permissions |
+
+Player card: 🔔 **Follow artist** follows the playing song's artist. Alert cards: 🎧 Play, Spotify link, Follow (channel) or Mute (DM).
+
 ## Game Commands
 
 | Status | Command | Description | Notes |

@@ -264,7 +264,8 @@
       "positionInQueue": "Pozice ve frontě",
       "status": "Stav",
       "tier": "Úroveň"
-    }
+    },
+    "poweredBy": "⚡ Běží na {provider}"
   },
   "seek": {
     "description": "Přetočit na konkrétní čas ve skladbě",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Text písně",
     "saveButton": "Uložit",
     "trackFailed": "Nepodařilo se přehrát **{title}**, přeskakuju. Zkus jiný odkaz nebo hledání.",
-    "guessRunning": "Tady běží hra Hádej písničku. Přehrávač se vrátí, až skončí."
+    "guessRunning": "Tady běží hra Hádej písničku. Přehrávač se vrátí, až skončí.",
+    "followButton": "Sledovat interpreta"
   },
   "queueView": {
     "title": "Fronta",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Tento soukromý bot není na tomto serveru povolený. Jeho vlastník to může změnit v dashboardu Bypass."
+  },
+  "releases": {
+    "card": {
+      "album": "Nové album",
+      "single": "Nový singl",
+      "ep": "Nové EP",
+      "compilation": "Nová kompilace",
+      "feature": "Nový feat",
+      "prerelease": "Již brzy",
+      "outOn": "Vychází {date}",
+      "released": "Vydáno {date}",
+      "tracks": "Skladby: {count}",
+      "moreVersions": "+{count} dalších verzí",
+      "digestTitle": "Nová vydání od sledovaných interpretů: {count}",
+      "andMore": "…a {count} dalších",
+      "play": "Přehrát",
+      "follow": "Sledovat",
+      "mute": "Ztlumit interpreta",
+      "openInbox": "Otevřít schránku",
+      "spotify": "Spotify",
+      "footer": "Upozornění na vydání od Bypass · spravuj přes /releases"
+    },
+    "description": "Sleduj interprety a dostávej upozornění, když vydají novou hudbu",
+    "sub": {
+      "follow": "Sleduj interpreta a dozvíš se o jeho nových vydáních",
+      "unfollow": "Přestat sledovat interpreta",
+      "list": "Zobraz sledované interprety a uprav jejich upozornění",
+      "latest": "Nová hudba od sledovaných interpretů",
+      "alerts": "Zapnout nebo vypnout DM o vydáních"
+    },
+    "opt": {
+      "artist": "Jméno interpreta nebo odkaz na interpreta ve Spotify",
+      "followed": "Interpret, kterého sleduješ",
+      "dm": "Posílat upozornění na vydání v DM"
+    },
+    "followed": "🔔 Sleduješ **{artist}**.",
+    "alreadyFollowing": "**{artist}** už sleduješ.",
+    "latestRelease": "Nejnovější: {name} · {date}",
+    "noLatest": "Zatím žádná vydání.",
+    "hintDm": "Až vydají něco nového, napíšu ti do DM.",
+    "hintDmOff": "DM o vydáních jsou vypnuté. Zapni je přes /releases alerts.",
+    "hintPush": "Chceš upozornění i v prohlížeči? Zapni je na {url}",
+    "unfollowed": "Už nesleduješ **{artist}**.",
+    "notFollowing": "Tohoto interpreta nesleduješ.",
+    "notFound": "Tohoto interpreta jsem na Spotify nenašel. Vyber ho ze seznamu nebo vlož jeho odkaz ze Spotify.",
+    "limit": "Můžeš sledovat až {limit} interpretů. Nejdřív někoho přestaň sledovat.",
+    "unavailable": "Spotify teď neodpovídá. Zkus to za minutu.",
+    "empty": "Zatím nesleduješ žádné interprety. Přidej někoho přes /releases follow.",
+    "suggestTitle": "Interpreti, které často posloucháš. Klepni a sleduj:",
+    "listTitle": "Sledovaní interpreti ({count}/{limit})",
+    "latestTitle": "Nová hudba od sledovaných interpretů",
+    "latestEmpty": "Za posledních 30 dní od sledovaných interpretů nic nového.",
+    "dmOn": "🔔 DM o vydáních jsou zapnuté.",
+    "dmOff": "🔕 DM o vydáních jsou vypnuté. Nová vydání pořád najdeš na {url}",
+    "dmBlocked": "⚠️ Nemůžu ti poslat DM. Povol DM od členů serveru (menu serveru → Nastavení soukromí), nebo zapni upozornění v prohlížeči na {url}",
+    "muted": "🔕 Ztlumeno: {artists}. Upozornění na ně nedostaneš.",
+    "unmuted": "🔔 Upozornění pro {artists} jsou znovu zapnutá.",
+    "mutedTag": "ztlumeno",
+    "manageTitle": "Upozornění pro {artist}",
+    "manageHint": "Vyber, o čem chceš vědět.",
+    "filters": {
+      "albums": "Alba",
+      "singles": "Singly a EP",
+      "compilations": "Kompilace",
+      "features": "Featy"
+    },
+    "playInServer": "Poslechni si na Spotify: {url}\nChceš to pustit všem? Použij na serveru /play s tímto odkazem.",
+    "playUnknown": "Toto vydání už není dostupné.",
+    "trackNoArtist": "Tuto skladbu se mi nepodařilo spárovat s interpretem na Spotify.",
+    "undo": "Zpět",
+    "undone": "Hotovo. Už nesleduješ **{artist}**.",
+    "manage": "Spravovat",
+    "unfollowButton": "Přestat sledovat",
+    "muteButton": "Ztlumit",
+    "unmuteButton": "Zrušit ztlumení",
+    "dmButtonOn": "Upozornění v DM: zap.",
+    "dmButtonOff": "Upozornění v DM: vyp.",
+    "openDashboard": "Otevřít dashboard",
+    "pickArtist": "Kterého interpreta chceš sledovat?",
+    "error": "S upozorněními na vydání se něco pokazilo. Zkus to za chvíli."
+  },
+  "releasefeed": {
+    "description": "Posílej nová vydání vybraných interpretů do kanálu na serveru",
+    "sub": {
+      "channel": "Vyber kanál, kam se budou posílat nová vydání",
+      "follow": "Přidat interpreta do feedu vydání tohoto serveru",
+      "unfollow": "Odebrat interpreta z feedu vydání tohoto serveru",
+      "list": "Zobrazit feed vydání tohoto serveru",
+      "test": "Poslat testovací kartu do kanálu feedu",
+      "off": "Pozastavit feed vydání tohoto serveru"
+    },
+    "opt": {
+      "channel": "Textový kanál pro příspěvky o nových vydáních",
+      "role": "Role, která se označí u každého příspěvku (volitelné)",
+      "artist": "Jméno interpreta nebo odkaz na interpreta ve Spotify",
+      "followed": "Interpret ve feedu tohoto serveru"
+    },
+    "channelSet": "📣 Nová vydání se budou posílat do {channel}.",
+    "roleSet": "Každý příspěvek označí {role}.",
+    "followed": "📣 **{artist}** byl přidán do feedu vydání tohoto serveru.",
+    "alreadyFollowing": "**{artist}** už je ve feedu vydání tohoto serveru.",
+    "unfollowed": "**{artist}** byl odebrán z feedu vydání tohoto serveru.",
+    "notFollowing": "Tento interpret není ve feedu vydání tohoto serveru.",
+    "limit": "Feed serveru může sledovat až {limit} interpretů.",
+    "noChannel": "Zatím nemáš kanál pro feed. Vyber ho pomocí /releasefeed channel.",
+    "testSent": "✅ Testovací karta odeslána do {channel}.",
+    "testFailed": "Nemohl jsem psát do {channel}: {reason}",
+    "off": "⏸️ Feed novinek je pozastavený. Znovu ho zapneš pomocí /releasefeed channel.",
+    "listTitle": "Feed novinek ({count}/{limit})",
+    "channelLine": "Kanál: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Pozastaveno",
+    "empty": "Ve feedu zatím nejsou žádní interpreti. Přidej je pomocí /releasefeed follow.",
+    "lastPost": "Poslední příspěvek: {when}",
+    "error": {
+      "missing_access": "Ten kanál nevidím. Dej tam Bypassu oprávnění Zobrazit kanál.",
+      "missing_send": "Do toho kanálu nemůžu posílat zprávy. Dej tam Bypassu oprávnění Odesílat zprávy.",
+      "missing_embed": "V tom kanálu nemůžu vkládat odkazy. Dej tam Bypassu oprávnění Vkládat odkazy.",
+      "channel_gone": "Kanál pro feed už neexistuje. Vyber nový pomocí /releasefeed channel.",
+      "bot_not_in_guild": "Bypass už na tomto serveru není.",
+      "no_channel": "Zatím nemáš kanál pro feed. Vyber ho pomocí /releasefeed channel.",
+      "failed": "Discord příspěvek nepřijal. Zkus to za chvíli znovu.",
+      "not_running": "Upozornění na novinky teď neběží. Zkus to znovu za minutu."
+    },
+    "roleNotMentionable": "⚠️ {role} nejde pingnout: nastav roli jako zmínitelnou, nebo dej Bypassu oprávnění Zmínit všechny.",
+    "noEveryone": "Vyber konkrétní roli k pingnutí, ne @everyone.",
+    "openDashboard": "Spravovat na dashboardu"
   }
 }

@@ -264,7 +264,8 @@
       "positionInQueue": "Posizione in coda",
       "status": "Stato",
       "tier": "Livello"
-    }
+    },
+    "poweredBy": "⚡ Powered by {provider}"
   },
   "seek": {
     "description": "Vai a un punto specifico della traccia",
@@ -1217,7 +1218,8 @@
     "lyricsButton": "Testo",
     "saveButton": "Salva",
     "trackFailed": "Impossibile riprodurre **{title}**, la salto. Prova un altro link o un'altra ricerca.",
-    "guessRunning": "Qui è in corso una partita di indovina la canzone. Il player tornerà quando finisce."
+    "guessRunning": "Qui è in corso una partita di indovina la canzone. Il player tornerà quando finisce.",
+    "followButton": "Segui artista"
   },
   "queueView": {
     "title": "Coda",
@@ -2104,5 +2106,132 @@
   },
   "linkedBot": {
     "notHere": "Questo bot privato non è attivo in questo server. Il proprietario può cambiarlo dalla dashboard di Bypass."
+  },
+  "releases": {
+    "card": {
+      "album": "Nuovo album",
+      "single": "Nuovo singolo",
+      "ep": "Nuovo EP",
+      "compilation": "Nuova compilation",
+      "feature": "Nuovo featuring",
+      "prerelease": "In arrivo",
+      "outOn": "Esce il {date}",
+      "released": "Uscito il {date}",
+      "tracks": "Brani: {count}",
+      "moreVersions": "+{count} altre versioni",
+      "digestTitle": "{count} nuove uscite dagli artisti che segui",
+      "andMore": "…e altri {count}",
+      "play": "Riproduci",
+      "follow": "Segui",
+      "mute": "Silenzia artista",
+      "openInbox": "Apri inbox",
+      "spotify": "Spotify",
+      "footer": "Avvisi uscite di Bypass · /releases per gestirli"
+    },
+    "description": "Segui gli artisti e ricevi avvisi quando pubblicano nuova musica",
+    "sub": {
+      "follow": "Segui un artista per sapere delle sue nuove uscite",
+      "unfollow": "Smetti di seguire un artista",
+      "list": "Vedi gli artisti che segui e modifica i loro avvisi",
+      "latest": "Nuova musica dagli artisti che segui",
+      "alerts": "Attiva o disattiva i DM sulle uscite"
+    },
+    "opt": {
+      "artist": "Nome dell'artista o link artista Spotify",
+      "followed": "Un artista che segui",
+      "dm": "Invia gli avvisi sulle uscite in DM"
+    },
+    "followed": "🔔 Ora segui **{artist}**.",
+    "alreadyFollowing": "Segui già **{artist}**.",
+    "latestRelease": "Ultima uscita: {name} · {date}",
+    "noLatest": "Ancora nessuna uscita trovata.",
+    "hintDm": "Ti scriverò in DM quando pubblicherà qualcosa di nuovo.",
+    "hintDmOff": "I DM sulle uscite sono disattivati. Attivali con /releases alerts.",
+    "hintPush": "Vuoi anche gli avvisi nel browser? Attivali su {url}",
+    "unfollowed": "Non segui più **{artist}**.",
+    "notFollowing": "Non segui quell'artista.",
+    "notFound": "Non ho trovato quell'artista su Spotify. Scegline uno dalla lista o incolla il suo link Spotify.",
+    "limit": "Puoi seguire fino a {limit} artisti. Smetti prima di seguirne qualcuno.",
+    "unavailable": "Spotify non risponde al momento. Riprova tra un minuto.",
+    "empty": "Non segui ancora nessun artista. Usa /releases follow per aggiungerne uno.",
+    "suggestTitle": "Artisti che ascolti spesso. Tocca per seguirli:",
+    "listTitle": "Artisti che segui ({count}/{limit})",
+    "latestTitle": "Nuova musica dagli artisti che segui",
+    "latestEmpty": "Niente di nuovo dagli artisti che segui negli ultimi 30 giorni.",
+    "dmOn": "🔔 DM sulle uscite attivati.",
+    "dmOff": "🔕 DM sulle uscite disattivati. Puoi comunque vedere le nuove uscite su {url}",
+    "dmBlocked": "⚠️ Non riesco a scriverti in DM. Consenti i DM dai membri del server (menu del server → Impostazioni privacy), oppure attiva gli avvisi nel browser su {url}",
+    "muted": "🔕 Hai silenziato {artists}. Non riceverai avvisi per loro.",
+    "unmuted": "🔔 Avvisi per {artists} riattivati.",
+    "mutedTag": "silenziato",
+    "manageTitle": "Avvisi per {artist}",
+    "manageHint": "Scegli di cosa vuoi essere avvisato.",
+    "filters": {
+      "albums": "Album",
+      "singles": "Singoli ed EP",
+      "compilations": "Compilation",
+      "features": "Featuring"
+    },
+    "playInServer": "Ascolta su Spotify: {url}\nPer farlo sentire a tutti, usa /play con quel link in un server.",
+    "playUnknown": "Quell'uscita non è più disponibile.",
+    "trackNoArtist": "Non sono riuscito ad associare questo brano a un artista Spotify.",
+    "undo": "Annulla",
+    "undone": "Fatto. Non segui più **{artist}**.",
+    "manage": "Gestisci",
+    "unfollowButton": "Non seguire più",
+    "muteButton": "Silenzia",
+    "unmuteButton": "Riattiva",
+    "dmButtonOn": "Avvisi DM: attivi",
+    "dmButtonOff": "Avvisi DM: disattivi",
+    "openDashboard": "Apri dashboard",
+    "pickArtist": "Quale artista vuoi seguire?",
+    "error": "Qualcosa è andato storto con gli avvisi sulle uscite. Riprova tra un attimo."
+  },
+  "releasefeed": {
+    "description": "Pubblica le nuove uscite degli artisti scelti in un canale del server",
+    "sub": {
+      "channel": "Scegli il canale dove pubblicare le nuove uscite",
+      "follow": "Aggiungi un artista al feed uscite di questo server",
+      "unfollow": "Rimuovi un artista dal feed uscite di questo server",
+      "list": "Vedi il feed uscite di questo server",
+      "test": "Pubblica una scheda di prova nel canale del feed",
+      "off": "Metti in pausa il feed uscite di questo server"
+    },
+    "opt": {
+      "channel": "Canale testuale per i post delle nuove uscite",
+      "role": "Ruolo da menzionare a ogni post (facoltativo)",
+      "artist": "Nome dell'artista o link artista Spotify",
+      "followed": "Un artista nel feed di questo server"
+    },
+    "channelSet": "📣 Le nuove uscite verranno pubblicate in {channel}.",
+    "roleSet": "Ogni post menzionerà {role}.",
+    "followed": "📣 **{artist}** è stato aggiunto al feed uscite di questo server.",
+    "alreadyFollowing": "**{artist}** è già nel feed uscite di questo server.",
+    "unfollowed": "**{artist}** è stato rimosso dal feed uscite di questo server.",
+    "notFollowing": "Quell'artista non è nel feed uscite di questo server.",
+    "limit": "Il feed di un server può seguire fino a {limit} artisti.",
+    "noChannel": "Nessun canale per il feed. Scegline uno con /releasefeed channel.",
+    "testSent": "✅ Card di prova pubblicata in {channel}.",
+    "testFailed": "Non sono riuscito a pubblicare in {channel}: {reason}",
+    "off": "⏸️ Il feed delle uscite è in pausa. Riattivalo con /releasefeed channel.",
+    "listTitle": "Feed delle uscite ({count}/{limit})",
+    "channelLine": "Canale: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "In pausa",
+    "empty": "Ancora nessun artista nel feed. Aggiungine uno con /releasefeed follow.",
+    "lastPost": "Ultimo post: {when}",
+    "error": {
+      "missing_access": "Non riesco a vedere quel canale. Dai a Bypass il permesso Visualizza canale lì.",
+      "missing_send": "Non posso inviare messaggi in quel canale. Dai a Bypass il permesso Invia messaggi lì.",
+      "missing_embed": "Non posso incorporare link in quel canale. Dai a Bypass il permesso Incorpora link lì.",
+      "channel_gone": "Il canale del feed non esiste più. Scegline uno nuovo con /releasefeed channel.",
+      "bot_not_in_guild": "Bypass non è più in questo server.",
+      "no_channel": "Nessun canale per il feed. Scegline uno con /releasefeed channel.",
+      "failed": "Discord non ha accettato il post. Riprova tra un attimo.",
+      "not_running": "Gli avvisi delle uscite non sono attivi al momento. Riprova tra un minuto."
+    },
+    "roleNotMentionable": "⚠️ {role} non può essere pingato: rendi il ruolo menzionabile o dai a Bypass il permesso Menziona @everyone.",
+    "noEveryone": "Scegli un ruolo specifico da pingare, non @everyone.",
+    "openDashboard": "Gestisci dalla dashboard"
   }
 }

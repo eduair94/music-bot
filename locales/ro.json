@@ -265,7 +265,8 @@
       "positionInQueue": "Poziția în coadă",
       "status": "Stare",
       "tier": "Nivel"
-    }
+    },
+    "poweredBy": "⚡ Oferit de {provider}"
   },
   "seek": {
     "description": "Sari la un moment anume din piesă",
@@ -1218,7 +1219,8 @@
     "lyricsButton": "Versuri",
     "saveButton": "Salvează",
     "trackFailed": "Nu am putut reda **{title}**, trec peste. Încearcă alt link sau altă căutare.",
-    "guessRunning": "Aici rulează un joc de ghicit melodia. Playerul revine când se termină."
+    "guessRunning": "Aici rulează un joc de ghicit melodia. Playerul revine când se termină.",
+    "followButton": "Urmărește artistul"
   },
   "queueView": {
     "title": "Coadă",
@@ -2105,5 +2107,132 @@
   },
   "linkedBot": {
     "notHere": "Acest bot privat nu este activat pe acest server. Proprietarul lui poate schimba asta din dashboard-ul Bypass."
+  },
+  "releases": {
+    "card": {
+      "album": "Album nou",
+      "single": "Single nou",
+      "ep": "EP nou",
+      "compilation": "Compilație nouă",
+      "feature": "Colaborare nouă",
+      "prerelease": "În curând",
+      "outOn": "Apare pe {date}",
+      "released": "Lansat pe {date}",
+      "tracks": "Piese: {count}",
+      "moreVersions": "+{count} versiuni în plus",
+      "digestTitle": "{count} lansări noi de la artiștii pe care îi urmărești",
+      "andMore": "…și încă {count}",
+      "play": "Redă",
+      "follow": "Urmărește",
+      "mute": "Dezactivează artistul",
+      "openInbox": "Deschide inboxul",
+      "spotify": "Spotify",
+      "footer": "Alerte de lansări de la Bypass · /releases pentru gestionare"
+    },
+    "description": "Urmărește artiști și primește alerte când lansează muzică nouă",
+    "sub": {
+      "follow": "Urmărește un artist ca să afli de lansările lui noi",
+      "unfollow": "Nu mai urmări un artist",
+      "list": "Vezi artiștii pe care îi urmărești și modifică-le alertele",
+      "latest": "Muzică nouă de la artiștii pe care îi urmărești",
+      "alerts": "Activează sau dezactivează DM-urile pentru lansări"
+    },
+    "opt": {
+      "artist": "Numele artistului sau linkul Spotify al artistului",
+      "followed": "Un artist pe care îl urmărești",
+      "dm": "Trimite alertele de lansări prin DM"
+    },
+    "followed": "🔔 Îl urmărești pe **{artist}**.",
+    "alreadyFollowing": "Deja îl urmărești pe **{artist}**.",
+    "latestRelease": "Ultima: {name} · {date}",
+    "noLatest": "Nicio lansare găsită încă.",
+    "hintDm": "Îți trimit un DM când lansează ceva nou.",
+    "hintDmOff": "DM-urile pentru lansări sunt oprite. Activează-le cu /releases alerts.",
+    "hintPush": "Vrei și alerte în browser? Activează-le la {url}",
+    "unfollowed": "Nu-l mai urmărești pe **{artist}**.",
+    "notFollowing": "Nu urmărești acest artist.",
+    "notFound": "Nu am găsit acest artist pe Spotify. Alege unul din listă sau lipește linkul lui de Spotify.",
+    "limit": "Poți urmări cel mult {limit} artiști. Renunță mai întâi la unul.",
+    "unavailable": "Spotify nu răspunde acum. Încearcă din nou peste un minut.",
+    "empty": "Nu urmărești încă niciun artist. Folosește /releases follow ca să adaugi unul.",
+    "suggestTitle": "Artiști pe care îi asculți des. Atinge ca să-i urmărești:",
+    "listTitle": "Artiști pe care îi urmărești ({count}/{limit})",
+    "latestTitle": "Muzică nouă de la artiștii pe care îi urmărești",
+    "latestEmpty": "Nimic nou de la artiștii pe care îi urmărești în ultimele 30 de zile.",
+    "dmOn": "🔔 DM-urile pentru lansări sunt pornite.",
+    "dmOff": "🔕 DM-urile pentru lansări sunt oprite. Poți vedea în continuare lansările noi la {url}",
+    "dmBlocked": "⚠️ Nu-ți pot trimite DM. Permite DM-uri de la membrii serverului (meniul serverului → Setări de confidențialitate) sau activează alertele în browser la {url}",
+    "muted": "🔕 Ai dezactivat {artists}. Nu vei mai primi alerte pentru ei.",
+    "unmuted": "🔔 Alertele pentru {artists} sunt din nou active.",
+    "mutedTag": "dezactivat",
+    "manageTitle": "Alerte pentru {artist}",
+    "manageHint": "Alege despre ce vrei să afli.",
+    "filters": {
+      "albums": "Albume",
+      "singles": "Single-uri și EP-uri",
+      "compilations": "Compilații",
+      "features": "Colaborări"
+    },
+    "playInServer": "Ascultă pe Spotify: {url}\nCa s-o redai pentru toți, folosește /play cu acest link pe un server.",
+    "playUnknown": "Această lansare nu mai este disponibilă.",
+    "trackNoArtist": "Nu am putut asocia această piesă cu un artist de pe Spotify.",
+    "undo": "Anulează",
+    "undone": "Gata. Nu-l mai urmărești pe **{artist}**.",
+    "manage": "Gestionează",
+    "unfollowButton": "Nu mai urmări",
+    "muteButton": "Dezactivează",
+    "unmuteButton": "Reactivează",
+    "dmButtonOn": "Alerte prin DM: pornite",
+    "dmButtonOff": "Alerte prin DM: oprite",
+    "openDashboard": "Deschide panoul",
+    "pickArtist": "Ce artist vrei să urmărești?",
+    "error": "Ceva n-a mers cu alertele de lansări. Încearcă din nou imediat."
+  },
+  "releasefeed": {
+    "description": "Postează lansările noi ale artiștilor aleși într-un canal al serverului",
+    "sub": {
+      "channel": "Alege canalul în care se postează lansările noi",
+      "follow": "Adaugă un artist în feedul de lansări al serverului",
+      "unfollow": "Elimină un artist din feedul de lansări al serverului",
+      "list": "Vezi feedul de lansări al serverului",
+      "test": "Postează un card de test în canalul feedului",
+      "off": "Pune pe pauză feedul de lansări al serverului"
+    },
+    "opt": {
+      "channel": "Canalul text pentru postările cu lansări noi",
+      "role": "Rolul menționat la fiecare postare (opțional)",
+      "artist": "Numele artistului sau linkul Spotify al artistului",
+      "followed": "Un artist din feedul serverului"
+    },
+    "channelSet": "📣 Lansările noi vor fi postate în {channel}.",
+    "roleSet": "Fiecare postare va menționa {role}.",
+    "followed": "📣 **{artist}** a fost adăugat în feedul de lansări al serverului.",
+    "alreadyFollowing": "**{artist}** este deja în feedul de lansări al serverului.",
+    "unfollowed": "**{artist}** a fost eliminat din feedul de lansări al serverului.",
+    "notFollowing": "Acest artist nu este în feedul de lansări al serverului.",
+    "limit": "Feedul unui server poate urmări cel mult {limit} artiști.",
+    "noChannel": "Încă nu există un canal pentru feed. Alege unul cu /releasefeed channel.",
+    "testSent": "✅ Cardul de test a fost postat în {channel}.",
+    "testFailed": "Nu am putut posta în {channel}: {reason}",
+    "off": "⏸️ Feedul de lansări e pe pauză. Repornește-l cu /releasefeed channel.",
+    "listTitle": "Feed de lansări ({count}/{limit})",
+    "channelLine": "Canal: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Pe pauză",
+    "empty": "Încă nu sunt artiști în feed. Adaugă unul cu /releasefeed follow.",
+    "lastPost": "Ultima postare: {when}",
+    "error": {
+      "missing_access": "Nu pot vedea canalul ăsta. Dă-i lui Bypass permisiunea View Channel acolo.",
+      "missing_send": "Nu pot trimite mesaje în canalul ăsta. Dă-i lui Bypass permisiunea Send Messages acolo.",
+      "missing_embed": "Nu pot încorpora linkuri în canalul ăsta. Dă-i lui Bypass permisiunea Embed Links acolo.",
+      "channel_gone": "Canalul feedului nu mai există. Alege unul nou cu /releasefeed channel.",
+      "bot_not_in_guild": "Bypass nu mai este pe acest server.",
+      "no_channel": "Încă nu există un canal pentru feed. Alege unul cu /releasefeed channel.",
+      "failed": "Discord nu a acceptat postarea. Încearcă din nou peste câteva momente.",
+      "not_running": "Alertele de lansări nu funcționează acum. Încearcă din nou peste un minut."
+    },
+    "roleNotMentionable": "⚠️ {role} nu poate primi ping: fă rolul menționabil sau dă-i lui Bypass permisiunea Mention Everyone.",
+    "noEveryone": "Alege un rol anume pentru ping, nu @everyone.",
+    "openDashboard": "Gestionează din dashboard"
   }
 }
