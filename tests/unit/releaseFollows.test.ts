@@ -49,9 +49,15 @@ describe("FollowService", () => {
     expect(await follows.follow(user, A.id, "u1")).toEqual({ ok: false, reason: "limit" });
   });
 
-  it("follow rejects names and unknown artists", async () => {
-    expect(await follows.follow(user, "bad bunny", "u1")).toEqual({ ok: false, reason: "invalid" });
+  it("follow by a typed name picks the matching search result", async () => {
+    source.artists.set("x".repeat(22), { id: "x".repeat(22), name: "Bad Bunny Tribute Band", image: null, verified: false });
+    expect(await follows.follow(user, "bad bunny", "u1")).toMatchObject({ ok: true, artist: { id: A.id } });
+  });
+
+  it("follow reports unknown artists and empty input", async () => {
+    expect(await follows.follow(user, "zzzz nobody", "u1")).toEqual({ ok: false, reason: "not_found" });
     expect(await follows.follow(user, "0".repeat(22), "u1")).toEqual({ ok: false, reason: "not_found" });
+    expect(await follows.follow(user, "   ", "u1")).toEqual({ ok: false, reason: "invalid" });
   });
 
   it("follow is unavailable when the API backs off", async () => {

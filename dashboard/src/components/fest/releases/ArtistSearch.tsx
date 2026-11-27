@@ -8,7 +8,7 @@ import { Cover } from "./parts";
 
 /**
  * Search Spotify artists and follow one in a click. Pasting an
- * open.spotify.com artist link works too (the API resolves it).
+ * open.spotify.com artist link works too (/api/releases/search looks it up).
  */
 export function ArtistSearch({
   search,

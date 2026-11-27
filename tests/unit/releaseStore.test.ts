@@ -74,6 +74,10 @@ describe.runIf(enabled)(`ReleaseStore contract (${name})`, () => {
     expect(await store.insertRelease(release, now)).toBe(true);
     expect(await store.insertRelease(release, now)).toBe(false);
     expect(await store.insertRelease({ ...release, kind: "prerelease" }, now)).toBe(true);
+    // A collab found again through its second artist adds that artist.
+    expect(await store.insertRelease({ ...release, artistIds: [artist(2).id] }, now)).toBe(false);
+    const merged = await store.recentReleasesFor([artist(2).id], new Date(0));
+    expect(merged.find((r) => r.kind === "release")?.artistIds.sort()).toEqual([artist(1).id, artist(2).id].sort());
     const delivery = { releaseId: release.id, kind: "release" as const, target: "user:u1" as const, status: {} };
     expect(await store.insertDelivery(delivery, now)).toBe(true);
     expect(await store.insertDelivery(delivery, now)).toBe(false);

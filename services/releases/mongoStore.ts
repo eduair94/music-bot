@@ -153,8 +153,9 @@ export function createMongoReleaseStore(): ReleaseStore {
         await ReleaseModel.create({ ...r, detectedAt: now });
         return true;
       } catch (error) {
-        if (isDuplicate(error)) return false;
-        throw error;
+        if (!isDuplicate(error)) throw error;
+        await ReleaseModel.updateOne({ id: r.id, kind: r.kind }, { $addToSet: { artistIds: { $each: r.artistIds } } });
+        return false;
       }
     },
 
@@ -186,7 +187,10 @@ export function createMongoReleaseStore(): ReleaseStore {
       );
       if (deliveries.length === 0) return [];
       const releases = (await ReleaseModel.find({ id: { $in: [...new Set(deliveries.map((d) => d.releaseId))] } }).lean()).map((r) => strip<ReleaseRecord>(r));
-      return deliveries.map((d) => ({ ...d, release: releases.find((r) => r.id === d.releaseId && r.kind === d.kind) ?? null }));
+      return deliveries.map((d) => ({
+        ...d,
+        release: releases.find((r) => r.id === d.releaseId && r.kind === d.kind) ?? releases.find((r) => r.id === d.releaseId) ?? null
+      }));
     },
 
     async getPrefs(userId) {

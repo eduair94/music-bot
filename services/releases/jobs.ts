@@ -1,5 +1,6 @@
 import { ReleaseJobModel } from "../../models/Releases";
 import { SITE_URL } from "../../shared/links";
+import { MAX_PUSH_SUBSCRIPTIONS } from "../../shared/releases";
 import type { ChannelResult, PushPayload, ReleaseTransport } from "./notifier";
 import type { PushSender } from "./push";
 import type { ReleaseRecord, ReleaseStore } from "./types";
@@ -134,7 +135,7 @@ const TEST_PUSH: PushPayload = {
 export async function pushTestFor(deps: { store: ReleaseStore; push: PushSender | null }, userId: string): Promise<string> {
   const { store, push } = deps;
   if (!push) return "unconfigured";
-  const subs = await store.pushSubscriptions(userId);
+  const subs = (await store.pushSubscriptions(userId)).slice(0, MAX_PUSH_SUBSCRIPTIONS);
   if (subs.length === 0) return "none";
   let sent = 0;
   for (const sub of subs) {

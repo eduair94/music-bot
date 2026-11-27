@@ -56,6 +56,13 @@ describe("buildReleaseCard", () => {
     expect(ids.some((id: string) => id.startsWith("releases:mute"))).toBe(false);
   });
 
+  it("has no follow or mute button when the card names no artist id (sample card)", () => {
+    for (const surface of ["dm", "channel", "preview"] as const) {
+      const ids = buttons(buildReleaseCard([record(6, { artistIds: [] })], { surface, now: NOW }).toJSON()).map((b) => b.custom_id ?? b.url);
+      expect(ids.some((id: string) => /^releases:(follow|mute):/.test(id))).toBe(false);
+    }
+  });
+
   it("future release says when it comes out", () => {
     const json = buildReleaseCard([record(2, { date: "2026-12-05T00:00:00Z", kind: "prerelease", type: "ALBUM" })], { surface: "dm", now: NOW }).toJSON();
     expect(text(json)).toMatch(/Out <t:\d+:D>/);

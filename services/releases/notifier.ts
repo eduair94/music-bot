@@ -1,5 +1,5 @@
 import { SITE_URL } from "../../shared/links";
-import { filterAllows, type DeliveryTarget, type FeedErrorCode } from "../../shared/releases";
+import { deliveryKind, filterAllows, MAX_PUSH_SUBSCRIPTIONS, type DeliveryTarget, type FeedErrorCode } from "../../shared/releases";
 import type { DeliveryRecord, FeedRecord, PushSubRecord, ReleaseRecord, ReleaseStore } from "./types";
 import { releaseRecordFor, type DetectedRelease, type ReleaseSink } from "./watcher";
 
@@ -95,7 +95,9 @@ export class ReleaseNotifier implements ReleaseSink {
 
     for (const detection of detected) {
       const release: ReleaseRecord = { ...releaseRecordFor(detection), detectedAt: now };
-      const follows = await store.followersOf(release.artistIds);
+      // A feature is news only for followers of the featured artist; the other
+      // artists' followers hear about it as that artist's own release.
+      const follows = await store.followersOf(release.kind === "feature" ? [detection.artistId] : release.artistIds);
       for (const follow of follows) {
         if (follow.muted || !filterAllows(follow.filters, release, release.kind)) continue;
         let target: DeliveryTarget;
@@ -107,7 +109,7 @@ export class ReleaseNotifier implements ReleaseSink {
           if (!feed?.enabled || !feed.channelId) continue;
           target = `channel:${feed.channelId}`;
         }
-        if (!(await store.insertDelivery({ releaseId: release.id, kind: release.kind, target, status: {} }, now))) continue;
+        if (!(await store.insertDelivery({ releaseId: release.id, kind: deliveryKind(release.kind), target, status: {} }, now))) continue;
         if (feed) {
           const entry = perChannel.get(feed.channelId!) ?? { feed, releases: [] };
           entry.releases.push(release);
@@ -140,7 +142,7 @@ export class ReleaseNotifier implements ReleaseSink {
 
   private async setStatus(releases: ReleaseRecord[], target: DeliveryTarget, status: DeliveryRecord["status"]): Promise<void> {
     for (const release of releases) {
-      await this.deps.store.setDeliveryStatus(release.id, release.kind, target, status).catch(() => {});
+      await this.deps.store.setDeliveryStatus(release.id, deliveryKind(release.kind), target, status).catch(() => {});
     }
   }
 
@@ -175,7 +177,7 @@ export class ReleaseNotifier implements ReleaseSink {
     }
 
     if (prefs.push) {
-      const subs = await store.pushSubscriptions(userId);
+      const subs = (await store.pushSubscriptions(userId)).slice(0, MAX_PUSH_SUBSCRIPTIONS);
       for (const group of groups) {
         let delivered = 0;
         const payload = pushPayloadFor(group);

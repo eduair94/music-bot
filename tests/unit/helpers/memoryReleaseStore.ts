@@ -105,7 +105,11 @@ export class MemoryReleaseStore implements ReleaseStore {
   }
 
   async insertRelease(r: Omit<ReleaseRecord, "detectedAt">, now: Date): Promise<boolean> {
-    if (this.releases.some((x) => x.id === r.id && x.kind === r.kind)) return false;
+    const existing = this.releases.find((x) => x.id === r.id && x.kind === r.kind);
+    if (existing) {
+      existing.artistIds = [...new Set([...existing.artistIds, ...r.artistIds])];
+      return false;
+    }
     this.releases.push({ ...clone(r), detectedAt: now });
     return true;
   }
@@ -135,7 +139,10 @@ export class MemoryReleaseStore implements ReleaseStore {
         .filter((d) => d.target === `user:${userId}` && d.createdAt >= since)
         .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
         .slice(0, limit)
-        .map((d) => ({ ...d, release: this.releases.find((r) => r.id === d.releaseId && r.kind === d.kind) ?? null }))
+        .map((d) => ({
+          ...d,
+          release: this.releases.find((r) => r.id === d.releaseId && r.kind === d.kind) ?? this.releases.find((r) => r.id === d.releaseId) ?? null
+        }))
     );
   }
 

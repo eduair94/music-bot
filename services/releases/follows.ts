@@ -28,15 +28,25 @@ export class FollowService {
     return this.deps.now?.() ?? new Date();
   }
 
-  /** `ref` = artist id, spotify:artist: URI or open.spotify.com link (names go through autocomplete first). */
+  /**
+   * `ref` = artist id, spotify:artist: URI, open.spotify.com link, or a typed
+   * name (someone pressing Enter before autocomplete answers): the exact
+   * name match among the top results wins, else the top result.
+   */
   async follow(owner: Owner, ref: string, by: string): Promise<FollowOutcome> {
     const { store, source, baseline } = this.deps;
-    const artistId = parseArtistRef(ref);
-    if (!artistId) return { ok: false, reason: "invalid" };
+    const text = ref.trim();
+    if (!text) return { ok: false, reason: "invalid" };
+    const artistId = parseArtistRef(text);
 
     let artist: ArtistSummary | null;
     try {
-      artist = await source.artist(artistId);
+      if (artistId) {
+        artist = await source.artist(artistId);
+      } else {
+        const found = await source.searchArtists(text, 5);
+        artist = found.find((a) => a.name.toLowerCase() === text.toLowerCase()) ?? found[0] ?? null;
+      }
     } catch (error) {
       if (error instanceof ApiBackoff) return { ok: false, reason: "unavailable" };
       throw error;

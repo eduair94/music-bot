@@ -9,6 +9,8 @@ import type { FollowOutcome } from "./follows";
 import type { FeedRecord, FollowRecord, PrefsRecord, ReleaseRecord } from "./types";
 
 export const LIST_PAGE_SIZE = 5;
+/** Discord drops autocomplete answers after 3 s. */
+const AUTOCOMPLETE_TIMEOUT_MS = 2500;
 const FEED_LINES = 15;
 const FILTER_KEYS: (keyof ReleaseFilters)[] = ["albums", "singles", "compilations", "features"];
 const DASHBOARD_URL = `${SITE_URL}/releases`;
@@ -180,14 +182,15 @@ export async function artistAutocomplete(query: string, source: ReleaseSource): 
   const linked = parseArtistRef(text);
   if (linked) return [{ name: truncate(`🔗 ${text}`, 100), value: linked }];
   try {
-    const artists = await source.searchArtists(text, 10);
+    const artists = await source.searchArtists(text, 10, AUTOCOMPLETE_TIMEOUT_MS);
     return artists.slice(0, 25).map((a) => ({ name: truncate(`${a.name}${a.verified ? " ✔" : ""}`, 100), value: a.id }));
   } catch {
     return [];
   }
 }
 
-const FEED_LIST_MAX = 25;
+/** Lines in the feed view; with one link each they stay well under the 4000-character text limit. */
+const FEED_LIST_MAX = 15;
 
 /** A server's release feed: channel, ping, status, artists. */
 export function buildFeedView(guildId: string, feed: FeedRecord | null, follows: (FollowRecord & { latest: ReleaseSummary | null })[]): ContainerBuilder {
@@ -208,7 +211,10 @@ export function buildFeedView(guildId: string, feed: FeedRecord | null, follows:
   if (follows.length === 0) {
     container.addTextDisplayComponents((t) => t.setContent(i18n.__("releasefeed.empty")));
   } else {
-    const lines = follows.slice(0, FEED_LIST_MAX).map((f) => `• **[${linkLabel(f.artistName, 50)}](${artistUrl(f.artistId)})** — ${latestLine(f.latest)}`);
+    const lines = follows.slice(0, FEED_LIST_MAX).map((f) => {
+      const latest = f.latest ? `**${safeText(f.latest.name, 50)}** · ${unixDate(f.latest.date) ?? "—"}` : i18n.__("releases.noLatest");
+      return `• [${linkLabel(f.artistName, 50)}](${artistUrl(f.artistId)}) — ${latest}`;
+    });
     if (follows.length > FEED_LIST_MAX) lines.push(`-# ${i18n.__mf("releases.card.andMore", { count: follows.length - FEED_LIST_MAX })}`);
     container.addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
   }
@@ -218,4 +224,9 @@ export function buildFeedView(guildId: string, feed: FeedRecord | null, follows:
     )
   );
   return container;
+}
+
+/** Artist names for replies, from the stored follows (no API call before answering). */
+export function followNames(follows: Pick<FollowRecord, "artistId" | "artistName">[], ids: string[]): string {
+  return ids.map((id) => safeText(follows.find((f) => f.artistId === id)?.artistName ?? id, 60)).join(", ");
 }

@@ -1,4 +1,5 @@
 import webpush from "web-push";
+import { isPushEndpointAllowed } from "../../shared/releases";
 import type { PushPayload, PushResult } from "./notifier";
 import type { PushSubRecord } from "./types";
 
@@ -18,6 +19,8 @@ export function createPushSender(env: NodeJS.ProcessEnv = process.env): PushSend
   if (!publicKey || !privateKey || !subject) return null;
   const vapidDetails = { subject, publicKey, privateKey };
   return async (sub, payload) => {
+    // Never POST anywhere but a browser push service; drop anything else.
+    if (!isPushEndpointAllowed(sub.endpoint)) return "gone";
     try {
       await webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, JSON.stringify(payload), {
         vapidDetails,

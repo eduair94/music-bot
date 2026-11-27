@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseFeedPatch, parseFollowBody, parsePrefsPatch, parsePushSubscription } from "./releases-input";
+import { parseFeedPatch, parseFollowBody, parsePrefsPatch, parsePushSubscription, resolveArtistQuery } from "./releases-input";
 
 const key = "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM";
 
@@ -12,6 +12,7 @@ describe("parsePushSubscription", () => {
 
   it("rejects http endpoints, missing or junk keys and oversized input", () => {
     expect(parsePushSubscription({ endpoint: "http://x/y", keys: { p256dh: key, auth: "abc" } })).toBeNull();
+    expect(parsePushSubscription({ endpoint: "https://10.0.0.5/internal", keys: { p256dh: key, auth: "abc" } })).toBeNull();
     expect(parsePushSubscription({ endpoint: "https://x/y" })).toBeNull();
     expect(parsePushSubscription({ endpoint: "https://x/y", keys: { p256dh: "not base64!", auth: "abc" } })).toBeNull();
     expect(parsePushSubscription({ endpoint: `https://x/${"a".repeat(1100)}`, keys: { p256dh: key, auth: "abc" } })).toBeNull();
@@ -48,5 +49,19 @@ describe("parseFeedPatch", () => {
     expect(parseFeedPatch({ channelId: "abc" })).toBeNull();
     expect(parseFeedPatch({ follow: "name" })).toBeNull();
     expect(parseFeedPatch({})).toBeNull();
+  });
+});
+
+describe("resolveArtistQuery", () => {
+  const A = { id: "4q3ewBCX7sLwd24euuV69X", name: "Bad Bunny", image: null, verified: true };
+  const deps = { search: async () => [{ ...A, id: "x".repeat(22), name: "Bvlly" }], lookup: async (id: string) => (id === A.id ? A : null) };
+
+  it("looks pasted links up instead of searching their text", async () => {
+    expect(await resolveArtistQuery(`https://open.spotify.com/intl-es/artist/${A.id}?si=1`, deps)).toEqual([A]);
+    expect(await resolveArtistQuery(`spotify:artist:${"0".repeat(22)}`, deps)).toEqual([]);
+  });
+
+  it("searches plain text", async () => {
+    expect((await resolveArtistQuery("bad bunny", deps))[0].name).toBe("Bvlly");
   });
 });

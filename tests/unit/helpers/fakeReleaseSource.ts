@@ -21,7 +21,7 @@ export class FakeReleaseSource implements ReleaseSource {
     }
   }
 
-  async searchArtists(query: string): Promise<ArtistSummary[]> {
+  async searchArtists(query: string, _limit?: number, _timeoutMs?: number): Promise<ArtistSummary[]> {
     this.calls.push(`search:${query}`);
     this.maybeFail();
     const q = query.toLowerCase();

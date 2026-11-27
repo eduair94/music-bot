@@ -15,6 +15,7 @@ import {
   DEFAULT_FILTERS,
   INBOX_DAYS,
   LIMITS,
+  MAX_PUSH_SUBSCRIPTIONS,
   parseArtistOverview,
   parseArtistRef,
   parseArtistSearch,
@@ -186,7 +187,7 @@ export async function inbox(userId: string, limit: number) {
   const releases = await ReleaseModel.find({ id: { $in: [...new Set(deliveries.map((d) => d.releaseId))] } }).lean<any[]>();
   return deliveries
     .map((d) => {
-      const r = releases.find((x) => x.id === d.releaseId && x.kind === d.kind);
+      const r = releases.find((x) => x.id === d.releaseId && x.kind === d.kind) ?? releases.find((x) => x.id === d.releaseId);
       if (!r) return null;
       const { _id, ...release } = r;
       return { release, createdAt: new Date(d.createdAt).toISOString(), status: d.status ?? {} };
@@ -201,6 +202,9 @@ export async function savePushSubscription(userId: string, sub: { endpoint: stri
     { $set: { userId, keys: sub.keys, userAgent: userAgent?.slice(0, 300) ?? null, failures: 0 }, $setOnInsert: { createdAt: new Date() } },
     { upsert: true }
   );
+  // Keep the newest few browsers per user; older subscriptions are dropped.
+  const extra = await PushSubscriptionModel.find({ userId }, { _id: 1 }).sort({ createdAt: -1 }).skip(MAX_PUSH_SUBSCRIPTIONS).lean<{ _id: unknown }[]>();
+  if (extra.length) await PushSubscriptionModel.deleteMany({ _id: { $in: extra.map((x) => x._id) } });
   await updatePrefs(userId, { push: true });
 }
 

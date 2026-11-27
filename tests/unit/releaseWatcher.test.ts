@@ -69,6 +69,15 @@ describe("ReleaseWatcher", () => {
     expect(store.releases).toHaveLength(0);
   });
 
+  it("does not mark an artist baselined when the API returned no counts", async () => {
+    await followA();
+    source.countsById.delete(A.id);
+    await watcher.tick();
+    const rec = await store.getTracked(A.id);
+    expect(rec!.baselined).toBe(false);
+    expect(rec!.failures).toBe(1);
+  });
+
   it("unchanged counts skip the detail fetch", async () => {
     await followA();
     await watcher.tick();

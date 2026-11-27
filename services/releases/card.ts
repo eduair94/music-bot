@@ -63,7 +63,9 @@ function single(release: ReleaseRecord, surface: CardSurface, now: Date): Contai
   if (isHttpUrl(release.url)) {
     row.push(new ButtonBuilder().setStyle(ButtonStyle.Link).setURL(release.url).setLabel(i18n.__("releases.card.spotify")));
   }
-  if (surface === "dm") {
+  if (!release.artistIds.length) {
+    // Sample / preview card without a real artist: nothing to follow or mute.
+  } else if (surface === "dm") {
     row.push(
       new ButtonBuilder().setCustomId(`releases:mute:${cardArtistIds(release)}`).setEmoji("🔕").setLabel(i18n.__("releases.card.mute")).setStyle(ButtonStyle.Secondary)
     );

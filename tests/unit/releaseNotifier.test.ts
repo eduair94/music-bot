@@ -165,6 +165,27 @@ describe("ReleaseNotifier", () => {
     expect(transport.dms.map((d) => d.userId).sort()).toEqual(["u1", "u2"]);
   });
 
+  it("a feature reaches only followers of the featured artist who want features, once per person", async () => {
+    await follow("user", "u1", B);
+    await follow("user", "u1", A, { filters: { ...DEFAULT_FILTERS, features: true } });
+    await follow("user", "u3", B, { filters: { ...DEFAULT_FILTERS, features: true } });
+    await follow("user", "u4", A);
+    await follow("user", "u5", A, { filters: { ...DEFAULT_FILTERS, features: true } });
+    const own = rel(9, { artists: [B] });
+    await notifier.notify(await stored(detected(own, B.id, "release")));
+    await notifier.notify(await stored(detected({ ...own, artists: [B, A] }, A.id, "feature")));
+    const count = (u: string) => transport.dms.filter((d) => d.userId === u).length;
+    expect([count("u1"), count("u3"), count("u4"), count("u5")]).toEqual([1, 1, 0, 1]);
+  });
+
+  it("sends push to at most 10 browsers per user", async () => {
+    await follow("user", "u1", A);
+    await store.updatePrefs("u1", { push: true });
+    for (let i = 0; i < 12; i++) store.subs.push({ userId: "u1", endpoint: `https://fcm.googleapis.com/fcm/send/${i}`, keys: { p256dh: "k", auth: "a" }, userAgent: null, failures: 0 });
+    await notifier.notify(await stored(detected(rel(1))));
+    expect(transport.pushes).toHaveLength(10);
+  });
+
   it("passes the user's stored locale to DMs", async () => {
     await follow("user", "u1", A);
     await store.updatePrefs("u1", { locale: "es-ES" });

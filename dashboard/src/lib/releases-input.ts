@@ -1,4 +1,4 @@
-import { parseArtistRef, sanitizeFilters, type ReleaseFilters } from "../../../shared/releases";
+import { isPushEndpointAllowed, parseArtistRef, sanitizeFilters, type ArtistSummary, type ReleaseFilters } from "../../../shared/releases";
 
 /**
  * Request body parsing for the release alert routes. Pure (no I/O) so it can
@@ -25,11 +25,8 @@ export function parsePushSubscription(body: unknown): PushSubscriptionInput | nu
   const p256dh = typeof keys?.p256dh === "string" ? keys.p256dh : "";
   const auth = typeof keys?.auth === "string" ? keys.auth : "";
   if (!endpoint || endpoint.length > 1000 || !p256dh || !auth || p256dh.length > 200 || auth.length > 100) return null;
-  try {
-    if (new URL(endpoint).protocol !== "https:") return null;
-  } catch {
-    return null;
-  }
+  // The bot POSTs to this URL: only real browser push services.
+  if (!isPushEndpointAllowed(endpoint)) return null;
   if (!B64URL.test(p256dh) || !B64URL.test(auth)) return null;
   return { endpoint, keys: { p256dh, auth } };
 }
@@ -88,4 +85,15 @@ export function parseFeedPatch(body: unknown): FeedPatch | null {
     }
   }
   return Object.keys(out).length ? out : null;
+}
+
+/** Search box input: a pasted Spotify artist link is looked up, anything else searched as text. */
+export async function resolveArtistQuery(
+  q: string,
+  deps: { search: (q: string) => Promise<ArtistSummary[]>; lookup: (id: string) => Promise<ArtistSummary | null> }
+): Promise<ArtistSummary[]> {
+  const id = parseArtistRef(q);
+  if (!id) return deps.search(q);
+  const artist = await deps.lookup(id);
+  return artist ? [artist] : [];
 }

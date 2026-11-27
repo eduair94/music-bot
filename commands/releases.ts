@@ -17,7 +17,7 @@ import { dispatchPlay } from "../services/fleet/dispatcher";
 import { PlayHistoryService } from "../services/playHistory";
 import { releases } from "../services/releases";
 import { RELEASE_ACCENT } from "../services/releases/card";
-import { artistAutocomplete, buildArtistControls, buildFollowedReply, buildFollowList, buildLatestFeed } from "../services/releases/views";
+import { artistAutocomplete, buildArtistControls, buildFollowedReply, buildFollowList, buildLatestFeed, followNames } from "../services/releases/views";
 import type { Owner } from "../services/releases/follows";
 import type { PrefsRecord } from "../services/releases/types";
 import { SpotifyService } from "../services/spotify";
@@ -93,11 +93,6 @@ async function followAndReply(interaction: ChatInputCommandInteraction | Compone
 
 // ------------------------------------------------------------- components
 
-async function names(ids: string[]): Promise<string> {
-  const { source } = releases();
-  const found = await Promise.all(ids.map((id) => source.artist(id).catch(() => null)));
-  return found.map((a, i) => safeText(a?.name ?? ids[i], 60)).join(", ");
-}
 
 async function playRelease(interaction: ButtonInteraction, releaseId: string): Promise<unknown> {
   const url = `https://open.spotify.com/album/${releaseId}`;
@@ -177,8 +172,9 @@ registerComponentHandler("releases", async (interaction, args) => {
     case "undo":
     case "unfollow": {
       if (!isSpotifyId(target ?? "")) return;
+      const before = await store.listFollows("user", userId);
       const removed = await follows.unfollow(me(userId), target);
-      const artist = await names([target]);
+      const artist = followNames(before, [target]);
       if (!removed) return interaction.reply({ content: i18n.__("releases.notFollowing"), flags: EPHEMERAL });
       const content = action === "undo" ? i18n.__mf("releases.undone", { artist }) : i18n.__mf("releases.unfollowed", { artist });
       if (interaction.message.flags.has(V2)) return interaction.update({ components: [note(content)], allowedMentions: NO_PINGS } as any);
@@ -193,11 +189,12 @@ registerComponentHandler("releases", async (interaction, args) => {
       for (const id of ids) if (await follows.setMuted(me(userId), id, muted)) changed.push(id);
       if (changed.length === 0) return interaction.reply({ content: i18n.__("releases.notFollowing"), flags: EPHEMERAL });
       // From the manage panel: redraw it. From a DM card: answer privately.
-      const follow = (await store.listFollows("user", userId)).find((f) => f.artistId === changed[0]);
+      const mine = await store.listFollows("user", userId);
+      const follow = mine.find((f) => f.artistId === changed[0]);
       if (interaction.message.flags.has(EPHEMERAL) && follow && changed.length === 1) {
         return interaction.update({ components: [buildArtistControls(follow)], allowedMentions: NO_PINGS } as any);
       }
-      const artists = await names(changed);
+      const artists = followNames(mine, changed);
       return interaction.reply({ content: i18n.__mf(muted ? "releases.muted" : "releases.unmuted", { artists }), flags: EPHEMERAL, allowedMentions: NO_PINGS });
     }
 
@@ -279,11 +276,12 @@ const command: Command = {
           return await followAndReply(interaction, interaction.options.getString("artist", true));
         case "unfollow": {
           const ref = interaction.options.getString("artist", true);
-          const artistId = isSpotifyId(ref) ? ref : (await releases().store.listFollows("user", userId)).find((f) => f.artistName.toLowerCase() === ref.toLowerCase())?.artistId;
+          const mine = await releases().store.listFollows("user", userId);
+          const artistId = isSpotifyId(ref) ? ref : mine.find((f) => f.artistName.toLowerCase() === ref.toLowerCase())?.artistId;
           if (!artistId || !(await releases().follows.unfollow(me(userId), artistId))) {
             return await interaction.editReply({ content: i18n.__("releases.notFollowing") });
           }
-          return await interaction.editReply({ content: i18n.__mf("releases.unfollowed", { artist: await names([artistId]) }), allowedMentions: NO_PINGS });
+          return await interaction.editReply({ content: i18n.__mf("releases.unfollowed", { artist: followNames(mine, [artistId]) }), allowedMentions: NO_PINGS });
         }
         case "list": {
           const prefs = await touchPrefs(userId, interaction.locale);

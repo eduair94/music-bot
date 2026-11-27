@@ -32,8 +32,8 @@ export interface AlbumDate {
 
 /** What the watcher, commands and follow flows need from the Spotify API. */
 export interface ReleaseSource {
-  /** Cached 10 min per query (not a fresh call). */
-  searchArtists(query: string, limit?: number): Promise<ArtistSummary[]>;
+  /** Cached 10 min per query (not a fresh call). `timeoutMs` shortens it (autocomplete: Discord waits 3 s). */
+  searchArtists(query: string, limit?: number, timeoutMs?: number): Promise<ArtistSummary[]>;
   artist(artistId: string): Promise<ArtistSummary | null>;
   /** Fresh: release counts, the cheap change detector. */
   counts(artistId: string): Promise<DiscographyCounts | null>;
@@ -84,10 +84,10 @@ export function createReleaseSource(get: HttpGet = defaultGet()): ReleaseSource 
   const artistCache = new Map<string, { at: number; value: ArtistSummary | null }>();
 
   /** Payload on 2xx, null on other 4xx; throws ApiBackoff on 429/5xx and network errors. */
-  async function call(path: string, params: Record<string, string | number>, fresh: boolean): Promise<unknown | null> {
+  async function call(path: string, params: Record<string, string | number>, fresh: boolean, timeoutMs = TIMEOUT_MS): Promise<unknown | null> {
     let res;
     try {
-      res = await get(path, fresh ? { ...params, cache: "false" } : params, TIMEOUT_MS);
+      res = await get(path, fresh ? { ...params, cache: "false" } : params, timeoutMs);
     } catch {
       throw new ApiBackoff(NETWORK_RETRY_MS);
     }
@@ -97,11 +97,11 @@ export function createReleaseSource(get: HttpGet = defaultGet()): ReleaseSource 
   }
 
   return {
-    async searchArtists(query, limit = 10) {
+    async searchArtists(query, limit = 10, timeoutMs = TIMEOUT_MS) {
       const key = `${query.trim().toLowerCase()}|${limit}`;
       const hit = searchCache.get(key);
       if (hit && Date.now() - hit.at < SEARCH_TTL_MS) return hit.value;
-      const value = parseArtistSearch(await call("/search", { q: query.trim(), type: "artists", limit }, false));
+      const value = parseArtistSearch(await call("/search", { q: query.trim(), type: "artists", limit }, false, timeoutMs));
       searchCache.set(key, { at: Date.now(), value });
       if (searchCache.size > 500) searchCache.delete(searchCache.keys().next().value as string);
       return value;

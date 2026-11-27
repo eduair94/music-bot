@@ -16,6 +16,7 @@ import {
   parseDiscographyCounts,
   parsePreRelease,
   parseReleaseList,
+  isPushEndpointAllowed,
   sanitizeFilters,
   type ReleasePrecision,
   type ReleaseSummary
@@ -166,4 +167,19 @@ describe("helpers", () => {
     expect(sanitizeFilters({ albums: false, evil: true, singles: "yes" })).toEqual({ ...DEFAULT_FILTERS, albums: false });
     expect(sanitizeFilters(null)).toEqual(DEFAULT_FILTERS);
   });
+});
+
+describe("isPushEndpointAllowed", () => {
+  it.each([
+    ["https://fcm.googleapis.com/fcm/send/abc", true],
+    ["https://updates.push.services.mozilla.com/wpush/v2/abc", true],
+    ["https://wns2-bl2p.notify.windows.com/w/?token=abc", true],
+    ["https://web.push.apple.com/abc", true],
+    ["https://169.254.169.254/latest/meta-data", false],
+    ["https://localhost:9090/api/selftest", false],
+    ["https://evil.example.com/fcm.googleapis.com", false],
+    ["https://fcm.googleapis.com.evil.com/x", false],
+    ["http://fcm.googleapis.com/fcm/send/abc", false],
+    ["not a url", false]
+  ])("%s → %s", (url, ok) => expect(isPushEndpointAllowed(url)).toBe(ok));
 });

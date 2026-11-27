@@ -30,6 +30,17 @@ describe("createReleaseSource", () => {
     expect(calls[1].params.cache).toBeUndefined();
   });
 
+  it("searches with a short timeout when asked (autocomplete)", async () => {
+    const timeouts: number[] = [];
+    const src = createReleaseSource(async (_p, _q, timeoutMs) => {
+      timeouts.push(timeoutMs);
+      return { status: 200, data: fixture("search-artists.json"), headers: {} };
+    });
+    await src.searchArtists("abc", 10, 2500);
+    await src.counts(A);
+    expect(timeouts).toEqual([2500, 10_000]);
+  });
+
   it("caches artist search for 10 minutes", async () => {
     const { calls, get } = recorder(() => ({ status: 200, data: fixture("search-artists.json") }));
     const src = createReleaseSource(get);

@@ -137,3 +137,27 @@ describe("buildFeedView", () => {
     expect(text(buildFeedView("g1", { ...feed, enabled: false }, []).toJSON())).toContain("Paused");
   });
 });
+
+describe("buildFeedView size", () => {
+  it("stays within Discord's 4000-character text limit with 50 long-named artists", async () => {
+    const { buildFeedView } = await import("../../services/releases/views");
+    const long = (n: number) =>
+      follow(n, {
+        ownerType: "guild",
+        ownerId: "g1",
+        artistName: `A Very Long Artist Name Number ${n} With Extra Words`,
+        latest: { ...latest, name: "An Extremely Long Release Title (Deluxe Edition) [Remastered 2026]" }
+      });
+    const feed = { guildId: "g1", channelId: "123456789012345678", roleId: null, enabled: true, configuredBy: "u1", lastError: null, lastPostAt: null };
+    const json = buildFeedView("g1", feed, Array.from({ length: 50 }, (_, i) => long(i))).toJSON();
+    for (const c of flatten(json).filter((x) => x.type === 10)) expect(c.content.length).toBeLessThanOrEqual(4000);
+    expect(text(json)).toContain("more");
+  });
+});
+
+describe("followNames", () => {
+  it("names artists from the stored follows, falling back to the id", async () => {
+    const { followNames } = await import("../../services/releases/views");
+    expect(followNames([follow(1), follow(2)], [follow(2).artistId, "z".repeat(22)])).toBe(`Artist 2, ${"z".repeat(22)}`);
+  });
+});

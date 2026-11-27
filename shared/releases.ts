@@ -376,3 +376,29 @@ export function sanitizeFilters(input: unknown): ReleaseFilters {
   const pick = (key: keyof ReleaseFilters) => (typeof o[key] === "boolean" ? (o[key] as boolean) : DEFAULT_FILTERS[key]);
   return { albums: pick("albums"), singles: pick("singles"), compilations: pick("compilations"), features: pick("features") };
 }
+
+// ------------------------------------------------------------ delivery
+
+/** Browsers a user may register for push; the oldest are dropped past this. */
+export const MAX_PUSH_SUBSCRIPTIONS = 10;
+
+/**
+ * Dedupe key kind for deliveries: a release and a feature are the same
+ * music for the listener, so one alert covers both; an announcement
+ * (prerelease) and the release itself stay separate.
+ */
+export function deliveryKind(kind: ReleaseKind): "release" | "prerelease" {
+  return kind === "prerelease" ? "prerelease" : "release";
+}
+
+const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /(^|\.)notify\.windows\.com$/, /(^|\.)push\.apple\.com$/];
+
+/** Only real browser push services: the bot POSTs to these URLs, so nothing else is accepted. */
+export function isPushEndpointAllowed(endpoint: string): boolean {
+  try {
+    const url = new URL(endpoint);
+    return url.protocol === "https:" && !url.port && PUSH_HOSTS.some((re) => re.test(url.hostname));
+  } catch {
+    return false;
+  }
+}

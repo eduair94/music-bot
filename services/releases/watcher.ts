@@ -44,7 +44,8 @@ const PRE_PREFIX = "pre:";
 
 /** The stored form of a detection; the notifier rebuilds it the same way. */
 export function releaseRecordFor(detected: DetectedRelease): Omit<ReleaseRecord, "detectedAt"> {
-  const artistIds = [...new Set([...detected.release.artists.map((a) => a.id), detected.artistId])];
+  // The followed artist first: cards put the first ids on their Follow/Mute buttons.
+  const artistIds = [...new Set([detected.artistId, ...detected.release.artists.map((a) => a.id)])];
   return { ...detected.release, kind: detected.kind, artistIds, variants: detected.variants.length };
 }
 
@@ -226,6 +227,9 @@ export class ReleaseWatcher {
   private async runBaseline(rec: TrackedArtistRecord, now: Date, cadence: number): Promise<void> {
     const { source, store } = this.deps;
     const counts = await source.counts(rec.artistId);
+    // No counts = the API had nothing for this artist right now; baselining on
+    // empty lists would alert their existing releases later.
+    if (!counts) throw new Error("no discography counts");
     const lists = await this.fetchLists(rec);
     const pre = await source.preRelease(rec.artistId);
     let knownFeatureIds = rec.knownFeatureIds;
@@ -305,7 +309,11 @@ export class ReleaseWatcher {
     for (const kind of ["release", "feature", "prerelease"] as const) {
       for (const group of groupVariants(found.filter((f) => f.kind === kind).map((f) => f.release))) {
         const detection: DetectedRelease = { release: group.primary, kind, artistId: rec.artistId, variants: group.variants };
-        if (await store.insertRelease(releaseRecordFor(detection), now)) detected.push(detection);
+        // A collab is found once per followed artist: the first check stores it,
+        // later ones add their artist to it and still reach their own followers
+        // (the notifier's delivery gate keeps it to one alert per person).
+        await store.insertRelease(releaseRecordFor(detection), now);
+        detected.push(detection);
       }
     }
     return detected;
