@@ -197,7 +197,9 @@ export class PlayerPanelService {
     container.addActionRowComponents((row) =>
       row.setComponents(
         new ButtonBuilder().setCustomId("player:lyrics").setEmoji("🎤").setLabel(i18n.__("player.lyricsButton")).setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId("player:save").setEmoji("💾").setLabel(i18n.__("player.saveButton")).setStyle(ButtonStyle.Secondary)
+        new ButtonBuilder().setCustomId("player:save").setEmoji("💾").setLabel(i18n.__("player.saveButton")).setStyle(ButtonStyle.Secondary),
+        // Follows the playing song's artist for the clicker (commands/releases.ts).
+        new ButtonBuilder().setCustomId("releases:followtrack").setEmoji("🔔").setLabel(i18n.__("player.followButton")).setStyle(ButtonStyle.Secondary)
       )
     );
 

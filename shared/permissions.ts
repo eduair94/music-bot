@@ -480,6 +480,7 @@ export const COMMAND_GROUPS: Readonly<Record<string, Group | null>> = Object.fre
   lyrics: "lyrics_view",
   // settings
   settings: "settings",
+  releasefeed: "settings",
   // not gated
   voteskip: null,
   queue: null,
@@ -489,6 +490,7 @@ export const COMMAND_GROUPS: Readonly<Record<string, Group | null>> = Object.fre
   history: null,
   recentlyplayed: null,
   collections: null,
+  releases: null,
   playlist: null,
   guess: null,
   say: null,

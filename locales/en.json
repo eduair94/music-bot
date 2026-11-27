@@ -1216,7 +1216,8 @@
     "lyricsButton": "Lyrics",
     "saveButton": "Save",
     "trackFailed": "Couldn't play **{title}**, skipping it. Try another link or search.",
-    "guessRunning": "A guess-the-song game is running here. The player comes back when it ends."
+    "guessRunning": "A guess-the-song game is running here. The player comes back when it ends.",
+    "followButton": "Follow artist"
   },
   "queueView": {
     "title": "Queue",
@@ -2116,6 +2117,64 @@
       "openInbox": "Open inbox",
       "spotify": "Spotify",
       "footer": "Release alerts by Bypass · /releases to manage"
-    }
+    },
+    "description": "Follow artists and get alerts when they release new music",
+    "sub": {
+      "follow": "Follow an artist to hear about their new releases",
+      "unfollow": "Stop following an artist",
+      "list": "See the artists you follow and change their alerts",
+      "latest": "New music from the artists you follow",
+      "alerts": "Turn release DMs on or off"
+    },
+    "opt": {
+      "artist": "Artist name or Spotify artist link",
+      "followed": "An artist you follow",
+      "dm": "Send release alerts by DM"
+    },
+    "followed": "🔔 You're following **{artist}**.",
+    "alreadyFollowing": "You already follow **{artist}**.",
+    "latestRelease": "Latest: {name} · {date}",
+    "noLatest": "No releases found yet.",
+    "hintDm": "I'll DM you when they release something new.",
+    "hintDmOff": "Release DMs are off. Turn them on with /releases alerts.",
+    "hintPush": "Want browser alerts too? Turn them on at {url}",
+    "unfollowed": "You no longer follow **{artist}**.",
+    "notFollowing": "You don't follow that artist.",
+    "notFound": "I couldn't find that artist on Spotify. Pick one from the list or paste their Spotify link.",
+    "limit": "You can follow up to {limit} artists. Unfollow someone first.",
+    "unavailable": "Spotify isn't answering right now. Try again in a minute.",
+    "empty": "You don't follow any artists yet. Use /releases follow to add one.",
+    "suggestTitle": "Artists you play a lot. Tap to follow:",
+    "listTitle": "Artists you follow ({count}/{limit})",
+    "latestTitle": "New music from artists you follow",
+    "latestEmpty": "Nothing new from the artists you follow in the last 30 days.",
+    "dmOn": "🔔 Release DMs are on.",
+    "dmOff": "🔕 Release DMs are off. You can still see new releases at {url}",
+    "dmBlocked": "⚠️ I can't DM you. Allow DMs from server members (server menu → Privacy Settings), or turn on browser alerts at {url}",
+    "muted": "🔕 Muted {artists}. You won't get alerts for them.",
+    "unmuted": "🔔 Alerts for {artists} are back on.",
+    "mutedTag": "muted",
+    "manageTitle": "Alerts for {artist}",
+    "manageHint": "Choose what you want to hear about.",
+    "filters": {
+      "albums": "Albums",
+      "singles": "Singles & EPs",
+      "compilations": "Compilations",
+      "features": "Features"
+    },
+    "playInServer": "Listen on Spotify: {url}\nTo play it for everyone, use /play with that link in a server.",
+    "playUnknown": "That release is no longer available.",
+    "trackNoArtist": "I couldn't match this song to a Spotify artist.",
+    "undo": "Undo",
+    "undone": "Done. You no longer follow **{artist}**.",
+    "manage": "Manage",
+    "unfollowButton": "Unfollow",
+    "muteButton": "Mute",
+    "unmuteButton": "Unmute",
+    "dmButtonOn": "DM alerts: on",
+    "dmButtonOff": "DM alerts: off",
+    "openDashboard": "Open dashboard",
+    "pickArtist": "Which artist do you want to follow?",
+    "error": "Something went wrong with release alerts. Try again in a moment."
   }
 }

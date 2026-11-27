@@ -61,6 +61,8 @@ export interface SpotifyTrack {
   name: string;
   artist: string;
   artists: string[];
+  /** Spotify artist ids, in the same order as `artists`. */
+  artistIds: string[];
   albumName: string;
   albumArt: string | null;
   albumArtSmall: string | null;
@@ -257,6 +259,9 @@ export class SpotifyService {
       name: data.name,
       artist,
       artists,
+      artistIds: (data.artists?.items || [])
+        .map((a) => /^spotify:artist:([0-9A-Za-z]{22})$/.exec(a.uri ?? "")?.[1])
+        .filter((id): id is string => Boolean(id)),
       albumName: data.albumOfTrack?.name || "Unknown Album",
       albumArt,
       albumArtSmall,
