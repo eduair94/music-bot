@@ -4,7 +4,7 @@ import { AlertTriangle, BellRing, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { currentSubscription, disableBrowserAlerts, enableBrowserAlerts, permission, pushSupported } from "@/lib/push-client";
 import { useToast } from "../Toast";
-import { Button, Switch } from "../ui";
+import { Button, Select, Switch } from "../ui";
 import type { ReleasesApi } from "./useReleases";
 
 type BrowserState = "loading" | "on" | "off" | "blocked" | "unsupported" | "unconfigured";
@@ -134,9 +134,8 @@ export function AlertSettings({ api }: { api: ReleasesApi }) {
             />
         </AlertRow>
         <AlertRow stacked label="Group alerts" hint="When several releases land at once, send one message instead of many.">
-          <select
+          <Select
             aria-label="Group alerts threshold"
-            className="h-10 w-full rounded-[4px] border border-ink bg-paper px-3 text-sm text-ink"
             value={prefs?.digestThreshold ?? 4}
             disabled={!prefs}
             onChange={(e) => void api.setPrefs({ digestThreshold: Number(e.target.value) })}
@@ -146,7 +145,7 @@ export function AlertSettings({ api }: { api: ReleasesApi }) {
                 From {n} releases
               </option>
             ))}
-          </select>
+          </Select>
         </AlertRow>
       </div>
       {prefs && prefs.browsers > 1 ? (

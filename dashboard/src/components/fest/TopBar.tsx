@@ -56,6 +56,7 @@ const GUILD_TABS = [
   { href: "/player", label: "Player" },
   { href: "/permissions", label: "Permissions" },
   { href: "/settings", label: "Settings" },
+  { href: "/releases", label: "Releases" },
   { href: "/activity", label: "Activity" },
 ];
 
