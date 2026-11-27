@@ -340,6 +340,14 @@ export class Bot {
       console.error("⚠️ Metrics snapshot service failed to start:", error);
     }
 
+    // Artist release alerts: watcher, notifier and dashboard test jobs
+    try {
+      const { startReleases } = await import("../services/releases");
+      startReleases(this.client);
+    } catch (error) {
+      console.error("⚠️ Release alerts failed to start:", error);
+    }
+
     // Server counts and command lists for bot listing sites (top.gg, …)
     try {
       const { BotListService } = await import("../services/botLists");

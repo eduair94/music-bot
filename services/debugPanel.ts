@@ -128,8 +128,19 @@ export class DebugPanel {
   }
 
   // ── Self-contained HTML page ─────────────────────────────
-  /** action=play|state|stop|skip; guild, voice, text, query, autoplay=1. */
+  /** action=play|state|stop|skip; guild, voice, text, query, autoplay=1. action=release_check&artist=<id>: check one followed artist now. */
   private async selfTest(q: Record<string, string>): Promise<unknown> {
+    if (q.action === "release_check") {
+      const { releases } = await import("./releases");
+      const rt = releases();
+      if (!rt.watcher) throw new Error("release watcher is not running on this instance");
+      const detected = await rt.watcher.checkNow(q.artist);
+      return {
+        detected: detected.map((d) => ({ id: d.release.id, name: d.release.name, kind: d.kind, variants: d.variants.length })),
+        tracked: await rt.store.getTracked(q.artist)
+      };
+    }
+
     const { DiscordPlayerService } = await import("./discordPlayer");
     const service = DiscordPlayerService.getInstance();
     const guild = this.client?.guilds.cache.get(q.guild);
