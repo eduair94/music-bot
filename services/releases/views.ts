@@ -6,7 +6,7 @@ import { i18n } from "../../utils/i18n";
 import type { ReleaseSource } from "./api";
 import { RELEASE_ACCENT } from "./card";
 import type { FollowOutcome } from "./follows";
-import type { FollowRecord, PrefsRecord, ReleaseRecord } from "./types";
+import type { FeedRecord, FollowRecord, PrefsRecord, ReleaseRecord } from "./types";
 
 export const LIST_PAGE_SIZE = 5;
 const FEED_LINES = 15;
@@ -185,4 +185,37 @@ export async function artistAutocomplete(query: string, source: ReleaseSource): 
   } catch {
     return [];
   }
+}
+
+const FEED_LIST_MAX = 25;
+
+/** A server's release feed: channel, ping, status, artists. */
+export function buildFeedView(guildId: string, feed: FeedRecord | null, follows: (FollowRecord & { latest: ReleaseSummary | null })[]): ContainerBuilder {
+  const container = new ContainerBuilder().setAccentColor(RELEASE_ACCENT);
+  const paused = feed && !feed.enabled ? ` · ⏸️ ${i18n.__("releasefeed.paused")}` : "";
+  container.addTextDisplayComponents((t) =>
+    t.setContent(`### 📣 ${i18n.__mf("releasefeed.listTitle", { count: follows.length, limit: LIMITS.serverArtists })}${paused}`)
+  );
+  const status: string[] = [];
+  if (feed?.channelId) status.push(i18n.__mf("releasefeed.channelLine", { channel: `<#${feed.channelId}>` }));
+  else status.push(i18n.__("releasefeed.noChannel"));
+  if (feed?.roleId) status.push(i18n.__mf("releasefeed.roleLine", { role: `<@&${feed.roleId}>` }));
+  if (feed?.lastError) status.push(`⚠️ ${i18n.__(`releasefeed.error.${feed.lastError.code}`)}`);
+  if (feed?.lastPostAt) status.push(`-# ${i18n.__mf("releasefeed.lastPost", { when: `<t:${Math.floor(new Date(feed.lastPostAt).getTime() / 1000)}:R>` })}`);
+  container.addTextDisplayComponents((t) => t.setContent(status.join("\n")));
+  container.addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small));
+
+  if (follows.length === 0) {
+    container.addTextDisplayComponents((t) => t.setContent(i18n.__("releasefeed.empty")));
+  } else {
+    const lines = follows.slice(0, FEED_LIST_MAX).map((f) => `• **[${linkLabel(f.artistName, 50)}](${artistUrl(f.artistId)})** — ${latestLine(f.latest)}`);
+    if (follows.length > FEED_LIST_MAX) lines.push(`-# ${i18n.__mf("releases.card.andMore", { count: follows.length - FEED_LIST_MAX })}`);
+    container.addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
+  }
+  container.addActionRowComponents((row) =>
+    row.setComponents(
+      new ButtonBuilder().setStyle(ButtonStyle.Link).setURL(`${SITE_URL}/servers/${guildId}/releases`).setLabel(i18n.__("releasefeed.openDashboard"))
+    )
+  );
+  return container;
 }

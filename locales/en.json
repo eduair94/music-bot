@@ -2176,5 +2176,52 @@
     "openDashboard": "Open dashboard",
     "pickArtist": "Which artist do you want to follow?",
     "error": "Something went wrong with release alerts. Try again in a moment."
+  },
+  "releasefeed": {
+    "description": "Post new releases from chosen artists in a server channel",
+    "sub": {
+      "channel": "Choose the channel where new releases are posted",
+      "follow": "Add an artist to this server's release feed",
+      "unfollow": "Remove an artist from this server's release feed",
+      "list": "See this server's release feed",
+      "test": "Post a test card in the feed channel",
+      "off": "Pause this server's release feed"
+    },
+    "opt": {
+      "channel": "Text channel for new release posts",
+      "role": "Role to ping on each post (optional)",
+      "artist": "Artist name or Spotify artist link",
+      "followed": "An artist in this server's feed"
+    },
+    "channelSet": "📣 New releases will be posted in {channel}.",
+    "roleSet": "Each post will ping {role}.",
+    "followed": "📣 **{artist}** was added to this server's release feed.",
+    "alreadyFollowing": "**{artist}** is already in this server's release feed.",
+    "unfollowed": "**{artist}** was removed from this server's release feed.",
+    "notFollowing": "That artist isn't in this server's release feed.",
+    "limit": "A server feed can follow up to {limit} artists.",
+    "noChannel": "No feed channel yet. Choose one with /releasefeed channel.",
+    "testSent": "✅ Test card posted in {channel}.",
+    "testFailed": "I couldn't post in {channel}: {reason}",
+    "off": "⏸️ The release feed is paused. Turn it back on with /releasefeed channel.",
+    "listTitle": "Release feed ({count}/{limit})",
+    "channelLine": "Channel: {channel}",
+    "roleLine": "Ping: {role}",
+    "paused": "Paused",
+    "empty": "No artists in the feed yet. Add one with /releasefeed follow.",
+    "lastPost": "Last post: {when}",
+    "error": {
+      "missing_access": "I can't see that channel. Give Bypass the View Channel permission there.",
+      "missing_send": "I can't send messages in that channel. Give Bypass the Send Messages permission there.",
+      "missing_embed": "I can't embed links in that channel. Give Bypass the Embed Links permission there.",
+      "channel_gone": "The feed channel no longer exists. Choose a new one with /releasefeed channel.",
+      "bot_not_in_guild": "Bypass is not in this server anymore.",
+      "no_channel": "No feed channel yet. Choose one with /releasefeed channel.",
+      "failed": "Discord didn't accept the post. Try again in a moment.",
+      "not_running": "Release alerts aren't running right now. Try again in a minute."
+    },
+    "roleNotMentionable": "⚠️ {role} can't be pinged: make the role mentionable or give Bypass the Mention Everyone permission.",
+    "noEveryone": "Pick a specific role to ping, not @everyone.",
+    "openDashboard": "Manage on the dashboard"
   }
 }

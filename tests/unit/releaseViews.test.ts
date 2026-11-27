@@ -115,3 +115,25 @@ describe("artistAutocomplete", () => {
     expect(await artistAutocomplete("x", source)).toEqual([]);
   });
 });
+
+describe("buildFeedView", () => {
+  const feed = { guildId: "g1", channelId: "123456789012345678", roleId: "223456789012345678", enabled: true, configuredBy: "u1", lastError: null, lastPostAt: null };
+
+  it("shows channel, role, artists and the error line", async () => {
+    const { buildFeedView } = await import("../../services/releases/views");
+    const json = buildFeedView("g1", { ...feed, lastError: { code: "missing_send", at: new Date() } }, [follow(1, { ownerType: "guild", ownerId: "g1" })]).toJSON();
+    const body = text(json);
+    expect(body).toContain("<#123456789012345678>");
+    expect(body).toContain("<@&223456789012345678>");
+    expect(body).toContain("Artist 1");
+    expect(body).toContain("Send Messages");
+    expect(body).toContain("1/50");
+    expect(ids(json)).toContain("https://music-bot.checkleaked.com/servers/g1/releases");
+  });
+
+  it("without channel shows the setup hint, and paused feeds say so", async () => {
+    const { buildFeedView } = await import("../../services/releases/views");
+    expect(text(buildFeedView("g1", null, []).toJSON())).toContain("/releasefeed channel");
+    expect(text(buildFeedView("g1", { ...feed, enabled: false }, []).toJSON())).toContain("Paused");
+  });
+});
