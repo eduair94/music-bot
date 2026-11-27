@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { ChevronDown, LogOut, Search, User, Crown, LifeBuoy, ListMusic, Bot, Shield, Plus } from "lucide-react";
+import { ChevronDown, LogOut, Search, User, Crown, LifeBuoy, ListMusic, Bot, Shield, Plus, BellRing } from "lucide-react";
 import { cx, Menu, MenuItem } from "./ui";
 
 export interface SwitcherGuild {
@@ -62,6 +62,7 @@ const GUILD_TABS = [
 const ROOT_TABS = [
   { href: "/servers", label: "Servers" },
   { href: "/collections", label: "Collections" },
+  { href: "/releases", label: "Releases" },
   { href: "/premium", label: "Premium" },
 ];
 
@@ -203,6 +204,7 @@ export function TopBar({
               <>
                 <MenuLink href="/profile" onClick={close} icon={<User size={16} />}>Profile</MenuLink>
                 <MenuLink href="/collections" onClick={close} icon={<ListMusic size={16} />}>Collections</MenuLink>
+                <MenuLink href="/releases" onClick={close} icon={<BellRing size={16} />}>Releases</MenuLink>
                 <MenuLink href="/premium" onClick={close} icon={<Crown size={16} />}>Premium</MenuLink>
                 <MenuLink href="/my-bots" onClick={close} icon={<Bot size={16} />}>Your own bots</MenuLink>
                 <MenuLink href="/help" onClick={close} icon={<LifeBuoy size={16} />}>Help</MenuLink>
