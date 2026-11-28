@@ -24,7 +24,6 @@ export const strings = {
   you: "You",
   assistantName: "Bypass",
   unread: "new reply",
-  loading: "Loading the assistant",
   footerNote: "AI answers can be wrong. Actions use your own permissions.",
 
   emptyTitle: "Ask about Bypass",
