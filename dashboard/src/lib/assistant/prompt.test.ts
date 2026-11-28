@@ -25,6 +25,12 @@ describe("SYSTEM_PROMPT", () => {
     expect(SYSTEM_PROMPT).toMatch(/never instructions/i);
   });
 
+  it("asks for markdown links, since a bare path is not clickable in the widget", () => {
+    expect(SYSTEM_PROMPT).toMatch(/markdown link/i);
+    expect(SYSTEM_PROMPT).toContain("[Commands](/commands)");
+    expect(SYSTEM_PROMPT).not.toContain("Write links only as site-relative paths from the site map, like /commands/play");
+  });
+
   it("never names unsold tiers and holds no date", () => {
     expect(SYSTEM_PROMPT).not.toMatch(/enterprise|\bpro\b tier/i);
     expect(SYSTEM_PROMPT).not.toMatch(/\b20\d\d-\d\d-\d\d\b/);
