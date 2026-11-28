@@ -5,6 +5,7 @@
  */
 
 import { freshness } from "./admin/aggregate";
+import { listeningHours, type UsagePeak, type UsageTotals } from "../../../shared/usage";
 
 export type PlayerState = "online" | "stale" | "offline";
 
@@ -20,6 +21,8 @@ export interface PlayerStatus {
   /** Seconds since the last heartbeat; null when never seen. */
   lastSeenSec: number | null;
   playing: number;
+  /** People in the voice channels this player is playing in. */
+  listeners: number;
 }
 
 export interface PublicStats {
@@ -27,8 +30,16 @@ export interface PublicStats {
   servers: number;
   /** Sum of member counts of those servers (the figure bot lists show). */
   members: number;
-  /** Songs playing right now, across online players. */
+  /** Voice channels Bypass is playing in right now, across online players (one song each). */
   playingNow: number;
+  /** People in those voice channels right now. */
+  listenersNow: number;
+  /** Most voice channels playing at the same minute since tracking began (2026-11-28); null when unknown. */
+  peakVoiceChannels: number | null;
+  /** ISO time of that peak. */
+  peakVoiceChannelsAt: string | null;
+  /** Hours people spent listening since tracking began (2026-11-28); null when unknown. */
+  listeningHours: number | null;
   /** Lifetime songs played (counted since September 2026); null when Mongo is unavailable. */
   songsPlayed: number | null;
   players: PlayerStatus[];
@@ -48,13 +59,15 @@ export interface FleetInput {
   /** memberCount from `bot:guild:<id>`. */
   guildMembers: Map<string, number>;
   songsPlayed: number | null;
+  /** All-time peak and lifetime totals from the usage tracker; null when unavailable. */
+  usage?: { peak: UsagePeak; totals: UsageTotals } | null;
   now: number;
 }
 
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
 
 export function summarizeFleet(input: FleetInput): PublicStats {
-  const { players, heartbeats, guildSets, legacyGuilds, guildMembers, songsPlayed, now } = input;
+  const { players, heartbeats, guildSets, legacyGuilds, guildMembers, songsPlayed, usage, now } = input;
 
   const union = new Set<string>();
   for (const ids of guildSets.values()) for (const id of ids) union.add(id);
@@ -67,7 +80,7 @@ export function summarizeFleet(input: FleetInput): PublicStats {
     const ts = beating && typeof hb.ts === "string" ? hb.ts : null;
     const fresh = freshness(ts, now);
     const state: PlayerState = fresh.state === "fresh" ? "online" : fresh.state === "stale" ? "stale" : "offline";
-    const queues = (beating ? hb.queues : null) as { playing?: unknown } | null;
+    const queues = (beating ? hb.queues : null) as { playing?: unknown; listeners?: unknown } | null;
     const ws = (beating ? hb.ws : null) as { ping?: unknown } | null;
     return {
       instance,
@@ -78,6 +91,7 @@ export function summarizeFleet(input: FleetInput): PublicStats {
       startedAt: beating && typeof hb.startedAt === "string" ? hb.startedAt : null,
       lastSeenSec: fresh.ageSec,
       playing: state === "online" ? num(queues?.playing) : 0,
+      listeners: state === "online" ? num(queues?.listeners) : 0,
     };
   });
 
@@ -93,6 +107,10 @@ export function summarizeFleet(input: FleetInput): PublicStats {
     servers: union.size,
     members,
     playingNow: statuses.reduce((sum, p) => sum + p.playing, 0),
+    listenersNow: statuses.reduce((sum, p) => sum + p.listeners, 0),
+    peakVoiceChannels: usage ? usage.peak.voiceChannels : null,
+    peakVoiceChannelsAt: usage?.peak.voiceChannelsAt ?? null,
+    listeningHours: usage ? listeningHours(usage.totals.listeningMinutes) : null,
     songsPlayed,
     players: statuses,
     online: statuses.filter((p) => p.state === "online").length,

@@ -2,7 +2,7 @@ import { Client } from "discord.js";
 import { MetricsSnapshot } from "../models/MetricsSnapshot";
 import { PatreonUser } from "../models/PatreonUser";
 import { DatabaseService } from "./database";
-import { DiscordPlayerService } from "./discordPlayer";
+import { backfillUsageOnce, rollupUsage } from "./usage/rollup";
 
 /**
  * MetricsSnapshotService — captures one daily metrics snapshot so the dashboard
@@ -10,6 +10,8 @@ import { DiscordPlayerService } from "./discordPlayer";
  *
  * Runs an upsert keyed by the UTC calendar day, so repeated runs within a day
  * (startup + interval) keep refining that day's numbers rather than duplicating.
+ * Each run also rolls the usage tracker's Redis counts (daily actives, voice
+ * channels, listeners) into the same rows: see services/usage/rollup.ts.
  */
 export class MetricsSnapshotService {
   private static instance: MetricsSnapshotService;
@@ -25,16 +27,23 @@ export class MetricsSnapshotService {
     return this.instance;
   }
 
-  /** Start capturing: one immediately, then every 6 hours. */
+  private retry: NodeJS.Timeout | null = null;
+
+  /** Start capturing: one immediately, again after 2 minutes (Mongo may still be connecting), then hourly. */
   public start(client: Client): void {
     this.client = client;
     void this.capture();
-    this.timer = setInterval(() => void this.capture(), 6 * 60 * 60 * 1000);
+    this.retry = setTimeout(() => void this.capture(), 2 * 60 * 1000);
+    this.retry.unref?.();
+    this.timer = setInterval(() => void this.capture(), 60 * 60 * 1000);
+    this.timer.unref?.();
   }
 
   public stop(): void {
     if (this.timer) clearInterval(this.timer);
+    if (this.retry) clearTimeout(this.retry);
     this.timer = null;
+    this.retry = null;
   }
 
   private utcDay(): string {
@@ -50,15 +59,6 @@ export class MetricsSnapshotService {
       const totalGuilds = guilds.size;
       const totalMembers = guilds.reduce((sum, g) => sum + (g.memberCount || 0), 0);
 
-      // Active = guilds with a currently-playing queue
-      let activeGuilds = 0;
-      const player = DiscordPlayerService.getInstance().getPlayer();
-      if (player) {
-        for (const node of player.nodes.cache.values()) {
-          if (node.node.isPlaying()) activeGuilds++;
-        }
-      }
-
       const [premiumUsers, founders] = await Promise.all([
         PatreonUser.countDocuments({ isPremium: true }),
         PatreonUser.countDocuments({ isFounder: true }),
@@ -70,7 +70,6 @@ export class MetricsSnapshotService {
           $set: {
             totalGuilds,
             totalMembers,
-            activeGuilds,
             premiumUsers,
             founders,
             capturedAt: new Date(),
@@ -84,6 +83,14 @@ export class MetricsSnapshotService {
       );
     } catch (error) {
       console.error("[Metrics] Snapshot capture failed:", error);
+    }
+
+    // Usage (active servers/users, voice channels, listeners): never blocks the snapshot above.
+    try {
+      await backfillUsageOnce();
+      await rollupUsage();
+    } catch (error) {
+      console.error("[Metrics] Usage rollup failed:", error);
     }
   }
 }

@@ -13,6 +13,7 @@ import { KpiGrid } from "./KpiGrid";
 import { LogsPanel } from "./LogsPanel";
 import { PremiumPanel } from "./PremiumPanel";
 import { SectionNav } from "./SectionNav";
+import { UsagePanel } from "./UsagePanel";
 import { ServersTable } from "./ServersTable";
 import { StatusStrip } from "./StatusStrip";
 import { ToastView, useToast } from "./Toast";
@@ -79,6 +80,11 @@ export default function AdminConsole() {
       <section id="growth" className="scroll-mt-28 mb-12">
         <SectionHead kicker="Acquisition" title="Growth" note="where servers come from" />
         <GrowthPanel />
+      </section>
+
+      <section id="usage" className="scroll-mt-28 mb-12">
+        <SectionHead kicker="Engagement" title="Usage" note="servers, people and voice channels using Bypass" />
+        <UsagePanel />
       </section>
 
       <section id="servers" className="scroll-mt-28 mb-12">

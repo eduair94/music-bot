@@ -54,6 +54,25 @@ Names are lowercase snake_case. Params never carry PII (no usernames, emails, ra
 
 Joins with no matching click (bot-list buttons that skip our site, Discord's "Add App", shared raw links) arrive as `source=direct` with a pseudo client id per server.
 
+## Usage: who actually uses Bypass
+
+Since 2026-11-28 every Bypass instance runs a usage tracker (`services/usage/tracker.ts`, keys and math in `shared/usage.ts`). Private (linked) bots are not counted.
+
+| Number | Definition |
+|---|---|
+| Active server | Played music or ran a command that UTC day |
+| Active user | Ran a command, requested a song, or sat in a voice channel while Bypass played there; each person once |
+| Listener | A person (not a bot) in a voice channel while Bypass was playing there, sampled every minute |
+| Voice channels live | Channels Bypass is playing in right now (paused or idle 24/7 channels don't count) |
+| Peak voice channels / listeners | Most at the same minute, summed across the fleet (all instances sample at :05 of each minute) |
+| Listening minutes | Each sampled minute adds the listeners in playing channels |
+| Weekly / monthly actives | Distinct servers / users over the last 7 / 30 UTC days |
+
+- **Where:** live in Redis (`usage:*`, user ids hashed, day keys kept 40 days); one row per day in Mongo `metricssnapshots` (the primary rolls yesterday and today in hourly). Days before 2026-11-28 were rebuilt once from `botevents` (`usageSource: "events"`: commands and song requests, no listeners).
+- **Where to read it:** `/admin` → Usage (live, today, 7d, 30d, daily chart, record, hours listened); the Monday digest's *Usage* field; public: home hero ("Live in N voice channels" when above 0, hours listened from 100 h), `/status`, `/api/public/stats` (+ `?format=shields&metric=voice` badge).
+- `metricssnapshots.activeGuilds` changed meaning that day: before, servers playing at the instant of a 6-hourly sample (always 0); now the day's active servers.
+- Not in GA4: usage is bot-side and per server/person, GA4 stays the website + install funnel (`bot_added`, `first_play`).
+
 ## Invite attribution
 
 Every "Add to Discord" link goes through `https://music-bot.checkleaked.com/invite?ref=<code>`. The route logs the click (ref, UTMs, GA ids, country) to Redis and redirects to Discord. When the bot joins within 30 minutes of a click, that click is the source (`shared/growth.ts` → `pickAttribution`). At our volume the time match is reliable.
@@ -77,15 +96,16 @@ Links the bot posts to the website carry `utm_source=discord&utm_medium=bot&utm_
 - **Custom definitions → event-scoped dimensions:** `location`, `ref`, `source`, `campaign`, `member_bucket`, `hours_to_first_play`, `kind`, `site`, `page_group`, `choice`. **Metrics:** `score` (standard), `days_installed` (standard). **User-scoped dimension:** `logged_in`.
 - **Internal traffic:** the owner's browser sends `traffic_type=internal` (set when the owner opens the dashboard). Admin → Data collection → Data filters → *Internal Traffic* → switch from Testing to **Active**.
 - **Data retention:** Admin → Data retention → 14 months.
-- **Channel group** (Admin → Channel groups → copy default, add above the defaults):
+- **Channel group** *Bypass channels* (created 2026-11-28; order: Bot lists, Discord, then the 19 defaults):
   - *Bot lists*: source partially matches regex `top\.?gg|discordbotlist|discord\.?bots\.?gg|botlist\.?me|voidbots|discordlist|discord\.?place|radarcord`
   - *Discord*: source contains `discord` (incl. `discord.com`, `discord.gg`, our `utm_source=discord`). Must sit below *Bot lists*, whose sources also contain "discord".
   - No *AI assistants* channel: GA4's default group already has *AI Assistant*.
   - No *Referral program* channel: `u-<id>` travels as the `ref` / `source` **event parameter**, not as the session's source, so a channel rule never sees it. Read referrals from the *Invite ref* / *Acquisition source* dimensions or `/admin` → Growth.
-- **Links:** Search Console (Admin → Product links), Clarity (Clarity → Settings → Setup → Google Analytics integration).
+- **Links:** Search Console linked 2026-11-28 (domain property `checkleaked.com` → web stream *Bypass website*). Clarity → GA (Clarity → Settings → Setup → Google Analytics integration) still needs the owner's Google consent.
 
 ## Clarity configuration
 
+- Project *Bypass*, ID `zksruvm76b`, site `music-bot.checkleaked.com`, in the same Clarity account as the CheckLeaked and Shellix projects.
 - Masking: **Balanced** (default). Form fields are masked; the dashboard also masks the logged-in user's name/avatar with `data-clarity-mask`.
 - Custom tags available for filtering: `page_group`, `internal`, `<event>_location`.
 - Exclude internal traffic in filters with `internal = 1`.

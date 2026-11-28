@@ -14,6 +14,9 @@ const FACTS = [
 
 const figure = "font-mono tabular-nums text-cream";
 
+/** Listening hours are counted from 2026-11-28; the hero shows them once the figure means something. */
+const LISTENING_HOURS_MIN = 100;
+
 /**
  * Live reach, read from the bots' Redis heartbeats (see lib/public-stats.ts).
  * Rendered only when the numbers are available; never a placeholder.
@@ -40,7 +43,13 @@ function LiveReach({ stats }: { stats: PublicStats }) {
       ) : null}
       {stats.playingNow > 0 ? (
         <li>
-          <span className={figure}>{compactCount(stats.playingNow)}</span> playing now
+          Live in <span className={figure}>{compactCount(stats.playingNow)}</span>{" "}
+          {stats.playingNow === 1 ? "voice channel" : "voice channels"}
+        </li>
+      ) : null}
+      {stats.listeningHours !== null && stats.listeningHours >= LISTENING_HOURS_MIN ? (
+        <li>
+          <span className={figure}>{compactCount(stats.listeningHours)}</span> hours listened
         </li>
       ) : null}
       <li className="flex items-center gap-2.5">

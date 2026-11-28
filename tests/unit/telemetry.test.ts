@@ -12,7 +12,7 @@ const base: HeartbeatInput = {
   memberCount: 88000,
   wsPing: 42,
   wsStatus: 0,
-  queues: { total: 3, playing: 2, paused: 1, voiceConnections: 3 },
+  queues: { total: 3, playing: 2, paused: 1, voiceConnections: 3, listeners: 4 },
   memory: { rss: 100, heapUsed: 50, heapTotal: 80 },
   cpuPercent: 3.2,
   node: "v22.0.0",

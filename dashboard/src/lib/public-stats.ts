@@ -6,6 +6,7 @@ import { type PublicStats, summarizeFleet } from "./public-stats-shape";
 import { getRedis, REDIS_KEYS } from "./redis";
 import { GITHUB_URL } from "./site";
 import { withTimeout } from "./with-timeout";
+import { readPeakAndTotals, type UsageRedis } from "../../../shared/usageRead";
 
 /*
  * Live public numbers for the landing pages. Every read is bounded by a short
@@ -56,7 +57,11 @@ async function load(): Promise<PublicStats | null> {
   pipeline.get(fleetKeys.legacyStatus);
   pipeline.smembers(fleetKeys.legacyGuilds);
 
-  const [results, songsPlayed] = await Promise.all([withTimeout(pipeline.exec()), readSongsPlayed()]);
+  const [results, songsPlayed, usage] = await Promise.all([
+    withTimeout(pipeline.exec()),
+    readSongsPlayed(),
+    withTimeout(readPeakAndTotals(redis as unknown as UsageRedis)),
+  ]);
   if (!results) return null;
 
   let i = 0;
@@ -91,7 +96,7 @@ async function load(): Promise<PublicStats | null> {
     });
   }
 
-  return summarizeFleet({ players, heartbeats, guildSets, legacyGuilds, guildMembers, songsPlayed, now: Date.now() });
+  return summarizeFleet({ players, heartbeats, guildSets, legacyGuilds, guildMembers, songsPlayed, usage, now: Date.now() });
 }
 
 const memo: { at: number; value: PublicStats | null; inflight: Promise<PublicStats | null> | null } = {
@@ -100,7 +105,7 @@ const memo: { at: number; value: PublicStats | null; inflight: Promise<PublicSta
   inflight: null,
 };
 
-/** Live servers, members, players and songs played; null when Redis is unreachable. */
+/** Live servers, members, players, voice channels, listeners and songs played; null when Redis is unreachable. */
 export async function getPublicStats(): Promise<PublicStats | null> {
   if (memo.value && Date.now() - memo.at < MEMO_MS) return memo.value;
   if (!memo.inflight) {

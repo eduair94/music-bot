@@ -50,6 +50,46 @@ describe("summarizeFleet", () => {
     ]);
   });
 
+  it("sums live listeners and reports the usage peak and listening hours", () => {
+    const stats = summarizeFleet({
+      players,
+      heartbeats: new Map([
+        [1, beat({ queues: { total: 2, playing: 2, paused: 0, voiceConnections: 2, listeners: 5 } })],
+        // An older bot without the listeners field counts as zero.
+        [2, beat()],
+      ]),
+      guildSets: new Map([[1, ["a"]]]),
+      legacyGuilds: [],
+      guildMembers: new Map([["a", 10]]),
+      songsPlayed: 1,
+      usage: {
+        peak: { voiceChannels: 4, voiceChannelsAt: "2026-11-28T18:00:05.000Z", listeners: 9, listenersAt: null },
+        totals: { listeningMinutes: 6_030, voiceMinutes: 1_200, voiceSessions: 30, plays: 400 },
+      },
+      now: NOW,
+    });
+    expect(stats.playingNow).toBe(3);
+    expect(stats.listenersNow).toBe(5);
+    expect(stats.peakVoiceChannels).toBe(4);
+    expect(stats.peakVoiceChannelsAt).toBe("2026-11-28T18:00:05.000Z");
+    expect(stats.listeningHours).toBe(100);
+  });
+
+  it("leaves usage figures null when the tracker can't be read", () => {
+    const stats = summarizeFleet({
+      players: [players[0]],
+      heartbeats: new Map([[1, beat()]]),
+      guildSets: new Map([[1, ["a"]]]),
+      legacyGuilds: [],
+      guildMembers: new Map(),
+      songsPlayed: null,
+      usage: null,
+      now: NOW,
+    });
+    expect(stats.peakVoiceChannels).toBeNull();
+    expect(stats.listeningHours).toBeNull();
+  });
+
   it("falls back to the legacy guild set and the heartbeat member count", () => {
     const stats = summarizeFleet({
       players: [players[0]],

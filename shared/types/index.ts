@@ -808,7 +808,14 @@ export interface IBotHeartbeat {
   guildCount: number;
   memberCount: number;
   ws: { ping: number; status: number };
-  queues: { total: number; playing: number; paused: number; voiceConnections: number };
+  queues: {
+    total: number;
+    playing: number;
+    paused: number;
+    voiceConnections: number;
+    /** People (not bots) in the voice channels this instance is playing in. Missing before 2026-11-28. */
+    listeners?: number;
+  };
   process: {
     rss: number;
     heapUsed: number;
