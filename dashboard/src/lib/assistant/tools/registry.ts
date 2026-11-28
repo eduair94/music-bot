@@ -12,6 +12,7 @@
 
 import { MAX_TOKEN_CHARS } from "../confirm-token";
 import { invalid } from "./errors";
+import { GUILD_TOOLS } from "./guild";
 import { getBotStatusTool, searchCommandsTool } from "./knowledge";
 import { navigateTool } from "./navigate";
 import type { AssistantTool, Prepared, ToolContext, ToolDeps, ToolResult } from "./types";
@@ -21,7 +22,7 @@ const MAX_RESULT_CHARS = 4000;
 
 const compareNames = (a: AssistantTool, b: AssistantTool) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
-export const TOOLS: readonly AssistantTool[] = Object.freeze([searchCommandsTool, getBotStatusTool, navigateTool].sort(compareNames));
+export const TOOLS: readonly AssistantTool[] = Object.freeze([searchCommandsTool, getBotStatusTool, navigateTool, ...GUILD_TOOLS].sort(compareNames));
 
 const BY_NAME: ReadonlyMap<string, AssistantTool> = new Map(TOOLS.map((tool) => [tool.name, tool]));
 

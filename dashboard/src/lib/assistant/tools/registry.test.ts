@@ -50,6 +50,30 @@ describe("tool definitions", () => {
     });
   });
 
+  it("stays inside the API's limits for strict tools (the whole list goes out on every turn)", () => {
+    // platform.claude.com/docs/en/build-with-claude/structured-outputs, "Schema complexity limits":
+    // totals across every strict schema in one request, nested properties included. Over them, every chat is a 400.
+    let optional = 0;
+    let unions = 0;
+    const count = (s: any): void => {
+      if (Array.isArray(s.type) || s.anyOf) unions++;
+      if (s.type === "object") {
+        const required: string[] = s.required ?? [];
+        for (const key of required) expect(Object.keys(s.properties ?? {})).toContain(key);
+        for (const [key, child] of Object.entries(s.properties ?? {})) {
+          if (!required.includes(key)) optional++;
+          count(child);
+        }
+      }
+      if (s.items) count(s.items);
+    };
+    const defs = toolDefinitions();
+    defs.forEach((d) => count(d.input_schema));
+    expect(defs.filter((d) => d.strict).length).toBeLessThanOrEqual(20);
+    expect(optional).toBeLessThanOrEqual(24);
+    expect(unions).toBeLessThanOrEqual(16);
+  });
+
   it("registers the knowledge and navigation tools and finds them by name", () => {
     expect(TOOLS.map((t) => t.name)).toEqual(expect.arrayContaining(["get_bot_status", "navigate", "search_commands"]));
     expect(getTool("navigate")?.kind).toBe("navigate");
