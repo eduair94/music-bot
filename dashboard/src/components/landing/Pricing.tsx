@@ -1,67 +1,6 @@
 import SectionHeader from "@/components/landing/SectionHeader";
-import { LANGUAGE_COUNT, PATREON_URL } from "@/lib/site";
+import { PRICING_TIERS } from "@/data/pricing";
 import Link from "next/link";
-
-interface PricingTier {
-  name: string;
-  price: string;
-  period?: string;
-  description: string;
-  features: string[];
-  highlighted?: boolean;
-  cta: string;
-  ctaLink: string;
-}
-
-const tiers: PricingTier[] = [
-  {
-    name: "Free",
-    price: "$0",
-    description: "Everything a server needs to press play",
-    features: [
-      "Play music from YouTube",
-      "Queue management",
-      "Basic playback controls",
-      "Volume control",
-      "Lyrics display",
-      `${LANGUAGE_COUNT} languages`,
-    ],
-    cta: "Add to Discord",
-    ctaLink: "/invite?ref=site-pricing",
-  },
-  {
-    name: "Founder",
-    price: "$3",
-    period: "/month",
-    description: "Limited to 50 spots — price locked forever",
-    features: [
-      "All Free features",
-      "Audio filters (bass boost, nightcore)",
-      "24/7 mode — bot stays in channel",
-      "Maximum audio quality (256kbps)",
-      "No song duration limit",
-      "Vote on new features",
-      "Exclusive Founder role",
-      "Direct support channel",
-    ],
-    highlighted: true,
-    cta: "Become a Founder",
-    ctaLink: PATREON_URL,
-  },
-  {
-    name: "Studio",
-    price: "$3.50+",
-    description: "Future premium tiers",
-    features: [
-      "Multi-server support",
-      "Custom bot instance",
-      "Priority support",
-      "More features coming",
-    ],
-    cta: "Join the waitlist",
-    ctaLink: PATREON_URL,
-  },
-];
 
 const ASSURANCES = ["Secure payments via Patreon", "Cancel anytime", "No card stored by us"];
 
@@ -78,7 +17,7 @@ export default function Pricing() {
         {/* On large screens each card is a subgrid of the list's three rows, so
             prices, feature lists and buttons line up across the tiers. */}
         <ul className="grid gap-6 lg:grid-cols-3 lg:grid-rows-[auto_1fr_auto] lg:gap-x-8 lg:gap-y-0" role="list">
-          {tiers.map((tier) => {
+          {PRICING_TIERS.map((tier) => {
             const external = tier.ctaLink.startsWith("http");
             // Full-width in the three-up grid; sized to its label when a card spans a tablet row.
             const ctaClass = `flex h-12 w-full md:w-fit md:px-8 lg:w-full items-center justify-center rounded-lg font-semibold transition-colors duration-200 ${
