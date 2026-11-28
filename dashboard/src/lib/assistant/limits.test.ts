@@ -352,6 +352,45 @@ describe("DailyBudget", () => {
     expect(calls).toBe(1);
   });
 
+  it("fails closed when the spend read hangs, after 3 s (final review N)", async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      const b = new DailyBudget(
+        () => {
+          calls++;
+          return new Promise<number>(() => {});
+        },
+        () => 3,
+        () => 0,
+      );
+      let verdict: boolean | null = null;
+      const pending = b.allows().then((v) => (verdict = v));
+      await vi.advanceTimersByTimeAsync(2_999);
+      expect(verdict).toBeNull();
+      await vi.advanceTimersByTimeAsync(1);
+      await pending;
+      expect(verdict).toBe(false);
+      // Counted as a failed read: cached like one, not re-read on every chat.
+      expect(await b.allows()).toBe(false);
+      expect(calls).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("takes the read timeout from the constructor", async () => {
+    vi.useFakeTimers();
+    try {
+      const b = new DailyBudget(() => new Promise<number>(() => {}), () => 3, () => 0, 50);
+      const pending = b.allows();
+      await vi.advanceTimersByTimeAsync(50);
+      expect(await pending).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("re-reads when the UTC day rolls over inside the cache window", async () => {
     let t = Date.parse("2026-11-28T23:59:30Z");
     let spend = 3;

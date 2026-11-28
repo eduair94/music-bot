@@ -192,12 +192,15 @@ export function utcDayStart(now: number): Date {
 }
 
 const BUDGET_CACHE_MS = 60_000;
+/** A spend read slower than this counts as failed, so a stuck ledger cannot hold every chat open. */
+const BUDGET_READ_TIMEOUT_MS = 3000;
 
 /**
  * Whether today's spend is still under the daily limit. The spend is read at
  * most once a minute (concurrent callers share one read) and is re-read when
- * the UTC day changes. A read error means "no", and is retried after a minute.
- * The limit is read on every call, so changing it takes effect immediately.
+ * the UTC day changes. A read error, or a read that takes longer than
+ * `readTimeoutMs`, means "no", and is retried after a minute. The limit is
+ * read on every call, so changing it takes effect immediately.
  */
 export class DailyBudget {
   /** `spend` is null when the read failed. */
@@ -208,6 +211,7 @@ export class DailyBudget {
     private readonly readSpendUsd: () => Promise<number>,
     private readonly limitUsd: () => number,
     private readonly now: () => number = Date.now,
+    private readonly readTimeoutMs: number = BUDGET_READ_TIMEOUT_MS,
   ) {}
 
   async allows(): Promise<boolean> {
@@ -219,7 +223,8 @@ export class DailyBudget {
   }
 
   private refresh(t: number, day: number) {
-    this.inflight ??= new Promise<number>((resolve) => resolve(this.readSpendUsd()))
+    // `withTimeout` gives null for a rejection or a timeout: both are a failed read.
+    this.inflight ??= withTimeout(new Promise<number>((resolve) => resolve(this.readSpendUsd())), this.readTimeoutMs)
       .then(
         (spend) => ({ spend, day, expiresAt: t + BUDGET_CACHE_MS }),
         () => ({ spend: null, day, expiresAt: t + BUDGET_CACHE_MS }),

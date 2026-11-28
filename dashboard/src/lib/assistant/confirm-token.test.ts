@@ -168,6 +168,41 @@ describe("redisJtiStore", () => {
     expect(await fallback.consume("j", 600)).toBe(true);
   });
 
+  it("remembers a jti Redis accepted, so a later fallback cannot run it again (final review H)", async () => {
+    let healthy = true;
+    const store = redisJtiStore(
+      () => ({
+        set: async () => {
+          if (!healthy) throw new Error("ETIMEDOUT");
+          return "OK";
+        },
+      }),
+      memoryJtiStore(),
+    );
+    expect(await store.consume("j", 600)).toBe(true);
+    // Redis turns slow: the same token now meets the in-memory fallback, which must know it was used.
+    healthy = false;
+    expect(await store.consume("j", 600)).toBe(false);
+    expect(await store.consume("other", 600)).toBe(true);
+  });
+
+  it("refuses a jti the fallback already used while Redis was down (final review H)", async () => {
+    let healthy = false;
+    const store = redisJtiStore(
+      () => ({
+        set: async () => {
+          if (!healthy) throw new Error("ECONNREFUSED");
+          return "OK";
+        },
+      }),
+      memoryJtiStore(),
+    );
+    expect(await store.consume("j", 600)).toBe(true);
+    // Redis is back and never saw "j": its OK alone must not run the token a second time.
+    healthy = true;
+    expect(await store.consume("j", 600)).toBe(false);
+  });
+
   it("falls back to the in-memory store when there is no Redis client", async () => {
     const store = redisJtiStore(() => null, memoryJtiStore());
     expect(await store.consume("j", 600)).toBe(true);

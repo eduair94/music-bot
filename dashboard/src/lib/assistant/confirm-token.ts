@@ -114,17 +114,24 @@ export interface RedisLike {
  * `SET siteai:confirm:<jti> 1 EX <ttl> NX`: "OK" means first use, null means it
  * already existed. No client, or any failure, uses the fallback so a Redis
  * outage degrades to per-process single use instead of blocking confirms.
+ *
+ * A jti Redis accepts is also burnt in the fallback, so the two never disagree
+ * in this process: a later call that falls back (Redis slow or down) finds it
+ * used, and a jti the fallback burnt while Redis was down is refused even
+ * though Redis itself never saw it.
  */
 export function redisJtiStore(redis: () => RedisLike | null, fallback: JtiStore): JtiStore {
   return {
     async consume(jti, ttlSec) {
+      let accepted: boolean;
       try {
         const client = redis();
         if (!client) return fallback.consume(jti, ttlSec);
-        return (await client.set(REDIS_PREFIX + jti, "1", "EX", ttlSec, "NX")) === "OK";
+        accepted = (await client.set(REDIS_PREFIX + jti, "1", "EX", ttlSec, "NX")) === "OK";
       } catch {
         return fallback.consume(jti, ttlSec);
       }
+      return accepted && (await fallback.consume(jti, ttlSec));
     },
   };
 }
