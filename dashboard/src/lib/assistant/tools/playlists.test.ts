@@ -581,10 +581,25 @@ describe("remove_from_playlist", () => {
 
   it("removes 1-based positions as 0-based indexes once executed", async () => {
     const tool = getTool("remove_from_playlist")!;
-    const deps = fakeDeps();
-    const result = await tool.execute({ collectionId: C, positions: [1, 3] }, fakeCtx(), deps);
+    const deps = depsWith(12, { removeTracks: vi.fn(async (_u: string, _id: string, indexes: number[]) => ({ ok: true as const, value: { removedCount: indexes.length, totalTracks: 10 } })) });
+    const result = await tool.execute({ collectionId: C, positions: [1, 3], trackUrls: ["https://example.com/1", "https://example.com/3"] }, fakeCtx(), deps);
     expect(deps.collections.removeTracks).toHaveBeenCalledWith(USER, C, [0, 2]);
-    expect(result).toMatchObject({ ok: true, summary: "Removed 2 songs from the playlist (0 left).", data: { removedCount: 2, totalTracks: 0 } });
+    expect(result).toMatchObject({ ok: true, summary: "Removed 2 songs from the playlist (10 left).", data: { removedCount: 2, totalTracks: 10 } });
+  });
+
+  it("never removes without the signed URLs, and reads nothing first", async () => {
+    const tool = getTool("remove_from_playlist")!;
+    const deps = depsWith(12);
+    for (const args of [{ collectionId: C, positions: [1, 3] }, { collectionId: C, positions: [1] }]) {
+      expect(await tool.execute(args, fakeCtx(), deps)).toEqual(CHANGED);
+    }
+    expect(deps.collections.removeTracks).not.toHaveBeenCalled();
+    expect(deps.collections.get).not.toHaveBeenCalled();
+    // Through the registry too: a confirm tool only ever reaches execute with args its own prepare signed.
+    const parsed = tool.parse({ collectionId: C, positions: [1, 3] });
+    if (!parsed.ok) throw new Error(parsed.error);
+    expect(await tool.execute(parsed.value, fakeCtx(), deps)).toEqual(CHANGED);
+    expect(deps.collections.removeTracks).not.toHaveBeenCalled();
   });
 
   it("shows a Confirm card naming the songs, and removes nothing yet", async () => {
@@ -707,9 +722,10 @@ describe("remove_from_playlist", () => {
 
   it("reports a playlist that vanished or positions that held nothing", async () => {
     const tool = getTool("remove_from_playlist")!;
-    const gone = fakeDeps({ collections: { removeTracks: async () => failure(404, "Collection not found") } });
-    expect(await tool.execute({ collectionId: C, positions: [1] }, fakeCtx(), gone)).toEqual(NOT_FOUND);
-    const nothing = fakeDeps({ collections: { removeTracks: async () => ({ ok: true as const, value: { removedCount: 0, totalTracks: 3 } }) } });
-    expect(await tool.execute({ collectionId: C, positions: [9] }, fakeCtx(), nothing)).toMatchObject({ ok: false, error: "invalid" });
+    const gone = depsWith(12, { removeTracks: vi.fn(async () => failure(404, "Collection not found")) });
+    expect(await tool.execute({ collectionId: C, positions: [1], trackUrls: ["https://example.com/1"] }, fakeCtx(), gone)).toEqual(NOT_FOUND);
+    expect(gone.collections.removeTracks).toHaveBeenCalledTimes(1);
+    const nothing = depsWith(12, { removeTracks: async () => ({ ok: true as const, value: { removedCount: 0, totalTracks: 12 } }) });
+    expect(await tool.execute({ collectionId: C, positions: [9], trackUrls: ["https://example.com/9"] }, fakeCtx(), nothing)).toMatchObject({ ok: false, error: "invalid" });
   });
 });

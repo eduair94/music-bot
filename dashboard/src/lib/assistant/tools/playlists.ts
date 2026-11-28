@@ -541,12 +541,12 @@ export const removeFromPlaylistTool: AssistantTool<RemoveInput> = {
   },
   async execute(input, ctx, deps) {
     const user = userId(ctx);
-    // Checked again right before removing. Signed args always carry the URLs; a call without them (only a direct one) runs as given.
-    if (input.trackUrls) {
-      const playlist = await deps.collections.get(user, input.collectionId);
-      if (!playlist) return notFound();
-      if (!holdsSignedSongs(input, playlist.tracks)) return invalid(PLAYLIST_CHANGED);
-    }
+    // Removing is irreversible and positions shift, so it runs only on songs verified right now against the signed URLs.
+    // `prepare` always signs them; a call without them was never confirmed and is refused before anything is read or removed.
+    if (!input.trackUrls) return invalid(PLAYLIST_CHANGED);
+    const playlist = await deps.collections.get(user, input.collectionId);
+    if (!playlist) return notFound();
+    if (!holdsSignedSongs(input, playlist.tracks)) return invalid(PLAYLIST_CHANGED);
     const result = await deps.collections.removeTracks(
       user,
       input.collectionId,
