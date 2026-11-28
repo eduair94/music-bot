@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compactCount, summarizeFleet } from "./public-stats-shape";
+import { compactCount, summarizeFleet, VOICE_PROMO_MIN, voicePromo } from "./public-stats-shape";
 
 const NOW = Date.parse("2026-11-27T22:42:00.000Z");
 const beat = (over: Record<string, unknown> = {}) => ({
@@ -72,6 +72,7 @@ describe("summarizeFleet", () => {
     expect(stats.listenersNow).toBe(5);
     expect(stats.peakVoiceChannels).toBe(4);
     expect(stats.peakVoiceChannelsAt).toBe("2026-11-28T18:00:05.000Z");
+    expect(stats.peakListeners).toBe(9);
     expect(stats.listeningHours).toBe(100);
   });
 
@@ -87,6 +88,7 @@ describe("summarizeFleet", () => {
       now: NOW,
     });
     expect(stats.peakVoiceChannels).toBeNull();
+    expect(stats.peakListeners).toBeNull();
     expect(stats.listeningHours).toBeNull();
   });
 
@@ -134,5 +136,29 @@ describe("compactCount", () => {
     expect(compactCount(2075)).toBe("2,075");
     expect(compactCount(96600)).toBe("96.6K");
     expect(compactCount(1_250_000)).toBe("1.3M");
+  });
+});
+
+describe("voicePromo", () => {
+  const base = { playingNow: 0, listenersNow: 0, peakVoiceChannels: 0, peakListeners: 0 };
+
+  it("stays hidden until a voice figure reaches the threshold", () => {
+    expect(VOICE_PROMO_MIN).toBe(20);
+    expect(voicePromo(base)).toBeNull();
+    expect(voicePromo({ playingNow: 19, listenersNow: 19, peakVoiceChannels: 19, peakListeners: 19 })).toBeNull();
+    expect(voicePromo({ ...base, peakVoiceChannels: null, peakListeners: null })).toBeNull();
+  });
+
+  it("unlocks on the first figure that reaches it, live before record, channels before listeners", () => {
+    expect(voicePromo({ playingNow: 20, listenersNow: 60, peakVoiceChannels: 90, peakListeners: 300 })).toEqual({
+      kind: "live-channels",
+      value: 20,
+    });
+    expect(voicePromo({ playingNow: 6, listenersNow: 24, peakVoiceChannels: 90, peakListeners: 300 })).toEqual({
+      kind: "live-listeners",
+      value: 24,
+    });
+    expect(voicePromo({ ...base, peakVoiceChannels: 21, peakListeners: 80 })).toEqual({ kind: "record-channels", value: 21 });
+    expect(voicePromo({ ...base, peakVoiceChannels: 7, peakListeners: 33 })).toEqual({ kind: "record-listeners", value: 33 });
   });
 });

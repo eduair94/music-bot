@@ -38,6 +38,8 @@ export interface PublicStats {
   peakVoiceChannels: number | null;
   /** ISO time of that peak. */
   peakVoiceChannelsAt: string | null;
+  /** Most people listening at the same minute since tracking began; null when unknown. */
+  peakListeners: number | null;
   /** Hours people spent listening since tracking began (2026-11-28); null when unknown. */
   listeningHours: number | null;
   /** Lifetime songs played (counted since September 2026); null when Mongo is unavailable. */
@@ -110,12 +112,38 @@ export function summarizeFleet(input: FleetInput): PublicStats {
     listenersNow: statuses.reduce((sum, p) => sum + p.listeners, 0),
     peakVoiceChannels: usage ? usage.peak.voiceChannels : null,
     peakVoiceChannelsAt: usage?.peak.voiceChannelsAt ?? null,
+    peakListeners: usage ? usage.peak.listeners : null,
     listeningHours: usage ? listeningHours(usage.totals.listeningMinutes) : null,
     songsPlayed,
     players: statuses,
     online: statuses.filter((p) => p.state === "online").length,
     generatedAt: new Date(now).toISOString(),
   };
+}
+
+/**
+ * Voice figures stay off the home page until one of them reads as real use
+ * rather than a handful of people; the first to reach this unlocks it.
+ */
+export const VOICE_PROMO_MIN = 20;
+
+export type VoicePromo = {
+  kind: "live-channels" | "live-listeners" | "record-channels" | "record-listeners";
+  value: number;
+};
+
+type VoiceFigures = Pick<PublicStats, "playingNow" | "listenersNow" | "peakVoiceChannels" | "peakListeners">;
+
+/** The one voice figure worth promoting: live before record, channels before listeners; null below the threshold. */
+export function voicePromo(stats: VoiceFigures, min = VOICE_PROMO_MIN): VoicePromo | null {
+  const candidates: [VoicePromo["kind"], number | null][] = [
+    ["live-channels", stats.playingNow],
+    ["live-listeners", stats.listenersNow],
+    ["record-channels", stats.peakVoiceChannels],
+    ["record-listeners", stats.peakListeners],
+  ];
+  for (const [kind, value] of candidates) if (value !== null && value >= min) return { kind, value };
+  return null;
 }
 
 const exact = new Intl.NumberFormat("en-US");

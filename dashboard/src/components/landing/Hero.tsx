@@ -1,6 +1,6 @@
 import NowPlayingMock from "@/components/landing/NowPlayingMock";
 import { COMMAND_COUNT, EFFECT_COUNT } from "@/data/commands";
-import { compactCount, type PublicStats } from "@/lib/public-stats-shape";
+import { compactCount, type PublicStats, type VoicePromo, voicePromo } from "@/lib/public-stats-shape";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
 
@@ -17,6 +17,21 @@ const figure = "font-mono tabular-nums text-cream";
 /** Listening hours are counted from 2026-11-28; the hero shows them once the figure means something. */
 const LISTENING_HOURS_MIN = 100;
 
+/** Wording per promoted voice figure; the value is always at least VOICE_PROMO_MIN, so plurals are safe. */
+function VoiceFigure({ promo }: { promo: VoicePromo }) {
+  const n = <span className={figure}>{compactCount(promo.value)}</span>;
+  switch (promo.kind) {
+    case "live-channels":
+      return <>Live in {n} voice channels</>;
+    case "live-listeners":
+      return <>{n} people listening now</>;
+    case "record-channels":
+      return <>Up to {n} voice channels at once</>;
+    case "record-listeners":
+      return <>Up to {n} people listening at once</>;
+  }
+}
+
 /**
  * Live reach, read from the bots' Redis heartbeats (see lib/public-stats.ts).
  * Rendered only when the numbers are available; never a placeholder.
@@ -24,6 +39,7 @@ const LISTENING_HOURS_MIN = 100;
 function LiveReach({ stats }: { stats: PublicStats }) {
   // Same grid as the facts list below, so the two rows share columns at every width.
   const allDown = stats.online === 0;
+  const voice = voicePromo(stats);
   return (
     <ul
       className="rise rise-4 mt-10 grid grid-cols-2 items-center gap-y-2 text-sm text-dune sm:flex sm:flex-wrap sm:gap-x-7 lg:grid xl:flex"
@@ -41,10 +57,9 @@ function LiveReach({ stats }: { stats: PublicStats }) {
           <span className={figure}>{compactCount(stats.songsPlayed)}</span> songs played
         </li>
       ) : null}
-      {stats.playingNow > 0 ? (
+      {voice ? (
         <li>
-          Live in <span className={figure}>{compactCount(stats.playingNow)}</span>{" "}
-          {stats.playingNow === 1 ? "voice channel" : "voice channels"}
+          <VoiceFigure promo={voice} />
         </li>
       ) : null}
       {stats.listeningHours !== null && stats.listeningHours >= LISTENING_HOURS_MIN ? (

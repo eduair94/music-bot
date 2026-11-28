@@ -69,7 +69,7 @@ Since 2026-11-28 every Bypass instance runs a usage tracker (`services/usage/tra
 | Weekly / monthly actives | Distinct servers / users over the last 7 / 30 UTC days |
 
 - **Where:** live in Redis (`usage:*`, user ids hashed, day keys kept 40 days); one row per day in Mongo `metricssnapshots` (the primary rolls yesterday and today in hourly). Days before 2026-11-28 were rebuilt once from `botevents` (`usageSource: "events"`: commands and song requests, no listeners).
-- **Where to read it:** `/admin` → Usage (live, today, 7d, 30d, daily chart, record, hours listened); the Monday digest's *Usage* field; public: home hero ("Live in N voice channels" when above 0, hours listened from 100 h), `/status`, `/api/public/stats` (+ `?format=shields&metric=voice` badge).
+- **Where to read it:** `/admin` → Usage (live, today, 7d, 30d, daily chart, record, hours listened); the Monday digest's *Usage* field; public: home hero (one voice figure once it reaches 20, `VOICE_PROMO_MIN` in `dashboard/src/lib/public-stats-shape.ts`: live voice channels, else people listening now, else the record channels, else the record listeners; hours listened from 100 h), `/status`, `/api/public/stats` (+ `?format=shields&metric=voice` badge).
 - `metricssnapshots.activeGuilds` changed meaning that day: before, servers playing at the instant of a 6-hourly sample (always 0); now the day's active servers.
 - Not in GA4: usage is bot-side and per server/person, GA4 stays the website + install funnel (`bot_added`, `first_play`).
 
