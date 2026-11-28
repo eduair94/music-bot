@@ -36,6 +36,11 @@ Names are lowercase snake_case. Params never carry PII (no usernames, emails, ra
 | `nps_shown` / `nps_submit` / `nps_dismiss` | `score` | Dashboard NPS card (3+ days of use, every 90 days) |
 | `review_prompt_click` | — | Promoter (9-10) clicks "review on top.gg" |
 | `consent_choice` | `choice` | Consent banner accept (EEA/UK/CH only) |
+| `assistant_open` | `location` (site/dashboard) | Site assistant bubble opened |
+| `assistant_message_sent` | `location`, `mode` (floating/page) | Message sent to the assistant (never its text) |
+| `assistant_action` | `tool`, `ok` | A tool the assistant ran finished |
+| `assistant_navigate` | `path` | The assistant opened a page |
+| `assistant_confirm` | `result` (confirmed/cancelled) | Confirm card answered |
 
 `location` = nearest `data-track-location`, else the section id / landmark, else the path.
 
