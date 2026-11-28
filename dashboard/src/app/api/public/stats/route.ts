@@ -62,6 +62,7 @@ export async function GET(request: NextRequest) {
       listenersNow: stats.listenersNow,
       peakVoiceChannels: stats.peakVoiceChannels,
       peakVoiceChannelsAt: stats.peakVoiceChannelsAt,
+      peakListeners: stats.peakListeners,
       listeningHours: stats.listeningHours,
       songsPlayed: stats.songsPlayed,
       online: stats.online,
