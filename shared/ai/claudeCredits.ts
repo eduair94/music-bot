@@ -397,7 +397,9 @@ export class ClaudeCredits {
       let message: any;
       try {
         state.client ??= this.makeClient(state.key.apiKey);
-        stream = state.client.beta.messages.stream(req.body as any, { signal: req.signal, timeout: req.timeoutMs });
+        // The SDK validates `timeout` whenever the key is present, so leave it out rather than pass undefined.
+        const options = req.timeoutMs ? { signal: req.signal, timeout: req.timeoutMs } : { signal: req.signal };
+        stream = state.client.beta.messages.stream(req.body as any, options);
         stream.on("streamEvent", () => {
           started = true;
         });

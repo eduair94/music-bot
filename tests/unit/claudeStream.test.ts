@@ -140,6 +140,14 @@ describe("ClaudeCredits.streamMessage", () => {
     expect(streamCalls[0].opts).toEqual({ signal: ctl.signal, timeout: 45_000 });
   });
 
+  it("leaves the timeout key out when none is given (the SDK rejects `timeout: undefined`)", async () => {
+    const ctl = new AbortController();
+    const { credits, streamCalls } = setup({ ka: { message: message("hi") }, kb: { message: message("hi") } });
+    await credits.streamMessage({ ...req, signal: ctl.signal });
+    expect(Object.prototype.hasOwnProperty.call(streamCalls[0].opts, "timeout")).toBe(false);
+    expect(streamCalls[0].opts).toEqual({ signal: ctl.signal });
+  });
+
   it("throws unconfigured with no keys", async () => {
     const store = { spendByKey: vi.fn(async () => ({})), record: vi.fn(async () => undefined) };
     await expect(new ClaudeCredits({ keys: [], store }).streamMessage(req)).rejects.toMatchObject({ reason: "unconfigured" });
