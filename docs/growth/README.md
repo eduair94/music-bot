@@ -27,13 +27,14 @@ What was built on 2026-11-28 to measure and grow Bypass, what the owner has to s
 
 ## Switch it on (owner, ~10 minutes)
 
-Already done on 2026-11-28: staff channels `#📮・feedback` and `#📈・growth` (support server → BOT LOGS, admins and developers only) with webhooks, `FEEDBACK_WEBHOOK_URL` and `GROWTH_DIGEST_WEBHOOK_URL` in box83's `.env`, `FEEDBACK_WEBHOOK_URL` and a generated `ANALYTICS_SALT` in `dashboard/.env` (backups `*.bak-growth-20261128T045219`). Steps 3 and the salt below are therefore done; what's left needs your Google/Microsoft logins.
+Already done on 2026-11-28: staff channels `#📮・feedback` and `#📈・growth` (support server → BOT LOGS, admins and developers only) with webhooks, `FEEDBACK_WEBHOOK_URL` and `GROWTH_DIGEST_WEBHOOK_URL` in box83's `.env`, `FEEDBACK_WEBHOOK_URL` and a generated `ANALYTICS_SALT` in `dashboard/.env` (backups `*.bak-growth-20261128T045219`). Steps 1-4 below are done too; what's left is listed under **Still yours**.
 
 1. ~~**GA4 property.**~~ Done 2026-11-28: property *Bypass Music Bot* `566149987` (account *EduAir*, Uruguay time, USD), web stream *Bypass website* `16434301515`, Measurement ID **`G-9F80J59Y9Z`**. Live on box83: `NEXT_PUBLIC_GA_ID` in `.env`, `GA_MEASUREMENT_ID` in `dashboard/.env` (backups `*.bak-ga-*`), dashboard rebuilt.
-   **Still yours: the Measurement Protocol API secret.** Google makes the account owner accept the Measurement Protocol terms first: Admin → Data streams → *Bypass website* → *Measurement Protocol API secrets* → review the terms → Create. Put the value in both `.env` files as `GA_API_SECRET`, then `docker compose --profile fleet up -d bot bot-2 bot-3 bot-4 dashboard` (env only, no rebuild). Until then `bot_added` / `first_play` / `bot_removed` don't reach GA4 (they are still recorded in Mongo and `/admin` → Growth).
-2. **Clarity project.** clarity.microsoft.com → New project *Bypass*, site `music-bot.checkleaked.com` → copy the **project ID** from Settings → Setup. Then Settings → Setup → *Google Analytics integration* → connect the new property.
+   **Measurement Protocol:** done 2026-11-28. The data-collection consent was accepted on the owner's behalf (with their OK), API secret *bypass-server* created on the stream, stored as `GA_API_SECRET` in both `.env` files (backups `*.bak-gasecret-*`), bots and dashboard recreated. `bot_added` / `first_play` / `bot_removed` now reach GA4. To rotate: create a new secret on the stream, replace the value in both files, `docker compose --profile fleet up -d bot bot-2 bot-3 bot-4 dashboard`, then delete the old secret.
+2. ~~**Clarity project.**~~ Done 2026-11-28: project *Bypass* (`music-bot.checkleaked.com`, sector Entertainment) in the same Clarity account as CheckLeaked/Shellix, project ID **`zksruvm76b`** as `NEXT_PUBLIC_CLARITY_ID` in `.env` (backup `*.bak-clarity-*`), dashboard rebuilt, ID verified in the live JS.
+   **Still yours:** Clarity → *Bypass* → Settings → Setup → *Google Analytics integration* → sign in with Google and pick *Bypass Music Bot*. It asks for Google account consent, so it wasn't done for you.
 3. ~~**Feedback channel.**~~ Done (see above). The channels are managed by `scripts/setupSupportServer.ts` (`ID.feedback`, `ID.growth`).
-4. **Search engines (optional).** Search Console → add `https://music-bot.checkleaked.com` → HTML tag method → copy the `content` value. Same for Bing Webmaster Tools (`msvalidate.01`).
+4. ~~**Search engines.**~~ Search Console: the **domain** property `checkleaked.com` (verified by DNS) covers `music-bot.checkleaked.com`, so no meta tag is needed and `NEXT_PUBLIC_GSC_VERIFICATION` stays empty. Sitemap `https://music-bot.checkleaked.com/sitemap.xml` submitted 2026-11-28 (status OK, 26 URLs). Bing (optional): Bing Webmaster Tools → *Import from Google Search Console* verifies the site without a tag.
 5. **Env on box83** (never commit these):
    - `/root/music-bot/.env` (read by the bots *and* by compose as dashboard build args):
      ```
@@ -47,10 +48,9 @@ Already done on 2026-11-28: staff channels `#📮・feedback` and `#📈・growt
    - `/root/music-bot/dashboard/.env`: `FEEDBACK_WEBHOOK_URL=…`, `ANALYTICS_SALT=<long random string>` (hashes Discord ids before GA/Clarity see them), `GA_API_SECRET=…` (only so /admin → Growth can show "server events: configured").
 6. **Deploy** (the `NEXT_PUBLIC_*` values are baked at build time, so the dashboard must be rebuilt):
    `COMPOSE_BAKE=false docker compose --profile fleet up -d --build bot bot-2 bot-3 bot-4 dashboard`
-7. **GA4 admin** (see TRACKING_PLAN → GA4 configuration). Done 2026-11-28: the 13 custom definitions (10 event dimensions, `logged_in` user dimension, `score` and `days_installed` metrics), *Internal Traffic* filter **Active**, event and user data retention 14 months. Still yours:
-   - **Key events:** once each event has arrived (Admin → Events, 24-48 h after the first hit), star `add_bot_click`, `bot_added`, `first_play`, `feedback_submit`.
-   - **Channel group:** Admin → Channel groups → default → *Copy to create new* → add *Bot lists* and *Discord* as in TRACKING_PLAN → *Reorder* → drag both to the top (Bot lists first) → Save. Without the reorder, *Referral* and *Organic Social* claim those visits first.
-   - **Search Console link** (after step 4).
+7. **GA4 admin** (see TRACKING_PLAN → GA4 configuration). Done 2026-11-28: the 13 custom definitions (10 event dimensions, `logged_in` user dimension, `score` and `days_installed` metrics), *Internal Traffic* filter **Active**, event and user data retention 14 months, channel group *Bypass channels* (*Bot lists*, *Discord*, then the 19 defaults), Search Console link (`checkleaked.com` → *Bypass website*). Still yours:
+   - **Key events:** GA only lets you star an event after it has arrived (Admin → Data display → Events → *Recent events*, 24-48 h after the first hit). Star `add_bot_click`, `bot_added`, `first_play`, `feedback_submit`.
+   - **Use the channel group in reports:** pick *Bypass channels* as the channel dimension in Explorations, or set it as the primary group (Admin → Channel groups) once it has a few weeks of data.
 8. **Point bot lists at tracked links.** In each listing's "invite URL" field:
 
    | Site | Invite URL |

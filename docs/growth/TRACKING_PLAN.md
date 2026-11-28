@@ -72,15 +72,16 @@ Links the bot posts to the website carry `utm_source=discord&utm_medium=bot&utm_
 - **Custom definitions → event-scoped dimensions:** `location`, `ref`, `source`, `campaign`, `member_bucket`, `hours_to_first_play`, `kind`, `site`, `page_group`, `choice`. **Metrics:** `score` (standard), `days_installed` (standard). **User-scoped dimension:** `logged_in`.
 - **Internal traffic:** the owner's browser sends `traffic_type=internal` (set when the owner opens the dashboard). Admin → Data collection → Data filters → *Internal Traffic* → switch from Testing to **Active**.
 - **Data retention:** Admin → Data retention → 14 months.
-- **Channel group** (Admin → Channel groups → copy default, add above the defaults):
+- **Channel group** *Bypass channels* (created 2026-11-28; order: Bot lists, Discord, then the 19 defaults):
   - *Bot lists*: source partially matches regex `top\.?gg|discordbotlist|discord\.?bots\.?gg|botlist\.?me|voidbots|discordlist|discord\.?place|radarcord`
   - *Discord*: source contains `discord` (incl. `discord.com`, `discord.gg`, our `utm_source=discord`). Must sit below *Bot lists*, whose sources also contain "discord".
   - No *AI assistants* channel: GA4's default group already has *AI Assistant*.
   - No *Referral program* channel: `u-<id>` travels as the `ref` / `source` **event parameter**, not as the session's source, so a channel rule never sees it. Read referrals from the *Invite ref* / *Acquisition source* dimensions or `/admin` → Growth.
-- **Links:** Search Console (Admin → Product links), Clarity (Clarity → Settings → Setup → Google Analytics integration).
+- **Links:** Search Console linked 2026-11-28 (domain property `checkleaked.com` → web stream *Bypass website*). Clarity → GA (Clarity → Settings → Setup → Google Analytics integration) still needs the owner's Google consent.
 
 ## Clarity configuration
 
+- Project *Bypass*, ID `zksruvm76b`, site `music-bot.checkleaked.com`, in the same Clarity account as the CheckLeaked and Shellix projects.
 - Masking: **Balanced** (default). Form fields are masked; the dashboard also masks the logged-in user's name/avatar with `data-clarity-mask`.
 - Custom tags available for filtering: `page_group`, `internal`, `<event>_location`.
 - Exclude internal traffic in filters with `internal = 1`.
