@@ -57,6 +57,7 @@ const MAX_SEEK_SECONDS = 86_400;
 const MAX_VOLUME_INPUT = 1000;
 const MAX_ROLE_CHARS = 100;
 const MAX_VALUE_CHARS = 20_000;
+const MAX_URL_CHARS = 2000;
 
 const GUILD_ID_SCHEMA = {
   type: "string",
@@ -861,6 +862,12 @@ interface PlayerInput {
   enabled?: boolean;
   effect?: string;
   instance?: number;
+  /**
+   * Parse-only, never in the schema: the URL of the song at each of
+   * `positions` when the Confirm card was made. `prepare` fills it in and it
+   * is signed with the card, so Confirm removes the songs the card named.
+   */
+  trackUrls?: string[];
 }
 
 const isQueuePosition = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= MAX_QUEUE_POSITION;
@@ -915,6 +922,18 @@ function parsePlayer(input: unknown): Parsed<PlayerInput> {
     }
     value.positions = [...new Set(list as number[])];
   }
+  if (given(f, "trackUrls")) {
+    const urls = f.trackUrls;
+    const aligned =
+      value.command === "remove" &&
+      value.positions !== undefined &&
+      (f.positions as unknown[]).length === value.positions.length &&
+      Array.isArray(urls) &&
+      urls.length === value.positions.length &&
+      urls.every((url) => typeof url === "string" && url.length > 0 && url.length <= MAX_URL_CHARS);
+    if (!aligned) return fail("trackUrls must give one song URL per remove position");
+    value.trackUrls = urls as string[];
+  }
   if (given(f, "loopMode")) {
     if (typeof f.loopMode !== "string" || !(LOOP_MODES as readonly string[]).includes(f.loopMode)) return fail("loopMode must be off, track or queue");
     value.loopMode = f.loopMode as LoopMode;
@@ -940,6 +959,30 @@ function parsePlayer(input: unknown): Parsed<PlayerInput> {
 const removeTargets = (input: PlayerInput): number[] => input.positions ?? (input.position !== undefined ? [input.position] : []);
 
 const CONFIRM_COMMANDS: ReadonlySet<PlayerCommand> = new Set(["stop", "clear", "leave"]);
+
+const isMultiRemove = (input: PlayerInput) => input.command === "remove" && removeTargets(input).length > 1;
+
+const QUEUE_MOVED = "The queue moved; ask again.";
+
+/** The live queue's song URL at each position, or null when any of them is unknown. */
+function queueUrls(state: LivePlaybackState | null, positions: number[]): string[] | null {
+  if (!state) return null;
+  const urls = positions.map((p) => state.queue?.[p - 1]?.url ?? "");
+  return urls.every(Boolean) ? urls : null;
+}
+
+/**
+ * Positions count from the next song, so they all shift when a song ends.
+ * A multi-remove runs only while the live queue still holds the signed songs
+ * at the signed positions; otherwise (or when the queue cannot be read) it is
+ * refused rather than removing songs the card did not name.
+ */
+function queueMoved(input: PlayerInput, state: LivePlaybackState | null): ToolResult | null {
+  const urls = queueUrls(state, removeTargets(input));
+  const signed = input.trackUrls;
+  if (!signed || !urls || urls.some((url, i) => url !== signed[i])) return invalid(QUEUE_MOVED);
+  return null;
+}
 
 /**
  * The command bus params, as the dashboard's player sends them: only the
@@ -1034,7 +1077,7 @@ export const playerTool: AssistantTool<PlayerInput> = {
   },
   timeoutMs: (input) => (input.command === "play" ? 20_000 : 8_000),
   parse: parsePlayer,
-  needsConfirm: (input) => CONFIRM_COMMANDS.has(input.command) || (input.command === "remove" && removeTargets(input).length > 1),
+  needsConfirm: (input) => CONFIRM_COMMANDS.has(input.command) || isMultiRemove(input),
   async prepare(input, ctx, deps): Promise<Prepared<PlayerInput> | ToolResult> {
     const outcome = await memberAccess(input.guildId, ctx, deps);
     if (!outcome.ok) return outcome.result;
@@ -1045,10 +1088,27 @@ export const playerTool: AssistantTool<PlayerInput> = {
     const plan = await deps.previewCommand(access, input.command, built.params, input.instance);
     if (!plan.ok) return plan.status === 403 ? deniedResult(plan.reason) : invalid(plan.message);
     const state = await deps.readPlayback(access.guildId, input.instance ?? 1).catch(() => null);
+    // Run again on Confirm with the signed URLs: the songs must still be where the card said.
+    if (isMultiRemove(input) && input.trackUrls) {
+      const moved = queueMoved(input, state);
+      if (moved) return moved;
+    }
     const shown = confirmCard(input, state);
     if ("result" in shown) return shown.result;
     // The resolved server is signed, so Confirm acts on this server whatever page the visitor is on by then.
-    return { card: shown.card, args: { ...input, guildId: access.guildId } };
+    const args: PlayerInput = { ...input, guildId: access.guildId };
+    if (isMultiRemove(input) && !input.trackUrls) {
+      if (!state) return invalid("Bypass's queue cannot be read right now; try again in a moment.");
+      const urls = queueUrls(state, removeTargets(input));
+      if (!urls) {
+        const visible = state.queue.length;
+        return removeTargets(input).some((p) => p > visible)
+          ? invalid(`Only the first ${plural(visible, "song")} in the queue can be removed from here.`)
+          : invalid("Those songs cannot be removed from here; use the player page.");
+      }
+      args.trackUrls = urls;
+    }
+    return { card: shown.card, args };
   },
   async execute(input, ctx, deps) {
     const outcome = await memberAccess(input.guildId, ctx, deps);
@@ -1056,6 +1116,12 @@ export const playerTool: AssistantTool<PlayerInput> = {
     const { access } = outcome;
     const built = busParams(input, access);
     if (!built.ok) return built.result;
+    if (isMultiRemove(input)) {
+      // Checked here too, right before the command, so a multi-remove never runs on unverified positions.
+      const state = await deps.readPlayback(access.guildId, input.instance ?? 1).catch(() => null);
+      const moved = queueMoved(input, state);
+      if (moved) return moved;
+    }
     const result = await deps.runCommand(access, input.command, built.params, input.instance);
     if (!result.ok) {
       return result.status === 403 ? deniedResult(result.reason || result.message) : { ok: false, error: "failed", summary: result.message };

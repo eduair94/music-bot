@@ -506,6 +506,93 @@ describe("player", () => {
     expect(deps.runCommand).not.toHaveBeenCalled();
   });
 
+  describe("multi-remove Confirm only removes the songs the card named (ruling R12)", () => {
+    const signedArgs = { guildId: G, command: "remove", positions: [3, 4], trackUrls: ["https://example.com/3", "https://example.com/4"] };
+    /** The queue after the song playing now ended: every song moved up one position. */
+    const shifted = () => playback({ queue: Array.from({ length: 11 }, (_, i) => track(i + 2)), queueSize: 11 });
+
+    /** What the Confirm endpoint does with signed args: parse, prepare again, then execute. */
+    async function confirm(args: unknown, deps: ReturnType<typeof fakeDeps>): Promise<ToolResult> {
+      const tool = getTool("player")!;
+      const parsed = tool.parse(args);
+      if (!parsed.ok) return { ok: false, error: "invalid", summary: parsed.error };
+      const ctx = fakeCtx();
+      const prepared = await tool.prepare!(parsed.value, ctx, deps);
+      return "card" in prepared ? tool.execute(parsed.value, ctx, deps) : prepared;
+    }
+
+    it("signs the URL of each song the card names", async () => {
+      const deps = depsWithQueue(12);
+      await runTool("player", { guildId: G, command: "remove", positions: [4, 3] }, fakeCtx(), deps);
+      expect(deps.signConfirm).toHaveBeenCalledWith({
+        userId: TEST_USER_ID,
+        tool: "player",
+        args: { guildId: G, command: "remove", positions: [4, 3], trackUrls: ["https://example.com/4", "https://example.com/3"] },
+      });
+    });
+
+    it("refuses a queue that moved before Confirm and removes nothing", async () => {
+      const deps = fakeDeps({ readPlayback: vi.fn(async () => shifted()) });
+      expect(await confirm(signedArgs, deps)).toEqual({ ok: false, error: "invalid", summary: "The queue moved; ask again." });
+      expect(deps.runCommand).not.toHaveBeenCalled();
+    });
+
+    it("refuses on Confirm when the queue cannot be read", async () => {
+      for (const readPlayback of [vi.fn(async () => null), vi.fn(async () => Promise.reject(new Error("redis down")))]) {
+        const deps = fakeDeps({ readPlayback });
+        expect(await confirm(signedArgs, deps)).toEqual({ ok: false, error: "invalid", summary: "The queue moved; ask again." });
+        expect(deps.runCommand).not.toHaveBeenCalled();
+      }
+    });
+
+    it("runs an unchanged queue on Confirm with the same positions", async () => {
+      const deps = depsWithQueue(12);
+      expect(await confirm(signedArgs, deps)).toEqual({ ok: true, summary: "Done" });
+      expect(deps.runCommand).toHaveBeenCalledTimes(1);
+      expect(deps.runCommand).toHaveBeenCalledWith(access, "remove", { positions: [3, 4] }, undefined);
+    });
+
+    it("never executes a multi-remove whose songs were not verified", async () => {
+      const tool = getTool("player")!;
+      const parsed = tool.parse(signedArgs);
+      if (!parsed.ok) throw new Error(parsed.error);
+      const moved = fakeDeps({ readPlayback: vi.fn(async () => shifted()) });
+      expect(await tool.execute(parsed.value, fakeCtx(), moved)).toMatchObject({ ok: false, summary: "The queue moved; ask again." });
+      const unsigned = depsWithQueue(12);
+      expect(await tool.execute({ guildId: G, command: "remove", positions: [3, 4] }, fakeCtx(), unsigned)).toMatchObject({ ok: false, summary: "The queue moved; ask again." });
+      expect(moved.runCommand).not.toHaveBeenCalled();
+      expect(unsigned.runCommand).not.toHaveBeenCalled();
+    });
+
+    it("refuses to make a card it could not verify later", async () => {
+      const unreadable = fakeDeps({ readPlayback: vi.fn(async () => null) });
+      expect(await runTool("player", { guildId: G, command: "remove", positions: [1, 2] }, fakeCtx(), unreadable)).toEqual({
+        ok: false,
+        error: "invalid",
+        summary: "Bypass's queue cannot be read right now; try again in a moment.",
+      });
+      // The bot's snapshot carries the first 50 songs only; the dashboard cannot reach past them either.
+      const long = depsWithQueue(80);
+      expect(await runTool("player", { guildId: G, command: "remove", positions: [2, 60] }, fakeCtx(), long)).toEqual({
+        ok: false,
+        error: "invalid",
+        summary: "Only the first 50 songs in the queue can be removed from here.",
+      });
+      expect(unreadable.signConfirm).not.toHaveBeenCalled();
+      expect(long.signConfirm).not.toHaveBeenCalled();
+    });
+
+    it("only accepts trackUrls that match the remove positions one to one", () => {
+      const tool = getTool("player")!;
+      expect(tool.parse({ ...signedArgs, trackUrls: ["https://example.com/3"] }).ok).toBe(false);
+      expect(tool.parse({ ...signedArgs, positions: [3, 4, 3] }).ok).toBe(false);
+      expect(tool.parse({ guildId: G, command: "skip", trackUrls: ["https://example.com/3"] }).ok).toBe(false);
+      expect(tool.parse({ ...signedArgs, trackUrls: ["https://example.com/3", ""] }).ok).toBe(false);
+      expect(tool.parse(signedArgs).ok).toBe(true);
+      expect(JSON.stringify(tool.inputSchema)).not.toContain("trackUrls");
+    });
+  });
+
   it("refuses to remove past the end of the queue", async () => {
     const deps = depsWithQueue(5);
     expect(await runTool("player", { guildId: G, command: "remove", positions: [4, 9] }, fakeCtx(), deps)).toEqual({
