@@ -197,11 +197,23 @@ function parseInline(src: string, origin: string, depth: number, inLink: boolean
 
 const BULLET = /^\s*[-*+]\s+(\S.*)$/;
 const NUMBERED = /^\s*\d{1,9}[.)]\s+(\S.*)$/;
+/** Width of a line's leading whitespace, a tab counting as four spaces. */
+function indentOf(line: string): number {
+  let width = 0;
+  for (let i = 0; i < line.length; i++) {
+    const code = line.charCodeAt(i);
+    if (code === 32) width += 1;
+    else if (code === 9) width += 4;
+    else break;
+  }
+  return width;
+}
 
 export function parseMarkdown(src: string, origin: string): MdBlock[] {
   const blocks: MdBlock[] = [];
   let paragraph: string[] = [];
-  let list: { t: "ul" | "ol"; items: string[] } | null = null;
+  /** `base` is the indent of the list's first item; what sits deeper belongs to an item, not to the list. */
+  let list: { t: "ul" | "ol"; base: number; items: string[] } | null = null;
 
   const flushParagraph = () => {
     if (paragraph.length) blocks.push({ t: "p", c: parseInline(paragraph.join("\n"), origin, 0, false) });
@@ -214,24 +226,30 @@ export function parseMarkdown(src: string, origin: string): MdBlock[] {
 
   for (const line of String(src).replace(/\r\n?/g, "\n").split("\n")) {
     if (line.trim() === "") {
+      // A blank line ends a paragraph, but not a list: the next line decides (a loose list keeps its numbering).
       flushParagraph();
-      flushList();
       continue;
     }
     const bullet = BULLET.exec(line);
     const numbered = bullet ? null : NUMBERED.exec(line);
     const item = bullet ?? numbered;
+    const indent = indentOf(line);
+
+    // Under an open list, a sub-item (two or more spaces deeper than the list, any marker) or an indented
+    // line of text belongs to the item above. The types have no nesting, so its words are folded into that item.
+    if (list && (item ? indent >= list.base + 2 : indent > list.base)) {
+      const last = list.items.length - 1;
+      const text = (item ? item[1] : line).trim();
+      const joint = item && !/[:;.,!?]$/.test(list.items[last]) ? "; " : " ";
+      list.items[last] += joint + text;
+      continue;
+    }
     if (item) {
       flushParagraph();
       const kind = bullet ? "ul" : "ol";
       if (list && list.t !== kind) flushList();
-      list ??= { t: kind, items: [] };
+      list ??= { t: kind, base: indent, items: [] };
       list.items.push(item[1].trim());
-      continue;
-    }
-    if (list && /^\s/.test(line)) {
-      // An indented line under an item continues it.
-      list.items[list.items.length - 1] += ` ${line.trim()}`;
       continue;
     }
     flushList();
