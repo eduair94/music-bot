@@ -5,6 +5,7 @@ import {
   digestDue,
   digestLockKey,
   digestPayload,
+  digestScheduledAt,
   digestStats,
   digestWebhookUrl,
   feedbackPreview,
@@ -89,12 +90,23 @@ describe("digest schedule", () => {
     expect(digestLockKey("2026-W49")).toBe("growth:digest:2026-W49");
   });
 
-  it("is due on Mondays from 13:00 UTC only", () => {
-    expect(digestDue(new Date("2026-11-30T12:59:59Z"))).toBe(false);
+  it("is due from Monday 13:00 UTC until the ISO week ends", () => {
+    expect(digestDue(new Date("2026-11-30T12:59:59Z"))).toBe(false); // Monday, before the slot
     expect(digestDue(new Date("2026-11-30T13:00:00Z"))).toBe(true);
     expect(digestDue(new Date("2026-11-30T23:59:59Z"))).toBe(true);
-    expect(digestDue(new Date("2026-12-01T13:00:00Z"))).toBe(false); // Tuesday
-    expect(digestDue(new Date("2026-11-29T14:00:00Z"))).toBe(false); // Sunday
+    expect(digestDue(new Date("2026-12-01T13:00:00Z"))).toBe(true); // Tuesday: catch-up
+    expect(digestDue(new Date("2026-12-06T23:59:59Z"))).toBe(true); // Sunday, same week
+    expect(digestDue(new Date("2026-12-07T00:00:00Z"))).toBe(false); // next Monday, before 13:00
+  });
+
+  it("anchors a late post to the Monday slot", () => {
+    expect(digestScheduledAt(new Date("2026-11-30T13:00:00Z")).toISOString()).toBe("2026-11-30T13:00:00.000Z");
+    expect(digestScheduledAt(new Date("2026-12-03T08:15:00Z")).toISOString()).toBe("2026-11-30T13:00:00.000Z");
+    expect(digestScheduledAt(new Date("2026-12-06T23:59:59Z")).toISOString()).toBe("2026-11-30T13:00:00.000Z");
+    // Monday before 13:00 belongs to the week that starts today: its slot is later today, so not due yet.
+    expect(digestScheduledAt(new Date("2026-12-07T09:00:00Z")).toISOString()).toBe("2026-12-07T13:00:00.000Z");
+    // The slot's window is the previous Monday-Sunday whatever day the post goes out.
+    expect(digestDays(digestScheduledAt(new Date("2026-12-03T08:15:00Z"))).at(-1)).toBe("2026-11-29");
   });
 
   it("reads 14 full days of clicks, ending yesterday", () => {

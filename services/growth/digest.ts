@@ -25,9 +25,9 @@ import { referrerIdFromRef, withTimeout } from "./logic";
  * The funnel numbers come from shared/growthReport.ts, the same code as the
  * dashboard's /admin → Growth panel, so both always agree.
  *
- * Runs on the primary only: an hourly check posts on Mondays from 13:00 UTC,
- * and a Redis `SET growth:digest:<ISO week> NX` makes restarts and extra
- * processes post once. Webhook: GROWTH_DIGEST_WEBHOOK_URL, else
+ * Runs on the primary only: an hourly check posts on Mondays from 13:00 UTC
+ * (or later that week if the primary was down then), and a Redis
+ * `SET growth:digest:<ISO week> NX` makes restarts and extra processes post once. Webhook: GROWTH_DIGEST_WEBHOOK_URL, else
  * FEEDBACK_WEBHOOK_URL; without either it stays off.
  * Manual run: scripts/growthDigest.ts (--dry-run prints the payload).
  */
@@ -68,9 +68,19 @@ export function isoWeekKey(date: Date): string {
   return `${year}-W${String(week).padStart(2, "0")}`;
 }
 
-/** The scheduled post is due on Mondays from 13:00 UTC (until midnight). */
+/** This ISO week's slot: Monday DIGEST_HOUR_UTC:00 UTC of the week `now` falls in. */
+export function digestScheduledAt(now: Date): Date {
+  const daysSinceWeekday = (now.getUTCDay() - DIGEST_WEEKDAY_UTC + 7) % 7;
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - daysSinceWeekday, DIGEST_HOUR_UTC));
+}
+
+/**
+ * Due from Monday 13:00 UTC until the week ends, so a primary that was down
+ * at 13:00 still posts that week's digest when it comes back (the weekly
+ * Redis lock keeps it to one post).
+ */
 export function digestDue(now: Date): boolean {
-  return now.getUTCDay() === DIGEST_WEEKDAY_UTC && now.getUTCHours() >= DIGEST_HOUR_UTC;
+  return now.getTime() >= digestScheduledAt(now).getTime();
 }
 
 /** Midnight UTC of the last full day before `now`. */
@@ -592,8 +602,11 @@ export async function runScheduledDigest(now: Date = new Date()): Promise<void> 
       return;
     }
     if (lock !== "OK") return; // Already posted this week.
-    if (await postGrowthDigest({ now })) {
-      console.log(`[Growth] Weekly digest posted (${week})`);
+    // A late post still reports the slot's window (the previous Monday-Sunday), not the days up to now.
+    const slot = digestScheduledAt(now);
+    if (await postGrowthDigest({ now: slot })) {
+      const late = now.getTime() - slot.getTime() >= DIGEST_CHECK_MS * 2;
+      console.log(`[Growth] Weekly digest posted (${week})${late ? " late, after a missed Monday slot" : ""}`);
     } else {
       await withTimeout(redis.del(digestLockKey(week)), REDIS_TIMEOUT_MS, 0);
       console.warn(`[Growth] Weekly digest (${week}) was not posted; next check in an hour`);
@@ -619,5 +632,5 @@ export function startGrowthDigest(): void {
   const tick = () => void runScheduledDigest();
   setTimeout(tick, 60_000).unref();
   setInterval(tick, DIGEST_CHECK_MS).unref();
-  console.log(`[Growth] Weekly digest on: Mondays from ${DIGEST_HOUR_UTC}:00 UTC`);
+  console.log(`[Growth] Weekly digest on: Mondays from ${DIGEST_HOUR_UTC}:00 UTC (catches up later in the week)`);
 }
