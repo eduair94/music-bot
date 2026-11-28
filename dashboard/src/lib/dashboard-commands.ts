@@ -1,6 +1,6 @@
 import type { LivePlaybackState, LiveTrack } from "../../../shared/fleet";
-import type { PermissionContext } from "../../../shared/permissions";
-import { isSnowflake } from "../../../shared/permissions";
+import type { Group, PermissionConfig, PermissionContext } from "../../../shared/permissions";
+import { commandGroup, describeDenial, evaluate, isSnowflake } from "../../../shared/permissions";
 import { normalizeTrack } from "./fleet-state";
 
 /**
@@ -142,4 +142,39 @@ export function commandContext(member: CommandMember, command: string, params: R
     isRequester: requesterIds.length > 0 && requesterIds.every((id) => Boolean(id && id === member.userId)),
     aloneWithBot: isAloneWithBot(member, playback)
   };
+}
+
+/** What planDashboardCommand needs from GuildAccess (guild-access.ts is server-only, so it is not imported). */
+export interface CommandAccess extends CommandMember {
+  isAdmin: boolean;
+  roleIds: string[];
+  config: PermissionConfig;
+  settings: { maxVolume?: unknown } | null;
+}
+
+export type CommandPlan =
+  | { ok: true; params: Params; group: Group | null }
+  | { ok: false; status: 400; message: string }
+  | { ok: false; status: 403; message: "Forbidden"; reason: string; group: Group };
+
+/**
+ * Everything the commands route checks before it queues a command: the
+ * command is allowed, its params (volume clamped to the server's maximum),
+ * and the server's rule for the command's group, with the same context the
+ * bot uses (own song by its requester id, alone with the bot by the
+ * instance's listener count). `playback` is only read for the group check.
+ */
+export function planDashboardCommand(access: CommandAccess, command: string, rawParams: unknown, playback: PlaybackSnapshot | null): CommandPlan {
+  if (!DASHBOARD_COMMANDS.has(command)) return { ok: false, status: 400, message: "Invalid command" };
+
+  const maxVolume = Math.min(100, Math.max(0, Number(access.settings?.maxVolume ?? 100)));
+  const checked = checkCommandParams(command, rawParams, Number.isFinite(maxVolume) ? maxVolume : 100);
+  if (!checked.ok) return { ok: false, status: 400, message: checked.error };
+
+  const group = commandGroup(command);
+  if (group) {
+    const result = evaluate(access.config, { id: access.userId, roleIds: access.roleIds, isAdmin: access.isAdmin }, group, commandContext(access, command, checked.params, playback));
+    if (!result.ok) return { ok: false, status: 403, message: "Forbidden", reason: describeDenial(result), group };
+  }
+  return { ok: true, params: checked.params, group };
 }
