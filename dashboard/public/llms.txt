@@ -61,3 +61,6 @@ One page per command with every option, examples, who can use it and its limits:
 - [/autoplay](https://music-bot.checkleaked.com/commands/autoplay)
 - [/seek](https://music-bot.checkleaked.com/commands/seek)
 - [/play_file](https://music-bot.checkleaked.com/commands/play-file)
+- [/ai](https://music-bot.checkleaked.com/commands/ai)
+- [/guess](https://music-bot.checkleaked.com/commands/guess)
+- [/history](https://music-bot.checkleaked.com/commands/history)

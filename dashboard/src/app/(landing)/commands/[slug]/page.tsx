@@ -42,6 +42,7 @@ const TYPE_LABEL: Record<CommandDocOption["type"], string> = {
   "whole number": "Whole number",
   file: "File",
   choice: "Choice",
+  member: "Member",
 };
 
 const subheading = "font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-cream text-balance";

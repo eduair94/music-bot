@@ -14,7 +14,7 @@
  * client components, never this module, so the prose stays out of client JS.
  */
 
-export type CommandOptionType = "text" | "true/false" | "whole number" | "file" | "choice";
+export type CommandOptionType = "text" | "true/false" | "whole number" | "file" | "choice" | "member";
 
 export interface CommandDocOption {
   name: string;
@@ -95,6 +95,14 @@ const effectToggle = (name: string, description: string): CommandDocSubcommand =
   description,
   options: [ENABLED_OPTION("the effect")],
 });
+
+/** The prompt both /ai subcommands take (commands/ai.ts, MAX_PROMPT_LENGTH). */
+const AI_PROMPT_OPTION: CommandDocOption = {
+  name: "prompt",
+  type: "text",
+  required: true,
+  description: "Describe the music: a mood, genre, era, artists or occasion. Up to 300 characters.",
+};
 
 export const commandDocs: CommandDoc[] = [
   {
@@ -306,7 +314,7 @@ export const commandDocs: CommandDoc[] = [
       "It does not work while a guess-the-song game is running in the server.",
       "Cooldown: 5 seconds per member.",
     ],
-    related: ["autoplay", "play", "queue", "skip"],
+    related: ["ai", "autoplay", "play", "queue", "skip"],
   },
 
   {
@@ -549,7 +557,7 @@ export const commandDocs: CommandDoc[] = [
     limits: ["Something has to be playing or queued.", "Cooldown: 3 seconds per member."],
     dashboard:
       "The player page on the web dashboard shows each bot's queue with the time each song should start. You can drag songs to reorder them, remove them, or jump to one.",
-    related: ["nowplaying", "shuffle", "skip", "loop", "play"],
+    related: ["nowplaying", "shuffle", "skip", "loop", "play", "history"],
   },
 
   {
@@ -849,6 +857,211 @@ export const commandDocs: CommandDoc[] = [
       "Cooldown: 3 seconds per member.",
     ],
     related: ["play", "queue", "search"],
+  },
+
+  {
+    slug: "ai",
+    command: "/ai",
+    title: "/ai command: AI DJ playlists and radio from a description",
+    description:
+      "Describe a mood or an occasion and the Bypass AI DJ makes a playlist or an endless radio for it. How /ai playlist and /ai radio work, and the daily limits.",
+    summary: "AI DJ: a playlist or an endless radio made from a description.",
+    usage: "/ai <playlist|radio> prompt:<description> [count:<5-50>] [play:True|False] [next:True]",
+    intro: [
+      "`/ai` is the AI DJ. Describe the music in your own words, such as a mood, a genre, an era, a few artists or an occasion, and it picks songs to match. `/ai playlist` makes a playlist and starts playing it in your voice channel. `/ai radio` keeps picking songs for the description for as long as you listen.",
+      "A playlist comes with a card in the channel: its title, a one-line description and the songs, with the first 20 listed. Buttons on the card save it to your collections or as a server playlist, and with play:False a Play button queues it later. Bypass finds each song on YouTube by artist and title. `/ai radio` is the same as `/radio` with a prompt.",
+    ],
+    options: [],
+    subcommands: [
+      {
+        name: "playlist",
+        description: "Makes a playlist from a description and queues it, or only shows it with play:False.",
+        options: [
+          AI_PROMPT_OPTION,
+          {
+            name: "count",
+            type: "whole number",
+            required: false,
+            description: "How many songs to ask for, from 5 to 50. 20 when left out.",
+          },
+          {
+            name: "play",
+            type: "true/false",
+            required: false,
+            description:
+              "True, the default, queues the playlist now. False only shows the card, with a Play button for later, and works outside a voice channel.",
+          },
+          {
+            name: "next",
+            type: "true/false",
+            required: false,
+            description:
+              "True queues the playlist right after the song playing now instead of at the end. With nothing playing, it starts right away.",
+          },
+        ],
+      },
+      {
+        name: "radio",
+        description:
+          "Endless AI radio for a description: it picks 10 songs, plays them, and asks for more when they run out.",
+        options: [AI_PROMPT_OPTION],
+      },
+    ],
+    examples: [
+      {
+        input: "/ai playlist prompt:upbeat 2000s pop for a road trip",
+        result: "Queues 20 songs for the description in your voice channel, then posts the playlist card.",
+      },
+      {
+        input: "/ai playlist prompt:calm piano for studying count:40 play:False",
+        result:
+          "Only posts the card, with a Play button to queue it later. You don't need to be in a voice channel.",
+      },
+      {
+        input: "/ai playlist prompt:songs for a sunset next:True",
+        result: "Queues the playlist right after the song playing now.",
+      },
+      {
+        input: "/ai radio prompt:rainy night jazz",
+        result:
+          "Starts an endless radio: 10 songs for the description, then more when they run out, avoiding songs that already played.",
+      },
+    ],
+    permissions: [
+      'It follows the server\'s "Add songs" rule (everyone by default), with play:False too. Queueing has the same voice channel checks as `/play`.',
+      "To queue a playlist or start a radio you need to be in a voice channel, and Bypass needs the Connect and Speak permissions.",
+      "Anyone can press the buttons on a playlist card. Save to my collections saves it to the collections of whoever pressed it. Save as server playlist needs a DJ role or server admin rights: the owner, the Manage Server permission or the server's admin role.",
+    ],
+    premium:
+      "The AI DJ has a few free requests per server each day, shared by `/ai` and `/radio` with a prompt. The reply shows how many are left, and the count resets at 00:00 UTC. A request the AI DJ can't answer is not counted. Premium (the Founder tier, a support-server boost, or a server linked with `/premium link`) raises the daily limit and lets an AI radio run for more batches.",
+    limits: [
+      "Repeated songs are dropped from what the AI DJ suggests, so a playlist can come out a little shorter than the count.",
+      "A playlist only fills the space left in the queue, and a full queue refuses it.",
+      "When an AI radio has used its batches, it carries on with related songs from YouTube, like a song radio.",
+      "The card's buttons stop working after a bot restart and can expire after six hours. Make the playlist again then.",
+      "Saving fails once you have 50 collections, or the server has 50 playlists.",
+      "It does not work while a guess-the-song game is running in the server.",
+      "Cooldown: 10 seconds per member.",
+    ],
+    related: ["radio", "play", "autoplay", "queue"],
+  },
+
+  {
+    slug: "guess",
+    command: "/guess",
+    title: "/guess command: a guess-the-song game in voice",
+    description:
+      "Play guess the song in a Discord voice channel with /guess: 30-second previews, four answers per round, faster answers score more. Rounds, genres, rules.",
+    summary: "A guess-the-song game in your voice channel, from 30-second previews.",
+    usage: "/guess <start|stop> [rounds:<3-15>] [genre:<genre>]",
+    intro: [
+      "`/guess start` turns your voice channel into a music quiz. Each round plays a 30-second preview of a song and posts four answer buttons, each with a title and an artist. The first correct answer wins the round, and the faster it comes, the more it scores: 100 points for an instant answer, down to 50 at the buzzer.",
+      "A wrong answer locks you out until the next round. A round closes at the first correct answer, after 25 seconds, or as soon as everyone in the voice channel has answered wrong. Then the answer is revealed with the scores so far, and the next song follows a few seconds later. After the last round Bypass posts the final scores and the winner. Songs and their previews come from Deezer charts and playlists, with iTunes as a fallback.",
+    ],
+    options: [],
+    subcommands: [
+      {
+        name: "start",
+        description: "Starts a game in your voice channel. Rounds are posted in the channel where you run it.",
+        options: [
+          {
+            name: "rounds",
+            type: "whole number",
+            required: false,
+            description: "How many songs to guess, from 3 to 15. 5 when left out.",
+          },
+          {
+            name: "genre",
+            type: "choice",
+            required: false,
+            choices: ["Top hits", "Pop", "Rock", "Hip-hop", "Latin", "Electronic", "80s", "90s", "2000s"],
+            description: "Which music to play. Top hits when left out.",
+          },
+        ],
+      },
+      {
+        name: "stop",
+        description: "Ends the game early and posts the final scores.",
+        options: [],
+      },
+    ],
+    examples: [
+      {
+        input: "/guess start",
+        result: "Five rounds of top hits. The first song plays a few seconds after the game is announced.",
+      },
+      { input: "/guess start rounds:10 genre:80s", result: "Ten rounds of 80s hits." },
+      {
+        input: "/guess stop",
+        result: "Ends the game. The round in progress shows its answer, and the final scores are posted.",
+      },
+    ],
+    permissions: [
+      "Anyone can start a game; the permission rules on the web dashboard don't apply to it.",
+      "You need to be in a voice channel. If Bypass is playing music in the server, the game is refused: stop the music first with `/stop`. If 24/7 keeps Bypass in another voice channel, start the game from there.",
+      "Bypass needs the View Channel, Connect and Speak permissions in the voice channel, and permission to send messages in the text channel.",
+      "Only members in the game's voice channel can answer.",
+      "Only the member who started the game, or someone with the Manage Server permission, can stop it, with `/guess stop` or the Stop game button.",
+    ],
+    premium: "Not needed.",
+    limits: [
+      "One game per server at a time.",
+      "While a game runs, music commands such as `/play`, `/skip`, `/volume`, `/effects` and `/stop` are refused, `/nowplaying` is refused, and the lyrics of the playing song are hidden.",
+      "The game ends early if everyone leaves the voice channel, if Bypass is disconnected, or if the previews stop playing.",
+      "Each round uses a different artist when the genre has enough songs.",
+      "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
+      "Game rounds are not saved in `/history`.",
+      "A game lives in the bot's memory: after a restart, its buttons only reply that the game is over.",
+      "Cooldown: 5 seconds per member.",
+    ],
+    related: ["play", "nowplaying", "247"],
+  },
+
+  {
+    slug: "history",
+    command: "/history",
+    title: "/history command: songs played in your server lately",
+    description:
+      "See what Bypass played in your server in the last 30 days with /history, show only one member's requests, and play any song again from the list.",
+    summary: "Songs played in this server in the last 30 days, ready to play again.",
+    usage: "/history [user:<member>]",
+    intro: [
+      "`/history` lists the songs Bypass played in your server, newest first, ten per page. Each line has the song's length, the member who requested it and how long ago it played, and songs picked by autoplay are marked with ♾️. Pick a member in the user option to see only the songs they requested.",
+      "The Play again menu under the list adds songs back to the queue: select one or more from the page and they are queued in your voice channel, with you as the requester. The page and Refresh buttons keep working on the message after the bot restarts, so you can come back to it later. Songs stay in the history for 30 days.",
+    ],
+    options: [
+      {
+        name: "user",
+        type: "member",
+        required: false,
+        description: "Only show the songs this member requested.",
+      },
+    ],
+    examples: [
+      { input: "/history", result: "Shows the latest songs played in the server, ten per page, newest first." },
+      { input: "/history user:@Alex", result: "Shows only the songs Alex requested in the last 30 days." },
+      {
+        input: "/history",
+        result:
+          "Select three songs in the Play again menu and they are queued in your voice channel. The confirmation is only visible to you.",
+      },
+    ],
+    permissions: [
+      "Anyone can see the history, and anyone can use the buttons and the menu on the message.",
+      'Play again follows the server\'s "Add songs" rule (everyone by default) and has the same voice channel checks as `/play`: you need to be in a voice channel Bypass can join.',
+    ],
+    premium: "Not needed.",
+    limits: [
+      "It shows up to the 100 latest plays from the last 30 days.",
+      "A song on repeat (`/loop` This song) is listed once, not once per loop.",
+      "Guess-the-song rounds are not saved.",
+      "The server's queue size, song length and duplicate rules apply to each song played again, as with `/play`. Play again does not work while a guess-the-song game is running.",
+      "When the bot's database can't be reached, it replies that the history isn't available right now.",
+      "Cooldown: 3 seconds per member.",
+    ],
+    dashboard:
+      "Each bot's player page on the web dashboard has a Recently played list: the server's last eight songs, each with a Play again button for that bot.",
+    related: ["queue", "play", "nowplaying"],
   },
 ];
 
