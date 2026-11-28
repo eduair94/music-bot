@@ -27,7 +27,7 @@ export type VerifyResult =
 /** How long a Confirm card stays valid. */
 export const CONFIRM_TTL_MS = 5 * 60 * 1000;
 /** Longest token we will even hash; real ones are a few hundred bytes. */
-const MAX_TOKEN_CHARS = 8192;
+export const MAX_TOKEN_CHARS = 8192;
 const KEY_CONTEXT = "assistant-confirm";
 const REDIS_PREFIX = "siteai:confirm:";
 
