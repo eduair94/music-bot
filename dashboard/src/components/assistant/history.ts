@@ -14,7 +14,8 @@ export interface ToolChip {
   id: string;
   name: string;
   label: string;
-  state: "running" | "ok" | "error";
+  /** `signin`: the tool needs the visitor to sign in first; neutral, not a failure. */
+  state: "running" | "ok" | "error" | "signin";
   summary?: string;
 }
 
@@ -24,7 +25,8 @@ export interface ConfirmCard {
   lines: string[];
   token: string;
   expiresAt: number;
-  state: "pending" | "running" | "done" | "failed" | "cancelled" | "expired";
+  /** `handled`: the card was used before (another tab, a double click); this press ran nothing. */
+  state: "pending" | "running" | "done" | "failed" | "cancelled" | "expired" | "handled";
   outcome?: string;
 }
 
@@ -55,8 +57,8 @@ export function isBlankAssistant(m: UiMessage): boolean {
 // --- storage ---------------------------------------------------------------
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
-const TOOL_STATES: ReadonlySet<unknown> = new Set(["running", "ok", "error"]);
-const CARD_STATES: ReadonlySet<unknown> = new Set(["pending", "running", "done", "failed", "cancelled", "expired"]);
+const TOOL_STATES: ReadonlySet<unknown> = new Set(["running", "ok", "error", "signin"]);
+const CARD_STATES: ReadonlySet<unknown> = new Set(["pending", "running", "done", "failed", "cancelled", "expired", "handled"]);
 
 function cleanTool(v: unknown): ToolChip | null {
   if (!isRecord(v)) return null;
@@ -147,6 +149,9 @@ export function confirmNote(card: ConfirmCard): string {
       return `[failed: ${card.title}${detail}]`;
     case "expired":
       return `[expired: ${card.title}]`;
+    case "handled":
+      // Not "confirmed": this press ran nothing, and what the first one did is not known here.
+      return `[already handled: ${card.title}]`;
     default:
       return "";
   }

@@ -172,3 +172,23 @@ describe("confirmNote", () => {
     expect(confirmNote(card({ state: "running" }))).toBe("");
   });
 });
+
+describe("already-handled cards (final review I)", () => {
+  it("notes a card used before as already handled, never as confirmed", () => {
+    expect(confirmNote(card({ state: "handled", outcome: undefined }))).toBe("[already handled: Max volume 100 → 80]");
+    expect(confirmNote(card({ state: "handled", outcome: "Already confirmed." }))).toBe("[already handled: Max volume 100 → 80]");
+  });
+
+  it("keeps a handled card and a sign-in chip across page loads", () => {
+    const raw = JSON.stringify([
+      user("go"),
+      bot("ok", {
+        tools: [{ id: "t", name: "player", label: "Skipping", state: "signin", summary: "Sign in first." }],
+        confirms: [card({ id: "c1", state: "handled", outcome: undefined })],
+      }),
+    ]);
+    const out = loadHistory({ getItem: () => raw }, 1000);
+    expect(out[1].confirms?.[0].state).toBe("handled");
+    expect(out[1].tools?.[0].state).toBe("signin");
+  });
+});

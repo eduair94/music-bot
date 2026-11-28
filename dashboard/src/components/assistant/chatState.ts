@@ -6,7 +6,7 @@
  */
 
 import type { AssistantEvent, ErrorCode } from "../../lib/assistant/sse";
-import { cutEnd, isBlankAssistant, type ConfirmCard, type UiMessage } from "./history";
+import { cutEnd, isBlankAssistant, type ConfirmCard, type ToolChip, type UiMessage } from "./history";
 import { strings } from "./strings";
 
 let counter = 0;
@@ -49,7 +49,8 @@ export function applyEvent(messages: UiMessage[], event: AssistantEvent): UiMess
     case "tool_result":
       return updateLast(messages, (m) => {
         if (!m.tools?.some((t) => t.id === event.id)) return m;
-        return { ...m, tools: m.tools.map((t) => (t.id === event.id ? { ...t, state: event.ok ? "ok" : "error", summary: event.summary } : t)) };
+        const state: ToolChip["state"] = event.ok ? "ok" : event.signIn ? "signin" : "error";
+        return { ...m, tools: m.tools.map((t) => (t.id === event.id ? { ...t, state, summary: event.summary } : t)) };
       });
     case "confirm":
       return updateLast(messages, (m) =>
@@ -113,14 +114,16 @@ const MAX_OUTCOME_CHARS = 300;
 
 /**
  * What a Confirm POST's answer means for the card. 409 is "Already confirmed."
- * (the same card used twice, e.g. in two tabs): the action ran, so the card is done.
+ * (the same card used twice, e.g. in two tabs or a double click): this press
+ * ran nothing and the first one's outcome is not known here, so the card says
+ * "Already handled", never "done".
  */
-export function confirmOutcome(status: number, body: unknown): { state: "done" | "failed" | "expired"; outcome?: string } {
+export function confirmOutcome(status: number, body: unknown): { state: "done" | "failed" | "expired" | "handled"; outcome?: string } {
   const record = isRecord(body) ? body : {};
   const text = typeof record.message === "string" ? record.message.trim() : "";
   const message = text ? cutEnd(text, MAX_OUTCOME_CHARS) : undefined;
   if (status === 200 && record.ok === true) return { state: "done", outcome: message ?? strings.confirmDone };
-  if (status === 409) return { state: "done", outcome: message ?? "Already confirmed." };
+  if (status === 409) return { state: "handled" };
   if (record.error === "expired") return { state: "expired", ...(message ? { outcome: message } : {}) };
   return { state: "failed", outcome: message ?? strings.confirmFailed };
 }

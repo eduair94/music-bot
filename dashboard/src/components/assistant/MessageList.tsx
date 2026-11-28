@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Loader2, X } from "lucide-react";
+import { Check, Loader2, LogIn, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { FaDiscord } from "react-icons/fa";
@@ -129,20 +129,37 @@ function Thinking({ skin }: { skin: Skin }) {
   );
 }
 
+const CHIP_STATUS: Record<ToolChip["state"], string> = {
+  running: strings.toolRunning,
+  ok: strings.toolOk,
+  error: strings.toolError,
+  signin: strings.toolSignIn,
+};
+
 function ToolChipView({ tool, skin }: { tool: ToolChip; skin: Skin }) {
-  const text = tool.state === "error" ? tool.summary || `${tool.label}: ${strings.toolError}` : tool.state === "running" ? `${tool.label}…` : tool.label;
-  const status = tool.state === "running" ? strings.toolRunning : tool.state === "ok" ? strings.toolOk : strings.toolError;
+  const text =
+    tool.state === "error"
+      ? tool.summary || `${tool.label}: ${strings.toolError}`
+      : tool.state === "running"
+        ? `${tool.label}…`
+        : tool.state === "signin"
+          ? `${tool.label}: ${strings.toolSignIn}`
+          : tool.label;
+  // A tool waiting on sign-in did not fail: the sign-in prompt below the answer says what to do.
+  const title = tool.state === "signin" ? strings.toolSignIn : tool.summary || tool.label;
   return (
-    <li className={cx("inline-flex min-w-0 max-w-full items-center gap-1.5 px-2 py-1 text-xs", skin.chip)} title={tool.summary || tool.label}>
+    <li className={cx("inline-flex min-w-0 max-w-full items-center gap-1.5 px-2 py-1 text-xs", skin.chip)} title={title}>
       {tool.state === "running" ? (
         <Loader2 aria-hidden className={cx("size-3 shrink-0 motion-safe:animate-spin", skin.chipRunning)} />
       ) : tool.state === "ok" ? (
         <Check aria-hidden strokeWidth={2.5} className={cx("size-3 shrink-0", skin.chipOk)} />
+      ) : tool.state === "signin" ? (
+        <LogIn aria-hidden strokeWidth={2.25} className={cx("size-3 shrink-0", skin.faint)} />
       ) : (
         <X aria-hidden strokeWidth={2.5} className={cx("size-3 shrink-0", skin.chipError)} />
       )}
       <span className="truncate">{text}</span>
-      <span className="sr-only"> ({status})</span>
+      <span className="sr-only"> ({CHIP_STATUS[tool.state]})</span>
     </li>
   );
 }
@@ -169,6 +186,8 @@ function ConfirmCardView({ card, skin, onConfirm, onCancel }: { card: ConfirmCar
   let verdict: ReactNode = null;
   if (expired) verdict = <span className={skin.faint}>{strings.expired}</span>;
   else if (card.state === "cancelled") verdict = <span className={skin.faint}>{strings.cancelled}</span>;
+  // Used before (another tab, a double click): neutral, since this press ran nothing.
+  else if (card.state === "handled") verdict = <span className={skin.faint}>{strings.confirmHandled}</span>;
   else if (card.state === "done")
     verdict = (
       <span className="inline-flex items-start gap-1.5">

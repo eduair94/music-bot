@@ -26,6 +26,16 @@ describe("applyEvent", () => {
     expect(m[1].tools?.map((t) => t.state)).toEqual(["ok", "error"]);
   });
 
+  it("shows a tool that needs sign-in as a neutral chip, not a failure (final review O)", () => {
+    let m = applyEvent([user("skip"), bot()], { type: "tool_call", id: "t1", name: "player", label: "Controlling the player" });
+    m = applyEvent(m, { type: "tool_result", id: "t1", ok: false, summary: "The visitor is not signed in; a sign-in prompt was shown.", signIn: true });
+    expect(m[1].tools?.[0]).toMatchObject({ id: "t1", state: "signin" });
+    // A failure without the flag is still a failure.
+    m = applyEvent(m, { type: "tool_call", id: "t2", name: "player", label: "Controlling the player" });
+    m = applyEvent(m, { type: "tool_result", id: "t2", ok: false, summary: "Nothing is playing" });
+    expect(m[1].tools?.map((t) => t.state)).toEqual(["signin", "error"]);
+  });
+
   it("ignores a result for a chip it never saw and a repeated call id", () => {
     const base = [user("x"), bot()];
     expect(applyEvent(base, { type: "tool_result", id: "nope", ok: true, summary: "s" })).toBe(base);
@@ -128,9 +138,14 @@ describe("cards", () => {
 describe("confirmOutcome", () => {
   it("maps the server answer to a card state", () => {
     expect(confirmOutcome(200, { ok: true, message: "Max volume is now 80." })).toEqual({ state: "done", outcome: "Max volume is now 80." });
-    expect(confirmOutcome(409, { ok: false, error: "already_confirmed", message: "Already confirmed." })).toEqual({ state: "done", outcome: "Already confirmed." });
     expect(confirmOutcome(403, { ok: false, error: "not_allowed", message: "You need Manage Server." })).toEqual({ state: "failed", outcome: "You need Manage Server." });
     expect(confirmOutcome(400, { ok: false, error: "expired", message: "This confirmation expired. Ask again." })).toEqual({ state: "expired", outcome: "This confirmation expired. Ask again." });
+  });
+
+  it("shows a card used before (409) as already handled, not done (final review I)", () => {
+    // Another tab or a double click used it: this press ran nothing, and the first outcome is unknown here.
+    expect(confirmOutcome(409, { ok: false, error: "already_confirmed", message: "Already confirmed." })).toEqual({ state: "handled" });
+    expect(confirmOutcome(409, null)).toEqual({ state: "handled" });
   });
 
   it("shows a command the bot never picked up as not done (final review A)", () => {

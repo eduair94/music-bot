@@ -42,11 +42,15 @@ export const strings = {
   confirmDone: "Done.",
   confirmFailed: "That did not go through. Ask again.",
   confirmNetwork: "Could not reach the server. Ask again.",
+  /** A Confirm card that was already used (another tab, a double click). */
+  confirmHandled: "Already handled",
   cancelled: "Cancelled",
 
   toolRunning: "Working",
   toolOk: "Done",
   toolError: "Failed",
+  /** A tool that needs the visitor to sign in first: neutral, not a failure. */
+  toolSignIn: "Sign in needed",
 } as const;
 
 const ERROR_MESSAGES: Record<ErrorCode | "network", string> = {

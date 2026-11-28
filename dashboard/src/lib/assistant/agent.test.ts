@@ -247,6 +247,13 @@ describe("runAgentTurn", () => {
     expect(r.tools).toEqual([{ name: "player", kind: "act", ok: false, ms: expect.any(Number), error: "failed" }]);
   });
 
+  it("flags a tool that needs sign-in, so the chip is not shown as failed (final review O)", async () => {
+    const signIn: ToolResult = { ok: false, error: "sign_in_required", summary: "The visitor is not signed in; a sign-in prompt was shown." };
+    const model = script([{ tools: [{ id: "t1", name: "player" }] }, { text: ["Sign in first."] }]);
+    await run(model, { runTool: async () => signIn });
+    expect(ofType("tool_result")).toEqual([{ type: "tool_result", id: "t1", ok: false, summary: signIn.summary, signIn: true }]);
+  });
+
   it("answers a tool that throws as a failed tool", async () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     const model = script([{ tools: [{ id: "t1", name: "player" }] }, { text: ["Hmm."] }]);

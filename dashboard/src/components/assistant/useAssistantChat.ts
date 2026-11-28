@@ -187,9 +187,12 @@ export function useAssistantChat(opts: {
       const clean = cutEnd(text.trim(), MAX_USER_CHARS);
       if (!clean) return;
       commit([...messagesRef.current, { id: newId(), role: "user", text: clean }, { id: newId(), role: "assistant", text: "" }]);
+      // Saved now, not only when the turn ends: following the in-chat sign-in link unmounts the
+      // widget mid-turn (it is hidden on /login), and the question must still be there afterwards.
+      persist();
       void runTurn();
     },
-    [commit, runTurn],
+    [commit, persist, runTurn],
   );
 
   const stop = useCallback(() => {

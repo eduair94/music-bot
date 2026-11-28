@@ -23,7 +23,8 @@ export type AssistantEvent =
   | { type: "meta"; model: string }
   | { type: "text"; delta: string }
   | { type: "tool_call"; id: string; name: string; label: string }
-  | { type: "tool_result"; id: string; ok: boolean; summary: string }
+  /** `signIn`: the tool needs the visitor to sign in first (a neutral chip, not a failure). */
+  | { type: "tool_result"; id: string; ok: boolean; summary: string; signIn?: true }
   | { type: "navigate"; path: string }
   | { type: "confirm"; id: string; title: string; lines: string[]; token: string; expiresAt: number }
   | { type: "signin"; reason: string }

@@ -180,7 +180,13 @@ export async function runAgentTurn(opts: {
     }
     if (finished || signal.aborted) return outcome;
     tools.push({ name, kind: info.kind, ok: outcome.ok, ms: Date.now() - startedAt, ...(outcome.ok ? {} : { error: outcome.error ?? "failed" }) });
-    emit({ type: "tool_result", id: use.id, ok: outcome.ok, summary: outcome.summary });
+    emit({
+      type: "tool_result",
+      id: use.id,
+      ok: outcome.ok,
+      summary: outcome.summary,
+      ...(outcome.error === "sign_in_required" ? { signIn: true as const } : {}),
+    });
     return outcome;
   };
 

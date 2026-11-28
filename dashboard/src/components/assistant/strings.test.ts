@@ -43,3 +43,10 @@ describe("formatWait", () => {
     expect(formatWait(-5)).toBe("a moment");
   });
 });
+
+describe("confirm and chip copy (final review I, O)", () => {
+  it("has a neutral line for a card used before and for a tool waiting on sign-in", () => {
+    expect(strings.confirmHandled).toBe("Already handled");
+    expect(strings.toolSignIn).toBe("Sign in needed");
+  });
+});

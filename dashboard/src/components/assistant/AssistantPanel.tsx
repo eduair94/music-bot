@@ -209,7 +209,14 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
     setDraft("");
   };
 
+  // A page the stopped or discarded answer asked for must not open once streaming ends.
+  const stop = () => {
+    pendingNav.current = null;
+    chat.stop();
+  };
+
   const newChat = () => {
+    pendingNav.current = null;
     chat.reset();
     setDraft("");
     inputRef.current?.focus();
@@ -353,7 +360,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
               {chat.streaming ? (
                 <button
                   type="button"
-                  onClick={chat.stop}
+                  onClick={stop}
                   aria-label={strings.stop}
                   title={strings.stop}
                   className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors", skin.secondary)}
