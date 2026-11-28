@@ -114,15 +114,60 @@ export async function runTool(name: string, input: unknown, ctx: ToolContext, de
   return runResolvedTool(tool, input, ctx, deps);
 }
 
-/** What goes back to the model as the tool result: JSON, cut to 4000 characters. */
+/** `text` cut to `length` characters, without leaving half a surrogate pair at the end. */
+function cutText(text: string, length: number): string {
+  const cut = text.slice(0, Math.max(0, length));
+  const last = cut.charCodeAt(cut.length - 1);
+  return last >= 0xd800 && last <= 0xdbff ? cut.slice(0, -1) : cut;
+}
+
+/**
+ * `render(prefix)` with the longest prefix of `text` that keeps the output
+ * within the budget. Escaping makes a character cost up to 7 in the output,
+ * so shrink by the overshoot until it fits.
+ */
+function fitPrefix(text: string, render: (prefix: string) => string): string {
+  let length = Math.min(text.length, MAX_RESULT_CHARS);
+  for (;;) {
+    const prefix = cutText(text, length);
+    const out = render(prefix);
+    if (out.length <= MAX_RESULT_CHARS || prefix.length === 0) return out;
+    length = prefix.length - Math.max(1, out.length - MAX_RESULT_CHARS);
+  }
+}
+
+/**
+ * What goes back to the model as the tool result: JSON of
+ * `{ok, status?, error?, summary, data?}`, at most 4000 characters.
+ *
+ * A result that fits is returned as is. Otherwise it is serialized again with
+ * `truncated: true`: `ok`, `status`, `error` and `summary` stay whole (the
+ * summary is cut only when it alone exceeds the budget, and then `data` goes),
+ * and `data` becomes the start of its own JSON text as a string. Data that
+ * cannot be serialized (a cycle, a BigInt) is dropped. Never throws, never
+ * returns invalid JSON.
+ */
 export function toolResultContent(result: ToolResult): string {
   const { ok, status, error, summary, data } = result;
-  let json = JSON.stringify({ ok, status, error, summary, data });
-  if (json.length > MAX_RESULT_CHARS) {
-    json = json.slice(0, MAX_RESULT_CHARS);
-    // Do not leave half a surrogate pair at the cut.
-    const last = json.charCodeAt(json.length - 1);
-    if (last >= 0xd800 && last <= 0xdbff) json = json.slice(0, -1);
+  try {
+    const full = JSON.stringify({ ok, status, error, summary, data });
+    if (full.length <= MAX_RESULT_CHARS) return full;
+  } catch {
+    // Unserializable data: fall through to the form without it.
   }
-  return json;
+
+  const render = (summaryText: string, dataText?: string) =>
+    JSON.stringify({ ok, status, error, summary: summaryText, ...(dataText === undefined ? {} : { data: dataText }), truncated: true });
+
+  const withoutData = render(summary);
+  if (withoutData.length > MAX_RESULT_CHARS) return fitPrefix(summary, (text) => render(text));
+
+  let dataText: string | undefined;
+  try {
+    dataText = typeof data === "string" ? data : JSON.stringify(data);
+  } catch {
+    dataText = undefined;
+  }
+  if (!dataText) return withoutData;
+  return fitPrefix(dataText, (text) => render(summary, text));
 }

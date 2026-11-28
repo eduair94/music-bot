@@ -413,16 +413,60 @@ describe("toolResultContent", () => {
     expect(JSON.parse(toolResultContent(deniedResult("no")))).toEqual({ ok: false, error: "not_allowed", summary: "Not allowed: no" });
   });
 
-  it("cuts long results to 4000 characters", () => {
-    const content = toolResultContent({ ok: true, summary: "Many", data: { text: "a".repeat(10_000) } });
-    expect(content).toHaveLength(4000);
-    expect(content.startsWith('{"ok":true,"summary":"Many"')).toBe(true);
+  it("returns a result that fits unchanged, with no truncated flag", () => {
+    const result: ToolResult = { ok: true, summary: "Many", data: { rows: Array.from({ length: 20 }, (_, i) => ({ i })) } };
+    const content = toolResultContent(result);
+    expect(content).toBe(JSON.stringify(result));
+    expect(JSON.parse(content)).not.toHaveProperty("truncated");
+  });
+
+  it("keeps an over-long result valid JSON within 4000 characters, summary intact, data shortened", () => {
+    const content = toolResultContent({ ok: true, status: "awaiting_confirmation", summary: "Many", data: { text: "a".repeat(10_000) } });
+    expect(content.length).toBeLessThanOrEqual(4000);
+    expect(content.length).toBeGreaterThan(3900);
+    const parsed = JSON.parse(content);
+    expect(parsed).toMatchObject({ ok: true, status: "awaiting_confirmation", summary: "Many", truncated: true });
+    expect(typeof parsed.data).toBe("string");
+    expect(parsed.data.startsWith('{"text":"aaa')).toBe(true);
+    expect(Object.keys(parsed)).toEqual(["ok", "status", "summary", "data", "truncated"]);
+  });
+
+  it("stays valid when the cut text needs escaping", () => {
+    const quoted = Array.from({ length: 300 }, (_, i) => ({ title: `Song "${i}" \\ remix`, url: "https://example.com/watch?v=abc" }));
+    for (const data of [quoted, "\u0001".repeat(5000), "\n".repeat(5000)]) {
+      const content = toolResultContent({ ok: false, error: "failed", summary: "Queue", data });
+      expect(content.length).toBeLessThanOrEqual(4000);
+      expect(JSON.parse(content)).toMatchObject({ ok: false, error: "failed", summary: "Queue", truncated: true });
+    }
+  });
+
+  it("cuts the summary only when it alone exceeds the budget, and then drops data", () => {
+    const summary = "s".repeat(9000);
+    const content = toolResultContent({ ok: false, error: "invalid", summary, data: { a: 1 } });
+    expect(content.length).toBeLessThanOrEqual(4000);
+    const parsed = JSON.parse(content);
+    expect(parsed).toMatchObject({ ok: false, error: "invalid", truncated: true });
+    expect(parsed).not.toHaveProperty("data");
+    expect(summary.startsWith(parsed.summary)).toBe(true);
+    expect(parsed.summary.length).toBeGreaterThan(3900);
+  });
+
+  it("does not throw on circular or BigInt data and drops it", () => {
+    const circular: Record<string, unknown> = { name: "loop" };
+    circular.self = circular;
+    for (const data of [circular, { n: BigInt(10) }]) {
+      const content = toolResultContent({ ok: true, summary: "Result", data });
+      expect(JSON.parse(content)).toEqual({ ok: true, summary: "Result", truncated: true });
+    }
   });
 
   it("never cuts a surrogate pair in half", () => {
     const content = toolResultContent({ ok: true, summary: "x", data: "😀".repeat(3000) });
     expect(content.length).toBeLessThanOrEqual(4000);
-    const last = content.charCodeAt(content.length - 1);
+    const parsed = JSON.parse(content);
+    expect(parsed.truncated).toBe(true);
+    const last = parsed.data.charCodeAt(parsed.data.length - 1);
     expect(last >= 0xd800 && last <= 0xdbff).toBe(false);
+    expect(parsed.data.length % 2).toBe(0);
   });
 });
