@@ -62,7 +62,11 @@ export default function PrivacyPolicyPage() {
                   only to run that bot; unlinking deletes it
                 </li>
                 <li>
-                  <strong>Website analytics, invite attribution and feedback:</strong> described in sections 7, 8 and 9
+                  <strong>Connected YouTube and Spotify accounts:</strong> only if you choose to connect one; described in
+                  section 7
+                </li>
+                <li>
+                  <strong>Website analytics, invite attribution and feedback:</strong> described in sections 8, 9 and 10
                 </li>
               </ul>
             </section>
@@ -95,6 +99,7 @@ export default function PrivacyPolicyPage() {
                 We retain your data for as long as necessary to provide our services.
                 Playback history is retained for a limited period (typically 30 days).
                 User-created playlists and settings are retained until you delete them or request data deletion.
+                Connected YouTube and Spotify accounts are kept until you disconnect them (section 7).
                 If you remove the bot from your server, server-specific data may be retained for up to 90 days
                 before automatic deletion.
               </p>
@@ -106,18 +111,100 @@ export default function PrivacyPolicyPage() {
               <ul>
                 <li><strong>Discord:</strong> core platform for bot functionality</li>
                 <li><strong>YouTube:</strong> music playback and search</li>
+                <li>
+                  <strong>YouTube API Services (Google):</strong> reading your own playlists when you connect your YouTube
+                  account (section 7)
+                </li>
                 <li><strong>Spotify:</strong> music search and playlist import</li>
                 <li><strong>SoundCloud:</strong> music playback</li>
                 <li><strong>Patreon:</strong> premium subscription management</li>
                 <li><strong>Lyrics providers:</strong> lyrics and song information</li>
-                <li><strong>Google Analytics and Microsoft Clarity:</strong> website analytics (section 7)</li>
+                <li><strong>Google Analytics and Microsoft Clarity:</strong> website analytics (section 8)</li>
                 <li><strong>Cloudflare:</strong> delivers the website and tells us each visitor&apos;s country</li>
               </ul>
               <p>These services have their own privacy policies, and we encourage you to review them.</p>
             </section>
 
-            <section id="cookies" aria-labelledby="p7">
-              <h2 id="p7">7. Website Analytics and Cookies</h2>
+            <section id="connected-accounts" aria-labelledby="p7">
+              <h2 id="p7">7. Connected Music Accounts (YouTube and Spotify)</h2>
+              <p>
+                Connecting an account is optional. On the dashboard, under Profile &rarr; Connections, you can sign in with
+                your YouTube (Google) or Spotify account so the <code>/library</code> command can play or import your own
+                playlists and liked songs. Nothing in this section happens unless you connect an account.
+              </p>
+              <p>
+                <strong>YouTube (Google).</strong> We ask Google for one permission, <code>youtube.readonly</code>
+                (&ldquo;View your YouTube account&rdquo;). We use it only to:
+              </p>
+              <ul>
+                <li>read your channel&apos;s name, ID and picture, to show which account is connected;</li>
+                <li>
+                  list your playlists (including your liked videos) and read the videos in the playlist you pick in{" "}
+                  <code>/library</code>, so the bot can queue them in your voice channel.
+                </li>
+              </ul>
+              <p>
+                We never upload, post, like, comment, subscribe, edit or delete anything on your YouTube account, and the
+                permission we ask for cannot do any of those things.
+              </p>
+              <p>
+                <strong>Spotify.</strong> We ask Spotify for <code>playlist-read-private</code>,{" "}
+                <code>playlist-read-collaborative</code>, <code>user-library-read</code> and <code>user-read-private</code>,
+                and use them the same way: to show which account is connected and to read the playlists and saved songs you
+                pick in <code>/library</code>.
+              </p>
+              <p>
+                <strong>What we store.</strong> For each connected account: your Discord user ID, the account&apos;s ID, name
+                and picture, the permissions you granted, and the access and refresh tokens, encrypted with AES-256-GCM.
+                Playlist contents are fetched when you ask for them and are not kept, unless you use{" "}
+                <code>/library import</code> to save a copy (song titles and links) as a Bypass playlist, which you can delete
+                at any time.
+              </p>
+              <p>
+                <strong>What we never do.</strong> We do not sell this data, use it for advertising, share it with anyone
+                else, or use it to train AI models. Nobody reads it, except when you ask us to for support, or when the law
+                or the security of the service requires it.
+              </p>
+              <p>
+                <strong>Disconnecting.</strong> Profile &rarr; Connections &rarr; Disconnect deletes the stored tokens and
+                account details right away. For YouTube it also revokes Bypass&apos;s access at Google. You can also remove
+                access yourself at{" "}
+                <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  Google Account permissions<span className="sr-only"> (opens in a new tab)</span>
+                </a>{" "}
+                or{" "}
+                <a href="https://www.spotify.com/account/apps/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  Spotify&apos;s Apps page<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
+              </p>
+              <p>
+                Bypass&apos;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
+                <a
+                  href="https://developers.google.com/terms/api-services-user-data-policy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  Google API Services User Data Policy<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                , including the Limited Use requirements.
+              </p>
+              <p>
+                Bypass uses YouTube API Services. By connecting your YouTube account you also agree to the{" "}
+                <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  YouTube Terms of Service<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                , and Google handles your data under the{" "}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  Google Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
+              </p>
+            </section>
+
+            <section id="cookies" aria-labelledby="p8">
+              <h2 id="p8">8. Website Analytics and Cookies</h2>
               <p>
                 The website (music-bot.checkleaked.com, including the dashboard) uses two analytics tools to learn which pages
                 help people find and use Bypass. The bot in Discord does not use them. Visits by the site owner are tagged and
@@ -168,8 +255,8 @@ export default function PrivacyPolicyPage() {
               ) : null}
             </section>
 
-            <section aria-labelledby="p8">
-              <h2 id="p8">8. Invite Attribution</h2>
+            <section aria-labelledby="p9">
+              <h2 id="p9">9. Invite Attribution</h2>
               <p>
                 When you click &ldquo;Add to Discord&rdquo; on the website, we record the link&apos;s source code and campaign,
                 your Google Analytics client ID (only if analytics cookies are allowed) and your country (from Cloudflare).
@@ -181,8 +268,8 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section aria-labelledby="p9">
-              <h2 id="p9">9. Feedback</h2>
+            <section aria-labelledby="p10">
+              <h2 id="p10">10. Feedback</h2>
               <p>
                 When you send feedback through the website&apos;s feedback form, the satisfaction survey (NPS) or{" "}
                 <code>/feedback</code> in Discord, we store the message, the contact details you choose to add (optional),
@@ -193,8 +280,8 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section aria-labelledby="p10">
-              <h2 id="p10">10. Your Rights</h2>
+            <section aria-labelledby="p11">
+              <h2 id="p11">11. Your Rights</h2>
               <p>You have the right to:</p>
               <ul>
                 <li>Access your personal data stored by the Bot</li>
@@ -206,8 +293,8 @@ export default function PrivacyPolicyPage() {
               <p>To exercise these rights, contact us through our Discord support server.</p>
             </section>
 
-            <section aria-labelledby="p11">
-              <h2 id="p11">11. Children&apos;s Privacy</h2>
+            <section aria-labelledby="p12">
+              <h2 id="p12">12. Children&apos;s Privacy</h2>
               <p>
                 Our Bot is not intended for users under the age of 13. We do not knowingly collect
                 personal information from children under 13. If you believe we have collected such
@@ -215,8 +302,8 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section aria-labelledby="p12">
-              <h2 id="p12">12. Changes to This Policy</h2>
+            <section aria-labelledby="p13">
+              <h2 id="p13">13. Changes to This Policy</h2>
               <p>
                 We may update this Privacy Policy from time to time. We will notify users of any
                 significant changes through our Discord support server or the Bot itself.
@@ -224,8 +311,8 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section aria-labelledby="p13">
-              <h2 id="p13">13. Contact Us</h2>
+            <section aria-labelledby="p14">
+              <h2 id="p14">14. Contact Us</h2>
               <p>
                 If you have any questions about this Privacy Policy or our data practices,
                 contact us through our Discord support server or open an issue on our GitHub repository.
