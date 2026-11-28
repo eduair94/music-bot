@@ -46,7 +46,6 @@ export const PRICING_TIERS: PricingTier[] = [
     description: `Limited to ${FOUNDER_SPOTS} spots — price locked forever`,
     features: [
       "All Free features",
-      "Audio filters (bass boost, nightcore)",
       "24/7 mode — bot stays in channel",
       "Maximum audio quality (256kbps)",
       "No song duration limit",

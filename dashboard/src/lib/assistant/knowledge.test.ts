@@ -32,6 +32,12 @@ describe("knowledgeText", () => {
     );
   });
 
+  it("says audio filters are free and never sells them as a Founder perk", () => {
+    expect(knowledgeText()).toContain("Audio filters (/effects) are free for everyone.");
+    const founder = PRICING_TIERS.find((t) => t.name === "Founder")!;
+    for (const f of founder.features) expect(f).not.toMatch(/filter/i);
+  });
+
   it("lists Free and Founder features but not the Studio ones or its price", () => {
     const k = knowledgeText();
     const tier = (name: string) => PRICING_TIERS.find((t) => t.name === name)!;

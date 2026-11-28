@@ -47,6 +47,7 @@ function plansSection(): string {
 
 const FACTS = [
   "Audio quality: free servers stream at 128 kbps; premium, a recent vote or a support-server boost raise it to up to 256 kbps.",
+  "Audio filters (/effects) are free for everyone.",
   "AI DJ (/ai): 3 uses a day per server free, 50 a day with premium.",
   "Premium can also be unlocked by boosting the Bypass support server, or for 12 hours after voting for Bypass.",
 ].join("\n");
