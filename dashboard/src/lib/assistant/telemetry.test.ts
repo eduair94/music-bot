@@ -1,7 +1,9 @@
 import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import type { AgentResult } from "./agent";
-import { buildTurnLog, redactMessage, userHash } from "./telemetry";
+import { buildTurnLog, redactMessage, trackTargetGuild, userHash } from "./telemetry";
+import { fakeCtx, fakeDeps } from "./tools/fake-deps";
+import { runTool } from "./tools/registry";
 
 const ID = "123456789012345678";
 
@@ -113,5 +115,36 @@ describe("buildTurnLog", () => {
     expect(log.ts).toBeInstanceOf(Date);
     expect(buildTurnLog({ result: null, error: "aborted", path: "/", guildId: null, user: null, secret: "s", lastUserMessage: "", logMessages: false }).finishReason).toBe("aborted");
     expect(buildTurnLog({ result: null, error: "timeout", path: "/", guildId: null, user: null, secret: "s", lastUserMessage: "", logMessages: false }).finishReason).toBe("timeout");
+  });
+});
+
+describe("trackTargetGuild (final review D)", () => {
+  const G1 = "222222222222222222";
+  const G2 = "333333333333333333";
+
+  it("records the server of the first guild-scoped tool call, and nothing when no tool targeted one", async () => {
+    const idle = trackTargetGuild(fakeDeps());
+    expect(idle.targetGuildId()).toBeNull();
+
+    const base = fakeDeps();
+    const tracked = trackTargetGuild(base);
+    // A guild tool on the page's server, then another on a second server: the first one is the turn's server.
+    await runTool("get_player", { guildId: "" }, fakeCtx({ currentGuildId: G1 }), tracked.deps);
+    await runTool("get_player", { guildId: G2 }, fakeCtx({ currentGuildId: G1 }), tracked.deps);
+    expect(tracked.targetGuildId()).toBe(G1);
+    expect(base.resolveAccess).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not count tools that never touch a server, nor the page's server on its own", async () => {
+    const tracked = trackTargetGuild(fakeDeps());
+    await runTool("search_commands", { query: "skip" }, fakeCtx({ currentGuildId: G1 }), tracked.deps);
+    await runTool("list_my_servers", {}, fakeCtx({ currentGuildId: G1 }), tracked.deps);
+    expect(tracked.targetGuildId()).toBeNull();
+  });
+
+  it("counts a server even when access to it is refused, and passes the refusal on", async () => {
+    const tracked = trackTargetGuild(fakeDeps({ resolveAccess: async () => Promise.reject({ status: 403, message: "x" }) }));
+    expect(await runTool("get_settings", { guildId: G2 }, fakeCtx(), tracked.deps)).toMatchObject({ ok: false, error: "not_in_server" });
+    expect(tracked.targetGuildId()).toBe(G2);
   });
 });

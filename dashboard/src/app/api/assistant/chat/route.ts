@@ -7,7 +7,7 @@ import { assistantRuntime, streamModelFor, toolDepsFor, turnContext, writeTurnLo
 import { guildIdFromPath } from "@/lib/assistant/sitemap";
 import type { AssistantEvent, ErrorCode } from "@/lib/assistant/sse";
 import { createChatStream, SSE_HEADERS } from "@/lib/assistant/stream-response";
-import { buildTurnLog } from "@/lib/assistant/telemetry";
+import { buildTurnLog, trackTargetGuild } from "@/lib/assistant/telemetry";
 import { getTool, runTool } from "@/lib/assistant/tools/registry";
 import type { ToolDeps, ToolKind } from "@/lib/assistant/tools/types";
 import { parseChatRequest } from "@/lib/assistant/validate";
@@ -73,15 +73,9 @@ export async function POST(request: Request) {
 
   // The server the visitor is looking at comes from the page path only; the log records the one a tool acted on, if any.
   const currentGuildId = guildIdFromPath(context.path);
-  let targetGuildId: string | null = null;
   const baseDeps = toolDepsFor(session);
-  const deps: ToolDeps = {
-    ...baseDeps,
-    resolveAccess: (guildId) => {
-      targetGuildId = guildId;
-      return baseDeps.resolveAccess(guildId);
-    },
-  };
+  const target = trackTargetGuild(baseDeps);
+  const deps: ToolDeps = target.deps;
   const model = streamModelFor(config, credits);
   const lastUserMessage = messages[messages.length - 1].content;
 
@@ -124,7 +118,8 @@ export async function POST(request: Request) {
           result,
           error,
           path: context.path,
-          guildId: targetGuildId ?? currentGuildId,
+          // Only a server a tool targeted (the first one), never just the page's.
+          guildId: target.targetGuildId(),
           user,
           secret: rt.secret,
           lastUserMessage,

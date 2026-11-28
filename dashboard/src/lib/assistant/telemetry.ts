@@ -12,6 +12,7 @@
 import { createHmac } from "node:crypto";
 import type { AgentResult, ToolLog } from "./agent";
 import type { ErrorCode, FinishReason } from "./sse";
+import type { ToolDeps } from "./tools/types";
 
 export interface TurnLog {
   ts: Date;
@@ -85,4 +86,24 @@ export function buildTurnLog(input: {
   };
   if (input.logMessages) log.message = redactMessage(input.lastUserMessage);
   return log;
+}
+
+/**
+ * Wraps the tool dependencies so the turn log can say which server the turn
+ * acted on (privacy page: "the server an action was for"): the first server
+ * any tool resolved access to, or null when no tool targeted one. The page's
+ * server is not logged on its own.
+ */
+export function trackTargetGuild(deps: ToolDeps): { deps: ToolDeps; targetGuildId(): string | null } {
+  let first: string | null = null;
+  return {
+    deps: {
+      ...deps,
+      resolveAccess: (guildId) => {
+        first ??= guildId;
+        return deps.resolveAccess(guildId);
+      },
+    },
+    targetGuildId: () => first,
+  };
 }
