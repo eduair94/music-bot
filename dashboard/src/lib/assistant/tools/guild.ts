@@ -36,7 +36,7 @@ import {
 import { livePosition, trackMs } from "../../dash/format";
 import type { GuildAccess } from "../../guild-access";
 import { SETTINGS_FIELDS, validateSettingsPatch } from "../../settings-schema";
-import { accessErrorResult, deniedResult, invalid } from "./errors";
+import { accessErrorResult, botOfflineResult, deniedResult, invalid } from "./errors";
 import type { AssistantTool, Prepared, ServerSummary, ToolContext, ToolDeps, ToolResult } from "./types";
 
 // ------------------------------------------------------------------ shared
@@ -75,6 +75,19 @@ export function fields(input: unknown): Record<string, unknown> {
 
 /** Present and not null (strict schemas leave optional fields out; a null is read as left out). */
 export const given = (f: Record<string, unknown>, key: string) => f[key] !== undefined && f[key] !== null;
+
+/**
+ * An optional player field that was really filled in. Models also send "" or
+ * [] for a field they mean to leave out, so blank text and an empty list read
+ * as left out too (as playlists.ts reads an empty `duration`).
+ */
+function filled(f: Record<string, unknown>, key: string): boolean {
+  const v = f[key];
+  if (v === undefined || v === null) return false;
+  if (typeof v === "string") return v.trim() !== "";
+  if (Array.isArray(v)) return v.length > 0;
+  return true;
+}
 
 export const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
@@ -897,27 +910,27 @@ function parsePlayer(input: unknown): Parsed<PlayerInput> {
   }
   const value: PlayerInput = { guildId: guildId.value, command: f.command as PlayerCommand };
 
-  if (given(f, "query")) {
+  if (filled(f, "query")) {
     const query = typeof f.query === "string" ? f.query.trim() : "";
     if (query.length === 0 || query.length > MAX_QUERY_CHARS) return fail(`query must be 1 to ${MAX_QUERY_CHARS} characters`);
     value.query = query;
   }
-  if (given(f, "volume")) {
+  if (filled(f, "volume")) {
     // The server clamps to the server's max volume and rounds, as it does for the dashboard.
-    if (!isNumberIn(f.volume, 0, MAX_VOLUME_INPUT)) return fail("volume must be a number from 0 to 100");
+    if (!isNumberIn(f.volume, 0, MAX_VOLUME_INPUT)) return fail(`volume must be a number from 0 to ${MAX_VOLUME_INPUT} (the server caps it at its max volume)`);
     value.volume = f.volume;
   }
-  if (given(f, "seekSeconds")) {
+  if (filled(f, "seekSeconds")) {
     if (!isNumberIn(f.seekSeconds, 0, MAX_SEEK_SECONDS)) return fail("seekSeconds must be a number of seconds, 0 or more");
     value.seekSeconds = f.seekSeconds;
   }
   for (const key of ["position", "from", "to"] as const) {
-    if (!given(f, key)) continue;
+    if (!filled(f, key)) continue;
     const v = f[key];
     if (!isQueuePosition(v)) return fail(`${key} must be a queue position (1 = next song)`);
     value[key] = v;
   }
-  if (given(f, "positions")) {
+  if (filled(f, "positions")) {
     const list = f.positions;
     if (!Array.isArray(list) || list.length === 0 || list.length > MAX_POSITIONS || !list.every(isQueuePosition)) {
       return fail(`positions must be 1 to ${MAX_POSITIONS} queue positions (1 = next song)`);
@@ -936,19 +949,19 @@ function parsePlayer(input: unknown): Parsed<PlayerInput> {
     if (!aligned) return fail("trackUrls must give one song URL per remove position");
     value.trackUrls = urls as string[];
   }
-  if (given(f, "loopMode")) {
+  if (filled(f, "loopMode")) {
     if (typeof f.loopMode !== "string" || !(LOOP_MODES as readonly string[]).includes(f.loopMode)) return fail("loopMode must be off, track or queue");
     value.loopMode = f.loopMode as LoopMode;
   }
-  if (given(f, "enabled")) {
+  if (filled(f, "enabled")) {
     if (typeof f.enabled !== "boolean") return fail("enabled must be true or false");
     value.enabled = f.enabled;
   }
-  if (given(f, "effect")) {
+  if (filled(f, "effect")) {
     if (typeof f.effect !== "string" || !/^[a-z0-9_]{1,32}$/i.test(f.effect.trim())) return fail("effect must be an effect name like nightcore");
     value.effect = f.effect.trim();
   }
-  const instance = parseInstance(f.instance);
+  const instance = parseInstance(filled(f, "instance") ? f.instance : undefined);
   if (!instance.ok) return instance;
   if (instance.value !== undefined) value.instance = instance.value;
 
@@ -1024,11 +1037,13 @@ function busParams(input: PlayerInput, access: GuildAccess): { ok: true; params:
 function confirmCard(input: PlayerInput, state: LivePlaybackState | null): { card: Prepared<PlayerInput>["card"] } | { result: ToolResult } {
   const queueSize = state?.queueSize ?? 0;
   const songs = plural(queueSize, "song");
+  // An unread queue has no count worth showing: "(0 songs)" would understate what stop and clear remove.
+  const count = state ? ` (${songs})` : "";
   switch (input.command) {
     case "stop":
-      return { card: { title: `Stop and clear the queue (${songs})`, lines: [] } };
+      return { card: { title: `Stop and clear the queue${count}`, lines: [] } };
     case "clear":
-      return { card: { title: `Clear the queue (${songs})`, lines: [] } };
+      return { card: { title: `Clear the queue${count}`, lines: [] } };
     case "leave":
       return { card: { title: "Disconnect Bypass from voice", lines: [] } };
     default: {
@@ -1125,11 +1140,12 @@ export const playerTool: AssistantTool<PlayerInput> = {
       if (moved) return moved;
     }
     const result = await deps.runCommand(access, input.command, built.params, input.instance);
+    // "Command queued" means the bot never answered: the command may run late or never, so it is not a success.
+    if (result.queued) return botOfflineResult();
     if (!result.ok) {
       return result.status === 403 ? deniedResult(result.reason || result.message) : { ok: false, error: "failed", summary: result.message };
     }
-    const data = result.data !== undefined ? result.data : result.queued ? { queued: true } : undefined;
-    return data === undefined ? { ok: true, summary: result.message } : { ok: true, summary: result.message, data };
+    return result.data === undefined ? { ok: true, summary: result.message } : { ok: true, summary: result.message, data: result.data };
   },
 };
 

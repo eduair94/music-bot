@@ -22,7 +22,7 @@
 import type { LiveTrack } from "../../../../../shared/fleet";
 import type { CollectionResult, TrackInput } from "../../collections";
 import { fmtMs, trackMs } from "../../dash/format";
-import { deniedResult, invalid } from "./errors";
+import { botOfflineResult, deniedResult, invalid } from "./errors";
 import {
   accessFailure,
   clip,
@@ -243,6 +243,8 @@ export const searchSongsTool: AssistantTool<SearchInput> = {
     const outcome = await searchAccess(input.guildId, ctx, deps);
     if (!outcome.ok) return outcome.result;
     const result = await deps.runCommand(outcome.access, "search", { query: input.query }, 1);
+    // An unanswered search carries no results; it must not read as "nothing found".
+    if (result.queued) return botOfflineResult("Bypass did not answer in time; try the search again in a moment.");
     if (!result.ok) {
       return result.status === 403 ? deniedResult(result.reason || result.message) : { ok: false, error: "failed", summary: result.message };
     }

@@ -133,6 +133,11 @@ describe("confirmOutcome", () => {
     expect(confirmOutcome(400, { ok: false, error: "expired", message: "This confirmation expired. Ask again." })).toEqual({ state: "expired", outcome: "This confirmation expired. Ask again." });
   });
 
+  it("shows a command the bot never picked up as not done (final review A)", () => {
+    const message = "Bypass did not answer; the command is waiting and may not run.";
+    expect(confirmOutcome(400, { ok: false, error: "bot_offline", message })).toEqual({ state: "failed", outcome: message });
+  });
+
   it("falls back to fixed copy when the answer is not the expected shape", () => {
     expect(confirmOutcome(502, null).state).toBe("failed");
     expect(confirmOutcome(502, "<html>").state).toBe("failed");

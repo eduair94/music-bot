@@ -288,6 +288,16 @@ describe("search_songs", () => {
     expect(await runTool("search_songs", { query: "x", guildId: G }, fakeCtx(), odd)).toMatchObject({ ok: true, data: [] });
   });
 
+  it("never reads a search the bot left unanswered as no results (final review A)", async () => {
+    // The command path fails a search on timeout today; a queued answer must still not pass for "nothing found".
+    const queued = fakeDeps({ runCommand: vi.fn(async () => ({ ok: true, status: 200, message: "Command queued", queued: true, commandId: "c1" })) });
+    expect(await runTool("search_songs", { query: "x", guildId: G }, fakeCtx(), queued)).toEqual({
+      ok: false,
+      error: "bot_offline",
+      summary: "Bypass did not answer in time; try the search again in a moment.",
+    });
+  });
+
   it("only offers songs that can be saved, and keeps the data small", async () => {
     const results = [
       liveTrack(1, { url: "javascript:alert(1)" }),

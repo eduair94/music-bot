@@ -431,6 +431,41 @@ describe("player", () => {
     expect(await runTool("player", { guildId: G, command: "pause" }, fakeCtx(), deps)).toEqual({ ok: false, error: "failed", summary: "Nothing is playing" });
   });
 
+  it("reports a command the bot never answered as bot_offline, never as done (final review A)", async () => {
+    const queued = vi.fn(async () => ({ ok: true, status: 200, message: "Command queued", queued: true, commandId: "c1" }));
+    const expected = { ok: false, error: "bot_offline", summary: "Bypass did not answer; the command is waiting and may not run." };
+    expect(await runTool("player", { guildId: G, command: "skip" }, fakeCtx(), fakeDeps({ runCommand: queued }))).toEqual(expected);
+    // The Confirm endpoint runs `execute` directly: a confirmed stop the bot never picked up is not done either.
+    expect(await getTool("player")!.execute({ guildId: G, command: "stop" }, fakeCtx(), fakeDeps({ runCommand: queued }))).toEqual(expected);
+  });
+
+  it("treats empty optional fields as left out (final review C)", async () => {
+    const deps = fakeDeps();
+    const cases: [Record<string, unknown>, string, Record<string, unknown>][] = [
+      [{ command: "skip", query: "" }, "skip", {}],
+      [{ command: "skip", query: "   ", effect: "", positions: [] }, "skip", {}],
+      [{ command: "pause", loopMode: "", effect: "" }, "pause", {}],
+      [{ command: "remove", position: 2, positions: [] }, "remove", { position: 2 }],
+      [{ command: "filter", effect: "nightcore", enabled: true, query: "" }, "filter", { name: "nightcore", enabled: true }],
+    ];
+    for (const [input, command, params] of cases) {
+      expect(await runTool("player", { guildId: G, ...input }, fakeCtx(), deps), JSON.stringify(input)).toMatchObject({ ok: true });
+      expect(deps.runCommand).toHaveBeenLastCalledWith(access, command, params, undefined);
+    }
+    // Still required where the command needs them.
+    expect(await runTool("player", { guildId: G, command: "play", query: "" }, fakeCtx(), deps)).toMatchObject({ ok: false, error: "invalid", summary: expect.stringContaining("play needs") });
+    expect(await runTool("player", { guildId: G, command: "remove", positions: [] }, fakeCtx(), deps)).toMatchObject({ ok: false, error: "invalid", summary: expect.stringContaining("remove needs") });
+  });
+
+  it("says the volume range it actually accepts (final review C)", async () => {
+    const deps = fakeDeps();
+    const refused = await runTool("player", { guildId: G, command: "volume", volume: 1001 }, fakeCtx(), deps);
+    expect(refused).toMatchObject({ ok: false, error: "invalid", summary: expect.stringContaining("0 to 1000") });
+    // Up to 1000 passes: the server clamps it to the server's max volume, as for the dashboard.
+    expect(await runTool("player", { guildId: G, command: "volume", volume: 150 }, fakeCtx(), deps)).toMatchObject({ ok: true });
+    expect(deps.runCommand).toHaveBeenLastCalledWith(access, "volume", { volume: 150 }, undefined);
+  });
+
   it("relays the bot's answer and passes its data through", async () => {
     const data = { results: [{ title: "Blinding Lights", author: "The Weeknd", url: "https://youtu.be/x", duration: "3:20" }] };
     const deps = fakeDeps({ runCommand: vi.fn(async () => ({ ok: true, status: 200, message: "Added Blinding Lights", data })) });
@@ -487,6 +522,21 @@ describe("player", () => {
     const titles = ctx.events.filter((e) => e.type === "confirm").map((e) => (e as { title: string }).title);
     expect(titles).toEqual(["Clear the queue (1 song)", "Disconnect Bypass from voice"]);
     expect(deps.runCommand).not.toHaveBeenCalled();
+  });
+
+  it("leaves the song count off the stop and clear cards when the queue cannot be read (final review E)", async () => {
+    for (const readPlayback of [vi.fn(async () => null), vi.fn(async () => Promise.reject(new Error("redis down")))]) {
+      const ctx = fakeCtx();
+      const deps = fakeDeps({ readPlayback });
+      await runTool("player", { guildId: G, command: "stop" }, ctx, deps);
+      await runTool("player", { guildId: G, command: "clear" }, ctx, deps);
+      const titles = ctx.events.filter((e) => e.type === "confirm").map((e) => (e as { title: string }).title);
+      expect(titles).toEqual(["Stop and clear the queue", "Clear the queue"]);
+    }
+    // An empty queue that was read is still worth saying.
+    const ctx = fakeCtx();
+    await runTool("player", { guildId: G, command: "clear" }, ctx, depsWithQueue(0));
+    expect(ctx.events).toContainEqual(expect.objectContaining({ type: "confirm", title: "Clear the queue (0 songs)" }));
   });
 
   it("removes one song directly and several only after confirm", async () => {

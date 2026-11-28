@@ -15,6 +15,15 @@ export function deniedResult(reason: string): ToolResult {
   return { ok: false, error: "not_allowed", summary: `Not allowed: ${reason}` };
 }
 
+/**
+ * The bot did not pick a player command up in time. The dashboard leaves it
+ * pending (and drops it after 5 minutes), so it may run late or never: never
+ * a success.
+ */
+export function botOfflineResult(summary = "Bypass did not answer; the command is waiting and may not run."): ToolResult {
+  return { ok: false, error: "bot_offline", summary };
+}
+
 interface AccessErrorShape {
   status: number;
   message: string;

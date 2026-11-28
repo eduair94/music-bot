@@ -143,6 +143,16 @@ describe("handleConfirm", () => {
     });
   });
 
+  it("never answers 200 for a command the bot did not pick up (final review A)", async () => {
+    const deps = depsWith({ runCommand: vi.fn(async () => ({ ok: true, status: 200, message: "Command queued", queued: true, commandId: "c1" })) });
+    const response = await handleConfirm({ token: sign("player", { guildId: G, command: "stop" }), user }, deps);
+    expect(response).toEqual({
+      status: 400,
+      body: { ok: false, error: "bot_offline", message: "Bypass did not answer; the command is waiting and may not run." },
+    });
+    expect(deps.tools.runCommand).toHaveBeenCalledTimes(1);
+  });
+
   it("contains a throwing action and never echoes its error", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const deps = depsWith({ applySettings: vi.fn(async () => Promise.reject(new Error("mongo down at 10.0.0.5"))) });
