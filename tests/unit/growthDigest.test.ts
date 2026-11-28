@@ -266,6 +266,27 @@ describe("look-at rules", () => {
   });
 });
 
+describe("usage field", () => {
+  it("shows active servers, users, voice peak and listening time vs the week before", () => {
+    const input = fixture();
+    input.usage = {
+      current: { activeGuilds: 4, activeUsers: 11, listeners: 9, peakVoiceChannels: 2, listeningMinutes: 450 },
+      previous: { activeGuilds: 3, activeUsers: 11, listeners: 5, peakVoiceChannels: 2, listeningMinutes: 90 }
+    };
+    const value = fieldsOf(input)["Usage (7 days)"];
+    expect(value).toContain("4 active servers");
+    expect(value).toContain("11 active users");
+    expect(value).toContain("9 listeners");
+    expect(value).toContain("Peak 2 voice channels at once");
+    expect(value).toContain("7.5 h listened");
+    expect(value.split("\n")).toHaveLength(4);
+  });
+
+  it("is left out when the tracker couldn't be read", () => {
+    expect(fieldsOf({ ...fixture(), usage: null })["Usage (7 days)"]).toBeUndefined();
+  });
+});
+
 describe("empty and degraded weeks", () => {
   const empty: GrowthDigestInput = {
     now: NOW,

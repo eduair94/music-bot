@@ -11,6 +11,7 @@ import {
   windowDays
 } from "../../shared/growthReport";
 import { getRedis } from "../../shared/services/redis";
+import { readActives, readUsageDays, type UsageRedis } from "../../shared/usageRead";
 import { isPrimary } from "../../utils/instance";
 import { referrerIdFromRef, withTimeout } from "./logic";
 
@@ -110,7 +111,19 @@ export interface GrowthDigestInput {
   acquisitions: AcquisitionRow[];
   /** Feedback from the last DIGEST_NPS_DAYS days. */
   feedback: DigestFeedback[];
+  /** Usage tracker numbers for both windows; null/missing when Redis was unavailable. */
+  usage?: { current: DigestUsage; previous: DigestUsage } | null;
   sources: { redis: boolean; mongo: boolean };
+}
+
+/** Who used Bypass during one digest window (shared/usage.ts). */
+export interface DigestUsage {
+  activeGuilds: number;
+  activeUsers: number;
+  listeners: number;
+  /** Most voice channels playing at the same minute. */
+  peakVoiceChannels: number;
+  listeningMinutes: number;
 }
 
 export interface ChannelRow {
@@ -450,6 +463,8 @@ export function buildGrowthDigest(input: GrowthDigestInput): DigestEmbed {
     if (installed) fields.push(installed);
     if (nps) fields.push(nps);
   }
+  const usage = usageField(input.usage);
+  if (usage) fields.push(usage);
   if (stats.sources.mongo)
     fields.push({
       name: "Look at",
@@ -463,6 +478,24 @@ export function buildGrowthDigest(input: GrowthDigestInput): DigestEmbed {
     fields,
     footer: { text: "Bypass growth · details in /admin → Growth and Feedback" },
     timestamp: input.now.toISOString()
+  };
+}
+
+/** "Usage" field: active servers and people, voice peak and listening time, vs the week before. */
+export function usageField(usage: GrowthDigestInput["usage"]): DigestEmbed["fields"][number] | null {
+  if (!usage) return null;
+  const { current: c, previous: p } = usage;
+  const hours = (m: number) => Math.round((m / 60) * 10) / 10;
+  return {
+    name: `Usage (${DIGEST_DAYS} days)`,
+    value: clampField(
+      [
+        `${plural(c.activeGuilds, "active server")}${formatDelta(c.activeGuilds, p.activeGuilds)}`,
+        `${plural(c.activeUsers, "active user")}${formatDelta(c.activeUsers, p.activeUsers)}, ${plural(c.listeners, "listener")}`,
+        `Peak ${plural(c.peakVoiceChannels, "voice channel")} at once${formatDelta(c.peakVoiceChannels, p.peakVoiceChannels)}`,
+        `${hours(c.listeningMinutes)} h listened${formatDelta(hours(c.listeningMinutes), hours(p.listeningMinutes), " h")}`
+      ].join("\n")
+    )
   };
 }
 
@@ -539,17 +572,48 @@ async function readFeedback(since: Date): Promise<DigestFeedback[] | null> {
 }
 
 /** Reads the digest's data from Redis and Mongo (each with a timeout); never throws. */
+/** One window of usage from the Redis tracker; null when Redis is unavailable. */
+async function readWindowUsage(days: string[]): Promise<DigestUsage | null> {
+  const redis = getRedis() as unknown as UsageRedis;
+  const [daily, actives] = await Promise.all([readUsageDays(redis, days), readActives(redis, days[days.length - 1], days.length)]);
+  if (!daily || !actives) return null;
+  return {
+    activeGuilds: actives.guilds,
+    activeUsers: actives.users,
+    listeners: actives.listeners,
+    peakVoiceChannels: Math.max(0, ...daily.map((d) => d.peakVoiceChannels)),
+    listeningMinutes: daily.reduce((sum, d) => sum + d.listeningMinutes, 0)
+  };
+}
+
+async function readUsage(now: Date): Promise<GrowthDigestInput["usage"]> {
+  try {
+    const days = digestDays(now);
+    const [previous, current] = await withTimeout(
+      Promise.all([readWindowUsage(days.slice(0, DIGEST_DAYS)), readWindowUsage(days.slice(DIGEST_DAYS))]),
+      REDIS_TIMEOUT_MS,
+      [null, null] as [DigestUsage | null, DigestUsage | null]
+    );
+    return current && previous ? { current, previous } : null;
+  } catch (error) {
+    warn("digest usage unavailable", error);
+    return null;
+  }
+}
+
 export async function collectDigestInput(now: Date = new Date()): Promise<GrowthDigestInput> {
-  const [dailyClicks, acquisitions, feedback] = await Promise.all([
+  const [dailyClicks, acquisitions, feedback, usage] = await Promise.all([
     readDailyClicks(digestDays(now)),
     readAcquisitions(),
-    readFeedback(new Date(now.getTime() - DIGEST_NPS_DAYS * DAY_MS))
+    readFeedback(new Date(now.getTime() - DIGEST_NPS_DAYS * DAY_MS)),
+    readUsage(now)
   ]);
   return {
     now,
     dailyClicks: dailyClicks ?? [],
     acquisitions: acquisitions ?? [],
     feedback: feedback ?? [],
+    usage,
     sources: { redis: dailyClicks !== null, mongo: acquisitions !== null && feedback !== null }
   };
 }

@@ -42,6 +42,14 @@ function headline(stats: PublicStats | null): string {
   return `${stats.online} of ${total} players are online.`;
 }
 
+/** ", on Nov 28, 2026" for the record's note; empty when unknown. */
+function peakDate(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return `, on ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
+}
+
 function ago(sec: number | null): string {
   if (sec === null) return "never";
   if (sec < 60) return `${sec}s ago`;
@@ -138,7 +146,24 @@ export default async function StatusPage() {
                 ...(stats.songsPlayed !== null
                   ? [{ label: "Songs played", value: stats.songsPlayed, note: "Counted since September 2026." }]
                   : []),
-                { label: "Playing now", value: stats.playingNow, note: "Songs playing across online players." },
+                {
+                  label: "Voice channels live",
+                  value: stats.playingNow,
+                  note: "Voice channels Bypass is playing in right now, across online players.",
+                },
+                { label: "Listening now", value: stats.listenersNow, note: "People in those voice channels." },
+                ...(stats.peakVoiceChannels
+                  ? [
+                      {
+                        label: "Record",
+                        value: stats.peakVoiceChannels,
+                        note: `Most voice channels at once${peakDate(stats.peakVoiceChannelsAt)}. Counted since November 28, 2026.`,
+                      },
+                    ]
+                  : []),
+                ...(stats.listeningHours
+                  ? [{ label: "Hours listened", value: stats.listeningHours, note: "Time people spent listening, counted since November 28, 2026." }]
+                  : []),
               ].map((item) => (
                 <div key={item.label} className="border-t border-line pt-5">
                   <dt className="console-label">{item.label}</dt>

@@ -11,6 +11,7 @@ What was built on 2026-11-28 to measure and grow Bypass, what the owner has to s
 | Click tracking | delegated listener, `data-track-*` | `add_bot_click`, `support_click`, `premium_click`, `vote_click`… with the button's location. |
 | Invite attribution | `/invite?ref=<code>` + bot `services/growth/acquisition.ts` | Which source brought each server, server-side `bot_added` conversion in GA4. |
 | Activation + churn | same | `first_play` and `bot_removed` per server and per source. |
+| Usage | bot `services/usage/`, `/admin` → Usage | Daily/weekly/monthly active servers and users (listeners included), voice channels live and peak, hours listened. See TRACKING_PLAN → Usage. |
 | Referral loop | `/invite` command | Each user's Invite button is a personal link (`ref=u-<id>`); a referred server that plays music gives the referrer 12 h of vote perks (max 5 a week). |
 | Share nudge | bot, after a session of 5+ songs | One "vote / add to another server / feedback" card per server every 14 days. |
 | Feedback | footer + dashboard button, `/feedback` in Discord | Messages land in Mongo `feedbacks` and in a private staff channel. Optional "you can quote this" for testimonials. |

@@ -1,7 +1,7 @@
 /**
  * GET /api/public/stats — live public numbers, no auth, CORS open.
  *
- *   ?format=shields&metric=servers|members|songs|status
+ *   ?format=shields&metric=servers|members|songs|voice|status
  *     answers in the shields.io endpoint schema, for README badges:
  *     https://img.shields.io/endpoint?url=<this url, encoded>
  */
@@ -24,6 +24,13 @@ function shield(stats: PublicStats | null, metric: string | null) {
   switch (metric) {
     case "members":
       return { schemaVersion: 1, label: "members", message: compactCount(stats.members), color: AMBER };
+    case "voice":
+      return {
+        schemaVersion: 1,
+        label: "live in",
+        message: `${compactCount(stats.playingNow)} voice ${stats.playingNow === 1 ? "channel" : "channels"}`,
+        color: AMBER,
+      };
     case "songs":
       return { schemaVersion: 1, label: "songs played", message: compactCount(stats.songsPlayed ?? 0), color: AMBER };
     case "status": {
