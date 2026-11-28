@@ -17,6 +17,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { strings } from "./strings";
 import { isDashboardPath } from "./suggestions";
 import { isBubbleHidden, OFFLINE_KEY } from "./widget";
+import { failedModule } from "./WidgetBoundary";
 
 const loadPanel = () => import("./AssistantPanel");
 
@@ -38,7 +39,13 @@ const LOOK = {
 } as const;
 
 // Nothing while the code arrives: the bubble stays up (busy) until the panel reports it is ready.
-const AssistantPanel = dynamic(loadPanel, { ssr: false, loading: () => null });
+// A chunk that fails to load (e.g. gone after a deploy) throws at render into AssistantBubble's WidgetBoundary.
+const AssistantPanel = dynamic(() => loadPanel().catch(failedModule), { ssr: false, loading: () => null });
+
+/** Warms the panel's chunk on hover or focus; a failure here is retried, and reported, by the real load. */
+const prefetchPanel = () => {
+  loadPanel().catch(() => {});
+};
 
 function readOffline(): boolean {
   try {
@@ -111,8 +118,8 @@ export default function AssistantDock() {
           ref={buttonRef}
           type="button"
           onClick={show}
-          onPointerEnter={() => void loadPanel()}
-          onFocus={() => void loadPanel()}
+          onPointerEnter={prefetchPanel}
+          onFocus={prefetchPanel}
           aria-haspopup="dialog"
           aria-busy={open || undefined}
           aria-label={unread ? `${strings.bubbleLabel}, ${strings.unread}` : strings.bubbleLabel}
