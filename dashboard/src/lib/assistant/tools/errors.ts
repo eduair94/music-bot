@@ -49,11 +49,19 @@ export function accessErrorResult(error: unknown): ToolResult {
       return { ok: false, error: "not_in_server", summary: "You are not a member of this server" };
     case 404: {
       if (error.details?.code === "bot_missing") {
+        // The site's own /invite page (logged, attributed), never Discord's OAuth URL: the model only links site paths.
+        const canManage = typeof error.details.canManage === "boolean" ? error.details.canManage : undefined;
+        const hint =
+          canManage === true
+            ? "The visitor manages this server and can add Bypass from /invite."
+            : canManage === false
+              ? "Only someone who manages this server can add Bypass (from /invite)."
+              : "Someone who manages this server can add Bypass from /invite.";
         return {
           ok: false,
           error: "not_in_server",
           summary: "Bypass is not in this server",
-          data: { inviteUrl: error.details.inviteUrl },
+          data: canManage === undefined ? { hint } : { canManage, hint },
         };
       }
       return { ok: false, error: "not_found", summary: "That server was not found." };

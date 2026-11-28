@@ -31,6 +31,13 @@ describe("SYSTEM_PROMPT", () => {
     expect(SYSTEM_PROMPT).not.toContain("Write links only as site-relative paths from the site map, like /commands/play");
   });
 
+  it("keeps slash commands out of link labels and in backticks (final review M)", () => {
+    expect(SYSTEM_PROMPT).toContain("[Play guide](/commands/play)");
+    // No example link label starts with a slash command: the model copies the examples.
+    expect(SYSTEM_PROMPT).not.toMatch(/\[\/[a-z]/);
+    expect(SYSTEM_PROMPT).toContain("Write slash command names in backticks, like `/play`.");
+  });
+
   it("never names unsold tiers and holds no date", () => {
     expect(SYSTEM_PROMPT).not.toMatch(/enterprise|\bpro\b tier/i);
     expect(SYSTEM_PROMPT).not.toMatch(/\b20\d\d-\d\d-\d\d\b/);

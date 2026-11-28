@@ -106,7 +106,7 @@ describe("knowledge tools", () => {
     expect(r.ok).toBe(true);
     expect(r.data).toEqual({
       servers: 23,
-      playingNow: 2,
+      voiceChannelsLive: 2,
       playersOnline: 3,
       playersTotal: 4,
       uptime: "3d 4h",
@@ -115,6 +115,15 @@ describe("knowledge tools", () => {
     });
     expect(r.summary).toContain("23 servers");
     expect(r.summary).toContain(release.version);
+  });
+
+  it("calls the live number voice channels, as the site does (final review K)", async () => {
+    const r = await runTool("get_bot_status", {}, fakeCtx(), fakeDeps({ publicStats: async () => fakeStats() }));
+    expect(r.summary).toContain("2 voice channels live");
+    expect(r.summary).not.toMatch(/songs? playing/);
+    const one = await runTool("get_bot_status", {}, fakeCtx(), fakeDeps({ publicStats: async () => fakeStats({ playingNow: 1 }) }));
+    expect(one.summary).toContain("1 voice channel live");
+    expect(getTool("get_bot_status")!.description).not.toMatch(/songs are playing/);
   });
 
   it("reports no uptime when the primary player has never started, and fails without stats", async () => {
@@ -190,10 +199,23 @@ describe("navigate", () => {
 });
 
 describe("error mapping", () => {
+  it("points a missing Bypass to the site's /invite page, never Discord's invite URL (final review J)", () => {
+    const manager = accessErrorResult({ status: 404, message: "x", details: { code: "bot_missing", canManage: true, inviteUrl: "https://discord.com/oauth2/x" } });
+    expect(manager).toEqual({
+      ok: false,
+      error: "not_in_server",
+      summary: "Bypass is not in this server",
+      data: { canManage: true, hint: "The visitor manages this server and can add Bypass from /invite." },
+    });
+    const member = accessErrorResult({ status: 404, message: "x", details: { code: "bot_missing", canManage: false, inviteUrl: null } });
+    expect(member).toMatchObject({ data: { canManage: false, hint: "Only someone who manages this server can add Bypass (from /invite)." } });
+    const unknown = accessErrorResult({ status: 404, message: "x", details: { code: "bot_missing" } });
+    expect(unknown).toMatchObject({ data: { hint: "Someone who manages this server can add Bypass from /invite." } });
+    expect(Object.keys(unknown.data as object)).toEqual(["hint"]);
+    for (const result of [manager, member, unknown]) expect(JSON.stringify(result)).not.toMatch(/discord\.com|inviteUrl/);
+  });
+
   it("maps access errors to plain reasons", () => {
-    expect(
-      accessErrorResult({ status: 404, message: "x", details: { code: "bot_missing", inviteUrl: "https://discord.com/oauth2/x" } }),
-    ).toMatchObject({ error: "not_in_server", summary: "Bypass is not in this server", data: { inviteUrl: "https://discord.com/oauth2/x" } });
     expect(accessErrorResult({ status: 403, message: "x" })).toMatchObject({ error: "not_in_server", summary: "You are not a member of this server" });
     expect(accessErrorResult({ status: 401, message: "x" })).toMatchObject({ error: "sign_in_required" });
     expect(accessErrorResult({ status: 404, message: "Unknown server" })).toMatchObject({ ok: false, error: "not_found" });

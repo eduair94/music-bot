@@ -1,7 +1,8 @@
 /**
  * What the site assistant knows without a tool call (spec §6.1), built from
  * the same data the site renders so it cannot drift: the FAQ, the pricing
- * cards, the command catalogue and the sourced comparison cells.
+ * cards, the command catalogue, Bypass's own comparison cells and the sourced
+ * competitor cells.
  *
  * Facts stated here are the checked ones (memory `real-opus-bitrate`,
  * `docs/ai-dj.md`); claims the bot does not back are in `DO_NOT_CLAIM` and
@@ -52,16 +53,28 @@ const FACTS = [
   "Premium can also be unlocked by boosting the Bypass support server, or for 12 hours after voting for Bypass.",
 ].join("\n");
 
+/**
+ * Bypass's own cells come from our code and pricing (data/comparison.ts), so
+ * they need no source; a competitor's cell is quoted only with the page it
+ * came from (ruling R6).
+ */
 function comparisonSection(): string {
-  const lines: string[] = [];
+  const own: string[] = [];
+  const others: string[] = [];
   for (const bot of bots) {
     for (const column of columns) {
       const cell = bot.cells[column.key];
-      if (!cell.source || cell.value === null) continue;
-      lines.push(`${bot.name} — ${column.label}: ${cell.value} (source: ${cell.source.label})`);
+      if (cell.value === null) continue;
+      if (bot.isBypass) own.push(`${bot.name} — ${column.label}: ${cell.value}`);
+      else if (cell.source) others.push(`${bot.name} — ${column.label}: ${cell.value} (source: ${cell.source.label})`);
     }
   }
-  return ["Other bots, as their own pages state (full table on /compare):", ...lines].join("\n");
+  return [
+    "Bypass in the comparison table (from its own code and pricing):",
+    ...own,
+    "Other bots, as their own pages state (full table on /compare):",
+    ...others,
+  ].join("\n");
 }
 
 const KNOWLEDGE_TEXT = [faqSection(), plansSection(), FACTS, comparisonSection()].join("\n\n");

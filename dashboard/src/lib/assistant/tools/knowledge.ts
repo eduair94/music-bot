@@ -74,7 +74,7 @@ export const getBotStatusTool: AssistantTool<Record<string, never>> = {
   auth: "anyone",
   label: "Checking status",
   description:
-    "Live numbers for Bypass: how many servers it is in, how many songs are playing right now, how many players are online, " +
+    "Live numbers for Bypass: how many servers it is in, how many voice channels it is playing in right now, how many players are online, " +
     "the main player's uptime and the latest release version and date. Use it when asked whether the bot is up or how big it is.",
   inputSchema: { type: "object", properties: {}, additionalProperties: false },
   parse: () => ({ ok: true, value: {} }),
@@ -86,8 +86,9 @@ export const getBotStatusTool: AssistantTool<Record<string, never>> = {
     const uptime = primary?.state === "online" && primary.startedAt ? uptimeLabel(primary.startedAt, Date.now()) : null;
     const release = latestRelease();
     const playersTotal = stats.players.length;
+    // `playingNow` counts voice channels with music, the "Voice channels live" figure on / and /status.
     const parts = [
-      `Bypass is in ${stats.servers} servers with ${stats.playingNow} ${stats.playingNow === 1 ? "song" : "songs"} playing now.`,
+      `Bypass is in ${stats.servers} servers with ${stats.playingNow} ${stats.playingNow === 1 ? "voice channel" : "voice channels"} live now.`,
       `${stats.online} of ${playersTotal} players are online${uptime ? ` (the main player has been up ${uptime})` : ""}.`,
       `Latest release: ${release.version} (${release.date}).`,
     ];
@@ -96,7 +97,7 @@ export const getBotStatusTool: AssistantTool<Record<string, never>> = {
       summary: parts.join(" "),
       data: {
         servers: stats.servers,
-        playingNow: stats.playingNow,
+        voiceChannelsLive: stats.playingNow,
         playersOnline: stats.online,
         playersTotal,
         uptime,

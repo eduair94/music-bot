@@ -56,9 +56,9 @@ describe("knowledgeText", () => {
     expect(at("Premium can also be unlocked")).toBeLessThan(at("Jockie Music — "));
   });
 
-  it("quotes every sourced comparison cell and no unsourced one", () => {
+  it("quotes every sourced competitor cell and no unsourced one", () => {
     const k = knowledgeText();
-    for (const bot of bots) {
+    for (const bot of bots.filter((b) => !b.isBypass)) {
       for (const col of columns) {
         const cell = bot.cells[col.key];
         const line = `${bot.name} — ${col.label}: ${cell.value} (source: ${cell.source?.label})`;
@@ -66,6 +66,26 @@ describe("knowledgeText", () => {
         else expect(k).not.toContain(`${bot.name} — ${col.label}:`);
       }
     }
+  });
+
+  it("states Bypass's own comparison cells, which need no source (ruling R6)", () => {
+    const k = knowledgeText();
+    const bypass = bots.find((b) => b.isBypass)!;
+    expect(bypass).toBeDefined();
+    let stated = 0;
+    for (const col of columns) {
+      const cell = bypass.cells[col.key];
+      if (cell.value === null) {
+        expect(k).not.toContain(`${bypass.name} — ${col.label}:`);
+        continue;
+      }
+      expect(k.split("\n")).toContain(`${bypass.name} — ${col.label}: ${cell.value}`);
+      stated++;
+    }
+    expect(stated).toBeGreaterThan(0);
+    expect(k).toContain(`Bypass — Audio quality, as stated: ${bypass.cells.audio.value}`);
+    // Bypass's lines come before the competitors', under their own heading.
+    expect(k.indexOf("Bypass — ")).toBeLessThan(k.indexOf("Jockie Music — "));
   });
 
   it("is stable", () => {
