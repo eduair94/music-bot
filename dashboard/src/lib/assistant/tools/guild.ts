@@ -41,9 +41,11 @@ import type { AssistantTool, Prepared, ServerSummary, ToolContext, ToolDeps, Too
 
 // ------------------------------------------------------------------ shared
 
-type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
+// Exported for the other tool modules that follow the same conventions (playlists.ts).
 
-const fail = (error: string): { ok: false; error: string } => ({ ok: false, error });
+export type Parsed<T> = { ok: true; value: T } | { ok: false; error: string };
+
+export const fail = (error: string): { ok: false; error: string } => ({ ok: false, error });
 
 const MISSING_GUILD = "Which server? Use list_my_servers.";
 /** Data a tool returns stays under this, so it reaches the model whole (results are cut at 4000 characters). */
@@ -52,14 +54,14 @@ const MAX_SERVERS = 25;
 const MAX_QUEUE_ENTRIES = 10;
 const MAX_QUEUE_POSITION = 1000;
 const MAX_POSITIONS = 100;
-const MAX_QUERY_CHARS = 500;
+export const MAX_QUERY_CHARS = 500;
 const MAX_SEEK_SECONDS = 86_400;
 const MAX_VOLUME_INPUT = 1000;
 const MAX_ROLE_CHARS = 100;
 const MAX_VALUE_CHARS = 20_000;
 const MAX_URL_CHARS = 2000;
 
-const GUILD_ID_SCHEMA = {
+export const GUILD_ID_SCHEMA = {
   type: "string",
   description: 'Server id from the context or from list_my_servers. "" means the server in the context.',
 };
@@ -67,19 +69,19 @@ const GUILD_ID_SCHEMA = {
 const own = (object: object, key: string) => Object.prototype.hasOwnProperty.call(object, key);
 
 /** The input as a plain record; anything else reads as empty, so `parse` reports what is missing. */
-function fields(input: unknown): Record<string, unknown> {
+export function fields(input: unknown): Record<string, unknown> {
   return input && typeof input === "object" && !Array.isArray(input) ? (input as Record<string, unknown>) : {};
 }
 
 /** Present and not null (strict schemas leave optional fields out; a null is read as left out). */
-const given = (f: Record<string, unknown>, key: string) => f[key] !== undefined && f[key] !== null;
+export const given = (f: Record<string, unknown>, key: string) => f[key] !== undefined && f[key] !== null;
 
-const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
-const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const quoted = (text: string) => JSON.stringify(text);
+export const clip = (text: string, max: number) => (text.length > max ? `${text.slice(0, max - 1)}…` : text);
+export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+export const quoted = (text: string) => JSON.stringify(text);
 
 /** `guildId` as every guild tool takes it: absent, null or "" means the page's server. */
-function parseGuildId(raw: unknown): Parsed<string | null> {
+export function parseGuildId(raw: unknown): Parsed<string | null> {
   if (raw === undefined || raw === null || raw === "") return { ok: true, value: null };
   if (typeof raw !== "string" || !isSnowflake(raw)) return fail('guildId must be a server id (17 to 20 digits) or ""');
   return { ok: true, value: raw };
@@ -94,7 +96,7 @@ function parseInstance(raw: unknown): Parsed<number | undefined> {
 }
 
 /** The first `build(cap)` whose JSON fits `DATA_BUDGET`, trying caps from largest to smallest; the last cap is used regardless. */
-function fitData<T>(caps: readonly number[], build: (cap: number) => T): T {
+export function fitData<T>(caps: readonly number[], build: (cap: number) => T): T {
   let data = build(caps[0]);
   for (const cap of caps.slice(1)) {
     if (JSON.stringify(data).length <= DATA_BUDGET) break;
@@ -105,17 +107,17 @@ function fitData<T>(caps: readonly number[], build: (cap: number) => T): T {
 
 // ------------------------------------------------------------------ access
 
-type AccessOutcome = { ok: true; access: GuildAccess } | { ok: false; result: ToolResult };
+export type AccessOutcome = { ok: true; access: GuildAccess } | { ok: false; result: ToolResult };
 
 /** `accessErrorResult`, plus the sign-in prompt it leaves to its caller. Unknown errors are rethrown to `runTool`. */
-function accessFailure(error: unknown, ctx: ToolContext): ToolResult {
+export function accessFailure(error: unknown, ctx: ToolContext): ToolResult {
   const result = accessErrorResult(error);
   if (result.error === "sign_in_required") ctx.emit({ type: "signin", reason: "Sign in with Discord again to do that." });
   return result;
 }
 
 /** The member's access to the named server, else the page's server; never a server the model makes up a membership for. */
-async function memberAccess(guildId: string | null, ctx: ToolContext, deps: ToolDeps): Promise<AccessOutcome> {
+export async function memberAccess(guildId: string | null, ctx: ToolContext, deps: ToolDeps): Promise<AccessOutcome> {
   const id = guildId ?? ctx.currentGuildId;
   if (!id) return { ok: false, result: invalid(MISSING_GUILD) };
   try {
