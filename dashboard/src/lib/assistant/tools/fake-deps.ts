@@ -37,7 +37,7 @@ export function fakeAccess(overrides: Partial<GuildAccess> = {}): GuildAccess {
 /** Four players, three online, two songs playing; the primary has been up for a while. */
 export function fakeStats(overrides: Partial<PublicStats> = {}): PublicStats {
   const now = Date.now();
-  const player = (instance: number, online: boolean, playing: number) => ({
+  const player = (instance: number, online: boolean, playing: number, listeners: number) => ({
     instance,
     name: `Bypass ${instance}`,
     state: online ? ("online" as const) : ("offline" as const),
@@ -46,13 +46,18 @@ export function fakeStats(overrides: Partial<PublicStats> = {}): PublicStats {
     startedAt: online ? new Date(now - (3 * 86400 + 4 * 3600) * 1000).toISOString() : null,
     lastSeenSec: online ? 5 : null,
     playing,
+    listeners,
   });
   return {
     servers: 23,
     members: 4100,
     playingNow: 2,
+    listenersNow: 6,
+    peakVoiceChannels: 3,
+    peakVoiceChannelsAt: new Date(now - 6 * 3600 * 1000).toISOString(),
+    listeningHours: 1_240,
     songsPlayed: 98_000,
-    players: [player(1, true, 1), player(2, true, 1), player(3, true, 0), player(4, false, 0)],
+    players: [player(1, true, 1, 4), player(2, true, 1, 2), player(3, true, 0, 0), player(4, false, 0, 0)],
     online: 3,
     generatedAt: new Date(now).toISOString(),
     ...overrides,
