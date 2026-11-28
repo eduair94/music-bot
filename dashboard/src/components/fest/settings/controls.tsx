@@ -5,10 +5,11 @@
  * number and percent fields, channel sets and add-to-list inputs. Standard
  * controls in the bill's vocabulary (ink, stock, 4px corners).
  */
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AlertCircle, Plus, X } from "lucide-react";
 import { fmtClock } from "@/lib/dash/format";
+import { useAssistantLift } from "../../assistant/lift";
 import { Button, cx, Select, Slider, TextInput } from "../ui";
 
 // ── Section frame ────────────────────────────────────────────────────────────
@@ -68,10 +69,14 @@ export function SectionFooter({
   onDiscard: () => void;
 }) {
   const live = dirty > 0;
+  const ref = useRef<HTMLDivElement>(null);
+  // While it sticks to the bottom with Save / Discard, the assistant bubble rises above it.
+  useAssistantLift(live, ref);
   // A clean section ends on its last row; the bar appears once something changes.
   if (!live && !savedAt) return null;
   return (
     <div
+      ref={ref}
       className={cx(
         "flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-rule py-3",
         live &&

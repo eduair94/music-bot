@@ -19,14 +19,8 @@ export function newId(): string {
   return `${Date.now().toString(36)}-${counter.toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
-/** Same shape the server accepts for `context.path` (validate.ts). */
-const CONTEXT_PATH = /^\/[\w\-/.%]{0,199}$/;
-
-/** The page path to send as context: no query or hash, and "/" when it would fail the server's check. */
-export function contextPath(path: string): string {
-  const clean = path.split(/[?#]/)[0];
-  return CONTEXT_PATH.test(clean) && !clean.startsWith("//") ? clean : "/";
-}
+// Lives in widget.ts so the bubble can use it without loading the chat code.
+export { contextPath } from "./widget";
 
 // --- stream events ---------------------------------------------------------
 

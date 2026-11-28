@@ -35,7 +35,17 @@ export type TrackEvent =
   | "command_copy"
   /** Dashboard: a server's control room opened, a player control used. */
   | "server_open"
-  | "player_control";
+  | "player_control"
+  /**
+   * Site assistant (components/assistant): panel opened, message sent (never its
+   * text), tool result `{tool, ok}`, page opened by the assistant `{path}`,
+   * Confirm card answered `{result: "confirmed" | "cancelled"}`.
+   */
+  | "assistant_open"
+  | "assistant_message_sent"
+  | "assistant_action"
+  | "assistant_navigate"
+  | "assistant_confirm";
 
 export type TrackParams = Record<string, string | number | boolean | undefined>;
 

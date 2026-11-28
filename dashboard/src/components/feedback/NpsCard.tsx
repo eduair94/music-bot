@@ -5,6 +5,7 @@
  * the bottom-left corner, clear of the toast stack on the right. Score →
  * optional reason → a follow-up that depends on the answer.
  */
+import { useAssistantLift } from "@/components/assistant/lift";
 import { track } from "@/lib/analytics/track";
 import { npsBandOf, type NpsBand } from "@/lib/feedback/nps";
 import { FEEDBACK_MESSAGE_MAX } from "@/lib/feedback/validate";
@@ -56,6 +57,9 @@ export default function NpsCard({
   const [error, setError] = useState<string | null>(null);
   const reasonRef = useRef<HTMLTextAreaElement>(null);
   const thanksRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLElement>(null);
+  // Full width on phones, under the assistant bubble: lift the bubble over the card's buttons.
+  useAssistantLift(true, cardRef);
 
   useEffect(() => {
     track("nps_shown");
@@ -120,6 +124,7 @@ export default function NpsCard({
 
   return (
     <section
+      ref={cardRef}
       aria-labelledby={questionId}
       onKeyDown={(e) => {
         if (e.key === "Escape") (step === "ask" ? dismiss : close)();

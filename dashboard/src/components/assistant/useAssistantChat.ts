@@ -33,7 +33,16 @@ const JSON_HEADERS = { "Content-Type": "application/json" };
  * stream chunk or a Confirm answer never works from a stale list. Message
  * text is never logged or sent to analytics from here.
  */
-export function useAssistantChat(opts: { path: string; onNavigate: (path: string) => void }) {
+export function useAssistantChat(opts: {
+  path: string;
+  onNavigate: (path: string) => void;
+  /**
+   * Every stream event of the live turn, for analytics; a `navigate` arrives
+   * only when it was followed, with the checked path. Throwing here never
+   * breaks the chat.
+   */
+  onEvent?: (event: AssistantEvent) => void;
+}) {
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<ChatError | null>(null);
@@ -44,10 +53,20 @@ export function useAssistantChat(opts: { path: string; onNavigate: (path: string
   const runRef = useRef(0);
   const pathRef = useRef(opts.path);
   const navigateRef = useRef(opts.onNavigate);
+  const eventRef = useRef(opts.onEvent);
   useEffect(() => {
     pathRef.current = opts.path;
     navigateRef.current = opts.onNavigate;
+    eventRef.current = opts.onEvent;
   });
+
+  const report = useCallback((event: AssistantEvent) => {
+    try {
+      eventRef.current?.(event);
+    } catch {
+      // Analytics must never break the chat.
+    }
+  }, []);
 
   const commit = useCallback((next: UiMessage[]) => {
     if (next === messagesRef.current) return;
@@ -88,11 +107,13 @@ export function useAssistantChat(opts: { path: string; onNavigate: (path: string
 
     const onEvent = (event: AssistantEvent) => {
       if (runRef.current !== run) return;
+      if (event.type !== "navigate") report(event);
       switch (event.type) {
         case "navigate": {
           // The server only names site pages; this re-checks, because it is cheap.
           const target = safeHref(event.path, window.location.origin);
           if (target) {
+            report({ type: "navigate", path: target });
             try {
               navigateRef.current(target);
             } catch {
@@ -158,7 +179,7 @@ export function useAssistantChat(opts: { path: string; onNavigate: (path: string
         persist();
       }
     }
-  }, [commit, persist]);
+  }, [commit, persist, report]);
 
   const send = useCallback(
     (text: string) => {

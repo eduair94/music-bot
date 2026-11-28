@@ -1,4 +1,5 @@
 import Analytics from "@/components/analytics/Analytics";
+import AssistantBubble from "@/components/assistant/AssistantBubble";
 import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
@@ -101,6 +102,8 @@ export default function RootLayout({
         {children}
         {/* GA4 + Clarity + consent; absent from the page when neither id is configured. */}
         {ANALYTICS_ENABLED ? <Analytics /> : null}
+        {/* Site assistant: client-only island, renders nothing on the server. */}
+        <AssistantBubble />
       </body>
     </html>
   );

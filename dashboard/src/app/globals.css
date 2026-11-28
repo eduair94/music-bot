@@ -605,3 +605,79 @@ body:has(.fest) {
 .fest-range:active::-webkit-slider-thumb {
   transform: scale(1.2);
 }
+
+/* ────────────────────────────────────────────────────────────
+   SITE ASSISTANT (components/assistant), shared by both skins.
+   The bubble and the floating panel sit bottom-right: above the
+   permissions SaveBar (z 60) and the NPS card (z 50), under the
+   toasts (z 70) and the consent banner (z 75). Bars that call
+   useAssistantLift set --assistant-lift on <html>; the dock and
+   the panel rise to clear them.
+   ──────────────────────────────────────────────────────────── */
+
+.assistant-dock {
+  position: fixed;
+  z-index: 65;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(calc(1rem + env(safe-area-inset-bottom, 0px)), calc(var(--assistant-lift, 0px) + 0.75rem));
+  transition: bottom 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: assistant-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Phones: a full-screen sheet bound to the visual viewport, so the composer
+   stays above the on-screen keyboard (the panel sets both variables). */
+.assistant-sheet {
+  position: fixed;
+  z-index: 65;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--assistant-vvh, 100dvh);
+  transform: translateY(var(--assistant-vvtop, 0px));
+  animation: assistant-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* ≥ md: a 400px card in the bubble's corner. */
+@media (min-width: 48rem) {
+  .assistant-sheet {
+    left: auto;
+    top: auto;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: max(calc(1rem + env(safe-area-inset-bottom, 0px)), calc(var(--assistant-lift, 0px) + 0.75rem));
+    width: 25rem;
+    height: min(40rem, calc(100dvh - 120px - var(--assistant-lift, 0px)));
+    transform: none;
+    transition:
+      bottom 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      height 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* A one-line state (assistant offline) needs no 640px card. */
+  .assistant-sheet[data-compact] {
+    height: auto;
+  }
+}
+
+/* The composer draws its focus ring on its own edge: the site-wide 2px offset
+   ring would crowd the send button and the panel's border. */
+.assistant-field:focus-visible {
+  outline-offset: -1px;
+}
+/* .fest rounds every focused control to 2px; the field keeps its 4px corners. */
+.fest .assistant-field:focus-visible {
+  border-radius: 4px;
+}
+
+@keyframes assistant-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-dock,
+  .assistant-sheet {
+    transition: none;
+    animation: none;
+  }
+}

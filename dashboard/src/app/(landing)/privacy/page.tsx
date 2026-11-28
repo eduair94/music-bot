@@ -7,6 +7,7 @@
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
 import { Metadata } from "next";
+import Link from "next/link";
 
 const description =
   "How Bypass collects, uses, and protects data from Discord servers and users, what the website measures and which cookies it sets, what is stored, for how long, and how to request deletion.";
@@ -68,6 +69,9 @@ export default function PrivacyPolicyPage() {
                 <li>
                   <strong>Website analytics, invite attribution and feedback:</strong> described in sections 8, 9 and 10
                 </li>
+                <li>
+                  <strong>Site assistant conversations:</strong> described in section 11
+                </li>
               </ul>
             </section>
 
@@ -100,6 +104,7 @@ export default function PrivacyPolicyPage() {
                 Playback history is retained for a limited period (typically 30 days).
                 User-created playlists and settings are retained until you delete them or request data deletion.
                 Connected YouTube and Spotify accounts are kept until you disconnect them (section 7).
+                Records of site assistant answers are deleted after 30 days (section 11).
                 If you remove the bot from your server, server-specific data may be retained for up to 90 days
                 before automatic deletion.
               </p>
@@ -120,6 +125,7 @@ export default function PrivacyPolicyPage() {
                 <li><strong>Patreon:</strong> premium subscription management</li>
                 <li><strong>Lyrics providers:</strong> lyrics and song information</li>
                 <li><strong>Google Analytics and Microsoft Clarity:</strong> website analytics (section 8)</li>
+                <li><strong>Anthropic:</strong> writes the site assistant&apos;s answers (section 11)</li>
                 <li><strong>Cloudflare:</strong> delivers the website and tells us each visitor&apos;s country</li>
               </ul>
               <p>These services have their own privacy policies, and we encourage you to review them.</p>
@@ -280,8 +286,43 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section aria-labelledby="p11">
-              <h2 id="p11">11. Your Rights</h2>
+            <section id="assistant" aria-labelledby="p11">
+              <h2 id="p11">11. Site Assistant</h2>
+              <p>
+                The website has an AI assistant (the chat button in the corner and the{" "}
+                <Link href="/assistant" className={linkClass}>
+                  assistant page
+                </Link>
+                ). When you write to it, your recent messages in that conversation and the page you are on are sent to
+                Anthropic, whose Claude models write the answers. See{" "}
+                <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  Anthropic&apos;s privacy policy<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
+              </p>
+              <p>
+                When you are signed in, the assistant can look up your servers, their player, settings and permission rules,
+                and your playlists to answer you. Anything it does runs with your own Discord permissions: it can only do
+                what you could do yourself in the dashboard. Player controls such as skip or volume run straight away;
+                changes to settings or permission rules, renaming or deleting a playlist, removing songs from one, and
+                stopping or clearing the queue wait until you press Confirm.
+              </p>
+              <p>
+                For each answer we keep a record of the time, whether you were signed in, a code derived from your Discord
+                account (never your Discord ID), the page, which actions ran and whether they worked, the server an action
+                was for, and how much the answer cost. These records are deleted after 30 days. We do not store what you
+                write. Only while a debugging setting is switched on to investigate a problem do we also store the last
+                message you sent, cut to 500 characters and with email addresses and long numbers removed; those records are
+                deleted after 30 days too.
+              </p>
+              <p>
+                The conversation itself stays in your browser (session storage, cleared when you close the tab) so it
+                follows you from page to page; &ldquo;New chat&rdquo; clears it.
+              </p>
+            </section>
+
+            <section aria-labelledby="p12">
+              <h2 id="p12">12. Your Rights</h2>
               <p>You have the right to:</p>
               <ul>
                 <li>Access your personal data stored by the Bot</li>
@@ -293,8 +334,8 @@ export default function PrivacyPolicyPage() {
               <p>To exercise these rights, contact us through our Discord support server.</p>
             </section>
 
-            <section aria-labelledby="p12">
-              <h2 id="p12">12. Children&apos;s Privacy</h2>
+            <section aria-labelledby="p13">
+              <h2 id="p13">13. Children&apos;s Privacy</h2>
               <p>
                 Our Bot is not intended for users under the age of 13. We do not knowingly collect
                 personal information from children under 13. If you believe we have collected such
@@ -302,8 +343,8 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section aria-labelledby="p13">
-              <h2 id="p13">13. Changes to This Policy</h2>
+            <section aria-labelledby="p14">
+              <h2 id="p14">14. Changes to This Policy</h2>
               <p>
                 We may update this Privacy Policy from time to time. We will notify users of any
                 significant changes through our Discord support server or the Bot itself.
@@ -311,8 +352,8 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
 
-            <section aria-labelledby="p14">
-              <h2 id="p14">14. Contact Us</h2>
+            <section aria-labelledby="p15">
+              <h2 id="p15">15. Contact Us</h2>
               <p>
                 If you have any questions about this Privacy Policy or our data practices,
                 contact us through our Discord support server or open an issue on our GitHub repository.

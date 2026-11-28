@@ -14,6 +14,7 @@ import { useGuildLive, useTicker } from "@/lib/dash/live";
 import { fmtClock, fmtCount, fmtListening, fmtMs, livePosition, trackMs } from "@/lib/dash/format";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, PlaybackState, Track } from "@/lib/dash/types";
+import { useAssistantLift } from "../assistant/lift";
 import { StageInvites, useStageInvites } from "./StageInvites";
 import { useToast } from "./Toast";
 import { Button, cx, IconButton, Menu, MenuItem } from "./ui";
@@ -667,8 +668,11 @@ function MoreColumn({ height }: { height: number }) {
 
 function Strip({ guildId }: { guildId: string }) {
   const { data } = useActivity(30);
+  const ref = useRef<HTMLDivElement>(null);
+  // Pinned to the bottom of the bill: keep the assistant bubble off the "Last 30 days" link.
+  useAssistantLift(true, ref);
   return (
-    <div className="relative z-30 flex items-center gap-4 border-t-2 border-ink bg-ink px-4 py-2.5 text-stock max-md:sticky max-md:bottom-0 sm:gap-6 sm:px-6">
+    <div ref={ref} className="relative z-30 flex items-center gap-4 border-t-2 border-ink bg-ink px-4 py-2.5 text-stock max-md:sticky max-md:bottom-0 sm:gap-6 sm:px-6">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/dash/crowd-strip.webp"

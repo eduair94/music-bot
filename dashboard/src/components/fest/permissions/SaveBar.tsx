@@ -1,6 +1,8 @@
 "use client";
 
 /** Ink strip that rises from the bottom while there are unsaved changes. */
+import { useRef } from "react";
+import { useAssistantLift } from "../../assistant/lift";
 import { Button, cx } from "../ui";
 
 export function SaveBar({
@@ -18,9 +20,13 @@ export function SaveBar({
   onDiscard: () => void;
   onSave: () => void;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // The assistant bubble sits above this bar (z 65 over 60): lift it clear of Discard / Save.
+  useAssistantLift(dirty, ref);
   const summary = changes.length > 3 ? `${changes.slice(0, 3).join(" · ")} · ${changes.length - 3} more` : changes.join(" · ");
   return (
     <div
+      ref={ref}
       role="region"
       aria-label="Unsaved changes"
       inert={!dirty}
