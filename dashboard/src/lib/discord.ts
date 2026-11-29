@@ -1,4 +1,5 @@
 import { DiscordChannel, DiscordGuild, DiscordRole, GuildWithBot } from "@/types/discord";
+import { canBotPost, type RawChannel } from "./channel-permissions";
 import { INVITE_PERMISSIONS } from "../../../shared/links";
 
 const DISCORD_API_BASE = "https://discord.com/api/v10";
@@ -198,6 +199,81 @@ export async function fetchGuildRoles(guildId: string): Promise<DiscordRole[]> {
   const roles = await response.json();
   setCache(cacheKey, roles);
   return roles;
+}
+
+const ROLE_COUNTS_TTL = 60 * 1000; // 1 minute cache
+
+/**
+ * Members per role (role id -> count) from GET /guilds/{id}/roles/member-counts
+ * with the bot token. The map also holds @everyone, keyed by the guild id.
+ * null when Discord cannot say (no token, non-2xx, network error, unexpected
+ * body): callers show a neutral reminder instead of a count. Only good
+ * answers are cached (60 s).
+ */
+export async function fetchRoleMemberCounts(guildId: string): Promise<Record<string, number> | null> {
+  const cacheKey = `roleCounts:${guildId}`;
+  const cached = getCached<Record<string, number>>(cacheKey);
+  if (cached) return cached;
+
+  const botToken = process.env.DISCORD_BOT_TOKEN;
+  if (!botToken) return null;
+
+  try {
+    const response = await fetch(`${DISCORD_API_BASE}/guilds/${guildId}/roles/member-counts`, {
+      headers: { Authorization: `Bot ${botToken}` },
+      cache: "no-store",
+    });
+    if (!response.ok) return null;
+    const body: unknown = await response.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+    const counts: Record<string, number> = {};
+    for (const [roleId, count] of Object.entries(body)) {
+      if (typeof count === "number" && Number.isFinite(count)) counts[roleId] = count;
+    }
+    setCache(cacheKey, counts, ROLE_COUNTS_TTL);
+    return counts;
+  } catch {
+    return null;
+  }
+}
+
+const POSTABLE_TEXT_TYPES = new Set([0, 5]); // text, announcement
+const CATEGORY_CHANNEL = 4;
+
+/**
+ * Text channels where the bot itself can View Channel and Send Messages
+ * (overwrites applied), in the server's category order. This is what the
+ * quick-setup "music channel" picker may offer. Empty when the bot is not in
+ * the server or Discord cannot be read: never offer a channel it cannot use.
+ */
+export async function fetchBotPostableTextChannels(guildId: string): Promise<{ id: string; name: string; parentName: string | null }[]> {
+  const botId = process.env.DISCORD_BOT_CLIENT_ID;
+  if (!botId) return [];
+  try {
+    // guild-access imports this module (and is server-only): load it lazily.
+    const { fetchGuildMember } = await import("./guild-access");
+    const [member, roles, allChannels] = await Promise.all([
+      fetchGuildMember(guildId, botId),
+      fetchGuildRoles(guildId),
+      fetchGuildChannels(guildId) as Promise<unknown> as Promise<RawChannel[]>,
+    ]);
+    if (!member) return [];
+    const botMember = { roles: member.roles ?? [], user: { id: member.user?.id ?? botId } };
+
+    const categories = new Map(allChannels.filter((c) => c.type === CATEGORY_CHANNEL).map((c) => [c.id, c]));
+    const order = (c: RawChannel) => [categories.get(c.parent_id ?? "")?.position ?? -1, c.position] as const;
+    return allChannels
+      .filter((c) => POSTABLE_TEXT_TYPES.has(c.type) && canBotPost(c, botMember, roles, guildId))
+      .sort((a, b) => {
+        const [categoryA, positionA] = order(a);
+        const [categoryB, positionB] = order(b);
+        return categoryA - categoryB || positionA - positionB;
+      })
+      .map((c) => ({ id: c.id, name: c.name, parentName: categories.get(c.parent_id ?? "")?.name ?? null }));
+  } catch (error) {
+    console.warn("[discord] Could not list bot-postable channels:", (error as Error)?.message ?? error);
+    return [];
+  }
 }
 
 /**
