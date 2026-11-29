@@ -198,6 +198,9 @@ export interface IGuildSettings {
   /** Permission rules per action group (shared/permissions.ts). Absent = derived from djRoleId. */
   permissionConfig?: import("../permissions").PermissionConfig | null;
 
+  /** The last quick setup and its undo snapshot (shared/quickSetup.ts). Null until one ran. */
+  quickSetup?: import("../quickSetup").QuickSetupRecord | null;
+
   /** Custom command prefixes */
   prefixes?: string[];
   
