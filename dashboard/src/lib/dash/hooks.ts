@@ -11,7 +11,8 @@ interface Resource<T> {
   data: T | null;
   error: string | null;
   loading: boolean;
-  reload: () => Promise<void>;
+  /** Refetch; resolves to the fresh data, or null when it could not load (the previous data stays). */
+  reload: () => Promise<T | null>;
   setData: (d: T) => void;
 }
 
@@ -23,17 +24,21 @@ function useGuildResource<T>(path: string, demo: () => T, version = 0): Resource
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!offline);
 
-  const reload = useCallback(async () => {
+  const reload = useCallback(async (): Promise<T | null> => {
     if (offline) {
-      setData(demo());
-      return;
+      const fixture = demo();
+      setData(fixture);
+      return fixture;
     }
     setLoading(true);
     try {
-      setData(await guildApi<T>(guildId, path));
+      const fresh = await guildApi<T>(guildId, path);
+      setData(fresh);
       setError(null);
+      return fresh;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load");
+      return null;
     } finally {
       setLoading(false);
     }

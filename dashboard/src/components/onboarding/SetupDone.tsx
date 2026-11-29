@@ -15,7 +15,8 @@ import { PRESET_COPY, S, shortDate } from "./strings";
 /** The button that opens the undo confirmation; focus returns to it when the confirmation is dismissed. */
 export const UNDO_TRIGGER_ID = "setup-undo-trigger";
 
-export type UndoPhase = { phase: "idle" } | { phase: "confirm"; error?: string } | { phase: "busy" } | { phase: "done" };
+/** `stale`: the undo went through but the fresh state hasn't loaded, so nothing may be picked yet. */
+export type UndoPhase = { phase: "idle" } | { phase: "confirm"; error?: string } | { phase: "busy" } | { phase: "done"; stale?: boolean };
 
 const linkOutline =
   "inline-flex h-10 items-center justify-center rounded-[4px] border border-ink bg-paper/60 px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-stock";
@@ -99,14 +100,24 @@ export function UndoOffer({
   );
 }
 
-/** Notice once an undo went through. */
-export function UndoneNotice({ text = S.undo.undone, onStartAgain }: { text?: string; onStartAgain?: () => void }) {
+/** Notice once an undo went through, with an optional action (retry loading the fresh state). */
+export function UndoneNotice({
+  text = S.undo.undone,
+  actionLabel,
+  onAction,
+  busy,
+}: {
+  text?: string;
+  actionLabel?: string;
+  onAction?: () => void;
+  busy?: boolean;
+}) {
   return (
     <div role="status" className="flex flex-col gap-3 rounded-[4px] border border-ink bg-paper px-4 py-3.5 sm:flex-row sm:items-center sm:gap-6">
       <p className="min-w-0 flex-1 text-[15px] font-semibold text-ink">{text}</p>
-      {onStartAgain ? (
-        <Button variant="ink" onClick={onStartAgain} className="w-full shrink-0 sm:w-auto">
-          {S.undo.startAgain}
+      {onAction && actionLabel ? (
+        <Button variant="ink" busy={busy} onClick={onAction} className="w-full shrink-0 sm:w-auto">
+          {actionLabel}
         </Button>
       ) : null}
     </div>
@@ -127,7 +138,6 @@ export function SetupDone({
   onAskUndo,
   onConfirmUndo,
   onCancelUndo,
-  onStartAgain,
 }: {
   guildId: string;
   guildName: string;
@@ -143,7 +153,6 @@ export function SetupDone({
   onAskUndo: () => void;
   onConfirmUndo: () => void;
   onCancelUndo: () => void;
-  onStartAgain: () => void;
 }) {
   const [copy, setCopy] = useState<"idle" | "copied" | "failed">("idle");
   const copyPlay = async () => {
@@ -154,8 +163,6 @@ export function SetupDone({
       setCopy("failed");
     }
   };
-
-  if (undo.phase === "done") return <UndoneNotice text={S.undo.undoneBody} onStartAgain={onStartAgain} />;
 
   return (
     <div className="space-y-6">

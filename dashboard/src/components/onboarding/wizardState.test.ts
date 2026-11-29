@@ -107,6 +107,25 @@ describe("wizardReducer", () => {
     expect(again).toEqual(initWizard(ctx));
   });
 
+  it("restart with a fresh context replaces the recommendation, language and DJ role and preselects them on the preset step", () => {
+    // The last setup (Community, a DJ role, Spanish) was undone: the server now recommends Friends, auto, no DJ role.
+    const stale = { recommendedPreset: "community" as const, currentLanguage: "es", currentDjRoleId: "removed-role" };
+    const fresh = { recommendedPreset: "friends" as const, currentLanguage: "auto", currentDjRoleId: null };
+    const midWalk = run(initWizard(stale), { type: "setPreset", preset: "djs" }, { type: "next" }, { type: "next" });
+    const done = run(initWizard(stale), { type: "useRecommended" }, { type: "applied" });
+
+    for (const before of [initWizard(stale), midWalk, done]) {
+      const s = wizardReducer(before, { type: "restart", ctx: fresh });
+      expect(s.step).toBe("preset");
+      expect(s.ctx).toEqual(fresh);
+      expect(s.choice).toEqual({ preset: "friends", djRoleId: null, language: "auto", textChannel: "keep" });
+      expect(s.history).toEqual([]);
+      expect(s.returnTo).toBeNull();
+      // "Use recommended and finish" now sends the fresh values, not the undone setup's.
+      expect(wizardReducer(s, { type: "useRecommended" }).choice).toEqual({ preset: "friends", djRoleId: null, language: "auto", textChannel: "keep" });
+    }
+  });
+
   it("next does nothing on the summary", () => {
     const s = run(initWizard(ctx), { type: "useRecommended" });
     expect(wizardReducer(s, { type: "next" })).toBe(s);

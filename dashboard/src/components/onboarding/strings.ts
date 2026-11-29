@@ -252,7 +252,7 @@ export const S = {
     djRoleCap: (name: string) => `@${name} can't be added: this server already has 25 DJ roles.`,
     noChanges: "No other settings change.",
     noop: "These are already your settings: applying changes nothing.",
-    previewUnavailable: "The current values couldn't load, so this lists what will be set.",
+    previewUnavailable: "The current values aren't available here, so this lists what will be set.",
     apply: "Apply setup",
     undoNote: "You can undo this for 7 days.",
     retry: "Retry",
@@ -284,8 +284,7 @@ export const S = {
     cancel: "Keep it",
     undone: "Setup undone. Everything is back to how it was before.",
     undoneHeading: "Setup undone",
-    undoneBody: "Everything is back to how it was before.",
-    startAgain: "Start again",
+    undoneStale: "Everything is back to how it was before, but the page couldn't load the new values yet, so nothing can be picked until it does.",
     refused: {
       none: "There's no setup to undo anymore.",
       expired: "This setup can no longer be undone: more than 7 days have passed.",

@@ -6,9 +6,11 @@
  * Apply), and the settings that change, before → after.
  *
  * The diff is previewed in the browser with the same shared `buildApply` the
- * server runs, on the settings document from GET /settings, so it shows
- * exactly what Apply will write. Without that document it lists what will be
- * set, without the "before" side.
+ * server runs, on the same defaults-merged settings document (`SetupState.base`
+ * from GET /setup), so it shows exactly what Apply will write and says so when
+ * Apply would change nothing. GET /setup sends that document with the rest of
+ * the state, so there is no separate loading phase; only if it is missing
+ * (null) does the list show what will be set, without the "before" side.
  */
 import { ArrowRight, Check, TriangleAlert } from "lucide-react";
 import type { SetupState } from "@/lib/quick-setup";
@@ -29,7 +31,7 @@ export function SetupSummary({
 }: {
   input: QuickSetupInput;
   data: SetupState;
-  /** The settings document the diff compares with; null when it couldn't load. */
+  /** The settings document the diff compares with (`SetupState.base`); null only when the server didn't send it. */
   base: Doc | null;
   names: ValueNames;
   onPickRole: () => void;

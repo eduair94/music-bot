@@ -14,7 +14,7 @@ import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } 
 import { track } from "@/lib/analytics/track";
 import { ApiError, guildApi } from "@/lib/dash/api";
 import { demoApplySetup, isDemo } from "@/lib/dash/demo";
-import { useSettings, useSetupState } from "@/lib/dash/hooks";
+import { useSetupState } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
 import type { SetupState } from "@/lib/quick-setup";
 import type { PresetId, QuickSetupInput } from "../../../../shared/quickSetup";
@@ -119,13 +119,24 @@ export function SetupWizard() {
   );
 }
 
-function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload: () => Promise<void>; guildId: string; guildName: string }) {
-  const settings = useSettings();
+function Wizard({
+  data,
+  reload,
+  guildId,
+  guildName,
+}: {
+  data: SetupState;
+  /** Refetch GET /setup; resolves to the fresh state, or null when it could not load. */
+  reload: () => Promise<SetupState | null>;
+  guildId: string;
+  guildName: string;
+}) {
   const [state, dispatch] = useReducer(wizardReducer, contextOf(data), initWizard);
   const [applying, setApplying] = useState(false);
   const [applyError, setApplyError] = useState<ApplyError | null>(null);
   const [last, setLast] = useState<{ input: QuickSetupInput; noop: boolean; settings: Doc } | null>(null);
   const [undo, setUndo] = useState<UndoPhase>({ phase: "idle" });
+  const [refreshing, setRefreshing] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const busy = useRef(false);
 
@@ -176,7 +187,6 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
       track("setup_apply", { preset: input.preset, surface: "web" });
       dispatch({ type: "applied" });
       void reload();
-      void settings.reload();
     } catch (e) {
       setApplyError(applyErrorOf(e));
     } finally {
@@ -185,24 +195,44 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
     }
   };
 
+  /**
+   * After an undo the server's values changed under the walk: start it again
+   * from freshly loaded state, so the recommendation, the current language and
+   * the DJ role are preselected from what is there now, not from the undone
+   * setup. Until that state arrives nothing can be chosen.
+   */
+  const restartFresh = async () => {
+    const fresh = await reload();
+    if (fresh) {
+      dispatch({ type: "restart", ctx: contextOf(fresh) });
+      setUndo({ phase: "done" });
+    } else {
+      setUndo({ phase: "done", stale: true });
+    }
+  };
+
   const runUndo = async (preset: PresetId) => {
     setUndo({ phase: "busy" });
     try {
       await sendUndo(guildId);
-      track("setup_undo", { preset, surface: "web" });
-      setUndo({ phase: "done" });
-      void reload();
-      void settings.reload();
     } catch (e) {
       setUndo({ phase: "confirm", error: undoErrorOf(e) });
+      return;
     }
-  };
-
-  const startAgain = () => {
-    setUndo({ phase: "idle" });
+    track("setup_undo", { preset, surface: "web" });
     setLast(null);
     setApplyError(null);
-    dispatch({ type: "restart", ctx: contextOf(data) });
+    // The undo button stays busy until the fresh state is in.
+    await restartFresh();
+  };
+
+  const retryRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await restartFresh();
+    } finally {
+      setRefreshing(false);
+    }
   };
 
   const step = state.step;
@@ -216,7 +246,7 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
     language: { title: S.language.heading, hint: S.language.hint },
     channel: { title: S.channel.heading, hint: S.channel.hint },
     summary: { title: S.summary.heading, hint: S.summary.hint },
-    done: { title: undo.phase === "done" ? S.undo.undoneHeading : S.done.heading },
+    done: { title: S.done.heading },
   };
 
   // Done screen facts. Never claim the role became a DJ role unless the saved rules say so.
@@ -226,8 +256,21 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
   const doneCanUndo = last ? !last.noop || undoOpen(data) : false;
   const undonePreset: PresetId = last && !last.noop ? last.input.preset : (data.quickSetup?.preset ?? state.choice.preset);
 
+  // Undone, but the fresh state didn't load: only the notice and a retry, never a walk on stale values.
+  const stale = undo.phase === "done" && undo.stale === true;
+  const shown = stale ? { title: S.undo.undoneHeading, hint: undefined } : titles[step];
+
   let body: ReactNode = null;
-  if (step === "preset") {
+  if (stale) {
+    body = (
+      <UndoneNotice
+        text={S.undo.undoneStale}
+        actionLabel={S.loadError.retry}
+        busy={refreshing}
+        onAction={() => void retryRefresh()}
+      />
+    );
+  } else if (step === "preset") {
     const offer =
       undo.phase === "done" ? (
         <UndoneNotice />
@@ -284,7 +327,7 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
       <SetupSummary
         input={input}
         data={data}
-        base={settings.data}
+        base={data.base ?? null}
         names={names}
         onPickRole={() => dispatch({ type: "edit", step: "role" })}
         onUseFriends={() => {
@@ -309,7 +352,6 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
         onAskUndo={() => setUndo({ phase: "confirm" })}
         onConfirmUndo={() => void runUndo(undonePreset)}
         onCancelUndo={() => setUndo({ phase: "idle" })}
-        onStartAgain={startAgain}
       />
     );
   }
@@ -317,17 +359,17 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
   return (
     <div className="grid gap-8 py-6 lg:grid-cols-[minmax(0,46rem)_18rem] lg:gap-10">
       <div className="min-w-0">
-        {step !== "done" ? <Progress steps={walk} index={index} total={total} /> : null}
+        {step !== "done" && !stale ? <Progress steps={walk} index={index} total={total} /> : null}
 
-        <section aria-labelledby="setup-step-title" className={step !== "done" ? "mt-6" : undefined}>
+        <section aria-labelledby="setup-step-title" className={step !== "done" && !stale ? "mt-6" : undefined}>
           <h2 id="setup-step-title" ref={heading} tabIndex={-1} className="bill text-[34px] sm:text-[40px]" style={{ outline: "none" }}>
-            {titles[step].title}
+            {shown.title}
           </h2>
-          {titles[step].hint ? <p className="mt-2 max-w-prose text-[15px] leading-snug text-ink-2">{titles[step].hint}</p> : null}
+          {shown.hint ? <p className="mt-2 max-w-prose text-[15px] leading-snug text-ink-2">{shown.hint}</p> : null}
           <div className="mt-5">{body}</div>
         </section>
 
-        {step !== "done" ? (
+        {step !== "done" && !stale ? (
           <div className="mt-8 border-t border-rule pt-4">
             {step === "summary" && applyError ? <ApplyErrorBox error={applyError} onRetry={() => void apply()} /> : null}
             <div className="flex flex-wrap items-center gap-2">
@@ -361,7 +403,7 @@ function Wizard({ data, reload, guildId, guildName }: { data: SetupState; reload
         ) : null}
       </div>
 
-      {step !== "done" ? <Recap input={input} roleName={roleName} names={names} /> : null}
+      {step !== "done" && !stale ? <Recap input={input} roleName={roleName} names={names} /> : null}
     </div>
   );
 }

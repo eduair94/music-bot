@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveConfig } from "../../../shared/permissions";
-import { UNDO_WINDOW_MS } from "../../../shared/quickSetup";
+import { UNDO_WINDOW_MS, buildApply } from "../../../shared/quickSetup";
 
 // The module under test is server-only and talks to Mongo, Redis and Discord:
 // replace each of those, keep the real permission/preset logic.
@@ -333,6 +333,41 @@ describe("readSetupState", () => {
 
   it("is true for canApply when the settings group allows the member", async () => {
     expect((await readSetupState(access(), NOW)).canApply).toBe(true);
+  });
+
+  it("returns the defaults-merged document apply compares against (base) to members who can apply", async () => {
+    // A stored document missing most keys: base fills them with the schema defaults, like applyQuickSetup's `current`.
+    const state = await readSetupState(access({ guildId: G, language: "es", maxSongDuration: 900 }), NOW);
+    expect(state.base).toMatchObject({
+      guildId: G,
+      language: "es",
+      maxSongDuration: 900,
+      autoplay: false,
+      preventDuplicates: false,
+      maxQueueSize: 100,
+      defaultVolume: 80,
+      maxVolume: 100,
+      autoLeaveEmpty: true,
+      autoLeaveTimeout: 300,
+      allowedTextChannels: [],
+      permissionConfig: null,
+      quickSetup: null
+    });
+    expect(state.base).not.toHaveProperty("_id");
+    expect(state.base).not.toHaveProperty("__v");
+
+    // A preview built on base agrees with the server: re-applying what is stored is a no-op on both.
+    mockWrite();
+    const applied = await applyQuickSetup(access(), input(), NOW);
+    const again = await readSetupState(access(applied.settings), NOW);
+    expect(buildApply(again.base!, input(), { surface: "web", userId: USER, now: NOW })).toEqual({ noop: true });
+    expect((await applyQuickSetup(access(applied.settings), input(), NOW)).noop).toBe(true);
+  });
+
+  it("never returns the settings document (base) to members who cannot apply", async () => {
+    vi.mocked(checkGroup).mockReturnValue({ ok: false, reason: "needs_admin", rule: "settings" } as never);
+    const state = await readSetupState(access({ guildId: G, language: "es" }, { isAdmin: false }), NOW);
+    expect(state.base).toBeNull();
   });
 
   it("lists assignable roles by position with their member counts", async () => {

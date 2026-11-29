@@ -232,6 +232,8 @@ export function demoSetupState(): SetupState {
       djRoles: demoPermissions().djRoles,
       allowedTextChannels: (base.allowedTextChannels as string[]) ?? [],
     },
+    // The same document demoApplySetup applies to, so the preview matches the demo apply.
+    base,
   };
 }
 

@@ -69,6 +69,13 @@ export interface SetupState {
   /** Text channels the bot can post in. May be empty: then only "keep" and "any" are offered. */
   textChannels: SetupChannel[];
   current: { language: string; djRoles: string[]; allowedTextChannels: string[] };
+  /**
+   * The settings document with the schema defaults filled in: exactly what
+   * applyQuickSetup compares against, so the wizard's before -> after preview
+   * matches the write. Only for members who can apply (GET /settings is
+   * settings-group gated, so it is never shown to anyone else); null otherwise.
+   */
+  base: Doc | null;
 }
 
 /** What a request may choose: the ids and codes the wizard was offered. */
@@ -201,9 +208,10 @@ export async function readSetupState(access: GuildAccess, now: Date = new Date()
   }
 
   const config = resolveConfig(current);
+  const canApply = checkGroup(access, "settings").ok;
   return {
     setUp: isSetUp(current),
-    canApply: checkGroup(access, "settings").ok,
+    canApply,
     quickSetup,
     recommendedPreset: recommendPreset(memberCount ?? 0, hasDjRole(current)),
     memberCount,
@@ -214,7 +222,8 @@ export async function readSetupState(access: GuildAccess, now: Date = new Date()
       language: typeof current.language === "string" && current.language ? current.language : "auto",
       djRoles: config.djRoles,
       allowedTextChannels: Array.isArray(current.allowedTextChannels) ? (current.allowedTextChannels as string[]) : []
-    }
+    },
+    base: canApply ? current : null
   };
 }
 
