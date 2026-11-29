@@ -372,6 +372,24 @@ describe("readSetupState", () => {
     expect(state.base).toBeNull();
   });
 
+  it("gives members who cannot apply no channels or roles, and makes no Discord lookup for them", async () => {
+    vi.mocked(checkGroup).mockReturnValue({ ok: false, reason: "needs_admin", rule: "settings" } as never);
+    vi.mocked(fetchGuildRoles).mockResolvedValue(roles);
+    vi.mocked(fetchRoleMemberCounts).mockResolvedValue({ [OTHER_ROLE]: 4, [ROLE]: 2 });
+    vi.mocked(fetchBotPostableTextChannels).mockResolvedValue([{ id: CHANNEL, name: "staff-only", parentName: "Staff" }]);
+
+    const state = await readSetupState(access({ guildId: G, djRoleId: ROLE }, { isAdmin: false }), NOW);
+
+    expect(state.canApply).toBe(false);
+    expect(state.roles).toEqual([]);
+    expect(state.textChannels).toEqual([]);
+    expect(state.countsAvailable).toBe(false);
+    expect(state.liveDjRole).toBe(false);
+    expect(fetchGuildRoles).not.toHaveBeenCalled();
+    expect(fetchRoleMemberCounts).not.toHaveBeenCalled();
+    expect(fetchBotPostableTextChannels).not.toHaveBeenCalled();
+  });
+
   it("lists assignable roles by position with their member counts", async () => {
     vi.mocked(fetchGuildRoles).mockResolvedValue(roles);
     vi.mocked(fetchRoleMemberCounts).mockResolvedValue({ [G]: 80, [OTHER_ROLE]: 4, [ROLE]: 0 });
@@ -417,9 +435,31 @@ describe("readSetupState", () => {
 
   it("recommends Community only for a big server that already has a DJ role", async () => {
     vi.mocked(getBotGuildData).mockResolvedValue({ id: G, name: "x", icon: null, memberCount: 120, ownerId: USER, joinedAt: 0 });
+    vi.mocked(fetchGuildRoles).mockResolvedValue([...roles, { id: LEGACY_ROLE, name: "Old DJ", color: 0, position: 1, permissions: "0", managed: false }]);
     const withDj = await readSetupState(access({ guildId: G, djRoleId: LEGACY_ROLE }), NOW);
-    expect(withDj).toMatchObject({ recommendedPreset: "community", memberCount: 120 });
+    expect(withDj).toMatchObject({ recommendedPreset: "community", memberCount: 120, liveDjRole: true });
     expect((await readSetupState(access(), NOW)).recommendedPreset).toBe("friends");
+  });
+
+  it("recommends Friends on a 50-member server whose DJ role was deleted, or has nobody", async () => {
+    vi.mocked(getBotGuildData).mockResolvedValue({ id: G, name: "x", icon: null, memberCount: 50, ownerId: USER, joinedAt: 0 });
+    vi.mocked(fetchGuildRoles).mockResolvedValue(roles);
+
+    const deleted = await readSetupState(access({ guildId: G, djRoleId: LEGACY_ROLE }), NOW);
+    expect(deleted).toMatchObject({ recommendedPreset: "friends", liveDjRole: false });
+
+    vi.mocked(fetchRoleMemberCounts).mockResolvedValue({ [ROLE]: 0, [OTHER_ROLE]: 4 });
+    const empty = await readSetupState(access({ guildId: G, djRoleId: ROLE }), NOW);
+    expect(empty).toMatchObject({ recommendedPreset: "friends", liveDjRole: false });
+
+    vi.mocked(fetchRoleMemberCounts).mockResolvedValue({ [ROLE]: 3 });
+    const live = await readSetupState(access({ guildId: G, djRoleId: ROLE }), NOW);
+    expect(live).toMatchObject({ recommendedPreset: "community", liveDjRole: true });
+
+    // A managed role (hidden from the picker) still exists, so it still counts.
+    vi.mocked(fetchRoleMemberCounts).mockResolvedValue(null);
+    const managed = await readSetupState(access({ guildId: G, djRoleId: "999999999999999999" }), NOW);
+    expect(managed).toMatchObject({ recommendedPreset: "community", liveDjRole: true });
   });
 
   it("recommends Friends and reports no member count when the count is unknown", async () => {
@@ -439,7 +479,8 @@ describe("readSetupState", () => {
       NOW
     );
     expect(saved.current).toEqual({ language: "es", djRoles: [LEGACY_ROLE], allowedTextChannels: [CHANNEL] });
-    expect(saved.setUp).toBe(false);
+    // Any non-default setting (here a language, a legacy DJ role and a channel list) means set up.
+    expect(saved.setUp).toBe(true);
   });
 
   it("shows the last setup without its snapshot, with the undo deadline", async () => {
@@ -454,7 +495,8 @@ describe("readSetupState", () => {
       appliedAt: NOW.toISOString(),
       appliedBy: USER,
       undoUntil: new Date(NOW.getTime() + UNDO_WINDOW_MS).toISOString(),
-      editedSince: false
+      editedSince: false,
+      undone: false
     });
     expect(state.quickSetup).not.toHaveProperty("previous");
     expect(state.quickSetup).not.toHaveProperty("applied");
@@ -473,13 +515,13 @@ describe("readSetupState", () => {
     const applied = await applyQuickSetup(access(), input(), NOW);
 
     const expired = await readSetupState(access(applied.settings), new Date(NOW.getTime() + UNDO_WINDOW_MS + 1_000));
-    expect(expired.quickSetup).toMatchObject({ preset: "community", undoUntil: null, editedSince: false });
+    expect(expired.quickSetup).toMatchObject({ preset: "community", undoUntil: null, editedSince: false, undone: false });
 
     mockWrite(applied.settings);
     await undoQuickSetup(access(applied.settings), new Date(NOW.getTime() + day(1)));
     const afterUndo = savedAfter(applied.settings, { $set: writtenSet() });
     const state = await readSetupState(access(afterUndo), new Date(NOW.getTime() + day(1)));
-    expect(state.quickSetup).toMatchObject({ undoUntil: null });
+    expect(state.quickSetup).toMatchObject({ undoUntil: null, undone: true });
   });
 
   it("ignores a malformed stored quickSetup", async () => {
@@ -515,13 +557,13 @@ describe("readSetUpFlags (the servers list \"Set up\" badge)", () => {
   it("reads every server in one query and judges each with isSetUp over the schema defaults", async () => {
     stored([
       { guildId: A, quickSetup: { preset: "friends", surface: "web", appliedAt: NOW.toISOString(), appliedBy: USER } },
-      { guildId: B, defaultVolume: 80, maxQueueSize: 100, language: "fr" }
+      { guildId: B, defaultVolume: 80, maxQueueSize: 100, language: "auto", allowedTextChannels: [] }
     ]);
     const flags = await readSetUpFlags([A, B, C]);
     expect(find).toHaveBeenCalledTimes(1);
     expect((find.mock.calls[0] as unknown[])[0]).toEqual({ guildId: { $in: [A, B, C] } });
     expect(flags.get(A)).toBe(true);
-    // Only defaults (and a setting quick setup does not judge): not set up.
+    // Only defaults: not set up.
     expect(flags.get(B)).toBe(false);
     // No stored document: not set up.
     expect(flags.get(C)).toBe(false);
@@ -535,6 +577,16 @@ describe("readSetUpFlags (the servers list \"Set up\" badge)", () => {
     const flags = await readSetUpFlags([A, B]);
     expect(flags.get(A)).toBe(true);
     expect(flags.get(B)).toBe(true);
+  });
+
+  it("counts any other non-default setting as set up: a language, a legacy DJ role, a channel list", async () => {
+    stored([
+      { guildId: A, language: "fr" },
+      { guildId: B, djRoleId: LEGACY_ROLE },
+      { guildId: C, allowedVoiceChannels: [CHANNEL] }
+    ]);
+    const flags = await readSetUpFlags([A, B, C]);
+    expect([flags.get(A), flags.get(B), flags.get(C)]).toEqual([true, true, true]);
   });
 
   it("does not query for an empty list", async () => {

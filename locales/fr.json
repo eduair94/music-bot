@@ -2354,7 +2354,6 @@
       "noop": "Ce sont déjà tes réglages : appliquer ne changera rien.",
       "apply": "Appliquer",
       "undoNote": "Tu peux annuler pendant 7 jours.",
-      "failed": "La configuration n'a pas été appliquée. Rien n'a changé. Réessaie.",
       "play": {
         "everyone": "Tout le monde peut ajouter des morceaux et les mettre en pause ou les reprendre.",
         "dj": "Seuls les DJ peuvent ajouter des morceaux et les mettre en pause ou les reprendre."
@@ -2437,8 +2436,8 @@
       "undoneHeading": "Configuration annulée",
       "undone": "Tout est revenu comme avant.",
       "none": "Il n'y a plus de configuration à annuler.",
-      "expired": "Cette configuration ne peut plus être annulée : plus de 7 jours se sont écoulés.",
-      "failed": "L'annulation n'a pas abouti. Rien n'a été modifié. Réessaie."
-    }
+      "expired": "Cette configuration ne peut plus être annulée : plus de 7 jours se sont écoulés."
+    },
+    "dbDown": "Impossible de joindre la base de données — rien n'a été modifié. Réessaie dans une minute."
   }
 }

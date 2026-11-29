@@ -84,6 +84,17 @@ describe("events", () => {
 
   it("shapes a guild join", () => {
     expect(guildEvent({ guildId: "g", event: "join", name: "N", memberCount: 5 })).toMatchObject({ kind: "guild", event: "join" });
+    // Join and leave carry no preset key at all (the stored documents stay as they were).
+    expect(guildEvent({ guildId: "g", event: "join", name: "N", memberCount: 5 })).not.toHaveProperty("preset");
+  });
+
+  it("carries the preset on quick-setup events (spec §9)", () => {
+    expect(guildEvent({ guildId: "g", event: "setup_applied", name: "N", memberCount: 5, preset: "friends" })).toMatchObject({
+      kind: "guild",
+      event: "setup_applied",
+      preset: "friends"
+    });
+    expect(guildEvent({ guildId: "g", event: "setup_undone", name: "N", memberCount: 5, preset: "djs" })).toMatchObject({ preset: "djs" });
   });
 
   it("truncates stacks and falls back to a message", () => {

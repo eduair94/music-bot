@@ -16,7 +16,7 @@ import type {
 } from "./types";
 import { GROUPS } from "./types";
 import type { SetupState } from "../quick-setup";
-import { buildApply, hasDjRole, recommendPreset, type QuickSetupInput } from "../../../../shared/quickSetup";
+import { buildApply, hasLiveDjRole, recommendPreset, type QuickSetupInput } from "../../../../shared/quickSetup";
 
 export const DEMO_GUILD = "demo";
 
@@ -215,11 +215,13 @@ export function demoSetupState(): SetupState {
   const meta = demoMeta();
   const base = demoSetupBase();
   const parents: Record<string, string> = { t1: "Text", t2: "Text", t3: "Text", t4: "Staff" };
+  const liveDjRole = hasLiveDjRole(base, { roleIds: new Set(meta.roles.map((role) => role.id)), counts: DEMO_ROLE_COUNTS });
   return {
     setUp: false,
     canApply: true,
     quickSetup: null,
-    recommendedPreset: recommendPreset(48, hasDjRole(base)),
+    recommendedPreset: recommendPreset(48, liveDjRole),
+    liveDjRole,
     memberCount: 48,
     roles: meta.roles
       .filter((role) => !role.managed)

@@ -6,17 +6,21 @@
  * through PUT /fleet/bindings and the channels each stage may serve through
  * PUT /permissions (stageChannels.ts). Members without the Settings
  * permission see every value read-only and who can change it.
+ *
+ * "Recommended: X" and "Reset to recommended" follow the server's quick-setup
+ * preset (the one it applied, else the one recommended for it; GET /setup), so
+ * they agree with the wizard. They show only once GET /setup has answered.
  */
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useGuildMeta, useGuildSave, useSettings } from "@/lib/dash/hooks";
+import { useGuildMeta, useGuildSave, useSettings, useSetupState } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
 import { SetupBanner } from "../../onboarding/GettingStarted";
 import { useTour } from "../../onboarding/tours/useTour";
 import { Button, cx } from "../ui";
 import { useToast } from "../Toast";
 import { SectionFooter, SectionFrame } from "./controls";
-import { list, outgoing, recommendedFor, resetToRecommended, same, SECTIONS, validate } from "./model";
+import { list, outgoing, recommendationPreset, recommendedFor, recommendedValues, resetToRecommended, same, SECTIONS, validate } from "./model";
 import type { Doc, SectionDef, SectionId } from "./model";
 import { ChannelFields, CommandFields, LookFields, PlaybackFields, SafetyFields, StageRows, VoiceFields } from "./sections";
 import { useStageChannels } from "./stageChannels";
@@ -36,6 +40,7 @@ export function SettingsScreen() {
   const { fleet, me, refresh } = useGuildLive();
   const settings = useSettings();
   const meta = useGuildMeta();
+  const setup = useSetupState();
   const save = useGuildSave();
   const toast = useToast();
 
@@ -47,9 +52,14 @@ export function SettingsScreen() {
   const get = useCallback((k: string) => (k in edits ? edits[k] : base[k]), [edits, base]);
   const set = useCallback((k: string, v: unknown) => setEdits((e) => ({ ...e, [k]: v })), []);
   const changedKeys = useCallback((sec: SectionDef) => sec.keys.filter((k) => k in edits && !same(k, edits[k], base[k])), [edits, base]);
+  // The recommended values: null (no hints, no reset) until GET /setup has answered.
+  const recommended = useMemo(() => {
+    const preset = recommendationPreset(setup.data);
+    return preset ? recommendedValues(preset) : null;
+  }, [setup.data]);
   // "Reset to recommended" fills the section's draft only; Save still sends it.
-  const resetSection = useCallback((id: SectionId) => setEdits((e) => resetToRecommended(e, id)), []);
-  const atRecommended = (id: SectionId) => Object.entries(recommendedFor(id)).every(([k, v]) => same(k, get(k), v));
+  const resetSection = useCallback((id: SectionId) => setEdits((e) => resetToRecommended(e, id, recommended)), [recommended]);
+  const atRecommended = (id: SectionId) => Object.entries(recommendedFor(id, recommended)).every(([k, v]) => same(k, get(k), v));
 
   // Stage home channels: saved values from the fleet, overridden by what we saved here.
   const instances = useMemo(() => fleet?.instances ?? [], [fleet]);
@@ -187,7 +197,7 @@ export function SettingsScreen() {
       </div>
 
       <div className="border-t-2 border-ink px-4 sm:px-6">
-        {readOnly ? <CrewNotice reason={me?.groups?.settings?.reason} guildId={fleet?.guild.id} /> : <SetupBanner />}
+        {readOnly ? <CrewNotice reason={me?.groups?.settings?.reason} guildId={fleet?.guild.id} /> : <SetupBanner data={setup.data} />}
 
         {/* Mobile: section chips */}
         <nav
@@ -244,8 +254,8 @@ export function SettingsScreen() {
               SECTIONS.map((sec) => {
                 const errors = errorsFor(sec.id);
                 const firstError = sec.id === "stages" ? Object.values(bindingErrors)[0] : Object.values(errors)[0];
-                const props = { get, set, errors, readOnly };
-                const resettable = Object.keys(recommendedFor(sec.id)).length > 0;
+                const props = { get, set, errors, readOnly, recommended };
+                const resettable = Object.keys(recommendedFor(sec.id, recommended)).length > 0;
                 return (
                   <SectionFrame
                     key={sec.id}

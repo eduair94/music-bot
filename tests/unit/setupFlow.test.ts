@@ -15,12 +15,12 @@ vi.mock("../../services/quickSetup", () => ({
   undoQuickSetupForGuild: mocks.undo,
   fetchRoleMemberCountsBot: mocks.counts,
   postableTextChannels: mocks.postable,
-  currentSettings: mocks.current
+  readSetupSettings: mocks.current
 }));
 // The real utils/permissions (for the router gate test) pulls in the player; it is never used there.
 vi.mock("../../services/discordPlayer", () => ({ DiscordPlayerService: { getInstance: () => ({ getQueue: () => null }) } }));
 
-import { ButtonStyle, MessageFlags, PermissionFlagsBits } from "discord.js";
+import { ButtonStyle, ChannelType, MessageFlags, PermissionFlagsBits } from "discord.js";
 import setupCommand from "../../commands/setup";
 import en from "../../locales/en.json";
 import {
@@ -42,9 +42,10 @@ const GUILD_ID = "100000000000000001";
 const USER_ID = "200000000000000002";
 const OTHER_ID = "200000000000000009";
 const ROLE = "300000000000000003";
+const DELETED_ROLE = "300000000000000004";
 const CHANNEL = "500000000000000005";
 
-/** A defaults-filled settings document, as services/quickSetup's `currentSettings` returns it. */
+/** A defaults-filled settings document, as services/quickSetup's `readSetupSettings` returns it. */
 const defaults = (over: Record<string, unknown> = {}): Record<string, unknown> => ({
   guildId: GUILD_ID,
   language: "auto",
@@ -65,6 +66,9 @@ const defaults = (over: Record<string, unknown> = {}): Record<string, unknown> =
 });
 
 let stored: Record<string, unknown>;
+
+/** What applyQuickSetupForGuild answers on success: the settings as saved (here: the stored fixture). */
+const applied = (noop = false) => ({ ok: true as const, noop, settings: structuredClone(stored) });
 
 const guild = (over: Record<string, unknown> = {}) =>
   ({
@@ -174,7 +178,7 @@ beforeEach(() => {
   clearSetupSessions();
   stored = defaults();
   mocks.canUse.mockReset().mockResolvedValue({ ok: true });
-  mocks.apply.mockReset().mockResolvedValue({ ok: true, noop: false });
+  mocks.apply.mockReset().mockImplementation(async () => applied());
   mocks.undo.mockReset().mockResolvedValue({ ok: true, editedSince: false });
   mocks.counts.mockReset().mockResolvedValue(null);
   mocks.postable.mockReset().mockReturnValue([{ id: CHANNEL, name: "music" }]);
@@ -215,7 +219,7 @@ describe("/setup command", () => {
     expect(slash.reply).toHaveBeenCalledTimes(1);
     expect(slash.reply.mock.calls[0][0].content).toContain(en.setup.adminsOnly);
     expect(slash.reply.mock.calls[0][0].flags & MessageFlags.Ephemeral).toBeTruthy();
-  });
+  }, 30_000); // vi.importActual loads the real permissions module (and its imports): seconds under a loaded runner
 });
 
 // --------------------------------------------------------- language options
@@ -272,16 +276,24 @@ describe("languageOptions", () => {
 // ---------------------------------------------------------- use recommended
 
 describe("recommendedInput", () => {
+  const live = { roleIds: new Set([ROLE]), counts: null };
+
   it("is the recommended preset, no new DJ role, the current language and channels kept", () => {
-    expect(recommendedInput(50, defaults({ djRoleId: ROLE, language: "es" }))).toEqual({
+    expect(recommendedInput(50, defaults({ djRoleId: ROLE, language: "es" }), live)).toEqual({
       preset: "community",
       djRoleId: null,
       language: "es",
       textChannel: "keep"
     });
-    expect(recommendedInput(50, defaults())).toEqual({ preset: "friends", djRoleId: null, language: "auto", textChannel: "keep" });
-    expect(recommendedInput(10, defaults({ djRoleId: ROLE }))).toMatchObject({ preset: "friends" });
-    expect(recommendedInput(50, defaults({ language: undefined }))).toMatchObject({ language: "auto" });
+    expect(recommendedInput(50, defaults(), live)).toEqual({ preset: "friends", djRoleId: null, language: "auto", textChannel: "keep" });
+    expect(recommendedInput(10, defaults({ djRoleId: ROLE }), live)).toMatchObject({ preset: "friends" });
+    expect(recommendedInput(50, defaults({ language: undefined }), live)).toMatchObject({ language: "auto" });
+  });
+
+  it("is Friends on a 50-member server whose DJ role was deleted or has nobody", () => {
+    expect(recommendedInput(50, defaults({ djRoleId: DELETED_ROLE }), live)).toMatchObject({ preset: "friends" });
+    expect(recommendedInput(50, defaults({ djRoleId: ROLE }), { roleIds: new Set([ROLE]), counts: { [ROLE]: 0 } })).toMatchObject({ preset: "friends" });
+    expect(recommendedInput(50, defaults({ djRoleId: ROLE }), { roleIds: new Set([ROLE]), counts: { [ROLE]: 3 } })).toMatchObject({ preset: "community" });
   });
 });
 
@@ -322,6 +334,7 @@ describe("openSetup", () => {
     const payload = open.reply.mock.calls.at(-1)?.[0] ?? open.editReply.mock.calls.at(-1)?.[0];
     expect(payload.flags & MessageFlags.IsComponentsV2).toBeTruthy();
     if (open.reply.mock.calls.length) expect(open.reply.mock.calls[0][0].flags & MessageFlags.Ephemeral).toBeTruthy();
+    if (open.deferReply.mock.calls.length) expect(open.deferReply.mock.calls[0][0].flags & MessageFlags.Ephemeral).toBeTruthy();
     const json = (payload.components ?? []).map(toJson);
     const presetButtons = buttons(json).filter((b) => /^setup:preset:/.test(b.custom_id));
     expect(presetButtons.map((b) => b.custom_id.split(":")[3])).toEqual(["friends", "community", "djs"]);
@@ -329,6 +342,40 @@ describe("openSetup", () => {
     expect(presetButtons.find((b) => b.custom_id.endsWith(":community")).style).toBe(ButtonStyle.Primary);
     expect(presetButtons.find((b) => b.custom_id.endsWith(":friends")).style).not.toBe(ButtonStyle.Primary);
     expect(buttons(json).some((b) => /^setup:rec:/.test(b.custom_id))).toBe(true);
+  });
+
+  /** The style of each preset button on the first screen. */
+  async function presetStyles(): Promise<Record<string, number>> {
+    const open = interaction("slash");
+    await openSetup(open);
+    const payload = open.reply.mock.calls.at(-1)?.[0] ?? open.editReply.mock.calls.at(-1)?.[0];
+    const presetButtons = buttons((payload.components ?? []).map(toJson)).filter((b) => /^setup:preset:/.test(b.custom_id));
+    return Object.fromEntries(presetButtons.map((b) => [b.custom_id.split(":")[3], b.style]));
+  }
+
+  it("recommends Friends on a 50-member server whose DJ role was deleted, and on one whose DJ role has nobody", async () => {
+    stored = defaults({ djRoleId: DELETED_ROLE });
+    expect((await presetStyles()).friends).toBe(ButtonStyle.Primary);
+
+    stored = defaults({ djRoleId: ROLE });
+    mocks.counts.mockResolvedValue({ [ROLE]: 0 });
+    expect((await presetStyles()).friends).toBe(ButtonStyle.Primary);
+
+    mocks.counts.mockResolvedValue({ [ROLE]: 6 });
+    expect((await presetStyles()).community).toBe(ButtonStyle.Primary);
+  });
+
+  it("says the database couldn't be reached, privately, and starts nothing", async () => {
+    mocks.current.mockResolvedValue(null);
+    const open = interaction("slash");
+
+    await openSetup(open);
+
+    const payload = open.editReply.mock.calls.at(-1)?.[0] ?? open.reply.mock.calls.at(-1)?.[0];
+    expect(payload.content).toContain(en.setup.dbDown);
+    expect(customIds((payload.components ?? []).map(toJson)).filter((c) => /^setup:\w+:/.test(c))).toEqual([]);
+    if (open.deferReply.mock.calls.length) expect(open.deferReply.mock.calls[0][0].flags & MessageFlags.Ephemeral).toBeTruthy();
+    else expect(payload.flags & MessageFlags.Ephemeral).toBeTruthy();
   });
 });
 
@@ -401,6 +448,34 @@ describe("use recommended and finish", () => {
     const { sid } = await openAsAdmin();
     await press(`setup:rec:${sid}`);
     expect(getSetupSession(sid)!.input).toEqual({ preset: "friends", djRoleId: null, language: "auto", textChannel: "keep" });
+  });
+
+  it("is Friends on a 50-member server whose only DJ role was deleted", async () => {
+    stored = defaults({ djRoleId: DELETED_ROLE });
+    const { sid } = await openAsAdmin();
+
+    const i = await press(`setup:rec:${sid}`);
+
+    expect(getSetupSession(sid)!.input.preset).toBe("friends");
+    expect(payloadText(i.editReply)).not.toContain(en.setup.warning.no_dj_role);
+  });
+
+  it("changes nothing and says the database couldn't be reached when the settings can't be read", async () => {
+    const { sid } = await openAsAdmin();
+    mocks.current.mockResolvedValue(null);
+
+    const i = await press(`setup:rec:${sid}`);
+
+    expect(getSetupSession(sid)!.step).toBe("preset");
+    expect(i.editReply).not.toHaveBeenCalled();
+    expect(i.followUp).toHaveBeenCalledTimes(1);
+    expect(i.followUp.mock.calls[0][0].content).toContain(en.setup.dbDown);
+    expect(i.followUp.mock.calls[0][0].flags & MessageFlags.Ephemeral).toBeTruthy();
+
+    // A plain step change whose redraw needs the settings is rolled back too.
+    await press(`setup:preset:${sid}:community`);
+    expect(getSetupSession(sid)!.step).toBe("preset");
+    expect(mocks.apply).not.toHaveBeenCalled();
   });
 
   it("skips the DJ role step for Friends and asks it for Community", async () => {
@@ -499,7 +574,7 @@ describe("apply", () => {
   });
 
   it("pressed twice: the second press reaches the service, which reports a no-op, and the view says it is already applied", async () => {
-    mocks.apply.mockResolvedValueOnce({ ok: true, noop: false }).mockResolvedValueOnce({ ok: true, noop: true });
+    mocks.apply.mockImplementationOnce(async () => applied(false)).mockImplementationOnce(async () => applied(true));
     const { sid } = await openAsAdmin();
     await press(`setup:rec:${sid}`);
 
@@ -511,7 +586,7 @@ describe("apply", () => {
     expect(second.reply).not.toHaveBeenCalled();
     const text = payloadText(second.editReply);
     expect(text).toContain(en.setup.done.noop);
-    expect(text).not.toContain(en.setup.summary.failed);
+    expect(text).not.toContain(en.setup.dbDown);
   });
 
   it("serializes two concurrent presses, so the second one sees the first one's write", async () => {
@@ -520,7 +595,7 @@ describe("apply", () => {
       const noop = writes > 0;
       await new Promise((resolve) => setTimeout(resolve, 5));
       if (!noop) writes++;
-      return { ok: true, noop };
+      return applied(noop);
     });
     const { sid } = await openAsAdmin();
     await press(`setup:rec:${sid}`);
@@ -559,7 +634,7 @@ describe("apply", () => {
     expect(payloadText(i.editReply)).toContain(`<#${CHANNEL}>`);
   });
 
-  it("says the write failed, with nothing changed, and keeps Apply available", async () => {
+  it("says the database couldn't be reached, with nothing changed, and keeps Apply available", async () => {
     mocks.apply.mockResolvedValue({ ok: false, reason: "db" });
     const { sid } = await openAsAdmin();
     await press(`setup:rec:${sid}`);
@@ -567,7 +642,7 @@ describe("apply", () => {
     const i = await press(`setup:apply:${sid}`);
 
     const text = payloadText(i.editReply);
-    expect(text).toContain(en.setup.summary.failed);
+    expect(text).toContain(en.setup.dbDown);
     expect(customIds(JSON.parse(text))).toContain(`setup:apply:${sid}`);
   });
 
@@ -583,7 +658,7 @@ describe("apply", () => {
     // The server is at the 25 DJ role cap: the write leaves ROLE out.
     mocks.apply.mockImplementation(async () => {
       stored = defaults({ permissionConfig: { djRoles: Array.from({ length: 25 }, (_, n) => `9${String(n).padStart(17, "0")}`) } });
-      return { ok: true, noop: false };
+      return applied();
     });
 
     const i = await press(`setup:apply:${sid}`);
@@ -630,7 +705,7 @@ describe("undo", () => {
         permissionConfig: { djRoles: [ROLE] },
         quickSetup: { preset: "community", surface: "discord", appliedAt: new Date().toISOString(), appliedBy: USER_ID, previous: { djRoleId: null }, applied: { djRoleId: ROLE } }
       });
-      return { ok: true, noop: false };
+      return applied();
     });
     await press(`setup:apply:${sid}`);
     await press(`setup:undo:${sid}`);
@@ -646,6 +721,16 @@ describe("undo", () => {
     expect(text).not.toContain(en.setup.done.roleSkipped.replace("{role}", `<@&${ROLE}>`));
     expect(text).not.toContain(en.setup.undo.none);
   }
+
+  it("says the database couldn't be reached when the undo can't be written", async () => {
+    const sid = await appliedThenConfirming();
+    mocks.undo.mockReset().mockResolvedValue({ ok: false, reason: "db" });
+
+    const i = await press(`setup:undoyes:${sid}`);
+
+    expect(getSetupSession(sid)!.step).toBe("undoConfirm");
+    expect(payloadText(i.editReply)).toContain(en.setup.dbDown);
+  });
 
   it("a double-clicked confirm undoes once and keeps saying it was undone", async () => {
     const sid = await appliedThenConfirming();
@@ -678,6 +763,7 @@ describe("buildSetupView", () => {
     t,
     guildName: "Test Server",
     current: defaults(),
+    roleIds: new Set([ROLE]),
     counts: null,
     now: new Date("2026-11-29T12:00:00Z"),
     ...over
@@ -706,6 +792,34 @@ describe("buildSetupView", () => {
     expect(ids).toContain("setup:pickrole:s1");
     expect(ids).toContain("setup:friends:s1");
     expect(ids).toContain("setup:apply:s1");
+  });
+
+  it("warns that there is no DJ role when the server's DJ role was deleted or has nobody", () => {
+    const withDj = defaults({ djRoleId: ROLE });
+    const community = session({ preset: "community", djRoleId: null });
+    const live = JSON.stringify(json(buildSetupView(community, ctx({ current: withDj }))));
+    expect(live).not.toContain("setup.warning.no_dj_role");
+
+    const deleted = JSON.stringify(json(buildSetupView(community, ctx({ current: withDj, roleIds: new Set() }))));
+    expect(deleted).toContain("setup.warning.no_dj_role");
+
+    const empty = JSON.stringify(json(buildSetupView(community, ctx({ current: withDj, counts: { [ROLE]: 0 } }))));
+    expect(empty).toContain("setup.warning.no_dj_role");
+  });
+
+  it("lets the channel picker offer announcement channels as well as text channels", () => {
+    const view = json(buildSetupView(session({}, { step: "channel" }), ctx()));
+    const pickers: any[] = [];
+    const walk = (node: any) => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (node && typeof node === "object") {
+        if (node.type === 8) pickers.push(node);
+        Object.values(node).forEach(walk);
+      }
+    };
+    walk(view);
+    expect(pickers).toHaveLength(1);
+    expect(pickers[0].channel_types).toEqual(expect.arrayContaining([ChannelType.GuildText, ChannelType.GuildAnnouncement]));
   });
 
   it("treats a role missing from the counts as unknown, never as empty", () => {

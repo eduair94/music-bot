@@ -2352,7 +2352,6 @@
       "noop": "Koinei kē ō tautuhinga: kāore he mea e panoni mēnā ka whakahāngai.",
       "apply": "Whakahāngai i te tatūnga",
       "undoNote": "Ka taea e koe te wetekina i tēnei mō ngā rā 7.",
-      "failed": "Kāore i whakahāngaitia te tatūnga. Kāore he mea i panoni. Whakamātau anō.",
       "play": {
         "everyone": "Ka taea e te katoa te tāpiri waiata, te whakatārewa, te haere tonu rānei.",
         "dj": "Mā ngā DJ anake e tāpiri waiata, e whakatārewa, e haere tonu rānei."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Kua wetekia te tatūnga",
       "undone": "Kua hoki ngā mea katoa ki tō rātou āhua i mua.",
       "none": "Kāore he tatūnga hei weteki.",
-      "expired": "Kāore e taea te weteki i tēnei tatūnga: neke atu i te 7 rā kua pahure.",
-      "failed": "Kāore i tutuki te weteki. Kāore he mea i huri. Whakamātau anō."
-    }
+      "expired": "Kāore e taea te weteki i tēnei tatūnga: neke atu i te 7 rā kua pahure."
+    },
+    "dbDown": "Kāore i taea te toro atu ki te pātengi raraunga — kāore he mea i hurihia. Whakamātauria anō ā tētahi meneti."
   }
 }

@@ -13,13 +13,15 @@ import { FieldRow, Select, Switch, TextInput, cx } from "../ui";
 import { ChannelOptions, ChannelSet, ChipList, FieldError, ListAdder, NumberField, PercentField } from "./controls";
 import type { ChannelOption } from "./controls";
 import type { StageChannelScope } from "./stageChannels";
-import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, RECOMMENDED, STAGE_COLOUR_NAMES, stay247Of } from "./model";
+import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, STAGE_COLOUR_NAMES, stay247Of, type Doc } from "./model";
 
 export interface SectionProps {
   get: (k: string) => unknown;
   set: (k: string, v: unknown) => void;
   errors: Record<string, string>;
   readOnly: boolean;
+  /** The recommended value of each field (model.ts recommendedValues); null until GET /setup has answered. */
+  recommended: Readonly<Doc> | null;
 }
 
 export function voiceOptions(meta: GuildMeta | null): ChannelOption[] {
@@ -30,14 +32,15 @@ export function textOptions(meta: GuildMeta | null): ChannelOption[] {
   return (meta?.textChannels ?? []).map((c) => ({ id: c.id, name: c.name }));
 }
 
-/** "Recommended: X" for a field that has a recommended value (model.ts RECOMMENDED). */
-function rec(key: string): string | undefined {
-  return key in RECOMMENDED ? SETTINGS_HELP.recommended(recommendedLabel(key, RECOMMENDED[key])) : undefined;
+/** "Recommended: X" for each field that has a recommended value; nothing while the values are unknown. */
+function recommendedHints(recommended: Readonly<Doc> | null): (key: string) => string | undefined {
+  return (key) => (recommended && key in recommended ? SETTINGS_HELP.recommended(recommendedLabel(key, recommended[key])) : undefined);
 }
 
 // ── Playback ────────────────────────────────────────────────────────────────
 
-export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
+export function PlaybackFields({ get, set, errors, readOnly, recommended }: SectionProps) {
+  const rec = recommendedHints(recommended);
   const maxSec = num(get("maxSongDuration"), Number.NaN);
   const minutes = Number.isFinite(maxSec) ? Math.round((maxSec / 60) * 100) / 100 : Number.NaN;
   return (
@@ -133,7 +136,8 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
 
 // ── Voice ───────────────────────────────────────────────────────────────────
 
-export function VoiceFields({ get, set, errors, readOnly, meta }: SectionProps & { meta: GuildMeta | null }) {
+export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: SectionProps & { meta: GuildMeta | null }) {
+  const rec = recommendedHints(recommended);
   const timeout = num(get("autoLeaveTimeout"), 300);
   const presets =
     LEAVE_PRESETS.includes(timeout) || !Number.isFinite(timeout) ? LEAVE_PRESETS : [...LEAVE_PRESETS, timeout].sort((a, b) => a - b);
@@ -497,7 +501,8 @@ function ServeList({
 
 // ── Language & look ─────────────────────────────────────────────────────────
 
-export function LookFields({ get, set, errors, readOnly }: SectionProps) {
+export function LookFields({ get, set, errors, readOnly, recommended }: SectionProps) {
+  const rec = recommendedHints(recommended);
   const lang = normLanguage(get("language"));
   const known = lang === "auto" || LANGUAGES.some((l) => l.code === lang);
   const color = typeof get("embedColor") === "string" ? (get("embedColor") as string) : "";

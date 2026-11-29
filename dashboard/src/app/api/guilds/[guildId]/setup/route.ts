@@ -10,9 +10,11 @@ interface RouteContext {
 }
 
 /**
- * What the setup wizard and the checklist need: the roles with their member
- * counts, the channels the bot can post in, the last setup and whether it can
- * still be undone, and `canApply`. Readable by any member of the server.
+ * What the setup wizard, the checklist and Settings need: the roles with their
+ * member counts, the channels the bot can post in, the last setup and whether
+ * it can still be undone, and `canApply`. Readable by any member of the
+ * server; roles, channels and counts are looked up (and returned) only for
+ * members who can apply.
  */
 export async function GET(_request: Request, { params }: RouteContext) {
   const { guildId } = await params;

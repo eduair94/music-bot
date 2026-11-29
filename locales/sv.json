@@ -2352,7 +2352,6 @@
       "noop": "Det här är redan dina inställningar: att verkställa ändrar ingenting.",
       "apply": "Verkställ",
       "undoNote": "Du kan ångra detta i 7 dagar.",
-      "failed": "Inställningen verkställdes inte. Inget ändrades. Försök igen.",
       "play": {
         "everyone": "Alla kan lägga till låtar och pausa eller återuppta dem.",
         "dj": "Bara DJ:s kan lägga till låtar och pausa eller återuppta dem."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Inställning ångrad",
       "undone": "Allt är tillbaka som det var innan.",
       "none": "Det finns ingen inställning att ångra längre.",
-      "expired": "Den här inställningen kan inte längre ångras: mer än 7 dagar har gått.",
-      "failed": "Det gick inte att ångra. Inget ändrades. Försök igen."
-    }
+      "expired": "Den här inställningen kan inte längre ångras: mer än 7 dagar har gått."
+    },
+    "dbDown": "Kunde inte nå databasen — inget ändrades. Försök igen om en minut."
   }
 }

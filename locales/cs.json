@@ -2352,7 +2352,6 @@
       "noop": "Tohle už máš nastavené: použitím se nic nezmění.",
       "apply": "Použít nastavení",
       "undoNote": "Po dobu 7 dní to můžeš vrátit zpět.",
-      "failed": "Nastavení se nepoužilo. Nic se nezměnilo. Zkus to znovu.",
       "play": {
         "everyone": "Každý může přidávat skladby a pozastavit nebo obnovit přehrávání.",
         "dj": "Jen DJové můžou přidávat skladby a pozastavit nebo obnovit přehrávání."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Nastavení vráceno",
       "undone": "Všechno je zpátky tak, jak to bylo předtím.",
       "none": "Už tu není žádné nastavení k vrácení.",
-      "expired": "Toto nastavení už nejde vrátit: uplynulo víc než 7 dní.",
-      "failed": "Vrácení se nepovedlo. Nic se nezměnilo. Zkus to znovu."
-    }
+      "expired": "Toto nastavení už nejde vrátit: uplynulo víc než 7 dní."
+    },
+    "dbDown": "Nepodařilo se spojit s databází — nic se nezměnilo. Zkus to znovu za minutu."
   }
 }

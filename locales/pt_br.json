@@ -2352,7 +2352,6 @@
       "noop": "Essas já são suas configurações: aplicar não muda nada.",
       "apply": "Aplicar configuração",
       "undoNote": "Você pode desfazer isso por 7 dias.",
-      "failed": "A configuração não foi aplicada. Nada foi alterado. Tente de novo.",
       "play": {
         "everyone": "Todo mundo pode adicionar músicas e pausar ou retomar.",
         "dj": "Só DJs podem adicionar músicas e pausar ou retomar."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Configuração desfeita",
       "undone": "Tudo voltou a ser como era antes.",
       "none": "Não há mais nenhuma configuração para desfazer.",
-      "expired": "Esta configuração não pode mais ser desfeita: já se passaram mais de 7 dias.",
-      "failed": "Não foi possível desfazer. Nada foi alterado. Tente de novo."
-    }
+      "expired": "Esta configuração não pode mais ser desfeita: já se passaram mais de 7 dias."
+    },
+    "dbDown": "Não consegui acessar o banco de dados — nada foi alterado. Tenta de novo daqui a um minuto."
   }
 }

@@ -26,6 +26,12 @@ export interface ChecklistInput {
   setUp: boolean;
   /** The server's `totalSongsPlayed`. */
   songsPlayed: number;
+  /**
+   * A song is playing on some stage right now (live fleet data,
+   * `anyStagePlaying`): counts as a first song even before the stored counter,
+   * which only moves when a song ends, catches up.
+   */
+  playingNow: boolean;
   /** This browser finished or dismissed the Fleet tour. */
   tourDone: boolean;
   /** Free Bypass bots this member can add to the server right now. */
@@ -43,12 +49,17 @@ export function checklistSteps(input: ChecklistInput): ChecklistStep[] {
   const steps: ChecklistStep[] = [
     { id: "added", done: true, optional: false },
     { id: "setup", done: input.setUp, optional: false },
-    { id: "firstSong", done: input.songsPlayed > 0, optional: false },
+    { id: "firstSong", done: input.songsPlayed > 0 || input.playingNow, optional: false },
     { id: "tour", done: input.tourDone, optional: false },
   ];
   // Only offered while a bot can be added; once every free bot is in, the step goes away.
   if (input.hasFleetInvites) steps.push({ id: "fleet", done: false, optional: true });
   return steps;
+}
+
+/** Whether any stage of the live fleet has a song on right now (its playback carries a current track). */
+export function anyStagePlaying(instances: readonly { playback: { currentTrack?: unknown } | null }[] | null | undefined): boolean {
+  return Boolean(instances?.some((instance) => instance.playback?.currentTrack));
 }
 
 /** Every step that counts is done: the card hides itself. */

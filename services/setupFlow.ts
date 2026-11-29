@@ -23,9 +23,10 @@ import {
   buildUndo,
   describePreset,
   diffForSummary,
-  hasDjRole,
+  hasLiveDjRole,
   recommendPreset,
   setupWarnings,
+  type LiveRoles,
   type PresetId,
   type QuickSetupInput,
   type SettingsLike
@@ -34,7 +35,7 @@ import { mention } from "../structs/commandRegistry";
 import { registerComponentHandler, type ComponentInteraction } from "../structs/componentRouter";
 import { BOT_LOCALES, LOCALE_NAMES, i18n, type BotLocale } from "../utils/i18n";
 import { canUse } from "../utils/permissions";
-import { applyQuickSetupForGuild, currentSettings, fetchRoleMemberCountsBot, postableTextChannels, undoQuickSetupForGuild } from "./quickSetup";
+import { applyQuickSetupForGuild, fetchRoleMemberCountsBot, postableTextChannels, readSetupSettings, undoQuickSetupForGuild } from "./quickSetup";
 
 /**
  * Quick setup in Discord (/setup and the welcome message's `setup:open`
@@ -49,6 +50,15 @@ import { applyQuickSetupForGuild, currentSettings, fetchRoleMemberCountsBot, pos
  * custom ids), 10 minutes after its last use; a press on an unknown or
  * expired session (or one from before a restart) gets a private "expired"
  * message and writes nothing. Only the primary instance registers /setup.
+ *
+ * Every read of the server's settings is strict (services/quickSetup
+ * `readSetupSettings`, never the cache). When the database can't be reached,
+ * the press changes nothing (the session goes back to how it was) and a
+ * private "couldn't reach the database" line says so.
+ *
+ * The recommendation and the "No DJ role" warning count only a live DJ role
+ * (`hasLiveDjRole`): one that still exists here and, when Discord says how
+ * many have it, has members.
  *
  * Spec: docs/superpowers/specs/2026-11-29-onboarding-quick-setup-design.md §3, §5.
  */
@@ -87,8 +97,10 @@ export type Translate = (key: string, params?: Record<string, unknown>) => strin
 export interface SetupViewContext {
   t: Translate;
   guildName: string;
-  /** The server's settings with the schema defaults filled in (services/quickSetup `currentSettings`). */
+  /** The server's settings with the schema defaults filled in (services/quickSetup `readSetupSettings`). */
   current: SettingsLike;
+  /** The server's role ids now (`guild.roles.cache`): a DJ role that is gone does not count as one. */
+  roleIds: LiveRoles["roleIds"];
   /** Members per role; null when Discord could not say. A role missing from the map is unknown, never 0. */
   counts: Record<string, number> | null;
   now: Date;
@@ -195,9 +207,46 @@ export function languageOptions(current: string, t: Translate = translate): { va
   return [{ value: "auto", label: t("setup.language.auto") }, ...codes.slice(0, 24).map((code) => ({ value: code, label: LOCALE_NAMES[code] }))];
 }
 
-/** "Use recommended and finish": the recommended preset, no new DJ role, the language and channels unchanged. */
-export function recommendedInput(memberCount: number, current: SettingsLike): QuickSetupInput {
-  return { preset: recommendPreset(memberCount, hasDjRole(current)), djRoleId: null, language: currentLanguage(current), textChannel: "keep" };
+/**
+ * "Use recommended and finish": the recommended preset (Community only with a
+ * live DJ role, see `hasLiveDjRole`), no new DJ role, the language and
+ * channels unchanged.
+ */
+export function recommendedInput(memberCount: number, current: SettingsLike, roles: LiveRoles): QuickSetupInput {
+  return {
+    preset: recommendPreset(memberCount, hasLiveDjRole(current, roles)),
+    djRoleId: null,
+    language: currentLanguage(current),
+    textChannel: "keep"
+  };
+}
+
+const hasDjRoles = (current: SettingsLike): boolean => resolveConfig(current as LegacySettingsLike).djRoles.length > 0;
+
+/**
+ * What `hasLiveDjRole` needs: the server's roles as cached now, and the member
+ * counts when there is a DJ role to check (one REST call, skipped otherwise).
+ */
+async function liveRoles(guild: Guild, current: SettingsLike): Promise<LiveRoles> {
+  return { roleIds: guild.roles.cache, counts: hasDjRoles(current) ? await fetchRoleMemberCountsBot(guild) : null };
+}
+
+async function recommendationFor(guild: Guild, current: SettingsLike): Promise<PresetId> {
+  return recommendPreset(guild.memberCount, hasLiveDjRole(current, await liveRoles(guild, current)));
+}
+
+/** The settings could not be read (database down or unreachable): the press changes nothing and says so. */
+class SetupDbError extends Error {
+  constructor() {
+    super("The server's settings could not be read");
+  }
+}
+
+/** The server's settings read strictly, or a SetupDbError. */
+async function settingsOf(guildId: string): Promise<SettingsLike> {
+  const current = await readSetupSettings(guildId);
+  if (!current) throw new SetupDbError();
+  return current;
 }
 
 /** Where a new walk starts: the recommendation preselected, and the server's first DJ role that still exists. */
@@ -381,7 +430,7 @@ export function buildSetupView(session: SetupSession, ctx: SetupViewContext): Co
       );
       const select = new ChannelSelectMenuBuilder()
         .setCustomId(id("chan"))
-        .setChannelTypes(ChannelType.GuildText)
+        .setChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
         .setPlaceholder(t("setup.channel.placeholder"));
       if (choice !== "keep" && choice !== "any") select.setDefaultChannels(choice);
       row(select);
@@ -402,7 +451,7 @@ export function buildSetupView(session: SetupSession, ctx: SetupViewContext): Co
       text(`**${t("setup.summary.members")}**\n${describePreset(input.preset).map((key) => `✅ ${t(`setup.summary.${key}`)}`).join("\n")}`);
 
       const warnings = setupWarnings(input, {
-        currentHasDjRole: hasDjRole(ctx.current),
+        currentHasDjRole: hasLiveDjRole(ctx.current, { roleIds: ctx.roleIds, counts: ctx.counts }),
         chosenRoleCount: input.djRoleId ? countOf(ctx.counts, input.djRoleId) : null
       });
       if (warnings.length) {
@@ -483,6 +532,7 @@ export function buildSetupView(session: SetupSession, ctx: SetupViewContext): Co
 const NO_MENTIONS = { parse: [] as [] };
 
 const adminsOnlyText = () => `🔒 ${withMentions(i18n.__("setup.adminsOnly"), "setup")}`;
+const dbDownText = () => `⚠️ ${i18n.__("setup.dbDown")}`;
 
 async function mayChangeSettings(interaction: ChatInputCommandInteraction<"cached"> | MessageComponentInteraction<"cached">): Promise<boolean> {
   return (await canUse(interaction, "settings")).ok;
@@ -505,19 +555,26 @@ function expiredReply(interaction: MessageComponentInteraction) {
 /**
  * Start the flow (/setup, or the welcome message's `setup:open` button):
  * members without the `settings` permission group get a private "only admins"
- * line, everyone else an ephemeral setup on the preset step.
+ * line, everyone else an ephemeral setup on the preset step. The reply is
+ * deferred first: reading the settings and the role counts can take a moment.
+ * When the settings can't be read, a private line says so and nothing starts.
  */
 export async function openSetup(interaction: ChatInputCommandInteraction<"cached"> | ButtonInteraction<"cached">): Promise<void> {
   if (!(await mayChangeSettings(interaction))) {
     await interaction.reply({ content: adminsOnlyText(), flags: MessageFlags.Ephemeral, allowedMentions: NO_MENTIONS });
     return;
   }
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
   const guild = interaction.guild;
-  const current = await currentSettings(guild.id);
-  const recommended = recommendPreset(guild.memberCount, hasDjRole(current));
+  const current = await readSetupSettings(guild.id);
+  if (!current) {
+    await interaction.editReply({ content: dbDownText(), allowedMentions: NO_MENTIONS });
+    return;
+  }
+  const recommended = await recommendationFor(guild, current);
   const session = createSession({ guildId: guild.id, userId: interaction.user.id, recommended, input: initialInput(guild, current, recommended) });
-  const view = buildSetupView(session, { t: translate, guildName: guild.name, current, counts: null, now: new Date() });
-  await interaction.reply({ components: [view], flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2, allowedMentions: NO_MENTIONS });
+  const view = buildSetupView(session, { t: translate, guildName: guild.name, current, roleIds: guild.roles.cache, counts: null, now: new Date() });
+  await interaction.editReply({ components: [view], flags: MessageFlags.IsComponentsV2, allowedMentions: NO_MENTIONS });
 }
 
 type Press = MessageComponentInteraction<"cached">;
@@ -563,7 +620,8 @@ const ACTIONS: Record<ActionName, Action> = {
   },
 
   rec: async (interaction, session) => {
-    session.input = recommendedInput(interaction.guild.memberCount, await currentSettings(session.guildId));
+    const current = await settingsOf(session.guildId);
+    session.input = recommendedInput(interaction.guild.memberCount, current, await liveRoles(interaction.guild, current));
     goTo(session, "summary");
   },
 
@@ -585,7 +643,7 @@ const ACTIONS: Record<ActionName, Action> = {
   lang: async (interaction, session) => {
     if (!interaction.isStringSelectMenu()) return;
     const value = interaction.values[0];
-    const current = currentLanguage(await currentSettings(session.guildId));
+    const current = currentLanguage(await settingsOf(session.guildId));
     if (value === current || languageOptions(current).some((option) => option.value === value)) session.input.language = value;
   },
 
@@ -650,10 +708,11 @@ const ACTIONS: Record<ActionName, Action> = {
     const result = await serialized(`guild:${session.guildId}`, () => applyQuickSetupForGuild(interaction.guild, input, interaction.user.id));
     if (!result.ok) {
       goTo(session, "summary");
-      session.notice = { key: "setup.summary.failed" };
+      session.notice = { key: "setup.dbDown" };
       return;
     }
-    const after = await currentSettings(session.guildId);
+    // What was saved, as the service read it back: no second read that a database blip could fail.
+    const after = result.settings;
     session.result = {
       noop: result.noop,
       djRoleAdded: Boolean(input.djRoleId && resolveConfig(after as LegacySettingsLike).djRoles.includes(input.djRoleId)),
@@ -663,7 +722,7 @@ const ACTIONS: Record<ActionName, Action> = {
   },
 
   undo: async (_interaction, session) => {
-    const current = await currentSettings(session.guildId);
+    const current = await settingsOf(session.guildId);
     const undo = buildUndo(current, new Date());
     if (!undo.ok) {
       session.notice = { key: `setup.undo.${undo.reason}` };
@@ -684,7 +743,7 @@ const ACTIONS: Record<ActionName, Action> = {
       return goTo(session, "undone");
     }
     if (result.reason === "db") {
-      session.notice = { key: "setup.undo.failed" };
+      session.notice = { key: "setup.dbDown" };
       return;
     }
     session.step = session.undo?.from ?? "preset";
@@ -698,8 +757,8 @@ const ACTIONS: Record<ActionName, Action> = {
 
   /** After an undo: begin again from the server's values as they are now. */
   restart: async (interaction, session) => {
-    const current = await currentSettings(session.guildId);
-    session.recommended = recommendPreset(interaction.guild.memberCount, hasDjRole(current));
+    const current = await settingsOf(session.guildId);
+    session.recommended = await recommendationFor(interaction.guild, current);
     session.input = initialInput(interaction.guild, current, session.recommended);
     session.result = undefined;
     session.undo = undefined;
@@ -737,19 +796,32 @@ const DRAWN_ON: Record<ActionName, readonly SetupStep[]> = {
 const isActionName = (name: string | undefined): name is ActionName =>
   typeof name === "string" && Object.prototype.hasOwnProperty.call(ACTIONS, name);
 
-/** The role step and the summary show member counts for the chosen role. */
-function needsCounts(session: SetupSession): boolean {
+/**
+ * Member counts are shown for the chosen role (role step, summary) and decide
+ * whether the server's own DJ roles still count (summary warnings).
+ */
+function needsCounts(session: SetupSession, current: SettingsLike): boolean {
   if (session.step === "role") return Boolean(session.input.djRoleId);
-  return session.step === "summary" && Boolean(effectiveInput(session).djRoleId);
+  return session.step === "summary" && (Boolean(effectiveInput(session).djRoleId) || hasDjRoles(current));
 }
+
+/** Put a session back as it was before a press (in place: the map holds it), keeping its new expiry. */
+function restoreSession(session: SetupSession, before: SetupSession): void {
+  const expiresAt = session.expiresAt;
+  for (const key of Object.keys(session)) delete (session as unknown as Record<string, unknown>)[key];
+  Object.assign(session, before, { expiresAt });
+}
+
+/** Views drawn from the session alone: they still show after a write even if a re-read of the settings fails. */
+const DRAWN_WITHOUT_SETTINGS: ReadonlySet<SetupStep> = new Set(["done", "undoConfirm", "undone"]);
 
 async function redraw(interaction: Press, session: SetupSession): Promise<void> {
   const guild = interaction.guild;
-  const [current, counts] = await Promise.all([
-    currentSettings(guild.id),
-    needsCounts(session) ? fetchRoleMemberCountsBot(guild) : Promise.resolve(null)
-  ]);
-  const view = buildSetupView(session, { t: translate, guildName: guild.name, current, counts, now: new Date() });
+  const read = await readSetupSettings(guild.id);
+  if (!read && !DRAWN_WITHOUT_SETTINGS.has(session.step)) throw new SetupDbError();
+  const current = read ?? {};
+  const counts = needsCounts(session, current) ? await fetchRoleMemberCountsBot(guild) : null;
+  const view = buildSetupView(session, { t: translate, guildName: guild.name, current, roleIds: guild.roles.cache, counts, now: new Date() });
   await interaction.editReply({ components: [view], flags: MessageFlags.IsComponentsV2, allowedMentions: NO_MENTIONS } as any);
 }
 
@@ -771,8 +843,18 @@ export async function handleSetupComponent(interaction: ComponentInteraction, ar
   // One press at a time per session: each press redraws the state its own action left.
   return serialized(`session:${session.id}`, async () => {
     session.notice = null;
-    if (DRAWN_ON[action].includes(session.step) && (await ACTIONS[action](interaction, session, arg)) === false) return;
-    await redraw(interaction, session);
+    // Sessions hold plain data only. A write moves to a view drawn without settings, so a
+    // rollback below never hides a write that happened.
+    const before = structuredClone(session);
+    try {
+      if (DRAWN_ON[action].includes(session.step) && (await ACTIONS[action](interaction, session, arg)) === false) return;
+      await redraw(interaction, session);
+    } catch (error) {
+      if (!(error instanceof SetupDbError)) throw error;
+      // Nothing was saved: put the session back and say so, privately.
+      restoreSession(session, before);
+      await interaction.followUp({ content: dbDownText(), flags: MessageFlags.Ephemeral, allowedMentions: NO_MENTIONS });
+    }
   });
 }
 

@@ -1,7 +1,7 @@
 /**
  * Quick setup: three presets (Friends, Community, DJs only) that configure a
  * server's permissions and playback settings in one step. Shared by the web
- * wizard (dashboard/src/lib/guild-setup.ts) and the Discord /setup command
+ * wizard (dashboard/src/lib/quick-setup.ts) and the Discord /setup command
  * (services/quickSetup.ts), so both surfaces build exactly the same write.
  *
  * Pure and dependency-free on purpose (like shared/permissions.ts): it is
@@ -109,9 +109,6 @@ export const PRESET_SETTINGS: Record<PresetId, PresetSettings> = {
   }
 };
 
-/** What "Use recommended" ends up with (the Community numbers), for settings help text. */
-export const RECOMMENDED_SETTINGS: PresetSettings = PRESET_SETTINGS.community;
-
 /** The GuildSettings model defaults of the keys a preset writes. */
 const MODEL_DEFAULTS: PresetSettings = {
   autoplay: false,
@@ -187,26 +184,72 @@ const legacyOf = (current: SettingsLike): LegacySettingsLike => current as Legac
 
 // -------------------------------------------------------- recommendation
 
-/** True when the server already has a DJ role (saved ones, or the legacy single role). */
+/**
+ * True when the server has a DJ role id stored (saved ones, or the legacy
+ * single role), whether or not that role still exists. Only for callers that
+ * have no role lookups; the recommendation and the warnings use `hasLiveDjRole`.
+ */
 export function hasDjRole(current: SettingsLike): boolean {
   return resolveConfig(legacyOf(current)).djRoles.length > 0;
 }
 
+/** What `hasLiveDjRole` needs to know about the server's roles right now. */
+export interface LiveRoles {
+  /**
+   * The server's role ids as they are now (a Set, or a Map such as discord.js
+   * `guild.roles.cache`). When the roles could not be read, pass an empty set:
+   * no DJ role then counts as live, which leans to Friends, the safe side.
+   */
+  roleIds: { has(id: string): boolean };
+  /** Members per role (`GET /guilds/{id}/roles/member-counts`); null when unknown. A role missing from it is unknown, never 0. */
+  counts: Record<string, number> | null;
+}
+
 /**
- * Community only for a server over 30 members that already has a DJ role;
- * otherwise Friends, so "use recommended" can never lock members out.
+ * Whether the server has a DJ role someone can actually use (a "live" one):
+ * one of its DJ roles (saved ones, or the legacy single role) still exists in
+ * the server AND, when member counts are known for it, has at least one
+ * member. Unknown counts give the role the benefit of the doubt.
+ *
+ * The one input both surfaces pass to `recommendPreset` and to
+ * `setupWarnings` (`currentHasDjRole`), so a deleted or empty DJ role never
+ * makes "Use recommended" pick Community (spec §1: it can never lock members
+ * out) and still raises the "No DJ role" warning.
+ */
+export function hasLiveDjRole(current: SettingsLike, roles: LiveRoles): boolean {
+  return resolveConfig(legacyOf(current)).djRoles.some((id) => {
+    if (!roles.roleIds.has(id)) return false;
+    const counts = roles.counts;
+    if (!counts || !Object.prototype.hasOwnProperty.call(counts, id)) return true;
+    return counts[id] > 0;
+  });
+}
+
+/**
+ * Community only for a server over 30 members that already has a live DJ role
+ * (`hasLiveDjRole`); otherwise Friends, so "use recommended" can never lock
+ * members out.
  */
 export function recommendPreset(memberCount: number, hasDjRole: boolean): PresetId {
   return memberCount > 30 && hasDjRole ? "community" : "friends";
 }
 
 /**
- * Whether the server was configured already (so it is not nagged): quick setup
- * ran, rules were saved, or any setting a preset writes is off its model default.
+ * Whether the server was configured already (so it is not nagged; spec: "any
+ * non-default setting"): quick setup ran, rules were saved, a legacy DJ or
+ * admin role is set, the language is not "auto", commands or voice are kept
+ * to a list of channels, or any setting a preset writes is off its model
+ * default.
  */
 export function isSetUp(current: SettingsLike): boolean {
   if (asRecord(current.quickSetup)?.appliedAt) return true;
   if (hasSavedConfig(legacyOf(current))) return true;
+  if (current.djRoleId || current.adminRoleId) return true;
+  if (typeof current.language === "string" && current.language !== "" && current.language !== "auto") return true;
+  for (const key of ["allowedTextChannels", "allowedVoiceChannels"]) {
+    const list = current[key];
+    if (Array.isArray(list) && list.length > 0) return true;
+  }
   return (Object.keys(MODEL_DEFAULTS) as (keyof PresetSettings)[]).some((key) => {
     const value = current[key];
     return value !== undefined && value !== null && value !== MODEL_DEFAULTS[key];
@@ -378,10 +421,12 @@ export type SetupWarning = "no_dj_role" | "empty_role" | "role_count_unknown";
 
 /**
  * Cautions to show on the summary (a warning, never a block):
- * - `no_dj_role`: a DJ preset with no chosen and no existing DJ role;
+ * - `no_dj_role`: a DJ preset with no chosen and no live existing DJ role;
  * - `empty_role`: the chosen role has no members;
  * - `role_count_unknown`: a role was chosen but member counts are unavailable.
- * `chosenRoleCount` is null when counts are unavailable (or no role is chosen).
+ * `currentHasDjRole` is `hasLiveDjRole` (a deleted or empty DJ role does not
+ * count). `chosenRoleCount` is null when counts are unavailable (or no role is
+ * chosen).
  */
 export function setupWarnings(
   input: QuickSetupInput,

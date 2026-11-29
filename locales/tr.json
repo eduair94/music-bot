@@ -2352,7 +2352,6 @@
       "noop": "Bunlar zaten mevcut ayarların: uygulamak hiçbir şeyi değiştirmez.",
       "apply": "Kurulumu uygula",
       "undoNote": "Bunu 7 gün boyunca geri alabilirsin.",
-      "failed": "Kurulum uygulanamadı. Hiçbir şey değişmedi. Tekrar dene.",
       "play": {
         "everyone": "Herkes şarkı ekleyebilir, duraklatabilir veya devam ettirebilir.",
         "dj": "Yalnızca DJ'ler şarkı ekleyebilir, duraklatabilir veya devam ettirebilir."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Kurulum geri alındı",
       "undone": "Her şey eski hâline döndü.",
       "none": "Artık geri alınacak bir kurulum yok.",
-      "expired": "Bu kurulum artık geri alınamaz: 7 günden fazla geçti.",
-      "failed": "Geri alma başarısız oldu. Hiçbir şey değişmedi. Tekrar dene."
-    }
+      "expired": "Bu kurulum artık geri alınamaz: 7 günden fazla geçti."
+    },
+    "dbDown": "Veritabanına ulaşılamadı — hiçbir şey değiştirilmedi. Bir dakika sonra tekrar dene."
   }
 }

@@ -2352,7 +2352,6 @@
       "noop": "Estos ya son tus ajustes: aplicar no cambia nada.",
       "apply": "Aplicar configuración",
       "undoNote": "Puedes deshacerlo durante 7 días.",
-      "failed": "No se aplicó la configuración. No se cambió nada. Inténtalo de nuevo.",
       "play": {
         "everyone": "Todos pueden añadir canciones y pausarlas o reanudarlas.",
         "dj": "Solo los DJs pueden añadir canciones y pausarlas o reanudarlas."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Configuración deshecha",
       "undone": "Todo volvió a como estaba antes.",
       "none": "Ya no hay ninguna configuración que deshacer.",
-      "expired": "Esta configuración ya no se puede deshacer: han pasado más de 7 días.",
-      "failed": "No se pudo deshacer. No se cambió nada. Inténtalo de nuevo."
-    }
+      "expired": "Esta configuración ya no se puede deshacer: han pasado más de 7 días."
+    },
+    "dbDown": "No se pudo conectar con la base de datos — no se cambió nada. Vuelve a intentarlo en un minuto."
   }
 }

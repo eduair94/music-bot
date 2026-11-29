@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   CHECKLIST_HIDDEN_KEY,
+  anyStagePlaying,
   checklistComplete,
   checklistSteps,
   fleetTourEnded,
@@ -11,8 +12,8 @@ import {
   type ChecklistStorage,
 } from "./checklist";
 
-const fresh: ChecklistInput = { setUp: false, songsPlayed: 0, tourDone: false, hasFleetInvites: false, canApply: true };
-const allDone: ChecklistInput = { setUp: true, songsPlayed: 12, tourDone: true, hasFleetInvites: false, canApply: true };
+const fresh: ChecklistInput = { setUp: false, songsPlayed: 0, playingNow: false, tourDone: false, hasFleetInvites: false, canApply: true };
+const allDone: ChecklistInput = { setUp: true, songsPlayed: 12, playingNow: false, tourDone: true, hasFleetInvites: false, canApply: true };
 
 /** An in-memory localStorage. */
 function memory(initial: Record<string, string> = {}): ChecklistStorage & { data: Record<string, string> } {
@@ -77,6 +78,13 @@ describe("checklistSteps", () => {
     expect(checklistSteps({ ...fresh, tourDone: true }).find((s) => s.id === "tour")?.done).toBe(true);
   });
 
+  it("ticks 'Play your first song' while a song is playing, before the stored counter catches up", () => {
+    const firstSong = (input: ChecklistInput) => checklistSteps(input).find((s) => s.id === "firstSong")?.done;
+    expect(firstSong({ ...fresh, playingNow: true })).toBe(true);
+    expect(firstSong({ ...fresh, songsPlayed: Number.NaN, playingNow: true })).toBe(true);
+    expect(firstSong({ ...fresh, playingNow: false })).toBe(false);
+  });
+
   it("does not count a missing or broken song counter as a song played", () => {
     expect(checklistSteps({ ...fresh, songsPlayed: Number.NaN }).find((s) => s.id === "firstSong")?.done).toBe(false);
     expect(checklistSteps({ ...fresh, songsPlayed: -1 }).find((s) => s.id === "firstSong")?.done).toBe(false);
@@ -99,6 +107,21 @@ describe("checklistSteps", () => {
     expect(checklistSteps({ ...fresh, canApply: false })).toEqual([]);
     expect(checklistSteps({ ...allDone, hasFleetInvites: true, canApply: false })).toEqual([]);
     expect(checklistComplete([])).toBe(false);
+  });
+});
+
+describe("anyStagePlaying (a live song on any stage, from the Fleet page's live data)", () => {
+  const stage = (playback: { currentTrack?: unknown } | null) => ({ playback });
+
+  it("is true when any stage has a current track", () => {
+    expect(anyStagePlaying([stage(null), stage({ currentTrack: { title: "Song" } })])).toBe(true);
+  });
+
+  it("is false with no stages, no playback, or playback without a track", () => {
+    expect(anyStagePlaying(undefined)).toBe(false);
+    expect(anyStagePlaying(null)).toBe(false);
+    expect(anyStagePlaying([])).toBe(false);
+    expect(anyStagePlaying([stage(null), stage({}), stage({ currentTrack: undefined })])).toBe(false);
   });
 });
 

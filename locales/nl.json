@@ -2352,7 +2352,6 @@
       "noop": "Dit zijn al je instellingen: toepassen verandert niets.",
       "apply": "Setup toepassen",
       "undoNote": "Je kunt dit 7 dagen lang ongedaan maken.",
-      "failed": "De setup is niet toegepast. Er is niets veranderd. Probeer het opnieuw.",
       "play": {
         "everyone": "Iedereen kan nummers toevoegen en pauzeren of hervatten.",
         "dj": "Alleen DJ's kunnen nummers toevoegen en pauzeren of hervatten."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Instelling ongedaan gemaakt",
       "undone": "Alles is weer zoals het was.",
       "none": "Er is geen instelling meer om ongedaan te maken.",
-      "expired": "Deze instelling kan niet meer ongedaan worden gemaakt: er zijn meer dan 7 dagen verstreken.",
-      "failed": "Ongedaan maken is mislukt. Er is niets veranderd. Probeer het opnieuw."
-    }
+      "expired": "Deze instelling kan niet meer ongedaan worden gemaakt: er zijn meer dan 7 dagen verstreken."
+    },
+    "dbDown": "Kon de database niet bereiken — er is niets gewijzigd. Probeer het over een minuutje opnieuw."
   }
 }

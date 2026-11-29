@@ -42,7 +42,8 @@ export function SetupSummary({
   // A role missing from the list has an unknown count, never 0.
   const chosen = input.djRoleId ? data.roles.find((r) => r.id === input.djRoleId) : undefined;
   const warnings = setupWarnings(input, {
-    currentHasDjRole: data.current.djRoles.length > 0,
+    // A DJ role that was deleted or that nobody has doesn't count (computed on the server: hasLiveDjRole).
+    currentHasDjRole: data.liveDjRole,
     chosenRoleCount: chosen ? chosen.count : null,
   });
 

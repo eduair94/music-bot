@@ -903,6 +903,7 @@
     "notYours": "This setup belongs to someone else. Run /setup to start your own.",
     "adminsOnly": "Only server admins can run setup — ask one to press this button or type /setup.",
     "startAgain": "Start again",
+    "dbDown": "Couldn't reach the database — nothing was changed. Try again in a minute.",
     "nav": {
       "back": "Back",
       "next": "Next",
@@ -973,7 +974,6 @@
       "noop": "These are already your settings: applying changes nothing.",
       "apply": "Apply setup",
       "undoNote": "You can undo this for 7 days.",
-      "failed": "Setup wasn't applied. Nothing was changed. Try again.",
       "play": {
         "everyone": "Everyone can add songs and pause or resume them.",
         "dj": "Only DJs can add songs and pause or resume them."
@@ -1056,8 +1056,7 @@
       "undoneHeading": "Setup undone",
       "undone": "Everything is back to how it was before.",
       "none": "There's no setup to undo anymore.",
-      "expired": "This setup can no longer be undone: more than 7 days have passed.",
-      "failed": "Undo didn't go through. Nothing was changed. Try again."
+      "expired": "This setup can no longer be undone: more than 7 days have passed."
     }
   },
   "playleave": {

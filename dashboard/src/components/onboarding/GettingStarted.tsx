@@ -18,9 +18,11 @@ import { ArrowRight, Check, Copy, X } from "lucide-react";
 import { track } from "@/lib/analytics/track";
 import { useSetupState } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
+import type { SetupState } from "@/lib/quick-setup";
 import type { StageInviteFlow } from "../fest/StageInvites";
 import { Button, cx } from "../fest/ui";
 import {
+  anyStagePlaying,
   checklistComplete,
   checklistSteps,
   fleetTourEnded,
@@ -132,7 +134,7 @@ function useRefreshOnReturn(reload: () => Promise<unknown>) {
 }
 
 function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlow; onHide: () => void; onSettled: () => void }) {
-  const { guildId, me } = useGuildLive();
+  const { guildId, me, fleet } = useGuildLive();
   const setup = useSetupState();
   const { start: startTour } = useTourContext();
   const [tourDone, setTourDone] = useState(false);
@@ -160,6 +162,7 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
   const steps = checklistSteps({
     setUp: data.setUp,
     songsPlayed: typeof played === "number" ? played : 0,
+    playingNow: anyStagePlaying(fleet?.instances),
     tourDone,
     // The guided "add the missing stages" run, as offered to managers above the bill.
     hasFleetInvites: Boolean(me?.isAdmin) && invites.invitable.length > 0,
@@ -314,12 +317,14 @@ function CopyPlay({ primary }: { primary: boolean }) {
 
 // ── Settings page ───────────────────────────────────────────────────────────
 
-/** Top of Settings, for members who can run quick setup on a server that isn't set up yet. Hidden per server once dismissed. */
-export function SetupBanner() {
+/**
+ * Top of Settings, for members who can run quick setup on a server that isn't
+ * set up yet. Hidden per server once dismissed. `data` is the GET /setup
+ * answer Settings already holds (null while loading), so it isn't fetched twice.
+ */
+export function SetupBanner({ data }: { data: SetupState | null }) {
   const { guildId } = useGuildLive();
-  const setup = useSetupState();
   const [prompt, hide] = usePrompt(guildId, "settings");
-  const data = setup.data;
   // Only where a dismissal can be remembered (promptState): never a banner that comes back on every visit.
   if (prompt !== "shown" || !data || !data.canApply || data.setUp) return null;
   return (

@@ -2353,7 +2353,6 @@
       "noop": "Acestea sunt deja setările tale: aplicarea nu schimbă nimic.",
       "apply": "Aplică configurarea",
       "undoNote": "Poți anula asta timp de 7 zile.",
-      "failed": "Configurarea nu a fost aplicată. Nu s-a schimbat nimic. Încearcă din nou.",
       "play": {
         "everyone": "Toată lumea poate adăuga melodii și le poate pune pe pauză sau relua.",
         "dj": "Doar DJ-ii pot adăuga melodii și le pot pune pe pauză sau relua."
@@ -2436,8 +2435,8 @@
       "undoneHeading": "Configurare anulată",
       "undone": "Totul a revenit la cum era înainte.",
       "none": "Nu mai există nicio configurare de anulat.",
-      "expired": "Această configurare nu mai poate fi anulată: au trecut mai mult de 7 zile.",
-      "failed": "Anularea nu a reușit. Nu s-a schimbat nimic. Încearcă din nou."
-    }
+      "expired": "Această configurare nu mai poate fi anulată: au trecut mai mult de 7 zile."
+    },
+    "dbDown": "Nu am putut accesa baza de date — nu s-a modificat nimic. Încearcă din nou peste un minut."
   }
 }

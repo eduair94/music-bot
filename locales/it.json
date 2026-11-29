@@ -2352,7 +2352,6 @@
       "noop": "Queste sono già le tue impostazioni: applicare non cambia nulla.",
       "apply": "Applica configurazione",
       "undoNote": "Puoi annullare entro 7 giorni.",
-      "failed": "La configurazione non è stata applicata. Non è cambiato nulla. Riprova.",
       "play": {
         "everyone": "Tutti possono aggiungere brani e metterli in pausa o riprenderli.",
         "dj": "Solo i DJ possono aggiungere brani e metterli in pausa o riprenderli."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Configurazione annullata",
       "undone": "È tutto tornato com'era prima.",
       "none": "Non c'è più nessuna configurazione da annullare.",
-      "expired": "Questa configurazione non può più essere annullata: sono passati più di 7 giorni.",
-      "failed": "Annullamento non riuscito. Non è stato modificato nulla. Riprova."
-    }
+      "expired": "Questa configurazione non può più essere annullata: sono passati più di 7 giorni."
+    },
+    "dbDown": "Impossibile raggiungere il database — non è stato modificato nulla. Riprova tra un minuto."
   }
 }

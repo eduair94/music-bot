@@ -88,9 +88,11 @@ export function guildEvent(p: {
   event: GuildEventType;
   name: string;
   memberCount: number;
+  /** Quick-setup events only (`setup_applied` / `setup_undone`): the preset applied or undone. */
+  preset?: string;
   now?: Date;
 }): GuildBotEvent {
-  return {
+  const ev: GuildBotEvent = {
     kind: "guild",
     ts: p.now ?? new Date(),
     guildId: p.guildId,
@@ -98,6 +100,8 @@ export function guildEvent(p: {
     name: truncate(p.name, 120) ?? "",
     memberCount: Math.max(0, p.memberCount || 0)
   };
+  if (p.preset) ev.preset = p.preset;
+  return ev;
 }
 
 export function errorEvent(p: {

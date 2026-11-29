@@ -2352,7 +2352,6 @@
       "noop": "Đây đã là cài đặt của bạn: áp dụng sẽ không thay đổi gì.",
       "apply": "Áp dụng thiết lập",
       "undoNote": "Bạn có thể hoàn tác trong 7 ngày.",
-      "failed": "Chưa áp dụng được thiết lập. Không có gì thay đổi. Hãy thử lại.",
       "play": {
         "everyone": "Mọi người đều có thể thêm bài và tạm dừng hoặc tiếp tục phát.",
         "dj": "Chỉ DJ mới có thể thêm bài và tạm dừng hoặc tiếp tục phát."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Đã hoàn tác thiết lập",
       "undone": "Mọi thứ đã trở lại như trước.",
       "none": "Không còn thiết lập nào để hoàn tác.",
-      "expired": "Không thể hoàn tác thiết lập này nữa: đã quá 7 ngày.",
-      "failed": "Hoàn tác không thành công. Chưa có gì thay đổi. Thử lại nhé."
-    }
+      "expired": "Không thể hoàn tác thiết lập này nữa: đã quá 7 ngày."
+    },
+    "dbDown": "Không thể kết nối tới cơ sở dữ liệu — chưa có gì thay đổi. Thử lại sau một phút nhé."
   }
 }

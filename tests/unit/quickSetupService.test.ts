@@ -6,11 +6,14 @@ vi.mock("../../services/telemetry", () => ({ TelemetryService: { getInstance: ()
 
 import { ChannelType, PermissionFlagsBits } from "discord.js";
 import { UNDO_WINDOW_MS, type QuickSetupInput } from "../../shared/quickSetup";
+import { GuildSettings } from "../../models/GuildSettings";
+import { DatabaseService } from "../../services/database";
 import { GuildSettingsService } from "../../services/guildSettings";
 import {
   applyQuickSetupForGuild,
   fetchRoleMemberCountsBot,
   postableTextChannels,
+  readSetupSettings,
   undoQuickSetupForGuild
 } from "../../services/quickSetup";
 
@@ -31,18 +34,23 @@ const input = (over: Partial<QuickSetupInput> = {}): QuickSetupInput => ({
 type Stored = Record<string, unknown>;
 
 /**
- * A stateful stand-in for the settings collection: `getSettings` reads the
- * stored object, `updateSettings` applies the `$set` like Mongo would.
+ * A stateful stand-in for the settings collection: setup reads the stored
+ * object straight from the database (`GuildSettings.findOne(...).lean()`,
+ * never the service's cache), and `updateSettings` applies the `$set` like
+ * Mongo would. The database starts connected.
  */
 function fakeStore(initial: Stored) {
   const store: Stored = { guildId: GUILD_ID, ...initial };
   const service = GuildSettingsService.getInstance();
-  const getSettings = vi.spyOn(service, "getSettings").mockImplementation(async () => store as any);
+  const findOne = vi.spyOn(GuildSettings, "findOne").mockImplementation((() => ({ lean: async () => store })) as any);
+  const connected = vi.spyOn(DatabaseService.getInstance(), "isConnected").mockReturnValue(true);
+  // The cached read must never feed a setup: it can hold defaults after a database blip.
+  const getSettings = vi.spyOn(service, "getSettings").mockImplementation(async () => service.getDefaultSettings(GUILD_ID));
   const updateSettings = vi.spyOn(service, "updateSettings").mockImplementation(async (_guildId, updates) => {
     Object.assign(store, updates);
     return store as any;
   });
-  return { store, getSettings, updateSettings };
+  return { store, findOne, connected, getSettings, updateSettings };
 }
 
 const guild = (over: Record<string, unknown> = {}) =>
@@ -53,13 +61,44 @@ beforeEach(() => {
   record.mockReset();
 });
 
+describe("readSetupSettings", () => {
+  it("reads the stored document from the database, not the cache, with the defaults filled in", async () => {
+    const { findOne, getSettings } = fakeStore({ maxQueueSize: 321, permissionConfig: { djRoles: [ROLE] } });
+
+    const current = await readSetupSettings(GUILD_ID);
+
+    expect(findOne).toHaveBeenCalledWith({ guildId: GUILD_ID });
+    expect(getSettings).not.toHaveBeenCalled();
+    expect(current).toMatchObject({ guildId: GUILD_ID, maxQueueSize: 321, language: "auto", defaultVolume: 80 });
+  });
+
+  it("is the defaults for a server with no stored document", async () => {
+    const { findOne } = fakeStore({});
+    findOne.mockImplementation((() => ({ lean: async () => null })) as any);
+    expect(await readSetupSettings(GUILD_ID)).toMatchObject({ guildId: GUILD_ID, language: "auto", maxQueueSize: 100 });
+  });
+
+  it("is null when the read fails or the database is not connected", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { findOne, connected } = fakeStore({});
+    findOne.mockImplementation((() => ({ lean: async () => Promise.reject(new Error("timeout")) })) as any);
+    expect(await readSetupSettings(GUILD_ID)).toBeNull();
+
+    findOne.mockClear();
+    connected.mockReturnValue(false);
+    expect(await readSetupSettings(GUILD_ID)).toBeNull();
+    expect(findOne).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+});
+
 describe("applyQuickSetupForGuild", () => {
   it("writes once, as one $set object carrying a discord quickSetup snapshot", async () => {
     const { updateSettings } = fakeStore({ djRoleId: null, permissionConfig: null });
 
     const result = await applyQuickSetupForGuild(guild(), input(), USER_ID);
 
-    expect(result).toEqual({ ok: true, noop: false });
+    expect(result).toMatchObject({ ok: true, noop: false });
     expect(updateSettings).toHaveBeenCalledTimes(1);
     const [guildId, set] = updateSettings.mock.calls[0] as [string, Record<string, any>];
     expect(guildId).toBe(GUILD_ID);
@@ -105,7 +144,7 @@ describe("applyQuickSetupForGuild", () => {
 
     const again = await applyQuickSetupForGuild(guild(), input(), USER_ID);
 
-    expect(again).toEqual({ ok: true, noop: true });
+    expect(again).toMatchObject({ ok: true, noop: true });
     expect(updateSettings).toHaveBeenCalledTimes(1);
     expect(store.quickSetup).toBe(firstSnapshot);
     expect(record).not.toHaveBeenCalled();
@@ -117,7 +156,7 @@ describe("applyQuickSetupForGuild", () => {
     await applyQuickSetupForGuild(guild(), input(), USER_ID);
 
     expect(record).toHaveBeenCalledTimes(1);
-    expect(record.mock.calls[0][0]).toMatchObject({ kind: "guild", event: "setup_applied", guildId: GUILD_ID, name: "Test Server", memberCount: 42 });
+    expect(record.mock.calls[0][0]).toMatchObject({ kind: "guild", event: "setup_applied", guildId: GUILD_ID, name: "Test Server", memberCount: 42, preset: "community" });
   });
 
   it("still succeeds when telemetry throws", async () => {
@@ -126,13 +165,50 @@ describe("applyQuickSetupForGuild", () => {
       throw new Error("telemetry down");
     });
 
-    await expect(applyQuickSetupForGuild(guild(), input(), USER_ID)).resolves.toEqual({ ok: true, noop: false });
+    await expect(applyQuickSetupForGuild(guild(), input(), USER_ID)).resolves.toMatchObject({ ok: true, noop: false });
   });
 
   it("does not hand the stored document's own object to the write (updateSettings deletes keys from what it gets)", async () => {
     const { updateSettings, store } = fakeStore({});
     await applyQuickSetupForGuild(guild(), input(), USER_ID);
     expect(updateSettings.mock.calls[0][1]).not.toBe(store);
+  });
+
+  it("returns the saved settings (defaults filled in), and the current ones on a no-op", async () => {
+    fakeStore({});
+    const first = await applyQuickSetupForGuild(guild(), input(), USER_ID);
+    expect(first.ok && first.settings).toMatchObject({ djRoleId: ROLE, maxQueueSize: 200, quickSetup: { preset: "community" } });
+
+    const again = await applyQuickSetupForGuild(guild(), input(), USER_ID);
+    expect(again.ok && again.settings).toMatchObject({ djRoleId: ROLE, maxQueueSize: 200 });
+  });
+
+  it("refuses with reason db, writing nothing, when the read fails (never builds a setup on cached defaults)", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { findOne, updateSettings } = fakeStore({ djRoleId: LEGACY_ROLE, language: "es" });
+    findOne.mockImplementation((() => ({ lean: async () => Promise.reject(new Error("connection reset")) })) as any);
+
+    expect(await applyQuickSetupForGuild(guild(), input(), USER_ID)).toEqual({ ok: false, reason: "db" });
+    expect(updateSettings).not.toHaveBeenCalled();
+    expect(record).not.toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it("refuses with reason db when the database is not connected (never reports a cache-only write as applied)", async () => {
+    const { connected, updateSettings } = fakeStore({});
+    connected.mockReturnValue(false);
+
+    expect(await applyQuickSetupForGuild(guild(), input(), USER_ID)).toEqual({ ok: false, reason: "db" });
+    expect(updateSettings).not.toHaveBeenCalled();
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("refuses with reason db when the database drops between the read and the write", async () => {
+    const { connected, updateSettings } = fakeStore({});
+    connected.mockReturnValueOnce(true).mockReturnValue(false);
+
+    expect(await applyQuickSetupForGuild(guild(), input(), USER_ID)).toEqual({ ok: false, reason: "db" });
+    expect(updateSettings).not.toHaveBeenCalled();
   });
 });
 
@@ -171,7 +247,7 @@ describe("undoQuickSetupForGuild", () => {
     expect(store).toMatchObject({ djRoleId: LEGACY_ROLE, permissionConfig: null, maxQueueSize: 50, language: "es" });
     expect(store.quickSetup).toMatchObject({ preset: "community", surface: "discord", previous: null });
     expect(record).toHaveBeenCalledTimes(1);
-    expect(record.mock.calls[0][0]).toMatchObject({ kind: "guild", event: "setup_undone", guildId: GUILD_ID });
+    expect(record.mock.calls[0][0]).toMatchObject({ kind: "guild", event: "setup_undone", guildId: GUILD_ID, preset: "community" });
 
     // One level deep: a second undo has nothing left.
     expect(await undoQuickSetupForGuild(guild())).toEqual({ ok: false, reason: "none" });
@@ -193,6 +269,25 @@ describe("undoQuickSetupForGuild", () => {
 
     expect(await undoQuickSetupForGuild(guild())).toEqual({ ok: false, reason: "db" });
     expect(record).not.toHaveBeenCalled();
+  });
+
+  it("refuses with reason db, writing nothing, when the read fails or the database is not connected", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const { findOne, connected, updateSettings } = fakeStore({});
+    await applyQuickSetupForGuild(guild(), input(), USER_ID);
+    updateSettings.mockClear();
+    record.mockClear();
+
+    findOne.mockImplementation((() => ({ lean: async () => Promise.reject(new Error("timeout")) })) as any);
+    expect(await undoQuickSetupForGuild(guild())).toEqual({ ok: false, reason: "db" });
+
+    findOne.mockImplementation((() => ({ lean: async () => ({ guildId: GUILD_ID }) })) as any);
+    connected.mockReturnValue(false);
+    expect(await undoQuickSetupForGuild(guild())).toEqual({ ok: false, reason: "db" });
+
+    expect(updateSettings).not.toHaveBeenCalled();
+    expect(record).not.toHaveBeenCalled();
+    warn.mockRestore();
   });
 });
 

@@ -213,7 +213,7 @@ Values in this table are the starting proposal. The builder may tune numbers but
 ### 8. Settings help and empty states
 
 - **Settings fields**: every field in `components/fest/settings/sections.tsx` has a one-line plain explanation (several already do) and a "Recommended: X" hint.
-  - "Recommended" comes from the Community preset, or the model default where the preset does not set the field.
+  - "Recommended" comes from the server's quick-setup preset: the one it applied (unless undone), else the one recommended for it (GET /setup); the model default where the preset does not set the field. No hint shows until GET /setup has answered. (Final-review ruling; this used to say "the Community preset", which contradicted the wizard on most servers.)
   - Each section gets a "Reset to recommended" action that changes the draft only; the user still presses Save.
 - **Empty states**: every server page names the next action when empty.
   - Player with nothing playing: "Type `/play <song>` in Discord or press Add song."

@@ -3,13 +3,13 @@ import { GROUPS, parsePermissionConfig, resolveConfig } from "../../shared/permi
 import {
   PRESET_IDS,
   PRESET_SETTINGS,
-  RECOMMENDED_SETTINGS,
   UNDO_WINDOW_MS,
   buildApply,
   buildUndo,
   describePreset,
   diffForSummary,
   hasDjRole,
+  hasLiveDjRole,
   isSetUp,
   recommendPreset,
   setupWarnings,
@@ -48,9 +48,8 @@ function apply(current: SettingsLike, over: Partial<QuickSetupInput> = {}) {
 const merged = (current: SettingsLike, set: Record<string, unknown>): SettingsLike => ({ ...current, ...set });
 
 describe("preset definitions", () => {
-  it("lists the three presets and recommends Community's numbers", () => {
+  it("lists the three presets with the spec's numbers", () => {
     expect(PRESET_IDS).toEqual(["friends", "community", "djs"]);
-    expect(RECOMMENDED_SETTINGS).toBe(PRESET_SETTINGS.community);
     expect(PRESET_SETTINGS.friends).toEqual({
       autoplay: true,
       preventDuplicates: false,
@@ -107,6 +106,44 @@ describe("hasDjRole", () => {
     expect(hasDjRole({})).toBe(false);
     expect(hasDjRole({ djRoleId: LEGACY_ROLE })).toBe(true);
     expect(hasDjRole({ permissionConfig: { djRoles: [OLD_ROLE] } })).toBe(true);
+  });
+});
+
+describe("hasLiveDjRole", () => {
+  const roles = (...ids: string[]) => new Set(ids);
+
+  it("is false when the DJ role was deleted from the server", () => {
+    expect(hasLiveDjRole({ djRoleId: LEGACY_ROLE }, { roleIds: roles(ROLE), counts: null })).toBe(false);
+    expect(hasLiveDjRole({ permissionConfig: { djRoles: [OLD_ROLE] } }, { roleIds: roles(), counts: { [OLD_ROLE]: 5 } })).toBe(false);
+  });
+
+  it("is false when nobody has the DJ role", () => {
+    expect(hasLiveDjRole({ djRoleId: LEGACY_ROLE }, { roleIds: roles(LEGACY_ROLE), counts: { [LEGACY_ROLE]: 0 } })).toBe(false);
+  });
+
+  it("is true when the role exists and member counts are unknown (null, or the role missing from them)", () => {
+    expect(hasLiveDjRole({ djRoleId: LEGACY_ROLE }, { roleIds: roles(LEGACY_ROLE), counts: null })).toBe(true);
+    expect(hasLiveDjRole({ djRoleId: LEGACY_ROLE }, { roleIds: roles(LEGACY_ROLE), counts: { [ROLE]: 3 } })).toBe(true);
+  });
+
+  it("is true when the role exists and someone has it", () => {
+    expect(hasLiveDjRole({ permissionConfig: { djRoles: [OLD_ROLE] } }, { roleIds: roles(OLD_ROLE), counts: { [OLD_ROLE]: 2 } })).toBe(true);
+  });
+
+  it("is true when any one of several DJ roles is live, and false without DJ roles", () => {
+    const current = { permissionConfig: { djRoles: [OLD_ROLE, ROLE] } };
+    expect(hasLiveDjRole(current, { roleIds: roles(ROLE), counts: { [OLD_ROLE]: 9, [ROLE]: 1 } })).toBe(true);
+    expect(hasLiveDjRole(current, { roleIds: roles(OLD_ROLE, ROLE), counts: { [OLD_ROLE]: 0, [ROLE]: 0 } })).toBe(false);
+    expect(hasLiveDjRole({}, { roleIds: roles(ROLE), counts: null })).toBe(false);
+  });
+
+  it("accepts a role map (the bot's guild.roles.cache) as well as a set", () => {
+    expect(hasLiveDjRole({ djRoleId: LEGACY_ROLE }, { roleIds: new Map([[LEGACY_ROLE, {}]]), counts: null })).toBe(true);
+  });
+
+  it("makes a 50-member server with a deleted DJ role get Friends", () => {
+    expect(recommendPreset(50, hasLiveDjRole({ djRoleId: LEGACY_ROLE }, { roleIds: roles(), counts: null }))).toBe("friends");
+    expect(recommendPreset(50, hasLiveDjRole({ djRoleId: LEGACY_ROLE }, { roleIds: roles(LEGACY_ROLE), counts: null }))).toBe("community");
   });
 });
 
@@ -341,6 +378,17 @@ describe("isSetUp", () => {
     expect(isSetUp({ maxQueueSize: 50 })).toBe(true);
     expect(isSetUp({ quickSetup: { appliedAt: "x" } })).toBe(true);
     expect(isSetUp({ permissionConfig: { djRoles: [OLD_ROLE] } })).toBe(true);
+  });
+
+  it("counts any other non-default setting: a legacy DJ or admin role, a language, allowed channel lists", () => {
+    const untouched = { djRoleId: null, adminRoleId: null, language: "auto", allowedTextChannels: [], allowedVoiceChannels: [] };
+    expect(isSetUp(untouched)).toBe(false);
+    expect(isSetUp({ ...untouched, language: "" })).toBe(false);
+    expect(isSetUp({ ...untouched, djRoleId: LEGACY_ROLE })).toBe(true);
+    expect(isSetUp({ ...untouched, adminRoleId: ROLE })).toBe(true);
+    expect(isSetUp({ ...untouched, language: "es" })).toBe(true);
+    expect(isSetUp({ ...untouched, allowedTextChannels: [CHANNEL] })).toBe(true);
+    expect(isSetUp({ ...untouched, allowedVoiceChannels: [CHANNEL] })).toBe(true);
   });
 });
 

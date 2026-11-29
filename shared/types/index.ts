@@ -872,6 +872,8 @@ export interface GuildBotEvent {
   event: GuildEventType;
   name: string;
   memberCount: number;
+  /** `setup_applied` / `setup_undone` only: the quick-setup preset ("friends" | "community" | "djs"). */
+  preset?: string;
 }
 
 export interface ErrorBotEvent {
@@ -908,6 +910,7 @@ export interface IBotEventRecord {
   reason?: string;
   name?: string;
   memberCount?: number;
+  preset?: string;
   scope?: string;
   message?: string;
   stack?: string;

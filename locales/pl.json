@@ -2359,7 +2359,6 @@
       "noop": "To już są twoje ustawienia: zastosowanie niczego nie zmieni.",
       "apply": "Zastosuj",
       "undoNote": "Możesz to cofnąć przez 7 dni.",
-      "failed": "Konfiguracja nie została zastosowana. Nic nie zmieniono. Spróbuj ponownie.",
       "play": {
         "everyone": "Każdy może dodawać utwory oraz je pauzować i wznawiać.",
         "dj": "Tylko DJ-e mogą dodawać utwory oraz je pauzować i wznawiać."
@@ -2442,8 +2441,8 @@
       "undoneHeading": "Konfiguracja cofnięta",
       "undone": "Wszystko wróciło do poprzedniego stanu.",
       "none": "Nie ma już konfiguracji do cofnięcia.",
-      "expired": "Tej konfiguracji nie można już cofnąć: minęło ponad 7 dni.",
-      "failed": "Nie udało się cofnąć. Nic nie zostało zmienione. Spróbuj ponownie."
-    }
+      "expired": "Tej konfiguracji nie można już cofnąć: minęło ponad 7 dni."
+    },
+    "dbDown": "Nie udało się połączyć z bazą danych — nic nie zostało zmienione. Spróbuj ponownie za minutę."
   }
 }

@@ -2352,7 +2352,6 @@
       "noop": "Dette er allerede innstillingene dine: ingenting endres.",
       "apply": "Bruk oppsett",
       "undoNote": "Du kan angre dette i 7 dager.",
-      "failed": "Oppsettet ble ikke brukt. Ingenting ble endret. Prøv igjen.",
       "play": {
         "everyone": "Alle kan legge til sanger og pause eller gjenoppta dem.",
         "dj": "Bare DJ-er kan legge til sanger og pause eller gjenoppta dem."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Oppsett angret",
       "undone": "Alt er tilbake slik det var før.",
       "none": "Det finnes ikke lenger noe oppsett å angre.",
-      "expired": "Dette oppsettet kan ikke lenger angres: det har gått mer enn 7 dager.",
-      "failed": "Angringen gikk ikke gjennom. Ingenting ble endret. Prøv igjen."
-    }
+      "expired": "Dette oppsettet kan ikke lenger angres: det har gått mer enn 7 dager."
+    },
+    "dbDown": "Fikk ikke kontakt med databasen — ingenting ble endret. Prøv igjen om et minutt."
   }
 }

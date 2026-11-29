@@ -2352,7 +2352,6 @@
       "noop": "Das sind bereits deine Einstellungen: Übernehmen ändert nichts.",
       "apply": "Einrichtung übernehmen",
       "undoNote": "Du kannst das 7 Tage lang rückgängig machen.",
-      "failed": "Die Einrichtung wurde nicht übernommen. Nichts wurde geändert. Versuch es erneut.",
       "play": {
         "everyone": "Alle können Songs hinzufügen, pausieren und fortsetzen.",
         "dj": "Nur DJs können Songs hinzufügen, pausieren und fortsetzen."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Setup rückgängig gemacht",
       "undone": "Alles ist wieder wie vorher.",
       "none": "Es gibt kein Setup mehr, das rückgängig gemacht werden kann.",
-      "expired": "Dieses Setup kann nicht mehr rückgängig gemacht werden: Es sind mehr als 7 Tage vergangen.",
-      "failed": "Rückgängigmachen hat nicht geklappt. Es wurde nichts geändert. Versuch es noch mal."
-    }
+      "expired": "Dieses Setup kann nicht mehr rückgängig gemacht werden: Es sind mehr als 7 Tage vergangen."
+    },
+    "dbDown": "Die Datenbank ist gerade nicht erreichbar – es wurde nichts geändert. Versuch es in einer Minute noch mal."
   }
 }

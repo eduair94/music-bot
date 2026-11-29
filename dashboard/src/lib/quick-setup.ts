@@ -7,6 +7,7 @@ import {
   buildUndo,
   diffForSummary,
   hasDjRole,
+  hasLiveDjRole,
   isSetUp,
   recommendPreset,
   type PresetId,
@@ -52,22 +53,43 @@ export interface SetupChannel {
   parentName: string | null;
 }
 
-/** What GET /setup tells the wizard and the checklist. */
+/**
+ * What GET /setup tells the wizard, the checklist and Settings. Any member may
+ * read it, but the Discord-backed parts (roles with their counts, the channels
+ * Bypass can post in, `liveDjRole`) are only looked up for members who can
+ * apply: everyone else sees a read-only screen, so they get empty lists and
+ * cost no Discord call (the channel list would otherwise name private channels
+ * they cannot see).
+ */
 export interface SetupState {
   /** The server was configured already (so it is not nagged). */
   setUp: boolean;
   /** The member may apply: the `settings` permission group lets them. */
   canApply: boolean;
-  /** The last quick setup, without its snapshot. */
-  quickSetup: (Omit<QuickSetupRecord, "previous" | "applied"> & { undoUntil: string | null; editedSince: boolean }) | null;
+  /**
+   * The last quick setup, without its snapshot. `undone`: it was undone since
+   * (its values are no longer the server's).
+   */
+  quickSetup: (Omit<QuickSetupRecord, "previous" | "applied"> & { undoUntil: string | null; editedSince: boolean; undone: boolean }) | null;
+  /**
+   * Community only above 30 members with a live DJ role (`liveDjRole`), else
+   * Friends. For members who cannot apply (no role lookups) it goes by the
+   * stored DJ roles alone; they only see it as Settings' read-only hints.
+   */
   recommendedPreset: PresetId;
+  /**
+   * The server has a DJ role that still exists and, when counts are known, has
+   * members (shared `hasLiveDjRole`): what the summary's "No DJ role" warning
+   * checks. Always false for members who cannot apply.
+   */
+  liveDjRole: boolean;
   /** Approximate members, from the bot's own guild record; null when unknown. */
   memberCount: number | null;
-  /** Roles that can be chosen as DJ role (no @everyone, no managed roles), top of the list first. */
+  /** Roles that can be chosen as DJ role (no @everyone, no managed roles), top of the list first. Empty for members who cannot apply. */
   roles: SetupRole[];
-  /** False when member counts could not be read: every role count is then null. */
+  /** False when member counts could not be read (or were not looked up): every role count is then null. */
   countsAvailable: boolean;
-  /** Text channels the bot can post in. May be empty: then only "keep" and "any" are offered. */
+  /** Text channels the bot can post in. May be empty: then only "keep" and "any" are offered. Empty for members who cannot apply. */
   textChannels: SetupChannel[];
   current: { language: string; djRoles: string[]; allowedTextChannels: string[] };
   /**
@@ -121,17 +143,24 @@ function readRecord(current: SettingsLike): QuickSetupRecord | null {
   return record as unknown as QuickSetupRecord;
 }
 
-/** Roles the DJ picker offers: never @everyone (id = server id) or a role an app manages; highest first. */
-async function assignableRoles(guildId: string): Promise<{ id: string; name: string; color: number }[]> {
+type GuildRole = Awaited<ReturnType<typeof fetchGuildRoles>>[number];
+
+/** Every role of the server, or none when Discord can't say (then no DJ role counts as live: Friends, the safe side). */
+async function readRoles(guildId: string): Promise<GuildRole[]> {
   try {
-    return (await fetchGuildRoles(guildId))
-      .filter((role) => role.id !== guildId && !role.managed)
-      .sort((a, b) => b.position - a.position)
-      .map((role) => ({ id: role.id, name: role.name, color: role.color }));
+    return await fetchGuildRoles(guildId);
   } catch (error) {
     console.warn("[quick-setup] Could not list roles:", (error as Error)?.message ?? error);
     return [];
   }
+}
+
+/** Roles the DJ picker offers: never @everyone (id = server id) or a role an app manages; highest first. */
+function assignable(roles: GuildRole[], guildId: string): { id: string; name: string; color: number }[] {
+  return roles
+    .filter((role) => role.id !== guildId && !role.managed)
+    .sort((a, b) => b.position - a.position)
+    .map((role) => ({ id: role.id, name: role.name, color: role.color }));
 }
 
 async function readMemberCount(guildId: string): Promise<number | null> {
@@ -148,10 +177,10 @@ export function setupLanguages(stored?: unknown): Set<string> {
 
 /** The ids and codes a POST may choose for this server (roles and channels as the wizard was offered them). */
 export async function setupParseContext(access: GuildAccess): Promise<SetupParseContext> {
-  const [roles, channels] = await Promise.all([assignableRoles(access.guildId), fetchBotPostableTextChannels(access.guildId)]);
+  const [roles, channels] = await Promise.all([readRoles(access.guildId), fetchBotPostableTextChannels(access.guildId)]);
   const stored = currentSettings(access).language;
   return {
-    roleIds: new Set(roles.map((role) => role.id)),
+    roleIds: new Set(assignable(roles, access.guildId).map((role) => role.id)),
     postableChannelIds: new Set(channels.map((channel) => channel.id)),
     languages: setupLanguages(stored)
   };
@@ -186,18 +215,33 @@ export function parseSetupBody(body: unknown, ctx: SetupParseContext): { ok: tru
 
 // ---------------------------------------------------------------- state
 
-/** Everything the wizard and the checklist need to know about this server. Any member may read it. */
+/** The Discord lookups the wizard needs: every role, their member counts, the channels Bypass can post in. */
+async function readDiscordLookups(guildId: string) {
+  const [roles, counts, textChannels] = await Promise.all([
+    readRoles(guildId),
+    fetchRoleMemberCounts(guildId),
+    fetchBotPostableTextChannels(guildId)
+  ]);
+  return { roles, counts, textChannels };
+}
+
+/**
+ * Everything the wizard, the checklist and Settings need to know about this
+ * server. Any member may read it; the Discord lookups (and what they reveal)
+ * are only for members who can apply (see SetupState).
+ */
 export async function readSetupState(access: GuildAccess, now: Date = new Date()): Promise<SetupState> {
   const current = currentSettings(access);
-  const [roles, counts, textChannels, memberCount] = await Promise.all([
-    assignableRoles(access.guildId),
-    fetchRoleMemberCounts(access.guildId),
-    fetchBotPostableTextChannels(access.guildId),
+  const canApply = checkGroup(access, "settings").ok;
+  const [lookups, memberCount] = await Promise.all([
+    canApply ? readDiscordLookups(access.guildId) : Promise.resolve(null),
     readMemberCount(access.guildId)
   ]);
+  const counts = lookups?.counts ?? null;
 
   // A role missing from the counts is unknown, not empty.
   const countOf = (id: string): number | null => (counts && Object.hasOwn(counts, id) ? counts[id] : null);
+  const liveDjRole = lookups ? hasLiveDjRole(current, { roleIds: new Set(lookups.roles.map((role) => role.id)), counts }) : false;
 
   let quickSetup: SetupState["quickSetup"] = null;
   const record = readRecord(current);
@@ -209,21 +253,23 @@ export async function readSetupState(access: GuildAccess, now: Date = new Date()
       appliedAt: record.appliedAt,
       appliedBy: record.appliedBy,
       undoUntil: undo.ok ? new Date(Date.parse(record.appliedAt) + UNDO_WINDOW_MS).toISOString() : null,
-      editedSince: undo.ok ? undo.editedSince : false
+      editedSince: undo.ok ? undo.editedSince : false,
+      // An apply always stores its previous values; an undo clears them.
+      undone: !isPlainObject(record.previous)
     };
   }
 
   const config = resolveConfig(current);
-  const canApply = checkGroup(access, "settings").ok;
   return {
     setUp: isSetUp(current),
     canApply,
     quickSetup,
-    recommendedPreset: recommendPreset(memberCount ?? 0, hasDjRole(current)),
+    recommendedPreset: recommendPreset(memberCount ?? 0, lookups ? liveDjRole : hasDjRole(current)),
+    liveDjRole,
     memberCount,
-    roles: roles.map((role) => ({ ...role, count: countOf(role.id) })),
+    roles: lookups ? assignable(lookups.roles, access.guildId).map((role) => ({ ...role, count: countOf(role.id) })) : [],
     countsAvailable: counts !== null,
-    textChannels,
+    textChannels: lookups?.textChannels ?? [],
     current: {
       language: typeof current.language === "string" && current.language ? current.language : "auto",
       djRoles: config.djRoles,

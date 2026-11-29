@@ -2352,7 +2352,6 @@
       "noop": "Ini sudah pengaturanmu saat ini: menerapkannya tidak mengubah apa pun.",
       "apply": "Terapkan pengaturan",
       "undoNote": "Kamu bisa membatalkan ini selama 7 hari.",
-      "failed": "Pengaturan tidak diterapkan. Tidak ada yang berubah. Coba lagi.",
       "play": {
         "everyone": "Semua orang bisa menambah lagu serta menjeda atau melanjutkannya.",
         "dj": "Hanya DJ yang bisa menambah lagu serta menjeda atau melanjutkannya."
@@ -2435,8 +2434,8 @@
       "undoneHeading": "Pengaturan dibatalkan",
       "undone": "Semuanya sudah kembali seperti sebelumnya.",
       "none": "Sudah tidak ada pengaturan yang bisa dibatalkan.",
-      "expired": "Pengaturan ini sudah tidak bisa dibatalkan: sudah lewat lebih dari 7 hari.",
-      "failed": "Pembatalan gagal. Tidak ada yang diubah. Coba lagi."
-    }
+      "expired": "Pengaturan ini sudah tidak bisa dibatalkan: sudah lewat lebih dari 7 hari."
+    },
+    "dbDown": "Gagal terhubung ke database — tidak ada yang diubah. Coba lagi sebentar lagi, ya."
   }
 }

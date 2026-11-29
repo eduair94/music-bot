@@ -1,6 +1,8 @@
 import { ChannelType, PermissionFlagsBits, type Guild, type NewsChannel, type TextChannel } from "discord.js";
-import { buildApply, buildUndo, type QuickSetupInput, type SettingsLike } from "../shared/quickSetup";
+import { GuildSettings } from "../models/GuildSettings";
+import { PRESET_IDS, buildApply, buildUndo, type PresetId, type QuickSetupInput, type SettingsLike } from "../shared/quickSetup";
 import type { GuildEventType, IGuildSettings } from "../shared/types";
+import { DatabaseService } from "./database";
 import { GuildSettingsService } from "./guildSettings";
 import { TelemetryService } from "./telemetry";
 import { errorMessage, guildEvent } from "./telemetry/events";
@@ -11,31 +13,80 @@ import { errorMessage, guildEvent } from "./telemetry/events";
  * `GuildSettingsService.updateSettings` call (a single `$set`, so a setup is
  * never half-applied; it also updates the cache and tells other processes).
  *
+ * Reads are strict (`readSetupSettings`): straight from the database, never
+ * the service's cache, which holds plain defaults for 30 s after a read error.
+ * An apply built on those would wipe the DJ roles, lists and language, and its
+ * undo snapshot would hold defaults. When the database can't be read or isn't
+ * connected, apply and undo refuse with `reason: "db"` and change nothing
+ * (`updateSettings` would otherwise keep a disconnected write in memory only).
+ *
  * The preset logic is shared with the dashboard wizard; this module only
  * supplies the stored document, the Discord lookups and the side effects. It
  * never reads or writes `stay247` or `fleet.*`.
  */
 
-export type ApplyQuickSetupResult = { ok: true; noop: boolean } | { ok: false; reason: "db" };
+/** `settings`: the server's settings after the call (as saved, or as they were on a no-op), defaults filled in. */
+export type ApplyQuickSetupResult = { ok: true; noop: boolean; settings: SettingsLike } | { ok: false; reason: "db" };
 export type UndoQuickSetupResult = { ok: true; editedSince: boolean } | { ok: false; reason: "none" | "expired" | "db" };
 
+const databaseUp = (): boolean => DatabaseService.getInstance().isConnected();
+
+/** The stored document (or nothing) with the schema defaults filled in, as a plain object. */
+function withDefaults(guildId: string, stored: unknown): SettingsLike {
+  const defaults = GuildSettingsService.getInstance().getDefaultSettings(guildId);
+  const current = { ...defaults, ...((stored as Record<string, unknown> | null) ?? {}) } as Record<string, unknown>;
+  delete current._id;
+  delete current.__v;
+  return current;
+}
+
 /**
- * The stored settings with the schema defaults filled in, as a plain object
- * (what shared/quickSetup.ts expects: a key absent from it would be
- * snapshotted as null, and undo would write that null back). Never a Mongoose
- * document: `getSettings` returns plain objects.
+ * The server's settings for setup, read strictly: straight from the database
+ * (`GuildSettings.findOne(...).lean()`, bypassing the cache) with the schema
+ * defaults filled in, as a plain object (what shared/quickSetup.ts expects: a
+ * key absent from it would be snapshotted as null, and undo would write that
+ * null back). Null when the database is not connected or the read fails:
+ * callers then change nothing and say the database couldn't be reached.
+ * Used for every setup read (apply, undo, and the flow's previews and
+ * recommendation), so nothing in setup is ever built on cached defaults.
  */
-export async function currentSettings(guildId: string): Promise<SettingsLike> {
-  const service = GuildSettingsService.getInstance();
-  const stored = await service.getSettings(guildId);
-  return { ...service.getDefaultSettings(guildId), ...stored } as unknown as SettingsLike;
+export async function readSetupSettings(guildId: string): Promise<SettingsLike | null> {
+  if (!databaseUp()) return null;
+  try {
+    const stored = await GuildSettings.findOne({ guildId }).lean();
+    return withDefaults(guildId, stored);
+  } catch (error) {
+    console.warn(`[QuickSetup] Could not read the settings of ${guildId}:`, errorMessage(error));
+    return null;
+  }
+}
+
+/** The preset a stored quick-setup record names, if any (for the undo event). */
+function recordedPreset(current: SettingsLike): PresetId | undefined {
+  const preset = (current.quickSetup as { preset?: unknown } | null | undefined)?.preset;
+  return PRESET_IDS.includes(preset as PresetId) ? (preset as PresetId) : undefined;
+}
+
+/**
+ * Write a setup's `$set`, or null when it did not reach the database. The
+ * connection is checked right before `updateSettings` (which checks it again
+ * synchronously), so a disconnected write never lands in the cache only.
+ */
+async function writeSet(guildId: string, set: Record<string, unknown>): Promise<IGuildSettings | null> {
+  if (!databaseUp()) return null;
+  // updateSettings deletes keys from what it is given: hand it a copy.
+  return GuildSettingsService.getInstance().updateSettings(guildId, { ...set } as Partial<IGuildSettings>);
 }
 
 /** Best effort: a telemetry failure must never fail (or undo the report of) a write that succeeded. */
-function recordSetupEvent(guild: Guild, event: Extract<GuildEventType, "setup_applied" | "setup_undone">): void {
+function recordSetupEvent(
+  guild: Guild,
+  event: Extract<GuildEventType, "setup_applied" | "setup_undone">,
+  preset: PresetId | undefined
+): void {
   try {
     TelemetryService.getInstance().record(
-      guildEvent({ guildId: guild.id, event, name: guild.name, memberCount: guild.memberCount })
+      guildEvent({ guildId: guild.id, event, name: guild.name, memberCount: guild.memberCount, preset })
     );
   } catch (error) {
     console.warn(`[QuickSetup] Could not record ${event}:`, errorMessage(error));
@@ -46,38 +97,40 @@ function recordSetupEvent(guild: Guild, event: Extract<GuildEventType, "setup_ap
  * Apply a preset to a server. `{ ok: true, noop: true }` when the server
  * already has exactly these values: nothing is written and the existing undo
  * snapshot is kept, so a double click cannot overwrite it. `reason: "db"` when
- * the write failed (nothing changed).
+ * the settings could not be read, the database is not connected, or the write
+ * failed (nothing changed).
  *
  * The caller checks that `userId` may change settings (the `settings`
  * permission group) before calling.
  */
 export async function applyQuickSetupForGuild(guild: Guild, input: QuickSetupInput, userId: string): Promise<ApplyQuickSetupResult> {
-  const current = await currentSettings(guild.id);
+  const current = await readSetupSettings(guild.id);
+  if (!current) return { ok: false, reason: "db" };
   const result = buildApply(current, input, { surface: "discord", userId, now: new Date() });
-  if (result.noop) return { ok: true, noop: true };
+  if (result.noop) return { ok: true, noop: true, settings: current };
 
-  // updateSettings deletes keys from what it is given: hand it a copy.
-  const saved = await GuildSettingsService.getInstance().updateSettings(guild.id, { ...result.set } as Partial<IGuildSettings>);
+  const saved = await writeSet(guild.id, result.set);
   if (!saved) return { ok: false, reason: "db" };
 
-  recordSetupEvent(guild, "setup_applied");
-  return { ok: true, noop: false };
+  recordSetupEvent(guild, "setup_applied", input.preset);
+  return { ok: true, noop: false, settings: withDefaults(guild.id, saved) };
 }
 
 /**
  * Undo the last quick setup (one level, within 7 days). `editedSince` is true
  * when settings were changed after the apply, so the undo also reverted those
- * edits (the caller says so).
+ * edits (the caller says so). `reason: "db"` as for apply.
  */
 export async function undoQuickSetupForGuild(guild: Guild): Promise<UndoQuickSetupResult> {
-  const current = await currentSettings(guild.id);
+  const current = await readSetupSettings(guild.id);
+  if (!current) return { ok: false, reason: "db" };
   const result = buildUndo(current, new Date());
   if (!result.ok) return result;
 
-  const saved = await GuildSettingsService.getInstance().updateSettings(guild.id, { ...result.set } as Partial<IGuildSettings>);
+  const saved = await writeSet(guild.id, result.set);
   if (!saved) return { ok: false, reason: "db" };
 
-  recordSetupEvent(guild, "setup_undone");
+  recordSetupEvent(guild, "setup_undone", recordedPreset(current));
   return { ok: true, editedSince: result.editedSince };
 }
 
