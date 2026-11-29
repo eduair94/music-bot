@@ -2,11 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   TOURS_KEY,
   filterVisibleSteps,
+  finishTour,
   isDialogOpen,
   markDone,
   playableSteps,
   readTours,
   shouldAutoStart,
+  tourOutcome,
   type TourDoc,
   type TourStorage,
 } from "./tourState";
@@ -48,6 +50,43 @@ function readOnlyStorage(): TourStorage {
 }
 
 const ready = { dataReady: true, dialogOpen: false };
+
+describe("tourOutcome (how a tour ended: driver.js's destroy reason)", () => {
+  it("completes only with the last step's Done", () => {
+    expect(tourOutcome("done")).toBe("complete");
+  });
+
+  it("counts Esc, the close button, a click outside, a replaced tour and the page going away as a skip", () => {
+    for (const reason of ["escape", "close", "overlay", "replaced", "api", undefined]) {
+      expect(tourOutcome(reason), String(reason)).toBe("skip");
+    }
+  });
+
+  it("keeps what a tour button chose (Skip tour, Ask the assistant), whatever driver.js reports", () => {
+    expect(tourOutcome("api", "complete")).toBe("complete");
+    expect(tourOutcome("done", "skip")).toBe("skip");
+    expect(tourOutcome("escape", "skip")).toBe("skip");
+  });
+});
+
+describe("finishTour (every ending)", () => {
+  it("marks the page done for a skip (Esc) as well as for a completion, and names the analytics event", () => {
+    const storage = memoryStorage();
+    expect(finishTour("fleet", tourOutcome("escape"), storage)).toEqual({ event: "tour_skip", saved: true });
+    expect(readTours(storage)).toEqual({ fleet: "done" });
+
+    expect(finishTour("player", tourOutcome("done"), storage)).toEqual({ event: "tour_complete", saved: true });
+    expect(readTours(storage)).toEqual({ fleet: "done", player: "done" });
+
+    // Done for good: it never starts on its own again.
+    expect(shouldAutoStart("fleet", { storage, ...ready })).toBe(false);
+  });
+
+  it("still ends cleanly when storage is missing or throws (nothing saved)", () => {
+    expect(finishTour("fleet", "skip", throwingStorage)).toEqual({ event: "tour_skip", saved: false });
+    expect(finishTour("fleet", "complete", null)).toEqual({ event: "tour_complete", saved: false });
+  });
+});
 
 describe("readTours", () => {
   it("is null when storage throws", () => {

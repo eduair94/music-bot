@@ -110,4 +110,17 @@ describe("tour registry", () => {
     expect(text).toMatch(/song/);
     expect(text).toMatch(/add/);
   });
+
+  it("explains the word 'bill' (the page says \"Add to the bill\") in the first step at either width", () => {
+    // fleet.stages opens the tour at desktop width, fleet.rows at 400 px.
+    for (const target of ["fleet.stages", "fleet.rows"]) {
+      const step = TOURS.fleet.find((s) => s.target === target)!;
+      expect(step.body, target).toMatch(/\bbill\b/i);
+    }
+  });
+
+  it("never calls a block a 'set', a word the page doesn't show", () => {
+    const text = TOURS.fleet.map((s) => `${s.title} ${s.body}`).join(" ").toLowerCase();
+    expect(text).not.toMatch(/\bcalls a set\b|\ba set\b/);
+  });
 });

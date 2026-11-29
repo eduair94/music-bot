@@ -67,6 +67,38 @@ export function markDone(page: TourPage, storage: TourStorage | null = browserSt
   }
 }
 
+// ------------------------------------------------------------ endings
+
+/** How a tour ended, for analytics: finished ("Done", "Ask the assistant") or skipped. */
+export type TourOutcome = "complete" | "skip";
+
+/**
+ * A tour's outcome from driver.js's destroy reason (its `DestroyReason`,
+ * taken as a plain string so this module stays free of driver.js): only
+ * "done", the last step's Done button, completes. Esc ("escape"), the close
+ * button, a click outside ("overlay"), a replaced tour and the page going
+ * away ("api") are a skip. `chosen` is what one of the tour's own buttons
+ * already decided ("Skip tour", "Ask the assistant"); it wins.
+ */
+export function tourOutcome(reason: string | undefined, chosen: TourOutcome | null = null): TourOutcome {
+  if (chosen) return chosen;
+  return reason === "done" ? "complete" : "skip";
+}
+
+/**
+ * The bookkeeping of every ending, whatever the outcome: the page's tour is
+ * marked done (so a tour left with Esc never comes back on its own) and the
+ * analytics event to send is named. `saved` is false when storage could not
+ * keep it.
+ */
+export function finishTour(
+  page: TourPage,
+  outcome: TourOutcome,
+  storage: TourStorage | null = browserStorage(),
+): { event: "tour_complete" | "tour_skip"; saved: boolean } {
+  return { event: outcome === "complete" ? "tour_complete" : "tour_skip", saved: markDone(page, storage) };
+}
+
 /** Whether a write would stick; leaves nothing behind. Also decides whether the getting-started prompts may show. */
 export function writable(storage: TourStorage): boolean {
   try {

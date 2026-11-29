@@ -48,15 +48,17 @@ export const TOUR_COPY = {
       body: "Invite Bypass to another server where you have Manage Server and it shows up in this list.",
     },
   },
-  // The Fleet page reads like a festival timetable: bots are stages, songs are blocks, the red line is now.
+  // The Fleet page reads like a festival bill (its timetable, as the page's "Add to the bill" says): bots are
+  // stages, songs are blocks, the red line is now. Whichever step opens the tour (stages wide, rows at 400 px)
+  // explains "bill".
   fleet: {
     stages: {
       title: "One column per bot",
-      body: "This page is like a festival timetable: each column is one Bypass bot, called a stage, and each bot plays in its own voice channel.",
+      body: "This page is like a festival bill (a timetable): each column is one Bypass bot, called a stage, and each bot plays in its own voice channel.",
     },
     rows: {
       title: "One row per bot",
-      body: "Each row is one Bypass bot, called a stage, with the song it is playing now and how much time is left.",
+      body: "This page is like a festival bill (a timetable): each row is one Bypass bot, called a stage, with the song it is playing now and how much time is left.",
     },
     now: {
       title: "The red line is right now",
@@ -64,7 +66,7 @@ export const TOUR_COPY = {
     },
     set: {
       title: "A block is a song",
-      body: "Each coloured block is one song, which this page calls a set: the block on the red line is playing now and the blocks below it are waiting in the queue.",
+      body: "Each coloured block is one song: the block on the red line is playing now and the blocks below it are waiting in the queue.",
     },
     invite: {
       title: "Add another bot",

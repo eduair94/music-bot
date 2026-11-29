@@ -5,8 +5,9 @@
  *
  * Endings: Esc, the close button, a click outside, "Skip tour", or the page
  * going away are a skip; "Done" or "Ask the assistant" on the last step
- * complete it. Either way the caller's `onEnd` runs once. driver.js hands
- * focus back to whatever had it when the tour started.
+ * complete it (tourState.ts `tourOutcome`, tested there). Either way the
+ * caller's `onEnd` runs once, and it marks the page done (`finishTour`).
+ * driver.js hands focus back to whatever had it when the tour started.
  */
 
 import { driver, type DriveStep, type PopoverDOM } from "driver.js";
@@ -15,7 +16,7 @@ import { Anybody, Public_Sans } from "next/font/google";
 import { ASSISTANT_OPEN_EVENT } from "../../assistant/widget";
 import { TOUR_UI } from "../tourStrings";
 import "./tour.css";
-import { targetSelector } from "./tourState";
+import { targetSelector, tourOutcome, type TourOutcome } from "./tourState";
 import { ASSISTANT_TARGET, type TourStep } from "./tours";
 
 // The popover lives on <body>, outside the dashboard's `.fest` wrapper that
@@ -23,7 +24,7 @@ import { ASSISTANT_TARGET, type TourStep } from "./tours";
 const publicSans = Public_Sans({ subsets: ["latin"], display: "swap", variable: "--font-public", preload: false });
 const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-anybody", preload: false });
 
-export type TourOutcome = "complete" | "skip";
+export type { TourOutcome };
 
 export interface TourHandle {
   /** Ends the tour as a skip (the page is going away); a no-op once it has ended. */
@@ -65,11 +66,12 @@ export function runTour({ steps, onEnd }: { steps: TourStep[]; onEnd: (outcome: 
   let askAssistant = false;
   let ended = false;
 
-  const finish = (fallback: TourOutcome) => {
+  /** `reason`: driver.js's destroy reason ("api" when the tour's own code ended it). */
+  const finish = (reason: string | undefined) => {
     if (ended) return;
     ended = true;
     window.removeEventListener("keydown", swallowShortcuts, true);
-    onEnd(chosen ?? fallback);
+    onEnd(tourOutcome(reason, chosen));
     // After driver.js has restored focus, so the panel's own focus wins.
     if (askAssistant) window.dispatchEvent(new CustomEvent(ASSISTANT_OPEN_EVENT));
   };
@@ -79,7 +81,7 @@ export function runTour({ steps, onEnd }: { steps: TourStep[]; onEnd: (outcome: 
     chosen = outcome;
     askAssistant = ask;
     tour.destroy();
-    finish(outcome); // driver.js skips onDestroyed when it had no active step
+    finish("api"); // driver.js skips onDestroyed when it had no active step
   };
 
   const decorate = (popover: PopoverDOM, handoff: boolean) => {
@@ -126,7 +128,7 @@ export function runTour({ steps, onEnd }: { steps: TourStep[]; onEnd: (outcome: 
     doneBtnText: TOUR_UI.done,
     closeBtnLabel: TOUR_UI.close,
     popoverClass: `bypass-tour ${publicSans.variable} ${anybody.variable}`,
-    onDestroyed: (_element, _step, { reason }) => finish(reason === "done" ? "complete" : "skip"),
+    onDestroyed: (_element, _step, { reason }) => finish(reason),
   });
 
   window.addEventListener("keydown", swallowShortcuts, true);
