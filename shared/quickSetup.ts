@@ -20,7 +20,9 @@
 
 import {
   GROUPS,
+  PERMISSION_LIMITS,
   hasSavedConfig,
+  normalizeConfig,
   resolveConfig,
   type Group,
   type GroupMode,
@@ -156,6 +158,17 @@ const asRecord = (value: unknown): Record<string, unknown> | null =>
 /** Absent and null are the same thing in a settings document. */
 const stored = (settings: SettingsLike, key: string): unknown => settings[key] ?? null;
 
+/**
+ * A value in the form used to compare stored and written settings. A saved
+ * `permissionConfig` is normalized first: it is a Mixed field, so Mongoose's
+ * `toObject()` (minimize) drops empty objects such as `instanceChannels: {}`,
+ * which would make an identical config look changed.
+ */
+function comparable(key: string, value: unknown): unknown {
+  if (key !== "permissionConfig") return value ?? null;
+  return hasSavedConfig({ permissionConfig: value }) ? normalizeConfig(value) : null;
+}
+
 const clone = <T>(value: T): T => structuredClone(value);
 
 /** Structural equality, independent of object key order. */
@@ -212,7 +225,9 @@ export type ApplyResult =
  * The preset merges into `resolveConfig(current)`: the modes of every group
  * except `settings` and the options are overwritten; `settings`, every
  * allow/deny list and `instanceChannels` are untouched; DJ roles are never
- * removed and the chosen one is appended when absent. `djRoleId` and
+ * removed and the chosen one is appended when absent (skipped when the server
+ * is already at the 25 DJ role cap, so the output still passes
+ * `parsePermissionConfig`). `djRoleId` and
  * `voteSkipPercentage` follow the configuration, as `savePermissionConfig` does.
  *
  * `set` holds: the preset's settings keys (`defaultVolume` capped at the
@@ -241,7 +256,10 @@ export function buildApply(
   config.options.aloneIsDj = true;
   config.options.voteSkip.enabled = options.voteSkipEnabled;
   if (options.voteSkipEnabled) config.options.voteSkip.percentage = PRESET_VOTE_SKIP_PERCENTAGE;
-  if (input.djRoleId && !config.djRoles.includes(input.djRoleId)) config.djRoles.push(input.djRoleId);
+  // At the cap the new role is skipped, so the output still passes parsePermissionConfig.
+  if (input.djRoleId && !config.djRoles.includes(input.djRoleId) && config.djRoles.length < PERMISSION_LIMITS.djRoles) {
+    config.djRoles.push(input.djRoleId);
+  }
 
   const maxVolume = typeof current.maxVolume === "number" && Number.isFinite(current.maxVolume) ? current.maxVolume : 100;
 
@@ -261,7 +279,7 @@ export function buildApply(
   set.djRoleId = config.djRoles[0] ?? null;
   set.voteSkipPercentage = config.options.voteSkip.percentage;
 
-  const changed = Object.keys(set).filter((key) => !deepEqual(stored(current, key), set[key]));
+  const changed = Object.keys(set).filter((key) => !deepEqual(comparable(key, current[key]), comparable(key, set[key])));
   if (changed.length === 0) return { noop: true };
 
   const previous: Record<string, unknown> = {};
@@ -308,7 +326,7 @@ export function buildUndo(current: SettingsLike, now: Date): UndoResult {
   if (!Number.isFinite(appliedAt) || now.getTime() - appliedAt > UNDO_WINDOW_MS) return { ok: false, reason: "expired" };
 
   const applied = asRecord(record.applied) ?? {};
-  const editedSince = Object.keys(applied).some((key) => !deepEqual(stored(current, key), applied[key]));
+  const editedSince = Object.keys(applied).some((key) => !deepEqual(comparable(key, current[key]), comparable(key, applied[key])));
 
   return {
     ok: true,
@@ -380,15 +398,18 @@ export function setupWarnings(
 
 // ------------------------------------------------------------ summary
 
+/** Keys `diffForSummary` never lists (see there). */
+const SUMMARY_SKIP: ReadonlySet<string> = new Set(["permissionConfig", "djRoleId", "voteSkipPercentage", "quickSetup"]);
+
 /**
  * The plain settings an apply would change (key, current value, new value).
- * `permissionConfig` is left out (it is summarised by `describePreset`), and
- * so is `quickSetup`. A key whose value stays the same, such as an unchanged
- * language, is not listed.
+ * Left out: `permissionConfig` (summarised by `describePreset`), its legacy
+ * mirrors `djRoleId` and `voteSkipPercentage`, and `quickSetup`. A key whose
+ * value stays the same, such as an unchanged language, is not listed.
  */
 export function diffForSummary(current: SettingsLike, set: Record<string, unknown>): { key: string; before: unknown; after: unknown }[] {
   return Object.keys(set)
-    .filter((key) => key !== "permissionConfig" && key !== "quickSetup")
+    .filter((key) => !SUMMARY_SKIP.has(key))
     .filter((key) => !deepEqual(stored(current, key), set[key]))
     .map((key) => ({ key, before: stored(current, key), after: set[key] }));
 }

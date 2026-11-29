@@ -183,6 +183,20 @@ describe("buildApply", () => {
     expect(again.config.djRoles).toEqual([OLD_ROLE, ROLE]);
   });
 
+  it("skips the append at the 25 DJ role cap so the output still validates", () => {
+    const full = Array.from({ length: 25 }, (_, i) => (700_000_000_000_000_000n + BigInt(i)).toString());
+    const result = apply({ permissionConfig: { djRoles: full } });
+    expect(result.config.djRoles).toEqual(full);
+    expect(result.config.djRoles).not.toContain(ROLE);
+    expect(parsePermissionConfig(result.set.permissionConfig).ok).toBe(true);
+    expect(result.set.djRoleId).toBe(full[0]);
+
+    // One below the cap still appends.
+    const almost = apply({ permissionConfig: { djRoles: full.slice(0, 24) } });
+    expect(almost.config.djRoles).toEqual([...full.slice(0, 24), ROLE]);
+    expect(parsePermissionConfig(almost.set.permissionConfig).ok).toBe(true);
+  });
+
   it("does not mutate the current document", () => {
     const current = { permissionConfig: { djRoles: [OLD_ROLE] }, autoplay: false };
     const before = JSON.stringify(current);
@@ -211,6 +225,25 @@ describe("buildApply", () => {
     // A different choice is still a real apply, and snapshots the state it replaces.
     const other = buildApply(after, input({ preset: "friends", djRoleId: null }), meta);
     expect(other.noop).toBe(false);
+  });
+
+  it("stays a no-op when the stored config lost its empty objects (Mongoose toObject minimize)", () => {
+    const after = merged({}, apply({}).set) as any;
+
+    // permissionConfig is Mixed, so a stored copy has no `instanceChannels: {}`.
+    const minimized = structuredClone(after);
+    delete minimized.permissionConfig.instanceChannels;
+    expect(buildApply(minimized, input(), meta)).toEqual({ noop: true });
+
+    // The snapshot inside quickSetup is minimized the same way.
+    delete minimized.quickSetup.applied.permissionConfig.instanceChannels;
+    expect(buildApply(minimized, input(), meta)).toEqual({ noop: true });
+
+    const undo = buildUndo(minimized, NOW);
+    if (!undo.ok) throw new Error("undo should be available");
+    expect(undo.editedSince).toBe(false);
+    // ...and the snapshot still holds the pre-setup state, not the preset.
+    expect(undo.set.permissionConfig).toBeNull();
   });
 
   it("clamps the default volume to the server's maximum volume", () => {
@@ -348,7 +381,7 @@ describe("setupWarnings", () => {
 
 describe("diffForSummary", () => {
   it("lists changed plain settings only", () => {
-    const current = { autoplay: false, maxQueueSize: 200, defaultVolume: 50, language: "auto", djRoleId: null, permissionConfig: null };
+    const current = { autoplay: false, maxQueueSize: 200, defaultVolume: 50, language: "auto", djRoleId: null, voteSkipPercentage: 70, permissionConfig: null };
     const { set } = apply(current, { language: "auto" });
     const diff = diffForSummary(current, set);
     const keys = diff.map((d) => d.key);
@@ -357,7 +390,11 @@ describe("diffForSummary", () => {
     expect(keys).not.toContain("maxQueueSize"); // 200 -> 200
     expect(keys).not.toContain("language"); // unchanged
     expect(keys).not.toContain("permissionConfig");
+    expect(keys).not.toContain("djRoleId"); // mirror of permissionConfig (null -> ROLE)
+    expect(keys).not.toContain("voteSkipPercentage"); // mirror of permissionConfig (70 -> 50)
     expect(keys).not.toContain("quickSetup");
+    expect(set.djRoleId).toBe(ROLE);
+    expect(set.voteSkipPercentage).toBe(50);
     expect(diff.find((d) => d.key === "defaultVolume")).toEqual({ key: "defaultVolume", before: 50, after: 70 });
   });
 });
