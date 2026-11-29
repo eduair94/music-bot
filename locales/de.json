@@ -867,32 +867,6 @@
     "status": "Status",
     "footer": "Du bist mit Shard #{shardId} verbunden"
   },
-  "setup": {
-    "description": "Einrichtungsanleitung für den Bot",
-    "title": "🔧 Bot-Einrichtung",
-    "welcome": "Willkommen! Folge diesen Schritten, um den Bot einzurichten:",
-    "step1": {
-      "title": "Tritt einem Sprachkanal bei",
-      "desc": "Tritt einem Sprachkanal bei und nutze dann `/play <song>`, um Musik abzuspielen."
-    },
-    "step2": {
-      "title": "Einstellungen anpassen",
-      "desc": "Nutze `/settings`, um den Bot für deinen Server anzusehen und anzupassen."
-    },
-    "step3": {
-      "title": "Berechtigungen festlegen",
-      "desc": "Admins können Befehle mit den integrierten Discord-Berechtigungen auf bestimmte Rollen beschränken."
-    },
-    "step4": {
-      "title": "Funktionen entdecken",
-      "desc": "Nutze `/help`, um alle Befehle zu sehen, oder `/categories`, um nach Kategorien zu stöbern."
-    },
-    "commands": {
-      "title": "Wichtige Befehle",
-      "desc": "`/play` - Musik abspielen\n`/skip` - Track überspringen\n`/queue` - Warteschlange anzeigen\n`/help` - Hilfe erhalten"
-    },
-    "footer": "Brauchst du Hilfe? Nutze /support, um unserem Support-Server beizutreten."
-  },
   "playleave": {
     "description": "Einen Track abspielen und danach den Kanal verlassen",
     "notInVoice": "Du musst in einem Sprachkanal sein.",

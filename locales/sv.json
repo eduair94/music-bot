@@ -867,32 +867,6 @@
     "status": "Status",
     "footer": "Du är ansluten till shard #{shardId}"
   },
-  "setup": {
-    "description": "Installationsguide för botten",
-    "title": "🔧 Installationsguide",
-    "welcome": "Välkommen! Följ de här stegen för att komma igång med botten:",
-    "step1": {
-      "title": "Gå med i en röstkanal",
-      "desc": "Gå med i en röstkanal och använd sedan `/play <song>` för att börja spela musik."
-    },
-    "step2": {
-      "title": "Anpassa inställningar",
-      "desc": "Använd `/settings` för att se och anpassa botten för din server."
-    },
-    "step3": {
-      "title": "Ställ in behörigheter",
-      "desc": "Admins kan begränsa kommandon till vissa roller med Discords inbyggda behörigheter."
-    },
-    "step4": {
-      "title": "Utforska funktioner",
-      "desc": "Använd `/help` för att se alla kommandon, eller `/categories` för att bläddra efter kategori."
-    },
-    "commands": {
-      "title": "Viktiga kommandon",
-      "desc": "`/play` - Spela musik\n`/skip` - Hoppa över låt\n`/queue` - Visa kön\n`/help` - Få hjälp"
-    },
-    "footer": "Behöver du hjälp? Använd /support för att gå med i vår supportserver."
-  },
   "playleave": {
     "description": "Spela en låt och lämna när den är slut",
     "notInVoice": "Du måste vara i en röstkanal.",

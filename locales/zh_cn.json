@@ -867,32 +867,6 @@
     "status": "状态",
     "footer": "你已连接到分片 #{shardId}"
   },
-  "setup": {
-    "description": "机器人设置指南",
-    "title": "🔧 机器人设置指南",
-    "welcome": "欢迎！按照以下步骤设置机器人：",
-    "step1": {
-      "title": "加入语音频道",
-      "desc": "加入一个语音频道，然后使用 `/play <song>` 开始播放音乐。"
-    },
-    "step2": {
-      "title": "配置设置",
-      "desc": "使用 `/settings` 查看并为你的服务器自定义机器人。"
-    },
-    "step3": {
-      "title": "设置权限",
-      "desc": "管理员可以使用 Discord 内置权限将命令限制给特定身份组。"
-    },
-    "step4": {
-      "title": "探索功能",
-      "desc": "使用 `/help` 查看所有命令，或使用 `/categories` 按分类浏览。"
-    },
-    "commands": {
-      "title": "常用命令",
-      "desc": "`/play` - 播放音乐\n`/skip` - 跳过曲目\n`/queue` - 查看队列\n`/help` - 获取帮助"
-    },
-    "footer": "需要帮助？使用 /support 加入我们的支持服务器。"
-  },
   "playleave": {
     "description": "播放一首曲目并在结束后离开",
     "notInVoice": "你需要先加入语音频道。",

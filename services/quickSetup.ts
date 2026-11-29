@@ -25,7 +25,7 @@ export type UndoQuickSetupResult = { ok: true; editedSince: boolean } | { ok: fa
  * snapshotted as null, and undo would write that null back). Never a Mongoose
  * document: `getSettings` returns plain objects.
  */
-async function currentSettings(guildId: string): Promise<SettingsLike> {
+export async function currentSettings(guildId: string): Promise<SettingsLike> {
   const service = GuildSettingsService.getInstance();
   const stored = await service.getSettings(guildId);
   return { ...service.getDefaultSettings(guildId), ...stored } as unknown as SettingsLike;

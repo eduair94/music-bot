@@ -867,32 +867,6 @@
     "status": "Status",
     "footer": "Du er koblet til shard #{shardId}"
   },
-  "setup": {
-    "description": "Oppsettsguide for boten",
-    "title": "🔧 Oppsettsguide for boten",
-    "welcome": "Velkommen! Følg disse stegene for å sette opp boten:",
-    "step1": {
-      "title": "Bli med i en talekanal",
-      "desc": "Bli med i en talekanal, og bruk så `/play <song>` for å starte musikken."
-    },
-    "step2": {
-      "title": "Tilpass innstillinger",
-      "desc": "Bruk `/settings` for å se og tilpasse boten for serveren din."
-    },
-    "step3": {
-      "title": "Angi tillatelser",
-      "desc": "Administratorer kan begrense kommandoer til bestemte roller med Discords innebygde tillatelser."
-    },
-    "step4": {
-      "title": "Utforsk funksjonene",
-      "desc": "Bruk `/help` for å se alle kommandoer, eller `/categories` for å bla etter kategori."
-    },
-    "commands": {
-      "title": "Viktige kommandoer",
-      "desc": "`/play` - Spill musikk\n`/skip` - Hopp over spor\n`/queue` - Vis køen\n`/help` - Få hjelp"
-    },
-    "footer": "Trenger du hjelp? Bruk /support for å bli med på støtteserveren vår."
-  },
   "playleave": {
     "description": "Spill et spor og forlat etter at det er ferdig",
     "notInVoice": "Du må være i en talekanal.",

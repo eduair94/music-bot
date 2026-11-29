@@ -867,32 +867,6 @@
     "status": "ステータス",
     "footer": "シャード #{shardId} に接続中"
   },
-  "setup": {
-    "description": "Botのセットアップガイド",
-    "title": "🔧 Botセットアップガイド",
-    "welcome": "ようこそ！以下の手順でBotをセットアップしよう：",
-    "step1": {
-      "title": "ボイスチャンネルに参加",
-      "desc": "ボイスチャンネルに参加して、`/play <song>` で音楽を再生しよう。"
-    },
-    "step2": {
-      "title": "設定をカスタマイズ",
-      "desc": "`/settings` でサーバー用のBot設定を確認・変更できます。"
-    },
-    "step3": {
-      "title": "権限を設定",
-      "desc": "管理者はDiscordの標準権限機能で、コマンドを特定のロールに制限できます。"
-    },
-    "step4": {
-      "title": "機能を探索",
-      "desc": "`/help` で全コマンドを確認、`/categories` でカテゴリ別に見られます。"
-    },
-    "commands": {
-      "title": "基本コマンド",
-      "desc": "`/play` - 音楽を再生\n`/skip` - 曲をスキップ\n`/queue` - キューを表示\n`/help` - ヘルプ"
-    },
-    "footer": "困ったら /support でサポートサーバーに参加してね。"
-  },
   "playleave": {
     "description": "曲を再生し、終了後に退出",
     "notInVoice": "ボイスチャンネルに参加してください。",

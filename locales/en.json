@@ -895,30 +895,170 @@
     "footer": "You are connected to shard #{shardId}"
   },
   "setup": {
-    "description": "Setup guide for the bot",
-    "title": "🔧 Bot Setup Guide",
-    "welcome": "Welcome! Follow these steps to set up the bot:",
-    "step1": {
-      "title": "Join a Voice Channel",
-      "desc": "Join a voice channel, then use `/play <song>` to start playing music."
+    "description": "Quick setup: who controls the music, the language and where commands work",
+    "title": "Quick setup",
+    "intro": "About a minute. Nothing changes until you press Apply.",
+    "progress": "Step {step} of {total}",
+    "expired": "This setup expired — run /setup again",
+    "notYours": "This setup belongs to someone else. Run /setup to start your own.",
+    "adminsOnly": "Only server admins can run setup — ask one to press this button or type /setup.",
+    "startAgain": "Start again",
+    "nav": {
+      "back": "Back",
+      "next": "Next",
+      "review": "Review changes",
+      "backToSummary": "Back to the summary"
     },
-    "step2": {
-      "title": "Configure Settings",
-      "desc": "Use `/settings` to view and customize the bot for your server."
+    "preset": {
+      "heading": "How should Bypass work here?",
+      "hint": "Pick the closest match. You can fine-tune everything later with /settings.",
+      "recommended": "Recommended",
+      "useRecommended": "Use recommended and finish",
+      "useRecommendedHint": "In a hurry? Use the recommended {preset} setup. You will see exactly what changes before anything is saved.",
+      "friends": {
+        "name": "Friends",
+        "blurb": "Everyone can do everything. Best for friend groups and small servers."
+      },
+      "community": {
+        "name": "Community",
+        "blurb": "Everyone adds songs and votes to skip. DJs control the volume, the queue and stopping."
+      },
+      "djs": {
+        "name": "DJs only",
+        "blurb": "Only DJs pick and control the music. Everyone can still see the lyrics."
+      }
     },
-    "step3": {
-      "title": "Set Permissions",
-      "desc": "Admins can restrict commands to specific roles using Discord's built-in permissions."
+    "role": {
+      "heading": "Who are your DJs?",
+      "hint": "DJs control the volume, skipping, the queue and stopping. Pick the role your DJs have.",
+      "placeholder": "Pick a role",
+      "keeps": "These stay DJ roles: {roles}.",
+      "chosen": "New DJ role: {role}",
+      "alreadyDj": "{role} is already a DJ role.",
+      "none": "No new DJ role",
+      "noneHint": "Admins, and anyone alone with Bypass, still control the music.",
+      "members": "{count} members have it.",
+      "member": "1 member has it.",
+      "invalid": "That role can't be a DJ role: it is @everyone or managed by an app. Pick another one."
     },
-    "step4": {
-      "title": "Explore Features",
-      "desc": "Use `/help` to see all commands, or `/categories` to browse by category."
+    "language": {
+      "heading": "Which language should Bypass reply in?",
+      "hint": "Bypass's messages in Discord use this language.",
+      "placeholder": "Language",
+      "auto": "Each member's own Discord language (recommended)",
+      "current": "Current setting",
+      "more": "More languages: {command}"
     },
-    "commands": {
-      "title": "Essential Commands",
-      "desc": "`/play` - Play music\n`/skip` - Skip track\n`/queue` - View queue\n`/help` - Get help"
+    "channel": {
+      "heading": "Where can members use Bypass?",
+      "hint": "Commands typed anywhere else are refused. People with Manage Server are never limited.",
+      "now": "Right now: {value}.",
+      "keep": "Keep as is",
+      "any": "Any channel",
+      "only": "Only in {channel}",
+      "placeholder": "Or pick one channel",
+      "notPostable": "Bypass can't post in {channel}: it needs View Channel and Send Messages there. Pick another channel, or keep things as they are."
     },
-    "footer": "Need help? Use /support to join our support server."
+    "summary": {
+      "heading": "Here's what changes",
+      "hint": "Check it over. Nothing is saved until you press Apply.",
+      "choices": "Your choices: {choices}",
+      "members": "What members can do",
+      "warnings": "Before you apply",
+      "changes": "Settings that change",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} becomes a DJ role. Existing DJ roles stay.",
+      "djRoleCap": "{role} can't be added: this server already has 25 DJ roles.",
+      "noChanges": "No other settings change.",
+      "noop": "These are already your settings: applying changes nothing.",
+      "apply": "Apply setup",
+      "undoNote": "You can undo this for 7 days.",
+      "failed": "Setup wasn't applied. Nothing was changed. Try again.",
+      "play": {
+        "everyone": "Everyone can add songs and pause or resume them.",
+        "dj": "Only DJs can add songs and pause or resume them."
+      },
+      "skip": {
+        "everyone": "Anyone can skip a song.",
+        "vote": "Members vote to skip: half the listeners must agree. DJs skip right away.",
+        "dj": "Only DJs can skip songs."
+      },
+      "control": {
+        "everyone": "Anyone can change the volume, the queue and effects, or stop the music.",
+        "dj": "Only DJs can change the volume, the queue and effects, or stop the music."
+      },
+      "requesterOwn": "Whoever added a song can always skip it.",
+      "autoplay": {
+        "on": "When the queue runs out, Bypass keeps playing similar songs.",
+        "off": "When the queue runs out, the music stops."
+      },
+      "duplicates": {
+        "blocked": "A song that is already queued can't be added again."
+      },
+      "songLimit": {
+        "10min": "Songs longer than 10 minutes can't be added."
+      },
+      "aloneIsDj": "Anyone alone with Bypass in a voice channel counts as a DJ."
+    },
+    "warning": {
+      "no_dj_role": "No DJ role: only admins (and anyone alone with Bypass) will control volume, the queue and stopping.",
+      "empty_role": "Nobody has this role yet — until someone does, only admins (and anyone alone with Bypass) can control the music.",
+      "role_count_unknown": "Make sure someone has this role, or only admins will control the music.",
+      "pickRole": "Pick a DJ role",
+      "pickAnother": "Pick another role",
+      "useFriends": "Use Friends instead"
+    },
+    "change": {
+      "autoplay": "Autoplay when the queue runs out",
+      "preventDuplicates": "Block duplicate songs",
+      "maxQueueSize": "Queue limit",
+      "maxSongDuration": "Longest song",
+      "defaultVolume": "Starting volume",
+      "autoLeaveEmpty": "Leave an empty voice channel",
+      "autoLeaveTimeout": "Wait before leaving",
+      "language": "Language",
+      "allowedTextChannels": "Channels for commands"
+    },
+    "value": {
+      "on": "On",
+      "off": "Off",
+      "default": "Default",
+      "noLimit": "No limit",
+      "song": "1 song",
+      "songs": "{count} songs",
+      "second": "1 second",
+      "seconds": "{count} seconds",
+      "minute": "1 minute",
+      "minutes": "{count} minutes",
+      "hour": "1 hour",
+      "percent": "{value}%",
+      "anyChannel": "Any channel"
+    },
+    "done": {
+      "heading": "You're set up",
+      "applied": "{guild} now uses the {preset} setup.",
+      "noopHeading": "Nothing to change",
+      "noop": "Already applied: these were already your settings, so nothing changed.",
+      "roleAdded": "{role} is a DJ role.",
+      "roleSkipped": "{role} wasn't added as a DJ role: this server already has 25. Manage them with /settings.",
+      "firstSong": "Play your first song: join a voice channel and type {command}.",
+      "fineTune": "Fine-tune anytime with {command}.",
+      "undo": "Undo setup"
+    },
+    "undo": {
+      "offer": "The {preset} setup from {date} can still be undone.",
+      "offerButton": "Undo last setup",
+      "confirmTitle": "Undo this setup?",
+      "confirmBody": "Settings and permissions go back to how they were before it.",
+      "editedSince": "This also reverts changes made after {date}.",
+      "confirm": "Undo setup",
+      "cancel": "Keep it",
+      "undoneHeading": "Setup undone",
+      "undone": "Everything is back to how it was before.",
+      "none": "There's no setup to undo anymore.",
+      "expired": "This setup can no longer be undone: more than 7 days have passed.",
+      "failed": "Undo didn't go through. Nothing was changed. Try again."
+    }
   },
   "playleave": {
     "description": "Play a track and leave after it ends",

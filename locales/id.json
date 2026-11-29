@@ -867,32 +867,6 @@
     "status": "Status",
     "footer": "Kamu terhubung ke shard #{shardId}"
   },
-  "setup": {
-    "description": "Panduan pengaturan bot",
-    "title": "🔧 Panduan Pengaturan Bot",
-    "welcome": "Selamat datang! Ikuti langkah-langkah ini untuk mengatur bot:",
-    "step1": {
-      "title": "Masuk ke Voice Channel",
-      "desc": "Masuk ke voice channel, lalu gunakan `/play <song>` untuk mulai memutar musik."
-    },
-    "step2": {
-      "title": "Atur Pengaturan",
-      "desc": "Gunakan `/settings` untuk melihat dan menyesuaikan bot untuk servermu."
-    },
-    "step3": {
-      "title": "Atur Izin",
-      "desc": "Admin bisa membatasi perintah ke role tertentu menggunakan izin bawaan Discord."
-    },
-    "step4": {
-      "title": "Jelajahi Fitur",
-      "desc": "Gunakan `/help` untuk melihat semua perintah, atau `/categories` untuk menjelajah per kategori."
-    },
-    "commands": {
-      "title": "Perintah Penting",
-      "desc": "`/play` - Putar musik\n`/skip` - Lewati lagu\n`/queue` - Lihat antrean\n`/help` - Dapatkan bantuan"
-    },
-    "footer": "Butuh bantuan? Gunakan /support untuk bergabung ke server dukungan kami."
-  },
   "playleave": {
     "description": "Putar lagu dan keluar setelah selesai",
     "notInVoice": "Kamu harus berada di voice channel.",

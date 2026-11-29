@@ -1,0 +1,719 @@
+import { randomBytes } from "crypto";
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonInteraction,
+  ButtonStyle,
+  ChannelSelectMenuBuilder,
+  ChannelType,
+  ChatInputCommandInteraction,
+  ContainerBuilder,
+  Guild,
+  MessageComponentInteraction,
+  MessageFlags,
+  RoleSelectMenuBuilder,
+  SeparatorSpacingSize,
+  StringSelectMenuBuilder,
+  type MessageActionRowComponentBuilder
+} from "discord.js";
+import { resolveConfig, type LegacySettingsLike } from "../shared/permissions";
+import {
+  PRESET_IDS,
+  buildApply,
+  buildUndo,
+  describePreset,
+  diffForSummary,
+  hasDjRole,
+  recommendPreset,
+  setupWarnings,
+  type PresetId,
+  type QuickSetupInput,
+  type SettingsLike
+} from "../shared/quickSetup";
+import { mention } from "../structs/commandRegistry";
+import { registerComponentHandler, type ComponentInteraction } from "../structs/componentRouter";
+import { BOT_LOCALES, LOCALE_NAMES, i18n, type BotLocale } from "../utils/i18n";
+import { canUse } from "../utils/permissions";
+import { applyQuickSetupForGuild, currentSettings, fetchRoleMemberCountsBot, postableTextChannels, undoQuickSetupForGuild } from "./quickSetup";
+
+/**
+ * Quick setup in Discord (/setup and the welcome message's `setup:open`
+ * button): the same steps and guardrails as the dashboard wizard
+ * (dashboard/src/components/onboarding), one decision per screen with the
+ * recommended choice preselected, a plain-language summary, and nothing saved
+ * until Apply. Preset logic and the write are shared (shared/quickSetup.ts via
+ * services/quickSetup.ts); this module holds the walk and draws it.
+ *
+ * Flow: preset → DJ role (not for Friends) → language → channel → summary →
+ * done (with Undo). State lives in memory per session (`setup:<action>:<id>`
+ * custom ids), 10 minutes after its last use; a press on an unknown or
+ * expired session (or one from before a restart) gets a private "expired"
+ * message and writes nothing. Only the primary instance registers /setup.
+ *
+ * Spec: docs/superpowers/specs/2026-11-29-onboarding-quick-setup-design.md §3, §5.
+ */
+
+// ---------------------------------------------------------------- types
+
+export type SetupStep = "preset" | "role" | "language" | "channel" | "summary" | "done" | "undoConfirm" | "undone";
+type WalkStep = Extract<SetupStep, "preset" | "role" | "language" | "channel" | "summary">;
+
+/** A one-off line shown on the next view (a refused choice, a failed write). */
+export interface SetupNotice {
+  key: string;
+  params?: Record<string, unknown>;
+}
+
+export interface SetupSession {
+  id: string;
+  guildId: string;
+  userId: string;
+  input: QuickSetupInput;
+  step: SetupStep;
+  expiresAt: number;
+  /** The preset marked "Recommended" on the first screen. */
+  recommended: PresetId;
+  /** Set while a step is open as an edit from the summary ("Pick a DJ role"): Next and Back return there. */
+  returnTo: "summary" | null;
+  notice: SetupNotice | null;
+  /** What the last Apply did, for the done view. `djRoleAdded` is read back from the saved rules. */
+  result?: { noop: boolean; djRoleAdded: boolean; canUndo: boolean };
+  /** The undo being confirmed: where "Keep it" returns to and what the confirmation warns about. */
+  undo?: { from: SetupStep; editedSince: boolean; appliedAt: string };
+}
+
+export type Translate = (key: string, params?: Record<string, unknown>) => string;
+
+export interface SetupViewContext {
+  t: Translate;
+  guildName: string;
+  /** The server's settings with the schema defaults filled in (services/quickSetup `currentSettings`). */
+  current: SettingsLike;
+  /** Members per role; null when Discord could not say. A role missing from the map is unknown, never 0. */
+  counts: Record<string, number> | null;
+  now: Date;
+}
+
+// ------------------------------------------------------------- sessions
+
+/** How long a setup stays answerable after its last press. */
+export const SESSION_TTL_MS = 600_000;
+
+const sessions = new Map<string, SetupSession>();
+
+function sweep(now = Date.now()): void {
+  for (const [id, session] of sessions) if (session.expiresAt <= now) sessions.delete(id);
+}
+
+/** A live session, or null when it is unknown or expired (expired ones are dropped on the way). */
+export function getSetupSession(id: string | undefined): SetupSession | null {
+  sweep();
+  return (id && sessions.get(id)) || null;
+}
+
+/** Forget every session (tests). */
+export function clearSetupSessions(): void {
+  sessions.clear();
+}
+
+function createSession(fields: Pick<SetupSession, "guildId" | "userId" | "input" | "recommended">): SetupSession {
+  sweep();
+  const session: SetupSession = {
+    ...fields,
+    id: randomBytes(6).toString("hex"),
+    step: "preset",
+    expiresAt: Date.now() + SESSION_TTL_MS,
+    returnTo: null,
+    notice: null
+  };
+  sessions.set(session.id, session);
+  return session;
+}
+
+/** Run tasks with the same key one after another (a double-clicked Apply sees the first one's write). */
+const queues = new Map<string, Promise<unknown>>();
+function serialized<T>(key: string, task: () => Promise<T>): Promise<T> {
+  const run = (queues.get(key) ?? Promise.resolve()).then(task);
+  const settled = run.then(
+    () => undefined,
+    () => undefined
+  );
+  queues.set(key, settled);
+  void settled.then(() => {
+    if (queues.get(key) === settled) queues.delete(key);
+  });
+  return run;
+}
+
+// -------------------------------------------------------------- helpers
+
+const translate: Translate = (key, params) => (params ? i18n.__mf(key, params) : i18n.__(key));
+
+const isBotLocale = (code: string): code is BotLocale => (BOT_LOCALES as readonly string[]).includes(code);
+
+const currentLanguage = (current: SettingsLike): string =>
+  typeof current.language === "string" && current.language ? current.language : "auto";
+
+/** Plain `/name` in copy becomes a clickable mention once commands are registered. */
+const withMentions = (text: string, ...names: string[]): string =>
+  names.reduce((out, name) => out.replace(`/${name}`, mention(name)), text);
+
+const roleMention = (id: string) => `<@&${id}>`;
+const channelMention = (id: string) => `<#${id}>`;
+const discordDate = (iso: string) => `<t:${Math.floor(Date.parse(iso) / 1000)}:D>`;
+
+const usesDjRole = (preset: PresetId) => preset !== "friends";
+
+function walkFor(preset: PresetId): WalkStep[] {
+  return usesDjRole(preset) ? ["preset", "role", "language", "channel", "summary"] : ["preset", "language", "channel", "summary"];
+}
+
+/** What Apply sends: Friends never sends a DJ role (its role step was skipped). */
+function effectiveInput(session: SetupSession): QuickSetupInput {
+  const { preset, djRoleId, language, textChannel } = session.input;
+  return { preset, djRoleId: usesDjRole(preset) ? djRoleId : null, language, textChannel };
+}
+
+const countOf = (counts: Record<string, number> | null, roleId: string): number | null =>
+  counts && Object.prototype.hasOwnProperty.call(counts, roleId) ? counts[roleId] : null;
+
+/**
+ * The language select: "auto" first, then the current value, then the other
+ * bot locales in BOT_LOCALES order, capped at Discord's 25 options (the
+ * language step points to /language for the rest).
+ */
+export function languageOptions(current: string, t: Translate = translate): { value: string; label: string }[] {
+  const codes: BotLocale[] = isBotLocale(current) ? [current] : [];
+  for (const code of BOT_LOCALES) if (code !== current) codes.push(code);
+  return [{ value: "auto", label: t("setup.language.auto") }, ...codes.slice(0, 24).map((code) => ({ value: code, label: LOCALE_NAMES[code] }))];
+}
+
+/** "Use recommended and finish": the recommended preset, no new DJ role, the language and channels unchanged. */
+export function recommendedInput(memberCount: number, current: SettingsLike): QuickSetupInput {
+  return { preset: recommendPreset(memberCount, hasDjRole(current)), djRoleId: null, language: currentLanguage(current), textChannel: "keep" };
+}
+
+/** Where a new walk starts: the recommendation preselected, and the server's first DJ role that still exists. */
+function initialInput(guild: Guild, current: SettingsLike, recommended: PresetId): QuickSetupInput {
+  const djRoles = resolveConfig(current as LegacySettingsLike).djRoles;
+  return {
+    preset: recommended,
+    djRoleId: djRoles.find((id) => guild.roles.cache.has(id)) ?? null,
+    language: currentLanguage(current),
+    textChannel: "keep"
+  };
+}
+
+// ---------------------------------------------------------------- views
+
+function languageLabel(code: string, t: Translate): string {
+  if (code === "auto") return t("setup.language.auto");
+  return isBotLocale(code) ? LOCALE_NAMES[code] : code;
+}
+
+function channelsLabel(value: unknown, t: Translate): string {
+  const ids = Array.isArray(value) ? value.map(String) : [];
+  if (!ids.length) return t("setup.value.anyChannel");
+  return ids.length > 5 ? `${ids.slice(0, 5).map(channelMention).join(", ")}…` : ids.map(channelMention).join(", ");
+}
+
+function durationLabel(seconds: number, t: Translate): string {
+  if (seconds < 60) return seconds === 1 ? t("setup.value.second") : t("setup.value.seconds", { count: seconds });
+  if (seconds === 3600) return t("setup.value.hour");
+  const minutes = Math.round(seconds / 60);
+  return minutes === 1 ? t("setup.value.minute") : t("setup.value.minutes", { count: minutes });
+}
+
+/** A setting's value in plain words, as on the dashboard summary. Absent values read "Default". */
+function formatValue(key: string, value: unknown, t: Translate): string {
+  if (value === null || value === undefined) return t("setup.value.default");
+  if (typeof value === "boolean") return t(value ? "setup.value.on" : "setup.value.off");
+  const n = Number(value);
+  switch (key) {
+    case "maxQueueSize":
+      return n === 1 ? t("setup.value.song") : t("setup.value.songs", { count: n });
+    case "maxSongDuration":
+      return n === 0 ? t("setup.value.noLimit") : durationLabel(n, t);
+    case "autoLeaveTimeout":
+      return durationLabel(n, t);
+    case "defaultVolume":
+      return t("setup.value.percent", { value: n });
+    case "language":
+      return languageLabel(String(value), t);
+    case "allowedTextChannels":
+      return channelsLabel(value, t);
+    default:
+      return String(value);
+  }
+}
+
+function channelChoiceLabel(choice: string, t: Translate): string {
+  if (choice === "keep") return t("setup.channel.keep");
+  if (choice === "any") return t("setup.channel.any");
+  return t("setup.channel.only", { channel: channelMention(choice) });
+}
+
+/**
+ * The setup message for a session's current step. Pure: everything it shows
+ * comes from `session` and `ctx` (tests pass a fake `t`). The summary previews
+ * the write with the same `buildApply` the service runs, on the same
+ * defaults-filled document, so it shows exactly what Apply will change.
+ */
+export function buildSetupView(session: SetupSession, ctx: SetupViewContext): ContainerBuilder {
+  const { t } = ctx;
+  const input = effectiveInput(session);
+  const container = new ContainerBuilder().setAccentColor(0xf8aa2a);
+  const text = (content: string) => container.addTextDisplayComponents((d) => d.setContent(content));
+  const separator = () => container.addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small));
+  const row = (...components: MessageActionRowComponentBuilder[]) =>
+    container.addActionRowComponents((r: ActionRowBuilder<MessageActionRowComponentBuilder>) => r.setComponents(...components));
+  const id = (action: string, arg?: string) => ["setup", action, session.id, ...(arg ? [arg] : [])].join(":");
+  const button = (action: string, label: string, style = ButtonStyle.Secondary, arg?: string) =>
+    new ButtonBuilder().setCustomId(id(action, arg)).setLabel(label).setStyle(style);
+  const presetName = (preset: PresetId) => t(`setup.preset.${preset}.name`);
+  const notice = () => {
+    if (session.notice) text(`⚠️ ${withMentions(t(session.notice.key, session.notice.params), "setup", "settings")}`);
+  };
+  const editing = session.returnTo === "summary";
+  const nav = (nextLabel = t("setup.nav.next"), extra: ButtonBuilder[] = []) =>
+    editing
+      ? row(...extra, button("next", t("setup.nav.backToSummary"), ButtonStyle.Primary))
+      : row(button("back", t("setup.nav.back")), ...extra, button("next", nextLabel, ButtonStyle.Primary));
+
+  const walk = walkFor(input.preset);
+  const at = walk.indexOf(session.step as WalkStep);
+  if (at >= 0) {
+    text(`## ⚡ ${t("setup.title")}\n-# ${t("setup.progress", { step: at + 1, total: walk.length })} · ${t("setup.intro")}`);
+  }
+
+  switch (session.step) {
+    case "preset": {
+      text(`### ${t("setup.preset.heading")}\n${withMentions(t("setup.preset.hint"), "settings")}`);
+      notice();
+      text(
+        PRESET_IDS.map((preset) => {
+          const tag = preset === session.recommended ? ` · ⭐ ${t("setup.preset.recommended")}` : "";
+          return `**${presetName(preset)}**${tag}\n${t(`setup.preset.${preset}.blurb`)}`;
+        }).join("\n")
+      );
+      row(
+        ...PRESET_IDS.map((preset) =>
+          button("preset", presetName(preset), preset === session.recommended ? ButtonStyle.Primary : ButtonStyle.Secondary, preset)
+        )
+      );
+      separator();
+      text(`-# ${t("setup.preset.useRecommendedHint", { preset: presetName(session.recommended) })}`);
+      row(button("rec", t("setup.preset.useRecommended"), ButtonStyle.Success).setEmoji("⚡"));
+
+      // The last setup can still be undone (also from here, like the dashboard's first screen).
+      const record = ctx.current.quickSetup as { preset?: unknown; appliedAt?: unknown } | null | undefined;
+      if (buildUndo(ctx.current, ctx.now).ok && record && PRESET_IDS.includes(record.preset as PresetId)) {
+        separator();
+        text(t("setup.undo.offer", { preset: presetName(record.preset as PresetId), date: discordDate(String(record.appliedAt)) }));
+        row(button("undo", t("setup.undo.offerButton")).setEmoji("↩️"));
+      }
+      break;
+    }
+
+    case "role": {
+      text(`### ${t("setup.role.heading")}\n${t("setup.role.hint")}`);
+      notice();
+      const existing = resolveConfig(ctx.current as LegacySettingsLike).djRoles;
+      const lines: string[] = [];
+      if (existing.length) lines.push(t("setup.role.keeps", { roles: existing.map(roleMention).join(", ") }));
+      const chosen = session.input.djRoleId;
+      if (chosen) {
+        lines.push(existing.includes(chosen) ? t("setup.role.alreadyDj", { role: roleMention(chosen) }) : t("setup.role.chosen", { role: roleMention(chosen) }));
+        const count = countOf(ctx.counts, chosen);
+        if (count === null) lines.push(`⚠️ ${t("setup.warning.role_count_unknown")}`);
+        else if (count === 0) lines.push(`⚠️ ${t("setup.warning.empty_role")}`);
+        else lines.push(count === 1 ? t("setup.role.member") : t("setup.role.members", { count }));
+      } else {
+        lines.push(`**${t("setup.role.none")}**: ${t("setup.role.noneHint")}`);
+      }
+      text(lines.join("\n"));
+      const select = new RoleSelectMenuBuilder().setCustomId(id("role")).setPlaceholder(t("setup.role.placeholder"));
+      if (chosen) select.setDefaultRoles(chosen);
+      row(select);
+      nav(undefined, [button("norole", t("setup.role.none"))]);
+      break;
+    }
+
+    case "language": {
+      text(`### ${t("setup.language.heading")}\n${t("setup.language.hint")}`);
+      notice();
+      const current = currentLanguage(ctx.current);
+      const select = new StringSelectMenuBuilder()
+        .setCustomId(id("lang"))
+        .setPlaceholder(t("setup.language.placeholder"))
+        .addOptions(
+          languageOptions(current, t).map((option) => ({
+            label: option.label,
+            value: option.value,
+            default: option.value === session.input.language,
+            ...(option.value === current ? { description: t("setup.language.current") } : {})
+          }))
+        );
+      row(select);
+      text(`-# ${t("setup.language.more", { command: mention("language") })}`);
+      nav();
+      break;
+    }
+
+    case "channel": {
+      text(`### ${t("setup.channel.heading")}\n${t("setup.channel.hint")}`);
+      notice();
+      const choice = session.input.textChannel;
+      const lines = [t("setup.channel.now", { value: channelsLabel(ctx.current.allowedTextChannels, t) })];
+      if (choice !== "keep" && choice !== "any") lines.push(`→ ${channelChoiceLabel(choice, t)}`);
+      text(lines.join("\n"));
+      row(
+        button("keep", t("setup.channel.keep"), choice === "keep" ? ButtonStyle.Primary : ButtonStyle.Secondary),
+        button("any", t("setup.channel.any"), choice === "any" ? ButtonStyle.Primary : ButtonStyle.Secondary)
+      );
+      const select = new ChannelSelectMenuBuilder()
+        .setCustomId(id("chan"))
+        .setChannelTypes(ChannelType.GuildText)
+        .setPlaceholder(t("setup.channel.placeholder"));
+      if (choice !== "keep" && choice !== "any") select.setDefaultChannels(choice);
+      row(select);
+      nav(t("setup.nav.review"));
+      break;
+    }
+
+    case "summary": {
+      text(`### ${t("setup.summary.heading")}\n${t("setup.summary.hint")}`);
+      const choices = [
+        presetName(input.preset),
+        ...(usesDjRole(input.preset) ? [input.djRoleId ? roleMention(input.djRoleId) : t("setup.role.none")] : []),
+        languageLabel(input.language, t),
+        channelChoiceLabel(input.textChannel, t)
+      ];
+      text(`-# ${t("setup.summary.choices", { choices: choices.join(" · ") })}`);
+      notice();
+      text(`**${t("setup.summary.members")}**\n${describePreset(input.preset).map((key) => `✅ ${t(`setup.summary.${key}`)}`).join("\n")}`);
+
+      const warnings = setupWarnings(input, {
+        currentHasDjRole: hasDjRole(ctx.current),
+        chosenRoleCount: input.djRoleId ? countOf(ctx.counts, input.djRoleId) : null
+      });
+      if (warnings.length) {
+        text(`**${t("setup.summary.warnings")}**\n${warnings.map((w) => `⚠️ ${t(`setup.warning.${w}`)}`).join("\n")}`);
+        const pickLabel = warnings.includes("no_dj_role") ? t("setup.warning.pickRole") : t("setup.warning.pickAnother");
+        row(button("pickrole", pickLabel), button("friends", t("setup.warning.useFriends")));
+      }
+
+      const preview = buildApply(ctx.current, input, { surface: "discord", userId: session.userId, now: ctx.now });
+      const lines: string[] = [];
+      if (preview.noop) {
+        lines.push(t("setup.summary.noop"));
+      } else {
+        const existing = resolveConfig(ctx.current as LegacySettingsLike).djRoles;
+        if (input.djRoleId && !existing.includes(input.djRoleId)) {
+          const added = preview.config.djRoles.includes(input.djRoleId);
+          lines.push(`• ${t(added ? "setup.summary.djRoleAdded" : "setup.summary.djRoleCap", { role: roleMention(input.djRoleId) })}`);
+        }
+        for (const change of diffForSummary(ctx.current, preview.set)) {
+          lines.push(
+            `• ${t("setup.summary.change", {
+              setting: t(`setup.change.${change.key}`),
+              before: formatValue(change.key, change.before, t),
+              after: formatValue(change.key, change.after, t)
+            })}`
+          );
+        }
+        if (!lines.length) lines.push(t("setup.summary.noChanges"));
+      }
+      text(`**${t("setup.summary.changes")}**\n${lines.join("\n")}`);
+      separator();
+      row(button("back", t("setup.nav.back")), button("apply", t("setup.summary.apply"), ButtonStyle.Success).setEmoji("✅"));
+      text(`-# ${t("setup.summary.undoNote")}`);
+      break;
+    }
+
+    case "done": {
+      const result = session.result ?? { noop: false, djRoleAdded: false, canUndo: false };
+      const lines = [
+        result.noop ? `## ${t("setup.done.noopHeading")}` : `## ✅ ${t("setup.done.heading")}`,
+        result.noop ? t("setup.done.noop") : t("setup.done.applied", { guild: ctx.guildName, preset: presetName(input.preset) })
+      ];
+      // Never claim the role became a DJ role unless the saved rules say so (the 25-role cap skips it).
+      if (input.djRoleId) {
+        const key = result.djRoleAdded ? "setup.done.roleAdded" : "setup.done.roleSkipped";
+        lines.push(withMentions(t(key, { role: roleMention(input.djRoleId) }), "settings"));
+      }
+      text(lines.join("\n"));
+      notice();
+      text(`🎵 ${t("setup.done.firstSong", { command: mention("play") })}\n-# ${t("setup.done.fineTune", { command: mention("settings") })}`);
+      if (result.canUndo) row(button("undo", t("setup.done.undo")).setEmoji("↩️"));
+      break;
+    }
+
+    case "undoConfirm": {
+      const undo = session.undo;
+      const body = [t("setup.undo.confirmBody")];
+      if (undo?.editedSince) body.push(`**${t("setup.undo.editedSince", { date: discordDate(undo.appliedAt) })}**`);
+      text(`### ${t("setup.undo.confirmTitle")}\n${body.join(" ")}`);
+      notice();
+      row(button("undoyes", t("setup.undo.confirm"), ButtonStyle.Danger), button("undono", t("setup.undo.cancel")));
+      break;
+    }
+
+    case "undone": {
+      text(`### ↩️ ${t("setup.undo.undoneHeading")}\n${t("setup.undo.undone")}`);
+      notice();
+      row(button("restart", t("setup.startAgain"), ButtonStyle.Primary));
+      break;
+    }
+  }
+  return container;
+}
+
+// --------------------------------------------------------- interactions
+
+const NO_MENTIONS = { parse: [] as [] };
+
+const adminsOnlyText = () => `🔒 ${withMentions(i18n.__("setup.adminsOnly"), "setup")}`;
+
+async function mayChangeSettings(interaction: ChatInputCommandInteraction<"cached"> | MessageComponentInteraction<"cached">): Promise<boolean> {
+  return (await canUse(interaction, "settings")).ok;
+}
+
+/** A private plain message (expired, not yours): never "This interaction failed". */
+async function replyPrivately(interaction: MessageComponentInteraction, content: string, components: ActionRowBuilder<ButtonBuilder>[] = []) {
+  const payload = { content, components, flags: MessageFlags.Ephemeral, allowedMentions: NO_MENTIONS } as const;
+  if (interaction.deferred || interaction.replied) return interaction.followUp(payload);
+  return interaction.reply(payload);
+}
+
+function expiredReply(interaction: MessageComponentInteraction) {
+  const again = new ActionRowBuilder<ButtonBuilder>().addComponents(
+    new ButtonBuilder().setCustomId("setup:open").setLabel(i18n.__("setup.startAgain")).setStyle(ButtonStyle.Primary)
+  );
+  return replyPrivately(interaction, `⏳ ${withMentions(i18n.__("setup.expired"), "setup")}`, [again]);
+}
+
+/**
+ * Start the flow (/setup, or the welcome message's `setup:open` button):
+ * members without the `settings` permission group get a private "only admins"
+ * line, everyone else an ephemeral setup on the preset step.
+ */
+export async function openSetup(interaction: ChatInputCommandInteraction<"cached"> | ButtonInteraction<"cached">): Promise<void> {
+  if (!(await mayChangeSettings(interaction))) {
+    await interaction.reply({ content: adminsOnlyText(), flags: MessageFlags.Ephemeral, allowedMentions: NO_MENTIONS });
+    return;
+  }
+  const guild = interaction.guild;
+  const current = await currentSettings(guild.id);
+  const recommended = recommendPreset(guild.memberCount, hasDjRole(current));
+  const session = createSession({ guildId: guild.id, userId: interaction.user.id, recommended, input: initialInput(guild, current, recommended) });
+  const view = buildSetupView(session, { t: translate, guildName: guild.name, current, counts: null, now: new Date() });
+  await interaction.reply({ components: [view], flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2, allowedMentions: NO_MENTIONS });
+}
+
+type Press = MessageComponentInteraction<"cached">;
+/** One press: update the session; `false` means it already answered and nothing should be redrawn. */
+type Action = (interaction: Press, session: SetupSession, arg: string | undefined) => Promise<boolean | void> | boolean | void;
+
+/** The member lost the settings group mid-walk: say who can, and end the session. */
+async function refuse(interaction: Press, session: SetupSession): Promise<false> {
+  sessions.delete(session.id);
+  await interaction.followUp({ content: adminsOnlyText(), flags: MessageFlags.Ephemeral, allowedMentions: NO_MENTIONS });
+  return false;
+}
+
+function goTo(session: SetupSession, step: SetupStep): void {
+  session.step = step;
+  session.returnTo = null;
+}
+
+const ACTIONS: Record<string, Action> = {
+  preset: (_interaction, session, arg) => {
+    if (!PRESET_IDS.includes(arg as PresetId)) return;
+    session.input.preset = arg as PresetId;
+    goTo(session, walkFor(session.input.preset)[1]);
+  },
+
+  rec: async (interaction, session) => {
+    session.input = recommendedInput(interaction.guild.memberCount, await currentSettings(session.guildId));
+    goTo(session, "summary");
+  },
+
+  role: (interaction, session) => {
+    if (!interaction.isRoleSelectMenu()) return;
+    const roleId = interaction.values[0];
+    const role = interaction.roles?.get(roleId) ?? interaction.guild.roles.cache.get(roleId);
+    if (!roleId || roleId === interaction.guildId || role?.managed) {
+      session.notice = { key: "setup.role.invalid" };
+      return;
+    }
+    session.input.djRoleId = roleId;
+  },
+
+  norole: (_interaction, session) => {
+    session.input.djRoleId = null;
+  },
+
+  lang: async (interaction, session) => {
+    if (!interaction.isStringSelectMenu()) return;
+    const value = interaction.values[0];
+    const current = currentLanguage(await currentSettings(session.guildId));
+    if (value === current || languageOptions(current).some((option) => option.value === value)) session.input.language = value;
+  },
+
+  keep: (_interaction, session) => {
+    session.input.textChannel = "keep";
+  },
+
+  any: (_interaction, session) => {
+    session.input.textChannel = "any";
+  },
+
+  chan: (interaction, session) => {
+    if (!interaction.isChannelSelectMenu()) return;
+    const channelId = interaction.values[0];
+    if (!channelId) return;
+    if (!postableTextChannels(interaction.guild).some((channel) => channel.id === channelId)) {
+      session.notice = { key: "setup.channel.notPostable", params: { channel: channelMention(channelId) } };
+      return;
+    }
+    session.input.textChannel = channelId;
+  },
+
+  next: (_interaction, session) => {
+    if (session.returnTo === "summary") return goTo(session, "summary");
+    const walk = walkFor(session.input.preset);
+    const next = walk[walk.indexOf(session.step as WalkStep) + 1];
+    if (next) goTo(session, next);
+  },
+
+  back: (_interaction, session) => {
+    if (session.returnTo === "summary") return goTo(session, "summary");
+    const walk = walkFor(session.input.preset);
+    const at = walk.indexOf(session.step as WalkStep);
+    goTo(session, at > 0 ? walk[at - 1] : "preset");
+  },
+
+  /** "Pick a DJ role" on a summary warning: the role step, coming back to the summary. */
+  pickrole: (_interaction, session) => {
+    session.step = "role";
+    session.returnTo = "summary";
+  },
+
+  /** "Use Friends instead" on a summary warning: switch preset, stay on the summary. */
+  friends: (_interaction, session) => {
+    session.input.preset = "friends";
+    goTo(session, "summary");
+  },
+
+  apply: async (interaction, session) => {
+    if (!(await mayChangeSettings(interaction))) return refuse(interaction, session);
+    const input = effectiveInput(session);
+    // The channel picker can't filter by Bypass's own permissions: check again right before writing.
+    const channel = input.textChannel;
+    if (channel !== "keep" && channel !== "any" && !postableTextChannels(interaction.guild).some((c) => c.id === channel)) {
+      goTo(session, "summary");
+      session.notice = { key: "setup.channel.notPostable", params: { channel: channelMention(channel) } };
+      return;
+    }
+    // Per server, so a double click (or two admins) runs one write after the other and the second is a no-op.
+    const result = await serialized(`guild:${session.guildId}`, () => applyQuickSetupForGuild(interaction.guild, input, interaction.user.id));
+    if (!result.ok) {
+      goTo(session, "summary");
+      session.notice = { key: "setup.summary.failed" };
+      return;
+    }
+    const after = await currentSettings(session.guildId);
+    session.result = {
+      noop: result.noop,
+      djRoleAdded: Boolean(input.djRoleId && resolveConfig(after as LegacySettingsLike).djRoles.includes(input.djRoleId)),
+      canUndo: !result.noop || buildUndo(after, new Date()).ok
+    };
+    goTo(session, "done");
+  },
+
+  undo: async (_interaction, session) => {
+    const current = await currentSettings(session.guildId);
+    const undo = buildUndo(current, new Date());
+    if (!undo.ok) {
+      session.notice = { key: `setup.undo.${undo.reason}` };
+      if (session.result) session.result.canUndo = false;
+      return;
+    }
+    const record = current.quickSetup as { appliedAt?: unknown };
+    session.undo = { from: session.step === "undoConfirm" ? (session.undo?.from ?? "preset") : session.step, editedSince: undo.editedSince, appliedAt: String(record.appliedAt) };
+    session.step = "undoConfirm";
+  },
+
+  undoyes: async (interaction, session) => {
+    if (!(await mayChangeSettings(interaction))) return refuse(interaction, session);
+    const result = await serialized(`guild:${session.guildId}`, () => undoQuickSetupForGuild(interaction.guild));
+    if (result.ok) {
+      session.result = undefined;
+      return goTo(session, "undone");
+    }
+    if (result.reason === "db") {
+      session.notice = { key: "setup.undo.failed" };
+      return;
+    }
+    session.step = session.undo?.from ?? "preset";
+    session.notice = { key: `setup.undo.${result.reason}` };
+    if (session.result) session.result.canUndo = false;
+  },
+
+  undono: (_interaction, session) => {
+    session.step = session.undo?.from ?? "preset";
+  },
+
+  /** After an undo: begin again from the server's values as they are now. */
+  restart: async (interaction, session) => {
+    const current = await currentSettings(session.guildId);
+    session.recommended = recommendPreset(interaction.guild.memberCount, hasDjRole(current));
+    session.input = initialInput(interaction.guild, current, session.recommended);
+    session.result = undefined;
+    session.undo = undefined;
+    goTo(session, "preset");
+  }
+};
+
+/** The role step and the summary show member counts for the chosen role. */
+function needsCounts(session: SetupSession): boolean {
+  if (session.step === "role") return Boolean(session.input.djRoleId);
+  return session.step === "summary" && Boolean(effectiveInput(session).djRoleId);
+}
+
+async function redraw(interaction: Press, session: SetupSession): Promise<void> {
+  const guild = interaction.guild;
+  const [current, counts] = await Promise.all([
+    currentSettings(guild.id),
+    needsCounts(session) ? fetchRoleMemberCountsBot(guild) : Promise.resolve(null)
+  ]);
+  const view = buildSetupView(session, { t: translate, guildName: guild.name, current, counts, now: new Date() });
+  await interaction.editReply({ components: [view], flags: MessageFlags.IsComponentsV2, allowedMentions: NO_MENTIONS } as any);
+}
+
+/** Every `setup:` component. `setup:open` has no session (the welcome button); the rest are `setup:<action>:<session>[:arg]`. */
+export async function handleSetupComponent(interaction: ComponentInteraction, args: string[]): Promise<unknown> {
+  if (!interaction.isMessageComponent()) return;
+  const [action, sessionId, arg] = args;
+  if (!interaction.inCachedGuild()) return expiredReply(interaction);
+  if (action === "open") return interaction.isButton() ? openSetup(interaction) : undefined;
+
+  const session = getSetupSession(sessionId);
+  const run = ACTIONS[action];
+  if (!session || session.guildId !== interaction.guildId || !run) return expiredReply(interaction);
+  if (session.userId !== interaction.user.id) {
+    return replyPrivately(interaction, `🔒 ${withMentions(i18n.__("setup.notYours"), "setup")}`);
+  }
+
+  session.expiresAt = Date.now() + SESSION_TTL_MS;
+  await interaction.deferUpdate();
+  // One press at a time per session: each press redraws the state its own action left.
+  return serialized(`session:${session.id}`, async () => {
+    session.notice = null;
+    if ((await run(interaction, session, arg)) === false) return;
+    await redraw(interaction, session);
+  });
+}
+
+registerComponentHandler("setup", handleSetupComponent);

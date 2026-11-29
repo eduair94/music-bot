@@ -869,32 +869,6 @@
     "status": "Statut",
     "footer": "Tu es connecté au shard #{shardId}"
   },
-  "setup": {
-    "description": "Guide de configuration du bot",
-    "title": "🔧 Guide de configuration du bot",
-    "welcome": "Bienvenue ! Suis ces étapes pour configurer le bot :",
-    "step1": {
-      "title": "Rejoins un salon vocal",
-      "desc": "Rejoins un salon vocal, puis utilise `/play <song>` pour lancer la musique."
-    },
-    "step2": {
-      "title": "Configure les paramètres",
-      "desc": "Utilise `/settings` pour voir et personnaliser le bot sur ton serveur."
-    },
-    "step3": {
-      "title": "Définis les permissions",
-      "desc": "Les admins peuvent réserver des commandes à certains rôles grâce aux permissions intégrées de Discord."
-    },
-    "step4": {
-      "title": "Explore les fonctionnalités",
-      "desc": "Utilise `/help` pour voir toutes les commandes, ou `/categories` pour les parcourir par catégorie."
-    },
-    "commands": {
-      "title": "Commandes essentielles",
-      "desc": "`/play` - Lancer de la musique\n`/skip` - Passer le titre\n`/queue` - Voir la file d'attente\n`/help` - Obtenir de l'aide"
-    },
-    "footer": "Besoin d'aide ? Utilise /support pour rejoindre notre serveur d'assistance."
-  },
   "playleave": {
     "description": "Joue un titre et quitte le salon une fois terminé",
     "notInVoice": "Tu dois être dans un salon vocal.",

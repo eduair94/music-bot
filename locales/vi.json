@@ -867,32 +867,6 @@
     "status": "Trạng thái",
     "footer": "Bạn đang kết nối với shard #{shardId}"
   },
-  "setup": {
-    "description": "Hướng dẫn thiết lập bot",
-    "title": "🔧 Hướng dẫn thiết lập bot",
-    "welcome": "Chào mừng bạn! Làm theo các bước sau để thiết lập bot:",
-    "step1": {
-      "title": "Vào kênh thoại",
-      "desc": "Vào một kênh thoại, rồi dùng `/play <song>` để bắt đầu phát nhạc."
-    },
-    "step2": {
-      "title": "Tùy chỉnh cài đặt",
-      "desc": "Dùng `/settings` để xem và tùy chỉnh bot cho server của bạn."
-    },
-    "step3": {
-      "title": "Thiết lập quyền",
-      "desc": "Admin có thể giới hạn lệnh cho các vai trò cụ thể bằng tính năng phân quyền có sẵn của Discord."
-    },
-    "step4": {
-      "title": "Khám phá tính năng",
-      "desc": "Dùng `/help` để xem tất cả lệnh, hoặc `/categories` để duyệt theo danh mục."
-    },
-    "commands": {
-      "title": "Lệnh cơ bản",
-      "desc": "`/play` - Phát nhạc\n`/skip` - Bỏ qua bài\n`/queue` - Xem hàng chờ\n`/help` - Trợ giúp"
-    },
-    "footer": "Cần trợ giúp? Dùng /support để vào server hỗ trợ của tụi mình."
-  },
   "playleave": {
     "description": "Phát một bài và rời đi khi bài kết thúc",
     "notInVoice": "Bạn cần ở trong một kênh thoại.",

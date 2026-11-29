@@ -867,32 +867,6 @@
     "status": "Durum",
     "footer": "#{shardId} numaralı shard'a bağlısın"
   },
-  "setup": {
-    "description": "Bot kurulum rehberi",
-    "title": "🔧 Bot Kurulum Rehberi",
-    "welcome": "Hoş geldin! Botu kurmak için şu adımları izle:",
-    "step1": {
-      "title": "Bir Ses Kanalına Katıl",
-      "desc": "Bir ses kanalına katıl, ardından müzik çalmaya başlamak için `/play <şarkı>` kullan."
-    },
-    "step2": {
-      "title": "Ayarları Yapılandır",
-      "desc": "Botu sunucun için görüntülemek ve özelleştirmek için `/settings` kullan."
-    },
-    "step3": {
-      "title": "İzinleri Ayarla",
-      "desc": "Yöneticiler, Discord'un yerleşik izinlerini kullanarak komutları belirli rollerle sınırlayabilir."
-    },
-    "step4": {
-      "title": "Özellikleri Keşfet",
-      "desc": "Tüm komutları görmek için `/help`, kategoriye göre göz atmak için `/categories` kullan."
-    },
-    "commands": {
-      "title": "Temel Komutlar",
-      "desc": "`/play` - Müzik çal\n`/skip` - Parçayı atla\n`/queue` - Sırayı görüntüle\n`/help` - Yardım al"
-    },
-    "footer": "Yardıma mı ihtiyacın var? Destek sunucumuza katılmak için /support kullan."
-  },
   "playleave": {
     "description": "Bir parça çal ve bitince ayrıl",
     "notInVoice": "Bir ses kanalında olman gerekiyor.",

@@ -867,32 +867,6 @@
     "status": "상태",
     "footer": "샤드 #{shardId}에 연결되어 있어요"
   },
-  "setup": {
-    "description": "봇 설정 가이드",
-    "title": "🔧 봇 설정 가이드",
-    "welcome": "환영해요! 아래 단계를 따라 봇을 설정해 보세요:",
-    "step1": {
-      "title": "음성 채널 참가하기",
-      "desc": "음성 채널에 들어간 다음 `/play <song>`으로 음악을 재생해 보세요."
-    },
-    "step2": {
-      "title": "설정 구성하기",
-      "desc": "`/settings`로 서버에 맞게 봇 설정을 확인하고 바꿀 수 있어요."
-    },
-    "step3": {
-      "title": "권한 설정하기",
-      "desc": "관리자는 Discord 기본 권한 기능으로 특정 역할만 명령어를 쓰도록 제한할 수 있어요."
-    },
-    "step4": {
-      "title": "기능 둘러보기",
-      "desc": "`/help`로 모든 명령어를 보거나 `/categories`로 카테고리별로 둘러보세요."
-    },
-    "commands": {
-      "title": "필수 명령어",
-      "desc": "`/play` - 음악 재생\n`/skip` - 트랙 건너뛰기\n`/queue` - 대기열 보기\n`/help` - 도움말"
-    },
-    "footer": "도움이 필요하세요? /support로 지원 서버에 참가하세요."
-  },
   "playleave": {
     "description": "트랙을 재생하고 끝나면 나가기",
     "notInVoice": "음성 채널에 먼저 들어가 주세요.",

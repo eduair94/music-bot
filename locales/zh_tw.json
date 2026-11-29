@@ -867,32 +867,6 @@
     "status": "狀態",
     "footer": "你目前連線到分片 #{shardId}"
   },
-  "setup": {
-    "description": "機器人設定指南",
-    "title": "🔧 機器人設定指南",
-    "welcome": "歡迎！照著以下步驟設定機器人：",
-    "step1": {
-      "title": "加入語音頻道",
-      "desc": "加入語音頻道，然後使用 `/play <song>` 開始播放音樂。"
-    },
-    "step2": {
-      "title": "調整設定",
-      "desc": "使用 `/settings` 查看並為你的伺服器自訂機器人。"
-    },
-    "step3": {
-      "title": "設定權限",
-      "desc": "管理員可以使用 Discord 內建的權限，將指令限制給特定身分組使用。"
-    },
-    "step4": {
-      "title": "探索功能",
-      "desc": "使用 `/help` 查看所有指令，或用 `/categories` 依分類瀏覽。"
-    },
-    "commands": {
-      "title": "必備指令",
-      "desc": "`/play` - 播放音樂\n`/skip` - 跳過歌曲\n`/queue` - 查看佇列\n`/help` - 取得說明"
-    },
-    "footer": "需要幫忙嗎？使用 /support 加入我們的支援伺服器。"
-  },
   "playleave": {
     "description": "播放一首歌曲，結束後離開",
     "notInVoice": "你必須在語音頻道中。",

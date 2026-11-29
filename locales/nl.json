@@ -867,32 +867,6 @@
     "status": "Status",
     "footer": "Je bent verbonden met shard #{shardId}"
   },
-  "setup": {
-    "description": "Installatiegids voor de bot",
-    "title": "🔧 Installatiegids bot",
-    "welcome": "Welkom! Volg deze stappen om de bot in te stellen:",
-    "step1": {
-      "title": "Join een spraakkanaal",
-      "desc": "Join een spraakkanaal en gebruik dan `/play <song>` om muziek af te spelen."
-    },
-    "step2": {
-      "title": "Instellingen configureren",
-      "desc": "Gebruik `/settings` om de bot te bekijken en aan te passen voor je server."
-    },
-    "step3": {
-      "title": "Rechten instellen",
-      "desc": "Beheerders kunnen commando's beperken tot specifieke rollen met de ingebouwde rechten van Discord."
-    },
-    "step4": {
-      "title": "Ontdek functies",
-      "desc": "Gebruik `/help` om alle commando's te zien, of `/categories` om per categorie te bladeren."
-    },
-    "commands": {
-      "title": "Belangrijkste commando's",
-      "desc": "`/play` - Muziek afspelen\n`/skip` - Nummer overslaan\n`/queue` - Wachtrij bekijken\n`/help` - Hulp krijgen"
-    },
-    "footer": "Hulp nodig? Gebruik /support om onze supportserver te joinen."
-  },
   "playleave": {
     "description": "Speel een nummer af en vertrek als het klaar is",
     "notInVoice": "Je moet in een spraakkanaal zitten.",

@@ -874,32 +874,6 @@
     "status": "Status",
     "footer": "Jesteś połączony z shardem #{shardId}"
   },
-  "setup": {
-    "description": "Poradnik konfiguracji bota",
-    "title": "🔧 Konfiguracja bota",
-    "welcome": "Witaj! Wykonaj te kroki, aby skonfigurować bota:",
-    "step1": {
-      "title": "Dołącz do kanału głosowego",
-      "desc": "Dołącz do kanału głosowego, a potem użyj `/play <utwór>`, aby zacząć słuchać muzyki."
-    },
-    "step2": {
-      "title": "Skonfiguruj ustawienia",
-      "desc": "Użyj `/settings`, aby zobaczyć i dostosować bota do swojego serwera."
-    },
-    "step3": {
-      "title": "Ustaw uprawnienia",
-      "desc": "Administratorzy mogą ograniczyć komendy do wybranych ról za pomocą wbudowanych uprawnień Discorda."
-    },
-    "step4": {
-      "title": "Odkryj funkcje",
-      "desc": "Użyj `/help`, aby zobaczyć wszystkie komendy, lub `/categories`, aby przeglądać je według kategorii."
-    },
-    "commands": {
-      "title": "Najważniejsze komendy",
-      "desc": "`/play` - Odtwórz muzykę\n`/skip` - Pomiń utwór\n`/queue` - Pokaż kolejkę\n`/help` - Uzyskaj pomoc"
-    },
-    "footer": "Potrzebujesz pomocy? Użyj /support, aby dołączyć do naszego serwera wsparcia."
-  },
   "playleave": {
     "description": "Odtwórz utwór i wyjdź po jego zakończeniu",
     "notInVoice": "Musisz być na kanale głosowym.",

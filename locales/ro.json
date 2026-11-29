@@ -868,32 +868,6 @@
     "status": "Stare",
     "footer": "Ești conectat la shard-ul #{shardId}"
   },
-  "setup": {
-    "description": "Ghid de configurare a botului",
-    "title": "🔧 Ghid de configurare",
-    "welcome": "Bine ai venit! Urmează acești pași pentru a configura botul:",
-    "step1": {
-      "title": "Intră într-un canal vocal",
-      "desc": "Intră într-un canal vocal, apoi folosește `/play <song>` ca să pornești muzica."
-    },
-    "step2": {
-      "title": "Configurează setările",
-      "desc": "Folosește `/settings` ca să vezi și să personalizezi botul pentru serverul tău."
-    },
-    "step3": {
-      "title": "Setează permisiunile",
-      "desc": "Adminii pot restricționa comenzile la anumite roluri folosind permisiunile integrate din Discord."
-    },
-    "step4": {
-      "title": "Explorează funcțiile",
-      "desc": "Folosește `/help` ca să vezi toate comenzile sau `/categories` ca să le răsfoiești pe categorii."
-    },
-    "commands": {
-      "title": "Comenzi esențiale",
-      "desc": "`/play` - Redă muzică\n`/skip` - Sari peste piesă\n`/queue` - Vezi coada\n`/help` - Primește ajutor"
-    },
-    "footer": "Ai nevoie de ajutor? Folosește /support ca să intri pe serverul nostru de suport."
-  },
   "playleave": {
     "description": "Redă o piesă și ieși după ce se termină",
     "notInVoice": "Trebuie să fii într-un canal vocal.",

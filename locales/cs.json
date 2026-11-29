@@ -867,32 +867,6 @@
     "status": "Stav",
     "footer": "Jsi připojen ke shardu #{shardId}"
   },
-  "setup": {
-    "description": "Průvodce nastavením bota",
-    "title": "🔧 Průvodce nastavením bota",
-    "welcome": "Vítej! Postupuj podle těchto kroků a nastav si bota:",
-    "step1": {
-      "title": "Připoj se do hlasového kanálu",
-      "desc": "Připoj se do hlasového kanálu a pak použij `/play <song>` a pusť si hudbu."
-    },
-    "step2": {
-      "title": "Uprav nastavení",
-      "desc": "Použij `/settings` a zobraz si nebo uprav bota pro svůj server."
-    },
-    "step3": {
-      "title": "Nastav oprávnění",
-      "desc": "Admini můžou omezit příkazy na konkrétní role pomocí vestavěných oprávnění Discordu."
-    },
-    "step4": {
-      "title": "Objevuj funkce",
-      "desc": "Použij `/help` pro zobrazení všech příkazů nebo `/categories` pro procházení podle kategorií."
-    },
-    "commands": {
-      "title": "Základní příkazy",
-      "desc": "`/play` - Přehrát hudbu\n`/skip` - Přeskočit skladbu\n`/queue` - Zobrazit frontu\n`/help` - Nápověda"
-    },
-    "footer": "Potřebuješ pomoc? Použij /support a připoj se na náš support server."
-  },
   "playleave": {
     "description": "Přehraj skladbu a po jejím skončení se odpoj",
     "notInVoice": "Musíš být v hlasovém kanálu.",

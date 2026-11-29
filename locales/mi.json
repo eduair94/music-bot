@@ -867,32 +867,6 @@
     "status": "Tūnga",
     "footer": "Kua hono koe ki te shard #{shardId}"
   },
-  "setup": {
-    "description": "Aratohu whakarite mō te bot",
-    "title": "🔧 Aratohu Whakarite Bot",
-    "welcome": "Nau mai! Whāia ēnei hipanga hei whakarite i te bot:",
-    "step1": {
-      "title": "Uru atu ki tētahi Hongere Reo",
-      "desc": "Uru atu ki tētahi hongere reo, kātahi ka whakamahi i `/play <song>` hei tīmata i te pūoru."
-    },
-    "step2": {
-      "title": "Whirihora i ngā Tautuhinga",
-      "desc": "Whakamahia `/settings` hei tiro me te whakarite i te bot mō tō tūmau."
-    },
-    "step3": {
-      "title": "Tautuhi Whakaaetanga",
-      "desc": "Ka taea e ngā kaiwhakahaere te whāiti i ngā tono ki ētahi tūranga mā ngā whakaaetanga o Discord."
-    },
-    "step4": {
-      "title": "Tūhuratia ngā Āhuatanga",
-      "desc": "Whakamahia `/help` hei kite i ngā tono katoa, `/categories` rānei hei tirotiro mā te kāwai."
-    },
-    "commands": {
-      "title": "Ngā Tono Matua",
-      "desc": "`/play` - Pūrei pūoru\n`/skip` - Peke i te riu\n`/queue` - Tiro i te rārangi\n`/help` - Tiki āwhina"
-    },
-    "footer": "Me āwhina koe? Whakamahia /support hei uru ki tō mātou tūmau tautoko."
-  },
   "playleave": {
     "description": "Pūrei i tētahi riu ka wehe ina mutu",
     "notInVoice": "Me noho koe ki tētahi hongere reo.",

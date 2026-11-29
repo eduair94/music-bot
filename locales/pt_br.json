@@ -867,32 +867,6 @@
     "status": "Status",
     "footer": "Você está conectado ao shard #{shardId}"
   },
-  "setup": {
-    "description": "Guia de configuração do bot",
-    "title": "🔧 Guia de Configuração do Bot",
-    "welcome": "Bem-vindo! Siga estes passos para configurar o bot:",
-    "step1": {
-      "title": "Entre em um canal de voz",
-      "desc": "Entre em um canal de voz e use `/play <música>` para começar a tocar música."
-    },
-    "step2": {
-      "title": "Ajuste as configurações",
-      "desc": "Use `/settings` para ver e personalizar o bot no seu servidor."
-    },
-    "step3": {
-      "title": "Defina permissões",
-      "desc": "Admins podem restringir comandos a cargos específicos usando as permissões nativas do Discord."
-    },
-    "step4": {
-      "title": "Explore os recursos",
-      "desc": "Use `/help` para ver todos os comandos ou `/categories` para navegar por categoria."
-    },
-    "commands": {
-      "title": "Comandos essenciais",
-      "desc": "`/play` - Tocar música\n`/skip` - Pular faixa\n`/queue` - Ver fila\n`/help` - Obter ajuda"
-    },
-    "footer": "Precisa de ajuda? Use /support para entrar no nosso servidor de suporte."
-  },
   "playleave": {
     "description": "Toca uma faixa e sai quando ela terminar",
     "notInVoice": "Você precisa estar em um canal de voz.",
