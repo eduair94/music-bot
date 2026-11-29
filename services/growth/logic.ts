@@ -3,7 +3,7 @@
  * buckets, referral reward limits and share-nudge eligibility. Unit tested in
  * tests/unit/growthBot.test.ts.
  */
-import { type InviteClick, pickAttribution } from "../../shared/growth";
+import { type InviteClick, pickAttribution, REDIRECT_ATTRIBUTION_WAIT_MS } from "../../shared/growth";
 
 /** Ref of servers that were already in the bot when tracking started. */
 export const PRE_TRACKING_REF = "pre-tracking";
@@ -30,16 +30,25 @@ export async function withTimeout<T>(promise: Promise<T>, ms: number, fallback: 
  * click inside the window). The caller claims them in order with SET NX:
  * the first one no other join took wins.
  */
-export function attributionCandidates(clicks: InviteClick[], joinTs: number, instance = 1, max = 20): InviteClick[] {
+export function attributionCandidates(clicks: InviteClick[], joinTs: number, instance = 1, max = 20, guildId?: string): InviteClick[] {
   const out: InviteClick[] = [];
   const taken = new Set<string>();
   while (out.length < max) {
-    const { click } = pickAttribution(clicks, joinTs, taken, instance);
+    const { click } = pickAttribution(clicks, joinTs, taken, instance, guildId);
     if (!click) break;
     out.push(click);
     taken.add(click.id);
   }
   return out;
+}
+
+/**
+ * How long a join seen at `now` should wait before reading clicks: until
+ * REDIRECT_ATTRIBUTION_WAIT_MS after the join, so an OAuth redirect click
+ * (which arrives after GuildCreate) is there. 0 for old joins (restart backfill).
+ */
+export function attributionDelayMs(joinTs: number, now: number): number {
+  return Math.max(0, Math.min(REDIRECT_ATTRIBUTION_WAIT_MS, joinTs + REDIRECT_ATTRIBUTION_WAIT_MS - now));
 }
 
 /** JSON InviteClicks from the Redis list; unreadable entries are skipped. */

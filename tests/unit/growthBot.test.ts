@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { InviteClick } from "../../shared/growth";
 import {
   attributionCandidates,
+  attributionDelayMs,
   daysInstalled,
   hoursToFirstPlayBucket,
   nudgeEligible,
@@ -32,6 +33,19 @@ describe("attributionCandidates", () => {
 
   it("is empty with no clicks", () => {
     expect(attributionCandidates([], JOIN)).toEqual([]);
+  });
+});
+
+describe("attributionDelayMs", () => {
+  it("waits until 15 s after a fresh join, never for an old one", () => {
+    expect(attributionDelayMs(JOIN, JOIN + 2000)).toBe(13_000);
+    expect(attributionDelayMs(JOIN, JOIN + 60_000)).toBe(0);
+    expect(attributionDelayMs(JOIN, JOIN - 5000)).toBe(15_000);
+  });
+
+  it("puts the exact guild click first", () => {
+    const clicks = [click("new", 1000), click("mine", -2000, { guildId: "9" }), click("other", -1000, { guildId: "8" })];
+    expect(attributionCandidates(clicks, JOIN, 1, 20, "9").map((c) => c.id)).toEqual(["mine", "new"]);
   });
 });
 
