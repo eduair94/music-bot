@@ -1,15 +1,17 @@
 "use client";
 
 /**
- * Settings building blocks: the section frame with its Save/Discard footer,
- * number and percent fields, channel sets and add-to-list inputs. Standard
- * controls in the bill's vocabulary (ink, stock, 4px corners).
+ * Settings building blocks: the section frame with its Save/Discard footer
+ * (and "Reset to recommended"), number and percent fields, channel sets and
+ * add-to-list inputs. Standard controls in the bill's vocabulary (ink, stock,
+ * 4px corners).
  */
 import { useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import { AlertCircle, Plus, X } from "lucide-react";
+import { AlertCircle, Plus, RotateCcw, X } from "lucide-react";
 import { fmtClock } from "@/lib/dash/format";
 import { useAssistantLift } from "../../assistant/lift";
+import { SETTINGS_HELP } from "../../onboarding/strings";
 import { Button, cx, Select, Slider, TextInput } from "../ui";
 
 // ── Section frame ────────────────────────────────────────────────────────────
@@ -47,7 +49,9 @@ export function SectionFrame({
 /**
  * Per-section actions. Sticks to the bottom of the viewport while the section
  * has unsaved changes, so Save stays in reach on long sections and phones.
- * After a save, a SAVED stamp lands beside the buttons.
+ * After a save, a SAVED stamp lands beside the buttons. A section with
+ * recommended values also offers "Reset to recommended", which only fills the
+ * draft: the bar then asks for Save like any other edit.
  */
 export function SectionFooter({
   title,
@@ -58,6 +62,8 @@ export function SectionFooter({
   failed,
   onSave,
   onDiscard,
+  onReset,
+  atRecommended = false,
 }: {
   title: string;
   dirty: number;
@@ -67,13 +73,17 @@ export function SectionFooter({
   failed?: string;
   onSave: () => void;
   onDiscard: () => void;
+  /** Absent when the section has no recommended values. */
+  onReset?: () => void;
+  /** The draft already holds every recommended value of the section. */
+  atRecommended?: boolean;
 }) {
   const live = dirty > 0;
   const ref = useRef<HTMLDivElement>(null);
   // While it sticks to the bottom with Save / Discard, the assistant bubble rises above it.
   useAssistantLift(live, ref);
-  // A clean section ends on its last row; the bar appears once something changes.
-  if (!live && !savedAt) return null;
+  // A clean section without recommendations ends on its last row; the bar appears once something changes.
+  if (!live && !savedAt && !onReset) return null;
   return (
     <div
       ref={ref}
@@ -83,7 +93,8 @@ export function SectionFooter({
           "sticky bottom-0 z-10 -mx-4 border-t-2 border-t-ink bg-stock px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-10px_24px_-18px_rgb(21_21_21/0.45)] sm:mx-0 sm:px-0",
       )}
     >
-      <div className="min-w-0 flex-1 text-[13px]" aria-live="polite">
+      {/* Wide enough that on a phone the buttons wrap below the status instead of squeezing it. */}
+      <div className={cx("flex-1 text-[13px]", live || savedAt ? "min-w-[12rem]" : "min-w-0")} aria-live="polite">
         {error && live ? (
           <p className="flex items-start gap-1.5 font-semibold text-now">
             <AlertCircle size={15} className="mt-px shrink-0" aria-hidden />
@@ -109,14 +120,36 @@ export function SectionFooter({
           </span>
         ) : null}
       </div>
-      {live ? (
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" disabled={saving} onClick={onDiscard}>
-            Discard
-          </Button>
-          <Button variant="ink" size="sm" busy={saving} disabled={Boolean(error)} onClick={onSave}>
-            Save {title.toLowerCase()}
-          </Button>
+      {live || onReset ? (
+        <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
+          {onReset ? (
+            // Stays focusable when there is nothing to reset, so focus never drops to the page after a press.
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-disabled={atRecommended || saving || undefined}
+              title={atRecommended ? SETTINGS_HELP.resetDone : SETTINGS_HELP.reset}
+              className="aria-disabled:cursor-default aria-disabled:text-ink-3 aria-disabled:hover:bg-transparent aria-disabled:active:scale-100"
+              onClick={() => {
+                if (!atRecommended && !saving) onReset();
+              }}
+            >
+              <RotateCcw size={14} aria-hidden />
+              {/* In the sticky bar on a phone the icon alone keeps Discard and Save on one line. */}
+              <span className={cx(live && "max-sm:sr-only")}>{SETTINGS_HELP.reset}</span>
+              {atRecommended ? <span className="sr-only">: {SETTINGS_HELP.resetDone}</span> : null}
+            </Button>
+          ) : null}
+          {live ? (
+            <>
+              <Button variant="ghost" size="sm" disabled={saving} onClick={onDiscard}>
+                Discard
+              </Button>
+              <Button variant="ink" size="sm" busy={saving} disabled={Boolean(error)} onClick={onSave}>
+                Save {title.toLowerCase()}
+              </Button>
+            </>
+          ) : null}
         </div>
       ) : null}
     </div>

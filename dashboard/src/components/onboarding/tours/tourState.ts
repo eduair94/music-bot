@@ -14,6 +14,9 @@ import { ASSISTANT_TARGET, TOUR_PAGES, type TourPage, type TourStep } from "./to
 export const TOURS_KEY = "bypass_tours_v1";
 const PROBE_KEY = `${TOURS_KEY}:probe`;
 
+/** Window event sent once a tour has ended and been marked done (`detail.page`), e.g. for the getting-started checklist. */
+export const TOUR_DONE_EVENT = "bypass:tour-done";
+
 export type TourStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 export type ToursDone = Partial<Record<TourPage, "done">>;

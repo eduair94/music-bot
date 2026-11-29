@@ -47,6 +47,7 @@ Names are lowercase snake_case. Params never carry PII (no usernames, emails, ra
 | `tour_start` | `page` (servers/fleet/player/permissions/settings/activity) | Guided tour started: on its own on a first visit to the page (once per browser), or from the top bar's "?" ("Tour this page") |
 | `tour_complete` | `page` | Tour finished: "Done" or "Ask the assistant" on its last step |
 | `tour_skip` | `page` | Tour ended early: Esc, the close button, "Skip tour", a click outside it, or leaving the page |
+| `checklist_action` | `step` (setup/firstSong/tour/fleet/hide) | Getting-started checklist on a server's Fleet page: a step's button pressed (open quick setup, copy /play, start the tour, add a bot), or the card (or the members' /play hint) hidden |
 
 `location` = nearest `data-track-location`, else the section id / landmark, else the path.
 

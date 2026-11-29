@@ -15,7 +15,7 @@
 import { track } from "@/lib/analytics/track";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import type { TourHandle } from "./runTour";
-import { browserStorage, isDialogOpen, markDone, playableSteps, shouldAutoStart } from "./tourState";
+import { browserStorage, isDialogOpen, markDone, playableSteps, shouldAutoStart, TOUR_DONE_EVENT } from "./tourState";
 import { TOURS, type TourPage } from "./tours";
 
 /** `wait`: only an open dialog held it back, so ask again shortly. */
@@ -89,6 +89,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
         onEnd: (outcome) => {
           if (active.current === session) active.current = null;
           markDone(page);
+          window.dispatchEvent(new CustomEvent(TOUR_DONE_EVENT, { detail: { page } }));
           track(outcome === "complete" ? "tour_complete" : "tour_skip", { page });
           restoreFocus(previous);
         },

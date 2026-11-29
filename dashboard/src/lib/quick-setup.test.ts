@@ -13,6 +13,7 @@ vi.mock("./discord", () => ({
 }));
 vi.mock("./redis", () => ({ getBotGuildData: vi.fn() }));
 vi.mock("./settings-bus", () => ({ publishSettingsChanged: vi.fn() }));
+vi.mock("./mongodb", () => ({ connectToDatabase: vi.fn() }));
 vi.mock("./guild-audit", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./guild-audit")>()),
   writeGuildAudit: vi.fn()
@@ -22,7 +23,8 @@ import { fetchBotPostableTextChannels, fetchGuildRoles, fetchRoleMemberCounts } 
 import { checkGroup, type GuildAccess } from "./guild-access";
 import { writeGuildAudit } from "./guild-audit";
 import { GuildSettingsModel } from "./models/GuildSettings";
-import { applyQuickSetup, parseSetupBody, readSetupState, setupLanguages, undoQuickSetup } from "./quick-setup";
+import { connectToDatabase } from "./mongodb";
+import { applyQuickSetup, parseSetupBody, readSetUpFlags, readSetupState, setupLanguages, undoQuickSetup } from "./quick-setup";
 import { getBotGuildData } from "./redis";
 import { publishSettingsChanged } from "./settings-bus";
 import { validateSettingsPatch } from "./settings-schema";
@@ -496,5 +498,59 @@ describe("quickSetup is read-only for the settings PATCH", () => {
     expect(lenient.ok).toBe(true);
     expect(lenient.updates).toEqual({ autoplay: true });
     expect(lenient.ignored).toContain("quickSetup");
+  });
+});
+
+describe("readSetUpFlags (the servers list \"Set up\" badge)", () => {
+  const A = "700000000000000001";
+  const B = "700000000000000002";
+  const C = "700000000000000003";
+  const find = vi.spyOn(GuildSettingsModel, "find");
+  const stored = (docs: Doc[]) => find.mockReset().mockReturnValue({ lean: async () => docs } as never);
+
+  beforeEach(() => {
+    vi.mocked(connectToDatabase).mockReset().mockResolvedValue({} as never);
+  });
+
+  it("reads every server in one query and judges each with isSetUp over the schema defaults", async () => {
+    stored([
+      { guildId: A, quickSetup: { preset: "friends", surface: "web", appliedAt: NOW.toISOString(), appliedBy: USER } },
+      { guildId: B, defaultVolume: 80, maxQueueSize: 100, language: "fr" }
+    ]);
+    const flags = await readSetUpFlags([A, B, C]);
+    expect(find).toHaveBeenCalledTimes(1);
+    expect((find.mock.calls[0] as unknown[])[0]).toEqual({ guildId: { $in: [A, B, C] } });
+    expect(flags.get(A)).toBe(true);
+    // Only defaults (and a setting quick setup does not judge): not set up.
+    expect(flags.get(B)).toBe(false);
+    // No stored document: not set up.
+    expect(flags.get(C)).toBe(false);
+  });
+
+  it("counts saved permission rules or a preset setting off its default as set up", async () => {
+    stored([
+      { guildId: A, permissionConfig: resolveConfig(null) },
+      { guildId: B, maxQueueSize: 250 }
+    ]);
+    const flags = await readSetUpFlags([A, B]);
+    expect(flags.get(A)).toBe(true);
+    expect(flags.get(B)).toBe(true);
+  });
+
+  it("does not query for an empty list", async () => {
+    stored([]);
+    expect((await readSetUpFlags([])).size).toBe(0);
+    expect(find).not.toHaveBeenCalled();
+  });
+
+  it("returns no flags (so no badges) when the database fails", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    vi.mocked(connectToDatabase).mockRejectedValue(new Error("down"));
+    stored([]);
+    expect((await readSetUpFlags([A])).size).toBe(0);
+    find.mockReset().mockReturnValue({ lean: async () => Promise.reject(new Error("timeout")) } as never);
+    vi.mocked(connectToDatabase).mockResolvedValue({} as never);
+    expect((await readSetUpFlags([A])).size).toBe(0);
+    warn.mockRestore();
   });
 });

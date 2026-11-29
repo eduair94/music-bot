@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { fmtAgo } from "@/lib/dash/format";
 import type { AuditItem, HistoryItem } from "@/lib/dash/types";
+import { EMPTY } from "../../onboarding/strings";
 import { Button } from "../ui";
 import { StageChip } from "./stages";
 
@@ -20,7 +21,7 @@ function exact(iso: string): string {
 /** `showBots` adds the bot that played each song (off when the server has one bot). */
 export function RecentTable({ items, now, showBots = false }: { items: HistoryItem[]; now: number; showBots?: boolean }) {
   const [all, setAll] = useState(false);
-  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">Nothing has played here yet.</p>;
+  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">{EMPTY.activityRecentNone}</p>;
   const shown = all ? items : items.slice(0, ROWS);
   return (
     <div>

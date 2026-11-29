@@ -11,11 +11,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useGuildMeta, useGuildSave, useSettings } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
+import { SetupBanner } from "../../onboarding/GettingStarted";
 import { useTour } from "../../onboarding/tours/useTour";
 import { Button, cx } from "../ui";
 import { useToast } from "../Toast";
 import { SectionFooter, SectionFrame } from "./controls";
-import { list, outgoing, same, SECTIONS, validate } from "./model";
+import { list, outgoing, recommendedFor, resetToRecommended, same, SECTIONS, validate } from "./model";
 import type { Doc, SectionDef, SectionId } from "./model";
 import { ChannelFields, CommandFields, LookFields, PlaybackFields, SafetyFields, StageRows, VoiceFields } from "./sections";
 import { useStageChannels } from "./stageChannels";
@@ -46,6 +47,9 @@ export function SettingsScreen() {
   const get = useCallback((k: string) => (k in edits ? edits[k] : base[k]), [edits, base]);
   const set = useCallback((k: string, v: unknown) => setEdits((e) => ({ ...e, [k]: v })), []);
   const changedKeys = useCallback((sec: SectionDef) => sec.keys.filter((k) => k in edits && !same(k, edits[k], base[k])), [edits, base]);
+  // "Reset to recommended" fills the section's draft only; Save still sends it.
+  const resetSection = useCallback((id: SectionId) => setEdits((e) => resetToRecommended(e, id)), []);
+  const atRecommended = (id: SectionId) => Object.entries(recommendedFor(id)).every(([k, v]) => same(k, get(k), v));
 
   // Stage home channels: saved values from the fleet, overridden by what we saved here.
   const instances = useMemo(() => fleet?.instances ?? [], [fleet]);
@@ -183,7 +187,7 @@ export function SettingsScreen() {
       </div>
 
       <div className="border-t-2 border-ink px-4 sm:px-6">
-        {readOnly ? <CrewNotice reason={me?.groups?.settings?.reason} guildId={fleet?.guild.id} /> : null}
+        {readOnly ? <CrewNotice reason={me?.groups?.settings?.reason} guildId={fleet?.guild.id} /> : <SetupBanner />}
 
         {/* Mobile: section chips */}
         <nav
@@ -241,6 +245,7 @@ export function SettingsScreen() {
                 const errors = errorsFor(sec.id);
                 const firstError = sec.id === "stages" ? Object.values(bindingErrors)[0] : Object.values(errors)[0];
                 const props = { get, set, errors, readOnly };
+                const resettable = Object.keys(recommendedFor(sec.id)).length > 0;
                 return (
                   <SectionFrame
                     key={sec.id}
@@ -258,6 +263,8 @@ export function SettingsScreen() {
                           failed={failed[sec.id]}
                           onSave={() => void saveSection(sec)}
                           onDiscard={() => discard(sec)}
+                          onReset={resettable ? () => resetSection(sec.id) : undefined}
+                          atRecommended={resettable && atRecommended(sec.id)}
                         />
                       )
                     }

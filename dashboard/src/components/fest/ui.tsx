@@ -296,12 +296,15 @@ export function BillHeading({
 export function FieldRow({
   label,
   hint,
+  recommended,
   htmlFor,
   children,
   "data-tour": tourTarget,
 }: {
   label: string;
   hint?: ReactNode;
+  /** The line under the hint that names the recommended value ("Recommended: 70%"), already worded. */
+  recommended?: string;
   htmlFor?: string;
   children: ReactNode;
   /** Where a guided tour points (`<page>.<id>`). */
@@ -317,6 +320,7 @@ export function FieldRow({
           {label}
         </label>
         {hint ? <p className="mt-0.5 text-[13px] leading-snug text-ink-3">{hint}</p> : null}
+        {recommended ? <p className="mt-1 text-[12.5px] font-semibold leading-snug text-ink-2">{recommended}</p> : null}
       </div>
       <div className="min-w-0 sm:justify-self-end sm:w-full">{children}</div>
     </div>

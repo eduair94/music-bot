@@ -64,7 +64,15 @@ export type TrackEvent =
    */
   | "tour_start"
   | "tour_complete"
-  | "tour_skip";
+  | "tour_skip"
+  /**
+   * Getting-started checklist on a server's Fleet page
+   * (components/onboarding/GettingStarted), `{step}` only and never an id: a step's
+   * button was pressed (`setup` opened quick setup, `firstSong` copied /play,
+   * `tour` started the tour, `fleet` started adding a bot), or `hide` (the
+   * card or the members' /play hint was hidden).
+   */
+  | "checklist_action";
 
 export type TrackParams = Record<string, string | number | boolean | undefined>;
 

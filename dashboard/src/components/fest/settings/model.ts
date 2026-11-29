@@ -1,8 +1,10 @@
 /**
  * Settings screen model: which fields each section owns, how a draft value is
- * compared with the saved one, what gets sent on save, and inline validation.
- * Field names follow the bot's settings document (models/GuildSettings.ts).
+ * compared with the saved one, what gets sent on save, inline validation, and
+ * the recommended value of each field. Field names follow the bot's settings
+ * document (models/GuildSettings.ts).
  */
+import { RECOMMENDED_SETTINGS } from "../../../../../shared/quickSetup";
 
 export type Doc = Record<string, unknown>;
 
@@ -28,6 +30,41 @@ export const SECTIONS: SectionDef[] = [
   { id: "commands", title: "Commands", keys: ["disabledCommands"] },
   { id: "safety", title: "Safety", keys: ["blacklistedUsers"] },
 ];
+
+/**
+ * What each field is recommended to be ("Recommended: X" and "Reset to
+ * recommended"): the Community preset quick setup recommends
+ * (RECOMMENDED_SETTINGS, copied out, never mutated), else the GuildSettings
+ * model default. Channels, lists, the log channel, the message colour and
+ * 24/7 have no recommendation.
+ */
+export const RECOMMENDED: Readonly<Doc> = Object.freeze({
+  defaultVolume: RECOMMENDED_SETTINGS.defaultVolume,
+  maxVolume: 100,
+  maxQueueSize: RECOMMENDED_SETTINGS.maxQueueSize,
+  maxSongDuration: RECOMMENDED_SETTINGS.maxSongDuration,
+  preventDuplicates: RECOMMENDED_SETTINGS.preventDuplicates,
+  autoplay: RECOMMENDED_SETTINGS.autoplay,
+  // The Community preset's vote share, which is also the model default.
+  voteSkipPercentage: 50,
+  autoLeaveEmpty: RECOMMENDED_SETTINGS.autoLeaveEmpty,
+  autoLeaveTimeout: RECOMMENDED_SETTINGS.autoLeaveTimeout,
+  language: "auto",
+});
+
+/** The recommended values of the section's keys that have one (empty when none do). */
+export function recommendedFor(id: SectionId): Doc {
+  const keys = SECTIONS.find((s) => s.id === id)?.keys ?? [];
+  return Object.fromEntries(keys.filter((k) => k in RECOMMENDED).map((k) => [k, RECOMMENDED[k]]));
+}
+
+/**
+ * "Reset to recommended": the draft with the section's recommended values in
+ * it. Only the draft changes; the member still presses Save.
+ */
+export function resetToRecommended(edits: Doc, id: SectionId): Doc {
+  return { ...edits, ...recommendedFor(id) };
+}
 
 /**
  * The bot's shipped locales (utils/i18n.ts BOT_LOCALES), stored exactly the

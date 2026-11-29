@@ -7,7 +7,7 @@
  * the bill upward and the next one is printed in, ink wiping down.
  */
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Crosshair, ListPlus, MoreHorizontal, Pause, Play, Plus, SkipBack, SkipForward, Trash2, Volume2 } from "lucide-react";
 import { useActivity } from "@/lib/dash/hooks";
 import { useGuildLive, useTicker } from "@/lib/dash/live";
@@ -15,6 +15,7 @@ import { fmtClock, fmtCount, fmtListening, fmtMs, livePosition, trackMs } from "
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, PlaybackState, Track } from "@/lib/dash/types";
 import { useAssistantLift } from "../assistant/lift";
+import { Checklist } from "../onboarding/GettingStarted";
 import { useTour } from "../onboarding/tours/useTour";
 import { StageInvites, useStageInvites } from "./StageInvites";
 import { useToast } from "./Toast";
@@ -47,8 +48,11 @@ export function FleetBill() {
   const [follow, setFollow] = useState(true);
   const lastUserScroll = useRef(0);
   const invites = useStageInvites();
-  // The bill is ready once the fleet has loaded, and stays ready through live updates.
-  useTour("fleet", { dataReady: fleet !== null });
+  // The getting-started card above the bill says when it has settled, so the tour never starts while the bill moves down.
+  const [checklistSettled, setChecklistSettled] = useState(false);
+  const settleChecklist = useCallback(() => setChecklistSettled(true), []);
+  // The bill is ready once the fleet has loaded (and the card above it has settled), and stays ready through live updates.
+  useTour("fleet", { dataReady: fleet !== null && checklistSettled });
 
   const instances = useMemo(() => fleet?.instances ?? [], [fleet]);
   const live = instances.filter((i) => i.playback?.currentTrack);
@@ -169,6 +173,9 @@ export function FleetBill() {
           </Button>
         </div>
       </div>
+
+      {/* Getting started: quick setup, a first song, the tour (or a /play hint for members). */}
+      <Checklist invites={invites} onSettled={settleChecklist} />
 
       {/* Free stages that aren't in the server yet, and the run that adds them. */}
       <StageInvites flow={invites} />

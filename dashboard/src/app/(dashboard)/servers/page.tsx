@@ -5,9 +5,10 @@ import { SignOutButton } from "@/components/fest/account/SignOutButton";
 import { InviteTile, ServerRow, type ServerTile } from "@/components/fest/account/ServerTiles";
 import { btn } from "@/components/fest/account/styles";
 import { PageTour } from "@/components/onboarding/tours/useTour";
-import { demoFleet } from "@/lib/dash/demo";
+import { demoFleet, demoSetupState } from "@/lib/dash/demo";
 import { fetchUserGuilds, hasManagePermission } from "@/lib/discord";
 import { enhanceGuildsWithBotInfo } from "@/lib/discord-server";
+import { readSetUpFlags } from "@/lib/quick-setup";
 import { presenceFrom, readStagePresence, type PresenceSource, type StagePresence } from "@/lib/stage-presence";
 import type { GuildWithBot } from "@/types/discord";
 import { RotateCw } from "lucide-react";
@@ -111,6 +112,15 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
     ? demoPresence()
     : await readStagePresence(open.filter((g) => g.id !== "demo").map((g) => g.id));
   if (DEMO && open.some((g) => g.id === "demo")) presence.set("demo", presenceFrom(demoFleet().instances));
+
+  // "Set up" badges for the servers you manage: one settings query for all of them (none when it fails).
+  // The previews mark Ranked Grind (the one you manage) as not set up; the demo server follows its GET /setup fixture.
+  const setUp = preview
+    ? new Map([["p2", false]])
+    : await readSetUpFlags(open.filter((g) => g.manage && g.id !== "demo").map((g) => g.id));
+  if (DEMO && open.some((g) => g.id === "demo")) setUp.set("demo", demoSetupState().setUp);
+  for (const g of open) g.setUp = setUp.get(g.id);
+
   const onAir = open.reduce((n, g) => n + (presence.get(g.id)?.onAir ?? 0), 0);
   const live = open.some((g) => presence.has(g.id));
 

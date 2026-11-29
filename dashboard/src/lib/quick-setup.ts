@@ -20,6 +20,7 @@ import { checkGroup, type GuildAccess } from "./guild-access";
 import { summarizeChanges, writeGuildAudit } from "./guild-audit";
 import { summarizePermissionChange } from "./guild-settings";
 import { GuildSettingsModel } from "./models/GuildSettings";
+import { connectToDatabase } from "./mongodb";
 import { getBotGuildData } from "./redis";
 import { publishSettingsChanged } from "./settings-bus";
 
@@ -87,13 +88,18 @@ export interface SetupParseContext {
 
 // -------------------------------------------------------------- helpers
 
-/** The stored document with the schema defaults filled in, as a plain object (what shared/quickSetup expects). */
-function currentSettings(access: GuildAccess): SettingsLike {
-  const defaults = new GuildSettingsModel({ guildId: access.guildId }).toObject() as Doc;
-  const current: Doc = { ...defaults, ...(access.settings ?? {}) };
+/** A stored settings document with the schema defaults filled in, as a plain object (what shared/quickSetup expects). */
+function withSchemaDefaults(guildId: string, stored: Doc | null | undefined): SettingsLike {
+  const defaults = new GuildSettingsModel({ guildId }).toObject() as Doc;
+  const current: Doc = { ...defaults, ...(stored ?? {}) };
   delete current._id;
   delete current.__v;
   return current;
+}
+
+/** The member's server's stored document with the schema defaults filled in. */
+function currentSettings(access: GuildAccess): SettingsLike {
+  return withSchemaDefaults(access.guildId, access.settings);
 }
 
 /** Drop what the client never needs. */
@@ -225,6 +231,31 @@ export async function readSetupState(access: GuildAccess, now: Date = new Date()
     },
     base: canApply ? current : null
   };
+}
+
+/**
+ * Whether each server is set up, for the "Set up" badge on the servers list:
+ * one query for all of them, each judged like GET /setup does (`isSetUp` over
+ * the stored document with the schema defaults). A server with no stored
+ * document is not set up. On a database failure the map is empty, so no
+ * badge shows rather than a wrong one.
+ */
+export async function readSetUpFlags(guildIds: string[]): Promise<Map<string, boolean>> {
+  const flags = new Map<string, boolean>();
+  if (!guildIds.length) return flags;
+  try {
+    await connectToDatabase();
+    const docs = await GuildSettingsModel.find({ guildId: { $in: guildIds } }).lean<Doc[]>();
+    const stored = new Map(docs.map((doc) => [String(doc.guildId), doc]));
+    for (const id of guildIds) {
+      const doc = stored.get(id);
+      flags.set(id, doc ? isSetUp(withSchemaDefaults(id, doc)) : false);
+    }
+  } catch (error) {
+    console.warn("[quick-setup] Could not read setup state for the servers list:", (error as Error)?.message ?? error);
+    flags.clear();
+  }
+  return flags;
 }
 
 // ---------------------------------------------------------------- apply

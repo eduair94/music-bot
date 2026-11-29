@@ -3,9 +3,12 @@
  * move into messages/en.json when the dashboard i18n branch merges (the same
  * approach as the site assistant's strings). Keys follow shared/quickSetup.ts:
  * `SummaryKey` lines and `SetupWarning`s have a label each (strings.test.ts).
+ * The getting-started checklist, the "Set up" entry points, the settings help
+ * and the empty states that point at a next action are at the end.
  */
 import type { PresetId, SetupWarning, SummaryKey } from "../../../../shared/quickSetup";
 import { LANGUAGES, normLanguage } from "../fest/settings/model";
+import type { ChecklistStepId } from "./checklist";
 import type { WalkStep } from "./wizardState";
 
 // ------------------------------------------------------------ presets
@@ -291,4 +294,85 @@ export const S = {
     } as Record<string, string>,
     failed: "Undo didn't go through. Nothing was changed.",
   },
+} as const;
+
+// ------------------------------------------- checklist and entry points
+
+/** The getting-started card on the Fleet page: a label, one line on what it means, and the button that does it. */
+export const CHECKLIST_STEPS: Record<ChecklistStepId, { label: string; detail: string; action?: string }> = {
+  added: { label: "Bypass added", detail: "It's in this server and ready to play." },
+  setup: {
+    label: "Quick setup",
+    detail: "Pick who controls the music. About a minute.",
+    action: "Start quick setup",
+  },
+  firstSong: {
+    label: "Play your first song",
+    detail: "Join a voice channel, then type /play in Discord.",
+    action: "Copy /play",
+  },
+  tour: { label: "Take the tour", detail: "A quick walk through this page.", action: "Start the tour" },
+  fleet: {
+    label: "Add more Bypass bots",
+    detail: "Each plays in another voice channel.",
+    action: "Add a bot",
+  },
+};
+
+export const CHECKLIST = {
+  title: "Getting started",
+  /** "1 of 4 done": the numbers are set in clock type, so the words come apart. */
+  progress: (done: number, total: number) => `${done} of ${total} done`,
+  progressOf: "of",
+  progressDone: "done",
+  optional: "Optional",
+  stepDone: "Done",
+  copied: "Copied",
+  copyFailed: "Couldn't copy. Type /play in Discord.",
+  hide: "Hide",
+  hideLabel: "Hide the getting-started checklist for this server",
+  /** For members who can't change settings: one line instead of the card. */
+  memberHint: "Type /play in Discord to start.",
+  memberHintHide: "Hide this hint",
+} as const;
+
+/** The "Set up" badge on a server row in /servers, and the slim banner on Settings while a server isn't set up. */
+export const ENTRY = {
+  badge: "Set up",
+  badgeLabel: (guild: string) => `Set up Bypass in ${guild}`,
+  bannerTitle: "This server isn't set up yet.",
+  bannerBody: "Quick setup picks the settings and permissions for you in about a minute.",
+  bannerAction: "Start quick setup",
+  bannerHide: "Hide this for this server",
+} as const;
+
+// ----------------------------------------------------- settings help
+
+export const SETTINGS_HELP = {
+  recommended: (value: string) => `Recommended: ${value}`,
+  reset: "Reset to recommended",
+  resetDone: "Already on the recommended values",
+  /** Stages › one bot's home channel. */
+  homeChannel: "Members playing from this voice channel get this bot first, when it's free.",
+} as const;
+
+const PERCENT_KEYS = new Set(["defaultVolume", "maxVolume", "voteSkipPercentage"]);
+
+/** A recommended value as the settings page prints it ("70%", "10 minutes", "On", "Automatic"). */
+export function recommendedLabel(key: string, value: unknown): string {
+  if (PERCENT_KEYS.has(key)) return `${Number(value)}%`;
+  if (key === "language") return value === "auto" ? "Automatic" : languageName(String(value));
+  return formatValue(key, value, { channel: () => null, language: languageName });
+}
+
+// ------------------------------------------------------ empty states
+
+export const EMPTY = {
+  /** Player, a stage with nothing playing. */
+  playerIdle: "Type /play <song> in Discord or press Add song.",
+  playerAdd: "Add song",
+  /** Recently played, before anything was played in the server. */
+  recentNone: "No songs played in this server yet. Type /play <song> in Discord and it shows up here.",
+  /** Activity › Recently played, before anything was played. */
+  activityRecentNone: "Nothing has played here yet. Type /play <song> in Discord to start.",
 } as const;
