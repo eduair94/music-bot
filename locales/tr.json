@@ -1248,7 +1248,8 @@
     "support": "Destek sunucusu",
     "vote": "Oy ver",
     "voiceStatusHint": "Çalan şarkının ses kanalı adının altında görünmesini ister misin? Ses Kanalı Durumunu Ayarla iznini vermek için [beni yeniden yetkilendir]({url}).",
-    "fleet": "Aynı anda birden fazla ses kanalında müzik mi istiyorsun? {bots} botlarını da ekle. Ücretsizler ve Bypass başka bir kanalda meşgulken /play komutunu devralırlar."
+    "fleet": "Aynı anda birden fazla ses kanalında müzik mi istiyorsun? {bots} botlarını da ekle. Ücretsizler ve Bypass başka bir kanalda meşgulken /play komutunu devralırlar.",
+    "setup": "Hızlı kurulum"
   },
   "router": {
     "guildOnly": "Bu komut yalnızca bir sunucuda çalışır.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Bu davet bağlantısı senin: bununla katılan ve müzik çalan her yeni sunucu sana {hours} saat 24/7 ve stüdyo kalitesi kazandırır.",
       "referrals": "Bağlantınla Bypass'e getirdiğin sunucular: **{count}**. Müzik çalan her yeni sunucu sana {hours} saat 24/7 ve stüdyo kalitesi kazandırır."
+    }
+  },
+  "setup": {
+    "description": "Hızlı kurulum: müziği kimin kontrol edeceği, dil ve komutların nerede çalışacağı",
+    "title": "Hızlı kurulum",
+    "intro": "Yaklaşık bir dakika sürer. Uygula'ya basana kadar hiçbir şey değişmez.",
+    "progress": "Adım {step}/{total}",
+    "expired": "Bu kurulumun süresi doldu — /setup komutunu tekrar çalıştır",
+    "notYours": "Bu kurulum başka birine ait. Kendi kurulumunu başlatmak için /setup komutunu çalıştır.",
+    "adminsOnly": "Kurulumu yalnızca sunucu yöneticileri çalıştırabilir — bir yöneticiden bu düğmeye basmasını ya da /setup yazmasını iste.",
+    "startAgain": "Baştan başla",
+    "nav": {
+      "back": "Geri",
+      "next": "İleri",
+      "review": "Değişiklikleri incele",
+      "backToSummary": "Özete dön"
+    },
+    "preset": {
+      "heading": "Bypass burada nasıl çalışsın?",
+      "hint": "En yakın olanı seç. Her şeyi daha sonra /settings ile ince ayarlayabilirsin.",
+      "recommended": "Önerilen",
+      "useRecommended": "Önerileni kullan ve bitir",
+      "useRecommendedHint": "Acelen mi var? Önerilen {preset} kurulumunu kullan. Bir şey kaydedilmeden önce tam olarak neyin değişeceğini göreceksin.",
+      "friends": {
+        "name": "Arkadaşlar",
+        "blurb": "Herkes her şeyi yapabilir. Arkadaş grupları ve küçük sunucular için ideal."
+      },
+      "community": {
+        "name": "Topluluk",
+        "blurb": "Herkes şarkı ekler ve geçmek için oy verir. Ses seviyesini, sırayı ve durdurmayı DJ'ler kontrol eder."
+      },
+      "djs": {
+        "name": "Sadece DJ'ler",
+        "blurb": "Müziği yalnızca DJ'ler seçer ve kontrol eder. Şarkı sözlerini yine herkes görebilir."
+      }
+    },
+    "role": {
+      "heading": "DJ'lerin kimler?",
+      "hint": "DJ'ler ses seviyesini, şarkı geçmeyi, sırayı ve durdurmayı kontrol eder. DJ'lerinin sahip olduğu rolü seç.",
+      "placeholder": "Bir rol seç",
+      "keeps": "Bunlar DJ rolü olarak kalır: {roles}.",
+      "chosen": "Yeni DJ rolü: {role}",
+      "alreadyDj": "{role} zaten bir DJ rolü.",
+      "none": "Yeni DJ rolü yok",
+      "noneHint": "Yöneticiler ve Bypass ile yalnız olan herkes müziği yine kontrol edebilir.",
+      "members": "{count} üyede bu rol var.",
+      "member": "1 üyede bu rol var.",
+      "invalid": "Bu rol DJ rolü olamaz: @everyone ya da bir uygulama tarafından yönetiliyor. Başka bir rol seç."
+    },
+    "language": {
+      "heading": "Bypass hangi dilde yanıt versin?",
+      "hint": "Bypass'ın Discord'daki mesajları bu dili kullanır.",
+      "placeholder": "Dil",
+      "auto": "Her üyenin kendi Discord dili (önerilen)",
+      "current": "Mevcut ayar",
+      "more": "Daha fazla dil: {command}"
+    },
+    "channel": {
+      "heading": "Üyeler Bypass'ı nerede kullanabilir?",
+      "hint": "Başka yerlerde yazılan komutlar reddedilir. Sunucuyu Yönet iznine sahip olanlar hiçbir zaman kısıtlanmaz.",
+      "now": "Şu anda: {value}.",
+      "keep": "Olduğu gibi bırak",
+      "any": "Herhangi bir kanal",
+      "only": "Sadece {channel}",
+      "placeholder": "Ya da bir kanal seç",
+      "notPostable": "Bypass {channel} kanalına mesaj gönderemiyor: orada Kanalı Görüntüle ve Mesaj Gönder izinlerine ihtiyacı var. Başka bir kanal seç ya da her şeyi olduğu gibi bırak."
+    },
+    "summary": {
+      "heading": "Değişecekler şunlar",
+      "hint": "Bir göz at. Uygula'ya basana kadar hiçbir şey kaydedilmez.",
+      "choices": "Seçimlerin: {choices}",
+      "members": "Üyelerin yapabilecekleri",
+      "warnings": "Uygulamadan önce",
+      "changes": "Değişen ayarlar",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} bir DJ rolü olur. Mevcut DJ rolleri kalır.",
+      "djRoleCap": "{role} eklenemiyor: bu sunucuda zaten 25 DJ rolü var.",
+      "noChanges": "Başka hiçbir ayar değişmiyor.",
+      "noop": "Bunlar zaten mevcut ayarların: uygulamak hiçbir şeyi değiştirmez.",
+      "apply": "Kurulumu uygula",
+      "undoNote": "Bunu 7 gün boyunca geri alabilirsin.",
+      "failed": "Kurulum uygulanamadı. Hiçbir şey değişmedi. Tekrar dene.",
+      "play": {
+        "everyone": "Herkes şarkı ekleyebilir, duraklatabilir veya devam ettirebilir.",
+        "dj": "Yalnızca DJ'ler şarkı ekleyebilir, duraklatabilir veya devam ettirebilir."
+      },
+      "skip": {
+        "everyone": "Herkes şarkı geçebilir.",
+        "vote": "Üyeler geçmek için oy verir: dinleyicilerin yarısı kabul etmeli. DJ'ler anında geçer.",
+        "dj": "Yalnızca DJ'ler şarkı geçebilir."
+      },
+      "control": {
+        "everyone": "Herkes ses seviyesini, sırayı ve efektleri değiştirebilir ya da müziği durdurabilir.",
+        "dj": "Yalnızca DJ'ler ses seviyesini, sırayı ve efektleri değiştirebilir ya da müziği durdurabilir."
+      },
+      "requesterOwn": "Şarkıyı ekleyen kişi onu her zaman geçebilir.",
+      "autoplay": {
+        "on": "Sıra bittiğinde Bypass benzer şarkılar çalmaya devam eder.",
+        "off": "Sıra bittiğinde müzik durur."
+      },
+      "duplicates": {
+        "blocked": "Sırada zaten olan bir şarkı tekrar eklenemez."
+      },
+      "songLimit": {
+        "10min": "10 dakikadan uzun şarkılar eklenemez."
+      },
+      "aloneIsDj": "Ses kanalında Bypass ile yalnız olan herkes DJ sayılır."
+    },
+    "warning": {
+      "no_dj_role": "DJ rolü yok: ses seviyesini, sırayı ve durdurmayı yalnızca yöneticiler (ve Bypass ile yalnız olan herkes) kontrol edecek.",
+      "empty_role": "Henüz kimsede bu rol yok — biri bu role sahip olana kadar müziği yalnızca yöneticiler (ve Bypass ile yalnız olan herkes) kontrol edebilir.",
+      "role_count_unknown": "Bu rolün birinde olduğundan emin ol, yoksa müziği yalnızca yöneticiler kontrol eder.",
+      "pickRole": "Bir DJ rolü seç",
+      "pickAnother": "Başka bir rol seç",
+      "useFriends": "Bunun yerine Arkadaşlar'ı kullan"
+    },
+    "change": {
+      "autoplay": "Sıra bitince otomatik çalma",
+      "preventDuplicates": "Tekrarlanan şarkıları engelle",
+      "maxQueueSize": "Sıra sınırı",
+      "maxSongDuration": "En uzun şarkı",
+      "defaultVolume": "Başlangıç ses seviyesi",
+      "autoLeaveEmpty": "Boş ses kanalından ayrıl",
+      "autoLeaveTimeout": "Ayrılmadan önce bekleme",
+      "language": "Dil",
+      "allowedTextChannels": "Komut kanalları"
+    },
+    "value": {
+      "on": "Açık",
+      "off": "Kapalı",
+      "default": "Varsayılan",
+      "noLimit": "Sınır yok",
+      "song": "1 şarkı",
+      "songs": "{count} şarkı",
+      "second": "1 saniye",
+      "seconds": "{count} saniye",
+      "minute": "1 dakika",
+      "minutes": "{count} dakika",
+      "hour": "1 saat",
+      "percent": "%{value}",
+      "anyChannel": "Herhangi bir kanal"
+    },
+    "done": {
+      "heading": "Kurulum tamam",
+      "applied": "{guild} artık {preset} kurulumunu kullanıyor.",
+      "noopHeading": "Değişecek bir şey yok",
+      "noop": "Zaten uygulanmış: bunlar zaten mevcut ayarlarındı, hiçbir şey değişmedi.",
+      "roleAdded": "{role} artık bir DJ rolü.",
+      "roleSkipped": "{role} DJ rolü olarak eklenmedi: bu sunucuda zaten 25 tane var. Onları /settings ile yönet.",
+      "firstSong": "İlk şarkını çal: bir ses kanalına katıl ve {command} yaz.",
+      "fineTune": "İstediğin zaman {command} ile ince ayar yapabilirsin.",
+      "undo": "Kurulumu geri al"
+    },
+    "undo": {
+      "offer": "{date} tarihli {preset} kurulumu hâlâ geri alınabilir.",
+      "offerButton": "Son kurulumu geri al",
+      "confirmTitle": "Bu kurulum geri alınsın mı?",
+      "confirmBody": "Ayarlar ve izinler kurulumdan önceki hâline döner.",
+      "editedSince": "Bu, {date} sonrasında yapılan değişiklikleri de geri alır.",
+      "confirm": "Kurulumu geri al",
+      "cancel": "Kalsın",
+      "undoneHeading": "Kurulum geri alındı",
+      "undone": "Her şey eski hâline döndü.",
+      "none": "Artık geri alınacak bir kurulum yok.",
+      "expired": "Bu kurulum artık geri alınamaz: 7 günden fazla geçti.",
+      "failed": "Geri alma başarısız oldu. Hiçbir şey değişmedi. Tekrar dene."
     }
   }
 }

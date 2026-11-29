@@ -51,5 +51,17 @@ export const CHANGELOG: ChangelogEntry[] = [
       "**`/radio station:`**: 18 genre stations (lo-fi, rock, latin, rock en español, K-pop, jazz…) that stay on genre.",
       "**`/playlists`**: shared server playlists. DJs create, save the queue, import and edit them; everyone can play or copy them."
     ]
+  },
+  {
+    version: "3.3.0",
+    date: "2026-11-29",
+    title: "Quick setup",
+    items: [
+      "**`/setup`** sets Bypass up in about a minute: pick who controls the music (Friends, Community or DJs only), a DJ role, the language and where commands work. You see every change before anything is saved.",
+      "**⚡ Quick setup button** on the welcome message Bypass posts when it joins a server. Admins get the setup; everyone else is told to ask one.",
+      "**The same setup on the web dashboard**, with the same three presets, the same summary before saving and the same undo.",
+      "**Undo for 7 days:** `/setup` and the dashboard both offer \"Undo last setup\", which puts your settings and permissions back as they were.",
+      "In Discord, quick setup speaks all 28 languages."
+    ]
   }
 ];

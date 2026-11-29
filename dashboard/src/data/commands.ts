@@ -116,6 +116,7 @@ export const commands: Command[] = [
   { name: "/info faq", description: "Answers to common questions", usage: "/info faq", category: "Utility" },
 
   // Settings (admin)
+  { name: "/setup", description: "Quick setup in about a minute: who controls the music, the DJ role, the language and where commands work. Undo for 7 days", usage: "/setup", category: "Settings", isNew: true, adminOnly: true },
   { name: "/language", description: "Pick the server language, or let each member use their own", usage: "/language <language|auto>", category: "Settings", isNew: true, adminOnly: true },
   { name: "/settings view", description: "Show the current server settings", usage: "/settings view", category: "Settings", adminOnly: true },
   { name: "/settings djrole", description: "Pick the DJ role allowed to control music", usage: "/settings djrole", category: "Settings", adminOnly: true },

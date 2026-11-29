@@ -1248,7 +1248,8 @@
     "support": "Server hỗ trợ",
     "vote": "Bình chọn",
     "voiceStatusHint": "Muốn hiển thị bài đang phát dưới tên kênh thoại? [Cấp quyền lại cho mình]({url}) để cho phép quyền Đặt trạng thái kênh thoại.",
-    "fleet": "Muốn có nhạc ở nhiều kênh thoại cùng lúc? Hãy thêm cả {bots}. Chúng miễn phí và sẽ đảm nhận /play khi Bypass đang bận ở kênh khác."
+    "fleet": "Muốn có nhạc ở nhiều kênh thoại cùng lúc? Hãy thêm cả {bots}. Chúng miễn phí và sẽ đảm nhận /play khi Bypass đang bận ở kênh khác.",
+    "setup": "Thiết lập nhanh"
   },
   "router": {
     "guildOnly": "Lệnh này chỉ dùng được trong server.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Link mời này là của bạn: mỗi server mới tham gia qua link và phát nhạc sẽ tặng bạn {hours} giờ 24/7 và chất lượng studio.",
       "referrals": "Số server bạn đã đưa đến Bypass bằng link của mình: **{count}**. Mỗi server mới phát nhạc sẽ tặng bạn {hours} giờ 24/7 và chất lượng studio."
+    }
+  },
+  "setup": {
+    "description": "Thiết lập nhanh: ai điều khiển nhạc, ngôn ngữ và nơi lệnh hoạt động",
+    "title": "Thiết lập nhanh",
+    "intro": "Chỉ mất khoảng một phút. Không có gì thay đổi cho đến khi bạn nhấn Áp dụng.",
+    "progress": "Bước {step}/{total}",
+    "expired": "Phiên thiết lập này đã hết hạn — hãy chạy lại /setup",
+    "notYours": "Phiên thiết lập này là của người khác. Chạy /setup để bắt đầu phiên của bạn.",
+    "adminsOnly": "Chỉ quản trị viên server mới có thể thiết lập — hãy nhờ một người nhấn nút này hoặc gõ /setup.",
+    "startAgain": "Bắt đầu lại",
+    "nav": {
+      "back": "Quay lại",
+      "next": "Tiếp",
+      "review": "Xem lại thay đổi",
+      "backToSummary": "Quay lại phần tóm tắt"
+    },
+    "preset": {
+      "heading": "Bypass nên hoạt động thế nào ở đây?",
+      "hint": "Chọn kiểu gần nhất. Bạn có thể tinh chỉnh mọi thứ sau bằng /settings.",
+      "recommended": "Đề xuất",
+      "useRecommended": "Dùng đề xuất và hoàn tất",
+      "useRecommendedHint": "Đang vội? Dùng thiết lập {preset} được đề xuất. Bạn sẽ thấy chính xác những gì thay đổi trước khi lưu.",
+      "friends": {
+        "name": "Bạn bè",
+        "blurb": "Ai cũng làm được mọi thứ. Phù hợp nhất cho nhóm bạn và server nhỏ."
+      },
+      "community": {
+        "name": "Cộng đồng",
+        "blurb": "Mọi người đều thêm bài và bỏ phiếu để bỏ qua. DJ điều khiển âm lượng, hàng chờ và dừng nhạc."
+      },
+      "djs": {
+        "name": "Chỉ DJ",
+        "blurb": "Chỉ DJ chọn và điều khiển nhạc. Mọi người vẫn xem được lời bài hát."
+      }
+    },
+    "role": {
+      "heading": "Ai là DJ của bạn?",
+      "hint": "DJ điều khiển âm lượng, bỏ qua bài, hàng chờ và dừng nhạc. Chọn vai trò mà các DJ của bạn có.",
+      "placeholder": "Chọn vai trò",
+      "keeps": "Những vai trò này vẫn là vai trò DJ: {roles}.",
+      "chosen": "Vai trò DJ mới: {role}",
+      "alreadyDj": "{role} đã là vai trò DJ.",
+      "none": "Không thêm vai trò DJ mới",
+      "noneHint": "Quản trị viên, và bất kỳ ai ở một mình với Bypass, vẫn điều khiển được nhạc.",
+      "members": "{count} thành viên có vai trò này.",
+      "member": "1 thành viên có vai trò này.",
+      "invalid": "Vai trò này không thể là vai trò DJ: đó là @everyone hoặc do một ứng dụng quản lý. Hãy chọn vai trò khác."
+    },
+    "language": {
+      "heading": "Bypass nên trả lời bằng ngôn ngữ nào?",
+      "hint": "Tin nhắn của Bypass trong Discord sẽ dùng ngôn ngữ này.",
+      "placeholder": "Ngôn ngữ",
+      "auto": "Ngôn ngữ Discord của từng thành viên (đề xuất)",
+      "current": "Cài đặt hiện tại",
+      "more": "Thêm ngôn ngữ: {command}"
+    },
+    "channel": {
+      "heading": "Thành viên có thể dùng Bypass ở đâu?",
+      "hint": "Lệnh gõ ở nơi khác sẽ bị từ chối. Người có quyền Quản lý Server không bao giờ bị giới hạn.",
+      "now": "Hiện tại: {value}.",
+      "keep": "Giữ nguyên",
+      "any": "Mọi kênh",
+      "only": "Chỉ trong {channel}",
+      "placeholder": "Hoặc chọn một kênh",
+      "notPostable": "Bypass không thể đăng trong {channel}: cần quyền Xem Kênh và Gửi Tin Nhắn ở đó. Hãy chọn kênh khác hoặc giữ nguyên."
+    },
+    "summary": {
+      "heading": "Đây là những gì sẽ thay đổi",
+      "hint": "Kiểm tra lại nhé. Không có gì được lưu cho đến khi bạn nhấn Áp dụng.",
+      "choices": "Lựa chọn của bạn: {choices}",
+      "members": "Thành viên có thể làm gì",
+      "warnings": "Trước khi áp dụng",
+      "changes": "Cài đặt thay đổi",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} trở thành vai trò DJ. Các vai trò DJ hiện có vẫn giữ nguyên.",
+      "djRoleCap": "Không thể thêm {role}: server này đã có 25 vai trò DJ.",
+      "noChanges": "Không có cài đặt nào khác thay đổi.",
+      "noop": "Đây đã là cài đặt của bạn: áp dụng sẽ không thay đổi gì.",
+      "apply": "Áp dụng thiết lập",
+      "undoNote": "Bạn có thể hoàn tác trong 7 ngày.",
+      "failed": "Chưa áp dụng được thiết lập. Không có gì thay đổi. Hãy thử lại.",
+      "play": {
+        "everyone": "Mọi người đều có thể thêm bài và tạm dừng hoặc tiếp tục phát.",
+        "dj": "Chỉ DJ mới có thể thêm bài và tạm dừng hoặc tiếp tục phát."
+      },
+      "skip": {
+        "everyone": "Ai cũng có thể bỏ qua bài.",
+        "vote": "Thành viên bỏ phiếu để bỏ qua: cần một nửa người nghe đồng ý. DJ bỏ qua ngay lập tức.",
+        "dj": "Chỉ DJ mới có thể bỏ qua bài."
+      },
+      "control": {
+        "everyone": "Ai cũng có thể chỉnh âm lượng, hàng chờ và hiệu ứng, hoặc dừng nhạc.",
+        "dj": "Chỉ DJ mới có thể chỉnh âm lượng, hàng chờ và hiệu ứng, hoặc dừng nhạc."
+      },
+      "requesterOwn": "Người thêm bài luôn có thể bỏ qua bài đó.",
+      "autoplay": {
+        "on": "Khi hết hàng chờ, Bypass sẽ tiếp tục phát các bài tương tự.",
+        "off": "Khi hết hàng chờ, nhạc sẽ dừng."
+      },
+      "duplicates": {
+        "blocked": "Bài đã có trong hàng chờ không thể thêm lần nữa."
+      },
+      "songLimit": {
+        "10min": "Không thể thêm bài dài hơn 10 phút."
+      },
+      "aloneIsDj": "Ai ở một mình với Bypass trong kênh thoại sẽ được tính là DJ."
+    },
+    "warning": {
+      "no_dj_role": "Không có vai trò DJ: chỉ quản trị viên (và người ở một mình với Bypass) mới điều khiển được âm lượng, hàng chờ và dừng nhạc.",
+      "empty_role": "Chưa ai có vai trò này — cho đến khi có người được gán, chỉ quản trị viên (và người ở một mình với Bypass) mới điều khiển được nhạc.",
+      "role_count_unknown": "Hãy đảm bảo có người mang vai trò này, nếu không chỉ quản trị viên mới điều khiển được nhạc.",
+      "pickRole": "Chọn vai trò DJ",
+      "pickAnother": "Chọn vai trò khác",
+      "useFriends": "Dùng kiểu Bạn bè thay thế"
+    },
+    "change": {
+      "autoplay": "Tự động phát khi hết hàng chờ",
+      "preventDuplicates": "Chặn bài trùng lặp",
+      "maxQueueSize": "Giới hạn hàng chờ",
+      "maxSongDuration": "Độ dài bài tối đa",
+      "defaultVolume": "Âm lượng ban đầu",
+      "autoLeaveEmpty": "Rời kênh thoại trống",
+      "autoLeaveTimeout": "Thời gian chờ trước khi rời",
+      "language": "Ngôn ngữ",
+      "allowedTextChannels": "Kênh dùng lệnh"
+    },
+    "value": {
+      "on": "Bật",
+      "off": "Tắt",
+      "default": "Mặc định",
+      "noLimit": "Không giới hạn",
+      "song": "1 bài",
+      "songs": "{count} bài",
+      "second": "1 giây",
+      "seconds": "{count} giây",
+      "minute": "1 phút",
+      "minutes": "{count} phút",
+      "hour": "1 giờ",
+      "percent": "{value}%",
+      "anyChannel": "Mọi kênh"
+    },
+    "done": {
+      "heading": "Thiết lập xong rồi",
+      "applied": "{guild} giờ đang dùng thiết lập {preset}.",
+      "noopHeading": "Không có gì để thay đổi",
+      "noop": "Đã áp dụng: đây vốn là cài đặt của bạn rồi, nên không có gì thay đổi.",
+      "roleAdded": "{role} giờ là vai trò DJ.",
+      "roleSkipped": "Chưa thêm {role} làm vai trò DJ: server này đã có 25 vai trò. Quản lý chúng bằng /settings.",
+      "firstSong": "Phát bài đầu tiên: vào một kênh thoại và gõ {command}.",
+      "fineTune": "Tinh chỉnh bất cứ lúc nào bằng {command}.",
+      "undo": "Hoàn tác thiết lập"
+    },
+    "undo": {
+      "offer": "Thiết lập {preset} từ {date} vẫn có thể hoàn tác.",
+      "offerButton": "Hoàn tác thiết lập gần nhất",
+      "confirmTitle": "Hoàn tác thiết lập này?",
+      "confirmBody": "Cài đặt và quyền sẽ trở lại như trước khi thiết lập.",
+      "editedSince": "Thao tác này cũng hoàn tác các thay đổi sau {date}.",
+      "confirm": "Hoàn tác thiết lập",
+      "cancel": "Giữ nguyên",
+      "undoneHeading": "Đã hoàn tác thiết lập",
+      "undone": "Mọi thứ đã trở lại như trước.",
+      "none": "Không còn thiết lập nào để hoàn tác.",
+      "expired": "Không thể hoàn tác thiết lập này nữa: đã quá 7 ngày.",
+      "failed": "Hoàn tác không thành công. Chưa có gì thay đổi. Thử lại nhé."
     }
   }
 }

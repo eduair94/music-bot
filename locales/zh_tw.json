@@ -1248,7 +1248,8 @@
     "support": "支援伺服器",
     "vote": "投票",
     "voiceStatusHint": "想讓正在播放的歌曲顯示在語音頻道名稱下方嗎？[重新授權我]({url})以授予「設定語音頻道狀態」權限。",
-    "fleet": "想同時在多個語音頻道播音樂嗎？把 {bots} 也加進來吧。它們完全免費，當 Bypass 在其他頻道忙碌時，會自動接手 /play。"
+    "fleet": "想同時在多個語音頻道播音樂嗎？把 {bots} 也加進來吧。它們完全免費，當 Bypass 在其他頻道忙碌時，會自動接手 /play。",
+    "setup": "快速設定"
   },
   "router": {
     "guildOnly": "這個指令只能在伺服器中使用。",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "這是你專屬的邀請連結：每個透過它加入並播放音樂的新伺服器，都會送你 {hours} 小時的 24/7 和錄音室音質。",
       "referrals": "你用連結帶進 Bypass 的伺服器：**{count}** 個。每個播放音樂的新伺服器都會送你 {hours} 小時的 24/7 和錄音室音質。"
+    }
+  },
+  "setup": {
+    "description": "快速設定：誰能控制音樂、使用的語言，以及指令可用的頻道",
+    "title": "快速設定",
+    "intro": "大約一分鐘。在你按下「套用」之前，什麼都不會改變。",
+    "progress": "第 {step} 步，共 {total} 步",
+    "expired": "這次設定已過期，請重新執行 /setup",
+    "notYours": "這是別人的設定。執行 /setup 來開始你自己的設定。",
+    "adminsOnly": "只有伺服器管理員可以執行設定，請管理員按下這個按鈕或輸入 /setup。",
+    "startAgain": "重新開始",
+    "nav": {
+      "back": "上一步",
+      "next": "下一步",
+      "review": "檢視變更",
+      "backToSummary": "回到摘要"
+    },
+    "preset": {
+      "heading": "Bypass 在這裡要怎麼運作？",
+      "hint": "選最接近的一項。之後都可以用 /settings 微調。",
+      "recommended": "推薦",
+      "useRecommended": "使用推薦設定並完成",
+      "useRecommendedHint": "趕時間嗎？直接使用推薦的 {preset} 設定。儲存前你會看到所有變更內容。",
+      "friends": {
+        "name": "朋友",
+        "blurb": "每個人都能做所有事。最適合朋友群組和小型伺服器。"
+      },
+      "community": {
+        "name": "社群",
+        "blurb": "每個人都能加歌和投票跳過。DJ 負責控制音量、佇列和停止播放。"
+      },
+      "djs": {
+        "name": "僅限 DJ",
+        "blurb": "只有 DJ 能選歌和控制音樂。每個人仍可查看歌詞。"
+      }
+    },
+    "role": {
+      "heading": "誰是你的 DJ？",
+      "hint": "DJ 可以控制音量、跳過、佇列和停止播放。選擇 DJ 擁有的身分組。",
+      "placeholder": "選擇身分組",
+      "keeps": "這些仍是 DJ 身分組：{roles}。",
+      "chosen": "新的 DJ 身分組：{role}",
+      "alreadyDj": "{role} 已經是 DJ 身分組。",
+      "none": "不新增 DJ 身分組",
+      "noneHint": "管理員，以及單獨和 Bypass 在一起的人，仍然可以控制音樂。",
+      "members": "有 {count} 位成員擁有此身分組。",
+      "member": "有 1 位成員擁有此身分組。",
+      "invalid": "這個身分組不能當 DJ 身分組：它是 @everyone 或由應用程式管理。請選擇其他身分組。"
+    },
+    "language": {
+      "heading": "Bypass 要用哪種語言回覆？",
+      "hint": "Bypass 在 Discord 中的訊息會使用這個語言。",
+      "placeholder": "語言",
+      "auto": "每位成員自己的 Discord 語言（推薦）",
+      "current": "目前設定",
+      "more": "更多語言：{command}"
+    },
+    "channel": {
+      "heading": "成員可以在哪裡使用 Bypass？",
+      "hint": "在其他地方輸入的指令會被拒絕。擁有「管理伺服器」權限的人不受限制。",
+      "now": "目前：{value}。",
+      "keep": "維持現狀",
+      "any": "任何頻道",
+      "only": "僅限 {channel}",
+      "placeholder": "或選擇一個頻道",
+      "notPostable": "Bypass 無法在 {channel} 發言：需要該頻道的「檢視頻道」和「傳送訊息」權限。請選擇其他頻道，或維持現狀。"
+    },
+    "summary": {
+      "heading": "以下是變更內容",
+      "hint": "請確認一下。在你按下「套用」之前不會儲存任何東西。",
+      "choices": "你的選擇：{choices}",
+      "members": "成員可以做的事",
+      "warnings": "套用前請注意",
+      "changes": "會變更的設定",
+      "change": "{setting}：{before} → {after}",
+      "djRoleAdded": "{role} 將成為 DJ 身分組。現有的 DJ 身分組會保留。",
+      "djRoleCap": "無法新增 {role}：此伺服器已有 25 個 DJ 身分組。",
+      "noChanges": "沒有其他設定變更。",
+      "noop": "這些已經是你目前的設定：套用不會有任何改變。",
+      "apply": "套用設定",
+      "undoNote": "你可以在 7 天內復原。",
+      "failed": "設定未套用，沒有任何變更。請再試一次。",
+      "play": {
+        "everyone": "每個人都能加歌，以及暫停或繼續播放。",
+        "dj": "只有 DJ 能加歌，以及暫停或繼續播放。"
+      },
+      "skip": {
+        "everyone": "任何人都能跳過歌曲。",
+        "vote": "成員投票跳過：需要一半的聽眾同意。DJ 可直接跳過。",
+        "dj": "只有 DJ 能跳過歌曲。"
+      },
+      "control": {
+        "everyone": "任何人都能調整音量、佇列和效果，或停止音樂。",
+        "dj": "只有 DJ 能調整音量、佇列和效果，或停止音樂。"
+      },
+      "requesterOwn": "加歌的人隨時都能跳過自己加的歌。",
+      "autoplay": {
+        "on": "佇列播完後，Bypass 會繼續播放類似的歌曲。",
+        "off": "佇列播完後，音樂就會停止。"
+      },
+      "duplicates": {
+        "blocked": "已在佇列中的歌曲無法再次加入。"
+      },
+      "songLimit": {
+        "10min": "超過 10 分鐘的歌曲無法加入。"
+      },
+      "aloneIsDj": "在語音頻道中單獨和 Bypass 在一起的人會被視為 DJ。"
+    },
+    "warning": {
+      "no_dj_role": "沒有 DJ 身分組：只有管理員（以及單獨和 Bypass 在一起的人）能控制音量、佇列和停止播放。",
+      "empty_role": "目前還沒有人擁有這個身分組。在有人擁有之前，只有管理員（以及單獨和 Bypass 在一起的人）能控制音樂。",
+      "role_count_unknown": "請確認有人擁有這個身分組，否則只有管理員能控制音樂。",
+      "pickRole": "選擇 DJ 身分組",
+      "pickAnother": "選擇其他身分組",
+      "useFriends": "改用「朋友」"
+    },
+    "change": {
+      "autoplay": "佇列播完後自動播放",
+      "preventDuplicates": "阻擋重複歌曲",
+      "maxQueueSize": "佇列上限",
+      "maxSongDuration": "歌曲最長長度",
+      "defaultVolume": "初始音量",
+      "autoLeaveEmpty": "離開沒人的語音頻道",
+      "autoLeaveTimeout": "離開前等待時間",
+      "language": "語言",
+      "allowedTextChannels": "可使用指令的頻道"
+    },
+    "value": {
+      "on": "開啟",
+      "off": "關閉",
+      "default": "預設",
+      "noLimit": "無限制",
+      "song": "1 首歌",
+      "songs": "{count} 首歌",
+      "second": "1 秒",
+      "seconds": "{count} 秒",
+      "minute": "1 分鐘",
+      "minutes": "{count} 分鐘",
+      "hour": "1 小時",
+      "percent": "{value}%",
+      "anyChannel": "任何頻道"
+    },
+    "done": {
+      "heading": "設定完成",
+      "applied": "{guild} 現在使用 {preset} 設定。",
+      "noopHeading": "沒有需要變更的項目",
+      "noop": "已套用：這些本來就是你的設定，所以沒有任何變更。",
+      "roleAdded": "{role} 已設為 DJ 身分組。",
+      "roleSkipped": "{role} 未被加入為 DJ 身分組：這個伺服器已經有 25 個了。請用 /settings 管理。",
+      "firstSong": "播放你的第一首歌：加入語音頻道並輸入 {command}。",
+      "fineTune": "隨時可用 {command} 微調。",
+      "undo": "復原設定"
+    },
+    "undo": {
+      "offer": "{date} 的 {preset} 設定仍可復原。",
+      "offerButton": "復原上次設定",
+      "confirmTitle": "要復原這次設定嗎？",
+      "confirmBody": "設定和權限會回到套用之前的狀態。",
+      "editedSince": "這也會還原 {date} 之後所做的變更。",
+      "confirm": "復原設定",
+      "cancel": "保留",
+      "undoneHeading": "設定已復原",
+      "undone": "一切都已回到之前的狀態。",
+      "none": "目前沒有可復原的設定。",
+      "expired": "這次設定已無法復原：已超過 7 天。",
+      "failed": "復原失敗，沒有任何變更。請再試一次。"
     }
   }
 }

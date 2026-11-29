@@ -1248,7 +1248,8 @@
     "support": "Supportserver",
     "vote": "Stemmen",
     "voiceStatusHint": "Wil je het nummer dat speelt onder de naam van het spraakkanaal zien? [Autoriseer me opnieuw]({url}) om de machtiging Spraakkanaalstatus instellen te geven.",
-    "fleet": "Wil je muziek in meer dan één spraakkanaal tegelijk? Voeg dan ook {bots} toe. Ze zijn gratis en nemen /play over als Bypass bezig is in een ander kanaal."
+    "fleet": "Wil je muziek in meer dan één spraakkanaal tegelijk? Voeg dan ook {bots} toe. Ze zijn gratis en nemen /play over als Bypass bezig is in een ander kanaal.",
+    "setup": "Snelle setup"
   },
   "router": {
     "guildOnly": "Dit commando werkt alleen in een server.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Deze uitnodigingslink is van jou: elke nieuwe server die ermee joint en muziek afspeelt, geeft je {hours} u 24/7 en studiokwaliteit.",
       "referrals": "Servers die je met je link naar Bypass hebt gebracht: **{count}**. Elke nieuwe die muziek afspeelt, geeft je {hours} u 24/7 en studiokwaliteit."
+    }
+  },
+  "setup": {
+    "description": "Snelle setup: wie de muziek bedient, de taal en waar commando's werken",
+    "title": "Snelle setup",
+    "intro": "Duurt ongeveer een minuut. Er verandert niets totdat je op Toepassen drukt.",
+    "progress": "Stap {step} van {total}",
+    "expired": "Deze setup is verlopen — gebruik /setup opnieuw",
+    "notYours": "Deze setup is van iemand anders. Gebruik /setup om je eigen setup te starten.",
+    "adminsOnly": "Alleen serverbeheerders kunnen de setup uitvoeren — vraag er een om op deze knop te drukken of /setup te typen.",
+    "startAgain": "Opnieuw beginnen",
+    "nav": {
+      "back": "Terug",
+      "next": "Volgende",
+      "review": "Wijzigingen bekijken",
+      "backToSummary": "Terug naar het overzicht"
+    },
+    "preset": {
+      "heading": "Hoe moet Bypass hier werken?",
+      "hint": "Kies wat het beste past. Je kunt alles later aanpassen met /settings.",
+      "recommended": "Aanbevolen",
+      "useRecommended": "Aanbevolen gebruiken en afronden",
+      "useRecommendedHint": "Haast? Gebruik de aanbevolen setup {preset}. Je ziet precies wat er verandert voordat er iets wordt opgeslagen.",
+      "friends": {
+        "name": "Vrienden",
+        "blurb": "Iedereen mag alles. Ideaal voor vriendengroepen en kleine servers."
+      },
+      "community": {
+        "name": "Community",
+        "blurb": "Iedereen voegt nummers toe en stemt om over te slaan. DJ's bedienen het volume, de wachtrij en het stoppen."
+      },
+      "djs": {
+        "name": "Alleen DJ's",
+        "blurb": "Alleen DJ's kiezen en bedienen de muziek. Iedereen kan de songteksten nog wel zien."
+      }
+    },
+    "role": {
+      "heading": "Wie zijn je DJ's?",
+      "hint": "DJ's bedienen het volume, overslaan, de wachtrij en het stoppen. Kies de rol die je DJ's hebben.",
+      "placeholder": "Kies een rol",
+      "keeps": "Deze blijven DJ-rollen: {roles}.",
+      "chosen": "Nieuwe DJ-rol: {role}",
+      "alreadyDj": "{role} is al een DJ-rol.",
+      "none": "Geen nieuwe DJ-rol",
+      "noneHint": "Beheerders, en iedereen die alleen is met Bypass, kunnen de muziek nog steeds bedienen.",
+      "members": "{count} leden hebben deze rol.",
+      "member": "1 lid heeft deze rol.",
+      "invalid": "Die rol kan geen DJ-rol zijn: het is @everyone of wordt beheerd door een app. Kies een andere."
+    },
+    "language": {
+      "heading": "In welke taal moet Bypass antwoorden?",
+      "hint": "De berichten van Bypass in Discord gebruiken deze taal.",
+      "placeholder": "Taal",
+      "auto": "De eigen Discord-taal van elk lid (aanbevolen)",
+      "current": "Huidige instelling",
+      "more": "Meer talen: {command}"
+    },
+    "channel": {
+      "heading": "Waar kunnen leden Bypass gebruiken?",
+      "hint": "Commando's die ergens anders worden getypt, worden geweigerd. Mensen met Server beheren worden nooit beperkt.",
+      "now": "Nu: {value}.",
+      "keep": "Zo laten",
+      "any": "Elk kanaal",
+      "only": "Alleen in {channel}",
+      "placeholder": "Of kies één kanaal",
+      "notPostable": "Bypass kan niet posten in {channel}: daar zijn Kanaal bekijken en Berichten versturen nodig. Kies een ander kanaal of laat het zoals het is."
+    },
+    "summary": {
+      "heading": "Dit verandert er",
+      "hint": "Controleer het even. Er wordt niets opgeslagen totdat je op Toepassen drukt.",
+      "choices": "Je keuzes: {choices}",
+      "members": "Wat leden kunnen doen",
+      "warnings": "Voordat je toepast",
+      "changes": "Instellingen die veranderen",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} wordt een DJ-rol. Bestaande DJ-rollen blijven.",
+      "djRoleCap": "{role} kan niet worden toegevoegd: deze server heeft al 25 DJ-rollen.",
+      "noChanges": "Er veranderen geen andere instellingen.",
+      "noop": "Dit zijn al je instellingen: toepassen verandert niets.",
+      "apply": "Setup toepassen",
+      "undoNote": "Je kunt dit 7 dagen lang ongedaan maken.",
+      "failed": "De setup is niet toegepast. Er is niets veranderd. Probeer het opnieuw.",
+      "play": {
+        "everyone": "Iedereen kan nummers toevoegen en pauzeren of hervatten.",
+        "dj": "Alleen DJ's kunnen nummers toevoegen en pauzeren of hervatten."
+      },
+      "skip": {
+        "everyone": "Iedereen kan een nummer overslaan.",
+        "vote": "Leden stemmen om over te slaan: de helft van de luisteraars moet akkoord gaan. DJ's slaan meteen over.",
+        "dj": "Alleen DJ's kunnen nummers overslaan."
+      },
+      "control": {
+        "everyone": "Iedereen kan het volume, de wachtrij en effecten aanpassen, of de muziek stoppen.",
+        "dj": "Alleen DJ's kunnen het volume, de wachtrij en effecten aanpassen, of de muziek stoppen."
+      },
+      "requesterOwn": "Wie een nummer heeft toegevoegd, kan het altijd overslaan.",
+      "autoplay": {
+        "on": "Als de wachtrij leeg is, blijft Bypass vergelijkbare nummers afspelen.",
+        "off": "Als de wachtrij leeg is, stopt de muziek."
+      },
+      "duplicates": {
+        "blocked": "Een nummer dat al in de wachtrij staat, kan niet opnieuw worden toegevoegd."
+      },
+      "songLimit": {
+        "10min": "Nummers langer dan 10 minuten kunnen niet worden toegevoegd."
+      },
+      "aloneIsDj": "Wie alleen is met Bypass in een spraakkanaal, telt als DJ."
+    },
+    "warning": {
+      "no_dj_role": "Geen DJ-rol: alleen beheerders (en wie alleen is met Bypass) bedienen het volume, de wachtrij en het stoppen.",
+      "empty_role": "Nog niemand heeft deze rol — totdat iemand die krijgt, kunnen alleen beheerders (en wie alleen is met Bypass) de muziek bedienen.",
+      "role_count_unknown": "Zorg dat iemand deze rol heeft, anders kunnen alleen beheerders de muziek bedienen.",
+      "pickRole": "Kies een DJ-rol",
+      "pickAnother": "Kies een andere rol",
+      "useFriends": "Gebruik Vrienden"
+    },
+    "change": {
+      "autoplay": "Autoplay als de wachtrij leeg is",
+      "preventDuplicates": "Dubbele nummers blokkeren",
+      "maxQueueSize": "Wachtrijlimiet",
+      "maxSongDuration": "Langste nummer",
+      "defaultVolume": "Startvolume",
+      "autoLeaveEmpty": "Leeg spraakkanaal verlaten",
+      "autoLeaveTimeout": "Wachttijd voor vertrek",
+      "language": "Taal",
+      "allowedTextChannels": "Kanalen voor commando's"
+    },
+    "value": {
+      "on": "Aan",
+      "off": "Uit",
+      "default": "Standaard",
+      "noLimit": "Geen limiet",
+      "song": "1 nummer",
+      "songs": "{count} nummers",
+      "second": "1 seconde",
+      "seconds": "{count} seconden",
+      "minute": "1 minuut",
+      "minutes": "{count} minuten",
+      "hour": "1 uur",
+      "percent": "{value}%",
+      "anyChannel": "Elk kanaal"
+    },
+    "done": {
+      "heading": "Je bent klaar",
+      "applied": "{guild} gebruikt nu de {preset}-instelling.",
+      "noopHeading": "Niets te wijzigen",
+      "noop": "Al toegepast: dit waren al je instellingen, dus er is niets veranderd.",
+      "roleAdded": "{role} is een DJ-rol.",
+      "roleSkipped": "{role} is niet toegevoegd als DJ-rol: deze server heeft er al 25. Beheer ze met /settings.",
+      "firstSong": "Speel je eerste nummer: ga in een spraakkanaal en typ {command}.",
+      "fineTune": "Pas alles op elk moment aan met {command}.",
+      "undo": "Instelling ongedaan maken"
+    },
+    "undo": {
+      "offer": "De {preset}-instelling van {date} kan nog ongedaan worden gemaakt.",
+      "offerButton": "Laatste instelling ongedaan maken",
+      "confirmTitle": "Deze instelling ongedaan maken?",
+      "confirmBody": "Instellingen en rechten worden teruggezet naar hoe ze ervoor waren.",
+      "editedSince": "Dit draait ook wijzigingen terug die na {date} zijn gemaakt.",
+      "confirm": "Ongedaan maken",
+      "cancel": "Behouden",
+      "undoneHeading": "Instelling ongedaan gemaakt",
+      "undone": "Alles is weer zoals het was.",
+      "none": "Er is geen instelling meer om ongedaan te maken.",
+      "expired": "Deze instelling kan niet meer ongedaan worden gemaakt: er zijn meer dan 7 dagen verstreken.",
+      "failed": "Ongedaan maken is mislukt. Er is niets veranderd. Probeer het opnieuw."
     }
   }
 }

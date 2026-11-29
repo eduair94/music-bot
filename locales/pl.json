@@ -1255,7 +1255,8 @@
     "support": "Serwer wsparcia",
     "vote": "Zagłosuj",
     "voiceStatusHint": "Chcesz, aby grający utwór był widoczny pod nazwą kanału głosowego? [Autoryzuj mnie ponownie]({url}), aby nadać uprawnienie Ustawianie statusu kanału głosowego.",
-    "fleet": "Chcesz muzyki na kilku kanałach głosowych naraz? Dodaj też {bots}. Są darmowe i przejmują /play, gdy Bypass jest zajęty na innym kanale."
+    "fleet": "Chcesz muzyki na kilku kanałach głosowych naraz? Dodaj też {bots}. Są darmowe i przejmują /play, gdy Bypass jest zajęty na innym kanale.",
+    "setup": "Szybka konfiguracja"
   },
   "router": {
     "guildOnly": "Ta komenda działa tylko na serwerze.",
@@ -2277,6 +2278,172 @@
     "invite": {
       "personal": "Ten link z zaproszeniem jest twój: każdy nowy serwer, który dołączy przez niego i odtworzy muzykę, daje ci {hours} h trybu 24/7 i jakości studyjnej.",
       "referrals": "Serwery, które przyprowadziłeś do Bypass swoim linkiem: **{count}**. Każdy nowy, który odtworzy muzykę, daje ci {hours} h trybu 24/7 i jakości studyjnej."
+    }
+  },
+  "setup": {
+    "description": "Szybka konfiguracja: kto steruje muzyką, język i gdzie działają komendy",
+    "title": "Szybka konfiguracja",
+    "intro": "Zajmie około minuty. Nic się nie zmieni, dopóki nie klikniesz Zastosuj.",
+    "progress": "Krok {step} z {total}",
+    "expired": "Ta konfiguracja wygasła — użyj ponownie /setup",
+    "notYours": "Ta konfiguracja należy do kogoś innego. Użyj /setup, aby zacząć własną.",
+    "adminsOnly": "Tylko administratorzy serwera mogą przeprowadzić konfigurację — poproś któregoś o kliknięcie tego przycisku lub wpisanie /setup.",
+    "startAgain": "Zacznij od nowa",
+    "nav": {
+      "back": "Wstecz",
+      "next": "Dalej",
+      "review": "Przejrzyj zmiany",
+      "backToSummary": "Wróć do podsumowania"
+    },
+    "preset": {
+      "heading": "Jak Bypass ma tu działać?",
+      "hint": "Wybierz najbliższą opcję. Wszystko możesz później dopracować przez /settings.",
+      "recommended": "Polecane",
+      "useRecommended": "Użyj polecanych i zakończ",
+      "useRecommendedHint": "Spieszysz się? Użyj polecanej konfiguracji {preset}. Zobaczysz dokładnie, co się zmieni, zanim cokolwiek zostanie zapisane.",
+      "friends": {
+        "name": "Znajomi",
+        "blurb": "Każdy może wszystko. Najlepsze dla grup znajomych i małych serwerów."
+      },
+      "community": {
+        "name": "Społeczność",
+        "blurb": "Każdy dodaje utwory i głosuje za pominięciem. DJ-e sterują głośnością, kolejką i zatrzymywaniem."
+      },
+      "djs": {
+        "name": "Tylko DJ-e",
+        "blurb": "Tylko DJ-e wybierają muzykę i nią sterują. Każdy nadal widzi tekst utworu."
+      }
+    },
+    "role": {
+      "heading": "Kto jest twoim DJ-em?",
+      "hint": "DJ-e sterują głośnością, pomijaniem, kolejką i zatrzymywaniem. Wybierz rolę, którą mają twoi DJ-e.",
+      "placeholder": "Wybierz rolę",
+      "keeps": "Te role pozostają rolami DJ: {roles}.",
+      "chosen": "Nowa rola DJ: {role}",
+      "alreadyDj": "{role} jest już rolą DJ.",
+      "none": "Bez nowej roli DJ",
+      "noneHint": "Administratorzy oraz każdy, kto jest sam z Bypass, nadal sterują muzyką.",
+      "members": "Liczba osób z tą rolą: {count}.",
+      "member": "Ma ją 1 osoba.",
+      "invalid": "Ta rola nie może być rolą DJ: to @everyone lub jest zarządzana przez aplikację. Wybierz inną."
+    },
+    "language": {
+      "heading": "W jakim języku Bypass ma odpowiadać?",
+      "hint": "Wiadomości Bypass na Discordzie będą w tym języku.",
+      "placeholder": "Język",
+      "auto": "Język Discorda każdego użytkownika (polecane)",
+      "current": "Obecne ustawienie",
+      "more": "Więcej języków: {command}"
+    },
+    "channel": {
+      "heading": "Gdzie można używać Bypass?",
+      "hint": "Komendy wpisane gdzie indziej zostaną odrzucone. Osoby z uprawnieniem Zarządzanie serwerem nie mają ograniczeń.",
+      "now": "Obecnie: {value}.",
+      "keep": "Zostaw bez zmian",
+      "any": "Dowolny kanał",
+      "only": "Tylko w {channel}",
+      "placeholder": "Albo wybierz jeden kanał",
+      "notPostable": "Bypass nie może pisać w {channel}: potrzebuje tam uprawnień Wyświetlanie kanału i Wysyłanie wiadomości. Wybierz inny kanał albo zostaw bez zmian."
+    },
+    "summary": {
+      "heading": "Oto, co się zmieni",
+      "hint": "Sprawdź wszystko. Nic nie zostanie zapisane, dopóki nie klikniesz Zastosuj.",
+      "choices": "Twoje wybory: {choices}",
+      "members": "Co mogą użytkownicy",
+      "warnings": "Zanim zastosujesz",
+      "changes": "Zmieniane ustawienia",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} staje się rolą DJ. Dotychczasowe role DJ zostają.",
+      "djRoleCap": "Nie można dodać {role}: ten serwer ma już 25 ról DJ.",
+      "noChanges": "Żadne inne ustawienia się nie zmieniają.",
+      "noop": "To już są twoje ustawienia: zastosowanie niczego nie zmieni.",
+      "apply": "Zastosuj",
+      "undoNote": "Możesz to cofnąć przez 7 dni.",
+      "failed": "Konfiguracja nie została zastosowana. Nic nie zmieniono. Spróbuj ponownie.",
+      "play": {
+        "everyone": "Każdy może dodawać utwory oraz je pauzować i wznawiać.",
+        "dj": "Tylko DJ-e mogą dodawać utwory oraz je pauzować i wznawiać."
+      },
+      "skip": {
+        "everyone": "Każdy może pominąć utwór.",
+        "vote": "Pominięcie przez głosowanie: zgodzić się musi połowa słuchaczy. DJ-e pomijają od razu.",
+        "dj": "Tylko DJ-e mogą pomijać utwory."
+      },
+      "control": {
+        "everyone": "Każdy może zmieniać głośność, kolejkę i efekty lub zatrzymać muzykę.",
+        "dj": "Tylko DJ-e mogą zmieniać głośność, kolejkę i efekty lub zatrzymać muzykę."
+      },
+      "requesterOwn": "Osoba, która dodała utwór, zawsze może go pominąć.",
+      "autoplay": {
+        "on": "Gdy kolejka się skończy, Bypass gra dalej podobne utwory.",
+        "off": "Gdy kolejka się skończy, muzyka się zatrzymuje."
+      },
+      "duplicates": {
+        "blocked": "Utworu, który już jest w kolejce, nie można dodać ponownie."
+      },
+      "songLimit": {
+        "10min": "Nie można dodawać utworów dłuższych niż 10 minut."
+      },
+      "aloneIsDj": "Każdy, kto jest sam z Bypass na kanale głosowym, liczy się jako DJ."
+    },
+    "warning": {
+      "no_dj_role": "Brak roli DJ: głośnością, kolejką i zatrzymywaniem będą sterować tylko administratorzy (i każdy, kto jest sam z Bypass).",
+      "empty_role": "Nikt jeszcze nie ma tej roli — dopóki ktoś jej nie dostanie, muzyką mogą sterować tylko administratorzy (i każdy, kto jest sam z Bypass).",
+      "role_count_unknown": "Upewnij się, że ktoś ma tę rolę, inaczej muzyką będą sterować tylko administratorzy.",
+      "pickRole": "Wybierz rolę DJ",
+      "pickAnother": "Wybierz inną rolę",
+      "useFriends": "Użyj trybu Znajomi"
+    },
+    "change": {
+      "autoplay": "Autoodtwarzanie po końcu kolejki",
+      "preventDuplicates": "Blokuj duplikaty utworów",
+      "maxQueueSize": "Limit kolejki",
+      "maxSongDuration": "Maks. długość utworu",
+      "defaultVolume": "Głośność początkowa",
+      "autoLeaveEmpty": "Opuszczaj pusty kanał głosowy",
+      "autoLeaveTimeout": "Czas przed wyjściem",
+      "language": "Język",
+      "allowedTextChannels": "Kanały dla komend"
+    },
+    "value": {
+      "on": "Wł.",
+      "off": "Wył.",
+      "default": "Domyślne",
+      "noLimit": "Bez limitu",
+      "song": "1 utwór",
+      "songs": "Utwory: {count}",
+      "second": "1 sekunda",
+      "seconds": "Sekundy: {count}",
+      "minute": "1 minuta",
+      "minutes": "Minuty: {count}",
+      "hour": "1 godzina",
+      "percent": "{value}%",
+      "anyChannel": "Dowolny kanał"
+    },
+    "done": {
+      "heading": "Gotowe!",
+      "applied": "{guild} korzysta teraz z konfiguracji {preset}.",
+      "noopHeading": "Nic do zmiany",
+      "noop": "Już zastosowano: to były już Twoje ustawienia, więc nic się nie zmieniło.",
+      "roleAdded": "{role} jest rolą DJ-a.",
+      "roleSkipped": "Nie dodano {role} jako roli DJ-a: ten serwer ma już 25 takich ról. Zarządzaj nimi przez /settings.",
+      "firstSong": "Zagraj pierwszy utwór: dołącz do kanału głosowego i wpisz {command}.",
+      "fineTune": "Dostosuj wszystko w dowolnej chwili za pomocą {command}.",
+      "undo": "Cofnij konfigurację"
+    },
+    "undo": {
+      "offer": "Konfigurację {preset} z {date} nadal można cofnąć.",
+      "offerButton": "Cofnij ostatnią konfigurację",
+      "confirmTitle": "Cofnąć tę konfigurację?",
+      "confirmBody": "Ustawienia i uprawnienia wrócą do stanu sprzed niej.",
+      "editedSince": "To cofnie też zmiany wprowadzone po {date}.",
+      "confirm": "Cofnij konfigurację",
+      "cancel": "Zostaw",
+      "undoneHeading": "Konfiguracja cofnięta",
+      "undone": "Wszystko wróciło do poprzedniego stanu.",
+      "none": "Nie ma już konfiguracji do cofnięcia.",
+      "expired": "Tej konfiguracji nie można już cofnąć: minęło ponad 7 dni.",
+      "failed": "Nie udało się cofnąć. Nic nie zostało zmienione. Spróbuj ponownie."
     }
   }
 }

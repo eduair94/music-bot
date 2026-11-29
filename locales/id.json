@@ -1248,7 +1248,8 @@
     "support": "Server dukungan",
     "vote": "Vote",
     "voiceStatusHint": "Mau lagu yang sedang diputar tampil di bawah nama voice channel? [Otorisasi ulang aku]({url}) untuk memberi izin Set Voice Channel Status.",
-    "fleet": "Mau musik di lebih dari satu voice channel sekaligus? Tambahkan juga {bots}. Gratis, dan mereka akan mengambil alih /play saat Bypass sedang sibuk di channel lain."
+    "fleet": "Mau musik di lebih dari satu voice channel sekaligus? Tambahkan juga {bots}. Gratis, dan mereka akan mengambil alih /play saat Bypass sedang sibuk di channel lain.",
+    "setup": "Pengaturan cepat"
   },
   "router": {
     "guildOnly": "Perintah ini hanya bisa digunakan di server.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Link undangan ini milikmu: setiap server baru yang bergabung lewat link ini dan memutar musik memberimu {hours} jam 24/7 dan kualitas studio.",
       "referrals": "Server yang kamu bawa ke Bypass lewat link-mu: **{count}**. Setiap server baru yang memutar musik memberimu {hours} jam 24/7 dan kualitas studio."
+    }
+  },
+  "setup": {
+    "description": "Pengaturan cepat: siapa yang mengontrol musik, bahasa, dan di mana perintah bisa dipakai",
+    "title": "Pengaturan cepat",
+    "intro": "Sekitar satu menit. Tidak ada yang berubah sampai kamu menekan Terapkan.",
+    "progress": "Langkah {step} dari {total}",
+    "expired": "Pengaturan ini sudah kedaluwarsa — jalankan /setup lagi",
+    "notYours": "Pengaturan ini milik orang lain. Jalankan /setup untuk memulai milikmu sendiri.",
+    "adminsOnly": "Hanya admin server yang bisa menjalankan pengaturan — minta salah satu admin menekan tombol ini atau mengetik /setup.",
+    "startAgain": "Mulai lagi",
+    "nav": {
+      "back": "Kembali",
+      "next": "Lanjut",
+      "review": "Tinjau perubahan",
+      "backToSummary": "Kembali ke ringkasan"
+    },
+    "preset": {
+      "heading": "Bagaimana Bypass sebaiknya bekerja di sini?",
+      "hint": "Pilih yang paling cocok. Kamu bisa menyesuaikan semuanya nanti dengan /settings.",
+      "recommended": "Disarankan",
+      "useRecommended": "Pakai yang disarankan dan selesai",
+      "useRecommendedHint": "Buru-buru? Pakai pengaturan {preset} yang disarankan. Kamu akan melihat persis apa yang berubah sebelum apa pun disimpan.",
+      "friends": {
+        "name": "Teman",
+        "blurb": "Semua orang bisa melakukan semuanya. Cocok untuk grup teman dan server kecil."
+      },
+      "community": {
+        "name": "Komunitas",
+        "blurb": "Semua orang bisa menambah lagu dan voting untuk skip. DJ mengontrol volume, antrean, dan menghentikan musik."
+      },
+      "djs": {
+        "name": "Khusus DJ",
+        "blurb": "Hanya DJ yang memilih dan mengontrol musik. Semua orang tetap bisa melihat lirik."
+      }
+    },
+    "role": {
+      "heading": "Siapa DJ-mu?",
+      "hint": "DJ mengontrol volume, skip, antrean, dan menghentikan musik. Pilih role yang dimiliki DJ-mu.",
+      "placeholder": "Pilih role",
+      "keeps": "Role ini tetap jadi role DJ: {roles}.",
+      "chosen": "Role DJ baru: {role}",
+      "alreadyDj": "{role} sudah menjadi role DJ.",
+      "none": "Tanpa role DJ baru",
+      "noneHint": "Admin, dan siapa pun yang sendirian bersama Bypass, tetap mengontrol musik.",
+      "members": "{count} anggota memilikinya.",
+      "member": "1 anggota memilikinya.",
+      "invalid": "Role itu tidak bisa jadi role DJ: role itu @everyone atau dikelola oleh aplikasi. Pilih role lain."
+    },
+    "language": {
+      "heading": "Bypass sebaiknya membalas dalam bahasa apa?",
+      "hint": "Pesan Bypass di Discord memakai bahasa ini.",
+      "placeholder": "Bahasa",
+      "auto": "Bahasa Discord masing-masing anggota (disarankan)",
+      "current": "Pengaturan saat ini",
+      "more": "Bahasa lainnya: {command}"
+    },
+    "channel": {
+      "heading": "Di mana anggota bisa memakai Bypass?",
+      "hint": "Perintah yang diketik di tempat lain akan ditolak. Orang dengan izin Manage Server tidak pernah dibatasi.",
+      "now": "Saat ini: {value}.",
+      "keep": "Biarkan seperti sekarang",
+      "any": "Channel mana saja",
+      "only": "Hanya di {channel}",
+      "placeholder": "Atau pilih satu channel",
+      "notPostable": "Bypass tidak bisa mengirim pesan di {channel}: butuh izin View Channel dan Send Messages di sana. Pilih channel lain, atau biarkan seperti sekarang."
+    },
+    "summary": {
+      "heading": "Ini yang akan berubah",
+      "hint": "Periksa dulu. Tidak ada yang disimpan sampai kamu menekan Terapkan.",
+      "choices": "Pilihanmu: {choices}",
+      "members": "Yang bisa dilakukan anggota",
+      "warnings": "Sebelum kamu menerapkan",
+      "changes": "Pengaturan yang berubah",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} menjadi role DJ. Role DJ yang sudah ada tetap.",
+      "djRoleCap": "{role} tidak bisa ditambahkan: server ini sudah punya 25 role DJ.",
+      "noChanges": "Tidak ada pengaturan lain yang berubah.",
+      "noop": "Ini sudah pengaturanmu saat ini: menerapkannya tidak mengubah apa pun.",
+      "apply": "Terapkan pengaturan",
+      "undoNote": "Kamu bisa membatalkan ini selama 7 hari.",
+      "failed": "Pengaturan tidak diterapkan. Tidak ada yang berubah. Coba lagi.",
+      "play": {
+        "everyone": "Semua orang bisa menambah lagu serta menjeda atau melanjutkannya.",
+        "dj": "Hanya DJ yang bisa menambah lagu serta menjeda atau melanjutkannya."
+      },
+      "skip": {
+        "everyone": "Siapa pun bisa skip lagu.",
+        "vote": "Anggota voting untuk skip: separuh pendengar harus setuju. DJ bisa langsung skip.",
+        "dj": "Hanya DJ yang bisa skip lagu."
+      },
+      "control": {
+        "everyone": "Siapa pun bisa mengubah volume, antrean, dan efek, atau menghentikan musik.",
+        "dj": "Hanya DJ yang bisa mengubah volume, antrean, dan efek, atau menghentikan musik."
+      },
+      "requesterOwn": "Siapa pun yang menambahkan lagu selalu bisa skip lagu itu.",
+      "autoplay": {
+        "on": "Saat antrean habis, Bypass terus memutar lagu yang mirip.",
+        "off": "Saat antrean habis, musik berhenti."
+      },
+      "duplicates": {
+        "blocked": "Lagu yang sudah ada di antrean tidak bisa ditambahkan lagi."
+      },
+      "songLimit": {
+        "10min": "Lagu yang lebih dari 10 menit tidak bisa ditambahkan."
+      },
+      "aloneIsDj": "Siapa pun yang sendirian bersama Bypass di voice channel dianggap DJ."
+    },
+    "warning": {
+      "no_dj_role": "Tanpa role DJ: hanya admin (dan siapa pun yang sendirian bersama Bypass) yang akan mengontrol volume, antrean, dan menghentikan musik.",
+      "empty_role": "Belum ada yang punya role ini — sampai ada, hanya admin (dan siapa pun yang sendirian bersama Bypass) yang bisa mengontrol musik.",
+      "role_count_unknown": "Pastikan ada yang punya role ini, atau hanya admin yang akan mengontrol musik.",
+      "pickRole": "Pilih role DJ",
+      "pickAnother": "Pilih role lain",
+      "useFriends": "Pakai Teman saja"
+    },
+    "change": {
+      "autoplay": "Autoplay saat antrean habis",
+      "preventDuplicates": "Blokir lagu duplikat",
+      "maxQueueSize": "Batas antrean",
+      "maxSongDuration": "Durasi lagu maksimum",
+      "defaultVolume": "Volume awal",
+      "autoLeaveEmpty": "Keluar dari voice channel kosong",
+      "autoLeaveTimeout": "Tunggu sebelum keluar",
+      "language": "Bahasa",
+      "allowedTextChannels": "Channel untuk perintah"
+    },
+    "value": {
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "default": "Default",
+      "noLimit": "Tanpa batas",
+      "song": "1 lagu",
+      "songs": "{count} lagu",
+      "second": "1 detik",
+      "seconds": "{count} detik",
+      "minute": "1 menit",
+      "minutes": "{count} menit",
+      "hour": "1 jam",
+      "percent": "{value}%",
+      "anyChannel": "Channel mana saja"
+    },
+    "done": {
+      "heading": "Pengaturan selesai",
+      "applied": "{guild} sekarang memakai pengaturan {preset}.",
+      "noopHeading": "Tidak ada yang diubah",
+      "noop": "Sudah diterapkan: ini memang sudah pengaturanmu, jadi tidak ada yang berubah.",
+      "roleAdded": "{role} sekarang jadi role DJ.",
+      "roleSkipped": "{role} tidak ditambahkan sebagai role DJ: server ini sudah punya 25. Kelola lewat /settings.",
+      "firstSong": "Putar lagu pertamamu: masuk ke voice channel lalu ketik {command}.",
+      "fineTune": "Sesuaikan kapan saja dengan {command}.",
+      "undo": "Batalkan pengaturan"
+    },
+    "undo": {
+      "offer": "Pengaturan {preset} dari {date} masih bisa dibatalkan.",
+      "offerButton": "Batalkan pengaturan terakhir",
+      "confirmTitle": "Batalkan pengaturan ini?",
+      "confirmBody": "Pengaturan dan izin akan kembali seperti sebelumnya.",
+      "editedSince": "Ini juga membatalkan perubahan yang dibuat setelah {date}.",
+      "confirm": "Batalkan pengaturan",
+      "cancel": "Biarkan saja",
+      "undoneHeading": "Pengaturan dibatalkan",
+      "undone": "Semuanya sudah kembali seperti sebelumnya.",
+      "none": "Sudah tidak ada pengaturan yang bisa dibatalkan.",
+      "expired": "Pengaturan ini sudah tidak bisa dibatalkan: sudah lewat lebih dari 7 hari.",
+      "failed": "Pembatalan gagal. Tidak ada yang diubah. Coba lagi."
     }
   }
 }

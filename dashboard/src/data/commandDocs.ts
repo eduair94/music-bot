@@ -1063,6 +1063,58 @@ export const commandDocs: CommandDoc[] = [
       "Each bot's player page on the web dashboard has a Recently played list: the server's last eight songs, each with a Play again button for that bot.",
     related: ["queue", "play", "nowplaying"],
   },
+
+  {
+    slug: "setup",
+    command: "/setup",
+    title: "/setup command: set up Bypass in about a minute",
+    description:
+      "Set up Bypass in about a minute with /setup: pick who controls the music, a DJ role, the language and a channel, review the changes, and undo for 7 days.",
+    summary: "Quick setup: who controls the music, the DJ role, the language and where commands work.",
+    usage: "/setup",
+    intro: [
+      "`/setup` walks a server admin through the choices that matter most when Bypass joins a server, in about a minute, in a message only that admin can see. You pick a preset (Friends, Community or DJs only), the DJ role for the two presets that use one, the language Bypass replies in, and whether commands work in any channel or in just one. Nothing is saved until you press Apply, and the last screen lists every setting that will change.",
+      "Friends lets everyone do everything and keeps autoplay on. Community lets everyone add songs and vote to skip (half the listeners must agree), while DJs control the volume, the queue, the effects and stopping, duplicate songs are blocked and songs over 10 minutes are refused. DJs only makes every control DJ-only, adding songs included, and everyone can still see the lyrics. In a hurry, Use recommended and finish jumps to the summary with the preset Bypass suggests: Community for a server of more than 30 members that already has a DJ role, Friends otherwise.",
+      "The same quick setup is the ⚡ Quick setup button on the welcome message Bypass posts when it joins a server, and a page on the web dashboard. Applying it is undoable for 7 days.",
+    ],
+    options: [],
+    examples: [
+      {
+        input: "/setup",
+        result:
+          "Opens the setup privately. Pick Community, choose the DJ role from the list, keep the language and the channels, and the summary shows each setting that changes. Press Apply to save it.",
+      },
+      {
+        input: "/setup",
+        result:
+          "Press Use recommended and finish on the first screen to jump to the summary of the suggested setup, with your language and channels left as they are, then Apply.",
+      },
+      {
+        input: "/setup",
+        result:
+          "Within 7 days of a setup, the first screen offers Undo last setup, which puts the settings and permissions back as they were before it.",
+      },
+    ],
+    permissions: [
+      "It needs the Manage Server permission by default (set on the command in Discord, where admins can change who may use it under Server Settings, Integrations). Other members don't see it.",
+      "Bypass also checks the server's Settings permission rule, the one that decides who may change settings on the web dashboard. A member who doesn't pass it, including anyone who presses the Quick setup button on the welcome message, gets a private note that only server admins can run setup.",
+      "Only the member who started a setup can use its buttons. The message stops working after 10 minutes without a click; run `/setup` again to start over.",
+    ],
+    premium: "Not needed.",
+    limits: [
+      "Nothing is saved until Apply. If the setup matches your current settings, Apply changes nothing and any earlier undo stays available.",
+      "It never changes who may use the settings, the allow and deny lists, blocked users, 24/7 mode or which voice channels each Bypass bot may use. It never removes a DJ role: the one you choose is added to the existing ones, up to the limit of 25.",
+      "The starting volume is 80 for Friends and 70 for the other presets, and never above the server's maximum volume.",
+      "Bypass warns you before Apply when a preset that needs DJs has no DJ role, or when nobody has the role you picked. Warnings never block Apply.",
+      "The channel step offers only text channels where Bypass can see and post. People with Manage Server are never limited by it.",
+      "The language list shows the most-used languages and Each member's own Discord language; `/settings language` has them all.",
+      "Undo goes back one level: it restores everything from before the last setup, and warns you when settings were changed after it. It is available for 7 days.",
+      "Cooldown: 3 seconds per member.",
+    ],
+    dashboard:
+      "The web dashboard has the same quick setup at /servers/<server id>/setup: the same three presets, the same summary before Apply and the same 7-day undo.",
+    related: ["voteskip", "autoplay", "volume"],
+  },
 ];
 
 /** Command → page slug, small enough to hand to client components. */

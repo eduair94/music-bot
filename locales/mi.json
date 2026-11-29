@@ -1248,7 +1248,8 @@
     "support": "Tūmau tautoko",
     "vote": "Pōti",
     "voiceStatusHint": "Kei te hiahia koe kia whakaaturia te waiata e pūrei ana i raro i te ingoa o te hongere reo? [Whakamana anō i ahau]({url}) kia whakaaetia te mana Set Voice Channel Status.",
-    "fleet": "Kei te hiahia waiata koe i ngā hongere reo maha i te wā kotahi? Tāpirihia hoki a {bots}. He kore utu rātou, ā, ka riro mā rātou te /play ina pukumahi a Bypass i tētahi atu hongere."
+    "fleet": "Kei te hiahia waiata koe i ngā hongere reo maha i te wā kotahi? Tāpirihia hoki a {bots}. He kore utu rātou, ā, ka riro mā rātou te /play ina pukumahi a Bypass i tētahi atu hongere.",
+    "setup": "Tatūnga tere"
   },
   "router": {
     "guildOnly": "Ka mahi noa tēnei tono i roto i tētahi tūmau.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Nōu tēnei hono pōwhiri: ia tūmau hou ka uru mai mā konei, ā, ka whakatangi puoro, ka whiwhi koe i te {hours} h o te 24/7 me te kounga taiwhanga.",
       "referrals": "Ngā tūmau i kawea mai e koe ki Bypass mā tō hono: **{count}**. Ia tūmau hou ka whakatangi puoro, ka whiwhi koe i te {hours} h o te 24/7 me te kounga taiwhanga."
+    }
+  },
+  "setup": {
+    "description": "Tatūnga tere: ko wai ka whakahaere i te puoro, te reo, me te wāhi e mahi ai ngā tono",
+    "title": "Tatūnga tere",
+    "intro": "Kotahi meneti pea. Kāore he mea e huri kia pēhi rā anō koe i te Whakahāngai.",
+    "progress": "Hipanga {step} o {total}",
+    "expired": "Kua pau te wā o tēnei tatūnga — whakahaerehia anō te /setup",
+    "notYours": "Nā tētahi atu tēnei tatūnga. Whakahaerehia te /setup kia tīmata i tōu ake.",
+    "adminsOnly": "Mā ngā kaiwhakahaere tūmau anake e whakahaere te tatūnga — tonoa tētahi kia pēhi i tēnei pātene, kia patopato rānei i te /setup.",
+    "startAgain": "Tīmata anō",
+    "nav": {
+      "back": "Hoki",
+      "next": "Panuku",
+      "review": "Arotake i ngā panoni",
+      "backToSummary": "Hoki ki te whakarāpopototanga"
+    },
+    "preset": {
+      "heading": "Me pēhea a Bypass e mahi ai i konei?",
+      "hint": "Kōwhiria te mea tata rawa. Ka taea e koe te whakatika i ngā mea katoa ā muri ake mā te /settings.",
+      "recommended": "E tūtohutia ana",
+      "useRecommended": "Whakamahia te mea e tūtohutia ana, ka oti",
+      "useRecommendedHint": "E hohoro ana koe? Whakamahia te tatūnga {preset} e tūtohutia ana. Ka kite koe i ngā panoni katoa i mua i te tiakitanga.",
+      "friends": {
+        "name": "Hoa",
+        "blurb": "Ka taea e te katoa ngā mea katoa. He pai mō ngā rōpū hoa me ngā tūmau iti."
+      },
+      "community": {
+        "name": "Hapori",
+        "blurb": "Ka tāpiri te katoa i ngā waiata, ka pōti kia peke. Mā ngā DJ e whakahaere te rahi oro, te rārangi me te whakamutu."
+      },
+      "djs": {
+        "name": "Ngā DJ anake",
+        "blurb": "Mā ngā DJ anake e kōwhiri, e whakahaere te puoro. Ka kite tonu te katoa i ngā kupu waiata."
+      }
+    },
+    "role": {
+      "heading": "Ko wai ō DJ?",
+      "hint": "Mā ngā DJ e whakahaere te rahi oro, te peke, te rārangi me te whakamutu. Kōwhiria te tūranga kei ō DJ.",
+      "placeholder": "Kōwhiria he tūranga",
+      "keeps": "Ka noho tonu ēnei hei tūranga DJ: {roles}.",
+      "chosen": "Tūranga DJ hou: {role}",
+      "alreadyDj": "He tūranga DJ kē a {role}.",
+      "none": "Kāore he tūranga DJ hou",
+      "noneHint": "Ka whakahaere tonu ngā kaiwhakahaere, me te tangata ko ia anake me Bypass, i te puoro.",
+      "members": "Kei te {count} mema.",
+      "member": "Kei te 1 mema.",
+      "invalid": "Kāore e taea taua tūranga hei tūranga DJ: ko @everyone, nā tētahi taupānga rānei e whakahaere. Kōwhiria tētahi atu."
+    },
+    "language": {
+      "heading": "Me whakautu a Bypass i tēhea reo?",
+      "hint": "Ka whakamahia tēnei reo e ngā karere a Bypass i Discord.",
+      "placeholder": "Reo",
+      "auto": "Te reo Discord o ia mema (e tūtohutia ana)",
+      "current": "Tautuhinga o nāianei",
+      "more": "Ētahi atu reo: {command}"
+    },
+    "channel": {
+      "heading": "Ka taea e ngā mema te whakamahi i a Bypass ki hea?",
+      "hint": "Ka whakakāhoretia ngā tono ka patopatohia ki wāhi kē. Kāore e herea te hunga kei a rātou te Manage Server.",
+      "now": "I nāianei: {value}.",
+      "keep": "Waiho kia pērā tonu",
+      "any": "Ko tētahi hongere",
+      "only": "I {channel} anake",
+      "placeholder": "Kōwhiria rānei kotahi hongere",
+      "notPostable": "Kāore e taea e Bypass te tuku ki {channel}: me whai View Channel me Send Messages ki reira. Kōwhiria tētahi atu hongere, waiho rānei kia pērā tonu."
+    },
+    "summary": {
+      "heading": "Anei ngā panoni",
+      "hint": "Tirohia. Kāore he mea e tiakina kia pēhi rā anō koe i te Whakahāngai.",
+      "choices": "Ō kōwhiringa: {choices}",
+      "members": "Ngā mea ka taea e ngā mema",
+      "warnings": "I mua i tō whakahāngai",
+      "changes": "Ngā tautuhinga ka panoni",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "Ka noho a {role} hei tūranga DJ. Ka noho tonu ngā tūranga DJ o mua.",
+      "djRoleCap": "Kāore e taea te tāpiri i a {role}: kua 25 kē ngā tūranga DJ o tēnei tūmau.",
+      "noChanges": "Kāore he tautuhinga kē atu e panoni.",
+      "noop": "Koinei kē ō tautuhinga: kāore he mea e panoni mēnā ka whakahāngai.",
+      "apply": "Whakahāngai i te tatūnga",
+      "undoNote": "Ka taea e koe te wetekina i tēnei mō ngā rā 7.",
+      "failed": "Kāore i whakahāngaitia te tatūnga. Kāore he mea i panoni. Whakamātau anō.",
+      "play": {
+        "everyone": "Ka taea e te katoa te tāpiri waiata, te whakatārewa, te haere tonu rānei.",
+        "dj": "Mā ngā DJ anake e tāpiri waiata, e whakatārewa, e haere tonu rānei."
+      },
+      "skip": {
+        "everyone": "Ka taea e te katoa te peke i tētahi waiata.",
+        "vote": "Ka pōti ngā mema kia peke: me whakaae te haurua o ngā kaiwhakarongo. Ka peke tonu ngā DJ.",
+        "dj": "Mā ngā DJ anake e peke ngā waiata."
+      },
+      "control": {
+        "everyone": "Ka taea e te katoa te huri i te rahi oro, te rārangi me ngā pānga, te whakamutu rānei i te puoro.",
+        "dj": "Mā ngā DJ anake e huri te rahi oro, te rārangi me ngā pānga, e whakamutu rānei i te puoro."
+      },
+      "requesterOwn": "Ka taea tonu e te tangata nāna i tāpiri te waiata te peke.",
+      "autoplay": {
+        "on": "Ka pau te rārangi, ka purei tonu a Bypass i ngā waiata ōrite.",
+        "off": "Ka pau te rārangi, ka mutu te puoro."
+      },
+      "duplicates": {
+        "blocked": "Kāore e taea te tāpiri anō i tētahi waiata kei te rārangi kē."
+      },
+      "songLimit": {
+        "10min": "Kāore e taea te tāpiri i ngā waiata neke atu i te 10 meneti."
+      },
+      "aloneIsDj": "Ko te tangata ko ia anake me Bypass i tētahi hongere reo, ka kīia he DJ."
+    },
+    "warning": {
+      "no_dj_role": "Kāore he tūranga DJ: mā ngā kaiwhakahaere anake (me te tangata ko ia anake me Bypass) e whakahaere te rahi oro, te rārangi me te whakamutu.",
+      "empty_role": "Kāore anō tētahi kia whiwhi i tēnei tūranga — kia whiwhi rā anō tētahi, mā ngā kaiwhakahaere anake (me te tangata ko ia anake me Bypass) e whakahaere te puoro.",
+      "role_count_unknown": "Kia mōhio kei tētahi tēnei tūranga, kei mā ngā kaiwhakahaere anake e whakahaere te puoro.",
+      "pickRole": "Kōwhiria he tūranga DJ",
+      "pickAnother": "Kōwhiria tētahi atu tūranga",
+      "useFriends": "Whakamahia te Hoa"
+    },
+    "change": {
+      "autoplay": "Purei aunoa ina pau te rārangi",
+      "preventDuplicates": "Ārai i ngā waiata tārua",
+      "maxQueueSize": "Tepe rārangi",
+      "maxSongDuration": "Waiata roa rawa",
+      "defaultVolume": "Rahi oro tīmata",
+      "autoLeaveEmpty": "Wehe i te hongere reo kau",
+      "autoLeaveTimeout": "Tatari i mua i te wehe",
+      "language": "Reo",
+      "allowedTextChannels": "Ngā hongere mō ngā tono"
+    },
+    "value": {
+      "on": "Kā",
+      "off": "Weto",
+      "default": "Taunoa",
+      "noLimit": "Kāore he tepe",
+      "song": "1 waiata",
+      "songs": "{count} waiata",
+      "second": "1 hēkona",
+      "seconds": "{count} hēkona",
+      "minute": "1 meneti",
+      "minutes": "{count} meneti",
+      "hour": "1 haora",
+      "percent": "{value}%",
+      "anyChannel": "Tētahi hongere"
+    },
+    "done": {
+      "heading": "Kua rite koe",
+      "applied": "Kei te whakamahi a {guild} i te tatūnga {preset} ināianei.",
+      "noopHeading": "Kāore he mea hei huri",
+      "noop": "Kua whakahaerehia kē: ko ēnei kē ō tautuhinga, nō reira kāore i huri tētahi mea.",
+      "roleAdded": "He tūranga DJ a {role}.",
+      "roleSkipped": "Kāore a {role} i tāpiritia hei tūranga DJ: e 25 kē ō tēnei tūmau. Whakahaerehia ki /settings.",
+      "firstSong": "Pūrei i tō waiata tuatahi: uru atu ki tētahi hongere reo, ka patopato i {command}.",
+      "fineTune": "Whakatikahia āhea rānei ki {command}.",
+      "undo": "Wetekia te tatūnga"
+    },
+    "undo": {
+      "offer": "Ka taea tonu te weteki i te tatūnga {preset} o {date}.",
+      "offerButton": "Wetekia te tatūnga whakamutunga",
+      "confirmTitle": "Me weteki tēnei tatūnga?",
+      "confirmBody": "Ka hoki ngā tautuhinga me ngā whakaaetanga ki tō rātou āhua i mua.",
+      "editedSince": "Ka whakahokia anō hoki ngā panonitanga i muri i {date}.",
+      "confirm": "Wetekia te tatūnga",
+      "cancel": "Waiho",
+      "undoneHeading": "Kua wetekia te tatūnga",
+      "undone": "Kua hoki ngā mea katoa ki tō rātou āhua i mua.",
+      "none": "Kāore he tatūnga hei weteki.",
+      "expired": "Kāore e taea te weteki i tēnei tatūnga: neke atu i te 7 rā kua pahure.",
+      "failed": "Kāore i tutuki te weteki. Kāore he mea i huri. Whakamātau anō."
     }
   }
 }

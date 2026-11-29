@@ -1248,7 +1248,8 @@
     "support": "Supportserver",
     "vote": "Rösta",
     "voiceStatusHint": "Vill du att låten som spelas visas under röstkanalens namn? [Auktorisera mig igen]({url}) för att ge behörigheten Ange röstkanalstatus.",
-    "fleet": "Vill du ha musik i mer än en röstkanal samtidigt? Lägg till {bots} också. De är gratis och tar över /play när Bypass är upptagen i en annan kanal."
+    "fleet": "Vill du ha musik i mer än en röstkanal samtidigt? Lägg till {bots} också. De är gratis och tar över /play när Bypass är upptagen i en annan kanal.",
+    "setup": "Snabbinställning"
   },
   "router": {
     "guildOnly": "Det här kommandot fungerar bara på en server.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Den här inbjudningslänken är din: varje ny server som går med via den och spelar musik ger dig {hours} h 24/7 och studiokvalitet.",
       "referrals": "Servrar du har tagit till Bypass med din länk: **{count}**. Varje ny som spelar musik ger dig {hours} h 24/7 och studiokvalitet."
+    }
+  },
+  "setup": {
+    "description": "Snabbinställning: vem som styr musiken, språket och var kommandon fungerar",
+    "title": "Snabbinställning",
+    "intro": "Tar ungefär en minut. Inget ändras förrän du trycker på Verkställ.",
+    "progress": "Steg {step} av {total}",
+    "expired": "Den här inställningen har gått ut — kör /setup igen",
+    "notYours": "Den här inställningen tillhör någon annan. Kör /setup för att starta din egen.",
+    "adminsOnly": "Bara serveradmins kan köra inställningen — be någon av dem trycka på knappen eller skriva /setup.",
+    "startAgain": "Börja om",
+    "nav": {
+      "back": "Tillbaka",
+      "next": "Nästa",
+      "review": "Granska ändringar",
+      "backToSummary": "Tillbaka till sammanfattningen"
+    },
+    "preset": {
+      "heading": "Hur ska Bypass fungera här?",
+      "hint": "Välj det som passar bäst. Du kan finjustera allt senare med /settings.",
+      "recommended": "Rekommenderas",
+      "useRecommended": "Använd rekommenderat och slutför",
+      "useRecommendedHint": "Bråttom? Använd den rekommenderade inställningen {preset}. Du ser exakt vad som ändras innan något sparas.",
+      "friends": {
+        "name": "Vänner",
+        "blurb": "Alla kan göra allt. Bäst för kompisgäng och små servrar."
+      },
+      "community": {
+        "name": "Community",
+        "blurb": "Alla lägger till låtar och röstar för att hoppa över. DJ:s styr volymen, kön och stopp."
+      },
+      "djs": {
+        "name": "Bara DJ:s",
+        "blurb": "Bara DJ:s väljer och styr musiken. Alla kan fortfarande se låttexterna."
+      }
+    },
+    "role": {
+      "heading": "Vilka är dina DJ:s?",
+      "hint": "DJ:s styr volymen, överhoppning, kön och stopp. Välj rollen som dina DJ:s har.",
+      "placeholder": "Välj en roll",
+      "keeps": "Dessa förblir DJ-roller: {roles}.",
+      "chosen": "Ny DJ-roll: {role}",
+      "alreadyDj": "{role} är redan en DJ-roll.",
+      "none": "Ingen ny DJ-roll",
+      "noneHint": "Admins, och alla som är ensamma med Bypass, styr fortfarande musiken.",
+      "members": "{count} medlemmar har den.",
+      "member": "1 medlem har den.",
+      "invalid": "Den rollen kan inte vara en DJ-roll: den är @everyone eller hanteras av en app. Välj en annan."
+    },
+    "language": {
+      "heading": "Vilket språk ska Bypass svara på?",
+      "hint": "Bypass meddelanden i Discord använder det här språket.",
+      "placeholder": "Språk",
+      "auto": "Varje medlems eget Discord-språk (rekommenderas)",
+      "current": "Nuvarande inställning",
+      "more": "Fler språk: {command}"
+    },
+    "channel": {
+      "heading": "Var kan medlemmar använda Bypass?",
+      "hint": "Kommandon som skrivs någon annanstans nekas. Personer med Hantera server begränsas aldrig.",
+      "now": "Just nu: {value}.",
+      "keep": "Behåll som det är",
+      "any": "Vilken kanal som helst",
+      "only": "Bara i {channel}",
+      "placeholder": "Eller välj en kanal",
+      "notPostable": "Bypass kan inte skriva i {channel}: den behöver Visa kanal och Skicka meddelanden där. Välj en annan kanal eller behåll som det är."
+    },
+    "summary": {
+      "heading": "Det här ändras",
+      "hint": "Kolla igenom. Inget sparas förrän du trycker på Verkställ.",
+      "choices": "Dina val: {choices}",
+      "members": "Vad medlemmar kan göra",
+      "warnings": "Innan du verkställer",
+      "changes": "Inställningar som ändras",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} blir en DJ-roll. Befintliga DJ-roller finns kvar.",
+      "djRoleCap": "{role} kan inte läggas till: servern har redan 25 DJ-roller.",
+      "noChanges": "Inga andra inställningar ändras.",
+      "noop": "Det här är redan dina inställningar: att verkställa ändrar ingenting.",
+      "apply": "Verkställ",
+      "undoNote": "Du kan ångra detta i 7 dagar.",
+      "failed": "Inställningen verkställdes inte. Inget ändrades. Försök igen.",
+      "play": {
+        "everyone": "Alla kan lägga till låtar och pausa eller återuppta dem.",
+        "dj": "Bara DJ:s kan lägga till låtar och pausa eller återuppta dem."
+      },
+      "skip": {
+        "everyone": "Alla kan hoppa över en låt.",
+        "vote": "Medlemmar röstar för att hoppa över: hälften av lyssnarna måste hålla med. DJ:s hoppar över direkt.",
+        "dj": "Bara DJ:s kan hoppa över låtar."
+      },
+      "control": {
+        "everyone": "Alla kan ändra volymen, kön och effekter, eller stoppa musiken.",
+        "dj": "Bara DJ:s kan ändra volymen, kön och effekter, eller stoppa musiken."
+      },
+      "requesterOwn": "Den som lade till en låt kan alltid hoppa över den.",
+      "autoplay": {
+        "on": "När kön tar slut fortsätter Bypass spela liknande låtar.",
+        "off": "När kön tar slut stannar musiken."
+      },
+      "duplicates": {
+        "blocked": "En låt som redan står i kön kan inte läggas till igen."
+      },
+      "songLimit": {
+        "10min": "Låtar längre än 10 minuter kan inte läggas till."
+      },
+      "aloneIsDj": "Den som är ensam med Bypass i en röstkanal räknas som DJ."
+    },
+    "warning": {
+      "no_dj_role": "Ingen DJ-roll: bara admins (och den som är ensam med Bypass) styr volymen, kön och stopp.",
+      "empty_role": "Ingen har den här rollen än — tills någon får den kan bara admins (och den som är ensam med Bypass) styra musiken.",
+      "role_count_unknown": "Se till att någon har den här rollen, annars är det bara admins som styr musiken.",
+      "pickRole": "Välj en DJ-roll",
+      "pickAnother": "Välj en annan roll",
+      "useFriends": "Använd Vänner i stället"
+    },
+    "change": {
+      "autoplay": "Autouppspelning när kön tar slut",
+      "preventDuplicates": "Blockera dubbletter",
+      "maxQueueSize": "Kögräns",
+      "maxSongDuration": "Längsta låt",
+      "defaultVolume": "Startvolym",
+      "autoLeaveEmpty": "Lämna en tom röstkanal",
+      "autoLeaveTimeout": "Vänta innan den lämnar",
+      "language": "Språk",
+      "allowedTextChannels": "Kanaler för kommandon"
+    },
+    "value": {
+      "on": "På",
+      "off": "Av",
+      "default": "Standard",
+      "noLimit": "Ingen gräns",
+      "song": "1 låt",
+      "songs": "{count} låtar",
+      "second": "1 sekund",
+      "seconds": "{count} sekunder",
+      "minute": "1 minut",
+      "minutes": "{count} minuter",
+      "hour": "1 timme",
+      "percent": "{value}%",
+      "anyChannel": "Valfri kanal"
+    },
+    "done": {
+      "heading": "Allt är klart",
+      "applied": "{guild} använder nu inställningen {preset}.",
+      "noopHeading": "Inget att ändra",
+      "noop": "Redan tillämpat: det här var redan dina inställningar, så inget ändrades.",
+      "roleAdded": "{role} är en DJ-roll.",
+      "roleSkipped": "{role} lades inte till som DJ-roll: servern har redan 25. Hantera dem med /settings.",
+      "firstSong": "Spela din första låt: gå med i en röstkanal och skriv {command}.",
+      "fineTune": "Finjustera när du vill med {command}.",
+      "undo": "Ångra inställning"
+    },
+    "undo": {
+      "offer": "Inställningen {preset} från {date} kan fortfarande ångras.",
+      "offerButton": "Ångra senaste inställning",
+      "confirmTitle": "Ångra den här inställningen?",
+      "confirmBody": "Inställningar och behörigheter återställs till hur de var innan.",
+      "editedSince": "Detta återställer även ändringar som gjorts efter {date}.",
+      "confirm": "Ångra inställning",
+      "cancel": "Behåll",
+      "undoneHeading": "Inställning ångrad",
+      "undone": "Allt är tillbaka som det var innan.",
+      "none": "Det finns ingen inställning att ångra längre.",
+      "expired": "Den här inställningen kan inte längre ångras: mer än 7 dagar har gått.",
+      "failed": "Det gick inte att ångra. Inget ändrades. Försök igen."
     }
   }
 }

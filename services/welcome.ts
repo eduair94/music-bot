@@ -18,8 +18,9 @@ import { currentLocale, i18n, runWithLocale } from "../utils/i18n";
 
 /**
  * First-run message when the bot joins a server: how to start, where the
- * controls are, and where to get help. Posted once, in the system channel or
- * the first channel the bot may write in. Never pings anyone.
+ * controls are, a Quick setup button (admins) and where to get help. Posted
+ * once, in the system channel or the first channel the bot may write in.
+ * Never pings anyone.
  */
 function pickChannel(guild: Guild): GuildTextBasedChannel | null {
   const me = guild.members.me;
@@ -87,6 +88,8 @@ export function buildWelcome(botName: string, options: WelcomeOptions = {}): Con
     .addTextDisplayComponents((t) => t.setContent(tips.join("\n")))
     .addActionRowComponents((row) =>
       row.setComponents(
+        // Opens the quick-setup flow (services/setupFlow.ts): admins get it, anyone else a private "ask an admin" line.
+        new ButtonBuilder().setCustomId("setup:open").setEmoji("⚡").setLabel(i18n.__("welcome.setup")).setStyle(ButtonStyle.Success),
         new ButtonBuilder().setCustomId("help:open").setEmoji("📖").setLabel(i18n.__("welcome.commands")).setStyle(ButtonStyle.Primary),
         new ButtonBuilder().setURL(botSiteLink(SITE_URL, "/", "welcome")).setEmoji("🎛️").setLabel(i18n.__("welcome.dashboard")).setStyle(ButtonStyle.Link),
         new ButtonBuilder().setURL(SUPPORT_INVITE_URL).setEmoji("💬").setLabel(i18n.__("welcome.support")).setStyle(ButtonStyle.Link)

@@ -1248,7 +1248,8 @@
     "support": "Server podpory",
     "vote": "Hlasovat",
     "voiceStatusHint": "Chceš, aby se právě hraná skladba zobrazovala pod názvem hlasového kanálu? [Autorizuj mě znovu]({url}) a uděl oprávnění Nastavit stav hlasového kanálu.",
-    "fleet": "Chceš hudbu ve více hlasových kanálech najednou? Přidej taky {bots}. Jsou zdarma a převezmou /play, když je Bypass zaneprázdněný v jiném kanálu."
+    "fleet": "Chceš hudbu ve více hlasových kanálech najednou? Přidej taky {bots}. Jsou zdarma a převezmou /play, když je Bypass zaneprázdněný v jiném kanálu.",
+    "setup": "Rychlé nastavení"
   },
   "router": {
     "guildOnly": "Tento příkaz funguje jen na serveru.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Tento pozvánkový odkaz je tvůj: každý nový server, který se přes něj připojí a pustí hudbu, ti dá {hours} h režimu 24/7 a studiové kvality.",
       "referrals": "Servery, které jsi přivedl k Bypass svým odkazem: **{count}**. Každý nový, který pustí hudbu, ti dá {hours} h režimu 24/7 a studiové kvality."
+    }
+  },
+  "setup": {
+    "description": "Rychlé nastavení: kdo ovládá hudbu, jazyk a kde fungují příkazy",
+    "title": "Rychlé nastavení",
+    "intro": "Zabere asi minutu. Nic se nezmění, dokud nestiskneš Použít.",
+    "progress": "Krok {step} z {total}",
+    "expired": "Platnost tohoto nastavení vypršela — spusť znovu /setup",
+    "notYours": "Tohle nastavení patří někomu jinému. Spusť /setup a začni vlastní.",
+    "adminsOnly": "Nastavení můžou spustit jen správci serveru — požádej některého, ať stiskne toto tlačítko nebo napíše /setup.",
+    "startAgain": "Začít znovu",
+    "nav": {
+      "back": "Zpět",
+      "next": "Další",
+      "review": "Zkontrolovat změny",
+      "backToSummary": "Zpět na shrnutí"
+    },
+    "preset": {
+      "heading": "Jak má tu Bypass fungovat?",
+      "hint": "Vyber, co nejvíc sedí. Všechno můžeš později doladit přes /settings.",
+      "recommended": "Doporučeno",
+      "useRecommended": "Použít doporučené a dokončit",
+      "useRecommendedHint": "Spěcháš? Použij doporučené nastavení {preset}. Než se cokoli uloží, uvidíš přesně, co se změní.",
+      "friends": {
+        "name": "Přátelé",
+        "blurb": "Každý může všechno. Ideální pro partu přátel a malé servery."
+      },
+      "community": {
+        "name": "Komunita",
+        "blurb": "Každý přidává skladby a hlasuje o přeskočení. DJové ovládají hlasitost, frontu a zastavení."
+      },
+      "djs": {
+        "name": "Jen DJové",
+        "blurb": "Hudbu vybírají a ovládají jen DJové. Texty písní vidí všichni."
+      }
+    },
+    "role": {
+      "heading": "Kdo jsou tvoji DJové?",
+      "hint": "DJové ovládají hlasitost, přeskakování, frontu a zastavení. Vyber roli, kterou tvoji DJové mají.",
+      "placeholder": "Vyber roli",
+      "keeps": "Tyto role zůstanou DJ rolemi: {roles}.",
+      "chosen": "Nová DJ role: {role}",
+      "alreadyDj": "{role} už je DJ role.",
+      "none": "Žádná nová DJ role",
+      "noneHint": "Správci a každý, kdo je s Bypassem sám, hudbu ovládat můžou i tak.",
+      "members": "Počet členů s touto rolí: {count}.",
+      "member": "Má ji 1 člen.",
+      "invalid": "Tahle role nemůže být DJ role: je to @everyone nebo ji spravuje aplikace. Vyber jinou."
+    },
+    "language": {
+      "heading": "V jakém jazyce má Bypass odpovídat?",
+      "hint": "V tomto jazyce budou zprávy Bypassu na Discordu.",
+      "placeholder": "Jazyk",
+      "auto": "Vlastní jazyk Discordu každého člena (doporučeno)",
+      "current": "Aktuální nastavení",
+      "more": "Další jazyky: {command}"
+    },
+    "channel": {
+      "heading": "Kde můžou členové Bypass používat?",
+      "hint": "Příkazy napsané jinde budou odmítnuty. Lidé s oprávněním Spravovat server omezeni nejsou.",
+      "now": "Aktuálně: {value}.",
+      "keep": "Ponechat beze změny",
+      "any": "Libovolný kanál",
+      "only": "Jen v {channel}",
+      "placeholder": "Nebo vyber jeden kanál",
+      "notPostable": "Bypass nemůže psát do {channel}: potřebuje tam oprávnění Zobrazit kanál a Odesílat zprávy. Vyber jiný kanál, nebo nech vše, jak je."
+    },
+    "summary": {
+      "heading": "Tohle se změní",
+      "hint": "Zkontroluj to. Nic se neuloží, dokud nestiskneš Použít.",
+      "choices": "Tvoje volby: {choices}",
+      "members": "Co můžou členové dělat",
+      "warnings": "Než to použiješ",
+      "changes": "Měněná nastavení",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} se stane DJ rolí. Stávající DJ role zůstanou.",
+      "djRoleCap": "{role} nelze přidat: tento server už má 25 DJ rolí.",
+      "noChanges": "Žádná další nastavení se nemění.",
+      "noop": "Tohle už máš nastavené: použitím se nic nezmění.",
+      "apply": "Použít nastavení",
+      "undoNote": "Po dobu 7 dní to můžeš vrátit zpět.",
+      "failed": "Nastavení se nepoužilo. Nic se nezměnilo. Zkus to znovu.",
+      "play": {
+        "everyone": "Každý může přidávat skladby a pozastavit nebo obnovit přehrávání.",
+        "dj": "Jen DJové můžou přidávat skladby a pozastavit nebo obnovit přehrávání."
+      },
+      "skip": {
+        "everyone": "Kdokoli může přeskočit skladbu.",
+        "vote": "Členové hlasují o přeskočení: musí souhlasit polovina posluchačů. DJové přeskakují hned.",
+        "dj": "Skladby můžou přeskakovat jen DJové."
+      },
+      "control": {
+        "everyone": "Kdokoli může měnit hlasitost, frontu a efekty nebo zastavit hudbu.",
+        "dj": "Jen DJové můžou měnit hlasitost, frontu a efekty nebo zastavit hudbu."
+      },
+      "requesterOwn": "Kdo skladbu přidal, ji může vždy přeskočit.",
+      "autoplay": {
+        "on": "Když fronta dojde, Bypass hraje dál podobné skladby.",
+        "off": "Když fronta dojde, hudba se zastaví."
+      },
+      "duplicates": {
+        "blocked": "Skladbu, která už ve frontě je, nelze přidat znovu."
+      },
+      "songLimit": {
+        "10min": "Skladby delší než 10 minut nelze přidat."
+      },
+      "aloneIsDj": "Kdo je s Bypassem v hlasovém kanálu sám, počítá se jako DJ."
+    },
+    "warning": {
+      "no_dj_role": "Žádná DJ role: hlasitost, frontu a zastavení budou ovládat jen správci (a kdo je s Bypassem sám).",
+      "empty_role": "Tuhle roli zatím nikdo nemá — dokud ji někdo nedostane, můžou hudbu ovládat jen správci (a kdo je s Bypassem sám).",
+      "role_count_unknown": "Ujisti se, že tuhle roli někdo má, jinak budou hudbu ovládat jen správci.",
+      "pickRole": "Vyber DJ roli",
+      "pickAnother": "Vyber jinou roli",
+      "useFriends": "Použít raději Přátelé"
+    },
+    "change": {
+      "autoplay": "Automatické přehrávání po dojití fronty",
+      "preventDuplicates": "Blokovat duplicitní skladby",
+      "maxQueueSize": "Limit fronty",
+      "maxSongDuration": "Nejdelší skladba",
+      "defaultVolume": "Výchozí hlasitost",
+      "autoLeaveEmpty": "Opustit prázdný hlasový kanál",
+      "autoLeaveTimeout": "Čekání před odchodem",
+      "language": "Jazyk",
+      "allowedTextChannels": "Kanály pro příkazy"
+    },
+    "value": {
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "default": "Výchozí",
+      "noLimit": "Bez limitu",
+      "song": "1 skladba",
+      "songs": "Skladby: {count}",
+      "second": "1 sekunda",
+      "seconds": "{count} s",
+      "minute": "1 minuta",
+      "minutes": "{count} min",
+      "hour": "1 hodina",
+      "percent": "{value} %",
+      "anyChannel": "Jakýkoli kanál"
+    },
+    "done": {
+      "heading": "Máš nastaveno",
+      "applied": "{guild} teď používá nastavení {preset}.",
+      "noopHeading": "Není co měnit",
+      "noop": "Už použito: tohle už bylo tvoje nastavení, takže se nic nezměnilo.",
+      "roleAdded": "{role} je DJ role.",
+      "roleSkipped": "{role} nebyla přidána jako DJ role: tento server jich už má 25. Spravuj je přes /settings.",
+      "firstSong": "Pusť si první skladbu: připoj se do hlasového kanálu a napiš {command}.",
+      "fineTune": "Doladit to můžeš kdykoli pomocí {command}.",
+      "undo": "Vrátit nastavení"
+    },
+    "undo": {
+      "offer": "Nastavení {preset} z {date} lze ještě vrátit zpět.",
+      "offerButton": "Vrátit poslední nastavení",
+      "confirmTitle": "Vrátit toto nastavení?",
+      "confirmBody": "Nastavení a oprávnění se vrátí do stavu před ním.",
+      "editedSince": "Tím se vrátí i změny provedené po {date}.",
+      "confirm": "Vrátit nastavení",
+      "cancel": "Ponechat",
+      "undoneHeading": "Nastavení vráceno",
+      "undone": "Všechno je zpátky tak, jak to bylo předtím.",
+      "none": "Už tu není žádné nastavení k vrácení.",
+      "expired": "Toto nastavení už nejde vrátit: uplynulo víc než 7 dní.",
+      "failed": "Vrácení se nepovedlo. Nic se nezměnilo. Zkus to znovu."
     }
   }
 }

@@ -1437,6 +1437,7 @@
     "body": "Join a voice channel and type **/play** with a song name or a link from YouTube, Spotify, SoundCloud or Apple Music. Buttons under each song let anyone in the channel pause, skip, loop and more.",
     "tips": "**/help** lists every command · **/settings** sets a DJ role, language and limits · **/autoplay** keeps related songs going",
     "commands": "Commands",
+    "setup": "Quick setup",
     "dashboard": "Dashboard",
     "support": "Support server",
     "vote": "Vote",

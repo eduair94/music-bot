@@ -1248,7 +1248,8 @@
     "support": "Supportserver",
     "vote": "Stem",
     "voiceStatusHint": "Vil du vise sangen som spilles under navnet på talekanalen? [Autoriser meg på nytt]({url}) for å gi tillatelsen Angi status for talekanal.",
-    "fleet": "Vil du ha musikk i flere talekanaler samtidig? Legg til {bots} også. De er gratis og tar over /play når Bypass er opptatt i en annen kanal."
+    "fleet": "Vil du ha musikk i flere talekanaler samtidig? Legg til {bots} også. De er gratis og tar over /play når Bypass er opptatt i en annen kanal.",
+    "setup": "Hurtigoppsett"
   },
   "router": {
     "guildOnly": "Denne kommandoen fungerer bare i en server.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "Denne invitasjonslenken er din: hver nye server som blir med via den og spiller musikk, gir deg {hours} t med 24/7 og studiokvalitet.",
       "referrals": "Servere du har hentet til Bypass med lenken din: **{count}**. Hver nye som spiller musikk, gir deg {hours} t med 24/7 og studiokvalitet."
+    }
+  },
+  "setup": {
+    "description": "Rask oppsett: hvem styrer musikken, språket og hvor kommandoer virker",
+    "title": "Rask oppsett",
+    "intro": "Tar omtrent ett minutt. Ingenting endres før du trykker Bruk.",
+    "progress": "Steg {step} av {total}",
+    "expired": "Dette oppsettet har utløpt – kjør /setup igjen",
+    "notYours": "Dette oppsettet tilhører noen andre. Kjør /setup for å starte ditt eget.",
+    "adminsOnly": "Bare serveradministratorer kan kjøre oppsettet – be en av dem trykke på denne knappen eller skrive /setup.",
+    "startAgain": "Start på nytt",
+    "nav": {
+      "back": "Tilbake",
+      "next": "Neste",
+      "review": "Se gjennom endringer",
+      "backToSummary": "Tilbake til oppsummeringen"
+    },
+    "preset": {
+      "heading": "Hvordan skal Bypass fungere her?",
+      "hint": "Velg det som passer best. Du kan finjustere alt senere med /settings.",
+      "recommended": "Anbefalt",
+      "useRecommended": "Bruk anbefalt og fullfør",
+      "useRecommendedHint": "Har du det travelt? Bruk det anbefalte oppsettet {preset}. Du ser nøyaktig hva som endres før noe lagres.",
+      "friends": {
+        "name": "Venner",
+        "blurb": "Alle kan gjøre alt. Best for vennegjenger og små servere."
+      },
+      "community": {
+        "name": "Fellesskap",
+        "blurb": "Alle legger til sanger og stemmer for å hoppe over. DJ-er styrer volumet, køen og stopping."
+      },
+      "djs": {
+        "name": "Bare DJ-er",
+        "blurb": "Bare DJ-er velger og styrer musikken. Alle kan fortsatt se sangtekstene."
+      }
+    },
+    "role": {
+      "heading": "Hvem er DJ-ene dine?",
+      "hint": "DJ-er styrer volumet, hopping, køen og stopping. Velg rollen DJ-ene dine har.",
+      "placeholder": "Velg en rolle",
+      "keeps": "Disse forblir DJ-roller: {roles}.",
+      "chosen": "Ny DJ-rolle: {role}",
+      "alreadyDj": "{role} er allerede en DJ-rolle.",
+      "none": "Ingen ny DJ-rolle",
+      "noneHint": "Administratorer, og alle som er alene med Bypass, styrer fortsatt musikken.",
+      "members": "{count} medlemmer har den.",
+      "member": "1 medlem har den.",
+      "invalid": "Den rollen kan ikke være en DJ-rolle: den er @everyone eller styres av en app. Velg en annen."
+    },
+    "language": {
+      "heading": "Hvilket språk skal Bypass svare på?",
+      "hint": "Bypass sine meldinger i Discord bruker dette språket.",
+      "placeholder": "Språk",
+      "auto": "Hvert medlems eget Discord-språk (anbefalt)",
+      "current": "Nåværende innstilling",
+      "more": "Flere språk: {command}"
+    },
+    "channel": {
+      "heading": "Hvor kan medlemmer bruke Bypass?",
+      "hint": "Kommandoer som skrives andre steder avvises. Folk med Administrer server begrenses aldri.",
+      "now": "Akkurat nå: {value}.",
+      "keep": "Behold som det er",
+      "any": "Alle kanaler",
+      "only": "Bare i {channel}",
+      "placeholder": "Eller velg én kanal",
+      "notPostable": "Bypass kan ikke poste i {channel}: den trenger Vis kanal og Send meldinger der. Velg en annen kanal, eller behold det som det er."
+    },
+    "summary": {
+      "heading": "Dette endres",
+      "hint": "Se over det. Ingenting lagres før du trykker Bruk.",
+      "choices": "Valgene dine: {choices}",
+      "members": "Hva medlemmer kan gjøre",
+      "warnings": "Før du bruker",
+      "changes": "Innstillinger som endres",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} blir en DJ-rolle. Eksisterende DJ-roller beholdes.",
+      "djRoleCap": "{role} kan ikke legges til: denne serveren har allerede 25 DJ-roller.",
+      "noChanges": "Ingen andre innstillinger endres.",
+      "noop": "Dette er allerede innstillingene dine: ingenting endres.",
+      "apply": "Bruk oppsett",
+      "undoNote": "Du kan angre dette i 7 dager.",
+      "failed": "Oppsettet ble ikke brukt. Ingenting ble endret. Prøv igjen.",
+      "play": {
+        "everyone": "Alle kan legge til sanger og pause eller gjenoppta dem.",
+        "dj": "Bare DJ-er kan legge til sanger og pause eller gjenoppta dem."
+      },
+      "skip": {
+        "everyone": "Alle kan hoppe over en sang.",
+        "vote": "Medlemmer stemmer for å hoppe over: halvparten av lytterne må være enige. DJ-er hopper over med en gang.",
+        "dj": "Bare DJ-er kan hoppe over sanger."
+      },
+      "control": {
+        "everyone": "Alle kan endre volumet, køen og effekter, eller stoppe musikken.",
+        "dj": "Bare DJ-er kan endre volumet, køen og effekter, eller stoppe musikken."
+      },
+      "requesterOwn": "Den som la til en sang kan alltid hoppe over den.",
+      "autoplay": {
+        "on": "Når køen er tom, fortsetter Bypass å spille lignende sanger.",
+        "off": "Når køen er tom, stopper musikken."
+      },
+      "duplicates": {
+        "blocked": "En sang som allerede er i køen kan ikke legges til igjen."
+      },
+      "songLimit": {
+        "10min": "Sanger lengre enn 10 minutter kan ikke legges til."
+      },
+      "aloneIsDj": "Alle som er alene med Bypass i en talekanal regnes som DJ."
+    },
+    "warning": {
+      "no_dj_role": "Ingen DJ-rolle: bare administratorer (og alle som er alene med Bypass) styrer volum, køen og stopping.",
+      "empty_role": "Ingen har denne rollen ennå – til noen får den, kan bare administratorer (og alle som er alene med Bypass) styre musikken.",
+      "role_count_unknown": "Sørg for at noen har denne rollen, ellers er det bare administratorer som styrer musikken.",
+      "pickRole": "Velg en DJ-rolle",
+      "pickAnother": "Velg en annen rolle",
+      "useFriends": "Bruk Venner i stedet"
+    },
+    "change": {
+      "autoplay": "Autoavspilling når køen er tom",
+      "preventDuplicates": "Blokker duplikate sanger",
+      "maxQueueSize": "Kø-grense",
+      "maxSongDuration": "Lengste sang",
+      "defaultVolume": "Startvolum",
+      "autoLeaveEmpty": "Forlat en tom talekanal",
+      "autoLeaveTimeout": "Vent før du forlater",
+      "language": "Språk",
+      "allowedTextChannels": "Kanaler for kommandoer"
+    },
+    "value": {
+      "on": "På",
+      "off": "Av",
+      "default": "Standard",
+      "noLimit": "Ingen grense",
+      "song": "1 sang",
+      "songs": "{count} sanger",
+      "second": "1 sekund",
+      "seconds": "{count} sekunder",
+      "minute": "1 minutt",
+      "minutes": "{count} minutter",
+      "hour": "1 time",
+      "percent": "{value} %",
+      "anyChannel": "Hvilken som helst kanal"
+    },
+    "done": {
+      "heading": "Alt er klart",
+      "applied": "{guild} bruker nå oppsettet {preset}.",
+      "noopHeading": "Ingenting å endre",
+      "noop": "Allerede brukt: dette var allerede innstillingene dine, så ingenting ble endret.",
+      "roleAdded": "{role} er en DJ-rolle.",
+      "roleSkipped": "{role} ble ikke lagt til som DJ-rolle: denne serveren har allerede 25. Administrer dem med /settings.",
+      "firstSong": "Spill din første sang: bli med i en talekanal og skriv {command}.",
+      "fineTune": "Finjuster når som helst med {command}.",
+      "undo": "Angre oppsett"
+    },
+    "undo": {
+      "offer": "Oppsettet {preset} fra {date} kan fortsatt angres.",
+      "offerButton": "Angre siste oppsett",
+      "confirmTitle": "Angre dette oppsettet?",
+      "confirmBody": "Innstillinger og tillatelser går tilbake til slik de var før.",
+      "editedSince": "Dette tilbakestiller også endringer gjort etter {date}.",
+      "confirm": "Angre oppsett",
+      "cancel": "Behold det",
+      "undoneHeading": "Oppsett angret",
+      "undone": "Alt er tilbake slik det var før.",
+      "none": "Det finnes ikke lenger noe oppsett å angre.",
+      "expired": "Dette oppsettet kan ikke lenger angres: det har gått mer enn 7 dager.",
+      "failed": "Angringen gikk ikke gjennom. Ingenting ble endret. Prøv igjen."
     }
   }
 }

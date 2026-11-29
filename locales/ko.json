@@ -1248,7 +1248,8 @@
     "support": "지원 서버",
     "vote": "투표",
     "voiceStatusHint": "재생 중인 곡을 음성 채널 이름 아래에 표시하고 싶나요? [다시 승인]({url})해서 음성 채널 상태 설정 권한을 부여해 주세요.",
-    "fleet": "여러 음성 채널에서 동시에 음악을 듣고 싶나요? {bots}도 추가해 보세요. 무료이고, Bypass가 다른 채널에서 사용 중일 때 /play를 대신 맡아줘요."
+    "fleet": "여러 음성 채널에서 동시에 음악을 듣고 싶나요? {bots}도 추가해 보세요. 무료이고, Bypass가 다른 채널에서 사용 중일 때 /play를 대신 맡아줘요.",
+    "setup": "빠른 설정"
   },
   "router": {
     "guildOnly": "이 명령어는 서버에서만 사용할 수 있어요.",
@@ -2270,6 +2271,172 @@
     "invite": {
       "personal": "이 초대 링크는 너만의 링크예요: 이 링크로 새 서버가 참여해서 음악을 재생할 때마다 24/7 및 스튜디오 음질 {hours}시간을 받아요.",
       "referrals": "네 링크로 Bypass에 데려온 서버: **{count}**개. 새 서버가 음악을 재생할 때마다 24/7 및 스튜디오 음질 {hours}시간을 받아요."
+    }
+  },
+  "setup": {
+    "description": "빠른 설정: 음악 제어 권한, 언어, 명령어 사용 채널",
+    "title": "빠른 설정",
+    "intro": "1분이면 끝나요. 적용을 누르기 전까지는 아무것도 바뀌지 않아요.",
+    "progress": "{total}단계 중 {step}단계",
+    "expired": "설정이 만료됐어요 — /setup을 다시 실행해 주세요",
+    "notYours": "다른 사람이 진행 중인 설정이에요. /setup으로 직접 시작해 보세요.",
+    "adminsOnly": "서버 관리자만 설정할 수 있어요 — 관리자에게 이 버튼을 누르거나 /setup을 입력해 달라고 요청하세요.",
+    "startAgain": "처음부터 다시",
+    "nav": {
+      "back": "뒤로",
+      "next": "다음",
+      "review": "변경 사항 확인",
+      "backToSummary": "요약으로 돌아가기"
+    },
+    "preset": {
+      "heading": "이 서버에서 Bypass를 어떻게 사용할까요?",
+      "hint": "가장 가까운 것을 골라 주세요. 나중에 /settings에서 세세하게 조정할 수 있어요.",
+      "recommended": "추천",
+      "useRecommended": "추천 설정으로 완료",
+      "useRecommendedHint": "바쁘신가요? 추천 설정 {preset}을(를) 사용하세요. 저장 전에 무엇이 바뀌는지 정확히 보여 드려요.",
+      "friends": {
+        "name": "친구",
+        "blurb": "누구나 모든 걸 할 수 있어요. 친구 모임이나 작은 서버에 딱이에요."
+      },
+      "community": {
+        "name": "커뮤니티",
+        "blurb": "누구나 노래를 추가하고 스킵 투표를 할 수 있어요. 볼륨, 대기열, 정지는 DJ가 관리해요."
+      },
+      "djs": {
+        "name": "DJ 전용",
+        "blurb": "DJ만 음악을 고르고 제어해요. 가사는 누구나 볼 수 있어요."
+      }
+    },
+    "role": {
+      "heading": "DJ는 누구인가요?",
+      "hint": "DJ는 볼륨, 스킵, 대기열, 정지를 제어해요. DJ들이 가진 역할을 골라 주세요.",
+      "placeholder": "역할 선택",
+      "keeps": "다음 역할은 DJ 역할로 유지돼요: {roles}.",
+      "chosen": "새 DJ 역할: {role}",
+      "alreadyDj": "{role}은(는) 이미 DJ 역할이에요.",
+      "none": "새 DJ 역할 없음",
+      "noneHint": "관리자와 Bypass와 단둘이 있는 사람은 여전히 음악을 제어할 수 있어요.",
+      "members": "멤버 {count}명이 이 역할을 가지고 있어요.",
+      "member": "멤버 1명이 이 역할을 가지고 있어요.",
+      "invalid": "이 역할은 DJ 역할로 쓸 수 없어요: @everyone이거나 앱이 관리하는 역할이에요. 다른 역할을 골라 주세요."
+    },
+    "language": {
+      "heading": "Bypass가 어떤 언어로 답할까요?",
+      "hint": "Discord에서 Bypass의 메시지가 이 언어로 표시돼요.",
+      "placeholder": "언어",
+      "auto": "각 멤버의 Discord 언어 (추천)",
+      "current": "현재 설정",
+      "more": "더 많은 언어: {command}"
+    },
+    "channel": {
+      "heading": "멤버가 어디서 Bypass를 쓸 수 있나요?",
+      "hint": "다른 곳에서 입력한 명령어는 거부돼요. 서버 관리 권한이 있는 사람은 제한받지 않아요.",
+      "now": "현재: {value}.",
+      "keep": "그대로 유지",
+      "any": "모든 채널",
+      "only": "{channel}에서만",
+      "placeholder": "또는 채널 하나 선택",
+      "notPostable": "Bypass가 {channel}에 메시지를 보낼 수 없어요: 채널 보기와 메시지 보내기 권한이 필요해요. 다른 채널을 고르거나 그대로 유지하세요."
+    },
+    "summary": {
+      "heading": "이렇게 바뀌어요",
+      "hint": "확인해 주세요. 적용을 누르기 전까지는 저장되지 않아요.",
+      "choices": "선택한 항목: {choices}",
+      "members": "멤버가 할 수 있는 것",
+      "warnings": "적용 전에 확인하세요",
+      "changes": "바뀌는 설정",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role}이(가) DJ 역할이 돼요. 기존 DJ 역할은 유지돼요.",
+      "djRoleCap": "{role}을(를) 추가할 수 없어요: 이 서버에는 이미 DJ 역할이 25개 있어요.",
+      "noChanges": "다른 설정은 바뀌지 않아요.",
+      "noop": "이미 이렇게 설정되어 있어요: 적용해도 바뀌는 게 없어요.",
+      "apply": "설정 적용",
+      "undoNote": "7일 동안 되돌릴 수 있어요.",
+      "failed": "설정이 적용되지 않았어요. 아무것도 바뀌지 않았어요. 다시 시도해 주세요.",
+      "play": {
+        "everyone": "누구나 노래를 추가하고 일시정지하거나 재개할 수 있어요.",
+        "dj": "DJ만 노래를 추가하고 일시정지하거나 재개할 수 있어요."
+      },
+      "skip": {
+        "everyone": "누구나 노래를 스킵할 수 있어요.",
+        "vote": "투표로 스킵해요: 듣는 사람의 절반이 동의해야 해요. DJ는 바로 스킵해요.",
+        "dj": "DJ만 노래를 스킵할 수 있어요."
+      },
+      "control": {
+        "everyone": "누구나 볼륨, 대기열, 효과를 바꾸거나 음악을 멈출 수 있어요.",
+        "dj": "DJ만 볼륨, 대기열, 효과를 바꾸거나 음악을 멈출 수 있어요."
+      },
+      "requesterOwn": "노래를 추가한 사람은 언제든 그 노래를 스킵할 수 있어요.",
+      "autoplay": {
+        "on": "대기열이 끝나면 Bypass가 비슷한 노래를 계속 틀어요.",
+        "off": "대기열이 끝나면 음악이 멈춰요."
+      },
+      "duplicates": {
+        "blocked": "이미 대기열에 있는 노래는 다시 추가할 수 없어요."
+      },
+      "songLimit": {
+        "10min": "10분보다 긴 노래는 추가할 수 없어요."
+      },
+      "aloneIsDj": "음성 채널에 Bypass와 단둘이 있는 사람은 DJ로 취급돼요."
+    },
+    "warning": {
+      "no_dj_role": "DJ 역할 없음: 관리자(와 Bypass와 단둘이 있는 사람)만 볼륨, 대기열, 정지를 제어해요.",
+      "empty_role": "아직 이 역할을 가진 사람이 없어요 — 누군가 받기 전까지는 관리자(와 Bypass와 단둘이 있는 사람)만 음악을 제어할 수 있어요.",
+      "role_count_unknown": "이 역할을 가진 사람이 있는지 확인하세요. 없으면 관리자만 음악을 제어해요.",
+      "pickRole": "DJ 역할 선택",
+      "pickAnother": "다른 역할 선택",
+      "useFriends": "대신 친구 사용"
+    },
+    "change": {
+      "autoplay": "대기열이 끝나면 자동 재생",
+      "preventDuplicates": "중복 노래 차단",
+      "maxQueueSize": "대기열 한도",
+      "maxSongDuration": "최대 노래 길이",
+      "defaultVolume": "시작 볼륨",
+      "autoLeaveEmpty": "빈 음성 채널에서 나가기",
+      "autoLeaveTimeout": "나가기 전 대기 시간",
+      "language": "언어",
+      "allowedTextChannels": "명령어 사용 채널"
+    },
+    "value": {
+      "on": "켜짐",
+      "off": "꺼짐",
+      "default": "기본값",
+      "noLimit": "제한 없음",
+      "song": "1곡",
+      "songs": "{count}곡",
+      "second": "1초",
+      "seconds": "{count}초",
+      "minute": "1분",
+      "minutes": "{count}분",
+      "hour": "1시간",
+      "percent": "{value}%",
+      "anyChannel": "모든 채널"
+    },
+    "done": {
+      "heading": "설정 완료!",
+      "applied": "이제 {guild}에 {preset} 설정이 적용됐어요.",
+      "noopHeading": "변경할 내용 없음",
+      "noop": "이미 적용됨: 원래 이 설정을 쓰고 있어서 바뀐 게 없어요.",
+      "roleAdded": "{role} 역할이 DJ 역할이 됐어요.",
+      "roleSkipped": "{role} 역할을 DJ 역할로 추가하지 못했어요: 이 서버에 이미 25개가 있어요. /settings에서 관리해 보세요.",
+      "firstSong": "첫 곡을 틀어 보세요: 음성 채널에 들어가서 {command}를 입력하세요.",
+      "fineTune": "언제든 {command}로 세부 조정할 수 있어요.",
+      "undo": "설정 되돌리기"
+    },
+    "undo": {
+      "offer": "{date}에 적용한 {preset} 설정은 아직 되돌릴 수 있어요.",
+      "offerButton": "마지막 설정 되돌리기",
+      "confirmTitle": "이 설정을 되돌릴까요?",
+      "confirmBody": "설정과 권한이 적용 전 상태로 돌아가요.",
+      "editedSince": "{date} 이후에 바꾼 내용도 함께 되돌려져요.",
+      "confirm": "설정 되돌리기",
+      "cancel": "그대로 두기",
+      "undoneHeading": "설정을 되돌렸어요",
+      "undone": "모든 게 이전 상태로 돌아갔어요.",
+      "none": "더 이상 되돌릴 설정이 없어요.",
+      "expired": "이 설정은 더 이상 되돌릴 수 없어요: 7일이 지났어요.",
+      "failed": "되돌리지 못했어요. 바뀐 건 없어요. 다시 시도해 주세요."
     }
   }
 }
