@@ -53,7 +53,9 @@ export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; pre
         className="col-start-2 row-start-1 shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1 lg:absolute lg:right-3 lg:top-1/2 lg:-mt-[11px]"
       />
 
+      {/* Every row carries the tour target; the tour points at the first. */}
       <span
+        data-tour="servers.stages"
         className="col-span-2 row-start-2 grid grid-cols-2 gap-1.5 sm:[grid-template-columns:repeat(var(--lanes),minmax(0,1fr))] lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:pr-11"
         style={{ "--lanes": cols } as CSSProperties}
       >

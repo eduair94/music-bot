@@ -54,7 +54,17 @@ export type TrackEvent =
    */
   | "setup_start"
   | "setup_apply"
-  | "setup_undo";
+  | "setup_undo"
+  /**
+   * Guided tours (components/onboarding/tours), `{page}` only (`servers`,
+   * `fleet`, `player`, `permissions`, `settings`, `activity`): a tour started
+   * (on its own on a first visit, or from the "?" button), finished ("Done" or
+   * "Ask the assistant" on the last step), or ended early (Esc, close, "Skip
+   * tour", a click outside, leaving the page).
+   */
+  | "tour_start"
+  | "tour_complete"
+  | "tour_skip";
 
 export type TrackParams = Record<string, string | number | boolean | undefined>;
 

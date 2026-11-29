@@ -1,0 +1,204 @@
+/* ────────────────────────────────────────────────────────────
+   GUIDED TOURS (components/onboarding/tours): driver.js's popover
+   set in the fest world. Imported by runTour.ts only, so it loads
+   with the first tour and never in a page's first load.
+   The popover sits on <body>, outside .fest: colours are the fest
+   tokens with their DESIGN.md values as fallbacks, and runTour
+   puts the font variables on the popover itself. It floats above
+   the bill, so it takes the menu lift.
+   ──────────────────────────────────────────────────────────── */
+
+.driver-popover.bypass-tour {
+  --driver-popover-font-family: var(--font-public), ui-sans-serif, system-ui, sans-serif;
+  box-sizing: border-box;
+  width: min(22rem, calc(100vw - 32px));
+  min-width: 0;
+  max-width: none;
+  padding: 16px 16px 12px;
+  border: 1px solid var(--color-ink, #151515);
+  border-radius: 4px;
+  background-color: var(--color-paper, #fbf8f2);
+  color: var(--color-ink, #151515);
+  box-shadow: 0 12px 32px -12px rgb(21 21 21 / 0.35);
+  font-feature-settings: "tnum" 1;
+}
+
+/* Title in the bill voice; room on the right for the close button. */
+.bypass-tour .driver-popover-title {
+  margin: 0;
+  padding-right: 36px;
+  font-family: var(--font-anybody), "Arial Narrow", sans-serif;
+  font-variation-settings: "wdth" 74;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.bypass-tour .driver-popover-title:not([style*="none"]) + .driver-popover-description {
+  margin-top: 8px;
+}
+
+.bypass-tour .driver-popover-description {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-ink-2, #3d3a35);
+}
+
+.bypass-tour .driver-popover-close-btn {
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  color: var(--color-ink-3, #6b665d);
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out;
+}
+
+.bypass-tour .driver-popover-close-btn:hover {
+  color: var(--color-ink, #151515);
+  background-color: rgb(21 21 21 / 0.06);
+}
+
+.bypass-tour .driver-popover-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-rule-soft, #e0d8ca);
+  text-align: left;
+}
+
+.bypass-tour .driver-popover-progress-text {
+  font-size: 13px;
+  color: var(--color-ink-3, #6b665d);
+  font-variant-numeric: tabular-nums;
+}
+
+.bypass-tour .driver-popover-navigation-btns {
+  gap: 8px;
+}
+
+.bypass-tour .driver-popover-navigation-btns button + button {
+  margin-inline-start: 0;
+}
+
+/* Buttons: ink (Next, Ask the assistant), outline (Back, Done beside Ask), ghost (Skip tour). */
+.bypass-tour .driver-popover-footer-btn,
+.bypass-tour .bypass-tour-skip,
+.bypass-tour .bypass-tour-ask {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--color-ink, #151515);
+  border-radius: 4px;
+  font-family: var(--font-public), ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.bypass-tour .driver-popover-next-btn,
+.bypass-tour .bypass-tour-ask {
+  background-color: var(--color-ink, #151515);
+  color: var(--color-stock, #f2ede4);
+}
+
+.bypass-tour .driver-popover-next-btn:hover,
+.bypass-tour .bypass-tour-ask:hover {
+  background-color: var(--color-ink-2, #3d3a35);
+}
+
+.bypass-tour .driver-popover-prev-btn,
+.bypass-tour .driver-popover-next-btn.driver-popover-done-btn {
+  background-color: transparent;
+  color: var(--color-ink, #151515);
+}
+
+.bypass-tour .driver-popover-prev-btn:hover,
+.bypass-tour .driver-popover-next-btn.driver-popover-done-btn:hover {
+  background-color: var(--color-ink, #151515);
+  color: var(--color-stock, #f2ede4);
+}
+
+.bypass-tour .bypass-tour-skip {
+  padding: 0 8px;
+  border-color: transparent;
+  color: var(--color-ink-2, #3d3a35);
+}
+
+.bypass-tour .bypass-tour-skip:hover {
+  color: var(--color-ink, #151515);
+  background-color: rgb(21 21 21 / 0.06);
+}
+
+.bypass-tour .bypass-tour-ask {
+  display: flex;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.bypass-tour .driver-popover-footer-btn:active,
+.bypass-tour .bypass-tour-skip:active,
+.bypass-tour .bypass-tour-ask:active {
+  transform: scale(0.97);
+}
+
+.bypass-tour .driver-popover-close-btn:focus-visible,
+.bypass-tour .driver-popover-footer-btn:focus-visible,
+.bypass-tour .bypass-tour-skip:focus-visible,
+.bypass-tour .bypass-tour-ask:focus-visible {
+  outline: 2px solid var(--color-ink, #151515);
+  outline-offset: 2px;
+}
+
+/* The arrow takes the ink of the popover's border; driver.js clears the other three sides. */
+.bypass-tour .driver-popover-arrow-side-left {
+  border-left-color: var(--color-ink, #151515);
+}
+.bypass-tour .driver-popover-arrow-side-right {
+  border-right-color: var(--color-ink, #151515);
+}
+.bypass-tour .driver-popover-arrow-side-top {
+  border-top-color: var(--color-ink, #151515);
+}
+.bypass-tour .driver-popover-arrow-side-bottom {
+  border-bottom-color: var(--color-ink, #151515);
+}
+
+/* runTour already turns driver.js's animation off; this covers a preference changed mid-tour. */
+@media (prefers-reduced-motion: reduce) {
+  .driver-popover.bypass-tour,
+  .driver-active .driver-overlay {
+    animation: none !important;
+  }
+  .bypass-tour .driver-popover-close-btn,
+  .bypass-tour .driver-popover-footer-btn,
+  .bypass-tour .bypass-tour-skip,
+  .bypass-tour .bypass-tour-ask {
+    transition: none;
+  }
+  .bypass-tour .driver-popover-footer-btn:active,
+  .bypass-tour .bypass-tour-skip:active,
+  .bypass-tour .bypass-tour-ask:active {
+    transform: none;
+  }
+}

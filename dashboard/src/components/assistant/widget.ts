@@ -4,8 +4,9 @@
  * page path sent as context, the sign-in link, the Confirm countdown, and
  * which analytics event a stream event becomes.
  *
- * Pure, and with no runtime imports at all: the bubble loads this module on
- * every page, so it must not pull the chat code in with it.
+ * Pure, and with no runtime imports beyond the open-event name (openEvent.ts):
+ * the bubble loads this module on every page, so it must not pull the chat
+ * code in with it.
  */
 
 import type { TrackEvent, TrackParams } from "../../lib/analytics/track";
@@ -22,6 +23,9 @@ export function contextPath(path: string): string {
 
 /** `sessionStorage` flag: the status check said the assistant is off, so the bubble stays away until the tab closes. */
 export const OFFLINE_KEY = "bypass_assistant_off";
+
+/** Window event that opens the assistant panel from anywhere (openEvent.ts says why it lives there). */
+export { ASSISTANT_OPEN_EVENT } from "./openEvent";
 
 /** Pages that never show the bubble: the full-page chat, the owner's consoles and the login screen. */
 const HIDDEN_ROOTS = ["/assistant", "/admin", "/insights", "/login"] as const;

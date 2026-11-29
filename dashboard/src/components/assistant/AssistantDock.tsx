@@ -55,7 +55,8 @@ function readOffline(): boolean {
   }
 }
 
-export default function AssistantDock() {
+/** `openRequest`: AssistantBubble's count of ASSISTANT_OPEN_EVENTs; each new value opens the panel. */
+export default function AssistantDock({ openRequest = 0 }: { openRequest?: number }) {
   const pathname = usePathname() ?? "/";
   const [offline, setOffline] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -85,12 +86,20 @@ export default function AssistantDock() {
     buttonRef.current?.focus();
   }, [open]);
 
-  const show = () => {
+  const show = useCallback(() => {
     setLoaded(true);
     setOpen(true);
     setUnread(false);
     track("assistant_open", { location: fest ? "dashboard" : "site" });
-  };
+  }, [fest]);
+
+  // Opened from elsewhere (a tour's last step): once per request, including one made before this mounted.
+  const handledRequest = useRef(0);
+  useEffect(() => {
+    if (openRequest === handledRequest.current) return;
+    handledRequest.current = openRequest;
+    if (!hidden) show();
+  }, [openRequest, hidden, show]);
 
   const close = useCallback(() => {
     refocus.current = true;
@@ -122,6 +131,7 @@ export default function AssistantDock() {
           onFocus={prefetchPanel}
           aria-haspopup="dialog"
           aria-busy={open || undefined}
+          data-tour="assistant"
           aria-label={unread ? `${strings.bubbleLabel}, ${strings.unread}` : strings.bubbleLabel}
           className={cx(
             "assistant-dock inline-flex h-12 min-w-12 cursor-pointer items-center justify-center gap-2 px-3.5 text-sm font-semibold transition-colors sm:pr-4",

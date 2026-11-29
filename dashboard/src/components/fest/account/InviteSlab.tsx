@@ -35,7 +35,7 @@ export function InviteSlab({
             ? "Bypass isn't in any server you're in. Add it to a server where you have Manage Server, then come back here to run the player, the queue and the permissions from the browser."
             : "Add Bypass to another server where you have Manage Server. It turns up on this list with its stages, ready to run from the browser."}
         </p>
-        <a href={inviteHref} target="_blank" rel="noreferrer" className={btn("ink", "lg", "mt-6")}>
+        <a href={inviteHref} target="_blank" rel="noreferrer" className={btn("ink", "lg", "mt-6")} data-tour="servers.invite">
           Add Bypass to a server <ArrowUpRight size={16} aria-hidden />
         </a>
 

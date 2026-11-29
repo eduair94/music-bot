@@ -3,6 +3,7 @@ import AnalyticsIdentity from "@/components/analytics/AnalyticsIdentity";
 import NpsSurvey from "@/components/feedback/NpsSurvey";
 import { ToastProvider } from "@/components/fest/Toast";
 import { TopBar, type SwitcherGuild } from "@/components/fest/TopBar";
+import { TourProvider } from "@/components/onboarding/tours/TourProvider";
 import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
 import { analyticsUserHash } from "@/lib/analytics/identity";
 import { fetchUserGuilds } from "@/lib/discord";
@@ -59,10 +60,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
         Skip to content
       </a>
       <ToastProvider>
-        <TopBar guilds={guilds} user={user} isOwner={isOwner} />
-        <main id="main" className="min-w-0">
-          {children}
-        </main>
+        <TourProvider>
+          <TopBar guilds={guilds} user={user} isOwner={isOwner} />
+          <main id="main" className="min-w-0">
+            {children}
+          </main>
+        </TourProvider>
         <NpsSurvey isOwner={isOwner} />
       </ToastProvider>
       {ANALYTICS_ENABLED ? (

@@ -2,7 +2,7 @@
 
 Tools: **GA4** (funnel, sources, conversions), **Microsoft Clarity** (session replays, heatmaps, rage/dead clicks), **own data** (Mongo `guildacquisitions`, `feedbacks`; Redis invite clicks), shown in `/admin` → Growth and Feedback.
 
-Last updated: 2026-11-28.
+Last updated: 2026-11-29.
 
 ## The funnel and what answers each question
 
@@ -44,6 +44,9 @@ Names are lowercase snake_case. Params never carry PII (no usernames, emails, ra
 | `setup_start` | `preset` (the recommended one), `surface` (web) | Quick-setup wizard (`/servers/<id>/setup`) opened by a member who can apply it |
 | `setup_apply` | `preset`, `surface` (web) | Quick setup applied from the wizard (also when nothing needed changing) |
 | `setup_undo` | `preset` (the one undone), `surface` (web) | Quick setup undone from the wizard |
+| `tour_start` | `page` (servers/fleet/player/permissions/settings/activity) | Guided tour started: on its own on a first visit to the page (once per browser), or from the top bar's "?" ("Tour this page") |
+| `tour_complete` | `page` | Tour finished: "Done" or "Ask the assistant" on its last step |
+| `tour_skip` | `page` | Tour ended early: Esc, the close button, "Skip tour", a click outside it, or leaving the page |
 
 `location` = nearest `data-track-location`, else the section id / landmark, else the path.
 

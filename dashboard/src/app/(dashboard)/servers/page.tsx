@@ -4,6 +4,7 @@ import { PageHead } from "@/components/fest/account/PageHead";
 import { SignOutButton } from "@/components/fest/account/SignOutButton";
 import { InviteTile, ServerRow, type ServerTile } from "@/components/fest/account/ServerTiles";
 import { btn } from "@/components/fest/account/styles";
+import { PageTour } from "@/components/onboarding/tours/useTour";
 import { demoFleet } from "@/lib/dash/demo";
 import { fetchUserGuilds, hasManagePermission } from "@/lib/discord";
 import { enhanceGuildsWithBotInfo } from "@/lib/discord-server";
@@ -126,6 +127,8 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHead title="Your servers" status={status} />
+      {/* The list is server-rendered, so it is ready on mount; an error page gets no tour. */}
+      <PageTour page="servers" dataReady={!error} />
 
       <div className="px-4 pb-24 pt-8 sm:px-6">
         {error ? (
@@ -149,7 +152,7 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
         ) : null}
 
         {open.length > 0 ? (
-          <ul className="border-b border-ink" aria-label="Servers with Bypass">
+          <ul className="border-b border-ink" aria-label="Servers with Bypass" data-tour="servers.list">
             {open.map((g, i) => (
               <li key={g.id} className="min-w-0">
                 <ServerRow guild={g} presence={presence.get(g.id)} row={i} />
@@ -162,7 +165,7 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
 
         {!slab && invites.length > 0 ? (
           <section aria-labelledby="add-bypass" className="mt-16">
-            <div className="flex flex-wrap items-end gap-x-5 gap-y-1">
+            <div className="flex flex-wrap items-end gap-x-5 gap-y-1" data-tour="servers.invite">
               <h2 id="add-bypass" className="bill text-[36px]">
                 Add Bypass
               </h2>

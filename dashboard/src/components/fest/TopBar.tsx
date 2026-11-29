@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { ChevronDown, LogOut, Search, User, Crown, LifeBuoy, ListMusic, Bot, Shield, Plus, MessageSquare } from "lucide-react";
 import FeedbackTrigger from "@/components/feedback/FeedbackTrigger";
+import { TourButton } from "@/components/onboarding/tours/TourButton";
 import { cx, Menu, MenuItem } from "./ui";
 
 export interface SwitcherGuild {
@@ -176,6 +177,8 @@ export function TopBar({
               <Search size={18} />
             </button>
           ) : null}
+
+          <TourButton className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-ink transition-colors hover:bg-ink hover:text-stock" />
 
           <FeedbackTrigger
             skin="fest"
