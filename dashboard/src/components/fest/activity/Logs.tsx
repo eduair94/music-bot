@@ -111,9 +111,7 @@ const ACTION_LABEL: Record<string, string> = {
 export function ChangeLog({ items, now }: { items: AuditItem[]; now: number }) {
   if (!items.length) {
     return (
-      <p className="py-6 text-[14px] leading-relaxed text-ink-2">
-        No changes from the dashboard yet. Edits to settings, permissions and stage home channels are listed here.
-      </p>
+      <p className="py-6 text-[14px] leading-relaxed text-ink-2">{EMPTY.changeLogNone}</p>
     );
   }
   return (

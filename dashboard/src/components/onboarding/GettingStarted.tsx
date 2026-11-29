@@ -6,7 +6,8 @@
  * undone step with the one button that does it. Members who can't change
  * settings get a one-line /play hint instead. Either can be hidden per server
  * and browser (checklist.ts), and the card hides itself once every step that
- * counts is done.
+ * counts is done. Like the tours, the card and the Settings banner never show
+ * in a browser that can't remember a dismissal (storage blocked).
  *
  * Also here: the slim "not set up yet" banner at the top of Settings.
  * "Set up" always comes from GET /setup (computed on the server).
@@ -19,7 +20,16 @@ import { useSetupState } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
 import type { StageInviteFlow } from "../fest/StageInvites";
 import { Button, cx } from "../fest/ui";
-import { checklistComplete, checklistSteps, hideChecklist, isChecklistHidden, type ChecklistStep, type ChecklistStepId } from "./checklist";
+import {
+  checklistComplete,
+  checklistSteps,
+  fleetTourEnded,
+  hideChecklist,
+  promptState,
+  type ChecklistStep,
+  type ChecklistStepId,
+  type PromptState,
+} from "./checklist";
 import { CHECKLIST, CHECKLIST_STEPS, ENTRY } from "./strings";
 import { useTourContext } from "./tours/TourProvider";
 import { browserStorage, readTours, TOUR_DONE_EVENT } from "./tours/tourState";
@@ -34,16 +44,15 @@ const linkInk =
 const linkOutline =
   "inline-flex h-8 items-center justify-center gap-1.5 rounded-[4px] border border-ink bg-paper/60 px-3 text-[13px] font-semibold text-ink transition-colors duration-150 hover:bg-ink hover:text-stock";
 
-/** Whether this browser hid the prompt for the server: null until read (nothing renders before). */
-function useHidden(guildId: string, surface: "checklist" | "settings") {
-  const [hidden, setHidden] = useState<boolean | null>(null);
-  useEffect(() => setHidden(isChecklistHidden(guildId, browserStorage(), surface)), [guildId, surface]);
+/** What this browser lets the prompt do for the server (promptState): null until read, so nothing renders before. */
+function usePrompt(guildId: string, surface: "checklist" | "settings") {
+  const [state, setState] = useState<PromptState | null>(null);
+  useEffect(() => setState(promptState(guildId, browserStorage(), surface)), [guildId, surface]);
   const hide = useCallback(() => {
-    // Storage blocked: hidden for this visit only.
     hideChecklist(guildId, browserStorage(), surface);
-    setHidden(true);
+    setState("hidden");
   }, [guildId, surface]);
-  return [hidden, hide] as const;
+  return [state, hide] as const;
 }
 
 function HideButton({ label, onHide }: { label: string; onHide: () => void }) {
@@ -69,7 +78,7 @@ function HideButton({ label, onHide }: { label: string; onHide: () => void }) {
  */
 export function Checklist({ invites, onSettled }: { invites: StageInviteFlow; onSettled: () => void }) {
   const { guildId, me } = useGuildLive();
-  const [hidden, hide] = useHidden(guildId, "checklist");
+  const [prompt, hide] = usePrompt(guildId, "checklist");
   const member = me !== null && !me.groups?.settings?.ok;
 
   const hideAndTrack = useCallback(() => {
@@ -77,25 +86,33 @@ export function Checklist({ invites, onSettled }: { invites: StageInviteFlow; on
     track("checklist_action", { step: "hide" });
   }, [hide]);
 
+  // Nothing (more) will render above the bill: hidden, no storage, or the members' one-line hint.
   useEffect(() => {
-    if (hidden === true || (hidden === false && member)) onSettled();
-  }, [hidden, member, onSettled]);
+    if (prompt === "hidden" || prompt === "unavailable" || (prompt === "shown" && member)) onSettled();
+  }, [prompt, member, onSettled]);
   useEffect(() => {
     const t = setTimeout(onSettled, SETTLE_TIMEOUT_MS);
     return () => clearTimeout(t);
   }, [onSettled]);
 
-  if (hidden !== false || me === null) return null;
+  if (prompt === null || prompt === "hidden" || me === null) return null;
   // Only the settings group may run quick setup: everyone else gets the one-line hint, without asking GET /setup.
-  if (member) return <MemberHint onHide={hideAndTrack} />;
+  // Without storage the hint has no dismiss button (it couldn't stay dismissed) and the card doesn't show at all.
+  if (member) return <MemberHint onHide={prompt === "shown" ? hideAndTrack : undefined} />;
+  if (prompt !== "shown") return null;
   return <ChecklistCard invites={invites} onHide={hideAndTrack} onSettled={onSettled} />;
 }
 
-function MemberHint({ onHide }: { onHide: () => void }) {
+function MemberHint({ onHide }: { onHide?: () => void }) {
   return (
-    <div className="mx-4 mb-3 flex items-center gap-3 rounded-[4px] border-[1.5px] border-dashed border-ink/40 py-1 pl-3.5 pr-1 sm:mx-6">
+    <div
+      className={cx(
+        "mx-4 mb-3 flex items-center gap-3 rounded-[4px] border-[1.5px] border-dashed border-ink/40 pl-3.5 sm:mx-6",
+        onHide ? "py-1 pr-1" : "py-2 pr-3.5",
+      )}
+    >
       <p className="min-w-0 flex-1 text-[14px] font-semibold text-ink">{CHECKLIST.memberHint}</p>
-      <HideButton label={CHECKLIST.memberHintHide} onHide={onHide} />
+      {onHide ? <HideButton label={CHECKLIST.memberHintHide} onHide={onHide} /> : null}
     </div>
   );
 }
@@ -120,12 +137,14 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
   const { start: startTour } = useTourContext();
   const [tourDone, setTourDone] = useState(false);
 
-  // The tour's own memory, read now and again whenever a tour ends (it may have started on its own).
+  // The tour's own memory, read now and again whenever a tour ends (it may have started on its own). The event
+  // itself ticks the step, so it ticks within the visit even if storage can't be read back.
   useEffect(() => {
-    const read = () => setTourDone(readTours()?.fleet === "done");
-    read();
-    window.addEventListener(TOUR_DONE_EVENT, read);
-    return () => window.removeEventListener(TOUR_DONE_EVENT, read);
+    const read = () => readTours()?.fleet === "done";
+    setTourDone(read());
+    const onEnd = (e: Event) => setTourDone((done) => done || fleetTourEnded((e as CustomEvent).detail) || read());
+    window.addEventListener(TOUR_DONE_EVENT, onEnd);
+    return () => window.removeEventListener(TOUR_DONE_EVENT, onEnd);
   }, []);
   useRefreshOnReturn(setup.reload);
 
@@ -299,9 +318,10 @@ function CopyPlay({ primary }: { primary: boolean }) {
 export function SetupBanner() {
   const { guildId } = useGuildLive();
   const setup = useSetupState();
-  const [hidden, hide] = useHidden(guildId, "settings");
+  const [prompt, hide] = usePrompt(guildId, "settings");
   const data = setup.data;
-  if (hidden !== false || !data || !data.canApply || data.setUp) return null;
+  // Only where a dismissal can be remembered (promptState): never a banner that comes back on every visit.
+  if (prompt !== "shown" || !data || !data.canApply || data.setUp) return null;
   return (
     <div className="mt-5 flex items-start gap-3 rounded-[4px] border-[1.5px] border-dashed border-ink/50 bg-paper/50 py-3 pl-4 pr-2 sm:items-center">
       <div className="flex min-w-0 flex-1 flex-col gap-x-5 gap-y-2.5 sm:flex-row sm:items-center">

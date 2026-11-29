@@ -67,8 +67,8 @@ export function markDone(page: TourPage, storage: TourStorage | null = browserSt
   }
 }
 
-/** Whether a write would stick; leaves nothing behind. */
-function writable(storage: TourStorage): boolean {
+/** Whether a write would stick; leaves nothing behind. Also decides whether the getting-started prompts may show. */
+export function writable(storage: TourStorage): boolean {
   try {
     storage.setItem(PROBE_KEY, "1");
     storage.removeItem(PROBE_KEY);

@@ -3,8 +3,10 @@ import {
   CHECKLIST_HIDDEN_KEY,
   checklistComplete,
   checklistSteps,
+  fleetTourEnded,
   hideChecklist,
   isChecklistHidden,
+  promptState,
   type ChecklistInput,
   type ChecklistStorage,
 } from "./checklist";
@@ -21,6 +23,9 @@ function memory(initial: Record<string, string> = {}): ChecklistStorage & { data
     setItem: (k, v) => {
       data[k] = String(v);
     },
+    removeItem: (k) => {
+      delete data[k];
+    },
   };
 }
 
@@ -32,7 +37,22 @@ const throwing: ChecklistStorage = {
   setItem: () => {
     throw new Error("QuotaExceededError");
   },
+  removeItem: () => {
+    throw new Error("SecurityError");
+  },
 };
+
+/** Storage that reads fine but refuses every write (Safari private mode, full quota). */
+function readOnly(initial: Record<string, string> = {}): ChecklistStorage {
+  const store = memory(initial);
+  return {
+    getItem: store.getItem,
+    setItem: () => {
+      throw new Error("QuotaExceededError");
+    },
+    removeItem: store.removeItem,
+  };
+}
 
 describe("checklistSteps", () => {
   it("on a fresh server, only 'Bypass added' is done", () => {
@@ -125,5 +145,49 @@ describe("hidden state", () => {
     const storage = memory({ [CHECKLIST_HIDDEN_KEY]: "{not json" });
     expect(hideChecklist(G, storage)).toBe(true);
     expect(isChecklistHidden(G, storage)).toBe(true);
+  });
+});
+
+describe("promptState (whether the checklist card and the Settings banner may render)", () => {
+  const G = "222222222222222222";
+
+  it("shows them when storage works and nothing was dismissed", () => {
+    expect(promptState(G, memory())).toBe("shown");
+    expect(promptState(G, memory(), "settings")).toBe("shown");
+  });
+
+  it("keeps a dismissed prompt hidden, each surface on its own", () => {
+    const storage = memory();
+    hideChecklist(G, storage);
+    expect(promptState(G, storage)).toBe("hidden");
+    expect(promptState(G, storage, "settings")).toBe("shown");
+  });
+
+  it("renders neither when storage is missing, throws or cannot be written (a dismissal would not stick)", () => {
+    for (const storage of [null, throwing, readOnly()]) {
+      expect(promptState(G, storage)).toBe("unavailable");
+      expect(promptState(G, storage, "settings")).toBe("unavailable");
+    }
+  });
+
+  it("leaves nothing behind when it probes", () => {
+    const storage = memory();
+    promptState(G, storage);
+    expect(Object.keys(storage.data)).toEqual([]);
+  });
+});
+
+describe("fleetTourEnded (the bypass:tour-done event)", () => {
+  it("ticks the tour step when the Fleet tour ends, even if storage can't be read back", () => {
+    expect(fleetTourEnded({ page: "fleet" })).toBe(true);
+    const tourDone = fleetTourEnded({ page: "fleet" });
+    expect(checklistSteps({ ...fresh, tourDone }).find((s) => s.id === "tour")?.done).toBe(true);
+  });
+
+  it("ignores other pages' tours and malformed details", () => {
+    expect(fleetTourEnded({ page: "player" })).toBe(false);
+    expect(fleetTourEnded(null)).toBe(false);
+    expect(fleetTourEnded("fleet")).toBe(false);
+    expect(fleetTourEnded(undefined)).toBe(false);
   });
 });

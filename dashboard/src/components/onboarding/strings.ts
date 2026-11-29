@@ -375,4 +375,6 @@ export const EMPTY = {
   recentNone: "No songs played in this server yet. Type /play <song> in Discord and it shows up here.",
   /** Activity › Recently played, before anything was played. */
   activityRecentNone: "Nothing has played here yet. Type /play <song> in Discord to start.",
+  /** Activity › Dashboard changes, before anything was changed from the dashboard. */
+  changeLogNone: "No changes from the dashboard yet. Change a setting or a permission and it shows up here.",
 } as const;

@@ -1,14 +1,16 @@
 /**
  * The getting-started checklist on a server's Fleet page, kept apart from
  * React so it can be tested: which steps show, which are done, and whether
- * this browser hid the card for this server.
+ * this browser may show the card for this server.
  *
  * Hidden state lives in localStorage `bypass_checklist_hidden_v1` as
  * `{ "<guildId>": "hidden" }`. The Settings page's "not set up yet" banner
  * keeps its own entry (`"<guildId>:settings"`), so hiding one never hides the
- * other. When storage is missing or throws, the card shows and a hide lasts
- * for that visit only.
+ * other. Same policy as the tours: when storage is missing, throws or cannot
+ * be written, neither the card nor the banner shows at all, since a browser
+ * that cannot remember a dismissal would bring them back on every visit.
  */
+import { writable } from "./tours/tourState";
 
 export type ChecklistStepId = "added" | "setup" | "firstSong" | "tour" | "fleet";
 
@@ -54,11 +56,19 @@ export function checklistComplete(steps: ChecklistStep[]): boolean {
   return steps.length > 0 && steps.every((step) => step.done || step.optional);
 }
 
+/**
+ * Whether a `bypass:tour-done` event (its `detail`) says the Fleet tour just
+ * ended, so the step ticks within the visit even if storage can't be read back.
+ */
+export function fleetTourEnded(detail: unknown): boolean {
+  return typeof detail === "object" && detail !== null && (detail as { page?: unknown }).page === "fleet";
+}
+
 // ------------------------------------------------------------ hidden
 
 export const CHECKLIST_HIDDEN_KEY = "bypass_checklist_hidden_v1";
 
-export type ChecklistStorage = Pick<Storage, "getItem" | "setItem">;
+export type ChecklistStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 /** Which prompt: the Fleet checklist card, or the Settings page banner. */
 export type ChecklistSurface = "checklist" | "settings";
@@ -74,6 +84,20 @@ function parse(raw: string | null): Record<string, string> {
   } catch {
     return {};
   }
+}
+
+/**
+ * What a prompt may do in this browser: `shown`, `hidden` (dismissed here
+ * before), or `unavailable` (storage missing, throwing or not writable: a
+ * dismissal could not be remembered). The checklist card and the Settings
+ * banner render only when `shown`; the members' /play hint also shows when
+ * `unavailable`, without its dismiss button.
+ */
+export type PromptState = "shown" | "hidden" | "unavailable";
+
+export function promptState(guildId: string, storage: ChecklistStorage | null, surface: ChecklistSurface = "checklist"): PromptState {
+  if (!storage || !writable(storage)) return "unavailable";
+  return isChecklistHidden(guildId, storage, surface) ? "hidden" : "shown";
 }
 
 /** Whether this browser hid the prompt for this server. False when storage is unavailable or unreadable. */
