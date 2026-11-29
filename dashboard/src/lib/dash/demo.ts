@@ -15,6 +15,8 @@ import type {
   Track,
 } from "./types";
 import { GROUPS } from "./types";
+import type { SetupState } from "../quick-setup";
+import { buildApply, hasDjRole, recommendPreset, type QuickSetupInput } from "../../../../shared/quickSetup";
 
 export const DEMO_GUILD = "demo";
 
@@ -189,6 +191,60 @@ export function demoSettings(): Record<string, unknown> {
     disabledCommands: ["say"],
     blacklistedUsers: [],
   };
+}
+
+/** Night Owls' role member counts. Ranked crew has nobody, so the "nobody has this role" warning can be seen. */
+const DEMO_ROLE_COUNTS: Record<string, number> = {
+  "200000000000000001": 41,
+  "200000000000000002": 4,
+  "200000000000000003": 3,
+  "200000000000000004": 0,
+  "200000000000000005": 2,
+};
+
+/** The settings document quick setup starts from in demo mode (settings plus the saved permission rules). */
+function demoSetupBase(): Record<string, unknown> {
+  return { ...demoSettings(), permissionConfig: demoPermissions() };
+}
+
+/**
+ * GET /setup for Night Owls: 48 members and a DJ role, so Community is
+ * recommended. Shown as not set up yet so the whole journey can be walked.
+ */
+export function demoSetupState(): SetupState {
+  const meta = demoMeta();
+  const base = demoSetupBase();
+  const parents: Record<string, string> = { t1: "Text", t2: "Text", t3: "Text", t4: "Staff" };
+  return {
+    setUp: false,
+    canApply: true,
+    quickSetup: null,
+    recommendedPreset: recommendPreset(48, hasDjRole(base)),
+    memberCount: 48,
+    roles: meta.roles
+      .filter((role) => !role.managed)
+      .sort((a, b) => b.position - a.position)
+      .map((role) => ({ id: role.id, name: role.name, color: role.color, count: DEMO_ROLE_COUNTS[role.id] ?? null })),
+    countsAvailable: true,
+    textChannels: meta.textChannels.map((channel) => ({ id: channel.id, name: channel.name, parentName: parents[channel.id] ?? null })),
+    current: {
+      language: String(base.language ?? "auto"),
+      djRoles: demoPermissions().djRoles,
+      allowedTextChannels: (base.allowedTextChannels as string[]) ?? [],
+    },
+  };
+}
+
+/**
+ * POST /setup in demo mode: the answer a real apply would give, computed from
+ * the fixtures with the shared preset logic. Writes nothing anywhere, so every
+ * demo apply starts from the same Night Owls settings.
+ */
+export function demoApplySetup(input: QuickSetupInput): { ok: true; noop: boolean; settings: Record<string, unknown> } {
+  const current = demoSetupBase();
+  const result = buildApply(current, input, { surface: "web", userId: demoMe().userId, now: new Date() });
+  if (result.noop) return { ok: true, noop: true, settings: current };
+  return { ok: true, noop: false, settings: { ...current, ...result.set } };
 }
 
 function dayKey(d: Date): string {

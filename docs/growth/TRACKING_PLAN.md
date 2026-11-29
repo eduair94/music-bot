@@ -41,6 +41,9 @@ Names are lowercase snake_case. Params never carry PII (no usernames, emails, ra
 | `assistant_action` | `tool`, `ok` | A tool the assistant ran finished |
 | `assistant_navigate` | `path` | The assistant opened a page |
 | `assistant_confirm` | `result` (confirmed/cancelled) | Confirm card answered |
+| `setup_start` | `preset` (the recommended one), `surface` (web) | Quick-setup wizard (`/servers/<id>/setup`) opened by a member who can apply it |
+| `setup_apply` | `preset`, `surface` (web) | Quick setup applied from the wizard (also when nothing needed changing) |
+| `setup_undo` | `preset` (the one undone), `surface` (web) | Quick setup undone from the wizard |
 
 `location` = nearest `data-track-location`, else the section id / landmark, else the path.
 

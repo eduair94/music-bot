@@ -41,6 +41,7 @@ const GUILD_PAGES: Readonly<Record<string, string>> = {
   "/settings": "server settings",
   "/permissions": "who can do what",
   "/activity": "recent activity",
+  "/setup": "quick setup",
 };
 
 export const PUBLIC_PATHS: readonly string[] = Object.keys(PUBLIC_PAGES);

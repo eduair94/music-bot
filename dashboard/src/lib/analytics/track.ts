@@ -45,7 +45,16 @@ export type TrackEvent =
   | "assistant_message_sent"
   | "assistant_action"
   | "assistant_navigate"
-  | "assistant_confirm";
+  | "assistant_confirm"
+  /**
+   * Quick setup (components/onboarding), `{preset, surface}` and never an id:
+   * wizard opened by a member who can apply it (`preset` = the recommended
+   * one), setup applied (`preset` = the one applied), setup undone (`preset` =
+   * the one undone). The web wizard sends `surface: "web"`.
+   */
+  | "setup_start"
+  | "setup_apply"
+  | "setup_undo";
 
 export type TrackParams = Record<string, string | number | boolean | undefined>;
 

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { guildApi } from "./api";
-import { demoActivity, demoAudit, demoHistory, demoMeta, demoPermissions, demoSettings, isDemo } from "./demo";
+import type { SetupState } from "../quick-setup";
+import { demoActivity, demoAudit, demoHistory, demoMeta, demoPermissions, demoSettings, demoSetupState, isDemo } from "./demo";
 import { useGuildLive } from "./live";
 import type { Activity, AuditItem, GuildMeta, HistoryItem, PermissionConfig } from "./types";
 
@@ -57,6 +58,12 @@ export function usePermissions() {
 export function useSettings() {
   const { settingsVersion } = useGuildLive();
   return useGuildResource<Record<string, unknown>>("settings", demoSettings, settingsVersion);
+}
+
+/** GET /setup: what the quick-setup wizard needs (roles with counts, postable channels, the last setup). */
+export function useSetupState() {
+  const { settingsVersion } = useGuildLive();
+  return useGuildResource<SetupState>("setup", demoSetupState, settingsVersion);
 }
 
 export function useActivity(days: 7 | 30) {
