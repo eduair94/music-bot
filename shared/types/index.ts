@@ -835,7 +835,7 @@ export interface IBotHeartbeat {
 
 export type BotEventKind = "command" | "track" | "guild" | "error";
 export type TrackEventType = "start" | "finish" | "skip" | "error";
-export type GuildEventType = "join" | "leave";
+export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone";
 export type ErrorScope = "command" | "player" | "process";
 
 export interface CommandBotEvent {

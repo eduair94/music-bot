@@ -175,6 +175,11 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
       type: Schema.Types.Mixed,
       default: null
     },
+    // Last quick setup and its undo snapshot (shared/quickSetup.ts); null until one ran.
+    quickSetup: {
+      type: Schema.Types.Mixed,
+      default: null
+    },
     prefixes: {
       type: [String],
       default: ["!"]

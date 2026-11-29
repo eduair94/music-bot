@@ -26,9 +26,11 @@ export class GuildSettingsService {
   }
 
   /**
-   * Get default settings for a guild
+   * Get default settings for a guild (public: quick setup fills a stored
+   * document's missing keys from it, so its snapshot never holds a null for a
+   * setting that really has a default)
    */
-  private getDefaultSettings(guildId: string): IGuildSettings {
+  public getDefaultSettings(guildId: string): IGuildSettings {
     return {
       guildId,
       allowedVoiceChannels: [],
