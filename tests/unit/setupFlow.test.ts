@@ -17,6 +17,8 @@ vi.mock("../../services/quickSetup", () => ({
   postableTextChannels: mocks.postable,
   currentSettings: mocks.current
 }));
+// The real utils/permissions (for the router gate test) pulls in the player; it is never used there.
+vi.mock("../../services/discordPlayer", () => ({ DiscordPlayerService: { getInstance: () => ({ getQueue: () => null }) } }));
 
 import { ButtonStyle, MessageFlags, PermissionFlagsBits } from "discord.js";
 import setupCommand from "../../commands/setup";
@@ -160,6 +162,13 @@ async function openAsAdmin(over: Record<string, unknown> = {}): Promise<{ sid: s
   return { sid: id!.split(":")[2], open };
 }
 
+/** Friends walk: preset -> language -> channel. */
+async function toChannelStep(sid: string): Promise<void> {
+  await press(`setup:preset:${sid}:friends`);
+  await press(`setup:next:${sid}:language`);
+  expect(getSetupSession(sid)!.step).toBe("channel");
+}
+
 beforeEach(() => {
   vi.useRealTimers();
   clearSetupSessions();
@@ -191,6 +200,22 @@ describe("/setup command", () => {
     expect(getComponentHandler("setup:open")).not.toBeNull();
     expect(getComponentHandler("setup:apply:abc")).not.toBeNull();
   });
+
+  it("is self-gated: the router's generic denial is skipped and a non-admin gets setup.adminsOnly from the command", async () => {
+    const real = await vi.importActual<typeof import("../../utils/permissions")>("../../utils/permissions");
+    expect(real.slashCommandGroup("setup")).toBeNull();
+    expect(real.slashCommandGroup("settings")).toBe("settings");
+
+    // The slash path: structs/Bot.ts runs commandGate, then the command.
+    const slash = interaction("slash", "", { commandName: "setup" });
+    expect(await real.commandGate(slash)).toBeNull();
+    mocks.canUse.mockResolvedValue({ ok: false, reason: "needs_admin" });
+    await setupCommand.execute(slash);
+
+    expect(slash.reply).toHaveBeenCalledTimes(1);
+    expect(slash.reply.mock.calls[0][0].content).toContain(en.setup.adminsOnly);
+    expect(slash.reply.mock.calls[0][0].flags & MessageFlags.Ephemeral).toBeTruthy();
+  });
 });
 
 // --------------------------------------------------------- language options
@@ -211,19 +236,36 @@ describe("languageOptions", () => {
     }
   });
 
-  it("labels auto as each member's own Discord language and lists the rest in BOT_LOCALES order", () => {
+  it("labels auto as each member's own Discord language and keeps the most-used locales (Chinese in, Māori out)", () => {
     const options = languageOptions("auto");
-    expect(options).toHaveLength(25);
+    const values = options.map((o) => o.value);
+    expect(options.length).toBeLessThanOrEqual(25);
     expect(options[0]).toEqual({ value: "auto", label: en.setup.language.auto });
-    expect(options.filter((o) => o.value === "auto")).toHaveLength(1);
-    expect(options.slice(1).map((o) => o.value)).toEqual(BOT_LOCALES.slice(0, 24));
+    expect(values.filter((v) => v === "auto")).toHaveLength(1);
+    expect(values.slice(1, 4)).toEqual(["en", "es", "pt_br"]);
+    expect(values).toContain("zh_cn");
+    expect(values).toContain("zh_tw");
+    expect(values).toContain("vi");
+    expect(values).not.toContain("mi");
+  });
+
+  it("puts a rarely used current language second, still within 25", () => {
+    const options = languageOptions("bg");
+    expect(options.length).toBeLessThanOrEqual(25);
+    expect(options[0].value).toBe("auto");
+    expect(options[1].value).toBe("bg");
+    expect(options.filter((o) => o.value === "bg")).toHaveLength(1);
+    expect(options.map((o) => o.value)).toContain("zh_cn");
+
+    const maori = languageOptions("mi").map((o) => o.value);
+    expect(maori.slice(0, 2)).toEqual(["auto", "mi"]);
   });
 
   it("never offers an unknown stored value", () => {
     const options = languageOptions("xx");
     expect(options[0].value).toBe("auto");
     expect(options.map((o) => o.value)).not.toContain("xx");
-    expect(options[1].value).toBe(BOT_LOCALES[0]);
+    expect(options[1].value).toBe("en");
   });
 });
 
@@ -365,9 +407,63 @@ describe("use recommended and finish", () => {
     const { sid } = await openAsAdmin();
     await press(`setup:preset:${sid}:friends`);
     expect(getSetupSession(sid)!.step).toBe("language");
-    await press(`setup:back:${sid}`);
+    await press(`setup:back:${sid}:language`);
     await press(`setup:preset:${sid}:community`);
     expect(getSetupSession(sid)!.step).toBe("role");
+  });
+});
+
+describe("stale presses (a double click queued behind the first press)", () => {
+  const select = (values: string[], kind: "role" | "channel") => ({
+    isButton: () => false,
+    ...(kind === "role" ? { isRoleSelectMenu: () => true } : { isChannelSelectMenu: () => true }),
+    values
+  });
+
+  it("a second Next drawn on the same step does not skip the next step", async () => {
+    const { sid } = await openAsAdmin();
+    await press(`setup:preset:${sid}:community`);
+    expect(getSetupSession(sid)!.step).toBe("role");
+
+    await press(`setup:next:${sid}:role`);
+    const stale = await press(`setup:next:${sid}:role`);
+
+    expect(getSetupSession(sid)!.step).toBe("language");
+    expect(stale.reply).not.toHaveBeenCalled();
+    expect(payloadText(stale.editReply)).toContain(en.setup.language.heading);
+  });
+
+  it("two concurrent Next presses move one step", async () => {
+    const { sid } = await openAsAdmin();
+    await press(`setup:preset:${sid}:community`);
+
+    await Promise.all([press(`setup:next:${sid}:role`), press(`setup:next:${sid}:role`)]);
+
+    expect(getSetupSession(sid)!.step).toBe("language");
+  });
+
+  it("a Back queued behind Apply leaves the done view alone", async () => {
+    const { sid } = await openAsAdmin();
+    await press(`setup:rec:${sid}`);
+
+    await press(`setup:apply:${sid}`);
+    const stale = await press(`setup:back:${sid}:summary`);
+
+    expect(getSetupSession(sid)!.step).toBe("done");
+    expect(payloadText(stale.editReply)).toContain(en.setup.done.heading);
+  });
+
+  it("ignores a press for a component the current step doesn't draw", async () => {
+    const { sid } = await openAsAdmin();
+    await press(`setup:rec:${sid}`);
+    const before = structuredClone(getSetupSession(sid)!.input);
+
+    await press(`setup:preset:${sid}:djs`);
+    await press(`setup:chan:${sid}`, select([CHANNEL], "channel"));
+    await press(`setup:role:${sid}`, select([ROLE], "role"));
+
+    expect(getSetupSession(sid)!.step).toBe("summary");
+    expect(getSetupSession(sid)!.input).toEqual(before);
   });
 });
 
@@ -375,6 +471,7 @@ describe("channel step", () => {
   it("refuses a channel Bypass cannot post in and keeps the previous choice", async () => {
     mocks.postable.mockReturnValue([]);
     const { sid } = await openAsAdmin();
+    await toChannelStep(sid);
 
     const i = await press(`setup:chan:${sid}`, { isButton: () => false, isChannelSelectMenu: () => true, values: [CHANNEL] });
 
@@ -448,8 +545,11 @@ describe("apply", () => {
 
   it("re-checks that Bypass can post in the chosen channel, and writes nothing when it cannot", async () => {
     const { sid } = await openAsAdmin();
+    await toChannelStep(sid);
     await press(`setup:chan:${sid}`, { isButton: () => false, isChannelSelectMenu: () => true, values: [CHANNEL] });
     expect(getSetupSession(sid)!.input.textChannel).toBe(CHANNEL);
+    await press(`setup:next:${sid}:channel`);
+    expect(getSetupSession(sid)!.step).toBe("summary");
     mocks.postable.mockReturnValue([]);
 
     const i = await press(`setup:apply:${sid}`);
@@ -476,6 +576,10 @@ describe("apply", () => {
     const { sid } = await openAsAdmin();
     await press(`setup:preset:${sid}:community`);
     await press(`setup:role:${sid}`, { isButton: () => false, isRoleSelectMenu: () => true, values: [ROLE] });
+    await press(`setup:next:${sid}:role`);
+    await press(`setup:next:${sid}:language`);
+    await press(`setup:next:${sid}:channel`);
+    expect(getSetupSession(sid)!.step).toBe("summary");
     // The server is at the 25 DJ role cap: the write leaves ROLE out.
     mocks.apply.mockImplementation(async () => {
       stored = defaults({ permissionConfig: { djRoles: Array.from({ length: 25 }, (_, n) => `9${String(n).padStart(17, "0")}`) } });
@@ -509,6 +613,60 @@ describe("undo", () => {
     const confirm = await press(`setup:undoyes:${sid}`);
     expect(mocks.undo).toHaveBeenCalledTimes(1);
     expect(payloadText(confirm.editReply)).toContain(en.setup.undo.undone);
+  });
+
+  /** Community with a new DJ role, applied, then the undo confirmation open. */
+  async function appliedThenConfirming(): Promise<string> {
+    const { sid } = await openAsAdmin();
+    await press(`setup:preset:${sid}:community`);
+    await press(`setup:role:${sid}`, { isButton: () => false, isRoleSelectMenu: () => true, values: [ROLE] });
+    await press(`setup:next:${sid}:role`);
+    await press(`setup:next:${sid}:language`);
+    await press(`setup:next:${sid}:channel`);
+    expect(getSetupSession(sid)!.step).toBe("summary");
+    mocks.apply.mockImplementation(async () => {
+      stored = defaults({
+        djRoleId: ROLE,
+        permissionConfig: { djRoles: [ROLE] },
+        quickSetup: { preset: "community", surface: "discord", appliedAt: new Date().toISOString(), appliedBy: USER_ID, previous: { djRoleId: null }, applied: { djRoleId: ROLE } }
+      });
+      return { ok: true, noop: false };
+    });
+    await press(`setup:apply:${sid}`);
+    await press(`setup:undo:${sid}`);
+    expect(getSetupSession(sid)!.step).toBe("undoConfirm");
+    // The service's real answers: the first undo goes through, a second one finds nothing left.
+    mocks.undo.mockReset().mockResolvedValueOnce({ ok: true, editedSince: false }).mockResolvedValue({ ok: false, reason: "none" });
+    return sid;
+  }
+
+  function expectUndoneView(text: string) {
+    expect(text).toContain(en.setup.undo.undone);
+    expect(text).not.toContain(en.setup.done.heading);
+    expect(text).not.toContain(en.setup.done.roleSkipped.replace("{role}", `<@&${ROLE}>`));
+    expect(text).not.toContain(en.setup.undo.none);
+  }
+
+  it("a double-clicked confirm undoes once and keeps saying it was undone", async () => {
+    const sid = await appliedThenConfirming();
+
+    const first = await press(`setup:undoyes:${sid}`);
+    const second = await press(`setup:undoyes:${sid}`);
+
+    expect(mocks.undo).toHaveBeenCalledTimes(1);
+    expect(getSetupSession(sid)!.step).toBe("undone");
+    expectUndoneView(payloadText(first.editReply));
+    expectUndoneView(payloadText(second.editReply));
+  });
+
+  it("two concurrent confirms undo once", async () => {
+    const sid = await appliedThenConfirming();
+
+    const [a, b] = await Promise.all([press(`setup:undoyes:${sid}`), press(`setup:undoyes:${sid}`)]);
+
+    expect(mocks.undo).toHaveBeenCalledTimes(1);
+    expectUndoneView(payloadText(a.editReply));
+    expectUndoneView(payloadText(b.editReply));
   });
 });
 
@@ -617,6 +775,18 @@ describe("buildSetupView", () => {
     const total = texts.join("").length;
     expect(texts.join("\n")).toContain(en.setup.warning.empty_role);
     expect(total).toBeLessThan(4000);
+  });
+
+  it("says nothing about the DJ role on a done view without an Apply result", () => {
+    const text = JSON.stringify(json(buildSetupView(session({ djRoleId: ROLE }, { step: "done", result: undefined }), ctx())));
+    expect(text).not.toContain("setup.done.roleSkipped");
+    expect(text).not.toContain("setup.done.roleAdded");
+  });
+
+  it("points the language step to /settings language for the other languages", () => {
+    const text = JSON.stringify(json(buildSetupView(session({}, { step: "language" }), ctx())));
+    expect(text).toContain("setup.language.more");
+    expect(text).toContain("/settings language");
   });
 
   it("preselects 'Keep as is' on the channel step", () => {

@@ -110,8 +110,12 @@ export async function gate(
   return false;
 }
 
-/** Commands that check their own group with per-call context (which songs they target). */
-const SELF_GATED = new Set(["remove", "voteskip"]);
+/**
+ * Commands that check their own group with per-call context (which songs they
+ * target), or with their own refusal: /setup answers "only server admins can
+ * run setup", the same line as the welcome message's setup button.
+ */
+const SELF_GATED = new Set(["remove", "voteskip", "setup"]);
 
 /**
  * Slash-command groups that differ from the shared table: /join only joins

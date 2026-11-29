@@ -177,14 +177,21 @@ function effectiveInput(session: SetupSession): QuickSetupInput {
 const countOf = (counts: Record<string, number> | null, roleId: string): number | null =>
   counts && Object.prototype.hasOwnProperty.call(counts, roleId) ? counts[roleId] : null;
 
+/** Bot locales, most used first (spec §5: the select keeps the most-used ones when it has to drop some). */
+const LANGUAGE_USAGE_ORDER = [
+  "en", "es", "pt_br", "fr", "de", "ru", "ja", "zh_cn", "ar", "id", "tr", "it", "ko", "pl",
+  "nl", "vi", "uk", "th", "zh_tw", "ro", "cs", "sv", "fa", "nb", "el", "bg", "zh_sg", "mi"
+];
+
 /**
  * The language select: "auto" first, then the current value, then the other
- * bot locales in BOT_LOCALES order, capped at Discord's 25 options (the
- * language step points to /language for the rest).
+ * bot locales most used first (any locale missing from that list after it,
+ * in BOT_LOCALES order), capped at Discord's 25 options. The language step
+ * points to /settings language for the rest.
  */
 export function languageOptions(current: string, t: Translate = translate): { value: string; label: string }[] {
-  const codes: BotLocale[] = isBotLocale(current) ? [current] : [];
-  for (const code of BOT_LOCALES) if (code !== current) codes.push(code);
+  const ordered = [...LANGUAGE_USAGE_ORDER.filter(isBotLocale), ...BOT_LOCALES];
+  const codes = [...new Set<BotLocale>([...(isBotLocale(current) ? [current] : []), ...ordered])];
   return [{ value: "auto", label: t("setup.language.auto") }, ...codes.slice(0, 24).map((code) => ({ value: code, label: LOCALE_NAMES[code] }))];
 }
 
@@ -275,10 +282,11 @@ export function buildSetupView(session: SetupSession, ctx: SetupViewContext): Co
     if (session.notice) text(`⚠️ ${withMentions(t(session.notice.key, session.notice.params), "setup", "settings")}`);
   };
   const editing = session.returnTo === "summary";
+  // Back and Next carry the step they were drawn on, so a queued second press can't skip a step.
   const nav = (nextLabel = t("setup.nav.next"), extra: ButtonBuilder[] = []) =>
     editing
-      ? row(...extra, button("next", t("setup.nav.backToSummary"), ButtonStyle.Primary))
-      : row(button("back", t("setup.nav.back")), ...extra, button("next", nextLabel, ButtonStyle.Primary));
+      ? row(...extra, button("next", t("setup.nav.backToSummary"), ButtonStyle.Primary, session.step))
+      : row(button("back", t("setup.nav.back"), ButtonStyle.Secondary, session.step), ...extra, button("next", nextLabel, ButtonStyle.Primary, session.step));
 
   const walk = walkFor(input.preset);
   const at = walk.indexOf(session.step as WalkStep);
@@ -355,7 +363,7 @@ export function buildSetupView(session: SetupSession, ctx: SetupViewContext): Co
           }))
         );
       row(select);
-      text(`-# ${t("setup.language.more", { command: mention("language") })}`);
+      text(`-# ${t("setup.language.more", { command: mention("settings", "language") })}`);
       nav();
       break;
     }
@@ -426,7 +434,7 @@ export function buildSetupView(session: SetupSession, ctx: SetupViewContext): Co
       }
       text(`**${t("setup.summary.changes")}**\n${lines.join("\n")}`);
       separator();
-      row(button("back", t("setup.nav.back")), button("apply", t("setup.summary.apply"), ButtonStyle.Success).setEmoji("✅"));
+      row(button("back", t("setup.nav.back"), ButtonStyle.Secondary, "summary"), button("apply", t("setup.summary.apply"), ButtonStyle.Success).setEmoji("✅"));
       text(`-# ${t("setup.summary.undoNote")}`);
       break;
     }
@@ -437,8 +445,9 @@ export function buildSetupView(session: SetupSession, ctx: SetupViewContext): Co
         result.noop ? `## ${t("setup.done.noopHeading")}` : `## ✅ ${t("setup.done.heading")}`,
         result.noop ? t("setup.done.noop") : t("setup.done.applied", { guild: ctx.guildName, preset: presetName(input.preset) })
       ];
-      // Never claim the role became a DJ role unless the saved rules say so (the 25-role cap skips it).
-      if (input.djRoleId) {
+      // Never claim the role became a DJ role unless the saved rules say so (the 25-role cap skips it),
+      // and say nothing about it without an Apply result to read that from.
+      if (input.djRoleId && session.result) {
         const key = result.djRoleAdded ? "setup.done.roleAdded" : "setup.done.roleSkipped";
         lines.push(withMentions(t(key, { role: roleMention(input.djRoleId) }), "settings"));
       }
@@ -527,7 +536,26 @@ function goTo(session: SetupSession, step: SetupStep): void {
   session.returnTo = null;
 }
 
-const ACTIONS: Record<string, Action> = {
+type ActionName =
+  | "preset"
+  | "rec"
+  | "role"
+  | "norole"
+  | "lang"
+  | "keep"
+  | "any"
+  | "chan"
+  | "next"
+  | "back"
+  | "pickrole"
+  | "friends"
+  | "apply"
+  | "undo"
+  | "undoyes"
+  | "undono"
+  | "restart";
+
+const ACTIONS: Record<ActionName, Action> = {
   preset: (_interaction, session, arg) => {
     if (!PRESET_IDS.includes(arg as PresetId)) return;
     session.input.preset = arg as PresetId;
@@ -580,14 +608,16 @@ const ACTIONS: Record<string, Action> = {
     session.input.textChannel = channelId;
   },
 
-  next: (_interaction, session) => {
+  next: (_interaction, session, drawnOn) => {
+    if (drawnOn !== session.step) return; // a queued second press: the step already moved on
     if (session.returnTo === "summary") return goTo(session, "summary");
     const walk = walkFor(session.input.preset);
     const next = walk[walk.indexOf(session.step as WalkStep) + 1];
     if (next) goTo(session, next);
   },
 
-  back: (_interaction, session) => {
+  back: (_interaction, session, drawnOn) => {
+    if (drawnOn !== session.step) return;
     if (session.returnTo === "summary") return goTo(session, "summary");
     const walk = walkFor(session.input.preset);
     const at = walk.indexOf(session.step as WalkStep);
@@ -650,6 +680,7 @@ const ACTIONS: Record<string, Action> = {
     const result = await serialized(`guild:${session.guildId}`, () => undoQuickSetupForGuild(interaction.guild));
     if (result.ok) {
       session.result = undefined;
+      session.undo = undefined;
       return goTo(session, "undone");
     }
     if (result.reason === "db") {
@@ -676,6 +707,36 @@ const ACTIONS: Record<string, Action> = {
   }
 };
 
+/**
+ * The steps whose view draws each action's component. A press arriving while
+ * the session is on another step (a double click queued behind the first
+ * press) changes nothing and just redraws the current step. Apply stays
+ * allowed from "done" so a double-clicked Apply still reaches the service,
+ * which reports the second one as a no-op ("already applied").
+ */
+const DRAWN_ON: Record<ActionName, readonly SetupStep[]> = {
+  preset: ["preset"],
+  rec: ["preset"],
+  role: ["role"],
+  norole: ["role"],
+  lang: ["language"],
+  keep: ["channel"],
+  any: ["channel"],
+  chan: ["channel"],
+  next: ["role", "language", "channel"],
+  back: ["role", "language", "channel", "summary"],
+  pickrole: ["summary"],
+  friends: ["summary"],
+  apply: ["summary", "done"],
+  undo: ["preset", "done"],
+  undoyes: ["undoConfirm"],
+  undono: ["undoConfirm"],
+  restart: ["undone"]
+};
+
+const isActionName = (name: string | undefined): name is ActionName =>
+  typeof name === "string" && Object.prototype.hasOwnProperty.call(ACTIONS, name);
+
 /** The role step and the summary show member counts for the chosen role. */
 function needsCounts(session: SetupSession): boolean {
   if (session.step === "role") return Boolean(session.input.djRoleId);
@@ -700,8 +761,7 @@ export async function handleSetupComponent(interaction: ComponentInteraction, ar
   if (action === "open") return interaction.isButton() ? openSetup(interaction) : undefined;
 
   const session = getSetupSession(sessionId);
-  const run = ACTIONS[action];
-  if (!session || session.guildId !== interaction.guildId || !run) return expiredReply(interaction);
+  if (!session || session.guildId !== interaction.guildId || !isActionName(action)) return expiredReply(interaction);
   if (session.userId !== interaction.user.id) {
     return replyPrivately(interaction, `🔒 ${withMentions(i18n.__("setup.notYours"), "setup")}`);
   }
@@ -711,7 +771,7 @@ export async function handleSetupComponent(interaction: ComponentInteraction, ar
   // One press at a time per session: each press redraws the state its own action left.
   return serialized(`session:${session.id}`, async () => {
     session.notice = null;
-    if ((await run(interaction, session, arg)) === false) return;
+    if (DRAWN_ON[action].includes(session.step) && (await ACTIONS[action](interaction, session, arg)) === false) return;
     await redraw(interaction, session);
   });
 }
