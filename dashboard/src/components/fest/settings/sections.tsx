@@ -36,7 +36,7 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
   const minutes = Number.isFinite(maxSec) ? Math.round((maxSec / 60) * 100) / 100 : Number.NaN;
   return (
     <>
-      <FieldRow label="Default volume" htmlFor="defaultVolume" hint="Where the volume starts when Bypass begins a new queue.">
+      <FieldRow label="Default volume" htmlFor="defaultVolume" hint="Where the volume starts when Bypass begins a new queue." data-tour="settings.field">
         <PercentField
           id="defaultVolume"
           label="Default volume"
@@ -281,7 +281,8 @@ export function StageRows({
               : "On the bench";
         const selectId = `binding-${inst.instance}`;
         return (
-          <div key={inst.instance} className="border-t border-rule py-5 first:border-t-0">
+          // Every bot's row carries the tour target; the tour points at the first.
+          <div key={inst.instance} data-tour="settings.stages" className="border-t border-rule py-5 first:border-t-0">
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] sm:items-end sm:gap-8">
               <div className="min-w-0">
                 <span

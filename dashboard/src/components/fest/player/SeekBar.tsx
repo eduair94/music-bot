@@ -52,7 +52,7 @@ export function SeekBar({
   const jump = (ms: number) => onSeek(Math.min(Math.max(0, ms), Math.max(0, duration - 1000)));
 
   return (
-    <div>
+    <div data-tour="player.seek">
       <div
         ref={bar}
         role="slider"

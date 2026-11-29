@@ -16,9 +16,9 @@ function dataTourLiterals(dir: string, found = new Set<string>()): Set<string> {
   return found;
 }
 
-// Pages whose tour is written. Task 9 fills the rest; until then an empty
-// page is skipped, and this list keeps the filled ones from going vacuous.
-const WRITTEN = ["servers"] as const;
+// Every page has a written tour; the list keeps the checks below from going
+// vacuous if a page is ever emptied.
+const WRITTEN = ["servers", "fleet", "player", "permissions", "settings", "activity"] as const;
 const filled = TOUR_PAGES.filter((page) => TOURS[page].length > 0);
 
 describe("tour registry", () => {
@@ -27,8 +27,10 @@ describe("tour registry", () => {
     expect(Object.keys(TOURS).sort()).toEqual([...TOUR_PAGES].sort());
   });
 
-  it("has the written tours filled in", () => {
+  it("has a tour for every page", () => {
+    expect([...WRITTEN].sort()).toEqual([...TOUR_PAGES].sort());
     for (const page of WRITTEN) expect(TOURS[page].length, page).toBeGreaterThan(0);
+    expect(filled).toEqual([...TOUR_PAGES]);
   });
 
   it("gives every filled page 3 to 6 steps", () => {
@@ -43,6 +45,16 @@ describe("tour registry", () => {
       for (const step of TOURS[page]) {
         expect(step.title.trim(), `${page} ${step.target}`).toBeTruthy();
         expect(step.body.trim(), `${page} ${step.target}`).toBeTruthy();
+      }
+    }
+  });
+
+  it("keeps each step to one plain sentence", () => {
+    for (const page of filled) {
+      for (const { target, body } of TOURS[page]) {
+        // A sentence ends at . ! or ? before a capital or the end ("press the ? button" does not count).
+        expect(body.match(/[.!?](\s+[A-Z]|$)/g)?.length, `${page} ${target}: ${body}`).toBe(1);
+        expect(body.trim().length, `${page} ${target}`).toBeLessThanOrEqual(220);
       }
     }
   });
@@ -70,5 +82,32 @@ describe("tour registry", () => {
 
   it("offers the assistant on the handoff step", () => {
     expect(ASSISTANT_STEP.title).toBe("Still stuck? Ask the assistant");
+  });
+
+  it("names the replay button on the handoff step instead of a key to press", () => {
+    expect(ASSISTANT_STEP.body).toMatch(/\? button at the top/);
+    expect(ASSISTANT_STEP.body).not.toMatch(/press \?/i);
+  });
+
+  it("keeps two page steps that can show at 400 px and at desktop width", () => {
+    // Targets that exist in only one layout (the other layout's copy is hidden, so the engine skips it).
+    const WIDE_ONLY = ["fleet.stages", "fleet.now", "fleet.set", "settings.nav"];
+    const NARROW_ONLY = ["fleet.rows", "settings.chips"];
+    for (const page of filled) {
+      const pageSteps = TOURS[page].slice(0, -1).map((s) => s.target);
+      expect(pageSteps.filter((t) => !WIDE_ONLY.includes(t)).length, `${page} narrow`).toBeGreaterThanOrEqual(2);
+      expect(pageSteps.filter((t) => !NARROW_ONLY.includes(t)).length, `${page} wide`).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("teaches the Fleet bill: stages are bots, the red NOW line, a block is a song, adding a bot", () => {
+    const text = TOURS.fleet.map((s) => `${s.title} ${s.body}`).join(" ").toLowerCase();
+    expect(text).toMatch(/stage/);
+    expect(text).toMatch(/bot/);
+    expect(text).toMatch(/red line/);
+    expect(text).toMatch(/right now|this moment/);
+    expect(text).toMatch(/block/);
+    expect(text).toMatch(/song/);
+    expect(text).toMatch(/add/);
   });
 });

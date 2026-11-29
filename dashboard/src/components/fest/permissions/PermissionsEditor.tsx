@@ -14,6 +14,7 @@ import { useGuildMeta, useGuildSave, usePermissions } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
 import { GROUPS } from "@/lib/dash/types";
 import type { Group, GroupRule, PermissionConfig, RuleMode } from "@/lib/dash/types";
+import { useTour } from "../../onboarding/tours/useTour";
 import { useToast } from "../Toast";
 import { Button } from "../ui";
 import { MemberCheck } from "./MemberCheck";
@@ -50,6 +51,9 @@ export function PermissionsEditor() {
     setDraft((d) => (!d || !lastBase.current || configKey(d) === configKey(lastBase.current) ? base : d));
     lastBase.current = base;
   }, [base]);
+
+  // Ready once the rules have loaded; saving or another admin's edit never takes it back.
+  useTour("permissions", { dataReady: draft !== null });
 
   const canEdit = Boolean(me?.groups.settings?.ok) && !memberView;
   const readOnly = !canEdit;

@@ -30,6 +30,7 @@ export function BenchPanel({ inst, me }: { inst: FleetInstance; me: Me | null })
           Pick a song and the voice channel, and it opens there.
         </p>
         <Button
+          data-tour="player.add"
           className="mt-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
           variant="stage"
           stageColor={s.color}

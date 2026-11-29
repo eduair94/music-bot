@@ -15,6 +15,7 @@ import { fmtClock, fmtCount, fmtListening, fmtMs, livePosition, trackMs } from "
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, PlaybackState, Track } from "@/lib/dash/types";
 import { useAssistantLift } from "../assistant/lift";
+import { useTour } from "../onboarding/tours/useTour";
 import { StageInvites, useStageInvites } from "./StageInvites";
 import { useToast } from "./Toast";
 import { Button, cx, IconButton, Menu, MenuItem } from "./ui";
@@ -46,6 +47,8 @@ export function FleetBill() {
   const [follow, setFollow] = useState(true);
   const lastUserScroll = useRef(0);
   const invites = useStageInvites();
+  // The bill is ready once the fleet has loaded, and stays ready through live updates.
+  useTour("fleet", { dataReady: fleet !== null });
 
   const instances = useMemo(() => fleet?.instances ?? [], [fleet]);
   const live = instances.filter((i) => i.playback?.currentTrack);
@@ -249,6 +252,7 @@ export function FleetBill() {
         </div>
         <div
           aria-hidden
+          data-tour="fleet.now"
           className="pointer-events-none absolute left-14 right-0 z-[2] h-[2px] -translate-y-1/2 bg-now"
           style={{ top: HEADER_H, transform: `translateY(${nowY}px)`, transition: "transform 1s linear" }}
         />
@@ -281,7 +285,8 @@ function StageHeader({ inst, guildId }: { inst: FleetInstance; guildId: string }
         ? `${p.voiceChannelName ?? "Voice"} · ${p.listeners ?? 0} listening`
         : "On the bench";
   return (
-    <div className="sticky top-0 z-20 border-b border-ink bg-stock px-3 pb-2" style={{ height: HEADER_H }}>
+    // Every header carries the tour target; the tour points at the first.
+    <div data-tour="fleet.stages" className="sticky top-0 z-20 border-b border-ink bg-stock px-3 pb-2" style={{ height: HEADER_H }}>
       <div
         className={cx("mb-3 h-2", !inst.inGuild && "bg-[length:14px_8px]")}
         style={
@@ -464,6 +469,7 @@ function StageColumn({
       {/* Now playing set */}
       <article
         key={curKey}
+        data-tour="fleet.set"
         aria-label={`Now on ${inst.name}: ${p.currentTrack.title} by ${p.currentTrack.author}`}
         className="print-pull absolute inset-x-1.5 z-[3] overflow-hidden rounded-[3px]"
         style={{ top: curTop, height: curH, background: s.color, color: s.on }}
@@ -783,7 +789,9 @@ function CompactStage({
   let body: React.ReactNode;
   if (!inst.inGuild) {
     body = (
-      <div className="rounded-[4px] border-[1.5px] border-dashed border-ink/45 p-3">
+      // The tour's "add another bot" step points at the missing-stages banner; with no banner a phone falls back to
+      // this card (wide screens hide it, so the step is skipped there).
+      <div data-tour="fleet.invite" className="rounded-[4px] border-[1.5px] border-dashed border-ink/45 p-3">
         <p className="text-[14px] leading-snug text-ink-2">
           Invite {inst.name} to run another voice channel in {guildName} at the same time.
         </p>
@@ -863,7 +871,8 @@ function CompactStage({
   }
 
   return (
-    <section aria-label={inst.name}>
+    // Every row carries the tour target; the tour points at the first.
+    <section aria-label={inst.name} data-tour="fleet.rows">
       <div
         className="h-1.5"
         style={

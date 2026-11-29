@@ -298,14 +298,20 @@ export function FieldRow({
   hint,
   htmlFor,
   children,
+  "data-tour": tourTarget,
 }: {
   label: string;
   hint?: ReactNode;
   htmlFor?: string;
   children: ReactNode;
+  /** Where a guided tour points (`<page>.<id>`). */
+  "data-tour"?: string;
 }) {
   return (
-    <div className="grid gap-3 border-t border-rule py-4 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] sm:items-center sm:gap-8">
+    <div
+      data-tour={tourTarget}
+      className="grid gap-3 border-t border-rule py-4 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] sm:items-center sm:gap-8"
+    >
       <div className="min-w-0">
         <label htmlFor={htmlFor} className="block text-[15px] font-semibold text-ink">
           {label}

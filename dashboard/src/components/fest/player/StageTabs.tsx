@@ -62,6 +62,7 @@ export function StageTabs({
       ref={list}
       role="tablist"
       aria-label="Stages"
+      data-tour="player.tabs"
       onKeyDown={onKeyDown}
       className={cx("relative -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:-mx-6 sm:px-6", className)}
     >

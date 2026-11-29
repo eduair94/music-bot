@@ -183,7 +183,7 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
   };
 
   return (
-    <div className="space-y-6">
+    <div data-tour="player.deck" className="space-y-6">
       <NowPlaying track={track} s={s} instanceName={inst.name}>
         <SetTimes duration={duration} positionAt={positionAt} />
       </NowPlaying>

@@ -37,9 +37,45 @@ export const TOURS: Record<TourPage, TourStep[]> = {
     step("servers.invite", TOUR_COPY.servers.invite),
     ASSISTANT_STEP,
   ],
-  fleet: [],
-  player: [],
-  permissions: [],
-  settings: [],
-  activity: [],
+  // Width-specific targets come in pairs, because only the first match for a target is looked at (a
+  // hidden first match would skip the step): `fleet.stages`, `fleet.now` and `fleet.set` live in the
+  // wide bill (hidden below md) and `fleet.rows` in the phone list (hidden from md up); `settings.nav`
+  // is the wide side list and `settings.chips` the phone chips (hidden from lg up). Whichever is
+  // hidden is skipped, so each width sees its own version.
+  fleet: [
+    step("fleet.stages", TOUR_COPY.fleet.stages),
+    step("fleet.rows", TOUR_COPY.fleet.rows),
+    step("fleet.now", TOUR_COPY.fleet.now),
+    step("fleet.set", TOUR_COPY.fleet.set),
+    step("fleet.invite", TOUR_COPY.fleet.invite),
+    ASSISTANT_STEP,
+  ],
+  player: [
+    step("player.tabs", TOUR_COPY.player.tabs),
+    step("player.deck", TOUR_COPY.player.deck),
+    step("player.seek", TOUR_COPY.player.seek),
+    step("player.queue", TOUR_COPY.player.queue),
+    step("player.add", TOUR_COPY.player.add),
+    ASSISTANT_STEP,
+  ],
+  permissions: [
+    step("permissions.matrix", TOUR_COPY.permissions.matrix),
+    step("permissions.djs", TOUR_COPY.permissions.djs),
+    step("permissions.check", TOUR_COPY.permissions.check),
+    ASSISTANT_STEP,
+  ],
+  settings: [
+    step("settings.nav", TOUR_COPY.settings.nav),
+    step("settings.chips", TOUR_COPY.settings.chips),
+    step("settings.field", TOUR_COPY.settings.field),
+    step("settings.stages", TOUR_COPY.settings.stages),
+    ASSISTANT_STEP,
+  ],
+  activity: [
+    step("activity.period", TOUR_COPY.activity.period),
+    step("activity.daily", TOUR_COPY.activity.daily),
+    step("activity.top", TOUR_COPY.activity.top),
+    step("activity.logs", TOUR_COPY.activity.logs),
+    ASSISTANT_STEP,
+  ],
 };

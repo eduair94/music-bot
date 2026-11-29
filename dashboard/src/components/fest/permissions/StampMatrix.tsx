@@ -77,7 +77,7 @@ export function StampMatrix(props: MatrixProps) {
   return (
     <div>
       {/* Wristband legend doubles as the column header. */}
-      <div className={cx("grid items-end gap-x-6 border-b-2 border-ink pb-3", ROW_COLS)}>
+      <div data-tour="permissions.matrix" className={cx("grid items-end gap-x-6 border-b-2 border-ink pb-3", ROW_COLS)}>
         <p className="hidden max-w-[36ch] items-start gap-2 pb-1 text-[13px] leading-snug text-ink-3 md:flex">
           <span aria-hidden className="mt-px flex h-[18px] w-[26px] shrink-0 items-center justify-center rounded-[3px] border border-dashed border-ink/30">
             <Check size={12} strokeWidth={2.25} className="text-ink-3" />

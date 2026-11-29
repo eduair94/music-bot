@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useGuildMeta, useGuildSave, useSettings } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
+import { useTour } from "../../onboarding/tours/useTour";
 import { Button, cx } from "../ui";
 import { useToast } from "../Toast";
 import { SectionFooter, SectionFrame } from "./controls";
@@ -162,6 +163,8 @@ export function SettingsScreen() {
     ready,
   );
   useHashSection(ready);
+  // Ready once the settings have loaded; saving or a refetch never takes it back.
+  useTour("settings", { dataReady: ready });
 
   const guildName = fleet?.guild.name ?? "This server";
   const status = readOnly
@@ -185,6 +188,7 @@ export function SettingsScreen() {
         {/* Mobile: section chips */}
         <nav
           aria-label="Settings sections"
+          data-tour="settings.chips"
           className="-mx-4 flex gap-1.5 overflow-x-auto border-b border-rule px-4 py-3 sm:-mx-6 sm:px-6 lg:hidden"
         >
           {SECTIONS.map((s) => (
@@ -206,7 +210,7 @@ export function SettingsScreen() {
 
         <div className="lg:grid lg:grid-cols-12 lg:gap-8">
           {/* Desktop: sticky anchor list */}
-          <nav aria-label="Settings sections" className="hidden lg:col-span-3 lg:block xl:col-span-2">
+          <nav aria-label="Settings sections" data-tour="settings.nav" className="hidden lg:col-span-3 lg:block xl:col-span-2">
             <ul className="sticky top-[5.5rem] space-y-0.5 pt-8">
               {SECTIONS.map((s) => (
                 <li key={s.id}>

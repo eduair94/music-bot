@@ -11,6 +11,7 @@ import { Headphones, Plus, Volume2 } from "lucide-react";
 import { useGuildLive } from "@/lib/dash/live";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, Me } from "@/lib/dash/types";
+import { useTour } from "../../onboarding/tours/useTour";
 import { Button, cx } from "../ui";
 import { PlayerDeck } from "./PlayerDeck";
 import { QueueList } from "./QueueList";
@@ -49,6 +50,8 @@ export function PlayerScreen() {
   );
 
   const inst = instances.find((i) => i.instance === selected) ?? instances[0];
+  // Ready once the fleet has loaded and a stage is picked; live updates never take it back.
+  useTour("player", { dataReady: Boolean(fleet && inst) });
   if (!fleet || !inst) return null;
 
   const s = stage(inst.instance);

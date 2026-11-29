@@ -14,6 +14,7 @@ import { useActivity, useAudit, useHistory } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
 import { fmtCount } from "@/lib/dash/format";
 import type { Activity } from "@/lib/dash/types";
+import { useTour } from "../../onboarding/tours/useTour";
 import { Button, cx } from "../ui";
 import { fmtDay } from "./chart";
 import { DailyChart } from "./DailyChart";
@@ -38,6 +39,8 @@ export function ActivityScreen() {
   useEffect(() => setNow(Date.now()), []);
 
   const data = demo ?? activity.data;
+  // Ready once the numbers have loaded and the page has its clock; switching the period or a refetch never takes it back.
+  useTour("activity", { dataReady: data !== null && now !== null });
   // Bot chips only mean something when more than one bot plays here.
   const bots = new Set<number>([
     ...instancesIn(data?.totals.byInstance),
@@ -80,7 +83,7 @@ export function ActivityScreen() {
               <NoPlays days={days} guildId={fleet?.guild.id} />
             ) : (
               <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-12">
-                <Block title="Plays per day" className="lg:col-span-8">
+                <Block title="Plays per day" className="lg:col-span-8" data-tour="activity.daily">
                   <DailyChart daily={data.daily} byInstance={data.totals.byInstance} />
                 </Block>
                 <Block title="Sources" className="lg:col-span-4">
@@ -89,7 +92,7 @@ export function ActivityScreen() {
                 <Block title="Plays by hour" className="lg:col-span-12">
                   <HourStrip hours={data.hours} />
                 </Block>
-                <Block title="Top tracks" className="lg:col-span-7">
+                <Block title="Top tracks" className="lg:col-span-7" data-tour="activity.top">
                   <TopTracks items={data.topTracks} showBots={showBots} />
                 </Block>
                 <Block title="Top requesters" className="lg:col-span-5">
@@ -101,7 +104,7 @@ export function ActivityScreen() {
         )}
 
         {now !== null ? (
-          <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-12" data-tour="activity.logs">
             <Block title="Recently played" className="lg:col-span-8">
               {history.error && !history.data ? (
                 <Inline error={history.error} onRetry={() => void history.reload()} />
@@ -129,7 +132,7 @@ export function ActivityScreen() {
 
 function Period({ value, onChange }: { value: Days; onChange: (d: Days) => void }) {
   return (
-    <div role="group" aria-label="Period" className="inline-flex rounded-[4px] border border-ink p-0.5">
+    <div role="group" aria-label="Period" data-tour="activity.period" className="inline-flex rounded-[4px] border border-ink p-0.5">
       {([7, 30] as Days[]).map((d) => (
         <button
           key={d}
@@ -189,14 +192,17 @@ function Block({
   className,
   aside,
   children,
+  "data-tour": tourTarget,
 }: {
   title: string;
   className?: string;
   aside?: React.ReactNode;
   children: React.ReactNode;
+  /** Where a guided tour points (`activity.<id>`). */
+  "data-tour"?: string;
 }) {
   return (
-    <section className={cx("min-w-0 pt-10", className)} aria-label={title}>
+    <section className={cx("min-w-0 pt-10", className)} aria-label={title} data-tour={tourTarget}>
       <div className="mb-4 flex items-baseline justify-between gap-3 border-b border-rule pb-2">
         <h2 className="bill text-[28px] sm:text-[32px]">{title}</h2>
         {aside ? <span className="text-[13px]">{aside}</span> : null}
