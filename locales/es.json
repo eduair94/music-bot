@@ -2454,7 +2454,7 @@
     "unknownCountry": "No hay lista de Spotify para \"{country}\". Elige un país de la lista."
   },
   "trackStats": {
-    "description": "Estadísticas de Spotify de una canción: reproducciones, oyentes mensuales, BPM, tonalidad, créditos, próximo concierto",
+    "description": "Estadísticas de Spotify de una canción: reproducciones, oyentes mensuales, BPM, tonalidad, créditos",
     "optionSong": "Canción a buscar (por defecto: la que está sonando)",
     "needSong": "No está sonando nada. Indica una canción: /songinfo song:<nombre>",
     "notFound": "No se encontró \"{title}\" en Spotify.",

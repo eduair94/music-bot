@@ -2454,7 +2454,7 @@
     "unknownCountry": "Ingen Spotify-liste for «{country}». Velg et land fra listen."
   },
   "trackStats": {
-    "description": "Spotify-statistikk for en sang: avspillinger, månedlige lyttere, BPM, toneart, kreditering, neste konsert",
+    "description": "Spotify-statistikk for en sang: avspillinger, månedlige lyttere, BPM, toneart, kreditering",
     "optionSong": "Sang å slå opp (standard: det som spilles nå)",
     "needSong": "Ingenting spilles nå. Oppgi en sang: /songinfo song:<navn>",
     "notFound": "Fant ikke «{title}» på Spotify.",

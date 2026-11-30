@@ -2454,7 +2454,7 @@
     "unknownCountry": "Không có bảng xếp hạng Spotify cho \"{country}\". Hãy chọn một quốc gia trong danh sách."
   },
   "trackStats": {
-    "description": "Thống kê Spotify của bài hát: lượt nghe, người nghe hàng tháng, BPM, tông, tác giả, buổi hòa nhạc sắp tới",
+    "description": "Thống kê Spotify của bài hát: lượt nghe, người nghe hàng tháng, BPM, tông, tác giả",
     "optionSong": "Bài hát cần tra (mặc định: bài đang phát)",
     "needSong": "Không có gì đang phát. Hãy nhập tên bài: /songinfo song:<tên>",
     "notFound": "Không tìm thấy \"{title}\" trên Spotify.",

@@ -2454,7 +2454,7 @@
     "unknownCountry": "Nessuna classifica Spotify per \"{country}\". Scegli un paese dall'elenco."
   },
   "trackStats": {
-    "description": "Statistiche Spotify di un brano: ascolti, ascoltatori mensili, BPM, tonalità, crediti, prossimo concerto",
+    "description": "Statistiche Spotify di un brano: ascolti, ascoltatori mensili, BPM, tonalità, crediti",
     "optionSong": "Brano da cercare (predefinito: quello in riproduzione)",
     "needSong": "Non c'è niente in riproduzione. Indica un brano: /songinfo song:<nome>",
     "notFound": "Impossibile trovare \"{title}\" su Spotify.",

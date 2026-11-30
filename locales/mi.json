@@ -2454,7 +2454,7 @@
     "unknownCountry": "Kāore he rārangi Spotify mō \"{country}\". Kōwhiria he whenua i te rārangi."
   },
   "trackStats": {
-    "description": "Ngā tatauranga Spotify mō tētahi waiata: ngā pūrei, ngā kaiwhakarongo ia marama, BPM, kī, ngā kaihanga, te konohete e whai ake ana",
+    "description": "Ngā tatauranga Spotify mō tētahi waiata: ngā pūrei, ngā kaiwhakarongo ia marama, BPM, kī",
     "optionSong": "Te waiata hei rapu (taunoa: te mea e pūrei ana)",
     "needSong": "Kāore he mea e pūrei ana. Tohua he waiata: /songinfo song:<name>",
     "notFound": "Kāore i kitea a \"{title}\" i Spotify.",

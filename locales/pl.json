@@ -2461,7 +2461,7 @@
     "unknownCountry": "Brak listy Spotify dla „{country}”. Wybierz kraj z listy."
   },
   "trackStats": {
-    "description": "Statystyki utworu ze Spotify: odtworzenia, miesięczni słuchacze, BPM, tonacja, twórcy, najbliższy koncert",
+    "description": "Statystyki utworu ze Spotify: odtworzenia, miesięczni słuchacze, BPM, tonacja, twórcy",
     "optionSong": "Utwór do sprawdzenia (domyślnie: aktualnie grany)",
     "needSong": "Nic teraz nie gra. Podaj utwór: /songinfo song:<nazwa>",
     "notFound": "Nie znaleziono „{title}” na Spotify.",

@@ -2454,7 +2454,7 @@
     "unknownCountry": "\"{country}\" için Spotify listesi yok. Listeden bir ülke seç."
   },
   "trackStats": {
-    "description": "Bir şarkının Spotify istatistikleri: dinlenmeler, aylık dinleyiciler, BPM, ton, emeği geçenler, sonraki konser",
+    "description": "Bir şarkının Spotify istatistikleri: dinlenmeler, aylık dinleyiciler, BPM, ton, emeği geçenler",
     "optionSong": "Aranacak şarkı (varsayılan: çalan şarkı)",
     "needSong": "Şu an hiçbir şey çalmıyor. Bir şarkı adı yaz: /songinfo song:<name>",
     "notFound": "\"{title}\" Spotify'da bulunamadı.",

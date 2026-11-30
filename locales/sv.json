@@ -2454,7 +2454,7 @@
     "unknownCountry": "Ingen Spotify-lista för \"{country}\". Välj ett land från listan."
   },
   "trackStats": {
-    "description": "Spotify-statistik för en låt: spelningar, månatliga lyssnare, BPM, tonart, medverkande, nästa konsert",
+    "description": "Spotify-statistik för en låt: spelningar, månatliga lyssnare, BPM, tonart, medverkande",
     "optionSong": "Låt att slå upp (standard: det som spelas nu)",
     "needSong": "Inget spelas just nu. Ange en låt: /songinfo song:<namn>",
     "notFound": "Hittade inte \"{title}\" på Spotify.",

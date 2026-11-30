@@ -2454,7 +2454,7 @@
     "unknownCountry": "Tidak ada chart Spotify untuk \"{country}\". Pilih negara dari daftar."
   },
   "trackStats": {
-    "description": "Statistik Spotify untuk lagu: jumlah putar, pendengar bulanan, BPM, kunci nada, kredit, konser berikutnya",
+    "description": "Statistik Spotify lagu: jumlah putar, pendengar bulanan, BPM, kunci nada, kredit",
     "optionSong": "Lagu yang dicari (default: yang sedang diputar)",
     "needSong": "Tidak ada yang diputar. Sebutkan lagunya: /songinfo song:<name>",
     "notFound": "Tidak dapat menemukan \"{title}\" di Spotify.",

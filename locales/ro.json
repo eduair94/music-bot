@@ -2455,7 +2455,7 @@
     "unknownCountry": "Nu există clasament Spotify pentru „{country}”. Alege o țară din listă."
   },
   "trackStats": {
-    "description": "Statistici Spotify pentru o melodie: ascultări, ascultători lunari, BPM, tonalitate, credite, următorul concert",
+    "description": "Statistici Spotify pentru o melodie: ascultări, ascultători lunari, BPM, tonalitate, credite",
     "optionSong": "Melodia căutată (implicit: ce se aude acum)",
     "needSong": "Nu se aude nimic. Numește o melodie: /songinfo song:<name>",
     "notFound": "Nu am găsit „{title}” pe Spotify.",

@@ -24,8 +24,8 @@ Everything needed to list **Bypass Hi-Fi Music Bot** on bot directories. Every c
 
 ## Short descriptions
 
-- **≤ 140 chars (top.gg):** Hi-fi music with a button player: YouTube, Spotify, SoundCloud, Apple Music, Deezer. Autoplay radio, lyrics, effects, 24/7, 28 languages.
-- **≤ 191 chars (discordbotlist.com, botlist.me):** Hi-fi music bot with a button player that never expires. Play YouTube, Spotify, SoundCloud, Apple Music and Deezer, with live search, autoplay radio, lyrics, effects, playlists and 24/7.
+- **≤ 140 chars (top.gg):** Hi-fi music with a button player: YouTube, Spotify, Apple Music, Deezer. Spotify charts of 72 countries, lyrics, 24/7.
+- **≤ 191 chars (discordbotlist.com, botlist.me):** Hi-fi music bot with a button player. YouTube, Spotify, SoundCloud, Apple Music, Deezer; today's Spotify Top 50 of 72 countries; song stats, lyrics, 24/7.
 - **≤ 200 chars (discords.com):** Same as above.
 
 ## Long description (Markdown)
@@ -37,12 +37,16 @@ Join a voice channel and type **/play**. Results show up while you type, so you 
 
 ## Play anything
 - **YouTube & YouTube Music**: songs, live streams and whole playlists
-- **Spotify**: tracks, albums and playlists
-- **SoundCloud**, **Apple Music** and **Deezer** links
+- **Spotify**: tracks, albums and playlists, played as the official album audio (matched on YouTube Music, same length)
+- **SoundCloud**, **Apple Music** and **Deezer** links, with their cover art on the player
 - Audio files: right-click any message with a link or file → *Apps → Play in voice channel*
 
 ## A player you can actually use
 Every song gets a live player card with buttons: previous, pause, skip, stop, loop, shuffle, volume, autoplay, queue, lyrics and save-to-DMs. The buttons keep working for as long as the music plays, with no timeouts. The voice channel's status shows what's playing.
+
+## Spotify charts and song stats
+- **/charts** plays today's Spotify **Top 50** (up to 100) or **Viral 50** of any of 72 countries, or Global. It picks your country from your Discord language
+- **/songinfo** shows a song's Spotify plays, the artist's monthly listeners and world rank, BPM, key, writers, producers and next concert
 
 ## Never runs out
 - **Autoplay** queues related songs when your queue ends (from the YouTube mix of the last song)
@@ -65,7 +69,7 @@ Support: https://discord.gg/KwKwtasGZE · Website: https://music-bot.checkleaked
 
 ## Plain-sentence description (bots.ondiscord.xyz forbids lists and pipes)
 
-Bypass is a music bot that plays YouTube, Spotify, SoundCloud, Apple Music and Deezer in your voice channel with a button player that keeps working all session. Search results appear while you type in /play, autoplay keeps related songs going when the queue ends, and /radio starts an endless station from one song. It shows lyrics, applies effects such as bass boost and nightcore, saves playlists, and can stay in your channel around the clock. Server admins can set a DJ role, allowed channels and limits, and every member sees the bot in their own language, with 28 to choose from.
+Bypass is a music bot that plays YouTube, Spotify, SoundCloud, Apple Music and Deezer in your voice channel with a button player that keeps working all session. Search results appear while you type in /play, autoplay keeps related songs going when the queue ends, and /radio starts an endless station from one song. The /charts command plays today's Spotify Top 50 or Viral 50 of 72 countries, and /songinfo shows a song's Spotify plays, tempo, key and credits. It shows lyrics, applies effects such as bass boost and nightcore, saves playlists, and can stay in your channel around the clock. Server admins can set a DJ role, allowed channels and limits, and every member sees the bot in their own language, with 28 to choose from.
 
 ## Reviewer note
 
