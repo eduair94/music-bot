@@ -9,15 +9,16 @@ import { strings } from "@/components/assistant/strings";
 import { WidgetBoundary } from "@/components/assistant/WidgetBoundary";
 import { Metadata } from "next";
 import Link from "next/link";
+import { social } from "@/lib/seo";
 
 const description =
-  "Ask the Bypass assistant how to add the bot, what each command does or what Premium includes. Signed in with Discord, it can also run the player on your servers.";
+  "Ask the Bypass assistant how to add the bot, what a command does or what Premium includes. Signed in with Discord, it can run the player on your servers.";
 
 export const metadata: Metadata = {
   title: "AI assistant",
   description,
   alternates: { canonical: "/assistant" },
-  openGraph: { title: "Bypass AI assistant", description, url: "/assistant" },
+  ...social({ title: "Bypass AI assistant", description, url: "/assistant" }),
 };
 
 /** What the page shows if the chat itself fails: the offline line, never the site's error screen. */
@@ -25,7 +26,7 @@ function Unavailable() {
   return (
     <div role="status" className="rounded-xl border border-line bg-panel px-5 py-6">
       <p className="text-[15px] leading-relaxed text-dune">{strings.offline}</p>
-      <Link href="/commands" className="mt-2 inline-block text-sm text-amber underline underline-offset-2 hover:text-amber-hot">
+      <Link prefetch={false} href="/commands" className="mt-2 inline-block text-sm text-amber underline underline-offset-2 hover:text-amber-hot">
         {strings.offlineLink}
       </Link>
     </div>

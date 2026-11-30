@@ -69,7 +69,7 @@ export default async function InviteAddedPage({ searchParams }: { searchParams: 
                 <FaDiscord className="h-5 w-5" aria-hidden="true" />
                 Try again
               </Link>
-              <Link href="/install" className={outlineButton}>
+              <Link prefetch={false} href="/install" className={outlineButton}>
                 Setup guide
               </Link>
             </div>
@@ -106,7 +106,7 @@ export default async function InviteAddedPage({ searchParams }: { searchParams: 
             ))}
           </ol>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <Link href="/commands" className={outlineButton}>
+            <Link prefetch={false} href="/commands" className={outlineButton}>
               Browse commands
             </Link>
             <a href={DISCORD_INVITE} className={outlineButton} rel="noopener">

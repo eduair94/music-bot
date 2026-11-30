@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/*
+ * Utilities here are generated only from code the public site can render. The
+ * signed-in app (Clash Finder dashboard, admin, insights, login, onboarding tours)
+ * gets the rest from app/dashboard.css, imported by its route-group layouts, so
+ * marketing pages don't download ~60 KB of dashboard-only CSS before the first paint.
+ */
+@source not "../components/fest";
+@source not "../components/admin";
+@source not "../components/insights";
+@source not "../components/onboarding";
+@source not "../components/auth";
+@source not "./(dashboard)";
+@source not "./(insights)";
+@source not "./(auth)";
+
 /* ────────────────────────────────────────────────────────────
    BYPASS — Studio Console design system
    Warm near-black chassis, VU-meter amber, engineered type.
@@ -52,6 +67,17 @@
 
 /* ── Shell: the one content frame. Header, every section and the footer share
    these edges, so nothing on a page starts or stops anywhere else. ── */
+/*
+ * Below-the-fold landing sections: the browser skips their style, layout and
+ * paint until they near the viewport. On throttled mobile that work was ~1 s
+ * of main thread before the first paint. The intrinsic size is a placeholder
+ * height (remembered once rendered, via `auto`) so the scrollbar stays sane.
+ */
+@utility below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 @utility shell {
   width: 100%;
   max-width: calc(78rem + 2 * var(--gutter));
@@ -177,8 +203,18 @@ body {
    * The live SVG filter cost ~0.5 s of first paint on a throttled mobile profile (A/B, 2026-11-29);
    * a bitmap tile looks the same and does not block the first paint.
    */
-  background-image: url("./noise.png");
   background-size: 160px 160px;
+  /*
+   * The tile arrives after the first paint: a delayed one-shot animation sets it, so its
+   * 17 KB request doesn't compete with the CSS, fonts and HTML that the first paint waits on.
+   */
+  animation: noise-in 0s linear 1.2s forwards;
+}
+
+@keyframes noise-in {
+  to {
+    background-image: url("./noise.png");
+  }
 }
 
 .raster {

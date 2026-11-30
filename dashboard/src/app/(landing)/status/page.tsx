@@ -11,6 +11,7 @@ import { GITHUB_ISSUES_URL } from "@/lib/site";
 import { Metadata } from "next";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
+import { social } from "@/lib/seo";
 
 export const revalidate = 30;
 
@@ -21,7 +22,7 @@ export const metadata: Metadata = {
   title: "Status",
   description,
   alternates: { canonical: "/status" },
-  openGraph: { title: "Bypass status", description, url: "/status" },
+  ...social({ title: "Bypass status", description, url: "/status" }),
 };
 
 const STATE_LABEL: Record<PlayerState, string> = { online: "Online", stale: "Late", offline: "Offline" };

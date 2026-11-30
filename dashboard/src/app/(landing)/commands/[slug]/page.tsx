@@ -13,6 +13,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaDiscord } from "react-icons/fa";
+import { social } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: doc.title,
     description: doc.description,
     alternates: { canonical: url },
-    openGraph: { title: doc.title, description: doc.description, url },
+    ...social({ title: doc.title, description: doc.description, url }),
   };
 }
 
@@ -216,7 +217,7 @@ export default async function CommandPage({ params }: PageProps) {
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex flex-wrap items-center gap-x-2 text-sm text-dune" role="list">
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/commands"
                   className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-cream hover:decoration-amber"
                 >
@@ -359,7 +360,7 @@ export default async function CommandPage({ params }: PageProps) {
           <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {related.map((r) => (
               <li key={r.slug} className="border-t border-line pt-5">
-                <Link
+                <Link prefetch={false}
                   href={`/commands/${r.slug}`}
                   className="text-cream underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-amber"
                 >
@@ -371,7 +372,7 @@ export default async function CommandPage({ params }: PageProps) {
           </ul>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
             <AddButton />
-            <Link href="/commands" className={outlineButtonLarge}>
+            <Link prefetch={false} href="/commands" className={outlineButtonLarge}>
               Browse all {COMMAND_COUNT} commands
             </Link>
           </div>

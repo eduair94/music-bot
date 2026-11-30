@@ -7,6 +7,7 @@ import { alternatives, bypassSummary } from "@/data/alternatives";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
+import { social } from "@/lib/seo";
 
 const description =
   "Replacements for Discord music bots that shut down or changed: Rythm, Groovy, FredBoat, Hydra, plus how Bypass compares with Jockie Music. Sources linked.";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   title: "Discord music bot alternatives",
   description,
   alternates: { canonical: "/alternatives" },
-  openGraph: { title: "Discord music bot alternatives", description, url: "/alternatives" },
+  ...social({ title: "Discord music bot alternatives", description, url: "/alternatives" }),
 };
 
 export default function AlternativesPage() {
@@ -35,7 +36,7 @@ export default function AlternativesPage() {
               <li key={alt.slug} className="border-t border-line py-6">
                 <p className="console-label">{alt.status}</p>
                 <h2 className="mt-2 font-display text-2xl font-semibold text-cream">
-                  <Link
+                  <Link prefetch={false}
                     href={`/alternatives/${alt.slug}`}
                     className="underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-amber"
                   >
@@ -57,7 +58,7 @@ export default function AlternativesPage() {
               <FaDiscord className="h-5 w-5" aria-hidden="true" />
               Add Bypass to Discord
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/compare"
               className="inline-flex h-13 items-center justify-center rounded-lg border border-line-strong px-7 font-semibold text-cream transition-colors hover:border-amber/60"
             >

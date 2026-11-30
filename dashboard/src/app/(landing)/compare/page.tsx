@@ -20,6 +20,7 @@ import {
 import { Metadata } from "next";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
+import { social } from "@/lib/seo";
 
 const description =
   "Bypass, Jockie Music, Uzox and Green-bot side by side: free bots per server, prices, web dashboards and audio, every claim linked to its source.";
@@ -28,11 +29,11 @@ export const metadata: Metadata = {
   title: "Discord music bots compared",
   description,
   alternates: { canonical: "/compare" },
-  openGraph: {
+  ...social({
     title: "Discord music bots compared",
     description,
     url: "/compare",
-  },
+  }),
 };
 
 const subheading = "font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-cream text-balance";
@@ -343,7 +344,7 @@ export default function ComparePage() {
             </Link>
             <p className="mt-4 text-sm text-dust">
               Or read{" "}
-              <Link href="/#pricing" className={inlineLink}>
+              <Link prefetch={false} href="/#pricing" className={inlineLink}>
                 Bypass pricing
               </Link>{" "}
               and{" "}

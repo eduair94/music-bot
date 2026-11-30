@@ -13,6 +13,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { FaDiscord } from "react-icons/fa";
 import { INVITE_PERMISSION_LIST, NEVER_REQUESTED } from "../../../../../shared/invitePermissions";
+import { social } from "@/lib/seo";
 
 const description =
   "Add the Bypass music bot to your Discord server in three steps: authorize, pick a server, and run /play. No setup, no hosting, free to use.";
@@ -21,11 +22,11 @@ export const metadata: Metadata = {
   title: "Add to Server",
   description,
   alternates: { canonical: "/install" },
-  openGraph: {
+  ...social({
     title: "Add Bypass to your Discord server",
     description,
     url: "/install",
-  },
+  }),
 };
 
 /** Permissions requested by the OAuth invite (/invite), grouped as Discord's screen groups them. */
@@ -99,7 +100,7 @@ export default function InstallationPage() {
               <FaDiscord className="h-5 w-5" aria-hidden="true" />
               Add to Discord
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/commands"
               className="inline-flex h-13 items-center justify-center rounded-lg border border-line-strong px-7 font-semibold text-cream transition-colors hover:border-amber/60"
             >
@@ -234,7 +235,7 @@ export default function InstallationPage() {
             ))}
           </ul>
 
-          <Link href="/commands" className={`mt-10 ${outlineButton}`}>
+          <Link prefetch={false} href="/commands" className={`mt-10 ${outlineButton}`}>
             View all {COMMAND_COUNT} commands
           </Link>
         </div>
@@ -283,7 +284,7 @@ export default function InstallationPage() {
               <FaDiscord className="h-4 w-4" aria-hidden="true" />
               Join the support server
             </Link>
-            <Link href="/commands" className={outlineButton}>
+            <Link prefetch={false} href="/commands" className={outlineButton}>
               Browse commands
             </Link>
           </div>

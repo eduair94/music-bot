@@ -8,9 +8,10 @@ import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
 import { Metadata } from "next";
 import Link from "next/link";
+import { social } from "@/lib/seo";
 
 const description =
-  "How Bypass collects, uses, and protects data from Discord servers and users, what the website measures and which cookies it sets, what is stored, for how long, and how to request deletion.";
+  "What data Bypass and its website collect, which cookies are set, how long data is kept and how to ask for it to be deleted.";
 
 const linkClass = "text-amber underline underline-offset-2 transition-colors hover:text-amber-hot";
 
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { title: "Bypass Privacy Policy", description, url: "/privacy" },
+  ...social({ title: "Bypass Privacy Policy", description, url: "/privacy" }),
 };
 
 export default function PrivacyPolicyPage() {
@@ -290,7 +291,7 @@ export default function PrivacyPolicyPage() {
               <h2 id="p11">11. Site Assistant</h2>
               <p>
                 The website has an AI assistant (the chat button in the corner and the{" "}
-                <Link href="/assistant" className={linkClass}>
+                <Link prefetch={false} href="/assistant" className={linkClass}>
                   assistant page
                 </Link>
                 ). When you write to it, your recent messages in that conversation and the page you are on are sent to

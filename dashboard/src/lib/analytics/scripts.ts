@@ -8,6 +8,28 @@ import { CONSENT_COUNTRIES, CONSENT_KEY, GEO_KEY, INTERNAL_KEY, type PageGroup }
 
 const js = (value: unknown) => JSON.stringify(value);
 
+/** How long after `load` a visitor who never interacts still gets the analytics tags. */
+export const ENGAGE_FALLBACK_MS = 8000;
+
+/**
+ * JS that calls the global-scope function named `fn` once: on the visitor's
+ * first scroll, pointer, touch or key input, or ENGAGE_FALLBACK_MS after the
+ * window `load` event, whichever comes first. Third-party tags started this
+ * way stay off the critical path while the page renders and hydrates; a
+ * visitor who leaves within that time without touching the page is not
+ * counted by GA or Clarity.
+ */
+export function whenEngaged(fn: string): string {
+  return [
+    "(function(){var d=false,E=['scroll','pointerdown','keydown','touchstart','mousemove','wheel'],o={passive:true,capture:true};",
+    `function go(){if(d)return;d=true;E.forEach(function(e){window.removeEventListener(e,go,o)});${fn}();}`,
+    "E.forEach(function(e){window.addEventListener(e,go,o)});",
+    `function T(){setTimeout(go,${ENGAGE_FALLBACK_MS});}`,
+    "if(document.readyState==='complete')T();else window.addEventListener('load',T,{once:true});",
+    "})();",
+  ].join("");
+}
+
 const DENIED_ADS = "ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'";
 
 /**
@@ -24,10 +46,12 @@ const DENIED_ADS = "ad_storage:'denied',ad_user_data:'denied',ad_personalization
  * high priority, and the 150 KB download then competed with the fonts and CSS
  * for the LCP (Lighthouse mobile: LCP about 3.0 s → 4.0-4.3 s).
  *
- * The download waits for the window `load` event: parsing and running gtag.js
- * (~180 KB) still landed before the first paint on throttled mobile. The queue,
- * consent and config above run right away, so events tracked before load sit
- * in dataLayer in order and gtag.js replays them when it arrives.
+ * The download waits for the visitor's first interaction, or ENGAGE_FALLBACK_MS
+ * after load (see `whenEngaged`): parsing and running gtag.js (~180 KB) cost
+ * ~200 ms of main-thread blocking on throttled mobile, right when the page
+ * hydrates. The queue, consent and config above run right away, so events
+ * tracked before then sit in dataLayer in order and gtag.js replays them when
+ * it arrives.
  */
 export function gtagInitScript(id: string, group: PageGroup): string {
   return [
@@ -47,7 +71,7 @@ export function gtagInitScript(id: string, group: PageGroup): string {
     "function L(){var s=document.createElement('script');s.async=true;",
     `s.src=${js(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`)};`,
     "document.head.appendChild(s);}",
-    "if(document.readyState==='complete')L();else window.addEventListener('load',L,{once:true});",
+    whenEngaged("L"),
     "})();",
   ].join("");
 }
@@ -56,12 +80,19 @@ export function gtagInitScript(id: string, group: PageGroup): string {
  * Microsoft's standard Clarity snippet, then the consent signal: the stored
  * choice, or "denied" while a visitor who must be asked has not answered
  * (`mustAsk`), so Clarity sets no cookies until they accept.
+ *
+ * The `clarity()` queue exists at once (so the calls below are kept), but the
+ * tag itself loads only via `whenEngaged`: clarity.ms and its Bing sync set
+ * third-party cookies and block the main thread ~160 ms on throttled mobile.
  */
 export function clarityScript(id: string, group: PageGroup, mustAsk: boolean): string {
   return [
     "(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};",
+    "function C(){",
     't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;',
-    `y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${js(id)});`,
+    "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}",
+    whenEngaged("C"),
+    `})(window,document,"clarity","script",${js(id)});`,
     "(function(){var k=null,n=false;",
     `try{k=localStorage.getItem(${js(CONSENT_KEY)});n=localStorage.getItem(${js(INTERNAL_KEY)})==='1';}catch(e){}`,
     `if(k!=='granted'&&k!=='denied'&&${mustAsk ? "true" : "false"})k='denied';`,

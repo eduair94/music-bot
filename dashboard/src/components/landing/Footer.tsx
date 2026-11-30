@@ -76,12 +76,12 @@ export default function Footer() {
           <nav aria-labelledby="footer-product" className="md:col-span-3 lg:col-span-2 lg:col-start-9">
             <h2 id="footer-product" className="console-label mb-4">Product</h2>
             <ul className="space-y-1.5 text-sm">
-              <li><Link href="/#features" className={linkClass}>Features</Link></li>
-              <li><Link href="/commands" className={linkClass}>Commands</Link></li>
-              <li><Link href="/install" className={linkClass}>Installation guide</Link></li>
-              <li><Link href="/#pricing" className={linkClass}>Premium</Link></li>
-              <li><Link href="/compare" className={linkClass}>Compare</Link></li>
-              <li><Link href="/alternatives" className={linkClass}>Alternatives</Link></li>
+              <li><Link prefetch={false} href="/#features" className={linkClass}>Features</Link></li>
+              <li><Link prefetch={false} href="/commands" className={linkClass}>Commands</Link></li>
+              <li><Link prefetch={false} href="/install" className={linkClass}>Installation guide</Link></li>
+              <li><Link prefetch={false} href="/#pricing" className={linkClass}>Premium</Link></li>
+              <li><Link prefetch={false} href="/compare" className={linkClass}>Compare</Link></li>
+              <li><Link prefetch={false} href="/alternatives" className={linkClass}>Alternatives</Link></li>
               <li><Link href="/invite?ref=site-footer" prefetch={false} data-track-location="footer" className={linkClass}>Add to Discord</Link></li>
             </ul>
           </nav>
@@ -117,8 +117,8 @@ export default function Footer() {
           </p>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-6 text-sm">
-              <li><Link href="/privacy" className={linkClass}>Privacy Policy</Link></li>
-              <li><Link href="/terms" className={linkClass}>Terms of Service</Link></li>
+              <li><Link prefetch={false} href="/privacy" className={linkClass}>Privacy Policy</Link></li>
+              <li><Link prefetch={false} href="/terms" className={linkClass}>Terms of Service</Link></li>
               {ANALYTICS_ENABLED ? <li><CookieSettingsButton className={linkClass} /></li> : null}
             </ul>
           </nav>

@@ -216,7 +216,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                     return (
                       <li
                         key={cmd.name}
-                        className={`console-panel rounded-xl transition-colors duration-200 ${
+                        className={`console-panel rounded-xl transition-colors duration-200 [content-visibility:auto] [contain-intrinsic-size:auto_88px] ${
                           isExpanded ? "border-amber/50" : "hover:border-line-strong"
                         }`}
                       >

@@ -1,6 +1,7 @@
 "use client";
 
 import BrandMark from "@/components/common/BrandMark";
+import { settleHashScroll } from "@/lib/hashScroll";
 import { PATREON_URL } from "@/lib/site";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -23,6 +24,9 @@ export default function Header() {
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Deep links like /#pricing: correct the jump once the lazily rendered sections have real heights.
+  useEffect(() => settleHashScroll(), [pathname]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -75,7 +79,7 @@ export default function Header() {
             className="grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 h-18"
             aria-label="Primary"
           >
-            <Link href="/" className="justify-self-start flex items-center gap-3 rounded-md" aria-label="Bypass home">
+            <Link prefetch={false} href="/" className="justify-self-start flex items-center gap-3 rounded-md" aria-label="Bypass home">
               <BrandMark size={36} />
               <span className="font-display text-xl font-bold tracking-tight">
                 Bypass
@@ -161,7 +165,7 @@ export default function Header() {
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-5 border-b border-line">
-            <Link
+            <Link prefetch={false}
               href="/"
               className="flex items-center gap-3 rounded-md"
               onClick={closeMenu}

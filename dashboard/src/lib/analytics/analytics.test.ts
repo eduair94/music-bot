@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { classifyUrl, paramsFromDataset } from "./clicks";
 import { CONSENT_COUNTRIES, countryRequiresConsent, isExcludedPath, pageGroup, timeZoneRequiresConsent } from "./config";
 import { analyticsUserHash } from "./identity";
-import { clarityScript, gtagInitScript } from "./scripts";
+import { clarityScript, ENGAGE_FALLBACK_MS, gtagInitScript, whenEngaged } from "./scripts";
 
 const ORIGIN = "https://music-bot.checkleaked.com";
 const at = (href: string) => classifyUrl(new URL(href, `${ORIGIN}/`), ORIGIN);
@@ -118,5 +118,39 @@ describe("bootstrap scripts", () => {
     expect(notAsked).toContain("&&false)k='denied'");
     expect(notAsked).toContain('"dashboard"');
     expect(asked).toContain('https://www.clarity.ms/tag/');
+    // The queue is defined before the tag is deferred, so consent calls are never lost.
+    expect(asked.indexOf("c[a]=c[a]||function")).toBeLessThan(asked.indexOf("addEventListener"));
+  });
+
+  it("starts the third-party tags only on interaction or after the fallback delay", () => {
+    const gtag = gtagInitScript("G-TEST000000", "landing");
+    const clarity = clarityScript("testclarity", "landing", false);
+    for (const script of [gtag, clarity]) {
+      expect(script).toContain("'pointerdown'");
+      expect(script).toContain(`setTimeout(go,${ENGAGE_FALLBACK_MS})`);
+      expect(script).not.toContain("addEventListener('load',L");
+    }
+  });
+
+  it("runs the engaged callback exactly once", () => {
+    const listeners = new Map<string, () => void>();
+    const timers: Array<() => void> = [];
+    const win = {
+      addEventListener: (e: string, f: () => void) => listeners.set(e, f),
+      removeEventListener: (e: string) => listeners.delete(e),
+    };
+    let calls = 0;
+    new Function("window", "document", "setTimeout", "cb", `function F(){cb()}${whenEngaged("F")}`)(
+      win,
+      { readyState: "complete" },
+      (f: () => void) => timers.push(f),
+      () => calls++,
+    );
+    expect(calls).toBe(0);
+    listeners.get("scroll")?.();
+    expect(calls).toBe(1);
+    expect(listeners.size).toBe(0);
+    timers.forEach((f) => f());
+    expect(calls).toBe(1);
   });
 });

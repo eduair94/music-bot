@@ -71,7 +71,7 @@ export default function Trust({
       body: "Bypass asks only for what voice playback and the player message need. It never asks for Administrator, moderation or any Manage permission.",
       meta: null,
       link: (
-        <Link href="/install#permissions" className={linkClass}>
+        <Link prefetch={false} href="/install#permissions" className={linkClass}>
           See each permission and why
         </Link>
       ),

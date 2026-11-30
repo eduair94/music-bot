@@ -5,6 +5,7 @@
  */
 
 import { Metadata } from "next";
+import { social } from "@/lib/seo";
 
 const description =
   "Terms of Service for the Bypass Discord music bot: acceptable use, premium subscriptions via Patreon, user content, and liability.";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   title: "Terms of Service",
   description,
   alternates: { canonical: "/terms" },
-  openGraph: { title: "Bypass Terms of Service", description, url: "/terms" },
+  ...social({ title: "Bypass Terms of Service", description, url: "/terms" }),
 };
 
 export default function TermsOfServicePage() {

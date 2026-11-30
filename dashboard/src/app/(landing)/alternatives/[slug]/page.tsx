@@ -17,6 +17,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaDiscord } from "react-icons/fa";
+import { social } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: alt.title,
     description: alt.description,
     alternates: { canonical: url },
-    openGraph: { title: alt.title, description: alt.description, url },
+    ...social({ title: alt.title, description: alt.description, url }),
   };
 }
 
@@ -101,7 +102,7 @@ export default async function AlternativePage({ params }: PageProps) {
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex flex-wrap items-center gap-x-2 text-sm text-dune" role="list">
               <li>
-                <Link
+                <Link prefetch={false}
                   href="/alternatives"
                   className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-cream hover:decoration-amber"
                 >
@@ -180,7 +181,7 @@ export default async function AlternativePage({ params }: PageProps) {
                   {row.guide ? (
                     <>
                       {" "}
-                      <Link href={`/commands/${row.guide}`} className={inlineLink}>
+                      <Link prefetch={false} href={`/commands/${row.guide}`} className={inlineLink}>
                         Guide
                       </Link>
                     </>
@@ -203,7 +204,7 @@ export default async function AlternativePage({ params }: PageProps) {
           <p className={`mt-6 text-lg ${bodyText}`}>{alt.otherwise}</p>
           <p className={`mt-4 ${bodyText}`}>
             For more bots side by side, every claim sourced, see{" "}
-            <Link href="/compare" className={inlineLink}>
+            <Link prefetch={false} href="/compare" className={inlineLink}>
               Discord music bots compared
             </Link>
             .
@@ -233,11 +234,11 @@ export default async function AlternativePage({ params }: PageProps) {
           </div>
           <p className={`mt-8 text-sm ${bodyText}`}>
             Read the{" "}
-            <Link href="/install" className={inlineLink}>
+            <Link prefetch={false} href="/install" className={inlineLink}>
               installation guide
             </Link>
             , the{" "}
-            <Link href="/commands" className={inlineLink}>
+            <Link prefetch={false} href="/commands" className={inlineLink}>
               command list
             </Link>{" "}
             or the{" "}
@@ -258,7 +259,7 @@ export default async function AlternativePage({ params }: PageProps) {
             <ul className="mt-4 space-y-2" role="list">
               {others.map((o) => (
                 <li key={o.slug}>
-                  <Link href={`/alternatives/${o.slug}`} className={inlineLink}>
+                  <Link prefetch={false} href={`/alternatives/${o.slug}`} className={inlineLink}>
                     {o.name} alternative
                   </Link>
                   <span className="text-sm text-dust"> · {o.status}</span>

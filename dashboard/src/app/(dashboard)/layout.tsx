@@ -11,6 +11,7 @@ import { enhanceGuildsWithBotInfo } from "@/lib/discord-server";
 import type { Metadata } from "next";
 import { Anybody, Public_Sans } from "next/font/google";
 import { redirect } from "next/navigation";
+import "../dashboard.css";
 
 const anybody = Anybody({
   subsets: ["latin"],

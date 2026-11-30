@@ -102,11 +102,11 @@ export default function Comparison() {
 
         <p className="mt-6 text-sm text-dust">
           Checked {checkedOnShort} ·{" "}
-          <Link href="/compare#sources" className={linkClass}>
+          <Link prefetch={false} href="/compare#sources" className={linkClass}>
             sources
           </Link>{" "}
           ·{" "}
-          <Link href="/compare" className={linkClass}>
+          <Link prefetch={false} href="/compare" className={linkClass}>
             full comparison
           </Link>
         </p>

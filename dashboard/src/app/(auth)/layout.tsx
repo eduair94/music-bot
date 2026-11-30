@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anybody, Public_Sans } from "next/font/google";
+import "../dashboard.css";
 
 const anybody = Anybody({
   subsets: ["latin"],

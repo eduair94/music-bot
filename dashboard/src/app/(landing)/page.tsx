@@ -104,12 +104,25 @@ export default async function LandingPage() {
         }}
       />
       <Hero stats={stats} />
-      <Features />
-      <Comparison />
-      <Trust stats={stats} pushedAt={pushedAt} testimonials={testimonials} />
-      <Pricing />
-      <CommandIndex />
-      <FAQ />
+      {/* Everything after the hero renders lazily (content-visibility); see `below-fold` in globals.css. */}
+      <div className="below-fold">
+        <Features />
+      </div>
+      <div className="below-fold">
+        <Comparison />
+      </div>
+      <div className="below-fold">
+        <Trust stats={stats} pushedAt={pushedAt} testimonials={testimonials} />
+      </div>
+      <div className="below-fold">
+        <Pricing />
+      </div>
+      <div className="below-fold">
+        <CommandIndex />
+      </div>
+      <div className="below-fold">
+        <FAQ />
+      </div>
     </>
   );
 }
