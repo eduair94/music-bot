@@ -13,8 +13,8 @@ const NAV_LINKS = [
   { href: "/#features", label: "Features" },
   { href: "/commands", label: "Commands" },
   { href: "/install", label: "Install" },
-  { href: "/support", label: "Support", prefetch: false },
-  { href: "/dashboard", label: "Dashboard", prefetch: false },
+  { href: "/support", label: "Support" },
+  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export default function Header() {
@@ -91,7 +91,7 @@ export default function Header() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    prefetch={link.prefetch}
+                    prefetch={false}
                     aria-current={pathname === link.href ? "page" : undefined}
                     className="inline-flex items-center px-3 py-2.5 text-sm text-dune hover:text-cream aria-[current=page]:text-cream transition-colors font-medium rounded-md"
                   >
@@ -191,7 +191,7 @@ export default function Header() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    prefetch={link.prefetch}
+                    prefetch={false}
                     onClick={closeMenu}
                     aria-current={pathname === link.href ? "page" : undefined}
                     className="flex items-center min-h-11 px-4 py-3 text-dune hover:text-cream aria-[current=page]:text-cream hover:bg-panel-raised rounded-lg transition-colors font-medium"
