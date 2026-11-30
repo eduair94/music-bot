@@ -2445,5 +2445,33 @@
       "expired": "این راه‌اندازی دیگه قابل لغو نیست: بیشتر از ۷ روز گذشته."
     },
     "dbDown": "اتصال به پایگاه داده برقرار نشد — هیچ تغییری اعمال نشد. یک دقیقه دیگه دوباره امتحان کن."
+  },
+  "charts": {
+    "description": "پخش Top 50 یا Viral 50 امروز Spotify برای هر کشوری",
+    "optionCountry": "کشور (پیش‌فرض: کشور خودت بر اساس زبان Discord؛ اگه مشخص نباشه، جهانی)",
+    "optionChart": "کدوم چارت: Top 50 (پرپخش‌ترین‌ها) یا Viral 50 (سریع‌ترین رشد)",
+    "optionSongs": "چند آهنگ از بالای چارت (۵ تا ۱۰۰، پیش‌فرض ۵۰)",
+    "unknownCountry": "هیچ چارت Spotify برای «{country}» پیدا نشد. یه کشور از لیست انتخاب کن."
+  },
+  "trackStats": {
+    "description": "آمار Spotify یه آهنگ: تعداد پخش، شنونده‌های ماهانه، BPM، گام، سازندگان، کنسرت بعدی",
+    "optionSong": "آهنگی که می‌خوای بگردی (پیش‌فرض: آهنگ در حال پخش)",
+    "needSong": "چیزی در حال پخش نیست. اسم یه آهنگ رو بگو: /songinfo song:<name>",
+    "notFound": "«{title}» توی Spotify پیدا نشد.",
+    "title": "اطلاعات آهنگ",
+    "plays": "{count} بار پخش در Spotify",
+    "under1000": "کمتر از ۱٬۰۰۰",
+    "monthlyListeners": "{artist}: {count} شنونده ماهانه",
+    "worldRank": "رتبه #{rank} در جهان",
+    "major": "ماژور",
+    "minor": "مینور",
+    "energy": "انرژی {value}",
+    "danceability": "رقص‌پذیری {value}",
+    "mood": "شادی {value}",
+    "writers": "نویسندگان: {names}",
+    "producers": "تهیه‌کنندگان: {names}",
+    "nextConcert": "کنسرت بعدی: {concert}",
+    "fullStats": "آمار کامل",
+    "openSpotify": "باز کردن در Spotify"
   }
 }

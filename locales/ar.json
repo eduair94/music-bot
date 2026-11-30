@@ -2445,5 +2445,33 @@
       "expired": "لم يعد بالإمكان التراجع عن هذا الإعداد: مرّ أكثر من 7 أيام."
     },
     "dbDown": "تعذّر الوصول إلى قاعدة البيانات — لم يتم تغيير أي شيء. حاول مرة أخرى بعد دقيقة."
+  },
+  "charts": {
+    "description": "شغّل قائمة Top 50 أو Viral 50 على Spotify لليوم في أي دولة",
+    "optionCountry": "الدولة (الافتراضي: دولتك حسب لغة Discord؛ عالمي إذا لم تُعرف)",
+    "optionChart": "أي قائمة: Top 50 (الأكثر استماعًا) أو Viral 50 (الأسرع صعودًا)",
+    "optionSongs": "عدد الأغاني من أعلى القائمة (5-100، الافتراضي 50)",
+    "unknownCountry": "لا توجد قائمة Spotify لـ \"{country}\". اختر دولة من القائمة."
+  },
+  "trackStats": {
+    "description": "إحصائيات Spotify لأغنية: مرات التشغيل، المستمعون الشهريون، BPM، المقام، المشاركون، الحفلة القادمة",
+    "optionSong": "الأغنية المطلوب البحث عنها (الافتراضي: ما يُشغَّل الآن)",
+    "needSong": "لا شيء قيد التشغيل. اكتب اسم أغنية: /songinfo song:<الاسم>",
+    "notFound": "لم نجد \"{title}\" على Spotify.",
+    "title": "معلومات الأغنية",
+    "plays": "{count} مرة تشغيل على Spotify",
+    "under1000": "أقل من 1,000",
+    "monthlyListeners": "{artist}: {count} مستمع شهري",
+    "worldRank": "المرتبة #{rank} عالميًا",
+    "major": "كبير",
+    "minor": "صغير",
+    "energy": "الطاقة {value}",
+    "danceability": "قابلية الرقص {value}",
+    "mood": "السعادة {value}",
+    "writers": "كتابة: {names}",
+    "producers": "إنتاج: {names}",
+    "nextConcert": "الحفلة القادمة: {concert}",
+    "fullStats": "الإحصائيات الكاملة",
+    "openSpotify": "افتح في Spotify"
   }
 }

@@ -2445,5 +2445,33 @@
       "expired": "Den här inställningen kan inte längre ångras: mer än 7 dagar har gått."
     },
     "dbDown": "Kunde inte nå databasen — inget ändrades. Försök igen om en minut."
+  },
+  "charts": {
+    "description": "Spela dagens Spotify Topp 50 eller Viral 50 från valfritt land",
+    "optionCountry": "Land (standard: ditt eget utifrån ditt Discord-språk; Global om okänt)",
+    "optionChart": "Vilken lista: Topp 50 (mest streamade) eller Viral 50 (snabbast stigande)",
+    "optionSongs": "Hur många låtar från toppen av listan (5–100, standard 50)",
+    "unknownCountry": "Ingen Spotify-lista för \"{country}\". Välj ett land från listan."
+  },
+  "trackStats": {
+    "description": "Spotify-statistik för en låt: spelningar, månatliga lyssnare, BPM, tonart, medverkande, nästa konsert",
+    "optionSong": "Låt att slå upp (standard: det som spelas nu)",
+    "needSong": "Inget spelas just nu. Ange en låt: /songinfo song:<namn>",
+    "notFound": "Hittade inte \"{title}\" på Spotify.",
+    "title": "Låtinfo",
+    "plays": "{count} spelningar på Spotify",
+    "under1000": "Färre än 1 000",
+    "monthlyListeners": "{artist}: {count} månatliga lyssnare",
+    "worldRank": "#{rank} i världen",
+    "major": "dur",
+    "minor": "moll",
+    "energy": "Energi {value}",
+    "danceability": "Dansbarhet {value}",
+    "mood": "Glädje {value}",
+    "writers": "Skriven av {names}",
+    "producers": "Producerad av {names}",
+    "nextConcert": "Nästa konsert: {concert}",
+    "fullStats": "All statistik",
+    "openSpotify": "Öppna i Spotify"
   }
 }

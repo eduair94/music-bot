@@ -2445,5 +2445,33 @@
       "expired": "Không thể hoàn tác thiết lập này nữa: đã quá 7 ngày."
     },
     "dbDown": "Không thể kết nối tới cơ sở dữ liệu — chưa có gì thay đổi. Thử lại sau một phút nhé."
+  },
+  "charts": {
+    "description": "Phát Top 50 hoặc Viral 50 Spotify hôm nay của bất kỳ quốc gia nào",
+    "optionCountry": "Quốc gia (mặc định: theo ngôn ngữ Discord của bạn; Toàn cầu nếu không xác định)",
+    "optionChart": "Bảng xếp hạng: Top 50 (nghe nhiều nhất) hoặc Viral 50 (tăng nhanh nhất)",
+    "optionSongs": "Số bài từ đầu bảng xếp hạng (5-100, mặc định 50)",
+    "unknownCountry": "Không có bảng xếp hạng Spotify cho \"{country}\". Hãy chọn một quốc gia trong danh sách."
+  },
+  "trackStats": {
+    "description": "Thống kê Spotify của bài hát: lượt nghe, người nghe hàng tháng, BPM, tông, tác giả, buổi hòa nhạc sắp tới",
+    "optionSong": "Bài hát cần tra (mặc định: bài đang phát)",
+    "needSong": "Không có gì đang phát. Hãy nhập tên bài: /songinfo song:<tên>",
+    "notFound": "Không tìm thấy \"{title}\" trên Spotify.",
+    "title": "Thông tin bài hát",
+    "plays": "{count} lượt nghe trên Spotify",
+    "under1000": "Dưới 1.000",
+    "monthlyListeners": "{artist}: {count} người nghe hàng tháng",
+    "worldRank": "Hạng #{rank} thế giới",
+    "major": "trưởng",
+    "minor": "thứ",
+    "energy": "Năng lượng {value}",
+    "danceability": "Độ sôi động {value}",
+    "mood": "Độ vui tươi {value}",
+    "writers": "Sáng tác: {names}",
+    "producers": "Sản xuất: {names}",
+    "nextConcert": "Buổi hòa nhạc tiếp theo: {concert}",
+    "fullStats": "Thống kê đầy đủ",
+    "openSpotify": "Mở trong Spotify"
   }
 }

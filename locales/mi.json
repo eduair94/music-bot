@@ -2445,5 +2445,33 @@
       "expired": "Kāore e taea te weteki i tēnei tatūnga: neke atu i te 7 rā kua pahure."
     },
     "dbDown": "Kāore i taea te toro atu ki te pātengi raraunga — kāore he mea i hurihia. Whakamātauria anō ā tētahi meneti."
+  },
+  "charts": {
+    "description": "Pūrei i te Spotify Top 50, Viral 50 rānei o tēnā whenua, o tēnā whenua o te rā nei",
+    "optionCountry": "Whenua (taunoa: tōu, mai i tō reo Discord; Global mēnā kāore e mōhiotia)",
+    "optionChart": "Ko tēhea rārangi: Top 50 (ko ngā mea e rongo nuitia ana) or Viral 50 (ko ngā mea e piki tere ana)",
+    "optionSongs": "E hia ngā waiata mai i te tihi o te rārangi (5-100, taunoa 50)",
+    "unknownCountry": "Kāore he rārangi Spotify mō \"{country}\". Kōwhiria he whenua i te rārangi."
+  },
+  "trackStats": {
+    "description": "Ngā tatauranga Spotify mō tētahi waiata: ngā pūrei, ngā kaiwhakarongo ia marama, BPM, kī, ngā kaihanga, te konohete e whai ake ana",
+    "optionSong": "Te waiata hei rapu (taunoa: te mea e pūrei ana)",
+    "needSong": "Kāore he mea e pūrei ana. Tohua he waiata: /songinfo song:<name>",
+    "notFound": "Kāore i kitea a \"{title}\" i Spotify.",
+    "title": "Mōhiohio waiata",
+    "plays": "{count} ngā pūrei i Spotify",
+    "under1000": "Iti iho i te 1,000",
+    "monthlyListeners": "{artist}: {count} ngā kaiwhakarongo ia marama",
+    "worldRank": "#{rank} i te ao",
+    "major": "matua",
+    "minor": "iti",
+    "energy": "Kaha {value}",
+    "danceability": "Kanikani {value}",
+    "mood": "Harikoa {value}",
+    "writers": "Nā {names} i tuhi",
+    "producers": "Nā {names} i whakaputa",
+    "nextConcert": "Konohete e whai ake ana: {concert}",
+    "fullStats": "Ngā tatauranga katoa",
+    "openSpotify": "Huakina i Spotify"
   }
 }

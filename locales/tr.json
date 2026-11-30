@@ -2445,5 +2445,33 @@
       "expired": "Bu kurulum artık geri alınamaz: 7 günden fazla geçti."
     },
     "dbDown": "Veritabanına ulaşılamadı — hiçbir şey değiştirilmedi. Bir dakika sonra tekrar dene."
+  },
+  "charts": {
+    "description": "Herhangi bir ülkenin bugünkü Spotify Top 50 veya Viral 50 listesini çal",
+    "optionCountry": "Ülke (varsayılan: Discord dilinden seninki; bilinmiyorsa Global)",
+    "optionChart": "Hangi liste: Top 50 (en çok dinlenen) veya Viral 50 (en hızlı yükselen)",
+    "optionSongs": "Listenin başından kaç şarkı (5-100, varsayılan 50)",
+    "unknownCountry": "\"{country}\" için Spotify listesi yok. Listeden bir ülke seç."
+  },
+  "trackStats": {
+    "description": "Bir şarkının Spotify istatistikleri: dinlenmeler, aylık dinleyiciler, BPM, ton, emeği geçenler, sonraki konser",
+    "optionSong": "Aranacak şarkı (varsayılan: çalan şarkı)",
+    "needSong": "Şu an hiçbir şey çalmıyor. Bir şarkı adı yaz: /songinfo song:<name>",
+    "notFound": "\"{title}\" Spotify'da bulunamadı.",
+    "title": "Şarkı bilgisi",
+    "plays": "Spotify'da {count} dinlenme",
+    "under1000": "1.000'den az",
+    "monthlyListeners": "{artist}: {count} aylık dinleyici",
+    "worldRank": "Dünyada #{rank}",
+    "major": "majör",
+    "minor": "minör",
+    "energy": "Enerji {value}",
+    "danceability": "Dans edilebilirlik {value}",
+    "mood": "Mutluluk {value}",
+    "writers": "Yazanlar: {names}",
+    "producers": "Yapımcılar: {names}",
+    "nextConcert": "Sonraki konser: {concert}",
+    "fullStats": "Tüm istatistikler",
+    "openSpotify": "Spotify'da aç"
   }
 }

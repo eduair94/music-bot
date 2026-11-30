@@ -1,4 +1,8 @@
 import axios from "axios";
+import { fetchChart, parseChartUrl } from "./charts";
+import { spotifyData, SPOTIFY_DATA_SITE } from "./spotifyData";
+
+const SPOTIFY_SITE_HOST = new URL(SPOTIFY_DATA_SITE).hostname;
 
 /**
  * Spotify, Apple Music and Deezer links → songs we can find on YouTube.
@@ -198,8 +202,6 @@ export function spotifyEntityToBridge(entity: any, type: "track" | "album" | "pl
   return { kind: "collection", title: entity.name ?? entity.title ?? "Spotify", url, thumbnail: cover, songs, type };
 }
 
-/** Our Spotify data API (trustpilot repo); SPOTIFY_DATA_URL overrides it. */
-const SPOTIFY_DATA_URL = (process.env.SPOTIFY_DATA_URL || "https://trustpilot.digitalshopuy.com/spotify-data").replace(/\/$/, "");
 const SPOTIFY_PAGE = 100;
 
 function largestImage(images: Array<{ url?: string; width?: number | null }> | undefined): string | null {
@@ -221,15 +223,15 @@ export function spotifyApiTrackToSong(t: any): BridgedSong | null {
 
 async function spotifyFromDataApi(type: "track" | "album" | "playlist", id: string, url: string, limit: number): Promise<BridgeResult | null> {
   if (type === "track") {
-    const { data } = await http.get(`${SPOTIFY_DATA_URL}/tracks/${id}`);
+    const data = await spotifyData(`tracks/${id}`);
     const song = spotifyApiTrackToSong(data);
     return song ? { kind: "song", song, query: searchQueryFor(song) } : null;
   }
   if (type !== "playlist") return null;
   const page = (offset: number) =>
-    http.get(`${SPOTIFY_DATA_URL}/playlist_tracks`, { params: { id, limit: SPOTIFY_PAGE, offset }, timeout: 15000 }).then((r) => r.data);
+    spotifyData("playlist_tracks", { id, limit: SPOTIFY_PAGE, offset }, 15000);
   const [meta, first] = await Promise.all([
-    http.get(`${SPOTIFY_DATA_URL}/playlist`, { params: { id }, timeout: 15000 }).then((r) => r.data).catch(() => null),
+    spotifyData("playlist", { id }, 15000).catch(() => null),
     page(0)
   ]);
   const total = Math.min(limit, Number(first?.total) || 0);
@@ -253,6 +255,14 @@ async function spotifyFromDataApi(type: "track" | "album" | "playlist", id: stri
 }
 
 async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
+  // Our API's site: charts, and track/album stat pages (same ids as open.spotify.com).
+  if (url.hostname === SPOTIFY_SITE_HOST) {
+    const chart = parseChartUrl(url);
+    if (chart) return fetchChart(chart.market, chart.kind, chart.size, limit);
+    const page = url.pathname.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(tracks|albums)\/([A-Za-z0-9]{10,40})/i);
+    if (!page) return null;
+    return spotify(new URL(`https://open.spotify.com/${page[1].toLowerCase().replace(/s$/, "")}/${page[2]}`), limit);
+  }
   // spotify.link short links redirect to open.spotify.com.
   if (url.hostname === "spotify.link") {
     const res = await http.get(url.toString(), { maxRedirects: 5, validateStatus: () => true });
@@ -281,7 +291,7 @@ export function bridgeServiceOf(query: string): BridgeService | null {
   } catch {
     return null;
   }
-  if (host === "open.spotify.com" || host === "spotify.link") return "spotify";
+  if (host === "open.spotify.com" || host === "spotify.link" || host === SPOTIFY_SITE_HOST) return "spotify";
   if (host === "music.apple.com" || host === "itunes.apple.com") return "apple";
   if (/(^|\.)deezer\.(com|page\.link)$/.test(host) || host === "deezer.page.link") return "deezer";
   return null;

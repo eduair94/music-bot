@@ -2445,5 +2445,33 @@
       "expired": "Toto nastavení už nejde vrátit: uplynulo víc než 7 dní."
     },
     "dbDown": "Nepodařilo se spojit s databází — nic se nezměnilo. Zkus to znovu za minutu."
+  },
+  "charts": {
+    "description": "Pusť si dnešní Spotify Top 50 nebo Viral 50 jakékoli země",
+    "optionCountry": "Země (výchozí: tvoje podle jazyka v Discordu; Global, pokud není známá)",
+    "optionChart": "Který žebříček: Top 50 (nejvíc streamované) nebo Viral 50 (nejrychleji stoupající)",
+    "optionSongs": "Kolik skladeb ze špičky žebříčku (5–100, výchozí 50)",
+    "unknownCountry": "Pro „{country}“ neexistuje žádný Spotify žebříček. Vyber zemi ze seznamu."
+  },
+  "trackStats": {
+    "description": "Statistiky skladby ze Spotify: přehrání, měsíční posluchači, BPM, tónina, autoři, příští koncert",
+    "optionSong": "Skladba k vyhledání (výchozí: to, co právě hraje)",
+    "needSong": "Nic nehraje. Zadej skladbu: /songinfo song:<název>",
+    "notFound": "Skladbu „{title}“ se na Spotify nepodařilo najít.",
+    "title": "Info o skladbě",
+    "plays": "{count} přehrání na Spotify",
+    "under1000": "Méně než 1 000",
+    "monthlyListeners": "{artist}: {count} měsíčních posluchačů",
+    "worldRank": "#{rank} na světě",
+    "major": "dur",
+    "minor": "moll",
+    "energy": "Energie {value}",
+    "danceability": "Tanečnost {value}",
+    "mood": "Veselost {value}",
+    "writers": "Napsali: {names}",
+    "producers": "Produkce: {names}",
+    "nextConcert": "Příští koncert: {concert}",
+    "fullStats": "Kompletní statistiky",
+    "openSpotify": "Otevřít ve Spotify"
   }
 }

@@ -2445,5 +2445,33 @@
       "expired": "此设置已无法撤销：已超过 7 天。"
     },
     "dbDown": "无法连接到数据库，未做任何更改。请稍后再试。"
+  },
+  "charts": {
+    "description": "播放任意国家今日的 Spotify Top 50 或 Viral 50",
+    "optionCountry": "国家（默认：根据你的 Discord 语言判断；无法判断时为全球）",
+    "optionChart": "选择榜单：Top 50（播放最多）或 Viral 50（上升最快）",
+    "optionSongs": "从榜首开始播放多少首歌（5-100，默认 50）",
+    "unknownCountry": "没有找到“{country}”的 Spotify 榜单。请从列表中选择一个国家。"
+  },
+  "trackStats": {
+    "description": "查看歌曲的 Spotify 数据：播放量、月听众、BPM、调性、创作人员、下一场演出",
+    "optionSong": "要查询的歌曲（默认：当前播放的歌曲）",
+    "needSong": "当前没有在播放。请输入歌曲名：/songinfo song:<name>",
+    "notFound": "在 Spotify 上找不到“{title}”。",
+    "title": "歌曲信息",
+    "plays": "Spotify 播放量 {count} 次",
+    "under1000": "少于 1,000",
+    "monthlyListeners": "{artist}：{count} 位月听众",
+    "worldRank": "全球第 {rank} 名",
+    "major": "大调",
+    "minor": "小调",
+    "energy": "能量 {value}",
+    "danceability": "舞曲性 {value}",
+    "mood": "欢快度 {value}",
+    "writers": "作者：{names}",
+    "producers": "制作人：{names}",
+    "nextConcert": "下一场演出：{concert}",
+    "fullStats": "完整数据",
+    "openSpotify": "在 Spotify 中打开"
   }
 }

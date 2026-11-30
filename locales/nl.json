@@ -2445,5 +2445,33 @@
       "expired": "Deze instelling kan niet meer ongedaan worden gemaakt: er zijn meer dan 7 dagen verstreken."
     },
     "dbDown": "Kon de database niet bereiken — er is niets gewijzigd. Probeer het over een minuutje opnieuw."
+  },
+  "charts": {
+    "description": "Speel de Spotify Top 50 of Viral 50 van vandaag uit elk land",
+    "optionCountry": "Land (standaard: jouw land op basis van je Discord-taal; Global als onbekend)",
+    "optionChart": "Welke lijst: Top 50 (meest gestreamd) of Viral 50 (snelste stijgers)",
+    "optionSongs": "Hoeveel nummers vanaf de top van de lijst (5-100, standaard 50)",
+    "unknownCountry": "Geen Spotify-lijst voor \"{country}\". Kies een land uit de lijst."
+  },
+  "trackStats": {
+    "description": "Spotify-statistieken van een nummer: plays, maandelijkse luisteraars, BPM, toonsoort, credits, volgend concert",
+    "optionSong": "Nummer om op te zoeken (standaard: wat er nu speelt)",
+    "needSong": "Er speelt niets. Geef een nummer op: /songinfo song:<naam>",
+    "notFound": "Kon \"{title}\" niet vinden op Spotify.",
+    "title": "Nummerinfo",
+    "plays": "{count} plays op Spotify",
+    "under1000": "Minder dan 1.000",
+    "monthlyListeners": "{artist}: {count} maandelijkse luisteraars",
+    "worldRank": "#{rank} ter wereld",
+    "major": "majeur",
+    "minor": "mineur",
+    "energy": "Energie {value}",
+    "danceability": "Dansbaarheid {value}",
+    "mood": "Vrolijkheid {value}",
+    "writers": "Geschreven door {names}",
+    "producers": "Geproduceerd door {names}",
+    "nextConcert": "Volgend concert: {concert}",
+    "fullStats": "Alle statistieken",
+    "openSpotify": "Openen in Spotify"
   }
 }

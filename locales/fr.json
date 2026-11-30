@@ -2447,5 +2447,33 @@
       "expired": "Cette configuration ne peut plus être annulée : plus de 7 jours se sont écoulés."
     },
     "dbDown": "Impossible de joindre la base de données — rien n'a été modifié. Réessaie dans une minute."
+  },
+  "charts": {
+    "description": "Joue le Top 50 ou le Viral 50 Spotify du jour de n'importe quel pays",
+    "optionCountry": "Pays (par défaut : le tien selon ta langue Discord ; Global si inconnu)",
+    "optionChart": "Quel classement : Top 50 (les plus écoutés) ou Viral 50 (les plus fortes progressions)",
+    "optionSongs": "Nombre de titres depuis le haut du classement (5-100, 50 par défaut)",
+    "unknownCountry": "Aucun classement Spotify pour « {country} ». Choisis un pays dans la liste."
+  },
+  "trackStats": {
+    "description": "Stats Spotify d'un titre : écoutes, auditeurs mensuels, BPM, tonalité, crédits, prochain concert",
+    "optionSong": "Titre à rechercher (par défaut : celui en cours de lecture)",
+    "needSong": "Rien n'est en cours de lecture. Indique un titre : /songinfo song:<nom>",
+    "notFound": "Impossible de trouver « {title} » sur Spotify.",
+    "title": "Infos du titre",
+    "plays": "{count} écoutes sur Spotify",
+    "under1000": "Moins de 1 000",
+    "monthlyListeners": "{artist} : {count} auditeurs mensuels",
+    "worldRank": "#{rank} mondial",
+    "major": "majeur",
+    "minor": "mineur",
+    "energy": "Énergie {value}",
+    "danceability": "Dansabilité {value}",
+    "mood": "Gaieté {value}",
+    "writers": "Écrit par {names}",
+    "producers": "Produit par {names}",
+    "nextConcert": "Prochain concert : {concert}",
+    "fullStats": "Stats complètes",
+    "openSpotify": "Ouvrir dans Spotify"
   }
 }

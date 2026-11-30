@@ -1,4 +1,5 @@
 import axios, { AxiosInstance } from "axios";
+import { spotifyDataBase, spotifyDataHeaders } from "./spotifyData";
 
 /**
  * Spotify API Response Types
@@ -94,18 +95,16 @@ export interface SpotifyLyrics {
  */
 export class SpotifyService {
   private static instance: SpotifyService;
-  private baseUrl = "https://trustpilot.digitalshopuy.com/spotify-data";
   private axiosInstance: AxiosInstance;
   private cache: Map<string, { data: SpotifyTrack; expires: number }> = new Map();
   private cacheTimeout = 10 * 60 * 1000; // 10 minutes
 
   private constructor() {
+    // Our Spotify data API, with the bot's key when it has one (services/spotifyData.ts).
     this.axiosInstance = axios.create({
-      baseURL: this.baseUrl,
+      baseURL: spotifyDataBase(),
       timeout: 10000,
-      headers: {
-        "User-Agent": "Discord-Music-Bot/2.9.0"
-      }
+      headers: spotifyDataHeaders()
     });
   }
 

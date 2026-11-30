@@ -2445,5 +2445,33 @@
       "expired": "Pengaturan ini sudah tidak bisa dibatalkan: sudah lewat lebih dari 7 hari."
     },
     "dbDown": "Gagal terhubung ke database — tidak ada yang diubah. Coba lagi sebentar lagi, ya."
+  },
+  "charts": {
+    "description": "Putar Top 50 atau Viral 50 Spotify hari ini dari negara mana pun",
+    "optionCountry": "Negara (default: negaramu dari bahasa Discord-mu; Global jika tidak diketahui)",
+    "optionChart": "Chart mana: Top 50 (paling banyak diputar) atau Viral 50 (paling cepat naik)",
+    "optionSongs": "Berapa lagu dari puncak chart (5-100, default 50)",
+    "unknownCountry": "Tidak ada chart Spotify untuk \"{country}\". Pilih negara dari daftar."
+  },
+  "trackStats": {
+    "description": "Statistik Spotify untuk lagu: jumlah putar, pendengar bulanan, BPM, kunci nada, kredit, konser berikutnya",
+    "optionSong": "Lagu yang dicari (default: yang sedang diputar)",
+    "needSong": "Tidak ada yang diputar. Sebutkan lagunya: /songinfo song:<name>",
+    "notFound": "Tidak dapat menemukan \"{title}\" di Spotify.",
+    "title": "Info lagu",
+    "plays": "{count} kali diputar di Spotify",
+    "under1000": "Kurang dari 1.000",
+    "monthlyListeners": "{artist}: {count} pendengar bulanan",
+    "worldRank": "#{rank} di dunia",
+    "major": "mayor",
+    "minor": "minor",
+    "energy": "Energi {value}",
+    "danceability": "Danceability {value}",
+    "mood": "Keceriaan {value}",
+    "writers": "Ditulis oleh {names}",
+    "producers": "Diproduseri oleh {names}",
+    "nextConcert": "Konser berikutnya: {concert}",
+    "fullStats": "Statistik lengkap",
+    "openSpotify": "Buka di Spotify"
   }
 }

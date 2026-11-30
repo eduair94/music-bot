@@ -2445,5 +2445,33 @@
       "expired": "このセットアップは元に戻せません：7日以上経過しています。"
     },
     "dbDown": "データベースに接続できなかったため、何も変更されていないよ。少し待ってからもう一度試してね。"
+  },
+  "charts": {
+    "description": "どの国でも、今日のSpotify Top 50またはViral 50を再生しよう",
+    "optionCountry": "国（デフォルト：Discordの言語設定から判定、不明な場合はグローバル）",
+    "optionChart": "チャートの種類：Top 50（再生回数が多い順）またはViral 50（急上昇中）",
+    "optionSongs": "チャート上位から何曲再生するか（5〜100、デフォルト50）",
+    "unknownCountry": "「{country}」のSpotifyチャートはありません。リストから国を選んでね。"
+  },
+  "trackStats": {
+    "description": "曲のSpotify統計：再生回数、月間リスナー、BPM、キー、クレジット、次のコンサート",
+    "optionSong": "調べる曲（デフォルト：再生中の曲）",
+    "needSong": "何も再生されていません。曲名を指定してね：/songinfo song:<name>",
+    "notFound": "Spotifyで「{title}」が見つかりませんでした。",
+    "title": "曲の情報",
+    "plays": "Spotifyで{count}回再生",
+    "under1000": "1,000未満",
+    "monthlyListeners": "{artist}：月間リスナー{count}人",
+    "worldRank": "世界{rank}位",
+    "major": "メジャー",
+    "minor": "マイナー",
+    "energy": "エネルギー {value}",
+    "danceability": "ダンサビリティ {value}",
+    "mood": "ハッピー度 {value}",
+    "writers": "作詞・作曲：{names}",
+    "producers": "プロデュース：{names}",
+    "nextConcert": "次のコンサート：{concert}",
+    "fullStats": "詳しい統計",
+    "openSpotify": "Spotifyで開く"
   }
 }

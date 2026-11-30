@@ -497,6 +497,9 @@ export const COMMAND_GROUPS: Readonly<Record<string, Group | null>> = Object.fre
   playlists: null,
   // Connected Spotify/YouTube accounts; playing answers to the "play" rule.
   library: null,
+  // Spotify charts play through the "play" rule; song stats are read-only.
+  charts: null,
+  songinfo: null,
   guess: null,
   say: null,
   sayconfig: null,

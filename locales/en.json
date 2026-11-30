@@ -2445,5 +2445,33 @@
       "body": "Nothing has played here yet. Join a voice channel and type {play} with a song name, a link or a playlist, or start {radio} for non-stop music.",
       "hint": "Admins: ⚡ Quick setup picks good settings in one click. Stuck? Ask in our support server."
     }
+  },
+  "charts": {
+    "description": "Play today's Spotify Top 50 or Viral 50 of any country",
+    "optionCountry": "Country (default: yours from your Discord language; Global if unknown)",
+    "optionChart": "Which chart: Top 50 (most streamed) or Viral 50 (fastest rising)",
+    "optionSongs": "How many songs from the top of the chart (5-100, default 50)",
+    "unknownCountry": "No Spotify chart for \"{country}\". Pick a country from the list."
+  },
+  "trackStats": {
+    "description": "Spotify stats for a song: plays, monthly listeners, BPM, key, credits, next concert",
+    "optionSong": "Song to look up (default: what is playing)",
+    "needSong": "Nothing is playing. Name a song: /songinfo song:<name>",
+    "notFound": "Couldn't find \"{title}\" on Spotify.",
+    "title": "Song info",
+    "plays": "{count} plays on Spotify",
+    "under1000": "Fewer than 1,000",
+    "monthlyListeners": "{artist}: {count} monthly listeners",
+    "worldRank": "#{rank} in the world",
+    "major": "major",
+    "minor": "minor",
+    "energy": "Energy {value}",
+    "danceability": "Danceability {value}",
+    "mood": "Happiness {value}",
+    "writers": "Written by {names}",
+    "producers": "Produced by {names}",
+    "nextConcert": "Next concert: {concert}",
+    "fullStats": "Full stats",
+    "openSpotify": "Open in Spotify"
   }
 }
