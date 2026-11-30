@@ -1,6 +1,6 @@
 # Outreach drafts
 
-Ready-to-post copy for the channels in [README.md](README.md) → *Channels worth testing*. Every link carries its own `ref`/UTM so `/admin` → Growth can judge the channel on its own. Post one channel at a time and give each a week before judging it.
+Ready-to-post copy for the channels (short-video scripts: [SHORTS.md](SHORTS.md)) in [README.md](README.md) → *Channels worth testing*. Every link carries its own `ref`/UTM so `/admin` → Growth can judge the channel on its own. Post one channel at a time and give each a week before judging it.
 
 Before posting anywhere:
 
@@ -43,6 +43,12 @@ For mid-size music, gaming or study communities (roughly 200–5,000 members) th
 > If you add it and use it for a few weeks, you'd get a direct line to me: your bugs get fixed first and your requests go to the top of the list. Happy to credit your server as a partner in the Bypass support server too.
 >
 > Invite link for your server: [partner link]. No pressure if it's not a fit.
+
+**Variant for servers whose music bot stopped** (FredBoat retired June 2026, Hydra dropped music in 2023, Groovy and the old Rythm bot went offline in 2021). On Disboard and other server lists, look at servers that name one of those bots in their description or rules, then:
+
+> Hi! I noticed your server mentions FredBoat for music. The FredBoat team retired it in June 2026 (their post: https://www.reddit.com/r/FredBoat/comments/1tutnoe/fredboat_has_been_retired/). If you want music back, Bypass is a free bot that works the same way: /play in a voice channel, buttons on the player, lyrics and autoplay. Invite link for your server: [partner link]. If you try it, I'd love to hear what's missing.
+
+Change the bot name and the source to the matching `/alternatives/<slug>` page. Send it only once per server, and only where the server lists a way to contact staff about suggestions or partnerships.
 
 Check real use after a week: `/admin` → Growth → *Recent joins* shows whether the server played a song. Thank them in the support server if they agree to be named.
 
