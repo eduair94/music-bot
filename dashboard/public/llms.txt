@@ -36,6 +36,7 @@
 - [Install guide](https://music-bot.checkleaked.com/install): the three steps and what each permission is for
 - [Status](https://music-bot.checkleaked.com/status): live bot status
 - [Comparison](https://music-bot.checkleaked.com/compare): Bypass, Jockie Music, Uzox and Green-bot side by side, every claim linked to its source
+- [Alternatives](https://music-bot.checkleaked.com/alternatives): replacements for Rythm, Groovy, FredBoat and Hydra (bots that shut down or dropped music) and Bypass vs Jockie Music, with sources
 - [Support server](https://discord.gg/KwKwtasGZE)
 - [Privacy policy](https://music-bot.checkleaked.com/privacy)
 - [Terms of service](https://music-bot.checkleaked.com/terms)

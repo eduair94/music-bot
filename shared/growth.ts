@@ -61,6 +61,7 @@ export const REF_LABELS: Record<string, string> = {
   "site-status": "Status page",
   "site-command": "Website: command page",
   "site-compare": "Website: compare page",
+  "site-alternative": "Website: alternative-to pages",
   "site-dashboard": "Dashboard",
   "bot-invite": "Bot /invite command",
   "bot-help": "Bot /help menu",

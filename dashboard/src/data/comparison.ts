@@ -110,7 +110,7 @@ export const columns: Column[] = [
 
 export const homeColumns: Column[] = columns.filter((c) => c.home);
 
-const SRC = {
+export const SRC = {
   jockieSite: { url: "https://www.jockiemusic.com/", label: "jockiemusic.com" },
   jockieFaq: { url: "https://www.jockiemusic.com/faq", label: "Jockie Music FAQ" },
   jockiePatreon: {
