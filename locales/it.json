@@ -1223,7 +1223,8 @@
     "lyricsButton": "Testo",
     "saveButton": "Salva",
     "trackFailed": "Impossibile riprodurre **{title}**, la salto. Prova un altro link o un'altra ricerca.",
-    "guessRunning": "Qui è in corso una partita di indovina la canzone. Il player tornerà quando finisce."
+    "guessRunning": "Qui è in corso una partita di indovina la canzone. Il player tornerà quando finisce.",
+    "inviteButton": "Aggiungi al tuo server"
   },
   "queueView": {
     "title": "Coda",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Questo link di invito è tuo: ogni nuovo server che si unisce con esso e riproduce musica ti dà {hours} h di 24/7 e qualità studio.",
       "referrals": "Server che hai portato su Bypass con il tuo link: **{count}**. Ogni nuovo server che riproduce musica ti dà {hours} h di 24/7 e qualità studio."
+    },
+    "activation": {
+      "title": "Pronto quando vuoi",
+      "body": "Qui non è ancora stato riprodotto nulla. Entra in un canale vocale e scrivi {play} con il nome di una canzone, un link o una playlist, oppure avvia {radio} per musica senza sosta.",
+      "hint": "Admin: ⚡ Configurazione rapida sceglie le impostazioni giuste con un clic. Bloccato? Chiedi nel nostro server di supporto."
     }
   },
   "setup": {

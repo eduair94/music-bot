@@ -387,6 +387,11 @@ export class Bot {
       .then(({ startGrowthDigest }) => startGrowthDigest())
       .catch((error) => console.error("⚠️ Growth digest failed to start:", error));
 
+    // One "ready when you are" card for servers that joined 24-72 h ago and never played (primary only; never throws)
+    void import("../services/growth/activation")
+      .then(({ startActivationNudges }) => startActivationNudges(this.client))
+      .catch((error) => console.error("⚠️ Activation nudges failed to start:", error));
+
     // Start daily metrics snapshots (powers the dashboard growth analytics)
     try {
       const { MetricsSnapshotService } = await import("../services/metricsSnapshot");

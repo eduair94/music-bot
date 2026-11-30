@@ -57,6 +57,7 @@ Names are lowercase snake_case. Params never carry PII (no usernames, emails, ra
 |---|---|---|
 | `bot_added` | `source`, `campaign`, `member_bucket` | Primary bot joins a server. Uses the invite click's `_ga` client id + session id, so GA credits the visitor's original source. **Key event (the real conversion).** |
 | `first_play` | `source`, `hours_to_first_play` | First track ever played in that server. **Key event (activation).** |
+| `activation_nudge` | `source` | The "ready when you are" reminder was posted in a server quiet 24-72 h after joining (`services/growth/activation.ts`). |
 | `bot_removed` | `source`, `days_installed` | Bot removed from a server |
 
 Joins with no matching click (bot-list buttons that skip our site, Discord's "Add App", shared raw links) arrive as `source=direct` with a pseudo client id per server.

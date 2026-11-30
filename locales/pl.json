@@ -1230,7 +1230,8 @@
     "lyricsButton": "Tekst",
     "saveButton": "Zapisz",
     "trackFailed": "Nie udało się odtworzyć **{title}**, pomijam. Spróbuj innego linku lub wyszukiwania.",
-    "guessRunning": "Trwa tu gra w zgadywanie piosenek. Odtwarzacz wróci po jej zakończeniu."
+    "guessRunning": "Trwa tu gra w zgadywanie piosenek. Odtwarzacz wróci po jej zakończeniu.",
+    "inviteButton": "Dodaj na swój serwer"
   },
   "queueView": {
     "title": "Kolejka",
@@ -2278,6 +2279,11 @@
     "invite": {
       "personal": "Ten link z zaproszeniem jest twój: każdy nowy serwer, który dołączy przez niego i odtworzy muzykę, daje ci {hours} h trybu 24/7 i jakości studyjnej.",
       "referrals": "Serwery, które przyprowadziłeś do Bypass swoim linkiem: **{count}**. Każdy nowy, który odtworzy muzykę, daje ci {hours} h trybu 24/7 i jakości studyjnej."
+    },
+    "activation": {
+      "title": "Gotowy, kiedy ty jesteś",
+      "body": "Nic tu jeszcze nie grało. Dołącz do kanału głosowego i wpisz {play} z nazwą utworu, linkiem lub playlistą albo włącz {radio}, żeby muzyka grała bez przerwy.",
+      "hint": "Admini: ⚡ Szybka konfiguracja ustawi dobre opcje jednym kliknięciem. Utknąłeś? Zapytaj na naszym serwerze wsparcia."
     }
   },
   "setup": {

@@ -1223,7 +1223,8 @@
     "lyricsButton": "Kupu waiata",
     "saveButton": "Tiaki",
     "trackFailed": "Kāore i taea te pūrei i **{title}**, ka peke. Whakamātauria he hono kē, he rapunga kē rānei.",
-    "guessRunning": "He kēmu matapae waiata e haere ana i konei. Ka hoki mai te pūrei ina mutu."
+    "guessRunning": "He kēmu matapae waiata e haere ana i konei. Ka hoki mai te pūrei ina mutu.",
+    "inviteButton": "Tāpiri ki tō tūmau"
   },
   "queueView": {
     "title": "Rārangi",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Nōu tēnei hono pōwhiri: ia tūmau hou ka uru mai mā konei, ā, ka whakatangi puoro, ka whiwhi koe i te {hours} h o te 24/7 me te kounga taiwhanga.",
       "referrals": "Ngā tūmau i kawea mai e koe ki Bypass mā tō hono: **{count}**. Ia tūmau hou ka whakatangi puoro, ka whiwhi koe i te {hours} h o te 24/7 me te kounga taiwhanga."
+    },
+    "activation": {
+      "title": "Kua rite mō koe",
+      "body": "Kāore anō kia whakatangihia he mea i konei. Hono atu ki tētahi hongere reo, ka patopato i te {play} me te ingoa o tētahi waiata, he hono, he rārangi waiata rānei, ka tīmata rānei i te {radio} mō te puoro mutunga kore.",
+      "hint": "Ngā kaiwhakahaere: Mā te ⚡ Whakaritenga tere e kōwhiri ngā tautuhinga pai i te pāwhiri kotahi. Kua raru? Pātai mai i tō mātou tūmau tautoko."
     }
   },
   "setup": {

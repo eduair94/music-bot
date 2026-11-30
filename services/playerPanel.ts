@@ -13,10 +13,12 @@ import {
 } from "discord.js";
 import { registerComponentHandler } from "../structs/componentRouter";
 import { commandGroup } from "../shared/permissions";
-import { SPOTIFY_PROVIDER_HOST, SPOTIFY_PROVIDER_URL } from "../shared/links";
+import { trackedInviteUrl } from "../shared/growth";
+import { SITE_URL, SPOTIFY_PROVIDER_HOST, SPOTIFY_PROVIDER_URL } from "../shared/links";
 import { formatDuration, isHttpUrl, linkLabel, progressBar, safeText, truncate } from "../utils/format";
 import { localeForGuild, localeForInteraction } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
+import { isLinked } from "../utils/instance";
 import { canUse, denialMessage, isRequesterOf } from "../utils/permissions";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
@@ -200,12 +202,22 @@ export class PlayerPanelService {
           .setStyle(metadata.autoplay ? ButtonStyle.Success : ButtonStyle.Secondary)
       )
     );
-    container.addActionRowComponents((row) =>
-      row.setComponents(
-        new ButtonBuilder().setCustomId("player:lyrics").setEmoji("🎤").setLabel(i18n.__("player.lyricsButton")).setStyle(ButtonStyle.Secondary),
-        new ButtonBuilder().setCustomId("player:save").setEmoji("💾").setLabel(i18n.__("player.saveButton")).setStyle(ButtonStyle.Secondary)
-      )
-    );
+    const extras = [
+      new ButtonBuilder().setCustomId("player:lyrics").setEmoji("🎤").setLabel(i18n.__("player.lyricsButton")).setStyle(ButtonStyle.Secondary),
+      new ButtonBuilder().setCustomId("player:save").setEmoji("💾").setLabel(i18n.__("player.saveButton")).setStyle(ButtonStyle.Secondary)
+    ];
+    // Everyone in the voice channel sees this panel: the cheapest way for a listener to take Bypass home.
+    // Private (linked) bots belong to their owner, so they never advertise Bypass.
+    if (!isLinked) {
+      extras.push(
+        new ButtonBuilder()
+          .setStyle(ButtonStyle.Link)
+          .setURL(trackedInviteUrl(SITE_URL, "bot-player"))
+          .setEmoji("➕")
+          .setLabel(i18n.__("player.inviteButton"))
+      );
+    }
+    container.addActionRowComponents((row) => row.setComponents(...extras));
 
     return container;
   }

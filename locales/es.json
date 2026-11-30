@@ -1223,7 +1223,8 @@
     "lyricsButton": "Letra",
     "saveButton": "Guardar",
     "trackFailed": "No se pudo reproducir **{title}**, la salto. Prueba otro enlace o búsqueda.",
-    "guessRunning": "Hay un juego de adivinar la canción en curso. El reproductor volverá cuando termine."
+    "guessRunning": "Hay un juego de adivinar la canción en curso. El reproductor volverá cuando termine.",
+    "inviteButton": "Añadir a tu servidor"
   },
   "queueView": {
     "title": "Cola",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Este enlace de invitación es tuyo: cada servidor nuevo que se una con él y reproduzca música te da {hours} h de 24/7 y calidad de estudio.",
       "referrals": "Servidores que trajiste a Bypass con tu enlace: **{count}**. Cada nuevo que reproduzca música te da {hours} h de 24/7 y calidad de estudio."
+    },
+    "activation": {
+      "title": "Listo cuando tú lo estés",
+      "body": "Aquí todavía no ha sonado nada. Únete a un canal de voz y escribe {play} con el nombre de una canción, un enlace o una playlist, o inicia {radio} para música sin parar.",
+      "hint": "Admins: ⚡ La configuración rápida elige buenos ajustes con un solo clic. ¿Atascado? Pregunta en nuestro servidor de soporte."
     }
   },
   "setup": {

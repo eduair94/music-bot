@@ -1223,7 +1223,8 @@
     "lyricsButton": "Şarkı Sözleri",
     "saveButton": "Kaydet",
     "trackFailed": "**{title}** çalınamadı, atlanıyor. Başka bir link veya arama dene.",
-    "guessRunning": "Burada bir şarkı tahmin oyunu sürüyor. Oyun bitince oynatıcı geri gelecek."
+    "guessRunning": "Burada bir şarkı tahmin oyunu sürüyor. Oyun bitince oynatıcı geri gelecek.",
+    "inviteButton": "Sunucuna ekle"
   },
   "queueView": {
     "title": "Sıra",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Bu davet bağlantısı senin: bununla katılan ve müzik çalan her yeni sunucu sana {hours} saat 24/7 ve stüdyo kalitesi kazandırır.",
       "referrals": "Bağlantınla Bypass'e getirdiğin sunucular: **{count}**. Müzik çalan her yeni sunucu sana {hours} saat 24/7 ve stüdyo kalitesi kazandırır."
+    },
+    "activation": {
+      "title": "Sen hazır olduğunda buradayım",
+      "body": "Burada henüz hiçbir şey çalınmadı. Bir ses kanalına katıl ve bir şarkı adı, bağlantı ya da çalma listesiyle {play} yaz veya kesintisiz müzik için {radio} başlat.",
+      "hint": "Yöneticiler: ⚡ Hızlı kurulum tek tıkla iyi ayarları seçer. Takıldın mı? Destek sunucumuzda sor."
     }
   },
   "setup": {

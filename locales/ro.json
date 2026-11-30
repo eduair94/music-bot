@@ -1224,7 +1224,8 @@
     "lyricsButton": "Versuri",
     "saveButton": "Salvează",
     "trackFailed": "Nu am putut reda **{title}**, trec peste. Încearcă alt link sau altă căutare.",
-    "guessRunning": "Aici rulează un joc de ghicit melodia. Playerul revine când se termină."
+    "guessRunning": "Aici rulează un joc de ghicit melodia. Playerul revine când se termină.",
+    "inviteButton": "Adaugă pe serverul tău"
   },
   "queueView": {
     "title": "Coadă",
@@ -2272,6 +2273,11 @@
     "invite": {
       "personal": "Acest link de invitație e al tău: fiecare server nou care intră prin el și pune muzică îți oferă {hours} h de 24/7 și calitate de studio.",
       "referrals": "Servere aduse la Bypass cu linkul tău: **{count}**. Fiecare server nou care pune muzică îți oferă {hours} h de 24/7 și calitate de studio."
+    },
+    "activation": {
+      "title": "Gata când ești și tu",
+      "body": "Încă nu s-a redat nimic aici. Intră pe un canal vocal și scrie {play} cu numele unei melodii, un link sau un playlist, sau pornește {radio} pentru muzică non-stop.",
+      "hint": "Admini: ⚡ Configurarea rapidă alege setări bune dintr-un singur clic. Te-ai blocat? Întreabă pe serverul nostru de suport."
     }
   },
   "setup": {

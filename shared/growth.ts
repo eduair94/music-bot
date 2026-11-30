@@ -66,6 +66,7 @@ export const REF_LABELS: Record<string, string> = {
   "bot-help": "Bot /help menu",
   "bot-welcome": "Bot welcome card",
   "bot-share": "Bot share nudge",
+  "bot-player": "Bot player panel",
   topgg: "top.gg",
   discordbotlist: "discordbotlist.com",
   discordbotsgg: "discord.bots.gg",

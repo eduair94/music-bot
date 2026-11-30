@@ -1414,6 +1414,7 @@
     "volumeLimit": "This server caps the volume at {max}%.",
     "lyricsButton": "Lyrics",
     "saveButton": "Save",
+    "inviteButton": "Add to your server",
     "trackFailed": "Couldn't play **{title}**, skipping it. Try another link or search.",
     "guessRunning": "A guess-the-song game is running here. The player comes back when it ends."
   },
@@ -2436,6 +2437,11 @@
     "invite": {
       "personal": "This Invite link is yours: every new server that joins with it and plays music gives you {hours} h of 24/7 and studio quality.",
       "referrals": "Servers you brought to Bypass with your link: **{count}**. Each new one that plays music gives you {hours} h of 24/7 and studio quality."
+    },
+    "activation": {
+      "title": "Ready when you are",
+      "body": "Nothing has played here yet. Join a voice channel and type {play} with a song name, a link or a playlist, or start {radio} for non-stop music.",
+      "hint": "Admins: ⚡ Quick setup picks good settings in one click. Stuck? Ask in our support server."
     }
   }
 }

@@ -1223,7 +1223,8 @@
     "lyricsButton": "Letra",
     "saveButton": "Salvar",
     "trackFailed": "Não consegui tocar **{title}**, pulando. Tenta outro link ou outra busca.",
-    "guessRunning": "Tem um jogo de adivinhar a música rolando aqui. O player volta quando ele acabar."
+    "guessRunning": "Tem um jogo de adivinhar a música rolando aqui. O player volta quando ele acabar.",
+    "inviteButton": "Adicionar ao seu servidor"
   },
   "queueView": {
     "title": "Fila",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Este link de convite é seu: cada servidor novo que entrar com ele e tocar música te dá {hours} h de 24/7 e qualidade de estúdio.",
       "referrals": "Servidores que você trouxe pro Bypass com seu link: **{count}**. Cada novo que tocar música te dá {hours} h de 24/7 e qualidade de estúdio."
+    },
+    "activation": {
+      "title": "Pronto quando você quiser",
+      "body": "Nada tocou aqui ainda. Entre em um canal de voz e digite {play} com o nome de uma música, um link ou uma playlist, ou inicie {radio} para música sem parar.",
+      "hint": "Admins: ⚡ A Configuração rápida escolhe boas configurações em um clique. Travou? Pergunte no nosso servidor de suporte."
     }
   },
   "setup": {

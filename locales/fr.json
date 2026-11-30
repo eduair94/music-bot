@@ -1225,7 +1225,8 @@
     "lyricsButton": "Paroles",
     "saveButton": "Sauvegarder",
     "trackFailed": "Impossible de lire **{title}**, on passe au suivant. Essaie un autre lien ou une autre recherche.",
-    "guessRunning": "Une partie de blind test est en cours ici. Le lecteur reviendra à la fin."
+    "guessRunning": "Une partie de blind test est en cours ici. Le lecteur reviendra à la fin.",
+    "inviteButton": "Ajouter à ton serveur"
   },
   "queueView": {
     "title": "File d'attente",
@@ -2273,6 +2274,11 @@
     "invite": {
       "personal": "Ce lien d'invitation est à toi : chaque nouveau serveur qui rejoint avec et joue de la musique te donne {hours} h de 24/7 et de qualité studio.",
       "referrals": "Serveurs que tu as amenés sur Bypass avec ton lien : **{count}**. Chaque nouveau serveur qui joue de la musique te donne {hours} h de 24/7 et de qualité studio."
+    },
+    "activation": {
+      "title": "Prêt quand tu l'es",
+      "body": "Rien n'a encore été joué ici. Rejoins un salon vocal et tape {play} avec le nom d'une chanson, un lien ou une playlist, ou lance {radio} pour de la musique non-stop.",
+      "hint": "Admins : ⚡ La configuration rapide choisit les bons paramètres en un clic. Bloqué ? Demande sur notre serveur de support."
     }
   },
   "setup": {

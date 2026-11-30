@@ -1223,7 +1223,8 @@
     "lyricsButton": "Lời bài hát",
     "saveButton": "Lưu",
     "trackFailed": "Không phát được **{title}**, bỏ qua bài này. Thử link khác hoặc tìm lại nhé.",
-    "guessRunning": "Đang có trò đoán bài hát ở đây. Trình phát sẽ quay lại khi trò chơi kết thúc."
+    "guessRunning": "Đang có trò đoán bài hát ở đây. Trình phát sẽ quay lại khi trò chơi kết thúc.",
+    "inviteButton": "Thêm vào server của bạn"
   },
   "queueView": {
     "title": "Hàng chờ",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Link mời này là của bạn: mỗi server mới tham gia qua link và phát nhạc sẽ tặng bạn {hours} giờ 24/7 và chất lượng studio.",
       "referrals": "Số server bạn đã đưa đến Bypass bằng link của mình: **{count}**. Mỗi server mới phát nhạc sẽ tặng bạn {hours} giờ 24/7 và chất lượng studio."
+    },
+    "activation": {
+      "title": "Sẵn sàng khi bạn cần",
+      "body": "Chưa có bài nào được phát ở đây. Hãy vào một kênh thoại và gõ {play} kèm tên bài hát, link hoặc playlist, hoặc bật {radio} để nghe nhạc không ngừng.",
+      "hint": "Admin: ⚡ Thiết lập nhanh sẽ chọn cài đặt phù hợp chỉ với một cú nhấp. Gặp khó khăn? Hãy hỏi trong server hỗ trợ của chúng mình."
     }
   },
   "setup": {

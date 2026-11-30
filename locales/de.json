@@ -1223,7 +1223,8 @@
     "lyricsButton": "Songtext",
     "saveButton": "Speichern",
     "trackFailed": "**{title}** konnte nicht abgespielt werden und wird übersprungen. Probier einen anderen Link oder eine andere Suche.",
-    "guessRunning": "Hier läuft gerade ein Song-Raten-Spiel. Der Player kommt zurück, wenn es vorbei ist."
+    "guessRunning": "Hier läuft gerade ein Song-Raten-Spiel. Der Player kommt zurück, wenn es vorbei ist.",
+    "inviteButton": "Zu deinem Server hinzufügen"
   },
   "queueView": {
     "title": "Warteschlange",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Dieser Einladungslink gehört dir: Jeder neue Server, der damit beitritt und Musik abspielt, bringt dir {hours} h 24/7 und Studioqualität.",
       "referrals": "Server, die du mit deinem Link zu Bypass gebracht hast: **{count}**. Jeder neue, der Musik abspielt, bringt dir {hours} h 24/7 und Studioqualität."
+    },
+    "activation": {
+      "title": "Bereit, wenn du es bist",
+      "body": "Hier wurde noch nichts abgespielt. Tritt einem Sprachkanal bei und gib {play} mit einem Songnamen, einem Link oder einer Playlist ein – oder starte {radio} für Musik ohne Pause.",
+      "hint": "Admins: ⚡ Die Schnelleinrichtung wählt mit einem Klick passende Einstellungen. Kommst du nicht weiter? Frag auf unserem Support-Server."
     }
   },
   "setup": {

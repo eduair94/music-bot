@@ -1223,7 +1223,8 @@
     "lyricsButton": "Sangtekst",
     "saveButton": "Lagre",
     "trackFailed": "Klarte ikke å spille **{title}**, hopper over. Prøv en annen lenke eller et annet søk.",
-    "guessRunning": "Et gjett sangen-spill pågår her. Spilleren kommer tilbake når det er ferdig."
+    "guessRunning": "Et gjett sangen-spill pågår her. Spilleren kommer tilbake når det er ferdig.",
+    "inviteButton": "Legg til på serveren din"
   },
   "queueView": {
     "title": "Kø",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Denne invitasjonslenken er din: hver nye server som blir med via den og spiller musikk, gir deg {hours} t med 24/7 og studiokvalitet.",
       "referrals": "Servere du har hentet til Bypass med lenken din: **{count}**. Hver nye som spiller musikk, gir deg {hours} t med 24/7 og studiokvalitet."
+    },
+    "activation": {
+      "title": "Klar når du er det",
+      "body": "Ingenting har blitt spilt her ennå. Bli med i en talekanal og skriv {play} med et sangnavn, en lenke eller en spilleliste, eller start {radio} for musikk uten stopp.",
+      "hint": "Admins: ⚡ Hurtigoppsett velger gode innstillinger med ett klikk. Står du fast? Spør på supportserveren vår."
     }
   },
   "setup": {

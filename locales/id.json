@@ -1223,7 +1223,8 @@
     "lyricsButton": "Lirik",
     "saveButton": "Simpan",
     "trackFailed": "Tidak bisa memutar **{title}**, dilewati. Coba link atau pencarian lain.",
-    "guessRunning": "Game tebak lagu sedang berlangsung di sini. Pemutar akan kembali setelah selesai."
+    "guessRunning": "Game tebak lagu sedang berlangsung di sini. Pemutar akan kembali setelah selesai.",
+    "inviteButton": "Tambahkan ke servermu"
   },
   "queueView": {
     "title": "Antrean",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Link undangan ini milikmu: setiap server baru yang bergabung lewat link ini dan memutar musik memberimu {hours} jam 24/7 dan kualitas studio.",
       "referrals": "Server yang kamu bawa ke Bypass lewat link-mu: **{count}**. Setiap server baru yang memutar musik memberimu {hours} jam 24/7 dan kualitas studio."
+    },
+    "activation": {
+      "title": "Siap kapan pun kamu siap",
+      "body": "Belum ada yang diputar di sini. Masuk ke voice channel dan ketik {play} dengan judul lagu, link, atau playlist, atau mulai {radio} untuk musik non-stop.",
+      "hint": "Admin: ⚡ Setup cepat memilih pengaturan terbaik dalam satu klik. Bingung? Tanyakan di server support kami."
     }
   },
   "setup": {

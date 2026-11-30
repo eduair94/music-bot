@@ -22,7 +22,7 @@ import { currentLocale, i18n, runWithLocale } from "../utils/i18n";
  * once, in the system channel or the first channel the bot may write in.
  * Never pings anyone.
  */
-function pickChannel(guild: Guild): GuildTextBasedChannel | null {
+export function pickChannel(guild: Guild): GuildTextBasedChannel | null {
   const me = guild.members.me;
   if (!me) return null;
   const canPost = (channel: GuildTextBasedChannel) =>

@@ -37,6 +37,8 @@ export interface IGuildAcquisition {
   backfilled?: boolean;
   /** The referrer (`ref: u-<id>`) already got their reward for this server. */
   referralRewardedAt?: Date;
+  /** The "still quiet?" reminder was posted (services/growth/activation.ts); compare with firstPlayAt to judge it. */
+  activationNudgeAt?: Date;
 }
 
 const guildAcquisitionSchema = new Schema<IGuildAcquisition>(
@@ -58,7 +60,8 @@ const guildAcquisitionSchema = new Schema<IGuildAcquisition>(
     leftAt: Date,
     rejoins: { type: Number, default: 0 },
     backfilled: Boolean,
-    referralRewardedAt: Date
+    referralRewardedAt: Date,
+    activationNudgeAt: Date
   },
   { collection: "guildacquisitions", versionKey: false, minimize: true }
 );

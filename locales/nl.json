@@ -1223,7 +1223,8 @@
     "lyricsButton": "Songtekst",
     "saveButton": "Opslaan",
     "trackFailed": "Kon **{title}** niet afspelen, wordt overgeslagen. Probeer een andere link of zoekopdracht.",
-    "guessRunning": "Er is hier een raad-het-nummer-spel bezig. De speler komt terug als het afgelopen is."
+    "guessRunning": "Er is hier een raad-het-nummer-spel bezig. De speler komt terug als het afgelopen is.",
+    "inviteButton": "Toevoegen aan je server"
   },
   "queueView": {
     "title": "Wachtrij",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Deze uitnodigingslink is van jou: elke nieuwe server die ermee joint en muziek afspeelt, geeft je {hours} u 24/7 en studiokwaliteit.",
       "referrals": "Servers die je met je link naar Bypass hebt gebracht: **{count}**. Elke nieuwe die muziek afspeelt, geeft je {hours} u 24/7 en studiokwaliteit."
+    },
+    "activation": {
+      "title": "Klaar wanneer jij het bent",
+      "body": "Hier is nog niets afgespeeld. Ga in een spraakkanaal en typ {play} met een songtitel, een link of een playlist, of start {radio} voor non-stop muziek.",
+      "hint": "Admins: ⚡ Snelle setup kiest met één klik goede instellingen. Kom je er niet uit? Vraag het in onze supportserver."
     }
   },
   "setup": {

@@ -1,7 +1,7 @@
 /**
  * Pure growth rules for the bot (no I/O): attribution candidates, activation
- * buckets, referral reward limits and share-nudge eligibility. Unit tested in
- * tests/unit/growthBot.test.ts.
+ * buckets, referral reward limits, share-nudge and activation-nudge eligibility. Unit tested in
+ * tests/unit/growthBot.test.ts and growthActivation.test.ts.
  */
 import { type InviteClick, pickAttribution, REDIRECT_ATTRIBUTION_WAIT_MS } from "../../shared/growth";
 
@@ -143,4 +143,26 @@ export const nudgeKey = (guildId: string) => `growth:nudge:${guildId}`;
 export function nudgeEligible(p: { linked: boolean; tracksPlayed: number; guessGame?: boolean; announceDisabled?: boolean }): boolean {
   if (p.linked || p.guessGame || p.announceDisabled) return false;
   return p.tracksPlayed >= NUDGE_MIN_TRACKS;
+}
+
+// ── Activation nudge ────────────────────────────────────────────────────────
+
+/** A server gets the "still quiet?" reminder this long after joining without a song… */
+export const ACTIVATION_NUDGE_MIN_AGE_MS = 24 * 3_600_000;
+/** …and no later than this (older quiet servers are left alone). */
+export const ACTIVATION_NUDGE_MAX_AGE_MS = 72 * 3_600_000;
+
+/** Join-date range the hourly sweep looks at. */
+export function activationNudgeWindow(now: number): { joinedAfter: Date; joinedBefore: Date } {
+  return { joinedAfter: new Date(now - ACTIVATION_NUDGE_MAX_AGE_MS), joinedBefore: new Date(now - ACTIVATION_NUDGE_MIN_AGE_MS) };
+}
+
+/** One reminder per server: joined inside the window, never played, still here, tracked, not reminded yet. */
+export function activationNudgeEligible(
+  row: { joinedAt: Date; firstPlayAt?: Date; leftAt?: Date; backfilled?: boolean; activationNudgeAt?: Date },
+  now: number
+): boolean {
+  if (row.firstPlayAt || row.leftAt || row.backfilled || row.activationNudgeAt) return false;
+  const age = now - new Date(row.joinedAt).getTime();
+  return Number.isFinite(age) && age >= ACTIVATION_NUDGE_MIN_AGE_MS && age <= ACTIVATION_NUDGE_MAX_AGE_MS;
 }

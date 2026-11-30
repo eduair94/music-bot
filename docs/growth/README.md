@@ -14,6 +14,8 @@ What was built on 2026-11-28 to measure and grow Bypass, what the owner has to s
 | Usage | bot `services/usage/`, `/admin` → Usage | Daily/weekly/monthly active servers and users (listeners included), voice channels live and peak, hours listened. See TRACKING_PLAN → Usage. |
 | Referral loop | `/invite` command | Each user's Invite button is a personal link (`ref=u-<id>`); a referred server that plays music gives the referrer 12 h of vote perks (max 5 a week). |
 | Share nudge | bot, after a session of 5+ songs | One "vote / add to another server / feedback" card per server every 14 days. |
+| Player invite button | bot player panel (`services/playerPanel.ts`) | "➕ Add to your server" link on every now-playing panel, `ref=bot-player`. Everyone in the voice channel sees it. Hidden on private (linked) bots. |
+| Activation nudge | bot `services/growth/activation.ts` | Servers that joined 24-72 h ago and never played get ONE "ready when you are" card (how to start, Quick setup, help). Stored as `activationNudgeAt` in `guildacquisitions`; it worked when `firstPlayAt > activationNudgeAt`. GA event `activation_nudge`. |
 | Feedback | footer + dashboard button, `/feedback` in Discord | Messages land in Mongo `feedbacks` and in a private staff channel. Optional "you can quote this" for testimonials. |
 | NPS | dashboard, after 3 days of use | Score + reason; promoters are asked for a top.gg review. |
 | Admin | `/admin` → Growth, Feedback | Clicks → joins → activated → retained per source; NPS; feedback inbox. |

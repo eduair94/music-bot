@@ -1223,7 +1223,8 @@
     "lyricsButton": "Text písně",
     "saveButton": "Uložit",
     "trackFailed": "Nepodařilo se přehrát **{title}**, přeskakuju. Zkus jiný odkaz nebo hledání.",
-    "guessRunning": "Tady běží hra Hádej písničku. Přehrávač se vrátí, až skončí."
+    "guessRunning": "Tady běží hra Hádej písničku. Přehrávač se vrátí, až skončí.",
+    "inviteButton": "Přidat na tvůj server"
   },
   "queueView": {
     "title": "Fronta",
@@ -2271,6 +2272,11 @@
     "invite": {
       "personal": "Tento pozvánkový odkaz je tvůj: každý nový server, který se přes něj připojí a pustí hudbu, ti dá {hours} h režimu 24/7 a studiové kvality.",
       "referrals": "Servery, které jsi přivedl k Bypass svým odkazem: **{count}**. Každý nový, který pustí hudbu, ti dá {hours} h režimu 24/7 a studiové kvality."
+    },
+    "activation": {
+      "title": "Připraveno, až budeš ty",
+      "body": "Zatím se tu nic nehrálo. Připoj se do hlasového kanálu a napiš {play} s názvem písničky, odkazem nebo playlistem, nebo spusť {radio} pro nonstop hudbu.",
+      "hint": "Admini: ⚡ Rychlé nastavení vybere dobrá nastavení jedním kliknutím. Nevíš si rady? Zeptej se na našem support serveru."
     }
   },
   "setup": {
