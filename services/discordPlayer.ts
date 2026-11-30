@@ -6,7 +6,7 @@ import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
 import fs from "fs";
-import { PassThrough, Readable } from "stream";
+import { Readable } from "stream";
 import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { linkedStats, stay247Of } from "../utils/instance";
@@ -16,6 +16,7 @@ import { GuildSettingsService } from "./guildSettings";
 import { onFirstPlay } from "./growth/acquisition";
 import { countSessionTrack, endSession } from "./growth/nudge";
 import { TelemetryService } from "./telemetry";
+import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
 import { errorEvent, trackEvent } from "./telemetry/events";
 
 /**
@@ -184,98 +185,29 @@ export class DiscordPlayerService {
       console.log("[DiscordPlayer] ⚠️ No cookies.txt found – YouTube may throttle requests (slow loading / AbortError)");
     }
 
-    // Custom stream function that uses yt-dlp for reliable streaming.
-    // KEY INSIGHT: return a stream IMMEDIATELY — never await the first data
-    // event.  discord-player pipes the returned stream into FFmpeg →
-    // AudioResource → AudioPlayer in parallel while the voice connection is
-    // being established, so any wait here lets connectionTimeout fire before
-    // audio arrives.  Wrapping in a PassThrough is fine (it returns at once);
-    // waiting on one is what breaks.
+    // Custom stream function that uses yt-dlp for reliable streaming
+    // (services/ytdlpStream.ts: fast YouTube client set first, yt-dlp's
+    // defaults as fallback, in-memory buffer). It returns the stream at once:
+    // discord-player pipes it into FFmpeg while the voice connection is being
+    // established, so any wait here lets connectionTimeout fire first.
+    const playerClient = fastPlayerClients();
     const createYtDlpStream = async (track: Track): Promise<Readable> => {
       console.log(`[DiscordPlayer] 🎧 Creating yt-dlp stream for: ${track.title}`);
       console.log(`[DiscordPlayer] 🔗 Track URL: ${track.url}`);
-      
       if (!track.url) {
         throw new Error(`Track has no URL: ${track.title}`);
       }
-      
-      const cookieArgs = hasCookies ? ['--cookies', './cookies.txt'] : [];
-      
-      const ytdlpArgs = [
-        '--format', 'bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio[ext=opus]/bestaudio*/bestaudio/best',
-        '--no-playlist',
-        '--no-check-certificates',
-        '--no-warnings',
-        '--extractor-retries', '3',
-        '--socket-timeout', '15',
-        '--retries', '3',
-        '--fragment-retries', '3',
-        '--force-ipv4',
-        '--geo-bypass',
-        '--js-runtimes', 'node',
-        '--output', '-',
-        ...cookieArgs,
-        track.url,
-      ];
-      
       if (process.env.PLAYER_DEBUG) {
-        console.log(`[DiscordPlayer] 🛠️ yt-dlp args: ${ytdlpArgs.join(' ')}`);
+        console.log(`[DiscordPlayer] 🛠️ yt-dlp args: ${ytdlpAttempts(track.url, hasCookies, playerClient).map((a) => a.join(" ")).join(" || ")}`);
       }
-
-      const proc = spawn('yt-dlp', ytdlpArgs, {
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-
-      let stderrOutput = '';
-
-      // Buffer yt-dlp's output in memory rather than handing FFmpeg the raw
-      // OS pipe.  A pipe only holds ~64KB, so FFmpeg's real-time reads
-      // backpressure yt-dlp within a fraction of a second and its HTTP
-      // connection then sits idle for minutes at a time.  YouTube drops
-      // those idle connections, yt-dlp reconnects (--retries/--fragment-
-      // retries), and every reconnect is an audible gap — choppy, robotic
-      // playback.  With headroom yt-dlp runs flat out (measured 8-11Mbit/s
-      // against the ~130kbps we actually consume) and usually finishes the
-      // whole track before playback needs the tail, so the network drops
-      // out of the real-time path entirely.
-      const buffered = new PassThrough({ highWaterMark: YTDLP_BUFFER_BYTES });
-      // discord-player currently brings a second Node stream type into the
-      // dependency graph. The objects are runtime-compatible; normalize the
-      // destination type here so production builds remain reproducible.
-      proc.stdout.pipe(buffered as unknown as NodeJS.WritableStream);
-
-      // Log stderr for diagnostics (but don't block on it)
-      proc.stderr.on('data', (data: Buffer) => {
-        const msg = data.toString().trim();
-        stderrOutput += msg + '\n';
-        if (msg.includes('ERROR') || msg.includes('error')) {
-          console.error(`[DiscordPlayer] ⚠️ yt-dlp stderr: ${msg}`);
-        }
-      });
-
-      // Failures must reach the buffer, not just stdout: discord-player is
-      // reading `buffered`, so destroying stdout alone would look like a
-      // clean end-of-stream and play silence instead of skipping the track.
-      proc.stdout.on('error', (err) => buffered.destroy(err));
-
-      proc.on('error', (err) => {
-        console.error(`[DiscordPlayer] ❌ yt-dlp spawn error:`, err);
-        buffered.destroy(err);
-      });
-
-      proc.on('exit', (code, signal) => {
-        if (code !== 0 && code !== null) {
-          const errorLine = stderrOutput.split('\n').find(l => l.includes('ERROR'))?.trim()
-            || `yt-dlp exited with code ${code}`;
-          console.error(`[DiscordPlayer] ❌ yt-dlp failed for: ${track.title} — ${errorLine}`);
-          buffered.destroy(new Error(errorLine));
-        }
-      });
-
-      // Return the buffer immediately — discord-player's FFmpeg pipeline
-      // pulls from it as soon as data lands, so nothing here delays the
-      // voice connection handshake.
-      return buffered;
+      // discord-player brings a second Node stream type into the dependency
+      // graph; the objects are runtime-compatible.
+      return openYtDlpStream(track.url, {
+        cookies: hasCookies,
+        playerClient,
+        highWaterMark: YTDLP_BUFFER_BYTES,
+        label: track.title,
+      }) as unknown as Readable;
     };
 
     // Register YoutubeiExtractor with custom stream function using yt-dlp
