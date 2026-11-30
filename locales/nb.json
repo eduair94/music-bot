@@ -1194,6 +1194,8 @@
     "autoplayPick": "valgt av autoplay",
     "upNext": "Neste: {title}",
     "upNextMore": "Neste: {title} (+{count} til)",
+    "fromAlbum": "Fra albumet {title}",
+    "fromPlaylist": "Fra spillelisten {title}",
     "upNextAutoplay": "Autoplay velger neste sang",
     "queueEmpty": "Ingenting mer i køen. Legg til sanger med /play",
     "loopOff": "Gjentakelse av",

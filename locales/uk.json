@@ -1194,6 +1194,8 @@
     "autoplayPick": "вибрано автовідтворенням",
     "upNext": "Далі: {title}",
     "upNextMore": "Далі: {title} (+{count} ще)",
+    "fromAlbum": "З альбому {title}",
+    "fromPlaylist": "З плейлиста {title}",
     "upNextAutoplay": "Автовідтворення вибере наступну пісню",
     "queueEmpty": "Черга порожня. Додай пісні через /play",
     "loopOff": "Повтор вимкнено",

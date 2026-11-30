@@ -68,9 +68,13 @@ type SpawnFn = typeof nodeSpawn;
  * to the next attempt; failures after it end the stream with an error so the
  * player skips the track instead of playing silence.
  */
-export function openYtDlpStream(url: string, opts: YtDlpStreamOptions, spawn: SpawnFn = nodeSpawn): PassThrough {
-  const label = opts.label ?? url;
-  const attempts = ytdlpAttempts(url, opts.cookies, opts.playerClient);
+export function openYtDlpStream(
+  source: string | (() => Promise<string>),
+  opts: YtDlpStreamOptions,
+  spawn: SpawnFn = nodeSpawn
+): PassThrough {
+  const label = opts.label ?? (typeof source === "string" ? source : "track");
+  let attempts: string[][] = [];
   // Buffer yt-dlp's output in memory rather than handing FFmpeg the raw OS
   // pipe: a pipe holds ~64KB, FFmpeg's real-time reads backpressure yt-dlp,
   // its idle HTTP connection gets dropped by YouTube and every reconnect is
@@ -138,6 +142,18 @@ export function openYtDlpStream(url: string, opts: YtDlpStreamOptions, spawn: Sp
     });
   };
 
-  run(0);
+  // A lazily matched song resolves its URL first (YouTube Music lookup, ~0.5 s).
+  if (typeof source === "string") {
+    attempts = ytdlpAttempts(source, opts.cookies, opts.playerClient);
+    run(0);
+  } else {
+    source().then(
+      (url) => {
+        attempts = ytdlpAttempts(url, opts.cookies, opts.playerClient);
+        run(0);
+      },
+      (err: Error) => buffered.destroy(err)
+    );
+  }
   return buffered;
 }

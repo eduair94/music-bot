@@ -1194,6 +1194,8 @@
     "autoplayPick": "được autoplay chọn",
     "upNext": "Tiếp theo: {title}",
     "upNextMore": "Tiếp theo: {title} (+{count} bài nữa)",
+    "fromAlbum": "Từ album {title}",
+    "fromPlaylist": "Từ playlist {title}",
     "upNextAutoplay": "Autoplay sẽ chọn bài tiếp theo",
     "queueEmpty": "Hàng chờ trống. Thêm bài bằng /play",
     "loopOff": "Tắt lặp",

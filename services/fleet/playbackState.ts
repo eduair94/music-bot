@@ -1,6 +1,6 @@
 import { GuildQueue, Player, QueueRepeatMode, Track } from "discord-player";
 import { PlaybackState } from "../../models/PlaybackState";
-import type { LivePlaybackState, LiveTrack } from "../../shared/fleet";
+import type { LiveCollection, LivePlaybackState, LiveTrack } from "../../shared/fleet";
 import {
   clearPlaybackState as clearRedisPlaybackState,
   isRedisAvailable,
@@ -31,8 +31,21 @@ export function loopModeOf(queue: GuildQueue): LivePlaybackState["loopMode"] {
   return "off";
 }
 
-/** A discord-player track in the dashboard contract shape. */
-export function toLiveTrack(track: Track): LiveTrack {
+/** The album/playlist a track was queued from, for the dashboard. */
+export function liveCollectionOf(track: Track): LiveCollection | undefined {
+  const playlist = track.playlist;
+  if (!playlist?.title) return undefined;
+  const http = (u: string | undefined | null) => (u && /^https?:\/\//i.test(u) ? u : undefined);
+  return {
+    title: playlist.title,
+    type: playlist.type === "album" ? "album" : "playlist",
+    url: http(playlist.url),
+    thumbnail: http(playlist.thumbnail)
+  };
+}
+
+/** A discord-player track in the dashboard contract shape; `withCollection` for the current track. */
+export function toLiveTrack(track: Track, withCollection = false): LiveTrack {
   const user = track.requestedBy;
   return {
     title: track.title,
@@ -44,7 +57,8 @@ export function toLiveTrack(track: Track): LiveTrack {
     source: trackSource(track.source),
     requestedBy: user
       ? { id: user.id, username: user.username, avatar: user.displayAvatarURL?.({ size: 64 }) ?? undefined }
-      : undefined
+      : undefined,
+    ...(withCollection ? { collection: liveCollectionOf(track) } : {})
   };
 }
 
@@ -68,10 +82,10 @@ export function buildLiveState(queue: GuildQueue): LivePlaybackState {
     isPlaying: queue.node.isPlaying(),
     isPaused: queue.node.isPaused(),
     volume: queue.node.volume,
-    currentTrack: current ? toLiveTrack(current) : undefined,
+    currentTrack: current ? toLiveTrack(current, true) : undefined,
     currentPosition: position,
     positionAt: now,
-    queue: hidden ? [] : queue.tracks.toArray().slice(0, 50).map(toLiveTrack),
+    queue: hidden ? [] : queue.tracks.toArray().slice(0, 50).map((t) => toLiveTrack(t)),
     queueSize: hidden ? 0 : queue.tracks.size,
     loopMode: loopModeOf(queue),
     autoplay: Boolean(metadata.autoplay),

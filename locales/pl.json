@@ -1201,6 +1201,8 @@
     "autoplayPick": "wybrane przez autoplay",
     "upNext": "Następnie: {title}",
     "upNextMore": "Następnie: {title} (+{count} więcej)",
+    "fromAlbum": "Z albumu {title}",
+    "fromPlaylist": "Z playlisty {title}",
     "upNextAutoplay": "Autoplay wybierze następny utwór",
     "queueEmpty": "Kolejka jest pusta. Dodaj utwory przez /play",
     "loopOff": "Zapętlanie wyłączone",

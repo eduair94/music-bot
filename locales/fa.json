@@ -1194,6 +1194,8 @@
     "autoplayPick": "انتخاب پخش خودکار",
     "upNext": "بعدی: {title}",
     "upNextMore": "بعدی: {title} (+{count} تای دیگه)",
+    "fromAlbum": "از آلبوم {title}",
+    "fromPlaylist": "از پلی‌لیست {title}",
     "upNextAutoplay": "پخش خودکار آهنگ بعدی رو انتخاب می‌کنه",
     "queueEmpty": "چیز دیگه‌ای توی صف نیست. با /play آهنگ اضافه کن",
     "loopOff": "تکرار خاموش",

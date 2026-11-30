@@ -105,6 +105,24 @@ describe("openYtDlpStream", () => {
     expect((await result).error?.message).toContain("two");
   });
 
+  it("resolves a lazy source before starting yt-dlp", async () => {
+    const { procs, calls, spawn } = setup();
+    const out = openYtDlpStream(async () => "https://www.youtube.com/watch?v=matched", { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);
+    const result = collect(out);
+    await new Promise((r) => setImmediate(r));
+    expect(calls[0].at(-1)).toBe("https://www.youtube.com/watch?v=matched");
+    procs[0].stdout.write("audio");
+    finish(procs[0], 0);
+    expect(await result).toEqual({ data: "audio", error: null });
+  });
+
+  it("errors when a lazy source fails", async () => {
+    const { calls, spawn } = setup();
+    const out = openYtDlpStream(() => Promise.reject(new Error("lookup failed")), { cookies: false, highWaterMark: 1024 }, spawn);
+    expect((await collect(out)).error?.message).toBe("lookup failed");
+    expect(calls).toHaveLength(0);
+  });
+
   it("kills yt-dlp when the player drops the stream (skip/stop)", async () => {
     const { procs, spawn } = setup();
     const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);

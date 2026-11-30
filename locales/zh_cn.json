@@ -1194,6 +1194,8 @@
     "autoplayPick": "由自动播放选择",
     "upNext": "下一首：{title}",
     "upNextMore": "下一首：{title}（还有 {count} 首）",
+    "fromAlbum": "来自专辑《{title}》",
+    "fromPlaylist": "来自歌单《{title}》",
     "upNextAutoplay": "自动播放将选择下一首歌",
     "queueEmpty": "队列已空。用 /play 添加歌曲吧",
     "loopOff": "循环关闭",

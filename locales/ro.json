@@ -1195,6 +1195,8 @@
     "autoplayPick": "aleasă de autoplay",
     "upNext": "Urmează: {title}",
     "upNextMore": "Urmează: {title} (+încă {count})",
+    "fromAlbum": "De pe albumul {title}",
+    "fromPlaylist": "Din playlistul {title}",
     "upNextAutoplay": "Autoplay va alege următoarea melodie",
     "queueEmpty": "Nimic altceva în coadă. Adaugă melodii cu /play",
     "loopOff": "Repetare oprită",

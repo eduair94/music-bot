@@ -1194,6 +1194,8 @@
     "autoplayPick": "выбрано автовоспроизведением",
     "upNext": "Далее: {title}",
     "upNextMore": "Далее: {title} (+{count} ещё)",
+    "fromAlbum": "Из альбома {title}",
+    "fromPlaylist": "Из плейлиста {title}",
     "upNextAutoplay": "Следующий трек выберет автовоспроизведение",
     "queueEmpty": "Больше в очереди ничего нет. Добавь треки через /play",
     "loopOff": "Повтор выкл.",

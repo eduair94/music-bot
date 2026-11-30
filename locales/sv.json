@@ -1194,6 +1194,8 @@
     "autoplayPick": "vald av autoplay",
     "upNext": "Näst på tur: {title}",
     "upNextMore": "Näst på tur: {title} (+{count} till)",
+    "fromAlbum": "Från albumet {title}",
+    "fromPlaylist": "Från spellistan {title}",
     "upNextAutoplay": "Autoplay väljer nästa låt",
     "queueEmpty": "Inget mer i kön. Lägg till låtar med /play",
     "loopOff": "Upprepning av",

@@ -11,7 +11,7 @@ import { Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Square, V
 import { fmtClock, livePosition, trackMs } from "@/lib/dash/format";
 import { useTicker } from "@/lib/dash/live";
 import { stage, type StageStyle } from "@/lib/dash/stages";
-import type { FleetInstance, LiveAudio, LoopMode, Me, PlaybackState, Track } from "@/lib/dash/types";
+import type { FleetInstance, LiveAudio, LoopMode, Me, PlaybackState, Track, TrackCollection } from "@/lib/dash/types";
 import { cx, Slider, Switch } from "../ui";
 import { SeekBar } from "./SeekBar";
 import {
@@ -378,6 +378,7 @@ function TrackBlock({
           )}
         </h2>
         <p className="mt-2 truncate text-[16px] font-semibold sm:text-[17px]">{track.author}</p>
+        {track.collection ? <CollectionLine collection={track.collection} /> : null}
         <p className="mt-1.5 text-[13px] leading-snug text-ink-2">
           {track.requestedBy ? (
             <>
@@ -390,6 +391,31 @@ function TrackBlock({
         {children}
       </div>
     </div>
+  );
+}
+
+/** "From the album X" / "From the playlist X" (with the playlist's cover) under the artist. */
+function CollectionLine({ collection }: { collection: TrackCollection }) {
+  const album = collection.type === "album";
+  const name = collection.url ? (
+    <a href={collection.url} target="_blank" rel="noreferrer" className="font-semibold text-ink underline-offset-2 hover:underline">
+      {collection.title}
+    </a>
+  ) : (
+    <span className="font-semibold text-ink">{collection.title}</span>
+  );
+  return (
+    <p className="mt-1.5 flex min-w-0 items-center gap-2 text-[13px] leading-snug text-ink-2">
+      {/* An album's cover is already the big art; a playlist's is a different picture. */}
+      {!album && collection.thumbnail ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={collection.thumbnail} alt="" width={20} height={20} className="h-5 w-5 shrink-0 rounded-[2px] object-cover" />
+      ) : null}
+      <span className="min-w-0 truncate">
+        {album ? "From the album " : "From the playlist "}
+        {name}
+      </span>
+    </p>
   );
 }
 

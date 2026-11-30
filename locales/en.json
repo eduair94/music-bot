@@ -1386,6 +1386,8 @@
     "autoplayPick": "picked by autoplay",
     "upNext": "Up next: {title}",
     "upNextMore": "Up next: {title} (+{count} more)",
+    "fromAlbum": "From the album {title}",
+    "fromPlaylist": "From the playlist {title}",
     "upNextAutoplay": "Autoplay will pick the next song",
     "queueEmpty": "Nothing else queued. Add songs with /play",
     "loopOff": "Loop off",

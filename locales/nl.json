@@ -1194,6 +1194,8 @@
     "autoplayPick": "gekozen door autoplay",
     "upNext": "Hierna: {title}",
     "upNextMore": "Hierna: {title} (+{count} meer)",
+    "fromAlbum": "Van het album {title}",
+    "fromPlaylist": "Uit de playlist {title}",
     "upNextAutoplay": "Autoplay kiest het volgende nummer",
     "queueEmpty": "Niets meer in de wachtrij. Voeg nummers toe met /play",
     "loopOff": "Herhalen uit",

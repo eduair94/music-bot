@@ -4,7 +4,7 @@ import { isHttpUrl, truncate } from "../utils/format";
 import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
 import type { NewCollectionTrack } from "./collection";
 import { DiscordPlayerService } from "./discordPlayer";
-import { bridgeLink, BridgedSong, ytSearchUrl } from "./linkBridge";
+import { bridgeLink, BridgedSong, bridgeServiceOf, ytSearchUrl } from "./linkBridge";
 
 /**
  * Playlist links → tracks to store in a collection (/collections import).
@@ -146,11 +146,10 @@ export async function resolvePlaylist(input: string, requestedBy: User | null, l
     return { title: expanded.title, platform: "youtube", tracks: kept, invalid };
   }
 
-  // Apple Music albums and Deezer: their public APIs, same as /play.
-  const host = new URL(query).hostname;
+  // Spotify, Apple Music and Deezer: their metadata, same as /play.
   const bridged = await bridgeLink(query, limit);
   if (bridged) {
-    const platform: ImportPlatform = /apple\.com$/i.test(host) ? "apple" : "deezer";
+    const platform: ImportPlatform = bridgeServiceOf(query) ?? "link";
     if (bridged.kind === "song") {
       const track = fromBridgedSong(bridged.song);
       if (!track) throw new ImportError("notFound");
@@ -160,7 +159,7 @@ export async function resolvePlaylist(input: string, requestedBy: User | null, l
     return { title: bridged.title, platform, tracks: kept, invalid };
   }
 
-  // Spotify, SoundCloud and anything else an extractor understands.
+  // SoundCloud and anything else an extractor understands.
   const player = playerService.getPlayer();
   if (!player) throw new ImportError("notReady");
   const result = await player.search(query, { requestedBy: requestedBy ?? undefined, searchEngine: QueryType.AUTO });

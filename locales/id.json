@@ -1194,6 +1194,8 @@
     "autoplayPick": "dipilih oleh autoplay",
     "upNext": "Berikutnya: {title}",
     "upNextMore": "Berikutnya: {title} (+{count} lagi)",
+    "fromAlbum": "Dari album {title}",
+    "fromPlaylist": "Dari playlist {title}",
     "upNextAutoplay": "Autoplay akan memilih lagu berikutnya",
     "queueEmpty": "Antrean kosong. Tambahkan lagu dengan /play",
     "loopOff": "Loop mati",

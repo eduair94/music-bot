@@ -1194,6 +1194,8 @@
     "autoplayPick": "επιλογή του autoplay",
     "upNext": "Επόμενο: {title}",
     "upNextMore": "Επόμενο: {title} (+{count} ακόμα)",
+    "fromAlbum": "Από το άλμπουμ {title}",
+    "fromPlaylist": "Από τη λίστα {title}",
     "upNextAutoplay": "Το autoplay θα διαλέξει το επόμενο τραγούδι",
     "queueEmpty": "Δεν υπάρχει τίποτα άλλο στην ουρά. Πρόσθεσε τραγούδια με /play",
     "loopOff": "Επανάληψη ανενεργή",

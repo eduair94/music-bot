@@ -61,6 +61,15 @@ function loopLabel(mode: QueueRepeatMode): string {
  * buttons keep working for as long as the bot runs (and after restarts,
  * because they are routed by custom id rather than a collector).
  */
+/** "💿 From the album X" / "📃 From the playlist X" for a song queued from a collection; "" otherwise. */
+export function collectionLine(track: Track): string {
+  const collection = track.playlist;
+  if (!collection?.title) return "";
+  const name = isHttpUrl(collection.url) ? `[${linkLabel(collection.title, 60)}](${collection.url})` : safeText(collection.title, 60);
+  const album = collection.type === "album";
+  return `-# ${album ? "💿" : "📃"} ${i18n.__mf(album ? "player.fromAlbum" : "player.fromPlaylist", { title: name })}`;
+}
+
 export class PlayerPanelService {
   private static instance: PlayerPanelService;
   private panels = new Map<string, PanelRef>();
@@ -131,7 +140,14 @@ export class PlayerPanelService {
       .filter(Boolean)
       .join(" · ");
 
-    const header = [`-# ${paused ? "⏸" : "▶"} ${paused ? i18n.__("player.paused") : i18n.__("player.nowPlaying")}`, `### ${title}`, meta].join("\n");
+    const header = [
+      `-# ${paused ? "⏸" : "▶"} ${paused ? i18n.__("player.paused") : i18n.__("player.nowPlaying")}`,
+      `### ${title}`,
+      meta,
+      collectionLine(track)
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     if (isHttpUrl(track.thumbnail)) {
       container.addSectionComponents((section) =>

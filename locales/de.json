@@ -1194,6 +1194,8 @@
     "autoplayPick": "von Autoplay ausgewählt",
     "upNext": "Als Nächstes: {title}",
     "upNextMore": "Als Nächstes: {title} (+{count} weitere)",
+    "fromAlbum": "Aus dem Album {title}",
+    "fromPlaylist": "Aus der Playlist {title}",
     "upNextAutoplay": "Autoplay wählt den nächsten Song",
     "queueEmpty": "Sonst nichts in der Warteschlange. Füge Songs mit /play hinzu",
     "loopOff": "Wiederholung aus",

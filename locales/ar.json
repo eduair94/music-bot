@@ -1194,6 +1194,8 @@
     "autoplayPick": "اختيار التشغيل التلقائي",
     "upNext": "التالي: {title}",
     "upNextMore": "التالي: {title} (+{count} أخرى)",
+    "fromAlbum": "من ألبوم {title}",
+    "fromPlaylist": "من قائمة التشغيل {title}",
     "upNextAutoplay": "سيختار التشغيل التلقائي الأغنية التالية",
     "queueEmpty": "لا شيء آخر في القائمة. أضف أغاني باستخدام /play",
     "loopOff": "التكرار متوقف",

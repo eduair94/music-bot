@@ -65,6 +65,15 @@ export interface Track {
   durationMs?: number;
   source?: string;
   requestedBy?: Requester;
+  /** The album or playlist the song was queued from (current track only). */
+  collection?: TrackCollection;
+}
+
+export interface TrackCollection {
+  title: string;
+  type: "album" | "playlist";
+  url?: string;
+  thumbnail?: string;
 }
 
 export type LoopMode = "off" | "track" | "queue";

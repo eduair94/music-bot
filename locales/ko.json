@@ -1194,6 +1194,8 @@
     "autoplayPick": "자동 재생으로 선택됨",
     "upNext": "다음 곡: {title}",
     "upNextMore": "다음 곡: {title} (외 {count}곡)",
+    "fromAlbum": "앨범 {title} 수록곡",
+    "fromPlaylist": "플레이리스트 {title}에서",
     "upNextAutoplay": "자동 재생이 다음 곡을 골라요",
     "queueEmpty": "대기열이 비었어요. /play로 곡을 추가하세요",
     "loopOff": "반복 꺼짐",

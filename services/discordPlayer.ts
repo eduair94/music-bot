@@ -17,6 +17,7 @@ import { onFirstPlay } from "./growth/acquisition";
 import { countSessionTrack, endSession } from "./growth/nudge";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
+import { resolveSong, SongQuery } from "./songMatch";
 import { errorEvent, trackEvent } from "./telemetry/events";
 
 /**
@@ -202,7 +203,7 @@ export class DiscordPlayerService {
       }
       // discord-player brings a second Node stream type into the dependency
       // graph; the objects are runtime-compatible.
-      return openYtDlpStream(track.url, {
+      return openYtDlpStream(DiscordPlayerService.needsMatch(track) ? () => this.matchTrack(track) : track.url, {
         cookies: hasCookies,
         playerClient,
         highWaterMark: YTDLP_BUFFER_BYTES,
@@ -341,6 +342,9 @@ export class DiscordPlayerService {
 
       console.log(`[DiscordPlayer] ▶️ Now playing: ${track.title} (${track.source}, ${track.duration})`);
       debug("url:", track.url);
+      // Look up the next song now so its turn starts without the search.
+      const next = queue.tracks.at(0);
+      if (next && DiscordPlayerService.needsMatch(next)) void this.matchTrack(next).catch(() => undefined);
       // The player panel (services/playerPanel.ts) announces the song.
     });
 
@@ -785,14 +789,18 @@ export class DiscordPlayerService {
     return this.player.nodes.create(guild, await this.buildNodeOptions(settings, metadata));
   }
 
-  /** A lazily-resolved YouTube track for a bridged (Apple Music / Deezer) song. */
-  private buildBridgedTrack(song: BridgedSong, requestedBy: User | null): Track {
+  /**
+   * A song from Spotify / Apple Music / Deezer, matched on YouTube when its
+   * turn comes (matchTrack). Shows the service's title, artist and cover;
+   * `cover` is the album/playlist art for songs without their own.
+   */
+  private buildBridgedTrack(song: BridgedSong, requestedBy: User | null, cover: string | null = null): Track {
     const track = new Track(this.player!, {
       title: song.title,
       description: "",
       author: song.artist || "Unknown",
       url: ytSearchUrl(song),
-      thumbnail: song.thumbnail ?? "",
+      thumbnail: song.thumbnail ?? cover ?? "",
       duration: DiscordPlayerService.formatDuration(song.durationSec),
       views: 0,
       requestedBy: requestedBy ?? undefined,
@@ -802,6 +810,47 @@ export class DiscordPlayerService {
     });
     track.extractor = this.getYouTubeExtractor();
     return track;
+  }
+
+  /** Tracks queued as "ytsearch1:Artist - Title" (bridged links, saved playlists, imports). */
+  public static needsMatch(track: Track): boolean {
+    return /^ytsearch\d*:/i.test(track.url || "");
+  }
+
+  /** What we know about a lazily matched track: the service's own data when we have it. */
+  private static songQueryOf(track: Track): SongQuery {
+    const raw = (track.raw ?? {}) as Partial<BridgedSong> & { author?: string };
+    const artist = [raw.artist, raw.author, track.author].find((a) => a && a !== "Unknown" && a !== "Unknown Artist") ?? "";
+    return {
+      title: raw.title || track.title,
+      artist,
+      durationSec: raw.durationSec ?? (track.durationMS ? Math.round(track.durationMS / 1000) : null),
+    };
+  }
+
+  /**
+   * The URL to stream for a lazily matched track: the YouTube Music (or
+   * duration-checked YouTube) match, else its "ytsearch1:" query for yt-dlp.
+   * A match also fills in the cover when the song had none of its own.
+   */
+  public async matchTrack(track: Track): Promise<string> {
+    if (!DiscordPlayerService.needsMatch(track)) return track.url;
+    const song = DiscordPlayerService.songQueryOf(track);
+    const started = Date.now();
+    const match = await resolveSong(song).catch(() => null);
+    if (!match) {
+      console.log(`[SongMatch] ❔ No checked match for "${song.artist} - ${song.title}", using yt-dlp's first result`);
+      return track.url;
+    }
+    const raw = (track.raw ?? {}) as Partial<BridgedSong>;
+    if (match.thumbnail && (!raw.thumbnail || !track.thumbnail)) track.thumbnail = match.thumbnail;
+    const fallback = track.url;
+    track.url = match.url;
+    track.raw = { ...(track.raw ?? {}), matchedFrom: fallback, matchVia: match.via };
+    console.log(
+      `[SongMatch] 🎯 "${song.artist} - ${song.title}" → ${match.id} via ${match.via} (${match.durationSec ?? "?"}s vs ${song.durationSec ?? "?"}s) in ${Date.now() - started}ms`
+    );
+    return match.url;
   }
 
   private async playBridgedCollection(
@@ -817,12 +866,12 @@ export class DiscordPlayerService {
     if (maxDurationMs > 0) songs = songs.filter((s) => !s.durationSec || s.durationSec * 1000 <= maxDurationMs);
     if (songs.length === 0) throw new PlayError("tooLong", { max: maxDurationMs });
 
-    const tracks = songs.map((song) => this.buildBridgedTrack(song, requestedBy));
+    const tracks = songs.map((song) => this.buildBridgedTrack(song, requestedBy, collection.thumbnail));
     const playlist = new Playlist(player, {
       title: collection.title,
       description: "",
       thumbnail: collection.thumbnail ?? tracks[0].thumbnail,
-      type: "playlist",
+      type: collection.type === "album" ? "album" : "playlist",
       source: "arbitrary",
       author: { name: tracks[0].author, url: "" },
       tracks,
@@ -891,9 +940,8 @@ export class DiscordPlayerService {
     console.log(`[DiscordPlayer] 🔍 Searching: ${query}`);
     const startTime = Date.now();
 
-    // Apple Music / Deezer: read real metadata and match on YouTube.
+    // Spotify / Apple Music / Deezer: read real metadata and match on YouTube.
     const bridged = await bridgeLink(query, playlistLimit);
-    if (bridged?.kind === "song") query = bridged.query;
 
     // Determine if query is a URL, a local audio file (e.g. generated TTS), or a search term
     const isUrl = query.startsWith("http://") || query.startsWith("https://");
@@ -954,11 +1002,20 @@ export class DiscordPlayerService {
     }
 
     const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
-    let searchResult = await this.player.search(query, {
-      requestedBy: requestedBy ?? undefined,
-      // Local files go to AttachmentExtractor; non-URL queries are YouTube searches
-      searchEngine,
-    });
+    let searchResult: SearchResult | null =
+      bridged?.kind === "song"
+        ? new SearchResult(this.player, {
+            query,
+            queryType: QueryType.AUTO,
+            tracks: [this.buildBridgedTrack(bridged.song, requestedBy)],
+            extractor: this.getYouTubeExtractor(),
+            requestedBy: requestedBy ?? undefined,
+          } as any)
+        : await this.player.search(query, {
+            requestedBy: requestedBy ?? undefined,
+            // Local files go to AttachmentExtractor; non-URL queries are YouTube searches
+            searchEngine,
+          });
 
     // youtubei.js sometimes cannot parse the search page YouTube serves (the
     // layout varies by request: "Type mismatch, got DecoratedAvatarView"),

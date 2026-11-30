@@ -1194,6 +1194,8 @@
     "autoplayPick": "otomatik oynatma seçti",
     "upNext": "Sıradaki: {title}",
     "upNextMore": "Sıradaki: {title} (+{count} şarkı daha)",
+    "fromAlbum": "{title} albümünden",
+    "fromPlaylist": "{title} çalma listesinden",
     "upNextAutoplay": "Sonraki şarkıyı otomatik oynatma seçecek",
     "queueEmpty": "Sırada başka şarkı yok. /play ile şarkı ekle",
     "loopOff": "Döngü kapalı",

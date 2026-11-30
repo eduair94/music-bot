@@ -1194,6 +1194,8 @@
     "autoplayPick": "избрана от автопускането",
     "upNext": "Следва: {title}",
     "upNextMore": "Следва: {title} (+{count} още)",
+    "fromAlbum": "От албума {title}",
+    "fromPlaylist": "От плейлиста {title}",
     "upNextAutoplay": "Автопускането ще избере следващата песен",
     "queueEmpty": "Няма други песни в опашката. Добави с /play",
     "loopOff": "Повторение изкл.",

@@ -1196,6 +1196,8 @@
     "autoplayPick": "choisi par l'autoplay",
     "upNext": "À suivre : {title}",
     "upNextMore": "À suivre : {title} (+{count} autres)",
+    "fromAlbum": "De l'album {title}",
+    "fromPlaylist": "De la playlist {title}",
     "upNextAutoplay": "L'autoplay choisira le prochain titre",
     "queueEmpty": "Rien d'autre dans la file. Ajoute des titres avec /play",
     "loopOff": "Boucle désactivée",

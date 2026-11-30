@@ -1194,6 +1194,8 @@
     "autoplayPick": "vybráno autoplayem",
     "upNext": "Další: {title}",
     "upNextMore": "Další: {title} (+{count} dalších)",
+    "fromAlbum": "Z alba {title}",
+    "fromPlaylist": "Z playlistu {title}",
     "upNextAutoplay": "Další skladbu vybere autoplay",
     "queueEmpty": "Ve frontě už nic není. Přidej skladby přes /play",
     "loopOff": "Opakování vypnuto",

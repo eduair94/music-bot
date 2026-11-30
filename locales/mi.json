@@ -1194,6 +1194,8 @@
     "autoplayPick": "i kōwhiria e te autoplay",
     "upNext": "Ka whai mai: {title}",
     "upNextMore": "Ka whai mai: {title} (+{count} anō)",
+    "fromAlbum": "Nō te pukaemi {title}",
+    "fromPlaylist": "Nō te rārangi waiata {title}",
     "upNextAutoplay": "Mā te autoplay e kōwhiri te waiata e whai ake nei",
     "queueEmpty": "Kāore he mea kē i te rārangi. Tāpiritia he waiata mā /play",
     "loopOff": "Kua weto te koromeke",

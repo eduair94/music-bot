@@ -1194,6 +1194,8 @@
     "autoplayPick": "自動再生で選曲",
     "upNext": "次の曲: {title}",
     "upNextMore": "次の曲: {title}(他 {count} 曲)",
+    "fromAlbum": "アルバム「{title}」より",
+    "fromPlaylist": "プレイリスト「{title}」より",
     "upNextAutoplay": "次の曲は自動再生で選ばれるよ",
     "queueEmpty": "キューは空だよ。/play で曲を追加しよう",
     "loopOff": "ループ オフ",

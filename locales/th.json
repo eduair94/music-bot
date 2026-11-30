@@ -1194,6 +1194,8 @@
     "autoplayPick": "เลือกโดยเล่นอัตโนมัติ",
     "upNext": "เพลงถัดไป: {title}",
     "upNextMore": "เพลงถัดไป: {title} (+อีก {count} เพลง)",
+    "fromAlbum": "จากอัลบั้ม {title}",
+    "fromPlaylist": "จากเพลย์ลิสต์ {title}",
     "upNextAutoplay": "เล่นอัตโนมัติจะเลือกเพลงถัดไปให้",
     "queueEmpty": "ไม่มีเพลงในคิวแล้ว เพิ่มเพลงด้วย /play",
     "loopOff": "ปิดการวนซ้ำ",

@@ -25,7 +25,8 @@ const cache = new Map<string, { at: number; results: VideoResult[] }>();
 const inflight = new Map<string, Promise<VideoResult[]>>();
 const CACHE_MS = 15 * 60 * 1000;
 
-async function getClient(): Promise<Innertube> {
+/** Shared youtubei.js client (also used for YouTube Music search in songMatch). */
+export async function youtubeClient(): Promise<Innertube> {
   if (!client) {
     client = (async () => {
       // youtubei.js is ESM-only; a dynamic import keeps this CommonJS build working.
@@ -55,7 +56,7 @@ export async function searchYouTube(query: string, limit = 8): Promise<VideoResu
   if (running) return running;
 
   const task = (async () => {
-    const yt = await getClient();
+    const yt = await youtubeClient();
     let response: any;
     try {
       response = await yt.search(query, { type: "video" });
@@ -150,5 +151,5 @@ export function searchYouTubeWithin(query: string, ms: number, limit = 8): Promi
 
 /** Warm the client at startup so the first autocomplete isn't slow. */
 export function warmYouTubeSearch(): void {
-  void getClient().catch((error) => console.warn("[YouTubeSearch] Warm-up failed:", error?.message ?? error));
+  void youtubeClient().catch((error) => console.warn("[YouTubeSearch] Warm-up failed:", error?.message ?? error));
 }
