@@ -4,6 +4,7 @@ import {
   ATTRIBUTION_WINDOW_MS,
   botSiteLink,
   isPlacementRef,
+  isRedirectStateRef,
   memberBucket,
   netPromoterScore,
   normalizeRef,
@@ -55,6 +56,25 @@ describe("pickAttribution", () => {
     const clicks = [click("a", join - 60_000, "site-hero", 2)];
     expect(pickAttribution(clicks, join).ref).toBe("direct");
     expect(pickAttribution(clicks, join, new Set(), 2).ref).toBe("site-hero");
+  });
+  it("matches a guild-tagged click (OAuth redirect) only to its own guild, ahead of newer untagged clicks", () => {
+    const tagged: InviteClick = { id: "g", ts: join + 2_000, ref: "discordlistgg", guildId: "111111111111111111" };
+    const untagged = click("u", join + 5_000, "site");
+    expect(pickAttribution([tagged, untagged], join, new Set(), 1, "111111111111111111").click?.id).toBe("g");
+    expect(pickAttribution([tagged, untagged], join, new Set(), 1, "222222222222222222").click?.id).toBe("u");
+    expect(pickAttribution([tagged], join).ref).toBe("direct");
+  });
+});
+
+describe("isRedirectStateRef", () => {
+  it("accepts known listing refs only", () => {
+    expect(isRedirectStateRef("discordlistgg")).toBe(true);
+    expect(isRedirectStateRef("app-directory")).toBe(true);
+    expect(isRedirectStateRef("u-123456789012345678")).toBe(false);
+    expect(isRedirectStateRef("direct")).toBe(false);
+    expect(isRedirectStateRef("site-hero")).toBe(false);
+    expect(isRedirectStateRef("unknown-x")).toBe(false);
+    expect(isRedirectStateRef(null)).toBe(false);
   });
 });
 

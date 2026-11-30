@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildInviteClick, countryFrom, gaSessionCookie, isNonHumanRequest, requestedInstance, utcDayKey } from "./invite-click";
+import { buildInviteClick, buildRedirectClick, countryFrom, gaSessionCookie, isNonHumanRequest, requestedInstance, utcDayKey } from "./invite-click";
 
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const NOW = Date.parse("2026-11-27T12:00:00Z");
@@ -86,5 +86,23 @@ describe("helpers", () => {
     expect(countryFrom("T1")).toBeUndefined();
     expect(countryFrom("de")).toBe("DE");
     expect(utcDayKey(Date.parse("2026-11-27T23:59:59Z"))).toBe("2026-11-27");
+  });
+});
+
+describe("buildRedirectClick", () => {
+  const GUILD = "1066182746399055993";
+
+  it("stores the listing ref and the guild Discord added the bot to", () => {
+    const c = buildRedirectClick(req({ searchParams: { guild_id: GUILD, state: "DiscordListGG", code: "abc", permissions: "1" } }), "r1", NOW);
+    expect(c).toMatchObject({ id: "r1", ts: NOW, ref: "discordlistgg", guildId: GUILD, instance: 1 });
+    expect(JSON.stringify(c)).not.toContain("abc");
+  });
+
+  it("refuses a bad guild id, a non-listing state or a cancelled add", () => {
+    expect(buildRedirectClick(req({ searchParams: { guild_id: "12", state: "discordlistgg" } }), "x", NOW)).toBeNull();
+    expect(buildRedirectClick(req({ searchParams: { guild_id: GUILD, state: "u-123456789012345678" } }), "x", NOW)).toBeNull();
+    expect(buildRedirectClick(req({ searchParams: { guild_id: GUILD, state: "site-hero" } }), "x", NOW)).toBeNull();
+    expect(buildRedirectClick(req({ searchParams: { guild_id: GUILD } }), "x", NOW)).toBeNull();
+    expect(buildRedirectClick(req({ searchParams: { guild_id: GUILD, state: "discordlistgg", error: "access_denied" } }), "x", NOW)).toBeNull();
   });
 });

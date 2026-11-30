@@ -23,6 +23,11 @@ const DENIED_ADS = "ad_storage:'denied',ad_user_data:'denied',ad_personalization
  * snippet) rather than a `next/script` src: Next preloads those in <head> at
  * high priority, and the 150 KB download then competed with the fonts and CSS
  * for the LCP (Lighthouse mobile: LCP about 3.0 s → 4.0-4.3 s).
+ *
+ * The download waits for the window `load` event: parsing and running gtag.js
+ * (~180 KB) still landed before the first paint on throttled mobile. The queue,
+ * consent and config above run right away, so events tracked before load sit
+ * in dataLayer in order and gtag.js replays them when it arrives.
  */
 export function gtagInitScript(id: string, group: PageGroup): string {
   return [
@@ -39,9 +44,10 @@ export function gtagInitScript(id: string, group: PageGroup): string {
     `var p={page_group:${js(group)},content_group:${js(group)}};`,
     "if(n)p.traffic_type='internal';",
     `gtag('config',${js(id)},p);`,
-    "var s=document.createElement('script');s.async=true;",
+    "function L(){var s=document.createElement('script');s.async=true;",
     `s.src=${js(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`)};`,
-    "document.head.appendChild(s);",
+    "document.head.appendChild(s);}",
+    "if(document.readyState==='complete')L();else window.addEventListener('load',L,{once:true});",
     "})();",
   ].join("");
 }

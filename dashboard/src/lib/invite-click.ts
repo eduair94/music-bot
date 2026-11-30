@@ -9,6 +9,7 @@ import {
   FIRST_TOUCH_COOKIE,
   type InviteClick,
   isPlacementRef,
+  isRedirectStateRef,
   normalizeRef,
   parseFirstTouch,
   parseGaClientId,
@@ -111,6 +112,23 @@ export function buildInviteClick(req: InviteRequest, id: string, now: number, in
     if (click[key] === undefined) delete click[key];
   }
   return click;
+}
+
+/**
+ * `/invite/added` (Discord's OAuth redirect after adding the bot from a
+ * listing's raw link): a click for exactly that guild, with the listing's
+ * `state` as ref. Null when the add was cancelled (`error`), the guild id is
+ * not a snowflake, or the state is not a listing code (see isRedirectStateRef).
+ * The OAuth `code` is never read.
+ */
+export function buildRedirectClick(req: InviteRequest, id: string, now: number): InviteClick | null {
+  const sp = req.searchParams;
+  if (first(sp.error)) return null;
+  const guildId = first(sp.guild_id)?.trim() ?? "";
+  if (!/^\d{17,20}$/.test(guildId)) return null;
+  const ref = normalizeRef(first(sp.state));
+  if (!isRedirectStateRef(ref)) return null;
+  return { ...buildInviteClick({ ...req, searchParams: { ref: ref! } }, id, now, 1), guildId };
 }
 
 /** UTC `yyyy-mm-dd` for the daily click hash. */

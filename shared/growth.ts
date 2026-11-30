@@ -11,6 +11,12 @@
  *      other join has claimed is the source. At our volume (a few joins a day)
  *      the time match is reliable; a join with no click is "direct" (bot list
  *      buttons that skip our site, Discord's own "Add App", shared links).
+ *   Bot lists that only accept a raw discord.com link (discordlist.gg, the
+ *   App Directory) use OAuth's redirect instead: their link carries
+ *   `redirect_uri=<site>/invite/added&state=<ref>`, Discord sends the person
+ *   back with `guild_id`, and that click (with `guildId`) matches only that
+ *   guild's join. The bot waits REDIRECT_ATTRIBUTION_WAIT_MS after a fresh
+ *   join so the redirect has time to arrive.
  *   3. The bot sends `bot_added` to GA4 through the Measurement Protocol with
  *      that click's client id, so the conversion lands on the visitor's session.
  *
@@ -28,6 +34,11 @@ export const inviteClaimKey = (clickId: string) => `growth:invite_claimed:${clic
 
 /** A join this long after a click still counts as that click's conversion. */
 export const ATTRIBUTION_WINDOW_MS = 30 * 60 * 1000;
+
+/** Where Discord sends the person after adding the bot from an OAuth-redirect listing link. */
+export const INVITE_ADDED_PATH = "/invite/added";
+/** A fresh join waits this long (from its joinedTimestamp) for the OAuth redirect click. */
+export const REDIRECT_ATTRIBUTION_WAIT_MS = 15_000;
 
 /** Ref used when nothing better is known. */
 export const DIRECT_REF = "direct";
@@ -98,6 +109,16 @@ export function normalizeRef(raw: unknown): string | null {
   return REF_PATTERN.test(value) ? value : null;
 }
 
+/**
+ * Whether an OAuth `state` may become a join's ref: listing codes only. The
+ * redirect page is public, so referral codes (`u-<id>`, they pay vote
+ * rewards), placements and "direct" are refused.
+ */
+export function isRedirectStateRef(ref: string | null | undefined): boolean {
+  if (!ref || ref === DIRECT_REF || isPlacementRef(ref) || ref.startsWith("u-")) return false;
+  return Object.prototype.hasOwnProperty.call(REF_LABELS, ref);
+}
+
 /** Label for the admin panel: known code, referral, or the raw code. */
 export function refLabel(ref: string): string {
   if (REF_LABELS[ref]) return REF_LABELS[ref];
@@ -137,6 +158,8 @@ export interface InviteClick {
   country?: string;
   /** Which Bypass bot the link was for (1 = primary). */
   instance?: number;
+  /** Set on OAuth-redirect clicks: the guild Discord says the bot was added to. Matches only that guild. */
+  guildId?: string;
 }
 
 export interface Attribution {
@@ -148,19 +171,24 @@ export interface Attribution {
  * The click a join at `joinTs` came from: the newest unclaimed click no older
  * than the window (and not from the future, with 60 s of clock skew allowed).
  * `clicks` may be in any order; `claimed` holds ids already used by other joins.
+ * A click tagged with a `guildId` (OAuth redirect) only matches that guild,
+ * and beats any time-matched click.
  */
 export function pickAttribution(
   clicks: InviteClick[],
   joinTs: number,
   claimed: ReadonlySet<string> = new Set(),
-  instance = 1
+  instance = 1,
+  guildId?: string
 ): Attribution {
+  const exact = (c: InviteClick) => (guildId !== undefined && c.guildId === guildId ? 1 : 0);
   const candidates = clicks
     .filter((c) => c && typeof c.ts === "number" && typeof c.id === "string")
     .filter((c) => (c.instance ?? 1) === instance)
     .filter((c) => !claimed.has(c.id))
+    .filter((c) => c.guildId === undefined || exact(c) === 1)
     .filter((c) => c.ts <= joinTs + 60_000 && joinTs - c.ts <= ATTRIBUTION_WINDOW_MS)
-    .sort((a, b) => b.ts - a.ts);
+    .sort((a, b) => exact(b) - exact(a) || b.ts - a.ts);
   const click = candidates[0];
   return click ? { ref: click.ref, click } : { ref: DIRECT_REF };
 }

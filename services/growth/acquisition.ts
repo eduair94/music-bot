@@ -15,6 +15,7 @@ import { DatabaseService } from "../database";
 import { recordVote } from "../votes";
 import {
   attributionCandidates,
+  attributionDelayMs,
   daysInstalled,
   hoursToFirstPlayBucket,
   parseClicks,
@@ -47,11 +48,18 @@ function warn(scope: string, error: unknown): void {
   console.warn(`[Growth] ${scope} failed:`, (error as Error)?.message ?? error);
 }
 
-/** The newest unclaimed invite click inside the window, claimed for this join; "direct" when none. */
-async function claimAttribution(joinTs: number): Promise<Attribution> {
+/**
+ * The click this join came from, claimed for it; "direct" when none. An
+ * OAuth-redirect click for this exact guild wins, else the newest unclaimed
+ * click inside the window. A fresh join first waits a few seconds: the
+ * redirect reaches the site after Discord's GuildCreate.
+ */
+async function claimAttribution(joinTs: number, guildId: string): Promise<Attribution> {
+  const wait = attributionDelayMs(joinTs, Date.now());
+  if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   const redis = getRedis();
   const raw = await withTimeout(redis.lrange(INVITE_CLICKS_KEY, 0, INVITE_CLICKS_MAX - 1), REDIS_TIMEOUT_MS, [] as string[]);
-  for (const click of attributionCandidates(parseClicks(raw), joinTs, INSTANCE)) {
+  for (const click of attributionCandidates(parseClicks(raw), joinTs, INSTANCE, 20, guildId)) {
     const claimed = await withTimeout(redis.set(inviteClaimKey(click.id), "1", "EX", CLAIM_TTL_S, "NX"), REDIS_TIMEOUT_MS, null);
     if (claimed === "OK") return { ref: click.ref, click };
   }
@@ -63,7 +71,7 @@ export async function onGuildJoin(guild: Guild): Promise<void> {
   if (!isPrimary) return;
   try {
     const joinTs = guild.joinedTimestamp || Date.now();
-    const { ref, click } = await claimAttribution(joinTs);
+    const { ref, click } = await claimAttribution(joinTs, guild.id);
     let rejoin = false;
 
     if (dbReady()) {
