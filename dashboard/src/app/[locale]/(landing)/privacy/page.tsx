@@ -72,12 +72,15 @@ export default async function PrivacyPolicyPage({ params }: Props) {
   const b = (chunks: ReactNode) => <strong>{chunks}</strong>;
   const code = (chunks: ReactNode) => <code>{chunks}</code>;
   /** An external link that opens in a new tab, announced to screen readers. */
-  const ext = (href: string) => (chunks: ReactNode) => (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
-      {chunks}
-      <span className="sr-only"> {tl("newTab")}</span>
-    </a>
-  );
+  const ext = (href: string) =>
+    function ExternalLink(chunks: ReactNode) {
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+          {chunks}
+          <span className="sr-only"> {tl("newTab")}</span>
+        </a>
+      );
+    };
   const googlePrivacy = ext("https://policies.google.com/privacy");
 
   return (
