@@ -6,22 +6,42 @@
 
 import Footer from "@/components/landing/Footer";
 import Header from "@/components/landing/Header";
+import type { Locale } from "@/i18n/locales";
+import { pickMessages } from "@/i18n/pick";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 
-export default function LandingLayout({
+/**
+ * Copy read by the landing's CLIENT components. Server components render their text
+ * into the HTML, so only these subtrees are serialized into the page (keeps the RSC
+ * payload, and with it the LCP, small). Keep client-read strings under `*.client`.
+ */
+const CLIENT_NAMESPACES = ["common", "notFound", "assistant", "landing.client", "commandsData.client", "alternatives.client", "legal.client"] as const;
+
+export default async function LandingLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
+  setRequestLocale(locale as Locale);
+  const t = await getTranslations("common");
+  const messages = pickMessages(await getMessages(), CLIENT_NAMESPACES);
+
   return (
-    <div className="antialiased noise bg-coal text-cream min-h-screen font-sans">
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <Header />
-      <main id="main" className="min-h-screen">
-        {children}
-      </main>
-      <Footer />
-    </div>
+    <NextIntlClientProvider messages={messages}>
+      <div className="antialiased noise bg-coal text-cream min-h-screen font-sans">
+        <a href="#main" className="skip-link">
+          {t("skipToContent")}
+        </a>
+        <Header />
+        <main id="main" className="min-h-screen">
+          {children}
+        </main>
+        <Footer />
+      </div>
+    </NextIntlClientProvider>
   );
 }

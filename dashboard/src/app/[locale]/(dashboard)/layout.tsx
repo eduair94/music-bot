@@ -10,8 +10,11 @@ import { fetchUserGuilds } from "@/lib/discord";
 import { enhanceGuildsWithBotInfo } from "@/lib/discord-server";
 import type { Metadata } from "next";
 import { Anybody, Public_Sans } from "next/font/google";
-import { redirect } from "next/navigation";
-import "../dashboard.css";
+import { redirect } from "@/i18n/navigation";
+import { pickMessages } from "@/i18n/pick";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import "../../dashboard.css";
 
 const anybody = Anybody({
   subsets: ["latin"],
@@ -25,6 +28,12 @@ const publicSans = Public_Sans({
   display: "swap",
   variable: "--font-public",
 });
+
+/** Everything the signed-in area's client components read (the dashboard is dynamic, not prerendered). */
+const CLIENT_NAMESPACES = [
+  "common", "notFound", "assistant", "dash", "account", "player", "activity", "settings",
+  "permissions", "onboarding", "releases", "feedback", "auth",
+] as const;
 
 const OWNER_ID = process.env.OWNER_ID || process.env.DISCORD_OWNER_ID;
 const DEMO = process.env.NEXT_PUBLIC_DASH_DEMO === "1";
@@ -46,7 +55,10 @@ async function switcherGuilds(accessToken: string | undefined): Promise<Switcher
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth();
-  if (!session && !DEMO) redirect("/login");
+  const locale = await getLocale();
+  if (!session && !DEMO) redirect({ href: "/login", locale });
+  const t = await getTranslations("common");
+  const messages = pickMessages(await getMessages(), CLIENT_NAMESPACES);
 
   const guilds = await switcherGuilds(session?.accessToken);
   const user = {
@@ -56,9 +68,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const isOwner = Boolean(session?.user?.discordId && session.user.discordId === OWNER_ID);
 
   return (
+    <NextIntlClientProvider messages={messages}>
     <div className={`fest ${anybody.variable} ${publicSans.variable}`}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-ink focus:px-3 focus:py-2 focus:text-stock">
-        Skip to content
+        {t("skipToContent")}
       </a>
       <ToastProvider>
         <TourProvider>
@@ -73,5 +86,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
         <AnalyticsIdentity userHash={analyticsUserHash(session?.user?.discordId)} isOwner={isOwner} />
       ) : null}
     </div>
+    </NextIntlClientProvider>
   );
 }
