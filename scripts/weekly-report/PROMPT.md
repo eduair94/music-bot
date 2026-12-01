@@ -1,0 +1,98 @@
+# Bypass weekly report (headless run)
+
+You are running unattended, started by the Windows task `Bypass-Weekly-Report`
+through `scripts/weekly-report/run.ps1`. Nobody will answer questions: make
+reasonable calls and note them in the report. Write the report in **Spanish
+(rioplatense)**, plain and direct; the reader is the owner.
+
+Inputs (paths are given in the first lines of the user message):
+- `DATA_JSON`: this week's bot data, produced by `collect-bot.js` inside the
+  prod container (funnel, usage, plays, commands, errors, joins/leaves, votes,
+  website assistant, daily snapshots).
+- `STATE_DIR`: previous weeks' `summary-<week>.json` files, `artifact-url.txt`
+  (the report page's link, if it exists) and this run's log.
+- `WEEK`: the ISO week being reported (e.g. 2026-W48 = the last 7 full UTC days).
+
+## 1. Gather
+
+Read `DATA_JSON`. Then collect, for the last 7 days and the 7 before:
+
+- **GA4** (Composio, `GOOGLE_ANALYTICS_RUN_REPORT`, property `properties/566149987`):
+  sessions and active users by `sessionDefaultChannelGroup` and by
+  `sessionSource`; top `landingPage`s; `eventCount` by `eventName` (look for
+  `add_bot_click`, `support_click`, `premium_click`, `vote_click`, `bot_added`,
+  `first_play`); `country`. Internal (owner) traffic is filtered out by GA.
+- **Microsoft Clarity** (MCP `microsoft-clarity`, project `zksruvm76b` =
+  music-bot.checkleaked.com; the API only covers the last 3 days): sessions,
+  dead clicks, rage clicks, quick backs, scroll depth, top pages, devices.
+  Watch up to 5 recent session recordings if the tool allows, focusing on
+  /, /install and /commands, and note what visitors did.
+- **Search Console** (Composio; property `sc-domain:checkleaked.com`, filter
+  pages containing `music-bot.checkleaked.com`): clicks, impressions, CTR,
+  position, top queries and pages. Skip with a note if not connected.
+- **Bot lists**: `BOT_LISTING.md` lists sites with pending reviews. Fetch each
+  listing URL (curl) and note any whose state changed (approved, rejected,
+  404). Don't log in anywhere.
+
+A source that fails is not a reason to stop: write "sin datos: <reason>" for
+it and continue.
+
+## 2. Analyse
+
+Small numbers are expected (a handful of servers). Say so where it matters and
+never present a single event as a trend. Compare with last week and with the
+previous `summary-*.json` files.
+
+Then propose **at most 5 improvements**, ordered by expected impact on getting
+servers to add the bot and keep playing music. Each one:
+- what to change (concrete: page, command, copy, listing, setting),
+- the evidence from this week's data that points to it (quote the number),
+- expected effect and effort (S/M/L),
+- where it lives (file path in this repo, or the external site).
+
+Check the repo before proposing code changes so you don't propose something
+that already exists. Prefer fixes to things that broke or confused real
+users over new features. Don't repeat last week's proposals unless the data
+changed; list unresolved ones briefly under "Pendientes de semanas anteriores".
+
+## 3. Publish the page
+
+Load the `artifact-design` skill, then write one HTML page: title
+"Bypass semanal", a header line with the week and dates, then:
+1. Resumen en 3 líneas (what happened, the one number that matters most, the
+   top proposal).
+2. Uso del bot (servers, active users, plays, commands, errors, joins/leaves)
+   with deltas vs last week.
+3. Sitio web (GA4 + Clarity + Search Console).
+4. Embudo (invite clicks → joins → first song → still installed).
+5. Propuestas de mejora (the list above).
+6. Bot lists y otros canales.
+7. Tendencia: a small table or chart from the `summary-*.json` history.
+8. Fuentes y huecos de datos.
+
+Save it as `STATE_DIR/report-<WEEK>.html`. Publish it with the Artifact tool:
+if `STATE_DIR/artifact-url.txt` exists, publish to that `url` (same link every
+week); otherwise publish a new one with icon `chart` and write the returned
+link to `artifact-url.txt`.
+
+## 4. Notify
+
+Post one short message to the staff #growth channel: read the webhook from
+prod without printing it
+(`ssh root@83.147.54.179 "grep '^GROWTH_DIGEST_WEBHOOK_URL=' /root/music-bot/.env | cut -d= -f2-"`)
+and POST JSON `{"username":"Bypass report","content":"..."}` with: the week,
+3 key numbers, the top proposal in one line, and the report link. Keep it
+under 900 characters. Never print the webhook URL.
+
+## 5. Remember
+
+Write `STATE_DIR/summary-<WEEK>.json` with the key numbers you reported and
+the proposals (title + status "nueva"/"pendiente"), for next week.
+
+## Limits
+
+- Read-only everywhere except: the files in `STATE_DIR`, the Artifact page,
+  and the one Discord message.
+- Do not edit the repo, commit, deploy, restart anything, or change any
+  external account or listing.
+- Do not include user ids, usernames, emails or tokens in the page or message.
