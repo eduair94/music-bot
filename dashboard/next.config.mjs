@@ -28,7 +28,12 @@ const nextConfig = {
   experimental: {
     // Tree-shake barrel imports so a single icon does not pull the whole pack.
     optimizePackageImports: ['react-icons', 'react-icons/fa', 'lucide-react'],
+    // The production box builds next to four running bots: two workers keep
+    // `next build` from exhausting its memory (one worker per core by default).
+    cpus: 2,
   },
+  // Slow static pages on a busy box retry instead of failing the build.
+  staticPageGenerationTimeout: 180,
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }];
   },

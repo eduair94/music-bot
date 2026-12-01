@@ -62,9 +62,14 @@ type Props = {
   params: Promise<{ locale: string }>;
 };
 
-/** Prerender every static page once per language. */
+/**
+ * Prerender English at build time; the other languages render on their first
+ * request and are then served from Next's cache like any static page (and from
+ * Cloudflare's edge). Prerendering all ten multiplied the build by ten, and on the
+ * production box that build ran out of memory next to the running bots.
+ */
 export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }));
+  return [{ locale: routing.defaultLocale }];
 }
 
 export async function generateMetadata({ params }: Omit<Props, "children">): Promise<Metadata> {
