@@ -203,7 +203,7 @@ export function SettingsScreen() {
         <nav
           aria-label="Settings sections"
           data-tour="settings.chips"
-          className="-mx-4 flex gap-1.5 overflow-x-auto border-b border-rule px-4 py-3 sm:-mx-6 sm:px-6 lg:hidden"
+          className="-mx-4 flex flex-wrap gap-1.5 border-b border-rule px-4 py-3 sm:-mx-6 sm:px-6 lg:hidden"
         >
           {SECTIONS.map((s) => (
             <a

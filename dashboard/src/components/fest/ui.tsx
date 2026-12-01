@@ -205,11 +205,13 @@ export function Menu({
   children,
   align = "left",
   label,
+  className,
 }: {
   trigger: (props: { open: boolean; toggle: () => void; id: string }) => ReactNode;
   children: (close: () => void) => ReactNode;
   align?: "left" | "right";
   label: string;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -228,7 +230,7 @@ export function Menu({
     };
   }, [open]);
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className={cx("relative", className)}>
       {trigger({ open, toggle: () => setOpen((o) => !o), id })}
       {open ? (
         <div

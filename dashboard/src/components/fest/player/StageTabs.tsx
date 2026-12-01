@@ -1,7 +1,7 @@
 "use client";
 
 /** One tab per bot in the server: its stage colour, name, and where it is playing. */
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Headphones, Volume2 } from "lucide-react";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, Me } from "@/lib/dash/types";
@@ -30,18 +30,7 @@ export function StageTabs({
   me: Me | null;
   className?: string;
 }) {
-  const list = useRef<HTMLDivElement>(null);
   const refs = useRef(new Map<number, HTMLButtonElement>());
-
-  // Keep the selected stage in view when the row scrolls (phones).
-  useEffect(() => {
-    const el = refs.current.get(selected);
-    const sc = list.current;
-    if (!el || !sc) return;
-    if (el.offsetLeft < sc.scrollLeft || el.offsetLeft + el.offsetWidth > sc.scrollLeft + sc.clientWidth) {
-      sc.scrollTo({ left: Math.max(0, el.offsetLeft - 16) });
-    }
-  }, [selected]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const idx = instances.findIndex((i) => i.instance === selected);
@@ -58,13 +47,18 @@ export function StageTabs({
   };
 
   return (
+    // Phones: a two-column grid (an odd last stage takes the full row);
+    // wider: a row that wraps. Every stage stays visible, nothing scrolls.
     <div
-      ref={list}
       role="tablist"
       aria-label="Stages"
       data-tour="player.tabs"
       onKeyDown={onKeyDown}
-      className={cx("relative -mx-4 flex gap-2 overflow-x-auto px-4 py-1 sm:-mx-6 sm:px-6", className)}
+      className={cx(
+        "relative -mx-4 grid grid-cols-2 gap-2 px-4 py-1 sm:-mx-6 sm:flex sm:flex-wrap sm:px-6",
+        "[&>*:last-child:nth-child(odd)]:col-span-2",
+        className,
+      )}
     >
       {instances.map((i) => {
         const s = stage(i.instance);
@@ -86,7 +80,7 @@ export function StageTabs({
             tabIndex={active ? 0 : -1}
             onClick={() => onSelect(i.instance)}
             className={cx(
-              "flex min-w-[9.75rem] shrink-0 items-center gap-2.5 rounded-[4px] border px-3 py-2 text-left transition-colors duration-150",
+              "flex min-w-0 items-center gap-2.5 rounded-[4px] border px-3 py-2 text-left transition-colors duration-150 sm:min-w-[9.75rem] sm:shrink-0",
               active ? "border-ink bg-paper" : "border-rule hover:border-ink/60 hover:bg-paper/50",
             )}
           >
@@ -96,7 +90,7 @@ export function StageTabs({
               style={i.inGuild ? { background: s.color } : { border: "1.5px dashed #8a8378" }}
             />
             <span className="min-w-0">
-              <span className={cx("bill block whitespace-nowrap text-[21px] leading-none", !i.inGuild && "text-ink-3")}>{i.name}</span>
+              <span className={cx("bill block truncate text-[21px] leading-none", !i.inGuild && "text-ink-3")}>{i.name}</span>
               <span className={cx("mt-1 flex items-center gap-1 text-[12.5px] font-semibold", active ? "text-ink-2" : "text-ink-3")}>
                 {live ? <Volume2 size={13} className="shrink-0" style={{ color: s.color === "#f5b700" ? "#9a7300" : s.color }} aria-hidden /> : null}
                 <span className="max-w-[9rem] truncate">{where(i)}</span>

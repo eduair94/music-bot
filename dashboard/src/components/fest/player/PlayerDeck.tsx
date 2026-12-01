@@ -198,8 +198,8 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
         title={track.title}
       />
 
-      {/* Transport */}
-      <div className="flex items-center gap-1.5 sm:gap-2">
+      {/* Transport: on the narrowest phones shuffle and loop wrap below. */}
+      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-3 sm:gap-2">
         <Ctl label="Previous" gate={gates.playback} size={48} className="text-ink hover:bg-ink/[0.07]" onPress={() => void control("previous", {}, "Couldn't go back")}>
           <SkipBack size={22} fill="currentColor" />
         </Ctl>

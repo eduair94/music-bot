@@ -2,8 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
 import { signOut } from "next-auth/react";
-import { ChevronDown, LogOut, Search, User, Crown, LifeBuoy, ListMusic, Bot, Shield, Plus, MessageSquare } from "lucide-react";
+import {
+  Activity,
+  Bot,
+  Check,
+  ChevronDown,
+  Crown,
+  Disc3,
+  KeyRound,
+  LayoutGrid,
+  LifeBuoy,
+  ListMusic,
+  LogOut,
+  MessageSquare,
+  Plus,
+  Search,
+  Server,
+  Shield,
+  SlidersHorizontal,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import FeedbackTrigger from "@/components/feedback/FeedbackTrigger";
 import { TourButton } from "@/components/onboarding/tours/TourButton";
 import { cx, Menu, MenuItem } from "./ui";
@@ -53,18 +74,26 @@ export function GuildBadge({ guild, size = 24 }: { guild: SwitcherGuild; size?: 
   );
 }
 
-const GUILD_TABS = [
-  { href: "", label: "Fleet" },
-  { href: "/player", label: "Player" },
-  { href: "/permissions", label: "Permissions" },
-  { href: "/settings", label: "Settings" },
-  { href: "/activity", label: "Activity" },
+interface Tab {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  /** One line under the label in the phone section list. */
+  hint?: string;
+}
+
+const GUILD_TABS: Tab[] = [
+  { href: "", label: "Fleet", icon: LayoutGrid, hint: "Every bot, what it plays and where" },
+  { href: "/player", label: "Player", icon: Disc3, hint: "Now playing, queue and controls" },
+  { href: "/permissions", label: "Permissions", icon: KeyRound, hint: "Who may control the music" },
+  { href: "/settings", label: "Settings", icon: SlidersHorizontal, hint: "Limits, channels, language" },
+  { href: "/activity", label: "Activity", icon: Activity, hint: "What played and what changed" },
 ];
 
-const ROOT_TABS = [
-  { href: "/servers", label: "Servers" },
-  { href: "/collections", label: "Collections" },
-  { href: "/premium", label: "Premium" },
+const ROOT_TABS: Tab[] = [
+  { href: "/servers", label: "Servers", icon: Server },
+  { href: "/collections", label: "Collections", icon: ListMusic },
+  { href: "/premium", label: "Premium", icon: Crown },
 ];
 
 export function TopBar({
@@ -97,13 +126,14 @@ export function TopBar({
 
         <Menu
           label="Switch server"
+          className="min-w-0"
           trigger={({ open, toggle, id }) => (
             <button
               type="button"
               onClick={toggle}
               aria-expanded={open}
               aria-controls={id}
-              className="flex h-10 max-w-[13rem] items-center gap-2 rounded-[4px] border border-ink px-2.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-stock"
+              className="flex h-10 w-full max-w-[13rem] items-center gap-2 rounded-[4px] border border-ink px-2.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-stock"
             >
               {current ? <GuildBadge guild={current} size={22} /> : null}
               <span className="truncate">{current?.name ?? "Your servers"}</span>
@@ -139,7 +169,7 @@ export function TopBar({
           )}
         </Menu>
 
-        <nav aria-label="Sections" className="hidden min-w-0 items-center gap-1 lg:flex">
+        <nav aria-label="Sections" className="hidden shrink-0 items-center gap-1 lg:flex">
           {tabs.map((t) => (
             <Link
               key={t.href}
@@ -155,12 +185,12 @@ export function TopBar({
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex min-w-0 items-center justify-end gap-2 xl:flex-1">
           {guildId ? (
             <button
               type="button"
               onClick={openSearch}
-              className="hidden h-10 w-[min(26rem,30vw)] items-center gap-2 rounded-[4px] border border-ink/30 bg-paper px-3 text-sm text-ink-3 transition-colors hover:border-ink md:flex"
+              className="hidden h-10 w-[min(26rem,30vw)] min-w-40 items-center gap-2 rounded-[4px] border border-ink/30 bg-paper px-3 text-sm text-ink-3 transition-colors hover:border-ink md:flex lg:hidden xl:flex xl:w-full xl:max-w-[26rem]"
             >
               <Search size={16} />
               <span className="truncate">Search songs or paste a link</span>
@@ -172,7 +202,7 @@ export function TopBar({
               type="button"
               onClick={openSearch}
               aria-label="Add a song"
-              className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-ink md:hidden"
+              className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-ink md:hidden lg:flex xl:hidden"
             >
               <Search size={18} />
             </button>
@@ -231,23 +261,133 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Below lg the sections scroll as a row under the bar. */}
-      <nav aria-label="Sections" className="flex gap-1 overflow-x-auto border-t border-rule px-4 py-1.5 lg:hidden">
-        {tabs.map((t) => (
-          <Link
-            key={t.href}
-            href={t.href}
-            aria-current={isActive(t.href) ? "page" : undefined}
-            className={cx(
-              "shrink-0 rounded-[4px] px-3 py-1.5 text-sm font-semibold",
-              isActive(t.href) ? "bg-ink text-stock" : "text-ink",
-            )}
-          >
-            {t.label}
-          </Link>
-        ))}
-      </nav>
+      {/* Below lg: the three account tabs share the row in equal parts; a
+          server's sections collapse into one row naming the current one. */}
+      {guildId ? (
+        <SectionSwitcher tabs={tabs} isActive={isActive} pathname={pathname} />
+      ) : (
+        <nav aria-label="Sections" className="grid grid-cols-3 gap-1 border-t border-rule px-4 py-1.5 lg:hidden">
+          {tabs.map((t) => (
+            <Link
+              key={t.href}
+              href={t.href}
+              aria-current={isActive(t.href) ? "page" : undefined}
+              className={cx(
+                "flex min-w-0 items-center justify-center rounded-[4px] px-2 py-1.5 text-sm font-semibold transition-colors",
+                isActive(t.href) ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
+              )}
+            >
+              <span className="truncate">{t.label}</span>
+            </Link>
+          ))}
+        </nav>
+      )}
     </header>
+  );
+}
+
+/**
+ * Phone and tablet section nav for a server: one full-width row naming where
+ * you are, opening into the full list (icon, label, one-line hint) over the
+ * page. Fits any number of sections and any label length without scrolling.
+ */
+function SectionSwitcher({
+  tabs,
+  isActive,
+  pathname,
+}: {
+  tabs: Tab[];
+  isActive: (href: string) => unknown;
+  pathname: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  const current = tabs.find((t) => isActive(t.href)) ?? tabs[0];
+  const Icon = current.icon;
+
+  // Navigating closes the list.
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!wrap.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={wrap} className="relative border-t border-rule lg:hidden">
+      <button
+        ref={button}
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={id}
+        className="flex h-11 w-full items-center gap-2.5 px-4 text-left transition-colors hover:bg-ink/[0.04]"
+      >
+        <Icon size={17} aria-hidden className="shrink-0" />
+        <span className="min-w-0 truncate text-[15px] font-semibold">{current.label}</span>
+        <span className="ml-auto flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-ink-2">
+          {open ? "Close" : "All sections"}
+          <ChevronDown size={16} aria-hidden className={cx("transition-transform duration-200 ease-out", open && "rotate-180")} />
+        </span>
+      </button>
+
+      <div
+        id={id}
+        className={cx(
+          "absolute inset-x-0 top-full grid bg-stock shadow-[0_18px_32px_-20px_rgb(21_21_21/0.5)]",
+          "transition-[grid-template-rows,visibility] duration-[260ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+          open ? "visible grid-rows-[1fr] border-b-2 border-ink" : "invisible grid-rows-[0fr]",
+        )}
+      >
+        <nav aria-label="Sections" className="min-h-0 overflow-hidden">
+          <ul className="border-t border-rule px-2 py-1.5">
+            {tabs.map((t) => {
+              const active = Boolean(isActive(t.href));
+              const TabIcon = t.icon;
+              return (
+                <li key={t.href}>
+                  <Link
+                    href={t.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={cx(
+                      "flex items-center gap-3 rounded-[4px] px-2.5 py-2.5 transition-colors",
+                      active ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
+                    )}
+                  >
+                    <TabIcon size={18} aria-hidden className="shrink-0" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] font-semibold leading-tight">{t.label}</span>
+                      {t.hint ? (
+                        <span className={cx("mt-0.5 block truncate text-[13px]", active ? "text-stock/75" : "text-ink-2")}>
+                          {t.hint}
+                        </span>
+                      ) : null}
+                    </span>
+                    {active ? <Check size={16} aria-hidden className="shrink-0" /> : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </div>
   );
 }
 
