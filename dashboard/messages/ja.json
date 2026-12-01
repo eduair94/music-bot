@@ -1,1 +1,4213 @@
-{}
+{
+  "account": {
+    "signOut": "サインアウト",
+    "plans": {
+      "free": "無料",
+      "patron": "Patron"
+    },
+    "servers": {
+      "row": {
+        "manage": "サーバー管理",
+        "member": "メンバー",
+        "presence": "<n>{onAir}</n> 放送中 · <n>{bench}</n> 待機中",
+        "setUp": "セットアップ",
+        "setUpLabel": "{name} で Bypass をセットアップ"
+      },
+      "lane": {
+        "voice": "ボイス",
+        "waiting": "{channel} で待機中",
+        "bench": "待機中",
+        "off": "放送停止中",
+        "out": "サーバーに不在",
+        "paused": "一時停止中",
+        "tooltip": "{track} · {bot}（{channel}）",
+        "unavailable": "現在、ライブ状態を取得できません"
+      },
+      "invite": {
+        "tileLabel": "{name} に Bypass を追加（Discord が開きます）",
+        "tileAction": "Bypass を追加",
+        "emptyTitle": "まだステージがありません",
+        "title": "Bypass を招待",
+        "emptyBody": "参加しているサーバーに Bypass は導入されていません。サーバー管理権限のあるサーバーに追加すると、ここに戻ってブラウザからプレーヤー、キュー、権限を操作できます。",
+        "body": "サーバー管理権限のある別のサーバーに Bypass を追加してください。追加されたサーバーはステージとともにこの一覧に表示され、ブラウザから操作できます。",
+        "cta": "サーバーに Bypass を追加",
+        "manageWithout": "Bypass が未導入のあなたの管理サーバー"
+      }
+    },
+    "connections": {
+      "title": "連携",
+      "lede": "連携すると、<cmd>/library</cmd>を使ってボットから非公開のプレイリストやお気に入りの曲を再生できます。",
+      "theProvider": "提供元",
+      "notice": {
+        "connected": "{name}と連携しました。Bypassのあるサーバーで<cmd>/library</cmd>を使うと、プレイリストやお気に入りの曲を再生できます。",
+        "denied": "{name}での連携をキャンセルしたため、何も連携されていません。準備ができたら再度連携してください。",
+        "notAllowlisted": "BypassのSpotifyアプリはまだ開発モードのため、Spotifyではオーナーが手動で追加したアカウントしか連携できず、お使いのアカウントはまだそのリストにありません。<support>サポートサーバー</support>で追加を依頼してから、再度連携してください。",
+        "noRefreshToken": "{name}がBypassに長期的なアクセスを許可しなかったため、1時間を過ぎると連携が維持されません。<page>{pageName}</page>でBypassを削除してから、再度連携してください。",
+        "state": "その連携の試行は期限切れになったか、別のタブやブラウザーで開始されました。ここから改めて開始してください。",
+        "notConfigured": "{name}はこのダッシュボードでまだ設定されていないため、連携できません。",
+        "failed": "{name}の連携中に問題が発生し、何も保存されませんでした。少し経ってから再試行してください。繰り返し失敗する場合は、<support>サポートサーバー</support>でお問い合わせください。"
+      },
+      "appPages": {
+        "spotify": "Spotifyの「アプリを管理」ページ",
+        "youtube": "Googleアカウントのサードパーティ アクセスのページ",
+        "fallback": "提供元の連携済みアプリのページ"
+      },
+      "demoTitle": "デモモード",
+      "demoNothingSent": "デモからは何も送信されません。",
+      "demoSignIn": "自分のアカウントを連携するにはサインインしてください。",
+      "disconnectFailedStatus": "連携を解除できませんでした（{status}）",
+      "disconnected": "{label}の連携を解除しました",
+      "disconnectFailed": "{label}の連携を解除できませんでした",
+      "dismiss": "閉じる",
+      "listLabel": "連携済みアカウント",
+      "unreadable": "現在、連携情報を読み込めませんでした。しばらくしてからページを再読み込みしてください。",
+      "notConnected": "未連携",
+      "notConfiguredLong": "このダッシュボードではまだ設定されていません",
+      "connectedAs": "<b>{name}</b>として連携中",
+      "since": "{date} から",
+      "disconnect": "連携を解除",
+      "notConfigured": "未設定",
+      "notConfiguredTitle": "{label}はこのダッシュボードでまだ設定されていません",
+      "connect": "接続",
+      "confirm": "<b>{name}</b> の連携を解除しますか？Bypass は保存されたアクセス情報を削除し、再度連携するまで <cmd>/library</cmd> は使えなくなります。",
+      "keep": "そのまま残す"
+    },
+    "myBots": {
+      "title": "あなたのボット",
+      "tier": "{tier, select, basic {Founder} pro {Pro} enterprise {Enterprise} other {無料}}",
+      "statusLine": {
+        "loading": "ボットを読み込んでいます…",
+        "failed": "ボットを読み込めませんでした",
+        "summary": "{count} / {limit} 件連携済み · {plan} プラン"
+      },
+      "status": {
+        "online": "オンライン",
+        "starting": "起動中",
+        "error": "エラー",
+        "offline": "オフライン",
+        "stopped": "停止中"
+      },
+      "refresh": "更新",
+      "linkBot": "ボットを連携",
+      "noSlots": "プランのボット枠をすべて使用しています",
+      "demo": {
+        "title": "デモモード",
+        "detail": "デモからは何も送信されません。",
+        "linkingOff": "デモではボットの連携はオフになっています。",
+        "close": "閉じる"
+      },
+      "errors": {
+        "load": "ボットを読み込めませんでした",
+        "loadStatus": "ボットを読み込めませんでした（{status}）",
+        "action": "{action, select, start {ボットを開始できませんでした} stop {ボットを停止できませんでした} other {ボットを再起動できませんでした}}",
+        "unlink": "ボットの連携を解除できませんでした",
+        "link": "そのボットを連携できませんでした"
+      },
+      "toast": {
+        "action": "{name}：{action, select, start {開始しています} stop {停止しています} other {再起動しています}}",
+        "actionFailed": "{action, select, start {{name} を開始できませんでした} stop {{name} を停止できませんでした} other {{name} を再起動できませんでした}}",
+        "unlinked": "{name} の連携を解除しました",
+        "unlinkFailed": "{name} の連携を解除できませんでした",
+        "linked": "{name} を連携しました。すぐに開始します",
+        "linkedPublic": "「サーバーに追加」から招待してください。このボットは公開ボットのため、誰でも追加できます。自分専用にするには、Developer Portal で「Public Bot」をオフにしてください。",
+        "linkedPrivate": "「サーバーに追加」から、お使いのサーバーに招待してください。"
+      },
+      "loadError": {
+        "title": "ボットを読み込めませんでした",
+        "body": "{error}。数秒後にもう一度お試しください。",
+        "retry": "再試行"
+      },
+      "loadingLabel": "ボットを読み込んでいます",
+      "locked": {
+        "title": "プライベートボットは Founder に含まれます",
+        "body": "Patreon の Founder プランでは、ご自身のボットを 1 つ運用できます。ボットの名前とアイコンで Bypass プレイヤーの全機能を利用できます。現在のプランは {plan} です。",
+        "cta": "プレミアムを見る"
+      },
+      "empty": {
+        "title": "連携されたボットはまだありません",
+        "body": "Discord Developer Portal で作成したボットを連携すると、Bypass がそのボットの名前とアイコンでプレイヤー全体を動かします。すべてのコマンド、Hi-Fi オーディオ、サーバー内の全員向けの 24/7 再生に対応します。"
+      },
+      "listLabel": "連携済みのボット",
+      "howItWorks": {
+        "title": "仕組み",
+        "steps": {
+          "portal": "<link>Discord Developer Portal</link> でアプリケーションを作成し、ボットを追加します。",
+          "token": "Bot ページでトークンをリセットしてコピーします。Discord に表示されるのは一度だけです。",
+          "private": "同じページで「Public Bot」をオフにすると、サーバーに追加できるのはご自身だけになります。",
+          "paste": "トークンをここに貼り付けます。Bypass は保存前に暗号化し、二度と表示せず、ボットを開始します。",
+          "invite": "「サーバーに追加」を押して招待します。スラッシュコマンドは 1 分以内に表示されます。"
+        },
+        "warning": "ボットのトークンはパスワードと同じように扱ってください。Bypass スタッフがトークンを尋ねることは決してありません。"
+      },
+      "row": {
+        "servers": "サーバー",
+        "songsPlayed": "再生した曲",
+        "addToServer": "サーバーに追加",
+        "stop": "停止",
+        "start": "開始",
+        "restart": "再起動",
+        "unlinkLabel": "{name} の連携を解除",
+        "lastError": "<label>最後のエラー：</label> {error}",
+        "confirmUnlink": "<b>{name}</b> の連携を解除しますか？ 実行中の場合は停止され、保存されたトークンは削除されます。",
+        "unlink": "連携を解除",
+        "keep": "そのまま残す"
+      },
+      "link": {
+        "title": "ボットを連携",
+        "body": "アプリケーションの Bot ページからトークンを貼り付けてください。保存する前に暗号化され、二度と表示されません。",
+        "tokenLabel": "Bot トークン",
+        "placeholder": "Bot トークンを貼り付け",
+        "checking": "Discord で確認しています…",
+        "submit": "ボットを連携",
+        "cancel": "キャンセル",
+        "retry": "{error}。トークンをもう一度貼り付けて再試行してください。",
+        "fallbackName": "お使いのボット"
+      }
+    },
+    "collections": {
+      "title": "コレクション",
+      "status": {
+        "loading": "セットリストを読み込んでいます…",
+        "failed": "セットリストを読み込めませんでした",
+        "summary": "{setlists, plural, other {セットリスト #件}} · {songs, plural, other {曲 #曲}} · Discord で <cmd>/collections load</cmd> を使って読み込めます"
+      },
+      "newSetlist": "新しいセットリスト",
+      "createSetlist": "セットリストを作成",
+      "saveChanges": "変更を保存",
+      "loadingLabel": "セットリストを読み込んでいます",
+      "loadError": {
+        "title": "セットリストを読み込めませんでした",
+        "body": "{error}。プレイリストは安全です。このページで読み込めなかっただけです。数秒後にもう一度お試しください。",
+        "retry": "再試行"
+      },
+      "empty": {
+        "title": "セットリストはまだありません",
+        "body": "Discordで再生中の曲は <cmd>/collections save</cmd> で保存できます。Spotify、YouTube、Deezerのプレイリストは <cmd>/collections import</cmd> で取り込めます。ここから空のセットリストを作成することもできます。"
+      },
+      "toast": {
+        "createFailed": "セットリストを作成できませんでした",
+        "createFailedDetail": "接続を確認して、もう一度お試しください。",
+        "created": "{name} の準備ができました",
+        "createdDetail": "Discordで /collections save を使って曲を追加できます。",
+        "saveFailed": "変更を保存できませんでした",
+        "saveFailedDetail": "何も変更されていません。少し時間をおいてから再度お試しください。",
+        "updated": "セットリストを更新しました",
+        "deleteFailed": "{name} を削除できませんでした",
+        "deleteFailedDetail": "まだ残っています。少し時間をおいてから再度お試しください。",
+        "deleted": "{name} を削除しました",
+        "removeFailed": "{title} を削除できませんでした",
+        "removeFailedDetail": "少し時間をおいてから再度お試しください。",
+        "thatSong": "その曲",
+        "copied": "共有コードをコピーしました",
+        "copiedDetail": "他の人は /collections clone {code} で追加できます",
+        "copyFailed": "コピーできませんでした",
+        "copyFailedDetail": "共有コードは {code} です"
+      },
+      "sheet": {
+        "songsAndLength": "{count, plural, other {# 曲}} · {length}",
+        "public": "公開",
+        "private": "非公開",
+        "copyCode": "共有コードをコピー",
+        "edit": "{name} を編集",
+        "delete": "{name} を削除",
+        "confirmDelete": "<b>{name}</b>{count, plural, =0 {} other {(収録曲 #曲を含む)}} を削除しますか？この操作は元に戻せません。",
+        "deleteSetlist": "セットリストを削除",
+        "keep": "そのまま残す",
+        "shareCode": "共有コード <share>{code}</share>。他の人は <cmd>/collections clone</cmd> でコピーできます。",
+        "noSongs": "まだ曲がありません。Discordで曲を再生してから、この名前で <cmd>/collections save</cmd> を実行すると、キューから追加されます。",
+        "songsIn": "{name} の曲",
+        "remove": "{title} を削除"
+      },
+      "length": {
+        "hoursMinutes": "{hours}時間{minutes}分",
+        "minutes": "{minutes}分"
+      },
+      "form": {
+        "editLabel": "{name} を編集",
+        "newLabel": "新しいセットリスト",
+        "name": "名前",
+        "namePlaceholder": "深夜のドライブ",
+        "description": "説明 <optional>（任意）</optional>",
+        "public": "公開",
+        "publicHint": "公開セットリストには共有コードが発行されます。他の人は <cmd>/collections clone</cmd> でコピーできます。",
+        "publicSwitch": "公開セットリスト",
+        "cancel": "キャンセル"
+      }
+    },
+    "premium": {
+      "title": "プレミアム",
+      "status": {
+        "anonymous": "Founder は Patreon で月額{price}です",
+        "founder": "あなたは Founder です。Bypass を支援してくださりありがとうございます。",
+        "patron": "Patreon で Bypass を支援しています",
+        "patronTier": "Patreon で Bypass を支援しています（{tier}）",
+        "booster": "サポートサーバーをブースト中のため、Founder 特典が有効です",
+        "vote": "投票特典が有効です。残り{hours, plural, =0 {1 時間未満} other {約# 時間}}",
+        "free": "現在は無料プランです"
+      },
+      "perksTitle": "Founder の特典",
+      "perks": {
+        "always": {
+          "title": "ボイスチャンネルに 24時間常駐",
+          "body": "/247 で有効にできます。Bypass は静かな時間帯も接続を維持し、再起動後も自動で戻ります。"
+        },
+        "fullLength": {
+          "title": "フルレングスの楽曲",
+          "body": "サーバーが楽曲の長さを制限していても、キューに入れた曲は最後まで再生されます。"
+        },
+        "everyServer": {
+          "title": "利用するすべてのサーバーで有効",
+          "body": "特典は Discord アカウントに紐づくため、Bypass で音楽を再生するどこでも利用できます。"
+        },
+        "role": {
+          "title": "Founders ロール",
+          "body": "Bypass サポートサーバーで、Patreon と連携した Founders 欄にあなたの名前が表示されます。"
+        }
+      },
+      "manage": "Patreon で管理",
+      "become": "ファウンダーになる",
+      "billing": "月額{price}、Patreon が請求します。いつでも Patreon からキャンセルできます。",
+      "freeTitle": "無料で利用できる 2 つの方法",
+      "vote": {
+        "title": "top.gg で投票",
+        "body": "投票のたびに、24時間常駐モードが 12 時間有効になります。期限が切れたら、もう一度投票してください。",
+        "cta": "top.gg で投票"
+      },
+      "boost": {
+        "title": "サポートサーバーをブースト",
+        "body": "ブースト期間中は、24時間常駐とフルレングスの楽曲を利用できます。連携の手続きは不要です。",
+        "cta": "サポートサーバーに参加"
+      },
+      "howTitle": "仕組み",
+      "steps": {
+        "join": "Patreon で Founder プランに参加してください。",
+        "connect": "Patreon の設定で Discord アカウントを連携し、Bypass があなたを認識できるようにしてください。",
+        "check": "Bypass は自動的に反映されます。<code>/patreon status</code> で確認できます。まだ表示されない場合は、<code>/patreon sync</code> を実行してください。"
+      },
+      "pass": {
+        "label": "Founder パス：月額 {price}、{spots, plural, other {残り # 枠}}",
+        "price": "<amount>{price}</amount> <per>月額</per>",
+        "spots": "{spots, plural, other {残り # 枠}} · Patreon"
+      }
+    },
+    "profile": {
+      "title": "プロフィール",
+      "status": {
+        "signedIn": "Discord でサインイン済み",
+        "demo": "デモアカウント · サインインすると、あなたのアカウントが表示されます"
+      },
+      "accountLabel": "アカウント",
+      "discordId": "Discord ID",
+      "notAvailable": "利用できません",
+      "email": "Discord のメールアドレス",
+      "plan": {
+        "title": "プラン",
+        "unknown": "不明",
+        "unreadable": "現在プランを読み取れませんでした。しばらくしてからページを再読み込みしてください。",
+        "booster": "サポートサーバーをブーストしているため、ブーストの期間中は 24/7 とフルレングスの曲をご利用いただけます。",
+        "vote": "top.gg での投票により、24/7 が有効です。残り{hours, plural, =0 {1 時間未満} other {約 # 時間}}です。",
+        "founder": "Patreon の Founder：すべてのサーバーで 24/7 とフルレングスの曲をご利用いただけます。",
+        "patron": "Patreon の有料メンバーシップ。",
+        "free": "主要なコマンドはすべて無料です。Founder では 24/7 とフルレングスの曲が追加されます。",
+        "about": "Premium について",
+        "see": "プレミアムを見る"
+      },
+      "shortcuts": {
+        "title": "ショートカット",
+        "servers": {
+          "title": "あなたのサーバー",
+          "body": "Bypass と共有しているすべてのサーバーと、Bypass を追加できるサーバーを表示します。"
+        },
+        "collections": {
+          "title": "コレクション",
+          "body": "/collections で保存したセットリストを、どのサーバーでも読み込めます。"
+        },
+        "myBots": {
+          "title": "あなたのボット",
+          "body": "Discord Developer Portal で作成したボットで Bypass プレイヤーを動かせます。"
+        },
+        "help": {
+          "title": "ヘルプ",
+          "body": "はじめに、主なコマンド、よくある質問への回答を確認できます。"
+        }
+      }
+    },
+    "help": {
+      "title": "ヘルプ",
+      "status": "はじめに、主なコマンド、回答",
+      "nav": "このページの内容",
+      "sections": {
+        "start": "はじめに",
+        "commands": "コマンド",
+        "questions": "よくある質問",
+        "support": "サポート"
+      },
+      "steps": {
+        "add": {
+          "title": "Bypass をサーバーに追加する",
+          "body": "「サーバー管理」権限を持つユーザーが、<link>あなたのサーバー</link>から追加できます。Bypass は、プレイヤーを投稿し、ボイスチャンネルで再生するために必要な権限のみを求めます。"
+        },
+        "play": {
+          "title": "ボイスチャンネルに参加して再生する",
+          "body": "曲名、または YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクを指定して <code>/play</code> を実行してください。Bypass があなたのチャンネルに参加し、キューの再生を開始します。"
+        },
+        "dashboard": {
+          "title": "ここから操作する",
+          "body": "ダッシュボードでサーバーを開くと、再生中の曲の確認、キューや音量の変更ができます。サーバーを管理している場合は、「権限」で音楽を操作できるユーザーを設定できます。"
+        }
+      },
+      "commandsTitle": "コマンド",
+      "everyCommand": "すべてのコマンド",
+      "commands": {
+        "play": "曲名またはリンクで曲やプレイリストを再生します。",
+        "queue": "次に再生される曲を確認します。",
+        "skip": "現在の曲をスキップします。",
+        "lyrics": "現在の曲の歌詞を表示します。対応している場合は同期表示されます。",
+        "history": "最近再生した曲を表示し、もう一度再生できます。",
+        "collections": "自分のプレイリストを保存、読み込み、インポートします。",
+        "twentyFourSeven": "Bypass を一日中ボイスチャンネルに滞在させます（Founder、または投票後 12 時間）。",
+        "guess": "曲当てゲームを開始します。"
+      },
+      "questionsTitle": "よくある質問",
+      "faq": {
+        "controls": {
+          "question": "一部の操作ができないのはなぜですか？",
+          "answer": "音楽を操作できるユーザーはサーバーの管理者が決めます。使用できない操作も表示されたままになり、どのルールでブロックされているかが示されます。変更するには、「サーバー管理」権限を持つユーザーに「権限」で設定してもらってください。"
+        },
+        "notListed": {
+          "question": "サーバーが一覧に表示されないのはなぜですか？",
+          "answer": "「あなたのサーバー」には、Bypass と共有しているすべてのサーバーが表示されます。Bypass がまだ入っていないサーバーには、「サーバー管理」権限を持つユーザーが追加する必要があります。管理しているサーバーには「Bypass を追加」ボタンが表示されます。"
+        },
+        "stages": {
+          "question": "Fleetのほかのステージには何がありますか？",
+          "answer": "それぞれ別のボイスチャンネルで再生する追加のBypassボットを準備中です。公開されるまでは、Bypassはサーバーごとに1つのボイスチャンネルで再生します。"
+        }
+      },
+      "supportTitle": "まだ解決しませんか？",
+      "supportBody": "Bypassのサポートサーバーでご質問ください。ヘルプチャンネルに投稿するか、アカウントや支払いに関する内容であればチケットを作成してください。スタッフがパスワードやボットトークンをお尋ねすることは一切ありません。",
+      "joinSupport": "サポートサーバーに参加"
+    }
+  },
+  "activity": {
+    "title": "アクティビティ",
+    "metaTitle": "アクティビティ · Bypass",
+    "thisServer": "このサーバー",
+    "subtitle": "{server} · 直近 {days, plural, one {# 日} other {# 日}}",
+    "loadErrorTitle": "アクティビティを読み込めませんでした",
+    "loadErrorBody": "{error}。しばらくしてから再度お試しください。",
+    "tryAgain": "再試行",
+    "inlineError": "読み込めませんでした: {error}。<retry>再試行</retry>",
+    "loading": "アクティビティを読み込み中",
+    "period": "期間",
+    "periodDays": "{days, plural, one {# 日} other {# 日}}",
+    "totalsLabel": "直近 {days, plural, one {# 日} other {# 日}} の合計",
+    "today": "今日",
+    "playsUnit": "{count, plural, one {回} other {回}}再生",
+    "units": {
+      "minutes": "{count, plural, one {分視聴} other {分視聴}}",
+      "hours": "{count, plural, one {時間視聴} other {時間視聴}}",
+      "requesters": "{count, plural, one {リクエスト者} other {リクエスト者}}",
+      "skips": "{count, plural, one {スキップ} other {スキップ}}"
+    },
+    "blocks": {
+      "playsPerDay": "日別の再生回数",
+      "sources": "ソース",
+      "playsByHour": "時間帯別の再生回数",
+      "topTracks": "人気の曲",
+      "topRequesters": "リクエストの多いメンバー",
+      "recentlyPlayed": "最近再生した曲",
+      "dashboardChanges": "ダッシュボードの変更履歴"
+    },
+    "noPlays": {
+      "title": "直近 {days, plural, one {# 日} other {# 日}} の再生はありません",
+      "body": "このサーバーで誰かがBypassを使って音楽を再生すると、日別・時間帯別の再生回数、人気の曲、リクエストの多いメンバーがここに表示されます。",
+      "cta": "Fleetから音楽を再生"
+    },
+    "daily": {
+      "label": "日別の再生回数。矢印キーで各日の数値を確認できます。",
+      "labelStacked": "ステージ別に積み上げた日別の再生回数。矢印キーで各日の数値を確認できます。",
+      "live": "{day}: {count, plural, one {# 回再生} other {# 回再生}}、{listening} 視聴",
+      "liveStages": "{day}：{count, plural, other {# 回の再生}}（{stages}）、{listening} 人が聴取",
+      "caption": "日別の再生回数",
+      "captionStages": "ステージ別の日別再生回数",
+      "day": "日付",
+      "plays": "再生回数",
+      "listening": "聴取"
+    },
+    "hours": {
+      "label": "時間帯別の再生回数です。矢印キーで各時間帯の数値を確認できます。",
+      "peak": "ピーク {hour}",
+      "live": "{from}～{to}：{count, plural, other {# 回の再生}}",
+      "fewer": "少ない",
+      "more": "多い再生回数",
+      "caption": "時間帯別の再生回数"
+    },
+    "stages": {
+      "legend": "ステージ別の再生回数"
+    },
+    "recent": {
+      "empty": "ここではまだ再生されていません。Discord で {command} と入力して開始してください。",
+      "when": "日時",
+      "stage": "ステージ",
+      "song": "曲名",
+      "artist": "アーティスト",
+      "requestedBy": "リクエスト者",
+      "autoplay": "自動再生",
+      "showFewer": "表示を減らす",
+      "showAll": "すべて表示（{count} 件）"
+    },
+    "changes": {
+      "empty": "ダッシュボードからの変更はまだありません。設定や権限を変更すると、ここに表示されます。",
+      "actions": {
+        "settings": "設定",
+        "permissions": "権限",
+        "stages": "ステージ"
+      }
+    },
+    "rankings": {
+      "allOn": "{bot} で {count} 件すべて",
+      "mostBy": "{bot} で最も再生された曲（{count} 件中 {on} 件）",
+      "noTracks": "この期間に再生された曲はありません。",
+      "noRequesters": "この期間にリクエストされた曲はありません。",
+      "noSources": "表示できるソースはまだありません。",
+      "sourcesLabel": "ソース：{list}",
+      "sourceTitle": "{name}：{count, plural, other {# 回の再生}}（{share}）",
+      "audioFiles": "音声ファイル",
+      "other": "その他"
+    },
+    "format": {
+      "justNow": "たった今",
+      "minutesAgo": "{count} 分前",
+      "hoursAgo": "{count} 時間前",
+      "yesterday": "昨日",
+      "daysAgo": "{count, plural, other {# 日前}}",
+      "minutes": "{count, number} 分",
+      "hours": "{count, number} 時間"
+    }
+  },
+  "alternatives": {
+    "altLink": "{name} の代替",
+    "addBypass": "Bypass を Discord に追加",
+    "hub": {
+      "title": "Discord 音楽 Bot の代替",
+      "description": "終了や仕様変更された Discord 音楽 Bot の代わり：Rythm、Groovy、FredBoat、Hydra。さらに Bypass と Jockie Music の比較。出典リンク付き。",
+      "heading": "音楽 Bot が止まりましたか？ まずはここから。",
+      "lede": "複数の人気 Discord 音楽 Bot が終了、または音楽機能を停止しました。各ページでは何が起きたかを出典付きで説明し、Bypass が同じニーズにどう応えるかを紹介しています。{summary}",
+      "compare": "稼働中の Bot を比較"
+    },
+    "page": {
+      "breadcrumb": "代替",
+      "whatHappened": "{name} に何が起きたか",
+      "about": "{name} について",
+      "sourcesNote": "各項目には出典へのリンクがあります。{date} に確認。",
+      "newTab": "（新しいタブで開きます）",
+      "needsTitle": "音楽 Bot に求める機能と、Bypass での実現方法",
+      "guide": "ガイド",
+      "otherwiseTitle": "他の選択肢が合う場合",
+      "compareNote": "複数の Bot を並べて、すべての主張に出典を付けた比較は <link>Discord 音楽 Bot の比較</link>をご覧ください。",
+      "questions": "よくある質問",
+      "readMore": "<install>導入ガイド</install>、<commands>コマンド一覧</commands>、<status>稼働状況</status>もご覧ください。",
+      "others": "他の代替",
+      "spotError": "誤りを見つけましたか？",
+      "spotErrorBody": "Bot は変化します。内容に誤りや古い情報があれば、リンク付きでサポートサーバーに投稿してください。ページを修正します。",
+      "report": "サポートサーバーで報告する"
+    },
+    "summary": "無料の Discord 音楽 Bot：スラッシュコマンド、再生ボタン、歌詞、オートプレイとラジオ、サーバーごとに {freeBots} 台の Bot、Web ダッシュボード、{languages} 言語対応。",
+    "needs": {
+      "play": {
+        "need": "曲名を入力するか、リンクを貼るだけでボイスチャンネルで再生したい",
+        "bypass": "/play は曲名、または YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクを受け付け、あなたのチャンネルに参加します。"
+      },
+      "buttons": {
+        "need": "入力せずに再生を操作したい",
+        "bypass": "再生中カードの下にあるボタン：一時停止、スキップ、前の曲、ループ、シャッフル、音量、歌詞、保存。"
+      },
+      "autoplay": {
+        "need": "キューが終わっても音楽を流し続けたい",
+        "bypass": "/autoplay は関連する曲を追加し、/radio はジャンル別のノンストップ放送を開始します。"
+      },
+      "lyrics": {
+        "need": "歌詞",
+        "bypass": "/lyrics または歌詞ボタン。曲に同期歌詞がある場合は行単位で表示します。"
+      },
+      "playlists": {
+        "need": "自分のプレイリストを持ち込みたい",
+        "bypass": "/collections import は Spotify、YouTube、Deezer、Apple Music のプレイリストリンクを受け付け、後で再生できるよう保存します。"
+      },
+      "channels": {
+        "need": "複数のボイスチャンネルで音楽を流したい",
+        "bypass": "サーバーごとに無料の Bot が {freeBots} 台（Bypass と Bypass 2 から {freeBots} まで）あり、それぞれ独自のチャンネルとキューを持ちます。"
+      },
+      "browser": {
+        "need": "ブラウザから操作したい",
+        "bypass": "Web ダッシュボードには、各 Bot のライブプレイヤーとキュー、権限エディター、すべてのサーバー設定があります。"
+      },
+      "allDay": {
+        "need": "一日中チャンネルに残したい",
+        "bypass": "/247 は Founder プラン（月額 USD {price}）、サポートサーバーのブースト、または投票後 12 時間有効です。"
+      }
+    },
+    "commonFaq": {
+      "free": {
+        "q": "Bypass は無料ですか？",
+        "a": "はい。音楽再生、ボタン、歌詞、オートプレイ、ラジオ、ダッシュボードは無料で、サーバーごとに {freeBots} 台の Bot を利用できます。任意の Founder プラン（Patreon で月額 USD {price}）は 24 時間稼働と高音質を追加します。投票すると 12 時間の間この両方が解除されます。"
+      },
+      "permissions": {
+        "q": "どの権限を求めますか？",
+        "a": "10 個で、管理者や管理系の権限は含みません。使用する場所でのメッセージの読み取りと送信、ボイスチャンネルへの接続と発言です。導入ページで各権限を説明しています。"
+      },
+      "size": {
+        "q": "Bypass の規模は？",
+        "a": "小規模で新しい Bot です。2026 年 11 月時点で約 25 サーバー。稼働状況ページでリアルタイムの数を確認できます。コードは GitHub で公開しています。"
+      }
+    },
+    "bots": {
+      "rythm": {
+        "title": "Rythm の代替：無料の Discord 音楽 Bot",
+        "description": "Rythm Bot は 2021 年に終了し、2024 年にグループ視聴サービスとして復活しました。ボイスチャンネルに参加して入力した曲を再生する Bot をお探しなら、Bypass をお試しください。",
+        "h1": "Rythm の代替をお探しですか？",
+        "status": "Bot は 2021 年 9 月に終了 · 2024 年に視聴サービスとして再開",
+        "lede": "Rythm はサーバーに追加し、曲名を入力すると再生される Bot でした。その Bot は 2021 年にオフラインになりました。Rythm は別の形で戻ってきましたが、恋しいのが Bot の方であれば、Bypass がそのタイプの Bot です。",
+        "facts": {
+          "0": "Rythmは、YouTubeの利用規約に違反しているとしてGoogleから停止要請を受け、2021年9月15日にサービスを終了しました。",
+          "1": "2024年6月、Discord内のアクティビティとして、独自のプレーヤー、ライセンス取得済みの楽曲カタログ、無料プランと有料プランを備えて復活しました。",
+          "2": "利用規約では、自らを「リスニングセッションを備えたオンラインのグループ視聴・コミュニケーションサービス」と説明しています。"
+        },
+        "otherwise": "Discordのアクティビティ内で、ライセンス取得済みの楽曲カタログと専用アプリを使って一緒に聴きたい場合は、現在のRythmがそのために作られています。Bypassは従来型のボットで、ボイスチャンネルに参加し、権限を持つユーザーがリクエストした曲を再生します。",
+        "faq": {
+          "0": {
+            "q": "Rythmは今もDiscordボットですか？",
+            "a": "元のボットは2021年9月にオフラインになりました。2024年6月以降、Rythmは Discord内のグループ視聴サービスとして提供されています。現在提供している内容については、このページに掲載の情報源をご覧ください。"
+          },
+          "1": {
+            "q": "Rythmのコマンドは Bypassでも使えますか？",
+            "a": "Bypassはスラッシュコマンドを使用します。よく使うコマンドは同じ名前です：/play、/skip、/queue、/loop、/shuffle、/lyrics、/volume。メッセージのプレフィックスは使用しません。"
+          }
+        }
+      },
+      "groovy": {
+        "title": "Groovyの代替：無料のDiscord音楽ボット",
+        "description": "Groovyは2021年にサービスを終了し、再開していません。Bypassは、スラッシュコマンド、再生ボタン、歌詞表示、ウェブダッシュボードを備えた無料のDiscord音楽ボットです。",
+        "h1": "Groovyの代わりになるボットをお探しですか？",
+        "status": "2021年8月にサービスを終了",
+        "lede": "Groovyは2021年にオフラインとなり、公式サイトでもサービス終了と案内されています。サーバーで代わりのボットがまだ決まっていなければ、Bypassが音楽ボットに求められる機能、つまり再生、キュー、ループ、歌詞、そして全員が使えるプレーヤーを提供します。",
+        "facts": {
+          "0": "Groovyは、YouTubeからの停止要請を受けて、2021年8月30日にサービスを終了しました。",
+          "1": "groovy.botには今も「Groovy has ended its service」と表示されており、再開のアナウンスはありません。"
+        },
+        "otherwise": "Groovyは数百万のサーバーで使われていました。長い運用実績を重視するなら、Jockie Musicなどの大規模なボットが何年も稼働しています。比較ページで情報源とともに紹介しています。Bypassは新しく、規模も小さめです。",
+        "faq": {
+          "0": {
+            "q": "Groovyは復活しますか？",
+            "a": "公式サイトではサービス終了と案内されており、再開の発表はありません。状況が変われば、このページを更新します。"
+          },
+          "1": {
+            "q": "Groovyのコマンドは Bypassでも使えますか？",
+            "a": "Bypassはスラッシュコマンドを使用するため、/ と入力して一覧から選びます。/play、/skip、/queue、/loop、/shuffle、/lyrics、/volume は想定どおり動作します。"
+          }
+        }
+      },
+      "fredboat": {
+        "title": "FredBoatの代替：FredBoatは提供終了しました",
+        "description": "FredBoatは2026年6月に提供を終了しました。Bypassは、スラッシュコマンド、再生ボタン、歌詞、自動再生、ラジオ、サーバーごとに4つの無料ボットを備えた無料のDiscord音楽ボットです。",
+        "h1": "FredBoatは提供を終了しました。代わりのボットをご紹介します。",
+        "status": "2026年6月に提供終了",
+        "lede": "FredBoatの開発チームは2026年6月にボットの提供を終了しました。サーバーで使っていた場合は、Bypassに1分ほどで切り替えられます。追加して、ボイスチャンネルに参加し、/play と入力するだけです。",
+        "facts": {
+          "0": "FredBoatの開発チームは、2026年6月2日に公式サブレディットで、FredBoatの提供終了を発表しました。"
+        },
+        "otherwise": "数百万のサーバーで長く使われてきたボットが必要なら、比較ページの大規模なボットをご覧ください。Bypassは新しく、規模も小さいですが、活発に開発されています。",
+        "faq": {
+          "0": {
+            "q": "FredBoatは完全に終了しましたか？",
+            "a": "FredBoatの開発チームは、2026年6月2日に提供終了を発表しました。最新情報は、このページにリンクしている公式サブレディットでご確認ください。"
+          },
+          "1": {
+            "q": "FredBoatのプレイリストは移行できますか？",
+            "a": "プレイリストが Spotify、YouTube、Deezer、Apple Musicにもある場合は、/collections import で、そのリンクから Bypassに保存できます。"
+          }
+        }
+      },
+      "hydra": {
+        "title": "Hydraの音楽代替：Hydraは音楽機能を終了しました",
+        "description": "Hydraは2023年2月に音楽機能を削除しました。Bypassは、スラッシュコマンド、ボタン、歌詞、ラジオ、ウェブダッシュボードを備えた無料のDiscord音楽ボットです。",
+        "h1": "Hydraは音楽の再生を終了しました。Bypassは今も再生できます。",
+        "status": "2023年2月以降、音楽機能なし",
+        "lede": "Hydraはサーバーボットとして稼働を続けていますが、2023年に音楽関連の機能をすべて削除しました。ボイスチャンネルで音楽を楽しみたい場合は、Hydraと並べてBypassを追加してください。機能が重複しないので、一緒に使えます。",
+        "facts": {
+          "0": "Hydraは、YouTubeの法務チームからの通知を受けて、2023年2月7日に音楽関連の機能をすべて削除しました。",
+          "1": "現在、有料プランはレベル、ようこそメッセージ、リアクションロール、メッセージビルダーを対象としています。"
+        },
+        "otherwise": "Hydraは現在の機能のためにそのまま使い続けてください。Bypassは音楽だけを担当するので、同じサーバーで互いに干渉することなく共存できます。",
+        "faq": {
+          "0": {
+            "q": "BypassとHydraを同じサーバーで使えますか？",
+            "a": "はい。Hydraはもう音楽を再生せず、Bypassは音楽以外の機能を持たないため、コマンドが競合することはありません。"
+          }
+        }
+      },
+      "jockie-music": {
+        "title": "Jockie Musicの代替：Bypassとの比較",
+        "description": "Jockie MusicとBypassの比較：サーバーごとの無料ボット、24時間稼働、ウェブダッシュボード。各主張は情報源にリンクしています。あなたのサーバーに合うDiscord音楽ボットを確認できます。",
+        "h1": "Jockie Musicの代替：Bypassの比較",
+        "status": "稼働中、最大級の音楽ボットの一つ",
+        "lede": "Jockie Musicは現在も稼働しており、非常に大規模です。ただ、ブラウザから使えるウェブプレーヤーや、24時間稼働を解除する別の方法を求めて、2つ目の選択肢を検討したい場合もあるでしょう。両方の事実を情報源とともにまとめました。",
+        "facts": {
+          "0": "無料の4つのJockieボットが1つのボットとして動作します。同じプレフィックスに応答し、1つが使用中だと次のボットが参加します。",
+          "1": "有料プランはPatreonのブーストで利用できます。月額5ドルの階層では5ブーストが付与され、サーバーに5ブーストあると24時間稼働が解除されます。",
+          "2": "FAQには、Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、直接の音声リンク、2万局以上のラジオ局が挙げられています。",
+          "3": "DiscordのApp Directoryでは、約1,040万のサーバーに掲載されています。"
+        },
+        "otherwise": "Jockie Musicは運用実績が長く、Tidal、Bandcamp、Twitch、数千のラジオ局など、対応ソースも多くあります。これらが重要なら、Jockie Musicの方が合うかもしれません。Bypassはウェブダッシュボードを重視しており、投票、サポートサーバーへのブースト、または月額 {price} ドルのFounder階層で24時間稼働を解除できます。",
+        "faq": {
+          "0": {
+            "q": "BypassとJockie Musicを一緒に使えますか？",
+            "a": "はい。両者は別々のコマンドを使用し、Bypassはスラッシュコマンドにのみ応答するため、競合しません。"
+          }
+        }
+      }
+    },
+    "sources": {
+      "rythmShutdown": "Digital Music News：YouTubeの停止要請を受けてRythmが停止（2021年9月13日）",
+      "rythmReturn": "MusicTech：Rythmが完全なUIでDiscordに復活（2024年6月）",
+      "rythmTerms": "Rythm利用規約（最終更新 2024年5月31日）",
+      "groovyShutdown": "Engadget：YouTubeの取り締まりを受けてGroovyがオフラインに（2021年8月）",
+      "groovySite": "groovy.bot：「Groovy has ended its service」"
+    }
+  },
+  "assistant": {
+    "title": "Bypassアシスタント",
+    "bubbleLabel": "Bypassに質問",
+    "bubbleUnread": "Bypassに質問、新しい返信があります",
+    "closeLabel": "アシスタントを閉じる",
+    "newChat": "新しいチャット",
+    "placeholder": "質問や、やりたいことを入力してください",
+    "send": "送信",
+    "stop": "停止",
+    "retry": "再試行",
+    "thinking": "考え中",
+    "messagesLabel": "会話",
+    "suggestionsLabel": "おすすめの質問",
+    "composerLabel": "アシスタントへのメッセージ",
+    "you": "あなた",
+    "footerNote": "AIの回答には誤りが含まれることがあります。操作はご自身の権限で実行されます。",
+    "emptyTitle": "Bypassについて質問する",
+    "emptyHint": "コマンド、プラン、セットアップについてお答えします。サインインすると、サーバーのプレイヤーも操作できます。",
+    "offline": "現在アシスタントはオフラインです。その間はコマンドページで情報をご確認いただけます。",
+    "offlineLink": "コマンドページを開く",
+    "signInPrompt": "この操作を行うには、Discordでサインインしてください。",
+    "signInButton": "Discordでサインイン",
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "expired": "期限切れ",
+    "expiresIn": "有効期限まで",
+    "working": "処理中",
+    "confirmDone": "完了しました。",
+    "confirmFailed": "処理できませんでした。もう一度お試しください。",
+    "confirmNetwork": "サーバーに接続できませんでした。もう一度お試しください。",
+    "confirmHandled": "処理済みです",
+    "cancelled": "キャンセルしました",
+    "toolOk": "完了",
+    "toolError": "失敗しました",
+    "toolSignIn": "サインインが必要です",
+    "toolErrorChip": "{label}: 失敗しました",
+    "toolSignInChip": "{label}: サインインが必要です",
+    "suggestions": {
+      "add": "Bypassを追加するにはどうすればいいですか？",
+      "premium": "プレミアムには何が含まれますか？",
+      "commands": "音楽コマンドを教えてください",
+      "playing": "今何が再生中ですか？",
+      "skip": "この曲をスキップして",
+      "volume": "音量を50にして",
+      "djs": "スキップできるのはDJだけにして"
+    },
+    "errors": {
+      "disabled": "現在アシスタントは停止中です。",
+      "rate_limited": "メッセージの送信が速すぎます。",
+      "budget_exhausted": "本日のアシスタントの利用上限に達しました。明日もう一度お試しください。",
+      "busy": "アシスタントが混雑しています。しばらくしてからもう一度お試しください。",
+      "unavailable": "現在アシスタントを利用できません。後ほど再度お試しください。",
+      "timeout": "処理に時間がかかりすぎました。もう一度お試しください。",
+      "invalid": "このメッセージは送信できませんでした。短くするか、新しいチャットを開始してください。",
+      "upstream": "問題が発生しました。もう一度お試しください。",
+      "aborted": "回答が中断されました。もう一度お試しください。",
+      "network": "サーバーに接続できませんでした。接続を確認してから、もう一度お試しください。"
+    },
+    "retryIn": "{message} {wait}後にもう一度お試しください。",
+    "wait": {
+      "second": "{count, plural, other {#秒}}",
+      "minute": "{count, plural, other {#分}}",
+      "hour": "{count, plural, other {#時間}}"
+    },
+    "page": {
+      "title": "AIアシスタント",
+      "lede": "Bypassのセットアップ方法、コマンドの働き、プレミアムの内容などをお尋ねください。Discordでサインインすると、サーバーのプレイヤーも操作できます。",
+      "metaDescription": "Bypassアシスタントに、Botの追加方法、コマンドの働き、プレミアムの内容などを質問できます。Discordでサインインすると、サーバーのプレイヤーを操作できます。",
+      "socialTitle": "Bypass AIアシスタント"
+    }
+  },
+  "auth": {
+    "button": {
+      "opening": "Discordを開いています…",
+      "signIn": "Discordでサインイン"
+    },
+    "login": {
+      "metaTitle": "サインイン",
+      "errorDenied": "Discordでのサインインが完了しなかったため、何も変更されていません。準備ができたら、もう一度お試しください。",
+      "errorServer": "当方側でサインインに失敗しました。しばらくしてから、もう一度お試しください。",
+      "errorHelp": "{message} 問題が解決しない場合は、<link>サポートサーバー</link>でお知らせください。",
+      "homeLabel": "Bypass ホーム",
+      "headline": "すべてのステージを1つのラインナップから操作",
+      "intro": "Discordでサインインすると、ブラウザからBypassを操作できます。ライブプレーヤーとキュー、音楽を操作できるユーザー、すべてのサーバー設定を管理できます。",
+      "extraStages": "Bypass 2、3、4は追加のステージです。追加すると、1つのサーバーで複数のボイスチャンネルに同時に音楽を再生できます。",
+      "consent": "サインインすると、Discordからお客様の名前、アバター、メールアドレス、サーバー一覧がBypassに共有されます。また、サインイン時に、一度だけBypassのサポートサーバーに追加されます（Discordでは「お客様のためにサーバーに参加」と表示されます）。いつでも退出できます。再度追加されることはありません。サインインすることで、<terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>に同意したものとみなします。",
+      "home": "ホーム",
+      "commands": "コマンド",
+      "support": "サポートサーバー"
+    }
+  },
+  "commandsData": {
+    "client": {
+      "categories": {
+        "All": {
+          "name": "すべて",
+          "description": "Bypass が対応するすべてのコマンド"
+        },
+        "Music": {
+          "name": "音楽",
+          "description": "YouTube、Spotify、SoundCloud、またはファイルから再生を開始します"
+        },
+        "Queue": {
+          "name": "キュー",
+          "description": "次に再生される曲の並べ替え、削除、確認を行います"
+        },
+        "Controls": {
+          "name": "操作",
+          "description": "再生操作、音量、シーク、ループ"
+        },
+        "Filters": {
+          "name": "フィルター",
+          "description": "配信中の音声に重ねて適用できるエフェクト"
+        },
+        "Info": {
+          "name": "情報",
+          "description": "再生中の曲、歌詞、履歴、統計"
+        },
+        "Utility": {
+          "name": "ユーティリティ",
+          "description": "ヘルプ、応答速度、招待リンク"
+        },
+        "Settings": {
+          "name": "設定",
+          "description": "管理者向けのサーバー設定"
+        },
+        "Premium": {
+          "name": "プレミアム",
+          "description": "Patreon 連携とプレミアム設定"
+        }
+      },
+      "commands": {
+        "play": "YouTube、Spotify、SoundCloud、Apple Music、Deezer から再生します。入力中に検索結果が表示されます",
+        "playSpotify": "Spotify から音楽を検索して再生します",
+        "playFile": "アップロードした音声ファイルを再生します",
+        "search": "複数の検索結果から選んで再生します",
+        "playnext": "次に再生する曲を追加します。何も再生していない場合は再生を開始します",
+        "playnow": "現在の曲をスキップして、すぐに曲を再生します",
+        "radio": "1曲を元に、終わりのないラジオを開始します",
+        "charts": "今日のSpotify Top 50（最大100曲）、または72の国・地域のViral 50、もしくはGlobalを再生",
+        "aiPlaylist": "AI DJ: 気分やシーンを説明すると、再生が始まるプレイリストを作成",
+        "aiRadio": "AI DJ: 入力した内容に沿って流れ続けるエンドレスラジオ",
+        "guessStart": "ボイスチャンネルで、30秒のプレビューを使った曲当てゲームを開始",
+        "guessStop": "曲当てゲームを停止",
+        "queue": "現在のキューをページ送りで表示します",
+        "infoQueue": "キューの曲数、合計時間、追加したユーザーを表示します",
+        "infoNextup": "キュー内の次の5曲をプレビューします",
+        "skip": "現在の曲をスキップします",
+        "jump": "キュー内の指定した位置にジャンプします",
+        "voteskip": "現在の曲をスキップするための投票を開始します",
+        "previous": "履歴から前の曲を再生します",
+        "remove": "位置を指定して、キューから1曲以上を削除します",
+        "queuemanageRemoverange": "キューから範囲を指定して曲を削除します",
+        "queuemanageRemovelast": "キューの末尾から N 曲を削除します",
+        "queuemanageRemovedupes": "キューから重複している曲をすべて削除します",
+        "queuemanageRemoveuser": "特定のユーザーが追加したすべての曲を削除します",
+        "queuemanageRemoveabsent": "ボイスチャンネルにいないユーザーが追加した曲を削除します",
+        "move": "曲を新しい位置に移動します",
+        "queuemanageSwap": "2曲の位置を入れ替えます",
+        "shuffle": "キューをシャッフル",
+        "queuemanageReverse": "キューの順序を逆にします",
+        "queuemanageSort": "タイトルまたは再生時間でキューを並べ替えます",
+        "clear": "キューからすべての曲を消去します",
+        "pause": "現在の曲を一時停止します",
+        "resume": "一時停止中の再生を再開します",
+        "stop": "再生を停止し、キューを消去します",
+        "volume": "再生音量を表示または変更します",
+        "seek": "曲内の指定した時間にシークします",
+        "rewind": "曲を指定した秒数だけ巻き戻します（初期値は10秒）",
+        "replay": "現在の曲を最初から再生し直します",
+        "loop": "ループをオフ、この曲のみ、またはキュー全体に設定します",
+        "autoplay": "キューが終わったあとも、関連する曲を再生し続けます",
+        "mode247": "再起動後も含め、24時間ボイスチャンネルに待機します",
+        "join": "Bot をあなたのボイスチャンネルに参加させます",
+        "leave": "Bot をボイスチャンネルから退出させます",
+        "effectsBassboost": "配信中の音声にバスブーストをかけます。レベルをオフにすると解除されます",
+        "effectsNightcore": "ナイトコアエフェクト（再生速度と音程が上がります）",
+        "effectsVaporwave": "ヴェイパーウェイブ効果（再生を遅く、音程を低くします）",
+        "effects8d": "音が周囲を回転する8Dオーディオ",
+        "effectsTremolo": "トレモロ効果（音量が揺れます）",
+        "effectsVibrato": "ビブラート効果（音程が揺れます）",
+        "effectsKaraoke": "ボーカルを抑えるカラオケ効果",
+        "effectsDistortion": "強く大きなディストーション効果",
+        "effectsLofi": "ローファイ効果（少し遅く、低く、広がりを持たせます）",
+        "effectsHaas": "ステレオの広がりを出すハース効果",
+        "effectsSurrounding": "サラウンドサウンド効果",
+        "effectsPulsator": "左右の耳の間で音を脈打たせるパルセーター効果",
+        "effectsReverse": "トラックの音声を逆再生します",
+        "effectsList": "有効な効果を一覧表示します",
+        "effectsClear": "有効な効果をすべて削除します",
+        "nowplaying": "操作ボタン付きのプレイヤーをチャットの一番下に表示します",
+        "infoSong": "再生中のトラックの詳細（アーティスト、長さ、リクエスト者、ソース）",
+        "lyrics": "再生中または任意の曲の歌詞（DMでも利用可能）",
+        "songinfo": "任意の曲のSpotify再生数、月間リスナー数、BPM、キー、作詞・作曲者、プロデューサー、次回のライブ情報を表示",
+        "statsHistory": "最近再生されたトラック",
+        "history": "このサーバーで最近再生された曲を表示（特定のメンバーのリクエストのみに絞り込み可能）",
+        "grab": "現在のトラック情報をDMに送信します",
+        "vote": "Botに投票して、12時間24時間365日稼働とスタジオ品質を解除します",
+        "statsBot": "Botの統計とパフォーマンス",
+        "statsSession": "このセッションのキューのサイズ、合計の長さ、ループモード",
+        "statsLeaderboard": "現在のキューで最も多くのトラックを追加したユーザー",
+        "infoAbout": "Bypassについて：サーバー数、稼働時間、バージョン",
+        "help": "すべてのコマンドを説明付きで一覧表示します",
+        "ping": "Botの応答速度を確認します",
+        "statsUptime": "Botがオンラインになっている時間",
+        "invite": "Bypassを別のサーバーに追加するためのリンクを取得します",
+        "dashboard": "Webダッシュボードのリンクを取得します",
+        "feedback": "チームにアイデア、バグ報告、または感謝のメッセージを送信します",
+        "infoSupport": "サポートサーバーへの招待を取得します",
+        "infoFaq": "よくある質問への回答",
+        "setup": "約1分でクイックセットアップ：音楽を操作できるユーザー、DJロール、言語、コマンドを使える場所を設定します。7日間は元に戻せます",
+        "language": "サーバーの言語を選択するか、各メンバーが自分の言語を使えるようにします",
+        "settingsView": "現在のサーバー設定を表示します",
+        "settingsDjrole": "音楽の操作を許可するDJロールを選択します",
+        "settingsAdminrole": "設定の変更を許可するロールを選択します",
+        "settingsVolume": "既定の音量と最大音量を設定します",
+        "settingsQueue": "キューのサイズ上限を設定し、重複を禁止します",
+        "settingsBehavior": "アナウンス、自動退出、退出までの時間",
+        "settingsVoicechannels": "Botを特定のボイスチャンネルに制限します",
+        "settingsTextchannels": "コマンドを特定のテキストチャンネルに制限します",
+        "settingsLogchannel": "再生中情報とBotのログを表示するチャンネルを選択します",
+        "settingsBlacklist": "Botの利用を禁止するユーザーの追加、解除、一覧表示",
+        "settingsLanguage": "このサーバーでのBotの言語を選択します",
+        "settingsEmbedcolor": "Botの埋め込みメッセージのアクセントカラーを設定します",
+        "settingsStats": "このサーバーの音楽統計",
+        "settingsReset": "すべての設定を既定値に戻します",
+        "premiumLink": "このサーバーをPatreonアカウントにリンクします",
+        "premiumUnlink": "このサーバーのPatreonアカウントとのリンクを解除します",
+        "premiumStatus": "このサーバーのプレミアムステータス",
+        "premiumList": "Patreonアカウントにリンクされているすべてのサーバー",
+        "premiumConfig": "このサーバーのプレミアムのビットレートとBotの表示名を設定します",
+        "patreonStatus": "あなたのPatreonステータスand特典",
+        "patreonSync": "Patreonの特典を更新します",
+        "patreonInfo": "Patreonの特典とリンクの仕組み",
+        "perksView": "無料プランとFounderプランに含まれる内容",
+        "perksUser": "あなたのアカウントのプレミアム特典"
+      },
+      "args": {
+        "songOrUrl": "曲名またはURL",
+        "onOff": "on/off",
+        "loopModes": "off|track|queue",
+        "languageOrAuto": "言語|auto"
+      }
+    },
+    "index": {
+      "title": "コマンド",
+      "ogTitle": "Bypass コマンド",
+      "description": "Bypassのスラッシュコマンド{count}件をご覧ください。YouTubeやSpotifyの音楽再生、キューの管理、オーディオフィルターの適用、歌詞の取得、サーバーの設定ができます。"
+    },
+    "page": {
+      "breadcrumb": "コマンド",
+      "optionTypes": {
+        "text": "テキスト",
+        "boolean": "真偽値",
+        "integer": "整数",
+        "file": "ファイル",
+        "choice": "選択肢",
+        "member": "メンバー"
+      },
+      "required": "必須",
+      "optional": "任意",
+      "choices": "選択肢：<list>{values}</list>",
+      "autocomplete": "入力中、Discordが候補を表示します。",
+      "subcommandsOf": "{command}のサブコマンド",
+      "optionsOf": "{command}のオプション",
+      "subcommand": "サブコマンド",
+      "option": "オプション",
+      "whatItDoes": "機能",
+      "noOptions": "<cmd>{command}</cmd>にオプションはありません。入力して送信してください。",
+      "addToDiscord": "Discordに追加",
+      "subcommands": "サブコマンド",
+      "options": "オプション",
+      "examples": "使用例",
+      "whoCanUse": "使用できるユーザー",
+      "adminTools": "管理者は、サーバーの管理権限を持たないメンバーに対してコマンドを無効にしたり（`/commanddisable`）、コマンドを一部のテキストチャンネルに限定したり（`/settings textchannels`）、メンバーのボットの利用をブロックしたり（`/settings blacklist`）することもできます。",
+      "premium": "プレミアム",
+      "limits": "制限事項",
+      "dashboard": "Webダッシュボード",
+      "openDashboard": "ダッシュボードを開く",
+      "atAGlance": "{command}の概要",
+      "syntax": "構文",
+      "freeToAdd": "Bypassの追加は無料です。選択したサーバーでサーバー管理権限が必要です。",
+      "related": "関連コマンド",
+      "browseAll": "全{count}件のコマンドを見る"
+    },
+    "docs": {
+      "247": {
+        "title": "/247コマンド：音楽ボットを24時間ボイスチャンネルに常駐させる",
+        "description": "Bypassの24時間モードの仕組み：/247を使うと、ボットは時間を問わず、再起動後もボイスチャンネルに留まります。有効化できるユーザーと、必要なプレミアム機能について説明します。",
+        "summary": "再起動後も含め、Bypassを時間を問わずボイスチャンネルに待機させます。",
+        "intro": {
+          "0": "通常、Bypassはキューが終了するか、他のメンバー全員が退出した後、サーバーのアイドルタイムアウト（管理者が変更しない限り5分）が経過するとボイスチャンネルから退出します。`/247`を使うとこの動作が無効になります。再生が止まってもチャンネルが無人になっても、ボットは同じチャンネルに留まり、再起動後も同じチャンネルに再接続します。",
+          "1": "24時間モードを有効にするには、実行するメンバーがプレミアムの権限を持っている必要があります。Founderプラン、サポートサーバーのブースト、またはボットリストへの投票（12時間有効）のいずれかで利用できます。24時間モードは、そのメンバーの権限が続く限り動作します。Bypassは15分ごとに権限を確認し、期限が切れると24時間モードは自動的にオフになり、有効化されたチャンネルにその旨が投稿されます。"
+        },
+        "options": {
+          "enabled": "「True」で24時間モードを有効に、「False」で無効にします。省略すると切り替えます。"
+        },
+        "examples": {
+          "0": "Bypassを常駐させたいボイスチャンネルから実行します。24時間モードがオフであればオンにし、Bypassはそのチャンネルに留まります。ボイスチャンネルに入っていない場合は、現在いるチャンネルに留まります。",
+          "1": "24時間モードを無効にします。Bypassはアイドルタイムアウト後に退出します。再生中やキューに曲がない場合は、すぐに退出します。"
+        },
+        "permissions": {
+          "0": "デフォルトではサーバー管理権限が必要です（Discordでコマンドごとに設定でき、管理者はサーバー設定の「連携」で使用できるユーザーを変更できます）。",
+          "1": "Bypassは、別のチャンネルで他のユーザー向けに再生中の場合、24時間モードであなたのチャンネルに移動しません。",
+          "2": "24時間モードを無効にする際には、プレミアムの権限は必要ありません。"
+        },
+        "premium": "有効化に必要：Founderプラン、サポートサーバーのブースト、または有効な投票（投票1回につき12時間。`/vote`を参照）。",
+        "limits": {
+          "0": "ボット1台につき24時間モードのチャンネルは1つです。",
+          "1": "有効化したメンバーがFounderプランを失ったり、ブーストをやめたり、投票の期限が切れたりした場合、24時間モードは次回のチェック（15分ごと）または次回の再起動時にオフになります。",
+          "2": "24時間モードが有効な間、プレーヤーの停止ボタンは音楽を停止しますが、ボットはチャンネルに留まります。"
+        },
+        "dashboard": "ダッシュボード設定の「ボイス」セクションで、24時間モードが有効かどうか、またどのチャンネルで有効かを確認できます。Discordで`/247`を使って有効化・無効化します。"
+      },
+      "play": {
+        "title": "/playコマンド：Discordのボイスチャンネルで音楽を再生する",
+        "description": "Bypassの/playコマンドの仕組み：曲名で検索するか、YouTube、Spotify、SoundCloud、Apple Music、DeezerのリンクをペーストするとDiscordで再生できます。次に再生する機能やサーバーごとの制限についても説明します。",
+        "summary": "ボイスチャンネルで曲、リンク、またはプレイリストを再生します。",
+        "intro": {
+          "0": "`/play`はBypassで音楽を再生する基本の方法です。ボイスチャンネルに参加し、`/play`と入力して曲名またはリンクを指定してください。何も再生していなければすぐに再生されます。再生中であれば、曲はキューの末尾に追加され、返信で順番が表示されます。",
+          "1": "ソースでSoundCloudを選択しない限り、曲名はYouTubeで検索されます。入力中、Discordは最大9件のYouTube検索結果を、それぞれのチャンネル名と再生時間とともに表示するので、最上位の結果に頼らず目的の動画を選べます。最初の候補は常に入力したテキストそのままの検索です。入力欄が空の場合、候補には現在再生中の曲と、このセッションで先に再生された曲が表示されます。",
+          "2": "YouTube、YouTube Music、Spotify、SoundCloud、Apple Music、Deezerのリンクは、貼り付けたとおりに再生されます。`/playnext`は`next:True`を指定した`/play`で、`/playnow`は現在の曲をスキップして、すぐに曲を再生します。"
+        },
+        "options": {
+          "song": "検索する曲名またはリンク。入力中に候補が表示されます。リンクはそのまま再生されます。",
+          "next": "「True」にすると、キューの末尾ではなく、再生中の曲の直後に曲（プレイリストの場合はすべての曲）を追加します。何も再生していなければすぐに再生を開始します。",
+          "source": "入力した曲名を検索する場所。省略するとYouTubeです。リンクの場合は無視されます。SoundCloudを選ぶと、候補には入力したテキストがそのまま表示されるだけです。"
+        },
+        "examples": {
+          "0": "YouTubeを検索します。候補の動画から1つ選ぶか、最初の候補を選んで最上位の結果を再生します。",
+          "1": "YouTubeのプレイリストの曲を、キューの空き枠の分だけ追加します。返信にはプレイリスト名と追加された曲数が表示されます。",
+          "2": "アルバムの曲を、アルバム順に現在の曲の直後に追加します。Apple MusicとDeezerの曲は、再生のためにYouTubeの曲と照合されます。",
+          "3": "YouTubeではなくSoundCloudを検索し、最初の結果を再生します。"
+        },
+        "permissions": {
+          "0": "デフォルトでは全員が曲を追加できます。これはサーバーの「曲を追加」ルールに従います。Web ダッシュボードの権限ページで、管理者は DJ または管理者のみに制限したり、特定のロールやメンバーを許可・拒否したりできます。同じルールが `/search`、`/play_file`、`/radio`、およびダッシュボードからの曲の追加にも適用されます。`/settings djrole` で設定した DJ ロールだけでは制限されません。",
+          "1": "ボイスチャンネルに参加している必要があり、そのチャンネルで Bypass に「チャンネルを見る」「接続」「話す」の権限が必要です。",
+          "2": "Bypass がすでに別のボイスチャンネルの人々のために再生している場合、追加は拒否され、そのチャンネル名が表示されます。曲を追加するにはそのチャンネルに参加してください。無人のチャンネルでアイドル状態の場合は、あなたのチャンネルに移動します。"
+        },
+        "premium": "必要ありません。Premium メンバー（Founder ティアまたはサポートサーバーのブースト）は、サーバーの曲の長さの上限を超える曲もキューに追加できます。",
+        "limits": {
+          "0": "キューのサイズ：デフォルトは 100 曲です。管理者は `/settings queue` で 1 から 1000 まで設定できます。キューがいっぱいの場合は新しい曲は追加されず、プレイリストは残りの空きスペースтолько分だけ追加されます。",
+          "1": "曲の長さ：デフォルトでは制限はありません。管理者がダッシュボードで制限を設定すると、それより長い曲は拒否され、プレイリストからは除外されます。",
+          "2": "重複：`/settings queue` で「重複をブロック」をオンにすると、再生中または待機中の同じ曲は拒否されます。プレイリストは確認されません。",
+          "3": "ボイスチャンネル：管理者は `/settings voicechannels` で、Bypass を特定のボイスチャンネルのみに限定できます。",
+          "4": "サーバーで曲当てゲームが実行中の間は動作しません。",
+          "5": "クールダウン：メンバーごとに 2 秒です。"
+        },
+        "dashboard": "Web ダッシュボードには「曲を追加」パネルがあります。曲名やリンクを検索または貼り付け、再生する Bypass ボットを選び、待機中のボットの場合は参加させるボイスチャンネルを選択できます。"
+      },
+      "search": {
+        "title": "/search コマンド：YouTube の検索結果から曲を選ぶ",
+        "description": "Bypass の /search コマンドで Discord から YouTube を検索し、メニューから 1 件以上の結果を選べます。/play との違いと、利用できるユーザーについて説明します。",
+        "summary": "YouTube を検索し、キューに追加する結果を 1 件以上選びます。",
+        "intro": {
+          "0": "`/search` は YouTube で曲を検索し、再生する前に最大 10 件の結果を表示します。各結果にはタイトル、チャンネル、長さが表示され、リストの下のメニューから希望の曲を選べます。このリストは実行者だけに表示されるため、チャンネルが散らかることはありません。",
+          "1": "1 件選ぶとその曲が再生され、複数選ぶと選んだ順にキューへ追加されます。最初の候補が希望のバージョンではない場合や、1 回の検索から数曲を取り出したい場合に使います。1 曲だけ欲しい場合は、`/play` の候補表示で 1 ステップで同じことができます。"
+        },
+        "options": {
+          "query": "YouTube で検索する内容です。"
+        },
+        "examples": {
+          "0": "選択用メニュー付きで、最大 10 件の YouTube 結果を非公開で表示します。",
+          "1": "メニューで 3 件選択すると、選んだ順に 3 曲すべてがキューに追加されます。メニューは選んだタイトルの表示に置き換わります。"
+        },
+        "permissions": {
+          "0": "各選択は `/play` と同じチェックを通ります。Bypass が参加できるボイスチャンネルにいる必要があり、サーバーの「曲を追加」ルール（デフォルトでは全員）が適用されます。",
+          "1": "メニューを使えるのは検索を実行したメンバーだけです。"
+        },
+        "premium": "必要ありません。",
+        "limits": {
+          "0": "YouTube のみ対応しています。",
+          "1": "検索結果は約 10 分間保持され、ボットが再起動するとクリアされます。メニューの有効期限が切れた場合は、もう一度検索してください。",
+          "2": "`/play` と同様に、各選択にはサーバーのキューサイズ、曲の長さ、重複のルールが適用されます。",
+          "3": "クールダウン：メンバーごとに 3 秒です。"
+        },
+        "dashboard": "Web ダッシュボードの「曲を追加」パネルでも検索できます。名前を入力すると、どの結果もボットのキューに追加できます。"
+      },
+      "radio": {
+        "title": "/radio コマンド：曲、ジャンル、または AI DJ から無限に流れる音楽",
+        "description": "/radio で Discord から無限の音楽を再生できます。曲やアーティスト、18 のジャンルステーションの 1 つ、または AI DJ へのプロンプトから開始できます。曲の選び方と AI の制限について説明します。",
+        "summary": "曲、ジャンルステーション、または AI DJ へのプロンプトから無限に続く音楽。",
+        "intro": {
+          "0": "`/radio` は、キューがなくなった後も続く音楽を再生します。曲やアーティストを指定するか、18 のジャンルステーションから 1 つ選ぶか、聴きたい音楽を言葉で説明して AI DJ に曲を選んでもらえます。オプションなしで実行すると、今再生中の曲をラジオにできます。",
+          "1": "ラジオを開始すると自動再生がオンになります。関連する曲は再生中の曲の YouTube ミックスから選ばれ、3 曲に 1 曲は現在の曲ではなく、ラジオの開始元の曲から選ばれます。そのため、ローファイのステーションは 1 時間後もポップスに流れず、ローファイのままです。ラジオを終了して既にキューにある曲を残すには、`/autoplay enabled:False` を実行します。"
+        },
+        "options": {
+          "song": "開始元となる曲またはアーティストです。`/play` と同じ候補が表示されます。",
+          "station": "ジャンルステーションです。そのスタイルの有名な曲から開始します。",
+          "prompt": "AI DJ：ムード、ジャンル、年代、アーティストなど、音楽を説明します。300 文字まで。"
+        },
+        "examples": {
+          "0": "今再生中の曲をラジオにします。ボットのボイスチャンネルにいる必要があります。",
+          "1": "その曲に対する YouTube の最上位の結果を再生し、関連する曲を続けて再生します。",
+          "2": "よく知られた 4 曲のローファイ曲からランダムに 1 曲を選んで開始します。残りの 3 曲で、以降の選曲がジャンルに沿うようにします。",
+          "3": "AI DJ が説明に合う 10 曲を選んでキューに追加し、なくなると再生済みの曲を避けながらさらに選曲します。"
+        },
+        "permissions": {
+          "0": "サーバーの「曲を追加」ルール（デフォルトでは全員）に従い、`/play` と同じボイスチャンネルのチェックが行われます。",
+          "1": "曲、ステーション、プロンプトのいずれか 1 つだけを使用してください。2 つ指定すると拒否されます。",
+          "2": "今再生中の曲からラジオを開始するには、ボットのボイスチャンネルにいる必要があります。"
+        },
+        "premium": "曲とステーションのラジオは無料です。AI DJ は、サーバーごとに 1 日数回まで無料で利用できます。返信には残り回数が表示され、カウントは UTC 0:00 にリセットされます。Premium（Founder ティア、サポートサーバーのブースト、または `/premium link` で連携したサーバー）を使うと、1 日の上限が増え、AI ラジオをより多くのバッチで実行できます。",
+        "limits": {
+          "0": "AI ラジオがバッチを使い切ると、曲のラジオと同様に、YouTube の関連曲で続行します。",
+          "1": "自動再生は、長さがわかっている場合にのみ 1 分から 12 分の曲を追加します。",
+          "2": "サーバーで曲当てゲームが実行中の間は動作しません。",
+          "3": "クールダウン：メンバーごとに 5 秒です。"
+        }
+      },
+      "lyrics": {
+        "title": "/lyrics コマンド：Discord で曲の歌詞を表示、同期表示にも対応",
+        "description": "/lyrics で、Bypass が再生中の曲の歌詞、または名前で指定した任意の曲の歌詞を表示できます。同期された歌詞の曲では、1 行ずつ追従するライブ表示が使えます。",
+        "summary": "今再生中の曲、または名前で指定した任意の曲の歌詞。",
+        "intro": {
+          "0": "`/lyrics` は、サーバーで Bypass が再生している曲の歌詞を表示します。曲名を指定すると、何も再生していなくてもその曲を検索します。フッターには歌詞の提供元サービスが表示されます。",
+          "1": "再生中の曲に同期された歌詞がある場合、返信に「ライブ歌詞」ボタンが表示されます。これを開くと、歌われている行、その前の行、次の 2 行が曲の再生に合わせて表示されます。曲が一時停止中も表示され、曲が変わるか停止すると終了します。"
+        },
+        "options": {
+          "query": "検索する曲名です。200 文字まで。省略すると今再生中の曲になります。",
+          "private": "True にすると、歌詞は自分だけに表示されます。"
+        },
+        "examples": {
+          "0": "今再生中の曲の歌詞を投稿します。同期された歌詞がある場合は、その下に「ライブ歌詞」ボタンが表示されます。",
+          "1": "その曲を名前で検索します。何も再生していなくても動作します。",
+          "2": "/lyrics と同じですが、返信は自分だけに表示されます。"
+        },
+        "permissions": {
+          "0": "サーバーでは「歌詞」ルールに従います。デフォルトでは全員が使えます。管理者は Web ダッシュボードの権限ページで制限できます。",
+          "1": "Bypass を Discord アカウントに追加すると、`/lyrics` は DM やボットが参加していないサーバーでも使えます。その場合は曲名を指定します。",
+          "2": "ライブ表示を開いたメンバー、または「メッセージの管理」権限を持つメンバーだけが、その停止ボタンを押せます。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "歌詞のライブ表示はサーバーごとに1つだけです。新しく開くと、前のライブ表示は終了します。ライブ表示は2時間後にも自動で停止します。",
+          "1": "同期歌詞が長さの異なるバージョンの曲に合わせて作られている場合、ライブ表示には歌詞がずれる可能性があると表示されます。",
+          "2": "非常に長い歌詞は、1つのDiscordメッセージに収まるように切り詰められます。",
+          "3": "曲当てゲームの実行中は、再生中の曲の歌詞は表示されません。",
+          "4": "クールダウン：メンバーごとに4秒です。"
+        },
+        "dashboard": "Webダッシュボードには歌詞の表示画面はありません。Discordでは、プレイヤーの「歌詞」ボタン（`/nowplaying`）で、再生中の曲について`/lyrics`と同じ内容を表示できます。"
+      },
+      "effects": {
+        "title": "/effectsコマンド：ベースブースト、ナイトコア、8Dなど",
+        "description": "Bypassの/effectsの全オプション：ベースブーストのレベル、ナイトコア、ヴェイパーウェイブ、8D、カラオケ、ローファイなど、エフェクトの重ね方、一覧表示、解除の方法です。",
+        "summary": "音楽に適用するオーディオエフェクト：ベースブースト、ナイトコア、8Dなど。",
+        "intro": {
+          "0": "`/effects`は、ボイスチャンネルにいる全員に聞こえる音楽の音を変更します。ベースブーストやナイトコアから8Dオーディオやカラオケまで、13種類のエフェクトがあります。それぞれがサブコマンドになっており、`/effects nightcore`でナイトコアをオンにし、もう一度実行するとオフになります。",
+          "1": "エフェクトは重ねて使えるため、ベースブーストと8Dを同時に使えます。ただし、ナイトコアとヴェイパーウェイブは速度を反対方向に変えるため、一方をオンにすると他方はオフになります。また、同時に有効になるベースブーストのレベルは1つだけです。`/effects list`で有効なエフェクトを確認し、`/effects clear`で全て解除できます。エフェクトのオン・オフを切り替えると、操作したメンバーの名前とともにチャンネルでお知らせされます。"
+        },
+        "subcommands": {
+          "bassboost": {
+            "description": "ベースブーストです。レベルを指定しない場合は「中」に設定され、「オフ」で解除されます。",
+            "options": {
+              "level": "ベースのレベルです。"
+            }
+          },
+          "nightcore": {
+            "description": "再生が速くなり、音程が高くなります。ヴェイパーウェイブはオフになります。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "vaporwave": {
+            "description": "再生が遅くなり、音程が低くなります。ナイトコアはオフになります。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "8d": {
+            "description": "音が自分の周りを回るように聞こえます。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "karaoke": {
+            "description": "ボーカルを抑えます。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "lofi": {
+            "description": "わずかに遅く、低く、広がりのある音になります。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "tremolo": {
+            "description": "音量が揺らぎます。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "vibrato": {
+            "description": "音程が揺らぎます。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "pulsator": {
+            "description": "音が左右の耳の間で脈打つように移動します。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "haas": {
+            "description": "ステレオの広がりが大きくなります。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "surrounding": {
+            "description": "サラウンドサウンドです。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "reverse": {
+            "description": "音声を逆再生します。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "distortion": {
+            "description": "強く大きな歪みです。",
+            "options": {
+              "enabled": "Trueでエフェクトをオン、Falseでオフにします。省略すると切り替えます。"
+            }
+          },
+          "list": {
+            "description": "有効になっているフィルターを表示します。"
+          },
+          "clear": {
+            "description": "すべてのエフェクトをオフにします。"
+          }
+        },
+        "examples": {
+          "0": "ベースブーストを「高」に設定し、他のレベルがあれば置き換えます。",
+          "1": "ナイトコアをオンにします。すでにオンだった場合はオフにします。ヴェイパーウェイブがオンだった場合はオフになります。",
+          "2": "現在の状態に関係なく、8Dがオンになるようにします。",
+          "3": "すべてのエフェクトを解除します。"
+        },
+        "permissions": {
+          "0": "初期設定では全員が使用できます。サーバーの「エフェクト」ルールに従います。Webダッシュボードの権限ページで、管理者はDJまたは管理者のみに制限したり、特定のロールやメンバーを許可・拒否したりできます。サーバーの管理者は常に使用できます。",
+          "1": "ルールをまだ一度も保存していないサーバーでは、`/settings djrole`でDJロールを設定すると、DJのみが使用できるようになります。ボットと同じボイスチャンネルに1人だけでいるメンバーはDJとみなされます。管理者がこの設定をオフにしない限りは、この扱いになります。",
+          "2": "Bypassと同じボイスチャンネルに参加している必要があります。",
+          "3": "何かが再生中である必要があります。"
+        },
+        "premium": "不要です。すべてのエフェクトは無料です。",
+        "limits": {
+          "0": "`/effects list`は、フィルターを内部名で表示します。歪みはearrapeと表示され、ベースのレベルはbassboost_low、bassboost、bassboost_highと表示されます。"
+        },
+        "dashboard": "Webダッシュボードのプレイヤーには、そのうち8つのスイッチがあります。ベースブースト、ナイトコア、ヴェイパーウェイブ、8D、カラオケ、トレモロ、ビブラート、ローファイです。プレイヤーのベースブーストのスイッチは「中」のレベルを使用します。"
+      },
+      "volume": {
+        "title": "/volumeコマンド：音楽ボットの音量を変更",
+        "description": "/volumeで、Bypassの再生音量を0からサーバーの上限までの範囲で設定または確認します。変更できるユーザー、初期の音量、プレイヤーのボタンについても説明します。",
+        "summary": "再生音量を確認または設定します。",
+        "intro": {
+          "0": "`/volume`は、ボイスチャンネルにいる全員に対してBypassの再生音量を設定します。0から、サーバーの上限（管理者が下げない限り100）までの数字を指定すると、変更がすぐに適用されます。数字を指定せずに実行すると、現在の音量が表示されます。",
+          "1": "音量は現在のセッションに紐づきます。新しいセッションは、サーバーの初期音量（管理者が`/settings volume`で別の値を設定しない限り80）で始まります。プレイヤー（`/nowplaying`）の音量ボタンでは、10ずつ音量を変更できます。"
+        },
+        "options": {
+          "volume": "新しい音量です。0からサーバーの上限までの値を指定します。省略すると現在の音量を表示します。"
+        },
+        "examples": {
+          "0": "現在の音量を返信します。",
+          "1": "聴いている全員の音量を50%に設定します。",
+          "2": "上限が70のサーバーでは：拒否され、返信に許可された範囲が表示されます。"
+        },
+        "permissions": {
+          "0": "デフォルトでは全員が使えます。サーバーの「音量」ルールに従います。Web ダッシュボードの権限ページで、管理者が DJ または管理者のみに制限したり、特定のロールやメンバーの使用を許可・拒否したりできます。サーバー管理者は常に使用できます。",
+          "1": "これまでルールを保存していないサーバーでは、`/settings djrole` で DJ ロールを設定すると DJ 限定になります。ボイスチャンネルで Bypass と二人きりのメンバーは、管理者がオフにしない限り DJ として扱われます。",
+          "2": "Bypass と同じボイスチャンネルに参加している必要があります。",
+          "3": "Bypass でセッションが開始されている必要があります。"
+        },
+        "premium": "必要ありません。",
+        "limits": {
+          "0": "最大値はデフォルトで 100 です。管理者は `/settings volume max:` で下げることができ、その値はプレイヤーのボタンとダッシュボードのスライダーの上限にもなります。",
+          "1": "新しいセッションのデフォルト値は 80 です。`/settings volume default:` で設定できます。"
+        },
+        "dashboard": "Web ダッシュボードのプレイヤーには音量スライダーがあり、サーバーの最大値までに制限されます。"
+      },
+      "queue": {
+        "title": "/queue コマンド：次に再生される曲を確認する",
+        "description": "/queue で Bypass の再生キューを表示します。再生中の曲、次に再生される曲、各曲を追加したユーザー、合計の長さ、ループと自動再生の状態を確認できます。",
+        "summary": "再生中の曲と待機中の曲を、1 ページ 10 曲で表示します。",
+        "intro": {
+          "0": "`/queue` はチャンネルにキューを投稿します。再生中の曲は現在の再生位置とともに表示され、その後に待機中の曲が 1 ページ 10 曲ずつ並びます。各行には曲の長さと追加したメンバーが表示され、自動再生で追加された曲には ♾️ が付きます。",
+          "1": "フッターには、キューに入っている曲数、合計の長さ、ループや自動再生がオンかどうかが表示されます。ページボタンと更新ボタンはそのメッセージで引き続き使えるため、コマンドを再実行しなくても表示を更新できます。リストの番号は、`/jump`、`/remove`、`/move` で使う位置です。"
+        },
+        "options": {
+          "page": "最初に開くページ番号（1 から）。各ページには 10 曲が表示されます。"
+        },
+        "examples": {
+          "0": "キューの最初のページを表示します。",
+          "1": "3 ページ目（21〜30 曲目）を開きます。最後のページを超える番号を指定すると、最後のページが表示されます。"
+        },
+        "permissions": {
+          "0": "ボットが応答できるチャンネルであれば、誰でも使用できます。キューを読み取るだけです。"
+        },
+        "premium": "必要ありません。",
+        "limits": {
+          "0": "何かが再生中、またはキューに入っている必要があります。",
+          "1": "クールダウン：メンバーごとに 3 秒です。"
+        },
+        "dashboard": "Web ダッシュボードのプレイヤーページには、各ボットのキューと各曲の再生開始予定時刻が表示されます。曲をドラッグして並べ替えたり、削除したり、特定の曲へ移動したりできます。"
+      },
+      "loop": {
+        "title": "/loop コマンド：曲またはキュー全体をリピートする",
+        "description": "Bypass の /loop コマンドで、現在の曲またはキュー全体をリピートしたり、リピートをオフにしたりできます。リピートモードが自動再生やプレイヤーのボタンとどのように連動するかも説明します。",
+        "summary": "この曲をリピートする、キュー全体をリピートする、またはリピートをオフにします。",
+        "intro": {
+          "0": "`/loop` はリピートを制御します。「この曲」は、現在の曲が終わるたびに同じ曲を再生します。「キュー全体」は、最後の曲の再生後にリストを最初から再生します。「オフ」は通常の再生に戻り、各曲が 1 回ずつ再生されます。",
+          "1": "モードを指定せずに実行すると、オフ、この曲、キュー全体、再びオフの順にモードを切り替えられます。プレイヤーのループボタン（`/nowplaying`）も同じ順序で切り替わります。ループモードがオンの間は、自動再生で関連曲が追加されず、プレイヤーと `/queue` のフッターに現在のモードが表示されます。"
+        },
+        "options": {
+          "mode": "リピートモードです。省略すると次のモードに切り替わります。"
+        },
+        "examples": {
+          "0": "モードを変更するまで、現在の曲をリピートします。",
+          "1": "次のモードに切り替えます（例：オフからこの曲へ）。",
+          "2": "通常の再生に戻ります。各曲が 1 回ずつ再生されます。"
+        },
+        "permissions": {
+          "0": "デフォルトでは全員が使えます。サーバーの「ループと自動再生」ルールに従います。Web ダッシュボードの権限ページで、管理者が DJ または管理者のみに制限したり、特定のロールやメンバーの使用を許可・拒否したりできます。サーバー管理者は常に使用できます。",
+          "1": "これまでルールを保存していないサーバーでは、`/settings djrole` で DJ ロールを設定すると DJ 限定になります。ボイスチャンネルで Bypass と二人きりのメンバーは、管理者がオフにしない限り DJ として扱われます。",
+          "2": "Bypass と同じボイスチャンネルに参加している必要があります。",
+          "3": "何かが再生中である必要があります。"
+        },
+        "premium": "必要ありません。",
+        "limits": {
+          "0": "ループモードがオンの間、自動再生による追加は一時停止します。"
+        },
+        "dashboard": "Web ダッシュボードのプレイヤーにはループボタンがあり、オフ、キュー全体、この曲の順に切り替えられます。"
+      },
+      "shuffle": {
+        "title": "/shuffle コマンド：再生キューをシャッフルする",
+        "description": "/shuffle で、Bypass のキューに待機中の曲をランダムな順序に並べ替えます。何が変わるのか、誰が使えるのか、プレイヤーからシャッフルする方法を説明します。",
+        "summary": "待機中の曲をランダムな順序に並べ替えます。",
+        "intro": {
+          "0": "`/shuffle` は、キューで待機中の曲をランダムな順序に並べ替えます。再生中の曲はそのまま再生され、その後に続く曲だけが並べ替えられます。長いプレイリストを追加した後に使うと、トラック順どおりに再生されるのを避けられます。",
+          "1": "シャッフルは一度きりの並べ替えで、モードではありません。後から追加された曲は通常どおり末尾に入り、必要なときに何度でも実行できます。応答にはシャッフルしたユーザー名が表示されるため、チャンネルの全員が並び順が変わった理由を把握できます。プレイヤーのシャッフルボタン（`/nowplaying`）も同じ動作をします。"
+        },
+        "examples": {
+          "0": "再生中の曲の後にある曲すべてに、新しいランダムな位置が割り当てられます。現在の曲は中断されません。",
+          "1": "/play でプレイリストを追加した直後に実行すると、現在の曲が終わった後、そのプレイリストがランダムな順序で再生されます。"
+        },
+        "permissions": {
+          "0": "デフォルトでは全員が使えます。サーバーの「並べ替えと削除」ルールに従います。Web ダッシュボードの権限ページで、管理者が DJ または管理者のみに制限したり、特定のロールやメンバーの使用を許可・拒否したりできます。サーバー管理者は常に使用できます。",
+          "1": "これまでルールを保存していないサーバーでは、`/settings djrole` で DJ ロールを設定すると DJ 限定になります。ボイスチャンネルで Bypass と二人きりのメンバーは、管理者がオフにしない限り DJ として扱われます。",
+          "2": "Bypass と同じボイスチャンネルに参加している必要があります。",
+          "3": "Bypass でセッションが開始されている必要があります。"
+        },
+        "premium": "必要ありません。",
+        "limits": {
+          "0": "プレイヤーのシャッフルボタンは、キューに 2 曲以上ある場合に使えます。"
+        },
+        "dashboard": "Web ダッシュボードのプレイヤーとキュー一覧には、どちらにもシャッフルボタンがあります。"
+      },
+      "skip": {
+        "title": "/skip コマンド：現在の曲をスキップする",
+        "description": "/skip で Bypass の再生中の曲をスキップします。誰がスキップできるのか、リクエストしたユーザーが自分の曲をスキップする方法、代わりに /voteskip を使うべき場面を説明します。",
+        "summary": "再生中の曲をスキップします。",
+        "intro": {
+          "0": "`/skip` は再生中の曲を終了し、キューの次の曲を開始します。オプションはありません。一度に複数曲先へ進むには、`/queue` で確認した位置を指定して `/jump` を使います。",
+          "1": "スキップはサーバーのスキップルールに従います。デフォルトでは全員がスキップできます。管理者がスキップを DJ に限定した場合でも、通常、メンバーは自分が追加した曲をスキップできます。それ以外の人は `/voteskip` で投票を開始できます。プレイヤーのスキップボタン（`/nowplaying`）も同じルールに従います。応答にはスキップしたユーザー名が表示されます。"
+        },
+        "examples": {
+          "0": "キューの次の曲が始まり、応答にスキップしたユーザー名が表示されます。",
+          "1": "自動再生がオフの状態で最後の曲をスキップすると、再生が終了します。自動再生がオンの場合は、そこで追加された関連曲が再生されます。"
+        },
+        "permissions": {
+          "0": "デフォルトでは全員が使えます。サーバーの「スキップ」ルールに従います。Web ダッシュボードの権限ページで、管理者が DJ または管理者のみに制限したり、特定のロールやメンバーの使用を許可・拒否したりできます。サーバー管理者は常に使用できます。",
+          "1": "これまでルールを保存していないサーバーでは、`/settings djrole` で DJ ロールを設定すると DJ 限定になります。ボイスチャンネルで Bypass と二人きりのメンバーは、管理者がオフにしない限り DJ として扱われます。",
+          "2": "ダッシュボードのハウスルール「リクエストした人は自分の曲をスキップ・削除できる」（既定で有効）では、DJ権限が必要なスキップであっても、追加した曲をメンバーがスキップできます。",
+          "3": "Bypassと同じボイスチャンネルに参加している必要があります。",
+          "4": "Bypassでセッションが実行中である必要があります。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "スキップが許可されていないメンバーは、管理者が投票スキップをオフにしていなければ `/voteskip` を使えます。"
+        },
+        "dashboard": "Webダッシュボードのプレイヤーにはスキップボタンがあり、キューの一覧からどの曲へも直接移動できます。"
+      },
+      "voteskip": {
+        "title": "/voteskip コマンド：チャンネルで投票してスキップ",
+        "description": "Bypassでの /voteskip の仕組み：リスナーが投票し、十分な賛成が集まると曲がスキップされます（既定では半数）。投票できる人と、管理者が必要な割合を変更する方法について説明します。",
+        "summary": "再生中の曲をスキップするための投票を開始または参加します。",
+        "intro": {
+          "0": "`/voteskip` を使うと、聴いている人たちが一緒に曲をスキップするかどうかを決められます。Bypassのボイスチャンネルにいる各メンバーは曲ごとに1回投票でき、十分な票が集まった時点で曲がスキップされます。各投票はチャンネルに投稿され、2/3 のように現在の票数が表示されます。",
+          "1": "必要な票数はリスナー数に対する割合で、小数点以下は切り上げられます。既定は半数なので、チャンネルに5人いれば3票でスキップされます。ボットはリスナーに含まれません。これにより、サーバーではDJだけが `/skip` を使えるようにしつつ、誰も聴きたくない曲をほかの全員が飛ばせるようになります。"
+        },
+        "examples": {
+          "0": "3人が聴いている場合、2票が必要です。1票目で 1/2 と表示され、2票目で曲がスキップされます。",
+          "1": "ボットと2人きりの場合は1票で十分で、すぐに曲がスキップされます。",
+          "2": "同じメンバーが同じ曲にもう一度投票しても、受け付けられません。"
+        },
+        "permissions": {
+          "0": "`/skip` を使えないメンバーを含め、ボットのボイスチャンネルにいる全員が投票できます。",
+          "1": "「スキップ」ルールの拒否リスト（名前またはロール）に含まれるメンバーは投票できません。",
+          "2": "管理者は、Webダッシュボードの権限ページにある「ハウスルール」で、投票スキップをオフにしたり、必要なリスナーの割合を変更したりできます。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "何かが再生中である必要があり、ボットのボイスチャンネルに参加している必要があります。"
+        },
+        "dashboard": "投票はDiscord上で行われます。ダッシュボードの権限ページで、投票スキップのオン・オフと必要なリスナーの割合（10%〜100%）を設定できます。"
+      },
+      "nowplaying": {
+        "title": "/nowplaying コマンド：ボタン付きのライブプレイヤー",
+        "description": "/nowplaying を使うと、Bypassのプレイヤーをチャットの最下部に表示できます。曲名、進行状況、音量、ループの状態を表示し、一時停止、スキップ、ループなどのボタンが付きます。",
+        "summary": "ライブプレイヤーとそのボタンをチャットの最下部に表示します。",
+        "intro": {
+          "0": "`/nowplaying` は、再生中の曲のプレイヤーを投稿します。タイトル、アーティスト、長さ、リクエストした人、進行状況バー、音量、ループと自動再生の状態、キュー内の次の曲が表示されます。Bypassはサーバーごとにプレイヤーのメッセージを1つだけ保持するため、このコマンドは既存のメッセージを削除してチャットの最下部に移動させます。チャットがスクロールされて見えなくなったときに便利です。",
+          "1": "プレイヤーは新しい曲ごとに再投稿されます（チャンネルの最後のメッセージのままである場合を除く）。一時停止、音量やキューの変更があると編集されます。ボタンを使うと、ボイスチャンネルにいる人はコマンドを入力せずに音楽を操作できます。前の曲、再生/一時停止、スキップ、停止、ループ、シャッフル、音量の上下、自動再生があります。さらに3つのボタンはサーバー内のどこからでも使えます。「キュー」はキューをあなただけに表示し、「歌詞」は歌詞を取得し、「保存」は曲をDMに送ります。"
+        },
+        "examples": {
+          "0": "プレイヤーをチャットの最下部に投稿し、前のプレイヤーを削除します。",
+          "1": "曲当てゲーム中は拒否されます。プレイヤーが答えを明かしてしまうためです。ゲーム終了後に再び表示されます。"
+        },
+        "permissions": {
+          "0": "誰でもプレイヤーを投稿できます。",
+          "1": "操作ボタンは、ボットのボイスチャンネルにいるメンバーのみ使用でき、各ボタンはその操作に対するサーバーのルール（スキップ、音量、ループと自動再生など）に従います。歌詞ボタンは歌詞ルールに従います。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "音量ボタンは10ずつ変化し、サーバーの上限までです。",
+          "1": "停止すると自動再生もオフになり、ラジオも終了します。24/7が有効な場合は音楽がクリアされますが、ボットはチャンネルに残ります。",
+          "2": "再生中のお知らせをオフにしている場合（`/settings behavior`）、新しい曲ごとのプレイヤーの投稿は行われませんが、`/nowplaying` では引き続き投稿されます。",
+          "3": "クールダウン：メンバーごとに5秒です。"
+        },
+        "dashboard": "Webダッシュボードのプレイヤーページには、サーバー内の各Bypassボットについて同じ情報がライブで表示され、再生、シーク、音量、ループ、自動再生、エフェクトの操作ができます。"
+      },
+      "autoplay": {
+        "title": "/autoplay コマンド：キューの後も音楽を再生",
+        "description": "/autoplay でBypassの自動再生をオンにすると、キューが空になっても関連する曲が再生され続けます。曲の選ばれ方と、サーバーの既定にする方法について説明します。",
+        "summary": "キューが空になったあとも関連する曲を再生し続けます。",
+        "intro": {
+          "0": "自動再生をオンにすると、キューが空になってもBypassは停止しません。キュー内の最後の曲が始まるとすぐに、再生中の曲のYouTubeミックスから関連する曲を用意するため、途切れることがありません。この方法で選ばれた曲は、`/queue` で ♾️ と表示され、プレイヤーには「自動再生で選択」と表示されます。",
+          "1": "すでに再生された曲やセッション内で待機中の曲はスキップされ、1分未満または12分を超える曲は除外されるため、2時間のコンピレーションがミックスに混ざることはありません。`/autoplay` は現在のセッションを変更します。サーバー内のすべての新しいセッションで自動再生を初期状態にするには、default:True を追加してください。"
+        },
+        "options": {
+          "enabled": "True で自動再生をオン、False でオフにします。省略すると切り替えます。",
+          "default": "True にすると、この設定を新しいセッションのサーバー既定としても保存します。サーバー管理権限が必要です。"
+        },
+        "examples": {
+          "0": "現在のセッションの自動再生をオンまたはオフに切り替えます。",
+          "1": "今すぐ自動再生をオンにし、サーバー内のすべての新しいセッションでも有効にします。",
+          "2": "オフにし、キューで待機中の自動再生の曲を削除します。`/radio` のセッションも終了します。"
+        },
+        "permissions": {
+          "0": "既定では全員が使用できます。サーバーの「ループと自動再生」ルールに従い、Webダッシュボードの権限ページで管理者がDJ限定または管理者限定にしたり、特定のロールやメンバーを許可・拒否したりできます。サーバー管理者は常に実行できます。",
+          "1": "まだルールが保存されていないサーバーでは、`/settings djrole` でDJロールを設定するとDJ限定になります。ボットのボイスチャンネルに自分だけがいるメンバーはDJとして扱われます。管理者がこれをオフにしない限りです。",
+          "2": "default オプションにはサーバー管理権限が必要です。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "ループモードがオンの間は、関連する曲は追加されません。",
+          "1": "default:True を指定しない場合、変更は現在のセッションの間だけ有効です。",
+          "2": "SoundCloud、Spotify、その他のソースの曲は、ミックスを見つけるためにYouTubeと照合されます。"
+        },
+        "dashboard": "Webダッシュボードのプレイヤーには、ボットごとの自動再生スイッチがあり、ダッシュボードの設定にはサーバー既定用の自動再生スイッチがあります。"
+      },
+      "seek": {
+        "title": "/seek コマンド：曲の好きな時間へ移動",
+        "description": "/seek を使うと、Bypassが再生中の曲の任意の位置へ移動できます。使える時間の形式（1:30、90、1m30s）、制限、ダッシュボードのシークバーについて説明します。",
+        "summary": "再生中の曲の好きな時間へ移動します。",
+        "intro": {
+          "0": "`/seek` は、再生中の曲の任意の位置へ前後に移動します。時間は話すときのように書いてください。1:30、90、1m30s はいずれも曲の開始から1分30秒の位置を意味します。返信では新しい位置と、移動させた人が表示されます。",
+          "1": "1時間を超える曲では、分は省略せずに書いてください。例えば1時間15分は 75:00 です。時:分:秒の形式は理解されません。少しだけ戻りたい場合は、`/rewind` が既定で10秒戻り、`/replay` は曲を最初から再生し直します。"
+        },
+        "options": {
+          "time": "移動先：分:秒（1:30）、秒（90 または 90s）、分と秒（1m30s）、または分（2m）。"
+        },
+        "examples": {
+          "0": "1:30 へ移動します。",
+          "1": "0:45 にジャンプします。",
+          "2": "2:00 にジャンプします。",
+          "3": "4 分の曲の場合：拒否され、返信には曲の長さが表示されます。"
+        },
+        "permissions": {
+          "0": "デフォルトでは全員が使えます。サーバーの「一時停止、再開、シーク、前へ」ルールに従います。Web ダッシュボードの権限ページで、管理者は DJ または管理者のみに制限したり、特定のロールやメンバーを許可・拒否したりできます。サーバー管理者は常に実行できます。",
+          "1": "そこでルールを一度も保存していないサーバーでは、`/settings djrole` で DJ ロールを設定すると DJ 専用になります。ボットと同じボイスチャンネルに一人だけでいるメンバーは、管理者がそれを無効にしない限り DJ として扱われます。",
+          "2": "Bypass と同じボイスチャンネルに参加している必要があります。",
+          "3": "何かが再生中である必要があります。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "指定する時間は曲の終わりより前である必要があります。",
+          "1": "ライブ配信には長さがないため、シークはできません。"
+        },
+        "dashboard": "Web ダッシュボードのプレーヤーにはシークバーがあり、左右の矢印キーで 10 秒ずつ移動できます。"
+      },
+      "play-file": {
+        "title": "/play_file コマンド：ボイスでオーディオファイルを再生",
+        "description": "/play_file を使うと、Discord のボイスチャンネルで MP3、FLAC、WAV などのオーディオファイルを再生できます。対応形式、25 MB の上限、任意のタイトルについて説明します。",
+        "summary": "アップロードしたオーディオファイルを再生します。",
+        "intro": {
+          "0": "`/play_file` は、コマンドに添付したオーディオファイルを再生します。録音、自作の曲、どのストリーミングサイトにもない曲などが対象です。コマンドのファイル欄にファイルを添付して送信すると、Bypass があなたのボイスチャンネルで再生します。すでに再生中の場合はキューに追加されます。",
+          "1": "MP3、M4A、AAC、WAV、FLAC、OGG、Opus などの一般的な形式に加え、AIFF、WMA、WebM などあまり一般的でない形式も使えます。返信にはファイルの形式、サイズ、長さ、キューに入った時の位置が表示されます。ファイルは最大 25 MB まで使用できます。"
+        },
+        "options": {
+          "file": "オーディオファイル。使用できる拡張子：.mp3、.m4a、.aac、.wav、.flac、.ogg、.opus、.wma、.aiff、.ape、.ac3、.dts、.alac、.oga、.webm、.3gp、.amr、.tta、.mka、.wv、.m4b。",
+          "title": "ファイル名の代わりに返信に表示する名前。"
+        },
+        "examples": {
+          "0": "demo.mp3 をあなたのボイスチャンネルで再生するか、キューに追加し、形式、サイズ、長さを表示します。",
+          "1": "同じ操作ですが、返信にはファイル名の代わりに Friday mix と表示されます。",
+          "2": "拒否されます：オーディオファイル形式のみ受け付けます。"
+        },
+        "permissions": {
+          "0": "サーバーの「曲を追加」ルールに従います（デフォルトでは全員が使えます）。",
+          "1": "サーバーが許可しているボイスチャンネルに参加している必要があり、Bypass には「接続」と「発言」の権限が必要です。",
+          "2": "Bypass が別のボイスチャンネルの人向けに再生中の場合、拒否され、そのチャンネル名が表示されます。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "ファイルごとに 25 MB まで。",
+          "1": "サーバーのキューサイズの上限が適用されます。",
+          "2": "クールダウン：メンバーごとに 3 秒。"
+        }
+      },
+      "ai": {
+        "title": "/ai コマンド：説明文から作る AI DJ のプレイリストとラジオ",
+        "description": "雰囲気や場面を説明すると、Bypass AI DJ がそれに合わせたプレイリストやエンドレスラジオを作成します。/ai playlist と /ai radio の仕組み、1 日の上限について説明します。",
+        "summary": "AI DJ：説明文から作るプレイリストまたはエンドレスラジオ。",
+        "intro": {
+          "0": "`/ai` は AI DJ です。雰囲気、ジャンル、年代、数人のアーティスト、場面など、好きな言葉で音楽を説明すると、それに合う曲を選びます。`/ai playlist` はプレイリストを作成し、あなたのボイスチャンネルで再生を開始します。`/ai radio` は、聴いている間ずっと説明文に合う曲を選び続けます。",
+          "1": "プレイリストは、チャンネル内のカードとして表示されます。タイトル、一行の説明、最初の 20 曲までの曲名が含まれます。カードのボタンで、自分のコレクションや、サーバーのプレイリストとして保存できます。play:False の場合は、後でキューに入れるための再生ボタンが表示されます。Bypass は各曲をアーティストとタイトルで YouTube から探します。`/ai radio` は、説明文を指定した `/radio` と同じです。"
+        },
+        "subcommands": {
+          "playlist": {
+            "description": "説明文からプレイリストを作成してキューに追加します。play:False の場合は表示のみです。",
+            "options": {
+              "prompt": "音楽を説明してください：雰囲気、ジャンル、年代、アーティスト、場面など。300 文字まで。",
+              "count": "リクエストする曲数（5～50）。省略すると 20 曲です。",
+              "play": "True（デフォルト）の場合、今すぐプレイリストをキューに追加します。False の場合はカードのみ表示し、後で再生するための再生ボタンが付きます。ボイスチャンネルの外でも使えます。",
+              "next": "True の場合、キューの末尾ではなく、今再生中の曲の直後にプレイリストを追加します。何も再生していない場合は、すぐに再生を始めます。"
+            }
+          },
+          "radio": {
+            "description": "説明文に基づくエンドレスの AI ラジオ：10 曲を選んで再生し、なくなると追加を求めます。",
+            "options": {
+              "prompt": "音楽を説明してください：雰囲気、ジャンル、年代、アーティスト、場面など。300 文字まで。"
+            }
+          }
+        },
+        "examples": {
+          "0": "あなたのボイスチャンネルで、説明文に合う 20 曲をキューに追加し、その後プレイリストのカードを投稿します。",
+          "1": "カードのみを投稿し、後でキューに入れるための再生ボタンを表示します。ボイスチャンネルに参加している必要はありません。",
+          "2": "今再生中の曲の直後に、プレイリストをキューに追加します。",
+          "3": "エンドレスラジオを開始します。説明文に合う 10 曲を再生し、なくなると、既に再生した曲を避けて追加の曲を選びます。"
+        },
+        "permissions": {
+          "0": "サーバーの「曲を追加」ルールに従います（デフォルトでは全員が使えます）。play:False の場合も同様です。キューへの追加には `/play` と同じボイスチャンネルの確認が行われます。",
+          "1": "プレイリストをキューに追加するにも、ラジオを開始するにも、ボイスチャンネルに参加している必要があり、Bypass には「接続」と「発言」の権限が必要です。",
+          "2": "プレイリストのカードのボタンは誰でも押せます。「自分のコレクションに保存」は、押した人のコレクションに保存されます。「サーバーのプレイリストとして保存」には DJ ロールまたはサーバー管理者の権限が必要です。つまり、オーナー、「サーバー管理」権限、またはサーバーの管理者ロールを持つ人です。"
+        },
+        "premium": "AI DJ には、サーバーごとに 1 日あたり無料のリクエスト数があり、`/ai` と、説明文を指定した `/radio` で共有されます。返信には残りの回数が表示され、カウントは毎日 00:00 UTC にリセットされます。AI DJ が応答できなかったリクエストはカウントされません。プレミアム（Founder ティア、サポートサーバーのブースト、または `/premium link` で連携したサーバー）を利用すると、1 日の上限が上がり、AI ラジオをより多くのバッチで続けられます。",
+        "limits": {
+          "0": "AI DJ の提案から重複した曲は除外されるため、プレイリストは指定した曲数より少し短くなることがあります。",
+          "1": "プレイリストはキューの空きスペースにしか入りません。キューがいっぱいの場合は拒否されます。",
+          "2": "AI ラジオが割り当てバッチを使い切ると、曲のラジオと同様に、YouTube の関連曲で再生を続けます。",
+          "3": "ボットを再起動するとカードのボタンは動作しなくなり、6 時間後に期限切れになることもあります。その場合はプレイリストを作り直してください。",
+          "4": "コレクションが 50 件に達した場合、またはサーバーのプレイリストが 50 件に達した場合は保存に失敗します。",
+          "5": "サーバーで「曲当てゲーム」が進行中の間は動作しません。",
+          "6": "クールダウン：メンバーごとに 10 秒。"
+        }
+      },
+      "guess": {
+        "title": "/guess コマンド：ボイスで遊ぶ曲当てゲーム",
+        "description": "/guess で Discord のボイスチャンネルで曲当てゲームを遊べます。30 秒のプレビュー、ラウンドごとに 4 つの回答、早く答えるほど高得点です。ラウンド、ジャンル、ルールについて説明します。",
+        "summary": "ボイスチャンネルで遊ぶ、30 秒プレビューの曲当てゲーム。",
+        "intro": {
+          "0": "`/guess start` で、あなたのボイスチャンネルが音楽クイズの会場になります。各ラウンドでは曲の 30 秒プレビューが再生され、それぞれ曲名とアーティスト名を持つ 4 つの回答ボタンが表示されます。最初に正解したプレイヤーがそのラウンドの勝者です。早く答えるほど得点が高く、すぐに正解すると 100 点、ブザーぎりぎりでも 50 点です。",
+          "1": "不正解を選ぶと、次のラウンドまで回答できなくなります。ラウンドは、最初の正解が出たとき、25 秒が経過したとき、またはボイスチャンネルの全員が不正解を選んだときに終了します。その後、正解と現時点の得点が表示され、数秒後に次の曲が始まります。最後のラウンドの後、Bypass が最終得点と勝者を投稿します。曲とそのプレビューは Deezer のチャートやプレイリストから取得され、フォールバックとして iTunes を使用します。"
+        },
+        "subcommands": {
+          "start": {
+            "description": "ボイスチャンネルでゲームを開始します。ラウンドは、コマンドを実行したチャンネルに投稿されます。",
+            "options": {
+              "rounds": "当てる曲の数です。3から15まで指定できます。省略時は5です。",
+              "genre": "再生する音楽のジャンルです。省略時はトップヒットです。"
+            }
+          },
+          "stop": {
+            "description": "ゲームを途中で終了し、最終スコアを投稿します。"
+          }
+        },
+        "examples": {
+          "0": "トップヒットの5ラウンド。ゲームの開始を告知してから数秒後に、最初の曲が再生されます。",
+          "1": "80年代ヒットの10ラウンド。",
+          "2": "ゲームを終了します。進行中のラウンドの答えが表示され、最終スコアが投稿されます。"
+        },
+        "permissions": {
+          "0": "誰でもゲームを開始できます。Web ダッシュボードの権限ルールはこのコマンドには適用されません。",
+          "1": "ボイスチャンネルに参加している必要があります。Bypass がサーバーで音楽を再生中の場合、ゲームは開始できません。先に `/stop` で音楽を停止してください。24/7 機能によって Bypass が別のボイスチャンネルに接続している場合は、そのチャンネルからゲームを開始してください。",
+          "2": "Bypass には、ボイスチャンネルでのチャンネルを見る、接続、発言の権限と、テキストチャンネルでのメッセージ送信権限が必要です。",
+          "3": "回答できるのは、ゲームのボイスチャンネルにいるメンバーだけです。",
+          "4": "ゲームを停止できるのは、ゲームを開始したメンバーか、サーバー管理権限を持つメンバーだけです。停止するには `/guess stop` または「ゲームを停止」ボタンを使用します。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "サーバーごとに同時に進行できるゲームは1つです。",
+          "1": "ゲーム中は、`/play`、`/skip`、`/volume`、`/effects`、`/stop` などの音楽コマンドは使用できません。`/nowplaying` も使用できず、再生中の曲の歌詞は非表示になります。",
+          "2": "ボイスチャンネルの全員が退出した場合、Bypass が切断された場合、またはプレビューの再生が止まった場合は、ゲームは途中で終了します。",
+          "3": "ジャンルに十分な曲数がある場合、各ラウンドで異なるアーティストの曲が使われます。",
+          "4": "ゲームが終了すると、Bypass はボイスチャンネルから退出します。ただし 24/7 がオンの場合は接続したままとなり、ループモードとエフェクトの設定が元に戻されます。",
+          "5": "ゲームのラウンドは `/history` に保存されません。",
+          "6": "ゲームはボットのメモリ上に保持されます。再起動後は、ゲームのボタンを押すとゲームが終了していることが通知されるだけです。",
+          "7": "クールダウン：メンバーごとに5秒です。"
+        }
+      },
+      "history": {
+        "title": "/history コマンド：最近サーバーで再生された曲",
+        "description": "/history を使うと、過去30日間にサーバーで Bypass が再生した曲を確認できます。特定のメンバーのリクエストだけを表示したり、一覧から曲をもう一度再生したりできます。",
+        "summary": "過去30日間にこのサーバーで再生された曲です。もう一度再生できます。",
+        "intro": {
+          "0": "`/history` は、Bypass がサーバーで再生した曲を新しい順に一覧表示します。1ページに10曲表示されます。各行には曲の長さ、リクエストしたメンバー、再生された時期が表示され、自動再生で選ばれた曲には ♾️ が付きます。ユーザーオプションでメンバーを選ぶと、そのメンバーがリクエストした曲だけを表示できます。",
+          "1": "一覧の下にある「もう一度再生」メニューを使うと、曲をキューに追加し直せます。ページから1曲以上を選択すると、あなたがリクエストしたものとして、あなたのボイスチャンネルのキューに追加されます。ページボタンと更新ボタンは、ボットの再起動後もメッセージ上で動作するため、後からでも利用できます。曲の履歴は30日間保存されます。"
+        },
+        "options": {
+          "user": "このメンバーがリクエストした曲だけを表示します。"
+        },
+        "examples": {
+          "0": "サーバーで最近再生された曲を、新しい順に1ページ10曲ずつ表示します。",
+          "1": "過去30日間に Alex がリクエストした曲だけを表示します。",
+          "2": "「もう一度再生」メニューで3曲を選ぶと、あなたのボイスチャンネルのキューに追加されます。確認メッセージはあなたにだけ表示されます。"
+        },
+        "permissions": {
+          "0": "誰でも履歴を見ることができ、メッセージ上のボタンとメニューも誰でも使えます。",
+          "1": "「もう一度再生」は、サーバーの「曲を追加」ルール（初期設定では全員）に従い、`/play` と同じボイスチャンネルのチェックが行われます。Bypass が参加できるボイスチャンネルにいる必要があります。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "過去30日間の最新100回分の再生まで表示されます。",
+          "1": "リピート再生中の曲（`/loop` の この曲）は、ループごとではなく1件として表示されます。",
+          "2": "曲当てゲームのラウンドは保存されません。",
+          "3": "「もう一度再生」では、`/play` と同様に、サーバーのキューの最大数、曲の長さの上限、重複のルールが曲ごとに適用されます。曲当てゲームの実行中は「もう一度再生」を使用できません。",
+          "4": "ボットのデータベースに接続できない場合は、現在履歴を利用できないことが通知されます。",
+          "5": "クールダウン：メンバーごとに3秒です。"
+        },
+        "dashboard": "Web ダッシュボードの各ボットのプレーヤーページには「最近再生した曲」の一覧があります。サーバーで直近に再生された8曲が表示され、それぞれにそのボットの「もう一度再生」ボタンがあります。"
+      },
+      "setup": {
+        "title": "/setup コマンド：約1分でBypassをセットアップ",
+        "description": "/setup を使うと、約1分でBypassをセットアップできます。音楽を操作できる人、DJ ロール、言語、チャンネルを選び、変更内容を確認して、7日以内であれば元に戻せます。",
+        "summary": "クイックセットアップ：音楽を操作できる人、DJ ロール、言語、コマンドが使えるチャンネルを設定します。",
+        "intro": {
+          "0": "`/setup` は、Bypass をサーバーに追加したときに特に重要な設定を、約1分で順番に案内します。案内はサーバー管理者だけに表示されるメッセージで行われます。プリセット（フレンド、コミュニティ、DJ のみ）を選び、プリセットによっては DJ ロールを選択します。さらに Bypass の返信言語と、コマンドを任意のチャンネルで使うか特定のチャンネルだけで使うかを決めます。「適用」を押すまで何も保存されず、最後の画面に変更される設定がすべて表示されます。",
+          "1": "フレンドでは全員がすべての操作を行え、自動再生もオンのままです。コミュニティでは全員が曲を追加でき、スキップ投票も行えます（リスナーの半数の賛成が必要です）。音量、キュー、エフェクト、停止は DJ だけが操作でき、重複する曲はブロックされ、10分を超える曲は受け付けられません。DJ のみでは、曲の追加を含むすべての操作が DJ 限定になりますが、歌詞は全員が見られます。急いでいる場合は「推奨設定を使用して完了」を押すと、Bypass が提案するプリセットの要約画面に移動します。提案されるのは、30人を超えるサーバーで、すでに使用中の DJ ロールがある（そのロールが存在し、誰かが持っている）場合はコミュニティ、それ以外はフレンドです。",
+          "2": "同じクイックセットアップは、Bypass がサーバーに参加したときに投稿される歓迎メッセージの「⚡ クイックセットアップ」ボタンからも、Web ダッシュボードのページからも利用できます。適用した内容は7日以内であれば元に戻せます。"
+        },
+        "examples": {
+          "0": "セットアップが非公開で開きます。「コミュニティ」を選び、一覧から DJ ロールを選択します。言語とチャンネルはそのままにすると、要約に変更される設定が表示されます。「適用」を押して保存します。",
+          "1": "最初の画面で「推奨設定を使用して完了」を押すと、言語とチャンネルを変えずに、提案された設定の要約画面に移動します。そのあと「適用」を押します。",
+          "2": "セットアップから7日以内であれば、最初の画面に「前回のセットアップを元に戻す」が表示されます。これを押すと、設定と権限がセットアップ前の状態に戻ります。"
+        },
+        "permissions": {
+          "0": "初期設定では「サーバー管理」権限が必要です（この権限はDiscordでコマンドに設定されており、管理者は「サーバー設定」の「連携」で、誰がこのコマンドを使えるかを変更できます）。他のメンバーには表示されません。",
+          "1": "Bypass は、Web ダッシュボードで誰が設定を変更できるかを決める「設定」の権限ルールも確認します。このルールを満たさないメンバーには、歓迎メッセージの「クイックセットアップ」ボタンを押した人も含め、サーバー管理者だけがセットアップを実行できるという非公開のお知らせが届きます。",
+          "2": "セットアップを開始したメンバーだけが、そのボタンを使用できます。10分間クリックがないとメッセージは無効になります。最初からやり直すには `/setup` をもう一度実行してください。"
+        },
+        "premium": "不要です。",
+        "limits": {
+          "0": "「適用」を押すまで何も保存されません。セットアップの内容が現在の設定と同じ場合、「適用」を押しても何も変わらず、以前の元に戻す機能も引き続き利用できます。",
+          "1": "設定を変更できるユーザー、許可リストと拒否リスト、ブロックしたユーザー、24/7 モード、各 Bypass ボットが使用できるボイスチャンネルは変更されません。DJ ロールも削除されません。選んだロールは既存のロールに追加され、上限は25件です。",
+          "2": "開始時の音量は、フレンドでは80、その他のプリセットでは70です。サーバーの最大音量を超えることはありません。",
+          "3": "DJ が必要なプリセットなのに DJ ロールがない場合や、選んだロールを持つメンバーがいない場合は、「適用」の前に警告が表示されます。警告があっても「適用」はブロックされません。",
+          "4": "チャンネルの手順では、テキストチャンネルとアナウンスチャンネルが一覧に表示されます。Bypass が閲覧または投稿できないチャンネルを選ぶと、その旨が表示され、以前の選択が維持されます。サーバー管理権限を持つメンバーには、この制限は適用されません。",
+          "5": "言語の一覧には、よく使われる言語と「各メンバーの Discord 言語」が表示されます。すべての言語は `/settings language` で選べます。",
+          "6": "元に戻す操作は1段階だけ戻せます。直前のセットアップ前の状態をすべて復元し、そのあとに設定が変更されていた場合は警告します。7日間利用できます。",
+          "7": "クールダウン：メンバーごとに3秒。"
+        },
+        "dashboard": "Web ダッシュボードの /servers/'<'server id>/setup にも同じクイックセットアップがあります。同じ3つのプリセット、適用前の同じ確認画面、同じ7日間の元に戻す機能を使えます。"
+      }
+    }
+  },
+  "common": {
+    "skipToContent": "コンテンツへスキップ",
+    "language": "言語",
+    "cookies": {
+      "title": "Cookie",
+      "body": "Google アナリティクスと Microsoft Clarity を使用して、どのページが Bypass の発見や利用に役立っているかを把握しています。Cookie は、同意いただいた場合にのみ設定されます。",
+      "details": "Cookie の詳細",
+      "accept": "同意する",
+      "reject": "拒否",
+      "settings": "Cookie の設定"
+    }
+  },
+  "dash": {
+    "format": {
+      "justNow": "たった今",
+      "minutesAgo": "{count, number} 分前",
+      "hoursAgo": "{count, number} 時間前",
+      "yesterday": "昨日",
+      "daysAgo": "{count, plural, other {# 日前}}",
+      "minutes": "{count, number} 分",
+      "hours": "{count, number} 時間"
+    },
+    "shell": {
+      "loading": "読み込み中",
+      "homeLabel": "Bypass のサーバー",
+      "switchServer": "サーバーを切り替え",
+      "yourServers": "あなたのサーバー",
+      "noServers": "Bypass が導入されているサーバーはまだありません。",
+      "addToServer": "サーバーに Bypass を追加",
+      "sections": "セクション",
+      "searchSongs": "曲を検索するか、リンクを貼り付け",
+      "addSong": "曲を追加",
+      "sendFeedback": "フィードバックを送る",
+      "feedback": "フィードバック",
+      "account": "アカウント",
+      "allSections": "すべてのセクション",
+      "close": "閉じる",
+      "tabs": {
+        "fleet": "フリート",
+        "player": "プレーヤー",
+        "permissions": "権限",
+        "settings": "設定",
+        "releases": "リリース",
+        "activity": "アクティビティ",
+        "servers": "サーバー",
+        "collections": "コレクション",
+        "premium": "プレミアム"
+      },
+      "hints": {
+        "fleet": "すべてのボット、再生中の曲、その場所",
+        "player": "再生中、キュー、コントロール",
+        "permissions": "音楽を操作できるユーザー",
+        "settings": "制限、チャンネル、言語",
+        "releases": "フォロー中のアーティストの新曲",
+        "activity": "再生された曲と変更内容"
+      },
+      "menu": {
+        "profile": "プロフィール",
+        "collections": "コレクション",
+        "releases": "リリース",
+        "premium": "プレミアム",
+        "ownBots": "あなたのボット",
+        "help": "ヘルプ",
+        "signOut": "サインアウト"
+      }
+    },
+    "servers": {
+      "title": "あなたのサーバー",
+      "status": {
+        "loadFailed": "サーバーを読み込めませんでした",
+        "demo": "デモサーバー · {onAir, plural, other {# 再生中}} · ログインすると自分のサーバーが表示されます",
+        "withBypass": "{count, plural, other {# 台に Bypass を導入済み}}",
+        "onAir": "{count, plural, other {# 台が再生中}}",
+        "canAdd": "{count, plural, other {# 台に追加できます}}"
+      },
+      "errors": {
+        "noAnswer": "Discord から応答がありませんでした",
+        "expired": "Discord のサインインの有効期限が切れました"
+      },
+      "error": {
+        "title": "Discord からサーバー一覧を取得できませんでした",
+        "body": "{error}。サーバーや設定に問題はありません。このページでリストを読み取れなかっただけです。数秒後にもう一度お試しいただくか、繰り返す場合は再度サインインしてください。",
+        "retry": "再試行",
+        "signInAgain": "再度サインイン"
+      },
+      "listLabel": "Bypass が導入されたサーバー",
+      "add": {
+        "title": "Bypass を追加",
+        "lede": "サーバー管理権限があり、まだ Bypass が導入されていないサーバーです。"
+      }
+    },
+    "gate": {
+      "back": "サーバー一覧に戻る",
+      "loading": "ビルボードを読み込んでいます",
+      "error": {
+        "title": "このビルボードを開けません",
+        "body": "{error}。このサーバーのメンバーであり、Bypass がサーバーに参加している必要があります。Bypass を追加したばかりの場合は、数秒お待ちください。",
+        "retry": "再試行"
+      },
+      "missing": {
+        "title": "Bypass はまだ {name} に参加していません",
+        "thisServer": "このサーバー",
+        "blocked": "ブラウザが Discord のウィンドウをブロックしました。下のボタンから開き、「認証」を選択してください。",
+        "opened": "Discord で「続ける」、次に「認証」の順に進めてください。Bypass が参加するとすぐにこのページでビルボードが開き、続いて追加のステージを選択できます。",
+        "intro": "ここから {name} のプレーヤー、キュー、権限を操作するには Bypass を追加してください。参加するとこのページでビルボードが開きます。",
+        "waiting": "Bypass の参加を待っています",
+        "openDiscord": "Discord を開く",
+        "openAgain": "Discord を再度開く",
+        "add": "{name} に Bypass を追加",
+        "noPermission": "Bot の追加には {name} で「サーバーの管理」権限が必要です。この権限を持つ方が Bypass を追加すると、このページが開けるようになります。",
+        "checkAgain": "再確認"
+      }
+    },
+    "toast": {
+      "dismiss": "閉じる"
+    },
+    "addSong": {
+      "title": "ラインナップに追加",
+      "close": "閉じる",
+      "stage": "ステージ",
+      "idle": "待機中",
+      "voiceChannel": "ボイスチャンネルで開く",
+      "placeholder": "曲名、アーティスト、または YouTube / Spotify / SoundCloud のリンク",
+      "searchLabel": "曲を検索するか、リンクを貼り付け",
+      "add": "追加",
+      "addLink": "リンクを追加",
+      "addTrack": "{title} を追加",
+      "searching": "検索中…",
+      "searchFailed": "検索に失敗しました",
+      "hint": "検索するには 2 文字以上入力するか、リンクを貼り付けてください。<kbd>Enter</kbd> キーを押すと最初の結果を追加します。",
+      "link": "リンク",
+      "added": "{label} → {stage}",
+      "openingIn": "{channel} で開いています",
+      "addFailed": "その曲を追加できませんでした"
+    },
+    "fleet": {
+      "title": "フリート",
+      "summary": {
+        "onAir": "{count, plural, other {# 台が再生中}}",
+        "bench": "{count, plural, other {# 台が待機中}}",
+        "missing": "{count, plural, other {# 台がこのサーバーにありません}}"
+      },
+      "link": {
+        "live": "ライブ",
+        "polling": "更新中",
+        "connecting": "接続中",
+        "liveHint": "更新はリアルタイムで届きます",
+        "pollingHint": "ライブ接続が切れました。数秒ごとに更新しています"
+      },
+      "followNow": "今すぐ追従",
+      "addToQueue": "キューに追加",
+      "failed": "操作に失敗しました",
+      "fail": {
+        "move": "その曲を移動できませんでした",
+        "previous": "前の曲に戻せませんでした",
+        "resume": "再開できませんでした",
+        "pause": "一時停止できませんでした",
+        "skip": "スキップできませんでした",
+        "skipto": "その曲にジャンプできませんでした",
+        "remove": "その曲を削除できませんでした"
+      },
+      "status": {
+        "notInServer": "このサーバーには参加していません",
+        "offAir": "放送停止中",
+        "bench": "待機中",
+        "voice": "ボイス",
+        "listening": "{channel} · {count, plural, other {# 人が聴いています}}",
+        "listeningMine": "{channel} · {count, plural, other {# 人が視聴中}} · あなたのチャンネル"
+      },
+      "more": {
+        "title": "その他のステージ",
+        "coming": "Bypass で近日対応",
+        "freeTitle": "最大 4 ステージまで無料",
+        "body": "それぞれ別のボイスチャンネルで再生できる追加の Bypass Bot を準備中です。リリース時にこの列に表示されます。"
+      },
+      "missing": {
+        "title": "{guild} に参加していません",
+        "body": "{name} を招待すると、同時に別のボイスチャンネルで再生できます。<code>/play</code> は引き続きすべてのステージに対応します。",
+        "compactBody": "{name} を招待すると、{guild} で同時に別のボイスチャンネルを使えます。",
+        "invite": "{name} を招待"
+      },
+      "offline": {
+        "title": "放送停止中",
+        "body": "{name} は現在応答していません。再接続すると、ステージは自動的に復帰します。",
+        "compactBody": "{name} が現在応答していません。復帰すると、ステージは自動的に戻ります。"
+      },
+      "bench": {
+        "title": "待機中",
+        "waiting": "{channel} で待機中です。",
+        "idle": "待機中です。",
+        "homeSet": "設定でホームチャンネルが設定されています。",
+        "sendIt": "曲と一緒に任意のボイスチャンネルへ送ってください。",
+        "start": "ここで音楽を開始",
+        "startShort": "音楽を開始"
+      },
+      "nowOn": "{stage}で再生中: {author}の「{title}」",
+      "timeLeft": "残り {time}",
+      "yourChannel": "あなたのチャンネル",
+      "queueEnd": {
+        "addSongs": "曲の追加",
+        "ends": "キューが終了しました。",
+        "autoplayOn": "自動再生がオンです。似た曲が続きます。",
+        "autoplayOff": "自動再生がオフのため、ステージは静かになります。"
+      },
+      "transport": {
+        "previous": "前へ",
+        "resume": "再開",
+        "pause": "一時停止",
+        "skip": "スキップ"
+      },
+      "upcoming": {
+        "actions": "{title} の操作",
+        "playNow": "今すぐ再生",
+        "playNext": "次に再生",
+        "remove": "キューから削除"
+      },
+      "strip": {
+        "plays": "{count, plural, one {回} other {回}}再生",
+        "listened": "再生済み",
+        "requesters": "{count, plural, one {リクエスト者} other {リクエスト者}}",
+        "loading": "過去30日間を読み込んでいます…",
+        "activityLabel": "アクティビティ（過去30日間）",
+        "last30": "過去30日間"
+      },
+      "compact": {
+        "next": "次は <b>{title}</b>",
+        "queued": "{count, plural, other {# 曲が待機中}} · <clock>{time}</clock> に終了"
+      }
+    },
+    "invites": {
+      "banner": {
+        "label": "未参加のステージ",
+        "welcomeTitle": "Bypassがラインナップに加わりました",
+        "emptyStages": "{count, plural, other {空きステージ #件}}",
+        "welcomeBody": "{names} も追加すると、{server} では同時に最大 {channels, plural, other {#つのボイスチャンネル}} で音楽を再生できます。Discordではボットを1つずつ追加する必要があるため、{count, plural, other {それぞれ}}の手順をご案内します。",
+        "body": "{names}は、{server}にはまだ参加していません。追加のBypassはそれぞれ独自のボイスチャンネルで、他のBypassと同時に再生します。",
+        "notInServer": "このサーバーには参加していません",
+        "addOne": "{name} を追加",
+        "addAll": "不足しているステージを追加",
+        "notNow": "今はしない",
+        "hideLabel": "別のステージが不足するまで非表示",
+        "hide": "非表示"
+      },
+      "ticket": {
+        "pending": "未参加",
+        "live": "Discord で参加中",
+        "next": "次に追加",
+        "added": "サーバーに参加済み",
+        "skipped": "スキップ済み"
+      },
+      "run": {
+        "doneAdded": "{names}が{server}に参加しました。/playは引き続きすべてのステージで使えます。",
+        "doneNone": "{server}には何も追加されませんでした。",
+        "doneSkipped": "{names}はスキップされました。いつでもラインナップから{count, plural, other {招待}}できます。",
+        "stalled": "{name}の確認を長時間待ちましたが、完了しなかったため停止しました。認証が済んだら再度確認するか、スキップしてください。",
+        "blocked": "ブラウザーが Discord のウィンドウをブロックしました。ボタンから開いて{name}を認証すると、このページは自動的に次へ進みます。",
+        "next": "次: {name}。",
+        "lastInNext": "{last}が参加しました。次: {name}。",
+        "checking": "Discord のウィンドウが閉じられました。{name}が参加したかを確認しています…",
+        "closed": "{name}が参加する前に Discord のウィンドウが閉じられました。",
+        "waiting": "Discord の{where, select, window {ウィンドウ} other {タブ}}で{name}を認証してください。参加が完了すると、このページは自動的に次へ進みます（{server}）。",
+        "titleOneAdded": "{name}を追加しました",
+        "titleAllAdded": "すべてのステージを追加しました",
+        "titleSomeAdded": "{total}件中{added}件を追加しました",
+        "titleAddingOne": "{name}を追加中",
+        "titleAdding": "ステージを追加中",
+        "step": "<n>{total}</n>件中<n>{step}</n>件目",
+        "done": "完了",
+        "stop": "停止",
+        "listLabel": "追加するステージ",
+        "openFor": "{name}のために Discord を開く",
+        "checkAgain": "再確認",
+        "openAgain": "Discord を再度開く",
+        "skip": "{name}をスキップ"
+      }
+    },
+    "live": {
+      "loadServerFailed": "このサーバーを読み込めませんでした",
+      "loadFailed": "読み込めませんでした",
+      "requestFailed": "リクエストに失敗しました（{status}）"
+    }
+  },
+  "feedback": {
+    "trigger": "フィードバックを送る",
+    "newTab": "（新しいタブで開きます）",
+    "dialog": {
+      "title": "フィードバックを送る",
+      "lede": "アイデア、バグ報告、嬉しいお言葉は、Bypass を開発しているチームに直接届きます。",
+      "kindLegend": "内容の種類",
+      "kinds": {
+        "idea": "アイデア",
+        "bug": "バグ",
+        "praise": "称賛",
+        "other": "その他"
+      },
+      "messageLabel": {
+        "idea": "アイデアの内容",
+        "bug": "何が起きましたか？",
+        "praise": "気に入っている点は何ですか？",
+        "other": "メッセージ"
+      },
+      "messagePlaceholder": {
+        "idea": "サーバーでの Bypass をさらに良くするには、どんな機能があるとよいでしょうか？",
+        "bug": "何をしたら、何が起き、どうなると期待していましたか？該当するコマンドやページも教えてください。",
+        "praise": "機能、印象に残った場面など、何でもどうぞ。",
+        "other": "質問、ご意見、その他なんでもどうぞ。"
+      },
+      "remaining": "残り {count, plural, other {# 文字}}",
+      "contactLabel": "返信先（任意）",
+      "contactHint": "返信をご希望の場合は、Discord のユーザー名またはメールアドレス",
+      "quoteLabel": "ユーザー名を伏せて、Bypass のウェブサイトで引用されることを許可します",
+      "submit": "フィードバックを送信",
+      "sending": "送信中…",
+      "cancel": "キャンセル",
+      "close": "閉じる",
+      "tooShort": "{min, plural, other {# 文字以上}}で入力してください。",
+      "networkError": "送信できませんでした。接続を確認して、もう一度お試しください。",
+      "doneTitle": "ありがとうございます、受け付けました",
+      "doneBody": "すべてのメッセージに目を通しています。すぐに相談したい場合やサポートが必要な場合は、サポートサーバーからご連絡いただくのが最も早い方法です。",
+      "doneLink": "サポートサーバーに参加",
+      "doneClose": "完了"
+    },
+    "nps": {
+      "question": "Bypassを友達におすすめする可能性はどのくらいですか？",
+      "low": "おすすめしない",
+      "high": "ぜひおすすめしたい",
+      "scoreLabel": "10点中{score}点",
+      "dismiss": "アンケートを閉じる",
+      "reasonLabel": "主な理由は何ですか？",
+      "reasonHint": "任意",
+      "send": "送信",
+      "sending": "送信中…",
+      "skip": "スキップ",
+      "failed": "送信できませんでした。もう一度お試しいただくか、スキップしてください。",
+      "close": "閉じる",
+      "thanks": {
+        "promoter": "ありがとうございます！top.ggで簡単なレビューを書いていただけますか？",
+        "passive": "ありがとうございます。今後の開発の参考にさせていただきます。",
+        "detractor": "ご期待に沿えず申し訳ありません。サポートサーバーで詳しくお聞かせいただければ、確認いたします。"
+      },
+      "review": "top.ggでレビューする",
+      "support": "サポートサーバーを開く",
+      "later": "あとで"
+    }
+  },
+  "landing": {
+    "client": {
+      "header": {
+        "primaryNav": "メイン",
+        "mobileNav": "モバイル",
+        "home": "Bypass ホーム",
+        "nav": {
+          "features": "機能",
+          "commands": "コマンド",
+          "install": "導入",
+          "support": "サポート",
+          "dashboard": "ダッシュボード"
+        },
+        "patreonNewTab": "Patreon（新しいタブで開きます）",
+        "newTab": "（新しいタブで開きます）",
+        "addToDiscord": "Discordに追加",
+        "openMenu": "メニューを開く",
+        "closeMenu": "メニューを閉じる",
+        "siteMenu": "サイトメニュー"
+      },
+      "faq": {
+        "title": "よくある質問にお答えします。",
+        "subtitle": "再生ボタンを押す前にサーバーオーナーからよく寄せられる質問です。",
+        "supportCta": "サポートサーバーに参加",
+        "items": {
+          "add": {
+            "question": "Bypassをどのように自分のDiscordサーバーに追加しますか？",
+            "answer": "このページの「Discordに追加」をクリックしてください。Discordからサーバーを選択し、ボットを承認するよう求められます。そのサーバーで「サーバーを管理」権限が必要です。"
+          },
+          "free": {
+            "question": "Bypassは本当に無料ですか？",
+            "answer": "はい。YouTubeからの音楽再生、キュー管理、音量調整、歌詞表示、主要なすべてのコマンドは期間の制限なく無料でご利用いただけます。プレミアム機能は任意で、Patreonを通じて解放できます。"
+          },
+          "founder": {
+            "question": "Founderとしてどのようなプレミアム機能が使えますか？",
+            "answer": "Founderには、ボットがチャンネルに常駐する24時間モード、サーバーが曲の長さを制限していても最後まで再生される曲、Bypassを使用するすべてのサーバーでの特典、そしてサポートサーバーのFounderロールが付与されます。"
+          },
+          "patreon": {
+            "question": "Patreon連携はどのように機能しますか？",
+            "answer": "Patreonでサブスクリプションに登録し、Patreonの設定でDiscordアカウントを連携してください。Bypassはパトロンのステータスを自動で同期し、プレミアム機能を解放します。アップグレードしたいサーバーで /premium link を実行してください。"
+          },
+          "founderLimit": {
+            "question": "なぜFounderプランは50枠に制限されているのですか？",
+            "answer": "Founderプランは、月額3ドルの価格が永久に固定される初期サポーター向けのプランです。Bypassの今後の開発を一緒に形作る初期サポーターの小さなコミュニティを維持するため、50枠に限定しています。"
+          },
+          "multiServer": {
+            "question": "複数のサーバーでボットを使用できますか？",
+            "answer": "はい。無料版はBypassが追加されたすべてのサーバーで動作します。プレミアムはお使いのDiscordアカウントに紐づき、/premium link でサーバーとリンクできます。"
+          },
+          "languages": {
+            "question": "Bypassはどの言語に対応していますか？",
+            "answer": "Bypassは英語、スペイン語、フランス語、ドイツ語、日本語、韓国語、中国語、ポルトガル語、ロシア語、アラビア語を含む28言語に対応しています。各メンバーは自分のDiscordの言語でボットを表示でき、サーバー管理者は /language で全員向けに一つの言語を選択できます。"
+          },
+          "noAudio": {
+            "question": "ボットが音声を再生しません。どうすればよいですか？",
+            "answer": "ボイスチャンネルにボットが接続して発言できること、そして /play を実行する前にご自身がボイスチャンネルに参加していることを確認してください。それでも無音のままの場合は、/stop を実行してから再度 /play を実行するか、サポートサーバーで質問してください。"
+          }
+        }
+      },
+      "commands": {
+        "title": "コマンド一覧。",
+        "lede": "Bypassが対応するすべてのスラッシュコマンドです。名前で検索するか、カテゴリーから探せます。",
+        "searchLabel": "コマンドを検索",
+        "searchPlaceholder": "コマンドを検索…",
+        "clearSearch": "検索をクリア",
+        "filterByCategory": "カテゴリーで絞り込む",
+        "matches": "「{query}」の検索結果：{count, plural, other {#件}}",
+        "badges": {
+          "new": "NEW",
+          "premium": "PREMIUM",
+          "admin": "ADMIN"
+        },
+        "howToUseCommand": "{command}の使い方",
+        "howToUse": "使い方",
+        "typeUsage": "ボットが読み取れるテキストチャンネルで <code>{usage}</code> と入力します。",
+        "joinVoiceFirst": "先にボイスチャンネルに参加してください。",
+        "premiumFounder": "Patreonの Founder メンバーシップが必要です。",
+        "premiumAccess": "プレミアム：Founder メンバー、サポートサーバーのブースター、または投票後12時間は誰でも利用できます。",
+        "needsAdmin": "「サーバーの管理」権限、または設定された管理者ロールが必要です。",
+        "fullGuide": "{command}の詳しいガイド",
+        "empty": {
+          "signal": "// シグナルなし",
+          "title": "コマンドが見つかりません",
+          "body": "このカテゴリには、該当する検索結果がありません。",
+          "reset": "フィルターをリセット"
+        },
+        "notesTitle": "エンジニアのメモ",
+        "tips": {
+          "quickPlay": {
+            "title": "クイック再生",
+            "body": "任意のチャンネルで <code>/play 曲名</code> と入力すると、すぐに再生が始まります。"
+          },
+          "buttons": {
+            "title": "ボタン操作",
+            "body": "コマンドを入力する代わりに、再生中のメッセージにあるトランスポートボタンをご利用ください。"
+          },
+          "stackFilters": {
+            "title": "フィルターの組み合わせ",
+            "body": "フィルターは組み合わせて使えます。<code>/effects bassboost</code> と <code>/effects 8d</code> を一緒に試してみてください。"
+          }
+        }
+      }
+    },
+    "newTab": "（新しいタブで開きます）",
+    "addToDiscord": "Discordに追加",
+    "browseCommands": "コマンドを見る",
+    "joinSupport": "サポートサーバーに参加",
+    "footer": {
+      "blurb": "スタジオ品質のDiscord音楽ボット。強力なキュー管理、最大256kbpsの音声、充実したWebダッシュボードを搭載。永久に無料でご利用いただけます。",
+      "poweredBy": "Spotify検索とYouTubeダウンロードは<link>{provider}</link>の提供です",
+      "communityLinks": "コミュニティリンク",
+      "discordSupport": "Discordサポートサーバー",
+      "githubRepo": "GitHubリポジトリ（新しいタブで開きます）",
+      "patreon": "Patreon（新しいタブで開きます）",
+      "product": "製品",
+      "features": "機能",
+      "commands": "コマンド",
+      "installGuide": "導入ガイド",
+      "premium": "プレミアム",
+      "compare": "比較",
+      "alternatives": "代替サービス",
+      "support": "サポート",
+      "discordServer": "Discordサーバー",
+      "status": "ステータス",
+      "sendFeedback": "フィードバックを送る",
+      "reportBug": "不具合を報告",
+      "sourceCode": "ソースコード（MIT）",
+      "copyright": "© {year} Bypass · Discordコミュニティのために制作",
+      "legal": "法務",
+      "privacy": "プライバシーポリシー",
+      "terms": "利用規約"
+    },
+    "hero": {
+      "title": "会場を満たす、<br></br>スタジオの音。",
+      "lede": "Bypassは、Discord向けのスタジオ品質の音楽ボットです。最大256kbpsの音声、即時のキュー追加、YouTubeとSpotifyからのプレイリスト、重ねて使えるオーディオフィルター、そしてサーバー全体で操作できるWebダッシュボードを備えています。",
+      "exploreFeatures": "機能を見る",
+      "atAGlance": "ひと目でわかる",
+      "facts": {
+        "audio": "最大<num>256kbps</num>の音声",
+        "commands": "{count, plural, other {<num>#</num>個のスラッシュコマンド}}",
+        "effects": "{count, plural, other {<num>#</num>個のオーディオエフェクト}}",
+        "free": "<word>無料</word>で追加"
+      },
+      "live": {
+        "label": "リアルタイムの数値",
+        "servers": "{count, plural, other {<num>{value}</num>サーバー}}",
+        "members": "{count, plural, other {<num>{value}</num>人のメンバー}}",
+        "songsPlayed": "{count, plural, other {<num>{value}</num>曲の再生}}",
+        "hoursListened": "{count, plural, other {<num>{value}</num>時間の再生}}",
+        "liveStatus": "稼働状況",
+        "offline": "ステータス：オフライン"
+      },
+      "voice": {
+        "liveChannels": "{count, plural, other {<num>{value}</num>個のボイスチャンネルで配信中}}",
+        "liveListeners": "{count, plural, other {現在<num>{value}</num>人が視聴中}}",
+        "recordChannels": "同時に最大<num>{value}</num>個のボイスチャンネル",
+        "recordListeners": "同時に最大<num>{value}</num>人が視聴"
+      },
+      "caption": "<lead>コマンドではなく、ボタンで操作。</lead>再生するたびに、一時停止、スキップ、ループ、シャッフル、音量、歌詞のボタンが付いたプレイヤーパネルが表示されます。<code>/nowplaying</code>で、パネルをチャットの一番下に呼び戻せます。"
+    },
+    "nowPlaying": {
+      "description": "DiscordのBypassプレイヤーパネル：M83の「Midnight City」を再生中、2分30秒経過。256kbpsのOpusで送信され、前の曲、一時停止、スキップ、停止、キュー、ループ、シャッフル、音量、オートプレイ、歌詞、保存のボタンがあります。",
+      "channel": "music",
+      "used": "<user>{name}</user>が<command>/nowplaying</command>を使用",
+      "timestamp": "今日 {time}",
+      "nowPlaying": "▶ 再生中",
+      "meta": "{artist} · <code>{length}</code> · リクエスト <mention>@{user}</mention>",
+      "state": "🔊 音量 80% · 🎚️ Opus 256 kbps",
+      "upNext": "次の曲：{title}（ほか{count}曲）",
+      "poweredBy": "⚡ 提供：<link>{host}</link>",
+      "buttons": {
+        "lyrics": "歌詞",
+        "save": "保存"
+      }
+    },
+    "features": {
+      "title": "サーバーが実際に使うすべての操作。",
+      "lede": "不要なコマンドはありません。各モジュールは、コミュニティが一緒に音楽を聴くために作られています。速く、予測どおりに、そして大音量で。",
+      "new": "新着",
+      "items": {
+        "multiSource": {
+          "title": "マルチソース再生",
+          "description": "YouTube、Spotify、SoundCloud、Apple Music、Deezerの楽曲を再生できます。Spotify、Apple Music、Deezerの楽曲は、YouTube Musicで照合した公式アルバムの音源で再生されます。"
+        },
+        "playlists": {
+          "title": "プレイリスト対応",
+          "description": "YouTube、Spotify、Apple Music、Deezerのプレイリストやアルバムを、カバーアートとともに丸ごと追加できます。"
+        },
+        "charts": {
+          "title": "Spotifyチャート",
+          "description": "Spotifyの今日のTop 50、72か国のViral 50、またはGlobalのチャートを、コマンド1つでボイスチャンネルに再生できます。"
+        },
+        "filters": {
+          "title": "オーディオフィルター",
+          "description": "ベースブースト、ナイトコア、8Dオーディオ、ヴェイパーウェイブ、トレモロなど。ライブ配信に重ねて適用できます。"
+        },
+        "queue": {
+          "title": "キュー管理",
+          "description": "シャッフル、並べ替え、移動、入れ替え、逆順、重複の削除などキューを自在に操作できます。"
+        },
+        "autoplay": {
+          "title": "自動再生とラジオ",
+          "description": "キューが終わると、関連する曲が再生され続けます。1曲から終わりのないラジオ局を始めることもできます。"
+        },
+        "volume": {
+          "title": "音量調整",
+          "description": "0から100まで細かく音量を調整できます。管理者はサーバー全体のデフォルト値と上限を設定できます。"
+        },
+        "nowPlaying": {
+          "title": "再生中",
+          "description": "各曲の下にライブプレーヤーカードを表示。一時停止、スキップ、ループ、シャッフル、音量、自動再生、キュー、歌詞のボタンは期限切れになりません。"
+        },
+        "lyrics": {
+          "title": "歌詞表示",
+          "description": "曲の歌詞をDiscord内で表示します。再生中の曲に合わせて一緒に歌えます。"
+        },
+        "languages": {
+          "title": "{count, plural, other {# 言語}}対応",
+          "description": "英語、スペイン語、日本語、フランス語、アラビア語を含む{count, plural, other {# 言語}}で完全にローカライズされています。"
+        },
+        "songStats": {
+          "title": "楽曲統計",
+          "description": "任意の楽曲について、Spotifyの再生回数、アーティストの月間リスナー数、BPM、キー、作詞者、プロデューサー、次の公演情報を確認できます。"
+        },
+        "premium": {
+          "title": "プレミアム機能",
+          "description": "Patreonでのサポートにより、より高いビットレート、カスタムアイデンティティ、限定機能が利用できるようになります。"
+        }
+      }
+    },
+    "comparison": {
+      "title": "Bypassの比較。",
+      "lede": "現在も稼働している3つの音楽ボットを、各サービスが公開している情報をもとにBypassと比較します。",
+      "caption": "Discordの音楽ボットを、サーバーごとの無料ボット数、有料プラン、Web機能、公表されている音質で比較",
+      "bot": "ボット",
+      "checked": "{date} 時点で確認 · <sources>ソース</sources> · <full>比較の全文</full>"
+    },
+    "compareData": {
+      "notStated": "記載なし",
+      "columns": {
+        "freeBots": {
+          "label": "サーバーあたりの無料ボット数",
+          "hint": "同じサーバーの異なるボイスチャンネルで同時に再生できる、別々のボットの数です。"
+        },
+        "paidFrom": {
+          "label": "有料プランの料金",
+          "hint": "掲載されている最安値（USD、税込前）です。"
+        },
+        "web": {
+          "label": "Web での利用"
+        },
+        "audio": {
+          "label": "公表されている音質",
+          "hint": "提供元が公表している数値のみを掲載しています。"
+        },
+        "alwaysOn": {
+          "label": "24時間モード",
+          "hint": "全員が退出した後も、ボイスチャンネルに残り続けます。"
+        },
+        "sources": {
+          "label": "掲載されている音楽ソース"
+        },
+        "servers": {
+          "label": "サーバー",
+          "hint": "確認日時点の Discord App Directory の数値です。Bypass は稼働中のサーバー数です。"
+        }
+      },
+      "bots": {
+        "bypass": {
+          "cells": {
+            "freeBots": "{count}（Bypass と Bypass 2〜{count}）",
+            "paidFrom": "USD {price}/月（Founder、Patreon にて）",
+            "web": "各ボットのライブプレイヤーとキューを備えたダッシュボード、視覚的な権限設定、すべての設定項目",
+            "audio": "128 kbps。Premium、投票、またはサポートサーバーのブーストで最大 256 kbps",
+            "alwaysOn": "Founder またはサポートサーバーのブーストで利用可能。投票後は 12 時間",
+            "sources": "YouTube、YouTube Music、Spotify、SoundCloud、Apple Music、Deezer、音声ファイル",
+            "servers": "約 25（ステータスページでリアルタイムに確認可能）"
+          },
+          "fit": "複数のボイスチャンネルで音楽を再生し、ブラウザから操作したいサーバーに適しています。無料ボットは {count} 台、ダッシュボードでは各ボットのライブプレイヤーとキューを確認でき、コマンドを使わずに権限を確認・変更できます。Premium、投票、またはサポートサーバーのブーストを利用すると、音質は 128 kbps から最大 256 kbps になります。",
+          "notes": {
+            "freeBots": "サーバーごとに {count} 台のボットを無料で利用できます。Bypass に加え、Bypass 2、3、4 があります。それぞれが独自のボイスチャンネルと独自のキューで再生します。",
+            "dashboard": "Web ダッシュボードでは、サーバー内のすべてのボットのライブプレイヤーとキューを確認できます。また、誰が何をできるかを示す権限エディターと、すべてのサーバー設定に対応しています。",
+            "audio": "音声は 128 kbps で配信されます。Premium（Founder プラン、月額 USD {price}、枠 {spots}）、投票、またはサポートサーバーのブーストで、最大 256 kbps に向上します。",
+            "languages": "このボットは {languages} 言語に対応しています。",
+            "small": "Bypass は新しく小規模なボットです。2026 年 11 月時点で約 25 サーバーに導入されています。コードは MIT ライセンスのもと GitHub で公開されています。"
+          }
+        },
+        "jockie-music": {
+          "cells": {
+            "freeBots": "4（Patreon のブーストでさらに増加）",
+            "paidFrom": "USD 5/月（Patreon、ブースト 5 件）",
+            "web": "リスニング統計を表示できる Web ダッシュボード",
+            "alwaysOn": "サーバーでブースト 5 件が必要",
+            "sources": "Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、20,000 以上のラジオ局、直接の音声リンク",
+            "servers": "1,040 万"
+          },
+          "fit": "この表で最大のボットで、Discord の App Directory によると約 1,040 万サーバーに導入されています。Tidal、Bandcamp、Twitch、20,000 以上のラジオ局など、掲載ソースも最も多くなっています。",
+          "notes": {
+            "fourBots": "無料ボット 4 台が一体となって動作します。同じプレフィックスに応答し、1 台が使用中のときは次のボットが参加します。",
+            "boosts": "Premium は Patreon のブーストを通じて利用できます。月額 USD 5 のプランではブースト 5 件が付与されます。サーバーでは、ブースト 2 件でオーディオフィルターが、5 件で 4 台のボットすべてと 1 台のプレミアムボットに 24 時間モードが開放されます。",
+            "sources": "FAQ には、Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、直接の音声リンク、20,000 以上のラジオ局が掲載されています。",
+            "permissions": "DJ ロールなどの権限は、専用の権限コマンドで設定します。",
+            "dashboard": "サイトからダッシュボードへのリンクがあり、Patreon の各プランではそこでリスニング統計を確認できると説明されています。",
+            "servers": "Discord の App Directory では 1,040 万サーバーに導入されています。"
+          }
+        },
+        "uzox": {
+          "cells": {
+            "freeBots": "4（サーバープランで Pro ボットを追加可能）",
+            "paidFrom": "USD 3.99/月（Pro User）",
+            "web": "Web ダッシュボード",
+            "alwaysOn": "サーバープランが必要",
+            "sources": "Spotify、Apple Music、Deezer、Tidal、YouTube",
+            "servers": "546,000"
+          },
+          "fit": "無料ボットも 4 台あり、さらに無料のラジオ局と曲当てクイズも利用できます。導入サーバーは約 546,000 です。",
+          "notes": {
+            "fourBots": "無料ボット 4 台（uzox と他 3 台）が、それぞれ独自のボイスチャンネルで動作します。サーバープランでは Pro ボットが 3〜6 台追加されます。",
+            "free": "無料機能：音楽再生、キュー（最大 300 曲）、自動再生、ラジオ局、曲当てクイズ、キューの保存。",
+            "pro": "Pro User（月額 USD 3.99〜）では、オーディオフィルター、14 バンドのイコライザー、歌詞、テキスト読み上げが利用できます。サーバープランでは 24 時間モードと Pro ボットが追加され、300 曲のキュー上限も解除されます。",
+            "plans": "FAQ には、プランの管理と解約は Web ダッシュボードから行うと記載されています。",
+            "servers": "Discord の App Directory では 546,000 サーバーに導入されています。"
+          }
+        },
+        "green-bot": {
+          "cells": {
+            "paidFrom": "USD 2/月（Pro）、USD 3.50/月（サーバーごと）",
+            "web": "Web ダッシュボード、Web プレイヤー、Discord アクティビティ（すべて無料）",
+            "audio": "Pro は「より高い音質」と掲載しているが、ビットレートの記載なし",
+            "alwaysOn": "Pro Server またはカスタムボットが必要",
+            "servers": "146 万"
+          },
+          "fit": "誰でも無料で使える Web プレイヤーと Discord アクティビティがあり、同じボットでレベル、チケット、プレゼント企画も利用できます。この表の中で最も安い有料プランも備えています。",
+          "notes": {
+            "allInOne": "オールインワンのボットです。音楽に加え、レベル、チケット、プレゼント企画、ウェルカムメッセージを Web ダッシュボードから設定できます。",
+            "webPlayer": "Web プレイヤーと Discord アクティビティは同じ無料プレイヤーで、歌詞も同期表示されます。ボイスチャンネルにいる全員に変更が同時に反映されます。",
+            "plans": "Pro（月額 USD 2）はオーディオフィルターを追加し、より高い音質をうたっています。Pro Server（月額 USD 3.50）はサーバー全体に 24 時間モードを追加します。独自の名前とアイコンを使えるカスタムボットは月額 USD 7.50 です。",
+            "servers": "Discord の App Directory では 146 万サーバーに導入されています。"
+          }
+        }
+      },
+      "bypassCaveat": "Bypassは新しく小規模で、2026年11月時点でサーバー数は約25です。比較した4つのボットの中で最も運用実績が短いです。",
+      "retired": {
+        "fredboat": {
+          "status": "2026年6月に提供終了",
+          "notes": {
+            "retired": "FredBoatチームは2026年6月2日、公式サブレディットで FredBoat の提供終了を発表しました。",
+            "site": "確認時、fredboat.comはエラー（HTTP 522）を返しました。"
+          }
+        },
+        "hydra": {
+          "status": "2023年2月以降、音楽機能なし",
+          "notes": {
+            "removed": "Hydraは、YouTubeの法務チームからの通知を受けて、2023年2月7日にすべての音楽機能を削除しました。",
+            "premium": "現在はプレミアムプランでレベル、ウェルカムメッセージ、リアクションロール、メッセージビルダーを提供しています。"
+          }
+        }
+      },
+      "sources": {
+        "jockieSite": "jockiemusic.com",
+        "jockieFaq": "Jockie Music よくある質問",
+        "jockiePatreon": "Patreon の Jockie Music：メンバーシップの階層",
+        "jockieDirectory": "Discord アプリディレクトリ：Jockie Music",
+        "uzoxHome": "uzox.xyz ホームページ",
+        "uzoxBots": "Uzox：サーバーに追加できる音楽ボット",
+        "uzoxPremium": "Uzox Pro のプラン",
+        "uzox247": "Uzox：24時間稼働の音楽ボット",
+        "uzoxDirectory": "Discord アプリディレクトリ：Uzox",
+        "greenHome": "green-bot.app ホームページ",
+        "greenMusic": "Green-bot：音楽機能",
+        "greenPremium": "Green-bot：Premium と Custom Bot のプラン",
+        "greenDirectory": "Discord アプリディレクトリ：Green-bot",
+        "fredboatRetired": "r/FredBoat：「Fredboat has been retired」（FredBoat Team、2026年6月2日）",
+        "fredboatSite": "fredboat.com（確認日に読み込めず）",
+        "hydraArticle": "Hydra：「なぜHydraは音楽機能をすぐに全て削除するのか？」（2023年2月1日）",
+        "hydraPremium": "Hydra Premium",
+        "bypassGithub": "GitHub 上の Bypass ソースコード（ボットインスタンス、オーディオエンコーダー、料金定数）",
+        "bypassPatreon": "Patreon 上の Bypass（Founder 階層）"
+      }
+    },
+    "trust": {
+      "title": "追加する前にご確認ください。",
+      "lede": "コードは公開されており、稼働状況はリアルタイムで確認でき、すべての権限には必要な理由が記載されています。",
+      "openSource": {
+        "title": "オープンソース",
+        "body": "ボットとこのウェブサイトは、MITライセンスのもとGitHubで公開されています。再生、保存、決済の仕組みをお読みいただけます。Issueを作成することもできます。",
+        "lastPush": "最終コードプッシュ：{date}",
+        "link": "コードを読む",
+        "linkSr": "GitHub で（新しいタブで開きます）"
+      },
+      "liveStatus": {
+        "title": "稼働状況",
+        "body": "各プレイヤーは20秒ごとにハートビートを送信します。ステータスページでは、稼働中のプレイヤー、ゲートウェイのレイテンシー、稼働時間を確認できます。",
+        "online": "<num>{total}</num> 台中 <num>{online}</num> 台のプレイヤーがオンライン",
+        "link": "ステータスページを開く"
+      },
+      "permissions": {
+        "title": "{count, plural, =0 {権限はゼロ} other {#個の権限}}、管理者権限なし",
+        "body": "Bypassは、ボイス再生とプレイヤーメッセージに必要な権限のみを求めます。管理者、モデレーション、その他の「管理」系の権限を求めることは一切ありません。",
+        "link": "各権限と必要な理由を見る"
+      }
+    },
+    "testimonials": {
+      "title": "お客様からのご感想",
+      "lede": "フィードバックフォームまたはDiscordの /feedback からお送りいただいたもので、投稿者の許可を得て掲載しています。",
+      "viaDiscord": "Discord 経由"
+    },
+    "pricing": {
+      "title": "適正な価格。フルの音質。",
+      "lede": "基本機能は永久に無料です。ファウンダーは、今後提供する中で最も低い価格でスタジオ機能をロックインできます。",
+      "perMonth": "/月",
+      "opensPatreon": "（Patreonが新しいタブで開きます）",
+      "assurances": {
+        "payments": "Patreonによる安全な決済",
+        "cancel": "いつでも解約可能",
+        "noCard": "当社でカード情報は保存しません"
+      },
+      "tiers": {
+        "free": {
+          "name": "無料",
+          "description": "サーバーが再生を始めるために必要なすべて",
+          "cta": "Discordに追加",
+          "features": {
+            "youtube": "YouTubeの音楽を再生",
+            "queue": "キュー管理",
+            "controls": "基本的な再生コントロール",
+            "volume": "音量調整",
+            "lyrics": "歌詞表示",
+            "languages": "{count, plural, other {#言語}}"
+          }
+        },
+        "founder": {
+          "description": "{spots} 枠限定 — 価格は永久に固定",
+          "cta": "ファウンダーになる",
+          "features": {
+            "allFree": "無料プランの全機能",
+            "mode247": "24時間モード — ボットがチャンネルに常駐",
+            "quality": "最高音質（256kbps）",
+            "noLimit": "曲の長さ制限なし",
+            "vote": "新機能への投票",
+            "role": "限定のファウンダーロール",
+            "support": "専用サポートチャンネル"
+          }
+        },
+        "studio": {
+          "description": "今後提供予定のプレミアムプラン",
+          "cta": "ウェイティングリストに参加",
+          "features": {
+            "multiServer": "複数サーバー対応",
+            "customInstance": "カスタムボットインスタンス",
+            "prioritySupport": "優先サポート",
+            "more": "今後さらに機能を追加予定"
+          }
+        }
+      }
+    },
+    "commandIndex": {
+      "lede": "{groupCount, plural, other {#グループ}}にわたる{commandCount, plural, other {#件のスラッシュコマンド}}。各グループから例を掲載しています。",
+      "countSr": "{count, plural, other {コマンド}}",
+      "browseAll": "{count, plural, other {#件のコマンドをすべて見る}}"
+    },
+    "home": {
+      "structuredData": {
+        "subCategory": "Discord 音楽ボット",
+        "features": {
+          "sources": "YouTube、Spotify、SoundCloud の音楽を再生",
+          "playlists": "プレイリストに対応",
+          "queue": "キュー管理",
+          "filters": "オーディオフィルター",
+          "lyrics": "歌詞",
+          "voteSkip": "投票スキップ",
+          "dashboard": "Web ダッシュボード",
+          "languages": "{count, plural, other {#言語}}"
+        }
+      }
+    },
+    "install": {
+      "meta": {
+        "title": "サーバーに追加",
+        "description": "Bypass 音楽ボットを 3 つのステップで Discord サーバーに追加できます。認証し、サーバーを選び、/play を実行するだけです。セットアップもホスティングも不要で、無料でご利用いただけます。",
+        "ogTitle": "Bypass を Discord サーバーに追加"
+      },
+      "title": "Bypass をサーバーに追加しましょう。",
+      "lede": "3 つのステップで約 30 秒、ホスティングも不要です。追加先のサーバーで「サーバーの管理」権限が必要です。",
+      "stepsTitle": "3 ステップで設定",
+      "stepSr": "ステップ {number}：",
+      "steps": {
+        "invite": {
+          "title": "ボットを招待",
+          "description": "上の「Discord に追加」をクリックしてください。Bypass の認証画面が開きます。",
+          "urlLabel": "招待 URL"
+        },
+        "authorize": {
+          "title": "サーバーを選んで認証",
+          "description": "ドロップダウンからサーバーを選び、確定してください。Bypassは、ボイスチャンネルへの参加とプレイヤーの投稿に必要な権限のみを求めます。",
+          "permissionsLabel": "要求される権限",
+          "summary": "{count, plural, other {<num>#</num> 個の権限}}、いずれもボイス再生とプレイヤーメッセージのためのものです。管理者、モデレーション、「管理」系の権限は含まれません。",
+          "seeEach": "それぞれの権限と理由を見る"
+        },
+        "play": {
+          "title": "再生を開始",
+          "description": "ボイスチャンネルに参加し、曲名またはリンクを指定して <play>/play</play> を実行してください。トランスポートボタン付きのメッセージを表示するには <nowplaying>/nowplaying</nowplaying> を実行します。",
+          "playHint": "曲またはプレイリストを再生",
+          "helpHint": "すべてのコマンドを見る"
+        }
+      },
+      "permissionsTitle": "すべての権限と、その理由",
+      "permissionsLede": "Discordの認証画面に表示されるものと同じ一覧で、それぞれの用途を記載しています。",
+      "groups": {
+        "text": "テキストチャンネルでの権限",
+        "voice": "ボイスチャンネルとステージチャンネルでの権限"
+      },
+      "permissions": {
+        "ViewChannel": {
+          "name": "チャンネルを見る",
+          "why": "ご利用になるテキストチャンネルとボイスチャンネルを表示します。"
+        },
+        "SendMessages": {
+          "name": "メッセージを送信",
+          "why": "コマンドに返信し、プレイヤーパネルを投稿します。"
+        },
+        "SendMessagesInThreads": {
+          "name": "スレッドでメッセージを送信",
+          "why": "スレッド内でコマンドが実行された場合も同様に返信します。"
+        },
+        "EmbedLinks": {
+          "name": "リンクの埋め込み",
+          "why": "再生中の曲のカード、キュー、歌詞を埋め込みとして表示します。"
+        },
+        "ReadMessageHistory": {
+          "name": "メッセージ履歴を読む",
+          "why": "以前投稿されたプレーヤーメッセージを見つけて、その場で更新します。"
+        },
+        "Connect": {
+          "name": "接続",
+          "why": "あなたのボイスチャンネルに参加します。"
+        },
+        "Speak": {
+          "name": "発言",
+          "why": "そのチャンネルで音声を再生します。"
+        },
+        "UseVAD": {
+          "name": "音声検出を使用",
+          "why": "プッシュトゥトークが必須のチャンネルでも、プッシュトゥトークなしで再生します。"
+        },
+        "RequestToSpeak": {
+          "name": "発言をリクエスト",
+          "why": "ステージチャンネルで音楽を再生します。"
+        },
+        "SetVoiceChannelStatus": {
+          "name": "ボイスチャンネルのステータスを設定",
+          "why": "再生中の曲をボイスチャンネルのステータスとして表示します。"
+        }
+      },
+      "neverTitle": "要求しない権限",
+      "never": {
+        "Administrator": "管理者",
+        "ManageGuild": "サーバー管理",
+        "ManageRoles": "ロールの管理",
+        "ManageChannels": "チャンネルの管理",
+        "ManageMessages": "メッセージの管理",
+        "ManageWebhooks": "ウェブフックの管理",
+        "KickMembers": "メンバーをキック",
+        "BanMembers": "メンバーをBAN",
+        "ModerateMembers": "メンバーをタイムアウト",
+        "MentionEveryone": "@everyone をメンション"
+      },
+      "neverNote": "Bypass はサーバー設定、ロール、メンバーを編集したり、誰のメッセージも削除したりすることはできません。サーバーから削除すると、すべての権限が取り消されます。",
+      "essentialsTitle": "基本のコマンド",
+      "viewAll": "{count, plural, other {# 件のコマンドをすべて見る}}",
+      "settingsTitle": "サーバーに合わせて調整",
+      "settingsLede": "管理者は <code>/settings</code> コマンドで Bypass の動作をカスタマイズできます。以下の設定はすべて任意です。初期設定のままでもそのままご利用いただけます。",
+      "settings": {
+        "djRole": {
+          "title": "DJ ロール",
+          "body": "再生やキューを操作できるユーザーを選択します。"
+        },
+        "volumeLimits": {
+          "title": "音量の上限",
+          "body": "サーバーの既定音量と最大音量を設定します。"
+        },
+        "announcements": {
+          "title": "アナウンス",
+          "body": "再生中の曲のお知らせをオンまたはオフにしたり、ログチャンネルへ送信したりできます。"
+        },
+        "restrictedChannels": {
+          "title": "制限チャンネル",
+          "body": "ボットの使用を特定のボイスチャンネルまたはテキストチャンネルに限定します。"
+        },
+        "language": {
+          "title": "言語",
+          "body": "ボットの返信に使う言語を{count, plural, other {#つ}}から選んでください。"
+        },
+        "queueRules": {
+          "title": "キューのルール",
+          "body": "キューの最大数を設定し、重複する曲をブロックします。"
+        }
+      },
+      "helpTitle": "困っていますか？",
+      "helpBody": "サポートサーバーでは、セットアップや再生の問題にすばやく回答します。バグの報告は GitHub へお送りください。"
+    },
+    "inviteAdded": {
+      "metaTitle": "Bypass を追加しました",
+      "cancelled": {
+        "title": "Bypass は追加されませんでした。",
+        "lede": "認証がキャンセルされたため、サーバーには何も変更されていません。選択するサーバーで「サーバーを管理」権限が必要です。",
+        "tryAgain": "再試行",
+        "setupGuide": "セットアップガイド"
+      },
+      "title": "Bypass がサーバーに追加されました。",
+      "lede": "これで設定は完了です。最初の曲を再生する方法は次のとおりです。",
+      "steps": {
+        "join": {
+          "title": "ボイスチャンネルに参加",
+          "body": "Bot が表示できるボイスチャンネルまたはステージチャンネルのいずれかに参加してください。"
+        },
+        "play": {
+          "title": "曲を再生",
+          "body": "曲名を入力するか、リンクを貼り付けてください。"
+        },
+        "tune": {
+          "title": "サーバーに合わせて調整",
+          "body": "DJ ロール、音量制限、言語などを設定できます。"
+        }
+      },
+      "supportServer": "サポートサーバー"
+    },
+    "status": {
+      "meta": {
+        "title": "ステータス",
+        "description": "Bypass Discord 音楽 Bot のライブステータス：オンラインのプレーヤー、ゲートウェイのレイテンシ、稼働時間、それぞれが参加しているサーバー数を表示します。",
+        "ogTitle": "Bypass ステータス"
+      },
+      "headline": {
+        "unavailable": "ステータスを取得できません。",
+        "online": "Bypass はオンラインです。",
+        "allOnline": "すべてのプレーヤーがオンラインです。",
+        "offline": "Bypass はオフラインです。",
+        "partial": "{total, plural, other {# 台}} 中 {online} 台がオンラインです。"
+      },
+      "lede": "各プレーヤーは 20 秒ごとにハートビートを送信します。90 秒間届かないものは遅延、10 分間届かないものはオフラインと表示されます。<num>{time}</num> UTC に更新、30 秒ごとに自動更新されます。",
+      "ledeUnavailable": "現在、このページから Bot のテレメトリに接続できません。多くの場合、原因は Bot ではなくウェブサイト側です。音楽が停止している場合はサポートサーバーでお問い合わせください。",
+      "caption": "Bypass のプレーヤーとそのライブステータス",
+      "columns": {
+        "player": "プレーヤー",
+        "status": "ステータス",
+        "latency": "レイテンシ",
+        "servers": "サーバー",
+        "playing": "再生中",
+        "runningFor": "稼働時間",
+        "lastHeartbeat": "最終ハートビート"
+      },
+      "states": {
+        "online": "オンライン",
+        "stale": "遅延",
+        "offline": "オフライン"
+      },
+      "latency": "{ms} ms",
+      "uptime": {
+        "days": "{days}日 {hours}時間",
+        "hours": "{hours}時間 {minutes}分",
+        "minutes": "{minutes}分"
+      },
+      "ago": {
+        "never": "なし",
+        "seconds": "{count}秒前",
+        "minutes": "{count}分前",
+        "hours": "{count}時間前"
+      },
+      "reach": {
+        "title": "到達範囲",
+        "servers": {
+          "label": "サーバー",
+          "note": "Bypass プレーヤーが 1 台以上ある、重複のないサーバー数です。"
+        },
+        "members": {
+          "label": "メンバー",
+          "note": "それらのサーバーのメンバー数の合計です。Bot リストに表示される数値と同じです。"
+        },
+        "songsPlayed": {
+          "label": "再生した曲",
+          "note": "2026年9月から集計しています。"
+        },
+        "voiceLive": {
+          "label": "接続中のボイスチャンネル",
+          "note": "オンラインのプレイヤー全体で、Bypassが現在再生中のボイスチャンネルです。"
+        },
+        "listeningNow": {
+          "label": "現在視聴中",
+          "note": "それらのボイスチャンネルにいる人数です。"
+        },
+        "record": {
+          "label": "最高記録",
+          "note": "同時に接続されたボイスチャンネルの最多数です。2026年11月28日から集計しています。",
+          "noteDated": "同時に接続されたボイスチャンネルの最多数で、記録日は{date}です。2026年11月28日から集計しています。"
+        },
+        "hoursListened": {
+          "label": "視聴時間",
+          "note": "人々が聴いていた合計時間です。2026年11月28日から集計しています。"
+        }
+      },
+      "reportTitle": "このページに表示されていない問題はありますか？",
+      "reportBody": "プレイヤーがオンラインでも、曲の再生に失敗することがあります。サポートサーバーでお知らせいただくか、GitHubで曲名と発生時刻を添えてバグを報告してください。",
+      "reportBug": "不具合を報告",
+      "reportBugSr": "GitHubで（新しいタブで開きます）"
+    },
+    "compare": {
+      "meta": {
+        "title": "Discordの音楽Botを比較",
+        "description": "Bypass、Jockie Music、Uzox、Green-botを並べて比較：サーバーごとの無料Bot、料金、Webダッシュボード、音声機能を掲載し、各主張には出典へのリンクを付けています。"
+      },
+      "title": "Discordの音楽Botを比較します。",
+      "lede": "現在も再生できる音楽Bot3つと、Bypassを並べて比較しています。他のBotについての主張はすべて、そのBot自身のページへのリンクを付けており、{date}に確認しました。",
+      "fitTitle": "Bypassが向いている人",
+      "otherTitle": "他のBotの方が合う場合",
+      "checkSources": "出典を確認する",
+      "sideBySide": "並べて比較",
+      "notStatedNote": "「記載なし」は、そのBot自身のページに見つからなかったという意味です。そのBotに機能がないという意味ではありません。",
+      "tableCaption": "Bypassと{others}の比較です。他のBotについての主張にはすべて出典を付けています。確認日：{date}。",
+      "source": "ソース",
+      "botByBot": "Botごとの詳細",
+      "retiredTitle": "音楽の再生を終了したBot",
+      "retiredLede": "以前の比較に含まれていた2つのBotは停止しているため、表には含めていません。",
+      "sourcesTitle": "ソース",
+      "sourcesLede": "以下のページはすべて{date}に確認しました。サーバー数は、その日にDiscordのApp Directoryに表示された数値です。",
+      "methodTitle": "確認方法",
+      "method": {
+        "read": "各Botについて、{date}にそのWebサイト、ドキュメント、有料プランまたはPatreonのページ、そしてDiscord App Directoryの掲載情報を確認しました。表の値は、そのBot自身が公開している内容を当サイトの言葉で要約したもので、公開元へのリンクを付けています。",
+        "leftOut": "レビュー、第三者のリスト、稼働率の主張、意見によってしか判断できない内容は除外しました。料金は各Botが掲載している最も安いプランの、税抜きの米ドル建て価格です。Bypassの情報は当サイトのコードと料金ページから得ており、GitHubで確認できます。",
+        "replaced": "FredBoatとHydraは以前の比較に含まれていましたが、現在は音楽を再生していないため、現在も使われている音楽機能付きBotであるGreen-botを追加しました。"
+      },
+      "errorTitle": "誤りを見つけましたか？ お知らせください",
+      "errorBody": "料金や機能は変わることがあります。内容に誤りや古い情報がある場合は、リンクを添えてサポートサーバーに投稿してください。ページを修正します。",
+      "reportCta": "サポートサーバーで報告する",
+      "readMore": "または、<pricing>Bypassの料金</pricing>と<status>稼働状況</status>をご覧ください。"
+    }
+  },
+  "legal": {
+    "lastUpdated": "最終更新：<time>{date}</time>",
+    "translationNotice": "この翻訳は便宜上提供されています。英語版と内容が異なる場合は、英語版が優先されます。",
+    "newTab": "（新しいタブで開きます）",
+    "privacy": {
+      "title": "プライバシーポリシー",
+      "ogTitle": "Bypass プライバシーポリシー",
+      "description": "Bypassとそのウェブサイトが収集するデータ、設定されるCookie、データの保存期間、データ削除の依頼方法について説明します。",
+      "intro": {
+        "heading": "1. はじめに",
+        "body": "Bypass Discord 音楽ボット（以下「本ボット」「当社」「私たち」）をご利用いただきありがとうございます。私たちはお客様のプライバシーを守り、データの取り扱いについて透明性を確保することに努めています。本プライバシーポリシーでは、収集する情報、その利用方法、およびデータに関するお客様の権利について説明します。"
+      },
+      "collect": {
+        "heading": "2. 収集する情報",
+        "lead": "サービスの提供に必要最小限のデータを収集します：",
+        "items": {
+          "userIds": "<b>Discord ユーザー ID：</b>ユーザーの識別と設定の保存のため",
+          "serverIds": "<b>Discord サーバー ID：</b>サーバー固有の設定と構成を保存するため",
+          "commandUsage": "<b>コマンド利用データ：</b>サービスの改善と機能利用状況の把握のため",
+          "playbackHistory": "<b>再生履歴：</b>履歴や最近再生した曲の機能を提供するため、一時的に保存します",
+          "playlists": "<b>ユーザーのプレイリストとコレクション：</b>ユーザーが任意で作成・保存したもの",
+          "premiumStatus": "<b>プレミアムステータス：</b>プレミアム機能のための Patreon サブスクリプションに関する情報",
+          "supportJoin": "<b>サポートサーバーへの参加：</b>ダッシュボードにサインインすると、Discord の「あなたのためにサーバーに参加」権限を利用して Bypass サポートサーバーに一度だけ追加します。追加済みであることを記録するため、退出後に再度追加することはありません",
+          "privateBotTokens": "<b>プライベートボットトークン：</b>ご自身のボット（プレミアム）を連携した場合、そのトークンは暗号化して保存され、そのボットの実行のみに使用されます。連携を解除するとトークンは削除されます",
+          "connectedAccounts": "<b>連携したYouTubeおよびSpotifyアカウント：</b>ご自身が連携を選んだ場合のみ。詳しくは第7条をご覧ください",
+          "analytics": "<b>Webサイトのアクセス解析、招待経路の計測、フィードバック：</b>第8条、第9条、第10条で説明しています",
+          "assistant": "<b>サイトアシスタントとの会話：</b>第11条で説明しています"
+        }
+      },
+      "use": {
+        "heading": "3. 情報の利用方法",
+        "lead": "収集した情報は以下の目的で利用します：",
+        "items": {
+          "maintain": "本ボットの機能の提供と維持",
+          "preferences": "お客様の好みと設定の保存",
+          "features": "プレイリスト、履歴、パーソナライズされたプロフィールなどの機能の有効化",
+          "premium": "プレミアムサブスクリプションの処理とプレミアム機能の提供",
+          "improve": "サービスの改善と新機能の開発",
+          "support": "サポートリクエストへの対応"
+        }
+      },
+      "storage": {
+        "heading": "4. データの保存とセキュリティ",
+        "body": "お客様のデータは、業界標準の暗号化とセキュリティ対策を用いて保存されます。データの保存には MongoDB、キャッシュには Redis を使用しています。データへのアクセスは権限のある担当者に限定されています。お客様の個人情報を第三者に販売、交換、賃貸することはありません。"
+      },
+      "retention": {
+        "heading": "5. データの保持期間",
+        "body": "当社は、サービスを提供するために必要な期間に限り、データを保存します。再生履歴は限られた期間（通常30日間）保存されます。ユーザーが作成したプレイリストと設定は、ご自身で削除するか、データ削除を依頼するまで保存されます。連携したYouTubeおよびSpotifyアカウントは、連携を解除するまで保存されます（第7条）。サイトアシスタントの回答の記録は30日後に削除されます（第11条）。Botをサーバーから削除した場合、サーバー固有のデータは自動削除されるまで最長90日間保存されることがあります。"
+      },
+      "thirdParty": {
+        "heading": "6. 第三者サービス",
+        "lead": "本ボットは以下を含む第三者サービスと連携しています：",
+        "items": {
+          "discord": "<b>Discord：</b>ボット機能の基盤となるプラットフォーム",
+          "youtube": "<b>YouTube：</b>音楽の再生と検索",
+          "youtubeApi": "<b>YouTube API Services（Google）：</b>YouTubeアカウントを連携した際に、ご自身のプレイリストを読み取るため（第7条）",
+          "spotify": "<b>Spotify：</b>音楽の検索とプレイリストのインポート",
+          "soundcloud": "<b>SoundCloud：</b>音楽の再生",
+          "patreon": "<b>Patreon：</b>プレミアムサブスクリプションの管理",
+          "lyrics": "<b>歌詞プロバイダー：</b>歌詞と楽曲情報",
+          "analytics": "<b>Google AnalyticsおよびMicrosoft Clarity：</b>Webサイトのアクセス解析のため（第8条）",
+          "anthropic": "<b>Anthropic：</b>サイトアシスタントの回答を生成するため（第11条）",
+          "cloudflare": "<b>Cloudflare：</b>Webサイトを配信し、各訪問者の国を当社に伝えるため"
+        },
+        "outro": "これらのサービスにはそれぞれのプライバシーポリシーがあります。内容をご確認いただくことをおすすめします。"
+      },
+      "connected": {
+        "heading": "7. 連携する音楽アカウント（YouTubeおよびSpotify）",
+        "intro": "アカウントの連携は任意です。ダッシュボードのプロフィール → 連携から、YouTube（Google）またはSpotifyのアカウントでサインインすると、<code>/library</code>コマンドでご自身のプレイリストや高評価の曲を再生・読み込みできます。アカウントを連携しない限り、このセクションの処理は行われません。",
+        "youtube": "<b>YouTube（Google）。</b>当社はGoogleに対し、<code>youtube.readonly</code>（「YouTubeアカウントの表示」）という1つの権限を求めます。この権限は次の目的にのみ使用します：",
+        "youtubeItems": {
+          "channel": "連携中のアカウントを示すため、チャンネル名、ID、プロフィール画像を読み取る；",
+          "playlists": "プレイリスト（高評価の動画を含む）の一覧を取得し、<code>/library</code>で選んだプレイリストの動画を読み取って、Botがボイスチャンネルでキューに追加できるようにする。"
+        },
+        "youtubeNever": "当社がYouTubeアカウント上で何かを投稿、高評価、コメント、チャンネル登録、編集、削除することは一切ありません。当社が求める権限では、そのような操作はできません。",
+        "spotify": "<b>Spotify。</b>当社はSpotifyに対し、<code>playlist-read-private</code>、<code>playlist-read-collaborative</code>、<code>user-library-read</code>、<code>user-read-private</code>を求め、同じ目的で使用します。すなわち、連携中のアカウントを示すこと、そして<code>/library</code>で選んだプレイリストと保存済みの曲を読み取ることです。",
+        "store": "<b>保存する情報。</b>連携したアカウントごとに、お使いのDiscordユーザーID、アカウントのID、名前、プロフィール画像、付与された権限、そしてアクセストークンとリフレッシュトークンを保存します。トークンはAES-256-GCMで暗号化します。プレイリストの内容は、要求されたときに取得し、保存しません。ただし、<code>/library import</code>を使ってコピー（曲名とリンク）をBypassのプレイリストとして保存した場合は、その内容が残ります。このプレイリストはいつでも削除できます。",
+        "never": "<b>当社が行わないこと。</b>このデータを販売すること、広告に利用すること、第三者と共有すること、AIモデルの学習に使用することはありません。サポートのためにご依頼いただいた場合、または法律やサービスのセキュリティ上必要な場合を除き、誰もこのデータを閲覧しません。",
+        "disconnect": "<b>連携の解除。</b>プロフィール → 連携 → 連携解除を選ぶと、保存されているトークンとアカウント情報は直ちに削除されます。YouTubeの場合は、GoogleでのBypassのアクセス権も取り消されます。ご自身で<google>Googleアカウントの権限</google>または<spotify>Spotifyのアプリページ</spotify>からアクセス権を削除することもできます。",
+        "googlePolicy": "BypassによるGoogle APIから受け取った情報の利用、および他のアプリへの転送は、限定的利用要件を含む<policy>Google APIサービスのユーザーデータに関するポリシー</policy>に従います。",
+        "youtubeTerms": "Bypassは YouTube API Services を利用しています。YouTubeアカウントを連携することで、<terms>YouTube利用規約</terms>にも同意したものとみなされ、Googleは<privacy>Googleプライバシーポリシー</privacy>に基づいてデータを取り扱います。"
+      },
+      "cookies": {
+        "heading": "8. Webサイトのアクセス解析とCookie",
+        "intro": "Webサイト（music-bot.checkleaked.com、ダッシュボードを含む）では、人々がBypassを見つけて使うのに役立つページを把握するために、2種類のアクセス解析ツールを使用しています。Discord上のBotはこれらを使用しません。サイト運営者による訪問にはタグを付け、レポートから除外しています。",
+        "ga": "<b>Google Analytics 4：</b>閲覧したページ、主要リンク（Discordに追加、サポートサーバー、Patreon、Botリストへの投票）のクリック、お使いの端末とブラウザ、おおよその所在地。Google Analytics 4はIPアドレスを保存しません。Cookie：<code>_ga</code>および<code>_ga_'<'id></code>、最長2年間保持されます。ダッシュボードにサインインしている場合は、アカウントから生成されたランダムなコードも送信するため、複数の端末からの訪問が1人として集計されます。これはお客様のDiscord ID、名前、メールアドレスではありません。詳しくは<link>Googleのプライバシーポリシー</link>をご覧ください。",
+        "clarity": "<b>Microsoft Clarity：</b>サイトの利用状況（スクロール、クリック、ポインターの動き）のセッションリプレイとヒートマップ。フォームに入力されたテキストはマスクされ、サインイン中のユーザーの名前とアバターもマスクされます。Cookie：<code>_clck</code>（1年）、<code>_clsk</code>（1日）、<code>CLID</code>（1年、Clarity自身のドメイン上）。詳しくは<link>Microsoftプライバシーステートメント</link>をご覧ください。",
+        "firstTouch": "<b>ファーストタッチCookie <code>bp_ft</code>（90日間）:</b> 初めてどこから訪れたか（キャンペーンタグ、または当サイトへのリンク元のウェブサイト、および最初に開いたページ）を保存します。これにより、後日「Discordに追加」をクリックした際に、その流入元が記録されます。アナリティクスが許可されている場合にのみ設定されます。",
+        "choice": "<b>お客様の選択。</b> 欧州経済領域（EEA）、英国、スイスからのアクセスでは、まず同意を確認します。同意するまでは、Google Analyticsはクッキーを使用しないコンセントモードで動作し、Clarityはクッキーを設定しません。確認が必要かどうかを判断するため、Cloudflareからお客様の国を取得し、30日間ブラウザに保存します（<code>bp_geo</code>）。お客様の回答もブラウザに保存されます（<code>bp_consent</code>）。フッターの「Cookie設定」からいつでも変更できます。拒否すると、当サイトが設定したアナリティクス用のクッキーは削除されます。"
+      },
+      "invites": {
+        "heading": "9. 招待の流入元の記録",
+        "clicks": "ウェブサイトで「Discordに追加」をクリックすると、リンクの流入元コードとキャンペーン、Google Analyticsのクライアント ID（アナリティクス用クッキーが許可されている場合のみ）、お客様の国（Cloudflareより）を記録します。このクリック記録は最長30日間保持され、流入元ごとの日次合計は120日間保持されます。",
+        "joins": "ボットがサーバーに参加すると、その流入元を、すでに保持しているサーバー情報（サーバー ID、名前、メンバー数）とともに保存し、匿名の「ボット追加」イベントをGoogle Analyticsに送信します。"
+      },
+      "feedback": {
+        "heading": "10. フィードバック",
+        "body": "ウェブサイトのフィードバックフォーム、満足度調査（NPS）、またはDiscordの<code>/feedback</code>からフィードバックを送信すると、そのメッセージ、任意で入力された連絡先、公開での引用の可否、サインイン時またはDiscordから送信した場合のDiscord IDとユーザー名、送信元のページまたはコマンド、お客様の国を保存します。フィードバックは、Discordサポートサーバー内の非公開のスタッフ用チャンネルに転送され、対応が完了するまで保管された後、リクエストに応じて削除されます。引用を許可された場合、ユーザー名やサーバー名を表示せずに、Bypassのウェブサイトにメッセージを掲載することがあります。削除をご希望の場合は、掲載を取り下げます。"
+      },
+      "assistant": {
+        "heading": "11. サイトアシスタント",
+        "intro": "ウェブサイトにはAIアシスタント（画面隅のチャットボタンと<page>アシスタントのページ</page>）があります。アシスタントにメッセージを送ると、その会話内の最近のメッセージとお客様が閲覧中のページが、回答を生成するAnthropicのClaudeモデルに送信されます。詳細は<link>Anthropicのプライバシーポリシー</link>をご覧ください。",
+        "signedIn": "サインインしている場合、アシスタントはお客様への回答のために、サーバー、そのプレイヤー、設定、権限ルール、プレイリストを参照できます。アシスタントの操作はお客様自身のDiscord権限の範囲内で実行され、ダッシュボードでお客様ご自身ができる操作に限られます。スキップや音量などのプレイヤー操作は即座に実行されます。設定や権限ルールの変更、プレイリストの名前変更や削除、プレイリストからの曲の削除、キューの停止やクリアは、お客様が「確認」を押すまで実行されません。",
+        "records": "回答ごとに、日時、サインインの有無、Discordアカウントから生成したコード（Discord IDそのものは保存しません）、ページ、実行された操作とその成否、操作の対象となったサーバー、回答のコストを記録します。これらの記録は30日後に削除されます。お客様が入力した内容は保存しません。ただし、問題を調査するためにデバッグ設定がオンになっている間に限り、お客様が送信した最後のメッセージを保存します。その内容は500文字に切り詰められ、メールアドレスや長い数字は削除されます。これらの記録も30日後に削除されます。",
+        "browser": "会話自体はお客様のブラウザ内（セッションストレージ。タブを閉じると消去されます）に保持されるため、ページを移動しても会話が引き継がれます。「新しいチャット」を選ぶと消去されます。"
+      },
+      "rights": {
+        "heading": "12. お客様の権利",
+        "lead": "お客様には以下の権利があります：",
+        "items": {
+          "access": "本ボットが保存しているお客様の個人データへのアクセス",
+          "correction": "不正確なデータの訂正のリクエスト",
+          "deletion": "お客様のデータの削除のリクエスト",
+          "export": "お客様のデータを移行可能な形式でエクスポート",
+          "optOut": "該当する場合、ウェブサイトのアナリティクスを含むデータ収集からオプトアウトできます（「Cookie設定」）"
+        },
+        "outro": "これらの権利を行使するには、Discord サポートサーバーからお問い合わせください。"
+      },
+      "children": {
+        "heading": "13. 児童のプライバシー",
+        "body": "本ボットは 13 歳未満のユーザーを対象としていません。13 歳未満の子どもから個人情報を故意に収集することはありません。そのような情報を収集したと思われる場合は、直ちにご連絡ください。"
+      },
+      "changes": {
+        "heading": "14. 本ポリシーの変更",
+        "body": "本プライバシーポリシーは随時更新される場合があります。重要な変更がある場合は、Discord サポートサーバーまたは本ボット上でお知らせします。変更後も本ボットの利用を継続された場合、更新されたポリシーに同意したものとみなします。"
+      },
+      "contact": {
+        "heading": "15. お問い合わせ",
+        "body": "本プライバシーポリシーや当社のデータの取り扱いについてご質問がある場合は、Discord サポートサーバーからご連絡いただくか、GitHub リポジトリで Issue を作成してください。"
+      }
+    },
+    "terms": {
+      "title": "利用規約",
+      "ogTitle": "Bypass 利用規約",
+      "description": "Bypass Discord 音楽ボットの利用規約：許容される利用方法、Patreon によるプレミアムサブスクリプション、ユーザーコンテンツ、責任について。",
+      "acceptance": {
+        "heading": "1. 規約への同意",
+        "body": "Bypass Discord 音楽ボット（以下「本ボット」）を Discord サーバーに招待するか、その機能を利用することにより、お客様は本利用規約（以下「本規約」）に拘束されることに同意したものとみなされます。本規約に同意いただけない場合は、本ボットをご利用にならないでください。"
+      },
+      "service": {
+        "heading": "2. サービスの説明",
+        "body": "Bypass は、音楽の再生、キュー管理、オーディオフィルター、各種ユーティリティ機能を提供する Discord 音楽ボットです。本ボットを使用すると、Discord のボイスチャンネル内で YouTube、Spotify、SoundCloud などのプラットフォームの音楽を再生できます。"
+      },
+      "eligibility": {
+        "heading": "3. 利用資格",
+        "body": "本Botをご利用いただくには、13歳以上である必要があります。Botを利用することで、この年齢要件を満たしており、本規約に同意する権限があることを表明したものとみなします。組織の代理としてBotを利用する場合は、その組織を本規約に拘束する権限があることを表明したものとみなします。"
+      },
+      "acceptableUse": {
+        "heading": "4. 利用上の注意",
+        "lead": "Botの利用にあたっては、Discordの利用規約およびコミュニティガイドラインに従うことに同意したものとします。次の行為は禁止されています。",
+        "items": {
+          "illegal": "違法または許可されていない目的でBotを利用すること",
+          "exploit": "Botのサービスを悪用、ハッキング、または妨害しようとすること",
+          "automation": "自動化システムやスクリプトを使ってBotを不正に利用すること",
+          "rateLimits": "レート制限や利用制限を回避しようとすること",
+          "harass": "Botを使って他のユーザーに嫌がらせ、スパム行為、または危害を加えること",
+          "ip": "知的財産権や第三者プラットフォームの利用規約に違反すること",
+          "content": "違法、有害、または不適切なコンテンツを共有または配布すること",
+          "resell": "許可なくBotのサービスを転売または商業目的で利用すること"
+        }
+      },
+      "premium": {
+        "heading": "5. プレミアムサービス",
+        "lead": "Bypassは、Patreonのサブスクリプションを通じてプレミアム機能を提供しています。プレミアムに登録することで、以下に同意したものとみなされます：",
+        "items": {
+          "patreonTerms": "Patreonの利用規約に同意すること",
+          "asIs": "プレミアム機能は「現状有姿」で提供され、時間の経過とともに変更される場合があります",
+          "refunds": "返金はPatreonの返金ポリシーに従います",
+          "linkedOnly": "プレミアム特典は連携済みのサーバーにのみ適用されます",
+          "revoke": "本規約違反の場合、プレミアムアクセスを取り消す権利を当方が留保します"
+        }
+      },
+      "userContent": {
+        "heading": "6. ユーザーコンテンツ",
+        "body": "Botを使って作成したコンテンツ（プレイリストやコレクションなど）の所有権はお客様に帰属します。ただし、コンテンツを作成することで、サービス提供に必要な範囲でそのコンテンツを保存・表示するライセンスを当方に付与いただくものとします。Botで再生する音楽やコンテンツについて、利用する権利があることを確認する責任はお客様にあります。"
+      },
+      "ip": {
+        "heading": "7. 知的財産",
+        "body": "コード、デザイン、機能を含むBotは、開発チームの知的財産です。Botは各ライセンスのもとでオープンソースとして公開されています。Botで再生される音楽コンテンツは、それぞれの著作権者に帰属します。当方は第三者のコンテンツの所有権を主張するものではありません。"
+      },
+      "thirdParty": {
+        "heading": "8. サードパーティサービス",
+        "body": "Botは、Discord、YouTube、Spotify、SoundCloudなどのサードパーティサービスと連携しています。これらのサービスの利用には、それぞれの利用規約が適用されます。当方は、これらのサードパーティサービスの提供状況、コンテンツ、ポリシーについて責任を負いません。"
+      },
+      "warranties": {
+        "heading": "9. 保証の否認",
+        "body": "Botは、明示または黙示を問わず、いかなる種類の保証もなく「現状有姿」かつ「提供可能な状態」で提供されます。Botが中断されることなく、安全で、エラーがないことを保証するものではありません。中断、遅延、またはパフォーマンスの問題について、当方は責任を負いません。"
+      },
+      "liability": {
+        "heading": "10. 責任の制限",
+        "body": "法律で認められる最大限の範囲において、当方は、Botのご利用に起因または関連して生じる、逸失利益、データ、利用、信用の喪失を含むがこれに限らない、間接的、付随的、特別、結果的、または懲罰的な損害について、一切の責任を負いません。"
+      },
+      "modifications": {
+        "heading": "11. サービスの変更",
+        "body": "当方は、事前の通知の有無にかかわらず、いつでもBot（またはその一部）を変更、停止、または終了する権利を留保します。また、当方の裁量により、機能の更新、新機能の追加、既存機能の削除を行う場合があります。"
+      },
+      "termination": {
+        "heading": "12. 利用の終了",
+        "body": "当方は、本規約違反を含むがこれに限らず、いかなる理由によっても、いつでもお客様のBotへのアクセスを終了または制限する権利を留保します。利用が終了した場合、Botを利用する権利は直ちに失効します。"
+      },
+      "changes": {
+        "heading": "13. 規約の変更",
+        "body": "当方は、随時本規約を更新することがあります。重要な変更については、Discordのサポートサーバーまたは Botを通じてユーザーに通知します。変更後もBotの利用を継続した場合、更新された規約に同意したものとみなします。"
+      },
+      "law": {
+        "heading": "14. 準拠法",
+        "body": "本規約は、法の抵触に関する原則を適用せず、適用される法律に準拠し、それに従って解釈されるものとします。"
+      },
+      "contact": {
+        "heading": "15. お問い合わせ",
+        "body": "本利用規約についてご不明な点がある場合は、Discordのサポートサーバーからご連絡いただくか、GitHubリポジトリにIssueを作成してください。"
+      }
+    }
+  },
+  "meta": {
+    "tagline": "スタジオ品質のDiscord音楽ボット",
+    "description": "スタジオ品質の最大256 kbpsの音声を備えた無料のDiscord音楽ボット。YouTubeやSpotifyのリンクを再生し、オーディオフィルターを追加して、すべてをウェブダッシュボードから操作できます。"
+  },
+  "notFound": {
+    "label": "このチャンネルには信号がありません",
+    "body": "このページはキューから外れてしまいました。ホームに戻って、何か良い曲を流しましょう。",
+    "home": "ホームに戻る",
+    "commands": "コマンドを見る"
+  },
+  "onboarding": {
+    "presets": {
+      "friends": {
+        "name": "フレンド",
+        "blurb": "全員があらゆる操作を行えます。仲間内や小規模なサーバーに最適です。",
+        "recommendedWhy": "こちらでおすすめ：全員に開放されているため、誰も締め出されません。"
+      },
+      "community": {
+        "name": "コミュニティ",
+        "blurb": "全員が曲を追加し、スキップに投票できます。DJが音量、キュー、停止を管理します。",
+        "recommendedWhy": "こちらでおすすめ：DJロールがすでにある、規模の大きなサーバーです。"
+      },
+      "djs": {
+        "name": "DJのみ",
+        "blurb": "曲を選んで操作できるのはDJだけです。歌詞は全員が見られます。",
+        "recommendedWhy": "こちらでおすすめ。"
+      }
+    },
+    "summaryLines": {
+      "play": {
+        "everyone": "全員が曲を追加し、一時停止や再開を行えます。",
+        "dj": "曲の追加や一時停止、再開はDJonly行えます。"
+      },
+      "skip": {
+        "everyone": "誰でも曲をスキップできます。",
+        "vote": "メンバーがスキップに投票します。リスナーの半数の同意が必要です。DJはすぐにスキップできます。",
+        "dj": "曲をスキップできるのはDJだけです。"
+      },
+      "control": {
+        "everyone": "誰でも音量、キュー、エフェクトを変更したり、音楽を停止したりできます。",
+        "dj": "音量、キュー、エフェクトの変更や音楽の停止ができるのはDJだけです。"
+      },
+      "requesterOwn": "曲を追加した人は、いつでもその曲をスキップできます。",
+      "autoplay": {
+        "on": "キューがなくなると、Bypassが似た曲を再生し続けます。",
+        "off": "キューがなくなると、音楽は停止します。"
+      },
+      "duplicates": {
+        "blocked": "すでにキューに入っている曲は、もう一度追加できません。"
+      },
+      "songLimit": {
+        "10min": "10分を超える曲は追加できません。"
+      },
+      "aloneIsDj": "ボイスチャンネルでBypassと二人きりの人は、DJとして扱われます。"
+    },
+    "warnings": {
+      "no_dj_role": {
+        "text": "DJロールがありません。管理者（およびBypassと二人きりの人）だけが、音量、キュー、停止を操作できます。",
+        "pick": "DJロールを選択",
+        "friends": "代わりにフレンドを使用"
+      },
+      "empty_role": {
+        "text": "このロールを持っているメンバーがまだいません。誰かが付与されるまで、管理者（およびBypassと二人きりの人）だけが音楽を操作できます。",
+        "pick": "別のロールを選択",
+        "friends": "代わりにフレンドを使用"
+      },
+      "role_count_unknown": {
+        "text": "このロールを持っているメンバーがいることを確認してください。いない場合は、管理者だけが音楽を操作できます。",
+        "pick": "別のロールを選択",
+        "friends": "代わりにフレンドを使用"
+      }
+    },
+    "steps": {
+      "preset": "セットアップ",
+      "role": "DJ",
+      "language": "言語",
+      "channel": "チャンネル",
+      "summary": "確認"
+    },
+    "changes": {
+      "autoplay": "キューがなくなったら自動再生",
+      "preventDuplicates": "重複する曲をブロック",
+      "maxQueueSize": "キューの上限",
+      "maxSongDuration": "最長の曲",
+      "defaultVolume": "開始時の音量",
+      "autoLeaveEmpty": "無人のボイスチャンネルから退出",
+      "autoLeaveTimeout": "退出までの待機時間",
+      "language": "言語",
+      "allowedTextChannels": "コマンド用のチャンネル"
+    },
+    "values": {
+      "default": "デフォルト",
+      "on": "オン",
+      "off": "オフ",
+      "automatic": "自動",
+      "songs": "{count, plural, other {#曲}}",
+      "noLimit": "制限なし",
+      "seconds": "{count, plural, other {#秒}}",
+      "minutes": "{count, plural, other {#分}}",
+      "hour": "1時間",
+      "percent": "{share, number, percent}",
+      "anyChannel": "すべてのチャンネル",
+      "channels": "{count, plural, other {# 個のチャンネル}}",
+      "channelsMore": "{names} ほか {count} 件"
+    },
+    "page": {
+      "title": "かんたんセットアップ",
+      "intro": "{guild} · 所要時間は約 1 分です。「適用」を押すまで何も変更されません。"
+    },
+    "progress": {
+      "label": "セットアップの進捗",
+      "step": "ステップ {n} / {total}：{name}",
+      "done": "完了"
+    },
+    "recap": {
+      "title": "設定内容",
+      "preset": "セットアップ",
+      "role": "DJ ロール",
+      "language": "言語",
+      "channel": "コマンドを使えるチャンネル",
+      "nothingSaved": "「適用」を押すまで何も保存されません。"
+    },
+    "nav": {
+      "back": "戻る",
+      "next": "次へ",
+      "review": "変更内容を確認",
+      "backToSummary": "まとめに戻る"
+    },
+    "loading": "かんたんセットアップを読み込んでいます",
+    "loadError": {
+      "title": "かんたんセットアップを読み込めませんでした",
+      "body": "{reason}。何も変更されていません。しばらくしてから再度お試しください。",
+      "retry": "再試行"
+    },
+    "readOnly": {
+      "title": "サーバー管理者にかんたんセットアップを依頼してください",
+      "body": "このサーバーで Bypass の動作を設定するには、「サーバーを管理」権限、サーバーの管理者ロール、または「権限 → 設定」で許可されたロールが必要です。",
+      "permissions": "権限を確認する",
+      "play": "音楽の再生は引き続き可能です。Discord で /play と入力してください。",
+      "player": "プレーヤーを開く"
+    },
+    "preset": {
+      "heading": "このサーバーでの Bypass の動作はどうしますか？",
+      "hint": "最も近いものを選んでください。あとから「設定」と「権限」で細かく調整できます。",
+      "group": "セットアップのスタイル",
+      "recommended": "おすすめ",
+      "quickTitle": "急いでいますか？",
+      "quickBody": "おすすめの {preset} 設定を使用します。保存される前に、変更内容をすべて確認できます。",
+      "quickButton": "おすすめを使って完了"
+    },
+    "role": {
+      "heading": "DJ になるのは誰ですか？",
+      "hint": "DJ は音量、スキップ、キュー、停止を操作できます。DJ に割り当てているロールを選んでください。",
+      "chosenLabel": "DJ ロール",
+      "none": "新しい DJ ロールは設定しない",
+      "noneHint": "管理者や、Bypass を単独で使っている人は引き続き音楽を操作できます。",
+      "pick": "ロールを選択",
+      "change": "別のロールを選択",
+      "clear": "新しい DJ ロールは設定しない",
+      "alreadyDj": "すでに DJ ロールです",
+      "keeps": "次のロールは引き続き DJ ロールのままです：{names}。",
+      "members": "{count, plural, other {# 人のメンバー}}",
+      "nobody": "このロールを持つメンバーはいません",
+      "noRoles": "Bypass がこのサーバーのロールを取得できませんでした。このまま続行し、あとで「権限」ページから DJ ロールを選択することもできます。",
+      "deleted": "削除されたロール"
+    },
+    "language": {
+      "heading": "Bypass はどの言語で返信しますか？",
+      "hint": "Discord 上での Bypass のメッセージにこの言語が使われます。",
+      "label": "言語",
+      "auto": "各メンバーの Discord の言語設定に合わせる（おすすめ）",
+      "autoHint": "各メンバーは、Discord アプリの言語設定に合わせた言語で返信を見られます。",
+      "fixed": "全員に同じ言語を使う",
+      "currentTag": "現在の設定",
+      "fixedHint": "Discord の言語設定に関係なく、全員がこの言語で返信を見られます。",
+      "current": "{label}（現在の設定）"
+    },
+    "channel": {
+      "heading": "メンバーが Bypass を使えるのはどこですか？",
+      "hint": "それ以外のチャンネルで入力されたコマンドは拒否されます。「サーバーを管理」権限を持つ人は制限されません。",
+      "group": "コマンドを使えるチャンネル",
+      "keep": "現在の設定のままにする",
+      "keepNow": "現在の設定：{desc}。",
+      "any": "すべてのチャンネル",
+      "anyHint": "メンバーはすべてのテキストチャンネルで Bypass を使えます。",
+      "one": "1 つのチャンネルのみ",
+      "oneHint": "選んだチャンネルでのみコマンドが使えます。",
+      "oneLabel": "チャンネル",
+      "noChannels": "Bypass はまだどのテキストチャンネルにも投稿できないため、1 つのチャンネルは選べません。いずれかのチャンネルで「チャンネルを見る」と「メッセージを送信」の権限を付与してから、もう一度お越しください。"
+    },
+    "summary": {
+      "heading": "変更内容のご確認",
+      "hint": "内容をご確認ください。「適用」を押すまで何も保存されません。",
+      "members": "メンバーができること",
+      "warnings": "適用する前に",
+      "changes": "変更される設定",
+      "from": "変更前",
+      "to": "変更後",
+      "djRoles": "DJロール",
+      "djRoleAdded": "@{name} がDJロールになります。既存のDJロールはそのまま残ります。",
+      "djRoleCap": "@{name} は追加できません。このサーバーにはすでに25個のDJロールがあります。",
+      "noChanges": "その他の設定は変更されません。",
+      "noop": "現在の設定と同じため、適用しても変更はありません。",
+      "previewUnavailable": "現在の値はここでは表示できないため、設定される内容を一覧にしています。",
+      "apply": "セットアップを適用",
+      "undoNote": "7日以内であれば元に戻せます。",
+      "retry": "再試行",
+      "failed": "セットアップを適用できませんでした。何も変更されていません。",
+      "generic": "サーバー側で問題が発生しました"
+    },
+    "done": {
+      "heading": "セットアップ完了です",
+      "applied": "{guild} は {preset} のセットアップを使用するようになりました。",
+      "noop": "変更の必要はありませんでした。すでに現在の設定と同じです。",
+      "roleAdded": "@{name} がDJロールになりました。",
+      "roleSkipped": "@{name} はDJロールに追加されませんでした。このサーバーにはすでに25個あります。権限ページで管理してください。",
+      "firstSong": "最初の曲を再生しましょう：Discordで /play と入力",
+      "copy": "/play をコピー",
+      "copied": "コピーしました",
+      "copyFailed": "コピーできませんでした。Discordで /play と直接入力してください。",
+      "player": "プレイヤーを開く",
+      "settings": "設定で細かく調整する",
+      "undo": "セットアップを取り消す"
+    },
+    "undo": {
+      "offerTitle": "直前のセットアップを取り消す",
+      "offer": "{date} の {preset} のセットアップは、まだ取り消すことができます。",
+      "until": "{date} まで。",
+      "confirmTitle": "このセットアップを取り消しますか？",
+      "confirmBody": "設定と権限は、セットアップ前の状態に戻ります。",
+      "editedSince": "{date} 以降に行われた変更も元に戻されます。",
+      "confirm": "セットアップを取り消す",
+      "cancel": "そのまま残す",
+      "undone": "セットアップを取り消しました。すべてセットアップ前の状態に戻りました。",
+      "undoneHeading": "セットアップを取り消しました",
+      "undoneStale": "すべてセットアップ前の状態に戻りましたが、新しい値をまだ読み込めないため、読み込まれるまで項目を選択することはできません。",
+      "refused": {
+        "none": "取り消せるセットアップはもうありません。",
+        "expired": "このセットアップは7日を超えたため、もう取り消せません。"
+      },
+      "failed": "取り消しできませんでした。何も変更されていません。"
+    },
+    "checklistSteps": {
+      "added": {
+        "label": "Bypassを追加済み",
+        "detail": "このサーバーに追加され、再生の準備ができています。"
+      },
+      "setup": {
+        "label": "クイックセットアップ",
+        "detail": "音楽を操作できるユーザーを選びます。約1分で完了します。",
+        "action": "クイックセットアップを開始"
+      },
+      "firstSong": {
+        "label": "最初の曲を再生",
+        "detail": "ボイスチャンネルに参加してから、Discordで /play と入力してください。",
+        "action": "/play をコピー"
+      },
+      "tour": {
+        "label": "ツアーを見る",
+        "detail": "このページの簡単な案内です。",
+        "action": "ツアーを開始"
+      },
+      "fleet": {
+        "label": "Bypassボットを追加",
+        "detail": "それぞれが別のボイスチャンネルで再生します。",
+        "action": "ボットを追加"
+      }
+    },
+    "checklist": {
+      "title": "はじめに",
+      "progress": "<n>{total}</n> 件中 <n>{done}</n> 件完了",
+      "optional": "任意",
+      "stepDone": "完了",
+      "copied": "コピーしました",
+      "copyFailed": "コピーできませんでした。Discordで /play と入力してください。",
+      "hideLabel": "このサーバーでは、はじめてのチェックリストを非表示にする",
+      "memberHint": "Discord で /play と入力して開始します。",
+      "memberHintHide": "このヒントを非表示にする"
+    },
+    "entry": {
+      "badge": "セットアップ",
+      "badgeLabel": "{guild} で Bypass をセットアップ",
+      "bannerTitle": "このサーバーはまだセットアップされていません。",
+      "bannerBody": "かんたんセットアップでは、約 1 分で設定と権限を自動的に選択します。",
+      "bannerAction": "かんたんセットアップを開始",
+      "bannerHide": "このサーバーではこれを非表示にする"
+    },
+    "settingsHelp": {
+      "recommended": "おすすめ: {value}",
+      "reset": "おすすめの設定に戻す",
+      "resetDone": "すでにおすすめの設定になっています",
+      "homeChannel": "この音声チャンネルで再生しているメンバーは、空いていれば優先的にこの Bot を使えます。"
+    },
+    "empty": {
+      "playerIdle": "Discord で /play '<'曲名'>' と入力するか、曲を追加を押してください。",
+      "playerAdd": "曲を追加",
+      "recentNone": "このサーバーではまだ再生された曲がありません。Discord で /play '<'曲名'>' と入力すると、ここに表示されます。",
+      "activityRecentNone": "まだここで再生されたものはありません。Discord で /play '<'曲名'>' と入力して開始してください。",
+      "changeLogNone": "ダッシュボードからの変更はまだありません。設定や権限を変更すると、ここに表示されます。"
+    },
+    "tourUi": {
+      "replay": "このページのツアーを見る",
+      "next": "次へ",
+      "back": "戻る",
+      "done": "完了",
+      "skip": "ツアーをスキップ",
+      "close": "ツアーを閉じる",
+      "askAssistant": "アシスタントに質問する",
+      "progress": "{total} 件中 {current} 件目"
+    },
+    "tours": {
+      "assistant": {
+        "title": "まだわからない場合は、アシスタントに質問してください",
+        "body": "設定方法をアシスタントに質問するか、上部の ? ボタンを押して、このツアーをもう一度表示できます。"
+      },
+      "servers": {
+        "list": {
+          "title": "あなたのサーバー",
+          "body": "Bypass が参加しているサーバーの一覧です。開くと、プレーヤー、キュー、権限、設定を操作できます。"
+        },
+        "stages": {
+          "title": "Bot ごとのレーン",
+          "body": "色ごとに Bypass の Bot が 1 つずつ割り当てられています。実線のレーンは、今その Bot が曲と音声チャンネルで再生中であることを示します。"
+        },
+        "invite": {
+          "title": "サーバーに Bypass を追加",
+          "body": "サーバー管理権限がある別のサーバーに Bypass を招待すると、この一覧に表示されます。"
+        }
+      },
+      "fleet": {
+        "stages": {
+          "title": "Bot ごとの列",
+          "body": "このページはフェスのタイムテーブルのようなものです。各列は「ステージ」と呼ばれる Bypass の Bot 1 台で、それぞれが自分の音声チャンネルで再生します。"
+        },
+        "rows": {
+          "title": "Bot ごとの行",
+          "body": "このページはフェスのタイムテーブルのようなものです。各行は「ステージ」と呼ばれる Bypass の Bot 1 台で、現在再生中の曲と残り時間が表示されます。"
+        },
+        "now": {
+          "title": "赤い線は「今」",
+          "body": "赤い線上にあるものが今再生中です。その上は再生済み、下は次に再生される曲です。"
+        },
+        "set": {
+          "title": "ブロックが 1 曲",
+          "body": "色付きのブロックはそれぞれ 1 曲です。赤い線上のブロックが再生中で、その下のブロックはキューで待機しています。"
+        },
+        "invite": {
+          "title": "Bot を追加",
+          "body": "同時に複数の音声チャンネルで再生するには、ここのボタンから別の Bypass Bot を追加してください(サーバー管理権限が必要です)。"
+        }
+      },
+      "player": {
+        "tabs": {
+          "title": "Bot を選ぶ",
+          "body": "各タブは「ステージ」と呼ばれる Bypass の Bot 1 台です。タブを切り替えて、別の音声チャンネルの音楽を操作できます。"
+        },
+        "deck": {
+          "title": "コントロールデッキ",
+          "body": "現在再生中の曲を操作するコントロールです。一時停止、スキップ、リピート、音量変更、エフェクトの追加ができます。"
+        },
+        "seek": {
+          "title": "曲の好きな位置へ移動",
+          "body": "このバーのどこかをクリックまたはタップすると、その位置へ移動します。"
+        },
+        "queue": {
+          "title": "キュー",
+          "body": "再生を待っている曲が順番に並んでいます。ドラッグして順番を変えたり、メニューを開いて今すぐ再生または削除したりできます。"
+        },
+        "add": {
+          "title": "曲の追加",
+          "body": "このボタンを押すと曲を検索したりリンクを貼り付けたりできます。Discord で /play と曲名を入力することもできます。"
+        }
+      },
+      "permissions": {
+        "matrix": {
+          "title": "誰が何をできるかを選ぶ",
+          "body": "下の各行は、ユーザーが Bot に対して行える操作です。それぞれ全員、DJ、管理者のいずれかに設定してから保存を押してください。"
+        },
+        "djs": {
+          "title": "DJ を選ぶ",
+          "body": "ここに @DJ のような Discord のロールを追加すると、そのロールを持つ全員が、DJ に設定したルールの対象になります。"
+        },
+        "check": {
+          "title": "保存前にテストする",
+          "body": "ここでロールを選ぶと、そのロールのメンバーにできること・できないことを確認できます。保存する前にルールを確かめられます。"
+        }
+      },
+      "settings": {
+        "nav": {
+          "title": "設定はセクションに分かれています",
+          "body": "この一覧から、再生、ボイス、チャンネルなどのセクションにすばやく移動できます。"
+        },
+        "chips": {
+          "title": "設定はセクションに分かれています",
+          "body": "これらのボタンから、再生、ボイス、チャンネルなどのセクションにすばやく移動できます。"
+        },
+        "field": {
+          "title": "すべての設定に説明があります",
+          "body": "各設定には名前の下に短い説明があります。設定を変更すると、そのセクションに保存ボタンが表示されます。"
+        },
+        "stages": {
+          "title": "各ボットのホームチャンネル",
+          "body": "ここで各ボットのホーム用ボイスチャンネルを選択すると、そのボットがそのチャンネルで再生します。"
+        }
+      },
+      "activity": {
+        "period": {
+          "title": "期間を選択",
+          "body": "過去7日間と30日間を切り替えられます。合計、グラフ、ランキングもそれに合わせて変わります。"
+        },
+        "daily": {
+          "title": "日別の再生回数",
+          "body": "各バーは1日分の再生を表し、どのボットが曲を再生したかによって色分けされています。"
+        },
+        "top": {
+          "title": "人気の曲",
+          "body": "この期間で最も再生された曲を表示し、次のリストでは最も多く曲をリクエストしたユーザーを表示します。"
+        },
+        "logs": {
+          "title": "誰が何を再生したか",
+          "body": "最近の再生には再生された曲が時系列で表示され、ダッシュボードの変更履歴では、このWebサイトで設定を変更したユーザーを確認できます。"
+        }
+      }
+    }
+  },
+  "permissions": {
+    "title": "権限",
+    "readOnly": "閲覧のみ。{who}",
+    "checkingAccess": "アクセス権を確認しています…",
+    "counts": "{everyone}全員が利用可能 · {dj}DJ向け · {admins}管理者のみ",
+    "loadError": "このサーバーの権限を読み込めませんでした: {error}。",
+    "tryAgain": "再試行",
+    "loading": "権限を読み込んでいます",
+    "rolesLoadError": "このサーバーのロールを読み込めませんでした。ページを再読み込みして再試行してください。",
+    "rolesLoading": "ロールを読み込んでいます…",
+    "deletedRole": "削除されたロール",
+    "deletedRoleInline": "削除されたロール",
+    "saved": "権限を保存しました",
+    "saveRejected": "サーバーがこれらのルールを受け付けませんでした",
+    "saveFailed": "問題が発生しました",
+    "more": "ほか{count}件",
+    "who": {
+      "title": "誰が何をできるか",
+      "introEdit": "各操作に必要なリストバンドを選択します。例外設定で、特定のロールやメンバーを許可したり、除外したりできます。",
+      "introRead": "各操作に必要なリストバンドです。例外設定で、特定のロールやメンバーを許可したり、除外したりできます。"
+    },
+    "stagesNote": "ホームチャンネルと、各ボットが利用できるボイスチャンネルは、設定のステージごとに指定します。",
+    "stagesLink": "設定 › ステージ",
+    "whoCanChange": {
+      "anyone": "このサーバーの全員がこれらを変更できます。",
+      "djs": "変更できるのはDJと管理者のみです。",
+      "djsAnd": "変更できるのはDJと管理者、および{roles}のみです。",
+      "admins": "変更できるのは管理者（サーバーの管理権限または管理者ロール）のみです。",
+      "adminsAnd": "変更できるのは管理者（サーバーの管理権限または管理者ロール）および{roles}のみです。"
+    },
+    "changes": {
+      "mode": "{group}: {mode}",
+      "exceptions": "{group}の例外",
+      "djRoles": "DJロール",
+      "houseRules": "ハウスルール",
+      "stageChannels": "ステージチャンネル"
+    },
+    "groups": {
+      "play": {
+        "name": "曲の追加",
+        "description": "トラックの再生、検索、キューへの追加を行います。"
+      },
+      "playback": {
+        "name": "一時停止、再開、シーク、前の曲",
+        "description": "再生中の曲を操作します。"
+      },
+      "skip": {
+        "name": "スキップ",
+        "description": "次の曲へスキップ、またはキュー内の曲へ移動します。"
+      },
+      "queue": {
+        "name": "並べ替えと削除",
+        "description": "キュー内の曲の移動、削除、シャッフル、クリアを行います。"
+      },
+      "volume": {
+        "name": "音量",
+        "description": "ボットの再生音量を変更します。"
+      },
+      "effects": {
+        "name": "エフェクト",
+        "description": "ベースブースト、ナイトコア、8Dなどのフィルターです。"
+      },
+      "loop_autoplay": {
+        "name": "ループとオートプレイ",
+        "description": "曲またはキューを繰り返す、または音楽を流し続けます。"
+      },
+      "stop_leave": {
+        "name": "停止と切断",
+        "description": "音楽を停止したり、ボットをボイスチャンネルに入退室させたりします。"
+      },
+      "lyrics_view": {
+        "name": "歌詞",
+        "description": "再生中の曲の歌詞を表示します。"
+      },
+      "settings": {
+        "name": "ダッシュボード設定",
+        "description": "これらの権限とすべてのサーバー設定を変更します。"
+      }
+    },
+    "modes": {
+      "everyone": {
+        "name": "全員",
+        "who": "サーバーの全員"
+      },
+      "dj": {
+        "name": "DJ",
+        "who": "DJロールと管理者"
+      },
+      "admins": {
+        "name": "管理者",
+        "who": "サーバー管理権限またはadminロール"
+      }
+    },
+    "reasons": {
+      "denied_user": "「{group}」の拒否リストに登録されています。サーバー管理者はダッシュボードでこの設定を変更できます。",
+      "denied_role": "お持ちのロールのいずれかが「{group}」の拒否リストに登録されています。サーバー管理者はダッシュボードでこの設定を変更できます。",
+      "needs_admin": "「{group}」はサーバー管理者に限定されています。サーバー管理者はダッシュボードでこの設定を変更できます。",
+      "needs_dj": "「{group}」はDJに限定されています。サーバー管理者はダッシュボードでこの設定を変更できます。"
+    },
+    "rules": {
+      "admin": "管理者は常に許可されます",
+      "denyUser": "このメンバーは拒否リストに登録されています",
+      "denyRole": "{role}は拒否リストに登録されています",
+      "allowUser": "このメンバーは許可リストに登録されています",
+      "allowRole": "{role}は許可リストに登録されています",
+      "everyone": "全員に開放",
+      "djRole": "{role}はDJロールです",
+      "djOnlyNoRole": "DJのみ。DJロールがありません",
+      "djOnlyNotDj": "DJのみ。{roles}はDJロールではありません",
+      "djOnlyUnset": "DJのみ。DJロールが設定されていません",
+      "adminsOnly": "管理者のみ",
+      "savedAllowed": "保存済みのルールにより許可されています",
+      "savedBlocked": "保存済みのルールにより許可されていません"
+    },
+    "notes": {
+      "alone": "ボットと二人きりのため",
+      "ownSong": "自分でリクエストした曲のため",
+      "voteSkip": "リスナーの{share, number, percent}がスキップに投票",
+      "unless": "ただし{list}の場合を除く。",
+      "aloneFootnote": "DJルールでブロックされていますか？ボットと二人きりの場合は引き続き許可されます。"
+    },
+    "check": {
+      "title": "メンバーを確認",
+      "intro": "ロールでできることと、各結果を決めているルールを確認できます。",
+      "memberWith": "次のロールを持つメンバー",
+      "you": "あなた（{name}）",
+      "noRoles": "ロールなし（@everyone）",
+      "manageServer": "サーバー管理（管理者）",
+      "allowedCount": "<big>{allowed}</big><small>/{total}</small> 件許可",
+      "scopeMeDirty": "サーバーが保存済みのルールに基づいて判定するあなたの権限です。変更を含めるには保存してください。",
+      "scopeMe": "サーバーが判定するあなたの権限です。",
+      "scopeDirty": "未保存の変更を含みます。",
+      "scopeSaved": "保存済みのルールに基づきます。",
+      "listLabel": "{who, select, me {あなたができること} admin {管理者ができること} other {{name}ができること}}",
+      "allowed": "許可",
+      "blocked": "ブロック"
+    },
+    "saveBar": {
+      "region": "未保存の変更",
+      "title": "未保存の変更",
+      "couldntSave": "保存できませんでした：{error}",
+      "discard": "破棄",
+      "save": "保存"
+    },
+    "matrix": {
+      "alsoPasses": "これも許可されます。管理者はすべてのルールを通過でき、DJは「全員」のルールを通過できます。",
+      "noDjRoles": "DJロールがまだないため、DJと表示された行は現在管理者のみです。下でDJロールを選択してください。",
+      "settingsEveryone": "サーバーの誰でもこれらの権限を変更できます。",
+      "settingsDj": "DJがこれらの権限を変更できます。",
+      "exceptions": "例外",
+      "allow": "許可",
+      "deny": "拒否",
+      "moreRoles": "ほか{count}件",
+      "members": "{count, plural, other {# 人のメンバー}}",
+      "andMembers": "ほか{count, plural, other {# 人のメンバー}}",
+      "impliedTitle": "{mode, select, everyone {全員がこれも通過できます} dj {DJもこれを通過できます} other {管理者もこれを通過できます}}",
+      "denyBeatsAllow": "拒否が許可より優先されます。管理者は常に許可されます。",
+      "allowHint": "リストアバンドの有無にかかわらず、常に入場を許可します。",
+      "denyHint": "正しいリストアバンドを持っていても、入場を許可しません。",
+      "removeAllowRole": "{group}の許可から{role}を削除",
+      "removeDenyRole": "{group}の拒否から{role}を削除",
+      "addAllowMember": "{group}の許可にメンバーを追加",
+      "addDenyMember": "{group}の拒否にメンバーを追加",
+      "nobody": "誰も不可"
+    },
+    "dj": {
+      "title": "DJロール",
+      "intro": "DJと管理者は「DJ」のルールを通過できます。管理者とは、サーバー管理権限または管理者ロールを持つメンバーのことです。",
+      "remove": "DJロールから {role} を削除",
+      "none": "DJロールはありません。DJのルールを通過できるのは管理者のみです。",
+      "add": "DJロールを追加"
+    },
+    "house": {
+      "title": "ハウスルール",
+      "intro": "リストバンドの権限に加えて、全体に適用される例外です。",
+      "requester": "リクエストした人は自分の曲をスキップor削除できます",
+      "requesterHint": "{skip} や {queue} にDJが必要な場合でも有効です。",
+      "alone": "ボットと二人きりの場合はDJとみなします",
+      "aloneHint": "ボットのボイスチャンネルで唯一のリスナーであるメンバーは、DJのルールを通過できます。",
+      "vote": "投票でスキップ",
+      "voteHintOn": "スキップできないメンバーは投票を開始できます。リスナーの {share, number, percent} が賛成すると曲がスキップされます。",
+      "voteHintOff": "スキップできないメンバーは、代わりに投票を開始できます。",
+      "voteShare": "スキップに必要なリスナーの割合"
+    },
+    "picker": {
+      "roleGone": "ロール {id} は存在しなくなりました",
+      "remove": "{name} を削除",
+      "removeMemberId": "メンバー {id} を削除",
+      "addRole": "ロールを追加",
+      "findRole": "ロールを検索",
+      "roles": "ロール",
+      "noMatch": "一致するロールがありません。",
+      "allAdded": "すべてのロールが追加済みです。",
+      "appRole": "アプリのロール",
+      "memberIdError": "メンバーのユーザーIDを貼り付けてください。Discordで開発者モードをオンにし、メンバーを右クリックして「ユーザーIDをコピー」を選択します。",
+      "alreadyListed": "このリストに既に含まれています。",
+      "memberIdPlaceholder": "メンバーのユーザーID",
+      "add": "追加"
+    }
+  },
+  "player": {
+    "addSongs": "曲の追加",
+    "shuffle": "シャッフル",
+    "cancel": "キャンセル",
+    "gate": {
+      "noRoles": "このサーバーでは、お使いのロールではこの操作はできません。"
+    },
+    "groups": {
+      "play": "曲の追加",
+      "playback": "一時停止とシーク",
+      "skip": "スキップ",
+      "queue": "キューの変更",
+      "volume": "音量",
+      "effects": "エフェクト",
+      "loop_autoplay": "ループとオートプレイ",
+      "stop_leave": "停止"
+    },
+    "locks": {
+      "withReason": "<b>{groups}</b>：{reason}",
+      "noReason": "<b>{groups}</b>"
+    },
+    "source": {
+      "audioFile": "音声ファイル",
+      "link": "リンク"
+    },
+    "control": {
+      "failed": "操作に失敗しました",
+      "networkError": "ネットワークエラー",
+      "notTaken": "ボットがコマンドを受け付けませんでした。しばらくしてから再度お試しください。"
+    },
+    "fail": {
+      "pause": "一時停止できませんでした",
+      "resume": "再開できませんでした",
+      "seek": "シークできませんでした",
+      "loop": "ループを変更できませんでした",
+      "autoplayOn": "自動再生をオンにできませんでした",
+      "autoplayOff": "自動再生をオフにできませんでした",
+      "effects": "エフェクトを変更できませんでした",
+      "previous": "前の曲に戻せませんでした",
+      "skip": "スキップできませんでした",
+      "shuffle": "シャッフルできませんでした",
+      "stop": "停止できませんでした",
+      "volume": "音量を変更できませんでした",
+      "move": "その曲を移動できませんでした",
+      "remove": "その曲を削除できませんでした",
+      "clear": "キューをクリアできませんでした",
+      "skipTo": "その曲にジャンプできませんでした",
+      "playAgain": "その曲をもう一度再生できませんでした"
+    },
+    "deck": {
+      "previous": "前へ",
+      "resume": "再開",
+      "pause": "一時停止",
+      "skip": "スキップ",
+      "shuffleQueue": "キューをシャッフル",
+      "shuffleNeedsTwo": "シャッフルにはキューに2曲以上必要です",
+      "autoplay": "自動再生",
+      "autoplayHint": "キューがなくなったら類似の曲を再生します",
+      "stop": "停止",
+      "stopQuestion": "停止して退出しますか？",
+      "stopConfirm": "はい、停止します",
+      "shortcuts": "<kbd>Space</kbd> 再生／一時停止 · <kbd>←</kbd> <kbd>→</kbd> 10秒移動 · <kbd>/</kbd> 曲を追加",
+      "nowPlayingOn": "{name} で再生中",
+      "requestedBy": "リクエスト：<user>{name}</user>",
+      "fromAlbum": "アルバム <name>{title}</name> から",
+      "fromPlaylist": "プレイリスト <name>{title}</name> から",
+      "onSince": "{time} から稼働中",
+      "volume": "音量"
+    },
+    "loop": {
+      "off": "ループなし",
+      "queue": "キューをループ",
+      "track": "曲をループ",
+      "change": {
+        "off": "ループなし。キューのループに変更",
+        "queue": "キューをループ中。曲のループに変更",
+        "track": "曲をループ中。ループなしに変更"
+      }
+    },
+    "signal": {
+      "held": "このセッションは {tier} kbps で送信できますが、ボイスチャンネルがそれを制限しています。Discord でチャンネルのビットレートを上げると、より高音質で聴けます。",
+      "heldByChannel": "このセッションは {tier} kbps で送信できますが、ボイスチャンネルは {channel} kbps に設定されており、それを制限しています。Discord でチャンネルのビットレートを上げると、より高音質で聴けます。",
+      "hiFi": "Hi-Fi：このセッションでは Premium、投票、またはサポートサーバーのブーストが有効です。",
+      "standard": "標準音質です。Premium、投票、またはサポートサーバーのブーストで 256 kbps に倍増します。"
+    },
+    "effects": {
+      "title": "エフェクト",
+      "count": "{count, plural, =0 {オフ} other {# 個オン}}",
+      "turnOn": "{effect} をオンにする",
+      "turnOff": "{effect} をオフにする",
+      "names": {
+        "bassBoost": "ベースブースト",
+        "nightcore": "ナイトコア",
+        "vaporwave": "ヴェイパーウェイブ",
+        "eightD": "8D",
+        "karaoke": "カラオケ",
+        "tremolo": "トレモロ",
+        "vibrato": "ビブラート",
+        "lofi": "ローファイ"
+      }
+    },
+    "status": {
+      "notInServer": "このサーバーには参加していません",
+      "offAir": "放送停止中",
+      "voice": "ボイス",
+      "listening": "{channel} · {count, plural, other {# 人が聴いています}}",
+      "bench": "待機中",
+      "idle": "アイドル",
+      "youreHere": "あなたはここにいます",
+      "youAreInChannel": "、あなたはこのチャンネルにいます"
+    },
+    "link": {
+      "liveTitle": "Discord での変更はリアルタイムでここに反映されます",
+      "pollingTitle": "ライブ接続が切れました。数秒ごとに更新しています",
+      "connecting": "接続中",
+      "live": "ライブ更新",
+      "polling": "更新中"
+    },
+    "tabs": {
+      "label": "ステージ"
+    },
+    "queue": {
+      "title": "キュー",
+      "shuffleNeedsTwo": "シャッフルには2曲以上が必要です",
+      "clear": "クリア",
+      "clearQuestion": "{count, plural, other {#曲}} をクリアしますか？",
+      "clearConfirm": "はい、クリアします",
+      "columns": {
+        "song": "曲名",
+        "requestedBy": "リクエスト者",
+        "starts": "開始",
+        "length": "長さ"
+      },
+      "listLabel": "キュー、{count, plural, other {#曲}}",
+      "startsAt": "{time} に開始",
+      "songCount": "{count, plural, other {#曲}}",
+      "loopNote": {
+        "track": "現在の曲をリピート再生中です",
+        "queue": "キューをループ再生中です"
+      },
+      "endsAt": "<clock>{time}</clock> に終了",
+      "endsAtThenAutoplay": "<clock>{time}</clock> に終了し、その後オートプレイ",
+      "endsAfter": "<clock>{time}</clock> 以降に終了",
+      "endsAfterThenAutoplay": "<clock>{time}</clock> 以降に終了し、その後オートプレイ",
+      "showingFirst": "{count, plural, other {先頭の#曲を表示しています。}}",
+      "dropHint": "ドロップして曲 {from} を位置 {to} に移動",
+      "actionsFor": "{title} の操作",
+      "menu": {
+        "playNow": "今すぐ再生",
+        "playNext": "次に再生",
+        "moveUp": "上に移動",
+        "moveDown": "下に移動",
+        "remove": "キューから削除"
+      },
+      "empty": {
+        "title": "次の曲はありません",
+        "onRepeat": "ループをオフにするまで、現在の曲をリピート再生します。",
+        "loops": "ループがオンのため、この曲が再び再生されます。",
+        "autoplay": "この曲が終わると、オートプレイが似た曲を選びます。",
+        "quiet": "この曲が終わると、ステージは静かになります。"
+      }
+    },
+    "recent": {
+      "title": "最近再生した曲",
+      "everyStage": "すべてのステージで",
+      "loadFailed": "最近の曲を読み込めませんでした。{error}",
+      "tryAgain": "再試行",
+      "loading": "最近の曲を読み込み中",
+      "empty": "このサーバーではまだ曲が再生されていません。Discordで{command}と入力すると、ここに表示されます。",
+      "autoplay": "オートプレイ",
+      "playAgainLabel": "{stage} で {title} をもう一度再生",
+      "playAgain": "もう一度再生"
+    },
+    "seek": {
+      "label": "{title} の再生位置",
+      "liveStream": "ライブ配信",
+      "valueText": "{duration} 中 {position}",
+      "liveNoSeek": "ライブ配信のため、シークできません",
+      "paused": "一時停止中",
+      "live": "ライブ"
+    },
+    "bench": {
+      "title": "待機中",
+      "waitingIn": "{name} は {channel} で待機中です。再生中の曲はありません。",
+      "waiting": "{name} はボイスチャンネルで待機中です。再生中の曲はありません。",
+      "free": "{name} は空いています。",
+      "idle": "Discordで{command}と入力するか、「曲を追加」を押してください。",
+      "add": "曲を追加"
+    },
+    "offAir": {
+      "title": "放送停止中",
+      "body": "{name} は現在応答していません。再接続すると、ステージは自動的に復帰します。"
+    },
+    "invite": {
+      "title": "{guild} に参加していません",
+      "body": "{name} を招待すると、別のボイスチャンネルでも同時に再生できます。<code>{command}</code> ひとつで、すべてのステージを操作できます。",
+      "button": "{name} を招待",
+      "needsManage": "Botの追加には、Discord でサーバー管理の権限が必要です。"
+    }
+  },
+  "releases": {
+    "title": "新着リリース",
+    "loading": "読み込み中…",
+    "tryAgainMoment": "少し時間をおいてから再度お試しください。",
+    "botNoAnswer": "ボットが応答しませんでした。しばらくしてからもう一度お試しください。",
+    "types": {
+      "ALBUM": "アルバム",
+      "SINGLE": "シングル",
+      "EP": "EP",
+      "COMPILATION": "コンピレーション",
+      "release": "リリース",
+      "feature": "参加作品",
+      "prerelease": "近日公開"
+    },
+    "outOn": "{date} リリース",
+    "screen": {
+      "loadError": "フォロー中のアーティストを読み込めませんでした",
+      "toastFollowing": "{name} をフォローしました",
+      "dmOffDetail": "DM通知はオフになっています。下でオンにするか、ブラウザ通知をご利用ください。",
+      "nextReleaseDetail": "次のリリースについてお知らせします。",
+      "limitTitle": "フォローできるアーティストは最大{limit}組までです",
+      "limitDetail": "先に別のアーティストのフォローを解除してください。",
+      "notFound": "Spotifyでアーティストが見つかりません",
+      "followFailed": "{name} をフォローできませんでした",
+      "thatArtist": "そのアーティスト",
+      "unfollowed": "{name} のフォローを解除しました",
+      "unfollowFailed": "{name} のフォローを解除できませんでした",
+      "status": "{count} / {limit, plural, other {# 組}} · 通知先: {channels, select, both {DMとブラウザ} dm {DM} browser {ブラウザ} other {受信箱のみ}}",
+      "followHeading": "アーティストをフォロー",
+      "followIntro": "Bypassは Spotify で新しいアルバム、シングル、EPを確認し、公開されたらお知らせします。Discordでは <cmd>/releases follow</cmd> からも操作できます。",
+      "followingHeading": "フォロー中",
+      "loadingFollows": "フォロー中のアーティストを読み込んでいます",
+      "errorSafe": "{error}。フォローの情報は安全です。このページから取得できなかっただけです。",
+      "tryAgain": "再試行",
+      "empty": "まだ誰もフォローしていません。上で検索するか、曲の再生中にDiscordのプレイヤーで<strong>🔔 アーティストをフォロー</strong>を押してください。"
+    },
+    "inbox": {
+      "heading": "新着リリース",
+      "empty": "まだ何もありません。DMが届かなかった場合でも、フォロー中のアーティストの新しいアルバム、シングル、EPがここに表示されます。"
+    },
+    "search": {
+      "follow": "フォロー",
+      "placeholder": "アーティストを検索するか、Spotifyのリンクを貼り付け",
+      "searching": "Spotifyを検索中…",
+      "noMatch": "「{query}」に一致するアーティストはいません。",
+      "verified": "Spotifyで認証済み",
+      "following": "フォロー中"
+    },
+    "grid": {
+      "filters": {
+        "albums": "アルバム",
+        "singles": "シングル・EP",
+        "compilations": "コンピレーション",
+        "features": "機能"
+      },
+      "muted": "ミュート中",
+      "checking": "リリースを確認しています…最新のものは1分以内に表示されます。",
+      "filtersLabel": "{name} からどのリリースについて通知を受け取るか",
+      "unmute": "{name} の通知をオンにする",
+      "mute": "{name} の通知をオフにする",
+      "unfollowLabel": "{name} のフォローを解除",
+      "confirm": "<strong>{name}</strong> のフォローを解除しますか？",
+      "unfollow": "フォロー解除",
+      "keep": "フォローを続ける"
+    },
+    "alerts": {
+      "heading": "通知",
+      "browserOffTitle": "ブラウザ通知はオフです",
+      "browserOffDetail": "このブラウザではリリースの通知が表示されなくなります。",
+      "browserOnTitle": "ブラウザ通知はオンです",
+      "browserOnDetail": "テスト送信で表示を確認できます。",
+      "blockedTitle": "通知がブロックされています",
+      "blockedDetail": "ブラウザの設定でこのサイトの通知を許可してから、もう一度お試しください。",
+      "enableFailed": "ブラウザ通知をオンにできませんでした",
+      "testSent": "テストを送信しました",
+      "testSentDetail": "数秒後にポップアップが表示されるはずです。",
+      "noBrowser": "ブラウザがまだ設定されていません",
+      "noBrowserDetail": "先にブラウザ通知をオンにしてください。",
+      "testFailed": "テストを送信できませんでした",
+      "hint": {
+        "loading": "このブラウザを確認しています…",
+        "on": "このブラウザでは、タブを閉じていても新しいリリースごとに通知が表示されます。",
+        "off": "タブを閉じていても、このブラウザで通知を受け取れます。",
+        "blocked": "このサイトの通知はブロックされています。ブラウザのサイト設定で許可してから、こちらをオンにしてください。",
+        "unsupported": "このブラウザではプッシュ通知を表示できません。iPhone の場合は、先にダッシュボードをホーム画面に追加してください。",
+        "unconfigured": "ブラウザ通知はまだご利用いただけません。DM での通知は引き続き利用できます。"
+      },
+      "dmBlocked": "Bypass からDMを送信できませんでした。Discord で Bypass と共通のサーバーを開き、<strong>プライバシー設定</strong>で<strong>ダイレクトメッセージ</strong>を許可してください。または、下のブラウザ通知をオンにしてください。",
+      "dmLabel": "Discord の DM",
+      "dmHint": "フォロー中のアーティストが新しいリリースをすると、Bypass から DM でお知らせします。",
+      "dmSwitch": "Discord の DM 通知",
+      "browserLabel": "このブラウザ",
+      "sendTest": "テストを送信",
+      "browserSwitch": "ブラウザ通知",
+      "groupLabel": "まとめて通知",
+      "groupHint": "複数のリリースが同時に公開された場合、通知を1件にまとめて送信します。",
+      "groupSelect": "まとめ通知のしきい値",
+      "groupOption": "{count, plural, other {# 件以上}} のリリースで",
+      "browsers": "通知の送信先: {count, plural, other {# 台のブラウザ}}"
+    },
+    "feed": {
+      "problems": {
+        "missing_access": "Bypass がフィードのチャンネルを表示できません。そのチャンネルで「チャンネルを見る」権限を付与してください。",
+        "missing_send": "Bypass がフィードのチャンネルにメッセージを送信できません。そのチャンネルで「メッセージを送信」権限を付与してください。",
+        "missing_embed": "Bypass がフィードのチャンネルでリンクを埋め込めません。そのチャンネルで「リンクの埋め込み」権限を付与してください。",
+        "channel_gone": "フィードのチャンネルが削除されています。下から新しいチャンネルを選択してください。",
+        "bot_not_in_guild": "Bypass はこのサーバーにもう参加していません。",
+        "no_channel": "先にチャンネルを選択してください。",
+        "not_running": "現在リリース通知は動作していません。1 分ほど待ってからもう一度お試しください。",
+        "timeout": "Bot から応答がありませんでした。1 分ほど待ってからもう一度お試しください。",
+        "failed": "Discord で投稿が受け付けられませんでした。しばらくしてからもう一度お試しください。"
+      },
+      "loadError": "リリースフィードを読み込めませんでした",
+      "saveFailed": "保存できませんでした",
+      "limit": "サーバーのフィードでフォローできるアーティストは最大 {limit} 組です。",
+      "added": "{name} をフィードに追加しました",
+      "removed": "フィードから削除しました",
+      "testPosted": "テストカードを投稿しました。チャンネルをご確認ください。",
+      "notSetUp": "まだ設定されていません",
+      "posting": "#{channel} に投稿中 · {limit, plural, other {# 組}} のうち {count} 組",
+      "paused": "一時停止中",
+      "heading": "リリースフィード",
+      "intro": "下のアーティストが新しい曲をリリースすると、Bypass がこのチャンネルにカードを投稿します。メンバーはカードから、または <cmd>/releases follow</cmd> を使って、自分でアーティストをフォローできます。",
+      "readOnly": "フィードを編集できるのは、サーバー設定を変更する権限を持つメンバーのみです。",
+      "channel": "チャンネル",
+      "channelSaved": "フィードのチャンネルを保存しました",
+      "chooseChannel": "チャンネルを選択…",
+      "pingRole": "ロールにメンション",
+      "pingHint": "任意です。ロールはメンション可能である必要があります。",
+      "pingSaved": "メンションを保存しました",
+      "noPing": "メンションなし",
+      "pingWarning": "Bypassは @{role} にメンションできません。ロールをメンション可能にするか（サーバー設定 → ロール）、Bypassに「@everyoneおよび@hereにメンション」権限を付与してください。",
+      "feedOn": "フィードをオン",
+      "feedOnHint": "設定を残したまま一時停止できます。",
+      "feedSwitch": "リリースフィードをオン",
+      "feedIsOn": "フィードはオンです",
+      "feedPaused": "フィードは一時停止中です",
+      "sendTest": "テスト投稿を送信",
+      "artists": "アーティスト",
+      "add": "追加",
+      "addPlaceholder": "アーティストを追加：検索するか、Spotifyのリンクを貼り付けてください",
+      "empty": "アーティストはまだ登録されていません。このサーバーが注目しているアーティストを追加しましょう。"
+    }
+  },
+  "settings": {
+    "metaTitle": "設定 · Bypass",
+    "title": "設定",
+    "thisServer": "このサーバー",
+    "status": {
+      "readOnly": "閲覧のみ可能です",
+      "unsaved": "{count, plural, other {# 件のセクションが未保存です}}",
+      "saved": "すべて保存済みです"
+    },
+    "sectionsNav": "設定のセクション",
+    "unsavedDot": "、未保存の変更があります",
+    "loading": "設定を読み込んでいます",
+    "sections": {
+      "playback": "再生",
+      "voice": "ボイス",
+      "channels": "チャンネル",
+      "stages": "ステージ",
+      "look": "言語と外観",
+      "commands": "コマンド",
+      "safety": "セーフティ"
+    },
+    "intro": {
+      "playback": "このサーバーのすべてのボットが従う上限です。デフォルトの音量は、ボットが次のキューを開始するときに適用されます。",
+      "voice": "Bypass がボイスチャンネルから退出するタイミングと、24 時間接続したままにするかどうかを設定します。",
+      "channels": "メンバーが Bypass を利用できるチャンネルと、ログを記録するチャンネルを設定します。",
+      "stages": "各ボットはそれぞれ専用の色を持つステージです。ホームチャンネルを設定すると、そのチャンネルで音楽を再生します。設定しない場合は、空いている最初のボットが応答します。ボットを特定のチャンネル一覧に限定することもできます。",
+      "look": "Bypass が返信に使用する言語と、メッセージの色を設定します。",
+      "commands": "メンバーに使用させたくないコマンドを無効にします。",
+      "safety": "このサーバーで Bypass を使用できないメンバーです。"
+    },
+    "save": {
+      "button": {
+        "playback": "再生設定を保存",
+        "voice": "ボイス設定を保存",
+        "channels": "チャンネル設定を保存",
+        "stages": "ステージ設定を保存",
+        "look": "言語と外観を保存",
+        "commands": "コマンド設定を保存",
+        "safety": "セーフティ設定を保存"
+      },
+      "failed": {
+        "playback": "再生設定を保存できませんでした",
+        "voice": "ボイス設定を保存できませんでした",
+        "channels": "チャンネル設定を保存できませんでした",
+        "stages": "ステージ設定を保存できませんでした",
+        "look": "言語と外観を保存できませんでした",
+        "commands": "コマンド設定を保存できませんでした",
+        "safety": "セーフティ設定を保存できませんでした"
+      },
+      "noAnswer": "サーバーから応答がありませんでした"
+    },
+    "bindingTaken": "{channel} はすでに {bot} のホームチャンネルになっています。1 つのチャンネルに設定できるホームボットは 1 つだけです。",
+    "thatChannel": "そのチャンネル",
+    "metaError": "チャンネル名を読み込めませんでした（{error}）。保存済みのチャンネル設定は引き続き適用されます。",
+    "tryAgain": "再試行",
+    "crew": {
+      "title": "閲覧はできますが、変更できるのはクルーのみです。",
+      "body": "設定を変更するには、「サーバーの管理」権限、サーバーの管理者ロール、または <link>権限 → 設定</link> で許可されたロールが必要です。"
+    },
+    "loadError": {
+      "title": "設定を読み込めませんでした",
+      "body": "{message}。何も変更されていません。しばらくしてから再試行してください。"
+    },
+    "footer": {
+      "fixField": "保存するには、上でマークされた項目を修正してください。",
+      "notSaved": "保存されていません：{reason}",
+      "unsaved": "{section} に {count, plural, other {# 件の未保存の変更}}があります",
+      "saved": "保存済み",
+      "discard": "破棄"
+    },
+    "help": {
+      "recommended": "推奨：{value}",
+      "reset": "推奨値に戻す",
+      "resetDone": "すでに推奨値に設定されています",
+      "homeChannel": "このボイスチャンネルで再生中のメンバーは、空きがあれば優先的にこのボットが再生を担当します。"
+    },
+    "values": {
+      "on": "オン",
+      "off": "オフ",
+      "noLimit": "制限なし",
+      "songs": "{count, plural, other {#曲}}"
+    },
+    "controls": {
+      "noCategory": "カテゴリなし",
+      "picked": "{name}：{count, plural, other {# 件選択中}}",
+      "pickedNone": "{name}：{empty}",
+      "deletedChannel": "削除されたチャンネル {id}",
+      "remove": "{item} を削除",
+      "addOption": "{label}…",
+      "allPicked": "すべてのチャンネルが選択済みです",
+      "invalid": "正しい形式ではありません。",
+      "duplicate": "すでにリストに含まれています。"
+    },
+    "errors": {
+      "number": "数字を入力してください。",
+      "defaultVolume": "デフォルトの音量は0〜100%で設定してください。",
+      "maxVolume": "最大音量は0〜100%で設定してください。",
+      "queueSize": "キューには1〜1,000曲まで入れられます。",
+      "voteSkip": "1〜100%の間で選んでください。",
+      "minutesNumber": "分数を入力してください。制限なしの場合は0を入力します。",
+      "minutesNegative": "制限なしの場合は0、または分数を入力してください。",
+      "maxBelowDefault": "最大音量をデフォルトの音量（{volume}%）より小さくすることはできません。最大音量を上げるか、デフォルトの音量を下げてください。",
+      "leaveTimeout": "30秒から1時間の間で設定してください。",
+      "stay247Channel": "Bypassが待機するボイスチャンネルを選んでください。",
+      "embedColor": "#e8402a のような16進数のカラーコードを入力してください。"
+    },
+    "playback": {
+      "defaultVolume": {
+        "label": "デフォルトの音量",
+        "hint": "Bypassが新しいキューを開始するときの初期音量です。"
+      },
+      "maxVolume": {
+        "label": "最大音量",
+        "hint": "Discordからもここからも、この音量を超えてボットの音量を上げることはできません。"
+      },
+      "queueLimit": {
+        "label": "キューの上限",
+        "hint": "キューに入れられる曲数の上限です。1〜1,000曲で設定できます。",
+        "suffix": "曲"
+      },
+      "longestSong": {
+        "label": "最長の曲",
+        "hint": "この時間を超える曲は受け付けません。0にすると制限はありません。",
+        "suffix": "分"
+      },
+      "duplicates": {
+        "label": "重複をブロック",
+        "hint": "キューにすでに入っている曲の追加を拒否します。"
+      },
+      "autoplay": {
+        "label": "自動再生",
+        "hint": "キューが空になったら、似た曲の再生を続けます。"
+      },
+      "voteSkip": {
+        "label": "投票でスキップ",
+        "hint": "曲をスキップするために必要な、チャンネル内のリスナーの割合です。",
+        "control": "スキップに必要な票数"
+      }
+    },
+    "voice": {
+      "leaveEmpty": {
+        "label": "無人のチャンネルから退出",
+        "hint": "ボイスチャンネルに自分以外の全員が退出したら、そのチャンネルから抜けます。"
+      },
+      "leaveWait": {
+        "label": "退出までの待機時間",
+        "hint": "無人のチャンネルにいる時間、またはキューが終わってから退出するまでの時間です。"
+      },
+      "duration": {
+        "seconds": "{count, plural, other {#秒}}",
+        "hour": "1時間",
+        "minutes": "{count, plural, other {#分}}",
+        "minutesSeconds": "{min}分{sec}秒"
+      },
+      "stay247": {
+        "label": "24時間待機",
+        "hint": "1つのボイスチャンネルに一日中待機し、再起動後も自動で戻ります。Discordで、待機させたいチャンネルから <code>/247</code> を実行すると、オン・オフを切り替えられます。利用にはプレミアムが必要です（Founderプラン、サポートサーバーのブースト、または12時間ごとの投票）。<link>プレミアムを見る</link>",
+        "on": "{channel} で有効",
+        "itsChannel": "そのチャンネル",
+        "off": "オフ"
+      }
+    },
+    "channels": {
+      "text": {
+        "label": "コマンドを使えるテキストチャンネル",
+        "hint": "メンバーは、ここで指定したチャンネルでのみBypassを使えます。空欄にするとすべてのチャンネルで使えます。サーバー管理権限を持つ人は制限されません。",
+        "name": "テキストチャンネル",
+        "empty": "すべてのテキストチャンネル",
+        "add": "テキストチャンネルを追加"
+      },
+      "voice": {
+        "label": "ボイスチャンネル",
+        "hint": "Bypassが参加できるのはここで指定したチャンネルのみです。空欄にするとすべてのボイスチャンネルに参加できます。ステージは、ここで許可されたチャンネルと、<link>ステージ</link>で設定した自身のリストに含まれるチャンネルでのみ動作します。",
+        "name": "ボイスチャンネル",
+        "empty": "すべてのボイスチャンネル",
+        "add": "ボイスチャンネルを追加"
+      },
+      "log": {
+        "label": "ログチャンネル",
+        "hint": "誰が再生・スキップ・変更を行ったかを、Bypassが記録する場所です。",
+        "auto": "自動：#bot-commands が存在する場合はそれを使用",
+        "off": "オフ：記録しない"
+      },
+      "deletedChannel": "削除されたチャンネル"
+    },
+    "stages": {
+      "status": {
+        "notInServer": "このサーバーには参加していません",
+        "offAir": "放送停止中",
+        "playingIn": "{channel} で再生中",
+        "aVoiceChannel": "ボイスチャンネル",
+        "bench": "待機中"
+      },
+      "colour": {
+        "red": "赤のステージ",
+        "blue": "青のステージ",
+        "yellow": "黄色のステージ",
+        "green": "緑のステージ",
+        "magenta": "マゼンタのステージ",
+        "teal": "ティールのステージ",
+        "orange": "オレンジのステージ",
+        "violet": "バイオレットのステージ",
+        "none": "ステージ"
+      },
+      "homeChannel": "ホームチャンネル",
+      "noHome": "ホームチャンネルなし",
+      "deletedChannel": "削除されたチャンネル",
+      "inviteFirst": "先に {bot} を招待してください",
+      "listsRejected": "サーバーがこれらのチャンネルリストを受け付けませんでした",
+      "serve": {
+        "label": "対応可能なチャンネル",
+        "loadFailed": "チャンネルリストを読み込めませんでした。ページを再読み込みしてもう一度お試しください。",
+        "loading": "チャンネルリストを読み込み中…",
+        "onlyHomeAndTicked": "{home} とここでチェックしたチャンネルのみ。",
+        "onlyTicked": "ここでチェックしたチャンネルのみ。",
+        "anyAllowed": "チャンネルの設定で許可されているすべてのボイスチャンネル。",
+        "anyInServer": "サーバー内のすべてのボイスチャンネル。",
+        "anyChannel": "すべてのチャンネル",
+        "anySwitch": "{bot} はすべてのチャンネルで対応できます",
+        "offUnderChannels": "チャンネル設定でオフ",
+        "tickOne": "少なくとも1つのチャンネルにチェックを入れてください。それまでは {bot} がすべてのチャンネルで対応します。",
+        "itsHome": "ホームチャンネル",
+        "homeMissing": "{home} はリストに含まれていないため、{bot} はそこに参加しません。",
+        "addIt": "追加する",
+        "homeBlocked": "{home} はチャンネル › ボイスチャンネルでオフになっているため、{bot} は参加できません。"
+      }
+    },
+    "look": {
+      "language": {
+        "label": "言語",
+        "hint": "このサーバーで Bypass が使用する言語です。「自動」を選ぶと、各メンバーの Discord 言語に従います。",
+        "auto": "自動"
+      },
+      "languageNames": {
+        "ar": "アラビア語",
+        "bg": "ブルガリア語",
+        "zh_cn": "中国語（簡体字）",
+        "zh_sg": "中国語（シンガポール）",
+        "zh_tw": "中国語（繁体字）",
+        "cs": "チェコ語",
+        "nl": "オランダ語",
+        "en": "英語",
+        "fr": "フランス語",
+        "de": "ドイツ語",
+        "el": "ギリシャ語",
+        "id": "インドネシア語",
+        "it": "イタリア語",
+        "ja": "日本語",
+        "ko": "韓国語",
+        "mi": "マオリ語",
+        "nb": "ノルウェー語",
+        "fa": "ペルシア語",
+        "pl": "ポーランド語",
+        "pt_br": "ポルトガル語（ブラジル）",
+        "ro": "ルーマニア語",
+        "ru": "ロシア語",
+        "es": "スペイン語",
+        "sv": "スウェーデン語",
+        "th": "タイ語",
+        "tr": "トルコ語",
+        "uk": "ウクライナ語",
+        "vi": "ベトナム語"
+      },
+      "color": {
+        "label": "メッセージの色",
+        "hint": "Discord 上の Bypass のメッセージに表示される色のラインです。",
+        "picker": "メッセージの色を選択",
+        "preview": "Discord 上の Bypass メッセージのプレビュー",
+        "nowPlaying": "再生中",
+        "sample": "曲名 · アーティスト · 4:18"
+      }
+    },
+    "commands": {
+      "label": "無効にしたコマンド",
+      "hint": "メンバーはこれらのコマンドを使用できなくなります。サーバー管理権限を持つ人は引き続き使用できます。",
+      "input": "無効にするコマンド",
+      "placeholder": "/コマンド",
+      "button": "無効にする",
+      "invalid": "/lyrics のように、スペースを含まないコマンド名を入力してください。",
+      "empty": "すべてのコマンドが有効です"
+    },
+    "safety": {
+      "label": "ブロックしたメンバー",
+      "hint": "ブロックされたメンバーは、このサーバーで Bypass を使用できなくなります。ID をコピーするには、Discord で開発者モードを有効にしてから、メンバーを右クリックしてください。",
+      "input": "ブロックするユーザー ID",
+      "placeholder": "ユーザー ID",
+      "button": "ブロック",
+      "invalid": "ユーザー ID は 17 桁から 20 桁の数字です。",
+      "empty": "ブロックされているメンバーはいません"
+    }
+  }
+}

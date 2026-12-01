@@ -1,1 +1,4213 @@
-{}
+{
+  "account": {
+    "signOut": "退出登录",
+    "plans": {
+      "free": "免费",
+      "patron": "赞助者"
+    },
+    "servers": {
+      "row": {
+        "manage": "管理服务器",
+        "member": "成员",
+        "presence": "<n>{onAir}</n> 个正在播放 · <n>{bench}</n> 个在待机",
+        "setUp": "设置",
+        "setUpLabel": "在 {name} 中设置 Bypass"
+      },
+      "lane": {
+        "voice": "语音",
+        "waiting": "在 {channel} 等待中",
+        "bench": "待机中",
+        "off": "未播放",
+        "out": "不在服务器中",
+        "paused": "已暂停",
+        "tooltip": "{track} · {bot} 位于 {channel}",
+        "unavailable": "当前无法获取实时状态"
+      },
+      "invite": {
+        "tileLabel": "将 Bypass 添加到 {name}（打开 Discord）",
+        "tileAction": "添加 Bypass",
+        "emptyTitle": "尚未设置舞台",
+        "title": "邀请 Bypass",
+        "emptyBody": "你所在的服务器中没有 Bypass。请将它添加到你拥有“管理服务器”权限的服务器，然后回到这里，在浏览器中管理播放器、队列和权限。",
+        "body": "将 Bypass 添加到你拥有“管理服务器”权限的其他服务器。它会出现在此列表中，并可在浏览器中管理其舞台。",
+        "cta": "将 Bypass 添加到服务器",
+        "manageWithout": "你管理但未添加 Bypass 的服务器"
+      }
+    },
+    "connections": {
+      "title": "账号连接",
+      "lede": "连接账号后，机器人可通过 <cmd>/library</cmd> 播放你的私人歌单和喜欢的歌曲。",
+      "theProvider": "该服务提供方",
+      "notice": {
+        "connected": "{name} 已连接。在任意添加了 Bypass 的服务器中使用 <cmd>/library</cmd>，即可播放你的歌单和喜欢的歌曲。",
+        "denied": "你在 {name} 的授权页面取消了操作，因此没有完成连接。准备好后可以随时重新连接。",
+        "notAllowlisted": "Bypass 的 Spotify 应用仍处于开发者模式，Spotify 只允许所有者手动添加的账号进行连接，而你的账号尚未在名单中。请前往 <support>支持服务器</support> 申请加入，然后重新连接。",
+        "noRefreshToken": "{name} 未授予 Bypass 长期访问权限，因此连接无法在一小时后继续保持。请前往 <page>{pageName}</page> 移除 Bypass，然后重新连接。",
+        "state": "该连接请求已过期，或是在其他标签页或浏览器中发起的。请在此处重新发起。",
+        "notConfigured": "此控制台尚未配置 {name}，因此无法连接。",
+        "failed": "连接 {name} 时出现问题，未保存任何内容。请稍后再试；如果仍然失败，请前往 <support>支持服务器</support> 咨询。"
+      },
+      "appPages": {
+        "spotify": "Spotify 的“管理应用”页面",
+        "youtube": "你的 Google 账号中的第三方访问权限页面",
+        "fallback": "该服务提供方的已连接应用页面"
+      },
+      "demoTitle": "演示模式",
+      "demoNothingSent": "演示中不会发送任何内容。",
+      "demoSignIn": "登录后即可连接你自己的账号。",
+      "disconnectFailedStatus": "无法断开连接（{status}）",
+      "disconnected": "已断开 {label}",
+      "disconnectFailed": "无法断开 {label}",
+      "dismiss": "关闭",
+      "listLabel": "已连接的账号",
+      "unreadable": "暂时无法读取你的连接信息，请稍后刷新页面。",
+      "notConnected": "未连接",
+      "notConfiguredLong": "此控制台尚未配置",
+      "connectedAs": "已连接为 <b>{name}</b>",
+      "since": "自 {date} 起",
+      "disconnect": "断开连接",
+      "notConfigured": "未配置",
+      "notConfiguredTitle": "此控制台尚未配置 {label}",
+      "connect": "连接",
+      "confirm": "断开 <b>{name}</b> 的连接?Bypass 将删除已保存的授权,<cmd>/library</cmd> 将无法使用,直到你重新连接。",
+      "keep": "保留"
+    },
+    "myBots": {
+      "title": "你的自定义机器人",
+      "tier": "{tier, select, basic {创始人} pro {专业版} enterprise {企业版} other {免费版}}",
+      "statusLine": {
+        "loading": "正在加载你的机器人…",
+        "failed": "无法加载你的机器人",
+        "summary": "已关联 {count}/{limit} 个 · {plan} 套餐"
+      },
+      "status": {
+        "online": "在线",
+        "starting": "启动中",
+        "error": "错误",
+        "offline": "离线",
+        "stopped": "已停止"
+      },
+      "refresh": "刷新",
+      "linkBot": "关联机器人",
+      "noSlots": "你已用完套餐中的所有机器人名额",
+      "demo": {
+        "title": "演示模式",
+        "detail": "演示中不会发送任何内容。",
+        "linkingOff": "演示版中已关闭绑定功能。",
+        "close": "关闭"
+      },
+      "errors": {
+        "load": "无法加载你的机器人",
+        "loadStatus": "无法加载你的机器人（{status}）",
+        "action": "{action, select, start {无法启动机器人} stop {无法停止机器人} other {无法重启机器人}}",
+        "unlink": "无法解除机器人绑定",
+        "link": "无法绑定该机器人"
+      },
+      "toast": {
+        "action": "{name}：{action, select, start {正在启动} stop {正在停止} other {正在重启}}",
+        "actionFailed": "{action, select, start {无法启动 {name}} stop {无法停止 {name}} other {无法重启 {name}}}",
+        "unlinked": "已解除 {name} 的绑定",
+        "unlinkFailed": "无法解除 {name} 的绑定",
+        "linked": "已绑定 {name}：正在启动",
+        "linkedPublic": "点击“添加到服务器”邀请它。这是一个公开机器人，任何人都可以添加；如需仅供自己使用，请在开发者门户中关闭“公开机器人”。",
+        "linkedPrivate": "点击“添加到服务器”将它邀请到你的服务器。"
+      },
+      "loadError": {
+        "title": "无法加载你的机器人",
+        "body": "{error}。请稍后几秒再试。",
+        "retry": "重试"
+      },
+      "loadingLabel": "正在加载你的机器人",
+      "locked": {
+        "title": "私人机器人是 Founder 专属功能",
+        "body": "Patreon 上的 Founder 档位可让你运行一个属于自己的机器人：整个 Bypass 播放器将以你的机器人名称和头像运行。你当前的方案是 {plan}。",
+        "cta": "查看 Premium"
+      },
+      "empty": {
+        "title": "尚未绑定任何机器人",
+        "body": "绑定你在 Discord 开发者门户中创建的机器人，Bypass 即可以该机器人的名称和头像运行完整播放器：所有命令、Hi-Fi 音频，以及面向你服务器所有成员的 24/7 运行。"
+      },
+      "listLabel": "已绑定的机器人",
+      "howItWorks": {
+        "title": "工作原理",
+        "steps": {
+          "portal": "在 <link>Discord 开发者门户</link>中创建一个应用，并为其添加一个机器人。",
+          "token": "在“Bot”页面重置令牌并复制。Discord 只会显示一次。",
+          "private": "在同一页面关闭“公开机器人”，使只有你能将其添加到服务器。",
+          "paste": "将令牌粘贴到此处。Bypass 会在存储前加密，之后不再显示，并启动该机器人。",
+          "invite": "点击“添加到服务器”邀请它。其斜杠命令会在一分钟内出现。"
+        },
+        "warning": "请像对待密码一样保管机器人令牌。Bypass 工作人员绝不会向你索要它。"
+      },
+      "row": {
+        "servers": "服务器",
+        "songsPlayed": "已播放歌曲",
+        "addToServer": "添加到服务器",
+        "stop": "停止",
+        "start": "启动",
+        "restart": "重启",
+        "unlinkLabel": "解除 {name} 的绑定",
+        "lastError": "<label>最近错误：</label> {error}",
+        "confirmUnlink": "解除 <b>{name}</b> 的绑定？如果它正在运行，Bypass 会将其停止，并删除已保存的令牌。",
+        "unlink": "解除绑定",
+        "keep": "保留"
+      },
+      "link": {
+        "title": "关联机器人",
+        "body": "粘贴你应用“Bot”页面中的令牌。它在存储前会被加密，之后不再显示。",
+        "tokenLabel": "机器人令牌",
+        "placeholder": "粘贴机器人令牌",
+        "checking": "正在与 Discord 核对…",
+        "submit": "绑定机器人",
+        "cancel": "取消",
+        "retry": "{error}。请重新粘贴令牌以重试。",
+        "fallbackName": "你的机器人"
+      }
+    },
+    "collections": {
+      "title": "合集",
+      "status": {
+        "loading": "正在加载你的歌单…",
+        "failed": "无法加载你的歌单",
+        "summary": "{setlists, plural, other {# 个歌单}} · {songs, plural, other {# 首歌曲}} · 在 Discord 中使用 <cmd>/collections load</cmd> 加载一个歌单"
+      },
+      "newSetlist": "新建歌单",
+      "createSetlist": "创建歌单",
+      "saveChanges": "保存更改",
+      "loadingLabel": "正在加载歌单",
+      "loadError": {
+        "title": "无法加载你的歌单",
+        "body": "{error}。你的歌单都还在，只是这个页面暂时无法加载。请几秒钟后再试。",
+        "retry": "重试"
+      },
+      "empty": {
+        "title": "还没有歌单",
+        "body": "在 Discord 中使用 <cmd>/collections save</cmd> 保存正在播放的内容，或使用 <cmd>/collections import</cmd> 导入 Spotify、YouTube 或 Deezer 歌单。你也可以在这里新建一个空歌单。"
+      },
+      "toast": {
+        "createFailed": "无法创建该歌单",
+        "createFailedDetail": "请检查网络连接后重试。",
+        "created": "{name} 已就绪",
+        "createdDetail": "在 Discord 中使用 /collections save 将其填充。",
+        "saveFailed": "无法保存更改",
+        "saveFailedDetail": "内容未作任何更改。请稍后再试。",
+        "updated": "歌单已更新",
+        "deleteFailed": "无法删除 {name}",
+        "deleteFailedDetail": "歌单仍然存在。请稍后再试。",
+        "deleted": "已删除 {name}",
+        "removeFailed": "无法移除 {title}",
+        "removeFailedDetail": "请稍后再试。",
+        "thatSong": "这首歌",
+        "copied": "分享码已复制",
+        "copiedDetail": "其他人可使用 /collections clone {code} 添加该歌单",
+        "copyFailed": "复制失败",
+        "copyFailedDetail": "分享码为 {code}"
+      },
+      "sheet": {
+        "songsAndLength": "{count, plural, other {# 首歌曲}} · {length}",
+        "public": "公开",
+        "private": "私密",
+        "copyCode": "复制分享码",
+        "edit": "编辑 {name}",
+        "delete": "删除 {name}",
+        "confirmDelete": "确定删除 <b>{name}</b>{count, plural, =0 {} other {及其中的 # 首歌曲}}吗？此操作无法撤销。",
+        "deleteSetlist": "删除歌单",
+        "keep": "保留",
+        "shareCode": "分享码 <share>{code}</share>。其他人可使用 <cmd>/collections clone</cmd> 复制该歌单。",
+        "noSongs": "还没有歌曲。在 Discord 中播放一些内容，然后使用此名称运行 <cmd>/collections save</cmd>，即可从队列中填充。",
+        "songsIn": "{name} 中的歌曲",
+        "remove": "移除 {title}"
+      },
+      "length": {
+        "hoursMinutes": "{hours} 小时 {minutes} 分钟",
+        "minutes": "{minutes} 分钟"
+      },
+      "form": {
+        "editLabel": "编辑 {name}",
+        "newLabel": "新建歌单",
+        "name": "名称",
+        "namePlaceholder": "深夜驾车",
+        "description": "描述 <optional>（可选）</optional>",
+        "public": "公开",
+        "publicHint": "公开歌单会生成分享码。其他人可使用 <cmd>/collections clone</cmd> 复制它们。",
+        "publicSwitch": "公开歌单",
+        "cancel": "取消"
+      }
+    },
+    "premium": {
+      "title": "高级版",
+      "status": {
+        "anonymous": "Founder 每月 {price}，通过 Patreon 支付",
+        "founder": "您是 Founder。感谢您支持 Bypass。",
+        "patron": "您通过 Patreon 支持 Bypass",
+        "patronTier": "您通过 Patreon 支持 Bypass（{tier}）",
+        "booster": "您正在为支持服务器助力，因此 Founder 权益已开启",
+        "vote": "您的投票权益已开启，剩余{hours, plural, =0 {不到一小时} other {约 # 小时}}",
+        "free": "您目前使用免费版"
+      },
+      "perksTitle": "Founder 可享受的权益",
+      "perks": {
+        "always": {
+          "title": "语音频道全天候在线",
+          "body": "使用 /247 开启。即使长时间无人点歌，Bypass 也会保持在线，并在重启后自动回到频道。"
+        },
+        "fullLength": {
+          "title": "完整长度的歌曲",
+          "body": "当服务器限制歌曲时长时，您点播的歌曲仍会完整播放。"
+        },
+        "everyServer": {
+          "title": "您使用的每个服务器",
+          "body": "权益跟随您的 Discord 账户，因此在您使用 Bypass 播放音乐的任何地方都有效。"
+        },
+        "role": {
+          "title": "Founders 身份组",
+          "body": "您的名字将显示在 Bypass 支持服务器的 Founders 分组下，并与 Patreon 同步。"
+        }
+      },
+      "manage": "在 Patreon 上管理",
+      "become": "成为创始人",
+      "billing": "每月 {price}，由 Patreon 扣费。可随时在那里取消。",
+      "freeTitle": "两种免费获取方式",
+      "vote": {
+        "title": "在 top.gg 上投票",
+        "body": "每次投票可为您开启 12 小时的全天候在线模式。到期后可再次投票。",
+        "cta": "在 top.gg 上投票"
+      },
+      "boost": {
+        "title": "为支持服务器助力",
+        "body": "助力者在助力期间可享受全天候在线和完整长度歌曲。无需关联任何账户。",
+        "cta": "加入支持服务器"
+      },
+      "howTitle": "工作原理",
+      "steps": {
+        "join": "在 Patreon 上加入 Founder 档位。",
+        "connect": "在你的 Patreon 设置中关联你的 Discord 账号，以便 Bypass 能匹配到你。",
+        "check": "Bypass 会自动识别。可使用 <code>/patreon status</code> 查看状态；如果还没显示，请运行 <code>/patreon sync</code>。"
+      },
+      "pass": {
+        "label": "Founder 通行证：每月 {price}，{spots, plural, other {剩余 # 个名额}}",
+        "price": "<amount>{price}</amount> <per>每月</per>",
+        "spots": "{spots, plural, other {# 个名额}} · Patreon"
+      }
+    },
+    "profile": {
+      "title": "个人资料",
+      "status": {
+        "signedIn": "已通过 Discord 登录",
+        "demo": "演示账号 · 登录后查看你的账号"
+      },
+      "accountLabel": "账号",
+      "discordId": "Discord ID",
+      "notAvailable": "不可用",
+      "email": "来自 Discord 的邮箱",
+      "plan": {
+        "title": "套餐",
+        "unknown": "未知",
+        "unreadable": "暂时无法读取你的套餐信息。请稍后刷新页面。",
+        "booster": "你为支持服务器充能，因此在充能期间可享受 24/7 挂机和完整长度的歌曲。",
+        "vote": "你在 top.gg 的投票可保持 24/7 挂机，剩余{hours, plural, =0 {不到一小时} other {约 # 小时}}。",
+        "founder": "Patreon Founder：在你使用的每个服务器中均可享受 24/7 挂机和完整长度的歌曲。",
+        "patron": "Patreon 付费会员。",
+        "free": "所有核心命令均免费。Founder 另外提供 24/7 挂机和完整长度的歌曲。",
+        "about": "关于 Premium",
+        "see": "查看 Premium"
+      },
+      "shortcuts": {
+        "title": "快捷入口",
+        "servers": {
+          "title": "你的服务器",
+          "body": "你与 Bypass 共同所在的所有服务器，以及可以添加它的服务器。"
+        },
+        "collections": {
+          "title": "合集",
+          "body": "你通过 /collections 保存的歌单，可在任意服务器中加载。"
+        },
+        "myBots": {
+          "title": "你的自定义机器人",
+          "body": "在你于 Discord 开发者门户创建的机器人上运行 Bypass 播放器。"
+        },
+        "help": {
+          "title": "帮助",
+          "body": "入门指南、主要命令以及常见问题解答。"
+        }
+      }
+    },
+    "help": {
+      "title": "帮助",
+      "status": "入门指南、主要命令与常见问题",
+      "nav": "本页目录",
+      "sections": {
+        "start": "入门指南",
+        "commands": "命令",
+        "questions": "常见问题",
+        "support": "支持"
+      },
+      "steps": {
+        "add": {
+          "title": "将 Bypass 添加到你的服务器",
+          "body": "拥有“管理服务器”权限的成员可从<link>你的服务器</link>中添加它。Bypass 只会请求发布播放器和在语音频道中播放所需的权限。"
+        },
+        "play": {
+          "title": "加入语音频道并开始播放",
+          "body": "使用 <code>/play</code> 并输入歌曲名称，或粘贴来自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的链接。Bypass 会加入你所在的频道并开始播放队列。"
+        },
+        "dashboard": {
+          "title": "在这里进行管理",
+          "body": "在仪表板中打开你的服务器，即可查看正在播放的内容、调整队列和音量。如果你负责管理服务器，还可以在“权限”中决定谁可以控制音乐。"
+        }
+      },
+      "commandsTitle": "命令",
+      "everyCommand": "全部命令",
+      "commands": {
+        "play": "通过名称或链接播放歌曲或歌单。",
+        "queue": "查看接下来要播放的内容。",
+        "skip": "跳过当前歌曲。",
+        "lyrics": "当前歌曲的歌词，有同步歌词时会逐行同步显示。",
+        "history": "最近播放的内容，可重新播放。",
+        "collections": "保存、加载和导入你自己的歌单。",
+        "twentyFourSeven": "让 Bypass 全天候留在频道中（Founder 专享，或投票后可享 12 小时）。",
+        "guess": "开始一轮猜歌游戏。"
+      },
+      "questionsTitle": "常见问题",
+      "faq": {
+        "controls": {
+          "question": "为什么我无法使用某些控制功能？",
+          "answer": "服务器管理员决定谁可以控制音乐。你无法使用的控制按钮仍会显示，并说明是哪条规则限制了你。如需更改，请让拥有“管理服务器”权限的成员在“权限”中调整。"
+        },
+        "notListed": {
+          "question": "为什么我的服务器没有列出？",
+          "answer": "“你的服务器”会列出所有与 Bypass 共同所在的服务器。如果 Bypass 还不在某个服务器中，需要拥有“管理服务器”权限的成员将其添加进去；你管理的服务器会显示“添加 Bypass”按钮。"
+        },
+        "stages": {
+          "question": "舞台站点上还有哪些其他舞台？",
+          "answer": "更多 Bypass 机器人正在筹备中，它们各自在独立的语音频道中演出。在它们上线之前，Bypass 每个服务器仅在一个语音频道中播放。"
+        }
+      },
+      "supportTitle": "还是遇到问题？",
+      "supportBody": "请到 Bypass 支持服务器提问。可在帮助频道发帖，如果涉及账户或付款问题，请开启工单。工作人员绝不会索要你的密码或机器人令牌。",
+      "joinSupport": "加入支持服务器"
+    }
+  },
+  "activity": {
+    "title": "活动",
+    "metaTitle": "动态 · Bypass",
+    "thisServer": "本服务器",
+    "subtitle": "{server} · 最近 {days, plural, one {# 天} other {# 天}}",
+    "loadErrorTitle": "活动数据加载失败",
+    "loadErrorBody": "{error}。请稍后重试。",
+    "tryAgain": "重试",
+    "inlineError": "无法加载此内容：{error}。<retry>重试</retry>",
+    "loading": "正在加载活动数据",
+    "period": "时间范围",
+    "periodDays": "{days, plural, one {# 天} other {# 天}}",
+    "totalsLabel": "最近 {days, plural, one {# 天} other {# 天}}的总计",
+    "today": "今天",
+    "playsUnit": "{count, plural, one {次播放} other {次播放}}",
+    "units": {
+      "minutes": "{count, plural, one {分钟收听} other {分钟收听}}",
+      "hours": "{count, plural, one {小时收听} other {小时收听}}",
+      "requesters": "{count, plural, one {位点歌人} other {位点歌人}}",
+      "skips": "{count, plural, one {次跳过} other {次跳过}}"
+    },
+    "blocks": {
+      "playsPerDay": "每日播放次数",
+      "sources": "来源",
+      "playsByHour": "按小时统计的播放次数",
+      "topTracks": "热门歌曲",
+      "topRequesters": "点歌排行",
+      "recentlyPlayed": "最近播放",
+      "dashboardChanges": "控制台变更"
+    },
+    "noPlays": {
+      "title": "最近 {days, plural, one {# 天} other {# 天}}内没有播放记录",
+      "body": "当此服务器中有人使用 Bypass 播放音乐后，这里将显示每日、每小时的数据，以及热门歌曲和点歌排行。",
+      "cta": "从舞台列表开始播放"
+    },
+    "daily": {
+      "label": "每日播放次数。使用方向键查看每一天的数据。",
+      "labelStacked": "每日播放次数，按舞台分层堆叠。使用方向键查看每一天的数据。",
+      "live": "{day}：{count, plural, one {# 次播放} other {# 次播放}}，{listening} 收听",
+      "liveStages": "{day}：{count, plural, other {# 次播放}}（{stages}），{listening} 收听",
+      "caption": "每日播放次数",
+      "captionStages": "每日播放次数（按舞台）",
+      "day": "日期",
+      "plays": "播放",
+      "listening": "收听"
+    },
+    "hours": {
+      "label": "按一天中的小时统计播放次数。使用方向键查看每个小时。",
+      "peak": "高峰 {hour}",
+      "live": "{from} 至 {to}：{count, plural, other {# 次播放}}",
+      "fewer": "较少",
+      "more": "更多播放",
+      "caption": "按一天中的小时统计播放次数"
+    },
+    "stages": {
+      "legend": "按舞台统计播放次数"
+    },
+    "recent": {
+      "empty": "这里还没有播放过内容。在 Discord 中输入 {command} 即可开始。",
+      "when": "时间",
+      "stage": "舞台",
+      "song": "歌曲",
+      "artist": "艺人",
+      "requestedBy": "点播者",
+      "autoplay": "自动播放",
+      "showFewer": "收起",
+      "showAll": "显示全部 {count} 条"
+    },
+    "changes": {
+      "empty": "仪表盘还没有任何更改。修改设置或权限后，这里会显示记录。",
+      "actions": {
+        "settings": "设置",
+        "permissions": "权限",
+        "stages": "舞台"
+      }
+    },
+    "rankings": {
+      "allOn": "{bot} 上全部 {count} 首",
+      "mostBy": "{bot} 播放最多（{on}/{count}）",
+      "noTracks": "此时段内没有播放任何歌曲。",
+      "noRequesters": "此时段内没有人点播歌曲。",
+      "noSources": "暂无可显示的来源。",
+      "sourcesLabel": "来源：{list}",
+      "sourceTitle": "{name}：{count, plural, other {# 次播放}}（{share}）",
+      "audioFiles": "音频文件",
+      "other": "其他"
+    },
+    "format": {
+      "justNow": "刚刚",
+      "minutesAgo": "{count} 分钟前",
+      "hoursAgo": "{count} 小时前",
+      "yesterday": "昨天",
+      "daysAgo": "{count, plural, other {# 天前}}",
+      "minutes": "{count, number} 分钟",
+      "hours": "{count, number} 小时"
+    }
+  },
+  "alternatives": {
+    "altLink": "{name} 替代方案",
+    "addBypass": "将 Bypass 添加到 Discord",
+    "hub": {
+      "title": "Discord 音乐机器人替代方案",
+      "description": "已关闭或已变更的 Discord 音乐机器人替代方案：Rythm、Groovy、FredBoat、Hydra，以及 Bypass 与 Jockie Music 的对比。附有来源链接。",
+      "heading": "你的音乐机器人停用了？从这里开始。",
+      "lede": "多个知名的 Discord 音乐机器人已关闭或停止提供音乐功能。每个页面都说明了发生的情况（附来源），以及 Bypass 如何满足相同需求。{summary}",
+      "compare": "对比仍在运行的机器人"
+    },
+    "page": {
+      "breadcrumb": "替代方案",
+      "whatHappened": "{name} 发生了什么",
+      "about": "关于 {name}",
+      "sourcesNote": "每一行都链接到其来源。核对日期：{date}。",
+      "newTab": "（在新标签页中打开）",
+      "needsTitle": "你对音乐机器人的需求，以及 Bypass 的实现方式",
+      "guide": "指南",
+      "otherwiseTitle": "什么情况下其他机器人可能更适合你",
+      "compareNote": "如需并排查看更多机器人（每项说法均附来源），请参阅<link>Discord 音乐机器人对比</link>。",
+      "questions": "常见问题",
+      "readMore": "阅读<install>安装指南</install>、<commands>命令列表</commands>或<status>实时状态</status>。",
+      "others": "其他替代方案",
+      "spotError": "发现错误？",
+      "spotErrorBody": "机器人会不断变化。如果这里有错误或过时的内容，请附上链接发到支持服务器，我们会修正页面。",
+      "report": "在支持服务器中反馈"
+    },
+    "summary": "一款免费的 Discord 音乐机器人：斜杠命令、播放按钮、歌词、自动播放和电台，每个服务器可用 {freeBots} 个机器人，附带网页仪表盘，支持 {languages} 种语言。",
+    "needs": {
+      "play": {
+        "need": "输入歌名或粘贴链接，即可在语音频道中听到音乐",
+        "bypass": "/play 支持歌名或 YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 链接，并自动加入你所在的频道。"
+      },
+      "buttons": {
+        "need": "无需输入即可控制播放",
+        "bypass": "正在播放卡片下方有按钮：暂停、跳过、上一首、循环、随机播放、音量、歌词、保存。"
+      },
+      "autoplay": {
+        "need": "队列播放完毕后继续播放音乐",
+        "bypass": "/autoplay 添加相关歌曲；/radio 按曲风启动不间断电台。"
+      },
+      "lyrics": {
+        "need": "歌词",
+        "bypass": "使用 /lyrics 或歌词按钮，歌曲提供同步歌词时会逐行显示。"
+      },
+      "playlists": {
+        "need": "导入你的播放列表",
+        "bypass": "/collections import 接受 Spotify、YouTube、Deezer 或 Apple Music 播放列表链接，并将其保存以便稍后播放。"
+      },
+      "channels": {
+        "need": "在多个语音频道中播放音乐",
+        "bypass": "每个服务器可免费使用 {freeBots} 个机器人（Bypass 和 Bypass 2 至 {freeBots}），每个都有独立的频道和队列。"
+      },
+      "browser": {
+        "need": "通过浏览器使用",
+        "bypass": "网页仪表盘为每个机器人提供实时播放器和队列、权限编辑器以及所有服务器设置。"
+      },
+      "allDay": {
+        "need": "全天停留在频道中",
+        "bypass": "创始人等级提供 /247（每月 USD {price}），也可通过支持服务器助力获得，或投票后免费获得 12 小时。"
+      }
+    },
+    "commonFaq": {
+      "free": {
+        "q": "Bypass 免费吗？",
+        "a": "是的。播放音乐、按钮、歌词、自动播放、电台和仪表盘都是免费的，每个服务器可用 {freeBots} 个机器人。可选的创始人等级（在 Patreon 上每月 USD {price}）增加 24/7 挂机和更高的音频质量；投票可为两者解锁 12 小时。"
+      },
+      "permissions": {
+        "q": "它需要哪些权限？",
+        "a": "共十项，不包括管理员或管理类权限：在使用的位置读取和发送消息，以及在语音中连接和说话。安装页面会逐一说明。"
+      },
+      "size": {
+        "q": "Bypass 的规模有多大？",
+        "a": "规模较小且较新：2026 年 11 月约有 25 个服务器。状态页面显示实时数量。其代码在 GitHub 上公开。"
+      }
+    },
+    "bots": {
+      "rythm": {
+        "title": "Rythm 替代方案：免费的 Discord 音乐机器人",
+        "description": "Rythm 机器人于 2021 年关闭，之后以多人同听服务的形式回归。如果你想要一个能加入语音频道并播放你输入内容的机器人，可以试试 Bypass。",
+        "h1": "正在寻找 Rythm 的替代方案？",
+        "status": "机器人于 2021 年 9 月关闭 · 2024 年以收听服务形式重新推出",
+        "lede": "Rythm 是一个添加到服务器后，输入歌曲即可播放的机器人。该机器人已于 2021 年下线，如今以另一种形式回归。如果你怀念的是那种机器人，Bypass 就是这种机器人。",
+        "facts": {
+          "0": "Rythm 于 2021 年 9 月 15 日关闭，此前谷歌发出停止侵权函，称其违反了 YouTube 的服务条款。",
+          "1": "它于 2024 年 6 月以 Discord 活动的形式回归，带有自己的播放器、授权曲库、免费选项和付费档位。",
+          "2": "其服务条款将其描述为“一项在线群组收听与交流服务”，并提供收听会话。"
+        },
+        "otherwise": "如果你想在 Discord 活动中一起听歌，使用授权曲库和它自己的应用，如今的 Rythm 正是为此而生。Bypass 则是经典的音乐机器人：它加入语音频道，播放有权限的人点播的歌曲。",
+        "faq": {
+          "0": {
+            "q": "Rythm 还是 Discord 机器人吗？",
+            "a": "最初的机器人已于 2021 年 9 月下线。自 2024 年 6 月起，Rythm 以群组收听服务的形式运行在 Discord 内。关于它目前提供的功能，请参阅本页的来源链接。"
+          },
+          "1": {
+            "q": "Rythm 的命令能在 Bypass 中使用吗？",
+            "a": "Bypass 使用斜杠命令。常用命令名称相同：/play、/skip、/queue、/loop、/shuffle、/lyrics、/volume。没有消息前缀。"
+          }
+        }
+      },
+      "groovy": {
+        "title": "Groovy 替代方案：免费的 Discord 音乐机器人",
+        "description": "Groovy 已于 2021 年停止服务，至今未恢复。Bypass 是一款免费的 Discord 音乐机器人，支持斜杠命令、播放按钮、歌词和网页控制台。",
+        "h1": "正在寻找 Groovy 的替代品？",
+        "status": "已于 2021 年 8 月停止服务",
+        "lede": "Groovy 于 2021 年下线，其网站至今仍显示服务已结束。如果你的服务器一直没有找到替代，Bypass 能满足音乐机器人的基本需求：播放、排队、循环、歌词，以及人人可用的播放器。",
+        "facts": {
+          "0": "Groovy 于 2021 年 8 月 30 日关闭，此前 YouTube 发出了停止侵权函。",
+          "1": "groovy.bot 仍显示“Groovy 已结束服务”，并未宣布恢复的消息。"
+        },
+        "otherwise": "Groovy 曾存在于数百万个服务器中。如果你最看重长期的运营记录，Jockie Music 等大型机器人已运行多年；我们的对比页面附有来源列出了它们。Bypass 更新，规模也更小。",
+        "faq": {
+          "0": {
+            "q": "Groovy 会回归吗？",
+            "a": "其官网表示服务已结束，且未宣布重新上线。如有变化，我们会更新本页。"
+          },
+          "1": {
+            "q": "Groovy 的命令能在 Bypass 中使用吗？",
+            "a": "Bypass 使用斜杠命令，输入 / 后从列表中选择即可。/play、/skip、/queue、/loop、/shuffle、/lyrics 和 /volume 的用法与你预期的一致。"
+          }
+        }
+      },
+      "fredboat": {
+        "title": "FredBoat 替代方案：FredBoat 已退役",
+        "description": "FredBoat 已于 2026 年 6 月退役。Bypass 是一款免费的 Discord 音乐机器人：支持斜杠命令、播放按钮、歌词、自动播放、电台，并且每个服务器可免费使用四个机器人。",
+        "h1": "FredBoat 已退役，这里有一个替代方案。",
+        "status": "已于 2026 年 6 月退役",
+        "lede": "FredBoat 团队已于 2026 年 6 月让该机器人退役。如果你的服务器此前依赖它，Bypass 一分钟内即可接手：添加机器人，加入语音频道，输入 /play 即可。",
+        "facts": {
+          "0": "FredBoat 团队于 2026 年 6 月 2 日在其官方 subreddit 上宣布 FredBoat 已退役。"
+        },
+        "otherwise": "如果你需要一个在数百万个服务器中运营多年的机器人，可以查看我们对比页面上的大型机器人。Bypass 较新、规模较小，但持续积极开发中。",
+        "faq": {
+          "0": {
+            "q": "FredBoat 是永久停止了吗？",
+            "a": "FredBoat 团队于 2026 年 6 月 2 日宣布其已退役。如需了解最新情况，请查看本页链接的 subreddit。"
+          },
+          "1": {
+            "q": "我能迁移我的 FredBoat 播放列表吗？",
+            "a": "如果该播放列表同时存在于 Spotify、YouTube、Deezer 或 Apple Music 上，可以使用 /collections import 通过链接将其保存到 Bypass 中。"
+          }
+        }
+      },
+      "hydra": {
+        "title": "Hydra 音乐替代方案：Hydra 已停止音乐功能",
+        "description": "Hydra 已于 2023 年 2 月移除音乐功能。Bypass 是一款免费的 Discord 音乐机器人，支持斜杠命令、按钮、歌词、电台和网页控制台。",
+        "h1": "Hydra 已不再播放音乐，Bypass 仍在播放。",
+        "status": "自 2023 年 2 月起不再提供音乐功能",
+        "lede": "Hydra 仍作为服务器机器人运行，但已于 2023 年移除了所有音乐功能。如果你仍想在语音频道里听音乐，可以在它旁边添加 Bypass：两者功能不重叠。",
+        "facts": {
+          "0": "Hydra 于 2023 年 2 月 7 日移除了全部音乐功能，此前收到了 YouTube 法务团队的函件。",
+          "1": "其付费方案现在涵盖等级、欢迎消息、反应身份组和消息编辑器。"
+        },
+        "otherwise": "Hydra 目前提供的功能可以继续保留。Bypass 只做音乐，因此两者可以在同一服务器中共存，互不干扰。",
+        "faq": {
+          "0": {
+            "q": "我能否在同一服务器中同时使用 Bypass 和 Hydra？",
+            "a": "可以。Hydra 已不再播放音乐，而 Bypass 只做音乐，因此它们的命令不会冲突。"
+          }
+        }
+      },
+      "jockie-music": {
+        "title": "Jockie Music 替代方案：Bypass 对比",
+        "description": "Jockie Music 与 Bypass 对比：每个服务器可免费使用的机器人数量、24/7 运行、网页控制台及来源，每项说法都附有出处。看看哪款 Discord 音乐机器人更适合你的服务器。",
+        "h1": "Jockie Music 替代方案：Bypass 如何对比",
+        "status": "运行中，是规模最大的音乐机器人之一",
+        "lede": "Jockie Music 仍在运行且规模非常大。你可能仍希望有第二个选择，比如可以在浏览器中使用的网页播放器，或者另一种解锁 24/7 的方式。以下是两者的事实信息，并附有来源。",
+        "facts": {
+          "0": "四个免费的 Jockie 机器人协同工作：它们响应相同的前缀，当其中一个正在使用时，下一个会加入。",
+          "1": "其付费功能通过 Patreon 助力实现。每月 5 美元的档位提供 5 个助力；服务器获得 5 个助力即可解锁 24/7。",
+          "2": "其常见问题列出了 Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、直接音频链接，以及超过 20,000 个电台。",
+          "3": "Discord 应用目录显示其已加入约 1040 万个服务器。"
+        },
+        "otherwise": "Jockie Music 拥有更长的运营记录和更多来源，包括 Tidal、Bandcamp、Twitch 以及数千个电台。如果这些对你很重要，它可能更适合你。Bypass 主要依托其网页控制台，可通过投票、支持服务器助力或每月 {price} 美元的 Founder 档位解锁 24/7。",
+        "faq": {
+          "0": {
+            "q": "我能在同一服务器中同时使用 Bypass 和 Jockie Music 吗？",
+            "a": "可以。两者使用各自独立的命令；Bypass 只响应斜杠命令，因此不会冲突。"
+          }
+        }
+      }
+    },
+    "sources": {
+      "rythmShutdown": "Digital Music News：Rythm 在收到 YouTube 停止侵权函后关闭（2021 年 9 月 13 日）",
+      "rythmReturn": "MusicTech：Rythm 以完整界面重返 Discord（2024 年 6 月）",
+      "rythmTerms": "Rythm 服务条款（最后更新于 2024 年 5 月 31 日）",
+      "groovyShutdown": "Engadget：Groovy 在 YouTube 整治后下线（2021 年 8 月）",
+      "groovySite": "groovy.bot：“Groovy 已结束服务”"
+    }
+  },
+  "assistant": {
+    "title": "Bypass 助手",
+    "bubbleLabel": "询问 Bypass",
+    "bubbleUnread": "询问 Bypass，有新回复",
+    "closeLabel": "关闭助手",
+    "newChat": "新对话",
+    "placeholder": "提问或说出你想做的事",
+    "send": "发送",
+    "stop": "停止",
+    "retry": "重试",
+    "thinking": "思考中",
+    "messagesLabel": "对话",
+    "suggestionsLabel": "推荐问题",
+    "composerLabel": "发给助手的消息",
+    "you": "你",
+    "footerNote": "AI 的回答可能有误。操作将使用你自己的权限。",
+    "emptyTitle": "询问关于 Bypass 的问题",
+    "emptyHint": "指令、套餐和设置。登录后，我还可以控制你服务器上的播放器。",
+    "offline": "助手目前离线。同时，指令页面包含所有内容。",
+    "offlineLink": "打开指令页面",
+    "signInPrompt": "请使用 Discord 登录后再进行此操作。",
+    "signInButton": "使用 Discord 登录",
+    "confirm": "确认",
+    "cancel": "取消",
+    "expired": "已过期",
+    "expiresIn": "剩余时间",
+    "working": "处理中",
+    "confirmDone": "已完成。",
+    "confirmFailed": "操作未成功，请重新提问。",
+    "confirmNetwork": "无法连接服务器，请重新提问。",
+    "confirmHandled": "已处理",
+    "cancelled": "已取消",
+    "toolOk": "完成",
+    "toolError": "失败",
+    "toolSignIn": "需要登录",
+    "toolErrorChip": "{label}：失败",
+    "toolSignInChip": "{label}：需要登录",
+    "suggestions": {
+      "add": "如何添加 Bypass？",
+      "premium": "高级版包含哪些内容？",
+      "commands": "显示音乐指令",
+      "playing": "正在播放什么？",
+      "skip": "跳过这首歌",
+      "volume": "音量 50",
+      "djs": "只有 DJ 可以跳过"
+    },
+    "errors": {
+      "disabled": "助手目前已关闭。",
+      "rate_limited": "你发送消息的速度太快了。",
+      "budget_exhausted": "助手今天的使用次数已达上限，请明天再试。",
+      "busy": "助手正忙，请稍后再试。",
+      "unavailable": "助手目前不可用，请稍后再试。",
+      "timeout": "耗时太长，请重试。",
+      "invalid": "无法发送该消息。请缩短内容或开始新对话。",
+      "upstream": "我们这边出了点问题，请重试。",
+      "aborted": "回答已中断，请重试。",
+      "network": "无法连接服务器。请检查网络连接后重试。"
+    },
+    "retryIn": "{message} 请在 {wait} 后重试。",
+    "wait": {
+      "second": "{count, plural, other {# 秒}}",
+      "minute": "{count, plural, other {# 分钟}}",
+      "hour": "{count, plural, other {# 小时}}"
+    },
+    "page": {
+      "title": "AI 助手",
+      "lede": "询问如何设置 Bypass、某个指令的作用或高级版包含哪些内容。使用 Discord 登录后，它还可以在你的服务器上操作播放器。",
+      "metaDescription": "向 Bypass 助手询问如何添加机器人、某个指令的作用或高级版包含哪些内容。使用 Discord 登录后，它可以在你的服务器上操作播放器。",
+      "socialTitle": "Bypass AI 助手"
+    }
+  },
+  "auth": {
+    "button": {
+      "opening": "正在打开 Discord…",
+      "signIn": "使用 Discord 登录"
+    },
+    "login": {
+      "metaTitle": "登录",
+      "errorDenied": "Discord 未完成登录，因此没有任何更改。请准备好后再试一次。",
+      "errorServer": "我们这边登录失败。请稍后再试。",
+      "errorHelp": "{message} 如果问题持续出现，请在<link>支持服务器</link>中告诉我们。",
+      "homeLabel": "Bypass 首页",
+      "headline": "在一张演出单上管理所有舞台",
+      "intro": "使用 Discord 登录，即可在浏览器中操控 Bypass：实时播放器与队列、谁可以控制音乐，以及所有服务器设置。",
+      "extraStages": "Bypass 2、3 和 4 是额外的舞台：添加后，同一台服务器可以同时在多个语音频道中播放音乐。",
+      "consent": "Discord 会与 Bypass 共享您的名称、头像、电子邮件和服务器列表。登录时还会将您加入 Bypass 支持服务器，仅一次（Discord 将此列为“为您加入服务器”）；您可随时退出，我们不会再次将您添加进去。登录即表示您同意<terms>服务条款</terms>和<privacy>隐私政策</privacy>。",
+      "home": "首页",
+      "commands": "命令",
+      "support": "支持服务器"
+    }
+  },
+  "commandsData": {
+    "client": {
+      "categories": {
+        "All": {
+          "name": "全部",
+          "description": "Bypass 支持的所有命令"
+        },
+        "Music": {
+          "name": "音乐",
+          "description": "从 YouTube、Spotify、SoundCloud 或文件开始播放"
+        },
+        "Queue": {
+          "name": "队列",
+          "description": "重新排序、修剪并查看接下来播放的内容"
+        },
+        "Controls": {
+          "name": "控制",
+          "description": "播放控制、音量、进度跳转和循环"
+        },
+        "Filters": {
+          "name": "滤镜",
+          "description": "可叠加在实时音频流上的音效"
+        },
+        "Info": {
+          "name": "信息",
+          "description": "当前播放内容、歌词、历史记录和统计"
+        },
+        "Utility": {
+          "name": "实用工具",
+          "description": "帮助、延迟和邀请链接"
+        },
+        "Settings": {
+          "name": "设置",
+          "description": "管理员的服务器配置"
+        },
+        "Premium": {
+          "name": "高级版",
+          "description": "Patreon 绑定和高级版配置"
+        }
+      },
+      "commands": {
+        "play": "从 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 播放;输入时实时显示结果",
+        "playSpotify": "在 Spotify 中搜索并播放音乐",
+        "playFile": "播放已上传的音频文件",
+        "search": "搜索并从多个结果中选择",
+        "playnext": "将一首歌曲插入下一首播放;若当前没有播放内容则直接开始播放",
+        "playnow": "立即播放一首歌曲,跳过当前歌曲",
+        "radio": "从一首歌曲开始一个无限电台",
+        "charts": "播放今日 Spotify 热门 50 首（最多 100 首）或 72 个国家/地区的 Viral 50，或全球榜单",
+        "aiPlaylist": "AI DJ：描述心情或场合，即可获得一份立即开始播放的播放列表",
+        "aiRadio": "AI DJ：无尽电台，内容始终符合你的描述",
+        "guessStart": "在你的语音频道中进行猜歌游戏，使用 30 秒试听片段",
+        "guessStop": "停止猜歌游戏",
+        "queue": "分页查看当前队列",
+        "infoQueue": "队列长度、总时长和点歌人",
+        "infoNextup": "预览队列中接下来的五首歌曲",
+        "skip": "跳过当前歌曲",
+        "jump": "跳转到队列中的某个位置",
+        "voteskip": "发起投票以跳过当前歌曲",
+        "previous": "从历史记录中播放上一首歌曲",
+        "remove": "按位置从队列中移除一首或多首歌曲",
+        "queuemanageRemoverange": "从队列中移除一段范围内的歌曲",
+        "queuemanageRemovelast": "从队列中移除最后 N 首歌曲",
+        "queuemanageRemovedupes": "从队列中移除所有重复的歌曲",
+        "queuemanageRemoveuser": "移除某位用户点播的所有歌曲",
+        "queuemanageRemoveabsent": "移除不在语音频道中的用户点播的歌曲",
+        "move": "将一首歌曲移动到新的位置",
+        "queuemanageSwap": "交换两首歌曲的位置",
+        "shuffle": "随机排列队列",
+        "queuemanageReverse": "倒转队列顺序",
+        "queuemanageSort": "按标题或时长对队列排序",
+        "clear": "清空队列中的所有歌曲",
+        "pause": "暂停当前歌曲",
+        "resume": "继续播放已暂停的内容",
+        "stop": "停止播放并清空队列",
+        "volume": "显示或设置播放音量",
+        "seek": "跳转到歌曲中的指定时间",
+        "rewind": "将歌曲倒退若干秒(默认 10 秒)",
+        "replay": "从头重新播放当前歌曲",
+        "loop": "关闭循环、单曲循环或整个队列循环",
+        "autoplay": "队列播完后继续播放相关歌曲",
+        "mode247": "全天候停留在语音频道中,重启后也保持",
+        "join": "让机器人加入你所在的语音频道",
+        "leave": "让机器人断开语音频道连接",
+        "effectsBassboost": "为实时音频流增强低音;级别选择“关闭”即可移除",
+        "effectsNightcore": "Nightcore 音效(语速更快、音调更高)",
+        "effectsVaporwave": "Vaporwave 效果（速度更慢、音调更低）",
+        "effects8d": "8D 音频，让声音环绕你旋转",
+        "effectsTremolo": "颤音效果（音量起伏）",
+        "effectsVibrato": "颤音效果（音高起伏）",
+        "effectsKaraoke": "卡拉 OK 效果，减弱人声",
+        "effectsDistortion": "强烈、响亮的失真效果",
+        "effectsLofi": "Lo-fi 效果（稍慢、音调更低、声场更宽）",
+        "effectsHaas": "Haas 效果，让立体声场更宽",
+        "effectsSurrounding": "环绕声效果",
+        "effectsPulsator": "脉冲效果，让声音在左右耳之间脉动",
+        "effectsReverse": "倒放这首曲目的音频",
+        "effectsList": "列出当前生效的效果",
+        "effectsClear": "移除所有生效中的效果",
+        "nowplaying": "将带按钮的实时播放器置于聊天底部",
+        "infoSong": "当前曲目的详细信息：艺术家、时长、点播人和来源",
+        "lyrics": "当前播放或任意歌曲的歌词，也可在私信中使用",
+        "songinfo": "查看任意歌曲的 Spotify 播放量、月听众数、BPM、调性、词曲作者、制作人及下一场演出",
+        "statsHistory": "最近播放的曲目",
+        "history": "查看本服务器最近播放过的歌曲，也可仅显示某位成员点播的歌曲",
+        "grab": "将当前曲目信息私信发送给你",
+        "vote": "为机器人投票，解锁 12 小时的 24/7 和录音室音质",
+        "statsBot": "机器人统计数据与性能",
+        "statsSession": "本次会话的队列长度、总时长和循环模式",
+        "statsLeaderboard": "当前队列中点歌最多的人",
+        "infoAbout": "关于 Bypass：服务器、运行时长和版本",
+        "help": "列出所有命令及其说明",
+        "ping": "检测机器人延迟",
+        "statsUptime": "机器人已在线的时长",
+        "invite": "获取将 Bypass 添加到其他服务器的链接",
+        "dashboard": "获取网页控制面板的链接",
+        "feedback": "向团队发送想法、问题反馈或一句感谢",
+        "infoSupport": "获取支持服务器的邀请链接",
+        "infoFaq": "常见问题解答",
+        "setup": "约一分钟完成快速设置：谁可以控制音乐、DJ 身份组、语言以及命令的可用位置。可在 7 天内撤销",
+        "language": "选择服务器语言，或让每位成员使用自己的语言",
+        "settingsView": "显示当前服务器设置",
+        "settingsDjrole": "选择允许控制音乐的 DJ 身份组",
+        "settingsAdminrole": "选择允许修改设置的身份组",
+        "settingsVolume": "设置默认音量和最大音量",
+        "settingsQueue": "设置队列长度上限并阻止重复曲目",
+        "settingsBehavior": "播报消息、自动离开和离开超时时间",
+        "settingsVoicechannels": "将机器人限制在特定语音频道",
+        "settingsTextchannels": "将命令限制在特定文字频道",
+        "settingsLogchannel": "选择用于正在播放和机器人日志的频道",
+        "settingsBlacklist": "屏蔽、解除屏蔽或列出被禁止使用机器人的用户",
+        "settingsLanguage": "为此服务器选择机器人语言",
+        "settingsEmbedcolor": "机器人嵌入消息的自定义强调色",
+        "settingsStats": "此服务器的音乐统计数据",
+        "settingsReset": "将所有设置重置为默认值",
+        "premiumLink": "将此服务器关联到你的 Patreon 账户",
+        "premiumUnlink": "取消此服务器与你的 Patreon 账户的关联",
+        "premiumStatus": "此服务器的高级版状态",
+        "premiumList": "所有与你的 Patreon 账户关联的服务器",
+        "premiumConfig": "设置此服务器的高级比特率和机器人身份",
+        "patreonStatus": "你的 Patreon 状态和权益",
+        "patreonSync": "刷新你的 Patreon 权益",
+        "patreonInfo": "Patreon 权益和关联方式说明",
+        "perksView": "免费版和 Founder 版包含的内容",
+        "perksUser": "你的账户所拥有的高级特权"
+      },
+      "args": {
+        "songOrUrl": "歌曲或链接",
+        "onOff": "开/关",
+        "loopModes": "关闭|单曲|队列",
+        "languageOrAuto": "语言|自动"
+      }
+    },
+    "index": {
+      "title": "命令",
+      "ogTitle": "Bypass 命令",
+      "description": "浏览全部 {count} 条 Bypass 斜杠命令：播放 YouTube 和 Spotify 上的音乐、管理队列、应用音频滤镜、获取歌词，并配置你的服务器。"
+    },
+    "page": {
+      "breadcrumb": "命令",
+      "optionTypes": {
+        "text": "文本",
+        "boolean": "是/否",
+        "integer": "整数",
+        "file": "文件",
+        "choice": "选项",
+        "member": "成员"
+      },
+      "required": "必填",
+      "optional": "可选",
+      "choices": "可选值：<list>{values}</list>",
+      "autocomplete": "输入时，Discord 会推荐可选值。",
+      "subcommandsOf": "{command} 的子命令",
+      "optionsOf": "{command} 的选项",
+      "subcommand": "子命令",
+      "option": "选项",
+      "whatItDoes": "功能说明",
+      "noOptions": "<cmd>{command}</cmd> 没有选项：直接输入并发送即可。",
+      "addToDiscord": "添加到 Discord",
+      "subcommands": "子命令",
+      "options": "选项",
+      "examples": "示例",
+      "whoCanUse": "谁可以使用",
+      "adminTools": "管理员还可以为没有“管理服务器”权限的成员关闭某条命令（`/commanddisable`），将命令限制在部分文字频道中（`/settings textchannels`），并禁止成员使用机器人（`/settings blacklist`）。",
+      "premium": "高级版",
+      "limits": "限制",
+      "dashboard": "在网页控制台中",
+      "openDashboard": "打开控制台",
+      "atAGlance": "{command} 概览",
+      "syntax": "语法",
+      "freeToAdd": "添加 Bypass 完全免费。你需要在所选服务器上拥有“管理服务器”权限。",
+      "related": "相关命令",
+      "browseAll": "浏览全部 {count} 条命令"
+    },
+    "docs": {
+      "247": {
+        "title": "/247 命令：让音乐机器人全天候留在语音频道",
+        "description": "Bypass 24/7 模式的工作原理：/247 会让机器人全天候留在你的语音频道中，重启后也会自动回到该频道。说明谁可以开启此功能以及它需要哪种 Premium。",
+        "summary": "让 Bypass 全天候留在语音频道中，重启后也是如此。",
+        "intro": {
+          "0": "默认情况下，队列播放完毕或其他人都离开后，Bypass 会在服务器的空闲超时时间（默认 5 分钟，除非管理员更改）后离开语音频道。`/247` 会关闭这一行为：音乐停止、频道变空时机器人都会留在原频道，重启后也会重新加入同一频道。",
+          "1": "开启 24/7 需要执行该操作的成员具备 Premium 权限：Founder 等级、为支持服务器加成，或为机器人列表投票（每次投票解锁 12 小时）。24/7 会依靠该成员的权限持续运行。Bypass 每 15 分钟检查一次，权限到期后 24/7 会自动关闭，机器人会在开启该功能的频道中发出通知。"
+        },
+        "options": {
+          "enabled": "选择“是”开启 24/7，选择“否”关闭。省略此项则切换当前状态。"
+        },
+        "examples": {
+          "0": "在希望 Bypass 保持在线的语音频道中使用：若 24/7 原为关闭状态，则会将其开启，Bypass 会留在该频道。如果你不在语音频道中，则保持它当前所在的频道。",
+          "1": "关闭 24/7。Bypass 会在空闲超时后离开；如果没有正在播放或排队的歌曲，则立即离开。"
+        },
+        "permissions": {
+          "0": "默认需要“管理服务器”权限（可在 Discord 中设置该命令的权限，管理员可在“服务器设置”“整合”中更改谁可以使用它）。",
+          "1": "如果 Bypass 正在为另一个频道的用户播放音乐，它不会将 24/7 转移到你的频道。",
+          "2": "关闭 24/7 从不需要 Premium。"
+        },
+        "premium": "开启所需条件：Founder 等级、为支持服务器加成，或有效投票（每次投票 12 小时，详见 `/vote`）。",
+        "limits": {
+          "0": "每个机器人只能设置一个 24/7 频道。",
+          "1": "如果开启该功能的成员失去 Founder 等级、停止加成或投票过期，24/7 会在下一次检查（每 15 分钟）或下次重启时自动关闭。",
+          "2": "开启 24/7 期间，播放器上的“停止”按钮只会清空音乐，机器人仍会留在频道中。"
+        },
+        "dashboard": "控制台设置中的“语音”部分会显示 24/7 是否开启以及所在频道。开启或关闭需在 Discord 中使用 `/247`。"
+      },
+      "play": {
+        "title": "/play 命令：在 Discord 语音频道中播放音乐",
+        "description": "Bypass /play 命令的工作方式：按名称搜索，或粘贴 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 链接，插入到下一首播放，以及服务器限制。",
+        "summary": "在你的语音频道中播放一首歌曲、一个链接或一个播放列表。",
+        "intro": {
+          "0": "`/play` 是使用 Bypass 开始播放音乐的主要方式。加入语音频道，输入 `/play`，然后提供歌曲名称或链接。如果当前没有播放内容，歌曲会立即开始播放；如果正在播放，歌曲会被加入队列末尾，回复中会告诉你它的位置。",
+          "1": "除非你选择 SoundCloud 作为来源，否则名称会在 YouTube 上搜索。输入时，Discord 会显示最多九个 YouTube 结果，并附上每个视频的频道和时长，方便你自行选择确切的视频，而不必只信任排名第一的结果。第一条推荐始终是你输入的原始文本，作为普通搜索使用。输入框为空时，推荐内容为当前正在播放的歌曲以及本次会话中之前播放过的歌曲。",
+          "2": "来自 YouTube、YouTube Music、Spotify、SoundCloud、Apple Music 和 Deezer 的链接会按粘贴的内容原样播放。`/playnext` 相当于设置 next:True 的 `/play`，`/playnow` 则会跳过当前歌曲，立即播放指定歌曲。"
+        },
+        "options": {
+          "song": "要搜索的歌曲名称，或一个链接。输入时会出现推荐；链接会按原样播放。",
+          "next": "选择“是”会把歌曲（若是播放列表则为其中的每首歌曲）放在当前播放歌曲之后，而不是队列末尾。如果当前没有播放内容，则立即开始播放。",
+          "source": "输入名称时的搜索来源。省略时默认为 YouTube。链接会忽略此项。选择 SoundCloud 时，推荐内容只会重复你输入的文本。"
+        },
+        "examples": {
+          "0": "在 YouTube 上搜索。可以选择推荐的某个视频，或选择第一条推荐来播放排名第一的结果。",
+          "1": "将 YouTube 播放列表中的歌曲加入队列，最多填满队列剩余的位置。回复中会显示播放列表名称以及添加的歌曲数量。",
+          "2": "将专辑中的歌曲按专辑顺序插入到当前歌曲之后。Apple Music 和 Deezer 的歌曲会匹配到 YouTube 上进行播放。",
+          "3": "改为在 SoundCloud 上搜索，并播放第一条结果。"
+        },
+        "permissions": {
+          "0": "默认所有人都可以添加歌曲。此项遵循服务器的“添加歌曲”规则：管理员可在网页仪表盘的权限页面将其限制为 DJ 或管理员，也可以对特定身份组和成员设置允许或拒绝。同样的规则也适用于 `/search`、`/play_file`、`/radio` 以及在仪表盘中添加歌曲的功能。仅使用 `/settings djrole` 设置 DJ 身份组并不会对其产生限制。",
+          "1": "你需要位于语音频道中，并且 Bypass 需要在该频道拥有“查看频道”、“连接”和“说话”权限。",
+          "2": "如果 Bypass 正在另一个语音频道为其他人播放，它会拒绝请求并指出该频道：加入该频道即可添加歌曲。如果它闲置在一个空频道中，则会移动到你所在的频道。"
+        },
+        "premium": "无需付费。拥有 Premium（创始人等级或支持服务器助力）的成员，可以将时长超出服务器歌曲时长限制的歌曲加入队列。",
+        "limits": {
+          "0": "队列大小：默认为 100 首歌曲；管理员可使用 `/settings queue` 将其设置为 1 到 1000 首。队列已满时将拒绝新歌曲，播放列表只会填充剩余的空位。",
+          "1": "歌曲时长：默认不限制。管理员在仪表盘中设置时长上限后，超过上限的歌曲将被拒绝，播放列表也会跳过这些歌曲。",
+          "2": "重复歌曲：开启 `/settings queue` 中的“阻止重复”后，正在播放或在等待中的单首歌曲将被拒绝。播放列表不做此检查。",
+          "3": "语音频道：管理员可以使用 `/settings voicechannels` 将 Bypass 限制在指定的语音频道中。",
+          "4": "服务器中有“猜歌”游戏进行时，此功能不可用。",
+          "5": "冷却时间：每位成员 2 秒。"
+        },
+        "dashboard": "网页仪表盘中有“添加歌曲”面板：可搜索或粘贴链接，选择由哪个 Bypass 机器人播放；如果该机器人处于空闲状态，还可以选择它要加入的语音频道。"
+      },
+      "search": {
+        "title": "/search 命令：从 YouTube 搜索结果中选歌",
+        "description": "使用 Bypass 的 /search 命令在 Discord 中搜索 YouTube，并从菜单中选择一个或多个结果。介绍它与 /play 的区别以及可使用它的人员。",
+        "summary": "搜索 YouTube，并选择一个或多个结果加入队列。",
+        "intro": {
+          "0": "`/search` 会在 YouTube 上查找歌曲，并在播放任何内容之前最多显示十条结果。每条结果列出标题、频道和时长，列表下方的菜单可供你选择想要的歌曲。该列表仅你自己可见，不会占用频道。",
+          "1": "选择一个结果即可播放；选择多个结果则会按你选择的顺序加入队列。当排在首位的结果不是你想要的版本，或想从一次搜索中挑选多首歌曲时，可以使用它。若只想添加一首歌，`/play` 中的推荐功能可以一步完成。"
+        },
+        "options": {
+          "query": "要在 YouTube 上搜索的内容。"
+        },
+        "examples": {
+          "0": "私密显示最多 10 条 YouTube 结果，并提供可供选择的菜单。",
+          "1": "在菜单中选择三个结果，三首歌都会按你选择的顺序加入队列。菜单将被你选择的标题所替代。"
+        },
+        "permissions": {
+          "0": "每次选择都会经过与 `/play` 相同的检查：你需要位于 Bypass 可以加入的语音频道中，并且适用服务器的“添加歌曲”规则（默认所有人可用）。",
+          "1": "只有发起搜索的成员可以使用该菜单。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "仅支持 YouTube。",
+          "1": "结果将保留约 10 分钟，机器人重启后会被清除。如果菜单已过期，请重新搜索。",
+          "2": "与 `/play` 一样，每次选择都适用服务器的队列大小、歌曲时长和重复歌曲规则。",
+          "3": "冷却时间：每位成员 3 秒。"
+        },
+        "dashboard": "网页仪表盘上的“添加歌曲”面板同样支持搜索：输入名称，即可将任意结果加入机器人的队列。"
+      },
+      "radio": {
+        "title": "/radio 命令：由一首歌、一种风格或 AI DJ 驱动的无尽音乐",
+        "description": "使用 /radio 在 Discord 中开启无尽音乐：可基于一首歌或一位歌手、18 个风格电台之一，或 AI DJ 提示词。介绍歌曲的选取方式以及 AI 的限制。",
+        "summary": "由一首歌、一个风格电台或 AI DJ 提示词驱动的无尽音乐。",
+        "intro": {
+          "0": "`/radio` 会启动一段在队列播完后仍能持续的音乐。你可以给出一首歌或一位歌手，选择 18 个风格电台之一，或用文字描述你想听的内容，让 AI DJ 来选歌。不加任何选项直接运行，可将当前正在播放的歌曲转为电台。",
+          "1": "电台会开启自动播放。相关歌曲来自正在播放内容的 YouTube 混音，并且每第三首会从电台的起始歌曲中选取，而非仅依据当前歌曲。这样一个低保真（lo-fi）电台在一小时后仍会保持低保真风格，而不会偏向流行音乐。若要结束电台并保留队列中已有的歌曲，请运行 `/autoplay enabled:False`。"
+        },
+        "options": {
+          "song": "作为起点的一首歌或一位歌手。它显示的推荐与 `/play` 相同。",
+          "station": "一个风格电台。它会以该风格的知名歌曲作为起点。",
+          "prompt": "AI DJ：描述你想听的音乐，例如情绪、风格、年代或艺人。最多 300 个字符。"
+        },
+        "examples": {
+          "0": "将当前正在播放的歌曲转为电台。你需要位于机器人的语音频道中。",
+          "1": "播放该内容在 YouTube 上的首个结果，然后继续播放相关歌曲。",
+          "2": "从四首知名低保真歌曲中随机选择一首作为开始。其余三首会让之后的选歌保持在该风格之内。",
+          "3": "AI DJ 会根据描述选出 10 首歌并加入队列，待播完后再继续选歌，并避免重复已播放过的歌曲。"
+        },
+        "permissions": {
+          "0": "此功能遵循服务器的“添加歌曲”规则（默认所有人可用），并与 `/play` 进行相同的语音频道检查。",
+          "1": "歌曲、电台、提示词三者中只能使用其一；同时提供两项将被拒绝。",
+          "2": "以当前歌曲开启电台需要你位于机器人的语音频道中。"
+        },
+        "premium": "歌曲电台和风格电台免费。AI DJ 每个服务器每天有少量免费请求次数；回复中会显示剩余次数，次数在 UTC 时间 00:00 重置。Premium（创始人等级、支持服务器助力，或通过 `/premium link` 绑定的服务器）可提高每日上限，并允许 AI 电台运行更多批次。",
+        "limits": {
+          "0": "当 AI 电台用完其批次后，会继续从 YouTube 获取相关歌曲，与歌曲电台相同。",
+          "1": "自动播放仅在已知时长时添加 1 到 12 分钟之间的歌曲。",
+          "2": "服务器中有“猜歌”游戏进行时，此功能不可用。",
+          "3": "冷却时间：每位成员 5 秒。"
+        }
+      },
+      "lyrics": {
+        "title": "/lyrics 命令：在 Discord 中查看歌词，并支持实时同步",
+        "description": "使用 /lyrics 显示 Bypass 正在播放的歌曲歌词，或按名称查找任意歌曲的歌词。支持同步歌词的歌曲会显示实时视图，逐行跟随播放。",
+        "summary": "当前正在播放歌曲的歌词，或按名称查找任意歌曲的歌词。",
+        "intro": {
+          "0": "`/lyrics` 会在你的服务器中显示 Bypass 正在播放的歌曲歌词。若你提供歌曲名称，它则会查找该歌曲，无论当前是否有歌曲在播放。页脚会注明歌词的来源服务。",
+          "1": "当正在播放的歌曲带有同步歌词时，回复中会出现“实时歌词”按钮。点击后会打开一个随歌曲播放而滚动的视图，显示正在演唱的一行、前一行以及之后的两行。歌曲暂停时同样会显示，歌曲切换或停止时该视图结束。"
+        },
+        "options": {
+          "query": "要查找的歌曲，最多 200 个字符。留空则查找当前正在播放的歌曲。",
+          "private": "设为“是”时，歌词仅你自己可见。"
+        },
+        "examples": {
+          "0": "发布当前正在播放歌曲的歌词。若存在同步歌词，其下方会出现“实时歌词”按钮。",
+          "1": "按名称查找该歌曲。即使没有任何歌曲在播放，此功能也可以使用。",
+          "2": "与 /lyrics 相同，但只有你能看到回复。"
+        },
+        "permissions": {
+          "0": "在服务器中，此功能遵循“歌词”规则，默认所有人可用；管理员可在网页仪表盘的权限页面对其进行限制。",
+          "1": "如果你将 Bypass 添加到你的 Discord 账户，`/lyrics` 也可在私信中以及没有该机器人的服务器中使用。此时你需要提供歌曲名称。",
+          "2": "只有打开实时视图的成员，或拥有“管理消息”权限的人，可以点击其“停止”按钮。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "每个服务器同时只能有一个实时歌词视图：打开新的视图会结束之前的视图。实时歌词视图也会在两小时后自动停止。",
+          "1": "如果同步歌词是根据时长不同的歌曲版本计时的，实时歌词视图会提示歌词行可能会有偏移。",
+          "2": "过长的歌词会被截断，以适应一条 Discord 消息。",
+          "3": "猜歌游戏进行时，正在播放的歌曲的歌词会被隐藏。",
+          "4": "冷却时间：每位成员 4 秒。"
+        },
+        "dashboard": "网页控制台没有歌词视图。在 Discord 中，播放器上的“歌词”按钮（`/nowplaying`）与对正在播放的歌曲使用 `/lyrics` 的效果相同。"
+      },
+      "effects": {
+        "title": "/effects 命令：低音增强、Nightcore、8D 等",
+        "description": "Bypass /effects 的所有选项：低音增强等级、Nightcore、Vaporwave、8D、卡拉 OK、Lo-fi 等，以及如何叠加、列出和清除它们。",
+        "summary": "为音乐添加音效：低音增强、Nightcore、8D 等。",
+        "intro": {
+          "0": "`/effects` 会改变语音频道中所有人听到的音乐效果。共有 13 种效果，从低音增强、Nightcore 到 8D 音效和卡拉 OK。每种效果都是一个子命令：`/effects nightcore` 会开启 Nightcore，再次运行则会关闭。",
+          "1": "效果可以叠加，因此低音增强和 8D 可以同时使用。两条规则确保组合合理：Nightcore 和 Vaporwave 的速度变化方向相反，因此开启其中一个会关闭另一个；同一时间只会启用一个低音增强等级。`/effects list` 会显示当前已开启的效果，`/effects clear` 会移除全部效果。开启或关闭效果时，频道中会公布操作者的名字。"
+        },
+        "subcommands": {
+          "bassboost": {
+            "description": "低音增强。不指定等级时设为“中”；选择“关闭”即可移除。",
+            "options": {
+              "level": "低音等级。"
+            }
+          },
+          "nightcore": {
+            "description": "速度更快、音调更高。会关闭 Vaporwave。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "vaporwave": {
+            "description": "速度更慢、音调更低。会关闭 Nightcore。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "8d": {
+            "description": "让声音环绕在你周围旋转。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "karaoke": {
+            "description": "削弱人声。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "lofi": {
+            "description": "稍微变慢、变低并变宽。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "tremolo": {
+            "description": "音量起伏波动。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "vibrato": {
+            "description": "音高起伏波动。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "pulsator": {
+            "description": "让声音在左耳和右耳之间脉动。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "haas": {
+            "description": "更宽的立体声效果。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "surrounding": {
+            "description": "环绕声。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "reverse": {
+            "description": "倒放音频。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "distortion": {
+            "description": "强烈、响亮的失真效果。",
+            "options": {
+              "enabled": "True 开启此效果，False 关闭此效果。留空则切换状态。"
+            }
+          },
+          "list": {
+            "description": "显示当前已开启的滤镜。"
+          },
+          "clear": {
+            "description": "关闭所有效果。"
+          }
+        },
+        "examples": {
+          "0": "将低音增强设为“高”，替换任何其他等级。",
+          "1": "开启 Nightcore；如果已开启则关闭。若 Vaporwave 已开启，则会将其关闭。",
+          "2": "确保 8D 处于开启状态，无论之前的状态如何。",
+          "3": "移除所有效果。"
+        },
+        "permissions": {
+          "0": "默认情况下所有人都可以使用。它遵循服务器的“效果”规则：在网页控制台的权限页面，管理员可以将其限制为 DJ 或管理员，或允许/拒绝特定身份组和成员。服务器管理员始终有权使用。",
+          "1": "在从未保存过相关规则的服务器上，使用 `/settings djrole` 设置 DJ 身份组后，该命令将仅限 DJ 使用。与机器人独自处于同一语音频道的成员也会被视为 DJ，除非管理员关闭此设置。",
+          "2": "你需要与 Bypass 位于同一语音频道。",
+          "3": "必须有正在播放的内容。"
+        },
+        "premium": "无需付费。所有效果均免费使用。",
+        "limits": {
+          "0": "`/effects list` 会使用滤镜的内部名称显示：distortion 显示为 earrape，低音等级分别显示为 bassboost_low、bassboost 和 bassboost_high。"
+        },
+        "dashboard": "网页控制台的播放器为其中八种效果提供了开关：低音增强、Nightcore、Vaporwave、8D、卡拉 OK、颤音（Tremolo）、颤音（Vibrato）和 Lo-fi。其低音增强开关使用“中”等级。"
+      },
+      "volume": {
+        "title": "/volume 命令：调节音乐机器人的音量",
+        "description": "使用 /volume 设置或查看 Bypass 的播放音量，范围从 0 到服务器的最大值。内容包括谁可以更改音量、默认音量以及播放器按钮。",
+        "summary": "查看或设置播放音量。",
+        "intro": {
+          "0": "`/volume` 设置 Bypass 在语音频道中对所有人的播放音量。输入 0 到服务器最大值之间的数字（除非管理员调低，否则最大值为 100），更改会立即生效。不输入数字直接运行，即可查看当前音量。",
+          "1": "音量属于当前会话。新会话默认使用服务器的默认音量，即 80，除非管理员通过 `/settings volume` 设置了其他值。播放器（`/nowplaying`）上的音量按钮会以 10 为步长调节音量。"
+        },
+        "options": {
+          "volume": "新的音量，范围从 0 到服务器的最大值。留空则查看当前音量。"
+        },
+        "examples": {
+          "0": "返回当前音量。",
+          "1": "将所有正在收听的人的音量设为 50%。",
+          "2": "在最大值为 70 的服务器上：会被拒绝，回复中会说明允许的范围。"
+        },
+        "permissions": {
+          "0": "默认所有人都可以使用。它遵循服务器的“音量”规则：管理员可以在网页控制台的权限页面将其限制为 DJ 或管理员，也可以对特定身份组和成员设置允许或拒绝。服务器管理员始终可以使用。",
+          "1": "如果服务器从未保存过相关规则，使用 `/settings djrole` 设置 DJ 身份组即可将其变为仅 DJ 可用。除非管理员关闭此设置，独自与机器人待在同一语音频道中的成员也视为 DJ。",
+          "2": "你需要与 Bypass 位于同一个语音频道。",
+          "3": "Bypass 必须已经在运行一个会话。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "默认最大值为 100。管理员可以使用 `/settings volume max:` 降低该值，这也会限制播放器按钮和网页控制台的滑块。",
+          "1": "新会话的默认音量为 80，可使用 `/settings volume default:` 设置。"
+        },
+        "dashboard": "网页控制台上的播放器带有音量滑块，并受服务器最大音量限制。"
+      },
+      "queue": {
+        "title": "/queue 命令：查看接下来播放什么",
+        "description": "使用 /queue 查看 Bypass 音乐队列：当前播放的歌曲、接下来的歌曲、每首歌的添加者、总时长，以及循环和自动播放的状态。",
+        "summary": "查看正在播放的歌曲和等待中的歌曲，每页 10 首。",
+        "intro": {
+          "0": "`/queue` 会在频道中发布队列：当前播放的歌曲以及已播放的时间，随后是等待中的歌曲，每页 10 首。每一行都显示歌曲时长和添加该歌曲的成员，由自动播放添加的歌曲会标记 ♾️。",
+          "1": "页脚显示队列中的歌曲数量、总时长，以及循环或自动播放是否开启。消息上的“翻页”和“刷新”按钮仍可使用，因此你可以随时回来更新它，而无需再次运行命令。列表中的编号就是 `/jump`、`/remove` 和 `/move` 所使用的位置。"
+        },
+        "options": {
+          "page": "首先打开的页码，从 1 开始。每页 10 首歌曲。"
+        },
+        "examples": {
+          "0": "显示队列的第一页。",
+          "1": "打开第 3 页，即第 21 到 30 首歌曲。超出末尾的页码会显示最后一页。"
+        },
+        "permissions": {
+          "0": "任何人都可以使用，可以在机器人响应消息的任意频道中使用。它只读取队列，不会修改队列。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "必须有歌曲正在播放或已在队列中。",
+          "1": "冷却时间：每位成员 3 秒。"
+        },
+        "dashboard": "网页控制台的播放器页面会显示每个机器人的队列，以及每首歌曲预计开始的时间。你可以拖动歌曲重新排序、删除歌曲，或跳转到某一首。"
+      },
+      "loop": {
+        "title": "/loop 命令：循环单曲或整个队列",
+        "description": "使用 Bypass 的 /loop 命令循环播放当前歌曲或整个队列，也可以关闭循环。了解各模式如何与自动播放和播放器按钮配合使用。",
+        "summary": "循环本首歌曲、循环整个队列，或关闭循环。",
+        "intro": {
+          "0": "`/loop` 用于控制循环。“单曲循环”会在当前歌曲结束后再次播放它。“整个队列循环”会在最后一首歌播放完后从头开始列表。“关闭”则恢复正常播放，每首歌只播放一次。",
+          "1": "不带模式参数运行时，会按顺序切换各模式：关闭、单曲循环、整个队列循环，然后再回到关闭。播放器上的循环按钮（`/nowplaying`）也会按相同顺序切换。循环模式开启时，自动播放不会添加相关歌曲，播放器和 `/queue` 的页脚都会显示当前启用的模式。"
+        },
+        "options": {
+          "mode": "循环模式。留空则切换到下一个模式。"
+        },
+        "examples": {
+          "0": "当前歌曲会一直重复播放，直到模式改变。",
+          "1": "切换到下一个模式，例如从关闭切换为单曲循环。",
+          "2": "恢复正常：每首歌只播放一次。"
+        },
+        "permissions": {
+          "0": "默认所有人都可以使用。它遵循服务器的“循环与自动播放”规则：管理员可以在网页控制台的权限页面将其限制为 DJ 或管理员，也可以对特定身份组和成员设置允许或拒绝。服务器管理员始终可以使用。",
+          "1": "如果服务器从未保存过相关规则，使用 `/settings djrole` 设置 DJ 身份组即可将其变为仅 DJ 可用。除非管理员关闭此设置，独自与机器人待在同一语音频道中的成员也视为 DJ。",
+          "2": "你需要与 Bypass 位于同一个语音频道。",
+          "3": "必须有歌曲正在播放。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "循环模式开启时，自动播放会暂停其推荐选择。"
+        },
+        "dashboard": "网页控制台的播放器带有循环按钮，可在关闭、整个队列循环和单曲循环之间切换。"
+      },
+      "shuffle": {
+        "title": "/shuffle 命令：随机打乱音乐队列",
+        "description": "使用 /shuffle 将 Bypass 队列中等待的歌曲随机排序。了解它会改变什么、谁可以使用，以及如何在播放器中打乱队列。",
+        "summary": "将等待中的歌曲随机排序。",
+        "intro": {
+          "0": "`/shuffle` 会将队列中等待的歌曲随机排序。正在播放的歌曲会继续播放，只有之后的歌曲会被重新排列。在添加一个很长的播放列表后使用它，可以避免按曲目顺序播放。",
+          "1": "打乱是一次性的重新排序，而不是一种模式：之后添加的歌曲仍会照常排到末尾，你可以随时再次运行。回复中会注明是谁打乱了队列，让频道中的每个人都知道顺序为何改变。播放器上的打乱按钮（`/nowplaying`）也能执行相同操作。"
+        },
+        "examples": {
+          "0": "正在播放的歌曲之后的每首歌都会获得新的随机位置，当前歌曲不会被打断。",
+          "1": "使用 /play 添加播放列表后立即运行：当前歌曲结束后，该播放列表会以随机顺序播放。"
+        },
+        "permissions": {
+          "0": "默认所有人都可以使用。它遵循服务器的“重新排序与移除”规则：管理员可以在网页控制台的权限页面将其限制为 DJ 或管理员，也可以对特定身份组和成员设置允许或拒绝。服务器管理员始终可以使用。",
+          "1": "如果服务器从未保存过相关规则，使用 `/settings djrole` 设置 DJ 身份组即可将其变为仅 DJ 可用。除非管理员关闭此设置，独自与机器人待在同一语音频道中的成员也视为 DJ。",
+          "2": "你需要与 Bypass 位于同一个语音频道。",
+          "3": "Bypass 必须已经在运行一个会话。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "播放器上的打乱按钮需要队列中至少有两首歌曲。"
+        },
+        "dashboard": "网页控制台的播放器和队列列表都带有打乱按钮。"
+      },
+      "skip": {
+        "title": "/skip 命令：跳过当前歌曲",
+        "description": "使用 /skip 跳过 Bypass 正在播放的歌曲。了解谁可以跳过、点歌者如何跳过自己添加的歌曲，以及何时改用 /voteskip。",
+        "summary": "跳过正在播放的歌曲。",
+        "intro": {
+          "0": "`/skip` 会结束当前播放的歌曲，并开始播放队列中的下一首。它没有选项。如果想一次跳过多首，请使用 `/jump` 并填入 `/queue` 中显示的位置。",
+          "1": "跳过遵循服务器的“跳过”规则，默认所有人都可以跳过。管理员将跳过限制为 DJ 后，成员通常仍可跳过自己添加的歌曲，其他人则可以使用 `/voteskip` 发起投票。播放器上的跳过按钮（`/nowplaying`）同样遵循这些规则。回复中会注明是谁跳过了歌曲。"
+        },
+        "examples": {
+          "0": "队列中的下一首歌曲开始播放，回复中会注明是谁跳过了歌曲。",
+          "1": "在关闭自动播放时播放最后一首歌：播放结束。开启自动播放时，则会播放它排好的相关歌曲。"
+        },
+        "permissions": {
+          "0": "默认所有人都可以使用。它遵循服务器的“跳过”规则：管理员可以在网页控制台的权限页面将其限制为 DJ 或管理员，也可以对特定身份组和成员设置允许或拒绝。服务器管理员始终可以使用。",
+          "1": "如果服务器从未保存过相关规则，使用 `/settings djrole` 设置 DJ 身份组即可将其变为仅 DJ 可用。除非管理员关闭此设置，独自与机器人待在同一语音频道中的成员也视为 DJ。",
+          "2": "仪表盘的房间规则“点歌人可跳过或移除自己添加的歌曲”（默认开启）允许成员跳过自己添加的歌曲，即使跳过通常需要 DJ 权限。",
+          "3": "你需要与 Bypass 位于同一个语音频道。",
+          "4": "Bypass 必须已有正在进行的会话。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "不能跳过歌曲的成员可以使用 `/voteskip`，除非管理员已关闭投票跳过。"
+        },
+        "dashboard": "网页仪表盘上的播放器有跳过按钮，队列列表可以直接跳转到任意一首歌曲。"
+      },
+      "voteskip": {
+        "title": "/voteskip 命令：让频道投票跳过",
+        "description": "Bypass 中 /voteskip 的工作方式：听众投票，达到足够人数同意后歌曲即被跳过，默认为半数。说明谁可以投票，以及管理员如何更改所需比例。",
+        "summary": "发起或加入对当前播放歌曲的跳过投票。",
+        "intro": {
+          "0": "`/voteskip` 让正在收听的人共同决定是否跳过一首歌曲。Bypass 语音频道中的每位成员对每首歌曲只能投一次票，票数足够时歌曲立即被跳过。每次投票都会在频道中发布当前计数，例如 2/3。",
+          "1": "所需票数是听众人数的一个比例，向上取整：默认为半数，因此频道里有 5 人时，3 票即可跳过歌曲。机器人不计入听众。这样服务器既能让 DJ 使用 `/skip`，又能让其他人跳过无人想听的歌曲。"
+        },
+        "examples": {
+          "0": "3 人收听时需要 2 票。第一票显示 1/2；第二票则跳过歌曲。",
+          "1": "只有你和机器人时，一票即可，歌曲立即跳过。",
+          "2": "同一成员对同一首歌再次投票会被拒绝。"
+        },
+        "permissions": {
+          "0": "机器人语音频道中的任何人都可以投票，包括不能使用 `/skip` 的成员。",
+          "1": "在“跳过”规则的拒绝列表中（按名称或身份组）的成员不能投票。",
+          "2": "管理员可以在网页仪表盘权限页面的“房间规则”下关闭投票跳过，或更改所需的听众比例。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "必须有歌曲正在播放，并且你需要在机器人的语音频道中。"
+        },
+        "dashboard": "投票在 Discord 中进行。仪表盘的权限页面可设置投票跳过是否开启，以及所需的听众比例（10% 至 100%）。"
+      },
+      "nowplaying": {
+        "title": "/nowplaying 命令：带按钮的实时播放器",
+        "description": "使用 /nowplaying 将 Bypass 播放器置于聊天底部：显示歌曲、进度、音量和循环状态，并提供暂停、跳过、循环等按钮。",
+        "summary": "将实时播放器及其按钮置于聊天底部。",
+        "intro": {
+          "0": "`/nowplaying` 会为当前播放的歌曲发布播放器：标题、艺术家、时长、点歌人、进度条、音量、循环和自动播放状态，以及队列中的下一首歌曲。Bypass 每个服务器只保留一条播放器消息，因此此命令会将其移到聊天底部并删除旧消息，这在聊天已滚动过它时很有用。",
+          "1": "每首新歌开始时都会重新发布播放器，除非它仍是频道中的最后一条消息；当有人暂停、调整音量或修改队列时，播放器会被编辑更新。它的按钮让语音频道中的成员无需输入即可控制音乐：上一首、播放或暂停、跳过、停止、循环、随机播放、音量减小和增大，以及自动播放。另外三个按钮可在服务器任何位置使用：“队列”仅向你显示队列，“歌词”获取歌词，“保存”将歌曲发送到你的私信。"
+        },
+        "examples": {
+          "0": "在聊天底部发布播放器，并删除之前的播放器。",
+          "1": "在猜歌游戏期间：会被拒绝，因为播放器会泄露答案。游戏结束后会恢复。"
+        },
+        "permissions": {
+          "0": "任何人都可以发布播放器。",
+          "1": "控制按钮仅对机器人语音频道中的成员有效，且每个按钮都遵循服务器对该操作的规则（跳过、音量、循环和自动播放等）。“歌词”按钮遵循“歌词”规则。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "音量按钮每次调整 10，最高不超过服务器上限。",
+          "1": "停止也会关闭自动播放并结束电台。开启 24/7 时，会清空音乐，但机器人仍留在频道中。",
+          "2": "关闭正在播放通知（`/settings behavior`）后，每首新歌不会自动发布播放器，但 `/nowplaying` 仍会发布。",
+          "3": "冷却时间：每位成员 5 秒。"
+        },
+        "dashboard": "网页仪表盘的播放器页面会实时显示服务器中每个 Bypass 机器人的相同信息，并提供播放控制、进度调节、音量、循环、自动播放和音效控制。"
+      },
+      "autoplay": {
+        "title": "/autoplay 命令：队列播完后继续播放",
+        "description": "使用 /autoplay 开启 Bypass 自动播放，使队列播完后继续播放相关歌曲。说明歌曲如何挑选，以及如何将其设为服务器默认值。",
+        "summary": "队列播完后继续播放相关歌曲。",
+        "intro": {
+          "0": "开启自动播放后，Bypass 不会在队列播完时停止。最后一首排队的歌曲一开始播放，它就会从当前播放内容的 YouTube 混音中选出一首相关歌曲，因此不会出现空档。以这种方式选出的歌曲在 `/queue` 中显示 ♾️，在播放器上显示“由自动播放选择”。",
+          "1": "它会跳过已经播放过或在会话中等待的歌曲，并排除短于一分钟或长于 12 分钟的歌曲，避免两小时的合辑混入其中。`/autoplay` 作用于当前会话；添加 default:True 可使自动播放成为服务器中每个新会话的初始状态。"
+        },
+        "options": {
+          "enabled": "True 开启自动播放，False 关闭。不填则切换当前状态。",
+          "default": "True 还会将此选择保存为服务器新会话的默认值。需要“管理服务器”权限。"
+        },
+        "examples": {
+          "0": "开启或关闭当前会话的自动播放。",
+          "1": "立即开启自动播放，并应用于服务器中的每个新会话。",
+          "2": "关闭自动播放，并移除队列中等待的自动播放歌曲。`/radio` 会话也会随之结束。"
+        },
+        "permissions": {
+          "0": "默认所有人都可以使用。它遵循服务器的“循环和自动播放”规则：管理员可在网页仪表盘的权限页面将其限制为 DJ 或管理员，或允许/拒绝特定身份组和成员。服务器管理员始终可以使用。",
+          "1": "在从未保存过相关规则的服务器上，使用 `/settings djrole` 设置 DJ 身份组后即仅限 DJ 使用。与机器人独处于其语音频道的成员视为 DJ，除非管理员关闭此功能。",
+          "2": "default 选项需要“管理服务器”权限。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "循环模式开启时，不会添加相关歌曲。",
+          "1": "不使用 default:True 时，更改仅对当前会话有效。",
+          "2": "来自 SoundCloud、Spotify 及其他来源的歌曲会在 YouTube 上匹配，以找到混音。"
+        },
+        "dashboard": "网页仪表盘的播放器为每个机器人提供自动播放开关，仪表盘设置中提供用于服务器默认值的“自动播放”开关。"
+      },
+      "seek": {
+        "title": "/seek 命令：跳转到歌曲中的某个时间",
+        "description": "使用 /seek 跳转到 Bypass 正在播放的歌曲的任意位置。说明可接受的时间格式（1:30、90、1m30s）、限制以及仪表盘的进度条。",
+        "summary": "跳转到当前播放歌曲的某个时间。",
+        "intro": {
+          "0": "`/seek` 可向前或向后跳转到当前播放歌曲的某个位置。请按平时说话的方式写时间：1:30、90 和 1m30s 都表示歌曲的第一分三十秒。回复会确认新的位置以及是谁进行了调整。",
+          "1": "对于超过一小时的歌曲，请完整写出分钟数，例如 75:00 表示一小时十五分钟；不支持时:分:秒的格式。如果只想稍微后退，`/rewind` 默认后退 10 秒，`/replay` 则会从头开始播放歌曲。"
+        },
+        "options": {
+          "time": "跳转位置：分:秒（1:30）、秒（90 或 90s）、分和秒（1m30s），或分钟（2m）。"
+        },
+        "examples": {
+          "0": "跳转到 1:30。",
+          "1": "跳转到 0:45。",
+          "2": "跳转到 2:00。",
+          "3": "对于一首 4 分钟的歌曲：会被拒绝，回复中会给出歌曲的时长。"
+        },
+        "permissions": {
+          "0": "默认所有人都可以使用。它遵循服务器的“暂停、继续、跳转、上一首”规则：在网页仪表盘的权限页面，管理员可以将其限制为 DJ 或管理员，也可以对特定身份组和成员进行允许或拒绝。服务器管理员始终可以使用。",
+          "1": "在从未保存过相关规则的服务器上，使用 `/settings djrole` 设置 DJ 身份组即可将其设为仅 DJ 可用。与机器人同在一个语音频道中的成员，若只有其一人，则视为 DJ，除非管理员将此功能关闭。",
+          "2": "你需要与 Bypass 在同一个语音频道中。",
+          "3": "必须有正在播放的内容。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "时间必须早于歌曲的结束时间。",
+          "1": "直播没有时长，因此无法跳转。"
+        },
+        "dashboard": "网页仪表盘上的播放器有进度条，按左右方向键可跳转 10 秒。"
+      },
+      "play-file": {
+        "title": "/play_file 命令：在语音频道中播放音频文件",
+        "description": "使用 /play_file 在 Discord 语音频道中播放 MP3、FLAC、WAV 或其他音频文件。介绍支持的格式、25 MB 的大小限制以及可选的标题。",
+        "summary": "播放你上传的音频文件。",
+        "intro": {
+          "0": "`/play_file` 会播放你附加到命令中的音频文件，例如录音、你自己制作的歌曲，或不在任何流媒体平台上的曲目。在命令的文件框中附加文件并发送：如果当前没有播放内容，Bypass 会在你所在的语音频道中播放；如果已有内容在播放，则将其加入队列。",
+          "1": "常见格式均可使用，包括 MP3、M4A、AAC、WAV、FLAC、OGG 和 Opus，也支持 AIFF、WMA、WebM 等较少见的格式。回复中会显示文件的格式、大小和时长，以及加入队列时的位置。文件最大可达 25 MB。"
+        },
+        "options": {
+          "file": "音频文件。支持的扩展名：.mp3、.m4a、.aac、.wav、.flac、.ogg、.opus、.wma、.aiff、.ape、.ac3、.dts、.alac、.oga、.webm、.3gp、.amr、.tta、.mka、.wv 和 .m4b。",
+          "title": "在回复中显示的名称，用于代替文件名。"
+        },
+        "examples": {
+          "0": "在你所在的语音频道中播放 demo.mp3，或将其加入队列，并显示其格式、大小和时长。",
+          "1": "效果相同，但回复中显示的是“Friday mix”，而非文件名。",
+          "2": "被拒绝：仅接受音频文件类型。"
+        },
+        "permissions": {
+          "0": "遵循服务器的“添加歌曲”规则（默认所有人可用）。",
+          "1": "你需要身处服务器允许的语音频道中，并且 Bypass 需要“连接”和“说话”权限。",
+          "2": "如果 Bypass 正在另一个语音频道为其他人播放，它会拒绝请求，并指出该频道的名称。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "每个文件 25 MB。",
+          "1": "适用服务器的队列大小限制。",
+          "2": "冷却时间：每位成员 3 秒。"
+        }
+      },
+      "ai": {
+        "title": "/ai 命令：根据描述生成 AI DJ 歌单和电台",
+        "description": "描述一种氛围或场合，Bypass AI DJ 会为其生成歌单或无尽电台。介绍 /ai playlist 和 /ai radio 的工作方式以及每日限制。",
+        "summary": "AI DJ：根据描述生成歌单或无尽电台。",
+        "intro": {
+          "0": "`/ai` 即 AI DJ。用你自己的话描述音乐，例如氛围、流派、年代、几位艺人或某个场合，它会挑选符合的歌曲。`/ai playlist` 会生成歌单，并在你所在的语音频道中开始播放。`/ai radio` 会在你持续收听期间，根据描述不断挑选歌曲。",
+          "1": "歌单会以卡片形式显示在频道中，包含标题、一行简介以及歌曲列表（列出前 20 首）。卡片上的按钮可将其保存到你的收藏，或保存为服务器歌单；当设置 play:False 时，还会出现一个“播放”按钮，供你稍后将其加入队列。Bypass 会按艺人和歌名在 YouTube 上查找每首歌。`/ai radio` 与带提示词的 `/radio` 相同。"
+        },
+        "subcommands": {
+          "playlist": {
+            "description": "根据描述生成歌单并加入队列，或在设置 play:False 时仅显示歌单。",
+            "options": {
+              "prompt": "描述音乐：氛围、流派、年代、艺人或场合。最多 300 个字符。",
+              "count": "要求的歌曲数量，范围 5 到 50。未填写时为 20。",
+              "play": "默认为 true，立即将歌单加入队列。设为 false 时仅显示卡片，并附带一个供你稍后使用的“播放”按钮；此时无需身处语音频道。",
+              "next": "设为 true 时，歌单会插入到当前播放歌曲之后，而非加入队列末尾。若当前没有播放内容，则立即开始播放。"
+            }
+          },
+          "radio": {
+            "description": "根据描述开启无尽的 AI 电台：先挑选 10 首歌曲并播放，用完后再继续补充。",
+            "options": {
+              "prompt": "描述音乐：氛围、流派、年代、艺人或场合。最多 300 个字符。"
+            }
+          }
+        },
+        "examples": {
+          "0": "根据描述在你所在的语音频道中加入 20 首歌曲到队列，然后发布歌单卡片。",
+          "1": "仅发布卡片，并附带一个“播放”按钮，供你稍后加入队列。你无需身处语音频道。",
+          "2": "将歌单插入到当前播放歌曲之后。",
+          "3": "开始无尽电台：先按描述播放 10 首歌曲，用完后继续补充，并避免重复已播放过的歌曲。"
+        },
+        "permissions": {
+          "0": "遵循服务器的“添加歌曲”规则（默认所有人可用），设置 play:False 时同样如此。加入队列与 `/play` 的语音频道检查相同。",
+          "1": "要将歌单加入队列或开启电台，你需要身处语音频道中，并且 Bypass 需要“连接”和“说话”权限。",
+          "2": "任何人都可以点击歌单卡片上的按钮。“保存到我的收藏”会将歌单保存到点击者的收藏中。“保存为服务器歌单”则需要 DJ 身份组或服务器管理员权限：即服务器所有者、“管理服务器”权限，或服务器的管理员身份组。"
+        },
+        "premium": "AI DJ 每个服务器每天有少量免费请求次数，与带提示词的 `/ai` 和 `/radio` 共用。回复中会显示剩余次数，次数在每天 UTC 00:00 重置。AI DJ 无法给出回应的请求不计入次数。高级版（Founder 等级、支持服务器助推，或通过 `/premium link` 绑定的服务器）可提高每日限额，并允许 AI 电台运行更多批次。",
+        "limits": {
+          "0": "AI DJ 推荐的重复歌曲会被剔除，因此歌单的实际数量可能略少于要求的数量。",
+          "1": "歌单只会填满队列中剩余的空位，队列已满时将被拒绝。",
+          "2": "当 AI 电台用完其批次后，会继续播放 YouTube 上的相关歌曲，类似歌曲电台。",
+          "3": "Bypass 重启后，卡片上的按钮将失效，且可能在六小时后过期。届时请重新生成歌单。",
+          "4": "当你的收藏达到 50 个，或服务器的歌单达到 50 个时，保存将失败。",
+          "5": "服务器中正在进行猜歌游戏时，此功能不可用。",
+          "6": "冷却时间：每位成员 10 秒。"
+        }
+      },
+      "guess": {
+        "title": "/guess 命令：语音频道中的猜歌游戏",
+        "description": "使用 /guess 在 Discord 语音频道中玩猜歌游戏：每首歌播放 30 秒试听片段，每轮提供四个答案，回答越快得分越高。介绍轮次、流派和规则。",
+        "summary": "在你的语音频道中进行猜歌游戏，基于 30 秒的试听片段。",
+        "intro": {
+          "0": "`/guess start` 会将你的语音频道变成一场音乐竞猜。每一轮会播放一首歌的 30 秒试听片段，并显示四个答案按钮，每个按钮包含歌名和艺人。第一个答对的人赢得该轮，回答越快得分越高：即时回答可得 100 分，回答越慢分数越低，截止时仍可得 50 分。",
+          "1": "答错会使你在下一轮之前无法作答。一轮在出现第一个正确答案时结束，或在 25 秒后结束，或当语音频道中的每个人都答错时立即结束。随后会公布正确答案及当前得分，几秒钟后开始下一首歌。最后一轮结束后，Bypass 会公布最终得分和获胜者。歌曲及其试听片段来自 Deezer 排行榜和歌单，iTunes 作为备用来源。"
+        },
+        "subcommands": {
+          "start": {
+            "description": "在你所在的语音频道开始游戏。每轮题目会发送到你执行命令的频道。",
+            "options": {
+              "rounds": "要猜的歌曲数量，范围 3 到 15。未填写时为 5。",
+              "genre": "播放的音乐类型。未填写时为热门金曲。"
+            }
+          },
+          "stop": {
+            "description": "提前结束游戏，并发送最终得分。"
+          }
+        },
+        "examples": {
+          "0": "五轮热门金曲。游戏公告发出几秒后播放第一首歌。",
+          "1": "十轮 80 年代金曲。",
+          "2": "结束游戏。当前进行中的一轮会公布答案，并发送最终得分。"
+        },
+        "permissions": {
+          "0": "任何人都可以开始游戏；网页控制台的权限规则不适用于此游戏。",
+          "1": "你需要身处语音频道中。如果 Bypass 正在服务器中播放音乐，游戏将被拒绝：请先使用 `/stop` 停止音乐。如果 24/7 模式让 Bypass 留在了其他语音频道，请从那里开始游戏。",
+          "2": "Bypass 需要在语音频道中拥有“查看频道”“连接”和“说话”权限，并需要在文字频道中拥有发送消息的权限。",
+          "3": "只有游戏语音频道中的成员可以作答。",
+          "4": "只有发起游戏的成员，或拥有“管理服务器”权限的人，可以通过 `/guess stop` 或“停止游戏”按钮结束游戏。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "每个服务器同一时间只能进行一局游戏。",
+          "1": "游戏进行期间，`/play`、`/skip`、`/volume`、`/effects` 和 `/stop` 等音乐命令会被拒绝，`/nowplaying` 也会被拒绝，并且正在播放的歌曲歌词会被隐藏。",
+          "2": "如果语音频道中的所有人都离开、Bypass 断开连接或试听片段停止播放，游戏将提前结束。",
+          "3": "当该类型的歌曲足够多时，每轮使用不同的歌手。",
+          "4": "游戏结束时，Bypass 会离开语音频道，除非开启了 24/7 模式：此时它会留在频道中，并恢复其循环模式和音效设置。",
+          "5": "游戏轮次不会保存到 `/history` 中。",
+          "6": "游戏数据保存在机器人的内存中：机器人重启后，游戏中的按钮只会回复游戏已结束。",
+          "7": "冷却时间：每位成员 5 秒。"
+        }
+      },
+      "history": {
+        "title": "/history 命令：近期在你的服务器中播放的歌曲",
+        "description": "使用 /history 查看 Bypass 在过去 30 天内于你的服务器中播放的歌曲，只显示某位成员的点歌记录，并可从列表中重新播放任意歌曲。",
+        "summary": "过去 30 天内在此服务器播放的歌曲，可随时重新播放。",
+        "intro": {
+          "0": "`/history` 会按时间倒序列出 Bypass 在你的服务器中播放过的歌曲，每页十首。每一行显示歌曲时长、点歌的成员以及播放距今的时间，由自动播放选出的歌曲会标记 ♾️。在 user 选项中选择一位成员，即可只查看其点播的歌曲。",
+          "1": "列表下方的“再次播放”菜单可将歌曲重新加入队列：从当前页选择一首或多首，它们会以你为点歌人加入你所在语音频道的队列。页面按钮和刷新按钮在机器人重启后仍可在该消息上使用，因此你之后也能回来继续操作。歌曲在历史记录中保留 30 天。"
+        },
+        "options": {
+          "user": "只显示该成员点播的歌曲。"
+        },
+        "examples": {
+          "0": "显示服务器中最近播放的歌曲，每页十首，按时间倒序排列。",
+          "1": "只显示 Alex 在过去 30 天内点播的歌曲。",
+          "2": "在“再次播放”菜单中选择三首歌曲，它们会加入你所在语音频道的队列。确认信息只有你可以看到。"
+        },
+        "permissions": {
+          "0": "任何人都可以查看历史记录，也可以使用该消息上的按钮和菜单。",
+          "1": "“再次播放”遵循服务器的“添加歌曲”规则（默认对所有人开放），并与 `/play` 有相同的语音频道检查：你需要身处 Bypass 可以加入的语音频道中。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "最多显示过去 30 天内最近的 100 次播放记录。",
+          "1": "循环播放的歌曲（`/loop` 此歌曲）只列出一次，而不是每次循环都列出。",
+          "2": "猜歌游戏的轮次不会被保存。",
+          "3": "与 `/play` 一样，服务器的队列大小、歌曲时长和重复歌曲规则同样适用于每首再次播放的歌曲。猜歌游戏进行期间，“再次播放”不可用。",
+          "4": "当无法连接机器人的数据库时，它会回复历史记录暂时不可用。",
+          "5": "冷却时间：每位成员 3 秒。"
+        },
+        "dashboard": "网页控制台中每个机器人的播放器页面都有一个“最近播放”列表：显示服务器最近的八首歌曲，每首旁边都有一个针对该机器人的“再次播放”按钮。"
+      },
+      "setup": {
+        "title": "/setup 命令：约一分钟完成 Bypass 设置",
+        "description": "使用 /setup 在约一分钟内完成 Bypass 设置：选择谁可以控制音乐、DJ 身份组、语言和频道，检查更改内容，并可在 7 天内撤销。",
+        "summary": "快速设置：谁可以控制音乐、DJ 身份组、语言以及命令的生效位置。",
+        "intro": {
+          "0": "`/setup` 会在约一分钟内，通过仅该管理员可见的消息，引导服务器管理员完成 Bypass 加入服务器时最重要的几项选择。你可以选择一个预设（好友、社区或仅 DJ），为使用 DJ 身份组的两个预设选择该身份组，选择 Bypass 回复所用的语言，并决定命令可在任意频道使用还是仅限某一频道。只有按下“应用”后才会保存设置，最后一屏会列出所有将被更改的设置。",
+          "1": "“好友”允许所有人执行所有操作，并保持自动播放开启。“社区”允许所有人添加歌曲并投票跳过（需要一半的听众同意），而“DJ”负责控制音量、队列、音效和停止播放，禁止重复歌曲，并拒绝超过 10 分钟的歌曲。“仅 DJ”会将所有控制功能限制为仅 DJ 可用（包括添加歌曲），但所有人仍可查看歌词。如果你时间紧迫，可以点击“使用推荐设置并完成”，直接跳到 Bypass 推荐预设的摘要页：若服务器成员超过 30 人且已有正在使用的 DJ 身份组（该身份组仍存在且有成员拥有），则推荐“社区”，否则推荐“好友”。",
+          "2": "Bypass 加入服务器时发送的欢迎消息中有一个“⚡ 快速设置”按钮，网页控制台上也有同样的快速设置页面。应用此设置后，可在 7 天内撤销。"
+        },
+        "examples": {
+          "0": "私密打开设置界面。选择“社区”，从列表中选择 DJ 身份组，保留语言和频道的设置，摘要会显示每项将更改的设置。按下“应用”即可保存。",
+          "1": "在第一屏按下“使用推荐设置并完成”，即可跳转到推荐设置的摘要页，你的语言和频道设置保持不变，然后点击“应用”。",
+          "2": "在完成一次设置后的 7 天内，第一屏会提供“撤销上次设置”选项，可将设置和权限恢复为设置前的状态。"
+        },
+        "permissions": {
+          "0": "默认需要“管理服务器”权限（在 Discord 中为该命令设置，管理员可在“服务器设置”“整合”中更改可使用该命令的人员）。其他成员看不到此命令。",
+          "1": "Bypass 还会检查服务器的“设置”权限规则，即决定谁可以在网页控制台中更改设置的规则。未通过该检查的成员（包括按下欢迎消息中“快速设置”按钮的任何人）会收到一条私密提示，告知只有服务器管理员才能运行设置。",
+          "2": "只有发起设置的成员可以使用其按钮。若 10 分钟内没有任何点击，该消息将失效；如需重新开始，请再次运行 `/setup`。"
+        },
+        "premium": "无需付费。",
+        "limits": {
+          "0": "只有点击“应用”后才会保存。如果设置与当前配置一致，点击“应用”不会有任何改动，之前的撤销记录仍然可用。",
+          "1": "它永远不会更改谁可以使用设置、允许和拒绝列表、被屏蔽的用户、24/7 模式，或每个 Bypass 机器人可使用的语音频道。它也永远不会移除 DJ 身份组：你选择的身份组会添加到现有身份组中，上限为 25 个。",
+          "2": "起始音量：“好友”为 80，其他预设为 70，且不会超过服务器的最大音量。",
+          "3": "如果需要 DJ 的预设没有 DJ 身份组，或你所选的身份组没有任何成员，Bypass 会在点击“应用”前发出提醒。提醒不会阻止应用设置。",
+          "4": "频道步骤会列出你的文字频道和公告频道。如果你选择了 Bypass 无法查看或发言的频道，它会提示你，并保留之前的选择。拥有“管理服务器”权限的人不受此限制。",
+          "5": "语言列表显示最常用的语言以及“各成员自己的 Discord 语言”；`/settings language` 中则包含全部语言。",
+          "6": "撤销只回退一步：它会恢复到上次设置之前的全部状态，并在设置被更改过的情况下提醒你。撤销功能在 7 天内可用。",
+          "7": "冷却时间：每位成员 3 秒。"
+        },
+        "dashboard": "网页控制台在 /servers/<服务器 ID>/setup 提供相同的快速设置：相同的三种预设、应用前相同的摘要，以及相同的 7 天撤销功能。"
+      }
+    }
+  },
+  "common": {
+    "skipToContent": "跳至内容",
+    "language": "语言",
+    "cookies": {
+      "title": "Cookie",
+      "body": "我们使用 Google Analytics 和 Microsoft Clarity 来了解哪些页面有助于用户找到并使用 Bypass。只有在您接受后，才会设置 Cookie。",
+      "details": "Cookie 详情",
+      "accept": "接受",
+      "reject": "拒绝",
+      "settings": "Cookie 设置"
+    }
+  },
+  "dash": {
+    "format": {
+      "justNow": "刚刚",
+      "minutesAgo": "{count, number} 分钟前",
+      "hoursAgo": "{count, number} 小时前",
+      "yesterday": "昨天",
+      "daysAgo": "{count, plural, other {# 天前}}",
+      "minutes": "{count, number} 分钟",
+      "hours": "{count, number} 小时"
+    },
+    "shell": {
+      "loading": "加载中",
+      "homeLabel": "Bypass 服务器",
+      "switchServer": "切换服务器",
+      "yourServers": "你的服务器",
+      "noServers": "暂无已添加 Bypass 的服务器。",
+      "addToServer": "将 Bypass 添加到服务器",
+      "sections": "分区",
+      "searchSongs": "搜索歌曲或粘贴链接",
+      "addSong": "添加歌曲",
+      "sendFeedback": "发送反馈",
+      "feedback": "反馈",
+      "account": "账号",
+      "allSections": "全部板块",
+      "close": "关闭",
+      "tabs": {
+        "fleet": "舞台总览",
+        "player": "播放器",
+        "permissions": "权限",
+        "settings": "设置",
+        "releases": "新歌发布",
+        "activity": "活动",
+        "servers": "服务器",
+        "collections": "合集",
+        "premium": "高级版"
+      },
+      "hints": {
+        "fleet": "每个机器人、播放内容及所在位置",
+        "player": "正在播放、队列与控制",
+        "permissions": "谁可以控制音乐",
+        "settings": "限制、频道、语言",
+        "releases": "您关注的艺人的新音乐",
+        "activity": "播放过什么以及有什么变化"
+      },
+      "menu": {
+        "profile": "个人资料",
+        "collections": "合集",
+        "releases": "新歌发布",
+        "premium": "高级版",
+        "ownBots": "你的自定义机器人",
+        "help": "帮助",
+        "signOut": "退出登录"
+      }
+    },
+    "servers": {
+      "title": "你的服务器",
+      "status": {
+        "loadFailed": "无法加载你的服务器",
+        "demo": "演示服务器 · {onAir, plural, other {# 个正在播放}} · 登录以查看您的服务器",
+        "withBypass": "{count, plural, other {# 个已添加 Bypass}}",
+        "onAir": "{count, plural, other {# 个正在播放}}",
+        "canAdd": "{count, plural, other {# 个可添加 Bypass}}"
+      },
+      "errors": {
+        "noAnswer": "Discord 没有响应",
+        "expired": "你的 Discord 登录已过期"
+      },
+      "error": {
+        "title": "Discord 未返回你的服务器列表",
+        "body": "{error}。你的服务器和设置没有问题，只是此页面无法读取列表。请几秒后重试；如果问题持续，请重新登录。",
+        "retry": "重试",
+        "signInAgain": "重新登录"
+      },
+      "listLabel": "已添加 Bypass 的服务器",
+      "add": {
+        "title": "添加 Bypass",
+        "lede": "你拥有“管理服务器”权限且尚未添加 Bypass 的服务器。"
+      }
+    },
+    "gate": {
+      "back": "返回你的服务器",
+      "loading": "正在加载演出单",
+      "error": {
+        "title": "无法打开此演出单",
+        "body": "{error}。你需要是该服务器的成员，并且 Bypass 必须已在服务器中。如果你刚刚添加了 Bypass，请稍等几秒。",
+        "retry": "重试"
+      },
+      "missing": {
+        "title": "Bypass 尚未加入 {name}",
+        "thisServer": "此服务器",
+        "blocked": "你的浏览器阻止了 Discord 窗口。请点击下方按钮打开，然后点击“授权”。",
+        "opened": "在 Discord 中完成操作：点击“继续”，然后点击“授权”。Bypass 加入后，本页面会立即打开演出单，并接着提供更多舞台选项。",
+        "intro": "添加 Bypass 后，即可在此管理 {name} 的播放器、队列和权限。Bypass 加入后，本页面会立即打开演出单。",
+        "waiting": "等待 Bypass 加入",
+        "openDiscord": "打开 Discord",
+        "openAgain": "再次打开 Discord",
+        "add": "将 Bypass 添加到 {name}",
+        "noPermission": "添加机器人需要 {name} 中的“管理服务器”权限。拥有该权限的人添加 Bypass 后，此页面将在此处开放。",
+        "checkAgain": "再次检查"
+      }
+    },
+    "toast": {
+      "dismiss": "关闭"
+    },
+    "addSong": {
+      "title": "添加到演出阵容",
+      "close": "关闭",
+      "stage": "舞台",
+      "idle": "空闲",
+      "voiceChannel": "将在语音频道中开始播放",
+      "placeholder": "歌曲、歌手，或 YouTube / Spotify / SoundCloud 链接",
+      "searchLabel": "搜索歌曲或粘贴链接",
+      "add": "添加",
+      "addLink": "添加链接",
+      "addTrack": "添加 {title}",
+      "searching": "搜索中…",
+      "searchFailed": "搜索失败",
+      "hint": "至少输入两个字母进行搜索，或粘贴链接。按 <kbd>Enter</kbd> 添加第一个结果。",
+      "link": "链接",
+      "added": "{label} → {stage}",
+      "openingIn": "将在 {channel} 中开始播放",
+      "addFailed": "无法添加该歌曲"
+    },
+    "fleet": {
+      "title": "舞台总览",
+      "summary": {
+        "onAir": "{count, plural, other {# 个正在播放}}",
+        "bench": "{count, plural, other {# 个待机中}}",
+        "missing": "{count, plural, other {# 个不在此服务器中}}"
+      },
+      "link": {
+        "live": "实时",
+        "polling": "正在刷新",
+        "connecting": "连接中",
+        "liveHint": "更新实时送达",
+        "pollingHint": "实时连接已断开；每隔几秒刷新一次"
+      },
+      "followNow": "立即跟随",
+      "addToQueue": "加入队列",
+      "failed": "操作未成功",
+      "fail": {
+        "move": "无法移动该歌曲",
+        "previous": "无法返回上一首",
+        "resume": "无法继续播放",
+        "pause": "无法暂停",
+        "skip": "无法跳过",
+        "skipto": "无法跳转到该歌曲",
+        "remove": "无法移除该歌曲"
+      },
+      "status": {
+        "notInServer": "不在此服务器中",
+        "offAir": "未播放",
+        "bench": "待机中",
+        "voice": "语音",
+        "listening": "{channel} · {count, plural, other {# 人在听}}",
+        "listeningMine": "{channel} · {count, plural, other {# 人在听}} · 您的频道"
+      },
+      "more": {
+        "title": "更多舞台",
+        "coming": "即将登陆 Bypass",
+        "freeTitle": "最多四个舞台，免费使用",
+        "body": "每个可在各自语音频道中播放的额外 Bypass 机器人即将推出。推出后，此栏将会填充内容。"
+      },
+      "missing": {
+        "title": "不在 {guild} 中",
+        "body": "邀请 {name} 以便同时运行另一个语音频道。一条 <code>/play</code> 命令仍可覆盖所有舞台。",
+        "compactBody": "邀请 {name}，以便在 {guild} 中同时运行另一个语音频道。",
+        "invite": "邀请 {name}"
+      },
+      "offline": {
+        "title": "未播放",
+        "body": "{name} 目前没有响应。重新连接后，其舞台会自动恢复。",
+        "compactBody": "{name} 目前没有响应。其舞台会自动恢复。"
+      },
+      "bench": {
+        "title": "待机中",
+        "waiting": "正在 {channel} 中等待。",
+        "idle": "空闲中。",
+        "homeSet": "已在设置中设定了主频道。",
+        "sendIt": "带上一首歌，发送到任意语音频道。",
+        "start": "在此开始播放音乐",
+        "startShort": "开始播放"
+      },
+      "nowOn": "{stage} 正在播放：{author} 的《{title}》",
+      "timeLeft": "剩余 {time}",
+      "yourChannel": "你的频道",
+      "queueEnd": {
+        "addSongs": "添加歌曲",
+        "ends": "队列已播完。",
+        "autoplayOn": "自动播放已开启，将接续播放相似的歌曲。",
+        "autoplayOff": "自动播放已关闭，舞台将归于寂静。"
+      },
+      "transport": {
+        "previous": "上一首",
+        "resume": "继续",
+        "pause": "暂停",
+        "skip": "跳过"
+      },
+      "upcoming": {
+        "actions": "{title} 的操作",
+        "playNow": "立即播放",
+        "playNext": "下一首播放",
+        "remove": "从队列中移除"
+      },
+      "strip": {
+        "plays": "{count, plural, one {次播放} other {次播放}}",
+        "listened": "已收听",
+        "requesters": "{count, plural, one {位点歌人} other {位点歌人}}",
+        "loading": "正在加载最近 30 天的数据…",
+        "activityLabel": "最近 30 天的活动",
+        "last30": "最近 30 天"
+      },
+      "compact": {
+        "next": "下一首 <b>{title}</b>",
+        "queued": "{count, plural, other {# 首排队中}} · 结束于 <clock>{time}</clock>"
+      }
+    },
+    "invites": {
+      "banner": {
+        "label": "缺少的舞台",
+        "welcomeTitle": "Bypass 已在阵容中",
+        "emptyStages": "{count, plural, other {# 个空舞台}}",
+        "welcomeBody": "再添加 {names}，{server} 就能同时在最多 {channels, plural, other {# 个语音频道}} 中播放音乐。Discord 每次只能添加一个机器人，此处将引导你逐一完成{count, plural, other {每一个}}添加。",
+        "body": "{names}尚未加入{server}。每个额外的 Bypass 都会在各自的语音频道中播放，与其他实例同步进行。",
+        "notInServer": "不在此服务器中",
+        "addOne": "添加 {name}",
+        "addAll": "添加缺失的舞台",
+        "notNow": "暂不",
+        "hideLabel": "隐藏，直到又有舞台缺失",
+        "hide": "隐藏"
+      },
+      "ticket": {
+        "pending": "尚未加入",
+        "live": "现已在 Discord 中",
+        "next": "即将进行",
+        "added": "已在服务器中",
+        "skipped": "已跳过"
+      },
+      "run": {
+        "doneAdded": "{names}已加入{server}。一条 /play 指令仍可覆盖所有舞台。",
+        "doneNone": "没有任何内容被添加到{server}。",
+        "doneSkipped": "已跳过{names}；可随时从演出阵容中再次邀请。",
+        "stalled": "等待很久后，已停止检查{name}的状态。请在授权后再次检查，或跳过它。",
+        "blocked": "您的浏览器拦截了 Discord 窗口。请点击按钮打开它，授权{name}，此页面会自动继续。",
+        "next": "下一个：{name}。",
+        "lastInNext": "{last}已加入。下一个：{name}。",
+        "checking": "Discord 窗口已关闭。正在检查{name}是否已加入……",
+        "closed": "在{name}加入之前，Discord 窗口已关闭。",
+        "waiting": "请在 Discord 的{where, select, window {窗口} other {标签页}}中授权{name}。一旦它加入{server}，此页面会自动继续。",
+        "titleOneAdded": "已添加{name}",
+        "titleAllAdded": "所有舞台已添加",
+        "titleSomeAdded": "已添加 {added}/{total}",
+        "titleAddingOne": "正在添加{name}",
+        "titleAdding": "正在添加舞台",
+        "step": "第 <n>{step}</n> 步，共 <n>{total}</n> 步",
+        "done": "完成",
+        "stop": "停止",
+        "listLabel": "要添加的舞台",
+        "openFor": "为{name}打开 Discord",
+        "checkAgain": "再次检查",
+        "openAgain": "再次打开 Discord",
+        "skip": "跳过{name}"
+      }
+    },
+    "live": {
+      "loadServerFailed": "无法加载此服务器",
+      "loadFailed": "加载失败",
+      "requestFailed": "请求失败（{status}）"
+    }
+  },
+  "feedback": {
+    "trigger": "发送反馈",
+    "newTab": "（在新标签页中打开）",
+    "dialog": {
+      "title": "发送反馈",
+      "lede": "您的想法、问题和好评将直接送达 Bypass 的开发团队。",
+      "kindLegend": "这是什么类型？",
+      "kinds": {
+        "idea": "建议",
+        "bug": "问题",
+        "praise": "好评",
+        "other": "其他"
+      },
+      "messageLabel": {
+        "idea": "您的建议",
+        "bug": "哪里出了问题？",
+        "praise": "您喜欢什么？",
+        "other": "您的留言"
+      },
+      "messagePlaceholder": {
+        "idea": "什么能让 Bypass 在您的服务器上变得更好？",
+        "bug": "您做了什么，发生了什么，您原本期望什么？附上命令或页面会有帮助。",
+        "praise": "某个功能、某个瞬间，任何内容都可以。",
+        "other": "问题、投诉或其他任何内容。"
+      },
+      "remaining": "还可输入 {count, plural, other {# 个字}}",
+      "contactLabel": "回复方式（可选）",
+      "contactHint": "如需回复，请填写 Discord 用户名或邮箱",
+      "quoteLabel": "可在 Bypass 官网引用此反馈，但不显示我的用户名",
+      "submit": "发送反馈",
+      "sending": "发送中…",
+      "cancel": "取消",
+      "close": "关闭",
+      "tooShort": "请至少输入 {min, plural, other {# 个字}}。",
+      "networkError": "发送失败，请检查网络连接后重试。",
+      "doneTitle": "谢谢，已收到",
+      "doneBody": "我们会认真阅读每一条留言。如需立即交流或获得帮助，支持服务器是联系我们最快的方式。",
+      "doneLink": "加入支持服务器",
+      "doneClose": "完成"
+    },
+    "nps": {
+      "question": "您有多大可能向朋友推荐 Bypass？",
+      "low": "不太可能",
+      "high": "非常可能",
+      "scoreLabel": "{score} / 10",
+      "dismiss": "关闭调查",
+      "reasonLabel": "主要原因是什么？",
+      "reasonHint": "选填",
+      "send": "发送",
+      "sending": "正在发送…",
+      "skip": "跳过",
+      "failed": "发送失败，请重试或跳过。",
+      "close": "关闭",
+      "thanks": {
+        "promoter": "谢谢！您愿意在 top.gg 上留下简短评价吗？",
+        "passive": "谢谢，这能帮助我们决定接下来优化什么。",
+        "detractor": "很抱歉听到这个。请在支持服务器中告诉我们更多，我们会跟进处理。"
+      },
+      "review": "在 top.gg 上评价",
+      "support": "打开支持服务器",
+      "later": "稍后再说"
+    }
+  },
+  "landing": {
+    "client": {
+      "header": {
+        "primaryNav": "主导航",
+        "mobileNav": "移动端导航",
+        "home": "Bypass 首页",
+        "nav": {
+          "features": "功能",
+          "commands": "命令",
+          "install": "安装",
+          "support": "支持",
+          "dashboard": "控制面板"
+        },
+        "patreonNewTab": "Patreon（在新标签页中打开）",
+        "newTab": "（在新标签页中打开）",
+        "addToDiscord": "添加到 Discord",
+        "openMenu": "打开菜单",
+        "closeMenu": "关闭菜单",
+        "siteMenu": "网站菜单"
+      },
+      "faq": {
+        "title": "问题，有答案。",
+        "subtitle": "服务器主在开始播放前最常问的问题。",
+        "supportCta": "加入支持服务器",
+        "items": {
+          "add": {
+            "question": "如何将 Bypass 添加到我的 Discord 服务器？",
+            "answer": "点击本页面上的“添加到 Discord”。Discord 会让你选择一个服务器并授权机器人。你需要在该服务器上拥有“管理服务器”权限。"
+          },
+          "free": {
+            "question": "Bypass 真的免费吗？",
+            "answer": "是的。从 YouTube 播放音乐、队列管理、音量控制、歌词以及所有核心命令均免费使用，没有时间限制。高级功能为可选项，可通过 Patreon 解锁。"
+          },
+          "founder": {
+            "question": "作为 Founder，我能获得哪些高级功能？",
+            "answer": "Founder 可享受 24/7 模式，让机器人持续留在语音频道；即使服务器限制了歌曲时长，歌曲也能完整播放；在其使用 Bypass 的每个服务器中享有相应特权；并可获得支持服务器中的 Founder 身份组。"
+          },
+          "patreon": {
+            "question": "Patreon 集成是如何工作的？",
+            "answer": "在 Patreon 上订阅，并在 Patreon 设置中连接你的 Discord 账号。Bypass 会自动同步你的赞助者状态并解锁高级功能。若要升级某个服务器，请在该服务器中运行 /premium link。"
+          },
+          "founderLimit": {
+            "question": "为什么 Founder 等级限定为 50 个名额？",
+            "answer": "Founder 等级是面向早期支持者的等级，价格永久锁定为每月 3 美元。名额上限为 50 个，旨在维持一个小型早期支持者社区，帮助我们共同决定 Bypass 接下来的发展方向。"
+          },
+          "multiServer": {
+            "question": "我可以在多个服务器上使用机器人吗？",
+            "answer": "可以。免费版可在任何添加了 Bypass 的服务器上使用。高级版与你的 Discord 账号绑定，并可通过 /premium link 关联到你的服务器。"
+          },
+          "languages": {
+            "question": "Bypass 支持哪些语言？",
+            "answer": "Bypass 提供 28 种语言版本，包括英语、西班牙语、法语、德语、日语、韩语、中文、葡萄牙语、俄语和阿拉伯语等。每位成员都会以自己的 Discord 语言看到机器人；服务器管理员也可以使用 /language 为所有人统一选择一种语言。"
+          },
+          "noAudio": {
+            "question": "机器人没有播放声音，我该怎么办？",
+            "answer": "请确保机器人有权限连接并在你的语音频道中发言，并且在运行 /play 之前你已经进入语音频道。如果仍然没有声音，请运行 /stop 后再运行 /play，或在支持服务器中提问。"
+          }
+        }
+      },
+      "commands": {
+        "title": "完整的指令机架。",
+        "lede": "Bypass 响应的每一条斜杠指令。可按名称搜索，或按类别浏览。",
+        "searchLabel": "搜索指令",
+        "searchPlaceholder": "搜索指令…",
+        "clearSearch": "清除搜索",
+        "filterByCategory": "按类别筛选",
+        "matches": "与“{query}”匹配的结果：{count, plural, other {# 条}}",
+        "badges": {
+          "new": "新",
+          "premium": "高级",
+          "admin": "管理员"
+        },
+        "howToUseCommand": "如何使用 {command}",
+        "howToUse": "使用方法",
+        "typeUsage": "在机器人可读取的任意文字频道中输入 <code>{usage}</code>。",
+        "joinVoiceFirst": "请先加入语音频道。",
+        "premiumFounder": "需要在 Patreon 上成为 Founder 会员。",
+        "premiumAccess": "高级功能：Founder 会员、支持服务器助推者，或任何人在投票后 12 小时内可用。",
+        "needsAdmin": "需要“管理服务器”权限或已配置的管理员身份组。",
+        "fullGuide": "{command} 完整指南",
+        "empty": {
+          "signal": "// 无信号",
+          "title": "未找到命令",
+          "body": "此分类中没有与该搜索匹配的内容。",
+          "reset": "重置筛选"
+        },
+        "notesTitle": "工程师笔记",
+        "tips": {
+          "quickPlay": {
+            "title": "快速播放",
+            "body": "在任意频道输入 <code>/play 歌曲名称</code> 即可立即开始播放。"
+          },
+          "buttons": {
+            "title": "按钮控制",
+            "body": "使用正在播放消息上的播放控制按钮，无需输入命令。"
+          },
+          "stackFilters": {
+            "title": "叠加筛选",
+            "body": "筛选效果可以叠加。试试 <code>/effects bassboost</code> 搭配 <code>/effects 8d</code>。"
+          }
+        }
+      }
+    },
+    "newTab": "（在新标签页中打开）",
+    "addToDiscord": "添加到 Discord",
+    "browseCommands": "浏览命令",
+    "joinSupport": "加入支持服务器",
+    "footer": {
+      "blurb": "录音棚级的 Discord 音乐机器人。强大的队列管理、最高 256kbps 的音频，以及完整的网页控制面板。永久免费使用。",
+      "poweredBy": "Spotify 搜索与 YouTube 下载由 <link>{provider}</link> 提供支持",
+      "communityLinks": "社区链接",
+      "discordSupport": "Discord 支持服务器",
+      "githubRepo": "GitHub 代码库（在新标签页中打开）",
+      "patreon": "Patreon（在新标签页中打开）",
+      "product": "产品",
+      "features": "功能",
+      "commands": "命令",
+      "installGuide": "安装指南",
+      "premium": "高级版",
+      "compare": "对比",
+      "alternatives": "替代方案",
+      "support": "支持",
+      "discordServer": "Discord 服务器",
+      "status": "状态",
+      "sendFeedback": "发送反馈",
+      "reportBug": "报告问题",
+      "sourceCode": "源代码（MIT）",
+      "copyright": "© {year} Bypass · 为 Discord 社区而打造",
+      "legal": "法律信息",
+      "privacy": "隐私政策",
+      "terms": "服务条款"
+    },
+    "hero": {
+      "title": "声音<br></br>充满整个房间。",
+      "lede": "Bypass 是为 Discord 打造的录音棚级音乐机器人。最高 256kbps 音频、即时排队、支持 YouTube 和 Spotify 歌单、可叠加的音频滤镜，还有整个服务器都能操控的网页控制面板。",
+      "exploreFeatures": "探索功能",
+      "atAGlance": "一览",
+      "facts": {
+        "audio": "最高 <num>256kbps</num> 音频",
+        "commands": "{count, plural, other {<num>#</num> 个斜杠命令}}",
+        "effects": "{count, plural, other {<num>#</num> 种音频效果}}",
+        "free": "<word>免费</word>添加"
+      },
+      "live": {
+        "label": "实时数据",
+        "servers": "{count, plural, other {<num>{value}</num> 个服务器}}",
+        "members": "{count, plural, other {<num>{value}</num> 位成员}}",
+        "songsPlayed": "{count, plural, other {已播放 <num>{value}</num> 首歌曲}}",
+        "hoursListened": "{count, plural, other {已收听 <num>{value}</num> 小时}}",
+        "liveStatus": "实时状态",
+        "offline": "状态：离线"
+      },
+      "voice": {
+        "liveChannels": "{count, plural, other {正在 <num>{value}</num> 个语音频道中播放}}",
+        "liveListeners": "{count, plural, other {目前有 <num>{value}</num> 人在收听}}",
+        "recordChannels": "同时最多 <num>{value}</num> 个语音频道",
+        "recordListeners": "同时最多 <num>{value}</num> 人收听"
+      },
+      "caption": "<lead>按钮，而非命令。</lead>每首歌曲都会附带一个播放面板，包含暂停、跳过、循环、随机播放、音量和歌词按钮；<code>/nowplaying</code> 可将面板重新发送到聊天底部。"
+    },
+    "nowPlaying": {
+      "description": "Discord 中的 Bypass 播放面板：M83 的《Midnight City》播放到两分半处，以 256 kbps 的 Opus 格式发送，并带有上一首、暂停、跳过、停止、队列、循环、随机播放、音量、自动播放、歌词和保存按钮。",
+      "channel": "音乐",
+      "used": "<user>{name}</user> 使用了 <command>/nowplaying</command>",
+      "timestamp": "今天 {time}",
+      "nowPlaying": "▶ 正在播放",
+      "meta": "{artist} · <code>{length}</code> · 点播者 <mention>@{user}</mention>",
+      "state": "🔊 音量 80% · 🎚️ Opus 256 kbps",
+      "upNext": "接下来：{title}（另有 {count} 首）",
+      "poweredBy": "⚡ 由 <link>{host}</link> 提供支持",
+      "buttons": {
+        "lyrics": "歌词",
+        "save": "保存"
+      }
+    },
+    "features": {
+      "title": "服务器真正需要的每一项控制。",
+      "lede": "没有多余的命令。每个模块都为社群共同收听的方式而打造——快速、可预测，并且够劲爆。",
+      "new": "新",
+      "items": {
+        "multiSource": {
+          "title": "多平台播放",
+          "description": "可播放来自 YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 的音乐。Spotify、Apple Music 和 Deezer 的歌曲会在 YouTube Music 上匹配，播放官方专辑音频。"
+        },
+        "playlists": {
+          "title": "播放列表支持",
+          "description": "添加来自 YouTube、Spotify、Apple Music 或 Deezer 的完整播放列表和专辑，包括封面图。"
+        },
+        "charts": {
+          "title": "Spotify 排行榜",
+          "description": "一条命令即可在语音频道中播放今日 Spotify Top 50 或 72 个国家/地区的 Viral 50，或全球榜单。"
+        },
+        "filters": {
+          "title": "音频滤镜",
+          "description": "低音增强、Nightcore、8D 音频、Vaporwave、颤音等等。可在直播中叠加使用。"
+        },
+        "queue": {
+          "title": "队列管理",
+          "description": "完整的队列控制：随机排序、排序、移动、交换、反转、移除重复项等等。"
+        },
+        "autoplay": {
+          "title": "自动播放与电台",
+          "description": "队列结束后，相关歌曲会继续播放。或从一首歌开始一个无尽电台。"
+        },
+        "volume": {
+          "title": "音量控制",
+          "description": "从 0 到 100 精细调节音量。管理员可以设置全服默认值和上限。"
+        },
+        "nowPlaying": {
+          "title": "正在播放",
+          "description": "每首歌下方都有实时播放卡片：暂停、跳过、循环、随机、音量、自动播放、队列和歌词按钮永不超时。"
+        },
+        "lyrics": {
+          "title": "歌词显示",
+          "description": "直接在 Discord 中显示歌词。跟着正在播放的歌曲一起唱。"
+        },
+        "languages": {
+          "title": "{count, plural, other {# 种语言}}",
+          "description": "完整本地化为 {count, plural, other {# 种语言}}，包括英语、西班牙语、日语、法语和阿拉伯语。"
+        },
+        "songStats": {
+          "title": "歌曲统计",
+          "description": "任意歌曲的 Spotify 播放量、艺人月听众数、BPM、调性、词曲作者、制作人以及下一场演出信息。"
+        },
+        "premium": {
+          "title": "高级功能",
+          "description": "通过 Patreon 支持解锁更高比特率、自定义身份和专属功能。"
+        }
+      }
+    },
+    "comparison": {
+      "title": "Bypass 与其他机器人的对比。",
+      "lede": "三款目前仍在运行的音乐机器人，与 Bypass 并列，内容均取自各自公开的介绍。",
+      "caption": "Discord 音乐机器人对比：按服务器可用的免费机器人数量、付费方案、网页功能及公开声明的音质",
+      "bot": "机器人",
+      "checked": "核对于 {date} · <sources>音源</sources> · <full>完整对比</full>"
+    },
+    "compareData": {
+      "notStated": "未说明",
+      "columns": {
+        "freeBots": {
+          "label": "每个服务器的免费机器人数",
+          "hint": "可以同时在同一服务器的不同语音频道播放音乐的独立机器人。"
+        },
+        "paidFrom": {
+          "label": "付费套餐起价",
+          "hint": "列出的最低价格，美元，未含税。"
+        },
+        "web": {
+          "label": "网页端"
+        },
+        "audio": {
+          "label": "公布的音质",
+          "hint": "仅包含供应商公布的数据。"
+        },
+        "alwaysOn": {
+          "label": "24/7 模式",
+          "hint": "所有人离开后仍留在语音频道中。"
+        },
+        "sources": {
+          "label": "列出的音乐来源"
+        },
+        "servers": {
+          "label": "服务器",
+          "hint": "核对日期时 Discord 应用目录中的数据。Bypass：我们的实时统计。"
+        }
+      },
+      "bots": {
+        "bypass": {
+          "cells": {
+            "freeBots": "{count} 个（Bypass 及 Bypass 2 至 {count}）",
+            "paidFrom": "每月 USD {price}（Founder，通过 Patreon）",
+            "web": "仪表板提供每个机器人的实时播放器和队列、可视化权限以及所有设置",
+            "audio": "128 kbps；使用 Premium、投票或支持服务器助推后最高可达 256 kbps",
+            "alwaysOn": "使用 Founder 或支持服务器助推，或投票后保留 12 小时",
+            "sources": "YouTube、YouTube Music、Spotify、SoundCloud、Apple Music、Deezer、音频文件",
+            "servers": "约 25 个（状态页面的实时统计）"
+          },
+          "fit": "适合需要在多个语音频道播放音乐、并希望通过浏览器管理的服务器：{count, plural, other {# 个免费机器人}}，仪表板中每个机器人都有实时播放器和队列，权限一目了然，无需命令即可修改。使用 Premium、投票或支持服务器助推后，音质可从 128 kbps 提升至最高 256 kbps。",
+          "notes": {
+            "freeBots": "每个服务器免费提供 {count, plural, other {# 个机器人}}：Bypass 以及 Bypass 2、3、4。每个机器人在各自的语音频道中播放，拥有独立队列。",
+            "dashboard": "网页仪表板为服务器中的每个机器人提供实时播放器和队列，权限编辑器可显示谁能做什么，并提供所有服务器设置。",
+            "audio": "音频以 128 kbps 输出。Premium（Founder 等级，每月 USD {price}，共 {spots} 个名额）、投票或支持服务器助推可将其提升至最高 256 kbps。",
+            "languages": "机器人支持 {languages, plural, other {# 种语言}}。",
+            "small": "Bypass 是一个新的小型机器人：2026 年 11 月约有 25 个服务器。其代码在 GitHub 上以 MIT 许可证公开。"
+          }
+        },
+        "jockie-music": {
+          "cells": {
+            "freeBots": "4 个（通过 Patreon 助推可增加）",
+            "paidFrom": "每月 USD 5（Patreon，5 次助推）",
+            "web": "带收听统计的网页仪表板",
+            "alwaysOn": "需要服务器上 5 次助推",
+            "sources": "Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、20,000 多个电台、直接音频链接",
+            "servers": "1040 万"
+          },
+          "fit": "本表中规模最大的机器人，在 Discord 应用目录中约有 1040 万个服务器，音源列表最长，包括 Tidal、Bandcamp、Twitch 以及 20,000 多个电台。",
+          "notes": {
+            "fourBots": "四个免费机器人协同工作：它们响应相同的前缀，当一个正在使用时，下一个会加入。",
+            "boosts": "Premium 通过 Patreon 助推实现。每月 USD 5 的套餐提供 5 次助推；在服务器上，2 次助推可解锁音频滤镜，5 次助推可为四个机器人加一个高级机器人解锁 24/7 功能。",
+            "sources": "其常见问题列出了 Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、直接音频链接以及 20,000 多个电台。",
+            "permissions": "DJ 角色等权限通过其权限命令设置。",
+            "dashboard": "网站链接到仪表板；Patreon 套餐说明其中包含收听统计。",
+            "servers": "Discord 应用目录显示其位于 1040 万个服务器中。"
+          }
+        },
+        "uzox": {
+          "cells": {
+            "freeBots": "4 个（服务器套餐提供 Pro 机器人）",
+            "paidFrom": "每月 USD 3.99（Pro User）",
+            "web": "网页控制面板",
+            "alwaysOn": "需要服务器套餐",
+            "sources": "Spotify、Apple Music、Deezer、Tidal、YouTube",
+            "servers": "546,000"
+          },
+          "fit": "同样提供四个免费机器人，另有免费电台和歌曲问答，约 546,000 个服务器在使用。",
+          "notes": {
+            "fourBots": "四个免费机器人（uzox 及另外三个），各自位于独立的语音频道。服务器套餐可增加 3 至 6 个 Pro 机器人。",
+            "free": "免费功能：播放音乐、队列（最多 300 首）、自动播放、电台、歌曲问答和保存的队列。",
+            "pro": "Pro User 每月 USD 3.99 起，增加音频滤镜、14 段均衡器、歌词和文字转语音。服务器套餐增加 24/7 功能和 Pro 机器人，并取消 300 首队列的限制。",
+            "plans": "其常见问题称套餐可在网页仪表板中管理和取消。",
+            "servers": "Discord 应用目录显示其位于 546,000 个服务器中。"
+          }
+        },
+        "green-bot": {
+          "cells": {
+            "paidFrom": "每月 USD 2（Pro）；每个服务器每月 USD 3.50",
+            "web": "网页仪表板、网页播放器和 Discord 活动，全部免费",
+            "audio": "Pro 标注“更好的音质”；未给出比特率",
+            "alwaysOn": "需要 Pro Server 或自定义机器人",
+            "servers": "146 万"
+          },
+          "fit": "为所有人提供免费的网页播放器和 Discord 活动，同一机器人内含等级、工单和抽奖功能，是本表中最低的付费套餐。",
+          "notes": {
+            "allInOne": "一体化机器人：音乐功能，加上等级、工单、抽奖和欢迎消息，均可通过网页仪表板设置。",
+            "webPlayer": "网页播放器和 Discord 活动是同一个播放器，免费，并支持同步歌词；语音频道中的每个人都能即时看到变化。",
+            "plans": "Pro（每月 USD 2）增加音频滤镜并标注更好的音质；Pro Server（每月 USD 3.50）为整个服务器增加 24/7 功能；使用自己名称和头像的自定义机器人每月 USD 7.50。",
+            "servers": "Discord 应用目录显示其位于 146 万个服务器中。"
+          }
+        }
+      },
+      "bypassCaveat": "Bypass 还很新、规模还小，截至 2026 年 11 月大约只有 25 个服务器，因此它的运行记录是四者中最短的。",
+      "retired": {
+        "fredboat": {
+          "status": "已于 2026 年 6 月停止服务",
+          "notes": {
+            "retired": "FredBoat 团队于 2026 年 6 月 2 日在其官方 subreddit 上宣布，FredBoat 已停止服务。",
+            "site": "我们检查时，fredboat.com 返回了错误（HTTP 522）。"
+          }
+        },
+        "hydra": {
+          "status": "自 2023 年 2 月起不再提供音乐功能",
+          "notes": {
+            "removed": "在收到 YouTube 法务团队的一封函件后，Hydra 于 2023 年 2 月 7 日移除了所有音乐功能。",
+            "premium": "其付费方案目前涵盖等级系统、欢迎消息、反应身份组和消息生成器。"
+          }
+        }
+      },
+      "sources": {
+        "jockieSite": "jockiemusic.com",
+        "jockieFaq": "Jockie Music 常见问题",
+        "jockiePatreon": "Jockie Music 在 Patreon 上的会员等级",
+        "jockieDirectory": "Discord 应用目录：Jockie Music",
+        "uzoxHome": "uzox.xyz 首页",
+        "uzoxBots": "Uzox：为你的服务器提供更多音乐机器人",
+        "uzoxPremium": "Uzox Pro 方案",
+        "uzox247": "Uzox：24/7 音乐机器人",
+        "uzoxDirectory": "Discord 应用目录：Uzox",
+        "greenHome": "green-bot.app 首页",
+        "greenMusic": "Green-bot：音乐功能",
+        "greenPremium": "Green-bot：Premium 与自定义机器人方案",
+        "greenDirectory": "Discord 应用目录：Green-bot",
+        "fredboatRetired": "r/FredBoat：“Fredboat has been retired”（FredBoat 团队，2026 年 6 月 2 日）",
+        "fredboatSite": "fredboat.com（检查当日无法加载）",
+        "hydraArticle": "Hydra：“Why is Hydra dropping all music features immediately?”（2023 年 2 月 1 日）",
+        "hydraPremium": "Hydra Premium",
+        "bypassGithub": "GitHub 上的 Bypass 源代码（机器人实例、音频编码器、定价常量）",
+        "bypassPatreon": "Patreon 上的 Bypass（Founder 等级）"
+      }
+    },
+    "trust": {
+      "title": "添加之前，先看看它。",
+      "lede": "代码公开，状态实时可查，每一项权限都列明了它存在的原因。",
+      "openSource": {
+        "title": "开源",
+        "body": "机器人和本网站均以 MIT 许可证在 GitHub 上公开。你可以了解播放、存储和付款的运作方式，也可以提交问题反馈。",
+        "lastPush": "最近一次代码推送：{date}",
+        "link": "阅读代码",
+        "linkSr": "GitHub 上的（在新标签页中打开）"
+      },
+      "liveStatus": {
+        "title": "实时状态",
+        "body": "每个播放器每 20 秒发送一次心跳。状态页会显示哪些播放器在线、其网关延迟以及已运行多长时间。",
+        "online": "<num>{total}</num> 个播放器中有 <num>{online}</num> 个在线",
+        "link": "打开状态页"
+      },
+      "permissions": {
+        "title": "{count, plural, =0 {零项权限} =1 {一项权限} =2 {两项权限} =3 {三项权限} =4 {四项权限} =5 {五项权限} =6 {六项权限} =7 {七项权限} =8 {八项权限} =9 {九项权限} =10 {十项权限} =11 {十一项权限} =12 {十二项权限} other {# 项权限}}，无管理员权限",
+        "body": "Bypass 只请求语音播放和播放器消息所需的权限。它从不请求管理员、管理或任何“管理”类权限。",
+        "link": "查看每项权限及其用途"
+      }
+    },
+    "testimonials": {
+      "title": "用户对我们的评价",
+      "lede": "通过反馈表单或 Discord 中的 /feedback 提交，经作者同意后引用。",
+      "viaDiscord": "来自 Discord"
+    },
+    "pricing": {
+      "title": "公道的价格，完整的信号。",
+      "lede": "基础功能永久免费。创始人可以以我们有史以来提供的最低价格锁定录音室功能。",
+      "perMonth": "/月",
+      "opensPatreon": "（在新标签页中打开 Patreon）",
+      "assurances": {
+        "payments": "通过 Patreon 安全付款",
+        "cancel": "随时取消",
+        "noCard": "我们不存储您的银行卡信息"
+      },
+      "tiers": {
+        "free": {
+          "name": "免费",
+          "description": "服务器开始播放所需的一切",
+          "cta": "添加到 Discord",
+          "features": {
+            "youtube": "播放 YouTube 音乐",
+            "queue": "队列管理",
+            "controls": "基础播放控制",
+            "volume": "音量控制",
+            "lyrics": "歌词显示",
+            "languages": "{count, plural, other {# 种语言}}"
+          }
+        },
+        "founder": {
+          "description": "限量 {spots} 个名额，价格永久锁定",
+          "cta": "成为创始人",
+          "features": {
+            "allFree": "包含全部免费功能",
+            "mode247": "24/7 模式 — 机器人常驻语音频道",
+            "quality": "最高音频质量（256kbps）",
+            "noLimit": "无歌曲时长限制",
+            "vote": "为新功能投票",
+            "role": "专属创始人身份组",
+            "support": "直达的支持频道"
+          }
+        },
+        "studio": {
+          "description": "未来的高级等级",
+          "cta": "加入候补名单",
+          "features": {
+            "multiServer": "多服务器支持",
+            "customInstance": "自定义机器人实例",
+            "prioritySupport": "优先支持",
+            "more": "更多功能即将推出"
+          }
+        }
+      }
+    },
+    "commandIndex": {
+      "lede": "{groupCount, plural, other {# 个分组}}中共 {commandCount, plural, other {# 条斜杠指令}}，每组附有若干示例。",
+      "countSr": "{count, plural, other {条命令}}",
+      "browseAll": "浏览全部 {count, plural, other {# 条指令}}"
+    },
+    "home": {
+      "structuredData": {
+        "subCategory": "Discord 音乐机器人",
+        "features": {
+          "sources": "支持从 YouTube、Spotify 和 SoundCloud 播放音乐",
+          "playlists": "支持播放列表",
+          "queue": "队列管理",
+          "filters": "音频滤镜",
+          "lyrics": "歌词",
+          "voteSkip": "投票跳过",
+          "dashboard": "网页控制面板",
+          "languages": "{count, plural, other {# 种语言}}"
+        }
+      }
+    },
+    "install": {
+      "meta": {
+        "title": "添加到服务器",
+        "description": "三步将 Bypass 音乐机器人添加到你的 Discord 服务器：授权、选择服务器，然后运行 /play。无需设置，无需托管，免费使用。",
+        "ogTitle": "将 Bypass 添加到你的 Discord 服务器"
+      },
+      "title": "将 Bypass 添加到你的服务器。",
+      "lede": "三个步骤，约三十秒，无需托管任何东西。你需要在所选服务器上拥有“管理服务器”权限。",
+      "stepsTitle": "三步完成设置",
+      "stepSr": "第 {number} 步：",
+      "steps": {
+        "invite": {
+          "title": "邀请机器人",
+          "description": "点击上方的“添加到 Discord”。Discord 将打开 Bypass 的授权页面。",
+          "urlLabel": "邀请链接"
+        },
+        "authorize": {
+          "title": "选择服务器并授权",
+          "description": "从下拉菜单中选择服务器并确认。Bypass 只请求加入语音频道和发布播放器所需的权限。",
+          "permissionsLabel": "请求的权限",
+          "summary": "{count, plural, other {<num>#</num> 项权限}}，全部用于语音播放和播放器消息。不请求管理员、管理或“管理”类权限。",
+          "seeEach": "查看每项权限及其用途"
+        },
+        "play": {
+          "title": "开始播放",
+          "description": "加入语音频道，输入 <play>/play</play> 并附上歌名或链接。运行 <nowplaying>/nowplaying</nowplaying> 可获取带播放控制按钮的消息。",
+          "playHint": "播放歌曲或播放列表",
+          "helpHint": "查看所有命令"
+        }
+      },
+      "permissionsTitle": "每项权限及其用途",
+      "permissionsLede": "与 Discord 授权页面显示的列表相同，并附上每项权限的用途。",
+      "groups": {
+        "text": "文字频道中",
+        "voice": "语音和舞台频道中"
+      },
+      "permissions": {
+        "ViewChannel": {
+          "name": "查看频道",
+          "why": "查看你使用它的文字和语音频道。"
+        },
+        "SendMessages": {
+          "name": "发送消息",
+          "why": "回复命令并发布播放器面板。"
+        },
+        "SendMessagesInThreads": {
+          "name": "在子区中发送消息",
+          "why": "当命令在子区中运行时执行相同的操作。"
+        },
+        "EmbedLinks": {
+          "name": "嵌入链接",
+          "why": "以嵌入卡片形式显示正在播放、队列和歌词。"
+        },
+        "ReadMessageHistory": {
+          "name": "读取消息历史",
+          "why": "找到之前发送的播放器消息并原地更新。"
+        },
+        "Connect": {
+          "name": "连接",
+          "why": "加入你的语音频道。"
+        },
+        "Speak": {
+          "name": "说话",
+          "why": "在该频道播放音频。"
+        },
+        "UseVAD": {
+          "name": "使用语音活动",
+          "why": "在强制使用按键说话的频道中无需按键即可播放。"
+        },
+        "RequestToSpeak": {
+          "name": "请求发言",
+          "why": "在舞台频道中播放音乐。"
+        },
+        "SetVoiceChannelStatus": {
+          "name": "设置语音频道状态",
+          "why": "将当前歌曲显示为语音频道状态。"
+        }
+      },
+      "neverTitle": "从不请求",
+      "never": {
+        "Administrator": "管理员",
+        "ManageGuild": "管理服务器",
+        "ManageRoles": "管理身份组",
+        "ManageChannels": "管理频道",
+        "ManageMessages": "管理消息",
+        "ManageWebhooks": "管理 Webhook",
+        "KickMembers": "踢出成员",
+        "BanMembers": "封禁成员",
+        "ModerateMembers": "禁言成员",
+        "MentionEveryone": "提及 @everyone"
+      },
+      "neverNote": "Bypass 无法修改你的服务器设置、身份组或成员，也无法删除任何人的消息。将其移出服务器即可撤销所有权限。",
+      "essentialsTitle": "常用命令",
+      "viewAll": "查看全部 {count, plural, other {# 条命令}}",
+      "settingsTitle": "根据你的服务器进行调整",
+      "settingsLede": "管理员可以通过 <code>/settings</code> 命令调整 Bypass 的行为。以下all内容均为可选项，默认设置开箱即用。",
+      "settings": {
+        "djRole": {
+          "title": "DJ 身份组",
+          "body": "选择谁可以控制播放和队列。"
+        },
+        "volumeLimits": {
+          "title": "音量限制",
+          "body": "设置服务器的默认音量和最大音量。"
+        },
+        "announcements": {
+          "title": "播报通知",
+          "body": "开启或关闭正在播放通知，或将其发送到日志频道。"
+        },
+        "restrictedChannels": {
+          "title": "限制频道",
+          "body": "将机器人限制在特定的语音或文字频道中。"
+        },
+        "language": {
+          "title": "语言",
+          "body": "为机器人回复选择 {count, plural, other {# 种语言}} 中的一种。"
+        },
+        "queueRules": {
+          "title": "队列规则",
+          "body": "限制队列长度，并阻止重复曲目。"
+        }
+      },
+      "helpTitle": "遇到问题？",
+      "helpBody": "支持服务器可以快速解答设置问题和播放问题。问题反馈请发送至 GitHub。"
+    },
+    "inviteAdded": {
+      "metaTitle": "Bypass 已添加",
+      "cancelled": {
+        "title": "Bypass 未被添加。",
+        "lede": "授权已取消，你的服务器没有任何变化。你需要在所选服务器上拥有“管理服务器”权限。",
+        "tryAgain": "重试",
+        "setupGuide": "设置指南"
+      },
+      "title": "Bypass 已加入你的服务器。",
+      "lede": "无需其他设置。以下是开始播放第一首歌的方法。",
+      "steps": {
+        "join": {
+          "title": "加入语音频道",
+          "body": "任意机器人可见的语音或舞台频道。"
+        },
+        "play": {
+          "title": "播放音乐",
+          "body": "输入歌曲名称或粘贴链接。"
+        },
+        "tune": {
+          "title": "根据你的服务器进行调整",
+          "body": "DJ 身份组、音量限制、语言等更多设置。"
+        }
+      },
+      "supportServer": "支持服务器"
+    },
+    "status": {
+      "meta": {
+        "title": "运行状态",
+        "description": "Bypass Discord 音乐机器人的实时状态：哪些播放器在线、网关延迟、运行时长，以及每个播放器所在的服务器数量。",
+        "ogTitle": "Bypass 运行状态"
+      },
+      "headline": {
+        "unavailable": "状态不可用。",
+        "online": "Bypass 在线。",
+        "allOnline": "所有播放器均在线。",
+        "offline": "Bypass 离线。",
+        "partial": "{total, plural, other {# 个播放器中有 {online} 个在线}}。"
+      },
+      "lede": "每个播放器每 20 秒发送一次心跳。超过 90 秒未收到心跳显示为延迟，超过 10 分钟显示为离线。更新时间 <num>{time}</num> UTC，每 30 秒刷新一次。",
+      "ledeUnavailable": "此页面目前无法连接机器人的遥测数据。通常是网站问题而非机器人问题。如果音乐已停止，请在支持服务器中询问。",
+      "caption": "Bypass 播放器及其实时状态",
+      "columns": {
+        "player": "播放器",
+        "status": "状态",
+        "latency": "延迟",
+        "servers": "服务器",
+        "playing": "播放中",
+        "runningFor": "运行时长",
+        "lastHeartbeat": "最近心跳"
+      },
+      "states": {
+        "online": "在线",
+        "stale": "延迟",
+        "offline": "离线"
+      },
+      "latency": "{ms} 毫秒",
+      "uptime": {
+        "days": "{days} 天 {hours} 小时",
+        "hours": "{hours} 小时 {minutes} 分钟",
+        "minutes": "{minutes} 分钟"
+      },
+      "ago": {
+        "never": "从未",
+        "seconds": "{count} 秒前",
+        "minutes": "{count} 分钟前",
+        "hours": "{count} 小时前"
+      },
+      "reach": {
+        "title": "覆盖范围",
+        "servers": {
+          "label": "服务器",
+          "note": "至少有一个 Bypass 播放器的不同服务器数量。"
+        },
+        "members": {
+          "label": "成员",
+          "note": "这些服务器的成员数总和，即机器人列表中显示的数字。"
+        },
+        "songsPlayed": {
+          "label": "已播放歌曲",
+          "note": "自 2026 年 9 月起统计。"
+        },
+        "voiceLive": {
+          "label": "正在播放的语音频道",
+          "note": "Bypass 当前正在播放的语音频道数量，涵盖所有在线播放器。"
+        },
+        "listeningNow": {
+          "label": "正在收听",
+          "note": "这些语音频道中的人数。"
+        },
+        "record": {
+          "label": "纪录",
+          "note": "同时使用的语音频道数最多。自 2026 年 11 月 28 日起统计。",
+          "noteDated": "同时使用的语音频道数最多，出现于 {date}。自 2026 年 11 月 28 日起统计。"
+        },
+        "hoursListened": {
+          "label": "收听时长",
+          "note": "用户收听的总时长，自 2026 年 11 月 28 日起统计。"
+        }
+      },
+      "reportTitle": "本页面没有显示的内容？",
+      "reportBody": "播放器可能在线，却仍无法播放某首曲目。请在支持服务器告诉我们，或在 GitHub 上提交问题，并附上歌曲名称和出现问题的时间。",
+      "reportBug": "报告问题",
+      "reportBugSr": "在 GitHub 上（在新标签页中打开）"
+    },
+    "compare": {
+      "meta": {
+        "title": "Discord 音乐机器人对比",
+        "description": "并列对比 Bypass、Jockie Music、Uzox 和 Green-bot：每个服务器的免费机器人、价格、网页控制面板和音频，每项说法都附有来源链接。"
+      },
+      "title": "Discord 音乐机器人对比。",
+      "lede": "将 Bypass 与三款目前仍在播放音乐的音乐机器人并列对比。对其他机器人的每项说法都链接至该机器人的官方页面，检查日期为 {date}。",
+      "fitTitle": "Bypass 适合哪些场景",
+      "otherTitle": "其他机器人可能更适合你的情况",
+      "checkSources": "查看来源",
+      "sideBySide": "并排对比",
+      "notStatedNote": "“未说明”表示我们在该机器人的官方页面上没有找到相关信息，并不代表该机器人不具备此功能。",
+      "tableCaption": "Bypass 与 {others} 的对比，对其他机器人的每项说法均附有来源。检查日期为 {date}。",
+      "source": "来源",
+      "botByBot": "逐个机器人查看",
+      "retiredTitle": "已不再播放音乐",
+      "retiredLede": "我们早前对比中的两款机器人已停止服务，因此未列入表格。",
+      "sourcesTitle": "来源",
+      "sourcesLede": "以下每个页面均于 {date} 查阅。服务器数量为当天 Discord 应用目录所显示的数值。",
+      "methodTitle": "我们如何检查",
+      "method": {
+        "read": "对于每款机器人，我们于 {date} 查阅了其网站、文档、付费版或 Patreon 页面，以及其 Discord 应用目录页面。表格中的数值是该机器人对自身的描述，我们以自己的语言转述，并附上其原始说明的链接。",
+        "leftOut": "我们未纳入评测、第三方榜单、在线率宣传，以及仅凭主观判断才能得出的内容。价格为各机器人列出的最低档套餐，以美元计，未含税。Bypass 的相关信息来自我们自己的代码和定价，你可以在 GitHub 上查看。",
+        "replaced": "FredBoat 和 Hydra 曾列于我们早前的对比中；它们已不再播放音乐，因此我们加入了 Green-bot，这是一款目前仍在使用的音乐机器人。"
+      },
+      "errorTitle": "发现错误？请告诉我们",
+      "errorBody": "价格和功能会发生变化。如果此处有任何错误或过时的内容，请附上链接在支持服务器中留言，我们会更新页面。",
+      "reportCta": "在支持服务器中反馈",
+      "readMore": "或查看 <pricing>Bypass 定价</pricing> 和 <status>实时状态</status>。"
+    }
+  },
+  "legal": {
+    "lastUpdated": "最后更新：<time>{date}</time>",
+    "translationNotice": "本译文仅供参考。如与英文版本存在差异，以英文版本为准。",
+    "newTab": "（在新标签页中打开）",
+    "privacy": {
+      "title": "隐私政策",
+      "ogTitle": "Bypass 隐私政策",
+      "description": "Bypass 及其网站收集哪些数据、设置了哪些 Cookie、数据保留多久，以及如何申请删除数据。",
+      "intro": {
+        "heading": "1. 简介",
+        "body": "欢迎使用 Bypass Discord 音乐机器人（以下简称“本机器人”、“我们”）。我们致力于保护您的隐私，并公开说明我们如何处理您的数据。本隐私政策说明我们收集哪些信息、如何使用这些信息，以及您对自己数据享有的权利。"
+      },
+      "collect": {
+        "heading": "2. 我们收集的信息",
+        "lead": "我们仅收集提供服务所需的最少数据：",
+        "items": {
+          "userIds": "<b>Discord 用户 ID：</b>用于识别用户并保存偏好设置",
+          "serverIds": "<b>Discord 服务器 ID：</b>用于保存服务器专属的设置与配置",
+          "commandUsage": "<b>命令使用数据：</b>用于改进服务并统计功能使用情况",
+          "playbackHistory": "<b>音乐播放历史：</b>临时保存，用于提供历史记录和最近播放功能",
+          "playlists": "<b>用户播放列表与收藏：</b>由用户自愿创建和保存",
+          "premiumStatus": "<b>高级会员状态：</b>与 Patreon 订阅相关的高级功能信息",
+          "supportJoin": "<b>加入支持服务器：</b>当您登录控制面板时，Discord 的“为您加入服务器”权限允许我们将您一次性添加到 Bypass 支持服务器；我们会记录此操作，因此您退出后我们绝不会再次添加您",
+          "privateBotTokens": "<b>私有机器人令牌：</b>如果您绑定了自己的机器人（高级会员），其令牌将加密存储，且仅用于运行该机器人；解除绑定即会删除",
+          "connectedAccounts": "<b>已关联的 YouTube 和 Spotify 账户：</b>仅当你选择关联时收集；详见第 7 节",
+          "analytics": "<b>网站分析、邀请来源归因和反馈：</b>详见第 8、9 和 10 节",
+          "assistant": "<b>网站助手对话：</b>详见第 11 节"
+        }
+      },
+      "use": {
+        "heading": "3. 我们如何使用您的信息",
+        "lead": "我们将收集的信息用于：",
+        "items": {
+          "maintain": "提供并维护本机器人的功能",
+          "preferences": "保存您的偏好设置和配置",
+          "features": "启用播放列表、历史记录和个性化资料等功能",
+          "premium": "处理高级订阅并提供高级功能",
+          "improve": "改进服务并开发新功能",
+          "support": "回复支持请求"
+        }
+      },
+      "storage": {
+        "heading": "4. 数据存储与安全",
+        "body": "您的数据采用行业标准的加密与安全措施进行存储。我们使用 MongoDB 存储数据，使用 Redis 进行缓存。数据访问仅限于授权人员。我们不会将您的个人信息出售、交易或出租给第三方。"
+      },
+      "retention": {
+        "heading": "5. 数据保留",
+        "body": "我们会在提供服务所必需的期限内保留你的数据。播放历史记录的保留期有限（通常为 30 天）。用户创建的播放列表和设置将一直保留，直至你将其删除或申请删除数据。已关联的 YouTube 和 Spotify 账户将保留至你取消关联为止（第 7 节）。网站助手回答的记录将在 30 天后删除（第 11 节）。如果你将机器人移出服务器，与该服务器相关的数据可能会保留最多 90 天，之后自动删除。"
+      },
+      "thirdParty": {
+        "heading": "6. 第三方服务",
+        "lead": "本机器人集成了以下第三方服务：",
+        "items": {
+          "discord": "<b>Discord：</b>机器人功能所依托的核心平台",
+          "youtube": "<b>YouTube：</b>音乐播放与搜索",
+          "youtubeApi": "<b>YouTube API 服务（Google）：</b>在你关联 YouTube 账户时读取你自己的播放列表（第 7 节）",
+          "spotify": "<b>Spotify：</b>音乐搜索与播放列表导入",
+          "soundcloud": "<b>SoundCloud：</b>音乐播放",
+          "patreon": "<b>Patreon：</b>高级订阅管理",
+          "lyrics": "<b>歌词提供方：</b>歌词与歌曲信息",
+          "analytics": "<b>Google Analytics 和 Microsoft Clarity：</b>网站分析（第 8 节）",
+          "anthropic": "<b>Anthropic：</b>为网站助手生成回答（第 11 节）",
+          "cloudflare": "<b>Cloudflare：</b>提供网站服务，并告知我们每位访问者所在的国家或地区"
+        },
+        "outro": "这些服务有各自的隐私政策，我们建议您进行查阅。"
+      },
+      "connected": {
+        "heading": "7. 已关联的音乐账户（YouTube 和 Spotify）",
+        "intro": "关联账户是可选的。在控制面板的“个人资料 → 连接”中，你可以使用 YouTube（Google）或 Spotify 账户登录，以便 <code>/library</code> 命令播放或导入你自己的播放列表和喜欢的歌曲。除非你关联了账户，本节所述内容均不会发生。",
+        "youtube": "<b>YouTube（Google）。</b>我们向 Google 申请一项权限，即 <code>youtube.readonly</code>（“查看你的 YouTube 账户”）。我们仅将其用于：",
+        "youtubeItems": {
+          "channel": "读取你频道的名称、ID 和头像，以显示已关联的账户；",
+          "playlists": "列出你的播放列表（包括你点赞的视频），并读取你在 <code>/library</code> 中选择的播放列表中的视频，以便机器人将其加入你所在语音频道的队列。"
+        },
+        "youtubeNever": "我们从不会在你的 YouTube 账户上上传、发布、点赞、评论、订阅、编辑或删除任何内容，而我们所申请的权限本身也无法执行这些操作。",
+        "spotify": "<b>Spotify。</b>我们向 Spotify 申请 <code>playlist-read-private</code>、<code>playlist-read-collaborative</code>、<code>user-library-read</code> 和 <code>user-read-private</code> 权限，并以相同方式使用：显示已关联的账户，并读取你在 <code>/library</code> 中选择的播放列表和已保存的歌曲。",
+        "store": "<b>我们存储的内容。</b>对于每个已关联的账户，我们会存储：你的 Discord 用户 ID、该账户的 ID、名称和头像、你授予的权限，以及访问令牌和刷新令牌（使用 AES-256-GCM 加密）。播放列表内容在你请求时才获取，不会保留；但如果你使用 <code>/library import</code> 将副本（歌曲标题和链接）保存为 Bypass 播放列表，则会保留该副本，你可随时将其删除。",
+        "never": "<b>我们绝不会做的事。</b>我们不会出售这些数据，不会将其用于广告，不会与任何其他方共享，也不会用于训练 AI 模型。除非你为获得支持而请求我们查看，或法律或服务安全要求，否则无人会查阅这些数据。",
+        "disconnect": "<b>取消关联。</b>“个人资料 → 连接 → 断开连接”会立即删除已存储的令牌和账户信息。对于 YouTube，还会在 Google 处撤销 Bypass 的访问权限。你也可以自行前往 <google>Google 账户权限</google> 或 <spotify>Spotify 应用页面</spotify> 移除访问权限。",
+        "googlePolicy": "Bypass 对从 Google API 接收的信息的使用，以及向任何其他应用的转移，均将遵守 <policy>Google API 服务用户数据政策</policy>，包括其中的“有限使用”要求。",
+        "youtubeTerms": "Bypass 使用 YouTube API 服务。关联你的 YouTube 账户即表示你同时同意 <terms>YouTube 服务条款</terms>，Google 将依据 <privacy>Google 隐私政策</privacy> 处理你的数据。"
+      },
+      "cookies": {
+        "heading": "8. 网站分析与 Cookie",
+        "intro": "本网站（music-bot.checkleaked.com，包括控制面板）使用两种分析工具，以了解哪些页面帮助人们发现并使用 Bypass。Discord 中的机器人不使用这些工具。网站所有者的访问会被标记，并从报告中排除。",
+        "ga": "<b>Google Analytics 4：</b>你访问的页面、对关键链接的点击（添加到 Discord、支持服务器、Patreon、机器人列表投票）、你的设备和浏览器，以及你的大致位置。Google Analytics 4 不存储 IP 地址。Cookie：<code>_ga</code> 和 <code>_ga_'<'id></code>，最长保留 2 年。当你登录控制面板时，我们还会发送一个由你的账户派生的随机代码，以便你多台设备的访问计为同一人；该代码绝不是你的 Discord ID、名称或邮箱。详见 <link>Google 隐私政策</link>。",
+        "clarity": "<b>Microsoft Clarity：</b>网站使用情况的会话回放和热图（滚动、点击、指针移动位置）。在表单字段中输入的文字会被遮蔽，已登录用户的名称和头像也会被遮蔽。Cookie：<code>_clck</code>（1 年）、<code>_clsk</code>（1 天）和 <code>CLID</code>（1 年，位于 Clarity 自己的域名下）。详见 <link>Microsoft 隐私声明</link>。",
+        "firstTouch": "<b>首次访问 Cookie <code>bp_ft</code>（90 天）：</b>记录您最初的来源（推广标签或引导您访问本站的网站，以及您首次打开的页面），以便之后点击“添加到 Discord”时可归因于该来源。仅在允许分析时设置。",
+        "choice": "<b>您的选择。</b>来自欧洲经济区、英国和瑞士的访客会先被询问。在您接受之前，Google Analytics 以无 Cookie 的同意模式运行，Clarity 不会设置 Cookie。为判断是否需要询问，我们从 Cloudflare 读取您的国家/地区，并在您的浏览器中保存 30 天（<code>bp_geo</code>）。您的选择也会存储在浏览器中（<code>bp_consent</code>）。您可随时通过页脚的“Cookie 设置”更改；拒绝后将删除本站设置的分析 Cookie。"
+      },
+      "invites": {
+        "heading": "9. 邀请归因",
+        "clicks": "当您在网站上点击“添加到 Discord”时，我们会记录该链接的来源代码和推广活动、您的 Google Analytics 客户端 ID（仅在允许分析 Cookie 时）以及您的国家/地区（来自 Cloudflare）。这些点击记录最长保留 30 天；每个来源的每日汇总保留 120 天。",
+        "joins": "当机器人加入服务器时，我们会将其来源与我们已保存的服务器数据（服务器 ID、名称和成员数）一并存储，并向 Google Analytics 发送一个匿名的“机器人已添加”事件。"
+      },
+      "feedback": {
+        "heading": "10. 反馈",
+        "body": "当您通过网站的反馈表单、满意度调查（NPS）或 Discord 中的 <code>/feedback</code> 提交反馈时，我们会存储反馈内容、您选择填写的联系方式（可选）、您是否允许我们公开引用该内容、您登录或通过 Discord 发送时的 Discord ID 和用户名、反馈来源的页面或命令，以及您的国家/地区。反馈会转发到我们 Discord 支持服务器中的一个内部员工频道，在处理完成前保留，并可应请求删除。如果您允许引用，我们可能会在 Bypass 网站上展示该内容，但不包含您的用户名或服务器名称；您要求时我们会将其下架。"
+      },
+      "assistant": {
+        "heading": "11. 网站助手",
+        "intro": "网站内有一个 AI 助手（角落的聊天按钮以及 <page>助手页面</page>）。当您向其发送消息时，该对话中您最近的消息以及您所在的页面会被发送至 Anthropic，由其 Claude 模型生成回答。请参阅 <link>Anthropic 的隐私政策</link>。",
+        "signedIn": "登录后，助手可以查询您的服务器、其播放器、设置和权限规则，以及您的歌单，以便回答您的问题。它执行的任何操作都以您自己的 Discord 权限进行：它只能执行您在控制面板中自己也能完成的操作。跳过或调节音量等播放器控制会立即执行；更改设置或权限规则、重命名或删除歌单、从歌单中移除歌曲，以及停止或清空队列，均需等待您点击“确认”。",
+        "records": "对于每次回答，我们会记录时间、您是否已登录、从您的 Discord 账户派生的代码（绝不包含您的 Discord ID）、页面、执行了哪些操作以及是否成功、操作所针对的服务器，以及该回答的成本。这些记录会在 30 天后删除。我们不存储您输入的内容。只有在为排查问题而开启调试设置期间，我们才会额外存储您发送的最后一条消息，截取至 500 个字符，并移除电子邮件地址和长数字；这些记录同样会在 30 天后删除。",
+        "browser": "对话本身保存在您的浏览器中（会话存储，关闭标签页时清除），以便您在各页面之间切换时保持连贯；点击“新对话”即可清除。"
+      },
+      "rights": {
+        "heading": "12. 您的权利",
+        "lead": "您有权：",
+        "items": {
+          "access": "访问本机器人存储的您的个人数据",
+          "correction": "要求更正不准确的数据",
+          "deletion": "要求删除您的数据",
+          "export": "以可移植格式导出您的数据",
+          "optOut": "在适用的情况下选择退出数据收集，包括网站分析（“Cookie 设置”）"
+        },
+        "outro": "如需行使上述权利，请通过我们的 Discord 支持服务器与我们联系。"
+      },
+      "children": {
+        "heading": "13. 儿童隐私",
+        "body": "本机器人不面向 13 岁以下的用户。我们不会故意收集 13 岁以下儿童的个人信息。如果您认为我们收集了此类信息，请立即与我们联系。"
+      },
+      "changes": {
+        "heading": "14. 本政策的变更",
+        "body": "我们可能会不时更新本隐私政策。如有重大变更，我们将通过 Discord 支持服务器或本机器人本身通知用户。变更后继续使用本机器人即视为接受更新后的政策。"
+      },
+      "contact": {
+        "heading": "15. 联系我们",
+        "body": "如您对本隐私政策或我们的数据处理方式有任何疑问，请通过我们的 Discord 支持服务器与我们联系，或在我们的 GitHub 仓库中提交问题。"
+      }
+    },
+    "terms": {
+      "title": "服务条款",
+      "ogTitle": "Bypass 服务条款",
+      "description": "Bypass Discord 音乐机器人的服务条款：可接受的使用方式、通过 Patreon 的高级订阅、用户内容及责任限制。",
+      "acceptance": {
+        "heading": "1. 条款接受",
+        "body": "将 Bypass Discord 音乐机器人（以下简称“本机器人”）邀请至您的 Discord 服务器或使用其功能，即表示您同意受本服务条款（以下简称“条款”）约束。如果您不同意这些条款，请勿使用本机器人。"
+      },
+      "service": {
+        "heading": "2. 服务说明",
+        "body": "Bypass 是一款 Discord 音乐机器人，提供音乐播放、队列管理、音频滤镜及各类实用功能。本机器人允许用户在 Discord 语音频道中播放来自 YouTube、Spotify、SoundCloud 等平台的音乐。"
+      },
+      "eligibility": {
+        "heading": "3. 资格要求",
+        "body": "您必须年满 13 周岁才能使用本机器人。使用本机器人即表示您符合该年龄要求，并有权同意本条款。如果您代表某个组织使用本机器人，即表示您有权使该组织受本条款约束。"
+      },
+      "acceptableUse": {
+        "heading": "4. 可接受的使用",
+        "lead": "您同意按照 Discord 服务条款和社区准则使用本机器人。您不得：",
+        "items": {
+          "illegal": "将本机器人用于任何非法或未经授权的目的",
+          "exploit": "试图利用、入侵或干扰本机器人的服务",
+          "automation": "使用自动化系统或脚本滥用本机器人",
+          "rateLimits": "试图规避速率限制或使用限制",
+          "harass": "利用本机器人骚扰、刷屏或伤害其他用户",
+          "ip": "侵犯知识产权或第三方平台的服务条款",
+          "content": "分享或传播非法、有害或不当的内容",
+          "resell": "未经授权转售本机器人的服务或将其用于商业牟利"
+        }
+      },
+      "premium": {
+        "heading": "5. 高级服务",
+        "lead": "Bypass 通过 Patreon 订阅提供高级功能。订阅高级服务即表示您：",
+        "items": {
+          "patreonTerms": "同意 Patreon 的服务条款",
+          "asIs": "高级功能按“现状”提供，并可能随时间变化",
+          "refunds": "退款须遵守 Patreon 的退款政策",
+          "linkedOnly": "高级权益仅适用于已绑定的服务器",
+          "revoke": "如您违反本条款，我们保留撤销高级访问权限的权利"
+        }
+      },
+      "userContent": {
+        "heading": "6. 用户内容",
+        "body": "您对使用本机器人创建的内容（例如播放列表和合集）保留所有权。但创建内容即表示您授权我们在提供服务所必需的范围内存储和展示该内容。您有责任确保您拥有通过本机器人播放的任何音乐或内容的使用权。"
+      },
+      "ip": {
+        "heading": "7. 知识产权",
+        "body": "本机器人（包括其代码、设计和功能）是开发团队的知识产权。本机器人依据其相应许可证开源。通过本机器人播放的音乐内容归其各自的版权所有者所有。我们不对任何第三方内容主张所有权。"
+      },
+      "thirdParty": {
+        "heading": "8. 第三方服务",
+        "body": "本机器人与第三方服务（Discord、YouTube、Spotify、SoundCloud 等）集成。您使用这些服务须遵守其各自的服务条款。对于这些第三方服务的可用性、内容或政策，我们不承担责任。"
+      },
+      "warranties": {
+        "heading": "9. 免责声明",
+        "body": "本机器人按“现状”和“可用”基础提供，不附带任何明示或暗示的保证。我们不保证本机器人will 不间断、安全或无错误地运行。对于任何中断、延迟或性能问题，我们概不负责。"
+      },
+      "liability": {
+        "heading": "10. 责任限制",
+        "body": "在法律允许的最大范围内，对于因您使用本机器人而产生或与之相关的任何间接、附带、特殊、后果性或惩罚性损害，包括但不限于利润、数据、使用或商誉的损失，我们均不承担责任。"
+      },
+      "modifications": {
+        "heading": "11. 服务变更",
+        "body": "我们保留随时修改、暂停或停止本机器人（或其任何部分）的权利，无论是否事先通知。我们也可能根据自身判断更新功能、新增功能或移除现有功能。"
+      },
+      "termination": {
+        "heading": "12. 终止",
+        "body": "我们保留随时出于任何原因终止或限制您访问本机器人的权利，包括但不限于您违反本条款的情况。终止后，您使用本机器人的权利将立即停止。"
+      },
+      "changes": {
+        "heading": "13. 条款变更",
+        "body": "我们可能会不时更新本条款。对于重大变更，我们将通过 Discord 支持服务器或本机器人通知用户。变更后继续使用本机器人即表示您接受更新后的条款。"
+      },
+      "law": {
+        "heading": "14. 适用法律",
+        "body": "本条款受适用法律管辖并据其解释，不考虑法律冲突原则。"
+      },
+      "contact": {
+        "heading": "15. 联系我们",
+        "body": "如您对本服务条款有任何疑问，请通过我们的 Discord 支持服务器联系我们，或在我们的 GitHub 仓库中提交 issue。"
+      }
+    }
+  },
+  "meta": {
+    "tagline": "录音棚级 Discord 音乐机器人",
+    "description": "免费的 Discord 音乐机器人，提供高达 256 kbps 的录音棚级音质。支持播放 YouTube 和 Spotify 链接、添加音频滤镜，并可通过网页控制面板进行全部操作。"
+  },
+  "notFound": {
+    "label": "此频道无信号",
+    "body": "这个页面已从队列中脱离。返回首页，放点好听的吧。",
+    "home": "返回首页",
+    "commands": "浏览命令"
+  },
+  "onboarding": {
+    "presets": {
+      "friends": {
+        "name": "朋友",
+        "blurb": "所有人都可以做任何事。最适合朋友群组和小型服务器。",
+        "recommendedWhy": "此处推荐：对所有人开放，因此没有人会被拒之门外。"
+      },
+      "community": {
+        "name": "社区",
+        "blurb": "所有人都可以添加歌曲并投票跳过。DJ 控制音量、队列和停止播放。",
+        "recommendedWhy": "此处推荐：规模较大且已设有 DJ 身份组的服务器。"
+      },
+      "djs": {
+        "name": "仅限 DJ",
+        "blurb": "只有 DJ 可以选择和控制音乐。所有人仍可查看歌词。",
+        "recommendedWhy": "此处推荐。"
+      }
+    },
+    "summaryLines": {
+      "play": {
+        "everyone": "所有人都可以添加歌曲，并暂停或恢复播放。",
+        "dj": "只有 DJ 可以添加歌曲，并暂停或恢复播放。"
+      },
+      "skip": {
+        "everyone": "任何人都可以跳过歌曲。",
+        "vote": "成员投票跳过：需要一半的听众同意。DJ 可立即跳过。",
+        "dj": "只有 DJ 可以跳过歌曲。"
+      },
+      "control": {
+        "everyone": "任何人都可以更改音量、队列和效果，或停止播放。",
+        "dj": "只有 DJ 可以更改音量、队列和效果，或停止播放。"
+      },
+      "requesterOwn": "添加歌曲的人始终可以跳过自己添加的歌曲。",
+      "autoplay": {
+        "on": "队列播完后，Bypass 会继续播放相似的歌曲。",
+        "off": "队列播完后，音乐将停止。"
+      },
+      "duplicates": {
+        "blocked": "已在队列中的歌曲无法再次添加。"
+      },
+      "songLimit": {
+        "10min": "时长超过 10 分钟的歌曲无法添加。"
+      },
+      "aloneIsDj": "在语音频道中与 Bypass 单独相处的任何人都视为 DJ。"
+    },
+    "warnings": {
+      "no_dj_role": {
+        "text": "尚未设置 DJ 身份组：只有管理员（以及与 Bypass 单独相处的人）可以控制音量、队列和停止播放。",
+        "pick": "选择 DJ 身份组",
+        "friends": "改用“朋友”模式"
+      },
+      "empty_role": {
+        "text": "目前还没有人拥有此身份组——在有人获得之前，只有管理员（以及与 Bypass 单独相处的人）可以控制音乐。",
+        "pick": "选择其他身份组",
+        "friends": "改用“朋友”模式"
+      },
+      "role_count_unknown": {
+        "text": "请确保有人拥有此身份组，否则只有管理员可以控制音乐。",
+        "pick": "选择其他身份组",
+        "friends": "改用“朋友”模式"
+      }
+    },
+    "steps": {
+      "preset": "设置",
+      "role": "DJ",
+      "language": "语言",
+      "channel": "频道",
+      "summary": "检查"
+    },
+    "changes": {
+      "autoplay": "队列播完后自动播放",
+      "preventDuplicates": "阻止重复歌曲",
+      "maxQueueSize": "队列上限",
+      "maxSongDuration": "最长歌曲",
+      "defaultVolume": "初始音量",
+      "autoLeaveEmpty": "语音频道为空时离开",
+      "autoLeaveTimeout": "离开前等待时间",
+      "language": "语言",
+      "allowedTextChannels": "命令频道"
+    },
+    "values": {
+      "default": "默认",
+      "on": "开启",
+      "off": "已关闭",
+      "automatic": "自动",
+      "songs": "{count, plural, other {# 首歌曲}}",
+      "noLimit": "无限制",
+      "seconds": "{count, plural, other {# 秒}}",
+      "minutes": "{count, plural, other {# 分钟}}",
+      "hour": "1 小时",
+      "percent": "{share, number, percent}",
+      "anyChannel": "任意频道",
+      "channels": "{count, plural, other {# 个频道}}",
+      "channelsMore": "{names} + 另外 {count} 个"
+    },
+    "page": {
+      "title": "快速设置",
+      "intro": "{guild} · 大约需要一分钟。在你点击“应用”之前，不会有任何改动。"
+    },
+    "progress": {
+      "label": "设置进度",
+      "step": "第 {n} 步，共 {total} 步：{name}",
+      "done": "已完成"
+    },
+    "recap": {
+      "title": "你的选择",
+      "preset": "设置方式",
+      "role": "DJ 身份组",
+      "language": "语言",
+      "channel": "指令使用频道",
+      "nothingSaved": "在你点击“应用”之前，不会保存任何内容。"
+    },
+    "nav": {
+      "back": "返回",
+      "next": "下一步",
+      "review": "检查更改",
+      "backToSummary": "返回摘要"
+    },
+    "loading": "正在加载快速设置",
+    "loadError": {
+      "title": "快速设置加载失败",
+      "body": "{reason}。没有做任何更改。请稍后再试。",
+      "retry": "重试"
+    },
+    "readOnly": {
+      "title": "请让服务器管理员运行快速设置",
+      "body": "设置 Bypass 在此处的工作方式需要“管理服务器”权限、服务器的管理员身份组，或在“权限 → 设置”中允许的身份组。",
+      "permissions": "查看有权限的人",
+      "play": "你仍然可以播放音乐：在 Discord 中输入 /play。",
+      "player": "打开播放器"
+    },
+    "preset": {
+      "heading": "Bypass 在这里应该如何工作？",
+      "hint": "选择最接近的方案。之后你可以在“设置”和“权限”中进一步微调所有内容。",
+      "group": "设置风格",
+      "recommended": "推荐",
+      "quickTitle": "时间紧迫？",
+      "quickBody": "使用推荐的{preset}设置。在保存任何内容之前，你会清楚看到将要更改的内容。",
+      "quickButton": "使用推荐设置并完成"
+    },
+    "role": {
+      "heading": "谁是你的 DJ？",
+      "hint": "DJ 可以控制音量、跳过、队列和停止播放。请选择你的 DJ 所拥有的身份组。",
+      "chosenLabel": "DJ 身份组",
+      "none": "不设新的 DJ 身份组",
+      "noneHint": "管理员以及单独使用 Bypass 的人仍可控制音乐。",
+      "pick": "选择身份组",
+      "change": "选择其他身份组",
+      "clear": "不设新的 DJ 身份组",
+      "alreadyDj": "已是 DJ 身份组",
+      "keeps": "以下身份组将保留为 DJ 身份组：{names}。",
+      "members": "{count, plural, other {# 名成员}}",
+      "nobody": "暂无成员拥有",
+      "noRoles": "Bypass 无法列出此服务器的身份组。你可以继续，稍后在“权限”页面中选择 DJ 身份组。",
+      "deleted": "已删除的身份组"
+    },
+    "language": {
+      "heading": "Bypass 应使用哪种语言回复？",
+      "hint": "Bypass 在 Discord 中发送的消息将使用此语言。",
+      "label": "语言",
+      "auto": "每位成员各自的 Discord 语言（推荐）",
+      "autoHint": "每个人都会看到与其 Discord 应用语言设置相同的回复。",
+      "fixed": "所有人使用同一种语言",
+      "currentTag": "当前设置",
+      "fixedHint": "无论成员的 Discord 设置为何，所有人都会看到此语言的回复。",
+      "current": "{label}（当前）"
+    },
+    "channel": {
+      "heading": "成员可以在哪里使用 Bypass？",
+      "hint": "在其他位置输入的指令将被拒绝。拥有“管理服务器”权限的人不受限制。",
+      "group": "指令使用频道",
+      "keep": "保持现状",
+      "keepNow": "当前设置：{desc}。",
+      "any": "任意频道",
+      "anyHint": "成员可以在所有文字频道中使用 Bypass。",
+      "one": "仅限一个频道",
+      "oneHint": "指令仅在你选择的频道中有效。",
+      "oneLabel": "频道",
+      "noChannels": "Bypass 目前无法在任何文字频道中发送消息，因此暂不提供单一频道选项。请先在某个频道中授予它“查看频道”和“发送消息”权限，然后再回来。"
+    },
+    "summary": {
+      "heading": "以下是将要变更的内容",
+      "hint": "请仔细核对。点击“应用”前，任何内容都不会保存。",
+      "members": "成员可以做什么",
+      "warnings": "应用之前",
+      "changes": "将要更改的设置",
+      "from": "从",
+      "to": "改为",
+      "djRoles": "DJ 身份组",
+      "djRoleAdded": "@{name} 将成为 DJ 身份组。现有的 DJ 身份组保持不变。",
+      "djRoleCap": "无法添加 @{name}：此服务器已有 25 个 DJ 身份组。",
+      "noChanges": "其他设置不会变更。",
+      "noop": "这些已经是你当前的设置：应用后不会有任何变化。",
+      "previewUnavailable": "这里无法显示当前的值，因此下方列出的是将要设置的内容。",
+      "apply": "应用设置",
+      "undoNote": "你可以在 7 天内撤销此操作。",
+      "retry": "重试",
+      "failed": "设置未能应用，没有任何内容被更改。",
+      "generic": "我们这边出了点问题"
+    },
+    "done": {
+      "heading": "设置完成",
+      "applied": "{guild} 现在使用“{preset}”设置。",
+      "noop": "无需更改：这些已经是你原本的设置。",
+      "roleAdded": "@{name} 已设为 DJ 身份组。",
+      "roleSkipped": "未能将 @{name} 添加为 DJ 身份组：此服务器已有 25 个。请前往“权限”页面管理。",
+      "firstSong": "播放你的第一首歌：在 Discord 中输入 /play",
+      "copy": "复制 /play",
+      "copied": "已复制",
+      "copyFailed": "复制失败。请自行在 Discord 中输入 /play。",
+      "player": "打开播放器",
+      "settings": "在设置中微调",
+      "undo": "撤销设置"
+    },
+    "undo": {
+      "offerTitle": "撤销上次设置",
+      "offer": "{date} 的“{preset}”设置仍可撤销。",
+      "until": "有效期至 {date}。",
+      "confirmTitle": "撤销此设置？",
+      "confirmBody": "设置和权限将恢复到此前的状态。",
+      "editedSince": "这也会撤销 {date} 之后所做的更改。",
+      "confirm": "撤销设置",
+      "cancel": "保留",
+      "undone": "设置已撤销，一切已恢复到之前的状态。",
+      "undoneHeading": "设置已撤销",
+      "undoneStale": "一切已恢复到之前的状态，但页面暂时无法加载新的值，因此在加载完成前无法进行选择。",
+      "refused": {
+        "none": "已没有可撤销的设置。",
+        "expired": "此设置已无法撤销：已超过 7 天。"
+      },
+      "failed": "撤销未成功，没有任何内容被更改。"
+    },
+    "checklistSteps": {
+      "added": {
+        "label": "已添加 Bypass",
+        "detail": "它已在此服务器中，可以开始播放。"
+      },
+      "setup": {
+        "label": "快速设置",
+        "detail": "选择谁可以控制音乐。约需一分钟。",
+        "action": "开始快速设置"
+      },
+      "firstSong": {
+        "label": "播放你的第一首歌",
+        "detail": "加入语音频道，然后在 Discord 中输入 /play。",
+        "action": "复制 /play"
+      },
+      "tour": {
+        "label": "查看导览",
+        "detail": "快速浏览此页面。",
+        "action": "开始导览"
+      },
+      "fleet": {
+        "label": "添加更多 Bypass 机器人",
+        "detail": "每个机器人可在不同的语音频道中播放。",
+        "action": "添加机器人"
+      }
+    },
+    "checklist": {
+      "title": "入门指南",
+      "progress": "已完成 <n>{done}</n> / <n>{total}</n>",
+      "optional": "可选",
+      "stepDone": "完成",
+      "copied": "已复制",
+      "copyFailed": "复制失败。请在 Discord 中输入 /play。",
+      "hideLabel": "为此服务器隐藏入门清单",
+      "memberHint": "在 Discord 中输入 /play 即可开始。",
+      "memberHintHide": "隐藏此提示"
+    },
+    "entry": {
+      "badge": "设置",
+      "badgeLabel": "在 {guild} 中设置 Bypass",
+      "bannerTitle": "此服务器尚未设置。",
+      "bannerBody": "快速设置会在约一分钟内为你选择设置和权限。",
+      "bannerAction": "开始快速设置",
+      "bannerHide": "在此服务器上隐藏此提示"
+    },
+    "settingsHelp": {
+      "recommended": "推荐：{value}",
+      "reset": "恢复为推荐值",
+      "resetDone": "已是推荐值",
+      "homeChannel": "在此语音频道播放的成员会优先使用此机器人（前提是它空闲）。"
+    },
+    "empty": {
+      "playerIdle": "在 Discord 中输入 /play '<'歌曲'>' 或点击“添加歌曲”。",
+      "playerAdd": "添加歌曲",
+      "recentNone": "此服务器尚未播放过歌曲。在 Discord 中输入 /play '<'歌曲'>'，它就会显示在这里。",
+      "activityRecentNone": "这里还没有播放过内容。在 Discord 中输入 /play '<'歌曲'>' 即可开始。",
+      "changeLogNone": "仪表盘还没有任何更改。更改一项设置或权限后，它就会显示在这里。"
+    },
+    "tourUi": {
+      "replay": "此页面导览",
+      "next": "下一步",
+      "back": "上一步",
+      "done": "完成",
+      "skip": "跳过导览",
+      "close": "关闭导览",
+      "askAssistant": "询问助手",
+      "progress": "第 {current} 步，共 {total} 步"
+    },
+    "tours": {
+      "assistant": {
+        "title": "还有疑问？询问助手",
+        "body": "向助手询问如何进行设置，或点击顶部的 ? 按钮再次查看此导览。"
+      },
+      "servers": {
+        "list": {
+          "title": "你的服务器",
+          "body": "这些是 Bypass 所在的服务器：打开其中一个即可使用它的播放器、队列、权限和设置。"
+        },
+        "stages": {
+          "title": "每个机器人一条轨道",
+          "body": "每种颜色代表一个 Bypass 机器人，实线轨道表示它正在播放，并显示歌曲和语音频道。"
+        },
+        "invite": {
+          "title": "将 Bypass 添加到服务器",
+          "body": "将 Bypass 邀请到你拥有“管理服务器”权限的其他服务器，它就会出现在此列表中。"
+        }
+      },
+      "fleet": {
+        "stages": {
+          "title": "每个机器人一列",
+          "body": "此页面就像一张音乐节时间表：每一列是一个 Bypass 机器人，称为“舞台”，每个机器人在自己的语音频道中播放。"
+        },
+        "rows": {
+          "title": "每个机器人一行",
+          "body": "此页面就像一张音乐节时间表：每一行是一个 Bypass 机器人，称为“舞台”，显示它正在播放的歌曲以及剩余时间。"
+        },
+        "now": {
+          "title": "红线代表当下",
+          "body": "位于红线上的内容正在播放，红线上方的已经播放过，红线下方的则是接下来要播放的。"
+        },
+        "set": {
+          "title": "一个方块就是一首歌",
+          "body": "每个彩色方块代表一首歌：位于红线上的方块正在播放，下方的方块则在队列中等待。"
+        },
+        "invite": {
+          "title": "添加另一个机器人",
+          "body": "若要同时在更多语音频道中播放，请点击此处的按钮添加另一个 Bypass 机器人（你需要“管理服务器”权限）。"
+        }
+      },
+      "player": {
+        "tabs": {
+          "title": "选择一个机器人",
+          "body": "每个标签页代表一个 Bypass 机器人，称为“舞台”，切换标签页即可控制另一个语音频道中的音乐。"
+        },
+        "deck": {
+          "title": "控制台",
+          "body": "这是当前歌曲的控制台：可以暂停、跳过、循环播放、调节音量或添加音效。"
+        },
+        "seek": {
+          "title": "在歌曲中跳转",
+          "body": "点击或轻触此进度条的任意位置，即可跳转到歌曲的对应部分。"
+        },
+        "queue": {
+          "title": "播放队列",
+          "body": "这些是按顺序等待播放的歌曲：拖动即可调整位置，或打开其菜单立即播放或将其移除。"
+        },
+        "add": {
+          "title": "添加歌曲",
+          "body": "点击此处可搜索歌曲或粘贴链接，也可以在 Discord 中输入 /play 和歌曲名称。"
+        }
+      },
+      "permissions": {
+        "matrix": {
+          "title": "选择谁可以做什么",
+          "body": "下方每一行是用户可以对机器人执行的操作：将其分配给所有人、DJ 或管理员，然后点击“保存”。"
+        },
+        "djs": {
+          "title": "选择你的 DJ",
+          "body": "在此添加一个 Discord 身份组，例如 @DJ，拥有该身份组的所有人都会被视为 DJ，适用于你设为“DJ”的规则。"
+        },
+        "check": {
+          "title": "保存前先测试",
+          "body": "在此选择一个身份组，查看拥有该身份组的成员可以和不可以做什么，以便在保存规则前进行检查。"
+        }
+      },
+      "settings": {
+        "nav": {
+          "title": "设置分为多个部分",
+          "body": "使用此列表快速跳转到某个部分，例如“播放”、“语音”或“频道”。"
+        },
+        "chips": {
+          "title": "设置分为多个部分",
+          "body": "使用这些按钮快速跳转到某个部分，例如“播放”、“语音”或“频道”。"
+        },
+        "field": {
+          "title": "每个设置都有说明",
+          "body": "每个设置名称下方都有一段简短说明。更改任一设置后，该区域会出现“保存”按钮。"
+        },
+        "stages": {
+          "title": "为每个机器人设置主频道",
+          "body": "在这里为每个机器人选择一个主语音频道，该机器人将在此频道中播放音乐。"
+        }
+      },
+      "activity": {
+        "period": {
+          "title": "选择时间范围",
+          "body": "在最近 7 天和 30 天之间切换，总计、图表和排行榜会随之更新。"
+        },
+        "daily": {
+          "title": "每日播放次数",
+          "body": "每个柱形代表一天的音乐播放情况，并按播放歌曲的机器人用不同颜色区分。"
+        },
+        "top": {
+          "title": "热门歌曲",
+          "body": "这里是此时间段内播放次数最多的歌曲，下方列表则显示点歌最多的用户。"
+        },
+        "logs": {
+          "title": "谁播放了什么",
+          "body": "“最近播放”会按实际发生的顺序列出每首歌曲，“仪表板更改”则显示谁在本网站上修改了设置。"
+        }
+      }
+    }
+  },
+  "permissions": {
+    "title": "权限",
+    "readOnly": "仅供查看。{who}",
+    "checkingAccess": "正在检查你的访问权限…",
+    "counts": "{everyone} 对所有人开放 · {dj} 面向 DJ · {admins} 仅限管理员",
+    "loadError": "无法加载此服务器的权限：{error}。",
+    "tryAgain": "重试",
+    "loading": "正在加载权限",
+    "rolesLoadError": "无法加载此服务器的身份组。请刷新页面重试。",
+    "rolesLoading": "正在加载身份组…",
+    "deletedRole": "已删除的身份组",
+    "deletedRoleInline": "已删除的身份组",
+    "saved": "权限已保存",
+    "saveRejected": "服务器未接受这些规则",
+    "saveFailed": "出现了问题",
+    "more": "另外 {count} 个",
+    "who": {
+      "title": "谁可以做什么",
+      "introEdit": "为每项操作选择所需的手环。例外设置可以允许特定身份组和成员使用，也可以将其排除在外。",
+      "introRead": "每项操作所需的手环。例外设置可以允许特定身份组和成员使用，也可以将其排除在外。"
+    },
+    "stagesNote": "主频道以及每个机器人可服务的语音频道，需在设置中按舞台分别配置。",
+    "stagesLink": "设置 › 舞台",
+    "whoCanChange": {
+      "anyone": "此服务器中的任何人都可以更改这些设置。",
+      "djs": "只有 DJ 和管理员可以更改这些设置。",
+      "djsAnd": "只有 DJ、管理员和{roles}可以更改这些设置。",
+      "admins": "只有管理员（管理服务器或管理员身份组）可以更改这些设置。",
+      "adminsAnd": "只有管理员（管理服务器或管理员身份组）和{roles}可以更改这些设置。"
+    },
+    "changes": {
+      "mode": "{group}：{mode}",
+      "exceptions": "{group}的例外",
+      "djRoles": "DJ 身份组",
+      "houseRules": "场地规则",
+      "stageChannels": "舞台频道"
+    },
+    "groups": {
+      "play": {
+        "name": "添加歌曲",
+        "description": "播放、搜索和排队歌曲。"
+      },
+      "playback": {
+        "name": "暂停、继续、跳转、上一首",
+        "description": "控制当前正在播放的歌曲。"
+      },
+      "skip": {
+        "name": "跳过",
+        "description": "跳到下一首，或在队列中向前跳转。"
+      },
+      "queue": {
+        "name": "调整顺序与移除",
+        "description": "移动、移除、随机排列和清空队列中的歌曲。"
+      },
+      "volume": {
+        "name": "音量",
+        "description": "调整机器人的播放音量。"
+      },
+      "effects": {
+        "name": "音效",
+        "description": "低音增强、Nightcore、8D 及其他滤镜。"
+      },
+      "loop_autoplay": {
+        "name": "循环与自动播放",
+        "description": "重复单曲或整个队列，或让音乐持续播放。"
+      },
+      "stop_leave": {
+        "name": "停止与断开连接",
+        "description": "停止音乐，或让机器人加入或离开语音频道。"
+      },
+      "lyrics_view": {
+        "name": "歌词",
+        "description": "显示当前播放歌曲的歌词。"
+      },
+      "settings": {
+        "name": "控制面板设置",
+        "description": "更改这些权限以及所有服务器设置。"
+      }
+    },
+    "modes": {
+      "everyone": {
+        "name": "所有人",
+        "who": "服务器中的任何人"
+      },
+      "dj": {
+        "name": "DJ",
+        "who": "DJ 身份组和管理员"
+      },
+      "admins": {
+        "name": "管理员",
+        "who": "管理服务器或管理员身份组"
+      }
+    },
+    "reasons": {
+      "denied_user": "你已被列入“{group}”的拒绝名单。服务器管理员可以在仪表盘中更改此设置。",
+      "denied_role": "你的某个身份组已被列入“{group}”的拒绝名单。服务器管理员可以在仪表盘中更改此设置。",
+      "needs_admin": "“{group}”仅限服务器管理员使用。服务器管理员可以在仪表盘中更改此设置。",
+      "needs_dj": "“{group}”仅限 DJ 使用。服务器管理员可以在仪表盘中更改此设置。"
+    },
+    "rules": {
+      "admin": "管理员始终可以通过",
+      "denyUser": "该成员在拒绝名单中",
+      "denyRole": "{role} 在拒绝名单中",
+      "allowUser": "该成员在允许名单中",
+      "allowRole": "{role} 在允许名单中",
+      "everyone": "对所有人开放",
+      "djRole": "{role} 是 DJ 身份组",
+      "djOnlyNoRole": "仅限 DJ；未设置 DJ 身份组",
+      "djOnlyNotDj": "仅限 DJ；{roles} 不是 DJ 身份组",
+      "djOnlyUnset": "仅限 DJ，且未设置 DJ 身份组",
+      "adminsOnly": "仅限管理员",
+      "savedAllowed": "已保存的规则允许",
+      "savedBlocked": "已保存的规则不允许"
+    },
+    "notes": {
+      "alone": "他们与机器人单独在一起",
+      "ownSong": "这是他们自己点的歌",
+      "voteSkip": "{share, number, percent} 的听众投票跳过",
+      "unless": "除非{list}。",
+      "aloneFootnote": "被 DJ 规则拦截？如果他们与机器人单独在一起，仍可通过。"
+    },
+    "check": {
+      "title": "检查成员",
+      "intro": "查看某个身份组在此可以做什么，以及每个结果由哪条规则决定。",
+      "memberWith": "成员拥有",
+      "you": "你（{name}）",
+      "noRoles": "无身份组（@everyone）",
+      "manageServer": "管理服务器（管理员）",
+      "allowedCount": "<big>{allowed}</big><small>/{total}</small> 已允许",
+      "scopeMeDirty": "服务器根据已保存的规则检查你的权限。保存后将包含你的更改。",
+      "scopeMe": "服务器检查你的权限的方式。",
+      "scopeDirty": "包含你未保存的更改。",
+      "scopeSaved": "根据已保存的规则。",
+      "listLabel": "{who, select, me {你可以做的事} admin {管理员可以做的事} other {{name} 可以做的事}}",
+      "allowed": "允许",
+      "blocked": "禁止"
+    },
+    "saveBar": {
+      "region": "未保存的更改",
+      "title": "未保存的更改",
+      "couldntSave": "无法保存：{error}",
+      "discard": "放弃",
+      "save": "保存"
+    },
+    "matrix": {
+      "alsoPasses": "同样可以通过。管理员可通过所有规则，DJ 可通过“所有人”规则。",
+      "noDjRoles": "目前还没有 DJ 身份组，因此标记为 DJ 的行暂时仅限管理员。请在下方选择 DJ 身份组。",
+      "settingsEveryone": "服务器中的任何人都可以更改这些权限。",
+      "settingsDj": "DJ 可以更改这些权限。",
+      "exceptions": "例外",
+      "allow": "允许",
+      "deny": "拒绝",
+      "moreRoles": "另外 {count} 个",
+      "members": "{count, plural, other {# 名成员}}",
+      "andMembers": "以及 {count, plural, other {# 名成员}}",
+      "impliedTitle": "{mode, select, everyone {所有人也可以使用此功能} dj {DJ 也可以使用此功能} other {管理员也可以使用此功能}}",
+      "denyBeatsAllow": "拒绝优先于允许。管理员始终可以通过。",
+      "allowHint": "无论手环如何，始终允许这些人进入。",
+      "denyHint": "即使持有正确的手环，也不允许这些人进入。",
+      "removeAllowRole": "将 {role} 从“{group}”的允许名单中移除",
+      "removeDenyRole": "将 {role} 从“{group}”的拒绝名单中移除",
+      "addAllowMember": "向“{group}”的允许名单添加成员",
+      "addDenyMember": "向“{group}”的拒绝名单添加成员",
+      "nobody": "无人"
+    },
+    "dj": {
+      "title": "DJ 身份组",
+      "intro": "DJ 和管理员可通过“DJ”规则。管理员指拥有“管理服务器”权限或管理员身份组的成员。",
+      "remove": "从 DJ 身份组中移除 {role}",
+      "none": "尚未设置 DJ 身份组，仅管理员可通过 DJ 规则。",
+      "add": "添加 DJ 身份组"
+    },
+    "house": {
+      "title": "场地规则",
+      "intro": "适用于所有人的例外规则，优先级高于通行证。",
+      "requester": "点歌人可以跳过或移除自己点的歌曲",
+      "requesterHint": "即使 {skip} 或 {queue} 需要 DJ 权限，此规则依然有效。",
+      "alone": "与机器人单独在一起时视为 DJ",
+      "aloneHint": "若某成员是机器人所在语音频道中唯一的听众，则可通过 DJ 规则。",
+      "vote": "投票跳过",
+      "voteHintOn": "无权跳过的成员可以发起投票。当 {share, number, percent} 的听众同意后，歌曲将被跳过。",
+      "voteHintOff": "无权跳过的成员也可以改为发起投票。",
+      "voteShare": "跳过所需的听众比例"
+    },
+    "picker": {
+      "roleGone": "身份组 {id} 已不存在",
+      "remove": "移除 {name}",
+      "removeMemberId": "移除成员 {id}",
+      "addRole": "添加身份组",
+      "findRole": "查找身份组",
+      "roles": "身份组",
+      "noMatch": "没有匹配的身份组。",
+      "allAdded": "所有身份组都已添加。",
+      "appRole": "应用身份组",
+      "memberIdError": "请粘贴成员的用户 ID：在 Discord 中开启开发者模式，右键点击该成员，选择“复制用户 ID”。",
+      "alreadyListed": "已在此列表中。",
+      "memberIdPlaceholder": "成员用户 ID",
+      "add": "添加"
+    }
+  },
+  "player": {
+    "addSongs": "添加歌曲",
+    "shuffle": "随机播放",
+    "cancel": "取消",
+    "gate": {
+      "noRoles": "你的身份组在此服务器上不允许此操作。"
+    },
+    "groups": {
+      "play": "添加歌曲",
+      "playback": "暂停与快进快退",
+      "skip": "跳过",
+      "queue": "队列更改",
+      "volume": "音量",
+      "effects": "音效",
+      "loop_autoplay": "循环与自动播放",
+      "stop_leave": "停止"
+    },
+    "locks": {
+      "withReason": "<b>{groups}</b>：{reason}",
+      "noReason": "<b>{groups}</b>"
+    },
+    "source": {
+      "audioFile": "音频文件",
+      "link": "链接"
+    },
+    "control": {
+      "failed": "操作未成功",
+      "networkError": "网络错误",
+      "notTaken": "机器人未接受该指令，请稍后再试。"
+    },
+    "fail": {
+      "pause": "无法暂停",
+      "resume": "无法继续播放",
+      "seek": "无法跳转进度",
+      "loop": "无法更改循环模式",
+      "autoplayOn": "无法开启自动播放",
+      "autoplayOff": "无法关闭自动播放",
+      "effects": "无法更改音效",
+      "previous": "无法返回上一首",
+      "skip": "无法跳过",
+      "shuffle": "无法随机播放",
+      "stop": "无法停止",
+      "volume": "无法调整音量",
+      "move": "无法移动该歌曲",
+      "remove": "无法移除该歌曲",
+      "clear": "无法清空队列",
+      "skipTo": "无法跳转到该歌曲",
+      "playAgain": "无法重新播放该歌曲"
+    },
+    "deck": {
+      "previous": "上一首",
+      "resume": "继续",
+      "pause": "暂停",
+      "skip": "跳过",
+      "shuffleQueue": "随机排列队列",
+      "shuffleNeedsTwo": "随机播放需要队列中至少有两首歌曲",
+      "autoplay": "自动播放",
+      "autoplayHint": "队列播完后播放相似歌曲",
+      "stop": "停止",
+      "stopQuestion": "停止并离开？",
+      "stopConfirm": "是的，停止",
+      "shortcuts": "<kbd>空格</kbd> 播放或暂停 · <kbd>←</kbd> <kbd>→</kbd> 前进或后退 10 秒 · <kbd>/</kbd> 添加歌曲",
+      "nowPlayingOn": "正在 {name} 中播放",
+      "requestedBy": "点播人：<user>{name}</user>",
+      "fromAlbum": "来自专辑 <name>{title}</name>",
+      "fromPlaylist": "来自播放列表 <name>{title}</name>",
+      "onSince": "自 {time} 开始在线",
+      "volume": "音量"
+    },
+    "loop": {
+      "off": "关闭循环",
+      "queue": "循环队列",
+      "track": "单曲循环",
+      "change": {
+        "off": "已关闭循环，切换为循环队列",
+        "queue": "已循环队列，切换为单曲循环",
+        "track": "已单曲循环，切换为关闭循环"
+      }
+    },
+    "signal": {
+      "held": "此会话可发送 {tier} kbps 的音频，但语音频道限制了码率。在 Discord 中提高频道码率即可获得更好的音质。",
+      "heldByChannel": "此会话可发送 {tier} kbps 的音频，但语音频道码率设置为 {channel} kbps，因此受到限制。在 Discord 中提高频道码率即可获得更好的音质。",
+      "hiFi": "高保真：此会话已开启 Premium、投票或支持服务器助力。",
+      "standard": "标准音质。开启 Premium、投票或支持服务器助力可将码率翻倍至 256 kbps。"
+    },
+    "effects": {
+      "title": "音效",
+      "count": "{count, plural, =0 {未开启} other {已开启 # 项}}",
+      "turnOn": "开启{effect}",
+      "turnOff": "关闭{effect}",
+      "names": {
+        "bassBoost": "低音增强",
+        "nightcore": "Nightcore",
+        "vaporwave": "Vaporwave",
+        "eightD": "8D",
+        "karaoke": "卡拉 OK",
+        "tremolo": "颤音",
+        "vibrato": "揉音",
+        "lofi": "Lo-fi"
+      }
+    },
+    "status": {
+      "notInServer": "不在此服务器中",
+      "offAir": "未播放",
+      "voice": "语音",
+      "listening": "{channel} · {count, plural, other {# 人在听}}",
+      "bench": "待机中",
+      "idle": "空闲",
+      "youreHere": "你在这里",
+      "youAreInChannel": "，你在此频道中"
+    },
+    "link": {
+      "liveTitle": "来自 Discord 的更改会实时显示在这里",
+      "pollingTitle": "实时连接已断开；每隔几秒刷新一次",
+      "connecting": "连接中",
+      "live": "实时更新",
+      "polling": "正在刷新"
+    },
+    "tabs": {
+      "label": "舞台"
+    },
+    "queue": {
+      "title": "队列",
+      "shuffleNeedsTwo": "随机播放需要两首或以上的歌曲",
+      "clear": "清空",
+      "clearQuestion": "要清空{count, plural, other {# 首歌曲}}吗？",
+      "clearConfirm": "是的，清空",
+      "columns": {
+        "song": "歌曲",
+        "requestedBy": "点播者",
+        "starts": "开始时间",
+        "length": "时长"
+      },
+      "listLabel": "队列，{count, plural, other {# 首歌曲}}",
+      "startsAt": "开始于 {time}",
+      "songCount": "{count, plural, other {# 首歌曲}}",
+      "loopNote": {
+        "track": "当前歌曲正在单曲循环",
+        "queue": "队列将循环播放"
+      },
+      "endsAt": "结束于 <clock>{time}</clock>",
+      "endsAtThenAutoplay": "结束于 <clock>{time}</clock>，之后自动播放",
+      "endsAfter": "结束于 <clock>{time}</clock> 之后",
+      "endsAfterThenAutoplay": "结束于 <clock>{time}</clock> 之后，接着自动播放",
+      "showingFirst": "{count, plural, other {显示前 # 首。}}",
+      "dropHint": "松开即可将第 {from} 首歌曲移动到第 {to} 位",
+      "actionsFor": "{title} 的操作",
+      "menu": {
+        "playNow": "立即播放",
+        "playNext": "下一首播放",
+        "moveUp": "上移",
+        "moveDown": "下移",
+        "remove": "从队列中移除"
+      },
+      "empty": {
+        "title": "接下来没有歌曲",
+        "onRepeat": "在关闭循环之前，当前歌曲将一直单曲循环。",
+        "loops": "循环已开启，因此这首歌曲会再次播放。",
+        "autoplay": "本首结束后，自动播放将选择一首相似的歌曲。",
+        "quiet": "本首结束后，舞台将安静下来。"
+      }
+    },
+    "recent": {
+      "title": "最近播放",
+      "everyStage": "在所有舞台",
+      "loadFailed": "无法加载最近播放的歌曲。{error}",
+      "tryAgain": "重试",
+      "loading": "正在加载最近播放的歌曲",
+      "empty": "此服务器尚未播放任何歌曲。在 Discord 中输入 {command}，即可在此处看到。",
+      "autoplay": "自动播放",
+      "playAgainLabel": "在 {stage} 上再次播放 {title}",
+      "playAgain": "再次播放"
+    },
+    "seek": {
+      "label": "{title} 的播放进度",
+      "liveStream": "直播流",
+      "valueText": "{position} / {duration}",
+      "liveNoSeek": "直播流，无法调整进度",
+      "paused": "已暂停",
+      "live": "直播"
+    },
+    "bench": {
+      "title": "待机中",
+      "waitingIn": "{name} 正在 {channel} 待命，当前没有播放任何内容。",
+      "waiting": "{name} 正在语音频道中待命，当前没有播放任何内容。",
+      "free": "{name} 目前空闲。",
+      "idle": "在 Discord 中输入 {command}，或点击“添加歌曲”。",
+      "add": "添加歌曲"
+    },
+    "offAir": {
+      "title": "未播放",
+      "body": "{name} 目前没有响应。重新连接后，其舞台会自动恢复。"
+    },
+    "invite": {
+      "title": "不在 {guild} 中",
+      "body": "邀请 {name} 即可同时在另一个语音频道运行。使用一条 <code>{command}</code> 命令仍可覆盖所有舞台。",
+      "button": "邀请 {name}",
+      "needsManage": "添加机器人需要在 Discord 上拥有“管理服务器”权限。"
+    }
+  },
+  "releases": {
+    "title": "新作发布",
+    "loading": "加载中…",
+    "tryAgainMoment": "请稍后再试。",
+    "botNoAnswer": "机器人没有响应，请稍后一分钟再试。",
+    "types": {
+      "ALBUM": "专辑",
+      "SINGLE": "单曲",
+      "EP": "EP",
+      "COMPILATION": "合辑",
+      "release": "发行",
+      "feature": "合作",
+      "prerelease": "即将发布"
+    },
+    "outOn": "发行于 {date}",
+    "screen": {
+      "loadError": "无法加载您关注的艺人",
+      "toastFollowing": "已关注 {name}",
+      "dmOffDetail": "私信提醒已关闭；请在下方开启，或使用浏览器提醒。",
+      "nextReleaseDetail": "他们的下一次发行，您会第一时间收到通知。",
+      "limitTitle": "最多可关注 {limit} 位艺人",
+      "limitDetail": "请先取消关注其他艺人。",
+      "notFound": "在 Spotify 上未找到该艺人",
+      "followFailed": "无法关注 {name}",
+      "thatArtist": "该艺人",
+      "unfollowed": "已取消关注 {name}",
+      "unfollowFailed": "无法取消关注 {name}",
+      "status": "已关注 {count}/{limit, plural, other {# 位艺人}} · 提醒方式：{channels, select, both {私信和浏览器} dm {私信} browser {浏览器} other {仅收件箱}}",
+      "followHeading": "关注艺人",
+      "followIntro": "Bypass 会在 Spotify 上检查新专辑、单曲和 EP，并在发行时通知您。也可在 Discord 中使用 <cmd>/releases follow</cmd>。",
+      "followingHeading": "已关注",
+      "loadingFollows": "正在加载您关注的艺人",
+      "errorSafe": "{error}。您的关注不会丢失，只是此页面暂时无法获取。",
+      "tryAgain": "重试",
+      "empty": "您还没有关注任何艺人。可在上方搜索，或在歌曲播放时于 Discord 的播放器中点击<strong>🔔 关注艺人</strong>。"
+    },
+    "inbox": {
+      "heading": "新作发布",
+      "empty": "暂无内容。您关注的艺人发布的新专辑、单曲和 EP 会显示在这里，即使私信未能送达。"
+    },
+    "search": {
+      "follow": "关注",
+      "placeholder": "搜索艺人或粘贴 Spotify 链接",
+      "searching": "正在搜索 Spotify…",
+      "noMatch": "没有与“{query}”匹配的艺人。",
+      "verified": "Spotify 认证",
+      "following": "已关注"
+    },
+    "grid": {
+      "filters": {
+        "albums": "专辑",
+        "singles": "单曲与 EP",
+        "compilations": "合辑",
+        "features": "功能"
+      },
+      "muted": "已静音",
+      "checking": "正在检查他们的发行内容…最新内容将在一分钟内显示。",
+      "filtersLabel": "接收来自 {name} 的哪些通知",
+      "unmute": "取消静音 {name}",
+      "mute": "静音 {name}",
+      "unfollowLabel": "取消关注 {name}",
+      "confirm": "要停止关注 <strong>{name}</strong> 吗？",
+      "unfollow": "取消关注",
+      "keep": "保留"
+    },
+    "alerts": {
+      "heading": "提醒",
+      "browserOffTitle": "浏览器提醒已关闭",
+      "browserOffDetail": "此浏览器将不再显示发行通知。",
+      "browserOnTitle": "浏览器提醒已开启",
+      "browserOnDetail": "发送一条测试消息，看看提醒的效果。",
+      "blockedTitle": "通知已被屏蔽",
+      "blockedDetail": "请在浏览器设置中允许此网站发送通知，然后重试。",
+      "enableFailed": "无法开启浏览器提醒",
+      "testSent": "测试已发送",
+      "testSentDetail": "几秒钟后应该会弹出通知。",
+      "noBrowser": "尚未设置任何浏览器",
+      "noBrowserDetail": "请先开启浏览器提醒。",
+      "testFailed": "测试消息未能发出",
+      "hint": {
+        "loading": "正在检查此浏览器…",
+        "on": "即使标签页已关闭，此浏览器也会为每个新发行显示通知。",
+        "off": "即使标签页已关闭，也能在此浏览器中收到通知。",
+        "blocked": "此网站的通知已被屏蔽。请在浏览器的网站设置中允许通知，然后再开启此项。",
+        "unsupported": "此浏览器无法显示推送通知。在 iPhone 上，请先将仪表板添加到主屏幕。",
+        "unconfigured": "浏览器提醒暂不可用。私信提醒仍可正常使用。"
+      },
+      "dmBlocked": "Bypass 无法向你发送私信。请在 Discord 中打开一个与 Bypass 共同所在的服务器 → <strong>隐私设置</strong> → 允许<strong>私信</strong>。或者开启下方的浏览器提醒。",
+      "dmLabel": "Discord 私信",
+      "dmHint": "你关注的艺人发布新作品时，Bypass 会私信通知你。",
+      "dmSwitch": "Discord 私信提醒",
+      "browserLabel": "此浏览器",
+      "sendTest": "发送测试",
+      "browserSwitch": "浏览器提醒",
+      "groupLabel": "合并提醒",
+      "groupHint": "当多个发行同时出现时，只发送一条消息，而不是多条。",
+      "groupSelect": "合并提醒阈值",
+      "groupOption": "从 {count, plural, other {# 个发行}} 起",
+      "browsers": "提醒将发送到 {count, plural, other {# 个浏览器}}。"
+    },
+    "feed": {
+      "problems": {
+        "missing_access": "Bypass 无法看到动态频道。请在该频道为其授予“查看频道”权限。",
+        "missing_send": "Bypass 无法在动态频道中发送消息。请在该频道为其授予“发送消息”权限。",
+        "missing_embed": "Bypass 无法在动态频道中嵌入链接。请在该频道为其授予“嵌入链接”权限。",
+        "channel_gone": "动态频道已被删除。请在下方选择一个新频道。",
+        "bot_not_in_guild": "Bypass 已不在此服务器中。",
+        "no_channel": "请先选择一个频道。",
+        "not_running": "发行提醒目前未运行。请稍后再试。",
+        "timeout": "机器人没有响应。请稍后再试。",
+        "failed": "Discord 未接受此消息。请稍后再试。"
+      },
+      "loadError": "无法加载发行动态",
+      "saveFailed": "保存失败",
+      "limit": "服务器动态最多可关注 {limit} 位艺人。",
+      "added": "已将 {name} 添加到动态",
+      "removed": "已从动态中移除",
+      "testPosted": "测试卡片已发布。请查看该频道。",
+      "notSetUp": "尚未设置",
+      "posting": "正在 #{channel} 发布 · {count} / {limit, plural, other {# 位艺人}}",
+      "paused": "已暂停",
+      "heading": "发行动态",
+      "intro": "当下方的艺人发布新音乐时，Bypass 会在此频道发布一张卡片。成员可以直接在卡片上，或使用 <cmd>/releases follow</cmd> 为自己关注这些艺人。",
+      "readOnly": "只有被允许更改服务器设置的成员才能编辑动态。",
+      "channel": "频道",
+      "channelSaved": "动态频道已保存",
+      "chooseChannel": "选择频道…",
+      "pingRole": "提醒身份组",
+      "pingHint": "可选。该身份组需允许被提及。",
+      "pingSaved": "提醒已保存",
+      "noPing": "不提醒",
+      "pingWarning": "Bypass 无法提醒 @{role}：请将该身份组设为可被提及（服务器设置 → 身份组），或授予 Bypass “提及所有人”权限。",
+      "feedOn": "开启推送",
+      "feedOnHint": "暂停推送，同时保留现有设置。",
+      "feedSwitch": "开启发行动态推送",
+      "feedIsOn": "推送已开启",
+      "feedPaused": "推送已暂停",
+      "sendTest": "发送测试消息",
+      "artists": "艺人",
+      "add": "添加",
+      "addPlaceholder": "添加艺人：搜索或粘贴 Spotify 链接",
+      "empty": "还没有添加艺人。添加本服务器关注的艺人吧。"
+    }
+  },
+  "settings": {
+    "metaTitle": "设置 · Bypass",
+    "title": "设置",
+    "thisServer": "本服务器",
+    "status": {
+      "readOnly": "你只有查看权限",
+      "unsaved": "{count, plural, other {# 个板块}}尚未保存",
+      "saved": "所有更改已保存"
+    },
+    "sectionsNav": "设置板块",
+    "unsavedDot": "，有未保存的更改",
+    "loading": "正在加载设置",
+    "sections": {
+      "playback": "播放",
+      "voice": "语音",
+      "channels": "频道",
+      "stages": "舞台",
+      "look": "语言与外观",
+      "commands": "命令",
+      "safety": "安全"
+    },
+    "intro": {
+      "playback": "本服务器中所有机器人遵循的限制。默认音量在机器人开始下一个队列时生效。",
+      "voice": "Bypass 离开语音频道的时机，以及是否全天候保持在线。",
+      "channels": "成员可在哪些频道使用 Bypass，以及它在哪里记录日志。",
+      "stages": "每个机器人都是一个舞台，在仪表板中拥有自己的颜色。为机器人设置主频道后，音乐会在那里播放；未设置时，第一个空闲的机器人负责响应。机器人也可以被限制在指定的频道列表中。",
+      "look": "Bypass 回复所用的语言，以及其消息的颜色。",
+      "commands": "关闭你不希望成员使用的命令。",
+      "safety": "在此服务器中无法使用 Bypass 的成员。"
+    },
+    "save": {
+      "button": {
+        "playback": "保存播放设置",
+        "voice": "保存语音设置",
+        "channels": "保存频道设置",
+        "stages": "保存舞台设置",
+        "look": "保存语言与外观",
+        "commands": "保存命令设置",
+        "safety": "保存安全设置"
+      },
+      "failed": {
+        "playback": "无法保存播放设置",
+        "voice": "无法保存语音设置",
+        "channels": "无法保存频道设置",
+        "stages": "无法保存舞台设置",
+        "look": "无法保存语言与外观",
+        "commands": "无法保存命令设置",
+        "safety": "无法保存安全设置"
+      },
+      "noAnswer": "服务器没有响应"
+    },
+    "bindingTaken": "{channel} 已是 {bot} 的主频道。每个频道只能有一个主机器人。",
+    "thatChannel": "该频道",
+    "metaError": "无法加载频道名称（{error}）。已保存的频道设置仍然有效。",
+    "tryAgain": "重试",
+    "crew": {
+      "title": "你可以查看，但只有管理员团队可以更改这些设置。",
+      "body": "更改设置需要“管理服务器”权限、服务器管理员角色，或在 <link>权限 → 设置</link> 中被允许的角色。"
+    },
+    "loadError": {
+      "title": "设置加载失败",
+      "body": "{message}。未做任何更改。请稍后再试。"
+    },
+    "footer": {
+      "fixField": "请修正上方标记的字段后再保存。",
+      "notSaved": "未保存：{reason}",
+      "unsaved": "{section} 中有 {count, plural, other {# 项}}未保存的更改",
+      "saved": "已保存",
+      "discard": "放弃"
+    },
+    "help": {
+      "recommended": "推荐：{value}",
+      "reset": "恢复为推荐值",
+      "resetDone": "已是推荐值",
+      "homeChannel": "在此语音频道播放音乐的成员，将优先使用此机器人（前提是它处于空闲状态）。"
+    },
+    "values": {
+      "on": "开启",
+      "off": "已关闭",
+      "noLimit": "无限制",
+      "songs": "{count, plural, other {# 首歌曲}}"
+    },
+    "controls": {
+      "noCategory": "无分类",
+      "picked": "{name}：已选 {count, plural, other {# 项}}",
+      "pickedNone": "{name}：{empty}",
+      "deletedChannel": "已删除的频道 {id}",
+      "remove": "移除 {item}",
+      "addOption": "{label}…",
+      "allPicked": "所有频道均已选择",
+      "invalid": "这看起来不太对。",
+      "duplicate": "已在列表中。"
+    },
+    "errors": {
+      "number": "请输入数字。",
+      "defaultVolume": "默认音量范围为 0 至 100%。",
+      "maxVolume": "最大音量范围为 0 至 100%。",
+      "queueSize": "队列最多可容纳 1 至 1,000 首歌曲。",
+      "voteSkip": "请选择 1 至 100%。",
+      "minutesNumber": "请输入分钟数，或输入 0 表示不限制。",
+      "minutesNegative": "请使用 0 表示不限制，或输入分钟数。",
+      "maxBelowDefault": "最大音量不能低于默认音量（{volume}%）。请提高最大音量，或降低默认音量。",
+      "leaveTimeout": "请设置为 30 秒至 1 小时之间。",
+      "stay247Channel": "请选择 Bypass 要留守的语音频道。",
+      "embedColor": "请使用十六进制颜色，例如 #e8402a。"
+    },
+    "playback": {
+      "defaultVolume": {
+        "label": "默认音量",
+        "hint": "Bypass 开始新队列时的初始音量。"
+      },
+      "maxVolume": {
+        "label": "最大音量",
+        "hint": "无论在 Discord 中还是在此处，任何人都无法将音量调至此值以上。"
+      },
+      "queueLimit": {
+        "label": "队列上限",
+        "hint": "队列最多可容纳的歌曲数，范围为 1 至 1,000。",
+        "suffix": "首"
+      },
+      "longestSong": {
+        "label": "最长歌曲",
+        "hint": "超过此时长的歌曲将被拒绝。0 表示不限制。",
+        "suffix": "分钟"
+      },
+      "duplicates": {
+        "label": "阻止重复歌曲",
+        "hint": "拒绝已在队列中等待播放的歌曲。"
+      },
+      "autoplay": {
+        "label": "自动播放",
+        "hint": "队列播放完毕后，自动接续播放相似的歌曲。"
+      },
+      "voteSkip": {
+        "label": "投票跳过",
+        "hint": "频道中需要投票的听众所占比例，达到该比例后才会跳过当前歌曲。",
+        "control": "跳过所需票数"
+      }
+    },
+    "voice": {
+      "leaveEmpty": {
+        "label": "离开空频道",
+        "hint": "语音频道中其他人都离开后，Bypass 随即离开。"
+      },
+      "leaveWait": {
+        "label": "离开前等待时间",
+        "hint": "Bypass 在空频道中或队列结束后，等待多长时间再离开。"
+      },
+      "duration": {
+        "seconds": "{count, plural, other {# 秒}}",
+        "hour": "1 小时",
+        "minutes": "{count, plural, other {# 分钟}}",
+        "minutesSeconds": "{min} 分 {sec} 秒"
+      },
+      "stay247": {
+        "label": "24/7",
+        "hint": "全天候留守在同一个语音频道，重启后会自动重新加入。可在 Discord 中从希望其保持在线的频道使用 <code>/247</code> 开启或关闭。此功能需要高级版：Founder 等级、支持服务器助力，或投票（12 小时）。<link>查看高级版</link>",
+        "on": "已在 {channel} 开启",
+        "itsChannel": "其所在频道",
+        "off": "已关闭"
+      }
+    },
+    "channels": {
+      "text": {
+        "label": "命令文字频道",
+        "hint": "成员只能在这些频道中使用 Bypass。留空则允许所有频道。拥有“管理服务器”权限的成员不受限制。",
+        "name": "文字频道",
+        "empty": "所有文字频道",
+        "add": "添加文字频道"
+      },
+      "voice": {
+        "label": "语音频道",
+        "hint": "Bypass 只会加入这些频道。留空则允许所有语音频道。舞台只能服务于此处及 <link>舞台</link> 中自身列表允许的频道。",
+        "name": "语音频道",
+        "empty": "所有语音频道",
+        "add": "添加语音频道"
+      },
+      "log": {
+        "label": "日志频道",
+        "hint": "Bypass 记录谁播放、跳过或更改了什么内容的位置。",
+        "auto": "自动：若存在 #bot-commands 则使用该频道",
+        "off": "关闭：不记录日志"
+      },
+      "deletedChannel": "已删除的频道"
+    },
+    "stages": {
+      "status": {
+        "notInServer": "不在此服务器中",
+        "offAir": "未播放",
+        "playingIn": "正在 {channel} 播放",
+        "aVoiceChannel": "某语音频道",
+        "bench": "待机中"
+      },
+      "colour": {
+        "red": "红色舞台",
+        "blue": "蓝色舞台",
+        "yellow": "黄色舞台",
+        "green": "绿色舞台",
+        "magenta": "品红舞台",
+        "teal": "青色舞台",
+        "orange": "橙色舞台",
+        "violet": "紫罗兰舞台",
+        "none": "舞台"
+      },
+      "homeChannel": "主频道",
+      "noHome": "未设置主频道",
+      "deletedChannel": "已删除的频道",
+      "inviteFirst": "请先邀请 {bot}",
+      "listsRejected": "服务器未接受这些频道列表",
+      "serve": {
+        "label": "也可以服务于",
+        "loadFailed": "无法加载频道列表。请重新加载页面后重试。",
+        "loading": "正在加载频道列表…",
+        "onlyHomeAndTicked": "仅限 {home} 以及此处勾选的频道。",
+        "onlyTicked": "仅限此处勾选的频道。",
+        "anyAllowed": "“频道”中允许的任意语音频道。",
+        "anyInServer": "服务器中的任意语音频道。",
+        "anyChannel": "任意频道",
+        "anySwitch": "{bot} 可服务任意频道",
+        "offUnderChannels": "在“频道”中已关闭",
+        "tickOne": "请至少勾选一个频道。在此之前，{bot} 可服务任意频道。",
+        "itsHome": "其主频道",
+        "homeMissing": "{home} 不在其列表中，因此 {bot} 不会前往该频道。",
+        "addIt": "添加",
+        "homeBlocked": "{home} 在“频道 › 语音频道”中已关闭，因此 {bot} 无法加入。"
+      }
+    },
+    "look": {
+      "language": {
+        "label": "语言",
+        "hint": "Bypass 在此服务器中使用的语言。“自动”将跟随每位成员的 Discord 语言。",
+        "auto": "自动"
+      },
+      "languageNames": {
+        "ar": "阿拉伯语",
+        "bg": "保加利亚语",
+        "zh_cn": "中文（简体）",
+        "zh_sg": "中文（新加坡）",
+        "zh_tw": "中文（繁体）",
+        "cs": "捷克语",
+        "nl": "荷兰语",
+        "en": "英语",
+        "fr": "法语",
+        "de": "德语",
+        "el": "希腊语",
+        "id": "印度尼西亚语",
+        "it": "意大利语",
+        "ja": "日语",
+        "ko": "韩语",
+        "mi": "毛利语",
+        "nb": "挪威语",
+        "fa": "波斯语",
+        "pl": "波兰语",
+        "pt_br": "葡萄牙语（巴西）",
+        "ro": "罗马尼亚语",
+        "ru": "俄语",
+        "es": "西班牙语",
+        "sv": "瑞典语",
+        "th": "泰语",
+        "tr": "土耳其语",
+        "uk": "乌克兰语",
+        "vi": "越南语"
+      },
+      "color": {
+        "label": "消息颜色",
+        "hint": "Discord 中 Bypass 消息的颜色条。",
+        "picker": "选择消息颜色",
+        "preview": "Discord 中 Bypass 消息的预览",
+        "nowPlaying": "正在播放",
+        "sample": "歌曲名 · 艺人 · 4:18"
+      }
+    },
+    "commands": {
+      "label": "已关闭的命令",
+      "hint": "成员无法使用这些命令。拥有“管理服务器”权限的人仍可使用。",
+      "input": "要关闭的命令",
+      "placeholder": "/命令",
+      "button": "关闭",
+      "invalid": "请输入命令名称，例如 /lyrics，不要包含空格。",
+      "empty": "所有命令均已开启"
+    },
+    "safety": {
+      "label": "已屏蔽的成员",
+      "hint": "被屏蔽的成员无法在此服务器中使用 Bypass。要复制 ID，请在 Discord 中开启开发者模式，然后右键点击该成员。",
+      "input": "要屏蔽的用户 ID",
+      "placeholder": "用户 ID",
+      "button": "屏蔽",
+      "invalid": "用户 ID 为 17 至 20 位数字。",
+      "empty": "没有屏蔽任何成员"
+    }
+  }
+}
