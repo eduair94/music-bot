@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} etiketlenemiyor: rolü bahsedilebilir yap ya da Bypass'a Herkesten Bahset iznini ver.",
     "noEveryone": "@everyone yerine etiketlenecek belirli bir rol seç.",
     "openDashboard": "Panelden yönet"
+  },
+  "contextMenus": {
+    "playInVoice": "Ses kanalında çal",
+    "playNext": "Sonraki olarak çal"
   }
 }

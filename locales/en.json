@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} can't be pinged: make the role mentionable or give Bypass the Mention Everyone permission.",
     "noEveryone": "Pick a specific role to ping, not @everyone.",
     "openDashboard": "Manage on the dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Play in voice channel",
+    "playNext": "Play next"
   }
 }

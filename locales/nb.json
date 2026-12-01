@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} kan ikke pinges: gjør rollen nevnbar eller gi Bypass tillatelsen Nevn alle.",
     "noEveryone": "Velg en bestemt rolle å pinge, ikke @everyone.",
     "openDashboard": "Administrer i dashbordet"
+  },
+  "contextMenus": {
+    "playInVoice": "Spill i talekanal",
+    "playNext": "Spill neste"
   }
 }

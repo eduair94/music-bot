@@ -281,6 +281,23 @@ function localizationsForText(text: string | undefined, command: string): Record
 }
 
 /**
+ * Discord `name_localizations` for a context-menu command, found by its
+ * English name under the `contextMenus.*` keys. Context-menu names may hold
+ * spaces and capitals but are capped at 32 characters.
+ */
+export function contextMenuLocalizations(name: string): Record<string, string> | undefined {
+  const key = keysForEnglish(name).find((k) => k.startsWith("contextMenus."));
+  if (!key) return undefined;
+  const result: Record<string, string> = {};
+  for (const [botLocale, discordLocales] of Object.entries(DISCORD_LOCALES) as [BotLocale, string[]][]) {
+    const text = ownTranslation(botLocale, key);
+    if (!text || text === name || text.length > 32) continue;
+    for (const discordLocale of discordLocales) result[discordLocale] = text;
+  }
+  return Object.keys(result).length ? result : undefined;
+}
+
+/**
  * Fill `description_localizations` on a slash command's subcommands and
  * options, and `name_localizations` on choices, from the locale catalogs.
  * Builders call `i18n.__("x.y")` at module load (English), so each English

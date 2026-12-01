@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ No se puede mencionar a {role}: haz que el rol sea mencionable o dale a Bypass el permiso Mencionar a todos.",
     "noEveryone": "Elige un rol específico para mencionar, no @everyone.",
     "openDashboard": "Gestionar en el panel"
+  },
+  "contextMenus": {
+    "playInVoice": "Reproducir en el canal de voz",
+    "playNext": "Reproducir siguiente"
   }
 }

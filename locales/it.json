@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} non può essere pingato: rendi il ruolo menzionabile o dai a Bypass il permesso Menziona @everyone.",
     "noEveryone": "Scegli un ruolo specifico da pingare, non @everyone.",
     "openDashboard": "Gestisci dalla dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Riproduci nel canale vocale",
+    "playNext": "Riproduci dopo"
   }
 }

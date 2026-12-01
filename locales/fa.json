@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ نمی‌شه {role} رو منشن کرد: نقش رو قابل منشن کن یا به Bypass دسترسی Mention Everyone رو بده.",
     "noEveryone": "یه نقش مشخص برای منشن انتخاب کن، نه @everyone.",
     "openDashboard": "مدیریت در داشبورد"
+  },
+  "contextMenus": {
+    "playInVoice": "پخش در کانال صوتی",
+    "playNext": "پخش بعدی"
   }
 }

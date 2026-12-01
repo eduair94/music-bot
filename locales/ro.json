@@ -2603,5 +2603,9 @@
     "roleNotMentionable": "⚠️ {role} nu poate primi ping: fă rolul menționabil sau dă-i lui Bypass permisiunea Mention Everyone.",
     "noEveryone": "Alege un rol anume pentru ping, nu @everyone.",
     "openDashboard": "Gestionează din dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Redă în canalul vocal",
+    "playNext": "Redă următoarea"
   }
 }

@@ -49,7 +49,7 @@ import {
 import { checkPermissions, PermissionResult } from "../utils/checkPermissions";
 import { config } from "../utils/config";
 import { localeForInteraction } from "../utils/guildLocale";
-import { i18n, localizeCommandJson, runWithLocale } from "../utils/i18n";
+import { contextMenuLocalizations, i18n, localizeCommandJson, runWithLocale } from "../utils/i18n";
 import { INSTANCE, INSTANCE_NAME, isLinked, isPrimary, LINKED_ALLOWED_GUILDS, LINKED_BOT_ID, linkedStats } from "../utils/instance";
 import { MissingPermissionsException } from "../utils/MissingPermissionsException";
 import { commandGate } from "../utils/permissions";
@@ -573,6 +573,7 @@ export class Bot {
     const menus = [...contextMenus.values()].map((menu) => {
       const json = menu.data.toJSON() as any;
       Object.assign(json, menu.userInstallable ? everywhere : guildOnly);
+      json.name_localizations ??= contextMenuLocalizations(json.name);
       return json;
     });
     if (slash.length > 100) {

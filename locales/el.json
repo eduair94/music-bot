@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ Δεν γίνεται ping στο {role}: κάνε τον ρόλο αναφέρσιμο ή δώσε στο Bypass την άδεια Αναφορά σε όλους.",
     "noEveryone": "Διάλεξε έναν συγκεκριμένο ρόλο για ping, όχι το @everyone.",
     "openDashboard": "Διαχείριση στο dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Αναπαραγωγή σε κανάλι φωνής",
+    "playNext": "Αναπαραγωγή επόμενου"
   }
 }

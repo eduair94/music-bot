@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} kan inte pingas: gör rollen nämnbar eller ge Bypass behörigheten Nämn alla.",
     "noEveryone": "Välj en specifik roll att pinga, inte @everyone.",
     "openDashboard": "Hantera på kontrollpanelen"
+  },
+  "contextMenus": {
+    "playInVoice": "Spela i röstkanal",
+    "playNext": "Spela nästa"
   }
 }

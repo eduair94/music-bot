@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} kann nicht gepingt werden: Mach die Rolle erwähnbar oder gib Bypass die Berechtigung „Erwähne @everyone, @here und alle Rollen“.",
     "noEveryone": "Wähle eine bestimmte Rolle zum Pingen, nicht @everyone.",
     "openDashboard": "Im Dashboard verwalten"
+  },
+  "contextMenus": {
+    "playInVoice": "Im Sprachkanal abspielen",
+    "playNext": "Als Nächstes abspielen"
   }
 }

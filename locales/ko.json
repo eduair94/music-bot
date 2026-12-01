@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} 역할을 멘션할 수 없어요: 역할을 멘션 가능하게 설정하거나 Bypass에게 모두 멘션하기 권한을 주세요.",
     "noEveryone": "@everyone 말고 멘션할 특정 역할을 골라 주세요.",
     "openDashboard": "대시보드에서 관리하기"
+  },
+  "contextMenus": {
+    "playInVoice": "음성 채널에서 재생",
+    "playNext": "다음 곡으로 재생"
   }
 }

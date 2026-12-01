@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ Không thể ping {role}: hãy cho phép nhắc đến vai trò này hoặc cấp cho Bypass quyền Nhắc Đến Mọi Người.",
     "noEveryone": "Hãy chọn một vai trò cụ thể để ping, không phải @everyone.",
     "openDashboard": "Quản lý trên dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Phát trong kênh thoại",
+    "playNext": "Phát tiếp theo"
   }
 }

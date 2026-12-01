@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ 无法提及 {role}：请将该身份组设为可提及，或给 Bypass「提及所有人」权限。",
     "noEveryone": "请选择一个具体的身份组来提及，不要用 @everyone。",
     "openDashboard": "在控制面板中管理"
+  },
+  "contextMenus": {
+    "playInVoice": "在语音频道中播放",
+    "playNext": "下一首播放"
   }
 }

@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} kan niet gepingd worden: maak de rol vermeldbaar of geef Bypass de permissie Iedereen vermelden.",
     "noEveryone": "Kies een specifieke rol om te pingen, niet @everyone.",
     "openDashboard": "Beheren op het dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Afspelen in spraakkanaal",
+    "playNext": "Hierna afspelen"
   }
 }

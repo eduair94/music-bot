@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ Não dá pra pingar {role}: deixe o cargo mencionável ou dê ao Bypass a permissão Mencionar @everyone.",
     "noEveryone": "Escolha um cargo específico pra pingar, não @everyone.",
     "openDashboard": "Gerenciar no painel"
+  },
+  "contextMenus": {
+    "playInVoice": "Tocar no canal de voz",
+    "playNext": "Tocar em seguida"
   }
 }

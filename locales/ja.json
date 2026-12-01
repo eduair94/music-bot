@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} にメンションできません: ロールをメンション可能にするか、Bypass に「@everyone、@here、全てのロールにメンション」権限を付与してください。",
     "noEveryone": "@everyone ではなく、特定のロールを選んでください。",
     "openDashboard": "ダッシュボードで管理"
+  },
+  "contextMenus": {
+    "playInVoice": "ボイスチャンネルで再生",
+    "playNext": "次に再生"
   }
 }

@@ -6,6 +6,11 @@
  *   node scripts/translateLocales.mjs es pt_br   # some locales
  *   node scripts/translateLocales.mjs --dry      # count what's missing, no API calls
  *
+ * Model: Claude Haiku 5.5 by default ($0.10 / $0.50 per MTok, thinking off) —
+ * UI strings don't need a bigger model, and every result is checked for lost
+ * placeholders. Override with TRANSLATE_MODEL=claude-sonnet-5-5 (or opus) for
+ * a quality pass.
+ *
  * API keys come from C:\Users\airau\.secrets\claude-credit-keys.env (plan
  * credit keys, rotated on "credit balance too low"), or ANTHROPIC_API_KEY.
  * Keys are read into memory only and never printed.
@@ -18,7 +23,8 @@ import { fileURLToPath } from "node:url";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const LOCALES_DIR = path.join(here, "..", "locales");
 const KEYS_FILE = "C:\\Users\\airau\\.secrets\\claude-credit-keys.env";
-const MODEL = "claude-opus-5-5";
+const MODEL = process.env.TRANSLATE_MODEL || "claude-haiku-5-5";
+const IS_HAIKU = MODEL.startsWith("claude-haiku");
 const CHUNK = 90;
 
 const LANGUAGE_NAMES = {
@@ -131,9 +137,14 @@ async function translateChunk(locale, entries) {
   const response = await callClaude({
     model: MODEL,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+    // Haiku has no server-side refusal fallback; the bigger models keep it.
+    ...(IS_HAIKU
+      ? { betas: [], thinking: { type: "disabled" }, output_config: { format: { type: "json_schema", schema: SCHEMA } } }
+      : {
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
+        }),
     system: SYSTEM,
     messages: [
       {

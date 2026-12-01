@@ -2604,5 +2604,9 @@
     "roleNotMentionable": "⚠️ {role} ne peut pas être mentionné : rends le rôle mentionnable ou donne à Bypass la permission Mentionner @everyone.",
     "noEveryone": "Choisis un rôle précis à mentionner, pas @everyone.",
     "openDashboard": "Gérer sur le dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Jouer dans le salon vocal",
+    "playNext": "Jouer ensuite"
   }
 }

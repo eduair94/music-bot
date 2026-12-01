@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ 無法通知 {role}：請將該身分組設為可提及，或給 Bypass「提及所有人」權限。",
     "noEveryone": "請選擇特定的身分組來通知，不要用 @everyone。",
     "openDashboard": "在控制台管理"
+  },
+  "contextMenus": {
+    "playInVoice": "在語音頻道中播放",
+    "playNext": "下一首播放"
   }
 }

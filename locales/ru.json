@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} нельзя упомянуть: разреши упоминание роли или выдай Bypass право «Упоминать @everyone».",
     "noEveryone": "Выбери конкретную роль для пинга, а не @everyone.",
     "openDashboard": "Управлять в панели"
+  },
+  "contextMenus": {
+    "playInVoice": "Играть в голосовом канале",
+    "playNext": "Играть следующим"
   }
 }

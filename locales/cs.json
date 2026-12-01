@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} nejde pingnout: nastav roli jako zmínitelnou, nebo dej Bypassu oprávnění Zmínit všechny.",
     "noEveryone": "Vyber konkrétní roli k pingnutí, ne @everyone.",
     "openDashboard": "Spravovat na dashboardu"
+  },
+  "contextMenus": {
+    "playInVoice": "Přehrát v hlasovém kanálu",
+    "playNext": "Přehrát jako další"
   }
 }

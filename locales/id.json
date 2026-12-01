@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ {role} nggak bisa di-ping: jadikan role itu bisa di-mention atau berikan izin Mention Everyone ke Bypass.",
     "noEveryone": "Pilih role tertentu untuk di-ping, bukan @everyone.",
     "openDashboard": "Kelola di dashboard"
+  },
+  "contextMenus": {
+    "playInVoice": "Putar di kanal suara",
+    "playNext": "Putar berikutnya"
   }
 }

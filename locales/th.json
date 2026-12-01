@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ แท็ก {role} ไม่ได้: ตั้งให้บทบาทนี้แท็กได้ หรือให้สิทธิ์ Mention Everyone กับ Bypass",
     "noEveryone": "เลือกบทบาทที่ต้องการแท็กโดยเฉพาะ ไม่ใช่ @everyone",
     "openDashboard": "จัดการบนแดชบอร์ด"
+  },
+  "contextMenus": {
+    "playInVoice": "เล่นในห้องเสียง",
+    "playNext": "เล่นถัดไป"
   }
 }

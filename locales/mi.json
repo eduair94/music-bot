@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ Kāore e taea te pānui i a {role}: me whakaae kia whakahuatia te tūranga, me hoatu rānei ki a Bypass te whakaaetanga Mention Everyone.",
     "noEveryone": "Kōwhiria he tūranga motuhake hei pānui, kaua ko @everyone.",
     "openDashboard": "Whakahaere ki te papatohu"
+  },
+  "contextMenus": {
+    "playInVoice": "Tākaro i te hongere kōrero",
+    "playNext": "Tākaro ā muri ake"
   }
 }

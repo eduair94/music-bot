@@ -2602,5 +2602,9 @@
     "roleNotMentionable": "⚠️ لا يمكن منشن {role}: اجعل الرتبة قابلة للمنشن أو امنح Bypass صلاحية منشن الجميع.",
     "noEveryone": "اختر رتبة محددة للمنشن، وليس @everyone.",
     "openDashboard": "الإدارة من لوحة التحكم"
+  },
+  "contextMenus": {
+    "playInVoice": "تشغيل في القناة الصوتية",
+    "playNext": "تشغيل التالي"
   }
 }

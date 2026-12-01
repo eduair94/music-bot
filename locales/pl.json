@@ -2609,5 +2609,9 @@
     "roleNotMentionable": "⚠️ Nie można pingować {role}: ustaw rolę jako możliwą do wzmianki albo daj Bypass uprawnienie Wzmianka @everyone.",
     "noEveryone": "Wybierz konkretną rolę do pingowania, nie @everyone.",
     "openDashboard": "Zarządzaj w panelu"
+  },
+  "contextMenus": {
+    "playInVoice": "Odtwórz na kanale głosowym",
+    "playNext": "Odtwórz jako następne"
   }
 }
