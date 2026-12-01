@@ -1,7 +1,9 @@
 "use client";
 
+import { useLocale } from "next-intl";
 import Link from "next/link";
 import { Fragment, useMemo, type MouseEvent, type ReactNode } from "react";
+import { inLocale } from "./localePath";
 import { parseMarkdown, type MdInline } from "./markdown";
 
 interface MarkdownProps {
@@ -20,6 +22,7 @@ interface MarkdownProps {
  * `parseMarkdown` found a same-origin path.
  */
 export function Markdown({ text, origin, onNavigate, className }: MarkdownProps) {
+  const locale = useLocale();
   const blocks = useMemo(() => parseMarkdown(text, origin), [text, origin]);
 
   const inline = (nodes: MdInline[]): ReactNode =>
@@ -37,21 +40,24 @@ export function Markdown({ text, origin, onNavigate, className }: MarkdownProps)
               {node.v}
             </code>
           );
-        case "link":
+        case "link": {
+          // The model writes site-map paths; the link opens the page in this page's language.
+          const href = inLocale(locale, node.href);
           return (
             <Link
               key={i}
-              href={node.href}
+              href={href}
               className="underline underline-offset-2"
               onClick={(e: MouseEvent<HTMLAnchorElement>) => {
                 // A new tab or window is the browser's business; only an ordinary click means "we moved".
                 if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-                onNavigate?.(node.href);
+                onNavigate?.(href);
               }}
             >
               {inline(node.c)}
             </Link>
           );
+        }
       }
     });
 

@@ -14,42 +14,10 @@ import {
   FEEDBACK_MESSAGE_MIN,
   type DialogKind,
 } from "@/lib/feedback/validate";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { SUPPORT_INVITE_URL } from "../../../../shared/links";
 import type { FeedbackSkin } from "./FeedbackTrigger";
-
-const COPY = {
-  title: "Send feedback",
-  lede: "Ideas, bugs and kind words go straight to the people who build Bypass.",
-  kindLegend: "What is it?",
-  kinds: { idea: "Idea", bug: "Bug", praise: "Praise", other: "Other" } satisfies Record<DialogKind, string>,
-  messageLabel: {
-    idea: "Your idea",
-    bug: "What went wrong?",
-    praise: "What do you like?",
-    other: "Your message",
-  } satisfies Record<DialogKind, string>,
-  messagePlaceholder: {
-    idea: "What would make Bypass better for your server?",
-    bug: "What did you do, what happened, and what did you expect? The command or page helps.",
-    praise: "A feature, a moment, anything.",
-    other: "Questions, complaints, anything else.",
-  } satisfies Record<DialogKind, string>,
-  contactLabel: "Reply to (optional)",
-  contactHint: "Discord username or email, if you want a reply",
-  quoteLabel: "You can quote this on the Bypass website, without my username",
-  submit: "Send feedback",
-  sending: "Sending…",
-  cancel: "Cancel",
-  close: "Close",
-  tooShort: `Write at least ${FEEDBACK_MESSAGE_MIN} characters.`,
-  networkError: "Couldn't send that. Check your connection and try again.",
-  doneTitle: "Thanks, it's in",
-  doneBody: "We read every message. If you want to talk it through or need help now, the support server is the quickest way to reach us.",
-  doneLink: "Join the support server",
-  doneClose: "Done",
-  newTab: " (opens in a new tab)",
-};
 
 interface Skin {
   dialog: string;
@@ -132,6 +100,7 @@ export default function FeedbackDialog({
   context?: string;
   onClose: () => void;
 }) {
+  const t = useTranslations("feedback");
   const s = SKINS[skin];
   const source = skin === "fest" ? "dashboard" : "site";
   const ref = useRef<HTMLDialogElement>(null);
@@ -178,7 +147,7 @@ export default function FeedbackDialog({
     if (phase === "sending") return;
     const text = message.trim();
     if (text.length < FEEDBACK_MESSAGE_MIN) {
-      setError(COPY.tooShort);
+      setError(t("dialog.tooShort", { min: FEEDBACK_MESSAGE_MIN }));
       messageRef.current?.focus();
       return;
     }
@@ -201,14 +170,14 @@ export default function FeedbackDialog({
       });
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (!res.ok || body.ok === false) {
-        setError(body.error || COPY.networkError);
+        setError(body.error || t("dialog.networkError"));
         setPhase("form");
         return;
       }
       track("feedback_submit", { kind, source });
       setPhase("done");
     } catch {
-      setError(COPY.networkError);
+      setError(t("dialog.networkError"));
       setPhase("form");
     }
   };
@@ -238,13 +207,13 @@ export default function FeedbackDialog({
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id={titleId} className={s.title}>
-              {phase === "done" ? COPY.doneTitle : COPY.title}
+              {phase === "done" ? t("dialog.doneTitle") : t("dialog.title")}
             </h2>
             <p id={ledeId} className={s.lede}>
-              {phase === "done" ? COPY.doneBody : COPY.lede}
+              {phase === "done" ? t("dialog.doneBody") : t("dialog.lede")}
             </p>
           </div>
-          <button type="button" aria-label={COPY.close} className={`shrink-0 cursor-pointer ${s.closeButton}`} onClick={() => ref.current?.close()}>
+          <button type="button" aria-label={t("dialog.close")} className={`shrink-0 cursor-pointer ${s.closeButton}`} onClick={() => ref.current?.close()}>
             <svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true">
               <path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" strokeWidth="1.6" />
             </svg>
@@ -260,17 +229,17 @@ export default function FeedbackDialog({
               className={s.link}
               onClick={() => track("support_click", { location: "feedback_dialog" })}
             >
-              {COPY.doneLink}
-              <span className="sr-only">{COPY.newTab}</span>
+              {t("dialog.doneLink")}
+              <span className="sr-only"> {t("newTab")}</span>
             </a>
             <button type="button" className={`cursor-pointer ${s.primary}`} onClick={() => ref.current?.close()}>
-              {COPY.doneClose}
+              {t("dialog.doneClose")}
             </button>
           </div>
         ) : (
           <form className="mt-5 space-y-5" onSubmit={submit} noValidate>
             <fieldset>
-              <legend className={s.label}>{COPY.kindLegend}</legend>
+              <legend className={s.label}>{t("dialog.kindLegend")}</legend>
               <div className={s.segment}>
                 {DIALOG_KINDS.map((k) => (
                   <label key={k} className={s.segmentOption}>
@@ -282,7 +251,7 @@ export default function FeedbackDialog({
                       onChange={() => setKind(k)}
                       className="sr-only"
                     />
-                    {COPY.kinds[k]}
+                    {t(`dialog.kinds.${k}`)}
                   </label>
                 ))}
               </div>
@@ -291,10 +260,10 @@ export default function FeedbackDialog({
             <div>
               <div className="flex items-baseline justify-between gap-3">
                 <label htmlFor={`${id}-message`} className={s.label}>
-                  {COPY.messageLabel[kind]}
+                  {t(`dialog.messageLabel.${kind}`)}
                 </label>
                 <span className={s.counter} aria-live="polite">
-                  {remaining < 200 ? `${remaining} left` : `${message.length} / ${FEEDBACK_MESSAGE_MAX}`}
+                  {remaining < 200 ? t("dialog.remaining", { count: remaining }) : `${message.length} / ${FEEDBACK_MESSAGE_MAX}`}
                 </span>
               </div>
               <textarea
@@ -306,7 +275,7 @@ export default function FeedbackDialog({
                 maxLength={FEEDBACK_MESSAGE_MAX}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder={COPY.messagePlaceholder[kind]}
+                placeholder={t(`dialog.messagePlaceholder.${kind}`)}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
                 className={`${s.field} min-h-28 resize-y`}
@@ -315,7 +284,7 @@ export default function FeedbackDialog({
 
             <div>
               <label htmlFor={`${id}-contact`} className={s.label}>
-                {COPY.contactLabel}
+                {t("dialog.contactLabel")}
               </label>
               <input
                 id={`${id}-contact`}
@@ -329,7 +298,7 @@ export default function FeedbackDialog({
                 className={`${s.field} h-10`}
               />
               <p id={`${id}-contact-hint`} className={s.hint}>
-                {COPY.contactHint}
+                {t("dialog.contactHint")}
               </p>
             </div>
 
@@ -341,7 +310,7 @@ export default function FeedbackDialog({
                   onChange={(e) => setQuoteOk(e.target.checked)}
                   className={skin === "fest" ? "h-4 w-4 accent-[#151515]" : "h-4 w-4 accent-[#f8aa2a]"}
                 />
-                {COPY.quoteLabel}
+                {t("dialog.quoteLabel")}
               </label>
             ) : null}
 
@@ -361,10 +330,10 @@ export default function FeedbackDialog({
 
             <div className={`flex items-center justify-end gap-2 border-t pt-4 ${s.rule}`}>
               <button type="button" className={`cursor-pointer ${s.secondary}`} onClick={() => ref.current?.close()}>
-                {COPY.cancel}
+                {t("dialog.cancel")}
               </button>
               <button type="submit" className={`cursor-pointer ${s.primary}`} disabled={phase === "sending"}>
-                {phase === "sending" ? COPY.sending : COPY.submit}
+                {phase === "sending" ? t("dialog.sending") : t("dialog.submit")}
               </button>
             </div>
           </form>

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { commandDocs } from "./commandDocs";
-import { alternatives, faqFor, getAlternative, needs } from "./alternatives";
+import copy from "../../messages/en/alternatives.json";
+import { alternatives, faqFor, getAlternative, localizeAlternatives, needs } from "./alternatives";
 
 describe("alternatives data", () => {
   it("has unique URL-safe slugs", () => {
@@ -41,6 +42,20 @@ describe("alternatives data", () => {
     for (const banned of [/priority queue/i, /unlimited/i, /320/, /never (be )?shut down/i, /safer/i]) {
       expect(text).not.toMatch(banned);
     }
+  });
+
+  it("reads every page string of the catalog, and no other key", () => {
+    const used = new Set<string>();
+    localizeAlternatives((key) => {
+      used.add(key);
+      return key;
+    });
+    const keysOf = (tree: object, prefix: string): string[] =>
+      Object.entries(tree).flatMap(([key, value]) =>
+        typeof value === "string" ? [`${prefix}.${key}`] : keysOf(value as object, `${prefix}.${key}`)
+      );
+    const expected = ["summary", ...keysOf(copy.needs, "needs"), ...keysOf(copy.commonFaq, "commonFaq"), ...keysOf(copy.bots, "bots"), ...keysOf(copy.sources, "sources")];
+    expect([...used].sort()).toEqual(expected.sort());
   });
 
   it("gives every page its own questions plus the shared ones", () => {

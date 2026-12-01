@@ -1,6 +1,18 @@
+import { IntlMessageFormat } from "intl-messageformat";
 import { describe, expect, it } from "vitest";
 import { FLEET_FREE_INSTANCES } from "../../../shared/fleet";
-import { bots, bypassCaveat, checkedOn, checkedOnShort, columns, homeColumns, retiredBots, sourceGroups } from "./comparison";
+import landing from "../../messages/en/landing.json";
+import {
+  bots,
+  bypassCaveat,
+  checkedOn,
+  checkedOnShort,
+  columns,
+  COMPARE_VALUES,
+  homeColumns,
+  retiredBots,
+  sourceGroups,
+} from "./comparison";
 
 const competitors = bots.filter((b) => !b.isBypass);
 const bypass = bots.find((b) => b.isBypass);
@@ -80,5 +92,56 @@ describe("comparison data", () => {
     // 256 kbps is tied to Premium, a vote or a boost; 128 is the standard rate.
     expect(bypass!.cells.audio.value).toMatch(/^128 kbps; up to 256 kbps with Premium/);
     expect(bypass!.cells.freeBots.value).toMatch(new RegExp(`^${FLEET_FREE_INSTANCES}\\b`));
+  });
+});
+
+/** The English catalog renders the same words as this data (apostrophes are typographic there). */
+describe("comparison copy in messages/en/landing.json", () => {
+  const copy = landing.compareData as unknown as {
+    notStated: string;
+    columns: Record<string, { label: string; hint?: string }>;
+    bots: Record<string, { cells: Record<string, string>; fit: string; notes: Record<string, string> }>;
+    bypassCaveat: string;
+    retired: Record<string, { status: string; notes: Record<string, string> }>;
+    sources: Record<string, string>;
+  };
+  const render = (message: string | undefined) =>
+    message === undefined ? undefined : String(new IntlMessageFormat(message, "en").format(COMPARE_VALUES)).replace(/’/g, "'");
+
+  it("matches the columns", () => {
+    for (const column of columns) {
+      expect(render(copy.columns[column.key]?.label), column.key).toBe(column.label);
+      expect(render(copy.columns[column.key]?.hint), `${column.key} hint`).toBe(column.hint);
+    }
+  });
+
+  it("matches every bot cell, fit line and note", () => {
+    for (const bot of bots) {
+      const text = copy.bots[bot.id];
+      expect(text, bot.id).toBeDefined();
+      for (const column of columns) {
+        expect(render(text.cells[column.key]) ?? null, `${bot.id} ${column.key}`).toBe(bot.cells[column.key].value);
+      }
+      expect(render(text.fit), `${bot.id} fit`).toBe(bot.fit);
+      expect(new Set(bot.notes.map((n) => n.id)).size, `${bot.id} note ids`).toBe(bot.notes.length);
+      for (const note of bot.notes) expect(render(text.notes[note.id]), `${bot.id} ${note.id}`).toBe(note.text);
+    }
+    expect(render(copy.bypassCaveat)).toBe(bypassCaveat);
+  });
+
+  it("matches the retired bots", () => {
+    for (const bot of retiredBots) {
+      expect(render(copy.retired[bot.id]?.status), bot.id).toBe(bot.status);
+      for (const note of bot.notes) expect(render(copy.retired[bot.id].notes[note.id]), `${bot.id} ${note.id}`).toBe(note.text);
+    }
+  });
+
+  it("matches every source label", () => {
+    for (const group of sourceGroups) {
+      for (const source of group.sources) {
+        expect(source.id, source.url).toBeDefined();
+        expect(render(copy.sources[source.id!]), source.url).toBe(source.label);
+      }
+    }
   });
 });

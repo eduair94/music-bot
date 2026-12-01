@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { guildApi } from "./api";
+import { useTranslations } from "next-intl";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { describeApiError, guildApi } from "./api";
 import type { SetupState } from "../quick-setup";
 import { demoActivity, demoAudit, demoHistory, demoMeta, demoPermissions, demoSettings, demoSetupState, isDemo } from "./demo";
 import { useGuildLive } from "./live";
@@ -23,6 +24,10 @@ function useGuildResource<T>(path: string, demo: () => T, version = 0): Resource
   const [data, setData] = useState<T | null>(() => (offline ? demo() : null));
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!offline);
+  const t = useTranslations("dash.live");
+  // Read through a ref so a language change doesn't refetch.
+  const tRef = useRef(t);
+  tRef.current = t;
 
   const reload = useCallback(async (): Promise<T | null> => {
     if (offline) {
@@ -37,7 +42,8 @@ function useGuildResource<T>(path: string, demo: () => T, version = 0): Resource
       setError(null);
       return fresh;
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not load");
+      const err = describeApiError(e, (status) => tRef.current("requestFailed", { status }));
+      setError(err instanceof Error ? err.message : tRef.current("loadFailed"));
       return null;
     } finally {
       setLoading(false);

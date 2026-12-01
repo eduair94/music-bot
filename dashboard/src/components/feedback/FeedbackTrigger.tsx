@@ -5,6 +5,7 @@
  * separate chunk, fetched on hover/focus of a trigger or on the first
  * `bp:feedback-open` event, so static pages only ship this small file.
  */
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useState, type ReactNode } from "react";
 import { FEEDBACK_OPEN_EVENT, openFeedback, type FeedbackOpenDetail } from "./open";
@@ -64,6 +65,7 @@ export default function FeedbackTrigger({
   /** Accessible name when the visible content is an icon or shortened. */
   label?: string;
 }) {
+  const t = useTranslations("feedback");
   const preload = () => void loadDialog();
   return (
     <>
@@ -77,7 +79,7 @@ export default function FeedbackTrigger({
         onFocus={preload}
         onClick={() => openFeedback({ kind, context })}
       >
-        {children ?? "Send feedback"}
+        {children ?? t("trigger")}
       </button>
       <FeedbackHost skin={skin} />
     </>

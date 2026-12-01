@@ -67,16 +67,20 @@ export async function getPlanStatus(discordId: string): Promise<PlanStatus | nul
   }
 }
 
-/** The plan's display name: "Founder", another tier's title, or "Free". */
-export function planName(s: PlanStatus): string {
+/**
+ * The plan's display name: "Founder" (a brand, never translated), another tier's
+ * title as Patreon sends it, or the caller's translated "Patron" / "Free".
+ */
+export function planName(s: PlanStatus, labels: { patron: string; free: string }): string {
   if (s.patreon?.founder) return "Founder";
-  if (s.patreon) return s.patreon.tierTitle || "Patron";
-  return "Free";
+  if (s.patreon) return s.patreon.tierTitle || labels.patron;
+  return labels.free;
 }
 
-/** "about 7 more hours" / "under an hour". */
-export function hoursLeft(until: number, now = Date.now()): string {
-  const h = Math.floor((until - now) / 3_600_000);
-  if (h < 1) return "under an hour";
-  return h === 1 ? "about 1 more hour" : `about ${h} more hours`;
+/**
+ * Whole hours of vote perks left (0 = under an hour), for the ICU plural
+ * "{hours, plural, =0 {under an hour} one {about # more hour} other {…}}".
+ */
+export function hoursLeft(until: number, now = Date.now()): number {
+  return Math.max(0, Math.floor((until - now) / 3_600_000));
 }

@@ -12,9 +12,10 @@
  * Also here: the slim "not set up yet" banner at the top of Settings.
  * "Set up" always comes from GET /setup (computed on the server).
  */
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Copy, X } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
 import { useSetupState } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
@@ -32,7 +33,6 @@ import {
   type ChecklistStepId,
   type PromptState,
 } from "./checklist";
-import { CHECKLIST, CHECKLIST_STEPS, ENTRY } from "./strings";
 import { useTourContext } from "./tours/TourProvider";
 import { browserStorage, readTours, TOUR_DONE_EVENT } from "./tours/tourState";
 
@@ -106,6 +106,7 @@ export function Checklist({ invites, onSettled }: { invites: StageInviteFlow; on
 }
 
 function MemberHint({ onHide }: { onHide?: () => void }) {
+  const t = useTranslations("onboarding");
   return (
     <div
       className={cx(
@@ -113,8 +114,8 @@ function MemberHint({ onHide }: { onHide?: () => void }) {
         onHide ? "py-1 pr-1" : "py-2 pr-3.5",
       )}
     >
-      <p className="min-w-0 flex-1 text-[14px] font-semibold text-ink">{CHECKLIST.memberHint}</p>
-      {onHide ? <HideButton label={CHECKLIST.memberHintHide} onHide={onHide} /> : null}
+      <p className="min-w-0 flex-1 text-[14px] font-semibold text-ink">{t("checklist.memberHint")}</p>
+      {onHide ? <HideButton label={t("checklist.memberHintHide")} onHide={onHide} /> : null}
     </div>
   );
 }
@@ -134,6 +135,7 @@ function useRefreshOnReturn(reload: () => Promise<unknown>) {
 }
 
 function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlow; onHide: () => void; onSettled: () => void }) {
+  const t = useTranslations("onboarding");
   const { guildId, me, fleet } = useGuildLive();
   const setup = useSetupState();
   const { start: startTour } = useTourContext();
@@ -182,7 +184,7 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
         onClick={() => track("checklist_action", { step: "setup" })}
         className={primary ? linkInk : linkOutline}
       >
-        {CHECKLIST_STEPS.setup.action} <ArrowRight size={14} aria-hidden />
+        {t("checklistSteps.setup.action")} <ArrowRight size={14} aria-hidden />
       </Link>
     ),
     firstSong: (primary) => <CopyPlay primary={primary} />,
@@ -195,7 +197,7 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
           startTour("fleet");
         }}
       >
-        {CHECKLIST_STEPS.tour.action}
+        {t("checklistSteps.tour.action")}
       </Button>
     ),
     fleet: (primary) => (
@@ -207,7 +209,7 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
           invites.start();
         }}
       >
-        {CHECKLIST_STEPS.fleet.action}
+        {t("checklistSteps.fleet.action")}
       </Button>
     ),
   };
@@ -220,14 +222,17 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
       {/* Room on the right for the hide button; the steps below use the full width. */}
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-0.5 pr-9">
         <h2 id="checklist-title" className="bill text-[26px] sm:text-[28px]">
-          {CHECKLIST.title}
+          {t("checklist.title")}
         </h2>
         <p className="text-[14px] font-semibold text-ink-2">
           <span aria-hidden>
-            <span className="clock text-[17px] text-ink">{doneCount}</span> {CHECKLIST.progressOf}{" "}
-            <span className="clock text-[17px] text-ink">{counted.length}</span> {CHECKLIST.progressDone}
+            {t.rich("checklist.progress", {
+              done: doneCount,
+              total: counted.length,
+              n: (chunks) => <span className="clock text-[17px] text-ink">{chunks}</span>,
+            })}
           </span>
-          <span className="sr-only">{CHECKLIST.progress(doneCount, counted.length)}</span>
+          <span className="sr-only">{t.rich("checklist.progress", { done: doneCount, total: counted.length, n: (chunks) => chunks })}</span>
         </p>
       </div>
 
@@ -241,7 +246,7 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
       </ol>
 
       <div className="absolute right-2 top-2">
-        <HideButton label={CHECKLIST.hideLabel} onHide={onHide} />
+        <HideButton label={t("checklist.hideLabel")} onHide={onHide} />
       </div>
     </section>
   );
@@ -249,7 +254,7 @@ function ChecklistCard({ invites, onHide, onSettled }: { invites: StageInviteFlo
 
 /** One step as a slip on the bill: dashed box while it's to do, a solid ink tick once it's done. */
 function StepSlip({ step, action }: { step: ChecklistStep; action: React.ReactNode }) {
-  const copy = CHECKLIST_STEPS[step.id];
+  const t = useTranslations("onboarding");
   return (
     <li
       className={cx(
@@ -268,14 +273,14 @@ function StepSlip({ step, action }: { step: ChecklistStep; action: React.ReactNo
       </span>
       <div className="min-w-0 flex-1">
         <p className={cx("text-[14px] font-semibold leading-snug", step.done ? "text-ink-2" : "text-ink")}>
-          {copy.label}
-          <span className="sr-only">{step.done ? `: ${CHECKLIST.stepDone}` : ""}</span>
+          {t(`checklistSteps.${step.id}.label`)}
+          <span className="sr-only">{step.done ? `: ${t("checklist.stepDone")}` : ""}</span>
         </p>
         {step.done ? null : (
           <>
             <p className="mt-0.5 text-[13px] leading-snug text-ink-2">
-              {step.optional ? <span className="font-semibold text-ink-3">{CHECKLIST.optional} · </span> : null}
-              {copy.detail}
+              {step.optional ? <span className="font-semibold text-ink-3">{t("checklist.optional")} · </span> : null}
+              {t(`checklistSteps.${step.id}.detail`)}
             </p>
             {action ? <div className="mt-2">{action}</div> : null}
           </>
@@ -287,6 +292,7 @@ function StepSlip({ step, action }: { step: ChecklistStep; action: React.ReactNo
 
 /** "Copy /play", with a visible "Copied" (and a plain fallback when the clipboard is blocked). */
 function CopyPlay({ primary }: { primary: boolean }) {
+  const t = useTranslations("onboarding");
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
   useEffect(() => {
     if (state !== "copied") return;
@@ -306,10 +312,10 @@ function CopyPlay({ primary }: { primary: boolean }) {
     <>
       <Button size="sm" variant={primary ? "ink" : "outline"} onClick={() => void copy()}>
         {state === "copied" ? <Check size={14} strokeWidth={3} aria-hidden /> : <Copy size={14} aria-hidden />}
-        {state === "copied" ? CHECKLIST.copied : CHECKLIST_STEPS.firstSong.action}
+        {state === "copied" ? t("checklist.copied") : t("checklistSteps.firstSong.action")}
       </Button>
       <p role="status" className={state === "failed" ? "mt-1.5 text-[12.5px] text-ink-2" : "sr-only"}>
-        {state === "copied" ? CHECKLIST.copied : state === "failed" ? CHECKLIST.copyFailed : ""}
+        {state === "copied" ? t("checklist.copied") : state === "failed" ? t("checklist.copyFailed") : ""}
       </p>
     </>
   );
@@ -323,6 +329,7 @@ function CopyPlay({ primary }: { primary: boolean }) {
  * answer Settings already holds (null while loading), so it isn't fetched twice.
  */
 export function SetupBanner({ data }: { data: SetupState | null }) {
+  const t = useTranslations("onboarding");
   const { guildId } = useGuildLive();
   const [prompt, hide] = usePrompt(guildId, "settings");
   // Only where a dismissal can be remembered (promptState): never a banner that comes back on every visit.
@@ -331,13 +338,13 @@ export function SetupBanner({ data }: { data: SetupState | null }) {
     <div className="mt-5 flex items-start gap-3 rounded-[4px] border-[1.5px] border-dashed border-ink/50 bg-paper/50 py-3 pl-4 pr-2 sm:items-center">
       <div className="flex min-w-0 flex-1 flex-col gap-x-5 gap-y-2.5 sm:flex-row sm:items-center">
         <p className="min-w-0 flex-1 text-[14px] leading-snug text-ink-2">
-          <span className="font-semibold text-ink">{ENTRY.bannerTitle}</span> {ENTRY.bannerBody}
+          <span className="font-semibold text-ink">{t("entry.bannerTitle")}</span> {t("entry.bannerBody")}
         </p>
         <Link href={`/servers/${guildId}/setup`} className={cx(linkInk, "self-start sm:self-auto")}>
-          {ENTRY.bannerAction} <ArrowRight size={14} aria-hidden />
+          {t("entry.bannerAction")} <ArrowRight size={14} aria-hidden />
         </Link>
       </div>
-      <HideButton label={ENTRY.bannerHide} onHide={hide} />
+      <HideButton label={t("entry.bannerHide")} onHide={hide} />
     </div>
   );
 }

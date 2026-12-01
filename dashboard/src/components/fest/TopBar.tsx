@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { signOut } from "next-auth/react";
 import {
@@ -13,6 +12,7 @@ import {
   Crown,
   Disc3,
   KeyRound,
+  Languages,
   LayoutGrid,
   LifeBuoy,
   ListMusic,
@@ -26,7 +26,9 @@ import {
   User,
   type LucideIcon,
 } from "lucide-react";
+import LocaleSwitcher from "@/components/common/LocaleSwitcher";
 import FeedbackTrigger from "@/components/feedback/FeedbackTrigger";
+import { Link, usePathname } from "@/i18n/navigation";
 import { TourButton } from "@/components/onboarding/tours/TourButton";
 import { cx, Menu, MenuItem } from "./ui";
 
@@ -75,6 +77,16 @@ export function GuildBadge({ guild, size = 24 }: { guild: SwitcherGuild; size?: 
   );
 }
 
+type GuildTabId = "fleet" | "player" | "permissions" | "settings" | "releases" | "activity";
+type RootTabId = "servers" | "collections" | "releases" | "premium";
+
+interface TabDef {
+  /** Label key under dash.shell.tabs (and, for a server's sections, the hint under dash.shell.hints). */
+  id: GuildTabId | RootTabId;
+  href: string;
+  icon: LucideIcon;
+}
+
 interface Tab {
   href: string;
   label: string;
@@ -83,20 +95,20 @@ interface Tab {
   hint?: string;
 }
 
-const GUILD_TABS: Tab[] = [
-  { href: "", label: "Fleet", icon: LayoutGrid, hint: "Every bot, what it plays and where" },
-  { href: "/player", label: "Player", icon: Disc3, hint: "Now playing, queue and controls" },
-  { href: "/permissions", label: "Permissions", icon: KeyRound, hint: "Who may control the music" },
-  { href: "/settings", label: "Settings", icon: SlidersHorizontal, hint: "Limits, channels, language" },
-  { href: "/releases", label: "Releases", icon: BellRing, hint: "New music from artists you follow" },
-  { href: "/activity", label: "Activity", icon: Activity, hint: "What played and what changed" },
+const GUILD_TABS: (TabDef & { id: GuildTabId })[] = [
+  { id: "fleet", href: "", icon: LayoutGrid },
+  { id: "player", href: "/player", icon: Disc3 },
+  { id: "permissions", href: "/permissions", icon: KeyRound },
+  { id: "settings", href: "/settings", icon: SlidersHorizontal },
+  { id: "releases", href: "/releases", icon: BellRing },
+  { id: "activity", href: "/activity", icon: Activity },
 ];
 
-const ROOT_TABS: Tab[] = [
-  { href: "/servers", label: "Servers", icon: Server },
-  { href: "/collections", label: "Collections", icon: ListMusic },
-  { href: "/releases", label: "Releases", icon: BellRing },
-  { href: "/premium", label: "Premium", icon: Crown },
+const ROOT_TABS: TabDef[] = [
+  { id: "servers", href: "/servers", icon: Server },
+  { id: "collections", href: "/collections", icon: ListMusic },
+  { id: "releases", href: "/releases", icon: BellRing },
+  { id: "premium", href: "/premium", icon: Crown },
 ];
 
 export function TopBar({
@@ -108,12 +120,15 @@ export function TopBar({
   user: { name: string; image: string | null };
   isOwner: boolean;
 }) {
+  const t = useTranslations("dash.shell");
   const pathname = usePathname() ?? "/";
   const m = pathname.match(/^\/servers\/([^/]+)/);
   const guildId = m?.[1];
   const current = guilds.find((g) => g.id === guildId);
   const base = guildId ? `/servers/${guildId}` : "";
-  const tabs = guildId ? GUILD_TABS.map((t) => ({ ...t, href: base + t.href })) : ROOT_TABS;
+  const tabs: Tab[] = guildId
+    ? GUILD_TABS.map((tab) => ({ href: base + tab.href, icon: tab.icon, label: t(`tabs.${tab.id}`), hint: t(`hints.${tab.id}`) }))
+    : ROOT_TABS.map((tab) => ({ href: tab.href, icon: tab.icon, label: t(`tabs.${tab.id}`) }));
   const isActive = (href: string) =>
     guildId && href === base ? pathname === base : pathname === href || pathname.startsWith(href + "/");
 
@@ -122,13 +137,13 @@ export function TopBar({
   return (
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-stock/95 backdrop-blur-[2px] pt-[env(safe-area-inset-top,0px)]">
       <div className="flex h-16 items-center gap-3 px-4 sm:gap-4 sm:px-6">
-        <Link href="/servers" className="flex shrink-0 items-center gap-2" aria-label="Bypass servers">
+        <Link href="/servers" className="flex shrink-0 items-center gap-2" aria-label={t("homeLabel")}>
           <FestMark />
           <span className="bill hidden text-[30px] sm:inline">Bypass</span>
         </Link>
 
         <Menu
-          label="Switch server"
+          label={t("switchServer")}
           className="min-w-0"
           trigger={({ open, toggle, id }) => (
             <button
@@ -139,7 +154,7 @@ export function TopBar({
               className="flex h-10 w-full max-w-[13rem] items-center gap-2 rounded-[4px] border border-ink px-2.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-stock"
             >
               {current ? <GuildBadge guild={current} size={22} /> : null}
-              <span className="truncate">{current?.name ?? "Your servers"}</span>
+              <span className="truncate">{current?.name ?? t("yourServers")}</span>
               <ChevronDown size={14} className={cx("shrink-0 transition-transform", open && "rotate-180")} />
             </button>
           )}
@@ -147,7 +162,7 @@ export function TopBar({
           {(close) => (
             <div className="max-h-[60vh] overflow-y-auto">
               {guilds.length === 0 ? (
-                <p className="px-3 py-2 text-sm text-ink-3">No servers with Bypass yet.</p>
+                <p className="px-3 py-2 text-sm text-ink-3">{t("noServers")}</p>
               ) : (
                 guilds.map((g) => (
                   <Link
@@ -166,24 +181,24 @@ export function TopBar({
               )}
               <div className="my-1 border-t border-rule" />
               <Link href="/servers" onClick={close} className="flex items-center gap-2.5 px-3 py-2 text-sm transition-colors hover:bg-ink hover:text-stock">
-                <Plus size={16} /> Add Bypass to a server
+                <Plus size={16} /> {t("addToServer")}
               </Link>
             </div>
           )}
         </Menu>
 
-        <nav aria-label="Sections" className="hidden shrink-0 items-center gap-1 lg:flex">
-          {tabs.map((t) => (
+        <nav aria-label={t("sections")} className="hidden shrink-0 items-center gap-1 lg:flex">
+          {tabs.map((tab) => (
             <Link
-              key={t.href}
-              href={t.href}
-              aria-current={isActive(t.href) ? "page" : undefined}
+              key={tab.href}
+              href={tab.href}
+              aria-current={isActive(tab.href) ? "page" : undefined}
               className={cx(
                 "rounded-[4px] px-3 py-2 text-sm font-semibold transition-colors",
-                isActive(t.href) ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
+                isActive(tab.href) ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
               )}
             >
-              {t.label}
+              {tab.label}
             </Link>
           ))}
         </nav>
@@ -196,7 +211,7 @@ export function TopBar({
               className="hidden h-10 w-[min(26rem,30vw)] min-w-40 items-center gap-2 rounded-[4px] border border-ink/30 bg-paper px-3 text-sm text-ink-3 transition-colors hover:border-ink md:flex lg:hidden xl:flex xl:w-full xl:max-w-[26rem]"
             >
               <Search size={16} />
-              <span className="truncate">Search songs or paste a link</span>
+              <span className="truncate">{t("searchSongs")}</span>
               <kbd className="ml-auto rounded-[3px] border border-ink/25 px-1.5 text-xs text-ink-2">/</kbd>
             </button>
           ) : null}
@@ -204,7 +219,7 @@ export function TopBar({
             <button
               type="button"
               onClick={openSearch}
-              aria-label="Add a song"
+              aria-label={t("addSong")}
               className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-ink md:hidden lg:flex xl:hidden"
             >
               <Search size={18} />
@@ -215,15 +230,15 @@ export function TopBar({
 
           <FeedbackTrigger
             skin="fest"
-            label="Send feedback"
+            label={t("sendFeedback")}
             className="flex h-10 items-center gap-2 rounded-[4px] border border-ink px-2.5 text-sm font-semibold transition-colors hover:bg-ink hover:text-stock"
           >
             <MessageSquare size={16} aria-hidden />
-            <span className="hidden xl:inline">Feedback</span>
+            <span className="hidden xl:inline">{t("feedback")}</span>
           </FeedbackTrigger>
 
           <Menu
-            label="Account"
+            label={t("account")}
             align="right"
             trigger={({ open, toggle, id }) => (
               <button
@@ -248,16 +263,19 @@ export function TopBar({
           >
             {(close) => (
               <>
-                <MenuLink href="/profile" onClick={close} icon={<User size={16} />}>Profile</MenuLink>
-                <MenuLink href="/collections" onClick={close} icon={<ListMusic size={16} />}>Collections</MenuLink>
-                <MenuLink href="/releases" onClick={close} icon={<BellRing size={16} />}>Releases</MenuLink>
-                <MenuLink href="/premium" onClick={close} icon={<Crown size={16} />}>Premium</MenuLink>
-                <MenuLink href="/my-bots" onClick={close} icon={<Bot size={16} />}>Your own bots</MenuLink>
-                <MenuLink href="/help" onClick={close} icon={<LifeBuoy size={16} />}>Help</MenuLink>
+                <MenuLink href="/profile" onClick={close} icon={<User size={16} />}>{t("menu.profile")}</MenuLink>
+                <MenuLink href="/collections" onClick={close} icon={<ListMusic size={16} />}>{t("menu.collections")}</MenuLink>
+                <MenuLink href="/releases" onClick={close} icon={<BellRing size={16} />}>{t("menu.releases")}</MenuLink>
+                <MenuLink href="/premium" onClick={close} icon={<Crown size={16} />}>{t("menu.premium")}</MenuLink>
+                <MenuLink href="/my-bots" onClick={close} icon={<Bot size={16} />}>{t("menu.ownBots")}</MenuLink>
+                <MenuLink href="/help" onClick={close} icon={<LifeBuoy size={16} />}>{t("menu.help")}</MenuLink>
+                {/* Owner-only tool: stays in English. */}
                 {isOwner ? <MenuLink href="/admin" onClick={close} icon={<Shield size={16} />}>Owner console</MenuLink> : null}
                 <div className="my-1 border-t border-rule" />
+                <MenuLanguage />
+                <div className="my-1 border-t border-rule" />
                 <MenuItem onSelect={() => void signOut({ callbackUrl: "/" })}>
-                  <LogOut size={16} /> Sign out
+                  <LogOut size={16} /> {t("menu.signOut")}
                 </MenuItem>
               </>
             )}
@@ -270,18 +288,18 @@ export function TopBar({
       {guildId ? (
         <SectionSwitcher tabs={tabs} isActive={isActive} pathname={pathname} />
       ) : (
-        <nav aria-label="Sections" className="grid grid-cols-2 gap-1 border-t border-rule px-4 py-1.5 min-[440px]:grid-cols-4 lg:hidden">
-          {tabs.map((t) => (
+        <nav aria-label={t("sections")} className="grid grid-cols-2 gap-1 border-t border-rule px-4 py-1.5 min-[440px]:grid-cols-4 lg:hidden">
+          {tabs.map((tab) => (
             <Link
-              key={t.href}
-              href={t.href}
-              aria-current={isActive(t.href) ? "page" : undefined}
+              key={tab.href}
+              href={tab.href}
+              aria-current={isActive(tab.href) ? "page" : undefined}
               className={cx(
                 "flex min-w-0 items-center justify-center rounded-[4px] px-2 py-1.5 text-sm font-semibold transition-colors",
-                isActive(t.href) ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
+                isActive(tab.href) ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
               )}
             >
-              <span className="truncate">{t.label}</span>
+              <span className="truncate">{tab.label}</span>
             </Link>
           ))}
         </nav>
@@ -304,6 +322,7 @@ function SectionSwitcher({
   isActive: (href: string) => unknown;
   pathname: string;
 }) {
+  const t = useTranslations("dash.shell");
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -345,7 +364,7 @@ function SectionSwitcher({
         <Icon size={17} aria-hidden className="shrink-0" />
         <span className="min-w-0 truncate text-[15px] font-semibold">{current.label}</span>
         <span className="ml-auto flex shrink-0 items-center gap-1.5 text-[13px] font-semibold text-ink-2">
-          {open ? "Close" : "All sections"}
+          {open ? t("close") : t("allSections")}
           <ChevronDown size={16} aria-hidden className={cx("transition-transform duration-200 ease-out", open && "rotate-180")} />
         </span>
       </button>
@@ -358,15 +377,15 @@ function SectionSwitcher({
           open ? "visible grid-rows-[1fr] border-b-2 border-ink" : "invisible grid-rows-[0fr]",
         )}
       >
-        <nav aria-label="Sections" className="min-h-0 overflow-hidden">
+        <nav aria-label={t("sections")} className="min-h-0 overflow-hidden">
           <ul className="border-t border-rule px-2 py-1.5">
-            {tabs.map((t) => {
-              const active = Boolean(isActive(t.href));
-              const TabIcon = t.icon;
+            {tabs.map((tab) => {
+              const active = Boolean(isActive(tab.href));
+              const TabIcon = tab.icon;
               return (
-                <li key={t.href}>
+                <li key={tab.href}>
                   <Link
-                    href={t.href}
+                    href={tab.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
                     className={cx(
@@ -376,10 +395,10 @@ function SectionSwitcher({
                   >
                     <TabIcon size={18} aria-hidden className="shrink-0" />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[15px] font-semibold leading-tight">{t.label}</span>
-                      {t.hint ? (
+                      <span className="block text-[15px] font-semibold leading-tight">{tab.label}</span>
+                      {tab.hint ? (
                         <span className={cx("mt-0.5 block truncate text-[13px]", active ? "text-stock/75" : "text-ink-2")}>
-                          {t.hint}
+                          {tab.hint}
                         </span>
                       ) : null}
                     </span>
@@ -391,6 +410,26 @@ function SectionSwitcher({
           </ul>
         </nav>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The language picker as a row of the account menu (the menu opens on every
+ * screen size, so this covers phones too): globe icon, the current language's
+ * own name, a caret. A native <select>, so it stays usable at 320px.
+ */
+function MenuLanguage() {
+  return (
+    <div className="relative flex items-center gap-2.5 px-3 text-sm text-ink transition-colors focus-within:bg-ink focus-within:text-stock hover:bg-ink hover:text-stock">
+      <Languages size={16} aria-hidden className="shrink-0" />
+      <LocaleSwitcher
+        tone="light"
+        showIcon={false}
+        className="flex min-w-0 flex-1"
+        selectClassName="w-full min-w-0 truncate py-2 !ps-0 !pe-6 text-sm focus:outline-none"
+      />
+      <ChevronDown size={14} aria-hidden className="pointer-events-none absolute end-3 shrink-0" />
     </div>
   );
 }

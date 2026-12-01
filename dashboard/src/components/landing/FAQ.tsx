@@ -1,11 +1,13 @@
 "use client";
 
-import { faqs } from "@/data/faq";
-import Link from "next/link";
+import { FAQ_IDS } from "@/data/faq";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { FaDiscord } from "react-icons/fa";
 
 export default function FAQ() {
+  const t = useTranslations("landing.client.faq");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const baseId = useId();
 
@@ -18,10 +20,10 @@ export default function FAQ() {
               id="faq-title"
               className="font-display font-bold text-cream text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.02] tracking-[-0.03em] text-balance"
             >
-              Questions, answered.
+              {t("title")}
             </h2>
             <p className="mt-5 max-w-[24rem] text-lg text-dune leading-relaxed text-pretty">
-              Everything server owners ask before hitting play.
+              {t("subtitle")}
             </p>
 
             <Link
@@ -30,18 +32,18 @@ export default function FAQ() {
               className="mt-8 inline-flex h-11 items-center gap-2 rounded-lg border border-line-strong px-5 text-sm font-semibold text-cream transition-colors hover:border-amber/60"
             >
               <FaDiscord className="h-4 w-4 text-amber" aria-hidden="true" />
-              Join the support server
+              {t("supportCta")}
             </Link>
           </div>
         </div>
 
         <ul className="lg:col-span-8 border-b border-line" role="list">
-          {faqs.map((faq, index) => {
+          {FAQ_IDS.map((id, index) => {
             const open = openIndex === index;
             const buttonId = `${baseId}-q${index}`;
             const panelId = `${baseId}-a${index}`;
             return (
-              <li key={faq.question} className="border-t border-line">
+              <li key={id} className="border-t border-line">
                 <h3 className="m-0">
                   <button
                     id={buttonId}
@@ -51,7 +53,7 @@ export default function FAQ() {
                     aria-controls={panelId}
                     className="group flex w-full items-start justify-between gap-6 py-6 text-left text-lg font-medium text-cream"
                   >
-                    <span className="transition-colors group-hover:text-amber-hot">{faq.question}</span>
+                    <span className="transition-colors group-hover:text-amber-hot">{t(`items.${id}.question`)}</span>
                     <svg
                       className={`mt-1 h-5 w-5 shrink-0 transition-transform duration-300 ${
                         open ? "rotate-45 text-amber" : "text-dust"
@@ -75,7 +77,7 @@ export default function FAQ() {
                   inert={!open}
                 >
                   <div>
-                    <p className="max-w-[62ch] pb-7 pr-11 text-dune leading-relaxed text-pretty">{faq.answer}</p>
+                    <p className="max-w-[62ch] pb-7 pr-11 text-dune leading-relaxed text-pretty">{t(`items.${id}.answer`)}</p>
                   </div>
                 </div>
               </li>

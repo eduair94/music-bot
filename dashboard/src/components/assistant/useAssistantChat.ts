@@ -1,12 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createSseParser, type AssistantEvent, type ErrorCode } from "../../lib/assistant/sse";
 import { MAX_USER_CHARS } from "../../lib/assistant/validate";
 import { addNote, applyEvent, confirmOutcome, contextPath, dropBlankTail, findCard, httpFailure, newId, patchCard, prepareRetry, settleRunning } from "./chatState";
 import { buildOutgoing, confirmNote, cutEnd, loadHistory, saveHistory, type ConfirmCard, type UiMessage } from "./history";
 import { safeHref } from "./markdown";
-import { errorMessage, strings } from "./strings";
+import { errorWait } from "./strings";
 
 export interface ChatError {
   code: ErrorCode | "network";
@@ -35,6 +36,8 @@ const JSON_HEADERS = { "Content-Type": "application/json" };
  */
 export function useAssistantChat(opts: {
   path: string;
+  /** The page's language; sent with every turn so the model answers in it. */
+  locale: string;
   onNavigate: (path: string) => void;
   /**
    * Every stream event of the live turn, for analytics; a `navigate` arrives
@@ -43,6 +46,7 @@ export function useAssistantChat(opts: {
    */
   onEvent?: (event: AssistantEvent) => void;
 }) {
+  const t = useTranslations("assistant");
   const [messages, setMessages] = useState<UiMessage[]>([]);
   const [streaming, setStreaming] = useState(false);
   const [error, setError] = useState<ChatError | null>(null);
@@ -52,13 +56,25 @@ export function useAssistantChat(opts: {
   /** Bumped by every turn and by reset/unmount; a turn that no longer matches stops touching state. */
   const runRef = useRef(0);
   const pathRef = useRef(opts.path);
+  const localeRef = useRef(opts.locale);
   const navigateRef = useRef(opts.onNavigate);
   const eventRef = useRef(opts.onEvent);
   useEffect(() => {
     pathRef.current = opts.path;
+    localeRef.current = opts.locale;
     navigateRef.current = opts.onNavigate;
     eventRef.current = opts.onEvent;
   });
+
+  /** The line shown for a failed turn; a rate limit says how long to wait. */
+  const errorMessage = useCallback(
+    (code: ErrorCode | "network", retryAfterSec?: number) => {
+      const message = t(`errors.${code}`);
+      const wait = errorWait(code, retryAfterSec);
+      return wait ? t("retryIn", { message, wait: t(`wait.${wait.unit}`, { count: wait.count }) }) : message;
+    },
+    [t],
+  );
 
   const report = useCallback((event: AssistantEvent) => {
     try {
@@ -137,7 +153,7 @@ export function useAssistantChat(opts: {
       const res = await fetch("/api/assistant/chat", {
         method: "POST",
         headers: JSON_HEADERS,
-        body: JSON.stringify({ messages: outgoing, context: { path: contextPath(pathRef.current) } }),
+        body: JSON.stringify({ messages: outgoing, context: { path: contextPath(pathRef.current), locale: localeRef.current } }),
         signal: controller.signal,
       });
 
@@ -179,7 +195,7 @@ export function useAssistantChat(opts: {
         persist();
       }
     }
-  }, [commit, persist, report]);
+  }, [commit, errorMessage, persist, report]);
 
   const send = useCallback(
     (text: string) => {
@@ -248,13 +264,13 @@ export function useAssistantChat(opts: {
         } catch {
           // Not JSON: the status alone decides.
         }
-        result = confirmOutcome(res.status, body);
+        result = confirmOutcome(res.status, body, { done: t("confirmDone"), failed: t("confirmFailed") });
       } catch {
-        result = { state: "failed", outcome: strings.confirmNetwork };
+        result = { state: "failed", outcome: t("confirmNetwork") };
       }
       settleCard(messageId, cardId, { state: result.state, outcome: result.outcome });
     },
-    [commit, settleCard],
+    [commit, settleCard, t],
   );
 
   const cancel = useCallback(

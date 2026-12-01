@@ -9,10 +9,10 @@
 import { useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { AlertCircle, Plus, RotateCcw, X } from "lucide-react";
-import { fmtClock } from "@/lib/dash/format";
+import { useFormatter, useTranslations } from "next-intl";
 import { useAssistantLift } from "../../assistant/lift";
-import { SETTINGS_HELP } from "../../onboarding/strings";
 import { Button, cx, Select, Slider, TextInput } from "../ui";
+import type { SectionId } from "./model";
 
 // ── Section frame ────────────────────────────────────────────────────────────
 
@@ -54,7 +54,7 @@ export function SectionFrame({
  * draft: the bar then asks for Save like any other edit.
  */
 export function SectionFooter({
-  title,
+  section,
   dirty,
   error,
   saving,
@@ -65,7 +65,7 @@ export function SectionFooter({
   onReset,
   atRecommended = false,
 }: {
-  title: string;
+  section: SectionId;
   dirty: number;
   error?: string;
   saving: boolean;
@@ -78,6 +78,8 @@ export function SectionFooter({
   /** The draft already holds every recommended value of the section. */
   atRecommended?: boolean;
 }) {
+  const t = useTranslations("settings");
+  const format = useFormatter();
   const live = dirty > 0;
   const ref = useRef<HTMLDivElement>(null);
   // While it sticks to the bottom with Save / Discard, the assistant bubble rises above it.
@@ -98,16 +100,16 @@ export function SectionFooter({
         {error && live ? (
           <p className="flex items-start gap-1.5 font-semibold text-now">
             <AlertCircle size={15} className="mt-px shrink-0" aria-hidden />
-            <span>Fix the field marked above to save.</span>
+            <span>{t("footer.fixField")}</span>
           </p>
         ) : failed && live ? (
           <p className="flex items-start gap-1.5 font-semibold text-now">
             <AlertCircle size={15} className="mt-px shrink-0" aria-hidden />
-            <span>Not saved: {failed}</span>
+            <span>{t("footer.notSaved", { reason: failed })}</span>
           </p>
         ) : live ? (
           <p className="font-semibold text-ink">
-            {dirty} unsaved change{dirty === 1 ? "" : "s"} in {title}
+            {t("footer.unsaved", { count: dirty, section: t(`sections.${section}`) })}
           </p>
         ) : savedAt ? (
           <span
@@ -115,8 +117,8 @@ export function SectionFooter({
             className="stamp-in inline-flex -rotate-2 items-baseline gap-2 rounded-[3px] border-2 border-ink px-2 pb-0.5 pt-1 text-ink"
             style={{ "--sx": "100%", "--sy": "50%" } as React.CSSProperties}
           >
-            <span className="bill text-[17px]">Saved</span>
-            <span className="clock text-[13px]">{fmtClock(savedAt)}</span>
+            <span className="bill text-[17px]">{t("footer.saved")}</span>
+            <span className="clock text-[13px]">{format.dateTime(savedAt, { hour: "2-digit", minute: "2-digit", hour12: false })}</span>
           </span>
         ) : null}
       </div>
@@ -128,7 +130,7 @@ export function SectionFooter({
               variant="ghost"
               size="sm"
               aria-disabled={atRecommended || saving || undefined}
-              title={atRecommended ? SETTINGS_HELP.resetDone : SETTINGS_HELP.reset}
+              title={atRecommended ? t("help.resetDone") : t("help.reset")}
               className="aria-disabled:cursor-default aria-disabled:text-ink-3 aria-disabled:hover:bg-transparent aria-disabled:active:scale-100"
               onClick={() => {
                 if (!atRecommended && !saving) onReset();
@@ -136,17 +138,17 @@ export function SectionFooter({
             >
               <RotateCcw size={14} aria-hidden />
               {/* In the sticky bar on a phone the icon alone keeps Discard and Save on one line. */}
-              <span className={cx(live && "max-sm:sr-only")}>{SETTINGS_HELP.reset}</span>
-              {atRecommended ? <span className="sr-only">: {SETTINGS_HELP.resetDone}</span> : null}
+              <span className={cx(live && "max-sm:sr-only")}>{t("help.reset")}</span>
+              {atRecommended ? <span className="sr-only">: {t("help.resetDone")}</span> : null}
             </Button>
           ) : null}
           {live ? (
             <>
               <Button variant="ghost" size="sm" disabled={saving} onClick={onDiscard}>
-                Discard
+                {t("footer.discard")}
               </Button>
               <Button variant="ink" size="sm" busy={saving} disabled={Boolean(error)} onClick={onSave}>
-                Save {title.toLowerCase()}
+                {t(`save.button.${section}`)}
               </Button>
             </>
           ) : null}
@@ -271,6 +273,7 @@ function grouped(options: ChannelOption[]): [string, ChannelOption[]][] {
 }
 
 export function ChannelOptions({ options }: { options: ChannelOption[] }) {
+  const t = useTranslations("settings.controls");
   const groups = grouped(options);
   if (groups.length === 1 && groups[0][0] === "") {
     return (
@@ -286,7 +289,7 @@ export function ChannelOptions({ options }: { options: ChannelOption[] }) {
   return (
     <>
       {groups.map(([g, opts]) => (
-        <optgroup key={g || "none"} label={g || "No category"}>
+        <optgroup key={g || "none"} label={g || t("noCategory")}>
           {opts.map((o) => (
             <option key={o.id} value={o.id}>
               {o.name}
@@ -306,6 +309,7 @@ export function ChannelSet({
   onChange,
   disabled,
   prefix,
+  name: setName,
   emptyLabel,
   addLabel,
 }: {
@@ -315,22 +319,25 @@ export function ChannelSet({
   onChange: (v: string[]) => void;
   disabled?: boolean;
   prefix: string;
+  /** What one entry is called ("text channel"), for the list's accessible name. */
+  name: string;
   emptyLabel: string;
   addLabel: string;
 }) {
+  const t = useTranslations("settings.controls");
   const byId = new Map(options.map((o) => [o.id, o]));
   const remaining = options.filter((o) => !value.includes(o.id));
   return (
     <div>
       <ul
         className="flex flex-wrap gap-1.5"
-        aria-label={`${addLabel.replace(/^Add /, "")}: ${value.length ? `${value.length} picked` : emptyLabel}`}
+        aria-label={value.length ? t("picked", { name: setName, count: value.length }) : t("pickedNone", { name: setName, empty: emptyLabel })}
       >
         {value.length === 0 ? (
           <li className="dashed rounded-[4px] px-2.5 py-1 text-[13px] font-semibold text-ink-2">{emptyLabel}</li>
         ) : (
           value.map((cid) => {
-            const name = byId.get(cid)?.name ?? `Deleted channel ${cid.slice(-4)}`;
+            const name = byId.get(cid)?.name ?? t("deletedChannel", { id: cid.slice(-4) });
             return (
               <li
                 key={cid}
@@ -344,7 +351,7 @@ export function ChannelSet({
                   type="button"
                   disabled={disabled}
                   onClick={() => onChange(value.filter((v) => v !== cid))}
-                  aria-label={`Remove ${prefix}${name}`}
+                  aria-label={t("remove", { item: `${prefix}${name}` })}
                   className="inline-flex h-7 w-7 items-center justify-center rounded-[3px] text-stock/75 transition-colors hover:bg-stock/15 hover:text-stock disabled:hidden"
                 >
                   <X size={14} />
@@ -364,7 +371,7 @@ export function ChannelSet({
           if (e.target.value) onChange([...value, e.target.value]);
         }}
       >
-        <option value="">{remaining.length ? `${addLabel}…` : "Every channel is picked"}</option>
+        <option value="">{remaining.length ? t("addOption", { label: addLabel }) : t("allPicked")}</option>
         <ChannelOptions options={remaining} />
       </Select>
     </div>
@@ -394,14 +401,15 @@ export function ListAdder({
   disabled?: boolean;
   mono?: boolean;
 }) {
+  const t = useTranslations("settings.controls");
   const [raw, setRaw] = useState("");
   const [error, setError] = useState<string | null>(null);
   const hint = useId();
   const submit = () => {
     if (!raw.trim()) return;
     const r = parse(raw);
-    if (r.error || !r.value) return setError(r.error ?? "That doesn't look right.");
-    if (existing.includes(r.value)) return setError("Already on the list.");
+    if (r.error || !r.value) return setError(r.error ?? t("invalid"));
+    if (existing.includes(r.value)) return setError(t("duplicate"));
     onAdd(r.value);
     setRaw("");
     setError(null);
@@ -459,6 +467,7 @@ export function ChipList({
   disabled?: boolean;
   label: string;
 }) {
+  const t = useTranslations("settings.controls");
   return (
     <ul className="flex flex-wrap gap-1.5" aria-label={label}>
       {items.length === 0 ? (
@@ -474,7 +483,7 @@ export function ChipList({
               type="button"
               disabled={disabled}
               onClick={() => onRemove(v)}
-              aria-label={`Remove ${v}`}
+              aria-label={t("remove", { item: v })}
               className="inline-flex h-7 w-7 items-center justify-center rounded-[3px] text-stock/75 transition-colors hover:bg-stock/15 hover:text-stock disabled:hidden"
             >
               <X size={14} />

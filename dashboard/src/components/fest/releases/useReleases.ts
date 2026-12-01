@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useState } from "react";
 import type { FollowView, PrefsView } from "@/lib/releases";
 import type { ArtistSummary, ReleaseFilters, ReleaseSummary } from "../../../../../shared/releases";
@@ -58,6 +59,7 @@ export function useReleases(demo: boolean): ReleasesApi {
 }
 
 function useLiveReleases(enabled: boolean): ReleasesApi {
+  const t = useTranslations("releases.screen");
   const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
   const [follows, setFollows] = useState<FollowView[]>([]);
@@ -73,7 +75,7 @@ function useLiveReleases(enabled: boolean): ReleasesApi {
       json<PrefsState>("/api/releases/prefs"),
       json<{ items: InboxItem[] }>("/api/releases/inbox?limit=50")
     ]);
-    if (!f.ok || !f.body) setError("Couldn't load the artists you follow");
+    if (!f.ok || !f.body) setError(t("loadError"));
     else {
       setError(null);
       setFollows(f.body.follows);
@@ -82,7 +84,7 @@ function useLiveReleases(enabled: boolean): ReleasesApi {
     if (p.ok && p.body) setPrefsState(p.body);
     if (i.ok && i.body) setInbox(i.body.items);
     setLoading(false);
-  }, [enabled]);
+  }, [enabled, t]);
 
   useEffect(() => {
     void refresh();

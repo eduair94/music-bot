@@ -1,9 +1,9 @@
-import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Pause, Plus, ShieldCheck, User, Volume2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { stage } from "@/lib/dash/stages";
 import type { StageLane, StagePresence } from "@/lib/stage-presence";
-import { ENTRY } from "../../onboarding/strings";
 import { GuildBadge } from "../TopBar";
 import { SetupInviteLink } from "./SetupInviteLink";
 import { cx } from "./styles";
@@ -29,6 +29,8 @@ export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; pre
   const lanes = presence?.lanes ?? [];
   const cols = Math.max(2, Math.min(lanes.length || 1, 4));
   const needsSetup = guild.manage && guild.setUp === false;
+  const t = useTranslations("account.servers.row");
+  const num = (chunks: React.ReactNode) => <span className="clock text-[15px] text-ink">{chunks}</span>;
   return (
     <div className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-4 border-t-2 border-ink px-2 py-5 transition-colors duration-150 hover:bg-paper/80 has-[[data-row-link]:focus-visible]:bg-paper/80 sm:px-3 lg:grid-cols-12 lg:gap-x-8">
       <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-4 lg:col-span-4">
@@ -44,22 +46,17 @@ export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; pre
           <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-ink-2">
             <span className="flex items-center gap-1.5">
               {guild.manage ? <ShieldCheck size={14} aria-hidden /> : <User size={14} aria-hidden />}
-              {guild.manage ? "Manage Server" : "Member"}
+              {guild.manage ? t("manage") : t("member")}
             </span>
-            {presence ? (
-              <span>
-                <span className="clock text-[15px] text-ink">{presence.onAir}</span> on air ·{" "}
-                <span className="clock text-[15px] text-ink">{presence.bench}</span> on the bench
-              </span>
-            ) : null}
+            {presence ? <span>{t.rich("presence", { onAir: presence.onAir, bench: presence.bench, n: num })}</span> : null}
             {needsSetup ? (
               // Above the row's stretched link; dashed because the setup is what's missing.
               <Link
                 href={`/servers/${guild.id}/setup`}
-                aria-label={ENTRY.badgeLabel(guild.name)}
+                aria-label={t("setUpLabel", { name: guild.name })}
                 className="relative z-[2] inline-flex h-6 items-center gap-1 rounded-[3px] border-[1.5px] border-dashed border-ink/60 px-2 text-[12.5px] font-semibold text-ink transition-colors duration-150 hover:border-solid hover:border-ink hover:bg-ink hover:text-stock"
               >
-                {ENTRY.badge} <ArrowRight size={12} aria-hidden />
+                {t("setUp")} <ArrowRight size={12} aria-hidden />
               </Link>
             ) : null}
           </span>
@@ -89,16 +86,17 @@ export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; pre
 }
 
 function Lane({ lane, delay }: { lane: StageLane; delay: number }) {
+  const t = useTranslations("account.servers.lane");
   const s = stage(lane.instance);
   const air = lane.state === "air";
-  const where = lane.channel ?? "Voice";
+  const where = lane.channel ?? t("voice");
   const label = air
-    ? (lane.title ?? `Waiting in ${where}`)
+    ? (lane.title ?? t("waiting", { channel: where }))
     : lane.state === "bench"
-      ? "On the bench"
+      ? t("bench")
       : lane.state === "off"
-        ? "Off air"
-        : "Not in server";
+        ? t("off")
+        : t("out");
 
   return (
     <span
@@ -115,7 +113,11 @@ function Lane({ lane, delay }: { lane: StageLane; delay: number }) {
             ? { background: `color-mix(in srgb, ${s.tint} 70%, transparent)` }
             : undefined
       }
-      title={air && lane.title ? `${lane.title}${lane.author ? ` · ${lane.author}` : ""} · ${lane.name} in ${where}` : undefined}
+      title={
+        air && lane.title
+          ? t("tooltip", { track: `${lane.title}${lane.author ? ` · ${lane.author}` : ""}`, bot: lane.name, channel: where })
+          : undefined
+      }
     >
       {/* The stage's colour rule: solid when it's in the server, grey when it's off air, absent when it isn't there. */}
       <span
@@ -126,7 +128,7 @@ function Lane({ lane, delay }: { lane: StageLane; delay: number }) {
       <span className="flex flex-1 flex-col justify-between gap-2 px-3 pb-3 pt-2">
         <span className={cx("bill line-clamp-2 text-[21px] leading-[0.95]", lane.state === "off" && "text-ink-2", lane.state === "out" && "text-ink-3")}>{label}</span>
         <span className={cx("flex min-w-0 items-center gap-1.5 text-[12.5px] font-semibold", air ? "opacity-90" : lane.state === "out" ? "text-ink-3" : "text-ink-2")}>
-          {air ? lane.paused ? <Pause size={13} aria-label="Paused" className="shrink-0" /> : <Volume2 size={13} aria-hidden className="shrink-0" /> : null}
+          {air ? lane.paused ? <Pause size={13} aria-label={t("paused")} className="shrink-0" /> : <Volume2 size={13} aria-hidden className="shrink-0" /> : null}
           <span className="truncate">{air ? `${lane.name} · ${where}` : lane.name}</span>
         </span>
       </span>
@@ -136,12 +138,13 @@ function Lane({ lane, delay }: { lane: StageLane; delay: number }) {
 
 /** Bypass is in the server but live state couldn't be read (Redis unavailable). */
 function UnknownLane() {
+  const t = useTranslations("account.servers.lane");
   return (
     <span className="col-span-full flex min-h-[88px] min-w-0 flex-col overflow-hidden rounded-[3px] border border-rule sm:col-span-1">
       <span aria-hidden className="h-1.5 shrink-0" style={{ background: stage(1).color }} />
       <span className="flex flex-1 flex-col justify-between gap-2 px-3 pb-3 pt-2">
         <span className="bill text-[21px] leading-[0.95]">Bypass</span>
-        <span className="text-[12.5px] font-semibold text-ink-2">Live state unavailable right now</span>
+        <span className="text-[12.5px] font-semibold text-ink-2">{t("unavailable")}</span>
       </span>
     </span>
   );
@@ -153,11 +156,12 @@ function UnknownLane() {
  * Bypass and offer the extra stages.
  */
 export function InviteTile({ guild, href }: { guild: ServerTile; href: string }) {
+  const t = useTranslations("account.servers.invite");
   return (
     <SetupInviteLink
       guildId={guild.id}
       href={href}
-      aria-label={`Add Bypass to ${guild.name} (opens Discord)`}
+      aria-label={t("tileLabel", { name: guild.name })}
       className="group flex min-w-0 items-center gap-3.5 rounded-[4px] border-[1.5px] border-dashed border-ink/45 px-3 py-3 transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-stock focus-visible:bg-ink focus-visible:text-stock"
     >
       <span className="opacity-80 grayscale transition-[filter,opacity] duration-150 group-hover:opacity-100 group-hover:grayscale-0">
@@ -166,7 +170,7 @@ export function InviteTile({ guild, href }: { guild: ServerTile; href: string })
       <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{guild.name}</span>
       <span className="flex shrink-0 items-center gap-1 text-[13px] font-semibold">
         <Plus size={14} aria-hidden />
-        Add Bypass
+        {t("tileAction")}
         <ArrowUpRight size={14} aria-hidden className="opacity-60" />
       </span>
     </SetupInviteLink>

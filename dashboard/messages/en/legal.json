@@ -1,1 +1,214 @@
-{}
+{
+  "lastUpdated": "Last updated: <time>{date}</time>",
+  "translationNotice": "This translation is provided for convenience. If it differs from the English version, the English version applies.",
+  "newTab": "(opens in a new tab)",
+  "privacy": {
+    "title": "Privacy Policy",
+    "ogTitle": "Bypass Privacy Policy",
+    "description": "What data Bypass and its website collect, which cookies are set, how long data is kept and how to ask for it to be deleted.",
+    "intro": {
+      "heading": "1. Introduction",
+      "body": "Welcome to Bypass Discord Music Bot (\"the Bot\", \"we\", \"us\", or \"our\"). We are committed to protecting your privacy and ensuring transparency about how we handle your data. This Privacy Policy explains what information we collect, how we use it, and your rights regarding your data."
+    },
+    "collect": {
+      "heading": "2. Information We Collect",
+      "lead": "We collect the minimum data needed to provide our services:",
+      "items": {
+        "userIds": "<b>Discord User IDs:</b> to identify users and store preferences",
+        "serverIds": "<b>Discord Server IDs:</b> to store server-specific settings and configuration",
+        "commandUsage": "<b>Command usage data:</b> to improve our services and track feature usage",
+        "playbackHistory": "<b>Music playback history:</b> stored temporarily to power history and recently played",
+        "playlists": "<b>User playlists and collections:</b> created and saved by users voluntarily",
+        "premiumStatus": "<b>Premium status:</b> information about Patreon subscriptions for premium features",
+        "supportJoin": "<b>Support server join:</b> when you sign in to the dashboard, Discord’s “Join servers for you” permission lets us add you to the Bypass support server once; we record that we did so we never add you again after you leave",
+        "privateBotTokens": "<b>Private bot tokens:</b> if you link your own bot (Premium), its token is stored encrypted and used only to run that bot; unlinking deletes it",
+        "connectedAccounts": "<b>Connected YouTube and Spotify accounts:</b> only if you choose to connect one; described in section 7",
+        "analytics": "<b>Website analytics, invite attribution and feedback:</b> described in sections 8, 9 and 10",
+        "assistant": "<b>Site assistant conversations:</b> described in section 11"
+      }
+    },
+    "use": {
+      "heading": "3. How We Use Your Information",
+      "lead": "We use the collected information to:",
+      "items": {
+        "maintain": "Provide and maintain the Bot’s functionality",
+        "preferences": "Store your preferences and settings",
+        "features": "Enable features like playlists, history, and personalized profiles",
+        "premium": "Process premium subscriptions and provide premium features",
+        "improve": "Improve our services and develop new features",
+        "support": "Respond to support requests"
+      }
+    },
+    "storage": {
+      "heading": "4. Data Storage and Security",
+      "body": "Your data is stored using industry-standard encryption and security practices. We use MongoDB for data storage and Redis for caching. Access to data is restricted to authorized personnel only. We do not sell, trade, or rent your personal information to third parties."
+    },
+    "retention": {
+      "heading": "5. Data Retention",
+      "body": "We retain your data for as long as necessary to provide our services. Playback history is retained for a limited period (typically 30 days). User-created playlists and settings are retained until you delete them or request data deletion. Connected YouTube and Spotify accounts are kept until you disconnect them (section 7). Records of site assistant answers are deleted after 30 days (section 11). If you remove the bot from your server, server-specific data may be retained for up to 90 days before automatic deletion."
+    },
+    "thirdParty": {
+      "heading": "6. Third-Party Services",
+      "lead": "Our Bot integrates with third-party services including:",
+      "items": {
+        "discord": "<b>Discord:</b> core platform for bot functionality",
+        "youtube": "<b>YouTube:</b> music playback and search",
+        "youtubeApi": "<b>YouTube API Services (Google):</b> reading your own playlists when you connect your YouTube account (section 7)",
+        "spotify": "<b>Spotify:</b> music search and playlist import",
+        "soundcloud": "<b>SoundCloud:</b> music playback",
+        "patreon": "<b>Patreon:</b> premium subscription management",
+        "lyrics": "<b>Lyrics providers:</b> lyrics and song information",
+        "analytics": "<b>Google Analytics and Microsoft Clarity:</b> website analytics (section 8)",
+        "anthropic": "<b>Anthropic:</b> writes the site assistant’s answers (section 11)",
+        "cloudflare": "<b>Cloudflare:</b> delivers the website and tells us each visitor’s country"
+      },
+      "outro": "These services have their own privacy policies, and we encourage you to review them."
+    },
+    "connected": {
+      "heading": "7. Connected Music Accounts (YouTube and Spotify)",
+      "intro": "Connecting an account is optional. On the dashboard, under Profile → Connections, you can sign in with your YouTube (Google) or Spotify account so the <code>/library</code> command can play or import your own playlists and liked songs. Nothing in this section happens unless you connect an account.",
+      "youtube": "<b>YouTube (Google).</b> We ask Google for one permission, <code>youtube.readonly</code> (“View your YouTube account”). We use it only to:",
+      "youtubeItems": {
+        "channel": "read your channel’s name, ID and picture, to show which account is connected;",
+        "playlists": "list your playlists (including your liked videos) and read the videos in the playlist you pick in <code>/library</code>, so the bot can queue them in your voice channel."
+      },
+      "youtubeNever": "We never upload, post, like, comment, subscribe, edit or delete anything on your YouTube account, and the permission we ask for cannot do any of those things.",
+      "spotify": "<b>Spotify.</b> We ask Spotify for <code>playlist-read-private</code>, <code>playlist-read-collaborative</code>, <code>user-library-read</code> and <code>user-read-private</code>, and use them the same way: to show which account is connected and to read the playlists and saved songs you pick in <code>/library</code>.",
+      "store": "<b>What we store.</b> For each connected account: your Discord user ID, the account’s ID, name and picture, the permissions you granted, and the access and refresh tokens, encrypted with AES-256-GCM. Playlist contents are fetched when you ask for them and are not kept, unless you use <code>/library import</code> to save a copy (song titles and links) as a Bypass playlist, which you can delete at any time.",
+      "never": "<b>What we never do.</b> We do not sell this data, use it for advertising, share it with anyone else, or use it to train AI models. Nobody reads it, except when you ask us to for support, or when the law or the security of the service requires it.",
+      "disconnect": "<b>Disconnecting.</b> Profile → Connections → Disconnect deletes the stored tokens and account details right away. For YouTube it also revokes Bypass’s access at Google. You can also remove access yourself at <google>Google Account permissions</google> or <spotify>Spotify’s Apps page</spotify>.",
+      "googlePolicy": "Bypass’s use and transfer to any other app of information received from Google APIs will adhere to the <policy>Google API Services User Data Policy</policy>, including the Limited Use requirements.",
+      "youtubeTerms": "Bypass uses YouTube API Services. By connecting your YouTube account you also agree to the <terms>YouTube Terms of Service</terms>, and Google handles your data under the <privacy>Google Privacy Policy</privacy>."
+    },
+    "cookies": {
+      "heading": "8. Website Analytics and Cookies",
+      "intro": "The website (music-bot.checkleaked.com, including the dashboard) uses two analytics tools to learn which pages help people find and use Bypass. The bot in Discord does not use them. Visits by the site owner are tagged and excluded from the reports.",
+      "ga": "<b>Google Analytics 4:</b> the pages you visit, clicks on key links (Add to Discord, the support server, Patreon, bot-list votes), your device and browser, and your approximate location. Google Analytics 4 does not store IP addresses. Cookies: <code>_ga</code> and <code>_ga_'<'id></code>, kept up to 2 years. When you are signed in to the dashboard we also send a random code derived from your account, so visits from your devices count as one person; it is never your Discord ID, name or email. See <link>Google’s privacy policy</link>.",
+      "clarity": "<b>Microsoft Clarity:</b> session replays and heatmaps of how the site is used (scrolling, clicks, where the pointer moves). Text typed into form fields is masked, and so is the name and avatar of a signed-in user. Cookies: <code>_clck</code> (1 year), <code>_clsk</code> (1 day) and <code>CLID</code> (1 year, on Clarity’s own domain). See the <link>Microsoft Privacy Statement</link>.",
+      "firstTouch": "<b>First-touch cookie <code>bp_ft</code> (90 days):</b> where you first came from (the campaign tag or the website that linked to us, and the first page you opened), so a later “Add to Discord” click is credited to that source. It is only set when analytics is allowed.",
+      "choice": "<b>Your choice.</b> Visitors from the European Economic Area, the United Kingdom and Switzerland are asked first. Until they accept, Google Analytics runs in its cookieless consent mode and Clarity does not set cookies. To know whether to ask, we read your country from Cloudflare and remember it in your browser for 30 days (<code>bp_geo</code>). Your answer is stored in your browser too (<code>bp_consent</code>). You can change it at any time with “Cookie settings” in the footer; rejecting removes the analytics cookies this site set."
+    },
+    "invites": {
+      "heading": "9. Invite Attribution",
+      "clicks": "When you click “Add to Discord” on the website, we record the link’s source code and campaign, your Google Analytics client ID (only if analytics cookies are allowed) and your country (from Cloudflare). These click records are kept for at most 30 days; daily totals per source are kept for 120 days.",
+      "joins": "When the bot joins a server, we store which source it came from together with the server data we already keep (server ID, name and member count), and send an anonymous “bot added” event to Google Analytics."
+    },
+    "feedback": {
+      "heading": "10. Feedback",
+      "body": "When you send feedback through the website’s feedback form, the satisfaction survey (NPS) or <code>/feedback</code> in Discord, we store the message, the contact details you choose to add (optional), whether we may quote it publicly, your Discord ID and username when you are signed in or send it from Discord, the page or command it was sent from, and your country. Feedback is forwarded to a private staff channel in our Discord support server, kept until it is handled, and deleted on request. If you allow quoting, we may show the message on the Bypass website without your username or server name; we take it down when you ask."
+    },
+    "assistant": {
+      "heading": "11. Site Assistant",
+      "intro": "The website has an AI assistant (the chat button in the corner and the <page>assistant page</page>). When you write to it, your recent messages in that conversation and the page you are on are sent to Anthropic, whose Claude models write the answers. See <link>Anthropic’s privacy policy</link>.",
+      "signedIn": "When you are signed in, the assistant can look up your servers, their player, settings and permission rules, and your playlists to answer you. Anything it does runs with your own Discord permissions: it can only do what you could do yourself in the dashboard. Player controls such as skip or volume run straight away; changes to settings or permission rules, renaming or deleting a playlist, removing songs from one, and stopping or clearing the queue wait until you press Confirm.",
+      "records": "For each answer we keep a record of the time, whether you were signed in, a code derived from your Discord account (never your Discord ID), the page, which actions ran and whether they worked, the server an action was for, and how much the answer cost. These records are deleted after 30 days. We do not store what you write. Only while a debugging setting is switched on to investigate a problem do we also store the last message you sent, cut to 500 characters and with email addresses and long numbers removed; those records are deleted after 30 days too.",
+      "browser": "The conversation itself stays in your browser (session storage, cleared when you close the tab) so it follows you from page to page; “New chat” clears it."
+    },
+    "rights": {
+      "heading": "12. Your Rights",
+      "lead": "You have the right to:",
+      "items": {
+        "access": "Access your personal data stored by the Bot",
+        "correction": "Request correction of inaccurate data",
+        "deletion": "Request deletion of your data",
+        "export": "Export your data in a portable format",
+        "optOut": "Opt out of data collection where applicable, including website analytics (“Cookie settings”)"
+      },
+      "outro": "To exercise these rights, contact us through our Discord support server."
+    },
+    "children": {
+      "heading": "13. Children’s Privacy",
+      "body": "Our Bot is not intended for users under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have collected such information, please contact us immediately."
+    },
+    "changes": {
+      "heading": "14. Changes to This Policy",
+      "body": "We may update this Privacy Policy from time to time. We will notify users of any significant changes through our Discord support server or the Bot itself. Continued use of the Bot after changes constitutes acceptance of the updated policy."
+    },
+    "contact": {
+      "heading": "15. Contact Us",
+      "body": "If you have any questions about this Privacy Policy or our data practices, contact us through our Discord support server or open an issue on our GitHub repository."
+    }
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "ogTitle": "Bypass Terms of Service",
+    "description": "Terms of Service for the Bypass Discord music bot: acceptable use, premium subscriptions via Patreon, user content, and liability.",
+    "acceptance": {
+      "heading": "1. Acceptance of Terms",
+      "body": "By inviting Bypass Discord Music Bot (\"the Bot\") to your Discord server or using its features, you agree to be bound by these Terms of Service (\"Terms\"). If you do not agree to these Terms, please do not use the Bot."
+    },
+    "service": {
+      "heading": "2. Description of Service",
+      "body": "Bypass is a Discord music bot that provides music playback, queue management, audio filters, and various utility features. The Bot allows users to play music from platforms like YouTube, Spotify, and SoundCloud within Discord voice channels."
+    },
+    "eligibility": {
+      "heading": "3. Eligibility",
+      "body": "You must be at least 13 years old to use the Bot. By using the Bot, you represent that you meet this age requirement and have the authority to agree to these Terms. If you are using the Bot on behalf of an organization, you represent that you have the authority to bind that organization to these Terms."
+    },
+    "acceptableUse": {
+      "heading": "4. Acceptable Use",
+      "lead": "You agree to use the Bot in accordance with Discord’s Terms of Service and Community Guidelines. You must not:",
+      "items": {
+        "illegal": "Use the Bot for any illegal or unauthorized purpose",
+        "exploit": "Attempt to exploit, hack, or disrupt the Bot’s services",
+        "automation": "Use automated systems or scripts to abuse the Bot",
+        "rateLimits": "Attempt to circumvent rate limits or restrictions",
+        "harass": "Use the Bot to harass, spam, or harm other users",
+        "ip": "Violate intellectual property rights or third-party platforms’ terms of service",
+        "content": "Share or distribute content that is illegal, harmful, or inappropriate",
+        "resell": "Resell or commercially exploit the Bot’s services without authorization"
+      }
+    },
+    "premium": {
+      "heading": "5. Premium Services",
+      "lead": "Bypass offers premium features through Patreon subscriptions. By subscribing to premium:",
+      "items": {
+        "patreonTerms": "You agree to Patreon’s Terms of Service",
+        "asIs": "Premium features are provided \"as is\" and may change over time",
+        "refunds": "Refunds are subject to Patreon’s refund policy",
+        "linkedOnly": "Premium benefits apply to linked servers only",
+        "revoke": "We reserve the right to revoke premium access for Terms violations"
+      }
+    },
+    "userContent": {
+      "heading": "6. User Content",
+      "body": "You retain ownership of content you create using the Bot (such as playlists and collections). However, by creating content, you grant us a license to store and display that content as necessary to provide our services. You are responsible for ensuring you have the right to use any music or content you play through the Bot."
+    },
+    "ip": {
+      "heading": "7. Intellectual Property",
+      "body": "The Bot, including its code, design, and features, is the intellectual property of the development team. The Bot is open source under its respective license. Music content played through the Bot belongs to its respective copyright holders. We do not claim ownership of any third-party content."
+    },
+    "thirdParty": {
+      "heading": "8. Third-Party Services",
+      "body": "The Bot integrates with third-party services (Discord, YouTube, Spotify, SoundCloud, etc.). Your use of these services is subject to their respective terms of service. We are not responsible for the availability, content, or policies of these third-party services."
+    },
+    "warranties": {
+      "heading": "9. Disclaimer of Warranties",
+      "body": "THE BOT IS PROVIDED \"AS IS\" AND \"AS AVAILABLE\" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED. WE DO NOT GUARANTEE THAT THE BOT WILL BE UNINTERRUPTED, SECURE, OR ERROR-FREE. WE ARE NOT RESPONSIBLE FOR ANY INTERRUPTIONS, DELAYS, OR PERFORMANCE ISSUES."
+    },
+    "liability": {
+      "heading": "10. Limitation of Liability",
+      "body": "TO THE MAXIMUM EXTENT PERMITTED BY LAW, WE SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING BUT NOT LIMITED TO LOSS OF PROFITS, DATA, USE, OR GOODWILL, ARISING OUT OF OR IN CONNECTION WITH YOUR USE OF THE BOT."
+    },
+    "modifications": {
+      "heading": "11. Modifications to Service",
+      "body": "We reserve the right to modify, suspend, or discontinue the Bot (or any part of it) at any time with or without notice. We may also update features, add new features, or remove existing features at our discretion."
+    },
+    "termination": {
+      "heading": "12. Termination",
+      "body": "We reserve the right to terminate or restrict your access to the Bot at any time, for any reason, including but not limited to violation of these Terms. Upon termination, your right to use the Bot will immediately cease."
+    },
+    "changes": {
+      "heading": "13. Changes to Terms",
+      "body": "We may update these Terms from time to time. We will notify users of significant changes through our Discord support server or the Bot. Continued use of the Bot after changes constitutes acceptance of the updated Terms."
+    },
+    "law": {
+      "heading": "14. Governing Law",
+      "body": "These Terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law principles."
+    },
+    "contact": {
+      "heading": "15. Contact",
+      "body": "If you have any questions about these Terms of Service, contact us through our Discord support server or open an issue on our GitHub repository."
+    }
+  }
+}

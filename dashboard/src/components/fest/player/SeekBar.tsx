@@ -5,6 +5,7 @@
  * the thumb; the seek is sent once, on release. Arrow keys jump 10 s.
  */
 import { useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useTicker } from "@/lib/dash/live";
 import { fmtMs } from "@/lib/dash/format";
 import { cx } from "../ui";
@@ -30,6 +31,7 @@ export function SeekBar({
   paused: boolean;
   title: string;
 }) {
+  const t = useTranslations("player.seek");
   const now = useTicker(250);
   const bar = useRef<HTMLDivElement>(null);
   const dragRef = useRef<number | null>(null);
@@ -57,15 +59,15 @@ export function SeekBar({
         ref={bar}
         role="slider"
         tabIndex={0}
-        aria-label={`Position in ${title}`}
+        aria-label={t("label", { title })}
         aria-valuemin={0}
         aria-valuemax={Math.round(duration / 1000)}
         aria-valuenow={Math.round(pos / 1000)}
-        aria-valuetext={live ? "Live stream" : `${fmtMs(pos)} of ${fmtMs(duration)}`}
+        aria-valuetext={live ? t("liveStream") : t("valueText", { position: fmtMs(pos), duration: fmtMs(duration) })}
         aria-disabled={locked || undefined}
         aria-describedby={gate.ok ? undefined : LOCK_NOTE_ID}
         aria-keyshortcuts="ArrowLeft ArrowRight"
-        title={!gate.ok ? gate.reason : live ? "Live stream, there is nothing to seek" : undefined}
+        title={!gate.ok ? gate.reason : live ? t("liveNoSeek") : undefined}
         onPointerDown={(e) => {
           if (locked || e.button !== 0) return;
           e.preventDefault();
@@ -124,9 +126,9 @@ export function SeekBar({
       <div className="flex items-baseline justify-between gap-3">
         <span className="clock text-[18px] leading-none">
           {fmtMs(pos)}
-          {paused ? <span className="ml-2 text-[13px] tracking-wide text-ink-2">PAUSED</span> : null}
+          {paused ? <span className="ml-2 text-[13px] tracking-wide text-ink-2">{t("paused")}</span> : null}
         </span>
-        <span className="clock text-[18px] leading-none text-ink-3">{live ? "LIVE" : fmtMs(duration)}</span>
+        <span className="clock text-[18px] leading-none text-ink-3">{live ? t("live") : fmtMs(duration)}</span>
       </div>
     </div>
   );

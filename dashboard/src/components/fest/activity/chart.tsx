@@ -35,13 +35,9 @@ export function niceScale(max: number, target = 4): { top: number; ticks: number
   return { top, ticks };
 }
 
-/** "2026-11-27" → a local Date at noon (avoids the UTC-midnight day shift). */
+/** "2026-11-27" → a local Date at noon (avoids the UTC-midnight day shift). Formatted by `useDashFormat().day`. */
 export function dayDate(key: string): Date {
   return new Date(`${key}T12:00:00`);
-}
-
-export function fmtDay(key: string, opts: Intl.DateTimeFormatOptions = { weekday: "short", day: "numeric", month: "short" }): string {
-  return dayDate(key).toLocaleDateString(undefined, opts);
 }
 
 /** Local and UTC keys for today, so the series' last day matches either way it was bucketed. */

@@ -5,10 +5,11 @@
  * Bypass 2 blue, Bypass 3 yellow…) through the Activity charts and lists;
  * sources and everything else stay in ink.
  */
-import { fmtCount } from "@/lib/dash/format";
+import { useTranslations } from "next-intl";
 import { stage, stageName } from "@/lib/dash/stages";
 import type { InstanceSplit } from "@/lib/dash/types";
 import { cx } from "../ui";
+import { useDashFormat } from "./format";
 
 /** Instances with plays in a split, in stage order (colour follows the bot, never its rank). */
 export function instancesIn(split: InstanceSplit | undefined): number[] {
@@ -43,15 +44,17 @@ export function StageChip({ instance, title, className }: { instance: number; ti
 
 /** Stage swatches with each bot's plays: the key for the stacked chart. */
 export function StageLegend({ split, className }: { split: InstanceSplit; className?: string }) {
+  const t = useTranslations("activity.stages");
+  const fmt = useDashFormat();
   const list = instancesIn(split);
   if (!list.length) return null;
   return (
-    <ul className={cx("flex flex-wrap items-center gap-x-4 gap-y-1.5", className)} aria-label="Plays by stage">
+    <ul className={cx("flex flex-wrap items-center gap-x-4 gap-y-1.5", className)} aria-label={t("legend")}>
       {list.map((n) => (
         <li key={n} className="flex items-center gap-1.5 text-[13.5px]">
           <span aria-hidden className="h-3 w-3 shrink-0 rounded-[2px]" style={{ background: stage(n).color }} />
           <span className="font-semibold">{stageName(n)}</span>
-          <span className="clock text-[14px] text-ink-2">{fmtCount(split[String(n)] ?? 0)}</span>
+          <span className="clock text-[14px] text-ink-2">{fmt.count(split[String(n)] ?? 0)}</span>
         </li>
       ))}
     </ul>

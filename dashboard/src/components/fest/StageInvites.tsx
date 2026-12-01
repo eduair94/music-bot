@@ -10,12 +10,14 @@
  * Invite links are used exactly as GET /fleet returns them (they pre-select
  * this server).
  */
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { DEMO_INVITE_EVENT, isDemo } from "@/lib/dash/demo";
 import { useGuildLive } from "@/lib/dash/live";
 import { stage } from "@/lib/dash/stages";
 import type { Fleet, FleetInstance } from "@/lib/dash/types";
+import { useDashFormat } from "@/lib/dash/useFormat";
 import { Button, cx } from "./ui";
 
 /** How often the bill is re-read while a run waits on Discord. */
@@ -32,12 +34,6 @@ export function invitableStages(fleet: Fleet | null): FleetInstance[] {
   return fleet.instances
     .filter((i) => !i.inGuild && Boolean(i.applicationId) && Boolean(i.inviteUrl) && (!i.premium || fleet.limits.premiumActive))
     .sort((a, b) => a.instance - b.instance);
-}
-
-/** "Bypass 2", "Bypass 2 and Bypass 3", "Bypass 2, Bypass 3 and Bypass 4". */
-export function nameList(names: string[]): string {
-  if (names.length <= 1) return names[0] ?? "";
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
 // ── The Discord window ──────────────────────────────────────────────────────
@@ -278,6 +274,8 @@ function readDismissed(guildId: string): number[] {
  */
 export function StageInvites({ flow }: { flow: StageInviteFlow }) {
   const { fleet, me, arrived, guildId } = useGuildLive();
+  const t = useTranslations("dash.invites.banner");
+  const fmt = useDashFormat();
   const [dismissed, setDismissed] = useState<number[] | null>(null);
   const [setup, setSetup] = useState(false);
   /** The "Bypass just arrived" prompt was answered (started or dismissed). */
@@ -329,18 +327,18 @@ export function StageInvites({ flow }: { flow: StageInviteFlow }) {
   const welcome = (arrived || setup) && !welcomed;
   if (!welcome && missing.every((i) => dismissed.includes(i.instance))) return null;
 
-  const names = missing.map((i) => i.name);
+  const names = fmt.list(missing.map((i) => i.name));
   const inServer = fleet.instances.filter((i) => i.inGuild).length;
   const channels = inServer + missing.length;
-  const one = missing.length === 1;
-  const title = welcome ? "Bypass is on the bill" : one ? "1 empty stage" : `${missing.length} empty stages`;
-  const body = welcome
-    ? `Add ${nameList(names)} too and ${fleet.guild.name} can play music in up to ${channels} voice channels at once. Discord adds one bot at a time; this walks you through ${one ? "it" : "each one"}.`
-    : `${nameList(names)} ${one ? "isn't" : "aren't"} in ${fleet.guild.name} yet. Each extra Bypass plays in its own voice channel, at the same time as the others.`;
+  const count = missing.length;
+  const one = count === 1;
+  const server = fleet.guild.name;
+  const title = welcome ? t("welcomeTitle") : t("emptyStages", { count });
+  const body = welcome ? t("welcomeBody", { names, server, channels, count }) : t("body", { names, server, count });
 
   return (
     <section
-      aria-label="Missing stages"
+      aria-label={t("label")}
       data-tour="fleet.invite"
       className="relative mx-4 mb-3 grid gap-x-6 gap-y-3 rounded-[4px] border-[1.5px] border-dashed border-ink/50 bg-paper/50 p-3.5 pr-11 sm:mx-6 sm:p-4 sm:pr-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
     >
@@ -349,7 +347,7 @@ export function StageInvites({ flow }: { flow: StageInviteFlow }) {
         <p className="mt-1.5 max-w-[68ch] text-[14px] leading-snug text-ink-2">{body}</p>
       </div>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        <ul className="flex flex-wrap gap-2" aria-label="Not in this server">
+        <ul className="flex flex-wrap gap-2" aria-label={t("notInServer")}>
           {missing.map((i) => (
             <li key={i.instance}>
               <StageTicket inst={i} state="pending" compact />
@@ -364,14 +362,14 @@ export function StageInvites({ flow }: { flow: StageInviteFlow }) {
           }}
           className="max-sm:w-full"
         >
-          {one ? `Add ${missing[0].name}` : "Add the missing stages"} <ArrowUpRight size={15} aria-hidden />
+          {one ? t("addOne", { name: missing[0].name }) : t("addAll")} <ArrowUpRight size={15} aria-hidden />
         </Button>
       </div>
       <button
         type="button"
         onClick={settle}
-        aria-label={welcome ? "Not now" : "Hide until another stage is missing"}
-        title={welcome ? "Not now" : "Hide"}
+        aria-label={welcome ? t("notNow") : t("hideLabel")}
+        title={welcome ? t("notNow") : t("hide")}
         className="absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-[4px] text-ink-2 transition-colors hover:bg-ink/[0.06] hover:text-ink"
       >
         <X size={16} aria-hidden />
@@ -397,9 +395,10 @@ function StageTicket({
   /** The current bot's Discord window is open (otherwise it waits on a click). */
   live?: boolean;
 }) {
+  const t = useTranslations("dash.invites.ticket");
   const s = stage(inst.instance);
   const added = state === "added";
-  const label = { pending: "Not in yet", current: live ? "In Discord now" : "Up next", added: "In the server", skipped: "Skipped" }[state];
+  const label = { pending: t("pending"), current: live ? t("live") : t("next"), added: t("added"), skipped: t("skipped") }[state];
   return (
     <div
       aria-current={state === "current" ? "step" : undefined}
@@ -435,6 +434,8 @@ function StageTicket({
 }
 
 function InviteRun({ flow, guildName, onClose }: { flow: StageInviteFlow; guildName: string; onClose: () => void }) {
+  const t = useTranslations("dash.invites.run");
+  const fmt = useDashFormat();
   const run = flow.run!;
   const total = run.queue.length;
   const cur = run.current !== null ? flow.instanceOf(run.current) : undefined;
@@ -451,24 +452,25 @@ function InviteRun({ flow, guildName, onClose }: { flow: StageInviteFlow; guildN
   const addedNames = run.added.map((n) => flow.instanceOf(n)?.name ?? `Bypass ${n}`);
   const skippedNames = run.skipped.map((n) => flow.instanceOf(n)?.name ?? `Bypass ${n}`);
 
+  const name = cur?.name ?? "";
   let status: string;
   if (done) {
     status = run.added.length
-      ? `${nameList(addedNames)} ${run.added.length === 1 ? "is" : "are"} in ${guildName}. One /play still covers every stage.`
-      : `Nothing was added to ${guildName}.`;
-    if (run.skipped.length) status += ` ${nameList(skippedNames)} ${run.skipped.length === 1 ? "was" : "were"} skipped; invite ${run.skipped.length === 1 ? "it" : "them"} from the bill any time.`;
+      ? t("doneAdded", { names: fmt.list(addedNames), count: run.added.length, server: guildName })
+      : t("doneNone", { server: guildName });
+    if (run.skipped.length) status += ` ${t("doneSkipped", { names: fmt.list(skippedNames), count: run.skipped.length })}`;
   } else if (stalled) {
-    status = `Stopped checking for ${cur?.name} after a long wait. Check again once it's authorized, or skip it.`;
+    status = t("stalled", { name });
   } else if (run.phase === "blocked") {
-    status = `Your browser blocked the Discord window. Open it with the button, authorize ${cur?.name}, and this page moves on by itself.`;
+    status = t("blocked", { name });
   } else if (run.phase === "ready") {
-    status = `${lastAdded ? `${lastAdded.name} is in. ` : ""}Next: ${cur?.name}.`;
+    status = lastAdded ? t("lastInNext", { last: lastAdded.name, name }) : t("next", { name });
   } else if (checking) {
-    status = `The Discord window closed. Checking whether ${cur?.name} is in…`;
+    status = t("checking", { name });
   } else if (closed) {
-    status = `The Discord window closed before ${cur?.name} arrived.`;
+    status = t("closed", { name });
   } else {
-    status = `Authorize ${cur?.name} in the Discord ${run.tracked ? "window" : "tab"}. This page moves on by itself once it's in ${guildName}.`;
+    status = t("waiting", { name, where: run.tracked ? "window" : "tab", server: guildName });
   }
 
   return (
@@ -478,31 +480,31 @@ function InviteRun({ flow, guildName, onClose }: { flow: StageInviteFlow; guildN
           {done
             ? run.added.length === total
               ? total === 1
-                ? `${addedNames[0]} added`
-                : "All stages added"
-              : `${run.added.length} of ${total} added`
+                ? t("titleOneAdded", { name: addedNames[0] })
+                : t("titleAllAdded")
+              : t("titleSomeAdded", { added: run.added.length, total })
             : total === 1
-              ? `Adding ${cur?.name}`
-              : "Adding stages"}
+              ? t("titleAddingOne", { name })
+              : t("titleAdding")}
         </h2>
         {!done && total > 1 ? (
           <p className="text-[14px] font-semibold text-ink-2">
             <span className="max-sm:hidden">{cur?.name} · </span>
-            <span className="clock text-[17px] text-ink">{step}</span> of <span className="clock text-[17px] text-ink">{total}</span>
+            {t.rich("step", { step, total, n: (chunks) => <span className="clock text-[17px] text-ink">{chunks}</span> })}
           </p>
         ) : null}
         <Button variant={done ? "ink" : "ghost"} size="sm" className="ml-auto" onClick={onClose}>
           {done ? (
-            "Done"
+            t("done")
           ) : (
             <>
-              <X size={14} aria-hidden /> Stop
+              <X size={14} aria-hidden /> {t("stop")}
             </>
           )}
         </Button>
       </div>
 
-      <ol className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" aria-label="Stages to add">
+      <ol className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap" aria-label={t("listLabel")}>
         {run.queue.map((n) => {
           const inst = flow.instanceOf(n);
           return inst ? (
@@ -530,23 +532,23 @@ function InviteRun({ flow, guildName, onClose }: { flow: StageInviteFlow; guildN
               }}
               className="inline-flex h-8 items-center gap-1.5 rounded-[4px] bg-ink px-3 text-[13px] font-semibold text-stock transition-colors hover:bg-ink-2"
             >
-              Open Discord for {cur.name} <ArrowUpRight size={14} aria-hidden />
+              {t("openFor", { name: cur.name })} <ArrowUpRight size={14} aria-hidden />
             </a>
           ) : stalled ? (
             <Button size="sm" variant="ink" onClick={flow.resume}>
-              Check again
+              {t("checkAgain")}
             </Button>
           ) : run.phase === "ready" || (closed && !checking) ? (
             <Button size="sm" variant="ink" onClick={flow.reopen}>
-              {run.phase === "ready" ? `Open Discord for ${cur.name}` : "Open Discord again"} <ArrowUpRight size={14} aria-hidden />
+              {run.phase === "ready" ? t("openFor", { name: cur.name }) : t("openAgain")} <ArrowUpRight size={14} aria-hidden />
             </Button>
           ) : (
             <Button size="sm" variant="outline" onClick={flow.reopen}>
-              Open Discord again <ArrowUpRight size={14} aria-hidden />
+              {t("openAgain")} <ArrowUpRight size={14} aria-hidden />
             </Button>
           )}
           <Button size="sm" variant="ghost" onClick={flow.skip}>
-            Skip {cur.name}
+            {t("skip", { name: cur.name })}
           </Button>
         </div>
       ) : null}

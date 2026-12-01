@@ -4,67 +4,89 @@
  */
 
 import AutoRefresh from "@/components/landing/AutoRefresh";
+import { compactNumber } from "@/components/landing/numbers";
 import SectionHeader from "@/components/landing/SectionHeader";
+import { Link } from "@/i18n/navigation";
+import { LOCALE_INFO, type Locale } from "@/i18n/locales";
+import { localizedPath, pageAlternates } from "@/i18n/seo";
 import { getPublicStats } from "@/lib/public-stats";
-import { compactCount, type PlayerState, type PublicStats, uptimeLabel } from "@/lib/public-stats-shape";
+import { type PlayerState, type PublicStats } from "@/lib/public-stats-shape";
 import { GITHUB_ISSUES_URL } from "@/lib/site";
 import { Metadata } from "next";
-import Link from "next/link";
+import { getFormatter, getTranslations, setRequestLocale } from "next-intl/server";
 import { FaDiscord } from "react-icons/fa";
 import { social } from "@/lib/seo";
 
 export const revalidate = 30;
 
-const description =
-  "Live status of the Bypass Discord music bot: which players are online, gateway latency, uptime, and how many servers each one is in.";
+type Props = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  title: "Status",
-  description,
-  alternates: { canonical: "/status" },
-  ...social({ title: "Bypass status", description, url: "/status" }),
-};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: "landing.status.meta" });
+  const description = t("description");
+  const card = social({ locale, title: t("ogTitle"), description, url: localizedPath(locale, "/status") });
+  return {
+    title: t("title"),
+    description,
+    alternates: pageAlternates(locale, "/status"),
+    ...card,
+    openGraph: { ...card.openGraph, locale: LOCALE_INFO[locale].og },
+  };
+}
 
-const STATE_LABEL: Record<PlayerState, string> = { online: "Online", stale: "Late", offline: "Offline" };
 const LED: Record<PlayerState, string> = { online: "led", stale: "led led--amber", offline: "led led--off" };
 
-const timeFormat = new Intl.DateTimeFormat("en-GB", {
-  hour: "2-digit",
-  minute: "2-digit",
-  second: "2-digit",
-  timeZone: "UTC",
-});
+type StatusT = Awaited<ReturnType<typeof getTranslations<"landing.status">>>;
 
-function headline(stats: PublicStats | null): string {
-  if (!stats) return "Status unavailable.";
+function headline(t: StatusT, stats: PublicStats | null): string {
+  if (!stats) return t("headline.unavailable");
   const total = stats.players.length;
-  if (stats.online === total) return total === 1 ? "Bypass is online." : "All players are online.";
-  if (stats.online === 0) return "Bypass is offline.";
-  return `${stats.online} of ${total} players are online.`;
+  if (stats.online === total) return total === 1 ? t("headline.online") : t("headline.allOnline");
+  if (stats.online === 0) return t("headline.offline");
+  return t("headline.partial", { online: stats.online, total });
 }
 
-/** ", on Nov 28, 2026" for the record's note; empty when unknown. */
-function peakDate(iso: string | null): string {
-  if (!iso) return "";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "";
-  return `, on ${d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}`;
+function ago(t: StatusT, sec: number | null): string {
+  if (sec === null) return t("ago.never");
+  if (sec < 60) return t("ago.seconds", { count: sec });
+  if (sec < 3600) return t("ago.minutes", { count: Math.floor(sec / 60) });
+  return t("ago.hours", { count: Math.floor(sec / 3600) });
 }
 
-function ago(sec: number | null): string {
-  if (sec === null) return "never";
-  if (sec < 60) return `${sec}s ago`;
-  if (sec < 3600) return `${Math.floor(sec / 60)}m ago`;
-  return `${Math.floor(sec / 3600)}h ago`;
+/** "3d 4h", "5h 12m", "8m": time since an ISO instant (uptimeLabel, translated units). */
+function uptime(t: StatusT, startedAt: string | null, now: number): string {
+  if (!startedAt) return "—";
+  const sec = Math.max(0, Math.floor((now - Date.parse(startedAt)) / 1000));
+  const days = Math.floor(sec / 86400);
+  const hours = Math.floor((sec % 86400) / 3600);
+  const minutes = Math.floor((sec % 3600) / 60);
+  if (days > 0) return t("uptime.days", { days, hours });
+  if (hours > 0) return t("uptime.hours", { hours, minutes });
+  return t("uptime.minutes", { minutes });
 }
 
 const th = "console-label px-4 py-3 font-normal whitespace-nowrap";
 const td = "px-4 py-3.5 whitespace-nowrap";
 const num = "font-mono tabular-nums";
 
-export default async function StatusPage() {
+export default async function StatusPage({ params }: Props) {
+  const locale = (await params).locale as Locale;
+  setRequestLocale(locale);
+  const t = await getTranslations("landing.status");
+  const tl = await getTranslations("landing");
+  const format = await getFormatter();
   const stats = await getPublicStats();
   const now = stats ? Date.parse(stats.generatedAt) : Date.now();
+  const compact = (n: number) => compactNumber(format, n);
+
+  /** ", on Nov 28, 2026" for the record's note; without the date when unknown. */
+  const recordNote = (iso: string | null) => {
+    const d = iso ? new Date(iso) : null;
+    if (!d || Number.isNaN(d.getTime())) return t("reach.record.note");
+    const date = format.dateTime(d, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return t("reach.record.noteDated", { date });
+  };
 
   return (
     <div className="pt-18">
@@ -75,33 +97,36 @@ export default async function StatusPage() {
           <SectionHeader
             as="h1"
             id="status-title"
-            title={headline(stats)}
+            title={headline(t, stats)}
             lede={
-              stats ? (
-                <>
-                  Each player sends a heartbeat every 20 seconds. One that misses them for 90 seconds shows as late, after
-                  10 minutes as offline. Updated <span className={`${num} text-cream`}>{timeFormat.format(now)}</span>{" "}
-                  UTC, refreshes every 30 seconds.
-                </>
-              ) : (
-                "This page can't reach the bots' telemetry right now. That is usually the website, not the bot. Ask in the support server if music has stopped."
-              )
+              stats
+                ? t.rich("lede", {
+                    time: format.dateTime(now, {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      second: "2-digit",
+                      hourCycle: "h23",
+                      timeZone: "UTC",
+                    }),
+                    num: (chunks) => <span className={`${num} text-cream`}>{chunks}</span>,
+                  })
+                : t("ledeUnavailable")
             }
           />
 
           {stats && (
             <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
               <table className="w-full text-left text-sm">
-                <caption className="sr-only">Bypass players and their live status</caption>
+                <caption className="sr-only">{t("caption")}</caption>
                 <thead className="border-b border-line">
                   <tr>
-                    <th scope="col" className={th}>Player</th>
-                    <th scope="col" className={th}>Status</th>
-                    <th scope="col" className={`${th} text-right`}>Latency</th>
-                    <th scope="col" className={`${th} text-right`}>Servers</th>
-                    <th scope="col" className={`${th} text-right`}>Playing</th>
-                    <th scope="col" className={`${th} text-right`}>Running for</th>
-                    <th scope="col" className={`${th} text-right`}>Last heartbeat</th>
+                    <th scope="col" className={th}>{t("columns.player")}</th>
+                    <th scope="col" className={th}>{t("columns.status")}</th>
+                    <th scope="col" className={`${th} text-right`}>{t("columns.latency")}</th>
+                    <th scope="col" className={`${th} text-right`}>{t("columns.servers")}</th>
+                    <th scope="col" className={`${th} text-right`}>{t("columns.playing")}</th>
+                    <th scope="col" className={`${th} text-right`}>{t("columns.runningFor")}</th>
+                    <th scope="col" className={`${th} text-right`}>{t("columns.lastHeartbeat")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line">
@@ -111,16 +136,18 @@ export default async function StatusPage() {
                       <td className={td}>
                         <span className="inline-flex items-center gap-2.5 text-dune">
                           <span className={LED[p.state]} aria-hidden="true" />
-                          {STATE_LABEL[p.state]}
+                          {t(`states.${p.state}`)}
                         </span>
                       </td>
-                      <td className={`${td} ${num} text-right text-dune`}>{p.pingMs === null ? "—" : `${p.pingMs} ms`}</td>
-                      <td className={`${td} ${num} text-right text-dune`}>{compactCount(p.servers)}</td>
+                      <td className={`${td} ${num} text-right text-dune`}>
+                        {p.pingMs === null ? "—" : t("latency", { ms: p.pingMs })}
+                      </td>
+                      <td className={`${td} ${num} text-right text-dune`}>{compact(p.servers)}</td>
                       <td className={`${td} ${num} text-right text-dune`}>{p.state === "online" ? p.playing : "—"}</td>
                       <td className={`${td} ${num} text-right text-dune`}>
-                        {p.state === "offline" ? "—" : uptimeLabel(p.startedAt, now)}
+                        {p.state === "offline" ? "—" : uptime(t, p.startedAt, now)}
                       </td>
-                      <td className={`${td} ${num} text-right text-dune`}>{ago(p.lastSeenSec)}</td>
+                      <td className={`${td} ${num} text-right text-dune`}>{ago(t, p.lastSeenSec)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -134,41 +161,58 @@ export default async function StatusPage() {
         <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="reach-title">
           <div className="shell">
             <h2 id="reach-title" className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-cream">
-              Reach
+              {t("reach.title")}
             </h2>
             <dl className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {[
-                { label: "Servers", value: stats.servers, note: "Distinct servers with at least one Bypass player." },
-                {
-                  label: "Members",
-                  value: stats.members,
-                  note: "Sum of the member counts of those servers, the figure bot lists show.",
-                },
+                { key: "servers", label: t("reach.servers.label"), value: stats.servers, note: t("reach.servers.note") },
+                { key: "members", label: t("reach.members.label"), value: stats.members, note: t("reach.members.note") },
                 ...(stats.songsPlayed !== null
-                  ? [{ label: "Songs played", value: stats.songsPlayed, note: "Counted since September 2026." }]
+                  ? [
+                      {
+                        key: "songsPlayed",
+                        label: t("reach.songsPlayed.label"),
+                        value: stats.songsPlayed,
+                        note: t("reach.songsPlayed.note"),
+                      },
+                    ]
                   : []),
                 {
-                  label: "Voice channels live",
+                  key: "voiceLive",
+                  label: t("reach.voiceLive.label"),
                   value: stats.playingNow,
-                  note: "Voice channels Bypass is playing in right now, across online players.",
+                  note: t("reach.voiceLive.note"),
                 },
-                { label: "Listening now", value: stats.listenersNow, note: "People in those voice channels." },
+                {
+                  key: "listeningNow",
+                  label: t("reach.listeningNow.label"),
+                  value: stats.listenersNow,
+                  note: t("reach.listeningNow.note"),
+                },
                 ...(stats.peakVoiceChannels
                   ? [
                       {
-                        label: "Record",
+                        key: "record",
+                        label: t("reach.record.label"),
                         value: stats.peakVoiceChannels,
-                        note: `Most voice channels at once${peakDate(stats.peakVoiceChannelsAt)}. Counted since November 28, 2026.`,
+                        note: recordNote(stats.peakVoiceChannelsAt),
                       },
                     ]
                   : []),
                 ...(stats.listeningHours
-                  ? [{ label: "Hours listened", value: stats.listeningHours, note: "Time people spent listening, counted since November 28, 2026." }]
+                  ? [
+                      {
+                        key: "hoursListened",
+                        label: t("reach.hoursListened.label"),
+                        value: stats.listeningHours,
+                        note: t("reach.hoursListened.note"),
+                      },
+                    ]
                   : []),
               ].map((item) => (
-                <div key={item.label} className="border-t border-line pt-5">
+                <div key={item.key} className="border-t border-line pt-5">
                   <dt className="console-label">{item.label}</dt>
-                  <dd className={`mt-2 ${num} text-2xl text-cream`}>{compactCount(item.value)}</dd>
+                  <dd className={`mt-2 ${num} text-2xl text-cream`}>{compact(item.value)}</dd>
                   <dd className="mt-2 text-sm text-dust leading-relaxed text-pretty">{item.note}</dd>
                 </div>
               ))}
@@ -180,12 +224,9 @@ export default async function StatusPage() {
       <section className="py-20 lg:py-24" aria-labelledby="report-title">
         <div className="shell">
           <h2 id="report-title" className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-cream">
-            Something this page doesn&apos;t show?
+            {t("reportTitle")}
           </h2>
-          <p className="mt-4 max-w-[38rem] text-lg text-dune leading-relaxed text-pretty">
-            A player can be online and still fail to play a track. Tell us in the support server, or file a bug on
-            GitHub with the song and the time it happened.
-          </p>
+          <p className="mt-4 max-w-[38rem] text-lg text-dune leading-relaxed text-pretty">{t("reportBody")}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href="/support"
@@ -193,7 +234,7 @@ export default async function StatusPage() {
               className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-amber px-5 text-sm font-semibold text-coal transition-colors hover:bg-amber-hot"
             >
               <FaDiscord className="h-4 w-4" aria-hidden="true" />
-              Join the support server
+              {tl("joinSupport")}
             </Link>
             <a
               href={GITHUB_ISSUES_URL}
@@ -201,7 +242,8 @@ export default async function StatusPage() {
               rel="noopener noreferrer"
               className="inline-flex h-11 items-center justify-center rounded-lg border border-line-strong px-5 text-sm font-semibold text-cream transition-colors hover:border-amber/60"
             >
-              Report a bug<span className="sr-only"> on GitHub (opens in a new tab)</span>
+              {t("reportBug")}
+              <span className="sr-only"> {t("reportBugSr")}</span>
             </a>
           </div>
         </div>

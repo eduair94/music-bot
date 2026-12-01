@@ -1,6 +1,7 @@
 "use client";
 
 import { BadgeCheck, Check, Plus, Search } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ArtistSummary } from "../../../../../shared/releases";
 import { Button, TextInput } from "../ui";
@@ -14,9 +15,9 @@ export function ArtistSearch({
   search,
   onPick,
   followedIds,
-  actionLabel = "Follow",
+  actionLabel: actionLabelProp,
   disabled,
-  placeholder = "Search an artist or paste a Spotify link",
+  placeholder: placeholderProp,
 }: {
   search: (q: string) => Promise<ArtistSummary[]>;
   onPick: (artist: ArtistSummary) => Promise<unknown>;
@@ -25,6 +26,9 @@ export function ArtistSearch({
   disabled?: boolean;
   placeholder?: string;
 }) {
+  const t = useTranslations("releases.search");
+  const actionLabel = actionLabelProp ?? t("follow");
+  const placeholder = placeholderProp ?? t("placeholder");
   const id = useId();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<ArtistSummary[]>([]);
@@ -79,9 +83,9 @@ export function ArtistSearch({
       {q.length >= 2 ? (
         <div className="mt-2" aria-live="polite">
           {searching && results.length === 0 ? (
-            <p className="py-2 text-[14px] text-ink-3">Searching Spotify…</p>
+            <p className="py-2 text-[14px] text-ink-3">{t("searching")}</p>
           ) : results.length === 0 ? (
-            <p className="py-2 text-[14px] text-ink-3">No artists match “{q}”.</p>
+            <p className="py-2 text-[14px] text-ink-3">{t("noMatch", { query: q })}</p>
           ) : (
             <ul className="divide-y divide-rule-soft rounded-[4px] border border-rule bg-paper">
               {results.slice(0, 8).map((artist) => {
@@ -92,7 +96,7 @@ export function ArtistSearch({
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1 truncate text-[15px] font-semibold text-ink">
                         {artist.name}
-                        {artist.verified ? <BadgeCheck size={15} aria-label="Verified on Spotify" className="shrink-0 text-stage-2" /> : null}
+                        {artist.verified ? <BadgeCheck size={15} aria-label={t("verified")} className="shrink-0 text-stage-2" /> : null}
                       </span>
                     </span>
                     <Button
@@ -104,7 +108,7 @@ export function ArtistSearch({
                     >
                       {following ? (
                         <>
-                          <Check size={14} /> Following
+                          <Check size={14} /> {t("following")}
                         </>
                       ) : (
                         <>

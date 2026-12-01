@@ -1,18 +1,20 @@
 import SectionHeader from "@/components/landing/SectionHeader";
 import { PRICING_TIERS } from "@/data/pricing";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { FOUNDER_SPOTS, LANGUAGE_COUNT } from "@/lib/site";
+import { useTranslations } from "next-intl";
 
-const ASSURANCES = ["Secure payments via Patreon", "Cancel anytime", "No card stored by us"];
+const ASSURANCES = ["payments", "cancel", "noCard"] as const;
 
 export default function Pricing() {
+  const t = useTranslations("landing.pricing");
+  // Feature lines are keyed by data/pricing.ts featureIds; ICU values cover the ones that take numbers.
+  const feature = (key: string) =>
+    t(key as Parameters<typeof t>[0], { count: LANGUAGE_COUNT, spots: FOUNDER_SPOTS });
   return (
     <section id="pricing" className="py-24 lg:py-32" aria-labelledby="pricing-title">
       <div className="shell">
-        <SectionHeader
-          id="pricing-title"
-          title="Fair price. Full signal."
-          lede="Free forever for the essentials. Founders lock in studio features at the lowest price we will ever offer."
-        />
+        <SectionHeader id="pricing-title" title={t("title")} lede={t("lede")} />
 
         {/* On large screens each card is a subgrid of the list's three rows, so
             prices, feature lists and buttons line up across the tiers. */}
@@ -25,30 +27,36 @@ export default function Pricing() {
                 ? "bg-amber hover:bg-amber-hot text-coal"
                 : "border border-line-strong text-cream hover:border-amber/60"
             }`;
+            const cta = t(`tiers.${tier.id}.cta`);
             return (
               <li
-                key={tier.name}
+                key={tier.id}
                 className={`flex flex-col rounded-2xl border p-8 lg:row-span-3 lg:grid lg:grid-rows-subgrid ${
                   tier.highlighted ? "border-amber/60 bg-panel-raised" : "border-line bg-panel"
                 }`}
               >
                 <div className="border-b border-line pb-6">
-                  <h3 className="font-display text-xl font-semibold text-cream">{tier.name}</h3>
+                  {/* Founder and Studio are plan names and stay as they are; Free is a word. */}
+                  <h3 className="font-display text-xl font-semibold text-cream">
+                    {tier.id === "free" ? t("tiers.free.name") : tier.name}
+                  </h3>
                   <p className="mt-4 flex items-baseline gap-1.5">
                     <span className="font-display text-5xl font-bold tracking-[-0.03em] tabular-nums text-cream">
                       {tier.price}
                     </span>
-                    {tier.period && <span className="text-dune">{tier.period}</span>}
+                    {tier.period && <span className="text-dune">{t("perMonth")}</span>}
                   </p>
-                  <p className="mt-2 text-sm text-dune text-pretty">{tier.description}</p>
+                  <p className="mt-2 text-sm text-dune text-pretty">
+                    {t(`tiers.${tier.id}.description`, { spots: FOUNDER_SPOTS })}
+                  </p>
                 </div>
 
                 <ul
                   className="space-y-3 py-6 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-3 md:space-y-0 lg:block lg:space-y-3"
                   role="list"
                 >
-                  {tier.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-3">
+                  {tier.featureIds.map((id) => (
+                    <li key={id} className="flex items-start gap-3">
                       <svg
                         className={`mt-1 h-4 w-4 shrink-0 ${tier.highlighted ? "text-amber" : "text-dune"}`}
                         fill="none"
@@ -59,7 +67,7 @@ export default function Pricing() {
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                       </svg>
-                      <span className="text-sm text-cream/90">{feature}</span>
+                      <span className="text-sm text-cream/90">{feature(`tiers.${tier.id}.features.${id}`)}</span>
                     </li>
                   ))}
                 </ul>
@@ -67,12 +75,12 @@ export default function Pricing() {
                 <div className="mt-auto pt-2">
                   {external ? (
                     <a href={tier.ctaLink} target="_blank" rel="noopener noreferrer" className={ctaClass}>
-                      {tier.cta}
-                      <span className="sr-only"> (opens Patreon in a new tab)</span>
+                      {cta}
+                      <span className="sr-only"> {t("opensPatreon")}</span>
                     </a>
                   ) : (
                     <Link href={tier.ctaLink} prefetch={false} data-track-location="pricing" className={ctaClass}>
-                      {tier.cta}
+                      {cta}
                     </Link>
                   )}
                 </div>
@@ -81,7 +89,7 @@ export default function Pricing() {
           })}
         </ul>
 
-        <p className="mt-8 text-sm text-dust text-pretty">{ASSURANCES.join(" · ")}</p>
+        <p className="mt-8 text-sm text-dust text-pretty">{ASSURANCES.map((key) => t(`assurances.${key}`)).join(" · ")}</p>
       </div>
     </section>
   );

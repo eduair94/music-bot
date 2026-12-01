@@ -6,11 +6,22 @@
 
 import CommandText from "@/components/landing/CommandText";
 import DocText from "@/components/landing/DocText";
-import { commandDocs, getCommandDoc, type CommandDoc, type CommandDocOption } from "@/data/commandDocs";
+import {
+  commandDocs,
+  getCommandDoc,
+  OPTION_TYPE_KEY,
+  type CommandDoc,
+  type CommandDocOption,
+} from "@/data/commandDocs";
 import { COMMAND_COUNT } from "@/data/commands";
+import { asTranslate } from "@/data/translate";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/locales";
+import { localizedPath, pageAlternates } from "@/i18n/seo";
 import { SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { FaDiscord } from "react-icons/fa";
 import { social } from "@/lib/seo";
@@ -22,29 +33,31 @@ export function generateStaticParams() {
 }
 
 interface PageProps {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: string; slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const doc = getCommandDoc((await params).slug);
+  const { locale, slug } = await params;
+  const t = await getTranslations({ locale: locale as Locale, namespace: "commandsData" });
+  const doc = getCommandDoc(slug, asTranslate(t));
   if (!doc) return {};
-  const url = `/commands/${doc.slug}`;
+  const path = `/commands/${doc.slug}`;
   return {
     title: doc.title,
     description: doc.description,
-    alternates: { canonical: url },
-    ...social({ title: doc.title, description: doc.description, url }),
+    alternates: pageAlternates(locale as Locale, path),
+    ...social({ locale, title: doc.title, description: doc.description, url: localizedPath(locale as Locale, path) }),
   };
 }
 
-const TYPE_LABEL: Record<CommandDocOption["type"], string> = {
-  text: "Text",
-  "true/false": "True/False",
-  "whole number": "Whole number",
-  file: "File",
-  choice: "Choice",
-  member: "Member",
-};
+/** An option's type label ("Text") and "required" / "optional". */
+function useOptionLabels() {
+  const t = useTranslations("commandsData.page");
+  return {
+    type: (option: CommandDocOption) => t(`optionTypes.${OPTION_TYPE_KEY[option.type]}` as "optionTypes.text"),
+    required: (option: CommandDocOption) => (option.required ? t("required") : t("optional")),
+  };
+}
 
 const subheading = "font-display text-2xl md:text-3xl font-bold tracking-[-0.02em] text-cream text-balance";
 const th = "console-label px-4 py-3 font-normal whitespace-nowrap";
@@ -56,14 +69,16 @@ const ctaButton =
   "inline-flex h-12 items-center justify-center gap-3 rounded-lg bg-amber px-6 font-semibold text-coal transition-colors hover:bg-amber-hot";
 
 function OptionMeta({ option }: { option: CommandDocOption }) {
+  const label = useOptionLabels();
   return (
     <p className="mt-1 text-xs text-dust">
-      {TYPE_LABEL[option.type]} · {option.required ? "required" : "optional"}
+      {label.type(option)} · {label.required(option)}
     </p>
   );
 }
 
 function OptionDetails({ option }: { option: CommandDocOption }) {
+  const t = useTranslations("commandsData.page");
   return (
     <>
       <p>
@@ -71,26 +86,31 @@ function OptionDetails({ option }: { option: CommandDocOption }) {
       </p>
       {option.choices && (
         <p className="mt-2 text-dust">
-          Choices: <span className="text-dune">{option.choices.join(", ")}</span>
+          {t.rich("choices", {
+            values: option.choices.join(", "),
+            list: (chunks) => <span className="text-dune">{chunks}</span>,
+          })}
         </p>
       )}
-      {option.autocomplete && <p className="mt-2 text-dust">Discord suggests values as you type.</p>}
+      {option.autocomplete && <p className="mt-2 text-dust">{t("autocomplete")}</p>}
     </>
   );
 }
 
 function OptionsTable({ doc }: { doc: CommandDoc }) {
+  const t = useTranslations("commandsData.page");
+  const label = useOptionLabels();
   if (doc.subcommands) {
     // Options shared by several subcommands (every effect's `enabled`) are explained once, under the table.
     const subOptions = [...new Map(doc.subcommands.flatMap((sub) => sub.options).map((o) => [o.name, o])).values()];
     return (
       <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
         <table className="w-full text-left text-sm">
-          <caption className="sr-only">Subcommands of {doc.command}</caption>
+          <caption className="sr-only">{t("subcommandsOf", { command: doc.command })}</caption>
           <thead className="border-b border-line">
             <tr>
-              <th scope="col" className={th}>Subcommand</th>
-              <th scope="col" className={th}>What it does</th>
+              <th scope="col" className={th}>{t("subcommand")}</th>
+              <th scope="col" className={th}>{t("whatItDoes")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -102,8 +122,8 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
                   </span>
                   {sub.options.map((option) => (
                     <p key={option.name} className="mt-1 text-xs text-dust">
-                      <code className="font-mono">{option.name}</code> · {TYPE_LABEL[option.type]} ·{" "}
-                      {option.required ? "required" : "optional"}
+                      <code className="font-mono">{option.name}</code> · {label.type(option)} ·{" "}
+                      {label.required(option)}
                     </p>
                   ))}
                 </th>
@@ -128,7 +148,7 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
                 <dt className="inline">
                   <code className="font-mono text-cream">{option.name}</code>{" "}
                   <span className="text-dust">
-                    ({TYPE_LABEL[option.type]}, {option.required ? "required" : "optional"}):
+                    ({label.type(option)}, {label.required(option)}):
                   </span>{" "}
                 </dt>
                 <dd className="inline">
@@ -145,7 +165,7 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
   if (doc.options.length === 0) {
     return (
       <p className="text-dune leading-relaxed">
-        <CommandText>{doc.command}</CommandText> has no options: type it and send.
+        {t.rich("noOptions", { command: doc.command, cmd: () => <CommandText>{doc.command}</CommandText> })}
       </p>
     );
   }
@@ -153,11 +173,11 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
       <table className="w-full text-left text-sm">
-        <caption className="sr-only">Options of {doc.command}</caption>
+        <caption className="sr-only">{t("optionsOf", { command: doc.command })}</caption>
         <thead className="border-b border-line">
           <tr>
-            <th scope="col" className={th}>Option</th>
-            <th scope="col" className={th}>What it does</th>
+            <th scope="col" className={th}>{t("option")}</th>
+            <th scope="col" className={th}>{t("whatItDoes")}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -179,28 +199,44 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
 }
 
 function AddButton() {
+  const t = useTranslations("commandsData.page");
   return (
     <Link href="/invite?ref=site-command" prefetch={false} data-track-location="command-page" className={ctaButton}>
       <FaDiscord className="h-5 w-5" aria-hidden="true" />
-      Add to Discord
+      {t("addToDiscord")}
     </Link>
   );
 }
 
 export default async function CommandPage({ params }: PageProps) {
-  const doc = getCommandDoc((await params).slug);
+  const { locale: requested, slug } = await params;
+  const locale = requested as Locale;
+  setRequestLocale(locale);
+  const tc = asTranslate(await getTranslations("commandsData"));
+  const t = await getTranslations("commandsData.page");
+  const doc = getCommandDoc(slug, tc);
   if (!doc) notFound();
 
   const related = doc.related
-    .map((slug) => getCommandDoc(slug))
+    .map((slug) => getCommandDoc(slug, tc))
     .filter((d): d is CommandDoc => Boolean(d));
 
   const breadcrumbs = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Commands", item: `${SITE_URL}/commands` },
-      { "@type": "ListItem", position: 2, name: doc.command, item: `${SITE_URL}/commands/${doc.slug}` },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: t("breadcrumb"),
+        item: `${SITE_URL}${localizedPath(locale, "/commands")}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: doc.command,
+        item: `${SITE_URL}${localizedPath(locale, `/commands/${doc.slug}`)}`,
+      },
     ],
   };
 
@@ -221,7 +257,7 @@ export default async function CommandPage({ params }: PageProps) {
                   href="/commands"
                   className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-cream hover:decoration-amber"
                 >
-                  Commands
+                  {t("breadcrumb")}
                 </Link>
               </li>
               <li aria-hidden="true" className="text-dust">
@@ -251,7 +287,7 @@ export default async function CommandPage({ params }: PageProps) {
 
               <section className="mt-16" aria-labelledby="options-title">
                 <h2 id="options-title" className={subheading}>
-                  {doc.subcommands ? "Subcommands" : "Options"}
+                  {doc.subcommands ? t("subcommands") : t("options")}
                 </h2>
                 <div className="mt-6">
                   <OptionsTable doc={doc} />
@@ -260,7 +296,7 @@ export default async function CommandPage({ params }: PageProps) {
 
               <section className="mt-16" aria-labelledby="examples-title">
                 <h2 id="examples-title" className={subheading}>
-                  Examples
+                  {t("examples")}
                 </h2>
                 <dl className="mt-6 border-t border-line">
                   {doc.examples.map((example) => (
@@ -281,7 +317,7 @@ export default async function CommandPage({ params }: PageProps) {
 
               <section className="mt-16" aria-labelledby="permissions-title">
                 <h2 id="permissions-title" className={subheading}>
-                  Who can use it
+                  {t("whoCanUse")}
                 </h2>
                 <ul className="mt-6 space-y-3 text-dune leading-relaxed text-pretty" role="list">
                   {doc.permissions.map((note, i) => (
@@ -290,14 +326,14 @@ export default async function CommandPage({ params }: PageProps) {
                     </li>
                   ))}
                   <li className="border-l border-line pl-4">
-                    <DocText text="Admins can also turn a command off for members without Manage Server (`/commanddisable`), keep commands to some text channels (`/settings textchannels`), and block members from the bot (`/settings blacklist`)." />
+                    <DocText text={t("adminTools")} />
                   </li>
                 </ul>
               </section>
 
               <section className="mt-16" aria-labelledby="premium-title">
                 <h2 id="premium-title" className={subheading}>
-                  Premium
+                  {t("premium")}
                 </h2>
                 <p className="mt-6 max-w-[44rem] text-dune leading-relaxed text-pretty">
                   <DocText text={doc.premium} />
@@ -307,7 +343,7 @@ export default async function CommandPage({ params }: PageProps) {
               {doc.limits.length > 0 && (
                 <section className="mt-16" aria-labelledby="limits-title">
                   <h2 id="limits-title" className={subheading}>
-                    Limits
+                    {t("limits")}
                   </h2>
                   <ul className="mt-6 space-y-3 text-dune leading-relaxed text-pretty" role="list">
                     {doc.limits.map((limit, i) => (
@@ -322,26 +358,26 @@ export default async function CommandPage({ params }: PageProps) {
               {doc.dashboard && (
                 <section className="mt-16" aria-labelledby="dashboard-title">
                   <h2 id="dashboard-title" className={subheading}>
-                    On the web dashboard
+                    {t("dashboard")}
                   </h2>
                   <p className="mt-6 max-w-[44rem] text-dune leading-relaxed text-pretty">
                     <DocText text={doc.dashboard} />
                   </p>
                   <Link href="/dashboard" prefetch={false} className={`mt-6 ${outlineButton}`}>
-                    Open the dashboard
+                    {t("openDashboard")}
                   </Link>
                 </section>
               )}
             </div>
 
-            <aside className="lg:col-span-4 lg:col-start-9" aria-label={`${doc.command} at a glance`}>
+            <aside className="lg:col-span-4 lg:col-start-9" aria-label={t("atAGlance", { command: doc.command })}>
               <div className="rounded-2xl border border-line bg-panel p-6 lg:sticky lg:top-28">
-                <p className="console-label">Syntax</p>
+                <p className="console-label">{t("syntax")}</p>
                 <p className="mt-3 text-sm text-cream [overflow-wrap:anywhere]">
                   <CommandText>{doc.usage}</CommandText>
                 </p>
                 <p className="mt-6 text-sm text-dune leading-relaxed text-pretty">
-                  Bypass is free to add. You need the Manage Server permission on the server you pick.
+                  {t("freeToAdd")}
                 </p>
                 <div className="mt-5">
                   <AddButton />
@@ -355,7 +391,7 @@ export default async function CommandPage({ params }: PageProps) {
       <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="related-title">
         <div className="shell">
           <h2 id="related-title" className={subheading}>
-            Related commands
+            {t("related")}
           </h2>
           <ul className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {related.map((r) => (
@@ -373,7 +409,7 @@ export default async function CommandPage({ params }: PageProps) {
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
             <AddButton />
             <Link prefetch={false} href="/commands" className={outlineButtonLarge}>
-              Browse all {COMMAND_COUNT} commands
+              {t("browseAll", { count: COMMAND_COUNT })}
             </Link>
           </div>
         </div>

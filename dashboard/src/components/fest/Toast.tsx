@@ -5,6 +5,7 @@
  * bottom right and tears away. Errors carry the reason (e.g. which permission
  * rule blocked the action).
  */
+import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
 
 type Tone = "ok" | "error" | "info";
@@ -29,6 +30,7 @@ export function useToast(): ToastApi {
 }
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("dash.toast");
   const [stubs, setStubs] = useState<Stub[]>([]);
   const seq = useRef(0);
 
@@ -73,7 +75,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => dismiss(s.id)}
-              aria-label="Dismiss"
+              aria-label={t("dismiss")}
               className="px-3 text-ink-3 transition-colors hover:text-ink"
             >
               <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>

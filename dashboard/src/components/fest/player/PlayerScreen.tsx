@@ -5,9 +5,11 @@
  * header (the Fleet's stage name morphs into it), then the deck on the left
  * and the running order + recent songs on the right.
  */
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Headphones, Plus, Volume2 } from "lucide-react";
+import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useGuildLive } from "@/lib/dash/live";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, Me } from "@/lib/dash/types";
@@ -16,7 +18,7 @@ import { Button, cx } from "../ui";
 import { PlayerDeck } from "./PlayerDeck";
 import { QueueList } from "./QueueList";
 import { RecentlyPlayed } from "./RecentlyPlayed";
-import { gateOf, lockProps, openAdd } from "./shared";
+import { lockProps, openAdd, useGateOf } from "./shared";
 import { BenchPanel, InvitePanel, OffAirPanel } from "./StagePanels";
 import { PANEL_ID, StageTabs, tabId } from "./StageTabs";
 
@@ -28,7 +30,9 @@ function defaultStage(instances: FleetInstance[], me: Me | null): number {
 }
 
 export function PlayerScreen() {
+  const t = useTranslations("player");
   const { fleet, me, link } = useGuildLive();
+  const gateOf = useGateOf(me);
   const search = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -58,16 +62,16 @@ export function PlayerScreen() {
   const p = inst.playback;
   const playing = Boolean(inst.inGuild && inst.online && p?.currentTrack);
   const yours = Boolean(p?.isConnected && me?.voiceChannelId && p.voiceChannelId === me.voiceChannelId);
-  const playGate = gateOf(me, "play");
+  const playGate = gateOf("play");
   const idleChannel = p?.isConnected ? null : (me?.voiceChannelId ?? inst.binding.voiceChannelId);
 
   const status = !inst.inGuild
-    ? "Not in this server"
+    ? t("status.notInServer")
     : !inst.online
-      ? "Off air"
+      ? t("status.offAir")
       : p?.isConnected
-        ? `${p.voiceChannelName ?? "Voice"} · ${p.listeners ?? 0} listening`
-        : "On the bench";
+        ? t("status.listening", { channel: p.voiceChannelName ?? t("status.voice"), count: p.listeners ?? 0 })
+        : t("status.bench");
 
   return (
     <div className="mx-auto max-w-[1560px] px-4 pb-20 pt-5 sm:px-6">
@@ -96,16 +100,16 @@ export function PlayerScreen() {
             {yours ? (
               <span className="inline-flex items-center gap-1 font-semibold text-ink">
                 <span aria-hidden>·</span>
-                <Headphones size={14} aria-hidden /> you&apos;re here
+                <Headphones size={14} aria-hidden /> {t("status.youreHere")}
               </span>
             ) : null}
             {inst.inGuild && inst.online ? (
               <span
                 className={cx("ml-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide", link === "live" ? "text-[#157a41]" : "text-ink-3")}
-                title={link === "live" ? "Changes from Discord show up here as they happen" : link === "polling" ? "Live link lost; refreshing every few seconds" : "Connecting"}
+                title={link === "live" ? t("link.liveTitle") : link === "polling" ? t("link.pollingTitle") : t("link.connecting")}
               >
                 <span aria-hidden className={cx("h-2 w-2 rounded-full", link === "live" ? "now-dot bg-stage-4" : "bg-ink-3")} />
-                {link === "live" ? "Live updates" : link === "polling" ? "Refreshing" : "Connecting"}
+                {link === "live" ? t("link.live") : link === "polling" ? t("link.polling") : t("link.connecting")}
               </span>
             ) : null}
           </p>
@@ -119,7 +123,7 @@ export function PlayerScreen() {
               className="aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
               onClick={() => playGate.ok && openAdd(inst.instance)}
             >
-              <Plus size={14} /> Add songs
+              <Plus size={14} /> {t("addSongs")}
             </Button>
           </div>
         ) : null}

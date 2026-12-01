@@ -1,6 +1,7 @@
 "use client";
 
 import { AlertTriangle, BellRing, Send } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { currentSubscription, disableBrowserAlerts, enableBrowserAlerts, permission, pushSupported } from "@/lib/push-client";
 import { useToast } from "../Toast";
@@ -26,6 +27,7 @@ function AlertRow({ label, hint, children, stacked }: { label: string; hint: str
 
 /** How release alerts reach the user: Discord DM and this browser. */
 export function AlertSettings({ api }: { api: ReleasesApi }) {
+  const t = useTranslations("releases");
   const toast = useToast();
   const { prefs } = api;
   const [browser, setBrowser] = useState<BrowserState>("loading");
@@ -59,7 +61,7 @@ export function AlertSettings({ api }: { api: ReleasesApi }) {
       setBrowser("off");
       await api.refresh();
       setWorking(false);
-      toast.push({ title: "Browser alerts are off", detail: "This browser won't show release notifications anymore." });
+      toast.push({ title: t("alerts.browserOffTitle"), detail: t("alerts.browserOffDetail") });
       return;
     }
     const result = await enableBrowserAlerts();
@@ -67,16 +69,16 @@ export function AlertSettings({ api }: { api: ReleasesApi }) {
     if (result === "enabled") {
       setBrowser("on");
       await api.refresh();
-      toast.push({ title: "Browser alerts are on", detail: "Send a test to check how they look." });
+      toast.push({ title: t("alerts.browserOnTitle"), detail: t("alerts.browserOnDetail") });
     } else if (result === "denied") {
       setBrowser("blocked");
-      toast.push({ tone: "error", title: "Notifications are blocked", detail: "Allow notifications for this site in your browser's settings, then try again." });
+      toast.push({ tone: "error", title: t("alerts.blockedTitle"), detail: t("alerts.blockedDetail") });
     } else if (result === "unconfigured") {
       setBrowser("unconfigured");
     } else if (result === "unsupported") {
       setBrowser("unsupported");
     } else {
-      toast.push({ tone: "error", title: "Couldn't turn on browser alerts", detail: "Try again in a moment." });
+      toast.push({ tone: "error", title: t("alerts.enableFailed"), detail: t("tryAgainMoment") });
     }
   };
 
@@ -85,64 +87,54 @@ export function AlertSettings({ api }: { api: ReleasesApi }) {
     const r = await api.testPush();
     setTesting(false);
     if (r.ok && r.result?.startsWith("sent:") && r.result !== "sent:0") {
-      toast.push({ title: "Test sent", detail: "It should pop up in a few seconds." });
+      toast.push({ title: t("alerts.testSent"), detail: t("alerts.testSentDetail") });
     } else if (r.result === "none") {
-      toast.push({ tone: "error", title: "No browser is set up yet", detail: "Turn on browser alerts first." });
+      toast.push({ tone: "error", title: t("alerts.noBrowser"), detail: t("alerts.noBrowserDetail") });
     } else {
-      toast.push({ tone: "error", title: "The test didn't go out", detail: r.error === "timeout" ? "The bot didn't answer. Try again in a minute." : "Try again in a moment." });
+      toast.push({ tone: "error", title: t("alerts.testFailed"), detail: r.error === "timeout" ? t("botNoAnswer") : t("tryAgainMoment") });
     }
   };
 
-  const browserHint: Record<BrowserState, string> = {
-    loading: "Checking this browser…",
-    on: "This browser shows a notification for every new release, even when the tab is closed.",
-    off: "Get a notification in this browser, even when the tab is closed.",
-    blocked: "Notifications are blocked for this site. Allow them in your browser's site settings, then turn this on.",
-    unsupported: "This browser can't show push notifications. On iPhone, add the dashboard to your Home Screen first.",
-    unconfigured: "Browser alerts aren't available yet. DM alerts still work.",
-  };
+  const browserHint = (state: BrowserState) => t(`alerts.hint.${state}`);
 
   return (
     <section aria-labelledby="alerts-heading">
       <h2 id="alerts-heading" className="bill border-b-2 border-ink pb-2 text-[28px]">
-        Alerts
+        {t("alerts.heading")}
       </h2>
       {prefs?.dmBlockedAt ? (
         <div role="status" className="mt-3 flex gap-2.5 rounded-[4px] border border-now bg-paper px-3.5 py-2.5 text-[14px] text-ink">
           <AlertTriangle size={17} aria-hidden className="mt-0.5 shrink-0 text-now" />
-          <p>
-            Bypass couldn&apos;t DM you. In Discord, open a server you share with Bypass → <strong>Privacy Settings</strong> → allow{" "}
-            <strong>Direct Messages</strong>. Or turn on browser alerts below.
-          </p>
+          <p>{t.rich("alerts.dmBlocked", { strong: (chunks) => <strong>{chunks}</strong> })}</p>
         </div>
       ) : null}
       <div>
-        <AlertRow label="Discord DMs" hint="Bypass messages you when an artist you follow releases something.">
-          <Switch checked={prefs?.dm ?? true} disabled={!prefs} label="Discord DM alerts" onChange={(v) => void api.setPrefs({ dm: v })} />
+        <AlertRow label={t("alerts.dmLabel")} hint={t("alerts.dmHint")}>
+          <Switch checked={prefs?.dm ?? true} disabled={!prefs} label={t("alerts.dmSwitch")} onChange={(v) => void api.setPrefs({ dm: v })} />
         </AlertRow>
-        <AlertRow label="This browser" hint={browserHint[browser]}>
+        <AlertRow label={t("alerts.browserLabel")} hint={browserHint(browser)}>
             {browser === "on" ? (
               <Button size="sm" variant="ghost" busy={testing} onClick={() => void sendTest()}>
-                <Send size={14} /> Send test
+                <Send size={14} /> {t("alerts.sendTest")}
               </Button>
             ) : null}
             <Switch
               checked={browser === "on"}
               disabled={working || browser === "loading" || browser === "unsupported" || browser === "unconfigured"}
-              label="Browser alerts"
+              label={t("alerts.browserSwitch")}
               onChange={(v) => void toggleBrowser(v)}
             />
         </AlertRow>
-        <AlertRow stacked label="Group alerts" hint="When several releases land at once, send one message instead of many.">
+        <AlertRow stacked label={t("alerts.groupLabel")} hint={t("alerts.groupHint")}>
           <Select
-            aria-label="Group alerts threshold"
+            aria-label={t("alerts.groupSelect")}
             value={prefs?.digestThreshold ?? 4}
             disabled={!prefs}
             onChange={(e) => void api.setPrefs({ digestThreshold: Number(e.target.value) })}
           >
             {[2, 3, 4, 6, 10].map((n) => (
               <option key={n} value={n}>
-                From {n} releases
+                {t("alerts.groupOption", { count: n })}
               </option>
             ))}
           </Select>
@@ -150,7 +142,7 @@ export function AlertSettings({ api }: { api: ReleasesApi }) {
       </div>
       {prefs && prefs.browsers > 1 ? (
         <p className="mt-1 flex items-center gap-1.5 text-[13px] text-ink-3">
-          <BellRing size={13} aria-hidden /> Alerts go to {prefs.browsers} browsers.
+          <BellRing size={13} aria-hidden /> {t("alerts.browsers", { count: prefs.browsers })}
         </p>
       ) : null}
     </section>

@@ -7,7 +7,6 @@
 
 import type { AssistantEvent, ErrorCode } from "../../lib/assistant/sse";
 import { cutEnd, isBlankAssistant, type ConfirmCard, type ToolChip, type UiMessage } from "./history";
-import { strings } from "./strings";
 
 let counter = 0;
 
@@ -118,14 +117,19 @@ const MAX_OUTCOME_CHARS = 300;
  * ran nothing and the first one's outcome is not known here, so the card says
  * "Already handled", never "done".
  */
-export function confirmOutcome(status: number, body: unknown): { state: "done" | "failed" | "expired" | "handled"; outcome?: string } {
+export function confirmOutcome(
+  status: number,
+  body: unknown,
+  /** The card's line when the server sent none (assistant.confirmDone / confirmFailed, in the page's language). */
+  fallback: { done: string; failed: string },
+): { state: "done" | "failed" | "expired" | "handled"; outcome?: string } {
   const record = isRecord(body) ? body : {};
   const text = typeof record.message === "string" ? record.message.trim() : "";
   const message = text ? cutEnd(text, MAX_OUTCOME_CHARS) : undefined;
-  if (status === 200 && record.ok === true) return { state: "done", outcome: message ?? strings.confirmDone };
+  if (status === 200 && record.ok === true) return { state: "done", outcome: message ?? fallback.done };
   if (status === 409) return { state: "handled" };
   if (record.error === "expired") return { state: "expired", ...(message ? { outcome: message } : {}) };
-  return { state: "failed", outcome: message ?? strings.confirmFailed };
+  return { state: "failed", outcome: message ?? fallback.failed };
 }
 
 // --- failures --------------------------------------------------------------
@@ -146,7 +150,7 @@ const KNOWN_CODES: Record<ErrorCode, true> = {
  * The error code for a chat request the server refused before the stream
  * opened. The body is JSON `{ error, message?, retryAfterSec? }` from the
  * route; a proxy's HTML page or a code this client does not know falls back to
- * the status. Message text is never read: the copy lives in `strings.ts`.
+ * the status. Message text is never read: the copy lives in messages/en/assistant.json.
  */
 export function httpFailure(status: number, body: unknown, retryAfterHeader: string | null): { code: ErrorCode; retryAfterSec?: number } {
   const record = isRecord(body) ? body : {};

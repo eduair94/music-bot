@@ -7,6 +7,7 @@
  */
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Plus, Search, UserPlus, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import type { GuildRole } from "@/lib/dash/types";
 import { cx } from "../ui";
 import { roleColor, USER_ID } from "./model";
@@ -28,11 +29,12 @@ export function RoleChip({
   onRemove?: () => void;
   removeLabel?: string;
 }) {
-  const name = role ? role.name : "Deleted role";
+  const t = useTranslations("permissions");
+  const name = role ? role.name : t("deletedRole");
   return (
     <span
       className={cx(chipBase, onRemove ? "pr-0.5" : "pr-2", role ? "border border-ink/20 bg-paper" : "dashed border-ink/40 text-ink-3")}
-      title={role ? `@${role.name}` : `Role ${id} no longer exists`}
+      title={role ? `@${role.name}` : t("picker.roleGone", { id })}
     >
       <RoleDot color={roleColor(role)} />
       <span className="truncate">{role ? `@${name}` : name}</span>
@@ -40,7 +42,7 @@ export function RoleChip({
         <button
           type="button"
           onClick={onRemove}
-          aria-label={removeLabel ?? `Remove @${name}`}
+          aria-label={removeLabel ?? t("picker.remove", { name: `@${name}` })}
           className="ml-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] text-ink-3 transition-colors hover:bg-ink hover:text-stock"
         >
           <X size={13} />
@@ -51,6 +53,7 @@ export function RoleChip({
 }
 
 export function MemberChip({ id, name, onRemove }: { id: string; name?: string; onRemove?: () => void }) {
+  const t = useTranslations("permissions");
   return (
     <span className={cx(chipBase, "border border-ink/20 bg-paper", onRemove ? "pr-0.5" : "pr-2")} title={name ? `${name} · ${id}` : id}>
       {name ? <span className="truncate">@{name}</span> : <span className="clock truncate text-[13px] font-semibold tracking-wide">{id}</span>}
@@ -58,7 +61,7 @@ export function MemberChip({ id, name, onRemove }: { id: string; name?: string; 
         <button
           type="button"
           onClick={onRemove}
-          aria-label={`Remove ${name ? `@${name}` : `member ${id}`}`}
+          aria-label={name ? t("picker.remove", { name: `@${name}` }) : t("picker.removeMemberId", { id })}
           className="ml-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] text-ink-3 transition-colors hover:bg-ink hover:text-stock"
         >
           <X size={13} />
@@ -73,7 +76,7 @@ export function RolePicker({
   roles,
   exclude,
   onPick,
-  label = "Add role",
+  label,
   disabled,
   unavailable,
   note,
@@ -88,6 +91,7 @@ export function RolePicker({
   /** Short text at the right of a role's row (e.g. its member count); defaults to "App role" for managed roles. */
   note?: (role: GuildRole) => string | null;
 }) {
+  const t = useTranslations("permissions");
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
@@ -95,7 +99,7 @@ export function RolePicker({
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
-  const noteOf = (r: GuildRole): string | null => (note ? note(r) : r.managed ? "App role" : null);
+  const noteOf = (r: GuildRole): string | null => (note ? note(r) : r.managed ? t("picker.appRole") : null);
 
   const options = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -141,7 +145,7 @@ export function RolePicker({
           open && "border-ink bg-ink text-stock",
         )}
       >
-        <Plus size={13} /> {label}
+        <Plus size={13} /> {label ?? t("picker.addRole")}
       </button>
       {open ? (
         <div className="stub-in absolute left-0 top-[calc(100%+6px)] z-50 w-64 max-w-[calc(100vw-48px)] overflow-hidden rounded-[4px] border border-ink bg-paper shadow-[0_12px_32px_-12px_rgb(21_21_21/0.35)]">
@@ -160,8 +164,8 @@ export function RolePicker({
                   aria-controls={listId}
                   aria-autocomplete="list"
                   aria-activedescendant={options[active] ? `${listId}-${options[active].id}` : undefined}
-                  aria-label="Find a role"
-                  placeholder="Find a role"
+                  aria-label={t("picker.findRole")}
+                  placeholder={t("picker.findRole")}
                   className="h-9 w-full bg-transparent text-sm text-ink placeholder:text-ink-3"
                   style={{ outline: "none" }}
                   onKeyDown={(e) => {
@@ -183,9 +187,9 @@ export function RolePicker({
                   }}
                 />
               </div>
-              <ul id={listId} role="listbox" aria-label="Roles" className="max-h-60 overflow-y-auto py-1">
+              <ul id={listId} role="listbox" aria-label={t("picker.roles")} className="max-h-60 overflow-y-auto py-1">
                 {options.length === 0 ? (
-                  <li className="px-3 py-2 text-[13px] text-ink-3">{q ? "No role matches." : "Every role is already here."}</li>
+                  <li className="px-3 py-2 text-[13px] text-ink-3">{q ? t("picker.noMatch") : t("picker.allAdded")}</li>
                 ) : (
                   options.map((r, i) => (
                     <li
@@ -231,6 +235,7 @@ export function MemberAdder({
   disabled?: boolean;
   label: string;
 }) {
+  const t = useTranslations("permissions");
   const [value, setValue] = useState("");
   const [error, setError] = useState<string | null>(null);
   const listId = useId();
@@ -242,11 +247,11 @@ export function MemberAdder({
     const byName = known.find((k) => k.username.toLowerCase() === raw.replace(/^@/, "").toLowerCase());
     const id = byName?.id ?? raw;
     if (!USER_ID.test(id)) {
-      setError("Paste a member's user ID: in Discord, turn on Developer Mode, right-click the member, Copy User ID.");
+      setError(t("picker.memberIdError"));
       return;
     }
     if (exclude.includes(id)) {
-      setError("Already on this list.");
+      setError(t("picker.alreadyListed"));
       return;
     }
     onAdd(id);
@@ -275,7 +280,7 @@ export function MemberAdder({
           aria-label={label}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errId : undefined}
-          placeholder="Member user ID"
+          placeholder={t("picker.memberIdPlaceholder")}
           className="h-7 w-full min-w-0 max-w-[14rem] rounded-[4px] border border-ink/30 bg-paper px-2 text-[13px] text-ink placeholder:text-ink-3 transition-colors focus:border-ink focus:outline-none disabled:opacity-50"
         />
         <button
@@ -284,7 +289,7 @@ export function MemberAdder({
           disabled={disabled || !value.trim()}
           className="inline-flex h-7 shrink-0 items-center gap-1 rounded-[4px] border border-dashed border-ink/45 px-2 text-[13px] font-semibold text-ink-2 transition-colors hover:border-ink hover:bg-ink hover:text-stock disabled:pointer-events-none disabled:opacity-45"
         >
-          <UserPlus size={13} /> Add
+          <UserPlus size={13} /> {t("picker.add")}
         </button>
         {suggestions.length ? (
           <datalist id={listId}>

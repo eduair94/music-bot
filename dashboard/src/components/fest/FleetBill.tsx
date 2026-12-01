@@ -6,14 +6,16 @@
  * line runs across all stages and advances in real time. Finished sets leave
  * the bill upward and the next one is printed in, ink wiping down.
  */
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Crosshair, ListPlus, MoreHorizontal, Pause, Play, Plus, SkipBack, SkipForward, Trash2, Volume2 } from "lucide-react";
 import { useActivity } from "@/lib/dash/hooks";
 import { useGuildLive, useTicker } from "@/lib/dash/live";
-import { fmtClock, fmtCount, fmtListening, fmtMs, livePosition, trackMs } from "@/lib/dash/format";
+import { fmtMs, livePosition, trackMs } from "@/lib/dash/format";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, PlaybackState, Track } from "@/lib/dash/types";
+import { useDashFormat } from "@/lib/dash/useFormat";
+import { Link } from "@/i18n/navigation";
 import { useAssistantLift } from "../assistant/lift";
 import { Checklist } from "../onboarding/GettingStarted";
 import { useTour } from "../onboarding/tours/useTour";
@@ -44,6 +46,8 @@ export function FleetBill() {
   const { fleet, me, link, send } = useGuildLive();
   const now = useTicker(1000);
   const toast = useToast();
+  const t = useTranslations("dash.fleet");
+  const fmt = useDashFormat();
   const scroller = useRef<HTMLDivElement>(null);
   const [follow, setFollow] = useState(true);
   const lastUserScroll = useRef(0);
@@ -134,9 +138,9 @@ export function FleetBill() {
   const invitable = new Set(invites.invitable.map((i) => i.instance));
   const onInvite = me?.isAdmin ? (inst: number) => (invitable.has(inst) ? () => invites.start([inst]) : undefined) : () => undefined;
 
-  const control = async (inst: number, cmd: Parameters<typeof send>[1], params?: Record<string, unknown>, label?: string) => {
+  const control = async (inst: number, cmd: Parameters<typeof send>[1], params?: Record<string, unknown>, fail?: FailKey) => {
     const r = await send(inst, cmd, params);
-    if (!r.success) toast.push({ tone: "error", title: label ? `Couldn't ${label}` : "That didn't work", detail: r.reason || r.error });
+    if (!r.success) toast.push({ tone: "error", title: fail ? t(`fail.${fail}`) : t("failed"), detail: r.reason || r.error });
     return r;
   };
 
@@ -144,15 +148,16 @@ export function FleetBill() {
     <div className="flex flex-col md:h-[calc(100dvh-7rem)] lg:h-[calc(100dvh-4rem)]">
       {/* Title row */}
       <div className="flex flex-wrap items-end gap-x-5 gap-y-2 px-4 pb-3 pt-4 sm:px-6">
-        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">Fleet</h1>
+        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">{t("title")}</h1>
         <p className="min-w-0 basis-full pb-1 text-[15px] text-ink-2 sm:basis-auto">
-          {fleet.guild.name} · {onAir} on air · {bench} on the bench{missing ? ` · ${missing} not in this server` : ""}
+          {fleet.guild.name} · {t("summary.onAir", { count: onAir })} · {t("summary.bench", { count: bench })}
+          {missing ? ` · ${t("summary.missing", { count: missing })}` : ""}
           <span
             className={cx("ml-3 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide", link === "live" ? "text-stage-4" : "text-ink-3")}
-            title={link === "live" ? "Updates arrive live" : link === "polling" ? "Live link lost; refreshing every few seconds" : "Connecting"}
+            title={link === "live" ? t("link.liveHint") : link === "polling" ? t("link.pollingHint") : t("link.connecting")}
           >
             <span aria-hidden className={cx("h-2 w-2 rounded-full", link === "live" ? "now-dot bg-stage-4" : "bg-ink-3")} />
-            {link === "live" ? "Live" : link === "polling" ? "Refreshing" : "Connecting"}
+            {link === "live" ? t("link.live") : link === "polling" ? t("link.polling") : t("link.connecting")}
           </span>
         </p>
         <div className="flex items-center gap-2 pb-1 sm:ml-auto">
@@ -166,10 +171,10 @@ export function FleetBill() {
               setFollow((f) => !f);
             }}
           >
-            <Crosshair size={14} /> Follow NOW
+            <Crosshair size={14} /> {t("followNow")}
           </Button>
           <Button variant="ink" size="sm" onClick={() => openAdd()}>
-            <Plus size={14} /> Add to queue
+            <Plus size={14} /> {t("addToQueue")}
           </Button>
         </div>
       </div>
@@ -217,14 +222,14 @@ export function FleetBill() {
               const major = new Date(t).getMinutes() % 10 === 0;
               const y = px(t - origin);
               // Leave the NOW tag clear: no label within its height, none for the current minute.
-              if (y < 10 || Math.abs(y - nowY) < 24 || fmtClock(t) === fmtClock(now)) return null;
+              if (y < 10 || Math.abs(y - nowY) < 24 || fmt.clock(t) === fmt.clock(now)) return null;
               return (
                 <span
                   key={t}
                   className={cx("clock absolute right-2 -translate-y-1/2 text-[12px]", major ? "text-ink" : "text-ink-3")}
                   style={{ top: y }}
                 >
-                  {fmtClock(t)}
+                  {fmt.clock(t)}
                 </span>
               );
             })}
@@ -268,7 +273,7 @@ export function FleetBill() {
           style={{ top: HEADER_H, transform: `translateY(${nowY}px)`, transition: "transform 1s linear" }}
         >
           <span className="clock sticky left-0 inline-block -translate-y-1/2 rounded-[3px] bg-now px-1.5 py-0.5 text-[15px] text-white shadow-[0_2px_6px_rgb(212_0_31/0.35)]">
-            {fmtClock(now)}
+            {fmt.clock(now)}
           </span>
         </div>
       </div>
@@ -281,16 +286,17 @@ export function FleetBill() {
 const HEADER_H = 104;
 
 function StageHeader({ inst, guildId }: { inst: FleetInstance; guildId: string }) {
+  const t = useTranslations("dash.fleet.status");
   const s = stage(inst.instance);
   const nav = useTransitionNav();
   const p = inst.playback;
   const status = !inst.inGuild
-    ? "Not in this server"
+    ? t("notInServer")
     : !inst.online
-      ? "Off air"
+      ? t("offAir")
       : p?.isConnected
-        ? `${p.voiceChannelName ?? "Voice"} · ${p.listeners ?? 0} listening`
-        : "On the bench";
+        ? t("listening", { channel: p.voiceChannelName ?? t("voice"), count: p.listeners ?? 0 })
+        : t("bench");
   return (
     // Every header carries the tour target; the tour points at the first.
     <div data-tour="fleet.stages" className="sticky top-0 z-20 border-b border-ink bg-stock px-3 pb-2" style={{ height: HEADER_H }}>
@@ -321,16 +327,20 @@ function StageHeader({ inst, guildId }: { inst: FleetInstance; guildId: string }
 }
 
 function MoreHeader() {
+  const t = useTranslations("dash.fleet.more");
   return (
     <div className="sticky top-0 z-20 border-b border-ink bg-stock px-3 pb-2" style={{ height: HEADER_H }}>
       <div className="mb-3 h-2" style={{ backgroundImage: "linear-gradient(to right, #b9b1a4 60%, transparent 0)", backgroundSize: "14px 8px" }} />
-      <p className="bill text-[38px] text-ink-3">More stages</p>
-      <p className="mt-1 text-[13px] font-semibold text-ink-3">Coming to Bypass</p>
+      <p className="bill text-[38px] text-ink-3">{t("title")}</p>
+      <p className="mt-1 text-[13px] font-semibold text-ink-3">{t("coming")}</p>
     </div>
   );
 }
 
-type Control = (inst: number, cmd: Parameters<ReturnType<typeof useGuildLive>["send"]>[1], params?: Record<string, unknown>, label?: string) => Promise<unknown>;
+/** Which "Couldn't …" toast a failed command shows (keys under dash.fleet.fail). */
+type FailKey = "move" | "previous" | "resume" | "pause" | "skip" | "skipto" | "remove";
+
+type Control = (inst: number, cmd: Parameters<ReturnType<typeof useGuildLive>["send"]>[1], params?: Record<string, unknown>, fail?: FailKey) => Promise<unknown>;
 
 /** A plain click on an invite link starts the guided run instead; modified clicks (new tab) keep the link. */
 function inviteClick(onInvite?: () => void) {
@@ -364,6 +374,8 @@ function StageColumn({
   /** Start the guided invite for this stage (managers); without it the link just opens Discord. */
   onInvite?: () => void;
 }) {
+  const t = useTranslations("dash.fleet");
+  const fmt = useDashFormat();
   const s = stage(inst.instance);
   const p = inst.playback;
   const px = (ms: number) => toPx(ms, scale);
@@ -389,9 +401,9 @@ function StageColumn({
       <div className="relative border-r border-rule px-3" style={{ height }}>
         <div className="absolute inset-x-3 inset-y-0 rounded-[2px] border-[1.5px] border-dashed border-ink/35" />
         <div className="sticky z-10 mx-1.5 mt-6 rounded-[4px] border-[1.5px] border-dashed border-ink/50 bg-stock p-4" style={{ top: HEADER_H + 24 }}>
-          <p className="bill text-[30px]">Not in {guildName}</p>
+          <p className="bill text-[30px]">{t("missing.title", { guild: guildName })}</p>
           <p className="mt-2 text-[14px] leading-snug text-ink-2">
-            Invite {inst.name} to run another voice channel at the same time. One <code className="font-semibold">/play</code> still covers every stage.
+            {t.rich("missing.body", { name: inst.name, code: (chunks) => <code className="font-semibold">{chunks}</code> })}
           </p>
           <a
             href={inst.inviteUrl}
@@ -400,7 +412,7 @@ function StageColumn({
             onClick={inviteClick(onInvite)}
             className="mt-3 inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-ink px-3.5 text-[13px] font-semibold text-stock hover:bg-ink-2"
           >
-            Invite {inst.name} <ArrowUpRight size={14} />
+            {t("missing.invite", { name: inst.name })} <ArrowUpRight size={14} />
           </a>
         </div>
       </div>
@@ -411,8 +423,8 @@ function StageColumn({
     return (
       <div className="hatch relative border-r border-rule" style={{ height }}>
         <div className="sticky z-10 mx-3 mt-6 rounded-[4px] border border-ink/30 bg-stock p-4" style={{ top: HEADER_H + 24 }}>
-          <p className="bill text-[30px] text-ink-2">Off air</p>
-          <p className="mt-2 text-[14px] text-ink-2">{inst.name} isn&apos;t responding right now. Its stage comes back on its own when it reconnects.</p>
+          <p className="bill text-[30px] text-ink-2">{t("offline.title")}</p>
+          <p className="mt-2 text-[14px] text-ink-2">{t("offline.body", { name: inst.name })}</p>
         </div>
       </div>
     );
@@ -427,13 +439,13 @@ function StageColumn({
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={s.benchArt} alt="" width={480} height={320} className="-mt-1 mb-1 w-full" />
-          <p className="bill text-[30px]">On the bench</p>
+          <p className="bill text-[30px]">{t("bench.title")}</p>
           <p className="mt-1.5 text-[14px] leading-snug text-ink-2">
-            {p?.isConnected ? `Waiting in ${p.voiceChannelName}.` : "Idle."}
-            {inst.binding.voiceChannelId ? " It has a home channel set in Settings." : " Send it to any voice channel with a song."}
+            {p?.isConnected ? t("bench.waiting", { channel: p.voiceChannelName ?? "" }) : t("bench.idle")}
+            {inst.binding.voiceChannelId ? ` ${t("bench.homeSet")}` : ` ${t("bench.sendIt")}`}
           </p>
           <Button className="mt-3" size="sm" variant="stage" stageColor={s.color} stageOn={s.on} onClick={() => openAdd(inst.instance)}>
-            <Play size={14} /> Start music here
+            <Play size={14} /> {t("bench.start")}
           </Button>
         </div>
       </div>
@@ -477,7 +489,7 @@ function StageColumn({
       <article
         key={curKey}
         data-tour="fleet.set"
-        aria-label={`Now on ${inst.name}: ${p.currentTrack.title} by ${p.currentTrack.author}`}
+        aria-label={t("nowOn", { stage: inst.name, title: p.currentTrack.title, author: p.currentTrack.author })}
         className="print-pull absolute inset-x-1.5 z-[3] overflow-hidden rounded-[3px]"
         style={{ top: curTop, height: curH, background: s.color, color: s.on }}
       >
@@ -485,13 +497,13 @@ function StageColumn({
         <div className="relative flex h-full flex-col p-3">
           <div className="flex items-start gap-2">
             <p className="bill line-clamp-2 min-w-0 flex-1 text-[24px]">{p.currentTrack.title}</p>
-            <span className="clock shrink-0 text-[26px] leading-none" aria-label={`${fmtMs(remaining)} left`}>
+            <span className="clock shrink-0 text-[26px] leading-none" aria-label={t("timeLeft", { time: fmtMs(remaining) })}>
               {paused ? "II" : `−${fmtMs(remaining)}`}
             </span>
           </div>
           <p className="mt-0.5 truncate text-[13px] font-semibold opacity-90">
             {p.currentTrack.author} · {p.currentTrack.duration}
-            {mine ? " · your channel" : ""}
+            {mine ? ` · ${t("yourChannel")}` : ""}
           </p>
           <div className="mt-auto flex items-center gap-1 pt-2" style={{ position: "sticky", bottom: 8 }}>
             <Transport inst={inst.instance} paused={paused} color={s.on} control={control} />
@@ -515,7 +527,7 @@ function StageColumn({
           onDragStart={() => setDrag({ from: idx + 1, over: null })}
           onDragOver={() => setDrag((d) => (d ? { ...d, over: idx + 1 } : d))}
           onDrop={() => {
-            if (drag && drag.from !== idx + 1) void control(inst.instance, "move", { from: drag.from, to: idx + 1 }, "move that song");
+            if (drag && drag.from !== idx + 1) void control(inst.instance, "move", { from: drag.from, to: idx + 1 }, "move");
             setDrag(null);
           }}
           onDragEnd={() => setDrag(null)}
@@ -529,14 +541,14 @@ function StageColumn({
       >
         <div className="flex items-center gap-2">
           <p className="clock text-[34px] leading-none" style={{ color: s.color === "#f5b700" ? "#9a7300" : s.color }}>
-            {fmtClock(cursor)}
+            {fmt.clock(cursor)}
           </p>
           <Button size="sm" variant="outline" className="ml-auto" onClick={() => openAdd(inst.instance)}>
-            <Plus size={14} /> Add songs
+            <Plus size={14} /> {t("queueEnd.addSongs")}
           </Button>
         </div>
         <p className="mt-1.5 text-[13px] leading-snug text-ink-2">
-          Queue ends. {p.autoplay ? "Autoplay is on, similar songs follow." : "Autoplay is off, the stage goes quiet."}
+          {t("queueEnd.ends")} {p.autoplay ? t("queueEnd.autoplayOn") : t("queueEnd.autoplayOff")}
         </p>
       </div>
     </div>
@@ -544,14 +556,15 @@ function StageColumn({
 }
 
 function Transport({ inst, paused, color, control }: { inst: number; paused: boolean; color: string; control: Control }) {
+  const t = useTranslations("dash.fleet.transport");
   const cls = "hover:bg-black/15 focus-visible:outline-current";
   return (
     <>
-      <IconButton label="Previous" size={32} className={cls} style={{ color }} onClick={() => void control(inst, "previous", {}, "go back")}>
+      <IconButton label={t("previous")} size={32} className={cls} style={{ color }} onClick={() => void control(inst, "previous", {}, "previous")}>
         <SkipBack size={16} fill="currentColor" />
       </IconButton>
       <IconButton
-        label={paused ? "Resume" : "Pause"}
+        label={paused ? t("resume") : t("pause")}
         size={32}
         className="bg-black/20 hover:bg-black/30"
         style={{ color }}
@@ -559,7 +572,7 @@ function Transport({ inst, paused, color, control }: { inst: number; paused: boo
       >
         {paused ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
       </IconButton>
-      <IconButton label="Skip" size={32} className={cls} style={{ color }} onClick={() => void control(inst, "skip", {}, "skip")}>
+      <IconButton label={t("skip")} size={32} className={cls} style={{ color }} onClick={() => void control(inst, "skip", {}, "skip")}>
         <SkipForward size={16} fill="currentColor" />
       </IconButton>
     </>
@@ -595,6 +608,8 @@ function UpcomingBlock({
   onDrop: () => void;
   onDragEnd: () => void;
 }) {
+  const t = useTranslations("dash.fleet.upcoming");
+  const fmt = useDashFormat();
   const s = stage(inst);
   const tall = height >= 50;
   return (
@@ -623,9 +638,9 @@ function UpcomingBlock({
       <div className={cx("flex h-full px-3", tall ? "flex-col gap-0.5 py-1.5" : "items-center gap-2")}>
         <div className="flex min-w-0 items-start gap-2">
           <p className={cx("bill min-w-0 flex-1 truncate", tall ? "text-[20px]" : "text-[15px]")}>{track.title}</p>
-          <span className="clock shrink-0 text-[12px] opacity-85">{fmtClock(at)}</span>
+          <span className="clock shrink-0 text-[12px] opacity-85">{fmt.clock(at)}</span>
           <Menu
-            label={`Actions for ${track.title}`}
+            label={t("actions", { title: track.title })}
             align="right"
             trigger={({ open, toggle, id }) => (
               <button
@@ -633,7 +648,7 @@ function UpcomingBlock({
                 onClick={toggle}
                 aria-expanded={open}
                 aria-controls={id}
-                aria-label={`Actions for ${track.title}`}
+                aria-label={t("actions", { title: track.title })}
                 className="-mr-1 -mt-0.5 rounded-[3px] p-0.5 opacity-70 transition-opacity hover:bg-black/15 hover:opacity-100 focus-visible:opacity-100"
               >
                 <MoreHorizontal size={16} />
@@ -642,14 +657,14 @@ function UpcomingBlock({
           >
             {(close) => (
               <>
-                <MenuItem onSelect={() => { close(); void control(inst, "skipto", { position }, "jump to that song"); }}>
-                  <Play size={15} /> Play now
+                <MenuItem onSelect={() => { close(); void control(inst, "skipto", { position }, "skipto"); }}>
+                  <Play size={15} /> {t("playNow")}
                 </MenuItem>
-                <MenuItem disabled={position === 1} onSelect={() => { close(); void control(inst, "move", { from: position, to: 1 }, "move that song"); }}>
-                  <ListPlus size={15} /> Play next
+                <MenuItem disabled={position === 1} onSelect={() => { close(); void control(inst, "move", { from: position, to: 1 }, "move"); }}>
+                  <ListPlus size={15} /> {t("playNext")}
                 </MenuItem>
-                <MenuItem danger onSelect={() => { close(); void control(inst, "remove", { position }, "remove that song"); }}>
-                  <Trash2 size={15} /> Remove from queue
+                <MenuItem danger onSelect={() => { close(); void control(inst, "remove", { position }, "remove"); }}>
+                  <Trash2 size={15} /> {t("remove")}
                 </MenuItem>
               </>
             )}
@@ -667,13 +682,12 @@ function UpcomingBlock({
 }
 
 function MoreColumn({ height }: { height: number }) {
+  const t = useTranslations("dash.fleet.more");
   return (
     <div className="relative px-3" style={{ height }}>
       <div className="sticky z-10 mt-6 rounded-[4px] border-[1.5px] border-dashed border-ink/35 bg-stock p-4" style={{ top: HEADER_H + 24 }}>
-        <p className="bill text-[28px] text-ink-2">Up to four stages, free</p>
-        <p className="mt-2 text-[14px] leading-snug text-ink-2">
-          Extra Bypass bots that each play in their own voice channel are on the way. This column fills in when they launch.
-        </p>
+        <p className="bill text-[28px] text-ink-2">{t("freeTitle")}</p>
+        <p className="mt-2 text-[14px] leading-snug text-ink-2">{t("body")}</p>
       </div>
     </div>
   );
@@ -681,6 +695,8 @@ function MoreColumn({ height }: { height: number }) {
 
 function Strip({ guildId }: { guildId: string }) {
   const { data } = useActivity(30);
+  const t = useTranslations("dash.fleet.strip");
+  const fmt = useDashFormat();
   const ref = useRef<HTMLDivElement>(null);
   // Pinned to the bottom of the bill: keep the assistant bubble off the "Last 30 days" link.
   useAssistantLift(true, ref);
@@ -696,21 +712,21 @@ function Strip({ guildId }: { guildId: string }) {
       />
       {data ? (
         <dl className="flex min-w-0 items-baseline gap-x-4 sm:gap-x-6">
-          <Stat value={fmtCount(data.totals.plays)} label="plays" />
-          <Stat value={fmtListening(data.totals.listeningMs)} label="listened" />
+          <Stat value={fmt.count(data.totals.plays)} label={t("plays", { count: data.totals.plays })} />
+          <Stat value={fmt.listening(data.totals.listeningMs)} label={t("listened")} />
           <span className="max-sm:hidden">
-            <Stat value={fmtCount(data.totals.requesters)} label="requesters" />
+            <Stat value={fmt.count(data.totals.requesters)} label={t("requesters", { count: data.totals.requesters })} />
           </span>
         </dl>
       ) : (
-        <span className="text-sm text-stock/60">Loading the last 30 days…</span>
+        <span className="text-sm text-stock/60">{t("loading")}</span>
       )}
       <Link
         href={`/servers/${guildId}/activity`}
-        aria-label="Activity, last 30 days"
+        aria-label={t("activityLabel")}
         className="ml-auto flex shrink-0 items-center gap-1 text-sm font-semibold text-stock/80 hover:text-stock"
       >
-        <span className="max-sm:hidden">Last 30 days</span> <ArrowUpRight size={14} />
+        <span className="max-sm:hidden">{t("last30")}</span> <ArrowUpRight size={14} />
       </Link>
     </div>
   );
@@ -782,16 +798,18 @@ function CompactStage({
   mine: boolean;
   onInvite?: () => void;
 }) {
+  const t = useTranslations("dash.fleet");
+  const fmt = useDashFormat();
   const s = stage(inst.instance);
   const p = inst.playback;
   const nav = useTransitionNav();
   const status = !inst.inGuild
-    ? "Not in this server"
+    ? t("status.notInServer")
     : !inst.online
-      ? "Off air"
+      ? t("status.offAir")
       : p?.isConnected
-        ? `${p.voiceChannelName ?? "Voice"} · ${p.listeners ?? 0} listening${mine ? " · your channel" : ""}`
-        : "On the bench";
+        ? t(mine ? "status.listeningMine" : "status.listening", { channel: p.voiceChannelName ?? t("status.voice"), count: p.listeners ?? 0 })
+        : t("status.bench");
 
   let body: React.ReactNode;
   if (!inst.inGuild) {
@@ -799,9 +817,7 @@ function CompactStage({
       // The tour's "add another bot" step points at the missing-stages banner; with no banner a phone falls back to
       // this card (wide screens hide it, so the step is skipped there).
       <div data-tour="fleet.invite" className="rounded-[4px] border-[1.5px] border-dashed border-ink/45 p-3">
-        <p className="text-[14px] leading-snug text-ink-2">
-          Invite {inst.name} to run another voice channel in {guildName} at the same time.
-        </p>
+        <p className="text-[14px] leading-snug text-ink-2">{t("missing.compactBody", { name: inst.name, guild: guildName })}</p>
         <a
           href={inst.inviteUrl}
           target="_blank"
@@ -809,14 +825,14 @@ function CompactStage({
           onClick={inviteClick(onInvite)}
           className="mt-2.5 inline-flex h-9 items-center gap-1.5 rounded-[4px] bg-ink px-3.5 text-[13px] font-semibold text-stock"
         >
-          Invite {inst.name} <ArrowUpRight size={14} />
+          {t("missing.invite", { name: inst.name })} <ArrowUpRight size={14} />
         </a>
       </div>
     );
   } else if (!inst.online) {
     body = (
       <p className="hatch rounded-[4px] border border-ink/25 p-3 text-[14px] text-ink-2">
-        {inst.name} is not responding right now. Its stage comes back on its own.
+        {t("offline.compactBody", { name: inst.name })}
       </p>
     );
   } else if (!p?.currentTrack) {
@@ -825,9 +841,11 @@ function CompactStage({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={s.benchArt} alt="" width={240} height={160} className="w-28 shrink-0" />
         <div className="min-w-0">
-          <p className="text-[14px] leading-snug text-ink-2">{p?.isConnected ? `Waiting in ${p.voiceChannelName}.` : "Idle."}</p>
+          <p className="text-[14px] leading-snug text-ink-2">
+            {p?.isConnected ? t("bench.waiting", { channel: p.voiceChannelName ?? "" }) : t("bench.idle")}
+          </p>
           <Button className="mt-2" size="sm" variant="stage" stageColor={s.color} stageOn={s.on} onClick={() => openAdd(inst.instance)}>
-            <Play size={14} /> Start music
+            <Play size={14} /> {t("bench.startShort")}
           </Button>
         </div>
       </div>
@@ -845,7 +863,7 @@ function CompactStage({
           key={`${p.currentTrack.url}|${p.currentTrack.title}`}
           className="print-pull overflow-hidden rounded-[4px] p-3"
           style={{ background: s.color, color: s.on }}
-          aria-label={`Now on ${inst.name}: ${p.currentTrack.title} by ${p.currentTrack.author}`}
+          aria-label={t("nowOn", { stage: inst.name, title: p.currentTrack.title, author: p.currentTrack.author })}
         >
           <div className="flex items-start gap-2">
             <p className="bill line-clamp-2 min-w-0 flex-1 text-[26px]">{p.currentTrack.title}</p>
@@ -866,11 +884,15 @@ function CompactStage({
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-[13px] text-ink-2">
           {next ? (
             <span className="min-w-0 truncate">
-              Next <span className="font-semibold text-ink">{next.title}</span>
+              {t.rich("compact.next", { title: next.title, b: (chunks) => <span className="font-semibold text-ink">{chunks}</span> })}
             </span>
           ) : null}
           <span className="ml-auto shrink-0">
-            {p.queue.length} queued · ends <span className="clock text-[15px] text-ink">{fmtClock(end)}</span>
+            {t.rich("compact.queued", {
+              count: p.queue.length,
+              time: fmt.clock(end),
+              clock: (chunks) => <span className="clock text-[15px] text-ink">{chunks}</span>,
+            })}
           </span>
         </p>
       </>

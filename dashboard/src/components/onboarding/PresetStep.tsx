@@ -7,10 +7,10 @@
  * page uses for "Everyone" (yellow) and "DJs" (blue).
  */
 import type { ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { PRESET_IDS, type PresetId } from "../../../../shared/quickSetup";
 import { Button, cx } from "../fest/ui";
 import { ChoiceCard, RecommendedBadge } from "./ChoiceCard";
-import { PRESET_COPY, S } from "./strings";
 
 const BANDS: Record<PresetId, string[]> = {
   friends: ["/dash/band-yellow.webp"],
@@ -32,22 +32,23 @@ export function PresetStep({
   /** "Undo last setup", shown while the last setup can still be undone. */
   undoSlot?: ReactNode;
 }) {
+  const t = useTranslations("onboarding");
   return (
     <div className="space-y-5">
       {undoSlot}
 
       <div className="flex flex-col gap-3 rounded-[4px] bg-stock-deep px-4 py-3.5 sm:flex-row sm:items-center sm:gap-6">
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-semibold text-ink">{S.preset.quickTitle}</p>
-          <p className="mt-0.5 text-[14px] leading-snug text-ink-2">{S.preset.quickBody(PRESET_COPY[recommended].name)}</p>
+          <p className="text-[15px] font-semibold text-ink">{t("preset.quickTitle")}</p>
+          <p className="mt-0.5 text-[14px] leading-snug text-ink-2">{t("preset.quickBody", { preset: t(`presets.${recommended}.name`) })}</p>
         </div>
         <Button variant="ink" onClick={onUseRecommended} className="w-full shrink-0 sm:w-auto">
-          {S.preset.quickButton}
+          {t("preset.quickButton")}
         </Button>
       </div>
 
       <fieldset>
-        <legend className="sr-only">{S.preset.group}</legend>
+        <legend className="sr-only">{t("preset.group")}</legend>
         <div className="grid gap-2.5">
           {PRESET_IDS.map((id) => (
             <ChoiceCard
@@ -56,10 +57,10 @@ export function PresetStep({
               value={id}
               checked={value === id}
               onSelect={() => onChange(id)}
-              title={PRESET_COPY[id].name}
-              description={PRESET_COPY[id].blurb}
-              badge={id === recommended ? <RecommendedBadge>{S.preset.recommended}</RecommendedBadge> : null}
-              footnote={id === recommended ? PRESET_COPY[id].recommendedWhy : null}
+              title={t(`presets.${id}.name`)}
+              description={t(`presets.${id}.blurb`)}
+              badge={id === recommended ? <RecommendedBadge>{t("preset.recommended")}</RecommendedBadge> : null}
+              footnote={id === recommended ? t(`presets.${id}.recommendedWhy`) : null}
               media={<Bands srcs={BANDS[id]} />}
             />
           ))}

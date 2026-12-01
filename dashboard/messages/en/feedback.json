@@ -1,1 +1,63 @@
-{}
+{
+  "trigger": "Send feedback",
+  "newTab": "(opens in a new tab)",
+  "dialog": {
+    "title": "Send feedback",
+    "lede": "Ideas, bugs and kind words go straight to the people who build Bypass.",
+    "kindLegend": "What is it?",
+    "kinds": {
+      "idea": "Idea",
+      "bug": "Bug",
+      "praise": "Praise",
+      "other": "Other"
+    },
+    "messageLabel": {
+      "idea": "Your idea",
+      "bug": "What went wrong?",
+      "praise": "What do you like?",
+      "other": "Your message"
+    },
+    "messagePlaceholder": {
+      "idea": "What would make Bypass better for your server?",
+      "bug": "What did you do, what happened, and what did you expect? The command or page helps.",
+      "praise": "A feature, a moment, anything.",
+      "other": "Questions, complaints, anything else."
+    },
+    "remaining": "{count, plural, one {# left} other {# left}}",
+    "contactLabel": "Reply to (optional)",
+    "contactHint": "Discord username or email, if you want a reply",
+    "quoteLabel": "You can quote this on the Bypass website, without my username",
+    "submit": "Send feedback",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "tooShort": "Write at least {min, plural, one {# character} other {# characters}}.",
+    "networkError": "Couldn’t send that. Check your connection and try again.",
+    "doneTitle": "Thanks, it’s in",
+    "doneBody": "We read every message. If you want to talk it through or need help now, the support server is the quickest way to reach us.",
+    "doneLink": "Join the support server",
+    "doneClose": "Done"
+  },
+  "nps": {
+    "question": "How likely are you to recommend Bypass to a friend?",
+    "low": "Not likely",
+    "high": "Very likely",
+    "scoreLabel": "{score} out of 10",
+    "dismiss": "Dismiss survey",
+    "reasonLabel": "What’s the main reason?",
+    "reasonHint": "Optional",
+    "send": "Send",
+    "sending": "Sending…",
+    "skip": "Skip",
+    "failed": "Couldn’t send that. Try again, or skip.",
+    "close": "Close",
+    "thanks": {
+      "promoter": "Thanks! Would you leave a quick review on top.gg?",
+      "passive": "Thanks, that helps us decide what to work on next.",
+      "detractor": "Sorry to hear it. Tell us more in the support server and we’ll look into it."
+    },
+    "review": "Review on top.gg",
+    "support": "Open the support server",
+    "later": "Maybe later"
+  }
+}

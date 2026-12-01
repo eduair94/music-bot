@@ -6,6 +6,8 @@
  * no `@/` imports. Unknown keys are dropped; text is kept exactly as sent.
  */
 
+import { isLocale, type Locale } from "../../i18n/locales";
+
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
@@ -13,7 +15,8 @@ export interface ChatMessage {
 
 export interface ChatRequest {
   messages: ChatMessage[];
-  context: { path: string };
+  /** `locale`: the page's language, so the model answers in it; absent (or unknown) means "follow the visitor". */
+  context: { path: string; locale?: Locale };
 }
 
 export const MAX_MESSAGES = 20;
@@ -68,5 +71,8 @@ export function parseChatRequest(body: unknown): Result {
   const path = rawContext.path;
   if (typeof path !== "string" || !PATH_RE.test(path)) return fail("`context.path` must be a site path such as /commands.");
 
-  return { ok: true, value: { messages, context: { path } } };
+  // Optional and never a reason to refuse a turn: an unknown value is just dropped.
+  const locale = isLocale(rawContext.locale) ? rawContext.locale : undefined;
+
+  return { ok: true, value: { messages, context: locale ? { path, locale } : { path } } };
 }

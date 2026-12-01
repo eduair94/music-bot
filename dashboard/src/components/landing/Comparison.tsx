@@ -1,6 +1,8 @@
+import { cellValue, checkedDate, columnLabel, type CompareT } from "@/components/landing/compareCopy";
 import SectionHeader from "@/components/landing/SectionHeader";
-import { bots, checkedOnShort, homeColumns } from "@/data/comparison";
-import Link from "next/link";
+import { bots, homeColumns, type Bot, type Column } from "@/data/comparison";
+import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 
 /*
  * Short version of /compare: the home columns of src/data/comparison.ts. Every
@@ -13,12 +15,16 @@ const COLUMN_WIDTHS = ["w-[13%]", "w-[18%]", "w-[18%]", "w-[27%]", "w-[24%]"];
 const linkClass =
   "text-dune underline decoration-line-strong underline-offset-4 transition-colors hover:text-cream hover:decoration-amber";
 
-function CellValue({ value, own }: { value: string | null; own: boolean }) {
-  if (value === null) return <span className="text-dust">Not stated</span>;
-  return <span className={own ? "text-cream" : "text-dune"}>{value}</span>;
+function CellValue({ t, bot, column }: { t: CompareT; bot: Bot; column: Column }) {
+  const value = cellValue(t, bot, column);
+  if (value === null) return <span className="text-dust">{t("notStated")}</span>;
+  return <span className={bot.isBypass ? "text-cream" : "text-dune"}>{value}</span>;
 }
 
 export default function Comparison() {
+  const t = useTranslations("landing.comparison");
+  const tc = useTranslations("landing.compareData");
+  const checked = checkedDate(useLocale(), "short");
   return (
     <section
       id="comparison"
@@ -26,18 +32,12 @@ export default function Comparison() {
       aria-labelledby="comparison-title"
     >
       <div className="shell">
-        <SectionHeader
-          id="comparison-title"
-          title="How Bypass compares."
-          lede="Three music bots that play today, next to Bypass, from what each one publishes about itself."
-        />
+        <SectionHeader id="comparison-title" title={t("title")} lede={t("lede")} />
 
         {/* Desktop table */}
         <div className="hidden lg:block overflow-hidden rounded-2xl border border-line bg-panel">
           <table className="w-full table-fixed text-left">
-            <caption className="sr-only">
-              Discord music bots compared by free bots per server, paid plans, web features and stated audio quality
-            </caption>
+            <caption className="sr-only">{t("caption")}</caption>
             <colgroup>
               {COLUMN_WIDTHS.map((width, i) => (
                 <col key={i} className={width} />
@@ -46,11 +46,11 @@ export default function Comparison() {
             <thead>
               <tr className="border-b border-line">
                 <th scope="col" className="px-6 py-4 console-label font-normal">
-                  Bot
+                  {t("bot")}
                 </th>
                 {homeColumns.map((column) => (
                   <th key={column.key} scope="col" className="px-6 py-4 console-label font-normal">
-                    {column.label}
+                    {columnLabel(tc, column)}
                   </th>
                 ))}
               </tr>
@@ -69,7 +69,7 @@ export default function Comparison() {
                   </th>
                   {homeColumns.map((column) => (
                     <td key={column.key} className="px-6 py-5 align-baseline text-pretty">
-                      <CellValue value={bot.cells[column.key].value} own={bot.isBypass} />
+                      <CellValue t={tc} bot={bot} column={column} />
                     </td>
                   ))}
                 </tr>
@@ -89,9 +89,9 @@ export default function Comparison() {
               <dl className="mt-4 grid gap-3 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-4">
                 {homeColumns.map((column) => (
                   <div key={column.key}>
-                    <dt className="console-label">{column.label}</dt>
+                    <dt className="console-label">{columnLabel(tc, column)}</dt>
                     <dd className="mt-1">
-                      <CellValue value={bot.cells[column.key].value} own={bot.isBypass} />
+                      <CellValue t={tc} bot={bot} column={column} />
                     </dd>
                   </div>
                 ))}
@@ -101,14 +101,19 @@ export default function Comparison() {
         </ul>
 
         <p className="mt-6 text-sm text-dust">
-          Checked {checkedOnShort} ·{" "}
-          <Link prefetch={false} href="/compare#sources" className={linkClass}>
-            sources
-          </Link>{" "}
-          ·{" "}
-          <Link prefetch={false} href="/compare" className={linkClass}>
-            full comparison
-          </Link>
+          {t.rich("checked", {
+            date: checked,
+            sources: (chunks) => (
+              <Link prefetch={false} href="/compare#sources" className={linkClass}>
+                {chunks}
+              </Link>
+            ),
+            full: (chunks) => (
+              <Link prefetch={false} href="/compare" className={linkClass}>
+                {chunks}
+              </Link>
+            ),
+          })}
         </p>
       </div>
     </section>

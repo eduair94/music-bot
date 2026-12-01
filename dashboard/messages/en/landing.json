@@ -1,1 +1,737 @@
-{}
+{
+  "client": {
+    "header": {
+      "primaryNav": "Primary",
+      "mobileNav": "Mobile",
+      "home": "Bypass home",
+      "nav": {
+        "features": "Features",
+        "commands": "Commands",
+        "install": "Install",
+        "support": "Support",
+        "dashboard": "Dashboard"
+      },
+      "patreonNewTab": "Patreon (opens in a new tab)",
+      "newTab": "(opens in a new tab)",
+      "addToDiscord": "Add to Discord",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "siteMenu": "Site menu"
+    },
+    "faq": {
+      "title": "Questions, answered.",
+      "subtitle": "Everything server owners ask before hitting play.",
+      "supportCta": "Join the support server",
+      "items": {
+        "add": {
+          "question": "How do I add Bypass to my Discord server?",
+          "answer": "Click Add to Discord on this page. Discord will ask you to pick a server and authorize the bot. You need the Manage Server permission on that server."
+        },
+        "free": {
+          "question": "Is Bypass really free?",
+          "answer": "Yes. Playing music from YouTube, queue management, volume control, lyrics, and every core command are free with no time limit. Premium features are optional and unlocked through Patreon."
+        },
+        "founder": {
+          "question": "What premium features do I get as a Founder?",
+          "answer": "Founders get 24/7 mode so the bot stays in the channel, songs that play to the end even when a server caps song length, the perks in every server they use Bypass in, and the Founders role in the support server."
+        },
+        "patreon": {
+          "question": "How does the Patreon integration work?",
+          "answer": "Subscribe on Patreon and connect your Discord account in your Patreon settings. Bypass syncs your patron status automatically and unlocks premium features. Run /premium link in the server you want to upgrade."
+        },
+        "founderLimit": {
+          "question": "Why is the Founder tier limited to 50 spots?",
+          "answer": "The Founder tier is an early supporter tier with pricing locked forever at $3 per month. It is capped at 50 spots to keep a small community of early supporters who help shape what Bypass builds next."
+        },
+        "multiServer": {
+          "question": "Can I use the bot on multiple servers?",
+          "answer": "Yes. The free version works on any server where Bypass is added. Premium is tied to your Discord account and can be linked to your servers with /premium link."
+        },
+        "languages": {
+          "question": "What languages does Bypass support?",
+          "answer": "Bypass is localized in 28 languages, including English, Spanish, French, German, Japanese, Korean, Chinese, Portuguese, Russian, and Arabic. Each member sees the bot in their own Discord language; server admins can pick one language for everyone with /language."
+        },
+        "noAudio": {
+          "question": "The bot is not playing audio. What should I do?",
+          "answer": "Make sure the bot can connect and speak in your voice channel, and that you are in a voice channel before running /play. If it still stays silent, run /stop and then /play again, or ask in the support server."
+        }
+      }
+    },
+    "commands": {
+      "title": "The full command rack.",
+      "lede": "Every slash command Bypass answers to. Search by name or browse by category.",
+      "searchLabel": "Search commands",
+      "searchPlaceholder": "search commands…",
+      "clearSearch": "Clear search",
+      "filterByCategory": "Filter by category",
+      "matches": "{count, plural, one {# match} other {# matches}} for \"{query}\"",
+      "badges": {
+        "new": "NEW",
+        "premium": "PREMIUM",
+        "admin": "ADMIN"
+      },
+      "howToUseCommand": "How to use {command}",
+      "howToUse": "How to use",
+      "typeUsage": "Type <code>{usage}</code> in any text channel the bot can read.",
+      "joinVoiceFirst": "Join a voice channel first.",
+      "premiumFounder": "Needs a Founder membership on Patreon.",
+      "premiumAccess": "Premium: Founder members, support-server boosters, or anyone for 12 hours after a vote.",
+      "needsAdmin": "Needs Manage Server permission or the configured admin role.",
+      "fullGuide": "Full guide to {command}",
+      "empty": {
+        "signal": "// no signal",
+        "title": "No commands found",
+        "body": "Nothing matches that search in this category.",
+        "reset": "Reset filters"
+      },
+      "notesTitle": "Engineer’s notes",
+      "tips": {
+        "quickPlay": {
+          "title": "Quick play",
+          "body": "Type <code>/play song name</code> in any channel to start playing instantly."
+        },
+        "buttons": {
+          "title": "Button controls",
+          "body": "Use the transport buttons on the now-playing message instead of typing commands."
+        },
+        "stackFilters": {
+          "title": "Stack filters",
+          "body": "Filters combine. Try <code>/effects bassboost</code> with <code>/effects 8d</code>."
+        }
+      }
+    }
+  },
+  "newTab": "(opens in a new tab)",
+  "addToDiscord": "Add to Discord",
+  "browseCommands": "Browse commands",
+  "joinSupport": "Join the support server",
+  "footer": {
+    "blurb": "The studio-grade Discord music bot. Powerful queue management, audio up to 256kbps, and a full web dashboard. Free to use, forever.",
+    "poweredBy": "Spotify search & YouTube downloads powered by <link>{provider}</link>",
+    "communityLinks": "Community links",
+    "discordSupport": "Discord support server",
+    "githubRepo": "GitHub repository (opens in a new tab)",
+    "patreon": "Patreon (opens in a new tab)",
+    "product": "Product",
+    "features": "Features",
+    "commands": "Commands",
+    "installGuide": "Installation guide",
+    "premium": "Premium",
+    "compare": "Compare",
+    "alternatives": "Alternatives",
+    "support": "Support",
+    "discordServer": "Discord server",
+    "status": "Status",
+    "sendFeedback": "Send feedback",
+    "reportBug": "Report a bug",
+    "sourceCode": "Source code (MIT)",
+    "copyright": "© {year} Bypass · Made for the Discord community",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "hero": {
+    "title": "Sound that<br></br>fills the room.",
+    "lede": "Bypass is the studio-grade music bot for Discord. Up to 256kbps audio, instant queueing, playlists from YouTube and Spotify, stackable audio filters — and a web dashboard your whole server can drive.",
+    "exploreFeatures": "Explore features",
+    "atAGlance": "At a glance",
+    "facts": {
+      "audio": "Up to <num>256kbps</num> audio",
+      "commands": "{count, plural, one {<num>#</num> slash command} other {<num>#</num> slash commands}}",
+      "effects": "{count, plural, one {<num>#</num> audio effect} other {<num>#</num> audio effects}}",
+      "free": "<word>Free</word> to add"
+    },
+    "live": {
+      "label": "Live numbers",
+      "servers": "{count, plural, one {<num>{value}</num> server} other {<num>{value}</num> servers}}",
+      "members": "{count, plural, one {<num>{value}</num> member} other {<num>{value}</num> members}}",
+      "songsPlayed": "{count, plural, one {<num>{value}</num> song played} other {<num>{value}</num> songs played}}",
+      "hoursListened": "{count, plural, one {<num>{value}</num> hour listened} other {<num>{value}</num> hours listened}}",
+      "liveStatus": "Live status",
+      "offline": "Status: offline"
+    },
+    "voice": {
+      "liveChannels": "{count, plural, one {Live in <num>{value}</num> voice channel} other {Live in <num>{value}</num> voice channels}}",
+      "liveListeners": "{count, plural, one {<num>{value}</num> person listening now} other {<num>{value}</num> people listening now}}",
+      "recordChannels": "{count, plural, one {Up to <num>{value}</num> voice channel at once} other {Up to <num>{value}</num> voice channels at once}}",
+      "recordListeners": "{count, plural, one {Up to <num>{value}</num> person listening at once} other {Up to <num>{value}</num> people listening at once}}"
+    },
+    "caption": "<lead>Buttons, not commands.</lead> Every song gets a player panel with pause, skip, loop, shuffle, volume and lyrics buttons; <code>/nowplaying</code> brings it back to the bottom of the chat."
+  },
+  "nowPlaying": {
+    "description": "A Bypass player panel in Discord: Midnight City by M83, two and a half minutes in, sent as Opus at 256 kbps, with buttons for previous, pause, skip, stop, queue, loop, shuffle, volume, autoplay, lyrics and save.",
+    "channel": "music",
+    "used": "<user>{name}</user> used <command>/nowplaying</command>",
+    "timestamp": "Today at {time}",
+    "nowPlaying": "▶ Now playing",
+    "meta": "{artist} · <code>{length}</code> · requested by <mention>@{user}</mention>",
+    "state": "🔊 Volume 80% · 🎚️ Opus 256 kbps",
+    "upNext": "Up next: {title} (+{count} more)",
+    "poweredBy": "⚡ Powered by <link>{host}</link>",
+    "buttons": {
+      "lyrics": "Lyrics",
+      "save": "Save"
+    }
+  },
+  "features": {
+    "title": "Every control your server actually uses.",
+    "lede": "No filler commands. Each module is built for the way communities listen together — fast, predictable, and loud.",
+    "new": "New",
+    "items": {
+      "multiSource": {
+        "title": "Multi-Source Playback",
+        "description": "Play music from YouTube, Spotify, SoundCloud, Apple Music and Deezer. Spotify, Apple Music and Deezer songs play the official album audio, matched on YouTube Music."
+      },
+      "playlists": {
+        "title": "Playlist Support",
+        "description": "Add whole playlists and albums from YouTube, Spotify, Apple Music or Deezer, cover art included."
+      },
+      "charts": {
+        "title": "Spotify Charts",
+        "description": "Today’s Spotify Top 50 or Viral 50 of 72 countries, or Global, playing in your voice channel with one command."
+      },
+      "filters": {
+        "title": "Audio Filters",
+        "description": "Bass boost, nightcore, 8D audio, vaporwave, tremolo, and more. Stack them on the live stream."
+      },
+      "queue": {
+        "title": "Queue Management",
+        "description": "Full queue control: shuffle, sort, move, swap, reverse, remove duplicates, and more."
+      },
+      "autoplay": {
+        "title": "Autoplay & Radio",
+        "description": "When the queue ends, related songs keep playing. Or start an endless station from one song."
+      },
+      "volume": {
+        "title": "Volume Control",
+        "description": "Fine-tune the volume from 0 to 100. Admins can set server-wide defaults and limits."
+      },
+      "nowPlaying": {
+        "title": "Now Playing",
+        "description": "A live player card under every song: pause, skip, loop, shuffle, volume, autoplay, queue and lyrics buttons that never time out."
+      },
+      "lyrics": {
+        "title": "Lyrics Display",
+        "description": "Song lyrics delivered right in Discord. Sing along to whatever is playing."
+      },
+      "languages": {
+        "title": "{count, plural, one {# Language} other {# Languages}}",
+        "description": "Fully localized in {count, plural, one {# language} other {# languages}} including English, Spanish, Japanese, French, and Arabic."
+      },
+      "songStats": {
+        "title": "Song Stats",
+        "description": "Spotify plays, the artist’s monthly listeners, BPM, key, writers, producers and the next concert for any song."
+      },
+      "premium": {
+        "title": "Premium Features",
+        "description": "Unlock higher bitrate, custom identity, and exclusive features with Patreon support."
+      }
+    }
+  },
+  "comparison": {
+    "title": "How Bypass compares.",
+    "lede": "Three music bots that play today, next to Bypass, from what each one publishes about itself.",
+    "caption": "Discord music bots compared by free bots per server, paid plans, web features and stated audio quality",
+    "bot": "Bot",
+    "checked": "Checked {date} · <sources>sources</sources> · <full>full comparison</full>"
+  },
+  "compareData": {
+    "notStated": "Not stated",
+    "columns": {
+      "freeBots": {
+        "label": "Free bots per server",
+        "hint": "Separate bots that play in different voice channels of one server at the same time."
+      },
+      "paidFrom": {
+        "label": "Paid plans from",
+        "hint": "Lowest listed price, USD, before tax."
+      },
+      "web": {
+        "label": "On the web"
+      },
+      "audio": {
+        "label": "Audio quality, as stated",
+        "hint": "Only figures the vendor publishes."
+      },
+      "alwaysOn": {
+        "label": "24/7 mode",
+        "hint": "Staying in voice when everyone has left."
+      },
+      "sources": {
+        "label": "Music sources, as listed"
+      },
+      "servers": {
+        "label": "Servers",
+        "hint": "Discord App Directory figure on the check date. Bypass: our live count."
+      }
+    },
+    "bots": {
+      "bypass": {
+        "cells": {
+          "freeBots": "{count} (Bypass and Bypass 2 to {count})",
+          "paidFrom": "USD {price}/month (Founder, on Patreon)",
+          "web": "Dashboard with a live player and queue for each bot, visual permissions and every setting",
+          "audio": "128 kbps; up to 256 kbps with Premium, a vote or a support-server boost",
+          "alwaysOn": "With Founder or a support-server boost, or for 12 hours after a vote",
+          "sources": "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, audio files",
+          "servers": "About 25 (live count on the status page)"
+        },
+        "fit": "Servers that play music in more than one voice channel and want to run it from a browser: {count, plural, one {# free bot} other {# free bots}}, a live player and queue for each one in the dashboard, and permissions you can see and change without commands. Premium, a vote or a support-server boost raises audio from 128 kbps to up to 256 kbps.",
+        "notes": {
+          "freeBots": "{count, plural, one {# bot} other {# bots}} per server for free: Bypass plus Bypass 2, 3 and 4. Each one plays in its own voice channel with its own queue.",
+          "dashboard": "The web dashboard has a live player and queue for every bot in the server, a permission editor that shows who can do what, and every server setting.",
+          "audio": "Audio goes out at 128 kbps. Premium (the Founder tier, USD {price} a month, {spots} spots), a vote or a support-server boost raises it to up to 256 kbps.",
+          "languages": "The bot speaks {languages, plural, one {# language} other {# languages}}.",
+          "small": "Bypass is new and small: about 25 servers in November 2026. Its code is public on GitHub under the MIT license."
+        }
+      },
+      "jockie-music": {
+        "cells": {
+          "freeBots": "4 (more with Patreon boosts)",
+          "paidFrom": "USD 5/month (Patreon, 5 boosts)",
+          "web": "Web dashboard with listening statistics",
+          "alwaysOn": "Needs 5 boosts on the server",
+          "sources": "Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, 20,000+ radio stations, direct audio links",
+          "servers": "10.4 million"
+        },
+        "fit": "The largest bot in this table, in about 10.4 million servers on Discord’s App Directory, with the longest source list: Tidal, Bandcamp, Twitch and over 20,000 radio stations among them.",
+        "notes": {
+          "fourBots": "Four free bots act as one: they answer the same prefix, and when one is in use the next one joins.",
+          "boosts": "Premium works through Patreon boosts. The USD 5 a month tier gives 5 boosts; on a server, 2 boosts unlock audio filters and 5 unlock 24/7 for all four bots plus one premium bot.",
+          "sources": "Its FAQ lists Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, direct audio links and over 20,000 radio stations.",
+          "permissions": "Permissions such as a DJ role are set with its permission commands.",
+          "dashboard": "The site links a dashboard; the Patreon tiers describe listening statistics on it.",
+          "servers": "Discord’s App Directory lists it in 10.4 million servers."
+        }
+      },
+      "uzox": {
+        "cells": {
+          "freeBots": "4 (Pro bots with server plans)",
+          "paidFrom": "USD 3.99/month (Pro User)",
+          "web": "Web dashboard",
+          "alwaysOn": "Needs a server plan",
+          "sources": "Spotify, Apple Music, Deezer, Tidal, YouTube",
+          "servers": "546,000"
+        },
+        "fit": "Also four free bots, plus free radio stations and a song quiz, in about 546,000 servers.",
+        "notes": {
+          "fourBots": "Four free bots (uzox and three more), each in its own voice channel. Server plans add 3 to 6 Pro bots.",
+          "free": "Free: playing music, the queue (up to 300 tracks), autoplay, radio stations, the song quiz and saved queues.",
+          "pro": "Pro User, from USD 3.99 a month, adds audio filters, a 14-band EQ, lyrics and text-to-speech. Server plans add 24/7 and Pro bots, and lift the 300-track queue limit.",
+          "plans": "Its FAQ says plans are managed and cancelled from the web dashboard.",
+          "servers": "Discord’s App Directory lists it in 546,000 servers."
+        }
+      },
+      "green-bot": {
+        "cells": {
+          "paidFrom": "USD 2/month (Pro); USD 3.50/month per server",
+          "web": "Web dashboard, web player and Discord Activity, all free",
+          "audio": "Pro lists “better audio quality”; no bitrate given",
+          "alwaysOn": "Needs Pro Server or a Custom Bot",
+          "servers": "1.46 million"
+        },
+        "fit": "A free web player and Discord Activity for everyone, levels, tickets and giveaways in the same bot, and the lowest paid plan in this table.",
+        "notes": {
+          "allInOne": "An all-in-one bot: music plus levels, tickets, giveaways and welcome messages, set up from a web dashboard.",
+          "webPlayer": "The web player and the Discord Activity are the same player, free, with synced lyrics; everyone in the voice channel sees changes at once.",
+          "plans": "Pro (USD 2 a month) adds audio filters and lists better audio quality; Pro Server (USD 3.50 a month) adds 24/7 for the whole server; a Custom Bot with your own name and picture is USD 7.50 a month.",
+          "servers": "Discord’s App Directory lists it in 1.46 million servers."
+        }
+      }
+    },
+    "bypassCaveat": "Bypass is new and small, about 25 servers in November 2026, so it has the shortest record of the four.",
+    "retired": {
+      "fredboat": {
+        "status": "Retired in June 2026",
+        "notes": {
+          "retired": "The FredBoat team announced on its official subreddit on 2 June 2026 that FredBoat has been retired.",
+          "site": "fredboat.com returned an error (HTTP 522) when we checked."
+        }
+      },
+      "hydra": {
+        "status": "No music since February 2023",
+        "notes": {
+          "removed": "Hydra removed all music features on 7 February 2023, after a letter from YouTube’s legal team.",
+          "premium": "Its premium plans now cover levels, welcome messages, reaction roles and the message builder."
+        }
+      }
+    },
+    "sources": {
+      "jockieSite": "jockiemusic.com",
+      "jockieFaq": "Jockie Music FAQ",
+      "jockiePatreon": "Jockie Music on Patreon: membership tiers",
+      "jockieDirectory": "Discord App Directory: Jockie Music",
+      "uzoxHome": "uzox.xyz home page",
+      "uzoxBots": "Uzox: more music bots for your server",
+      "uzoxPremium": "Uzox Pro plans",
+      "uzox247": "Uzox: 24/7 music bot",
+      "uzoxDirectory": "Discord App Directory: Uzox",
+      "greenHome": "green-bot.app home page",
+      "greenMusic": "Green-bot: music features",
+      "greenPremium": "Green-bot: Premium and Custom Bot plans",
+      "greenDirectory": "Discord App Directory: Green-bot",
+      "fredboatRetired": "r/FredBoat: “Fredboat has been retired” (FredBoat Team, 2 Jun 2026)",
+      "fredboatSite": "fredboat.com (did not load on the check date)",
+      "hydraArticle": "Hydra: “Why is Hydra dropping all music features immediately?” (1 Feb 2023)",
+      "hydraPremium": "Hydra Premium",
+      "bypassGithub": "Bypass source code on GitHub (bot instances, audio encoder, pricing constants)",
+      "bypassPatreon": "Bypass on Patreon (Founder tier)"
+    }
+  },
+  "trust": {
+    "title": "Check it before you add it.",
+    "lede": "The code is public, the status is live, and every permission is listed with the reason it is there.",
+    "openSource": {
+      "title": "Open source",
+      "body": "The bot and this website are public on GitHub under the MIT license. Read how playback, storage and payments work, or open an issue.",
+      "lastPush": "Last code push {date}",
+      "link": "Read the code",
+      "linkSr": "on GitHub (opens in a new tab)"
+    },
+    "liveStatus": {
+      "title": "Live status",
+      "body": "Every player sends a heartbeat every 20 seconds. The status page shows which players are up, their gateway latency and how long they have been running.",
+      "online": "<num>{online}</num> of <num>{total}</num> players online",
+      "link": "Open the status page"
+    },
+    "permissions": {
+      "title": "{count, plural, =0 {Zero permissions} =1 {One permission} =2 {Two permissions} =3 {Three permissions} =4 {Four permissions} =5 {Five permissions} =6 {Six permissions} =7 {Seven permissions} =8 {Eight permissions} =9 {Nine permissions} =10 {Ten permissions} =11 {Eleven permissions} =12 {Twelve permissions} other {# permissions}}, no admin",
+      "body": "Bypass asks only for what voice playback and the player message need. It never asks for Administrator, moderation or any Manage permission.",
+      "link": "See each permission and why"
+    }
+  },
+  "testimonials": {
+    "title": "What people wrote to us",
+    "lede": "Sent through the feedback form or /feedback in Discord, and quoted with the author’s permission.",
+    "viaDiscord": "via Discord"
+  },
+  "pricing": {
+    "title": "Fair price. Full signal.",
+    "lede": "Free forever for the essentials. Founders lock in studio features at the lowest price we will ever offer.",
+    "perMonth": "/month",
+    "opensPatreon": "(opens Patreon in a new tab)",
+    "assurances": {
+      "payments": "Secure payments via Patreon",
+      "cancel": "Cancel anytime",
+      "noCard": "No card stored by us"
+    },
+    "tiers": {
+      "free": {
+        "name": "Free",
+        "description": "Everything a server needs to press play",
+        "cta": "Add to Discord",
+        "features": {
+          "youtube": "Play music from YouTube",
+          "queue": "Queue management",
+          "controls": "Basic playback controls",
+          "volume": "Volume control",
+          "lyrics": "Lyrics display",
+          "languages": "{count, plural, one {# language} other {# languages}}"
+        }
+      },
+      "founder": {
+        "description": "Limited to {spots} spots — price locked forever",
+        "cta": "Become a Founder",
+        "features": {
+          "allFree": "All Free features",
+          "mode247": "24/7 mode — bot stays in channel",
+          "quality": "Maximum audio quality (256kbps)",
+          "noLimit": "No song duration limit",
+          "vote": "Vote on new features",
+          "role": "Exclusive Founder role",
+          "support": "Direct support channel"
+        }
+      },
+      "studio": {
+        "description": "Future premium tiers",
+        "cta": "Join the waitlist",
+        "features": {
+          "multiServer": "Multi-server support",
+          "customInstance": "Custom bot instance",
+          "prioritySupport": "Priority support",
+          "more": "More features coming"
+        }
+      }
+    }
+  },
+  "commandIndex": {
+    "lede": "{commandCount, plural, one {# slash command} other {# slash commands}} in {groupCount, plural, one {# group} other {# groups}}, with a few examples from each.",
+    "countSr": "{count, plural, one {command} other {commands}}",
+    "browseAll": "Browse all {count, plural, one {# command} other {# commands}}"
+  },
+  "home": {
+    "structuredData": {
+      "subCategory": "Discord music bot",
+      "features": {
+        "sources": "Play music from YouTube, Spotify, and SoundCloud",
+        "playlists": "Playlist support",
+        "queue": "Queue management",
+        "filters": "Audio filters",
+        "lyrics": "Lyrics",
+        "voteSkip": "Vote skip",
+        "dashboard": "Web dashboard",
+        "languages": "{count, plural, one {# language} other {# languages}}"
+      }
+    }
+  },
+  "install": {
+    "meta": {
+      "title": "Add to Server",
+      "description": "Add the Bypass music bot to your Discord server in three steps: authorize, pick a server, and run /play. No setup, no hosting, free to use.",
+      "ogTitle": "Add Bypass to your Discord server"
+    },
+    "title": "Add Bypass to your server.",
+    "lede": "Three steps, about thirty seconds, nothing to host. You need the Manage Server permission on the server you pick.",
+    "stepsTitle": "Setup in three steps",
+    "stepSr": "Step {number}: ",
+    "steps": {
+      "invite": {
+        "title": "Invite the bot",
+        "description": "Click Add to Discord above. Discord opens its authorization screen for Bypass.",
+        "urlLabel": "Invite URL"
+      },
+      "authorize": {
+        "title": "Pick a server and authorize",
+        "description": "Choose the server from the dropdown and confirm. Bypass asks only for what it needs to join voice and post the player.",
+        "permissionsLabel": "Permissions requested",
+        "summary": "{count, plural, one {<num>#</num> permission} other {<num>#</num> permissions}}, all for voice playback and the player message. No Administrator, moderation or Manage permissions.",
+        "seeEach": "See each one and why"
+      },
+      "play": {
+        "title": "Press play",
+        "description": "Join a voice channel and run <play>/play</play> with a song name or link. Run <nowplaying>/nowplaying</nowplaying> for a message with transport buttons.",
+        "playHint": "Play a song or playlist",
+        "helpHint": "See every command"
+      }
+    },
+    "permissionsTitle": "Every permission, and why",
+    "permissionsLede": "The same list Discord shows on its authorization screen, with what each one is for.",
+    "groups": {
+      "text": "In text channels",
+      "voice": "In voice and stage channels"
+    },
+    "permissions": {
+      "ViewChannel": {
+        "name": "View Channels",
+        "why": "See the text and voice channels you use it in."
+      },
+      "SendMessages": {
+        "name": "Send Messages",
+        "why": "Reply to commands and post the player panel."
+      },
+      "SendMessagesInThreads": {
+        "name": "Send Messages in Threads",
+        "why": "Do the same when a command is run inside a thread."
+      },
+      "EmbedLinks": {
+        "name": "Embed Links",
+        "why": "Show now-playing cards, the queue and lyrics as embeds."
+      },
+      "ReadMessageHistory": {
+        "name": "Read Message History",
+        "why": "Find the player message it posted earlier and update it in place."
+      },
+      "Connect": {
+        "name": "Connect",
+        "why": "Join your voice channel."
+      },
+      "Speak": {
+        "name": "Speak",
+        "why": "Play audio in that channel."
+      },
+      "UseVAD": {
+        "name": "Use Voice Activity",
+        "why": "Play without push-to-talk in channels that enforce it."
+      },
+      "RequestToSpeak": {
+        "name": "Request to Speak",
+        "why": "Play music in stage channels."
+      },
+      "SetVoiceChannelStatus": {
+        "name": "Set Voice Channel Status",
+        "why": "Show the current song as the voice channel status."
+      }
+    },
+    "neverTitle": "Never requested",
+    "never": {
+      "Administrator": "Administrator",
+      "ManageGuild": "Manage Server",
+      "ManageRoles": "Manage Roles",
+      "ManageChannels": "Manage Channels",
+      "ManageMessages": "Manage Messages",
+      "ManageWebhooks": "Manage Webhooks",
+      "KickMembers": "Kick Members",
+      "BanMembers": "Ban Members",
+      "ModerateMembers": "Timeout Members",
+      "MentionEveryone": "Mention @everyone"
+    },
+    "neverNote": "Bypass can’t edit your server settings, roles or members, or delete anyone’s messages. Removing it from the server takes every permission away.",
+    "essentialsTitle": "Essential commands",
+    "viewAll": "View all {count, plural, one {# command} other {# commands}}",
+    "settingsTitle": "Tune it for your server",
+    "settingsLede": "Admins shape how Bypass behaves with the <code>/settings</code> command. Everything below is optional. The defaults work out of the box.",
+    "settings": {
+      "djRole": {
+        "title": "DJ role",
+        "body": "Choose who can control playback and the queue."
+      },
+      "volumeLimits": {
+        "title": "Volume limits",
+        "body": "Set the default and maximum volume for the server."
+      },
+      "announcements": {
+        "title": "Announcements",
+        "body": "Turn now-playing announcements on or off, or route them to a log channel."
+      },
+      "restrictedChannels": {
+        "title": "Restricted channels",
+        "body": "Limit the bot to specific voice or text channels."
+      },
+      "language": {
+        "title": "Language",
+        "body": "Pick one of {count, plural, one {# language} other {# languages}} for bot replies."
+      },
+      "queueRules": {
+        "title": "Queue rules",
+        "body": "Cap the queue size and block duplicate tracks."
+      }
+    },
+    "helpTitle": "Stuck?",
+    "helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub."
+  },
+  "inviteAdded": {
+    "metaTitle": "Bypass added",
+    "cancelled": {
+      "title": "Bypass was not added.",
+      "lede": "The authorization was cancelled, so nothing changed on your server. You need the Manage Server permission on the server you pick.",
+      "tryAgain": "Try again",
+      "setupGuide": "Setup guide"
+    },
+    "title": "Bypass is in your server.",
+    "lede": "Nothing else to set up. Here is how to start the first song.",
+    "steps": {
+      "join": {
+        "title": "Join a voice channel",
+        "body": "Any voice or stage channel the bot can see."
+      },
+      "play": {
+        "title": "Play something",
+        "body": "Type a song name or paste a link."
+      },
+      "tune": {
+        "title": "Tune it for your server",
+        "body": "DJ role, volume limits, language and more."
+      }
+    },
+    "supportServer": "Support server"
+  },
+  "status": {
+    "meta": {
+      "title": "Status",
+      "description": "Live status of the Bypass Discord music bot: which players are online, gateway latency, uptime, and how many servers each one is in.",
+      "ogTitle": "Bypass status"
+    },
+    "headline": {
+      "unavailable": "Status unavailable.",
+      "online": "Bypass is online.",
+      "allOnline": "All players are online.",
+      "offline": "Bypass is offline.",
+      "partial": "{online} of {total, plural, one {# player is} other {# players are}} online."
+    },
+    "lede": "Each player sends a heartbeat every 20 seconds. One that misses them for 90 seconds shows as late, after 10 minutes as offline. Updated <num>{time}</num> UTC, refreshes every 30 seconds.",
+    "ledeUnavailable": "This page can’t reach the bots’ telemetry right now. That is usually the website, not the bot. Ask in the support server if music has stopped.",
+    "caption": "Bypass players and their live status",
+    "columns": {
+      "player": "Player",
+      "status": "Status",
+      "latency": "Latency",
+      "servers": "Servers",
+      "playing": "Playing",
+      "runningFor": "Running for",
+      "lastHeartbeat": "Last heartbeat"
+    },
+    "states": {
+      "online": "Online",
+      "stale": "Late",
+      "offline": "Offline"
+    },
+    "latency": "{ms} ms",
+    "uptime": {
+      "days": "{days}d {hours}h",
+      "hours": "{hours}h {minutes}m",
+      "minutes": "{minutes}m"
+    },
+    "ago": {
+      "never": "never",
+      "seconds": "{count}s ago",
+      "minutes": "{count}m ago",
+      "hours": "{count}h ago"
+    },
+    "reach": {
+      "title": "Reach",
+      "servers": {
+        "label": "Servers",
+        "note": "Distinct servers with at least one Bypass player."
+      },
+      "members": {
+        "label": "Members",
+        "note": "Sum of the member counts of those servers, the figure bot lists show."
+      },
+      "songsPlayed": {
+        "label": "Songs played",
+        "note": "Counted since September 2026."
+      },
+      "voiceLive": {
+        "label": "Voice channels live",
+        "note": "Voice channels Bypass is playing in right now, across online players."
+      },
+      "listeningNow": {
+        "label": "Listening now",
+        "note": "People in those voice channels."
+      },
+      "record": {
+        "label": "Record",
+        "note": "Most voice channels at once. Counted since November 28, 2026.",
+        "noteDated": "Most voice channels at once, on {date}. Counted since November 28, 2026."
+      },
+      "hoursListened": {
+        "label": "Hours listened",
+        "note": "Time people spent listening, counted since November 28, 2026."
+      }
+    },
+    "reportTitle": "Something this page doesn’t show?",
+    "reportBody": "A player can be online and still fail to play a track. Tell us in the support server, or file a bug on GitHub with the song and the time it happened.",
+    "reportBug": "Report a bug",
+    "reportBugSr": "on GitHub (opens in a new tab)"
+  },
+  "compare": {
+    "meta": {
+      "title": "Discord music bots compared",
+      "description": "Bypass, Jockie Music, Uzox and Green-bot side by side: free bots per server, prices, web dashboards and audio, every claim linked to its source."
+    },
+    "title": "Discord music bots compared.",
+    "lede": "Bypass next to three music bots that play today. Every claim about another bot links to that bot’s own page, checked on {date}.",
+    "fitTitle": "Where Bypass fits",
+    "otherTitle": "When another bot may suit you better",
+    "checkSources": "Check the sources",
+    "sideBySide": "Side by side",
+    "notStatedNote": "Not stated means we did not find it on the bot’s own pages. It does not mean the bot lacks it.",
+    "tableCaption": "Bypass, {others} compared, with a source for every claim about another bot. Checked {date}.",
+    "source": "Source",
+    "botByBot": "Bot by bot",
+    "retiredTitle": "No longer playing music",
+    "retiredLede": "Two bots from our earlier comparison have stopped, so they are not in the table.",
+    "sourcesTitle": "Sources",
+    "sourcesLede": "Every page below was read on {date}. Server counts are what Discord’s App Directory showed that day.",
+    "methodTitle": "How we checked",
+    "method": {
+      "read": "For each bot we read its website, documentation, premium or Patreon page and its Discord App Directory listing on {date}. A value in the table is what the bot says about itself, in our words, with a link to where it says it.",
+      "leftOut": "We left out reviews, third-party lists, uptime claims and anything we could only judge by opinion. Prices are the lowest plan each bot lists, in US dollars before tax. Bypass facts come from our own code and pricing, which you can read on GitHub.",
+      "replaced": "FredBoat and Hydra were in our earlier comparison; they no longer play music, so we added Green-bot, a bot with music that is in use today."
+    },
+    "errorTitle": "Spot an error? Tell us",
+    "errorBody": "Prices and features change. If something here is wrong or out of date, post it in the support server with a link and we will fix the page.",
+    "reportCta": "Report it in the support server",
+    "readMore": "Or read <pricing>Bypass pricing</pricing> and <status>the live status</status>."
+  }
+}

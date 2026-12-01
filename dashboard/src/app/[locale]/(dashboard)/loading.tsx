@@ -1,7 +1,10 @@
+import { useTranslations } from "next-intl";
+
 /** Quiet placeholder while a dashboard page loads: the title row and a few ruled lines, pulsing. */
 export default function DashboardLoading() {
+  const t = useTranslations("dash.shell");
   return (
-    <div aria-busy="true" aria-label="Loading">
+    <div aria-busy="true" aria-label={t("loading")}>
       <div className="flex items-end gap-5 border-b-2 border-ink px-4 pb-3 pt-4 sm:px-6">
         <div className="h-[46px] w-56 animate-pulse rounded-[4px] bg-ink/10 sm:h-[52px]" />
         <div className="mb-1 hidden h-4 w-44 animate-pulse rounded-[3px] bg-ink/[0.07] sm:block" />

@@ -77,4 +77,10 @@ describe("parseChatRequest", () => {
     const r = parseChatRequest({ ...ok, messages: [{ role: "user", content: "  hola  " }] });
     expect(r).toEqual({ ok: true, value: { ...ok, messages: [{ role: "user", content: "  hola  " }] } });
   });
+
+  it("keeps a known page language and drops an unknown one without refusing", () => {
+    expect(parseChatRequest({ ...ok, context: { path: "/", locale: "es" } })).toEqual({ ok: true, value: { ...ok, context: { path: "/", locale: "es" } } });
+    expect(parseChatRequest({ ...ok, context: { path: "/", locale: "xx" } })).toEqual({ ok: true, value: ok });
+    expect(parseChatRequest({ ...ok, context: { path: "/", locale: 7 } })).toEqual({ ok: true, value: ok });
+  });
 });

@@ -1,1 +1,97 @@
-{}
+{
+  "title": "Activity",
+  "metaTitle": "Activity · Bypass",
+  "thisServer": "This server",
+  "subtitle": "{server} · last {days, plural, one {# day} other {# days}}",
+  "loadErrorTitle": "Activity didn’t load",
+  "loadErrorBody": "{error}. Try again in a moment.",
+  "tryAgain": "Try again",
+  "inlineError": "Couldn’t load this: {error}. <retry>Try again</retry>",
+  "loading": "Loading activity",
+  "period": "Period",
+  "periodDays": "{days, plural, one {# day} other {# days}}",
+  "totalsLabel": "Totals for the last {days, plural, one {# day} other {# days}}",
+  "today": "Today",
+  "playsUnit": "{count, plural, one {play} other {plays}}",
+  "units": {
+    "minutes": "{count, plural, one {minute listened} other {minutes listened}}",
+    "hours": "{count, plural, one {hour listened} other {hours listened}}",
+    "requesters": "{count, plural, one {requester} other {requesters}}",
+    "skips": "{count, plural, one {skip} other {skips}}"
+  },
+  "blocks": {
+    "playsPerDay": "Plays per day",
+    "sources": "Sources",
+    "playsByHour": "Plays by hour",
+    "topTracks": "Top tracks",
+    "topRequesters": "Top requesters",
+    "recentlyPlayed": "Recently played",
+    "dashboardChanges": "Dashboard changes"
+  },
+  "noPlays": {
+    "title": "No plays in the last {days, plural, one {# day} other {# days}}",
+    "body": "Once someone plays music with Bypass in this server, the days, hours, top tracks and requesters fill in here.",
+    "cta": "Start music from the Fleet"
+  },
+  "daily": {
+    "label": "Plays per day. Use the arrow keys to read each day.",
+    "labelStacked": "Plays per day, stacked by stage. Use the arrow keys to read each day.",
+    "live": "{day}: {count, plural, one {# play} other {# plays}}, {listening} listened",
+    "liveStages": "{day}: {count, plural, one {# play} other {# plays}} ({stages}), {listening} listened",
+    "caption": "Plays per day",
+    "captionStages": "Plays per day, by stage",
+    "day": "Day",
+    "plays": "Plays",
+    "listening": "Listening"
+  },
+  "hours": {
+    "label": "Plays by hour of day. Use the arrow keys to read each hour.",
+    "peak": "Peak {hour}",
+    "live": "{from} to {to}: {count, plural, one {# play} other {# plays}}",
+    "fewer": "Fewer",
+    "more": "More plays",
+    "caption": "Plays by hour of day"
+  },
+  "stages": {
+    "legend": "Plays by stage"
+  },
+  "recent": {
+    "empty": "Nothing has played here yet. Type {command} in Discord to start.",
+    "when": "When",
+    "stage": "Stage",
+    "song": "Song",
+    "artist": "Artist",
+    "requestedBy": "Requested by",
+    "autoplay": "Autoplay",
+    "showFewer": "Show fewer",
+    "showAll": "Show all {count}"
+  },
+  "changes": {
+    "empty": "No changes from the dashboard yet. Change a setting or a permission and it shows up here.",
+    "actions": {
+      "settings": "Settings",
+      "permissions": "Permissions",
+      "stages": "Stages"
+    }
+  },
+  "rankings": {
+    "allOn": "All {count} on {bot}",
+    "mostBy": "Played most by {bot} ({on} of {count})",
+    "noTracks": "No songs played in this period.",
+    "noRequesters": "Nobody requested a song in this period.",
+    "noSources": "No sources to show yet.",
+    "sourcesLabel": "Sources: {list}",
+    "sourceTitle": "{name}: {count, plural, one {# play} other {# plays}} ({share})",
+    "audioFiles": "Audio files",
+    "other": "Other"
+  },
+  "format": {
+    "justNow": "just now",
+    "minutesAgo": "{count} min ago",
+    "hoursAgo": "{count} h ago",
+    "yesterday": "yesterday",
+    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+    "minutes": "{count, number} min",
+    "hours": "{count, number} h"
+  }
+}

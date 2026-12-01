@@ -13,10 +13,11 @@
  */
 
 import { track } from "@/lib/analytics/track";
+import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import type { TourHandle } from "./runTour";
+import type { TourHandle, TourUi } from "./runTour";
 import { browserStorage, finishTour, isDialogOpen, playableSteps, shouldAutoStart, TOUR_DONE_EVENT } from "./tourState";
-import { TOURS, type TourPage } from "./tours";
+import { TOURS, type ShownStep, type TourPage, type TourStep } from "./tours";
 
 /** `wait`: only an open dialog held it back, so ask again shortly. */
 export type AutoStartResult = "started" | "wait" | "no";
@@ -55,6 +56,7 @@ function restoreFocus(previous: HTMLElement | null) {
 }
 
 export function TourProvider({ children }: { children: ReactNode }) {
+  const t = useTranslations("onboarding");
   const [current, setCurrent] = useState<TourPage | null>(null);
   // How many mounted callers registered each page, in registration order (one page is on screen at a time).
   const registered = useRef(new Map<TourPage, number>());
@@ -83,9 +85,27 @@ export function TourProvider({ children }: { children: ReactNode }) {
       return false;
     }
 
+    // The copy, in the page's language: `tours.<target>` (title, body) and the popover's controls.
+    const shown: ShownStep[] = steps.map((s: TourStep) => ({
+      target: s.target,
+      title: t(`tours.${s.target}.title`),
+      body: t(`tours.${s.target}.body`),
+    }));
+    const ui: TourUi = {
+      next: t("tourUi.next"),
+      back: t("tourUi.back"),
+      done: t("tourUi.done"),
+      skip: t("tourUi.skip"),
+      close: t("tourUi.close"),
+      askAssistant: t("tourUi.askAssistant"),
+      // driver.js fills in the numbers.
+      progress: t("tourUi.progress", { current: "{{current}}", total: "{{total}}" }),
+    };
+
     try {
       session.handle = runTour({
-        steps,
+        steps: shown,
+        ui,
         onEnd: (outcome) => {
           if (active.current === session) active.current = null;
           // Every ending (Esc included) marks the page done.
@@ -101,7 +121,7 @@ export function TourProvider({ children }: { children: ReactNode }) {
     }
     track("tour_start", { page });
     return true;
-  }, []);
+  }, [t]);
 
   const register = useCallback((page: TourPage) => {
     const map = registered.current;

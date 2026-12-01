@@ -1,1 +1,415 @@
-{}
+{
+  "presets": {
+    "friends": {
+      "name": "Friends",
+      "blurb": "Everyone can do everything. Best for friend groups and small servers.",
+      "recommendedWhy": "Recommended here: open to everyone, so nobody gets locked out."
+    },
+    "community": {
+      "name": "Community",
+      "blurb": "Everyone adds songs and votes to skip. DJs control the volume, the queue and stopping.",
+      "recommendedWhy": "Recommended here: a bigger server that already has a DJ role."
+    },
+    "djs": {
+      "name": "DJs only",
+      "blurb": "Only DJs pick and control the music. Everyone can still see the lyrics.",
+      "recommendedWhy": "Recommended here."
+    }
+  },
+  "summaryLines": {
+    "play": {
+      "everyone": "Everyone can add songs and pause or resume them.",
+      "dj": "Only DJs can add songs and pause or resume them."
+    },
+    "skip": {
+      "everyone": "Anyone can skip a song.",
+      "vote": "Members vote to skip: half the listeners must agree. DJs skip right away.",
+      "dj": "Only DJs can skip songs."
+    },
+    "control": {
+      "everyone": "Anyone can change the volume, the queue and effects, or stop the music.",
+      "dj": "Only DJs can change the volume, the queue and effects, or stop the music."
+    },
+    "requesterOwn": "Whoever added a song can always skip it.",
+    "autoplay": {
+      "on": "When the queue runs out, Bypass keeps playing similar songs.",
+      "off": "When the queue runs out, the music stops."
+    },
+    "duplicates": {
+      "blocked": "A song that is already queued can’t be added again."
+    },
+    "songLimit": {
+      "10min": "Songs longer than 10 minutes can’t be added."
+    },
+    "aloneIsDj": "Anyone alone with Bypass in a voice channel counts as a DJ."
+  },
+  "warnings": {
+    "no_dj_role": {
+      "text": "No DJ role: only admins (and anyone alone with Bypass) will control volume, the queue and stopping.",
+      "pick": "Pick a DJ role",
+      "friends": "Use Friends instead"
+    },
+    "empty_role": {
+      "text": "Nobody has this role yet — until someone does, only admins (and anyone alone with Bypass) can control the music.",
+      "pick": "Pick another role",
+      "friends": "Use Friends instead"
+    },
+    "role_count_unknown": {
+      "text": "Make sure someone has this role, or only admins will control the music.",
+      "pick": "Pick another role",
+      "friends": "Use Friends instead"
+    }
+  },
+  "steps": {
+    "preset": "Setup",
+    "role": "DJs",
+    "language": "Language",
+    "channel": "Channel",
+    "summary": "Review"
+  },
+  "changes": {
+    "autoplay": "Autoplay when the queue runs out",
+    "preventDuplicates": "Block duplicate songs",
+    "maxQueueSize": "Queue limit",
+    "maxSongDuration": "Longest song",
+    "defaultVolume": "Starting volume",
+    "autoLeaveEmpty": "Leave an empty voice channel",
+    "autoLeaveTimeout": "Wait before leaving",
+    "language": "Language",
+    "allowedTextChannels": "Channels for commands"
+  },
+  "values": {
+    "default": "Default",
+    "on": "On",
+    "off": "Off",
+    "automatic": "Automatic",
+    "songs": "{count, plural, one {# song} other {# songs}}",
+    "noLimit": "No limit",
+    "seconds": "{count, plural, one {# second} other {# seconds}}",
+    "minutes": "{count, plural, one {# minute} other {# minutes}}",
+    "hour": "1 hour",
+    "percent": "{share, number, percent}",
+    "anyChannel": "Any channel",
+    "channels": "{count, plural, one {# channel} other {# channels}}",
+    "channelsMore": "{names} + {count} more"
+  },
+  "page": {
+    "title": "Quick setup",
+    "intro": "{guild} · About a minute. Nothing changes until you press Apply."
+  },
+  "progress": {
+    "label": "Setup progress",
+    "step": "Step {n} of {total}: {name}",
+    "done": "done"
+  },
+  "recap": {
+    "title": "Your choices",
+    "preset": "Setup",
+    "role": "DJ role",
+    "language": "Language",
+    "channel": "Channels for commands",
+    "nothingSaved": "Nothing is saved until you press Apply."
+  },
+  "nav": {
+    "back": "Back",
+    "next": "Next",
+    "review": "Review changes",
+    "backToSummary": "Back to the summary"
+  },
+  "loading": "Loading quick setup",
+  "loadError": {
+    "title": "Quick setup didn’t load",
+    "body": "{reason}. Nothing was changed. Try again in a moment.",
+    "retry": "Try again"
+  },
+  "readOnly": {
+    "title": "Ask a server admin to run quick setup",
+    "body": "Setting up how Bypass works here needs Manage Server, the server’s admin role, or a role allowed under Permissions → Settings.",
+    "permissions": "See who can",
+    "play": "You can still play music: type /play in Discord.",
+    "player": "Open the Player"
+  },
+  "preset": {
+    "heading": "How should Bypass work here?",
+    "hint": "Pick the closest match. You can fine-tune everything later in Settings and Permissions.",
+    "group": "Setup style",
+    "recommended": "Recommended",
+    "quickTitle": "In a hurry?",
+    "quickBody": "Use the recommended {preset} setup. You’ll see exactly what changes before anything is saved.",
+    "quickButton": "Use recommended and finish"
+  },
+  "role": {
+    "heading": "Who are your DJs?",
+    "hint": "DJs control the volume, skipping, the queue and stopping. Pick the role your DJs have.",
+    "chosenLabel": "DJ role",
+    "none": "No new DJ role",
+    "noneHint": "Admins, and anyone alone with Bypass, still control the music.",
+    "pick": "Pick a role",
+    "change": "Pick another role",
+    "clear": "No new DJ role",
+    "alreadyDj": "Already a DJ role",
+    "keeps": "These stay DJ roles: {names}.",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "nobody": "Nobody has it",
+    "noRoles": "Bypass couldn’t list this server’s roles. You can continue and pick DJ roles later on the Permissions page.",
+    "deleted": "Deleted role"
+  },
+  "language": {
+    "heading": "Which language should Bypass reply in?",
+    "hint": "Bypass’s messages in Discord use this language.",
+    "label": "Language",
+    "auto": "Each member’s own Discord language (recommended)",
+    "autoHint": "Everyone sees replies in the language their Discord app is set to.",
+    "fixed": "One language for everyone",
+    "currentTag": "Current setting",
+    "fixedHint": "Everyone sees replies in this language, whatever their Discord is set to.",
+    "current": "{label} (current)"
+  },
+  "channel": {
+    "heading": "Where can members use Bypass?",
+    "hint": "Commands typed anywhere else are refused. People with Manage Server are never limited.",
+    "group": "Channels for commands",
+    "keep": "Keep as is",
+    "keepNow": "Right now: {desc}.",
+    "any": "Any channel",
+    "anyHint": "Members can use Bypass in every text channel.",
+    "one": "Only one channel",
+    "oneHint": "Commands work only in the channel you pick.",
+    "oneLabel": "Channel",
+    "noChannels": "Bypass can’t post in any text channel yet, so a single channel isn’t offered. Give it View Channel and Send Messages in one, then come back."
+  },
+  "summary": {
+    "heading": "Here’s what changes",
+    "hint": "Check it over. Nothing is saved until you press Apply.",
+    "members": "What members can do",
+    "warnings": "Before you apply",
+    "changes": "Settings that change",
+    "from": "from",
+    "to": "to",
+    "djRoles": "DJ roles",
+    "djRoleAdded": "@{name} becomes a DJ role. Existing DJ roles stay.",
+    "djRoleCap": "@{name} can’t be added: this server already has 25 DJ roles.",
+    "noChanges": "No other settings change.",
+    "noop": "These are already your settings: applying changes nothing.",
+    "previewUnavailable": "The current values aren’t available here, so this lists what will be set.",
+    "apply": "Apply setup",
+    "undoNote": "You can undo this for 7 days.",
+    "retry": "Retry",
+    "failed": "Setup wasn’t applied. Nothing was changed.",
+    "generic": "Something went wrong on our side"
+  },
+  "done": {
+    "heading": "You’re set up",
+    "applied": "{guild} now uses the {preset} setup.",
+    "noop": "Nothing needed changing: these were already your settings.",
+    "roleAdded": "@{name} is a DJ role.",
+    "roleSkipped": "@{name} wasn’t added as a DJ role: this server already has 25. Manage them on Permissions.",
+    "firstSong": "Play your first song: type /play in Discord",
+    "copy": "Copy /play",
+    "copied": "Copied",
+    "copyFailed": "Couldn’t copy. Type /play in Discord yourself.",
+    "player": "Open the Player",
+    "settings": "Fine-tune in Settings",
+    "undo": "Undo setup"
+  },
+  "undo": {
+    "offerTitle": "Undo last setup",
+    "offer": "The {preset} setup from {date} can still be undone.",
+    "until": "Until {date}.",
+    "confirmTitle": "Undo this setup?",
+    "confirmBody": "Settings and permissions go back to how they were before it.",
+    "editedSince": "This also reverts changes made after {date}.",
+    "confirm": "Undo setup",
+    "cancel": "Keep it",
+    "undone": "Setup undone. Everything is back to how it was before.",
+    "undoneHeading": "Setup undone",
+    "undoneStale": "Everything is back to how it was before, but the page couldn’t load the new values yet, so nothing can be picked until it does.",
+    "refused": {
+      "none": "There’s no setup to undo anymore.",
+      "expired": "This setup can no longer be undone: more than 7 days have passed."
+    },
+    "failed": "Undo didn’t go through. Nothing was changed."
+  },
+  "checklistSteps": {
+    "added": {
+      "label": "Bypass added",
+      "detail": "It’s in this server and ready to play."
+    },
+    "setup": {
+      "label": "Quick setup",
+      "detail": "Pick who controls the music. About a minute.",
+      "action": "Start quick setup"
+    },
+    "firstSong": {
+      "label": "Play your first song",
+      "detail": "Join a voice channel, then type /play in Discord.",
+      "action": "Copy /play"
+    },
+    "tour": {
+      "label": "Take the tour",
+      "detail": "A quick walk through this page.",
+      "action": "Start the tour"
+    },
+    "fleet": {
+      "label": "Add more Bypass bots",
+      "detail": "Each plays in another voice channel.",
+      "action": "Add a bot"
+    }
+  },
+  "checklist": {
+    "title": "Getting started",
+    "progress": "<n>{done}</n> of <n>{total}</n> done",
+    "optional": "Optional",
+    "stepDone": "Done",
+    "copied": "Copied",
+    "copyFailed": "Couldn’t copy. Type /play in Discord.",
+    "hideLabel": "Hide the getting-started checklist for this server",
+    "memberHint": "Type /play in Discord to start.",
+    "memberHintHide": "Hide this hint"
+  },
+  "entry": {
+    "badge": "Set up",
+    "badgeLabel": "Set up Bypass in {guild}",
+    "bannerTitle": "This server isn’t set up yet.",
+    "bannerBody": "Quick setup picks the settings and permissions for you in about a minute.",
+    "bannerAction": "Start quick setup",
+    "bannerHide": "Hide this for this server"
+  },
+  "settingsHelp": {
+    "recommended": "Recommended: {value}",
+    "reset": "Reset to recommended",
+    "resetDone": "Already on the recommended values",
+    "homeChannel": "Members playing from this voice channel get this bot first, when it’s free."
+  },
+  "empty": {
+    "playerIdle": "Type /play '<'song> in Discord or press Add song.",
+    "playerAdd": "Add song",
+    "recentNone": "No songs played in this server yet. Type /play '<'song> in Discord and it shows up here.",
+    "activityRecentNone": "Nothing has played here yet. Type /play '<'song> in Discord to start.",
+    "changeLogNone": "No changes from the dashboard yet. Change a setting or a permission and it shows up here."
+  },
+  "tourUi": {
+    "replay": "Tour this page",
+    "next": "Next",
+    "back": "Back",
+    "done": "Done",
+    "skip": "Skip tour",
+    "close": "Close tour",
+    "askAssistant": "Ask the assistant",
+    "progress": "{current} of {total}"
+  },
+  "tours": {
+    "assistant": {
+      "title": "Still stuck? Ask the assistant",
+      "body": "Ask the assistant how to set something up, or use the ? button at the top to see this tour again."
+    },
+    "servers": {
+      "list": {
+        "title": "Your servers",
+        "body": "These are the servers Bypass is in: open one to run its player, queue, permissions and settings."
+      },
+      "stages": {
+        "title": "One lane per bot",
+        "body": "Each colour is one Bypass bot, and a solid lane means it is playing right now, with the song and the voice channel."
+      },
+      "invite": {
+        "title": "Add Bypass to a server",
+        "body": "Invite Bypass to another server where you have Manage Server and it shows up in this list."
+      }
+    },
+    "fleet": {
+      "stages": {
+        "title": "One column per bot",
+        "body": "This page is like a festival bill (a timetable): each column is one Bypass bot, called a stage, and each bot plays in its own voice channel."
+      },
+      "rows": {
+        "title": "One row per bot",
+        "body": "This page is like a festival bill (a timetable): each row is one Bypass bot, called a stage, with the song it is playing now and how much time is left."
+      },
+      "now": {
+        "title": "The red line is right now",
+        "body": "Whatever sits on the red line is playing at this moment, what is above it has already played, and what is below it plays next."
+      },
+      "set": {
+        "title": "A block is a song",
+        "body": "Each coloured block is one song: the block on the red line is playing now and the blocks below it are waiting in the queue."
+      },
+      "invite": {
+        "title": "Add another bot",
+        "body": "To play in more voice channels at once, add another Bypass bot with the button here (you need the Manage Server permission)."
+      }
+    },
+    "player": {
+      "tabs": {
+        "title": "Pick a bot",
+        "body": "Each tab is one Bypass bot, called a stage, so switch tabs to control music in a different voice channel."
+      },
+      "deck": {
+        "title": "The control deck",
+        "body": "This is the control deck for the song playing now: pause, skip, repeat, change the volume or add effects."
+      },
+      "seek": {
+        "title": "Jump around in the song",
+        "body": "Click or tap anywhere on this bar to jump to that part of the song."
+      },
+      "queue": {
+        "title": "The queue",
+        "body": "These are the songs waiting to play, in order: drag one to move it, or open its menu to play it now or remove it."
+      },
+      "add": {
+        "title": "Add songs",
+        "body": "Press this to search for a song or paste a link, or type /play and a song name in Discord."
+      }
+    },
+    "permissions": {
+      "matrix": {
+        "title": "Pick who can do what",
+        "body": "Each row below is something people can do with the bot: give it to Everyone, DJs or Admins, then press Save."
+      },
+      "djs": {
+        "title": "Choose your DJs",
+        "body": "Add a Discord role here, like @DJ, and everyone with that role counts as a DJ for the rules you set to DJs."
+      },
+      "check": {
+        "title": "Test before you save",
+        "body": "Pick a role here to see what a member with it can and cannot do, so you can check your rules before you save them."
+      }
+    },
+    "settings": {
+      "nav": {
+        "title": "Settings come in sections",
+        "body": "Use this list to jump to a section, such as Playback, Voice or Channels."
+      },
+      "chips": {
+        "title": "Settings come in sections",
+        "body": "Use these buttons to jump to a section, such as Playback, Voice or Channels."
+      },
+      "field": {
+        "title": "Every setting is explained",
+        "body": "Each setting has a short note under its name, and when you change one, a Save button appears for that section."
+      },
+      "stages": {
+        "title": "A home channel for each bot",
+        "body": "Pick a home voice channel for each bot here, and that bot is the one that plays in it."
+      }
+    },
+    "activity": {
+      "period": {
+        "title": "Pick a time range",
+        "body": "Switch between the last 7 and 30 days, and the totals, charts and rankings follow."
+      },
+      "daily": {
+        "title": "Plays per day",
+        "body": "Each bar is one day of music, split into colours by which bot played the songs."
+      },
+      "top": {
+        "title": "Top tracks",
+        "body": "These are the songs played most in this period, and the next list shows who asked for the most songs."
+      },
+      "logs": {
+        "title": "Who played what",
+        "body": "Recently played lists every song as it happened, and Dashboard changes shows who changed a setting on this website."
+      }
+    }
+  }
+}

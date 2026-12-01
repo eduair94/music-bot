@@ -2,11 +2,19 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 // Relative imports keep this test loadable from the repo root's vitest run (no "@/" alias there).
-import { commandDocs, commandPageSlugs, getCommandDoc } from "./commandDocs";
+import copy from "../../messages/en/commandsData.json";
+import { commandDocs, commandPageSlugs, getCommandDoc, localizeCommandDocs } from "./commandDocs";
 import { commands } from "./commands";
 
 /** The bot's slash commands (repo root commands/, i.e. ../commands/ from the dashboard). */
 const BOT_COMMANDS_DIR = fileURLToPath(new URL("../../../commands/", import.meta.url));
+
+/** Every string's key path in a catalog subtree ("docs.play.title"). */
+function keysOf(tree: object, prefix: string): string[] {
+  return Object.entries(tree).flatMap(([key, value]) =>
+    typeof value === "string" ? [`${prefix}.${key}`] : keysOf(value as object, `${prefix}.${key}`)
+  );
+}
 
 const words = (text: string) => text.replace(/`/g, "").split(/\s+/).filter(Boolean).length;
 
@@ -72,6 +80,17 @@ describe("commandDocs", () => {
         expect(slug).not.toBe(doc.slug);
       }
     }
+  });
+
+  it("reads every string of docs.* in the catalog, and no other key", () => {
+    const used = new Set<string>();
+    const pages = localizeCommandDocs((key) => {
+      used.add(key);
+      return key;
+    });
+    expect([...used].sort()).toEqual(keysOf(copy.docs, "docs").sort());
+    expect(getCommandDoc("play", (key) => `[${key}]`)?.title).toBe("[docs.play.title]");
+    expect(pages.map((p) => p.slug)).toEqual(commandDocs.map((d) => d.slug));
   });
 
   it("looks pages up by slug and commands up by name", () => {

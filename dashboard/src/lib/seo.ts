@@ -8,6 +8,7 @@
  * both back with the shared image.
  */
 
+import { isLocale, LOCALE_INFO } from "@/i18n/locales";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_TAGLINE } from "./site";
 
@@ -25,11 +26,13 @@ interface SocialInput {
   /** Path of the page, e.g. "/commands". */
   url: string;
   type?: "website" | "article";
+  /** Page language; sets og:locale (default English). */
+  locale?: string;
 }
 
-export function social({ title, description, url, type = "website" }: SocialInput): Pick<Metadata, "openGraph" | "twitter"> {
+export function social({ title, description, url, type = "website", locale }: SocialInput): Pick<Metadata, "openGraph" | "twitter"> {
   return {
-    openGraph: { title, description, url, type, siteName: SITE_NAME, locale: "en_US", images: [OG_IMAGE] },
+    openGraph: { title, description, url, type, siteName: SITE_NAME, locale: LOCALE_INFO[isLocale(locale) ? locale : "en"].og, images: [OG_IMAGE] },
     twitter: { card: "summary_large_image", title, description, images: [OG_IMAGE] },
   };
 }

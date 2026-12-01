@@ -1,13 +1,14 @@
 "use client";
 
 import { Check, Loader2, LogIn, X } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { FaDiscord } from "react-icons/fa";
 import type { ConfirmCard, ToolChip, UiMessage } from "./history";
 import { Markdown } from "./MarkdownView";
 import type { Skin } from "./skin";
-import { strings } from "./strings";
+import { inLocale } from "./localePath";
 import type { ChatError } from "./useAssistantChat";
 import { formatCountdown, signInHref } from "./widget";
 
@@ -38,6 +39,7 @@ interface MessageListProps {
  * Keeps itself scrolled to the newest message unless the visitor scrolled up.
  */
 export function MessageList({ messages, streaming, error, skin, origin, path, active, empty, onRetry, onConfirm, onCancel, onLinkNavigate }: MessageListProps) {
+  const t = useTranslations("assistant");
   const scrollRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
   const count = useRef(messages.length);
@@ -69,7 +71,7 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
       ref={scrollRef}
       onScroll={onScroll}
       role="log"
-      aria-label={strings.messagesLabel}
+      aria-label={t("messagesLabel")}
       aria-busy={streaming}
       className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-4 [scrollbar-gutter:stable]"
     >
@@ -81,17 +83,17 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
             m.role === "user" ? (
               <div key={m.id} className="flex justify-end pl-10">
                 <p className={cx("max-w-full whitespace-pre-wrap px-3 py-2 text-[15px] leading-relaxed [overflow-wrap:anywhere]", skin.userMessage)}>
-                  <span className="sr-only">{strings.you}: </span>
+                  <span className="sr-only">{t("you")}: </span>
                   {m.text}
                 </p>
               </div>
             ) : (
               <div key={m.id} className="flex flex-col items-start gap-2.5 pr-4">
-                <span className="sr-only">{strings.assistantName}:</span>
+                <span className="sr-only">Bypass:</span>
                 {m.tools?.length ? (
                   <ul className="flex max-w-full flex-wrap gap-1.5">
-                    {m.tools.map((t) => (
-                      <ToolChipView key={t.id} tool={t} skin={skin} />
+                    {m.tools.map((tool) => (
+                      <ToolChipView key={tool.id} tool={tool} skin={skin} />
                     ))}
                   </ul>
                 ) : null}
@@ -111,7 +113,7 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
           <span className={skin.error}>{error.message}</span>
           {error.code !== "budget_exhausted" && error.code !== "disabled" ? (
             <button type="button" onClick={onRetry} className={cx("cursor-pointer text-sm", skin.link)}>
-              {strings.retry}
+              {t("retry")}
             </button>
           ) : null}
         </div>
@@ -121,32 +123,29 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
 }
 
 function Thinking({ skin }: { skin: Skin }) {
+  const t = useTranslations("assistant");
   return (
     <p className={cx("flex items-center gap-2 text-sm", skin.faint)}>
       <Loader2 aria-hidden className={cx("size-3.5 motion-safe:animate-spin", skin.chipRunning)} />
-      {strings.thinking}
+      {t("thinking")}
     </p>
   );
 }
 
-const CHIP_STATUS: Record<ToolChip["state"], string> = {
-  running: strings.toolRunning,
-  ok: strings.toolOk,
-  error: strings.toolError,
-  signin: strings.toolSignIn,
-};
+const CHIP_STATUS = { running: "working", ok: "toolOk", error: "toolError", signin: "toolSignIn" } as const satisfies Record<ToolChip["state"], string>;
 
 function ToolChipView({ tool, skin }: { tool: ToolChip; skin: Skin }) {
+  const t = useTranslations("assistant");
   const text =
     tool.state === "error"
-      ? tool.summary || `${tool.label}: ${strings.toolError}`
+      ? tool.summary || t("toolErrorChip", { label: tool.label })
       : tool.state === "running"
         ? `${tool.label}…`
         : tool.state === "signin"
-          ? `${tool.label}: ${strings.toolSignIn}`
+          ? t("toolSignInChip", { label: tool.label })
           : tool.label;
   // A tool waiting on sign-in did not fail: the sign-in prompt below the answer says what to do.
-  const title = tool.state === "signin" ? strings.toolSignIn : tool.summary || tool.label;
+  const title = tool.state === "signin" ? t("toolSignIn") : tool.summary || tool.label;
   return (
     <li className={cx("inline-flex min-w-0 max-w-full items-center gap-1.5 px-2 py-1 text-xs", skin.chip)} title={title}>
       {tool.state === "running" ? (
@@ -159,7 +158,7 @@ function ToolChipView({ tool, skin }: { tool: ToolChip; skin: Skin }) {
         <X aria-hidden strokeWidth={2.5} className={cx("size-3 shrink-0", skin.chipError)} />
       )}
       <span className="truncate">{text}</span>
-      <span className="sr-only"> ({CHIP_STATUS[tool.state]})</span>
+      <span className="sr-only"> ({t(CHIP_STATUS[tool.state])})</span>
     </li>
   );
 }
@@ -177,6 +176,7 @@ function useNow(on: boolean): number {
 }
 
 function ConfirmCardView({ card, skin, onConfirm, onCancel }: { card: ConfirmCard; skin: Skin; onConfirm: () => void; onCancel: () => void }) {
+  const t = useTranslations("assistant");
   const pending = card.state === "pending";
   const now = useNow(pending);
   const expired = card.state === "expired" || (pending && now >= card.expiresAt);
@@ -184,22 +184,22 @@ function ConfirmCardView({ card, skin, onConfirm, onCancel }: { card: ConfirmCar
   const running = card.state === "running";
 
   let verdict: ReactNode = null;
-  if (expired) verdict = <span className={skin.faint}>{strings.expired}</span>;
-  else if (card.state === "cancelled") verdict = <span className={skin.faint}>{strings.cancelled}</span>;
+  if (expired) verdict = <span className={skin.faint}>{t("expired")}</span>;
+  else if (card.state === "cancelled") verdict = <span className={skin.faint}>{t("cancelled")}</span>;
   // Used before (another tab, a double click): neutral, since this press ran nothing.
-  else if (card.state === "handled") verdict = <span className={skin.faint}>{strings.confirmHandled}</span>;
+  else if (card.state === "handled") verdict = <span className={skin.faint}>{t("confirmHandled")}</span>;
   else if (card.state === "done")
     verdict = (
       <span className="inline-flex items-start gap-1.5">
         <Check aria-hidden strokeWidth={2.5} className={cx("mt-0.5 size-3.5 shrink-0", skin.chipOk)} />
-        {card.outcome || strings.confirmDone}
+        {card.outcome || t("confirmDone")}
       </span>
     );
   else if (card.state === "failed")
     verdict = (
       <span className="inline-flex items-start gap-1.5">
         <X aria-hidden strokeWidth={2.5} className={cx("mt-0.5 size-3.5 shrink-0", skin.chipError)} />
-        {card.outcome || strings.confirmFailed}
+        {card.outcome || t("confirmFailed")}
       </span>
     );
 
@@ -216,14 +216,14 @@ function ConfirmCardView({ card, skin, onConfirm, onCancel }: { card: ConfirmCar
       {open || running ? (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <button type="button" onClick={onConfirm} disabled={running} aria-busy={running || undefined} className={cx("h-9 cursor-pointer px-4 text-sm", skin.primary)}>
-            {running ? strings.confirmRunning : strings.confirm}
+            {running ? t("working") : t("confirm")}
           </button>
           <button type="button" onClick={onCancel} disabled={running} className={cx("h-9 cursor-pointer px-4 text-sm", skin.secondary)}>
-            {strings.cancel}
+            {t("cancel")}
           </button>
           {open ? (
             <span className={cx("ml-auto text-xs", skin.faint)}>
-              {strings.expiresIn} <span className={skin.countdown}>{formatCountdown(card.expiresAt - now)}</span>
+              {t("expiresIn")} <span className={skin.countdown}>{formatCountdown(card.expiresAt - now)}</span>
             </span>
           ) : null}
         </div>
@@ -237,9 +237,10 @@ function ConfirmCardView({ card, skin, onConfirm, onCancel }: { card: ConfirmCar
 }
 
 function SignInPrompt({ skin, path }: { skin: Skin; path: string }) {
+  const t = useTranslations("assistant");
   return (
     <div className="flex flex-col items-start gap-2">
-      <p className={cx("text-sm", skin.muted)}>{strings.signInPrompt}</p>
+      <p className={cx("text-sm", skin.muted)}>{t("signInPrompt")}</p>
       <SignInButton path={path} skin={skin} />
     </div>
   );
@@ -247,14 +248,16 @@ function SignInPrompt({ skin, path }: { skin: Skin; path: string }) {
 
 /** Discord-branded, so it keeps Discord's blurple in both skins (DESIGN.md allows it on login buttons). */
 export function SignInButton({ path, skin }: { path: string; skin: Skin }) {
+  const t = useTranslations("assistant");
+  const locale = useLocale();
   return (
     <Link
-      href={signInHref(path)}
+      href={inLocale(locale, signInHref(path))}
       prefetch={false}
       className={cx("inline-flex h-9 items-center gap-2 bg-blurple px-4 text-sm font-semibold text-white transition-colors hover:bg-blurple-deep", skin.radius)}
     >
       <FaDiscord aria-hidden className="size-4" />
-      {strings.signInButton}
+      {t("signInButton")}
     </Link>
   );
 }

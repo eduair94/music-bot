@@ -11,16 +11,13 @@ import Features from "@/components/landing/Features";
 import Hero from "@/components/landing/Hero";
 import Pricing from "@/components/landing/Pricing";
 import Trust from "@/components/landing/Trust";
-import { faqs } from "@/data/faq";
+import { FAQ_IDS } from "@/data/faq";
+import type { Locale } from "@/i18n/locales";
+import { localizedPath } from "@/i18n/seo";
 import { getPublicStats, getRepoPushedAt } from "@/lib/public-stats";
 import { getTestimonials } from "@/lib/testimonials";
-import {
-  FOUNDER_PRICE_USD,
-  SITE_DESCRIPTION,
-  SITE_NAME,
-  SITE_TAGLINE,
-  SITE_URL,
-} from "@/lib/site";
+import { FOUNDER_PRICE_USD, LANGUAGE_COUNT, SITE_NAME, SITE_URL } from "@/lib/site";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 /*
  * Static HTML, regenerated at most once a minute so the live numbers (servers,
@@ -30,77 +27,87 @@ import {
  */
 export const revalidate = 60;
 
+const FEATURE_LIST = ["sources", "playlists", "queue", "filters", "lyrics", "voteSkip", "dashboard", "languages"] as const;
+
 /**
- * Structured data: site identity, the bot as a software product, and the FAQ.
+ * Structured data: site identity, the bot as a software product, and the FAQ,
+ * in the page's language with URLs to the page's own language.
  * The featured feedback quotes are deliberately NOT marked up as Review or
  * AggregateRating: Google's policy excludes self-serving reviews.
  */
-const structuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: SITE_NAME,
-    url: `${SITE_URL}/`,
-    description: SITE_DESCRIPTION,
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: SITE_NAME,
-    alternateName: `${SITE_NAME} — ${SITE_TAGLINE}`,
-    url: `${SITE_URL}/`,
-    description: SITE_DESCRIPTION,
-    applicationCategory: "MultimediaApplication",
-    applicationSubCategory: "Discord music bot",
-    operatingSystem: "Discord",
-    installUrl: `${SITE_URL}/invite`,
-    softwareHelp: `${SITE_URL}/commands`,
-    featureList: [
-      "Play music from YouTube, Spotify, and SoundCloud",
-      "Playlist support",
-      "Queue management",
-      "Audio filters",
-      "Lyrics",
-      "Vote skip",
-      "Web dashboard",
-      "28 languages",
-    ],
-    offers: [
-      {
-        "@type": "Offer",
-        name: "Free",
-        price: "0",
-        priceCurrency: "USD",
-      },
-      {
-        "@type": "Offer",
-        name: "Founder",
-        price: FOUNDER_PRICE_USD.toFixed(2),
-        priceCurrency: "USD",
-        url: `${SITE_URL}/#pricing`,
-      },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: { "@type": "Answer", text: faq.answer },
-    })),
-  },
-];
+async function structuredData(locale: Locale) {
+  const t = await getTranslations({ locale, namespace: "landing" });
+  const meta = await getTranslations({ locale, namespace: "meta" });
+  const url = (path: string) => `${SITE_URL}${localizedPath(locale, path)}`;
+  const home = locale === "en" ? `${SITE_URL}/` : url("/");
+  const description = meta("description");
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: home,
+      description,
+      inLanguage: locale,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: SITE_NAME,
+      alternateName: `${SITE_NAME} — ${meta("tagline")}`,
+      url: home,
+      description,
+      applicationCategory: "MultimediaApplication",
+      applicationSubCategory: t("home.structuredData.subCategory"),
+      operatingSystem: "Discord",
+      installUrl: url("/invite"),
+      softwareHelp: url("/commands"),
+      featureList: FEATURE_LIST.map((key) => t(`home.structuredData.features.${key}`, { count: LANGUAGE_COUNT })),
+      offers: [
+        {
+          "@type": "Offer",
+          name: t("pricing.tiers.free.name"),
+          price: "0",
+          priceCurrency: "USD",
+        },
+        {
+          "@type": "Offer",
+          name: "Founder",
+          price: FOUNDER_PRICE_USD.toFixed(2),
+          priceCurrency: "USD",
+          url: `${home}#pricing`,
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: locale,
+      mainEntity: FAQ_IDS.map((id) => ({
+        "@type": "Question",
+        name: t(`client.faq.items.${id}.question`),
+        acceptedAnswer: { "@type": "Answer", text: t(`client.faq.items.${id}.answer`) },
+      })),
+    },
+  ];
+}
 
-export default async function LandingPage() {
-  const [stats, pushedAt, testimonials] = await Promise.all([getPublicStats(), getRepoPushedAt(), getTestimonials()]);
+export default async function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = (await params).locale as Locale;
+  setRequestLocale(locale);
+  const [stats, pushedAt, testimonials, jsonLd] = await Promise.all([
+    getPublicStats(),
+    getRepoPushedAt(),
+    getTestimonials(),
+    structuredData(locale),
+  ]);
   return (
     <>
       <script
         type="application/ld+json"
         // JSON is escaped so a "<" in copy can never close the script tag.
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <Hero stats={stats} />

@@ -2,14 +2,15 @@
 
 import { track } from "@/lib/analytics/track";
 import { ArrowUp, Square, X } from "lucide-react";
+import { Link, usePathname } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { Anybody, Public_Sans } from "next/font/google";
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MAX_USER_CHARS } from "../../lib/assistant/validate";
 import { MessageList, SignInButton } from "./MessageList";
+import { inLocale } from "./localePath";
 import { SKINS } from "./skin";
-import { strings } from "./strings";
 import { isDashboardPath, suggestionsFor } from "./suggestions";
 import { useAssistantChat } from "./useAssistantChat";
 import { createEventTracker, parseStatus, type AssistantStatus } from "./widget";
@@ -71,6 +72,9 @@ function lockPage(root: HTMLElement | null): () => void {
  */
 export default function AssistantPanel({ mode, open = true, onClose, onUnread, onOffline, onReady }: AssistantPanelProps) {
   const floating = mode === "floating";
+  const t = useTranslations("assistant");
+  const locale = useLocale();
+  // Without the language prefix: the skin, the suggestions and the page sent as context use site-map paths.
   const pathname = usePathname() ?? "/";
   const router = useRouter();
   const fest = isDashboardPath(pathname);
@@ -96,7 +100,10 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
 
   const chat = useAssistantChat({
     path: pathname,
-    onNavigate: (target) => {
+    locale,
+    onNavigate: (path) => {
+      // The assistant names site-map paths; open the page in this page's language.
+      const target = inLocale(locale, path);
       // Leaving /assistant unmounts this panel and would cut the answer off: go once it is complete.
       if (!floating) {
         pendingNav.current = target;
@@ -246,18 +253,18 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
       {/* On /assistant the page's own heading and lede already say this. */}
       {floating ? (
         <div>
-          <p className={cx("text-[17px] font-semibold leading-snug", !fest && "font-display tracking-tight")}>{strings.emptyTitle}</p>
-          <p className={cx("mt-1 max-w-[46ch] text-sm leading-relaxed", skin.muted)}>{strings.emptyHint}</p>
+          <p className={cx("text-[17px] font-semibold leading-snug", !fest && "font-display tracking-tight")}>{t("emptyTitle")}</p>
+          <p className={cx("mt-1 max-w-[46ch] text-sm leading-relaxed", skin.muted)}>{t("emptyHint")}</p>
         </div>
       ) : null}
-      <ul aria-label={strings.suggestionsLabel} className="flex flex-wrap gap-2">
-        {suggestions.map((s) => (
-          <li key={s}>
-            {s === strings.signInButton ? (
+      <ul aria-label={t("suggestionsLabel")} className="flex flex-wrap gap-2">
+        {suggestions.map((id) => (
+          <li key={id}>
+            {id === "signIn" ? (
               <SignInButton path={pathname} skin={skin} />
             ) : (
-              <button type="button" onClick={() => submit(s)} className={cx("cursor-pointer px-3 py-1.5 text-left text-[13.5px] transition-colors", skin.suggestion)}>
-                {s}
+              <button type="button" onClick={() => submit(t(`suggestions.${id}`))} className={cx("cursor-pointer px-3 py-1.5 text-left text-[13.5px] transition-colors", skin.suggestion)}>
+                {t(`suggestions.${id}`)}
               </button>
             )}
           </li>
@@ -285,11 +292,11 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
       >
         <header className={cx("flex h-14 shrink-0 items-center gap-1 pl-4 pr-2", skin.header)}>
           <h2 id={titleId} className={cx("min-w-0 flex-1 truncate", skin.title)}>
-            {strings.title}
+            {t("title")}
           </h2>
           {!offline ? (
             <button type="button" onClick={newChat} disabled={!hasChat} className={cx("h-9 cursor-pointer px-3 transition-colors", skin.textButton)}>
-              {strings.newChat}
+              {t("newChat")}
             </button>
           ) : null}
           {floating ? (
@@ -297,8 +304,8 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
               ref={closeRef}
               type="button"
               onClick={onClose}
-              aria-label={strings.closeLabel}
-              title={strings.closeLabel}
+              aria-label={t("closeLabel")}
+              title={t("closeLabel")}
               className={cx("inline-flex size-10 cursor-pointer items-center justify-center transition-colors", skin.iconButton)}
             >
               <X aria-hidden className="size-[18px]" />
@@ -308,9 +315,9 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
 
         {offline ? (
           <div className="flex flex-1 flex-col justify-end gap-2 px-4 py-5">
-            <p className={cx("text-[15px] leading-relaxed", skin.muted)}>{strings.offline}</p>
+            <p className={cx("text-[15px] leading-relaxed", skin.muted)}>{t("offline")}</p>
             <Link href="/commands" onClick={onLinkNavigate} className={cx("self-start text-sm", skin.link)}>
-              {strings.offlineLink}
+              {t("offlineLink")}
             </Link>
           </div>
         ) : (
@@ -352,8 +359,8 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                 maxLength={MAX_USER_CHARS}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={onComposerKey}
-                placeholder={strings.placeholder}
-                aria-label={strings.composerLabel}
+                placeholder={t("placeholder")}
+                aria-label={t("composerLabel")}
                 enterKeyHint="send"
                 className={cx("assistant-field block max-h-40 min-h-11 w-full resize-none px-3 py-2.5 text-base leading-snug transition-colors md:text-[15px]", skin.field)}
               />
@@ -361,8 +368,8 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                 <button
                   type="button"
                   onClick={stop}
-                  aria-label={strings.stop}
-                  title={strings.stop}
+                  aria-label={t("stop")}
+                  title={t("stop")}
                   className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors", skin.secondary)}
                 >
                   <Square aria-hidden className="size-3.5 fill-current" />
@@ -371,8 +378,8 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                 <button
                   type="submit"
                   disabled={!draft.trim()}
-                  aria-label={strings.send}
-                  title={strings.send}
+                  aria-label={t("send")}
+                  title={t("send")}
                   className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors disabled:cursor-default", skin.primary)}
                 >
                   <ArrowUp aria-hidden strokeWidth={2.25} className="size-[18px]" />
@@ -380,7 +387,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
               )}
             </div>
             <div className="mt-2 flex items-baseline gap-3 px-0.5 text-[11.5px] leading-snug">
-              <p className={cx("flex-1", skin.faint)}>{strings.footerNote}</p>
+              <p className={cx("flex-1", skin.faint)}>{t("footerNote")}</p>
               {draft.length >= COUNT_FROM ? (
                 <span className={cx("tabular-nums", draft.length >= MAX_USER_CHARS ? skin.error : skin.faint)}>
                   {draft.length}/{MAX_USER_CHARS}

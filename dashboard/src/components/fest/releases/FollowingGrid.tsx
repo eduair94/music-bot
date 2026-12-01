@@ -1,18 +1,14 @@
 "use client";
 
 import { BellOff, BellRing, ExternalLink, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { FollowView } from "@/lib/releases";
 import type { ReleaseFilters } from "../../../../../shared/releases";
 import { Button, cx, IconButton } from "../ui";
-import { Cover, releaseDate, typeLabel } from "./parts";
+import { Cover, useReleaseFormat } from "./parts";
 
-const FILTERS: { key: keyof ReleaseFilters; label: string }[] = [
-  { key: "albums", label: "Albums" },
-  { key: "singles", label: "Singles & EPs" },
-  { key: "compilations", label: "Compilations" },
-  { key: "features", label: "Features" },
-];
+const FILTERS: (keyof ReleaseFilters)[] = ["albums", "singles", "compilations", "features"];
 
 /** The artists a user (or a server feed) follows: latest release, filter chips, mute, unfollow. */
 export function FollowingGrid({
@@ -30,6 +26,8 @@ export function FollowingGrid({
   showMute?: boolean;
   showFilters?: boolean;
 }) {
+  const t = useTranslations("releases.grid");
+  const { typeLabel, releaseDate } = useReleaseFormat();
   const [confirming, setConfirming] = useState<string | null>(null);
 
   return (
@@ -50,7 +48,7 @@ export function FollowingGrid({
                 </a>
                 {f.muted ? (
                   <span className="inline-flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-3">
-                    <BellOff size={12} aria-hidden /> Muted
+                    <BellOff size={12} aria-hidden /> {t("muted")}
                   </span>
                 ) : null}
               </div>
@@ -68,11 +66,11 @@ export function FollowingGrid({
                   <ExternalLink size={13} aria-hidden className="shrink-0" />
                 </a>
               ) : (
-                <p className="mt-1.5 text-[14px] text-ink-3">Checking their releases… the latest shows up within a minute.</p>
+                <p className="mt-1.5 text-[14px] text-ink-3">{t("checking")}</p>
               )}
               {showFilters && !readOnly && onPatch ? (
-                <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label={`What to hear about from ${f.artistName}`}>
-                  {FILTERS.map(({ key, label }) => {
+                <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label={t("filtersLabel", { name: f.artistName })}>
+                  {FILTERS.map((key) => {
                     const on = f.filters[key];
                     return (
                       <button
@@ -85,7 +83,7 @@ export function FollowingGrid({
                           on ? "border-ink bg-ink text-stock" : "border-rule text-ink-2 hover:border-ink hover:text-ink",
                         )}
                       >
-                        {label}
+                        {t(`filters.${key}`)}
                       </button>
                     );
                   })}
@@ -96,7 +94,7 @@ export function FollowingGrid({
               <div className="flex shrink-0 items-center gap-0.5">
                 {showMute && onPatch ? (
                   <IconButton
-                    label={f.muted ? `Unmute ${f.artistName}` : `Mute ${f.artistName}`}
+                    label={f.muted ? t("unmute", { name: f.artistName }) : t("mute", { name: f.artistName })}
                     className="hover:bg-ink/[0.07]"
                     aria-pressed={f.muted}
                     onClick={() => void onPatch(f.artistId, { muted: !f.muted })}
@@ -104,7 +102,7 @@ export function FollowingGrid({
                     {f.muted ? <BellRing size={16} /> : <BellOff size={16} />}
                   </IconButton>
                 ) : null}
-                <IconButton label={`Unfollow ${f.artistName}`} className="hover:bg-now hover:text-white" onClick={() => setConfirming(f.artistId)}>
+                <IconButton label={t("unfollowLabel", { name: f.artistName })} className="hover:bg-now hover:text-white" onClick={() => setConfirming(f.artistId)}>
                   <X size={17} />
                 </IconButton>
               </div>
@@ -113,7 +111,7 @@ export function FollowingGrid({
           {confirming === f.artistId ? (
             <div className="ml-[64px] mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[4px] border border-now bg-paper px-3.5 py-2.5">
               <p className="min-w-0 flex-1 text-[14px] text-ink">
-                Stop following <strong>{f.artistName}</strong>?
+                {t.rich("confirm", { name: f.artistName, strong: (chunks) => <strong>{chunks}</strong> })}
               </p>
               <div className="flex gap-2">
                 <Button
@@ -124,10 +122,10 @@ export function FollowingGrid({
                     setConfirming(null);
                   }}
                 >
-                  Unfollow
+                  {t("unfollow")}
                 </Button>
                 <Button variant="ghost" size="sm" autoFocus onClick={() => setConfirming(null)}>
-                  Keep
+                  {t("keep")}
                 </Button>
               </div>
             </div>

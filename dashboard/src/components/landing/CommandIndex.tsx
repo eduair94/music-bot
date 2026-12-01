@@ -6,8 +6,9 @@
 
 import CommandText from "@/components/landing/CommandText";
 import SectionHeader from "@/components/landing/SectionHeader";
-import { categoryDescriptions, COMMAND_COUNT, commands, type CommandCategory } from "@/data/commands";
-import Link from "next/link";
+import { COMMAND_COUNT, commands, type CommandCategory } from "@/data/commands";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 /** A few per category, chosen not to repeat the commands Features already shows. */
 const EXAMPLES: Record<CommandCategory, string[]> = {
@@ -29,13 +30,16 @@ const groups = (Object.keys(EXAMPLES) as CommandCategory[]).map((category) => ({
 }));
 
 export default function CommandIndex() {
+  const t = useTranslations("landing");
+  // Category names and descriptions: the commands catalog's copy.
+  const tc = useTranslations("commandsData.client.categories");
   return (
     <section id="commands" className="py-24 lg:py-32 bg-panel/40 border-y border-line" aria-labelledby="commands-title">
       <div className="shell">
         <SectionHeader
           id="commands-title"
-          title="The full command rack."
-          lede={`${COMMAND_COUNT} slash commands in ${groups.length} groups, with a few examples from each.`}
+          title={t("client.commands.title")}
+          lede={t("commandIndex.lede", { commandCount: COMMAND_COUNT, groupCount: groups.length })}
         />
 
         {/* One panel cut into cells: the 1px gaps show the line colour behind them.
@@ -48,14 +52,14 @@ export default function CommandIndex() {
           {groups.map((group) => (
             <li key={group.category} className="row-span-3 grid grid-rows-subgrid gap-y-0 bg-panel p-6">
               <div className="flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-lg font-semibold text-cream">{group.category}</h3>
+                <h3 className="font-display text-lg font-semibold text-cream">{tc(`${group.category}.name`)}</h3>
                 <span className="font-mono text-sm text-dust">
                   {group.count}
-                  <span className="sr-only"> commands</span>
+                  <span className="sr-only"> {t("commandIndex.countSr", { count: group.count })}</span>
                 </span>
               </div>
               <p className="mt-2 text-sm text-dune leading-relaxed text-balance">
-                {categoryDescriptions[group.category]}
+                {tc(`${group.category}.description`)}
               </p>
               <ul className="mt-5 space-y-1.5 text-sm text-cream/80" role="list">
                 {group.examples.map((name) => (
@@ -72,7 +76,7 @@ export default function CommandIndex() {
           href="/commands"
           className="mt-8 inline-flex h-11 items-center rounded-lg border border-line-strong px-5 text-sm font-semibold text-cream transition-colors hover:border-amber/60"
         >
-          Browse all {COMMAND_COUNT} commands
+          {t("commandIndex.browseAll", { count: COMMAND_COUNT })}
         </Link>
       </div>
     </section>

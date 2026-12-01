@@ -1,4 +1,12 @@
 {
   "skipToContent": "Skip to content",
-  "language": "Language"
+  "language": "Language",
+  "cookies": {
+    "title": "Cookies",
+    "body": "We use Google Analytics and Microsoft Clarity to see which pages help people find and use Bypass. They only set cookies if you accept.",
+    "details": "Cookie details",
+    "accept": "Accept",
+    "reject": "Reject",
+    "settings": "Cookie settings"
+  }
 }

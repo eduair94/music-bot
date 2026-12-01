@@ -8,40 +8,42 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Square, Volume1, Volume2, VolumeX, Lock } from "lucide-react";
-import { fmtClock, livePosition, trackMs } from "@/lib/dash/format";
+import { useTranslations } from "next-intl";
+import { livePosition, trackMs } from "@/lib/dash/format";
 import { useTicker } from "@/lib/dash/live";
 import { stage, type StageStyle } from "@/lib/dash/stages";
 import type { FleetInstance, LiveAudio, LoopMode, Me, PlaybackState, Track, TrackCollection } from "@/lib/dash/types";
+import { useDashFormat } from "../activity/format";
 import { cx, Slider, Switch } from "../ui";
 import { SeekBar } from "./SeekBar";
 import {
   ConfirmInline,
   Ctl,
-  gateOf,
-  GROUP_LABEL,
   LOCK_NOTE_ID,
   PLAYER_GROUPS,
   sourceLabel,
   trackKey,
   useControl,
   usePending,
+  useGateOf,
   useReducedMotion,
   type Gate,
+  type PlayerGroup,
 } from "./shared";
 
-const EFFECTS: { name: string; label: string }[] = [
-  { name: "bassboost", label: "Bass boost" },
-  { name: "nightcore", label: "Nightcore" },
-  { name: "vaporwave", label: "Vaporwave" },
-  { name: "8d", label: "8D" },
-  { name: "karaoke", label: "Karaoke" },
-  { name: "tremolo", label: "Tremolo" },
-  { name: "vibrato", label: "Vibrato" },
-  { name: "lofi", label: "Lo-fi" },
-];
+/** `name` is the bot's filter id; the label is `player.effects.names.<label>`. */
+const EFFECTS = [
+  { name: "bassboost", label: "bassBoost" },
+  { name: "nightcore", label: "nightcore" },
+  { name: "vaporwave", label: "vaporwave" },
+  { name: "8d", label: "eightD" },
+  { name: "karaoke", label: "karaoke" },
+  { name: "tremolo", label: "tremolo" },
+  { name: "vibrato", label: "vibrato" },
+  { name: "lofi", label: "lofi" },
+] as const;
 
 const LOOP_NEXT: Record<LoopMode, LoopMode> = { off: "queue", queue: "track", track: "off" };
-const LOOP_TEXT: Record<LoopMode, string> = { off: "Loop off", queue: "Loop queue", track: "Loop song" };
 
 const EASE_OUT = "cubic-bezier(0.16,1,0.3,1)";
 const EASE_IN = "cubic-bezier(0.7,0,0.84,0)";
@@ -49,22 +51,24 @@ const EASE_IN = "cubic-bezier(0.7,0,0.84,0)";
 const OUT_MS = 320;
 
 export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackState; me: Me | null }) {
+  const t = useTranslations("player");
   const s = stage(inst.instance);
   const control = useControl(inst.instance);
+  const gateOf = useGateOf(me);
   const track = p.currentTrack as Track;
   const duration = trackMs(track);
 
   const gates = useMemo(
     () => ({
-      playback: gateOf(me, "playback"),
-      skip: gateOf(me, "skip"),
-      queue: gateOf(me, "queue"),
-      volume: gateOf(me, "volume"),
-      effects: gateOf(me, "effects"),
-      loop: gateOf(me, "loop_autoplay"),
-      stop: gateOf(me, "stop_leave"),
+      playback: gateOf("playback"),
+      skip: gateOf("skip"),
+      queue: gateOf("queue"),
+      volume: gateOf("volume"),
+      effects: gateOf("effects"),
+      loop: gateOf("loop_autoplay"),
+      stop: gateOf("stop_leave"),
     }),
-    [me],
+    [gateOf],
   );
 
   // ── Pause / resume (answers at once, then follows the bot) ──
@@ -72,9 +76,9 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
   const togglePlay = useCallback(async () => {
     const next = !paused;
     setPaused(next);
-    const r = await control(next ? "pause" : "resume", {}, next ? "Couldn't pause" : "Couldn't resume");
+    const r = await control(next ? "pause" : "resume", {}, next ? t("fail.pause") : t("fail.resume"));
     if (!r.success) clearPaused();
-  }, [paused, setPaused, clearPaused, control]);
+  }, [paused, setPaused, clearPaused, control, t]);
 
   // ── Seek: hold the requested position until the bot reports a new one ──
   const posSig = `${trackKey(track)}|${p.currentPosition}|${p.positionAt}`;
@@ -105,10 +109,10 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
       if (duration <= 0) return;
       const pos = Math.round(Math.min(Math.max(0, ms), Math.max(0, duration - 1000)));
       setSeek({ pos, at: Date.now(), base: posSig });
-      const r = await control("seek", { position: pos }, "Couldn't seek");
+      const r = await control("seek", { position: pos }, t("fail.seek"));
       if (!r.success) setSeek(null);
     },
-    [duration, posSig, control],
+    [duration, posSig, control, t],
   );
 
   // ── Keyboard: Space = play/pause, ← → = 10 s, when not typing ──
@@ -163,14 +167,14 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
   const cycleLoop = async () => {
     const next = LOOP_NEXT[loop];
     setLoop(next);
-    const r = await control("loop", { loopMode: next }, "Couldn't change loop");
+    const r = await control("loop", { loopMode: next }, t("fail.loop"));
     if (!r.success) clearLoop();
   };
 
   const [autoplay, setAutoplay, clearAutoplay] = usePending<boolean>(Boolean(p.autoplay));
   const toggleAutoplay = async (v: boolean) => {
     setAutoplay(v);
-    const r = await control("autoplay", { enabled: v }, v ? "Couldn't turn autoplay on" : "Couldn't turn autoplay off");
+    const r = await control("autoplay", { enabled: v }, v ? t("fail.autoplayOn") : t("fail.autoplayOff"));
     if (!r.success) clearAutoplay();
   };
 
@@ -178,7 +182,7 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
   const toggleFilter = async (name: string) => {
     const on = !filters.includes(name);
     setFilters(on ? [...filters, name] : filters.filter((f) => f !== name));
-    const r = await control("filter", { name, enabled: on }, "Couldn't change effects");
+    const r = await control("filter", { name, enabled: on }, t("fail.effects"));
     if (!r.success) clearFilters();
   };
 
@@ -200,11 +204,11 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
 
       {/* Transport: on the narrowest phones shuffle and loop wrap below. */}
       <div className="flex flex-wrap items-center gap-x-1.5 gap-y-3 sm:gap-2">
-        <Ctl label="Previous" gate={gates.playback} size={48} className="text-ink hover:bg-ink/[0.07]" onPress={() => void control("previous", {}, "Couldn't go back")}>
+        <Ctl label={t("deck.previous")} gate={gates.playback} size={48} className="text-ink hover:bg-ink/[0.07]" onPress={() => void control("previous", {}, t("fail.previous"))}>
           <SkipBack size={22} fill="currentColor" />
         </Ctl>
         <Ctl
-          label={paused ? "Resume" : "Pause"}
+          label={paused ? t("deck.resume") : t("deck.pause")}
           gate={gates.playback}
           size={60}
           aria-keyshortcuts="Space"
@@ -213,24 +217,24 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
         >
           {paused ? <Play size={26} fill="currentColor" className="translate-x-[1px]" /> : <Pause size={26} fill="currentColor" />}
         </Ctl>
-        <Ctl label="Skip" gate={gates.skip} size={48} className="text-ink hover:bg-ink/[0.07]" onPress={() => void control("skip", {}, "Couldn't skip")}>
+        <Ctl label={t("deck.skip")} gate={gates.skip} size={48} className="text-ink hover:bg-ink/[0.07]" onPress={() => void control("skip", {}, t("fail.skip"))}>
           <SkipForward size={22} fill="currentColor" />
         </Ctl>
 
         <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
           <Ctl
-            label="Shuffle the queue"
+            label={t("deck.shuffleQueue")}
             gate={gates.queue}
-            unavailable={p.queue.length < 2 && "Shuffle needs two or more songs in the queue"}
+            unavailable={p.queue.length < 2 && t("deck.shuffleNeedsTwo")}
             size={null}
             className="h-10 gap-1.5 border border-ink/25 px-2.5 text-[13px] font-semibold text-ink hover:border-ink aria-disabled:hover:border-ink/25"
-            onPress={() => void control("shuffle", {}, "Couldn't shuffle")}
+            onPress={() => void control("shuffle", {}, t("fail.shuffle"))}
           >
             <Shuffle size={17} />
-            <span className="hidden sm:inline">Shuffle</span>
+            <span className="hidden sm:inline">{t("shuffle")}</span>
           </Ctl>
           <Ctl
-            label={`${LOOP_TEXT[loop]}. Change to ${LOOP_TEXT[LOOP_NEXT[loop]].toLowerCase()}`}
+            label={t(`loop.change.${loop}`)}
             gate={gates.loop}
             size={null}
             className={cx("h-10 gap-1.5 border px-2.5 text-[13px] font-semibold", loop === "off" && "border-ink/25 text-ink hover:border-ink aria-disabled:hover:border-ink/25")}
@@ -238,7 +242,7 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
             onPress={() => void cycleLoop()}
           >
             {loop === "track" ? <Repeat1 size={17} /> : <Repeat size={17} />}
-            <span>{LOOP_TEXT[loop]}</span>
+            <span>{t(`loop.${loop}`)}</span>
           </Ctl>
         </div>
       </div>
@@ -248,30 +252,30 @@ export function PlayerDeck({ inst, p, me }: { inst: FleetInstance; p: PlaybackSt
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex items-center gap-3" title={gates.loop.ok ? undefined : gates.loop.reason}>
-          <Switch checked={autoplay} onChange={(v) => void toggleAutoplay(v)} label="Autoplay" disabled={!gates.loop.ok} color={s.color} />
+          <Switch checked={autoplay} onChange={(v) => void toggleAutoplay(v)} label={t("deck.autoplay")} disabled={!gates.loop.ok} color={s.color} />
           <div className="leading-tight">
-            <p className="text-[14px] font-semibold">Autoplay</p>
-            <p className="text-[12.5px] text-ink-2">Similar songs when the queue runs out</p>
+            <p className="text-[14px] font-semibold">{t("deck.autoplay")}</p>
+            <p className="text-[12.5px] text-ink-2">{t("deck.autoplayHint")}</p>
           </div>
         </div>
         <div className="ml-auto">
           <ConfirmInline
-            label="Stop"
+            label={t("deck.stop")}
             icon={<Square size={13} fill="currentColor" />}
-            question="Stop and leave?"
-            confirmLabel="Yes, stop"
+            question={t("deck.stopQuestion")}
+            confirmLabel={t("deck.stopConfirm")}
             gate={gates.stop}
-            onConfirm={() => control("stop", {}, "Couldn't stop")}
+            onConfirm={() => control("stop", {}, t("fail.stop"))}
           />
         </div>
       </div>
 
       <Effects s={s} filters={filters} gate={gates.effects} onToggle={(n) => void toggleFilter(n)} />
 
-      <LockNote me={me} />
+      <LockNote gateOf={gateOf} />
 
       <p className="hidden text-[12.5px] text-ink-3 md:block">
-        <Kbd>Space</Kbd> play or pause · <Kbd>←</Kbd> <Kbd>→</Kbd> jump 10 s · <Kbd>/</Kbd> add a song
+        {t.rich("deck.shortcuts", { kbd: (chunks) => <Kbd>{chunks}</Kbd> })}
       </p>
     </div>
   );
@@ -290,6 +294,7 @@ function titleSize(title: string): string {
 }
 
 function NowPlaying({ track, s, instanceName, children }: { track: Track; s: StageStyle; instanceName: string; children?: React.ReactNode }) {
+  const t = useTranslations("player");
   const reduce = useReducedMotion();
   const key = trackKey(track);
   const last = useRef<Track | null>(null);
@@ -311,7 +316,7 @@ function NowPlaying({ track, s, instanceName, children }: { track: Track; s: Sta
   }, [key]);
 
   return (
-    <section aria-label={`Now playing on ${instanceName}`} className="relative">
+    <section aria-label={t("deck.nowPlayingOn", { name: instanceName })} className="relative">
       <TrackBlock
         key={key}
         track={track}
@@ -348,10 +353,11 @@ function TrackBlock({
   inert?: boolean;
   children?: React.ReactNode;
 }) {
+  const t = useTranslations("player");
   const [broken, setBroken] = useState(false);
   const art = track.thumbnail && !broken ? track.thumbnail : null;
   const link = /^https?:\/\//i.test(track.url) ? track.url : null;
-  const source = sourceLabel(track.source);
+  const source = sourceLabel(track.source, (id) => t(`source.${id}`));
   return (
     <div aria-hidden={inert || undefined} inert={inert || undefined} className={cx("flex items-start gap-4 sm:gap-5", className)} style={style}>
       <div
@@ -380,11 +386,12 @@ function TrackBlock({
         <p className="mt-2 truncate text-[16px] font-semibold sm:text-[17px]">{track.author}</p>
         {track.collection ? <CollectionLine collection={track.collection} /> : null}
         <p className="mt-1.5 text-[13px] leading-snug text-ink-2">
-          {track.requestedBy ? (
-            <>
-              Requested by <span className="font-semibold text-ink">{track.requestedBy.username}</span>
-            </>
-          ) : null}
+          {track.requestedBy
+            ? t.rich("deck.requestedBy", {
+                name: track.requestedBy.username,
+                user: (chunks) => <span className="font-semibold text-ink">{chunks}</span>,
+              })
+            : null}
           {track.requestedBy && source ? " · " : null}
           {source}
         </p>
@@ -396,14 +403,16 @@ function TrackBlock({
 
 /** "From the album X" / "From the playlist X" (with the playlist's cover) under the artist. */
 function CollectionLine({ collection }: { collection: TrackCollection }) {
+  const t = useTranslations("player");
   const album = collection.type === "album";
-  const name = collection.url ? (
-    <a href={collection.url} target="_blank" rel="noreferrer" className="font-semibold text-ink underline-offset-2 hover:underline">
-      {collection.title}
-    </a>
-  ) : (
-    <span className="font-semibold text-ink">{collection.title}</span>
-  );
+  const name = (chunks: React.ReactNode) =>
+    collection.url ? (
+      <a href={collection.url} target="_blank" rel="noreferrer" className="font-semibold text-ink underline-offset-2 hover:underline">
+        {chunks}
+      </a>
+    ) : (
+      <span className="font-semibold text-ink">{chunks}</span>
+    );
   return (
     <p className="mt-1.5 flex min-w-0 items-center gap-2 text-[13px] leading-snug text-ink-2">
       {/* An album's cover is already the big art; a playlist's is a different picture. */}
@@ -412,8 +421,7 @@ function CollectionLine({ collection }: { collection: TrackCollection }) {
         <img src={collection.thumbnail} alt="" width={20} height={20} className="h-5 w-5 shrink-0 rounded-[2px] object-cover" />
       ) : null}
       <span className="min-w-0 truncate">
-        {album ? "From the album " : "From the playlist "}
-        {name}
+        {t.rich(album ? "deck.fromAlbum" : "deck.fromPlaylist", { title: collection.title, name })}
       </span>
     </p>
   );
@@ -421,18 +429,20 @@ function CollectionLine({ collection }: { collection: TrackCollection }) {
 
 /** The set's slot on the wall clock, like a time on the bill. */
 function SetTimes({ duration, positionAt }: { duration: number; positionAt: (now: number) => number }) {
+  const t = useTranslations("player");
+  const fmt = useDashFormat();
   const now = useTicker(1000);
   const start = now - positionAt(now);
   return (
     <p className="clock mt-3 text-[20px] leading-none sm:mt-4 sm:text-[24px]">
       {duration > 0 ? (
         <>
-          {fmtClock(start)}
+          {fmt.clock(start)}
           <span className="px-1 text-ink-3">–</span>
-          {fmtClock(start + duration)}
+          {fmt.clock(start + duration)}
         </>
       ) : (
-        <>On since {fmtClock(start)}</>
+        <>{t("deck.onSince", { time: fmt.clock(start) })}</>
       )}
     </p>
   );
@@ -451,6 +461,7 @@ function Mixer({
   gate: Gate;
   control: ReturnType<typeof useControl>;
 }) {
+  const t = useTranslations("player");
   const [vol, setVol] = useState(p.volume);
   const editing = useRef(false);
   const sent = useRef(p.volume);
@@ -473,7 +484,7 @@ function Mixer({
       return;
     }
     sent.current = v;
-    void control("volume", { volume: v }, "Couldn't change the volume").then((r) => {
+    void control("volume", { volume: v }, t("fail.volume")).then((r) => {
       editing.current = false;
       if (!r.success) setVol(p.volume);
     });
@@ -484,7 +495,7 @@ function Mixer({
     <div className="flex items-center gap-3" title={gate.ok ? undefined : gate.reason}>
       <Icon size={20} className="shrink-0 text-ink-2" aria-hidden />
       <Slider
-        label="Volume"
+        label={t("deck.volume")}
         value={vol}
         min={0}
         max={100}
@@ -510,6 +521,7 @@ function Mixer({
 
 /** What the bot really sends into the channel, and what holds it back if anything does. */
 function Signal({ audio }: { audio?: LiveAudio }) {
+  const t = useTranslations("player.signal");
   if (!audio) return null;
   const held = audio.kbps < audio.tierKbps;
   return (
@@ -517,10 +529,12 @@ function Signal({ audio }: { audio?: LiveAudio }) {
       <span className="clock text-[15px] leading-none text-ink">Opus {audio.kbps} kbps</span>
       <span>
         {held
-          ? `This session could send ${audio.tierKbps} kbps; the voice channel${audio.channelKbps ? ` is set to ${audio.channelKbps} kbps and` : ""} holds it back. Raise the channel's bitrate in Discord to hear more.`
+          ? audio.channelKbps
+            ? t("heldByChannel", { tier: audio.tierKbps, channel: audio.channelKbps })
+            : t("held", { tier: audio.tierKbps })
           : audio.tierKbps > 128
-            ? "Hi-Fi: Premium, a vote or a support-server boost is on this session."
-            : "Standard quality. Premium, a vote or a support-server boost doubles it to 256 kbps."}
+            ? t("hiFi")
+            : t("standard")}
       </span>
     </p>
   );
@@ -529,34 +543,36 @@ function Signal({ audio }: { audio?: LiveAudio }) {
 // ── Effects ──────────────────────────────────────────────────────────────────
 
 function Effects({ s, filters, gate, onToggle }: { s: StageStyle; filters: string[]; gate: Gate; onToggle: (name: string) => void }) {
+  const t = useTranslations("player.effects");
   const on = EFFECTS.filter((e) => filters.includes(e.name)).length;
   return (
     <section aria-labelledby="fx-title" className="border-t border-rule pt-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 id="fx-title" className="bill text-[26px]">
-          Effects
+          {t("title")}
         </h2>
-        <span className="text-[13px] text-ink-2">{on === 0 ? "None on" : `${on} on`}</span>
+        <span className="text-[13px] text-ink-2">{t("count", { count: on })}</span>
       </div>
       <div className="mt-3 grid grid-cols-4 gap-2">
         {EFFECTS.map((fx) => {
           const active = filters.includes(fx.name);
+          const label = t(`names.${fx.label}`);
           return (
             <Ctl
               key={fx.name}
-              label={fx.label}
+              label={label}
               aria-pressed={active}
               gate={gate}
               size={null}
               onPress={() => onToggle(fx.name)}
-              title={gate.ok ? `${active ? "Turn off" : "Turn on"} ${fx.label}` : gate.reason}
+              title={gate.ok ? t(active ? "turnOff" : "turnOn", { effect: label }) : gate.reason}
               className={cx(
                 "h-10 min-w-0 border px-1.5 text-[13px] font-semibold",
                 !active && "border-ink/25 bg-paper/60 text-ink hover:border-ink aria-disabled:hover:border-ink/25",
               )}
               style={active ? { background: s.color, borderColor: s.color, color: s.on } : undefined}
             >
-              <span className="truncate">{fx.label}</span>
+              <span className="truncate">{label}</span>
             </Ctl>
           );
         })}
@@ -567,13 +583,14 @@ function Effects({ s, filters, gate, onToggle }: { s: StageStyle; filters: strin
 
 // ── Permissions: one note, saying what is locked and why ─────────────────────
 
-function LockNote({ me }: { me: Me | null }) {
+function LockNote({ gateOf }: { gateOf: (group: PlayerGroup) => Gate }) {
+  const t = useTranslations("player");
   const byReason = new Map<string, string[]>();
   for (const g of PLAYER_GROUPS) {
-    const gate = gateOf(me, g);
+    const gate = gateOf(g);
     if (gate.ok) continue;
     const reason = gate.reason ?? "";
-    byReason.set(reason, [...(byReason.get(reason) ?? []), GROUP_LABEL[g]]);
+    byReason.set(reason, [...(byReason.get(reason) ?? []), t(`groups.${g}`)]);
   }
   if (byReason.size === 0) return null;
   return (
@@ -582,8 +599,11 @@ function LockNote({ me }: { me: Me | null }) {
       <div className="space-y-1">
         {[...byReason].map(([reason, labels]) => (
           <p key={reason}>
-            <span className="font-semibold text-ink">{labels.join(", ")}</span>
-            {reason ? `: ${reason}` : ""}
+            {t.rich(reason ? "locks.withReason" : "locks.noReason", {
+              groups: labels.join(", "),
+              reason,
+              b: (chunks) => <span className="font-semibold text-ink">{chunks}</span>,
+            })}
           </p>
         ))}
       </div>

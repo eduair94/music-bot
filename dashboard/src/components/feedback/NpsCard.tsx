@@ -9,33 +9,10 @@ import { useAssistantLift } from "@/components/assistant/lift";
 import { track } from "@/lib/analytics/track";
 import { npsBandOf, type NpsBand } from "@/lib/feedback/nps";
 import { FEEDBACK_MESSAGE_MAX } from "@/lib/feedback/validate";
+import { useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { SUPPORT_INVITE_URL, TOPGG_URL } from "../../../../shared/links";
-
-const COPY = {
-  question: "How likely are you to recommend Bypass to a friend?",
-  low: "Not likely",
-  high: "Very likely",
-  scoreLabel: (n: number) => `${n} out of 10`,
-  dismiss: "Dismiss survey",
-  reasonLabel: "What's the main reason?",
-  reasonHint: "Optional",
-  send: "Send",
-  sending: "Sending…",
-  skip: "Skip",
-  failed: "Couldn't send that. Try again, or skip.",
-  close: "Close",
-  thanks: {
-    promoter: "Thanks! Would you leave a quick review on top.gg?",
-    passive: "Thanks, that helps us decide what to work on next.",
-    detractor: "Sorry to hear it. Tell us more in the support server and we'll look into it.",
-  } satisfies Record<NpsBand, string>,
-  review: "Review on top.gg",
-  support: "Open the support server",
-  later: "Maybe later",
-  newTab: " (opens in a new tab)",
-};
 
 type Step = "ask" | "reason" | "thanks";
 
@@ -48,6 +25,7 @@ export default function NpsCard({
   onDismissed: () => void;
   onClosed: () => void;
 }) {
+  const t = useTranslations("feedback");
   const pathname = usePathname() ?? "/";
   const id = useId();
   const [step, setStep] = useState<Step>("ask");
@@ -107,7 +85,7 @@ export default function NpsCard({
       setStep("thanks");
     } catch {
       if (thenClose) return onClosed();
-      setError(COPY.failed);
+      setError(t("nps.failed"));
     } finally {
       setSending(false);
     }
@@ -134,7 +112,7 @@ export default function NpsCard({
       <button
         type="button"
         onClick={step === "ask" ? dismiss : close}
-        aria-label={step === "ask" ? COPY.dismiss : COPY.close}
+        aria-label={step === "ask" ? t("nps.dismiss") : t("nps.close")}
         className="absolute right-2 top-2 cursor-pointer rounded-[4px] p-2 text-ink-3 transition-colors hover:bg-ink/[0.06] hover:text-ink"
       >
         <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
@@ -145,7 +123,7 @@ export default function NpsCard({
       {step === "ask" ? (
         <>
           <p id={questionId} className="pr-8 text-[15px] font-semibold leading-snug">
-            {COPY.question}
+            {t("nps.question")}
           </p>
           <div role="group" aria-labelledby={questionId} className="mt-3 grid grid-cols-11 gap-1">
             {Array.from({ length: 11 }, (_, n) => (
@@ -153,7 +131,7 @@ export default function NpsCard({
                 key={n}
                 type="button"
                 onClick={() => pick(n)}
-                aria-label={COPY.scoreLabel(n)}
+                aria-label={t("nps.scoreLabel", { score: n })}
                 className="clock h-9 cursor-pointer rounded-[3px] border border-ink/30 text-sm transition-colors hover:border-ink hover:bg-ink hover:text-stock"
               >
                 {n}
@@ -161,8 +139,8 @@ export default function NpsCard({
             ))}
           </div>
           <div className="mt-1.5 flex justify-between text-[11px] text-ink-3" aria-hidden="true">
-            <span>{COPY.low}</span>
-            <span>{COPY.high}</span>
+            <span>{t("nps.low")}</span>
+            <span>{t("nps.high")}</span>
           </div>
         </>
       ) : null}
@@ -175,7 +153,7 @@ export default function NpsCard({
           }}
         >
           <label id={questionId} htmlFor={`${id}-reason`} className="block pr-8 text-[15px] font-semibold leading-snug">
-            {COPY.reasonLabel} <span className="text-xs font-normal text-ink-3">{COPY.reasonHint}</span>
+            {t("nps.reasonLabel")} <span className="text-xs font-normal text-ink-3">{t("nps.reasonHint")}</span>
           </label>
           <textarea
             ref={reasonRef}
@@ -198,14 +176,14 @@ export default function NpsCard({
               disabled={sending}
               className="h-9 cursor-pointer rounded-[4px] px-3 text-sm font-semibold transition-colors hover:bg-ink/[0.06] disabled:opacity-55"
             >
-              {COPY.skip}
+              {t("nps.skip")}
             </button>
             <button
               type="submit"
               disabled={sending || !reason.trim()}
               className="h-9 cursor-pointer rounded-[4px] bg-ink px-4 text-sm font-semibold text-stock transition-colors hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-55"
             >
-              {sending ? COPY.sending : COPY.send}
+              {sending ? t("nps.sending") : t("nps.send")}
             </button>
           </div>
         </form>
@@ -214,7 +192,7 @@ export default function NpsCard({
       {step === "thanks" && band ? (
         <div role="status" ref={thanksRef} tabIndex={-1} className="outline-none">
           <p id={questionId} className="pr-8 text-[15px] font-semibold leading-snug">
-            {COPY.thanks[band]}
+            {t(`nps.thanks.${band}`)}
           </p>
           {band === "promoter" ? (
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -228,15 +206,15 @@ export default function NpsCard({
                 }}
                 className="inline-flex h-9 items-center rounded-[4px] bg-ink px-4 text-sm font-semibold text-stock transition-colors hover:bg-ink-2"
               >
-                {COPY.review}
-                <span className="sr-only">{COPY.newTab}</span>
+                {t("nps.review")}
+                <span className="sr-only"> {t("newTab")}</span>
               </a>
               <button
                 type="button"
                 onClick={onClosed}
                 className="h-9 cursor-pointer rounded-[4px] px-3 text-sm font-semibold transition-colors hover:bg-ink/[0.06]"
               >
-                {COPY.later}
+                {t("nps.later")}
               </button>
             </div>
           ) : null}
@@ -248,8 +226,8 @@ export default function NpsCard({
               onClick={() => track("support_click", { location: "nps" })}
               className="mt-3 inline-block text-sm font-semibold underline underline-offset-2"
             >
-              {COPY.support}
-              <span className="sr-only">{COPY.newTab}</span>
+              {t("nps.support")}
+              <span className="sr-only"> {t("newTab")}</span>
             </a>
           ) : null}
         </div>

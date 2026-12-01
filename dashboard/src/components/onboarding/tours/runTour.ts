@@ -14,10 +14,9 @@ import { driver, type DriveStep, type PopoverDOM } from "driver.js";
 import "driver.js/dist/driver.css";
 import { Anybody, Public_Sans } from "next/font/google";
 import { ASSISTANT_OPEN_EVENT } from "../../assistant/widget";
-import { TOUR_UI } from "../tourStrings";
 import "./tour.css";
 import { targetSelector, tourOutcome, type TourOutcome } from "./tourState";
-import { ASSISTANT_TARGET, type TourStep } from "./tours";
+import { ASSISTANT_TARGET, type ShownStep } from "./tours";
 
 // The popover lives on <body>, outside the dashboard's `.fest` wrapper that
 // carries the faces, so it brings its own (as the assistant panel does).
@@ -25,6 +24,17 @@ const publicSans = Public_Sans({ subsets: ["latin"], display: "swap", variable: 
 const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-anybody", preload: false });
 
 export type { TourOutcome };
+
+/** The popover's controls, translated (`onboarding.tourUi`); `progress` keeps driver.js's `{{current}}` / `{{total}}`. */
+export interface TourUi {
+  next: string;
+  back: string;
+  done: string;
+  skip: string;
+  close: string;
+  askAssistant: string;
+  progress: string;
+}
 
 export interface TourHandle {
   /** Ends the tour as a skip (the page is going away); a no-op once it has ended. */
@@ -60,7 +70,7 @@ function swallowShortcuts(e: KeyboardEvent): void {
   if (e.key.length === 1 && e.key !== " " && !e.ctrlKey && !e.metaKey && !e.altKey) e.stopPropagation();
 }
 
-export function runTour({ steps, onEnd }: { steps: TourStep[]; onEnd: (outcome: TourOutcome) => void }): TourHandle {
+export function runTour({ steps, ui, onEnd }: { steps: ShownStep[]; ui: TourUi; onEnd: (outcome: TourOutcome) => void }): TourHandle {
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let chosen: TourOutcome | null = null;
   let askAssistant = false;
@@ -89,11 +99,11 @@ export function runTour({ steps, onEnd }: { steps: TourStep[]; onEnd: (outcome: 
     popover.wrapper.setAttribute("aria-modal", "true");
     popover.closeButton.innerHTML = CLOSE_ICON;
     if (handoff) {
-      const ask = popoverButton(TOUR_UI.askAssistant, "bypass-tour-ask", ASK_ICON);
+      const ask = popoverButton(ui.askAssistant, "bypass-tour-ask", ASK_ICON);
       ask.addEventListener("click", () => endWith("complete", true));
       popover.wrapper.insertBefore(ask, popover.footer);
     } else {
-      const skip = popoverButton(TOUR_UI.skip, "bypass-tour-skip");
+      const skip = popoverButton(ui.skip, "bypass-tour-skip");
       skip.addEventListener("click", () => endWith("skip"));
       popover.footer.insertBefore(skip, popover.footerButtons);
     }
@@ -122,11 +132,11 @@ export function runTour({ steps, onEnd }: { steps: TourStep[]; onEnd: (outcome: 
     // The tour explains; the highlighted element is not clickable (a server row would navigate away).
     disableActiveInteraction: true,
     showProgress: true,
-    progressText: TOUR_UI.progress,
-    nextBtnText: TOUR_UI.next,
-    prevBtnText: TOUR_UI.back,
-    doneBtnText: TOUR_UI.done,
-    closeBtnLabel: TOUR_UI.close,
+    progressText: ui.progress,
+    nextBtnText: ui.next,
+    prevBtnText: ui.back,
+    doneBtnText: ui.done,
+    closeBtnLabel: ui.close,
     popoverClass: `bypass-tour ${publicSans.variable} ${anybody.variable}`,
     onDestroyed: (_element, _step, { reason }) => finish(reason),
   });

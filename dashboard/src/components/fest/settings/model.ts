@@ -10,9 +10,9 @@ export type Doc = Record<string, unknown>;
 
 export type SectionId = "playback" | "voice" | "channels" | "stages" | "look" | "commands" | "safety";
 
+/** A section's title, intro and save labels live under settings.sections/intro/save.<id> in the message catalog. */
 export interface SectionDef {
   id: SectionId;
-  title: string;
   /** Settings document keys saved by this section (Stages saves bindings instead). */
   keys: string[];
 }
@@ -20,15 +20,14 @@ export interface SectionDef {
 export const SECTIONS: SectionDef[] = [
   {
     id: "playback",
-    title: "Playback",
     keys: ["defaultVolume", "maxVolume", "maxQueueSize", "maxSongDuration", "preventDuplicates", "autoplay", "voteSkipPercentage"],
   },
-  { id: "voice", title: "Voice", keys: ["autoLeaveEmpty", "autoLeaveTimeout"] },
-  { id: "channels", title: "Channels", keys: ["allowedTextChannels", "allowedVoiceChannels", "logChannelId"] },
-  { id: "stages", title: "Stages", keys: [] },
-  { id: "look", title: "Language & look", keys: ["language", "embedColor"] },
-  { id: "commands", title: "Commands", keys: ["disabledCommands"] },
-  { id: "safety", title: "Safety", keys: ["blacklistedUsers"] },
+  { id: "voice", keys: ["autoLeaveEmpty", "autoLeaveTimeout"] },
+  { id: "channels", keys: ["allowedTextChannels", "allowedVoiceChannels", "logChannelId"] },
+  { id: "stages", keys: [] },
+  { id: "look", keys: ["language", "embedColor"] },
+  { id: "commands", keys: ["disabledCommands"] },
+  { id: "safety", keys: ["blacklistedUsers"] },
 ];
 
 /** What GET /setup says that decides the "Recommended" values (a subset of SetupState). */
@@ -162,12 +161,19 @@ export function normLanguage(v: unknown): string {
 /** Wait-before-leaving presets, in seconds (the bot accepts 30 to 3600). */
 export const LEAVE_PRESETS = [30, 60, 120, 300, 600, 900, 1800, 3600];
 
-export function fmtSeconds(sec: number): string {
-  if (sec < 60) return `${sec} seconds`;
+/** A wait as a message under settings.voice.duration ("5 minutes", "1 hour", "2 min 30 s"). */
+export type SecondsLabel =
+  | { key: "seconds"; values: { count: number } }
+  | { key: "hour"; values?: undefined }
+  | { key: "minutes"; values: { count: number } }
+  | { key: "minutesSeconds"; values: { min: number; sec: number } };
+
+export function fmtSeconds(sec: number): SecondsLabel {
+  if (sec < 60) return { key: "seconds", values: { count: sec } };
   const min = sec / 60;
-  if (min === 60) return "1 hour";
-  if (Number.isInteger(min)) return `${min} minute${min === 1 ? "" : "s"}`;
-  return `${Math.floor(min)} min ${sec % 60} s`;
+  if (min === 60) return { key: "hour" };
+  if (Number.isInteger(min)) return { key: "minutes", values: { count: min } };
+  return { key: "minutesSeconds", values: { min: Math.floor(min), sec: sec % 60 } };
 }
 
 export interface Stay247 {
@@ -222,34 +228,53 @@ export function same(key: string, a: unknown, b: unknown): boolean {
   return JSON.stringify(x) === JSON.stringify(y);
 }
 
-/** Inline problems for one section, keyed by field. */
-export function validate(id: SectionId, get: (k: string) => unknown): Record<string, string> {
-  const e: Record<string, string> = {};
-  const intIn = (k: string, lo: number, hi: number, msg: string) => {
+/** Message key under settings.errors for an inline problem. */
+export type ValidationKey =
+  | "number"
+  | "defaultVolume"
+  | "maxVolume"
+  | "queueSize"
+  | "voteSkip"
+  | "minutesNumber"
+  | "minutesNegative"
+  | "maxBelowDefault"
+  | "leaveTimeout"
+  | "stay247Channel"
+  | "embedColor";
+
+export interface FieldIssue {
+  key: ValidationKey;
+  values?: Record<string, number>;
+}
+
+/** Inline problems for one section, keyed by field (worded where they show). */
+export function validate(id: SectionId, get: (k: string) => unknown): Record<string, FieldIssue> {
+  const e: Record<string, FieldIssue> = {};
+  const intIn = (k: string, lo: number, hi: number, key: ValidationKey) => {
     const v = num(get(k), NaN);
-    if (!Number.isFinite(v)) e[k] = "Enter a number.";
-    else if (!Number.isInteger(v) || v < lo || v > hi) e[k] = msg;
+    if (!Number.isFinite(v)) e[k] = { key: "number" };
+    else if (!Number.isInteger(v) || v < lo || v > hi) e[k] = { key };
   };
   if (id === "playback") {
-    intIn("defaultVolume", 0, 100, "Default volume goes from 0 to 100%.");
-    intIn("maxVolume", 0, 100, "Max volume goes from 0 to 100%.");
-    intIn("maxQueueSize", 1, 1000, "A queue holds 1 to 1,000 songs.");
-    intIn("voteSkipPercentage", 1, 100, "Pick 1 to 100%.");
+    intIn("defaultVolume", 0, 100, "defaultVolume");
+    intIn("maxVolume", 0, 100, "maxVolume");
+    intIn("maxQueueSize", 1, 1000, "queueSize");
+    intIn("voteSkipPercentage", 1, 100, "voteSkip");
     const minutes = num(get("maxSongDuration"), NaN) / 60;
-    if (!Number.isFinite(minutes)) e.maxSongDuration = "Enter a number of minutes, or 0 for no limit.";
-    else if (minutes < 0) e.maxSongDuration = "Use 0 for no limit, or a number of minutes.";
+    if (!Number.isFinite(minutes)) e.maxSongDuration = { key: "minutesNumber" };
+    else if (minutes < 0) e.maxSongDuration = { key: "minutesNegative" };
     if (!e.maxVolume && !e.defaultVolume && num(get("maxVolume")) < num(get("defaultVolume"))) {
-      e.maxVolume = `Max volume can't be below the default volume (${num(get("defaultVolume"))}%). Raise it, or lower the default.`;
+      e.maxVolume = { key: "maxBelowDefault", values: { volume: num(get("defaultVolume")) } };
     }
   }
   if (id === "voice") {
-    intIn("autoLeaveTimeout", 30, 3600, "Wait 30 seconds to 1 hour.");
+    intIn("autoLeaveTimeout", 30, 3600, "leaveTimeout");
     const s = stay247Of(get("stay247"));
-    if (s.enabled && !s.voiceChannelId) e.stay247 = "Pick the voice channel Bypass stays in.";
+    if (s.enabled && !s.voiceChannelId) e.stay247 = { key: "stay247Channel" };
   }
   if (id === "look") {
     const c = get("embedColor");
-    if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c)) e.embedColor = "Use a hex colour like #e8402a.";
+    if (typeof c !== "string" || !/^#[0-9a-f]{6}$/i.test(c)) e.embedColor = { key: "embedColor" };
   }
   return e;
 }
@@ -266,13 +291,11 @@ export function outgoing(key: string, draft: unknown, saved: unknown): unknown {
   return draft;
 }
 
-export const STAGE_COLOUR_NAMES: Record<number, string> = {
-  1: "Red",
-  2: "Blue",
-  3: "Yellow",
-  4: "Green",
-  5: "Magenta",
-  6: "Teal",
-  7: "Orange",
-  8: "Violet",
-};
+/** Stage colour per bot instance; its name is settings.stages.colour.<key>. */
+const STAGE_COLOURS = ["red", "blue", "yellow", "green", "magenta", "teal", "orange", "violet"] as const;
+
+export type StageColourKey = (typeof STAGE_COLOURS)[number] | "none";
+
+export function stageColourKey(instance: number): StageColourKey {
+  return STAGE_COLOURS[instance - 1] ?? "none";
+}

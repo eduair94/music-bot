@@ -1,1 +1,389 @@
-{}
+{
+  "signOut": "Sign out",
+  "plans": {
+    "free": "Free",
+    "patron": "Patron"
+  },
+  "servers": {
+    "row": {
+      "manage": "Manage Server",
+      "member": "Member",
+      "presence": "<n>{onAir}</n> on air · <n>{bench}</n> on the bench",
+      "setUp": "Set up",
+      "setUpLabel": "Set up Bypass in {name}"
+    },
+    "lane": {
+      "voice": "Voice",
+      "waiting": "Waiting in {channel}",
+      "bench": "On the bench",
+      "off": "Off air",
+      "out": "Not in server",
+      "paused": "Paused",
+      "tooltip": "{track} · {bot} in {channel}",
+      "unavailable": "Live state unavailable right now"
+    },
+    "invite": {
+      "tileLabel": "Add Bypass to {name} (opens Discord)",
+      "tileAction": "Add Bypass",
+      "emptyTitle": "No stage set up yet",
+      "title": "Invite Bypass",
+      "emptyBody": "Bypass isn’t in any server you’re in. Add it to a server where you have Manage Server, then come back here to run the player, the queue and the permissions from the browser.",
+      "body": "Add Bypass to another server where you have Manage Server. It turns up on this list with its stages, ready to run from the browser.",
+      "cta": "Add Bypass to a server",
+      "manageWithout": "Servers you manage without Bypass"
+    }
+  },
+  "connections": {
+    "title": "Connections",
+    "lede": "Connecting lets the bot play your private playlists and liked songs with <cmd>/library</cmd>.",
+    "theProvider": "the provider",
+    "notice": {
+      "connected": "{name} is connected. Use <cmd>/library</cmd> in any server with Bypass to play your playlists and liked songs.",
+      "denied": "You cancelled on {name}, so nothing was connected. Connect again whenever you’re ready.",
+      "notAllowlisted": "Bypass’s Spotify app is still in development mode, where Spotify only lets accounts the owner has added by hand connect, and yours isn’t on that list yet. Ask in the <support>support server</support> to be added, then connect again.",
+      "noRefreshToken": "{name} didn’t give Bypass lasting access, so the connection wouldn’t survive the hour. Remove Bypass on <page>{pageName}</page>, then connect again.",
+      "state": "That connection attempt expired or was started in another tab or browser. Start it again from here.",
+      "notConfigured": "{name} isn’t set up on this dashboard yet, so it can’t be connected.",
+      "failed": "Something went wrong while connecting {name}, and nothing was saved. Try again in a minute; if it keeps failing, ask in the <support>support server</support>."
+    },
+    "appPages": {
+      "spotify": "Spotify’s Manage apps page",
+      "youtube": "your Google Account’s third-party access page",
+      "fallback": "the provider’s connected apps page"
+    },
+    "demoTitle": "Demo mode",
+    "demoNothingSent": "Nothing is sent from the demo.",
+    "demoSignIn": "Sign in to connect your own accounts.",
+    "disconnectFailedStatus": "Couldn’t disconnect ({status})",
+    "disconnected": "Disconnected {label}",
+    "disconnectFailed": "Couldn’t disconnect {label}",
+    "dismiss": "Dismiss",
+    "listLabel": "Connected accounts",
+    "unreadable": "We couldn’t read your connections just now. Reload the page in a moment.",
+    "notConnected": "Not connected",
+    "notConfiguredLong": "Not configured on this dashboard yet",
+    "connectedAs": "Connected as <b>{name}</b>",
+    "since": "since {date}",
+    "disconnect": "Disconnect",
+    "notConfigured": "Not configured",
+    "notConfiguredTitle": "{label} isn’t set up on this dashboard yet",
+    "connect": "Connect",
+    "confirm": "Disconnect <b>{name}</b>? Bypass deletes the stored access, and <cmd>/library</cmd> stops working until you connect again.",
+    "keep": "Keep it"
+  },
+  "myBots": {
+    "title": "Your own bots",
+    "tier": "{tier, select, basic {Founder} pro {Pro} enterprise {Enterprise} other {Free}}",
+    "statusLine": {
+      "loading": "Loading your bots…",
+      "failed": "Couldn’t load your bots",
+      "summary": "{count} of {limit} linked · {plan} plan"
+    },
+    "status": {
+      "online": "Online",
+      "starting": "Starting",
+      "error": "Error",
+      "offline": "Offline",
+      "stopped": "Stopped"
+    },
+    "refresh": "Refresh",
+    "linkBot": "Link a bot",
+    "noSlots": "You’ve used every bot slot on your plan",
+    "demo": {
+      "title": "Demo mode",
+      "detail": "Nothing is sent from the demo.",
+      "linkingOff": "Linking is off in the demo.",
+      "close": "Close"
+    },
+    "errors": {
+      "load": "Couldn’t load your bots",
+      "loadStatus": "Couldn’t load your bots ({status})",
+      "action": "{action, select, start {Couldn’t start the bot} stop {Couldn’t stop the bot} other {Couldn’t restart the bot}}",
+      "unlink": "Couldn’t unlink the bot",
+      "link": "Couldn’t link that bot"
+    },
+    "toast": {
+      "action": "{name}: {action, select, start {starting} stop {stopping} other {restarting}}",
+      "actionFailed": "{action, select, start {Couldn’t start {name}} stop {Couldn’t stop {name}} other {Couldn’t restart {name}}}",
+      "unlinked": "Unlinked {name}",
+      "unlinkFailed": "Couldn’t unlink {name}",
+      "linked": "Linked {name}: starting now",
+      "linkedPublic": "Use Add to server to invite it. It’s a public bot, so anyone can add it; turn off Public Bot in the Developer Portal to keep it yours.",
+      "linkedPrivate": "Use Add to server to invite it to your server."
+    },
+    "loadError": {
+      "title": "Couldn’t load your bots",
+      "body": "{error}. Try again in a few seconds.",
+      "retry": "Try again"
+    },
+    "loadingLabel": "Loading your bots",
+    "locked": {
+      "title": "A private bot comes with Founder",
+      "body": "The Founder tier on Patreon lets you run one bot of your own: the whole Bypass player under your bot’s name and avatar. Your plan today is {plan}.",
+      "cta": "See Premium"
+    },
+    "empty": {
+      "title": "No bots linked yet",
+      "body": "Link a bot you created in the Discord Developer Portal and Bypass runs the whole player under that bot’s name and avatar: every command, Hi-Fi audio and 24/7 for everyone in your servers."
+    },
+    "listLabel": "Linked bots",
+    "howItWorks": {
+      "title": "How it works",
+      "steps": {
+        "portal": "In the <link>Discord Developer Portal</link>, create an application and add a bot to it.",
+        "token": "On the Bot page, reset the token and copy it. Discord shows it once.",
+        "private": "On the same page, turn off Public Bot so only you can add it to servers.",
+        "paste": "Paste the token here. Bypass encrypts it before storing it, never shows it again, and starts the bot.",
+        "invite": "Press Add to server to invite it. Its slash commands appear within a minute."
+      },
+      "warning": "Treat a bot token like a password. Bypass staff will never ask you for it."
+    },
+    "row": {
+      "servers": "Servers",
+      "songsPlayed": "Songs played",
+      "addToServer": "Add to server",
+      "stop": "Stop",
+      "start": "Start",
+      "restart": "Restart",
+      "unlinkLabel": "Unlink {name}",
+      "lastError": "<label>Last error:</label> {error}",
+      "confirmUnlink": "Unlink <b>{name}</b>? Bypass stops it if it’s running and deletes the stored token.",
+      "unlink": "Unlink bot",
+      "keep": "Keep it"
+    },
+    "link": {
+      "title": "Link a bot",
+      "body": "Paste the token from the Bot page of your application. It’s encrypted before it’s stored and never shown again.",
+      "tokenLabel": "Bot token",
+      "placeholder": "Paste the bot token",
+      "checking": "Checking with Discord…",
+      "submit": "Link bot",
+      "cancel": "Cancel",
+      "retry": "{error}. Paste the token again to retry.",
+      "fallbackName": "your bot"
+    }
+  },
+  "collections": {
+    "title": "Collections",
+    "status": {
+      "loading": "Loading your setlists…",
+      "failed": "Couldn’t load your setlists",
+      "summary": "{setlists, plural, one {# setlist} other {# setlists}} · {songs, plural, one {# song} other {# songs}} · load one in Discord with <cmd>/collections load</cmd>"
+    },
+    "newSetlist": "New setlist",
+    "createSetlist": "Create setlist",
+    "saveChanges": "Save changes",
+    "loadingLabel": "Loading setlists",
+    "loadError": {
+      "title": "Couldn’t load your setlists",
+      "body": "{error}. Your setlists are safe; this page just couldn’t reach them. Try again in a few seconds.",
+      "retry": "Try again"
+    },
+    "empty": {
+      "title": "No setlists yet",
+      "body": "Save what’s playing in Discord with <cmd>/collections save</cmd>, or bring a Spotify, YouTube or Deezer playlist over with <cmd>/collections import</cmd>. You can also start an empty one here."
+    },
+    "toast": {
+      "createFailed": "Couldn’t create that setlist",
+      "createFailedDetail": "Check your connection and try again.",
+      "created": "{name} is ready",
+      "createdDetail": "Fill it from Discord with /collections save.",
+      "saveFailed": "Couldn’t save your changes",
+      "saveFailedDetail": "Nothing was changed. Try again in a moment.",
+      "updated": "Setlist updated",
+      "deleteFailed": "Couldn’t delete {name}",
+      "deleteFailedDetail": "It’s still there. Try again in a moment.",
+      "deleted": "Deleted {name}",
+      "removeFailed": "Couldn’t remove {title}",
+      "removeFailedDetail": "Try again in a moment.",
+      "thatSong": "that song",
+      "copied": "Share code copied",
+      "copiedDetail": "Others add it with /collections clone {code}",
+      "copyFailed": "Couldn’t copy",
+      "copyFailedDetail": "The share code is {code}"
+    },
+    "sheet": {
+      "songsAndLength": "{count, plural, one {# song} other {# songs}} · {length}",
+      "public": "Public",
+      "private": "Private",
+      "copyCode": "Copy share code",
+      "edit": "Edit {name}",
+      "delete": "Delete {name}",
+      "confirmDelete": "Delete <b>{name}</b>{count, plural, =0 {} one { and its # song} other { and its # songs}}? This can’t be undone.",
+      "deleteSetlist": "Delete setlist",
+      "keep": "Keep it",
+      "shareCode": "Share code <share>{code}</share>. Others copy it with <cmd>/collections clone</cmd>.",
+      "noSongs": "No songs yet. Play something in Discord, then run <cmd>/collections save</cmd> with this name to fill it from the queue.",
+      "songsIn": "Songs in {name}",
+      "remove": "Remove {title}"
+    },
+    "length": {
+      "hoursMinutes": "{hours} h {minutes} min",
+      "minutes": "{minutes} min"
+    },
+    "form": {
+      "editLabel": "Edit {name}",
+      "newLabel": "New setlist",
+      "name": "Name",
+      "namePlaceholder": "Late night drive",
+      "description": "Description <optional>(optional)</optional>",
+      "public": "Public",
+      "publicHint": "Public setlists get a share code. Others copy them with <cmd>/collections clone</cmd>.",
+      "publicSwitch": "Public setlist",
+      "cancel": "Cancel"
+    }
+  },
+  "premium": {
+    "title": "Premium",
+    "status": {
+      "anonymous": "Founder is {price} a month on Patreon",
+      "founder": "You’re a Founder. Thank you for backing Bypass.",
+      "patron": "You back Bypass on Patreon",
+      "patronTier": "You back Bypass on Patreon ({tier})",
+      "booster": "You’re boosting the support server, so Founder perks are on",
+      "vote": "Your vote perks are on for {hours, plural, =0 {under an hour} one {about # more hour} other {about # more hours}}",
+      "free": "You’re on Free"
+    },
+    "perksTitle": "What Founders get",
+    "perks": {
+      "always": {
+        "title": "24/7 in your voice channel",
+        "body": "Turn it on with /247. Bypass stays through the quiet stretches and comes back after a restart."
+      },
+      "fullLength": {
+        "title": "Full-length songs",
+        "body": "When a server caps song length, the songs you queue still play to the end."
+      },
+      "everyServer": {
+        "title": "Every server you use",
+        "body": "Perks follow your Discord account, so they work wherever you play music with Bypass."
+      },
+      "role": {
+        "title": "The Founders role",
+        "body": "Your name under Founders in the Bypass support server, synced from Patreon."
+      }
+    },
+    "manage": "Manage on Patreon",
+    "become": "Become a Founder",
+    "billing": "{price} a month, billed by Patreon. Cancel there anytime.",
+    "freeTitle": "Two free ways in",
+    "vote": {
+      "title": "Vote on top.gg",
+      "body": "Each vote turns on 24/7 mode for you for 12 hours. When it runs out, vote again.",
+      "cta": "Vote on top.gg"
+    },
+    "boost": {
+      "title": "Boost the support server",
+      "body": "Boosters get 24/7 and full-length songs for as long as the boost lasts. Nothing to link.",
+      "cta": "Join the support server"
+    },
+    "howTitle": "How it works",
+    "steps": {
+      "join": "Join the Founder tier on Patreon.",
+      "connect": "In your Patreon settings, connect your Discord account so Bypass can match you.",
+      "check": "Bypass picks it up on its own. Check with <code>/patreon status</code>, or run <code>/patreon sync</code> if it hasn’t shown up yet."
+    },
+    "pass": {
+      "label": "Founder pass: {price} a month, {spots, plural, one {# spot} other {# spots}}",
+      "price": "<amount>{price}</amount> <per>a month</per>",
+      "spots": "{spots, plural, one {# spot} other {# spots}} · Patreon"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "status": {
+      "signedIn": "Signed in with Discord",
+      "demo": "Demo account · sign in to see yours"
+    },
+    "accountLabel": "Account",
+    "discordId": "Discord ID",
+    "notAvailable": "Not available",
+    "email": "Email from Discord",
+    "plan": {
+      "title": "Plan",
+      "unknown": "Unknown",
+      "unreadable": "We couldn’t read your plan just now. Reload the page in a moment.",
+      "booster": "You boost the support server, so you get 24/7 and full-length songs while the boost lasts.",
+      "vote": "Your top.gg vote keeps 24/7 on for {hours, plural, =0 {under an hour} one {about # more hour} other {about # more hours}}.",
+      "founder": "Founder on Patreon: 24/7 and full-length songs in every server you use.",
+      "patron": "Paid membership on Patreon.",
+      "free": "Every core command is free. Founder adds 24/7 and full-length songs.",
+      "about": "About Premium",
+      "see": "See Premium"
+    },
+    "shortcuts": {
+      "title": "Shortcuts",
+      "servers": {
+        "title": "Your servers",
+        "body": "Every server you share with Bypass, and the ones you can add it to."
+      },
+      "collections": {
+        "title": "Collections",
+        "body": "Setlists you saved with /collections, ready to load in any server."
+      },
+      "myBots": {
+        "title": "Your own bots",
+        "body": "Run the Bypass player on a bot you created in the Discord Developer Portal."
+      },
+      "help": {
+        "title": "Help",
+        "body": "Getting started, the main commands, and answers to common questions."
+      }
+    }
+  },
+  "help": {
+    "title": "Help",
+    "status": "Getting started, the main commands, and answers",
+    "nav": "On this page",
+    "sections": {
+      "start": "Getting started",
+      "commands": "Commands",
+      "questions": "Questions",
+      "support": "Support"
+    },
+    "steps": {
+      "add": {
+        "title": "Add Bypass to your server",
+        "body": "Someone with Manage Server adds it from <link>Your servers</link>. Bypass only asks for what it needs to post its player and speak in voice."
+      },
+      "play": {
+        "title": "Join a voice channel and play",
+        "body": "Run <code>/play</code> with a song name or a link from YouTube, Spotify, SoundCloud, Apple Music or Deezer. Bypass joins your channel and starts the queue."
+      },
+      "dashboard": {
+        "title": "Run it from here",
+        "body": "Open your server in the dashboard to see what’s playing, change the queue and the volume, and, if you manage the server, decide who may control the music under Permissions."
+      }
+    },
+    "commandsTitle": "Commands",
+    "everyCommand": "Every command",
+    "commands": {
+      "play": "Play a song or playlist by name or link.",
+      "queue": "See what’s up next.",
+      "skip": "Skip the current song.",
+      "lyrics": "Lyrics for the current song, synced when available.",
+      "history": "What played recently, with play again.",
+      "collections": "Save, load and import your own playlists.",
+      "twentyFourSeven": "Keep Bypass in the channel around the clock (Founder, or 12 hours after a vote).",
+      "guess": "Start a guess-the-song round."
+    },
+    "questionsTitle": "Questions",
+    "faq": {
+      "controls": {
+        "question": "Why can’t I use some controls?",
+        "answer": "Server admins decide who may control the music. Controls you can’t use stay visible and say which rule blocks them. Ask someone with Manage Server to change it under Permissions."
+      },
+      "notListed": {
+        "question": "Why isn’t my server listed?",
+        "answer": "Your servers lists every server you share with Bypass. If Bypass isn’t in a server yet, someone with Manage Server has to add it; servers you manage show an Add Bypass button."
+      },
+      "stages": {
+        "question": "What are the other stages on the Fleet?",
+        "answer": "Extra Bypass bots that each play in their own voice channel are on the way. Until they launch, Bypass plays in one voice channel per server."
+      }
+    },
+    "supportTitle": "Still stuck?",
+    "supportBody": "Ask in the Bypass support server. Post in the help channel, or open a ticket if it’s about your account or a payment. Staff never ask for your password or a bot token.",
+    "joinSupport": "Join the support server"
+  }
+}

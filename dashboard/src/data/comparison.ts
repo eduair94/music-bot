@@ -16,6 +16,11 @@
  *    priority queue, no "unlimited", no server count above the real one.
  *  - Re-check every URL when anything here changes, and move `checkedOn` with it.
  *
+ * The English text here also feeds the site assistant (lib/assistant/knowledge.ts).
+ * The site renders the translated copy from messages/en/landing.json
+ * (landing.compareData), keyed by the ids below, with COMPARE_VALUES filled in;
+ * comparison.test.ts checks that the English catalog says the same as this file.
+ *
  * Imports are relative (no "@/") so vitest can load this file without aliases.
  */
 
@@ -43,6 +48,8 @@ export const checkedOnLong = new Intl.DateTimeFormat("en-GB", {
 }).format(day);
 
 export interface Source {
+  /** Key of the translated label: landing.compareData.sources.<id>. */
+  id?: SourceId;
   url: string;
   label: string;
 }
@@ -66,12 +73,17 @@ export interface Column {
 }
 
 export interface Note {
+  /** Key of the translated text: landing.compareData.bots.<bot>.notes.<id> (or retired.<bot>.notes.<id>). */
+  id: string;
   text: string;
   source?: Source;
 }
 
+export type BotId = "bypass" | "jockie-music" | "uzox" | "green-bot";
+export type RetiredBotId = "fredboat" | "hydra";
+
 export interface Bot {
-  id: string;
+  id: BotId;
   name: string;
   isBypass: boolean;
   cells: Record<ColumnKey, Cell>;
@@ -82,7 +94,7 @@ export interface Bot {
 }
 
 export interface RetiredBot {
-  id: string;
+  id: RetiredBotId;
   name: string;
   status: string;
   notes: Note[];
@@ -110,43 +122,71 @@ export const columns: Column[] = [
 
 export const homeColumns: Column[] = columns.filter((c) => c.home);
 
+/** Translated source labels (landing.compareData.sources). */
+export type SourceId =
+  | "jockieSite"
+  | "jockieFaq"
+  | "jockiePatreon"
+  | "jockieDirectory"
+  | "uzoxHome"
+  | "uzoxBots"
+  | "uzoxPremium"
+  | "uzox247"
+  | "uzoxDirectory"
+  | "greenHome"
+  | "greenMusic"
+  | "greenPremium"
+  | "greenDirectory"
+  | "fredboatRetired"
+  | "fredboatSite"
+  | "hydraArticle"
+  | "hydraPremium"
+  | "bypassGithub"
+  | "bypassPatreon";
+
 export const SRC = {
-  jockieSite: { url: "https://www.jockiemusic.com/", label: "jockiemusic.com" },
-  jockieFaq: { url: "https://www.jockiemusic.com/faq", label: "Jockie Music FAQ" },
+  jockieSite: { id: "jockieSite", url: "https://www.jockiemusic.com/", label: "jockiemusic.com" },
+  jockieFaq: { id: "jockieFaq", url: "https://www.jockiemusic.com/faq", label: "Jockie Music FAQ" },
   jockiePatreon: {
+    id: "jockiePatreon",
     url: "https://www.patreon.com/cw/Jockie/membership",
     label: "Jockie Music on Patreon: membership tiers",
   },
   jockieDirectory: {
+    id: "jockieDirectory",
     url: "https://discord.com/discovery/applications/411916947773587456",
     label: "Discord App Directory: Jockie Music",
   },
-  uzoxHome: { url: "https://uzox.xyz/", label: "uzox.xyz home page" },
-  uzoxBots: { url: "https://uzox.xyz/bots", label: "Uzox: more music bots for your server" },
-  uzoxPremium: { url: "https://uzox.xyz/premium", label: "Uzox Pro plans" },
-  uzox247: { url: "https://uzox.xyz/24-7-discord-music-bot", label: "Uzox: 24/7 music bot" },
+  uzoxHome: { id: "uzoxHome", url: "https://uzox.xyz/", label: "uzox.xyz home page" },
+  uzoxBots: { id: "uzoxBots", url: "https://uzox.xyz/bots", label: "Uzox: more music bots for your server" },
+  uzoxPremium: { id: "uzoxPremium", url: "https://uzox.xyz/premium", label: "Uzox Pro plans" },
+  uzox247: { id: "uzox247", url: "https://uzox.xyz/24-7-discord-music-bot", label: "Uzox: 24/7 music bot" },
   uzoxDirectory: {
+    id: "uzoxDirectory",
     url: "https://discord.com/discovery/applications/760027263046909992",
     label: "Discord App Directory: Uzox",
   },
-  greenHome: { url: "https://green-bot.app/", label: "green-bot.app home page" },
-  greenMusic: { url: "https://green-bot.app/features/music", label: "Green-bot: music features" },
-  greenPremium: { url: "https://green-bot.app/premium", label: "Green-bot: Premium and Custom Bot plans" },
+  greenHome: { id: "greenHome", url: "https://green-bot.app/", label: "green-bot.app home page" },
+  greenMusic: { id: "greenMusic", url: "https://green-bot.app/features/music", label: "Green-bot: music features" },
+  greenPremium: { id: "greenPremium", url: "https://green-bot.app/premium", label: "Green-bot: Premium and Custom Bot plans" },
   greenDirectory: {
+    id: "greenDirectory",
     url: "https://discord.com/discovery/applications/783708073390112830",
     label: "Discord App Directory: Green-bot",
   },
   fredboatRetired: {
+    id: "fredboatRetired",
     url: "https://www.reddit.com/r/FredBoat/comments/1tutnoe/fredboat_has_been_retired/",
     label: "r/FredBoat: “Fredboat has been retired” (FredBoat Team, 2 Jun 2026)",
   },
-  fredboatSite: { url: "https://fredboat.com/", label: "fredboat.com (did not load on the check date)" },
+  fredboatSite: { id: "fredboatSite", url: "https://fredboat.com/", label: "fredboat.com (did not load on the check date)" },
   hydraArticle: {
+    id: "hydraArticle",
     url: "https://hydra.bot/articles/why-is-hydra-dropping-music-features",
     label: "Hydra: “Why is Hydra dropping all music features immediately?” (1 Feb 2023)",
   },
-  hydraPremium: { url: "https://hydra.bot/premium", label: "Hydra Premium" },
-} satisfies Record<string, Source>;
+  hydraPremium: { id: "hydraPremium", url: "https://hydra.bot/premium", label: "Hydra Premium" },
+} satisfies Record<string, Source & { id: SourceId }>;
 
 /** Discord App Directory server counts on the check date. */
 const JOCKIE_SERVERS = "10.4 million";
@@ -169,16 +209,20 @@ const bypass: Bot = {
   fit: `Servers that play music in more than one voice channel and want to run it from a browser: ${FLEET_FREE_INSTANCES} free bots, a live player and queue for each one in the dashboard, and permissions you can see and change without commands. Premium, a vote or a support-server boost raises audio from 128 kbps to up to 256 kbps.`,
   notes: [
     {
+      id: "freeBots",
       text: `${FLEET_FREE_INSTANCES} bots per server for free: Bypass plus Bypass 2, 3 and 4. Each one plays in its own voice channel with its own queue.`,
     },
     {
+      id: "dashboard",
       text: "The web dashboard has a live player and queue for every bot in the server, a permission editor that shows who can do what, and every server setting.",
     },
     {
+      id: "audio",
       text: `Audio goes out at 128 kbps. Premium (the Founder tier, USD ${FOUNDER_PRICE_USD} a month, ${FOUNDER_SPOTS} spots), a vote or a support-server boost raises it to up to 256 kbps.`,
     },
-    { text: `The bot speaks ${LANGUAGE_COUNT} languages.` },
+    { id: "languages", text: `The bot speaks ${LANGUAGE_COUNT} languages.` },
     {
+      id: "small",
       text: "Bypass is new and small: about 25 servers in November 2026. Its code is public on GitHub under the MIT license.",
     },
   ],
@@ -204,20 +248,23 @@ const jockie: Bot = {
   fit: `The largest bot in this table, in about ${JOCKIE_SERVERS} servers on Discord's App Directory, with the longest source list: Tidal, Bandcamp, Twitch and over 20,000 radio stations among them.`,
   notes: [
     {
+      id: "fourBots",
       text: "Four free bots act as one: they answer the same prefix, and when one is in use the next one joins.",
       source: SRC.jockieFaq,
     },
     {
+      id: "boosts",
       text: "Premium works through Patreon boosts. The USD 5 a month tier gives 5 boosts; on a server, 2 boosts unlock audio filters and 5 unlock 24/7 for all four bots plus one premium bot.",
       source: SRC.jockiePatreon,
     },
     {
+      id: "sources",
       text: "Its FAQ lists Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, direct audio links and over 20,000 radio stations.",
       source: SRC.jockieFaq,
     },
-    { text: "Permissions such as a DJ role are set with its permission commands.", source: SRC.jockieFaq },
-    { text: "The site links a dashboard; the Patreon tiers describe listening statistics on it.", source: SRC.jockieSite },
-    { text: `Discord's App Directory lists it in ${JOCKIE_SERVERS} servers.`, source: SRC.jockieDirectory },
+    { id: "permissions", text: "Permissions such as a DJ role are set with its permission commands.", source: SRC.jockieFaq },
+    { id: "dashboard", text: "The site links a dashboard; the Patreon tiers describe listening statistics on it.", source: SRC.jockieSite },
+    { id: "servers", text: `Discord's App Directory lists it in ${JOCKIE_SERVERS} servers.`, source: SRC.jockieDirectory },
   ],
 };
 
@@ -237,19 +284,23 @@ const uzox: Bot = {
   fit: `Also four free bots, plus free radio stations and a song quiz, in about ${UZOX_SERVERS} servers.`,
   notes: [
     {
+      id: "fourBots",
       text: "Four free bots (uzox and three more), each in its own voice channel. Server plans add 3 to 6 Pro bots.",
       source: SRC.uzoxBots,
     },
     {
+      id: "free",
       text: "Free: playing music, the queue (up to 300 tracks), autoplay, radio stations, the song quiz and saved queues.",
       source: SRC.uzoxHome,
     },
     {
+      id: "pro",
       text: "Pro User, from USD 3.99 a month, adds audio filters, a 14-band EQ, lyrics and text-to-speech. Server plans add 24/7 and Pro bots, and lift the 300-track queue limit.",
       source: SRC.uzoxPremium,
     },
-    { text: "Its FAQ says plans are managed and cancelled from the web dashboard.", source: SRC.uzoxPremium },
+    { id: "plans", text: "Its FAQ says plans are managed and cancelled from the web dashboard.", source: SRC.uzoxPremium },
     {
+      id: "servers",
       text: `Discord's App Directory lists it in ${UZOX_SERVERS} servers.`,
       source: SRC.uzoxDirectory,
     },
@@ -272,22 +323,34 @@ const greenBot: Bot = {
   fit: "A free web player and Discord Activity for everyone, levels, tickets and giveaways in the same bot, and the lowest paid plan in this table.",
   notes: [
     {
+      id: "allInOne",
       text: "An all-in-one bot: music plus levels, tickets, giveaways and welcome messages, set up from a web dashboard.",
       source: SRC.greenHome,
     },
     {
+      id: "webPlayer",
       text: "The web player and the Discord Activity are the same player, free, with synced lyrics; everyone in the voice channel sees changes at once.",
       source: SRC.greenMusic,
     },
     {
+      id: "plans",
       text: "Pro (USD 2 a month) adds audio filters and lists better audio quality; Pro Server (USD 3.50 a month) adds 24/7 for the whole server; a Custom Bot with your own name and picture is USD 7.50 a month.",
       source: SRC.greenPremium,
     },
     {
+      id: "servers",
       text: `Discord's App Directory lists it in ${GREEN_SERVERS} servers.`,
       source: SRC.greenDirectory,
     },
   ],
+};
+
+/** Values for the ICU arguments of the translated Bypass copy (landing.compareData.bots.bypass). */
+export const COMPARE_VALUES = {
+  count: FLEET_FREE_INSTANCES,
+  price: FOUNDER_PRICE_USD,
+  spots: FOUNDER_SPOTS,
+  languages: LANGUAGE_COUNT,
 };
 
 /** Table rows, Bypass first. */
@@ -305,10 +368,11 @@ export const retiredBots: RetiredBot[] = [
     status: "Retired in June 2026",
     notes: [
       {
+        id: "retired",
         text: "The FredBoat team announced on its official subreddit on 2 June 2026 that FredBoat has been retired.",
         source: SRC.fredboatRetired,
       },
-      { text: "fredboat.com returned an error (HTTP 522) when we checked.", source: SRC.fredboatSite },
+      { id: "site", text: "fredboat.com returned an error (HTTP 522) when we checked.", source: SRC.fredboatSite },
     ],
   },
   {
@@ -317,10 +381,12 @@ export const retiredBots: RetiredBot[] = [
     status: "No music since February 2023",
     notes: [
       {
+        id: "removed",
         text: "Hydra removed all music features on 7 February 2023, after a letter from YouTube's legal team.",
         source: SRC.hydraArticle,
       },
       {
+        id: "premium",
         text: "Its premium plans now cover levels, welcome messages, reaction roles and the message builder.",
         source: SRC.hydraPremium,
       },
@@ -330,8 +396,8 @@ export const retiredBots: RetiredBot[] = [
 
 /** Where Bypass facts can be checked (not required per cell). */
 export const bypassSources: Source[] = [
-  { url: GITHUB_URL, label: "Bypass source code on GitHub (bot instances, audio encoder, pricing constants)" },
-  { url: PATREON_URL, label: "Bypass on Patreon (Founder tier)" },
+  { id: "bypassGithub", url: GITHUB_URL, label: "Bypass source code on GitHub (bot instances, audio encoder, pricing constants)" },
+  { id: "bypassPatreon", url: PATREON_URL, label: "Bypass on Patreon (Founder tier)" },
 ];
 
 export interface SourceGroup {

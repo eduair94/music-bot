@@ -11,14 +11,17 @@ import { enhanceGuildsWithBotInfo } from "@/lib/discord-server";
 import { readSetUpFlags } from "@/lib/quick-setup";
 import { presenceFrom, readStagePresence, type PresenceSource, type StagePresence } from "@/lib/stage-presence";
 import type { GuildWithBot } from "@/types/discord";
+import { Link, redirect } from "@/i18n/navigation";
 import { RotateCw } from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { redirect } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
 import { instanceName } from "../../../../../../shared/fleet";
 import { botInviteUrl } from "../../../../../../shared/links";
 
-export const metadata: Metadata = { title: "Your servers" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("dash.servers");
+  return { title: t("title") };
+}
 
 const DEMO = process.env.NEXT_PUBLIC_DASH_DEMO === "1";
 const CLIENT_ID = process.env.DISCORD_BOT_CLIENT_ID || undefined;
@@ -78,7 +81,9 @@ function demoPresence(): Map<string, StagePresence> {
 
 export default async function ServersPage({ searchParams }: { searchParams: Promise<{ preview?: string }> }) {
   const session = await auth();
-  if (!session && !DEMO) redirect("/login");
+  const locale = await getLocale();
+  if (!session && !DEMO) redirect({ href: "/login", locale });
+  const t = await getTranslations("dash.servers");
   const preview = DEMO ? (await searchParams).preview : undefined;
 
   let guilds: GuildWithBot[] = [];
@@ -91,10 +96,10 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
     try {
       guilds = await enhanceGuildsWithBotInfo(await fetchUserGuilds(session.accessToken));
     } catch (e) {
-      error = e instanceof Error ? e.message : "Discord didn't answer";
+      error = e instanceof Error ? e.message : t("errors.noAnswer");
     }
   } else if (session) {
-    error = "Your Discord sign-in has expired";
+    error = t("errors.expired");
   }
 
   // Any member can open a server that has Bypass; Manage Server can add it elsewhere.
@@ -125,10 +130,16 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
   const live = open.some((g) => presence.has(g.id));
 
   const status = error
-    ? "Couldn't load your servers"
+    ? t("status.loadFailed")
     : !session && !preview
-      ? `Demo server · ${onAir} on air · sign in to see yours`
-      : `${open.length} with Bypass${live ? ` · ${onAir} on air` : ""}${addable.length ? ` · ${addable.length} you can add it to` : ""}`;
+      ? t("status.demo", { onAir })
+      : [
+          t("status.withBypass", { count: open.length }),
+          live ? t("status.onAir", { count: onAir }) : null,
+          addable.length ? t("status.canAdd", { count: addable.length }) : null,
+        ]
+          .filter(Boolean)
+          .join(" · ");
 
   // A short list leaves the rest of the page to the open stage: invite Bypass right there.
   const slab = !error && open.length <= 3;
@@ -136,7 +147,7 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHead title="Your servers" status={status} />
+      <PageHead title={t("title")} status={status} />
       {/* The list is server-rendered, so it is ready on mount; an error page gets no tour. */}
       <PageTour page="servers" dataReady={!error} />
 
@@ -144,16 +155,13 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
         {error ? (
           <section className="grid max-w-5xl items-center gap-8 py-6 sm:grid-cols-[minmax(0,1fr)_18rem]">
             <div>
-              <h2 className="bill text-[40px]">Discord didn&apos;t send your server list</h2>
-              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
-                {error}. Your servers and settings are fine; this page just couldn&apos;t read the list. Try again in a few
-                seconds, or sign in again if it keeps happening.
-              </p>
+              <h2 className="bill text-[40px]">{t("error.title")}</h2>
+              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">{t("error.body", { error })}</p>
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link href="/servers" prefetch={false} className={btn("ink")}>
-                  <RotateCw size={16} aria-hidden /> Try again
+                  <RotateCw size={16} aria-hidden /> {t("error.retry")}
                 </Link>
-                {session ? <SignOutButton label="Sign in again" callbackUrl="/login" icon={false} /> : null}
+                {session ? <SignOutButton label={t("error.signInAgain")} callbackUrl="/login" icon={false} /> : null}
               </div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -162,7 +170,7 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
         ) : null}
 
         {open.length > 0 ? (
-          <ul className="border-b border-ink" aria-label="Servers with Bypass" data-tour="servers.list">
+          <ul className="border-b border-ink" aria-label={t("listLabel")} data-tour="servers.list">
             {open.map((g, i) => (
               <li key={g.id} className="min-w-0">
                 <ServerRow guild={g} presence={presence.get(g.id)} row={i} />
@@ -177,9 +185,9 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
           <section aria-labelledby="add-bypass" className="mt-16">
             <div className="flex flex-wrap items-end gap-x-5 gap-y-1" data-tour="servers.invite">
               <h2 id="add-bypass" className="bill text-[36px]">
-                Add Bypass
+                {t("add.title")}
               </h2>
-              <p className="pb-1 text-[14px] text-ink-2">Servers where you have Manage Server and Bypass isn&apos;t in yet.</p>
+              <p className="pb-1 text-[14px] text-ink-2">{t("add.lede")}</p>
             </div>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               {invites.map(({ guild, href }) => (

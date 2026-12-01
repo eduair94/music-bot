@@ -9,10 +9,11 @@
 import { useId, useRef, useState } from "react";
 import type { KeyboardEvent, MouseEvent } from "react";
 import { AlertTriangle, Ban, Check, ChevronDown } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { GROUPS } from "@/lib/dash/types";
 import type { Group, GroupRule, GuildRole, PermissionConfig, RuleMode } from "@/lib/dash/types";
 import { cx } from "../ui";
-import { GROUP_INFO, MODE, MODE_RANK, MODES, roleColor } from "./model";
+import { MODE, MODE_RANK, MODES, roleColor } from "./model";
 import { MemberAdder, MemberChip, RoleChip, RoleDot, RolePicker } from "./RolePicker";
 
 /**
@@ -54,6 +55,7 @@ export interface MatrixProps {
 }
 
 export function StampMatrix(props: MatrixProps) {
+  const t = useTranslations("permissions");
   const { config } = props;
   const [open, setOpen] = useState<Set<Group>>(() => new Set());
   const [stamps, setStamps] = useState<Partial<Record<Group, StampOrigin>>>({});
@@ -82,15 +84,15 @@ export function StampMatrix(props: MatrixProps) {
           <span aria-hidden className="mt-px flex h-[18px] w-[26px] shrink-0 items-center justify-center rounded-[3px] border border-dashed border-ink/30">
             <Check size={12} strokeWidth={2.25} className="text-ink-3" />
           </span>
-          <span>Also passes. Admins pass every rule, and DJs pass Everyone rules.</span>
+          <span>{t("matrix.alsoPasses")}</span>
         </p>
         <div className="grid grid-cols-3 gap-2">
           {MODES.map((m) => (
             <div key={m.mode} className="flex min-w-0 flex-col items-center text-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={m.band} alt="" width={96} height={64} className="h-14 w-[84px] object-cover sm:h-16 sm:w-24" />
-              <span className="bill mt-1 text-[22px] sm:text-[26px]">{m.name}</span>
-              <span className="mt-0.5 text-[11.5px] leading-tight text-ink-3 sm:text-[12px]">{m.who}</span>
+              <span className="bill mt-1 text-[22px] sm:text-[26px]">{t(`modes.${m.mode}.name`)}</span>
+              <span className="mt-0.5 text-[11.5px] leading-tight text-ink-3 sm:text-[12px]">{t(`modes.${m.mode}.who`)}</span>
             </div>
           ))}
         </div>
@@ -99,7 +101,7 @@ export function StampMatrix(props: MatrixProps) {
       {config.djRoles.length === 0 ? (
         <p className="flex items-start gap-2 border-b border-rule py-2.5 text-[13px] text-ink-2">
           <AlertTriangle size={15} className="mt-0.5 shrink-0 text-now" aria-hidden />
-          No DJ roles yet, so rows stamped DJs are admins-only for now. Pick DJ roles below.
+          {t("matrix.noDjRoles")}
         </p>
       ) : null}
 
@@ -142,7 +144,7 @@ function Row({
   onToggle: () => void;
   onStamp: (mode: RuleMode, x?: number, y?: number) => void;
 }) {
-  const info = GROUP_INFO[group];
+  const t = useTranslations("permissions");
   const labelId = useId();
   const panelId = useId();
   const cells = useRef<(HTMLButtonElement | null)[]>([]);
@@ -179,13 +181,13 @@ function Row({
       <div className={cx("grid gap-x-6 gap-y-2.5 py-3.5", ROW_COLS, "md:items-center")}>
         <div className="min-w-0">
           <h3 id={labelId} className="text-[15px] font-semibold leading-snug text-ink">
-            {info.name}
+            {t(`groups.${group}.name`)}
           </h3>
-          <p className="text-[13px] leading-snug text-ink-3">{info.description}</p>
+          <p className="text-[13px] leading-snug text-ink-3">{t(`groups.${group}.description`)}</p>
           {group === "settings" && rule.mode !== "admins" ? (
             <p className="mt-1 flex items-start gap-1.5 text-[12.5px] font-semibold leading-snug text-now">
               <AlertTriangle size={14} className="mt-px shrink-0" aria-hidden />
-              {rule.mode === "everyone" ? "Anyone in the server could change these permissions." : "DJs could change these permissions."}
+              {rule.mode === "everyone" ? t("matrix.settingsEveryone") : t("matrix.settingsDj")}
             </p>
           ) : null}
           <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -197,24 +199,21 @@ function Row({
               className="-ml-1 inline-flex h-7 items-center gap-1 rounded-[4px] px-1 text-[13px] font-semibold text-ink-2 transition-colors hover:bg-ink/[0.07] hover:text-ink"
             >
               <ChevronDown size={14} className={cx("transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]", !expanded && "-rotate-90")} aria-hidden />
-              Exceptions
+              {t("matrix.exceptions")}
               {count ? <span className="clock ml-0.5 rounded-[3px] bg-ink px-1 text-[12px] leading-[18px] text-stock">{count}</span> : null}
             </button>
             {!expanded && count ? (
               <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12.5px] text-ink-2">
                 {summary.slice(0, 3).map((s) => (
                   <span key={`${s.kind}-${s.id}`} className="inline-flex min-w-0 items-center gap-1">
-                    <span className={cx("font-semibold", s.kind === "deny" ? "text-now" : "text-ink-3")}>{s.kind === "allow" ? "Allow" : "Deny"}</span>
+                    <span className={cx("font-semibold", s.kind === "deny" ? "text-now" : "text-ink-3")}>{s.kind === "allow" ? t("matrix.allow") : t("matrix.deny")}</span>
                     <RoleDot color={roleColor(s.role)} className="ml-0.5 h-2 w-2" />
-                    <span className="truncate">{s.role ? `@${s.role.name}` : "Deleted role"}</span>
+                    <span className="truncate">{s.role ? `@${s.role.name}` : t("deletedRole")}</span>
                   </span>
                 ))}
-                {summary.length > 3 ? <span>+{summary.length - 3} more</span> : null}
+                {summary.length > 3 ? <span>{t("matrix.moreRoles", { count: summary.length - 3 })}</span> : null}
                 {memberCount ? (
-                  <span>
-                    {summary.length ? "and " : ""}
-                    {memberCount} member{memberCount === 1 ? "" : "s"}
-                  </span>
+                  <span>{summary.length ? t("matrix.andMembers", { count: memberCount }) : t("matrix.members", { count: memberCount })}</span>
                 ) : null}
               </span>
             ) : null}
@@ -234,11 +233,11 @@ function Row({
                 type="button"
                 role="radio"
                 aria-checked={checked}
-                aria-label={m.name}
+                aria-label={t(`modes.${m.mode}.name`)}
                 aria-disabled={readOnly || undefined}
                 tabIndex={checked ? 0 : -1}
                 onClick={onCell(m.mode)}
-                title={implied ? `${m.name} pass this too` : undefined}
+                title={implied ? t("matrix.impliedTitle", { mode: m.mode }) : undefined}
                 className={cx(
                   "group relative h-14 rounded-[4px] md:h-[60px]",
                   readOnly ? "cursor-default" : checked ? "cursor-default" : "cursor-pointer",
@@ -256,7 +255,7 @@ function Row({
                     <Check size={16} strokeWidth={2.25} className="text-ink-3/70" />
                   ) : (
                     <span className="text-[11px] font-semibold uppercase tracking-wide text-ink-3/80 md:opacity-0 md:transition-opacity md:group-hover:opacity-100 md:group-focus-within:opacity-100 md:group-focus-visible:opacity-100">
-                      {m.name}
+                      {t(`modes.${m.mode}.name`)}
                     </span>
                   )}
                 </span>
@@ -271,7 +270,7 @@ function Row({
         <div id={panelId} className="mb-4 grid gap-x-8 gap-y-5 rounded-[4px] border border-rule bg-paper/70 px-4 py-4 sm:grid-cols-2">
           <ListEditor kind="allow" group={group} rule={rule} readOnly={readOnly} roleById={roleById} {...rest} />
           <ListEditor kind="deny" group={group} rule={rule} readOnly={readOnly} roleById={roleById} {...rest} />
-          <p className="text-[12px] text-ink-3 sm:col-span-2">Deny beats allow. Admins always pass.</p>
+          <p className="text-[12px] text-ink-3 sm:col-span-2">{t("matrix.denyBeatsAllow")}</p>
         </div>
       ) : (
         <div id={panelId} hidden />
@@ -281,6 +280,7 @@ function Row({
 }
 
 function Stamp({ mode, tilt, flip, origin }: { mode: RuleMode; tilt: number; flip: [number, number]; origin?: StampOrigin }) {
+  const t = useTranslations("permissions");
   const m = MODE[mode];
   const [fx, fy] = flip;
   // The ink layer is flipped, so mirror the press point into its coordinates.
@@ -307,7 +307,7 @@ function Stamp({ mode, tilt, flip, origin }: { mode: RuleMode; tilt: number; fli
       }
     >
       <span className="bill relative inline-block text-[21px] leading-none md:text-[24px]" style={{ transform: `scale(${fx}, ${fy})` }}>
-        {m.stamp}
+        {t(`modes.${mode}.name`)}
       </span>
     </span>
   );
@@ -328,17 +328,18 @@ function ListEditor({
   const userKey = kind === "allow" ? "allowUsers" : "denyUsers";
   const roleIds = rule[roleKey];
   const userIds = rule[userKey];
-  const name = GROUP_INFO[group].name;
+  const t = useTranslations("permissions");
+  const name = t(`groups.${group}.name`);
   const knownName = (id: string) => known.find((k) => k.id === id)?.username;
   const Icon = kind === "allow" ? Check : Ban;
 
   return (
     <div className="min-w-0">
       <h4 className="flex items-center gap-1.5 text-[13px] font-bold uppercase tracking-wide text-ink">
-        <Icon size={14} aria-hidden /> {kind === "allow" ? "Allow" : "Deny"}
+        <Icon size={14} aria-hidden /> {kind === "allow" ? t("matrix.allow") : t("matrix.deny")}
       </h4>
       <p className="mt-0.5 text-[12.5px] leading-snug text-ink-3">
-        {kind === "allow" ? "Always let these in, whatever the wristband says." : "Never let these in, even with the right wristband."}
+        {kind === "allow" ? t("matrix.allowHint") : t("matrix.denyHint")}
       </p>
 
       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -347,7 +348,10 @@ function ListEditor({
             key={id}
             id={id}
             role={roleById.get(id)}
-            removeLabel={`Remove @${roleById.get(id)?.name ?? "deleted role"} from ${kind} for ${name}`}
+            removeLabel={t(kind === "allow" ? "matrix.removeAllowRole" : "matrix.removeDenyRole", {
+              role: `@${roleById.get(id)?.name ?? t("deletedRoleInline")}`,
+              group: name,
+            })}
             onRemove={readOnly ? undefined : () => onRule(group, { [roleKey]: roleIds.filter((r) => r !== id) })}
           />
         ))}
@@ -355,7 +359,7 @@ function ListEditor({
           <MemberChip key={id} id={id} name={knownName(id)} onRemove={readOnly ? undefined : () => onRule(group, { [userKey]: userIds.filter((u) => u !== id) })} />
         ))}
         {readOnly ? (
-          !roleIds.length && !userIds.length ? <span className="text-[13px] text-ink-3">Nobody</span> : null
+          !roleIds.length && !userIds.length ? <span className="text-[13px] text-ink-3">{t("matrix.nobody")}</span> : null
         ) : (
           <RolePicker
             roles={roles}
@@ -368,7 +372,7 @@ function ListEditor({
       {readOnly ? null : (
         <div className="mt-2">
           <MemberAdder
-            label={`Add a member to ${kind} for ${name}`}
+            label={t(kind === "allow" ? "matrix.addAllowMember" : "matrix.addDenyMember", { group: name })}
             known={known}
             exclude={userIds}
             onAdd={(id) => onRule(group, { [userKey]: [...userIds, id] })}

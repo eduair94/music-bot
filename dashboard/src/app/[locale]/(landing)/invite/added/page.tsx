@@ -9,20 +9,28 @@
 
 import CommandText from "@/components/landing/CommandText";
 import SectionHeader from "@/components/landing/SectionHeader";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/locales";
 import { buildRedirectClick } from "@/lib/invite-click";
 import { humanInviteRequest, recordClick } from "@/lib/invite-record";
 import { DISCORD_INVITE } from "@/lib/site";
 import { randomUUID } from "crypto";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FaDiscord } from "react-icons/fa";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Bypass added",
-  robots: { index: false, follow: false },
-};
+type Params = Promise<{ locale: string }>;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: "landing.inviteAdded" });
+  return {
+    title: t("metaTitle"),
+    robots: { index: false, follow: false },
+  };
+}
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -43,12 +51,21 @@ const outlineButton =
   "inline-flex h-13 items-center justify-center rounded-lg border border-line-strong px-7 font-semibold text-cream transition-colors hover:border-amber/60";
 
 const STEPS = [
-  { title: "Join a voice channel", body: "Any voice or stage channel the bot can see." },
-  { title: "Play something", body: "Type a song name or paste a link.", cmd: "/play" },
-  { title: "Tune it for your server", body: "DJ role, volume limits, language and more.", cmd: "/settings" },
-];
+  { id: "join", cmd: undefined },
+  { id: "play", cmd: "/play" },
+  { id: "tune", cmd: "/settings" },
+] as const;
 
-export default async function InviteAddedPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
+export default async function InviteAddedPage({
+  params: routeParams,
+  searchParams,
+}: {
+  params: Params;
+  searchParams: Promise<SearchParams>;
+}) {
+  setRequestLocale((await routeParams).locale as Locale);
+  const t = await getTranslations("landing.inviteAdded");
+  const tl = await getTranslations("landing");
   const params = await searchParams.catch(() => ({}) as SearchParams);
   const cancelled = Boolean(params.error);
   if (!cancelled) await logRedirect(params);
@@ -61,16 +78,16 @@ export default async function InviteAddedPage({ searchParams }: { searchParams: 
             <SectionHeader
               as="h1"
               id="added-title"
-              title="Bypass was not added."
-              lede="The authorization was cancelled, so nothing changed on your server. You need the Manage Server permission on the server you pick."
+              title={t("cancelled.title")}
+              lede={t("cancelled.lede")}
             />
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/invite?ref=site-cta" prefetch={false} className={primaryButton}>
                 <FaDiscord className="h-5 w-5" aria-hidden="true" />
-                Try again
+                {t("cancelled.tryAgain")}
               </Link>
               <Link prefetch={false} href="/install" className={outlineButton}>
-                Setup guide
+                {t("cancelled.setupGuide")}
               </Link>
             </div>
           </div>
@@ -86,17 +103,17 @@ export default async function InviteAddedPage({ searchParams }: { searchParams: 
           <SectionHeader
             as="h1"
             id="added-title"
-            title="Bypass is in your server."
-            lede="Nothing else to set up. Here is how to start the first song."
+            title={t("title")}
+            lede={t("lede")}
           />
           <ol className="mt-2 grid gap-x-8 gap-y-8 lg:grid-cols-3" role="list">
             {STEPS.map((step, i) => (
-              <li key={step.title} className="border-t border-line pt-5">
+              <li key={step.id} className="border-t border-line pt-5">
                 <p className="font-mono text-sm text-dust tabular-nums" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h2 className="mt-3 font-display text-xl font-semibold text-cream">{step.title}</h2>
-                <p className="mt-2 text-dune leading-relaxed text-pretty">{step.body}</p>
+                <h2 className="mt-3 font-display text-xl font-semibold text-cream">{t(`steps.${step.id}.title`)}</h2>
+                <p className="mt-2 text-dune leading-relaxed text-pretty">{t(`steps.${step.id}.body`)}</p>
                 {step.cmd ? (
                   <p className="mt-3">
                     <CommandText>{step.cmd}</CommandText>
@@ -107,10 +124,10 @@ export default async function InviteAddedPage({ searchParams }: { searchParams: 
           </ol>
           <div className="mt-12 flex flex-col gap-3 sm:flex-row">
             <Link prefetch={false} href="/commands" className={outlineButton}>
-              Browse commands
+              {tl("browseCommands")}
             </Link>
             <a href={DISCORD_INVITE} className={outlineButton} rel="noopener">
-              Support server
+              {t("supportServer")}
             </a>
           </div>
         </div>

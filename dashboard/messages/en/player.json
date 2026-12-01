@@ -1,1 +1,200 @@
-{}
+{
+  "addSongs": "Add songs",
+  "shuffle": "Shuffle",
+  "cancel": "Cancel",
+  "gate": {
+    "noRoles": "Your roles don’t allow this on this server."
+  },
+  "groups": {
+    "play": "Adding songs",
+    "playback": "Pause and seek",
+    "skip": "Skip",
+    "queue": "Queue changes",
+    "volume": "Volume",
+    "effects": "Effects",
+    "loop_autoplay": "Loop and autoplay",
+    "stop_leave": "Stop"
+  },
+  "locks": {
+    "withReason": "<b>{groups}</b>: {reason}",
+    "noReason": "<b>{groups}</b>"
+  },
+  "source": {
+    "audioFile": "Audio file",
+    "link": "Link"
+  },
+  "control": {
+    "failed": "That didn’t work",
+    "networkError": "Network error",
+    "notTaken": "The bot didn’t take the command. Try again in a moment."
+  },
+  "fail": {
+    "pause": "Couldn’t pause",
+    "resume": "Couldn’t resume",
+    "seek": "Couldn’t seek",
+    "loop": "Couldn’t change loop",
+    "autoplayOn": "Couldn’t turn autoplay on",
+    "autoplayOff": "Couldn’t turn autoplay off",
+    "effects": "Couldn’t change effects",
+    "previous": "Couldn’t go back",
+    "skip": "Couldn’t skip",
+    "shuffle": "Couldn’t shuffle",
+    "stop": "Couldn’t stop",
+    "volume": "Couldn’t change the volume",
+    "move": "Couldn’t move that song",
+    "remove": "Couldn’t remove that song",
+    "clear": "Couldn’t clear the queue",
+    "skipTo": "Couldn’t jump to that song",
+    "playAgain": "Couldn’t play that again"
+  },
+  "deck": {
+    "previous": "Previous",
+    "resume": "Resume",
+    "pause": "Pause",
+    "skip": "Skip",
+    "shuffleQueue": "Shuffle the queue",
+    "shuffleNeedsTwo": "Shuffle needs two or more songs in the queue",
+    "autoplay": "Autoplay",
+    "autoplayHint": "Similar songs when the queue runs out",
+    "stop": "Stop",
+    "stopQuestion": "Stop and leave?",
+    "stopConfirm": "Yes, stop",
+    "shortcuts": "<kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> jump 10 s · <kbd>/</kbd> add a song",
+    "nowPlayingOn": "Now playing on {name}",
+    "requestedBy": "Requested by <user>{name}</user>",
+    "fromAlbum": "From the album <name>{title}</name>",
+    "fromPlaylist": "From the playlist <name>{title}</name>",
+    "onSince": "On since {time}",
+    "volume": "Volume"
+  },
+  "loop": {
+    "off": "Loop off",
+    "queue": "Loop queue",
+    "track": "Loop song",
+    "change": {
+      "off": "Loop off. Change to loop queue",
+      "queue": "Loop queue. Change to loop song",
+      "track": "Loop song. Change to loop off"
+    }
+  },
+  "signal": {
+    "held": "This session could send {tier} kbps; the voice channel holds it back. Raise the channel’s bitrate in Discord to hear more.",
+    "heldByChannel": "This session could send {tier} kbps; the voice channel is set to {channel} kbps and holds it back. Raise the channel’s bitrate in Discord to hear more.",
+    "hiFi": "Hi-Fi: Premium, a vote or a support-server boost is on this session.",
+    "standard": "Standard quality. Premium, a vote or a support-server boost doubles it to 256 kbps."
+  },
+  "effects": {
+    "title": "Effects",
+    "count": "{count, plural, =0 {None on} other {# on}}",
+    "turnOn": "Turn on {effect}",
+    "turnOff": "Turn off {effect}",
+    "names": {
+      "bassBoost": "Bass boost",
+      "nightcore": "Nightcore",
+      "vaporwave": "Vaporwave",
+      "eightD": "8D",
+      "karaoke": "Karaoke",
+      "tremolo": "Tremolo",
+      "vibrato": "Vibrato",
+      "lofi": "Lo-fi"
+    }
+  },
+  "status": {
+    "notInServer": "Not in this server",
+    "offAir": "Off air",
+    "voice": "Voice",
+    "listening": "{channel} · {count, plural, one {# listening} other {# listening}}",
+    "bench": "On the bench",
+    "idle": "Idle",
+    "youreHere": "you’re here",
+    "youAreInChannel": ", you are in this channel"
+  },
+  "link": {
+    "liveTitle": "Changes from Discord show up here as they happen",
+    "pollingTitle": "Live link lost; refreshing every few seconds",
+    "connecting": "Connecting",
+    "live": "Live updates",
+    "polling": "Refreshing"
+  },
+  "tabs": {
+    "label": "Stages"
+  },
+  "queue": {
+    "title": "Queue",
+    "shuffleNeedsTwo": "Shuffle needs two or more songs",
+    "clear": "Clear",
+    "clearQuestion": "Clear {count, plural, one {# song} other {# songs}}?",
+    "clearConfirm": "Yes, clear",
+    "columns": {
+      "song": "Song",
+      "requestedBy": "Requested by",
+      "starts": "Starts",
+      "length": "Length"
+    },
+    "listLabel": "Queue, {count, plural, one {# song} other {# songs}}",
+    "startsAt": "Starts at {time}",
+    "songCount": "{count, plural, one {# song} other {# songs}}",
+    "loopNote": {
+      "track": "The current song is on repeat",
+      "queue": "The queue loops"
+    },
+    "endsAt": "ends at <clock>{time}</clock>",
+    "endsAtThenAutoplay": "ends at <clock>{time}</clock>, then autoplay",
+    "endsAfter": "ends after <clock>{time}</clock>",
+    "endsAfterThenAutoplay": "ends after <clock>{time}</clock>, then autoplay",
+    "showingFirst": "{count, plural, one {Showing the first #.} other {Showing the first #.}}",
+    "dropHint": "Drop to move song {from} to position {to}",
+    "actionsFor": "Actions for {title}",
+    "menu": {
+      "playNow": "Play now",
+      "playNext": "Play next",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "remove": "Remove from queue"
+    },
+    "empty": {
+      "title": "Nothing up next",
+      "onRepeat": "The current song is on repeat until loop is turned off.",
+      "loops": "Loop is on, so this song comes round again.",
+      "autoplay": "Autoplay picks a similar song when this one ends.",
+      "quiet": "The stage goes quiet when this song ends."
+    }
+  },
+  "recent": {
+    "title": "Recently played",
+    "everyStage": "on every stage",
+    "loadFailed": "Couldn’t load recent songs. {error}",
+    "tryAgain": "Try again",
+    "loading": "Loading recent songs",
+    "empty": "No songs played in this server yet. Type {command} in Discord and it shows up here.",
+    "autoplay": "autoplay",
+    "playAgainLabel": "Play {title} again on {stage}",
+    "playAgain": "Play again"
+  },
+  "seek": {
+    "label": "Position in {title}",
+    "liveStream": "Live stream",
+    "valueText": "{position} of {duration}",
+    "liveNoSeek": "Live stream, there is nothing to seek",
+    "paused": "PAUSED",
+    "live": "LIVE"
+  },
+  "bench": {
+    "title": "On the bench",
+    "waitingIn": "{name} is waiting in {channel} with nothing playing.",
+    "waiting": "{name} is waiting in a voice channel with nothing playing.",
+    "free": "{name} is free.",
+    "idle": "Type {command} in Discord or press Add song.",
+    "add": "Add song"
+  },
+  "offAir": {
+    "title": "Off air",
+    "body": "{name} isn’t responding right now. Its stage comes back on its own when it reconnects."
+  },
+  "invite": {
+    "title": "Not in {guild}",
+    "body": "Invite {name} to run another voice channel at the same time. One <code>{command}</code> still covers every stage.",
+    "button": "Invite {name}",
+    "needsManage": "Adding a bot needs the Manage Server permission on Discord."
+  }
+}

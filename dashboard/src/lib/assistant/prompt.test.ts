@@ -72,4 +72,10 @@ describe("contextMessage", () => {
     expect(g(true)).not.toBe(g(false));
     expect(g(false)).toMatch(/not connected/i);
   });
+
+  it("asks for the page's language only when one was sent", () => {
+    const base = { path: "/es", signedIn: false, displayName: null, guild: null };
+    expect(contextMessage({ ...base, language: "Spanish" })).toContain("Reply in Spanish");
+    expect(contextMessage(base)).not.toMatch(/page language/i);
+  });
 });

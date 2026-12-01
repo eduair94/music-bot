@@ -6,8 +6,9 @@
  * sender that targets a bot instance. In demo mode a local engine plays
  * the bill so the UI can be built and verified offline.
  */
+import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { ApiError, guildApi, postCommand } from "./api";
+import { ApiError, describeApiError, guildApi, postCommand } from "./api";
 import { DEMO_INVITE_EVENT, demoFleet, demoMe, demoSearch, isDemo } from "./demo";
 import { livePosition, trackMs } from "./format";
 import type { CommandName, CommandResult, Fleet, Me, PlaybackState, Track } from "./types";
@@ -213,6 +214,11 @@ function demoCommand(fleet: Fleet, instance: number, command: CommandName, param
 
 export function GuildLiveProvider({ guildId, children }: { guildId: string; children: React.ReactNode }) {
   const demo = isDemo(guildId);
+  const t = useTranslations("dash.live");
+  // Read through a ref so a language change doesn't restart the live stream.
+  const tRef = useRef(t);
+  tRef.current = t;
+  const describe = useCallback((status: number) => tRef.current("requestFailed", { status }), []);
   const [fleet, setFleet] = useState<Fleet | null>(null);
   const [me, setMe] = useState<Me | null>(null);
   const [link, setLink] = useState<Link>(demo ? "live" : "connecting");
@@ -240,11 +246,12 @@ export function GuildLiveProvider({ guildId, children }: { guildId: string; chil
     } catch (e) {
       const p = problemFrom(e);
       if (p?.code === "bot_missing" && !fleetRef.current) missingRef.current = true;
-      setError(e instanceof Error ? e.message : "Could not load this server");
+      const err = describeApiError(e, describe);
+      setError(err instanceof Error ? err.message : tRef.current("loadServerFailed"));
       setProblem(p);
       return false;
     }
-  }, [demo, guildId]);
+  }, [demo, describe, guildId]);
 
   // Initial load + live stream (real mode).
   useEffect(() => {
@@ -383,14 +390,14 @@ export function GuildLiveProvider({ guildId, children }: { guildId: string; chil
         await new Promise((r) => setTimeout(r, 180));
         return result;
       }
-      const result = await postCommand(guildId, instance, command, params);
+      const result = await postCommand(guildId, instance, command, params, describe);
       if (result.success && command !== "search") {
         // The stream brings the new state; a fetch covers polling mode.
         if (link !== "live") void refresh();
       }
       return result;
     },
-    [demo, guildId, link, refresh],
+    [demo, describe, guildId, link, refresh],
   );
 
   const playbackOf = useCallback(

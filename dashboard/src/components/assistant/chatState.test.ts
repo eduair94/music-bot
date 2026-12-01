@@ -5,6 +5,7 @@ import type { ConfirmCard, UiMessage } from "./history";
 
 const user = (text: string): UiMessage => ({ id: `u-${text}`, role: "user", text });
 const bot = (text = "", extra: Partial<UiMessage> = {}): UiMessage => ({ id: "a1", role: "assistant", text, ...extra });
+const COPY = { done: "Done.", failed: "That did not go through. Ask again." };
 const card = (over: Partial<ConfirmCard> = {}): ConfirmCard => ({ id: "c1", title: "Max volume 100 → 80", lines: ["a"], token: "tok", expiresAt: 9, state: "pending", ...over });
 
 describe("applyEvent", () => {
@@ -137,32 +138,32 @@ describe("cards", () => {
 
 describe("confirmOutcome", () => {
   it("maps the server answer to a card state", () => {
-    expect(confirmOutcome(200, { ok: true, message: "Max volume is now 80." })).toEqual({ state: "done", outcome: "Max volume is now 80." });
-    expect(confirmOutcome(403, { ok: false, error: "not_allowed", message: "You need Manage Server." })).toEqual({ state: "failed", outcome: "You need Manage Server." });
-    expect(confirmOutcome(400, { ok: false, error: "expired", message: "This confirmation expired. Ask again." })).toEqual({ state: "expired", outcome: "This confirmation expired. Ask again." });
+    expect(confirmOutcome(200, { ok: true, message: "Max volume is now 80." }, COPY)).toEqual({ state: "done", outcome: "Max volume is now 80." });
+    expect(confirmOutcome(403, { ok: false, error: "not_allowed", message: "You need Manage Server." }, COPY)).toEqual({ state: "failed", outcome: "You need Manage Server." });
+    expect(confirmOutcome(400, { ok: false, error: "expired", message: "This confirmation expired. Ask again." }, COPY)).toEqual({ state: "expired", outcome: "This confirmation expired. Ask again." });
   });
 
   it("shows a card used before (409) as already handled, not done (final review I)", () => {
     // Another tab or a double click used it: this press ran nothing, and the first outcome is unknown here.
-    expect(confirmOutcome(409, { ok: false, error: "already_confirmed", message: "Already confirmed." })).toEqual({ state: "handled" });
-    expect(confirmOutcome(409, null)).toEqual({ state: "handled" });
+    expect(confirmOutcome(409, { ok: false, error: "already_confirmed", message: "Already confirmed." }, COPY)).toEqual({ state: "handled" });
+    expect(confirmOutcome(409, null, COPY)).toEqual({ state: "handled" });
   });
 
   it("shows a command the bot never picked up as not done (final review A)", () => {
     const message = "Bypass did not answer; the command is waiting and may not run.";
-    expect(confirmOutcome(400, { ok: false, error: "bot_offline", message })).toEqual({ state: "failed", outcome: message });
+    expect(confirmOutcome(400, { ok: false, error: "bot_offline", message }, COPY)).toEqual({ state: "failed", outcome: message });
   });
 
   it("falls back to fixed copy when the answer is not the expected shape", () => {
-    expect(confirmOutcome(502, null).state).toBe("failed");
-    expect(confirmOutcome(502, "<html>").state).toBe("failed");
-    expect(confirmOutcome(200, {}).state).toBe("failed");
-    expect(confirmOutcome(200, { ok: true }).state).toBe("done");
-    expect((confirmOutcome(500, null).outcome ?? "").length).toBeGreaterThan(5);
+    expect(confirmOutcome(502, null, COPY).state).toBe("failed");
+    expect(confirmOutcome(502, "<html>", COPY).state).toBe("failed");
+    expect(confirmOutcome(200, {}, COPY).state).toBe("failed");
+    expect(confirmOutcome(200, { ok: true }, COPY).state).toBe("done");
+    expect((confirmOutcome(500, null, COPY).outcome ?? "").length).toBeGreaterThan(5);
   });
 
   it("bounds a long server message", () => {
-    expect((confirmOutcome(400, { ok: false, error: "x", message: "m".repeat(5000) }).outcome ?? "").length).toBeLessThanOrEqual(300);
+    expect((confirmOutcome(400, { ok: false, error: "x", message: "m".repeat(5000) }, COPY).outcome ?? "").length).toBeLessThanOrEqual(300);
   });
 });
 

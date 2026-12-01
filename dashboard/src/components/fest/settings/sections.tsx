@@ -4,16 +4,17 @@
  * The bodies of each settings section. Each reads and writes the page draft
  * through `get`/`set`; saving and the footer live in SettingsScreen.
  */
-import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, Volume2 } from "lucide-react";
+import { useFormatter, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, GuildMeta } from "@/lib/dash/types";
-import { recommendedLabel, SETTINGS_HELP } from "../../onboarding/strings";
+import type { Messages } from "@/i18n/catalog";
 import { FieldRow, Select, Switch, TextInput, cx } from "../ui";
 import { ChannelOptions, ChannelSet, ChipList, FieldError, ListAdder, NumberField, PercentField } from "./controls";
 import type { ChannelOption } from "./controls";
 import type { StageChannelScope } from "./stageChannels";
-import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, STAGE_COLOUR_NAMES, stay247Of, type Doc } from "./model";
+import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, stageColourKey, stay247Of, type Doc } from "./model";
 
 export interface SectionProps {
   get: (k: string) => unknown;
@@ -32,97 +33,134 @@ export function textOptions(meta: GuildMeta | null): ChannelOption[] {
   return (meta?.textChannels ?? []).map((c) => ({ id: c.id, name: c.name }));
 }
 
-/** "Recommended: X" for each field that has a recommended value; nothing while the values are unknown. */
-function recommendedHints(recommended: Readonly<Doc> | null): (key: string) => string | undefined {
-  return (key) => (recommended && key in recommended ? SETTINGS_HELP.recommended(recommendedLabel(key, recommended[key])) : undefined);
+const PERCENT_KEYS = new Set(["defaultVolume", "maxVolume", "voteSkipPercentage"]);
+
+/**
+ * "Recommended: X" for each field that has a recommended value; nothing while the values are unknown.
+ * X reads like the setup wizard words it ("70%", "10 minutes", "On", "Automatic").
+ */
+function useRecommendedHints(recommended: Readonly<Doc> | null): (key: string) => string | undefined {
+  const t = useTranslations("settings");
+  const format = useFormatter();
+  const duration = (sec: number) => {
+    if (sec < 60) return t("voice.duration.seconds", { count: sec });
+    if (sec === 3600) return t("voice.duration.hour");
+    return t("voice.duration.minutes", { count: Math.round(sec / 60) });
+  };
+  const label = (key: string, value: unknown): string => {
+    if (PERCENT_KEYS.has(key)) return format.number(Number(value) / 100, { style: "percent", maximumFractionDigits: 2 });
+    if (typeof value === "boolean") return value ? t("values.on") : t("values.off");
+    switch (key) {
+      case "language": {
+        if (value === "auto") return t("look.language.auto");
+        const lang = LANGUAGES.find((l) => l.code === normLanguage(value));
+        if (!lang) return String(value);
+        const english = t(`look.languageNames.${lang.code as LanguageCode}`);
+        return lang.native === english ? lang.native : `${lang.native} · ${english}`;
+      }
+      case "maxQueueSize":
+        return t("values.songs", { count: Number(value) });
+      case "maxSongDuration":
+        return Number(value) === 0 ? t("values.noLimit") : duration(Number(value));
+      case "autoLeaveTimeout":
+        return duration(Number(value));
+      default:
+        return String(value);
+    }
+  };
+  return (key) => (recommended && key in recommended ? t("help.recommended", { value: label(key, recommended[key]) }) : undefined);
 }
+
+/** A bot language code with a name in the catalog (settings.look.languageNames). */
+type LanguageCode = keyof Messages["settings"]["look"]["languageNames"];
 
 // ── Playback ────────────────────────────────────────────────────────────────
 
 export function PlaybackFields({ get, set, errors, readOnly, recommended }: SectionProps) {
-  const rec = recommendedHints(recommended);
+  const t = useTranslations("settings.playback");
+  const rec = useRecommendedHints(recommended);
   const maxSec = num(get("maxSongDuration"), Number.NaN);
   const minutes = Number.isFinite(maxSec) ? Math.round((maxSec / 60) * 100) / 100 : Number.NaN;
   return (
     <>
       <FieldRow
-        label="Default volume"
+        label={t("defaultVolume.label")}
         htmlFor="defaultVolume"
-        hint="Where the volume starts when Bypass begins a new queue."
+        hint={t("defaultVolume.hint")}
         recommended={rec("defaultVolume")}
         data-tour="settings.field"
       >
         <PercentField
           id="defaultVolume"
-          label="Default volume"
+          label={t("defaultVolume.label")}
           value={num(get("defaultVolume"), 80)}
           onChange={(v) => set("defaultVolume", v)}
           disabled={readOnly}
           error={errors.defaultVolume}
         />
       </FieldRow>
-      <FieldRow label="Max volume" htmlFor="maxVolume" hint="Nobody can turn a bot above this, from Discord or here." recommended={rec("maxVolume")}>
+      <FieldRow label={t("maxVolume.label")} htmlFor="maxVolume" hint={t("maxVolume.hint")} recommended={rec("maxVolume")}>
         <PercentField
           id="maxVolume"
-          label="Max volume"
+          label={t("maxVolume.label")}
           value={num(get("maxVolume"), 100)}
           onChange={(v) => set("maxVolume", v)}
           disabled={readOnly}
           error={errors.maxVolume}
         />
       </FieldRow>
-      <FieldRow label="Queue limit" htmlFor="maxQueueSize" hint="Most songs a queue can hold, 1 to 1,000." recommended={rec("maxQueueSize")}>
+      <FieldRow label={t("queueLimit.label")} htmlFor="maxQueueSize" hint={t("queueLimit.hint")} recommended={rec("maxQueueSize")}>
         <NumberField
           id="maxQueueSize"
           value={num(get("maxQueueSize"), Number.NaN)}
           min={1}
           max={1000}
-          suffix="songs"
+          suffix={t("queueLimit.suffix")}
           onChange={(v) => set("maxQueueSize", v)}
           disabled={readOnly}
           error={errors.maxQueueSize}
         />
       </FieldRow>
       <FieldRow
-        label="Longest song"
+        label={t("longestSong.label")}
         htmlFor="maxSongDuration"
-        hint="Songs longer than this are refused. 0 means no limit."
+        hint={t("longestSong.hint")}
         recommended={rec("maxSongDuration")}
       >
         <NumberField
           id="maxSongDuration"
           value={minutes}
           min={0}
-          suffix="min"
+          suffix={t("longestSong.suffix")}
           onChange={(v) => set("maxSongDuration", Number.isFinite(v) ? v * 60 : Number.NaN)}
           disabled={readOnly}
           error={errors.maxSongDuration}
         />
       </FieldRow>
-      <FieldRow label="Block duplicates" hint="Refuse a song that is already waiting in the queue." recommended={rec("preventDuplicates")}>
+      <FieldRow label={t("duplicates.label")} hint={t("duplicates.hint")} recommended={rec("preventDuplicates")}>
         <div className="flex sm:justify-end">
           <Switch
-            label="Block duplicates"
+            label={t("duplicates.label")}
             checked={Boolean(get("preventDuplicates"))}
             onChange={(v) => set("preventDuplicates", v)}
             disabled={readOnly}
           />
         </div>
       </FieldRow>
-      <FieldRow label="Autoplay" hint="When the queue runs out, keep going with similar songs." recommended={rec("autoplay")}>
+      <FieldRow label={t("autoplay.label")} hint={t("autoplay.hint")} recommended={rec("autoplay")}>
         <div className="flex sm:justify-end">
-          <Switch label="Autoplay" checked={Boolean(get("autoplay"))} onChange={(v) => set("autoplay", v)} disabled={readOnly} />
+          <Switch label={t("autoplay.label")} checked={Boolean(get("autoplay"))} onChange={(v) => set("autoplay", v)} disabled={readOnly} />
         </div>
       </FieldRow>
       <FieldRow
-        label="Vote to skip"
+        label={t("voteSkip.label")}
         htmlFor="voteSkipPercentage"
-        hint="Share of the listeners in the channel who must vote before a song is skipped."
+        hint={t("voteSkip.hint")}
         recommended={rec("voteSkipPercentage")}
       >
         <PercentField
           id="voteSkipPercentage"
-          label="Votes needed to skip"
+          label={t("voteSkip.control")}
           value={num(get("voteSkipPercentage"), 50)}
           min={1}
           onChange={(v) => set("voteSkipPercentage", v)}
@@ -137,7 +175,8 @@ export function PlaybackFields({ get, set, errors, readOnly, recommended }: Sect
 // ── Voice ───────────────────────────────────────────────────────────────────
 
 export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: SectionProps & { meta: GuildMeta | null }) {
-  const rec = recommendedHints(recommended);
+  const t = useTranslations("settings.voice");
+  const rec = useRecommendedHints(recommended);
   const timeout = num(get("autoLeaveTimeout"), 300);
   const presets =
     LEAVE_PRESETS.includes(timeout) || !Number.isFinite(timeout) ? LEAVE_PRESETS : [...LEAVE_PRESETS, timeout].sort((a, b) => a - b);
@@ -145,10 +184,10 @@ export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: S
   const voice = voiceOptions(meta);
   return (
     <>
-      <FieldRow label="Leave an empty channel" hint="Leave once everyone else has left the voice channel." recommended={rec("autoLeaveEmpty")}>
+      <FieldRow label={t("leaveEmpty.label")} hint={t("leaveEmpty.hint")} recommended={rec("autoLeaveEmpty")}>
         <div className="flex sm:justify-end">
           <Switch
-            label="Leave an empty channel"
+            label={t("leaveEmpty.label")}
             checked={Boolean(get("autoLeaveEmpty"))}
             onChange={(v) => set("autoLeaveEmpty", v)}
             disabled={readOnly}
@@ -156,9 +195,9 @@ export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: S
         </div>
       </FieldRow>
       <FieldRow
-        label="Wait before leaving"
+        label={t("leaveWait.label")}
         htmlFor="autoLeaveTimeout"
-        hint="How long Bypass stays in an empty channel, or after the queue ends, before it goes."
+        hint={t("leaveWait.hint")}
         recommended={rec("autoLeaveTimeout")}
       >
         <Select
@@ -167,32 +206,33 @@ export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: S
           disabled={readOnly}
           onChange={(e) => set("autoLeaveTimeout", Number(e.target.value))}
         >
-          {presets.map((p) => (
-            <option key={p} value={p}>
-              {fmtSeconds(p)}
-            </option>
-          ))}
+          {presets.map((p) => {
+            const d = fmtSeconds(p);
+            return (
+              <option key={p} value={p}>
+                {t(`duration.${d.key}`, d.values)}
+              </option>
+            );
+          })}
         </Select>
         <FieldError id="autoLeaveTimeout-err">{errors.autoLeaveTimeout}</FieldError>
       </FieldRow>
       <FieldRow
-        label="24/7"
-        hint={
-          <>
-            Stays in one voice channel around the clock and rejoins it after restarts. Turn it on or off with{" "}
-            <code className="font-semibold text-ink">/247</code> in Discord, from the channel it should keep. It needs Premium: the
-            Founder tier, a support-server boost, or a vote (12 hours).{" "}
+        label={t("stay247.label")}
+        hint={t.rich("stay247.hint", {
+          code: (chunks) => <code className="font-semibold text-ink">{chunks}</code>,
+          link: (chunks) => (
             <Link href="/premium" className="font-semibold text-ink underline underline-offset-2 hover:no-underline">
-              See Premium
+              {chunks}
             </Link>
-          </>
-        }
+          ),
+        })}
       >
         <p className="flex items-center gap-2 text-sm sm:justify-end">
           <span aria-hidden className={s247.enabled ? "h-2.5 w-2.5 rounded-full bg-stage-4" : "h-2.5 w-2.5 rounded-full border border-ink-3"} />
           {s247.enabled
-            ? `On in ${voice.find((v) => v.id === s247.voiceChannelId)?.name ?? "its channel"}`
-            : "Off"}
+            ? t("stay247.on", { channel: voice.find((v) => v.id === s247.voiceChannelId)?.name ?? t("stay247.itsChannel") })
+            : t("stay247.off")}
         </p>
       </FieldRow>
     </>
@@ -202,14 +242,15 @@ export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: S
 // ── Channels ────────────────────────────────────────────────────────────────
 
 export function ChannelFields({ get, set, readOnly, meta }: SectionProps & { meta: GuildMeta | null }) {
+  const t = useTranslations("settings.channels");
   const log = (get("logChannelId") as string | null) ?? "";
   const text = textOptions(meta);
   return (
     <>
       <FieldRow
-        label="Text channels for commands"
+        label={t("text.label")}
         htmlFor="allowedTextChannels"
-        hint="Members can only use Bypass in these channels. Leave empty for every channel. People with Manage Server are never limited."
+        hint={t("text.hint")}
       >
         <ChannelSet
           id="allowedTextChannels"
@@ -218,23 +259,21 @@ export function ChannelFields({ get, set, readOnly, meta }: SectionProps & { met
           onChange={(v) => set("allowedTextChannels", v)}
           disabled={readOnly}
           prefix="#"
-          emptyLabel="Every text channel"
-          addLabel="Add text channel"
+          name={t("text.name")}
+          emptyLabel={t("text.empty")}
+          addLabel={t("text.add")}
         />
       </FieldRow>
       <FieldRow
-        label="Voice channels"
+        label={t("voice.label")}
         htmlFor="allowedVoiceChannels"
-        hint={
-          <>
-            Bypass only joins these. Leave empty for every voice channel. A stage can only serve channels allowed here and in its own
-            list under{" "}
+        hint={t.rich("voice.hint", {
+          link: (chunks) => (
             <a href="#stages" className="font-semibold text-ink underline underline-offset-2 hover:no-underline">
-              Stages
+              {chunks}
             </a>
-            .
-          </>
-        }
+          ),
+        })}
       >
         <ChannelSet
           id="allowedVoiceChannels"
@@ -243,20 +282,21 @@ export function ChannelFields({ get, set, readOnly, meta }: SectionProps & { met
           onChange={(v) => set("allowedVoiceChannels", v)}
           disabled={readOnly}
           prefix=""
-          emptyLabel="Every voice channel"
-          addLabel="Add voice channel"
+          name={t("voice.name")}
+          emptyLabel={t("voice.empty")}
+          addLabel={t("voice.add")}
         />
       </FieldRow>
-      <FieldRow label="Log channel" htmlFor="logChannelId" hint="Where Bypass logs who played, skipped or changed what.">
+      <FieldRow label={t("log.label")} htmlFor="logChannelId" hint={t("log.hint")}>
         <Select id="logChannelId" value={log} disabled={readOnly} onChange={(e) => set("logChannelId", e.target.value || null)}>
-          <option value="">Automatic: #bot-commands if it exists</option>
-          <option value="disabled">Off: don&apos;t log</option>
+          <option value="">{t("log.auto")}</option>
+          <option value="disabled">{t("log.off")}</option>
           {text.map((c) => (
             <option key={c.id} value={c.id}>
               #{c.name}
             </option>
           ))}
-          {log && log !== "disabled" && !text.some((c) => c.id === log) ? <option value={log}>Deleted channel</option> : null}
+          {log && log !== "disabled" && !text.some((c) => c.id === log) ? <option value={log}>{t("deletedChannel")}</option> : null}
         </Select>
       </FieldRow>
     </>
@@ -289,6 +329,8 @@ export function StageRows({
   /** Settings › Channels "Voice channels" (draft); empty means every channel. */
   allowed: string[];
 }) {
+  const t = useTranslations("settings.stages");
+  const tHelp = useTranslations("settings.help");
   const voice = voiceOptions(meta);
   return (
     <>
@@ -296,12 +338,12 @@ export function StageRows({
         const s = stage(inst.instance);
         const value = binding(inst.instance);
         const status = !inst.inGuild
-          ? "Not in this server"
+          ? t("status.notInServer")
           : !inst.online
-            ? "Off air"
+            ? t("status.offAir")
             : inst.playback?.isConnected
-              ? `Playing in ${inst.playback.voiceChannelName ?? "a voice channel"}`
-              : "On the bench";
+              ? t("status.playingIn", { channel: inst.playback.voiceChannelName ?? t("status.aVoiceChannel") })
+              : t("status.bench");
         const selectId = `binding-${inst.instance}`;
         return (
           // Every bot's row carries the tour target; the tour points at the first.
@@ -321,7 +363,7 @@ export function StageRows({
                 <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] text-ink-2">
                   <span className="inline-flex items-center gap-1.5 font-semibold">
                     <span aria-hidden className="h-2.5 w-2.5 rounded-[2px]" style={{ background: s.color }} />
-                    {STAGE_COLOUR_NAMES[inst.instance] ?? "Stage"} stage
+                    {t(`colour.${stageColourKey(inst.instance)}`)}
                   </span>
                   <span aria-hidden>·</span>
                   <span>{status}</span>
@@ -331,10 +373,10 @@ export function StageRows({
                 {inst.inGuild ? (
                   <>
                     <label htmlFor={selectId} className="block text-[13px] font-semibold text-ink">
-                      Home channel
+                      {t("homeChannel")}
                     </label>
                     <p id={`${selectId}-hint`} className="mb-1.5 mt-0.5 text-[12.5px] leading-snug text-ink-3">
-                      {SETTINGS_HELP.homeChannel}
+                      {tHelp("homeChannel")}
                     </p>
                     <Select
                       id={selectId}
@@ -344,9 +386,9 @@ export function StageRows({
                       aria-invalid={errors[inst.instance] ? true : undefined}
                       onChange={(e) => setBinding(inst.instance, e.target.value || null)}
                     >
-                      <option value="">No home channel</option>
+                      <option value="">{t("noHome")}</option>
                       <ChannelOptions options={voice} />
-                      {value && !voice.some((c) => c.id === value) ? <option value={value}>Deleted channel</option> : null}
+                      {value && !voice.some((c) => c.id === value) ? <option value={value}>{t("deletedChannel")}</option> : null}
                     </Select>
                     <FieldError id={`${selectId}-err`}>{errors[inst.instance]}</FieldError>
                   </>
@@ -358,7 +400,7 @@ export function StageRows({
                     rel="noreferrer"
                     className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-[4px] border border-ink px-4 text-sm font-semibold transition-colors hover:bg-ink hover:text-stock"
                   >
-                    Invite {inst.name} first <ArrowUpRight size={14} />
+                    {t("inviteFirst", { bot: inst.name })} <ArrowUpRight size={14} />
                   </a>
                 )}
               </div>
@@ -388,11 +430,12 @@ function ServeList({
   allowed: string[];
   readOnly: boolean;
 }) {
+  const t = useTranslations("settings.stages.serve");
   const n = inst.instance;
   const s = stage(n);
   const restricted = scope.ready && scope.restricted(n);
   const extras = scope.ready ? scope.extras(n) : [];
-  const homeName = voice.find((c) => c.id === home)?.name ?? "Its home channel";
+  const homeName = voice.find((c) => c.id === home)?.name ?? t("itsHome");
   const listId = `serve-${n}`;
   const groups = new Map<string, ChannelOption[]>();
   for (const c of voice) {
@@ -406,26 +449,26 @@ function ServeList({
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <p id={`${listId}-label`} className="text-[13px] font-semibold text-ink">
-            May also serve
+            {t("label")}
           </p>
           <p className="mt-0.5 text-[13px] leading-snug text-ink-3">
             {!scope.ready
               ? scope.error
-                ? "Couldn't load the channel lists. Reload the page to try again."
-                : "Loading channel lists…"
+                ? t("loadFailed")
+                : t("loading")
               : restricted
                 ? home
-                  ? `Only ${homeName} and the channels ticked here.`
-                  : "Only the channels ticked here."
+                  ? t("onlyHomeAndTicked", { home: homeName })
+                  : t("onlyTicked")
                 : allowed.length
-                  ? "Any voice channel allowed under Channels."
-                  : "Any voice channel in the server."}
+                  ? t("anyAllowed")
+                  : t("anyInServer")}
           </p>
         </div>
         <label className="flex shrink-0 items-center gap-2 text-[13px] font-semibold text-ink">
-          Any channel
+          {t("anyChannel")}
           <Switch
-            label={`${inst.name} may serve any channel`}
+            label={t("anySwitch", { bot: inst.name })}
             checked={!restricted}
             disabled={readOnly || !scope.ready}
             color={s.color}
@@ -462,7 +505,7 @@ function ServeList({
                         />
                         <Volume2 size={14} className="shrink-0 text-ink-3" aria-hidden />
                         <span className="truncate">{c.name}</span>
-                        {off ? <span className="shrink-0 text-[11.5px] text-ink-3">off under Channels</span> : null}
+                        {off ? <span className="shrink-0 text-[11.5px] text-ink-3">{t("offUnderChannels")}</span> : null}
                       </label>
                     </li>
                   );
@@ -473,7 +516,7 @@ function ServeList({
           {!home && extras.length === 0 ? (
             <p className="mt-1 flex items-start gap-1.5 text-[12.5px] font-semibold leading-snug text-now">
               <AlertTriangle size={14} className="mt-px shrink-0" aria-hidden />
-              Tick at least one channel. Until then {inst.name} serves any channel.
+              {t("tickOne", { bot: inst.name })}
             </p>
           ) : null}
         </fieldset>
@@ -482,17 +525,17 @@ function ServeList({
       {scope.ready && scope.homeMissing(n) ? (
         <p className="mt-2 flex flex-wrap items-start gap-x-2 gap-y-1 text-[12.5px] font-semibold leading-snug text-now">
           <AlertTriangle size={14} className="mt-px shrink-0" aria-hidden />
-          <span>{homeName} isn&apos;t on its list, so {inst.name} never goes there.</span>
+          <span>{t("homeMissing", { home: homeName, bot: inst.name })}</span>
           {readOnly ? null : (
             <button type="button" onClick={() => scope.includeHome(n)} className="text-ink underline underline-offset-2 hover:no-underline">
-              Add it
+              {t("addIt")}
             </button>
           )}
         </p>
       ) : blockedHome ? (
         <p className="mt-2 flex items-start gap-1.5 text-[12.5px] font-semibold leading-snug text-now">
           <AlertTriangle size={14} className="mt-px shrink-0" aria-hidden />
-          {homeName} is off under Channels › Voice channels, so {inst.name} can&apos;t join it.
+          {t("homeBlocked", { home: homeName, bot: inst.name })}
         </p>
       ) : null}
     </div>
@@ -502,7 +545,8 @@ function ServeList({
 // ── Language & look ─────────────────────────────────────────────────────────
 
 export function LookFields({ get, set, errors, readOnly, recommended }: SectionProps) {
-  const rec = recommendedHints(recommended);
+  const t = useTranslations("settings.look");
+  const rec = useRecommendedHints(recommended);
   const lang = normLanguage(get("language"));
   const known = lang === "auto" || LANGUAGES.some((l) => l.code === lang);
   const color = typeof get("embedColor") === "string" ? (get("embedColor") as string) : "";
@@ -510,26 +554,30 @@ export function LookFields({ get, set, errors, readOnly, recommended }: SectionP
   return (
     <>
       <FieldRow
-        label="Language"
+        label={t("language.label")}
         htmlFor="language"
-        hint="What Bypass speaks in this server. Automatic follows each member's Discord language."
+        hint={t("language.hint")}
         recommended={rec("language")}
       >
         <Select id="language" value={lang} disabled={readOnly} onChange={(e) => set("language", e.target.value)}>
-          <option value="auto">Automatic</option>
-          {LANGUAGES.map((l) => (
-            <option key={l.code} value={l.code}>
-              {l.native === l.english ? l.native : `${l.native} · ${l.english}`}
-            </option>
-          ))}
+          <option value="auto">{t("language.auto")}</option>
+          {LANGUAGES.map((l) => {
+            // Native name as is; the gloss after it in the reader's language.
+            const english = t(`languageNames.${l.code as LanguageCode}`);
+            return (
+              <option key={l.code} value={l.code}>
+                {l.native === english ? l.native : `${l.native} · ${english}`}
+              </option>
+            );
+          })}
           {!known ? <option value={lang}>{lang}</option> : null}
         </Select>
       </FieldRow>
-      <FieldRow label="Message colour" htmlFor="embedColor" hint="The colour strip on Bypass's messages in Discord.">
+      <FieldRow label={t("color.label")} htmlFor="embedColor" hint={t("color.hint")}>
         <div className="flex items-center gap-2">
           <input
             type="color"
-            aria-label="Pick message colour"
+            aria-label={t("color.picker")}
             value={valid ? color.toLowerCase() : "#000000"}
             disabled={readOnly}
             onChange={(e) => set("embedColor", e.target.value)}
@@ -557,12 +605,12 @@ export function LookFields({ get, set, errors, readOnly, recommended }: SectionP
         <div
           id="embedColor-preview"
           className="mt-2.5 flex overflow-hidden rounded-[4px] bg-[#2b2d31]"
-          aria-label="Preview of a Bypass message in Discord"
+          aria-label={t("color.preview")}
         >
           <span aria-hidden className="w-1 shrink-0" style={{ background: valid ? color : "#4e5058" }} />
           <div className="min-w-0 px-3 py-2">
-            <p className="text-[12px] font-semibold text-[#f2f3f5]">Now playing</p>
-            <p className="truncate text-[12.5px] text-[#b5bac1]">Song title · Artist · 4:18</p>
+            <p className="text-[12px] font-semibold text-[#f2f3f5]">{t("color.nowPlaying")}</p>
+            <p className="truncate text-[12.5px] text-[#b5bac1]">{t("color.sample")}</p>
           </div>
         </div>
       </FieldRow>
@@ -573,27 +621,28 @@ export function LookFields({ get, set, errors, readOnly, recommended }: SectionP
 // ── Commands ────────────────────────────────────────────────────────────────
 
 export function CommandFields({ get, set, readOnly }: SectionProps) {
+  const t = useTranslations("settings.commands");
   const items = list(get("disabledCommands"));
   return (
-    <FieldRow label="Turned-off commands" htmlFor="disabledCommands" hint="Members can't use these. People with Manage Server still can.">
+    <FieldRow label={t("label")} htmlFor="disabledCommands" hint={t("hint")}>
       <ListAdder
         id="disabledCommands"
-        label="Command to turn off"
-        placeholder="/command"
-        button="Turn off"
+        label={t("input")}
+        placeholder={t("placeholder")}
+        button={t("button")}
         existing={items}
         disabled={readOnly}
         onAdd={(v) => set("disabledCommands", [...items, v])}
         parse={(raw) => {
           const v = raw.trim().replace(/^\//, "").toLowerCase();
-          return /^[a-z0-9_-]{1,32}$/.test(v) ? { value: v } : { error: "Type a command name like /lyrics, without spaces." };
+          return /^[a-z0-9_-]{1,32}$/.test(v) ? { value: v } : { error: t("invalid") };
         }}
       />
       <div className="mt-3">
         <ChipList
-          label="Turned-off commands"
+          label={t("label")}
           items={items}
-          emptyLabel="Every command is on"
+          emptyLabel={t("empty")}
           render={(v) => `/${v}`}
           onRemove={(v) =>
             set(
@@ -611,32 +660,29 @@ export function CommandFields({ get, set, readOnly }: SectionProps) {
 // ── Safety ──────────────────────────────────────────────────────────────────
 
 export function SafetyFields({ get, set, readOnly }: SectionProps) {
+  const t = useTranslations("settings.safety");
   const items = list(get("blacklistedUsers"));
   return (
-    <FieldRow
-      label="Blocked members"
-      htmlFor="blacklistedUsers"
-      hint="Blocked members can't use Bypass in this server. To copy an ID, turn on Developer Mode in Discord, then right-click the member."
-    >
+    <FieldRow label={t("label")} htmlFor="blacklistedUsers" hint={t("hint")}>
       <ListAdder
         id="blacklistedUsers"
-        label="User ID to block"
-        placeholder="User ID"
-        button="Block"
+        label={t("input")}
+        placeholder={t("placeholder")}
+        button={t("button")}
         mono
         existing={items}
         disabled={readOnly}
         onAdd={(v) => set("blacklistedUsers", [...items, v])}
         parse={(raw) => {
           const v = raw.trim().replace(/^<@!?(\d+)>$/, "$1");
-          return /^\d{17,20}$/.test(v) ? { value: v } : { error: "A user ID is 17 to 20 digits." };
+          return /^\d{17,20}$/.test(v) ? { value: v } : { error: t("invalid") };
         }}
       />
       <div className="mt-3">
         <ChipList
-          label="Blocked members"
+          label={t("label")}
           items={items}
-          emptyLabel="Nobody is blocked"
+          emptyLabel={t("empty")}
           render={(v) => <span className="clock text-[14px] tracking-wide">{v}</span>}
           onRemove={(v) =>
             set(

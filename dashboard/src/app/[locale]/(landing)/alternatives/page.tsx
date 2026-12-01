@@ -3,23 +3,36 @@
  */
 
 import SectionHeader from "@/components/landing/SectionHeader";
-import { alternatives, bypassSummary } from "@/data/alternatives";
+import { localizeAlternatives } from "@/data/alternatives";
+import { asTranslate } from "@/data/translate";
+import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/i18n/locales";
+import { localizedPath, pageAlternates } from "@/i18n/seo";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FaDiscord } from "react-icons/fa";
 import { social } from "@/lib/seo";
 
-const description =
-  "Replacements for Discord music bots that shut down or changed: Rythm, Groovy, FredBoat, Hydra, plus how Bypass compares with Jockie Music. Sources linked.";
+type Props = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  title: "Discord music bot alternatives",
-  description,
-  alternates: { canonical: "/alternatives" },
-  ...social({ title: "Discord music bot alternatives", description, url: "/alternatives" }),
-};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: "alternatives.hub" });
+  const title = t("title");
+  const description = t("description");
+  return {
+    title,
+    description,
+    alternates: pageAlternates(locale, "/alternatives"),
+    ...social({ locale, title, description, url: localizedPath(locale, "/alternatives") }),
+  };
+}
 
-export default function AlternativesPage() {
+export default async function AlternativesPage({ params }: Props) {
+  setRequestLocale((await params).locale as Locale);
+  const t = await getTranslations("alternatives");
+  const { alternatives, bypassSummary } = localizeAlternatives(asTranslate(t));
+
   return (
     <div className="pt-18">
       <section className="pt-16 pb-20 lg:pt-24 lg:pb-24" aria-labelledby="alternatives-title">
@@ -27,8 +40,8 @@ export default function AlternativesPage() {
           <SectionHeader
             as="h1"
             id="alternatives-title"
-            title="Your music bot stopped? Start here."
-            lede={`Several big Discord music bots shut down or dropped music. Each page says what happened, with sources, and how Bypass covers the same needs. ${bypassSummary}`}
+            title={t("hub.heading")}
+            lede={t("hub.lede", { summary: bypassSummary })}
           />
 
           <ul className="grid gap-x-8 md:grid-cols-2" role="list">
@@ -40,7 +53,7 @@ export default function AlternativesPage() {
                     href={`/alternatives/${alt.slug}`}
                     className="underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-amber"
                   >
-                    {alt.name} alternative
+                    {t("altLink", { name: alt.name })}
                   </Link>
                 </h2>
                 <p className="mt-2 text-dune leading-relaxed text-pretty">{alt.description}</p>
@@ -56,13 +69,13 @@ export default function AlternativesPage() {
               className="inline-flex h-13 items-center justify-center gap-3 rounded-lg bg-amber px-7 font-semibold text-coal transition-colors hover:bg-amber-hot"
             >
               <FaDiscord className="h-5 w-5" aria-hidden="true" />
-              Add Bypass to Discord
+              {t("addBypass")}
             </Link>
             <Link prefetch={false}
               href="/compare"
               className="inline-flex h-13 items-center justify-center rounded-lg border border-line-strong px-7 font-semibold text-cream transition-colors hover:border-amber/60"
             >
-              Compare active bots
+              {t("hub.compare")}
             </Link>
           </div>
         </div>

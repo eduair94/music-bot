@@ -1,6 +1,7 @@
 "use client";
 
 import { signIn } from "next-auth/react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 function DiscordMark() {
@@ -13,6 +14,7 @@ function DiscordMark() {
 
 /** Discord sign-in. Blurple is the one place Discord's own brand colour appears. */
 export function LoginButton({ callbackUrl = "/servers" }: { callbackUrl?: string }) {
+  const t = useTranslations("auth.button");
   const [busy, setBusy] = useState(false);
   return (
     <button
@@ -27,7 +29,7 @@ export function LoginButton({ callbackUrl = "/servers" }: { callbackUrl?: string
       className="inline-flex h-12 w-full items-center justify-center gap-3 rounded-[4px] bg-[#5865f2] px-6 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 ease-out hover:bg-[#4752c4] active:scale-[0.98] disabled:cursor-wait disabled:bg-[#4752c4] sm:w-auto"
     >
       <DiscordMark />
-      {busy ? "Opening Discord…" : "Sign in with Discord"}
+      {busy ? t("opening") : t("signIn")}
     </button>
   );
 }

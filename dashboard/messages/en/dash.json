@@ -1,1 +1,270 @@
-{}
+{
+  "format": {
+    "justNow": "just now",
+    "minutesAgo": "{count, number} min ago",
+    "hoursAgo": "{count, number} h ago",
+    "yesterday": "yesterday",
+    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+    "minutes": "{count, number} min",
+    "hours": "{count, number} h"
+  },
+  "shell": {
+    "loading": "Loading",
+    "homeLabel": "Bypass servers",
+    "switchServer": "Switch server",
+    "yourServers": "Your servers",
+    "noServers": "No servers with Bypass yet.",
+    "addToServer": "Add Bypass to a server",
+    "sections": "Sections",
+    "searchSongs": "Search songs or paste a link",
+    "addSong": "Add a song",
+    "sendFeedback": "Send feedback",
+    "feedback": "Feedback",
+    "account": "Account",
+    "allSections": "All sections",
+    "close": "Close",
+    "tabs": {
+      "fleet": "Fleet",
+      "player": "Player",
+      "permissions": "Permissions",
+      "settings": "Settings",
+      "releases": "Releases",
+      "activity": "Activity",
+      "servers": "Servers",
+      "collections": "Collections",
+      "premium": "Premium"
+    },
+    "hints": {
+      "fleet": "Every bot, what it plays and where",
+      "player": "Now playing, queue and controls",
+      "permissions": "Who may control the music",
+      "settings": "Limits, channels, language",
+      "releases": "New music from artists you follow",
+      "activity": "What played and what changed"
+    },
+    "menu": {
+      "profile": "Profile",
+      "collections": "Collections",
+      "releases": "Releases",
+      "premium": "Premium",
+      "ownBots": "Your own bots",
+      "help": "Help",
+      "signOut": "Sign out"
+    }
+  },
+  "servers": {
+    "title": "Your servers",
+    "status": {
+      "loadFailed": "Couldn’t load your servers",
+      "demo": "Demo server · {onAir, plural, one {# on air} other {# on air}} · sign in to see yours",
+      "withBypass": "{count, plural, one {# with Bypass} other {# with Bypass}}",
+      "onAir": "{count, plural, one {# on air} other {# on air}}",
+      "canAdd": "{count, plural, one {# you can add it to} other {# you can add it to}}"
+    },
+    "errors": {
+      "noAnswer": "Discord didn’t answer",
+      "expired": "Your Discord sign-in has expired"
+    },
+    "error": {
+      "title": "Discord didn’t send your server list",
+      "body": "{error}. Your servers and settings are fine; this page just couldn’t read the list. Try again in a few seconds, or sign in again if it keeps happening.",
+      "retry": "Try again",
+      "signInAgain": "Sign in again"
+    },
+    "listLabel": "Servers with Bypass",
+    "add": {
+      "title": "Add Bypass",
+      "lede": "Servers where you have Manage Server and Bypass isn’t in yet."
+    }
+  },
+  "gate": {
+    "back": "Back to your servers",
+    "loading": "Loading the bill",
+    "error": {
+      "title": "Can’t open this bill",
+      "body": "{error}. You need to be a member of the server, and Bypass has to be in it. If you just added Bypass, give it a few seconds.",
+      "retry": "Try again"
+    },
+    "missing": {
+      "title": "Bypass isn’t in {name} yet",
+      "thisServer": "this server",
+      "blocked": "Your browser blocked the Discord window. Open it with the button below, then Authorize.",
+      "opened": "Finish in Discord: Continue, then Authorize. This page opens the bill as soon as Bypass arrives, and offers the extra stages next.",
+      "intro": "Add it to run the player, the queue and the permissions for {name} from here. This page opens the bill as soon as it arrives.",
+      "waiting": "Waiting for Bypass to join",
+      "openDiscord": "Open Discord",
+      "openAgain": "Open Discord again",
+      "add": "Add Bypass to {name}",
+      "noPermission": "Adding a bot needs the Manage Server permission in {name}. Once someone who has it adds Bypass, this bill opens here.",
+      "checkAgain": "Check again"
+    }
+  },
+  "toast": {
+    "dismiss": "Dismiss"
+  },
+  "addSong": {
+    "title": "Add to the bill",
+    "close": "Close",
+    "stage": "Stage",
+    "idle": "idle",
+    "voiceChannel": "Opens in voice channel",
+    "placeholder": "Song, artist, or a YouTube / Spotify / SoundCloud link",
+    "searchLabel": "Search songs or paste a link",
+    "add": "Add",
+    "addLink": "Add link",
+    "addTrack": "Add {title}",
+    "searching": "Searching…",
+    "searchFailed": "Search failed",
+    "hint": "Type at least two letters to search, or paste a link. Press <kbd>Enter</kbd> to add the first result.",
+    "link": "Link",
+    "added": "{label} → {stage}",
+    "openingIn": "Opening in {channel}",
+    "addFailed": "Couldn’t add that song"
+  },
+  "fleet": {
+    "title": "Fleet",
+    "summary": {
+      "onAir": "{count, plural, one {# on air} other {# on air}}",
+      "bench": "{count, plural, one {# on the bench} other {# on the bench}}",
+      "missing": "{count, plural, one {# not in this server} other {# not in this server}}"
+    },
+    "link": {
+      "live": "Live",
+      "polling": "Refreshing",
+      "connecting": "Connecting",
+      "liveHint": "Updates arrive live",
+      "pollingHint": "Live link lost; refreshing every few seconds"
+    },
+    "followNow": "Follow NOW",
+    "addToQueue": "Add to queue",
+    "failed": "That didn’t work",
+    "fail": {
+      "move": "Couldn’t move that song",
+      "previous": "Couldn’t go back",
+      "resume": "Couldn’t resume",
+      "pause": "Couldn’t pause",
+      "skip": "Couldn’t skip",
+      "skipto": "Couldn’t jump to that song",
+      "remove": "Couldn’t remove that song"
+    },
+    "status": {
+      "notInServer": "Not in this server",
+      "offAir": "Off air",
+      "bench": "On the bench",
+      "voice": "Voice",
+      "listening": "{channel} · {count, plural, one {# listening} other {# listening}}",
+      "listeningMine": "{channel} · {count, plural, one {# listening} other {# listening}} · your channel"
+    },
+    "more": {
+      "title": "More stages",
+      "coming": "Coming to Bypass",
+      "freeTitle": "Up to four stages, free",
+      "body": "Extra Bypass bots that each play in their own voice channel are on the way. This column fills in when they launch."
+    },
+    "missing": {
+      "title": "Not in {guild}",
+      "body": "Invite {name} to run another voice channel at the same time. One <code>/play</code> still covers every stage.",
+      "compactBody": "Invite {name} to run another voice channel in {guild} at the same time.",
+      "invite": "Invite {name}"
+    },
+    "offline": {
+      "title": "Off air",
+      "body": "{name} isn’t responding right now. Its stage comes back on its own when it reconnects.",
+      "compactBody": "{name} is not responding right now. Its stage comes back on its own."
+    },
+    "bench": {
+      "title": "On the bench",
+      "waiting": "Waiting in {channel}.",
+      "idle": "Idle.",
+      "homeSet": "It has a home channel set in Settings.",
+      "sendIt": "Send it to any voice channel with a song.",
+      "start": "Start music here",
+      "startShort": "Start music"
+    },
+    "nowOn": "Now on {stage}: {title} by {author}",
+    "timeLeft": "{time} left",
+    "yourChannel": "your channel",
+    "queueEnd": {
+      "addSongs": "Add songs",
+      "ends": "Queue ends.",
+      "autoplayOn": "Autoplay is on, similar songs follow.",
+      "autoplayOff": "Autoplay is off, the stage goes quiet."
+    },
+    "transport": {
+      "previous": "Previous",
+      "resume": "Resume",
+      "pause": "Pause",
+      "skip": "Skip"
+    },
+    "upcoming": {
+      "actions": "Actions for {title}",
+      "playNow": "Play now",
+      "playNext": "Play next",
+      "remove": "Remove from queue"
+    },
+    "strip": {
+      "plays": "{count, plural, one {play} other {plays}}",
+      "listened": "listened",
+      "requesters": "{count, plural, one {requester} other {requesters}}",
+      "loading": "Loading the last 30 days…",
+      "activityLabel": "Activity, last 30 days",
+      "last30": "Last 30 days"
+    },
+    "compact": {
+      "next": "Next <b>{title}</b>",
+      "queued": "{count, plural, one {# queued} other {# queued}} · ends <clock>{time}</clock>"
+    }
+  },
+  "invites": {
+    "banner": {
+      "label": "Missing stages",
+      "welcomeTitle": "Bypass is on the bill",
+      "emptyStages": "{count, plural, one {# empty stage} other {# empty stages}}",
+      "welcomeBody": "Add {names} too and {server} can play music in up to {channels, plural, one {# voice channel} other {# voice channels}} at once. Discord adds one bot at a time; this walks you through {count, plural, one {it} other {each one}}.",
+      "body": "{names} {count, plural, one {isn’t} other {aren’t}} in {server} yet. Each extra Bypass plays in its own voice channel, at the same time as the others.",
+      "notInServer": "Not in this server",
+      "addOne": "Add {name}",
+      "addAll": "Add the missing stages",
+      "notNow": "Not now",
+      "hideLabel": "Hide until another stage is missing",
+      "hide": "Hide"
+    },
+    "ticket": {
+      "pending": "Not in yet",
+      "live": "In Discord now",
+      "next": "Up next",
+      "added": "In the server",
+      "skipped": "Skipped"
+    },
+    "run": {
+      "doneAdded": "{names} {count, plural, one {is} other {are}} in {server}. One /play still covers every stage.",
+      "doneNone": "Nothing was added to {server}.",
+      "doneSkipped": "{names} {count, plural, one {was} other {were}} skipped; invite {count, plural, one {it} other {them}} from the bill any time.",
+      "stalled": "Stopped checking for {name} after a long wait. Check again once it’s authorized, or skip it.",
+      "blocked": "Your browser blocked the Discord window. Open it with the button, authorize {name}, and this page moves on by itself.",
+      "next": "Next: {name}.",
+      "lastInNext": "{last} is in. Next: {name}.",
+      "checking": "The Discord window closed. Checking whether {name} is in…",
+      "closed": "The Discord window closed before {name} arrived.",
+      "waiting": "Authorize {name} in the Discord {where, select, window {window} other {tab}}. This page moves on by itself once it’s in {server}.",
+      "titleOneAdded": "{name} added",
+      "titleAllAdded": "All stages added",
+      "titleSomeAdded": "{added} of {total} added",
+      "titleAddingOne": "Adding {name}",
+      "titleAdding": "Adding stages",
+      "step": "<n>{step}</n> of <n>{total}</n>",
+      "done": "Done",
+      "stop": "Stop",
+      "listLabel": "Stages to add",
+      "openFor": "Open Discord for {name}",
+      "checkAgain": "Check again",
+      "openAgain": "Open Discord again",
+      "skip": "Skip {name}"
+    }
+  },
+  "live": {
+    "loadServerFailed": "Could not load this server",
+    "loadFailed": "Could not load",
+    "requestFailed": "Request failed ({status})"
+  }
+}

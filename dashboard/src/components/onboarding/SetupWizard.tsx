@@ -9,8 +9,9 @@
  *
  * Spec: docs/superpowers/specs/2026-11-29-onboarding-quick-setup-design.md §3–4.
  */
-import Link from "next/link";
 import { useCallback, useEffect, useReducer, useRef, useState, type ReactNode } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { track } from "@/lib/analytics/track";
 import { ApiError, guildApi } from "@/lib/dash/api";
 import { demoApplySetup, isDemo } from "@/lib/dash/demo";
@@ -18,6 +19,7 @@ import { useSetupState } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
 import type { SetupState } from "@/lib/quick-setup";
 import type { PresetId, QuickSetupInput } from "../../../../shared/quickSetup";
+import { formatList } from "../fest/permissions/model";
 import { Button, cx } from "../fest/ui";
 import { ChannelStep } from "./ChannelStep";
 import { LanguageStep } from "./LanguageStep";
@@ -25,7 +27,7 @@ import { PresetStep } from "./PresetStep";
 import { RoleStep } from "./RoleStep";
 import { SetupDone, UNDO_TRIGGER_ID, UndoneNotice, UndoOffer, type UndoPhase } from "./SetupDone";
 import { SetupSummary } from "./SetupSummary";
-import { PRESET_COPY, S, STEP_LABELS, channelLabel, languageName, type ValueNames } from "./strings";
+import { channelLabel, languageName, type OnboardingT, type ValueNames } from "./strings";
 import {
   initWizard,
   progressOf,
@@ -46,7 +48,8 @@ interface ApplyResponse {
   settings: Doc;
 }
 
-type ApplyError = { kind: "forbidden" } | { kind: "failed"; message: string };
+/** `message` null: no reason from the server (shown as `summary.generic`). */
+type ApplyError = { kind: "forbidden" } | { kind: "failed"; message: string | null };
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -73,13 +76,13 @@ function applyErrorOf(e: unknown): ApplyError {
     const reason = (e.body as { error?: unknown } | undefined)?.error;
     return { kind: "failed", message: typeof reason === "string" && reason ? reason : e.message };
   }
-  return { kind: "failed", message: S.summary.generic };
+  return { kind: "failed", message: null };
 }
 
-function undoErrorOf(e: unknown): string {
-  if (e instanceof ApiError && e.status === 403) return `${S.readOnly.title}. ${S.readOnly.body}`;
+function undoErrorOf(e: unknown, t: OnboardingT): string {
+  if (e instanceof ApiError && e.status === 403) return `${t("readOnly.title")}. ${t("readOnly.body")}`;
   const reason = e instanceof ApiError ? (e.body as { reason?: unknown } | undefined)?.reason : undefined;
-  return typeof reason === "string" && S.undo.refused[reason] ? S.undo.refused[reason] : S.undo.failed;
+  return reason === "none" || reason === "expired" ? t(`undo.refused.${reason}`) : t("undo.failed");
 }
 
 /** Where the wizard starts: the recommendation, the current language, and a DJ role that still exists. */
@@ -94,6 +97,7 @@ function contextOf(data: SetupState): WizardContext {
 const undoOpen = (data: SetupState): boolean => Boolean(data.quickSetup?.undoUntil && Date.parse(data.quickSetup.undoUntil) > Date.now());
 
 export function SetupWizard() {
+  const t = useTranslations("onboarding");
   const { fleet, guildId } = useGuildLive();
   const setup = useSetupState();
   const guildName = fleet?.guild.name ?? guildId;
@@ -101,8 +105,8 @@ export function SetupWizard() {
   return (
     <div className="pb-24">
       <div className="flex flex-wrap items-end gap-x-5 gap-y-2 px-4 pb-3 pt-4 sm:px-6">
-        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">{S.page.title}</h1>
-        <p className="pb-1 text-[15px] text-ink-2">{S.page.intro(guildName)}</p>
+        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">{t("page.title")}</h1>
+        <p className="pb-1 text-[15px] text-ink-2">{t("page.intro", { guild: guildName })}</p>
       </div>
       <div className="border-t-2 border-ink px-4 sm:px-6">
         {setup.error && !setup.data ? (
@@ -131,6 +135,8 @@ function Wizard({
   guildId: string;
   guildName: string;
 }) {
+  const t = useTranslations("onboarding");
+  const locale = useLocale();
   const [state, dispatch] = useReducer(wizardReducer, contextOf(data), initWizard);
   const [applying, setApplying] = useState(false);
   const [applyError, setApplyError] = useState<ApplyError | null>(null);
@@ -164,13 +170,14 @@ function Wizard({
     undoWas.current = undo.phase;
   }, [undo.phase]);
 
-  const roleName = useCallback((id: string) => data.roles.find((r) => r.id === id)?.name ?? S.role.deleted, [data.roles]);
+  const roleName = useCallback((id: string) => data.roles.find((r) => r.id === id)?.name ?? t("role.deleted"), [data.roles, t]);
   const names: ValueNames = {
     channel: (id) => {
       const channel = data.textChannels.find((c) => c.id === id);
       return channel ? channelLabel(channel.name) : null;
     },
-    language: languageName,
+    language: (code) => languageName(code, t),
+    list: (items) => formatList(locale, items, "unit"),
   };
 
   const input = setupInput(state);
@@ -216,7 +223,7 @@ function Wizard({
     try {
       await sendUndo(guildId);
     } catch (e) {
-      setUndo({ phase: "confirm", error: undoErrorOf(e) });
+      setUndo({ phase: "confirm", error: undoErrorOf(e, t) });
       return;
     }
     track("setup_undo", { preset, surface: "web" });
@@ -241,12 +248,12 @@ function Wizard({
   const walk = stepsFor(state.choice.preset);
 
   const titles: Record<WizardStep, { title: string; hint?: string }> = {
-    preset: { title: S.preset.heading, hint: S.preset.hint },
-    role: { title: S.role.heading, hint: S.role.hint },
-    language: { title: S.language.heading, hint: S.language.hint },
-    channel: { title: S.channel.heading, hint: S.channel.hint },
-    summary: { title: S.summary.heading, hint: S.summary.hint },
-    done: { title: S.done.heading },
+    preset: { title: t("preset.heading"), hint: t("preset.hint") },
+    role: { title: t("role.heading"), hint: t("role.hint") },
+    language: { title: t("language.heading"), hint: t("language.hint") },
+    channel: { title: t("channel.heading"), hint: t("channel.hint") },
+    summary: { title: t("summary.heading"), hint: t("summary.hint") },
+    done: { title: t("done.heading") },
   };
 
   // Done screen facts. Never claim the role became a DJ role unless the saved rules say so.
@@ -258,14 +265,14 @@ function Wizard({
 
   // Undone, but the fresh state didn't load: only the notice and a retry, never a walk on stale values.
   const stale = undo.phase === "done" && undo.stale === true;
-  const shown = stale ? { title: S.undo.undoneHeading, hint: undefined } : titles[step];
+  const shown = stale ? { title: t("undo.undoneHeading"), hint: undefined } : titles[step];
 
   let body: ReactNode = null;
   if (stale) {
     body = (
       <UndoneNotice
-        text={S.undo.undoneStale}
-        actionLabel={S.loadError.retry}
+        text={t("undo.undoneStale")}
+        actionLabel={t("loadError.retry")}
         busy={refreshing}
         onAction={() => void retryRefresh()}
       />
@@ -375,25 +382,25 @@ function Wizard({
             <div className="flex flex-wrap items-center gap-2">
               {editing ? (
                 <Button variant="ink" onClick={() => dispatch({ type: "next" })}>
-                  {S.nav.backToSummary}
+                  {t("nav.backToSummary")}
                 </Button>
               ) : (
                 <>
                   {step !== "preset" ? (
                     <Button variant="outline" onClick={() => dispatch({ type: "back" })} disabled={applying}>
-                      {S.nav.back}
+                      {t("nav.back")}
                     </Button>
                   ) : null}
                   {step === "summary" ? (
                     <>
                       <Button variant="ink" size="lg" className="ml-auto" busy={applying} onClick={() => void apply()}>
-                        {S.summary.apply}
+                        {t("summary.apply")}
                       </Button>
-                      <p className="w-full text-right text-[13px] text-ink-3">{S.summary.undoNote}</p>
+                      <p className="w-full text-right text-[13px] text-ink-3">{t("summary.undoNote")}</p>
                     </>
                   ) : (
                     <Button variant="ink" className="ml-auto" onClick={() => dispatch({ type: "next" })}>
-                      {step === "channel" ? S.nav.review : S.nav.next}
+                      {step === "channel" ? t("nav.review") : t("nav.next")}
                     </Button>
                   )}
                 </>
@@ -409,21 +416,22 @@ function Wizard({
 }
 
 function Progress({ steps, index, total }: { steps: WalkStep[]; index: number; total: number }) {
+  const t = useTranslations("onboarding");
   return (
-    <nav aria-label={S.progress.label}>
+    <nav aria-label={t("progress.label")}>
       <ol className="flex gap-1.5">
         {steps.map((s, i) => (
           <li key={s} className="min-w-0 flex-1" aria-current={i === index ? "step" : undefined}>
             <span aria-hidden className={cx("block h-1.5 rounded-[2px] transition-colors duration-200 motion-reduce:transition-none", i <= index ? "bg-ink" : "bg-ink/15")} />
             <span className={cx("sr-only mt-1.5 truncate text-[12.5px] font-semibold sm:not-sr-only sm:block", i === index ? "text-ink" : "text-ink-3")}>
-              {STEP_LABELS[s]}
-              {i < index ? <span className="sr-only"> ({S.progress.done})</span> : null}
+              {t(`steps.${s}`)}
+              {i < index ? <span className="sr-only"> ({t("progress.done")})</span> : null}
             </span>
           </li>
         ))}
       </ol>
       <p aria-hidden className="mt-2 text-[13px] font-semibold text-ink-2 sm:hidden">
-        {S.progress.step(index + 1, total, STEP_LABELS[steps[index]])}
+        {t("progress.step", { n: index + 1, total, name: t(`steps.${steps[index]}`) })}
       </p>
     </nav>
   );
@@ -431,18 +439,23 @@ function Progress({ steps, index, total }: { steps: WalkStep[]; index: number; t
 
 /** Wide screens: the choices so far, beside the step. */
 function Recap({ input, roleName, names }: { input: QuickSetupInput; roleName: (id: string) => string; names: ValueNames }) {
+  const t = useTranslations("onboarding");
   const channel =
-    input.textChannel === "keep" ? S.channel.keep : input.textChannel === "any" ? S.channel.any : (names.channel(input.textChannel) ?? S.channel.one);
+    input.textChannel === "keep"
+      ? t("channel.keep")
+      : input.textChannel === "any"
+        ? t("channel.any")
+        : (names.channel(input.textChannel) ?? t("channel.one"));
   const rows: [string, string][] = [
-    [S.recap.preset, PRESET_COPY[input.preset].name],
-    ...(usesDjRole(input.preset) ? [[S.recap.role, input.djRoleId ? `@${roleName(input.djRoleId)}` : S.role.none] as [string, string]] : []),
-    [S.recap.language, names.language(input.language)],
-    [S.recap.channel, channel],
+    [t("recap.preset"), t(`presets.${input.preset}.name`)],
+    ...(usesDjRole(input.preset) ? [[t("recap.role"), input.djRoleId ? `@${roleName(input.djRoleId)}` : t("role.none")] as [string, string]] : []),
+    [t("recap.language"), names.language(input.language)],
+    [t("recap.channel"), channel],
   ];
   return (
-    <aside aria-label={S.recap.title} className="hidden lg:block">
+    <aside aria-label={t("recap.title")} className="hidden lg:block">
       <div className="sticky top-[5.5rem] rounded-[4px] border border-ink/25 bg-paper/60 p-4">
-        <p className="bill text-xl">{S.recap.title}</p>
+        <p className="bill text-xl">{t("recap.title")}</p>
         <dl className="mt-3 divide-y divide-rule-soft">
           {rows.map(([label, value]) => (
             <div key={label} className="py-2">
@@ -451,26 +464,27 @@ function Recap({ input, roleName, names }: { input: QuickSetupInput; roleName: (
             </div>
           ))}
         </dl>
-        <p className="mt-3 text-[13px] leading-snug text-ink-3">{S.recap.nothingSaved}</p>
+        <p className="mt-3 text-[13px] leading-snug text-ink-3">{t("recap.nothingSaved")}</p>
       </div>
     </aside>
   );
 }
 
 function ApplyErrorBox({ error, onRetry }: { error: ApplyError; onRetry: () => void }) {
+  const t = useTranslations("onboarding");
   return (
     <div role="alert" className="mb-4 rounded-[4px] border border-now bg-paper p-3.5">
       {error.kind === "forbidden" ? (
         <>
-          <p className="text-[15px] font-semibold text-ink">{S.readOnly.title}</p>
-          <p className="mt-0.5 text-[14px] leading-snug text-ink-2">{S.readOnly.body}</p>
+          <p className="text-[15px] font-semibold text-ink">{t("readOnly.title")}</p>
+          <p className="mt-0.5 text-[14px] leading-snug text-ink-2">{t("readOnly.body")}</p>
         </>
       ) : (
         <>
-          <p className="text-[15px] font-semibold text-ink">{S.summary.failed}</p>
-          <p className="mt-0.5 text-[14px] leading-snug text-ink-2">{error.message}</p>
+          <p className="text-[15px] font-semibold text-ink">{t("summary.failed")}</p>
+          <p className="mt-0.5 text-[14px] leading-snug text-ink-2">{error.message ?? t("summary.generic")}</p>
           <Button size="sm" variant="outline" className="mt-2.5" onClick={onRetry}>
-            {S.summary.retry}
+            {t("summary.retry")}
           </Button>
         </>
       )}
@@ -479,26 +493,27 @@ function ApplyErrorBox({ error, onRetry }: { error: ApplyError; onRetry: () => v
 }
 
 function ReadOnly({ guildId }: { guildId: string }) {
+  const t = useTranslations("onboarding");
   return (
     <div className="mt-6 flex max-w-2xl items-start gap-4 rounded-[4px] border border-ink bg-paper px-4 py-4">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/dash/band-red.webp" alt="" width={64} height={64} className="hidden h-16 w-16 shrink-0 sm:block" />
       <div className="min-w-0">
-        <h2 className="text-[17px] font-semibold text-ink">{S.readOnly.title}</h2>
-        <p className="mt-1 text-[14px] leading-snug text-ink-2">{S.readOnly.body}</p>
-        <p className="mt-2 text-[14px] leading-snug text-ink-2">{S.readOnly.play}</p>
+        <h2 className="text-[17px] font-semibold text-ink">{t("readOnly.title")}</h2>
+        <p className="mt-1 text-[14px] leading-snug text-ink-2">{t("readOnly.body")}</p>
+        <p className="mt-2 text-[14px] leading-snug text-ink-2">{t("readOnly.play")}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link
             href={`/servers/${guildId}/player`}
             className="inline-flex h-10 items-center rounded-[4px] bg-ink px-4 text-sm font-semibold text-stock transition-colors hover:bg-ink-2"
           >
-            {S.readOnly.player}
+            {t("readOnly.player")}
           </Link>
           <Link
             href={`/servers/${guildId}/permissions`}
             className="inline-flex h-10 items-center rounded-[4px] border border-ink px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-stock"
           >
-            {S.readOnly.permissions}
+            {t("readOnly.permissions")}
           </Link>
         </div>
       </div>
@@ -507,20 +522,22 @@ function ReadOnly({ guildId }: { guildId: string }) {
 }
 
 function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const t = useTranslations("onboarding");
   return (
     <div className="py-12">
-      <p className="bill text-[34px]">{S.loadError.title}</p>
-      <p className="mt-2 max-w-prose text-[15px] text-ink-2">{S.loadError.body(message)}</p>
+      <p className="bill text-[34px]">{t("loadError.title")}</p>
+      <p className="mt-2 max-w-prose text-[15px] text-ink-2">{t("loadError.body", { reason: message })}</p>
       <Button variant="ink" className="mt-4" onClick={onRetry}>
-        {S.loadError.retry}
+        {t("loadError.retry")}
       </Button>
     </div>
   );
 }
 
 function Skeleton() {
+  const t = useTranslations("onboarding");
   return (
-    <div aria-busy="true" aria-label={S.loading} className="max-w-3xl py-6">
+    <div aria-busy="true" aria-label={t("loading")} className="max-w-3xl py-6">
       <div className="flex gap-1.5">
         {[0, 1, 2, 3, 4].map((i) => (
           <div key={i} className="h-1.5 flex-1 rounded-[2px] bg-ink/10" />

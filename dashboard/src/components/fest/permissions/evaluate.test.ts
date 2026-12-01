@@ -18,6 +18,14 @@ const config = normalize({
 });
 
 describe("evaluate", () => {
+  it("names the deciding rule as a message key, with the roles it mentions", () => {
+    expect(evaluate(config, "play", { roles: [MUTED] })).toMatchObject({ rule: "denyRole", roles: [MUTED] });
+    expect(evaluate(config, "skip", { roles: [DJ] })).toMatchObject({ rule: "djRole", roles: [DJ] });
+    expect(evaluate(config, "skip", { roles: [MUTED] })).toMatchObject({ rule: "djOnlyNotDj", roles: [MUTED] });
+    expect(evaluate(config, "skip", { roles: [] })).toMatchObject({ rule: "djOnlyNoRole", roles: [] });
+    expect(evaluate(normalize({ groups: { skip: { mode: "dj" } } as never }), "skip", { roles: [] }).rule).toBe("djOnlyUnset");
+  });
+
   it("lets admins through even when denied", () => {
     expect(evaluate(config, "play", { roles: [MUTED], isAdmin: true }).source).toBe("admin");
   });
@@ -42,7 +50,7 @@ describe("evaluate", () => {
   it("lists the house rules that still let a blocked member act", () => {
     const v = evaluate(config, "skip", { roles: [] });
     expect(v.ok).toBe(false);
-    expect(v.notes).toEqual([NOTE_ALONE, "it's their own song", "60% of listeners vote to skip"]);
+    expect(v.notes).toEqual([NOTE_ALONE, "ownSong", "voteSkip"]);
   });
 
   it("fills missing groups with safe defaults", () => {

@@ -7,6 +7,7 @@
  */
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import { useGuildLive } from "@/lib/dash/live";
 import type { CommandName, CommandResult, Group, Me, Track } from "@/lib/dash/types";
 import { useToast } from "../Toast";
@@ -18,16 +19,7 @@ export type PlayerGroup = "play" | "playback" | "skip" | "queue" | "volume" | "e
 
 export const PLAYER_GROUPS: PlayerGroup[] = ["playback", "skip", "queue", "volume", "effects", "loop_autoplay", "stop_leave", "play"];
 
-export const GROUP_LABEL: Record<PlayerGroup, string> = {
-  play: "Adding songs",
-  playback: "Pause and seek",
-  skip: "Skip",
-  queue: "Queue changes",
-  volume: "Volume",
-  effects: "Effects",
-  loop_autoplay: "Loop and autoplay",
-  stop_leave: "Stop",
-};
+/** Each group's label is `player.groups.<group>`. */
 
 export interface Gate {
   ok: boolean;
@@ -36,11 +28,21 @@ export interface Gate {
 
 export const OPEN: Gate = { ok: true };
 
-/** What the member may do, from /me. Unknown yet = allowed; the server still decides. */
-export function gateOf(me: Me | null, group: Group): Gate {
+/**
+ * What the member may do, from /me. Unknown yet = allowed; the server still decides.
+ * `fallback` is the reason shown when the server gives none (`player.gate.noRoles`).
+ */
+export function gateOf(me: Me | null, group: Group, fallback: string): Gate {
   const g = me?.groups?.[group];
   if (!g || g.ok) return OPEN;
-  return { ok: false, reason: g.reason || "Your roles don't allow this on this server." };
+  return { ok: false, reason: g.reason || fallback };
+}
+
+/** `gateOf` with the translated fallback reason. */
+export function useGateOf(me: Me | null): (group: Group) => Gate {
+  const t = useTranslations("player");
+  const fallback = t("gate.noRoles");
+  return useCallback((group: Group) => gateOf(me, group, fallback), [me, fallback]);
 }
 
 /** Props that mark a standard Button as locked without hiding why (tooltip + note). */
@@ -66,7 +68,8 @@ export function playQuery(t: { url: string; title: string; author: string }): st
   return /^https?:\/\//i.test(t.url) ? t.url : `${t.title} ${t.author}`;
 }
 
-const SOURCES: Record<string, string> = {
+/** Brand names stay as they are; the generic sources are translated (`player.source.*`). */
+const SOURCES: Record<string, string | { generic: "audioFile" | "link" }> = {
   youtube: "YouTube",
   youtube_music: "YouTube Music",
   youtubemusic: "YouTube Music",
@@ -76,38 +79,42 @@ const SOURCES: Record<string, string> = {
   apple_music: "Apple Music",
   applemusic: "Apple Music",
   deezer: "Deezer",
-  attachment: "Audio file",
-  file: "Audio file",
-  arbitrary: "Link",
+  attachment: { generic: "audioFile" },
+  file: { generic: "audioFile" },
+  arbitrary: { generic: "link" },
 };
 
-export function sourceLabel(source?: string): string | null {
+export function sourceLabel(source: string | undefined, generic: (id: "audioFile" | "link") => string): string | null {
   if (!source) return null;
-  return SOURCES[source.toLowerCase()] ?? source.charAt(0).toUpperCase() + source.slice(1);
+  const known = SOURCES[source.toLowerCase()];
+  if (typeof known === "string") return known;
+  if (known) return generic(known.generic);
+  return source.charAt(0).toUpperCase() + source.slice(1);
 }
 
 /** Send a command to one stage; a refusal becomes an error toast carrying the reason. */
 export function useControl(instance: number) {
   const { send } = useGuildLive();
   const toast = useToast();
+  const t = useTranslations("player.control");
   return useCallback(
-    async (command: CommandName, params: Record<string, unknown> = {}, failTitle = "That didn't work"): Promise<CommandResult> => {
+    async (command: CommandName, params: Record<string, unknown> = {}, failTitle?: string): Promise<CommandResult> => {
       let r: CommandResult;
       try {
         r = await send(instance, command, params);
       } catch (e) {
-        r = { success: false, error: e instanceof Error ? e.message : "Network error" };
+        r = { success: false, error: e instanceof Error ? e.message : t("networkError") };
       }
       if (!r.success) {
         toast.push({
           tone: "error",
-          title: failTitle,
-          detail: r.reason || r.error || r.message || "The bot didn't take the command. Try again in a moment.",
+          title: failTitle ?? t("failed"),
+          detail: r.reason || r.error || r.message || t("notTaken"),
         });
       }
       return r;
     },
-    [send, instance, toast],
+    [send, instance, toast, t],
   );
 }
 
@@ -211,6 +218,7 @@ export function ConfirmInline({
   unavailable?: string | false | null;
   size?: "sm" | "md";
 }) {
+  const t = useTranslations("player");
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -287,7 +295,7 @@ export function ConfirmInline({
         {confirmLabel}
       </Button>
       <Button ref={cancelRef} variant="ghost" size={size} onClick={cancel}>
-        Cancel
+        {t("cancel")}
       </Button>
     </div>
   );

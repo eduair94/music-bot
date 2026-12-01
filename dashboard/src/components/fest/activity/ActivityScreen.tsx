@@ -7,17 +7,17 @@
  * requesters, sources, what played recently, and what changed on the
  * dashboard. The period switch scopes everything above the logs.
  */
-import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { demoActivity, isDemo } from "@/lib/dash/demo";
 import { useActivity, useAudit, useHistory } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
-import { fmtCount } from "@/lib/dash/format";
 import type { Activity } from "@/lib/dash/types";
 import { useTour } from "../../onboarding/tours/useTour";
 import { Button, cx } from "../ui";
-import { fmtDay } from "./chart";
 import { DailyChart } from "./DailyChart";
+import { useDashFormat } from "./format";
 import { HourStrip } from "./HourStrip";
 import { ChangeLog, RecentTable } from "./Logs";
 import { SourcesBar, TopRequesters, TopTracks } from "./Rankings";
@@ -26,6 +26,8 @@ import { instancesIn } from "./stages";
 type Days = 7 | 30;
 
 export function ActivityScreen() {
+  const t = useTranslations("activity");
+  const fmt = useDashFormat();
   const { fleet, guildId } = useGuildLive();
   const [days, setDays] = useState<Days>(30);
   const activity = useActivity(days);
@@ -50,15 +52,16 @@ export function ActivityScreen() {
   const showBots = bots.size > 1;
   const stale = !demo && activity.loading && Boolean(data);
   const range = data?.daily.length
-    ? `${fmtDay(data.daily[0].date, { day: "numeric", month: "short" })} – ${fmtDay(data.daily.at(-1)!.date, { day: "numeric", month: "short" })}`
+    ? `${fmt.day(data.daily[0].date, { day: "numeric", month: "short" })} – ${fmt.day(data.daily.at(-1)!.date, { day: "numeric", month: "short" })}`
     : "";
 
   return (
     <div className="pb-24">
       <div className="flex flex-wrap items-end gap-x-5 gap-y-3 px-4 pb-3 pt-4 sm:px-6">
-        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">Activity</h1>
+        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">{t("title")}</h1>
         <p className="pb-1 text-[15px] text-ink-2">
-          {fleet?.guild.name ?? "This server"} · last {days} days{now && range ? <span className="text-ink-3"> · {range}</span> : null}
+          {t("subtitle", { server: fleet?.guild.name ?? t("thisServer"), days })}
+          {now && range ? <span className="text-ink-3"> · {range}</span> : null}
         </p>
         <div className="ml-auto pb-1">
           <Period value={days} onChange={setDays} />
@@ -68,10 +71,10 @@ export function ActivityScreen() {
       <div className="border-t-2 border-ink px-4 sm:px-6">
         {activity.error && !data ? (
           <div className="py-12">
-            <p className="bill text-[34px]">Activity didn&apos;t load</p>
-            <p className="mt-2 max-w-prose text-[15px] text-ink-2">{activity.error}. Try again in a moment.</p>
+            <p className="bill text-[34px]">{t("loadErrorTitle")}</p>
+            <p className="mt-2 max-w-prose text-[15px] text-ink-2">{t("loadErrorBody", { error: activity.error })}</p>
             <Button variant="ink" className="mt-4" onClick={() => void activity.reload()}>
-              Try again
+              {t("tryAgain")}
             </Button>
           </div>
         ) : !data || now === null ? (
@@ -83,19 +86,19 @@ export function ActivityScreen() {
               <NoPlays days={days} guildId={fleet?.guild.id} />
             ) : (
               <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-12">
-                <Block title="Plays per day" className="lg:col-span-8" data-tour="activity.daily">
+                <Block title={t("blocks.playsPerDay")} className="lg:col-span-8" data-tour="activity.daily">
                   <DailyChart daily={data.daily} byInstance={data.totals.byInstance} />
                 </Block>
-                <Block title="Sources" className="lg:col-span-4">
+                <Block title={t("blocks.sources")} className="lg:col-span-4">
                   <SourcesBar sources={data.sources} />
                 </Block>
-                <Block title="Plays by hour" className="lg:col-span-12">
+                <Block title={t("blocks.playsByHour")} className="lg:col-span-12">
                   <HourStrip hours={data.hours} />
                 </Block>
-                <Block title="Top tracks" className="lg:col-span-7" data-tour="activity.top">
+                <Block title={t("blocks.topTracks")} className="lg:col-span-7" data-tour="activity.top">
                   <TopTracks items={data.topTracks} showBots={showBots} />
                 </Block>
-                <Block title="Top requesters" className="lg:col-span-5">
+                <Block title={t("blocks.topRequesters")} className="lg:col-span-5">
                   <TopRequesters items={data.topRequesters} />
                 </Block>
               </div>
@@ -105,7 +108,7 @@ export function ActivityScreen() {
 
         {now !== null ? (
           <div className="grid grid-cols-1 gap-x-10 lg:grid-cols-12" data-tour="activity.logs">
-            <Block title="Recently played" className="lg:col-span-8">
+            <Block title={t("blocks.recentlyPlayed")} className="lg:col-span-8">
               {history.error && !history.data ? (
                 <Inline error={history.error} onRetry={() => void history.reload()} />
               ) : history.data ? (
@@ -114,7 +117,7 @@ export function ActivityScreen() {
                 <Lines />
               )}
             </Block>
-            <Block title="Dashboard changes" className="lg:col-span-4">
+            <Block title={t("blocks.dashboardChanges")} className="lg:col-span-4">
               {audit.error && !audit.data ? (
                 <Inline error={audit.error} onRetry={() => void audit.reload()} />
               ) : audit.data ? (
@@ -131,8 +134,9 @@ export function ActivityScreen() {
 }
 
 function Period({ value, onChange }: { value: Days; onChange: (d: Days) => void }) {
+  const t = useTranslations("activity");
   return (
-    <div role="group" aria-label="Period" data-tour="activity.period" className="inline-flex rounded-[4px] border border-ink p-0.5">
+    <div role="group" aria-label={t("period")} data-tour="activity.period" className="inline-flex rounded-[4px] border border-ink p-0.5">
       {([7, 30] as Days[]).map((d) => (
         <button
           key={d}
@@ -144,36 +148,35 @@ function Period({ value, onChange }: { value: Days; onChange: (d: Days) => void 
             value === d ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
           )}
         >
-          {d} days
+          {t("periodDays", { days: d })}
         </button>
       ))}
     </div>
   );
 }
 
-function listening(ms: number): { value: string; unit: string } {
-  const minutes = Math.round(ms / 60000);
-  if (minutes < 120) return { value: fmtCount(minutes), unit: minutes === 1 ? "minute listened" : "minutes listened" };
-  return { value: fmtCount(Math.round(minutes / 60)), unit: "hours listened" };
-}
-
 /** The period's numbers, set like the footer line of a festival bill. */
 function Headline({ totals, days }: { totals: Activity["totals"]; days: Days }) {
-  const l = listening(totals.listeningMs);
+  const t = useTranslations("activity");
+  const fmt = useDashFormat();
+  const minutes = Math.round(totals.listeningMs / 60000);
+  const hours = Math.round(minutes / 60);
   const items = [
-    { value: fmtCount(totals.plays), unit: totals.plays === 1 ? "play" : "plays" },
-    l,
-    { value: fmtCount(totals.requesters), unit: totals.requesters === 1 ? "requester" : "requesters" },
-    { value: fmtCount(totals.skips), unit: totals.skips === 1 ? "skip" : "skips" },
+    { id: "plays", value: fmt.count(totals.plays), unit: t("playsUnit", { count: totals.plays }) },
+    minutes < 120
+      ? { id: "listening", value: fmt.count(minutes), unit: t("units.minutes", { count: minutes }) }
+      : { id: "listening", value: fmt.count(hours), unit: t("units.hours", { count: hours }) },
+    { id: "requesters", value: fmt.count(totals.requesters), unit: t("units.requesters", { count: totals.requesters }) },
+    { id: "skips", value: fmt.count(totals.skips), unit: t("units.skips", { count: totals.skips }) },
   ];
   return (
     <dl
-      aria-label={`Totals for the last ${days} days`}
+      aria-label={t("totalsLabel", { days })}
       className="grid grid-cols-2 gap-x-4 gap-y-3 border-b border-ink py-4 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-4 sm:gap-y-1"
     >
       {items.map((it, i) => (
         <div
-          key={it.unit}
+          key={it.id}
           className={cx(
             "flex items-baseline gap-2",
             i > 0 && "sm:before:mr-2 sm:before:text-[22px] sm:before:leading-none sm:before:text-ink-3 sm:before:content-['·']",
@@ -213,19 +216,18 @@ function Block({
 }
 
 function NoPlays({ days, guildId }: { days: Days; guildId?: string }) {
+  const t = useTranslations("activity.noPlays");
   return (
     <div className="grid items-end gap-6 border-b border-rule py-10 md:grid-cols-[minmax(0,1fr)_minmax(0,28rem)]">
       <div>
-        <p className="bill text-[40px]">No plays in the last {days} days</p>
-        <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">
-          Once someone plays music with Bypass in this server, the days, hours, top tracks and requesters fill in here.
-        </p>
+        <p className="bill text-[40px]">{t("title", { days })}</p>
+        <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">{t("body")}</p>
         {guildId ? (
           <Link
             href={`/servers/${guildId}`}
             className="mt-5 inline-flex h-10 items-center rounded-[4px] bg-ink px-4 text-sm font-semibold text-stock hover:bg-ink-2"
           >
-            Start music from the Fleet
+            {t("cta")}
           </Link>
         ) : null}
       </div>
@@ -236,12 +238,17 @@ function NoPlays({ days, guildId }: { days: Days; guildId?: string }) {
 }
 
 function Inline({ error, onRetry }: { error: string; onRetry: () => void }) {
+  const t = useTranslations("activity");
   return (
     <p className="py-6 text-[14px] text-ink-2">
-      Couldn&apos;t load this: {error}.{" "}
-      <button type="button" onClick={onRetry} className="font-semibold text-ink underline underline-offset-2">
-        Try again
-      </button>
+      {t.rich("inlineError", {
+        error,
+        retry: (chunks) => (
+          <button type="button" onClick={onRetry} className="font-semibold text-ink underline underline-offset-2">
+            {chunks}
+          </button>
+        ),
+      })}
     </p>
   );
 }
@@ -257,8 +264,9 @@ function Lines() {
 }
 
 function Skeleton() {
+  const t = useTranslations("activity");
   return (
-    <div aria-busy="true" aria-label="Loading activity">
+    <div aria-busy="true" aria-label={t("loading")}>
       <div className="flex gap-6 border-b border-ink py-5">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="h-9 w-32 animate-pulse rounded-[4px] bg-ink/10" />

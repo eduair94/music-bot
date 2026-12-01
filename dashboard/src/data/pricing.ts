@@ -6,67 +6,91 @@
  * Founder price and spots come from shared/links.ts (the Patreon tier).
  * "Studio" is a waitlist only: nothing to buy yet.
  *
+ * The English text here is what the assistant reads. The site renders the
+ * translated copy from messages/en/landing.json (landing.pricing.tiers.<id>,
+ * features by `featureIds`), which must say the same (pricing.test.ts checks).
+ *
  * Imports are relative (no "@/") so vitest can load this file without aliases.
  */
 
 import { FOUNDER_PRICE_USD, FOUNDER_SPOTS } from "../../../shared/links";
 import { LANGUAGE_COUNT, PATREON_URL } from "../lib/site";
 
+export type PricingTierId = "free" | "founder" | "studio";
+
 export interface PricingTier {
+  /** Stable key of the translated copy: landing.pricing.tiers.<id>. */
+  id: PricingTierId;
   name: string;
   price: string;
   period?: string;
   description: string;
   features: string[];
+  /** Key of each entry of `features`, same order: landing.pricing.tiers.<id>.features.<key>. */
+  featureIds: string[];
   highlighted?: boolean;
   cta: string;
   ctaLink: string;
 }
 
+/** Feature lines by key; `features` and `featureIds` are both read from these, so they stay in step. */
+const FEATURES = {
+  free: {
+    youtube: "Play music from YouTube",
+    queue: "Queue management",
+    controls: "Basic playback controls",
+    volume: "Volume control",
+    lyrics: "Lyrics display",
+    languages: `${LANGUAGE_COUNT} languages`,
+  },
+  founder: {
+    allFree: "All Free features",
+    mode247: "24/7 mode — bot stays in channel",
+    quality: "Maximum audio quality (256kbps)",
+    noLimit: "No song duration limit",
+    vote: "Vote on new features",
+    role: "Exclusive Founder role",
+    support: "Direct support channel",
+  },
+  studio: {
+    multiServer: "Multi-server support",
+    customInstance: "Custom bot instance",
+    prioritySupport: "Priority support",
+    more: "More features coming",
+  },
+} satisfies Record<PricingTierId, Record<string, string>>;
+
+function lines(id: PricingTierId): Pick<PricingTier, "features" | "featureIds"> {
+  return { features: Object.values(FEATURES[id]), featureIds: Object.keys(FEATURES[id]) };
+}
+
 export const PRICING_TIERS: PricingTier[] = [
   {
+    id: "free",
     name: "Free",
     price: "$0",
     description: "Everything a server needs to press play",
-    features: [
-      "Play music from YouTube",
-      "Queue management",
-      "Basic playback controls",
-      "Volume control",
-      "Lyrics display",
-      `${LANGUAGE_COUNT} languages`,
-    ],
+    ...lines("free"),
     cta: "Add to Discord",
     ctaLink: "/invite?ref=site-pricing",
   },
   {
+    id: "founder",
     name: "Founder",
     price: `$${FOUNDER_PRICE_USD}`,
     period: "/month",
     description: `Limited to ${FOUNDER_SPOTS} spots — price locked forever`,
-    features: [
-      "All Free features",
-      "24/7 mode — bot stays in channel",
-      "Maximum audio quality (256kbps)",
-      "No song duration limit",
-      "Vote on new features",
-      "Exclusive Founder role",
-      "Direct support channel",
-    ],
+    ...lines("founder"),
     highlighted: true,
     cta: "Become a Founder",
     ctaLink: PATREON_URL,
   },
   {
+    id: "studio",
     name: "Studio",
     price: "$3.50+",
     description: "Future premium tiers",
-    features: [
-      "Multi-server support",
-      "Custom bot instance",
-      "Priority support",
-      "More features coming",
-    ],
+    ...lines("studio"),
     cta: "Join the waitlist",
     ctaLink: PATREON_URL,
   },

@@ -6,6 +6,7 @@
  * Authored motion: the pass swings in once from -8° on its lanyard and
  * settles (700 ms, ease-out). Reduced motion: it simply hangs there.
  */
+import { useTranslations } from "next-intl";
 
 const CSS = `
 @keyframes pass-swing {
@@ -22,9 +23,11 @@ const CSS = `
 }
 `;
 
-export function PremiumPass({ price, spots }: { price: number; spots: number }) {
+/** `price` arrives formatted for the locale ("$3", "3 US$"). */
+export function PremiumPass({ price, spots }: { price: string; spots: number }) {
+  const t = useTranslations("account.premium.pass");
   return (
-    <figure className="pass-swing @container relative mx-auto w-full max-w-[22rem]" aria-label={`Founder pass: $${price} a month, ${spots} spots`}>
+    <figure className="pass-swing @container relative mx-auto w-full max-w-[22rem]" aria-label={t("label", { price, spots })}>
       <style>{CSS}</style>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
@@ -42,10 +45,13 @@ export function PremiumPass({ price, spots }: { price: number; spots: number }) 
       >
         <p className="bill text-[14.5cqw] leading-[0.86]">Founder</p>
         <p className="mt-[3cqw] flex items-baseline gap-[1.6cqw]">
-          <span className="clock text-[16cqw] leading-[0.8]">${price}</span>
-          <span className="text-[4.4cqw] font-semibold leading-tight">a month</span>
+          {t.rich("price", {
+            price,
+            amount: (chunks) => <span className="clock text-[16cqw] leading-[0.8]">{chunks}</span>,
+            per: (chunks) => <span className="text-[4.4cqw] font-semibold leading-tight">{chunks}</span>,
+          })}
         </p>
-        <p className="mt-[3.4cqw] text-[3.6cqw] font-bold uppercase tracking-[0.1em]">{spots} spots · Patreon</p>
+        <p className="mt-[3.4cqw] text-[3.6cqw] font-bold uppercase tracking-[0.1em]">{t("spots", { spots })}</p>
       </div>
     </figure>
   );

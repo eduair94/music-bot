@@ -2,7 +2,20 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { PRESET_IDS, PRESET_SETTINGS } from "../../../../../shared/quickSetup";
-import { SECTIONS, recommendationPreset, recommendedFor, recommendedValues, resetToRecommended, same, type SectionId } from "./model";
+import messages from "../../../../messages/en/settings.json";
+import {
+  fmtSeconds,
+  LANGUAGES,
+  SECTIONS,
+  recommendationPreset,
+  recommendedFor,
+  recommendedValues,
+  resetToRecommended,
+  same,
+  stageColourKey,
+  validate,
+  type SectionId,
+} from "./model";
 
 const sectionKeys = (id: SectionId) => SECTIONS.find((s) => s.id === id)!.keys;
 
@@ -147,7 +160,8 @@ describe("settings field help", () => {
 
   it("gives every field a non-empty hint", () => {
     for (const row of rows) {
-      const label = /label="([^"]+)"/.exec(row)?.[1] ?? row.slice(0, 60);
+      const m = /label=(?:"([^"]+)"|{t("([^"]+)")})/.exec(row);
+      const label = m?.[1] ?? m?.[2] ?? row.slice(0, 60);
       expect(/\shint=(?:"[^"]*\S[^"]*"|\{)/.test(row), label).toBe(true);
     }
   });
@@ -157,5 +171,54 @@ describe("settings field help", () => {
       const row = rows.find((r) => r.includes(`recommended={rec("${key}")}`));
       expect(row, key).toBeTruthy();
     }
+  });
+});
+
+describe("labels live in the settings catalog", () => {
+  it("has a title, intro and save labels for every section", () => {
+    for (const { id } of SECTIONS) {
+      expect(messages.sections[id], id).toBeTruthy();
+      expect(messages.intro[id], id).toBeTruthy();
+      expect(messages.save.button[id], id).toBeTruthy();
+      expect(messages.save.failed[id], id).toBeTruthy();
+    }
+  });
+
+  it("words every inline problem validate() reports", () => {
+    const bad = (values: Record<string, unknown>) => (k: string) => values[k];
+    const cases: [SectionId, Record<string, unknown>][] = [
+      ["playback", { defaultVolume: 120, maxVolume: 150, maxQueueSize: 0, voteSkipPercentage: 0, maxSongDuration: -60 }],
+      ["playback", { defaultVolume: 80, maxVolume: 50, maxQueueSize: "x", voteSkipPercentage: 50, maxSongDuration: "x" }],
+      ["voice", { autoLeaveTimeout: 5, stay247: { enabled: true, voiceChannelId: null } }],
+      ["look", { embedColor: "red" }],
+    ];
+    const seen = new Set<string>();
+    for (const [id, values] of cases) {
+      for (const issue of Object.values(validate(id, bad(values)))) {
+        seen.add(issue.key);
+        expect(messages.errors[issue.key], issue.key).toBeTruthy();
+      }
+    }
+    expect(seen.size).toBe(Object.keys(messages.errors).length);
+    expect(validate("playback", bad({ defaultVolume: 80, maxVolume: 50, maxQueueSize: 10, voteSkipPercentage: 50, maxSongDuration: 0 })).maxVolume).toEqual({
+      key: "maxBelowDefault",
+      values: { volume: 80 },
+    });
+  });
+
+  it("names waits by duration key", () => {
+    expect(fmtSeconds(30)).toEqual({ key: "seconds", values: { count: 30 } });
+    expect(fmtSeconds(300)).toEqual({ key: "minutes", values: { count: 5 } });
+    expect(fmtSeconds(3600)).toEqual({ key: "hour" });
+    expect(fmtSeconds(150)).toEqual({ key: "minutesSeconds", values: { min: 2, sec: 30 } });
+    for (const sec of [30, 300, 3600, 150]) expect(messages.voice.duration[fmtSeconds(sec).key]).toBeTruthy();
+  });
+
+  it("names every stage colour and every bot language", () => {
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8, 9]) expect(messages.stages.colour[stageColourKey(n)], String(n)).toBeTruthy();
+    expect(stageColourKey(1)).toBe("red");
+    expect(stageColourKey(9)).toBe("none");
+    const names = messages.look.languageNames as Record<string, string>;
+    for (const l of LANGUAGES) expect(names[l.code], l.code).toBe(l.english);
   });
 });

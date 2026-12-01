@@ -12,10 +12,13 @@
  */
 
 import BrandMark from "@/components/common/BrandMark";
+import { SPOTIFY_PROVIDER_HOST } from "@/lib/site";
+import { useTranslations } from "next-intl";
 
 type ButtonStyle = "secondary" | "primary" | "danger";
 
-const BUTTON_ROWS: { label: string; name: string; style?: ButtonStyle }[][] = [
+/** Emoji buttons; the last row's words are translated (landing.nowPlaying.buttons). */
+const BUTTON_ROWS: { label: string; name: string; style?: ButtonStyle; word?: "lyrics" | "save" }[][] = [
   [
     { label: "⏮️", name: "previous" },
     { label: "⏸️", name: "pause", style: "primary" },
@@ -31,8 +34,8 @@ const BUTTON_ROWS: { label: string; name: string; style?: ButtonStyle }[][] = [
     { label: "♾️", name: "autoplay" },
   ],
   [
-    { label: "🎤 Lyrics", name: "lyrics" },
-    { label: "💾 Save", name: "save" },
+    { label: "🎤", name: "lyrics", word: "lyrics" },
+    { label: "💾", name: "save", word: "save" },
   ],
 ];
 
@@ -44,9 +47,6 @@ const BUTTON_STYLES: Record<ButtonStyle, string> = {
 
 // progressBar(151_000, 227_000, 18): 11 filled, the knob, 6 empty.
 const PROGRESS = `${"━".repeat(11)}●${"─".repeat(6)}`;
-
-const DESCRIPTION =
-  "A Bypass player panel in Discord: Midnight City by M83, two and a half minutes in, sent as Opus at 256 kbps, with buttons for previous, pause, skip, stop, queue, loop, shuffle, volume, autoplay, lyrics and save.";
 
 function Code({ children }: { children: React.ReactNode }) {
   return (
@@ -86,16 +86,17 @@ function Thumbnail() {
 }
 
 export default function NowPlayingMock() {
+  const t = useTranslations("landing.nowPlaying");
   return (
     <div
       role="img"
-      aria-label={DESCRIPTION}
+      aria-label={t("description")}
       className="@container overflow-hidden rounded-xl border border-white/10 bg-[#313338] text-[0.9375rem] leading-snug text-[#dbdee1] shadow-[0_32px_64px_-24px_rgba(0,0,0,0.85)]"
     >
       {/* Channel bar */}
       <div className="flex h-12 items-center gap-2 border-b border-black/30 px-4">
         <span className="text-xl leading-none text-[#80848e]">#</span>
-        <span className="font-semibold text-[#f2f3f5]">music</span>
+        <span className="font-semibold text-[#f2f3f5]">{t("channel")}</span>
       </div>
 
       <div className="px-4 pb-5 pt-4">
@@ -106,9 +107,11 @@ export default function NowPlayingMock() {
             aria-hidden="true"
           />
           <span className="h-4 w-4 rounded-full bg-[#c27c0e]" />
-          <span className="font-medium text-[#f2f3f5]/90">maya</span>
-          <span>used</span>
-          <span className="text-[#00a8fc]">/nowplaying</span>
+          {t.rich("used", {
+            name: "maya",
+            user: (chunks) => <span className="font-medium text-[#f2f3f5]/90">{chunks}</span>,
+            command: (chunks) => <span className="text-[#00a8fc]">{chunks}</span>,
+          })}
         </div>
 
         <div className="mt-1 flex gap-4">
@@ -122,18 +125,25 @@ export default function NowPlayingMock() {
               <span className="rounded-[3px] bg-[#5865f2] px-1 text-[0.625rem] font-semibold leading-[0.9375rem] text-white">
                 APP
               </span>
-              <span className="ml-1 text-xs text-[#949ba4]">Today at 21:14</span>
+              <span className="ml-1 text-xs text-[#949ba4]">{t("timestamp", { time: "21:14" })}</span>
             </div>
 
             {/* Components V2 container: amber accent (DEFAULT_ACCENT), thumbnail as the section accessory */}
             <div className="mt-1.5 max-w-[32rem] rounded-lg border-l-4 border-[#f8aa2a] bg-[#2b2d31] p-4">
               <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4">
                 <div className="min-w-0">
-                  <div className="text-xs text-[#949ba4]">▶ Now playing</div>
+                  <div className="text-xs text-[#949ba4]">{t("nowPlaying")}</div>
                   <div className="mt-1 text-lg font-bold leading-tight text-[#00a8fc]">Midnight City</div>
                   <div className="mt-1 text-[0.875rem]">
-                    M83 · <Code>3:47</Code> · requested by{" "}
-                    <span className="rounded-[3px] bg-[#5865f2]/30 px-0.5 font-medium text-[#c9cdfb]">@maya</span>
+                    {t.rich("meta", {
+                      artist: "M83",
+                      length: "3:47",
+                      user: "maya",
+                      code: (chunks) => <Code>{chunks}</Code>,
+                      mention: (chunks) => (
+                        <span className="rounded-[3px] bg-[#5865f2]/30 px-0.5 font-medium text-[#c9cdfb]">{chunks}</span>
+                      ),
+                    })}
                   </div>
                 </div>
                 <div className="hidden pt-0.5 @min-[30rem]:block">
@@ -144,10 +154,13 @@ export default function NowPlayingMock() {
               <p className="mt-2 text-[0.875rem] [overflow-wrap:anywhere]">
                 <Code>2:31</Code> <span className="tracking-[-0.06em]">{PROGRESS}</span> <Code>3:47</Code>
               </p>
-              <p className="mt-0.5 text-[0.875rem]">🔊 Volume 80% · 🎚️ Opus 256 kbps</p>
-              <p className="mt-0.5 text-xs text-[#949ba4]">Up next: Wait (+13 more)</p>
+              <p className="mt-0.5 text-[0.875rem]">{t("state")}</p>
+              <p className="mt-0.5 text-xs text-[#949ba4]">{t("upNext", { title: "Wait", count: "13" })}</p>
               <p className="mt-0.5 text-xs text-[#949ba4]">
-                ⚡ Powered by <span className="text-[#00a8fc]">spotify.checkleaked.cc</span>
+                {t.rich("poweredBy", {
+                  host: SPOTIFY_PROVIDER_HOST,
+                  link: (chunks) => <span className="text-[#00a8fc]">{chunks}</span>,
+                })}
               </p>
 
               <div className="my-3 h-px bg-white/10" aria-hidden="true" />
@@ -155,12 +168,12 @@ export default function NowPlayingMock() {
               <div className="space-y-2">
                 {BUTTON_ROWS.map((row, i) => (
                   <div key={i} className="flex flex-wrap gap-2 @max-[30rem]:gap-1.5">
-                    {row.map(({ label, name, style = "secondary" }) => (
+                    {row.map(({ label, name, style = "secondary", word }) => (
                       <span
                         key={name}
                         className={`inline-flex h-8 min-w-[2.75rem] items-center justify-center whitespace-nowrap rounded-lg px-3 text-sm font-medium text-white @max-[30rem]:min-w-[2.5rem] @max-[30rem]:px-2 ${BUTTON_STYLES[style]}`}
                       >
-                        {label}
+                        {word ? `${label} ${t(`buttons.${word}`)}` : label}
                       </span>
                     ))}
                   </div>

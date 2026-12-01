@@ -16,7 +16,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
  * into the HTML, so only these subtrees are serialized into the page (keeps the RSC
  * payload, and with it the LCP, small). Keep client-read strings under `*.client`.
  */
-const CLIENT_NAMESPACES = ["common", "notFound", "assistant", "landing.client", "commandsData.client", "alternatives.client", "legal.client"] as const;
+const CLIENT_NAMESPACES = ["common", "notFound", "assistant", "feedback", "landing.client", "commandsData.client", "alternatives.client", "legal.client"] as const;
 
 export default async function LandingLayout({
   children,

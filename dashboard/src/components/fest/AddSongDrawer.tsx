@@ -5,6 +5,7 @@
  * idle bot, the voice channel it should open in. Opens from the top-bar search,
  * the "/" key, or any "fest:add-song" event (detail.instance preselects a stage).
  */
+import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link2, Loader2, Plus, Search, X } from "lucide-react";
 import { useGuildMeta } from "@/lib/dash/hooks";
@@ -20,6 +21,7 @@ export function AddSongDrawer() {
   const { fleet, me, send } = useGuildLive();
   const { data: meta } = useGuildMeta();
   const toast = useToast();
+  const t = useTranslations("dash.addSong");
   const [open, setOpen] = useState(false);
   const [instance, setInstance] = useState<number | null>(null);
   const [channel, setChannel] = useState("");
@@ -89,7 +91,7 @@ export function AddSongDrawer() {
       if (seq !== reqSeq.current) return;
       setSearching(false);
       if (!r.success) {
-        setSearchError(r.reason || r.error || "Search failed");
+        setSearchError(r.reason || r.error || t("searchFailed"));
         setResults([]);
       } else {
         setSearchError(null);
@@ -97,7 +99,7 @@ export function AddSongDrawer() {
       }
     }, 350);
     return () => clearTimeout(id);
-  }, [query, open, instance, send]);
+  }, [query, open, instance, send, t]);
 
   const add = async (q: string, label: string, track?: Track) => {
     if (!instance) return;
@@ -107,10 +109,10 @@ export function AddSongDrawer() {
     setAdding(null);
     const s = stage(instance);
     if (r.success) {
-      toast.push({ title: `${label} → ${target?.name ?? "Bypass"}`, detail: idle && vc ? `Opening in ${vc.name}` : r.message, color: s.color });
+      toast.push({ title: t("added", { label, stage: target?.name ?? "Bypass" }), detail: idle && vc ? t("openingIn", { channel: vc.name }) : r.message, color: s.color });
       if (URL_RE.test(q)) setQuery("");
     } else {
-      toast.push({ tone: "error", title: "Couldn't add that song", detail: r.reason || r.error });
+      toast.push({ tone: "error", title: t("addFailed"), detail: r.reason || r.error });
     }
   };
 
@@ -119,22 +121,22 @@ export function AddSongDrawer() {
   const isUrl = URL_RE.test(query.trim());
 
   return (
-    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Add to the bill">
-      <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/35 animate-[stub-in_200ms_ease-out]" />
+    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={t("title")}>
+      <button type="button" aria-label={t("close")} onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/35 animate-[stub-in_200ms_ease-out]" />
       <aside
         className="absolute inset-x-0 bottom-0 flex max-h-[92dvh] flex-col rounded-t-[6px] border-t border-ink bg-stock shadow-[0_-12px_40px_-16px_rgb(21_21_21/0.45)] sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[min(30rem,100vw)] sm:rounded-none sm:border-l sm:border-t-0 sm:shadow-[-16px_0_40px_-20px_rgb(21_21_21/0.45)]"
         style={{ animation: "stub-in 320ms cubic-bezier(0.16,1,0.3,1)" }}
       >
         <div className="flex items-center gap-3 border-b border-rule px-5 py-4" style={{ boxShadow: `inset 0 6px 0 ${s.color}` }}>
-          <h2 className="bill text-[30px]">Add to the bill</h2>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Close" className="ml-auto rounded-[4px] p-2 hover:bg-ink/[0.07]">
+          <h2 className="bill text-[30px]">{t("title")}</h2>
+          <button type="button" onClick={() => setOpen(false)} aria-label={t("close")} className="ml-auto rounded-[4px] p-2 hover:bg-ink/[0.07]">
             <X size={18} />
           </button>
         </div>
 
         <div className="space-y-4 px-5 py-4">
           <fieldset>
-            <legend className="mb-2 text-[13px] font-semibold text-ink-2">Stage</legend>
+            <legend className="mb-2 text-[13px] font-semibold text-ink-2">{t("stage")}</legend>
             <div className="flex flex-wrap gap-2">
               {stages.map((st) => {
                 const c = stage(st.instance);
@@ -153,7 +155,7 @@ export function AddSongDrawer() {
                     <span aria-hidden className="h-3 w-3 shrink-0 rounded-[2px]" style={{ background: c.color }} />
                     <span className="font-semibold">{st.name}</span>
                     <span className={cx("text-xs", active ? "text-stock/70" : "text-ink-3")}>
-                      {st.playback?.isConnected ? st.playback.voiceChannelName : "idle"}
+                      {st.playback?.isConnected ? st.playback.voiceChannelName : t("idle")}
                     </span>
                   </button>
                 );
@@ -164,7 +166,7 @@ export function AddSongDrawer() {
           {idle ? (
             <div>
               <label htmlFor="add-vc" className="mb-2 block text-[13px] font-semibold text-ink-2">
-                Opens in voice channel
+                {t("voiceChannel")}
               </label>
               <Select id="add-vc" value={channel} onChange={(e) => setChannel(e.target.value)}>
                 {(meta?.voiceChannels ?? []).map((v) => (
@@ -182,7 +184,7 @@ export function AddSongDrawer() {
               e.preventDefault();
               const q = query.trim();
               if (!q) return;
-              if (isUrl) void add(q, "Link");
+              if (isUrl) void add(q, t("link"));
               else if (results[0]) void add(`${results[0].url}`, results[0].title, results[0]);
               else void add(q, q);
             }}
@@ -193,12 +195,12 @@ export function AddSongDrawer() {
               ref={inputRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Song, artist, or a YouTube / Spotify / SoundCloud link"
-              aria-label="Search songs or paste a link"
+              placeholder={t("placeholder")}
+              aria-label={t("searchLabel")}
               className="h-12 w-full rounded-[4px] border-2 border-ink bg-paper pl-9 pr-24 text-[15px] placeholder:text-ink-3 focus:outline-none"
             />
             <Button type="submit" variant="ink" size="sm" className="absolute right-2 top-1/2 -translate-y-1/2" disabled={!query.trim() || Boolean(adding)}>
-              {isUrl ? "Add link" : "Add"}
+              {isUrl ? t("addLink") : t("add")}
             </Button>
           </form>
         </div>
@@ -206,7 +208,7 @@ export function AddSongDrawer() {
         <div className="min-h-0 flex-1 overflow-y-auto border-t border-rule">
           {searching ? (
             <p className="flex items-center gap-2 px-5 py-4 text-sm text-ink-2">
-              <Loader2 size={16} className="animate-spin" /> Searching…
+              <Loader2 size={16} className="animate-spin" /> {t("searching")}
             </p>
           ) : searchError ? (
             <p className="px-5 py-4 text-sm text-now">{searchError}</p>
@@ -231,9 +233,9 @@ export function AddSongDrawer() {
                     variant="outline"
                     onClick={() => void add(r.url && r.url !== "#" ? r.url : `${r.title} ${r.author}`, r.title, r)}
                     busy={adding === r.title}
-                    aria-label={`Add ${r.title}`}
+                    aria-label={t("addTrack", { title: r.title })}
                   >
-                    <Plus size={14} /> Add
+                    <Plus size={14} /> {t("add")}
                   </Button>
                 </li>
               ))}
@@ -243,7 +245,7 @@ export function AddSongDrawer() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/dash/setlist.webp" alt="" width={160} height={160} className="h-36 w-36 -rotate-3 object-contain" />
               <p className="mt-3 max-w-xs text-sm text-ink-2">
-                Type at least two letters to search, or paste a link. Press <kbd className="rounded-[3px] border border-ink/25 px-1">Enter</kbd> to add the first result.
+                {t.rich("hint", { kbd: (chunks) => <kbd className="rounded-[3px] border border-ink/25 px-1">{chunks}</kbd> })}
               </p>
             </div>
           )}

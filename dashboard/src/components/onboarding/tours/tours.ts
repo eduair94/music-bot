@@ -1,7 +1,8 @@
 /**
  * The tour registry: which elements each page's tour points at, in order.
  * A step's `target` is the value of a `data-tour` attribute on the page
- * (`<page>.<id>`); the copy lives in ../tourStrings.ts. Every tour ends on
+ * (`<page>.<id>`); its copy is `onboarding.tours.<page>.<id>` (title, body) in
+ * messages/en/onboarding.json, translated when the tour starts. Every tour ends on
  * ASSISTANT_STEP, which points at the assistant bubble when it is on screen
  * and sits in the middle of the page when it is not.
  *
@@ -10,14 +11,24 @@
  * `useTour("<page>", { dataReady })` from the page once its data has loaded.
  */
 
-import { ASSISTANT_COPY, TOUR_COPY, type TourCopy } from "../tourStrings";
+import type onboarding from "../../../../messages/en/onboarding.json";
 
 export const TOUR_PAGES = ["servers", "fleet", "player", "permissions", "settings", "activity"] as const;
 
 export type TourPage = (typeof TOUR_PAGES)[number];
 
+type TourCopy = (typeof onboarding)["tours"];
+
+/** A `data-tour` value with copy: `assistant`, or `<page>.<id>` for an id under `tours.<page>`. */
+export type TourTarget = "assistant" | { [P in TourPage]: `${P}.${keyof TourCopy[P] & string}` }[TourPage];
+
 export interface TourStep {
-  /** The `data-tour` value of the element the step points at. */
+  /** The `data-tour` value of the element the step points at; also its copy's key under `onboarding.tours`. */
+  target: TourTarget;
+}
+
+/** A step as the popover shows it: the copy already translated. */
+export interface ShownStep {
   target: string;
   title: string;
   body: string;
@@ -26,15 +37,15 @@ export interface TourStep {
 /** `data-tour` on the assistant bubble (components/assistant/AssistantDock.tsx). */
 export const ASSISTANT_TARGET = "assistant";
 
-export const ASSISTANT_STEP: TourStep = Object.freeze({ target: ASSISTANT_TARGET, ...ASSISTANT_COPY });
+export const ASSISTANT_STEP: TourStep = Object.freeze({ target: ASSISTANT_TARGET });
 
-const step = (target: string, copy: TourCopy): TourStep => ({ target, title: copy.title, body: copy.body });
+const step = (target: Exclude<TourTarget, "assistant">): TourStep => ({ target });
 
 export const TOURS: Record<TourPage, TourStep[]> = {
   servers: [
-    step("servers.list", TOUR_COPY.servers.list),
-    step("servers.stages", TOUR_COPY.servers.stages),
-    step("servers.invite", TOUR_COPY.servers.invite),
+    step("servers.list"),
+    step("servers.stages"),
+    step("servers.invite"),
     ASSISTANT_STEP,
   ],
   // Width-specific targets come in pairs, because only the first match for a target is looked at (a
@@ -43,39 +54,39 @@ export const TOURS: Record<TourPage, TourStep[]> = {
   // is the wide side list and `settings.chips` the phone chips (hidden from lg up). Whichever is
   // hidden is skipped, so each width sees its own version.
   fleet: [
-    step("fleet.stages", TOUR_COPY.fleet.stages),
-    step("fleet.rows", TOUR_COPY.fleet.rows),
-    step("fleet.now", TOUR_COPY.fleet.now),
-    step("fleet.set", TOUR_COPY.fleet.set),
-    step("fleet.invite", TOUR_COPY.fleet.invite),
+    step("fleet.stages"),
+    step("fleet.rows"),
+    step("fleet.now"),
+    step("fleet.set"),
+    step("fleet.invite"),
     ASSISTANT_STEP,
   ],
   player: [
-    step("player.tabs", TOUR_COPY.player.tabs),
-    step("player.deck", TOUR_COPY.player.deck),
-    step("player.seek", TOUR_COPY.player.seek),
-    step("player.queue", TOUR_COPY.player.queue),
-    step("player.add", TOUR_COPY.player.add),
+    step("player.tabs"),
+    step("player.deck"),
+    step("player.seek"),
+    step("player.queue"),
+    step("player.add"),
     ASSISTANT_STEP,
   ],
   permissions: [
-    step("permissions.matrix", TOUR_COPY.permissions.matrix),
-    step("permissions.djs", TOUR_COPY.permissions.djs),
-    step("permissions.check", TOUR_COPY.permissions.check),
+    step("permissions.matrix"),
+    step("permissions.djs"),
+    step("permissions.check"),
     ASSISTANT_STEP,
   ],
   settings: [
-    step("settings.nav", TOUR_COPY.settings.nav),
-    step("settings.chips", TOUR_COPY.settings.chips),
-    step("settings.field", TOUR_COPY.settings.field),
-    step("settings.stages", TOUR_COPY.settings.stages),
+    step("settings.nav"),
+    step("settings.chips"),
+    step("settings.field"),
+    step("settings.stages"),
     ASSISTANT_STEP,
   ],
   activity: [
-    step("activity.period", TOUR_COPY.activity.period),
-    step("activity.daily", TOUR_COPY.activity.daily),
-    step("activity.top", TOUR_COPY.activity.top),
-    step("activity.logs", TOUR_COPY.activity.logs),
+    step("activity.period"),
+    step("activity.daily"),
+    step("activity.top"),
+    step("activity.logs"),
     ASSISTANT_STEP,
   ],
 };

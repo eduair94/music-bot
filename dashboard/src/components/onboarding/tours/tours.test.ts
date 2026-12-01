@@ -2,7 +2,12 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { ASSISTANT_STEP, ASSISTANT_TARGET, TOUR_PAGES, TOURS } from "./tours";
+import { englishT } from "../strings";
+import { ASSISTANT_STEP, ASSISTANT_TARGET, TOUR_PAGES, TOURS, type TourStep } from "./tours";
+
+/** A step's English copy, as the popover shows it (`onboarding.tours.<target>`). */
+const copy = (s: TourStep) => ({ target: s.target, title: englishT(`tours.${s.target}.title`), body: englishT(`tours.${s.target}.body`) });
+const shown = (page: (typeof TOUR_PAGES)[number]) => TOURS[page].map(copy);
 
 /** Every `data-tour="…"` literal in the dashboard's .tsx files. */
 function dataTourLiterals(dir: string, found = new Set<string>()): Set<string> {
@@ -42,7 +47,7 @@ describe("tour registry", () => {
 
   it("gives every step a non-empty title and body", () => {
     for (const page of filled) {
-      for (const step of TOURS[page]) {
+      for (const step of shown(page)) {
         expect(step.title.trim(), `${page} ${step.target}`).toBeTruthy();
         expect(step.body.trim(), `${page} ${step.target}`).toBeTruthy();
       }
@@ -51,7 +56,7 @@ describe("tour registry", () => {
 
   it("keeps each step to one plain sentence", () => {
     for (const page of filled) {
-      for (const { target, body } of TOURS[page]) {
+      for (const { target, body } of shown(page)) {
         // A sentence ends at . ! or ? before a capital or the end ("press the ? button" does not count).
         expect(body.match(/[.!?](\s+[A-Z]|$)/g)?.length, `${page} ${target}: ${body}`).toBe(1);
         expect(body.trim().length, `${page} ${target}`).toBeLessThanOrEqual(220);
@@ -81,12 +86,12 @@ describe("tour registry", () => {
   });
 
   it("offers the assistant on the handoff step", () => {
-    expect(ASSISTANT_STEP.title).toBe("Still stuck? Ask the assistant");
+    expect(copy(ASSISTANT_STEP).title).toBe("Still stuck? Ask the assistant");
   });
 
   it("names the replay button on the handoff step instead of a key to press", () => {
-    expect(ASSISTANT_STEP.body).toMatch(/\? button at the top/);
-    expect(ASSISTANT_STEP.body).not.toMatch(/press \?/i);
+    expect(copy(ASSISTANT_STEP).body).toMatch(/\? button at the top/);
+    expect(copy(ASSISTANT_STEP).body).not.toMatch(/press \?/i);
   });
 
   it("keeps two page steps that can show at 400 px and at desktop width", () => {
@@ -101,7 +106,7 @@ describe("tour registry", () => {
   });
 
   it("teaches the Fleet bill: stages are bots, the red NOW line, a block is a song, adding a bot", () => {
-    const text = TOURS.fleet.map((s) => `${s.title} ${s.body}`).join(" ").toLowerCase();
+    const text = shown("fleet").map((s) => `${s.title} ${s.body}`).join(" ").toLowerCase();
     expect(text).toMatch(/stage/);
     expect(text).toMatch(/bot/);
     expect(text).toMatch(/red line/);
@@ -114,13 +119,13 @@ describe("tour registry", () => {
   it("explains the word 'bill' (the page says \"Add to the bill\") in the first step at either width", () => {
     // fleet.stages opens the tour at desktop width, fleet.rows at 400 px.
     for (const target of ["fleet.stages", "fleet.rows"]) {
-      const step = TOURS.fleet.find((s) => s.target === target)!;
+      const step = shown("fleet").find((s) => s.target === target)!;
       expect(step.body, target).toMatch(/\bbill\b/i);
     }
   });
 
   it("never calls a block a 'set', a word the page doesn't show", () => {
-    const text = TOURS.fleet.map((s) => `${s.title} ${s.body}`).join(" ").toLowerCase();
+    const text = shown("fleet").map((s) => `${s.title} ${s.body}`).join(" ").toLowerCase();
     expect(text).not.toMatch(/\bcalls a set\b|\ba set\b/);
   });
 });

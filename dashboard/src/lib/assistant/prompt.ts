@@ -43,6 +43,8 @@ export interface TurnContext {
   signedIn: boolean;
   displayName: string | null;
   guild: { id: string; name: string; botConnected: boolean } | null;
+  /** English name of the page's language ("Spanish"), when the browser sent one. */
+  language?: string;
 }
 
 /**
@@ -63,5 +65,7 @@ export function contextMessage(ctx: TurnContext): string {
       ? `Current server: id ${q(ctx.guild.id)}, name ${q(ctx.guild.name)}, Bypass ${ctx.guild.botConnected ? "connected" : "not connected"} there`
       : "Current server: none"
   );
+  // From a fixed list (LOCALE_INFO), never visitor text.
+  if (ctx.language) lines.push(`Page language: ${ctx.language}. Reply in ${ctx.language} unless the visitor writes in another language.`);
   return lines.join("\n");
 }

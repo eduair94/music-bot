@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { useCallback } from "react";
 
 type DocWithVT = Document & { startViewTransition?: (cb: () => void | Promise<void>) => unknown };
@@ -8,7 +8,8 @@ type DocWithVT = Document & { startViewTransition?: (cb: () => void | Promise<vo
 /**
  * Client navigation wrapped in a View Transition when the browser supports it,
  * so elements sharing a `view-transition-name` morph between pages
- * (the stage on the bill becomes the player header).
+ * (the stage on the bill becomes the player header). The locale-aware router
+ * keeps the visitor's language prefix (/es/servers/...).
  */
 export function useTransitionNav() {
   const router = useRouter();

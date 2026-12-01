@@ -7,8 +7,9 @@
  * can change it.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { ArrowRight, Lock } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { isDemo } from "@/lib/dash/demo";
 import { useGuildMeta, useGuildSave, usePermissions } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
@@ -19,14 +20,20 @@ import { useToast } from "../Toast";
 import { Button } from "../ui";
 import { MemberCheck } from "./MemberCheck";
 import type { CheckSubject } from "./MemberCheck";
-import { configKey, describeChanges, normalize, pickableRoles, whoCanChange } from "./model";
+import { configKey, describeChanges, formatList, normalize, pickableRoles, whoCanChange } from "./model";
+import type { Change } from "./model";
 import { SaveBar } from "./SaveBar";
 import { DjRoles, HouseRules, SectionHead } from "./Sections";
 import { StampMatrix } from "./StampMatrix";
 
 type SaveResult = { ok?: boolean; config?: PermissionConfig } | PermissionConfig | null;
 
+/** Thrown when the server answers `ok: false`; shown as the translated `saveRejected`. */
+class RejectedError extends Error {}
+
 export function PermissionsEditor() {
+  const t = useTranslations("permissions");
+  const locale = useLocale();
   const { guildId, fleet, me } = useGuildLive();
   const perms = usePermissions();
   const meta = useGuildMeta();
@@ -58,11 +65,24 @@ export function PermissionsEditor() {
   const canEdit = Boolean(me?.groups.settings?.ok) && !memberView;
   const readOnly = !canEdit;
   const dirty = Boolean(base && draft && configKey(base) !== configKey(draft));
-  const changes = useMemo(() => (base && draft && dirty ? describeChanges(base, draft) : []), [base, draft, dirty]);
+  const changeText = useCallback(
+    (c: Change): string => {
+      switch (c.kind) {
+        case "mode":
+          return t("changes.mode", { group: t(`groups.${c.group}.name`), mode: t(`modes.${c.mode}.name`) });
+        case "exceptions":
+          return t("changes.exceptions", { group: t(`groups.${c.group}.name`) });
+        default:
+          return t(`changes.${c.kind}`);
+      }
+    },
+    [t],
+  );
+  const changes = useMemo(() => (base && draft && dirty ? describeChanges(base, draft).map(changeText) : []), [base, draft, dirty, changeText]);
 
   const roles = useMemo(() => pickableRoles(meta.data?.roles ?? [], guildId), [meta.data, guildId]);
   const roleById = useMemo(() => new Map((meta.data?.roles ?? []).map((r) => [r.id, r])), [meta.data]);
-  const rolesUnavailable = meta.error ? "Couldn't load this server's roles. Reload the page to try again." : !meta.data ? "Loading roles…" : null;
+  const rolesUnavailable = meta.error ? t("rolesLoadError") : !meta.data ? t("rolesLoading") : null;
 
   // Members we can name: whoever requested something on the bill, and you.
   const known = useMemo(() => {
@@ -106,23 +126,23 @@ export function PermissionsEditor() {
     setSaveError(null);
     try {
       const res = await save<SaveResult>("permissions", "PUT", draft);
-      if (res && "ok" in res && res.ok === false) throw new Error("the server did not accept these rules");
+      if (res && "ok" in res && res.ok === false) throw new RejectedError();
       const fromServer = res && "config" in res && res.config ? res.config : res && "groups" in res ? res : draft;
       const next = normalize(fromServer as PermissionConfig);
-      const what = describeChanges(base, next);
+      const what = describeChanges(base, next).map(changeText);
       lastBase.current = next;
       perms.setData(next);
       setDraft(next);
       toast.push({
-        title: "Permissions saved",
-        detail: what.length ? `${what.slice(0, 3).join(" · ")}${what.length > 3 ? ` · ${what.length - 3} more` : ""}` : undefined,
+        title: t("saved"),
+        detail: what.length ? `${what.slice(0, 3).join(" · ")}${what.length > 3 ? ` · ${t("more", { count: what.length - 3 })}` : ""}` : undefined,
       });
     } catch (e) {
-      setSaveError(e instanceof Error ? e.message : "something went wrong");
+      setSaveError(e instanceof RejectedError ? t("saveRejected") : e instanceof Error ? e.message : t("saveFailed"));
     } finally {
       setSaving(false);
     }
-  }, [draft, base, saving, readOnly, save, perms, toast]);
+  }, [draft, base, saving, readOnly, save, perms, toast, t, changeText]);
 
   // Ctrl/Cmd+S saves; leaving with unsaved changes asks first.
   useEffect(() => {
@@ -145,7 +165,14 @@ export function PermissionsEditor() {
     };
   }, [dirty, commit]);
 
-  const roleName = (id: string) => roleById.get(id)?.name ?? "deleted role";
+  const roleName = (id: string) => roleById.get(id)?.name ?? t("deletedRoleInline");
+  const whoText = (c: PermissionConfig): string => {
+    const { mode, roleIds } = whoCanChange(c);
+    if (mode === "everyone") return t("whoCanChange.anyone");
+    const roles = formatList(locale, roleIds.map((id) => `@${roleName(id)}`));
+    if (mode === "dj") return roleIds.length ? t("whoCanChange.djsAnd", { roles }) : t("whoCanChange.djs");
+    return roleIds.length ? t("whoCanChange.adminsAnd", { roles }) : t("whoCanChange.admins");
+  };
   const counts = draft
     ? GROUPS.reduce((acc, g) => ({ ...acc, [draft.groups[g].mode]: (acc[draft.groups[g].mode] ?? 0) + 1 }), {} as Partial<Record<RuleMode, number>>)
     : {};
@@ -154,17 +181,17 @@ export function PermissionsEditor() {
     <div className="px-4 pb-32 sm:px-6">
       {/* Title row */}
       <div className="flex flex-wrap items-end gap-x-5 gap-y-2 pb-3 pt-4">
-        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">Permissions</h1>
+        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">{t("title")}</h1>
         {draft ? (
           readOnly ? (
             <p className="flex items-center gap-1.5 pb-1 text-[15px] text-ink-2">
               <Lock size={15} className="shrink-0" aria-hidden />
-              {me ? `Read-only. ${whoCanChange(base ?? draft, roleName)}` : "Checking your access…"}
+              {me ? t("readOnly", { who: whoText(base ?? draft) }) : t("checkingAccess")}
             </p>
           ) : (
             <p className="pb-1 text-[15px] text-ink-2">
               {fleet?.guild.name ? `${fleet.guild.name} · ` : ""}
-              {counts.everyone ?? 0} open to everyone · {counts.dj ?? 0} for DJs · {counts.admins ?? 0} admins only
+              {t("counts", { everyone: counts.everyone ?? 0, dj: counts.dj ?? 0, admins: counts.admins ?? 0 })}
             </p>
           )
         ) : null}
@@ -173,13 +200,13 @@ export function PermissionsEditor() {
       {!draft ? (
         perms.error ? (
           <div className="mt-6 max-w-xl border-t-2 border-ink pt-5">
-            <p className="text-[15px] text-ink-2">Couldn&apos;t load this server&apos;s permissions: {perms.error}.</p>
+            <p className="text-[15px] text-ink-2">{t("loadError", { error: perms.error })}</p>
             <Button variant="ink" className="mt-4" onClick={() => void perms.reload()}>
-              Try again
+              {t("tryAgain")}
             </Button>
           </div>
         ) : (
-          <div aria-busy="true" aria-label="Loading permissions" className="mt-4 grid gap-10 xl:grid-cols-12">
+          <div aria-busy="true" aria-label={t("loading")} className="mt-4 grid gap-10 xl:grid-cols-12">
             <div className="space-y-2 xl:col-span-8">
               <div className="h-28 animate-pulse rounded-[4px] bg-ink/[0.07]" />
               {Array.from({ length: 6 }, (_, i) => (
@@ -193,10 +220,8 @@ export function PermissionsEditor() {
         <div className="grid gap-x-12 xl:grid-cols-12">
           <div className="min-w-0 xl:col-span-8">
             <section aria-labelledby="perm-who" className="mt-6">
-              <SectionHead id="perm-who" title="Who can do what">
-                {readOnly
-                  ? "The wristband each action needs. Exceptions let specific roles and members in, or keep them out."
-                  : "Stamp the wristband each action needs. Exceptions let specific roles and members in, or keep them out."}
+              <SectionHead id="perm-who" title={t("who.title")}>
+                {readOnly ? t("who.introRead") : t("who.introEdit")}
               </SectionHead>
               <StampMatrix
                 config={draft}
@@ -223,12 +248,12 @@ export function PermissionsEditor() {
 
             {/* Which channels each bot may serve sits with its home channel in Settings. */}
             <p className="mt-16 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-y border-rule py-3.5 text-[14px] text-ink-2">
-              <span>Home channels, and the voice channels each bot may serve, are set per stage in Settings.</span>
+              <span>{t("stagesNote")}</span>
               <Link
                 href={`/servers/${guildId}/settings#stages`}
                 className="inline-flex items-center gap-1 font-semibold text-ink underline underline-offset-2 hover:no-underline"
               >
-                Settings › Stages <ArrowRight size={14} aria-hidden className="self-center" />
+                {t("stagesLink")} <ArrowRight size={14} aria-hidden className="self-center" />
               </Link>
             </p>
           </div>

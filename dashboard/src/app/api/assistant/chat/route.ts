@@ -1,4 +1,5 @@
 import { auth } from "@/auth";
+import { LOCALE_INFO } from "@/i18n/locales";
 import { isSameOrigin } from "@/lib/admin/guards";
 import { runAgentTurn, type AgentResult } from "@/lib/assistant/agent";
 import { checkTurnLimits, clientIp } from "@/lib/assistant/limits";
@@ -32,7 +33,7 @@ function toolInfo(name: string): { kind: ToolKind; label: string } {
 
 /**
  * POST /api/assistant/chat — one assistant turn as Server-Sent Events.
- * Body: `{ messages: [{role, content}...], context: { path } }` (see validate.ts).
+ * Body: `{ messages: [{role, content}...], context: { path, locale? } }` (see validate.ts).
  * Refusals before the stream opens are JSON: 503 disabled / budget_exhausted /
  * busy, 403 cross-origin, 400 invalid, 429 rate_limited. After that every
  * outcome is an event (sse.ts), and the turn is logged without message text.
@@ -91,7 +92,8 @@ export async function POST(request: Request) {
       }
       result = await runAgentTurn({
         history: messages,
-        context: contextMessage(turn),
+        // The page's language rides along in the per-turn context, so the cached system prompt stays the same.
+        context: contextMessage(context.locale ? { ...turn, language: LOCALE_INFO[context.locale].english } : turn),
         model,
         // Each call gets its own context; its emit is the stream's, which goes quiet once the client leaves.
         runTool: (name, input, toolSignal) => runTool(name, input, { user, currentGuildId, emit, signal: toolSignal }, deps),

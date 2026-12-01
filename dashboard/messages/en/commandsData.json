@@ -1,1 +1,888 @@
-{}
+{
+  "client": {
+    "categories": {
+      "All": {
+        "name": "All",
+        "description": "Every command Bypass answers to"
+      },
+      "Music": {
+        "name": "Music",
+        "description": "Start playback from YouTube, Spotify, SoundCloud, or a file"
+      },
+      "Queue": {
+        "name": "Queue",
+        "description": "Reorder, trim, and inspect what plays next"
+      },
+      "Controls": {
+        "name": "Controls",
+        "description": "Transport, volume, seeking, and loops"
+      },
+      "Filters": {
+        "name": "Filters",
+        "description": "Audio effects that stack on the live stream"
+      },
+      "Info": {
+        "name": "Info",
+        "description": "What is playing, lyrics, history, and stats"
+      },
+      "Utility": {
+        "name": "Utility",
+        "description": "Help, latency, and invite links"
+      },
+      "Settings": {
+        "name": "Settings",
+        "description": "Server configuration for admins"
+      },
+      "Premium": {
+        "name": "Premium",
+        "description": "Patreon linking and premium configuration"
+      }
+    },
+    "commands": {
+      "play": "Play from YouTube, Spotify, SoundCloud, Apple Music or Deezer; results appear as you type",
+      "playSpotify": "Search and play music from Spotify",
+      "playFile": "Play an uploaded audio file",
+      "search": "Search and pick from multiple results",
+      "playnext": "Play a track next, or start playback if nothing is on",
+      "playnow": "Play a track right away, skipping the current one",
+      "radio": "Start an endless station from one song",
+      "charts": "Play today’s Spotify Top 50 (up to 100) or Viral 50 of any of 72 countries, or Global",
+      "aiPlaylist": "AI DJ: describe a mood or occasion and get a playlist that starts playing",
+      "aiRadio": "AI DJ: endless radio that keeps to your description",
+      "guessStart": "Guess-the-song game in your voice channel, from 30-second previews",
+      "guessStop": "Stop the guess-the-song game",
+      "queue": "View the current queue with pagination",
+      "infoQueue": "Queue length, total duration, and contributors",
+      "infoNextup": "Preview the next five tracks in the queue",
+      "skip": "Skip the current song",
+      "jump": "Jump to a position in the queue",
+      "voteskip": "Start a vote to skip the current track",
+      "previous": "Play the previous track from history",
+      "remove": "Remove one or more songs from the queue by position",
+      "queuemanageRemoverange": "Remove a range of tracks from the queue",
+      "queuemanageRemovelast": "Remove the last N tracks from the queue",
+      "queuemanageRemovedupes": "Remove every duplicate track from the queue",
+      "queuemanageRemoveuser": "Remove every track a user queued",
+      "queuemanageRemoveabsent": "Remove tracks from users who are not in voice",
+      "move": "Move a track to a new position",
+      "queuemanageSwap": "Swap the positions of two tracks",
+      "shuffle": "Shuffle the queue",
+      "queuemanageReverse": "Reverse the queue order",
+      "queuemanageSort": "Sort the queue by title or duration",
+      "clear": "Clear every track from the queue",
+      "pause": "Pause the current track",
+      "resume": "Resume paused playback",
+      "stop": "Stop playback and clear the queue",
+      "volume": "Show or set the playback volume",
+      "seek": "Seek to a specific time in the track",
+      "rewind": "Rewind the track by a number of seconds (10 by default)",
+      "replay": "Replay the current track from the start",
+      "loop": "Repeat off, this song, or the whole queue",
+      "autoplay": "Keep playing related songs when the queue ends",
+      "mode247": "Stay in the voice channel around the clock, also after restarts",
+      "join": "Bring the bot into your voice channel",
+      "leave": "Disconnect the bot from the voice channel",
+      "effectsBassboost": "Bass boost on the live stream; level Off removes it",
+      "effectsNightcore": "Nightcore effect (faster and higher pitch)",
+      "effectsVaporwave": "Vaporwave effect (slower and lower pitch)",
+      "effects8d": "8D audio that rotates the sound around you",
+      "effectsTremolo": "Tremolo effect (wavering volume)",
+      "effectsVibrato": "Vibrato effect (wavering pitch)",
+      "effectsKaraoke": "Karaoke effect that reduces vocals",
+      "effectsDistortion": "Heavy, loud distortion effect",
+      "effectsLofi": "Lo-fi effect (slightly slower, lower, and wider)",
+      "effectsHaas": "Haas effect for a wider stereo image",
+      "effectsSurrounding": "Surround sound effect",
+      "effectsPulsator": "Pulsator effect that pulses the sound between ears",
+      "effectsReverse": "Play the track’s audio backwards",
+      "effectsList": "List the active effects",
+      "effectsClear": "Remove every active effect",
+      "nowplaying": "Bring the live player with its buttons to the bottom of the chat",
+      "infoSong": "Details for the playing track: artist, length, requester, and source",
+      "lyrics": "Lyrics for what’s playing or any song, also in DMs",
+      "songinfo": "Spotify plays, monthly listeners, BPM, key, writers, producers and next concert for any song",
+      "statsHistory": "Recently played tracks",
+      "history": "Songs played in this server lately, optionally only one member’s requests",
+      "grab": "Send the current track info to your DMs",
+      "vote": "Vote for the bot and unlock 24/7 and studio quality for 12 hours",
+      "statsBot": "Bot statistics and performance",
+      "statsSession": "This session’s queue size, total length, and loop mode",
+      "statsLeaderboard": "Who queued the most tracks in the current queue",
+      "infoAbout": "About Bypass: servers, uptime, and versions",
+      "help": "List every command with a description",
+      "ping": "Check bot latency",
+      "statsUptime": "How long the bot has been online",
+      "invite": "Get the link to add Bypass to another server",
+      "dashboard": "Get the link to the web dashboard",
+      "feedback": "Send the team an idea, a bug report or kind words",
+      "infoSupport": "Get an invite to the support server",
+      "infoFaq": "Answers to common questions",
+      "setup": "Quick setup in about a minute: who controls the music, the DJ role, the language and where commands work. Undo for 7 days",
+      "language": "Pick the server language, or let each member use their own",
+      "settingsView": "Show the current server settings",
+      "settingsDjrole": "Pick the DJ role allowed to control music",
+      "settingsAdminrole": "Pick the role allowed to change settings",
+      "settingsVolume": "Set the default and maximum volume",
+      "settingsQueue": "Set the queue size limit and block duplicates",
+      "settingsBehavior": "Announcements, auto-leave, and leave timeout",
+      "settingsVoicechannels": "Restrict the bot to specific voice channels",
+      "settingsTextchannels": "Restrict commands to specific text channels",
+      "settingsLogchannel": "Pick the channel for now-playing and bot logs",
+      "settingsBlacklist": "Block, unblock, or list users barred from the bot",
+      "settingsLanguage": "Pick the bot language for this server",
+      "settingsEmbedcolor": "Custom accent color for bot embeds",
+      "settingsStats": "Music statistics for this server",
+      "settingsReset": "Reset every setting to default",
+      "premiumLink": "Link this server to your Patreon account",
+      "premiumUnlink": "Unlink this server from your Patreon account",
+      "premiumStatus": "Premium status for this server",
+      "premiumList": "Every server linked to your Patreon account",
+      "premiumConfig": "Set this server’s premium bitrate and bot identity",
+      "patreonStatus": "Your Patreon status and benefits",
+      "patreonSync": "Refresh your Patreon benefits",
+      "patreonInfo": "How Patreon benefits and linking work",
+      "perksView": "What the Free and Founder tiers include",
+      "perksUser": "The premium perks on your account"
+    },
+    "args": {
+      "songOrUrl": "song or URL",
+      "onOff": "on/off",
+      "loopModes": "off|track|queue",
+      "languageOrAuto": "language|auto"
+    }
+  },
+  "index": {
+    "title": "Commands",
+    "ogTitle": "Bypass Commands",
+    "description": "Browse all {count} Bypass slash commands: play music from YouTube and Spotify, manage the queue, apply audio filters, fetch lyrics, and configure your server."
+  },
+  "page": {
+    "breadcrumb": "Commands",
+    "optionTypes": {
+      "text": "Text",
+      "boolean": "True/False",
+      "integer": "Whole number",
+      "file": "File",
+      "choice": "Choice",
+      "member": "Member"
+    },
+    "required": "required",
+    "optional": "optional",
+    "choices": "Choices: <list>{values}</list>",
+    "autocomplete": "Discord suggests values as you type.",
+    "subcommandsOf": "Subcommands of {command}",
+    "optionsOf": "Options of {command}",
+    "subcommand": "Subcommand",
+    "option": "Option",
+    "whatItDoes": "What it does",
+    "noOptions": "<cmd>{command}</cmd> has no options: type it and send.",
+    "addToDiscord": "Add to Discord",
+    "subcommands": "Subcommands",
+    "options": "Options",
+    "examples": "Examples",
+    "whoCanUse": "Who can use it",
+    "adminTools": "Admins can also turn a command off for members without Manage Server (`/commanddisable`), keep commands to some text channels (`/settings textchannels`), and block members from the bot (`/settings blacklist`).",
+    "premium": "Premium",
+    "limits": "Limits",
+    "dashboard": "On the web dashboard",
+    "openDashboard": "Open the dashboard",
+    "atAGlance": "{command} at a glance",
+    "syntax": "Syntax",
+    "freeToAdd": "Bypass is free to add. You need the Manage Server permission on the server you pick.",
+    "related": "Related commands",
+    "browseAll": "Browse all {count} commands"
+  },
+  "docs": {
+    "247": {
+      "title": "/247 command: keep the music bot in voice 24/7",
+      "description": "How Bypass 24/7 mode works: /247 keeps the bot in your voice channel around the clock and after restarts. Who can turn it on and what Premium it needs.",
+      "summary": "Keep Bypass in its voice channel around the clock, also after restarts.",
+      "intro": {
+        "0": "By default Bypass leaves a voice channel when the queue ends or everyone else leaves, after the server’s idle timeout (5 minutes unless an admin changes it). `/247` turns that off: the bot stays in its channel when the music stops and when the channel empties, and it rejoins the same channel after a restart.",
+        "1": "Turning 24/7 on needs Premium for the member who runs it: the Founder tier, a support-server boost, or a vote on a bot list, which unlocks it for 12 hours. 24/7 keeps running on that member’s access. Bypass checks it every 15 minutes, and when it has run out, 24/7 switches off and the bot posts a note in the channel where it was turned on."
+      },
+      "options": {
+        "enabled": "True turns 24/7 on, False turns it off. Leave it out to switch it."
+      },
+      "examples": {
+        "0": "From the voice channel Bypass should keep: turns 24/7 on if it was off, and Bypass stays there. If you aren’t in a voice channel, it keeps the one it is already in.",
+        "1": "Turns 24/7 off. Bypass leaves after the idle timeout, or right away if nothing is playing or queued."
+      },
+      "permissions": {
+        "0": "It needs the Manage Server permission by default (set on the command in Discord, where admins can change who may use it under Server Settings, Integrations).",
+        "1": "Bypass won’t take 24/7 to your channel while it is playing for people in another one.",
+        "2": "Turning 24/7 off never needs Premium."
+      },
+      "premium": "Needed to turn it on: the Founder tier, a support-server boost, or an active vote (12 hours per vote, see `/vote`).",
+      "limits": {
+        "0": "One 24/7 channel per bot.",
+        "1": "If the member who turned it on loses Founder, stops boosting or their vote expires, 24/7 turns off at the next check (every 15 minutes) or at the next restart.",
+        "2": "While 24/7 is on, the Stop button on the player clears the music but the bot stays in the channel."
+      },
+      "dashboard": "The Voice section of the dashboard settings shows whether 24/7 is on and in which channel. Turning it on or off is done with `/247` in Discord."
+    },
+    "play": {
+      "title": "/play command: play music in a Discord voice channel",
+      "description": "How the Bypass /play command works: search by name or paste a YouTube, Spotify, SoundCloud, Apple Music or Deezer link, play next, and server limits.",
+      "summary": "Play a song, a link or a playlist in your voice channel.",
+      "intro": {
+        "0": "`/play` is the main way to start music with Bypass. Join a voice channel, type `/play`, and give it a song name or a link. If nothing is playing, the song starts right away. If something is, the song goes to the end of the queue and the reply tells you its position.",
+        "1": "Names are searched on YouTube unless you pick SoundCloud as the source. While you type, Discord shows up to nine YouTube results with the channel and length of each, so you can choose the exact video instead of trusting the top hit. The first suggestion is always your own text as a plain search. With the box empty, the suggestions are the song playing now and the ones played before it in this session.",
+        "2": "Links from YouTube, YouTube Music, Spotify, SoundCloud, Apple Music and Deezer are played as pasted. `/playnext` is `/play` with next:True, and `/playnow` plays a song at once by skipping the current one."
+      },
+      "options": {
+        "song": "A song name to search for, or a link. Suggestions appear as you type; a link is played as it is.",
+        "next": "True puts the song, or every song of a playlist, right after the one playing instead of at the end of the queue. With nothing playing, it starts right away.",
+        "source": "Where a typed name is searched. YouTube when left out. Links ignore it. With SoundCloud, the suggestions only repeat your text."
+      },
+      "examples": {
+        "0": "Searches YouTube. Pick one of the suggested videos, or choose the first suggestion to play the top result.",
+        "1": "Queues the songs of a YouTube playlist, up to the room left in the queue. The reply shows the playlist name and how many songs were added.",
+        "2": "Queues the album’s songs right after the current one, in album order. Apple Music and Deezer songs are matched to YouTube to play.",
+        "3": "Searches SoundCloud instead of YouTube and plays the first result."
+      },
+      "permissions": {
+        "0": "Everyone can add songs by default. It follows the server’s \"Add songs\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. The same rule covers `/search`, `/play_file`, `/radio` and adding songs from the dashboard. A DJ role set with `/settings djrole` alone does not restrict it.",
+        "1": "You need to be in a voice channel, and Bypass needs the View Channel, Connect and Speak permissions there.",
+        "2": "If Bypass is already playing for people in another voice channel, it refuses and names that channel: join it to add songs. If it sits idle in an empty channel, it moves to yours."
+      },
+      "premium": "Not needed. Members with Premium (the Founder tier or a support-server boost) can queue songs longer than the server’s song length limit.",
+      "limits": {
+        "0": "Queue size: 100 songs by default; admins can set 1 to 1000 with `/settings queue`. A full queue refuses new songs, and a playlist only fills the space that is left.",
+        "1": "Song length: no limit by default. When an admin sets one on the dashboard, longer songs are refused and playlists leave them out.",
+        "2": "Duplicates: with Block duplicates on (`/settings queue`), a single song that is already playing or waiting is refused. Playlists are not checked.",
+        "3": "Voice channels: admins can keep Bypass to some voice channels with `/settings voicechannels`.",
+        "4": "It does not work while a guess-the-song game is running in the server.",
+        "5": "Cooldown: 2 seconds per member."
+      },
+      "dashboard": "The web dashboard has an Add song panel: search or paste a link, pick which Bypass bot plays it and, for an idle bot, the voice channel it should join."
+    },
+    "search": {
+      "title": "/search command: pick songs from YouTube results",
+      "description": "Search YouTube from Discord with the Bypass /search command and pick one or more results from a menu. How it differs from /play and who can use it.",
+      "summary": "Search YouTube and pick one or more results to queue.",
+      "intro": {
+        "0": "`/search` looks a song up on YouTube and shows you up to ten results before anything plays. Each result lists its title, channel and length, and a menu under the list lets you pick the ones you want. The list is only visible to you, so it doesn’t fill the channel.",
+        "1": "Pick one result to play it, or select several and they are queued in the order you picked them. Use it when the top hit isn’t the version you want, or to take a few songs from one search. For a single song, the suggestions in `/play` do the same job in one step."
+      },
+      "options": {
+        "query": "What to search for on YouTube."
+      },
+      "examples": {
+        "0": "Shows up to 10 YouTube results, privately, with a menu to pick from.",
+        "1": "Select three results in the menu and all three are queued, in the order you picked them. The menu is replaced by the titles you chose."
+      },
+      "permissions": {
+        "0": "Each pick goes through the same checks as `/play`: you need to be in a voice channel Bypass can join, and the server’s \"Add songs\" rule applies (everyone by default).",
+        "1": "Only the member who searched can use the menu."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "YouTube only.",
+        "1": "Results are kept for about 10 minutes and are cleared when the bot restarts. If the menu has expired, search again.",
+        "2": "The server’s queue size, song length and duplicate rules apply to each pick, as with `/play`.",
+        "3": "Cooldown: 3 seconds per member."
+      },
+      "dashboard": "The Add song panel on the web dashboard searches too: type a name and add any result to a bot’s queue."
+    },
+    "radio": {
+      "title": "/radio command: endless music from a song, genre or AI DJ",
+      "description": "Start endless music in Discord with /radio: from a song or artist, one of 18 genre stations, or an AI DJ prompt. How songs are picked and the AI limits.",
+      "summary": "Endless music from a song, a genre station or an AI DJ prompt.",
+      "intro": {
+        "0": "`/radio` starts music that keeps going after the queue runs out. Give it a song or an artist, pick one of 18 genre stations, or describe what you want in words and let the AI DJ choose the songs. Run it with no options to turn the song playing now into a radio.",
+        "1": "A radio turns autoplay on. Related songs come from the YouTube mix of what is playing, and every third pick is taken from the songs the radio started from rather than the current one. That keeps a lo-fi station on lo-fi an hour later instead of drifting into pop. To end the radio and keep the songs already queued, run `/autoplay enabled:False`."
+      },
+      "options": {
+        "song": "A song or artist to start from. It shows the same suggestions as `/play`.",
+        "station": "A genre station. It starts from well-known songs of that style.",
+        "prompt": "AI DJ: describe the music, such as a mood, genre, era or artists. Up to 300 characters."
+      },
+      "examples": {
+        "0": "Turns the song playing now into a radio. You need to be in the bot’s voice channel.",
+        "1": "Plays the top YouTube result for it, then keeps going with related songs.",
+        "2": "Starts with one of four well-known lo-fi songs, chosen at random. The other three keep later picks on genre.",
+        "3": "The AI DJ picks 10 songs for the description and queues them, then picks more when they run out, avoiding songs that already played."
+      },
+      "permissions": {
+        "0": "It follows the server’s \"Add songs\" rule (everyone by default) and has the same voice channel checks as `/play`.",
+        "1": "Use only one of song, station or prompt; giving two is refused.",
+        "2": "Starting a radio from the current song requires being in the bot’s voice channel."
+      },
+      "premium": "Song and station radios are free. The AI DJ has a few free requests per server each day; the reply shows how many are left, and the count resets at 00:00 UTC. Premium (the Founder tier, a support-server boost, or a server linked with `/premium link`) raises the daily limit and lets an AI radio run for more batches.",
+      "limits": {
+        "0": "When an AI radio has used its batches, it carries on with related songs from YouTube, like a song radio.",
+        "1": "Autoplay only adds songs between 1 and 12 minutes long when it knows the length.",
+        "2": "It does not work while a guess-the-song game is running in the server.",
+        "3": "Cooldown: 5 seconds per member."
+      }
+    },
+    "lyrics": {
+      "title": "/lyrics command: song lyrics in Discord, synced live",
+      "description": "Use /lyrics to show the lyrics of the song Bypass is playing, or of any song by name. Synced songs get a live view that follows along line by line.",
+      "summary": "Lyrics for the song playing now, or any song by name.",
+      "intro": {
+        "0": "`/lyrics` shows the lyrics of the song Bypass is playing in your server. Give it a song name instead and it looks that song up, whether or not anything is playing. The footer names the service the lyrics came from.",
+        "1": "When the playing song has synced lyrics, the reply has a Live lyrics button. It opens a view that follows the song as it plays: the line being sung, the one before it and the next two. It shows when the song is paused, and it ends when the song changes or stops."
+      },
+      "options": {
+        "query": "The song to look up, up to 200 characters. Leave it out for the song playing now.",
+        "private": "True shows the lyrics only to you."
+      },
+      "examples": {
+        "0": "Posts the lyrics of the song playing now. If synced lyrics exist, a Live lyrics button appears under them.",
+        "1": "Looks that song up by name. It works with nothing playing.",
+        "2": "Same as /lyrics, but only you see the reply."
+      },
+      "permissions": {
+        "0": "In a server it follows the \"Lyrics\" rule, which lets everyone use it by default; an admin can limit it on the permissions page of the web dashboard.",
+        "1": "If you add Bypass to your Discord account, `/lyrics` also works in DMs and in servers without the bot. There you give it a song name.",
+        "2": "Only the member who opened a live view, or someone with the Manage Messages permission, can press its Stop button."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "One live view per server: opening a new one ends the previous one. A live view also stops after two hours.",
+        "1": "When the synced lyrics were timed for a version of the song with a different length, the live view notes that lines may drift.",
+        "2": "Very long lyrics are cut to fit one Discord message.",
+        "3": "The lyrics of the playing song are hidden while a guess-the-song game is running.",
+        "4": "Cooldown: 4 seconds per member."
+      },
+      "dashboard": "The web dashboard has no lyrics view. In Discord, the Lyrics button on the player (`/nowplaying`) does the same as `/lyrics` for the playing song."
+    },
+    "effects": {
+      "title": "/effects command: bass boost, nightcore, 8D and more",
+      "description": "Every Bypass /effects option: bass boost levels, nightcore, vaporwave, 8D, karaoke, lo-fi and more, plus how to stack, list and clear them.",
+      "summary": "Audio effects on the music: bass boost, nightcore, 8D and others.",
+      "intro": {
+        "0": "`/effects` changes how the music sounds for everyone in the voice channel. There are 13 effects, from bass boost and nightcore to 8D audio and karaoke. Each one is a subcommand: `/effects nightcore` turns nightcore on, and running it again turns it off.",
+        "1": "Effects stack, so bass boost and 8D can run together. Two rules keep combinations sensible: nightcore and vaporwave change speed in opposite directions, so turning one on turns the other off, and only one bass boost level is active at a time. `/effects list` shows what is on and `/effects clear` removes everything. Turning an effect on or off is announced in the channel with the name of the member who did it."
+      },
+      "subcommands": {
+        "bassboost": {
+          "description": "Bass boost. Without a level it sets Medium; Off removes it.",
+          "options": {
+            "level": "The bass level."
+          }
+        },
+        "nightcore": {
+          "description": "Faster and higher-pitched. Turns vaporwave off.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "vaporwave": {
+          "description": "Slower and lower-pitched. Turns nightcore off.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "8d": {
+          "description": "Rotates the sound around you.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "karaoke": {
+          "description": "Reduces the vocals.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "lofi": {
+          "description": "Slightly slower, lower and wider.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "tremolo": {
+          "description": "Wavering volume.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "vibrato": {
+          "description": "Wavering pitch.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "pulsator": {
+          "description": "Pulses the sound between the left and right ear.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "haas": {
+          "description": "A wider stereo image.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "surrounding": {
+          "description": "Surround sound.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "reverse": {
+          "description": "Plays the audio backwards.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "distortion": {
+          "description": "Heavy, loud distortion.",
+          "options": {
+            "enabled": "True turns the effect on, False turns it off. Leave it out to switch it."
+          }
+        },
+        "list": {
+          "description": "Shows the filters that are on."
+        },
+        "clear": {
+          "description": "Turns every effect off."
+        }
+      },
+      "examples": {
+        "0": "Sets bass boost to High, replacing any other level.",
+        "1": "Turns nightcore on, or off if it was on. Vaporwave goes off if it was on.",
+        "2": "Makes sure 8D is on, whatever its state was.",
+        "3": "Removes every effect."
+      },
+      "permissions": {
+        "0": "Everyone can use it by default. It follows the server’s \"Effects\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. Server admins always pass.",
+        "1": "On a server that has never saved rules there, setting a DJ role with `/settings djrole` makes it DJ-only. A member who is alone with the bot in its voice channel counts as a DJ, unless an admin turns that off.",
+        "2": "You need to be in the same voice channel as Bypass.",
+        "3": "Something has to be playing."
+      },
+      "premium": "Not needed. Every effect is free.",
+      "limits": {
+        "0": "`/effects list` shows the filters by their internal names: distortion appears as earrape, and the bass levels as bassboost_low, bassboost and bassboost_high."
+      },
+      "dashboard": "The player on the web dashboard has switches for eight of them: bass boost, nightcore, vaporwave, 8D, karaoke, tremolo, vibrato and lo-fi. Its bass boost switch uses the Medium level."
+    },
+    "volume": {
+      "title": "/volume command: change the music bot’s volume",
+      "description": "Set or check the Bypass playback volume with /volume, from 0 up to the server’s maximum. Who can change it, the default level and the player buttons.",
+      "summary": "Check or set the playback volume.",
+      "intro": {
+        "0": "`/volume` sets how loud Bypass plays for everyone in the voice channel. Give it a number from 0 to the server’s maximum, which is 100 unless an admin lowers it, and the change applies right away. Run it without a number to see the current level.",
+        "1": "The volume belongs to the current session. A new session starts at the server’s default volume, which is 80 unless an admin sets another with `/settings volume`. The volume buttons on the player (`/nowplaying`) move it in steps of 10."
+      },
+      "options": {
+        "volume": "The new volume, from 0 to the server’s maximum. Leave it out to see the current volume."
+      },
+      "examples": {
+        "0": "Replies with the current volume.",
+        "1": "Sets the volume to 50% for everyone listening.",
+        "2": "On a server whose maximum is 70: refused, with the allowed range in the reply."
+      },
+      "permissions": {
+        "0": "Everyone can use it by default. It follows the server’s \"Volume\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. Server admins always pass.",
+        "1": "On a server that has never saved rules there, setting a DJ role with `/settings djrole` makes it DJ-only. A member who is alone with the bot in its voice channel counts as a DJ, unless an admin turns that off.",
+        "2": "You need to be in the same voice channel as Bypass.",
+        "3": "Bypass must have a session running."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "Maximum: 100 by default. Admins can lower it with `/settings volume max:`, which also caps the player buttons and the dashboard slider.",
+        "1": "Default for new sessions: 80, set with `/settings volume default:`."
+      },
+      "dashboard": "The player on the web dashboard has a volume slider, limited to the server’s maximum."
+    },
+    "queue": {
+      "title": "/queue command: see what plays next",
+      "description": "Show the Bypass music queue with /queue: the song playing now, what comes next, who added each song, total length, and the loop and autoplay state.",
+      "summary": "See the song playing now and the songs waiting, 10 per page.",
+      "intro": {
+        "0": "`/queue` posts the queue in the channel: the song playing now with how far into it the music is, then the songs waiting, ten per page. Each line has the song’s length and the member who added it, and songs added by autoplay are marked with ♾️.",
+        "1": "The footer shows how many songs are queued, their total length, and whether loop or autoplay is on. The page and Refresh buttons keep working on the message, so you can come back to it and update it instead of running the command again. The numbers in the list are the positions that `/jump`, `/remove` and `/move` take."
+      },
+      "options": {
+        "page": "Which page to open first, from 1. Each page holds 10 songs."
+      },
+      "examples": {
+        "0": "Shows the first page of the queue.",
+        "1": "Opens page 3, songs 21 to 30. A page past the end shows the last page."
+      },
+      "permissions": {
+        "0": "Anyone can use it, from any channel the bot answers in. It only reads the queue."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "Something has to be playing or queued.",
+        "1": "Cooldown: 3 seconds per member."
+      },
+      "dashboard": "The player page on the web dashboard shows each bot’s queue with the time each song should start. You can drag songs to reorder them, remove them, or jump to one."
+    },
+    "loop": {
+      "title": "/loop command: repeat a song or the whole queue",
+      "description": "Repeat the current song or the whole queue with the Bypass /loop command, or turn repeat off. How the modes work with autoplay and the player buttons.",
+      "summary": "Repeat this song, repeat the whole queue, or turn repeat off.",
+      "intro": {
+        "0": "`/loop` controls repeat. This song plays the current song again each time it ends. Whole queue starts the list over once the last song has played. Off goes back to normal playback, where each song plays once.",
+        "1": "Run it without a mode to step through the modes in order: off, this song, whole queue, then off again. The loop button on the player (`/nowplaying`) steps through them in the same order. While a loop mode is on, autoplay doesn’t add related songs, and both the player and the footer of `/queue` show which mode is active."
+      },
+      "options": {
+        "mode": "The repeat mode. Leave it out to move to the next mode."
+      },
+      "examples": {
+        "0": "The current song repeats until the mode changes.",
+        "1": "Moves to the next mode, for example from off to this song.",
+        "2": "Back to normal: each song plays once."
+      },
+      "permissions": {
+        "0": "Everyone can use it by default. It follows the server’s \"Loop and autoplay\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. Server admins always pass.",
+        "1": "On a server that has never saved rules there, setting a DJ role with `/settings djrole` makes it DJ-only. A member who is alone with the bot in its voice channel counts as a DJ, unless an admin turns that off.",
+        "2": "You need to be in the same voice channel as Bypass.",
+        "3": "Something has to be playing."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "Autoplay pauses its picks while a loop mode is on."
+      },
+      "dashboard": "The player on the web dashboard has a loop button that steps through off, whole queue and this song."
+    },
+    "shuffle": {
+      "title": "/shuffle command: shuffle the music queue",
+      "description": "Put the songs waiting in the Bypass queue in random order with /shuffle. What it changes, who can use it, and how to shuffle from the player.",
+      "summary": "Put the waiting songs in a random order.",
+      "intro": {
+        "0": "`/shuffle` puts the songs waiting in the queue in a random order. The song playing now keeps playing; only what comes after it moves. Use it after queueing a long playlist so it doesn’t play in track order.",
+        "1": "Shuffling is a one-time reorder, not a mode: songs added later go to the end as usual, and you can run it again whenever you like. The reply names who shuffled, so everyone in the channel knows why the order changed. The shuffle button on the player (`/nowplaying`) does the same."
+      },
+      "examples": {
+        "0": "Every song after the one playing gets a new random position. The current song is not interrupted.",
+        "1": "Right after queueing a playlist with /play: the playlist plays in random order once the current song ends."
+      },
+      "permissions": {
+        "0": "Everyone can use it by default. It follows the server’s \"Reorder and remove\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. Server admins always pass.",
+        "1": "On a server that has never saved rules there, setting a DJ role with `/settings djrole` makes it DJ-only. A member who is alone with the bot in its voice channel counts as a DJ, unless an admin turns that off.",
+        "2": "You need to be in the same voice channel as Bypass.",
+        "3": "Bypass must have a session running."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "The shuffle button on the player needs at least two songs in the queue."
+      },
+      "dashboard": "The player and the queue list on the web dashboard both have a shuffle button."
+    },
+    "skip": {
+      "title": "/skip command: skip the current song",
+      "description": "Skip the song Bypass is playing with /skip. Who may skip, how requesters can skip their own songs, and when to use /voteskip instead.",
+      "summary": "Skip the song playing now.",
+      "intro": {
+        "0": "`/skip` ends the song playing now and starts the next one in the queue. It has no options. To go several songs ahead at once, use `/jump` with a position from `/queue`.",
+        "1": "Skipping follows the server’s Skip rule, which lets everyone skip by default. When an admin limits skipping to DJs, members can usually still skip songs they added themselves, and everyone else can start a vote with `/voteskip`. The skip button on the player (`/nowplaying`) follows the same rules. The reply names who skipped."
+      },
+      "examples": {
+        "0": "The next song in the queue starts, and the reply names who skipped.",
+        "1": "On the last song with autoplay off: playback ends. With autoplay on, the related song it lined up plays."
+      },
+      "permissions": {
+        "0": "Everyone can use it by default. It follows the server’s \"Skip\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. Server admins always pass.",
+        "1": "On a server that has never saved rules there, setting a DJ role with `/settings djrole` makes it DJ-only. A member who is alone with the bot in its voice channel counts as a DJ, unless an admin turns that off.",
+        "2": "The dashboard house rule \"Requesters can skip or remove their own songs\" (on by default there) lets members skip a song they added, even where Skip needs a DJ.",
+        "3": "You need to be in the same voice channel as Bypass.",
+        "4": "Bypass must have a session running."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "Members who may not skip can use `/voteskip`, unless an admin turned vote-skip off."
+      },
+      "dashboard": "The player on the web dashboard has a skip button, and the queue list can jump straight to any song."
+    },
+    "voteskip": {
+      "title": "/voteskip command: let the channel vote to skip",
+      "description": "How /voteskip works in Bypass: listeners vote, and the song skips once enough agree, half by default. Who can vote and how admins change the share.",
+      "summary": "Start or join a vote to skip the song playing now.",
+      "intro": {
+        "0": "`/voteskip` lets the people listening decide together whether to skip a song. Each member in Bypass’s voice channel can vote once per song, and the song is skipped as soon as enough votes are in. Each vote is posted in the channel with the running count, such as 2/3.",
+        "1": "The number of votes needed is a share of the listeners, rounded up: half by default, so with 5 people in the channel, 3 votes skip the song. Bots don’t count as listeners. This is how a server can keep `/skip` for DJs and still let everyone else get past a song nobody wants."
+      },
+      "examples": {
+        "0": "With 3 people listening, 2 votes are needed. The first vote shows 1/2; the second skips the song.",
+        "1": "Alone with the bot, one vote is enough and the song skips at once.",
+        "2": "A second vote from the same member on the same song is refused."
+      },
+      "permissions": {
+        "0": "Anyone in the bot’s voice channel can vote, including members who may not use `/skip`.",
+        "1": "Members on the deny list of the \"Skip\" rule, by name or by role, cannot vote.",
+        "2": "Admins can turn vote-skip off, or change the share of listeners needed, under House rules on the permissions page of the web dashboard."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "Something has to be playing, and you have to be in the bot’s voice channel."
+      },
+      "dashboard": "Votes happen in Discord. The dashboard’s permissions page sets whether vote-skip is on and the share of listeners it needs (10% to 100%)."
+    },
+    "nowplaying": {
+      "title": "/nowplaying command: the live player with buttons",
+      "description": "Use /nowplaying to bring the Bypass player to the bottom of the chat: song, progress, volume and loop state, with buttons for pause, skip, loop and more.",
+      "summary": "Bring the live player and its buttons to the bottom of the chat.",
+      "intro": {
+        "0": "`/nowplaying` posts the player for the song playing now: title, artist, length, who requested it, a progress bar, the volume, the loop and autoplay state, and the next song in the queue. Bypass keeps one player message per server, so this moves it to the bottom of the chat and deletes the old copy, which helps once the chat has scrolled past it.",
+        "1": "The player is posted again for each new song, unless it is still the last message in the channel, and it is edited when someone pauses or changes the volume or the queue. Its buttons let people in the voice channel control the music without typing: previous, play or pause, skip, stop, loop, shuffle, volume down and up, and autoplay. Three more work from anywhere in the server: Queue shows the queue only to you, Lyrics fetches the lyrics, and Save sends the song to your DMs."
+      },
+      "examples": {
+        "0": "Posts the player at the bottom of the chat and removes the previous one.",
+        "1": "During a guess-the-song game: refused, since the player would give the answer away. It comes back when the game ends."
+      },
+      "permissions": {
+        "0": "Anyone can post the player.",
+        "1": "The control buttons only work for members in the bot’s voice channel, and each one follows the server’s rule for that action (Skip, Volume, Loop and autoplay, and so on). The Lyrics button follows the Lyrics rule."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "The volume buttons move in steps of 10, up to the server’s maximum.",
+        "1": "Stop also turns autoplay off and ends a radio. With 24/7 on, it clears the music but the bot stays in the channel.",
+        "2": "With now-playing announcements turned off (`/settings behavior`), the player isn’t posted for each new song, but `/nowplaying` still posts it.",
+        "3": "Cooldown: 5 seconds per member."
+      },
+      "dashboard": "The player page on the web dashboard shows the same information live for each Bypass bot in the server, with transport, seek, volume, loop, autoplay and effects controls."
+    },
+    "autoplay": {
+      "title": "/autoplay command: keep music playing after the queue",
+      "description": "Turn on Bypass autoplay with /autoplay so related songs keep playing when the queue runs out. How songs are picked and how to make it the server default.",
+      "summary": "Keep playing related songs when the queue runs out.",
+      "intro": {
+        "0": "With autoplay on, Bypass doesn’t stop when the queue runs out. As soon as the last queued song starts, it lines up a related song from the YouTube mix of what is playing, so there is no gap. Songs picked this way show ♾️ in `/queue` and \"picked by autoplay\" on the player.",
+        "1": "It skips songs that already played or are waiting in the session, and leaves out songs shorter than a minute or longer than 12 minutes, so a two-hour compilation doesn’t end up in the mix. `/autoplay` changes the current session; add default:True to make autoplay the starting state of every new session in the server."
+      },
+      "options": {
+        "enabled": "True turns autoplay on, False turns it off. Leave it out to switch it.",
+        "default": "True also saves the choice as the server default for new sessions. Needs Manage Server."
+      },
+      "examples": {
+        "0": "Switches autoplay on or off for the current session.",
+        "1": "Turns autoplay on now and for every new session in the server.",
+        "2": "Turns it off and removes the autoplay songs waiting in the queue. A `/radio` session ends too."
+      },
+      "permissions": {
+        "0": "Everyone can use it by default. It follows the server’s \"Loop and autoplay\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. Server admins always pass.",
+        "1": "On a server that has never saved rules there, setting a DJ role with `/settings djrole` makes it DJ-only. A member who is alone with the bot in its voice channel counts as a DJ, unless an admin turns that off.",
+        "2": "The default option needs the Manage Server permission."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "No related songs are added while a loop mode is on.",
+        "1": "Without default:True, the change only lasts for the current session.",
+        "2": "Songs from SoundCloud, Spotify and other sources are matched to YouTube to find the mix."
+      },
+      "dashboard": "The player on the web dashboard has an autoplay switch for each bot, and the dashboard settings have an Autoplay switch for the server default."
+    },
+    "seek": {
+      "title": "/seek command: jump to a time in the song",
+      "description": "Jump to any point of the song Bypass is playing with /seek. Accepted time formats (1:30, 90, 1m30s), the limits, and the dashboard seek bar.",
+      "summary": "Jump to a time in the song playing now.",
+      "intro": {
+        "0": "`/seek` jumps to a point in the song playing now, forwards or backwards. Write the time the way you would say it: 1:30, 90 and 1m30s all mean one minute and thirty seconds into the song. The reply confirms the new position and who moved it.",
+        "1": "For songs longer than an hour, write the minutes in full, such as 75:00 for one hour and fifteen minutes; the hours:minutes:seconds form isn’t understood. To step back a little instead, `/rewind` moves back 10 seconds by default, and `/replay` starts the song over."
+      },
+      "options": {
+        "time": "Where to jump: minutes:seconds (1:30), seconds (90 or 90s), minutes and seconds (1m30s), or minutes (2m)."
+      },
+      "examples": {
+        "0": "Jumps to 1:30.",
+        "1": "Jumps to 0:45.",
+        "2": "Jumps to 2:00.",
+        "3": "On a 4-minute song: refused, and the reply gives the song’s length."
+      },
+      "permissions": {
+        "0": "Everyone can use it by default. It follows the server’s \"Pause, resume, seek, previous\" rule: on the permissions page of the web dashboard, an admin can limit it to DJs or to admins, or allow and deny specific roles and members. Server admins always pass.",
+        "1": "On a server that has never saved rules there, setting a DJ role with `/settings djrole` makes it DJ-only. A member who is alone with the bot in its voice channel counts as a DJ, unless an admin turns that off.",
+        "2": "You need to be in the same voice channel as Bypass.",
+        "3": "Something has to be playing."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "The time has to be before the end of the song.",
+        "1": "Live streams have no length, so they can’t be seeked."
+      },
+      "dashboard": "The player on the web dashboard has a seek bar, and its left and right arrow keys jump 10 seconds."
+    },
+    "play-file": {
+      "title": "/play_file command: play an audio file in voice",
+      "description": "Play an MP3, FLAC, WAV or other audio file in a Discord voice channel with /play_file. Supported formats, the 25 MB limit and the optional title.",
+      "summary": "Play an audio file you upload.",
+      "intro": {
+        "0": "`/play_file` plays an audio file you attach to the command, such as a recording, a song you made, or a track that isn’t on any streaming site. Attach the file in the command’s file box and send it: Bypass plays it in your voice channel, or adds it to the queue if something is already playing.",
+        "1": "Common formats work, including MP3, M4A, AAC, WAV, FLAC, OGG and Opus, along with less common ones like AIFF, WMA and WebM. The reply shows the file’s format, size and length, and its position when it was queued. Files can be up to 25 MB."
+      },
+      "options": {
+        "file": "The audio file. Accepted extensions: .mp3, .m4a, .aac, .wav, .flac, .ogg, .opus, .wma, .aiff, .ape, .ac3, .dts, .alac, .oga, .webm, .3gp, .amr, .tta, .mka, .wv and .m4b.",
+        "title": "A name to show in the reply instead of the file name."
+      },
+      "examples": {
+        "0": "Plays demo.mp3 in your voice channel, or queues it, and shows its format, size and length.",
+        "1": "The same, with Friday mix shown in the reply instead of the file name.",
+        "2": "Refused: only audio file types are accepted."
+      },
+      "permissions": {
+        "0": "It follows the server’s \"Add songs\" rule (everyone by default).",
+        "1": "You need to be in a voice channel the server allows, and Bypass needs the Connect and Speak permissions.",
+        "2": "If Bypass is playing for people in another voice channel, it refuses and names that channel."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "25 MB per file.",
+        "1": "The server’s queue size limit applies.",
+        "2": "Cooldown: 3 seconds per member."
+      }
+    },
+    "ai": {
+      "title": "/ai command: AI DJ playlists and radio from a description",
+      "description": "Describe a mood or an occasion and the Bypass AI DJ makes a playlist or an endless radio for it. How /ai playlist and /ai radio work, and the daily limits.",
+      "summary": "AI DJ: a playlist or an endless radio made from a description.",
+      "intro": {
+        "0": "`/ai` is the AI DJ. Describe the music in your own words, such as a mood, a genre, an era, a few artists or an occasion, and it picks songs to match. `/ai playlist` makes a playlist and starts playing it in your voice channel. `/ai radio` keeps picking songs for the description for as long as you listen.",
+        "1": "A playlist comes with a card in the channel: its title, a one-line description and the songs, with the first 20 listed. Buttons on the card save it to your collections or as a server playlist, and with play:False a Play button queues it later. Bypass finds each song on YouTube by artist and title. `/ai radio` is the same as `/radio` with a prompt."
+      },
+      "subcommands": {
+        "playlist": {
+          "description": "Makes a playlist from a description and queues it, or only shows it with play:False.",
+          "options": {
+            "prompt": "Describe the music: a mood, genre, era, artists or occasion. Up to 300 characters.",
+            "count": "How many songs to ask for, from 5 to 50. 20 when left out.",
+            "play": "True, the default, queues the playlist now. False only shows the card, with a Play button for later, and works outside a voice channel.",
+            "next": "True queues the playlist right after the song playing now instead of at the end. With nothing playing, it starts right away."
+          }
+        },
+        "radio": {
+          "description": "Endless AI radio for a description: it picks 10 songs, plays them, and asks for more when they run out.",
+          "options": {
+            "prompt": "Describe the music: a mood, genre, era, artists or occasion. Up to 300 characters."
+          }
+        }
+      },
+      "examples": {
+        "0": "Queues 20 songs for the description in your voice channel, then posts the playlist card.",
+        "1": "Only posts the card, with a Play button to queue it later. You don’t need to be in a voice channel.",
+        "2": "Queues the playlist right after the song playing now.",
+        "3": "Starts an endless radio: 10 songs for the description, then more when they run out, avoiding songs that already played."
+      },
+      "permissions": {
+        "0": "It follows the server’s \"Add songs\" rule (everyone by default), with play:False too. Queueing has the same voice channel checks as `/play`.",
+        "1": "To queue a playlist or start a radio you need to be in a voice channel, and Bypass needs the Connect and Speak permissions.",
+        "2": "Anyone can press the buttons on a playlist card. Save to my collections saves it to the collections of whoever pressed it. Save as server playlist needs a DJ role or server admin rights: the owner, the Manage Server permission or the server’s admin role."
+      },
+      "premium": "The AI DJ has a few free requests per server each day, shared by `/ai` and `/radio` with a prompt. The reply shows how many are left, and the count resets at 00:00 UTC. A request the AI DJ can’t answer is not counted. Premium (the Founder tier, a support-server boost, or a server linked with `/premium link`) raises the daily limit and lets an AI radio run for more batches.",
+      "limits": {
+        "0": "Repeated songs are dropped from what the AI DJ suggests, so a playlist can come out a little shorter than the count.",
+        "1": "A playlist only fills the space left in the queue, and a full queue refuses it.",
+        "2": "When an AI radio has used its batches, it carries on with related songs from YouTube, like a song radio.",
+        "3": "The card’s buttons stop working after a bot restart and can expire after six hours. Make the playlist again then.",
+        "4": "Saving fails once you have 50 collections, or the server has 50 playlists.",
+        "5": "It does not work while a guess-the-song game is running in the server.",
+        "6": "Cooldown: 10 seconds per member."
+      }
+    },
+    "guess": {
+      "title": "/guess command: a guess-the-song game in voice",
+      "description": "Play guess the song in a Discord voice channel with /guess: 30-second previews, four answers per round, faster answers score more. Rounds, genres, rules.",
+      "summary": "A guess-the-song game in your voice channel, from 30-second previews.",
+      "intro": {
+        "0": "`/guess start` turns your voice channel into a music quiz. Each round plays a 30-second preview of a song and posts four answer buttons, each with a title and an artist. The first correct answer wins the round, and the faster it comes, the more it scores: 100 points for an instant answer, down to 50 at the buzzer.",
+        "1": "A wrong answer locks you out until the next round. A round closes at the first correct answer, after 25 seconds, or as soon as everyone in the voice channel has answered wrong. Then the answer is revealed with the scores so far, and the next song follows a few seconds later. After the last round Bypass posts the final scores and the winner. Songs and their previews come from Deezer charts and playlists, with iTunes as a fallback."
+      },
+      "subcommands": {
+        "start": {
+          "description": "Starts a game in your voice channel. Rounds are posted in the channel where you run it.",
+          "options": {
+            "rounds": "How many songs to guess, from 3 to 15. 5 when left out.",
+            "genre": "Which music to play. Top hits when left out."
+          }
+        },
+        "stop": {
+          "description": "Ends the game early and posts the final scores."
+        }
+      },
+      "examples": {
+        "0": "Five rounds of top hits. The first song plays a few seconds after the game is announced.",
+        "1": "Ten rounds of 80s hits.",
+        "2": "Ends the game. The round in progress shows its answer, and the final scores are posted."
+      },
+      "permissions": {
+        "0": "Anyone can start a game; the permission rules on the web dashboard don’t apply to it.",
+        "1": "You need to be in a voice channel. If Bypass is playing music in the server, the game is refused: stop the music first with `/stop`. If 24/7 keeps Bypass in another voice channel, start the game from there.",
+        "2": "Bypass needs the View Channel, Connect and Speak permissions in the voice channel, and permission to send messages in the text channel.",
+        "3": "Only members in the game’s voice channel can answer.",
+        "4": "Only the member who started the game, or someone with the Manage Server permission, can stop it, with `/guess stop` or the Stop game button."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "One game per server at a time.",
+        "1": "While a game runs, music commands such as `/play`, `/skip`, `/volume`, `/effects` and `/stop` are refused, `/nowplaying` is refused, and the lyrics of the playing song are hidden.",
+        "2": "The game ends early if everyone leaves the voice channel, if Bypass is disconnected, or if the previews stop playing.",
+        "3": "Each round uses a different artist when the genre has enough songs.",
+        "4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
+        "5": "Game rounds are not saved in `/history`.",
+        "6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+        "7": "Cooldown: 5 seconds per member."
+      }
+    },
+    "history": {
+      "title": "/history command: songs played in your server lately",
+      "description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
+      "summary": "Songs played in this server in the last 30 days, ready to play again.",
+      "intro": {
+        "0": "`/history` lists the songs Bypass played in your server, newest first, ten per page. Each line has the song’s length, the member who requested it and how long ago it played, and songs picked by autoplay are marked with ♾️. Pick a member in the user option to see only the songs they requested.",
+        "1": "The Play again menu under the list adds songs back to the queue: select one or more from the page and they are queued in your voice channel, with you as the requester. The page and Refresh buttons keep working on the message after the bot restarts, so you can come back to it later. Songs stay in the history for 30 days."
+      },
+      "options": {
+        "user": "Only show the songs this member requested."
+      },
+      "examples": {
+        "0": "Shows the latest songs played in the server, ten per page, newest first.",
+        "1": "Shows only the songs Alex requested in the last 30 days.",
+        "2": "Select three songs in the Play again menu and they are queued in your voice channel. The confirmation is only visible to you."
+      },
+      "permissions": {
+        "0": "Anyone can see the history, and anyone can use the buttons and the menu on the message.",
+        "1": "Play again follows the server’s \"Add songs\" rule (everyone by default) and has the same voice channel checks as `/play`: you need to be in a voice channel Bypass can join."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "It shows up to the 100 latest plays from the last 30 days.",
+        "1": "A song on repeat (`/loop` This song) is listed once, not once per loop.",
+        "2": "Guess-the-song rounds are not saved.",
+        "3": "The server’s queue size, song length and duplicate rules apply to each song played again, as with `/play`. Play again does not work while a guess-the-song game is running.",
+        "4": "When the bot’s database can’t be reached, it replies that the history isn’t available right now.",
+        "5": "Cooldown: 3 seconds per member."
+      },
+      "dashboard": "Each bot’s player page on the web dashboard has a Recently played list: the server’s last eight songs, each with a Play again button for that bot."
+    },
+    "setup": {
+      "title": "/setup command: set up Bypass in about a minute",
+      "description": "Set up Bypass in about a minute with /setup: pick who controls the music, a DJ role, the language and a channel, review the changes, and undo for 7 days.",
+      "summary": "Quick setup: who controls the music, the DJ role, the language and where commands work.",
+      "intro": {
+        "0": "`/setup` walks a server admin through the choices that matter most when Bypass joins a server, in about a minute, in a message only that admin can see. You pick a preset (Friends, Community or DJs only), the DJ role for the two presets that use one, the language Bypass replies in, and whether commands work in any channel or in just one. Nothing is saved until you press Apply, and the last screen lists every setting that will change.",
+        "1": "Friends lets everyone do everything and keeps autoplay on. Community lets everyone add songs and vote to skip (half the listeners must agree), while DJs control the volume, the queue, the effects and stopping, duplicate songs are blocked and songs over 10 minutes are refused. DJs only makes every control DJ-only, adding songs included, and everyone can still see the lyrics. In a hurry, Use recommended and finish jumps to the summary with the preset Bypass suggests: Community for a server of more than 30 members that already has a DJ role in use (it still exists and somebody has it), Friends otherwise.",
+        "2": "The same quick setup is the ⚡ Quick setup button on the welcome message Bypass posts when it joins a server, and a page on the web dashboard. Applying it is undoable for 7 days."
+      },
+      "examples": {
+        "0": "Opens the setup privately. Pick Community, choose the DJ role from the list, keep the language and the channels, and the summary shows each setting that changes. Press Apply to save it.",
+        "1": "Press Use recommended and finish on the first screen to jump to the summary of the suggested setup, with your language and channels left as they are, then Apply.",
+        "2": "Within 7 days of a setup, the first screen offers Undo last setup, which puts the settings and permissions back as they were before it."
+      },
+      "permissions": {
+        "0": "It needs the Manage Server permission by default (set on the command in Discord, where admins can change who may use it under Server Settings, Integrations). Other members don’t see it.",
+        "1": "Bypass also checks the server’s Settings permission rule, the one that decides who may change settings on the web dashboard. A member who doesn’t pass it, including anyone who presses the Quick setup button on the welcome message, gets a private note that only server admins can run setup.",
+        "2": "Only the member who started a setup can use its buttons. The message stops working after 10 minutes without a click; run `/setup` again to start over."
+      },
+      "premium": "Not needed.",
+      "limits": {
+        "0": "Nothing is saved until Apply. If the setup matches your current settings, Apply changes nothing and any earlier undo stays available.",
+        "1": "It never changes who may use the settings, the allow and deny lists, blocked users, 24/7 mode or which voice channels each Bypass bot may use. It never removes a DJ role: the one you choose is added to the existing ones, up to the limit of 25.",
+        "2": "The starting volume is 80 for Friends and 70 for the other presets, and never above the server’s maximum volume.",
+        "3": "Bypass warns you before Apply when a preset that needs DJs has no DJ role, or when nobody has the role you picked. Warnings never block Apply.",
+        "4": "The channel step lists your text and announcement channels. If you pick one where Bypass can’t see or post, it says so and keeps your earlier choice. People with Manage Server are never limited by it.",
+        "5": "The language list shows the most-used languages and Each member’s own Discord language; `/settings language` has them all.",
+        "6": "Undo goes back one level: it restores everything from before the last setup, and warns you when settings were changed after it. It is available for 7 days.",
+        "7": "Cooldown: 3 seconds per member."
+      },
+      "dashboard": "The web dashboard has the same quick setup at /servers/'<'server id>/setup: the same three presets, the same summary before Apply and the same 7-day undo."
+    }
+  }
+}

@@ -6,20 +6,22 @@
  * chip of the bot that played it most.
  */
 import { useState } from "react";
-import { fmtCount } from "@/lib/dash/format";
+import { useTranslations } from "next-intl";
 import { stageName } from "@/lib/dash/stages";
 import type { Activity } from "@/lib/dash/types";
 import { cx } from "../ui";
+import { useDashFormat } from "./format";
 import { instancesIn, StageChip } from "./stages";
 
 function PlaysBar({ value, max }: { value: number; max: number }) {
+  const fmt = useDashFormat();
   const pct = max > 0 ? Math.max(2, (value / max) * 100) : 0;
   return (
     <div className="flex min-w-0 items-center gap-2">
       <div className="h-2 min-w-0 flex-1">
         <div className="h-full rounded-r-[3px] bg-ink" style={{ width: `${pct}%` }} />
       </div>
-      <span className="clock w-10 shrink-0 text-right text-[16px] leading-none">{fmtCount(value)}</span>
+      <span className="clock w-10 shrink-0 text-right text-[16px] leading-none">{fmt.count(value)}</span>
     </div>
   );
 }
@@ -38,14 +40,21 @@ function dominant(t: TopTrack): number {
 }
 
 /** "Played most by Bypass 2 (24 of 33)", or "All 12 on Bypass". */
-function botNote(t: TopTrack, instance: number): string {
-  const on = t.byInstance?.[String(instance)] ?? t.plays;
-  return on >= t.plays ? `All ${t.plays} on ${stageName(instance)}` : `Played most by ${stageName(instance)} (${on} of ${t.plays})`;
+function useBotNote() {
+  const t = useTranslations("activity.rankings");
+  return (track: TopTrack, instance: number): string => {
+    const on = track.byInstance?.[String(instance)] ?? track.plays;
+    return on >= track.plays
+      ? t("allOn", { count: track.plays, bot: stageName(instance) })
+      : t("mostBy", { bot: stageName(instance), on, count: track.plays });
+  };
 }
 
 /** `showBots` adds the chip of the bot that played each track most (off when the server has one bot). */
 export function TopTracks({ items, showBots = false }: { items: Activity["topTracks"]; showBots?: boolean }) {
-  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">No songs played in this period.</p>;
+  const t = useTranslations("activity.rankings");
+  const botNote = useBotNote();
+  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">{t("noTracks")}</p>;
   const max = Math.max(...items.map((t) => t.plays));
   return (
     <ol className="divide-y divide-rule">
@@ -93,7 +102,8 @@ function avatarUrl(id: string, avatar?: string): string | null {
 }
 
 export function TopRequesters({ items }: { items: Activity["topRequesters"] }) {
-  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">Nobody requested a song in this period.</p>;
+  const t = useTranslations("activity.rankings");
+  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">{t("noRequesters")}</p>;
   const max = Math.max(...items.map((r) => r.plays));
   return (
     <ol data-clarity-mask="True" className="divide-y divide-rule">
@@ -126,6 +136,7 @@ export function TopRequesters({ items }: { items: Activity["topRequesters"] }) {
 
 // ── Sources ─────────────────────────────────────────────────────────────────
 
+/** Brand names stay as they are; uploaded files and links read `activity.rankings.audioFiles`. */
 const SOURCE_NAMES: Record<string, string> = {
   youtube: "YouTube",
   youtube_music: "YouTube Music",
@@ -135,10 +146,8 @@ const SOURCE_NAMES: Record<string, string> = {
   applemusic: "Apple Music",
   apple_music: "Apple Music",
   apple: "Apple Music",
-  attachment: "Audio files",
-  file: "Audio files",
-  arbitrary: "Audio files",
 };
+const AUDIO_FILES = new Set(["attachment", "file", "arbitrary"]);
 
 /**
  * Ink tones follow the source, never its rank, so a source keeps its tone
@@ -160,7 +169,9 @@ interface Part {
   members?: string[];
 }
 
-function sourceParts(sources: Record<string, number>): Part[] {
+function sourceParts(sources: Record<string, number>, labels: { audioFiles: string; other: string }): Part[] {
+  const nameOf = (k: string) =>
+    AUDIO_FILES.has(k.toLowerCase()) ? labels.audioFiles : (SOURCE_NAMES[k.toLowerCase()] ?? k.charAt(0).toUpperCase() + k.slice(1));
   const entries = Object.entries(sources).filter(([, v]) => v > 0);
   const parts: Part[] = [];
   for (const t of TONES) {
@@ -169,8 +180,8 @@ function sourceParts(sources: Record<string, number>): Part[] {
   }
   const rest = entries.filter(([k]) => !TONES.some((t) => t.key === k.toLowerCase()));
   if (rest.length) {
-    const names = [...new Set(rest.map(([k]) => SOURCE_NAMES[k.toLowerCase()] ?? k.charAt(0).toUpperCase() + k.slice(1)))];
-    parts.push({ key: "other", name: names.length === 1 ? names[0] : "Other", plays: rest.reduce((a, [, v]) => a + v, 0), members: names });
+    const names = [...new Set(rest.map(([k]) => nameOf(k)))];
+    parts.push({ key: "other", name: names.length === 1 ? names[0] : labels.other, plays: rest.reduce((a, [, v]) => a + v, 0), members: names });
   }
   return parts;
 }
@@ -183,21 +194,23 @@ function partStyle(p: Part): React.CSSProperties {
 }
 
 export function SourcesBar({ sources }: { sources: Record<string, number> }) {
-  const parts = sourceParts(sources);
+  const t = useTranslations("activity.rankings");
+  const fmt = useDashFormat();
+  const parts = sourceParts(sources, { audioFiles: t("audioFiles"), other: t("other") });
   const total = parts.reduce((a, p) => a + p.plays, 0);
   const [hover, setHover] = useState<string | null>(null);
-  if (!total) return <p className="py-6 text-[14px] text-ink-2">No sources to show yet.</p>;
-  const share = (p: Part) => Math.round((p.plays / total) * 100);
+  if (!total) return <p className="py-6 text-[14px] text-ink-2">{t("noSources")}</p>;
+  const share = (p: Part) => fmt.percent(Math.round((p.plays / total) * 100));
   // A block prints its share only when it's wide enough and solid.
   const printsInside = (p: Part) => Boolean(p.tone && !p.tone.hatch && p.plays / total >= 0.14);
 
   return (
     <div>
-      <div className="flex h-7 gap-[2px]" role="img" aria-label={`Sources: ${parts.map((p) => `${p.name} ${share(p)}%`).join(", ")}`}>
+      <div className="flex h-7 gap-[2px]" role="img" aria-label={t("sourcesLabel", { list: parts.map((p) => `${p.name} ${share(p)}`).join(", ") })}>
         {parts.map((p) => (
           <div
             key={p.key}
-            title={`${p.name}: ${fmtCount(p.plays)} plays (${share(p)}%)`}
+            title={t("sourceTitle", { name: p.name, count: p.plays, share: share(p) })}
             onPointerEnter={() => setHover(p.key)}
             onPointerLeave={() => setHover(null)}
             className={cx(
@@ -208,7 +221,7 @@ export function SourcesBar({ sources }: { sources: Record<string, number> }) {
           >
             {printsInside(p) ? (
               <span className="clock whitespace-nowrap text-[14px] leading-none" style={{ color: p.tone!.text }}>
-                {share(p)}%
+                {share(p)}
               </span>
             ) : null}
           </div>
@@ -227,8 +240,8 @@ export function SourcesBar({ sources }: { sources: Record<string, number> }) {
               {p.name}
               {p.members && p.members.length > 1 ? <span className="font-normal text-ink-3"> ({p.members.join(", ")})</span> : null}
             </span>
-            <span className="clock text-[15px]">{fmtCount(p.plays)}</span>
-            <span className="clock w-10 text-right text-[13px] text-ink-3">{printsInside(p) ? "" : `${share(p)}%`}</span>
+            <span className="clock text-[15px]">{fmt.count(p.plays)}</span>
+            <span className="clock w-10 text-right text-[13px] text-ink-3">{printsInside(p) ? "" : share(p)}</span>
           </li>
         ))}
       </ul>

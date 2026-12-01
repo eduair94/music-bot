@@ -7,6 +7,7 @@
  * remove songs. Edits happen in place; nothing opens a modal.
  */
 import { ChevronRight, Globe, Link2, Lock, Music2, Pencil, Plus, RotateCw, Trash2, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useId, useRef, useState } from "react";
 import { useCollections, type Collection, type CollectionTrack } from "@/hooks/useCollections";
 import { useToast } from "../Toast";
@@ -39,16 +40,13 @@ function fmtSecs(seconds: number): string {
   return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}` : `${m}:${String(s).padStart(2, "0")}`;
 }
 
-function fmtTotal(tracks: CollectionTrack[]): string {
+/** Total running time as whole hours and minutes, for account.collections.length.*. */
+function totalLength(tracks: CollectionTrack[]): { hours: number; minutes: number } {
   const total = tracks.reduce((acc, t) => acc + (t.duration || 0), 0);
-  const h = Math.floor(total / 3600);
-  const m = Math.floor((total % 3600) / 60);
-  return h > 0 ? `${h} h ${m} min` : `${m} min`;
+  return { hours: Math.floor(total / 3600), minutes: Math.floor((total % 3600) / 60) };
 }
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
-const Cmd = ({ children }: { children: React.ReactNode }) => <code className="[font-family:inherit] font-semibold text-ink">{children}</code>;
+const cmd = (chunks: React.ReactNode) => <code className="[font-family:inherit] font-semibold text-ink">{chunks}</code>;
 
 interface FormValues {
   name: string;
@@ -58,7 +56,12 @@ interface FormValues {
 
 function SetlistsView({ api }: { api: Api }) {
   const { collections, loading, error, refresh, createCollection, updateCollection, deleteCollection, removeTracks } = api;
+  const t = useTranslations("account.collections");
   const toast = useToast();
+  const fmtTotal = (tracks: CollectionTrack[]) => {
+    const { hours, minutes } = totalLength(tracks);
+    return hours > 0 ? t("length.hoursMinutes", { hours, minutes }) : t("length.minutes", { minutes });
+  };
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState<string | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
@@ -82,13 +85,13 @@ function SetlistsView({ api }: { api: Api }) {
     acted.current = true;
     const c = await createCollection(v.name, v.description, v.isPublic);
     if (!c) {
-      toast.push({ tone: "error", title: "Couldn't create that setlist", detail: "Check your connection and try again." });
+      toast.push({ tone: "error", title: t("toast.createFailed"), detail: t("toast.createFailedDetail") });
       return false;
     }
     setCreating(false);
     setFresh(c._id);
     setOpen((s) => new Set(s).add(c._id));
-    toast.push({ title: `${c.name} is ready`, detail: "Fill it from Discord with /collections save." });
+    toast.push({ title: t("toast.created", { name: c.name }), detail: t("toast.createdDetail") });
     return true;
   };
 
@@ -96,11 +99,11 @@ function SetlistsView({ api }: { api: Api }) {
     acted.current = true;
     const ok = await updateCollection(c._id, { name: v.name, description: v.description, isPublic: v.isPublic });
     if (!ok) {
-      toast.push({ tone: "error", title: "Couldn't save your changes", detail: "Nothing was changed. Try again in a moment." });
+      toast.push({ tone: "error", title: t("toast.saveFailed"), detail: t("toast.saveFailedDetail") });
       return false;
     }
     setEditing(null);
-    toast.push({ title: "Setlist updated" });
+    toast.push({ title: t("toast.updated") });
     return true;
   };
 
@@ -110,44 +113,41 @@ function SetlistsView({ api }: { api: Api }) {
     const ok = await deleteCollection(c._id);
     setDeleting(false);
     if (!ok) {
-      toast.push({ tone: "error", title: `Couldn't delete ${c.name}`, detail: "It's still there. Try again in a moment." });
+      toast.push({ tone: "error", title: t("toast.deleteFailed", { name: c.name }), detail: t("toast.deleteFailedDetail") });
       return;
     }
     setConfirming(null);
-    toast.push({ title: `Deleted ${c.name}` });
+    toast.push({ title: t("toast.deleted", { name: c.name }) });
   };
 
   const dropTrack = async (c: Collection, index: number) => {
     acted.current = true;
-    const title = c.tracks[index]?.title ?? "that song";
+    const title = c.tracks[index]?.title ?? t("toast.thatSong");
     const ok = await removeTracks(c._id, [index]);
-    if (!ok) toast.push({ tone: "error", title: `Couldn't remove ${title}`, detail: "Try again in a moment." });
+    if (!ok) toast.push({ tone: "error", title: t("toast.removeFailed", { title }), detail: t("toast.removeFailedDetail") });
   };
 
   const copyCode = async (code: string) => {
     try {
       await navigator.clipboard.writeText(code);
-      toast.push({ title: "Share code copied", detail: `Others add it with /collections clone ${code}` });
+      toast.push({ title: t("toast.copied"), detail: t("toast.copiedDetail", { code }) });
     } catch {
-      toast.push({ tone: "error", title: "Couldn't copy", detail: `The share code is ${code}` });
+      toast.push({ tone: "error", title: t("toast.copyFailed"), detail: t("toast.copyFailedDetail", { code }) });
     }
   };
 
   const status = loading ? (
-    "Loading your setlists…"
+    t("status.loading")
   ) : loadFailed ? (
-    "Couldn't load your setlists"
+    t("status.failed")
   ) : (
-    <>
-      {plural(collections.length, "setlist", "setlists")} · {plural(songs, "song", "songs")} · load one in Discord with{" "}
-      <Cmd>/collections load</Cmd>
-    </>
+    <>{t.rich("status.summary", { setlists: collections.length, songs, cmd })}</>
   );
 
   return (
     <>
       <PageHead
-        title="Collections"
+        title={t("title")}
         status={status}
         actions={
           <Button
@@ -159,17 +159,17 @@ function SetlistsView({ api }: { api: Api }) {
               setEditing(null);
             }}
           >
-            <Plus size={14} /> New setlist
+            <Plus size={14} /> {t("newSetlist")}
           </Button>
         }
       />
 
       <div className="px-4 pb-24 pt-6 sm:px-6">
         <div className="max-w-5xl">
-          {creating ? <SetlistForm submitLabel="Create setlist" onSubmit={create} onCancel={() => setCreating(false)} /> : null}
+          {creating ? <SetlistForm submitLabel={t("createSetlist")} onSubmit={create} onCancel={() => setCreating(false)} /> : null}
 
           {loading ? (
-            <div aria-busy="true" aria-label="Loading setlists">
+            <div aria-busy="true" aria-label={t("loadingLabel")}>
               {[0, 1, 2].map((i) => (
                 <div key={i} className="flex items-center gap-3 border-t-2 border-ink/15 py-4">
                   <div className="h-7 w-56 animate-pulse rounded-[3px] bg-ink/10" style={{ animationDelay: `${i * 120}ms` }} />
@@ -179,12 +179,10 @@ function SetlistsView({ api }: { api: Api }) {
             </div>
           ) : loadFailed ? (
             <section className="py-6">
-              <h2 className="bill text-[40px]">Couldn&apos;t load your setlists</h2>
-              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">
-                {error}. Your setlists are safe; this page just couldn&apos;t reach them. Try again in a few seconds.
-              </p>
+              <h2 className="bill text-[40px]">{t("loadError.title")}</h2>
+              <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-ink-2">{t("loadError.body", { error: error ?? "" })}</p>
               <Button variant="ink" className="mt-5" onClick={() => void refresh()}>
-                <RotateCw size={16} /> Try again
+                <RotateCw size={16} /> {t("loadError.retry")}
               </Button>
             </section>
           ) : collections.length === 0 && !creating ? (
@@ -192,13 +190,10 @@ function SetlistsView({ api }: { api: Api }) {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/dash/setlist.webp" alt="" width={640} height={640} className="w-44 -rotate-2 sm:w-full" />
               <div>
-                <h2 className="bill text-[40px]">No setlists yet</h2>
-                <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-ink-2">
-                  Save what&apos;s playing in Discord with <Cmd>/collections save</Cmd>, or bring a Spotify, YouTube or Deezer
-                  playlist over with <Cmd>/collections import</Cmd>. You can also start an empty one here.
-                </p>
+                <h2 className="bill text-[40px]">{t("empty.title")}</h2>
+                <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-ink-2">{t.rich("empty.body", { cmd })}</p>
                 <Button variant="ink" className="mt-5" onClick={() => setCreating(true)}>
-                  <Plus size={16} /> New setlist
+                  <Plus size={16} /> {t("newSetlist")}
                 </Button>
               </div>
             </section>
@@ -225,23 +220,23 @@ function SetlistsView({ api }: { api: Api }) {
                         </span>
                         <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] font-semibold text-ink-2">
                           <span className="clock text-[15px]">
-                            {plural(c.tracks.length, "song", "songs")} · {fmtTotal(c.tracks)}
+                            {t("sheet.songsAndLength", { count: c.tracks.length, length: fmtTotal(c.tracks) })}
                           </span>
                           <span className="flex items-center gap-1">
                             {c.isPublic ? <Globe size={13} aria-hidden /> : <Lock size={13} aria-hidden />}
-                            {c.isPublic ? "Public" : "Private"}
+                            {c.isPublic ? t("sheet.public") : t("sheet.private")}
                           </span>
                         </span>
                       </span>
                     </button>
                     <div className="flex shrink-0 items-center gap-0.5">
                       {c.shareCode ? (
-                        <IconButton label="Copy share code" className="hover:bg-ink/[0.07]" onClick={() => void copyCode(c.shareCode!)}>
+                        <IconButton label={t("sheet.copyCode")} className="hover:bg-ink/[0.07]" onClick={() => void copyCode(c.shareCode!)}>
                           <Link2 size={17} />
                         </IconButton>
                       ) : null}
                       <IconButton
-                        label={`Edit ${c.name}`}
+                        label={t("sheet.edit", { name: c.name })}
                         className="hover:bg-ink/[0.07]"
                         aria-pressed={editing === c._id}
                         onClick={() => {
@@ -253,7 +248,7 @@ function SetlistsView({ api }: { api: Api }) {
                         <Pencil size={16} />
                       </IconButton>
                       <IconButton
-                        label={`Delete ${c.name}`}
+                        label={t("sheet.delete", { name: c.name })}
                         className="hover:bg-now hover:text-white"
                         onClick={() => {
                           setConfirming(c._id);
@@ -268,22 +263,21 @@ function SetlistsView({ api }: { api: Api }) {
                   {confirming === c._id ? (
                     <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[4px] border border-now bg-paper px-3.5 py-2.5">
                       <p className="min-w-0 flex-1 text-[14px] text-ink">
-                        Delete <strong>{c.name}</strong>
-                        {c.tracks.length ? ` and its ${plural(c.tracks.length, "song", "songs")}` : ""}? This can&apos;t be undone.
+                        {t.rich("sheet.confirmDelete", { name: c.name, count: c.tracks.length, b: (chunks) => <strong>{chunks}</strong> })}
                       </p>
                       <div className="flex gap-2">
                         <Button variant="danger" size="sm" busy={deleting} onClick={() => void remove(c)}>
-                          Delete setlist
+                          {t("sheet.deleteSetlist")}
                         </Button>
                         <Button variant="ghost" size="sm" autoFocus onClick={() => setConfirming(null)}>
-                          Keep it
+                          {t("sheet.keep")}
                         </Button>
                       </div>
                     </div>
                   ) : null}
 
                   {editing === c._id ? (
-                    <SetlistForm initial={c} submitLabel="Save changes" onSubmit={(v) => save(c, v)} onCancel={() => setEditing(null)} />
+                    <SetlistForm initial={c} submitLabel={t("saveChanges")} onSubmit={(v) => save(c, v)} onCancel={() => setEditing(null)} />
                   ) : null}
 
                   {open.has(c._id) ? (
@@ -293,21 +287,23 @@ function SetlistsView({ api }: { api: Api }) {
                           {c.description ? <p className="max-w-[65ch]">{c.description}</p> : null}
                           {c.shareCode ? (
                             <p>
-                              Share code <span className="clock text-[15px] text-ink">{c.shareCode}</span>. Others copy it with{" "}
-                              <Cmd>/collections clone</Cmd>.
+                              {t.rich("sheet.shareCode", {
+                                code: c.shareCode,
+                                share: (chunks) => <span className="clock text-[15px] text-ink">{chunks}</span>,
+                                cmd,
+                              })}
                             </p>
                           ) : null}
                         </div>
                       ) : null}
                       {c.tracks.length === 0 ? (
                         <p className="rounded-[4px] border-[1.5px] border-dashed border-ink/35 px-4 py-3 text-[14px] text-ink-2">
-                          No songs yet. Play something in Discord, then run <Cmd>/collections save</Cmd> with this name to fill it
-                          from the queue.
+                          {t.rich("sheet.noSongs", { cmd })}
                         </p>
                       ) : (
-                        <ol className="border-t border-rule" aria-label={`Songs in ${c.name}`}>
-                          {c.tracks.map((t, i) => (
-                            <TrackRow key={`${t.url}-${i}`} track={t} position={i + 1} onRemove={() => dropTrack(c, i)} />
+                        <ol className="border-t border-rule" aria-label={t("sheet.songsIn", { name: c.name })}>
+                          {c.tracks.map((track, i) => (
+                            <TrackRow key={`${track.url}-${i}`} track={track} position={i + 1} onRemove={() => dropTrack(c, i)} />
                           ))}
                         </ol>
                       )}
@@ -324,6 +320,7 @@ function SetlistsView({ api }: { api: Api }) {
 }
 
 function TrackRow({ track, position, onRemove }: { track: CollectionTrack; position: number; onRemove: () => Promise<void> }) {
+  const t = useTranslations("account.collections");
   const [busy, setBusy] = useState(false);
   return (
     <li className={cx("flex items-center gap-3 border-b border-rule py-2 transition-opacity", busy && "opacity-40")}>
@@ -342,7 +339,7 @@ function TrackRow({ track, position, onRemove }: { track: CollectionTrack; posit
       </span>
       <span className="clock shrink-0 text-[15px] text-ink-2">{fmtSecs(track.duration)}</span>
       <IconButton
-        label={`Remove ${track.title}`}
+        label={t("sheet.remove", { title: track.title })}
         size={32}
         disabled={busy}
         className="hover:bg-ink/[0.07]"
@@ -369,6 +366,7 @@ function SetlistForm({
   onSubmit: (v: FormValues) => Promise<boolean>;
   onCancel: () => void;
 }) {
+  const t = useTranslations("account.collections.form");
   const id = useId();
   const [name, setName] = useState(initial?.name ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
@@ -387,38 +385,38 @@ function SetlistForm({
       onKeyDown={(e) => {
         if (e.key === "Escape") onCancel();
       }}
-      aria-label={initial ? `Edit ${initial.name}` : "New setlist"}
+      aria-label={initial ? t("editLabel", { name: initial.name }) : t("newLabel")}
       className="mb-5 grid gap-4 rounded-[4px] border-2 border-ink bg-paper p-4 sm:p-5"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="min-w-0">
           <label htmlFor={`${id}-name`} className="mb-1.5 block text-[14px] font-semibold">
-            Name
+            {t("name")}
           </label>
-          <TextInput id={`${id}-name`} autoFocus required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder="Late night drive" />
+          <TextInput id={`${id}-name`} autoFocus required maxLength={100} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("namePlaceholder")} />
         </div>
         <div className="min-w-0">
           <label htmlFor={`${id}-desc`} className="mb-1.5 block text-[14px] font-semibold">
-            Description <span className="font-normal text-ink-3">(optional)</span>
+            {t.rich("description", { optional: (chunks) => <span className="font-normal text-ink-3">{chunks}</span> })}
           </label>
           <TextInput id={`${id}-desc`} maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} />
         </div>
       </div>
       <div className="flex items-center justify-between gap-4 border-t border-rule pt-4">
         <div className="min-w-0">
-          <p className="text-[14px] font-semibold">Public</p>
+          <p className="text-[14px] font-semibold">{t("public")}</p>
           <p className="text-[13px] leading-snug text-ink-3">
-            Public setlists get a share code. Others copy them with <code className="[font-family:inherit] font-semibold">/collections clone</code>.
+            {t.rich("publicHint", { cmd: (chunks) => <code className="[font-family:inherit] font-semibold">{chunks}</code> })}
           </p>
         </div>
-        <Switch checked={isPublic} onChange={setIsPublic} label="Public setlist" />
+        <Switch checked={isPublic} onChange={setIsPublic} label={t("publicSwitch")} />
       </div>
       <div className="flex flex-wrap gap-2">
         <Button type="submit" variant="ink" busy={busy} disabled={!name.trim()}>
           {submitLabel}
         </Button>
         <Button type="button" variant="ghost" onClick={onCancel}>
-          Cancel
+          {t("cancel")}
         </Button>
       </div>
     </form>

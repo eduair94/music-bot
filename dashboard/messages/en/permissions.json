@@ -1,1 +1,161 @@
-{}
+{
+  "title": "Permissions",
+  "readOnly": "Read-only. {who}",
+  "checkingAccess": "Checking your access…",
+  "counts": "{everyone} open to everyone · {dj} for DJs · {admins} admins only",
+  "loadError": "Couldn’t load this server’s permissions: {error}.",
+  "tryAgain": "Try again",
+  "loading": "Loading permissions",
+  "rolesLoadError": "Couldn’t load this server’s roles. Reload the page to try again.",
+  "rolesLoading": "Loading roles…",
+  "deletedRole": "Deleted role",
+  "deletedRoleInline": "deleted role",
+  "saved": "Permissions saved",
+  "saveRejected": "the server did not accept these rules",
+  "saveFailed": "something went wrong",
+  "more": "{count} more",
+  "who": {
+    "title": "Who can do what",
+    "introEdit": "Stamp the wristband each action needs. Exceptions let specific roles and members in, or keep them out.",
+    "introRead": "The wristband each action needs. Exceptions let specific roles and members in, or keep them out."
+  },
+  "stagesNote": "Home channels, and the voice channels each bot may serve, are set per stage in Settings.",
+  "stagesLink": "Settings › Stages",
+  "whoCanChange": {
+    "anyone": "Anyone in this server can change these.",
+    "djs": "Only DJs and admins can change these.",
+    "djsAnd": "Only DJs and admins and {roles} can change these.",
+    "admins": "Only admins (Manage Server or the admin role) can change these.",
+    "adminsAnd": "Only admins (Manage Server or the admin role) and {roles} can change these."
+  },
+  "changes": {
+    "mode": "{group}: {mode}",
+    "exceptions": "{group} exceptions",
+    "djRoles": "DJ roles",
+    "houseRules": "House rules",
+    "stageChannels": "Stage channels"
+  },
+  "groups": {
+    "play": { "name": "Add songs", "description": "Play, search and queue tracks." },
+    "playback": { "name": "Pause, resume, seek, previous", "description": "Control the song that is playing now." },
+    "skip": { "name": "Skip", "description": "Skip to the next song, or jump ahead in the queue." },
+    "queue": { "name": "Reorder and remove", "description": "Move, remove, shuffle and clear queued songs." },
+    "volume": { "name": "Volume", "description": "Change how loud the bot plays." },
+    "effects": { "name": "Effects", "description": "Bass boost, nightcore, 8D and the other filters." },
+    "loop_autoplay": { "name": "Loop and autoplay", "description": "Repeat a song or the queue, or keep the music going." },
+    "stop_leave": { "name": "Stop and disconnect", "description": "Stop the music, or move the bot in and out of voice." },
+    "lyrics_view": { "name": "Lyrics", "description": "Show the lyrics of the song that is playing." },
+    "settings": { "name": "Dashboard settings", "description": "Change these permissions and every server setting." }
+  },
+  "modes": {
+    "everyone": { "name": "Everyone", "who": "Anyone in the server" },
+    "dj": { "name": "DJs", "who": "DJ roles and admins" },
+    "admins": { "name": "Admins", "who": "Manage Server or the admin role" }
+  },
+  "reasons": {
+    "denied_user": "You are on the deny list for \"{group}\". Server admins can change this on the dashboard.",
+    "denied_role": "One of your roles is on the deny list for \"{group}\". Server admins can change this on the dashboard.",
+    "needs_admin": "\"{group}\" is limited to server admins. Server admins can change this on the dashboard.",
+    "needs_dj": "\"{group}\" is limited to DJs. Server admins can change this on the dashboard."
+  },
+  "rules": {
+    "admin": "Admins always pass",
+    "denyUser": "This member is on the deny list",
+    "denyRole": "{role} is on the deny list",
+    "allowUser": "This member is on the allow list",
+    "allowRole": "{role} is on the allow list",
+    "everyone": "Open to everyone",
+    "djRole": "{role} is a DJ role",
+    "djOnlyNoRole": "DJs only; no DJ role",
+    "djOnlyNotDj": "DJs only; {roles} isn’t a DJ role",
+    "djOnlyUnset": "DJs only, and no DJ role is set",
+    "adminsOnly": "Admins only",
+    "savedAllowed": "Allowed by the saved rules",
+    "savedBlocked": "Not allowed by the saved rules"
+  },
+  "notes": {
+    "alone": "they’re alone with the bot",
+    "ownSong": "it’s their own song",
+    "voteSkip": "{share, number, percent} of listeners vote to skip",
+    "unless": "Unless {list}.",
+    "aloneFootnote": "Blocked by a DJs rule? They still pass when they’re alone with the bot."
+  },
+  "check": {
+    "title": "Check a member",
+    "intro": "See what a role can do here, and which rule decides each answer.",
+    "memberWith": "Member with",
+    "you": "You ({name})",
+    "noRoles": "No roles (@everyone)",
+    "manageServer": "Manage Server (admin)",
+    "allowedCount": "<big>{allowed}</big><small>/{total}</small> allowed",
+    "scopeMeDirty": "Your access as the server checks it, from the saved rules. Save to include your changes.",
+    "scopeMe": "Your access as the server checks it.",
+    "scopeDirty": "Includes your unsaved changes.",
+    "scopeSaved": "From the saved rules.",
+    "listLabel": "{who, select, me {What You can do} admin {What Admins can do} other {What {name} can do}}",
+    "allowed": "Allowed",
+    "blocked": "Blocked"
+  },
+  "saveBar": {
+    "region": "Unsaved changes",
+    "title": "Unsaved changes",
+    "couldntSave": "Couldn’t save: {error}",
+    "discard": "Discard",
+    "save": "Save"
+  },
+  "matrix": {
+    "alsoPasses": "Also passes. Admins pass every rule, and DJs pass Everyone rules.",
+    "noDjRoles": "No DJ roles yet, so rows stamped DJs are admins-only for now. Pick DJ roles below.",
+    "settingsEveryone": "Anyone in the server could change these permissions.",
+    "settingsDj": "DJs could change these permissions.",
+    "exceptions": "Exceptions",
+    "allow": "Allow",
+    "deny": "Deny",
+    "moreRoles": "+{count} more",
+    "members": "{count, plural, one {# member} other {# members}}",
+    "andMembers": "and {count, plural, one {# member} other {# members}}",
+    "impliedTitle": "{mode, select, everyone {Everyone pass this too} dj {DJs pass this too} other {Admins pass this too}}",
+    "denyBeatsAllow": "Deny beats allow. Admins always pass.",
+    "allowHint": "Always let these in, whatever the wristband says.",
+    "denyHint": "Never let these in, even with the right wristband.",
+    "removeAllowRole": "Remove {role} from allow for {group}",
+    "removeDenyRole": "Remove {role} from deny for {group}",
+    "addAllowMember": "Add a member to allow for {group}",
+    "addDenyMember": "Add a member to deny for {group}",
+    "nobody": "Nobody"
+  },
+  "dj": {
+    "title": "DJ roles",
+    "intro": "DJs and admins pass “DJs” rules. Admins are members with Manage Server or the admin role.",
+    "remove": "Remove {role} from DJ roles",
+    "none": "No DJ roles. Only admins pass DJs rules.",
+    "add": "Add DJ role"
+  },
+  "house": {
+    "title": "House rules",
+    "intro": "Exceptions that apply across the board, on top of the wristbands.",
+    "requester": "Requesters can skip or remove their own songs",
+    "requesterHint": "Works even where {skip} or {queue} need a DJ.",
+    "alone": "Alone with the bot counts as DJ",
+    "aloneHint": "A member who is the only listener in the bot’s voice channel passes DJs rules.",
+    "vote": "Vote to skip",
+    "voteHintOn": "Members who can’t skip start a vote. The song skips once {share, number, percent} of the listeners agree.",
+    "voteHintOff": "Members who can’t skip can start a vote instead.",
+    "voteShare": "Share of listeners needed to skip"
+  },
+  "picker": {
+    "roleGone": "Role {id} no longer exists",
+    "remove": "Remove {name}",
+    "removeMemberId": "Remove member {id}",
+    "addRole": "Add role",
+    "findRole": "Find a role",
+    "roles": "Roles",
+    "noMatch": "No role matches.",
+    "allAdded": "Every role is already here.",
+    "appRole": "App role",
+    "memberIdError": "Paste a member’s user ID: in Discord, turn on Developer Mode, right-click the member, Copy User ID.",
+    "alreadyListed": "Already on this list.",
+    "memberIdPlaceholder": "Member user ID",
+    "add": "Add"
+  }
+}

@@ -8,9 +8,10 @@
  * ?connectError=<code>&provider=<p>, shown once as a notice above the rows.
  */
 import { AlertTriangle, ArrowUpRight, Check, Unlink } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { FaSpotify, FaYoutube } from "react-icons/fa";
+import { useRouter } from "@/i18n/navigation";
 import type { ConnectErrorCode, ConnectionView } from "@/lib/connections";
 import { SUPPORT_INVITE_URL } from "../../../../../shared/links";
 import { useToast } from "../Toast";
@@ -25,71 +26,56 @@ const GLYPH: Record<string, typeof FaSpotify> = { spotify: FaSpotify, youtube: F
 
 const LABEL: Record<string, string> = { spotify: "Spotify", youtube: "YouTube" };
 
-/** Where a user removes Bypass from the provider's side, to force a fresh consent. */
-const APP_PERMISSIONS: Record<string, { href: string; name: string }> = {
-  spotify: { href: "https://www.spotify.com/account/apps/", name: "Spotify's Manage apps page" },
-  youtube: { href: "https://myaccount.google.com/permissions", name: "your Google Account's third-party access page" },
+/** Where a user removes Bypass from the provider's side, to force a fresh consent. Names: account.connections.appPages.<p>. */
+const APP_PERMISSIONS: Record<string, { href: string; name: "spotify" | "youtube" }> = {
+  spotify: { href: "https://www.spotify.com/account/apps/", name: "spotify" },
+  youtube: { href: "https://myaccount.google.com/permissions", name: "youtube" },
 };
 
-const Cmd = ({ children }: { children: React.ReactNode }) => <code className="[font-family:inherit] font-semibold text-ink">{children}</code>;
+const cmd = (chunks: React.ReactNode) => <code className="[font-family:inherit] font-semibold text-ink">{chunks}</code>;
 
-const SupportLink = () => (
+const support = (chunks: React.ReactNode) => (
   <a href={SUPPORT_INVITE_URL} target="_blank" rel="noreferrer" className={textLink}>
-    support server
+    {chunks}
   </a>
 );
 
-/** Deterministic on server and client, so hydration never disagrees. */
-function fmtDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-}
-
 function NoticeText({ notice }: { notice: ConnectNotice }) {
-  const name = notice.provider ? (LABEL[notice.provider] ?? "the provider") : "the provider";
+  const t = useTranslations("account.connections");
+  const name = notice.provider ? (LABEL[notice.provider] ?? t("theProvider")) : t("theProvider");
   if (notice.kind === "connected") {
-    return (
-      <>
-        {name} is connected. Use <Cmd>/library</Cmd> in any server with Bypass to play your playlists and liked songs.
-      </>
-    );
+    return <>{t.rich("notice.connected", { name, cmd })}</>;
   }
   switch (notice.code) {
     case "denied":
-      return <>You cancelled on {name}, so nothing was connected. Connect again whenever you&apos;re ready.</>;
+      return <>{t("notice.denied", { name })}</>;
     case "not_allowlisted":
-      return (
-        <>
-          Bypass&apos;s Spotify app is still in development mode, where Spotify only lets accounts the owner has added by
-          hand connect, and yours isn&apos;t on that list yet. Ask in the <SupportLink /> to be added, then connect again.
-        </>
-      );
+      return <>{t.rich("notice.notAllowlisted", { support })}</>;
     case "no_refresh_token": {
       const page = notice.provider ? APP_PERMISSIONS[notice.provider] : undefined;
       return (
         <>
-          {name} didn&apos;t give Bypass lasting access, so the connection wouldn&apos;t survive the hour. Remove Bypass on{" "}
-          {page ? (
-            <a href={page.href} target="_blank" rel="noreferrer" className={textLink}>
-              {page.name}
-            </a>
-          ) : (
-            "the provider's connected apps page"
-          )}
-          , then connect again.
+          {t.rich("notice.noRefreshToken", {
+            name,
+            pageName: page ? t(`appPages.${page.name}`) : t("appPages.fallback"),
+            page: (chunks) =>
+              page ? (
+                <a href={page.href} target="_blank" rel="noreferrer" className={textLink}>
+                  {chunks}
+                </a>
+              ) : (
+                chunks
+              ),
+          })}
         </>
       );
     }
     case "state":
-      return <>That connection attempt expired or was started in another tab or browser. Start it again from here.</>;
+      return <>{t("notice.state")}</>;
     case "not_configured":
-      return <>{name} isn&apos;t set up on this dashboard yet, so it can&apos;t be connected.</>;
+      return <>{t("notice.notConfigured", { name })}</>;
     default:
-      return (
-        <>
-          Something went wrong while connecting {name}, and nothing was saved. Try again in a minute; if it keeps failing,
-          ask in the <SupportLink />.
-        </>
-      );
+      return <>{t.rich("notice.failed", { name, support })}</>;
   }
 }
 
@@ -103,6 +89,7 @@ export function Connections({
   notice: ConnectNotice | null;
   demo?: boolean;
 }) {
+  const t = useTranslations("account.connections");
   const router = useRouter();
   const toast = useToast();
   const [notice, setNotice] = useState(initialNotice);
@@ -118,7 +105,7 @@ export function Connections({
 
   const disconnect = async (row: ConnectionView) => {
     if (demo) {
-      toast.push({ tone: "info", title: "Demo mode", detail: "Nothing is sent from the demo." });
+      toast.push({ tone: "info", title: t("demoTitle"), detail: t("demoNothingSent") });
       setConfirming(null);
       return;
     }
@@ -127,15 +114,15 @@ export function Connections({
       const res = await fetch(`/api/connect/${row.provider}`, { method: "DELETE" });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(body.error || `Couldn't disconnect (${res.status})`);
+        throw new Error(body.error || t("disconnectFailedStatus", { status: res.status }));
       }
       setConfirming(null);
       setNotice(null);
       setRemoved((r) => [...r, row.provider]);
-      toast.push({ title: `Disconnected ${row.label}` });
+      toast.push({ title: t("disconnected", { label: row.label }) });
       router.refresh();
     } catch (e) {
-      toast.push({ tone: "error", title: `Couldn't disconnect ${row.label}`, detail: e instanceof Error ? e.message : undefined });
+      toast.push({ tone: "error", title: t("disconnectFailed", { label: row.label }), detail: e instanceof Error ? e.message : undefined });
     } finally {
       setPending(null);
     }
@@ -148,11 +135,9 @@ export function Connections({
   return (
     <section id="connections" aria-labelledby="connections-h" className="mt-16 scroll-mt-24">
       <h2 id="connections-h" className="bill text-[32px]">
-        Connections
+        {t("title")}
       </h2>
-      <p className="mt-1 max-w-[60ch] text-[15px] text-ink-2">
-        Connecting lets the bot play your private playlists and liked songs with <Cmd>/library</Cmd>.
-      </p>
+      <p className="mt-1 max-w-[60ch] text-[15px] text-ink-2">{t.rich("lede", { cmd })}</p>
 
       {notice ? (
         <div
@@ -173,7 +158,7 @@ export function Connections({
           <button
             type="button"
             onClick={() => setNotice(null)}
-            aria-label="Dismiss"
+            aria-label={t("dismiss")}
             className="-mr-1 self-start p-1 text-ink-3 transition-colors hover:text-ink"
           >
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden>
@@ -184,7 +169,7 @@ export function Connections({
       ) : null}
 
       {rows ? (
-        <ul className="mt-3 border-b border-rule" aria-label="Connected accounts">
+        <ul className="mt-3 border-b border-rule" aria-label={t("listLabel")}>
           {rows.map((row) => (
             <ConnectionRow
               key={row.provider}
@@ -195,14 +180,12 @@ export function Connections({
               onAskDisconnect={() => setConfirming(row.provider)}
               onCancelDisconnect={() => setConfirming(null)}
               onDisconnect={() => void disconnect(row)}
-              onDemoConnect={() => toast.push({ tone: "info", title: "Demo mode", detail: "Sign in to connect your own accounts." })}
+              onDemoConnect={() => toast.push({ tone: "info", title: t("demoTitle"), detail: t("demoSignIn") })}
             />
           ))}
         </ul>
       ) : (
-        <p className="mt-3 border-t-2 border-ink pt-4 text-[15px] text-ink-2">
-          We couldn&apos;t read your connections just now. Reload the page in a moment.
-        </p>
+        <p className="mt-3 border-t-2 border-ink pt-4 text-[15px] text-ink-2">{t("unreadable")}</p>
       )}
     </section>
   );
@@ -227,12 +210,15 @@ function ConnectionRow({
   onDisconnect: () => void;
   onDemoConnect: () => void;
 }) {
+  const t = useTranslations("account.connections");
+  const format = useFormatter();
   const Glyph = GLYPH[row.provider];
   const status = row.connected
     ? null
     : row.available
-      ? "Not connected"
-      : "Not configured on this dashboard yet";
+      ? t("notConnected")
+      : t("notConfiguredLong");
+  const strong = (chunks: React.ReactNode) => <span className="font-semibold text-ink">{chunks}</span>;
 
   return (
     <li className="border-t border-rule first:border-t-2 first:border-ink">
@@ -272,8 +258,16 @@ function ConnectionRow({
             />
             {row.connected ? (
               <span className="min-w-0 truncate">
-                Connected as <span className="font-semibold text-ink">{row.displayName}</span>
-                {row.connectedAt ? <span className="text-ink-3"> · since {fmtDate(row.connectedAt)}</span> : null}
+                {t.rich("connectedAs", { name: row.displayName ?? "", b: strong })}
+                {row.connectedAt ? (
+                  <span className="text-ink-3">
+                    {" · "}
+                    {t("since", {
+                      // UTC, so the server and client render the same day and hydration never disagrees.
+                      date: format.dateTime(new Date(row.connectedAt), { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }),
+                    })}
+                  </span>
+                ) : null}
               </span>
             ) : (
               <span>{status}</span>
@@ -284,20 +278,20 @@ function ConnectionRow({
         <div className="flex items-center gap-2">
           {row.connected ? (
             <Button size="sm" variant="outline" disabled={busy || confirming} onClick={onAskDisconnect}>
-              <Unlink size={14} aria-hidden /> Disconnect
+              <Unlink size={14} aria-hidden /> {t("disconnect")}
             </Button>
           ) : !row.available ? (
-            <Button size="sm" variant="outline" disabled title={`${row.label} isn't set up on this dashboard yet`}>
-              Not configured
+            <Button size="sm" variant="outline" disabled title={t("notConfiguredTitle", { label: row.label })}>
+              {t("notConfigured")}
             </Button>
           ) : demo ? (
             <Button size="sm" variant="ink" onClick={onDemoConnect}>
-              Connect <ArrowUpRight size={14} aria-hidden />
+              {t("connect")} <ArrowUpRight size={14} aria-hidden />
             </Button>
           ) : (
             // A full navigation into the OAuth flow, never a client-side route.
             <a href={`/api/connect/${row.provider}`} className={btn("ink", "sm")}>
-              Connect <ArrowUpRight size={14} aria-hidden />
+              {t("connect")} <ArrowUpRight size={14} aria-hidden />
             </a>
           )}
         </div>
@@ -306,15 +300,18 @@ function ConnectionRow({
       {confirming ? (
         <div className="mx-2 mb-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[4px] border border-now bg-paper px-3.5 py-2.5">
           <p className="min-w-0 flex-1 text-[14px]">
-            Disconnect <strong>{row.displayName ?? row.label}</strong>? Bypass deletes the stored access, and{" "}
-            <Cmd>/library</Cmd> stops working until you connect again.
+            {t.rich("confirm", {
+              name: row.displayName ?? row.label,
+              b: (chunks) => <strong>{chunks}</strong>,
+              cmd,
+            })}
           </p>
           <div className="flex gap-2">
             <Button variant="danger" size="sm" busy={busy} onClick={onDisconnect}>
-              Disconnect
+              {t("disconnect")}
             </Button>
             <Button variant="ghost" size="sm" autoFocus disabled={busy} onClick={onCancelDisconnect}>
-              Keep it
+              {t("keep")}
             </Button>
           </div>
         </div>

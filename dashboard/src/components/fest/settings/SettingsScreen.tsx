@@ -11,8 +11,9 @@
  * preset (the one it applied, else the one recommended for it; GET /setup), so
  * they agree with the wizard. They show only once GET /setup has answered.
  */
-import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { useGuildMeta, useGuildSave, useSettings, useSetupState } from "@/lib/dash/hooks";
 import { useGuildLive } from "@/lib/dash/live";
 import { SetupBanner } from "../../onboarding/GettingStarted";
@@ -25,18 +26,8 @@ import type { Doc, SectionDef, SectionId } from "./model";
 import { ChannelFields, CommandFields, LookFields, PlaybackFields, SafetyFields, StageRows, VoiceFields } from "./sections";
 import { useStageChannels } from "./stageChannels";
 
-const INTRO: Record<SectionId, string> = {
-  playback: "Limits every bot in this server follows. Default volume applies when a bot starts its next queue.",
-  voice: "When Bypass leaves a voice channel, and whether it stays around the clock.",
-  channels: "Where members can use Bypass, and where it keeps its log.",
-  stages:
-    "Each bot is a stage with its own colour across the dashboard. Give a bot a home channel and it takes the music there; without one, the first free bot answers. A bot can also be kept to a list of channels.",
-  look: "The language Bypass replies in and the colour of its messages.",
-  commands: "Turn off commands you don't want members to use.",
-  safety: "Members who can't use Bypass here.",
-};
-
 export function SettingsScreen() {
+  const t = useTranslations("settings");
   const { fleet, me, refresh } = useGuildLive();
   const settings = useSettings();
   const meta = useGuildMeta();
@@ -81,12 +72,12 @@ export function SettingsScreen() {
       if (other !== undefined) {
         // Flag the row that was just changed, naming the bot that already has the channel.
         const [flag, keep] = i.instance in bindingEdits || !(other in bindingEdits) ? [i.instance, other] : [other, i.instance];
-        const name = meta.data?.voiceChannels.find((c) => c.id === v)?.name ?? "That channel";
-        out[flag] = `${name} is already home to ${instances.find((x) => x.instance === keep)?.name}. A channel has one home bot.`;
+        const name = meta.data?.voiceChannels.find((c) => c.id === v)?.name ?? t("thatChannel");
+        out[flag] = t("bindingTaken", { channel: name, bot: instances.find((x) => x.instance === keep)?.name ?? "" });
       } else seen.set(v, i.instance);
     }
     return out;
-  }, [instances, binding, bindingEdits, meta.data]);
+  }, [instances, binding, bindingEdits, meta.data, t]);
 
   // Channels each stage may serve (permission config), saved with the home channels.
   const homeTouched = useCallback(
@@ -104,7 +95,10 @@ export function SettingsScreen() {
     const sec = SECTIONS.find((s) => s.id === id)!;
     return changedKeys(sec).length;
   };
-  const errorsFor = (id: SectionId): Record<string, string> => (id === "stages" ? {} : validate(id, get));
+  const errorsFor = (id: SectionId): Record<string, string> =>
+    id === "stages"
+      ? {}
+      : Object.fromEntries(Object.entries(validate(id, get)).map(([k, issue]) => [k, t(`errors.${issue.key}`, issue.values)]));
   const dirtySections = SECTIONS.filter((s) => dirtyCount(s.id) > 0);
 
   // Warn before leaving the page with unsaved sections.
@@ -163,9 +157,9 @@ export function SettingsScreen() {
       }
       setSavedAt((s) => ({ ...s, [sec.id]: Date.now() }));
     } catch (e) {
-      const msg = e instanceof Error ? e.message : "the server didn't answer";
+      const msg = e instanceof Error ? e.message : t("save.noAnswer");
       setFailed((f) => ({ ...f, [sec.id]: msg }));
-      toast.push({ tone: "error", title: `Couldn't save ${sec.title.toLowerCase()}`, detail: msg });
+      toast.push({ tone: "error", title: t(`save.failed.${sec.id}`), detail: msg });
     } finally {
       setSaving(null);
     }
@@ -180,17 +174,17 @@ export function SettingsScreen() {
   // Ready once the settings have loaded; saving or a refetch never takes it back.
   useTour("settings", { dataReady: ready });
 
-  const guildName = fleet?.guild.name ?? "This server";
+  const guildName = fleet?.guild.name ?? t("thisServer");
   const status = readOnly
-    ? "Read only for you"
+    ? t("status.readOnly")
     : anyDirty
-      ? `${dirtySections.length} section${dirtySections.length === 1 ? "" : "s"} not saved yet`
-      : "Everything saved";
+      ? t("status.unsaved", { count: dirtySections.length })
+      : t("status.saved");
 
   return (
     <div className="pb-24">
       <div className="flex flex-wrap items-end gap-x-5 gap-y-2 px-4 pb-3 pt-4 sm:px-6">
-        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">Settings</h1>
+        <h1 className="bill text-[52px] leading-[0.85] sm:text-[60px]">{t("title")}</h1>
         <p className="pb-1 text-[15px] text-ink-2">
           {guildName} · <span className={cx(anyDirty && !readOnly && "font-semibold text-ink")}>{status}</span>
         </p>
@@ -201,7 +195,7 @@ export function SettingsScreen() {
 
         {/* Mobile: section chips */}
         <nav
-          aria-label="Settings sections"
+          aria-label={t("sectionsNav")}
           data-tour="settings.chips"
           className="-mx-4 flex flex-wrap gap-1.5 border-b border-rule px-4 py-3 sm:-mx-6 sm:px-6 lg:hidden"
         >
@@ -216,7 +210,7 @@ export function SettingsScreen() {
                 active === s.id ? "border-ink bg-ink text-stock" : "border-ink/25 text-ink hover:border-ink",
               )}
             >
-              {s.title}
+              {t(`sections.${s.id}`)}
               {dirtyCount(s.id) > 0 ? <DirtyDot on={active === s.id} /> : null}
             </a>
           ))}
@@ -224,7 +218,7 @@ export function SettingsScreen() {
 
         <div className="lg:grid lg:grid-cols-12 lg:gap-8">
           {/* Desktop: sticky anchor list */}
-          <nav aria-label="Settings sections" data-tour="settings.nav" className="hidden lg:col-span-3 lg:block xl:col-span-2">
+          <nav aria-label={t("sectionsNav")} data-tour="settings.nav" className="hidden lg:col-span-3 lg:block xl:col-span-2">
             <ul className="sticky top-[5.5rem] space-y-0.5 pt-8">
               {SECTIONS.map((s) => (
                 <li key={s.id}>
@@ -237,7 +231,7 @@ export function SettingsScreen() {
                       active === s.id ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
                     )}
                   >
-                    <span>{s.title}</span>
+                    <span>{t(`sections.${s.id}`)}</span>
                     {dirtyCount(s.id) > 0 ? <DirtyDot on={active === s.id} /> : null}
                   </a>
                 </li>
@@ -260,12 +254,12 @@ export function SettingsScreen() {
                   <SectionFrame
                     key={sec.id}
                     id={sec.id}
-                    title={sec.title}
-                    intro={INTRO[sec.id]}
+                    title={t(`sections.${sec.id}`)}
+                    intro={t(`intro.${sec.id}`)}
                     footer={
                       readOnly ? null : (
                         <SectionFooter
-                          title={sec.title}
+                          section={sec.id}
                           dirty={dirtyCount(sec.id)}
                           error={firstError}
                           saving={saving === sec.id}
@@ -303,9 +297,9 @@ export function SettingsScreen() {
             )}
             {meta.error && settings.data ? (
               <p className="mt-6 text-[13px] text-ink-2">
-                Channel names couldn&apos;t load ({meta.error}). Saved channels still apply.{" "}
+                {t("metaError", { error: meta.error })}{" "}
                 <button type="button" onClick={() => void meta.reload()} className="font-semibold text-ink underline underline-offset-2">
-                  Try again
+                  {t("tryAgain")}
                 </button>
               </p>
             ) : null}
@@ -378,34 +372,38 @@ function useScrollSpy(ids: string[], ready: boolean): string {
 }
 
 function DirtyDot({ on }: { on: boolean }) {
+  const t = useTranslations("settings");
   return (
     <>
       <span aria-hidden className={cx("h-2 w-2 shrink-0 rounded-full", on ? "bg-stock" : "bg-ink")} />
-      <span className="sr-only">, unsaved changes</span>
+      <span className="sr-only">{t("unsavedDot")}</span>
     </>
   );
 }
 
 function CrewNotice({ reason, guildId }: { reason?: string; guildId?: string }) {
+  const t = useTranslations("settings");
   return (
     <div className="mt-5 flex items-center gap-4 rounded-[4px] border border-ink bg-paper px-4 py-3">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/dash/band-red.webp" alt="" width={64} height={64} className="h-16 w-16 shrink-0" />
       <div className="min-w-0">
-        <p className="text-[15px] font-semibold text-ink">You can look, but only the crew can change these.</p>
+        <p className="text-[15px] font-semibold text-ink">{t("crew.title")}</p>
         <p className="mt-0.5 text-[14px] leading-snug text-ink-2">
-          Changing settings needs Manage Server, the server&apos;s admin role, or a role allowed under{" "}
-          {guildId ? (
-            <Link
-              href={`/servers/${guildId}/permissions`}
-              className="font-semibold text-ink underline underline-offset-2 hover:no-underline"
-            >
-              Permissions → Settings
-            </Link>
-          ) : (
-            "Permissions → Settings"
-          )}
-          .{reason ? ` ${reason}` : ""}
+          {t.rich("crew.body", {
+            link: (chunks) =>
+              guildId ? (
+                <Link
+                  href={`/servers/${guildId}/permissions`}
+                  className="font-semibold text-ink underline underline-offset-2 hover:no-underline"
+                >
+                  {chunks}
+                </Link>
+              ) : (
+                chunks
+              ),
+          })}
+          {reason ? ` ${reason}` : ""}
         </p>
       </div>
     </div>
@@ -413,20 +411,22 @@ function CrewNotice({ reason, guildId }: { reason?: string; guildId?: string }) 
 }
 
 function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  const t = useTranslations("settings");
   return (
     <div className="py-12">
-      <p className="bill text-[34px]">Settings didn&apos;t load</p>
-      <p className="mt-2 max-w-prose text-[15px] text-ink-2">{message}. Nothing was changed. Try again in a moment.</p>
+      <p className="bill text-[34px]">{t("loadError.title")}</p>
+      <p className="mt-2 max-w-prose text-[15px] text-ink-2">{t("loadError.body", { message })}</p>
       <Button variant="ink" className="mt-4" onClick={onRetry}>
-        Try again
+        {t("tryAgain")}
       </Button>
     </div>
   );
 }
 
 function Skeleton() {
+  const t = useTranslations("settings");
   return (
-    <div aria-busy="true" aria-label="Loading settings" className="pt-8">
+    <div aria-busy="true" aria-label={t("loading")} className="pt-8">
       <div className="h-9 w-40 animate-pulse rounded-[4px] bg-ink/10" />
       <div className="mt-6 space-y-3">
         {[0, 1, 2, 3, 4].map((i) => (

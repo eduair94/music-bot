@@ -3,11 +3,12 @@
 import SectionHeader from "@/components/landing/SectionHeader";
 import {
   categories,
-  categoryDescriptions,
   commands,
+  localizeUsage,
   type CommandCategory,
 } from "@/data/commands";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useId, useMemo, useState } from "react";
 
 const iconProps = {
@@ -63,11 +64,11 @@ const CategoryIcons: Record<CommandCategory, React.ReactNode> = {
   ),
 };
 
-const TIPS = [
-  { title: "Quick play", body: <>Type <code className="kbd">/play song name</code> in any channel to start playing instantly.</> },
-  { title: "Button controls", body: <>Use the transport buttons on the now-playing message instead of typing commands.</> },
-  { title: "Stack filters", body: <>Filters combine. Try <code className="kbd">/effects bassboost</code> with <code className="kbd">/effects 8d</code>.</> },
-];
+const TIPS = ["quickPlay", "buttons", "stackFilters"] as const;
+
+const VOICE_CATEGORIES: readonly string[] = ["Music", "Queue", "Controls", "Filters"];
+
+const kbd = (chunks: React.ReactNode) => <code className="kbd">{chunks}</code>;
 
 const categoryCounts = Object.fromEntries(
   categories.map((c) => [c, c === "All" ? commands.length : commands.filter((x) => x.category === c).length])
@@ -88,6 +89,9 @@ interface CommandsProps {
 }
 
 export default function Commands({ headingLevel = "h2", pages = {} }: CommandsProps) {
+  const t = useTranslations("landing.client.commands");
+  // Command descriptions, category names and usage placeholders: the commands catalog's client copy.
+  const tc = useTranslations("commandsData.client");
   // Keep the outline sequential whether the section title is h1 (/commands) or h2 (home).
   const SubHeading = headingLevel === "h1" ? "h2" : "h3";
   const MinorHeading = headingLevel === "h1" ? "h3" : "h4";
@@ -98,9 +102,20 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
   const listId = useId();
   const tipsId = useId();
 
+  // The reader's language: what is shown is what the search matches.
+  const localized = useMemo(
+    () =>
+      commands.map((cmd) => ({
+        ...cmd,
+        description: tc(`commands.${cmd.id}`),
+        usage: localizeUsage(cmd.usage, (key) => tc(`args.${key}`)),
+      })),
+    [tc]
+  );
+
   const filteredCommands = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return commands.filter((cmd) => {
+    return localized.filter((cmd) => {
       const matchesCategory = activeCategory === "All" || cmd.category === activeCategory;
       if (!matchesCategory) return false;
       if (!q) return true;
@@ -110,7 +125,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
         cmd.usage.toLowerCase().includes(q)
       );
     });
-  }, [activeCategory, searchQuery]);
+  }, [localized, activeCategory, searchQuery]);
 
   const resetFilters = () => {
     setSearchQuery("");
@@ -123,14 +138,14 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
         <SectionHeader
           id="commands-title"
           as={headingLevel}
-          title="The full command rack."
-          lede="Every slash command Bypass answers to. Search by name or browse by category."
+          title={t("title")}
+          lede={t("lede")}
         />
 
         {/* Search */}
         <div className="mb-6">
           <label htmlFor={searchId} className="sr-only">
-            Search commands
+            {t("searchLabel")}
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 font-mono text-amber-deep" aria-hidden="true">
@@ -139,7 +154,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
             <input
               id={searchId}
               type="search"
-              placeholder="search commands…"
+              placeholder={t("searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               autoComplete="off"
@@ -152,7 +167,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                 type="button"
                 onClick={() => setSearchQuery("")}
                 className="absolute right-2 top-1/2 -translate-y-1/2 p-2.5 text-dust hover:text-cream transition-colors rounded-md"
-                aria-label="Clear search"
+                aria-label={t("clearSearch")}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -164,7 +179,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
 
         {/* Category pills */}
         <div className="mb-8">
-          <div className="flex gap-2 flex-wrap" role="group" aria-label="Filter by category">
+          <div className="flex gap-2 flex-wrap" role="group" aria-label={t("filterByCategory")}>
             {categories.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -182,7 +197,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                   {category !== "All" && (
                     <span className={isActive ? "text-coal" : "text-amber"}>{CategoryIcons[category]}</span>
                   )}
-                  {category}
+                  {tc(`categories.${category}.name`)}
                   <span className={`font-mono text-xs ${isActive ? "text-coal/70" : "text-dust"}`}>
                     {categoryCounts[category]}
                   </span>
@@ -192,11 +207,9 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
           </div>
 
           <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-sm">
-            <p className="text-dune">{categoryDescriptions[activeCategory]}</p>
+            <p className="text-dune">{tc(`categories.${activeCategory}.description`)}</p>
             <p className="font-mono text-dune" aria-live="polite" aria-atomic="true">
-              {searchQuery
-                ? `${filteredCommands.length} match${filteredCommands.length !== 1 ? "es" : ""} for "${searchQuery}"`
-                : null}
+              {searchQuery ? t("matches", { count: filteredCommands.length, query: searchQuery }) : null}
             </p>
           </div>
         </div>
@@ -237,21 +250,21 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                                   <code className="text-amber font-mono font-bold">{cmd.name}</code>
                                 )}
                                 <span className="px-2 py-0.5 font-mono text-[10px] tracking-widest uppercase rounded bg-panel-raised text-dune border border-line">
-                                  {cmd.category}
+                                  {tc(`categories.${cmd.category}.name`)}
                                 </span>
                                 {cmd.isNew && (
                                   <span className="px-2 py-0.5 font-mono text-[10px] tracking-widest rounded bg-signal/15 text-signal border border-signal/30">
-                                    NEW
+                                    {t("badges.new")}
                                   </span>
                                 )}
                                 {cmd.isPremium && (
                                   <span className="px-2 py-0.5 font-mono text-[10px] tracking-widest rounded bg-amber/15 text-amber border border-amber/30">
-                                    PREMIUM
+                                    {t("badges.premium")}
                                   </span>
                                 )}
                                 {cmd.adminOnly && (
                                   <span className="px-2 py-0.5 font-mono text-[10px] tracking-widest rounded bg-panel-raised text-dust border border-line-strong">
-                                    ADMIN
+                                    {t("badges.admin")}
                                   </span>
                                 )}
                               </div>
@@ -269,7 +282,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                             aria-controls={panelId}
                             className="absolute inset-0 w-full rounded-xl"
                           >
-                            <span className="sr-only">How to use {cmd.name}</span>
+                            <span className="sr-only">{t("howToUseCommand", { command: cmd.name })}</span>
                           </button>
                         </div>
 
@@ -281,24 +294,24 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                                 {CategoryIcons[cmd.category]}
                               </div>
                               <div className="flex-1">
-                                <SubHeading className="text-cream font-medium mb-1">How to use</SubHeading>
+                                <SubHeading className="text-cream font-medium mb-1">{t("howToUse")}</SubHeading>
                                 <p className="text-dune text-sm">
-                                  Type <code className="kbd inline-block max-w-full max-sm:whitespace-normal!">{cmd.usage}</code> in any text channel the
-                                  bot can read.{" "}
-                                  {["Music", "Queue", "Controls", "Filters"].includes(cmd.category)
-                                    ? "Join a voice channel first."
-                                    : ""}
+                                  {t.rich("typeUsage", {
+                                    usage: cmd.usage,
+                                    code: (chunks) => (
+                                      <code className="kbd inline-block max-w-full max-sm:whitespace-normal!">{chunks}</code>
+                                    ),
+                                  })}{" "}
+                                  {VOICE_CATEGORIES.includes(cmd.category) ? t("joinVoiceFirst") : ""}
                                 </p>
                                 {cmd.isPremium && (
                                   <p className="text-amber text-sm mt-2">
-                                    {cmd.name.startsWith("/premium")
-                                      ? "Needs a Founder membership on Patreon."
-                                      : "Premium: Founder members, support-server boosters, or anyone for 12 hours after a vote."}
+                                    {cmd.name.startsWith("/premium") ? t("premiumFounder") : t("premiumAccess")}
                                   </p>
                                 )}
                                 {cmd.adminOnly && (
                                   <p className="text-dune text-sm mt-2">
-                                    Needs Manage Server permission or the configured admin role.
+                                    {t("needsAdmin")}
                                   </p>
                                 )}
                                 {pageSlug && (
@@ -308,7 +321,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                                       prefetch={false}
                                       className="text-dune underline decoration-line-strong underline-offset-4 transition-colors hover:text-cream hover:decoration-amber"
                                     >
-                                      Full guide to {cmd.name.split(" ")[0]}
+                                      {t("fullGuide", { command: cmd.name.split(" ")[0] })}
                                     </Link>
                                   </p>
                                 )}
@@ -322,15 +335,15 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                 </ul>
               ) : (
                 <div className="text-center py-16 console-panel rounded-xl" role="status">
-                  <p className="font-mono text-dust mb-4">{"// no signal"}</p>
-                  <SubHeading className="font-display text-xl font-semibold text-cream mb-2">No commands found</SubHeading>
-                  <p className="text-dune mb-6">Nothing matches that search in this category.</p>
+                  <p className="font-mono text-dust mb-4">{t("empty.signal")}</p>
+                  <SubHeading className="font-display text-xl font-semibold text-cream mb-2">{t("empty.title")}</SubHeading>
+                  <p className="text-dune mb-6">{t("empty.body")}</p>
                   <button
                     type="button"
                     onClick={resetFilters}
                     className="px-6 py-3 bg-amber hover:bg-amber-hot text-coal rounded-lg font-semibold transition-colors"
                   >
-                    Reset filters
+                    {t("empty.reset")}
                   </button>
                 </div>
               )}
@@ -341,13 +354,13 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
           <aside className="lg:col-span-4" aria-labelledby={tipsId}>
             <div className="rounded-2xl border border-line bg-panel p-6 lg:sticky lg:top-28">
               <SubHeading id={tipsId} className="font-display text-xl font-semibold text-cream">
-                Engineer&apos;s notes
+                {t("notesTitle")}
               </SubHeading>
               <ul className="mt-6 grid gap-6" role="list">
                 {TIPS.map((tip) => (
-                  <li key={tip.title}>
-                    <MinorHeading className="font-medium text-cream mb-1">{tip.title}</MinorHeading>
-                    <p className="text-dune text-sm leading-relaxed">{tip.body}</p>
+                  <li key={tip}>
+                    <MinorHeading className="font-medium text-cream mb-1">{t(`tips.${tip}.title`)}</MinorHeading>
+                    <p className="text-dune text-sm leading-relaxed">{t.rich(`tips.${tip}.body`, { code: kbd })}</p>
                   </li>
                 ))}
               </ul>

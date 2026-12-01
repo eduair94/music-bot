@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { InviteTile, type ServerTile } from "./ServerTiles";
 import { btn, cx } from "./styles";
 
@@ -18,6 +19,7 @@ export function InviteSlab({
   inviteHref: string;
   addable: { guild: ServerTile; href: string }[];
 }) {
+  const t = useTranslations("account.servers.invite");
   return (
     <section
       aria-labelledby="invite-bypass"
@@ -28,20 +30,18 @@ export function InviteSlab({
     >
       <div className="min-w-0 lg:col-span-6 xl:col-span-6">
         <h2 id="invite-bypass" className="bill text-[40px] leading-[0.9]">
-          {empty ? "No stage set up yet" : "Invite Bypass"}
+          {empty ? t("emptyTitle") : t("title")}
         </h2>
         <p className="mt-4 max-w-[58ch] text-[15px] leading-relaxed text-ink-2">
-          {empty
-            ? "Bypass isn't in any server you're in. Add it to a server where you have Manage Server, then come back here to run the player, the queue and the permissions from the browser."
-            : "Add Bypass to another server where you have Manage Server. It turns up on this list with its stages, ready to run from the browser."}
+          {empty ? t("emptyBody") : t("body")}
         </p>
         <a href={inviteHref} target="_blank" rel="noreferrer" className={btn("ink", "lg", "mt-6")} data-tour="servers.invite">
-          Add Bypass to a server <ArrowUpRight size={16} aria-hidden />
+          {t("cta")} <ArrowUpRight size={16} aria-hidden />
         </a>
 
         {addable.length ? (
           <div className="mt-12">
-            <h3 className="text-[15px] font-semibold">Servers you manage without Bypass</h3>
+            <h3 className="text-[15px] font-semibold">{t("manageWithout")}</h3>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {addable.map(({ guild, href }) => (
                 <li key={guild.id} className="min-w-0">

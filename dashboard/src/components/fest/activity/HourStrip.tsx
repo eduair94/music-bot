@@ -5,9 +5,10 @@
  * opacity steps; an hour with no plays is a dashed empty cell. The busiest
  * hour carries a label.
  */
-import { fmtCount } from "@/lib/dash/format";
+import { useTranslations } from "next-intl";
 import { cx } from "../ui";
 import { fmtHour, Tip, useRoving, useWidth } from "./chart";
+import { useDashFormat } from "./format";
 
 const STEPS = [0.12, 0.28, 0.48, 0.7, 0.92];
 const CELL_H = 56;
@@ -19,6 +20,8 @@ function level(v: number, max: number): number {
 }
 
 export function HourStrip({ hours }: { hours: number[] }) {
+  const t = useTranslations("activity");
+  const fmt = useDashFormat();
   const [wrap, width] = useWidth<HTMLDivElement>();
   const cells = Array.from({ length: 24 }, (_, h) => hours[h] ?? 0);
   const max = Math.max(...cells);
@@ -32,7 +35,7 @@ export function HourStrip({ hours }: { hours: number[] }) {
       <div
         ref={wrap}
         role="group"
-        aria-label="Plays by hour of day. Use the arrow keys to read each hour."
+        aria-label={t("hours.label")}
         className="relative rounded-[4px] outline-offset-4"
         style={{ paddingTop: PEAK_H }}
         {...focusProps}
@@ -43,7 +46,7 @@ export function HourStrip({ hours }: { hours: number[] }) {
             className="pointer-events-none absolute top-0 flex -translate-x-1/2 flex-col items-center"
             style={{ left: Math.min(Math.max(cellW * peak + cellW / 2, 40), width - 40) }}
           >
-            <span className="clock whitespace-nowrap text-[12px] leading-none text-ink">Peak {fmtHour(peak)}</span>
+            <span className="clock whitespace-nowrap text-[12px] leading-none text-ink">{t("hours.peak", { hour: fmtHour(peak) })}</span>
             <span className="mt-1 h-2.5 w-px bg-ink" />
           </div>
         ) : null}
@@ -80,8 +83,8 @@ export function HourStrip({ hours }: { hours: number[] }) {
         {active !== null ? (
           <Tip x={cellW * active + cellW / 2} y={PEAK_H} width={width}>
             <p className="flex items-baseline gap-1.5">
-              <span className="clock text-[22px] leading-none">{fmtCount(cells[active])}</span>
-              <span className="text-[12px] text-stock/80">play{cells[active] === 1 ? "" : "s"}</span>
+              <span className="clock text-[22px] leading-none">{fmt.count(cells[active])}</span>
+              <span className="text-[12px] text-stock/80">{t("playsUnit", { count: cells[active] })}</span>
             </p>
             <p className="clock mt-0.5 text-[12px] text-stock/75">
               {fmtHour(active)}–{fmtHour((active + 1) % 24)}
@@ -89,22 +92,22 @@ export function HourStrip({ hours }: { hours: number[] }) {
           </Tip>
         ) : null}
         <p className="sr-only" aria-live="polite">
-          {active !== null ? `${fmtHour(active)} to ${fmtHour((active + 1) % 24)}: ${cells[active]} plays` : ""}
+          {active !== null ? t("hours.live", { from: fmtHour(active), to: fmtHour((active + 1) % 24), count: cells[active] }) : ""}
         </p>
       </div>
 
       <div className="mt-3 flex items-center gap-2 text-[12px] text-ink-3" aria-hidden>
-        <span>Fewer</span>
+        <span>{t("hours.fewer")}</span>
         <span className="h-3 w-4 rounded-[2px] border border-dashed border-ink/25" />
         {STEPS.map((a) => (
           <span key={a} className="h-3 w-4 rounded-[2px]" style={{ background: `rgb(21 21 21 / ${a})` }} />
         ))}
-        <span>More plays</span>
+        <span>{t("hours.more")}</span>
       </div>
 
       <div className="sr-only">
 <table>
-        <caption>Plays by hour of day</caption>
+        <caption>{t("hours.caption")}</caption>
         <tbody>
           {cells.map((v, h) => (
             <tr key={h}>

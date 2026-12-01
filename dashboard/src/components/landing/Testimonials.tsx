@@ -1,4 +1,5 @@
 import type { Testimonial } from "@/lib/testimonials-shape";
+import { useFormatter, useTranslations } from "next-intl";
 
 /** Middle dot for the eye, a comma for screen readers. */
 function Sep() {
@@ -18,16 +19,23 @@ function Sep() {
  * Server component: no client JS.
  */
 export default function Testimonials({ items }: { items: Testimonial[] }) {
+  const tt = useTranslations("landing.testimonials");
+  const format = useFormatter();
+  // "November 2026" in the reader's language; the English label when only that is known.
+  const monthLabel = (item: Testimonial) =>
+    item.monthIso
+      ? format.dateTime(new Date(`${item.monthIso}-01T00:00:00Z`), { month: "long", year: "numeric", timeZone: "UTC" })
+      : item.month;
   if (items.length === 0) return null;
 
   return (
     <div className="mt-20 lg:mt-24">
       <div className="mb-8 grid gap-x-8 gap-y-2 lg:grid-cols-12 lg:items-end">
         <h3 id="testimonials-title" className="lg:col-span-8 font-display text-xl font-semibold text-cream">
-          What people wrote to us
+          {tt("title")}
         </h3>
         <p className="lg:col-span-4 lg:col-start-9 max-w-[34rem] text-sm text-dune leading-relaxed text-pretty">
-          Sent through the feedback form or /feedback in Discord, and quoted with the author&apos;s permission.
+          {tt("lede")}
         </p>
       </div>
 
@@ -43,13 +51,13 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
                 {t.month && (
                   <>
                     <Sep />
-                    <time dateTime={t.monthIso ?? undefined}>{t.month}</time>
+                    <time dateTime={t.monthIso ?? undefined}>{monthLabel(t)}</time>
                   </>
                 )}
                 {t.viaDiscord && (
                   <>
                     <Sep />
-                    via Discord
+                    {tt("viaDiscord")}
                   </>
                 )}
               </figcaption>

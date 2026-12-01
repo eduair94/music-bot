@@ -3,6 +3,7 @@
 /** One tab per bot in the server: its stage colour, name, and where it is playing. */
 import { useRef } from "react";
 import { Headphones, Volume2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, Me } from "@/lib/dash/types";
 import { cx } from "../ui";
@@ -10,11 +11,14 @@ import { cx } from "../ui";
 export const PANEL_ID = "stage-panel";
 export const tabId = (n: number) => `stage-tab-${n}`;
 
-function where(i: FleetInstance): string {
-  if (!i.inGuild) return "Not in this server";
-  if (!i.online) return "Off air";
-  if (i.playback?.isConnected) return i.playback.voiceChannelName ?? "Voice";
-  return "Idle";
+type WhereKey = "notInServer" | "offAir" | "voice" | "idle";
+
+/** Where the bot is: its voice channel's name, else a `player.status.*` key. */
+function where(i: FleetInstance): { channel: string } | { key: WhereKey } {
+  if (!i.inGuild) return { key: "notInServer" };
+  if (!i.online) return { key: "offAir" };
+  if (i.playback?.isConnected) return i.playback.voiceChannelName ? { channel: i.playback.voiceChannelName } : { key: "voice" };
+  return { key: "idle" };
 }
 
 export function StageTabs({
@@ -30,6 +34,7 @@ export function StageTabs({
   me: Me | null;
   className?: string;
 }) {
+  const t = useTranslations("player");
   const refs = useRef(new Map<number, HTMLButtonElement>());
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -51,7 +56,7 @@ export function StageTabs({
     // wider: a row that wraps. Every stage stays visible, nothing scrolls.
     <div
       role="tablist"
-      aria-label="Stages"
+      aria-label={t("tabs.label")}
       data-tour="player.tabs"
       onKeyDown={onKeyDown}
       className={cx(
@@ -65,6 +70,7 @@ export function StageTabs({
         const active = i.instance === selected;
         const live = Boolean(i.playback?.isConnected);
         const yours = Boolean(live && me?.voiceChannelId && i.playback?.voiceChannelId === me.voiceChannelId);
+        const w = where(i);
         return (
           <button
             key={i.instance}
@@ -93,11 +99,11 @@ export function StageTabs({
               <span className={cx("bill block truncate text-[21px] leading-none", !i.inGuild && "text-ink-3")}>{i.name}</span>
               <span className={cx("mt-1 flex items-center gap-1 text-[12.5px] font-semibold", active ? "text-ink-2" : "text-ink-3")}>
                 {live ? <Volume2 size={13} className="shrink-0" style={{ color: s.color === "#f5b700" ? "#9a7300" : s.color }} aria-hidden /> : null}
-                <span className="max-w-[9rem] truncate">{where(i)}</span>
+                <span className="max-w-[9rem] truncate">{"channel" in w ? w.channel : t(`status.${w.key}`)}</span>
                 {yours ? (
                   <>
                     <Headphones size={13} className="ml-0.5 shrink-0 text-ink" aria-hidden />
-                    <span className="sr-only">, you are in this channel</span>
+                    <span className="sr-only">{t("status.youAreInChannel")}</span>
                   </>
                 ) : null}
               </span>

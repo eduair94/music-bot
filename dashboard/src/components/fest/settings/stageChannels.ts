@@ -10,6 +10,7 @@
  * list the admin touches always carries the home channel along.
  */
 import { useCallback, useMemo, useState } from "react";
+import { useTranslations } from "next-intl";
 import { usePermissions } from "@/lib/dash/hooks";
 import type { FleetInstance, PermissionConfig } from "@/lib/dash/types";
 
@@ -43,6 +44,7 @@ export function useStageChannels(
   homeTouched: (n: number) => boolean,
   saveTo: SaveFn,
 ): StageChannelScope {
+  const t = useTranslations("settings");
   const perms = usePermissions();
   const raw = perms.data;
   const [edits, setEdits] = useState<Record<number, string[]>>({});
@@ -109,11 +111,11 @@ export function useStageChannels(
     const body: PermissionConfig = { ...raw, instanceChannels: { ...(raw.instanceChannels ?? {}) } };
     for (const n of changed) body.instanceChannels[String(n)] = effective(n);
     const res = await saveTo<SaveResult>("permissions", "PUT", body);
-    if (res && "ok" in res && res.ok === false) throw new Error("the server did not accept these channel lists");
+    if (res && "ok" in res && res.ok === false) throw new Error(t("stages.listsRejected"));
     const next = res && "config" in res && res.config ? res.config : res && "groups" in res ? res : body;
     perms.setData(next as PermissionConfig);
     discard();
-  }, [raw, changed, effective, saveTo, perms, discard]);
+  }, [raw, changed, effective, saveTo, perms, discard, t]);
 
   return {
     ready: Boolean(raw),

@@ -12,7 +12,7 @@ import {
   type TourDoc,
   type TourStorage,
 } from "./tourState";
-import { ASSISTANT_STEP, type TourStep } from "./tours";
+import { ASSISTANT_STEP } from "./tours";
 
 /** localStorage stand-in: a Map behind the three methods the tour state uses. */
 function memoryStorage(initial: Record<string, string> = {}): TourStorage & { data: Map<string, string> } {
@@ -177,7 +177,7 @@ function fakeDoc(boxes: Record<string, [number, number]>): TourDoc {
   };
 }
 
-const step = (target: string): TourStep => ({ target, title: `T ${target}`, body: `B ${target}` });
+const step = (target: string): { target: string } => ({ target });
 
 describe("filterVisibleSteps", () => {
   it("keeps steps whose target is on the page with a size", () => {

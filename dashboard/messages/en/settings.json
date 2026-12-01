@@ -1,1 +1,291 @@
-{}
+{
+  "metaTitle": "Settings · Bypass",
+  "title": "Settings",
+  "thisServer": "This server",
+  "status": {
+    "readOnly": "Read only for you",
+    "unsaved": "{count, plural, one {# section} other {# sections}} not saved yet",
+    "saved": "Everything saved"
+  },
+  "sectionsNav": "Settings sections",
+  "unsavedDot": ", unsaved changes",
+  "loading": "Loading settings",
+  "sections": {
+    "playback": "Playback",
+    "voice": "Voice",
+    "channels": "Channels",
+    "stages": "Stages",
+    "look": "Language & look",
+    "commands": "Commands",
+    "safety": "Safety"
+  },
+  "intro": {
+    "playback": "Limits every bot in this server follows. Default volume applies when a bot starts its next queue.",
+    "voice": "When Bypass leaves a voice channel, and whether it stays around the clock.",
+    "channels": "Where members can use Bypass, and where it keeps its log.",
+    "stages": "Each bot is a stage with its own colour across the dashboard. Give a bot a home channel and it takes the music there; without one, the first free bot answers. A bot can also be kept to a list of channels.",
+    "look": "The language Bypass replies in and the colour of its messages.",
+    "commands": "Turn off commands you don’t want members to use.",
+    "safety": "Members who can’t use Bypass here."
+  },
+  "save": {
+    "button": {
+      "playback": "Save playback",
+      "voice": "Save voice",
+      "channels": "Save channels",
+      "stages": "Save stages",
+      "look": "Save language & look",
+      "commands": "Save commands",
+      "safety": "Save safety"
+    },
+    "failed": {
+      "playback": "Couldn’t save playback",
+      "voice": "Couldn’t save voice",
+      "channels": "Couldn’t save channels",
+      "stages": "Couldn’t save stages",
+      "look": "Couldn’t save language & look",
+      "commands": "Couldn’t save commands",
+      "safety": "Couldn’t save safety"
+    },
+    "noAnswer": "the server didn’t answer"
+  },
+  "bindingTaken": "{channel} is already home to {bot}. A channel has one home bot.",
+  "thatChannel": "That channel",
+  "metaError": "Channel names couldn’t load ({error}). Saved channels still apply.",
+  "tryAgain": "Try again",
+  "crew": {
+    "title": "You can look, but only the crew can change these.",
+    "body": "Changing settings needs Manage Server, the server’s admin role, or a role allowed under <link>Permissions → Settings</link>."
+  },
+  "loadError": {
+    "title": "Settings didn’t load",
+    "body": "{message}. Nothing was changed. Try again in a moment."
+  },
+  "footer": {
+    "fixField": "Fix the field marked above to save.",
+    "notSaved": "Not saved: {reason}",
+    "unsaved": "{count, plural, one {# unsaved change} other {# unsaved changes}} in {section}",
+    "saved": "Saved",
+    "discard": "Discard"
+  },
+  "help": {
+    "recommended": "Recommended: {value}",
+    "reset": "Reset to recommended",
+    "resetDone": "Already on the recommended values",
+    "homeChannel": "Members playing from this voice channel get this bot first, when it’s free."
+  },
+  "values": {
+    "on": "On",
+    "off": "Off",
+    "noLimit": "No limit",
+    "songs": "{count, plural, one {# song} other {# songs}}"
+  },
+  "controls": {
+    "noCategory": "No category",
+    "picked": "{name}: {count, plural, other {# picked}}",
+    "pickedNone": "{name}: {empty}",
+    "deletedChannel": "Deleted channel {id}",
+    "remove": "Remove {item}",
+    "addOption": "{label}…",
+    "allPicked": "Every channel is picked",
+    "invalid": "That doesn’t look right.",
+    "duplicate": "Already on the list."
+  },
+  "errors": {
+    "number": "Enter a number.",
+    "defaultVolume": "Default volume goes from 0 to 100%.",
+    "maxVolume": "Max volume goes from 0 to 100%.",
+    "queueSize": "A queue holds 1 to 1,000 songs.",
+    "voteSkip": "Pick 1 to 100%.",
+    "minutesNumber": "Enter a number of minutes, or 0 for no limit.",
+    "minutesNegative": "Use 0 for no limit, or a number of minutes.",
+    "maxBelowDefault": "Max volume can’t be below the default volume ({volume}%). Raise it, or lower the default.",
+    "leaveTimeout": "Wait 30 seconds to 1 hour.",
+    "stay247Channel": "Pick the voice channel Bypass stays in.",
+    "embedColor": "Use a hex colour like #e8402a."
+  },
+  "playback": {
+    "defaultVolume": {
+      "label": "Default volume",
+      "hint": "Where the volume starts when Bypass begins a new queue."
+    },
+    "maxVolume": {
+      "label": "Max volume",
+      "hint": "Nobody can turn a bot above this, from Discord or here."
+    },
+    "queueLimit": {
+      "label": "Queue limit",
+      "hint": "Most songs a queue can hold, 1 to 1,000.",
+      "suffix": "songs"
+    },
+    "longestSong": {
+      "label": "Longest song",
+      "hint": "Songs longer than this are refused. 0 means no limit.",
+      "suffix": "min"
+    },
+    "duplicates": {
+      "label": "Block duplicates",
+      "hint": "Refuse a song that is already waiting in the queue."
+    },
+    "autoplay": {
+      "label": "Autoplay",
+      "hint": "When the queue runs out, keep going with similar songs."
+    },
+    "voteSkip": {
+      "label": "Vote to skip",
+      "hint": "Share of the listeners in the channel who must vote before a song is skipped.",
+      "control": "Votes needed to skip"
+    }
+  },
+  "voice": {
+    "leaveEmpty": {
+      "label": "Leave an empty channel",
+      "hint": "Leave once everyone else has left the voice channel."
+    },
+    "leaveWait": {
+      "label": "Wait before leaving",
+      "hint": "How long Bypass stays in an empty channel, or after the queue ends, before it goes."
+    },
+    "duration": {
+      "seconds": "{count, plural, one {# second} other {# seconds}}",
+      "hour": "1 hour",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "minutesSeconds": "{min} min {sec} s"
+    },
+    "stay247": {
+      "label": "24/7",
+      "hint": "Stays in one voice channel around the clock and rejoins it after restarts. Turn it on or off with <code>/247</code> in Discord, from the channel it should keep. It needs Premium: the Founder tier, a support-server boost, or a vote (12 hours). <link>See Premium</link>",
+      "on": "On in {channel}",
+      "itsChannel": "its channel",
+      "off": "Off"
+    }
+  },
+  "channels": {
+    "text": {
+      "label": "Text channels for commands",
+      "hint": "Members can only use Bypass in these channels. Leave empty for every channel. People with Manage Server are never limited.",
+      "name": "text channel",
+      "empty": "Every text channel",
+      "add": "Add text channel"
+    },
+    "voice": {
+      "label": "Voice channels",
+      "hint": "Bypass only joins these. Leave empty for every voice channel. A stage can only serve channels allowed here and in its own list under <link>Stages</link>.",
+      "name": "voice channel",
+      "empty": "Every voice channel",
+      "add": "Add voice channel"
+    },
+    "log": {
+      "label": "Log channel",
+      "hint": "Where Bypass logs who played, skipped or changed what.",
+      "auto": "Automatic: #bot-commands if it exists",
+      "off": "Off: don’t log"
+    },
+    "deletedChannel": "Deleted channel"
+  },
+  "stages": {
+    "status": {
+      "notInServer": "Not in this server",
+      "offAir": "Off air",
+      "playingIn": "Playing in {channel}",
+      "aVoiceChannel": "a voice channel",
+      "bench": "On the bench"
+    },
+    "colour": {
+      "red": "Red stage",
+      "blue": "Blue stage",
+      "yellow": "Yellow stage",
+      "green": "Green stage",
+      "magenta": "Magenta stage",
+      "teal": "Teal stage",
+      "orange": "Orange stage",
+      "violet": "Violet stage",
+      "none": "Stage stage"
+    },
+    "homeChannel": "Home channel",
+    "noHome": "No home channel",
+    "deletedChannel": "Deleted channel",
+    "inviteFirst": "Invite {bot} first",
+    "listsRejected": "the server did not accept these channel lists",
+    "serve": {
+      "label": "May also serve",
+      "loadFailed": "Couldn’t load the channel lists. Reload the page to try again.",
+      "loading": "Loading channel lists…",
+      "onlyHomeAndTicked": "Only {home} and the channels ticked here.",
+      "onlyTicked": "Only the channels ticked here.",
+      "anyAllowed": "Any voice channel allowed under Channels.",
+      "anyInServer": "Any voice channel in the server.",
+      "anyChannel": "Any channel",
+      "anySwitch": "{bot} may serve any channel",
+      "offUnderChannels": "off under Channels",
+      "tickOne": "Tick at least one channel. Until then {bot} serves any channel.",
+      "itsHome": "Its home channel",
+      "homeMissing": "{home} isn’t on its list, so {bot} never goes there.",
+      "addIt": "Add it",
+      "homeBlocked": "{home} is off under Channels › Voice channels, so {bot} can’t join it."
+    }
+  },
+  "look": {
+    "language": {
+      "label": "Language",
+      "hint": "What Bypass speaks in this server. Automatic follows each member’s Discord language.",
+      "auto": "Automatic"
+    },
+    "languageNames": {
+      "ar": "Arabic",
+      "bg": "Bulgarian",
+      "zh_cn": "Chinese, Simplified",
+      "zh_sg": "Chinese, Singapore",
+      "zh_tw": "Chinese, Traditional",
+      "cs": "Czech",
+      "nl": "Dutch",
+      "en": "English",
+      "fr": "French",
+      "de": "German",
+      "el": "Greek",
+      "id": "Indonesian",
+      "it": "Italian",
+      "ja": "Japanese",
+      "ko": "Korean",
+      "mi": "Māori",
+      "nb": "Norwegian",
+      "fa": "Persian",
+      "pl": "Polish",
+      "pt_br": "Portuguese, Brazil",
+      "ro": "Romanian",
+      "ru": "Russian",
+      "es": "Spanish",
+      "sv": "Swedish",
+      "th": "Thai",
+      "tr": "Turkish",
+      "uk": "Ukrainian",
+      "vi": "Vietnamese"
+    },
+    "color": {
+      "label": "Message colour",
+      "hint": "The colour strip on Bypass’s messages in Discord.",
+      "picker": "Pick message colour",
+      "preview": "Preview of a Bypass message in Discord",
+      "nowPlaying": "Now playing",
+      "sample": "Song title · Artist · 4:18"
+    }
+  },
+  "commands": {
+    "label": "Turned-off commands",
+    "hint": "Members can’t use these. People with Manage Server still can.",
+    "input": "Command to turn off",
+    "placeholder": "/command",
+    "button": "Turn off",
+    "invalid": "Type a command name like /lyrics, without spaces.",
+    "empty": "Every command is on"
+  },
+  "safety": {
+    "label": "Blocked members",
+    "hint": "Blocked members can’t use Bypass in this server. To copy an ID, turn on Developer Mode in Discord, then right-click the member.",
+    "input": "User ID to block",
+    "placeholder": "User ID",
+    "button": "Block",
+    "invalid": "A user ID is 17 to 20 digits.",
+    "empty": "Nobody is blocked"
+  }
+}

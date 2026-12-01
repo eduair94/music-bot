@@ -18,10 +18,11 @@ export async function GET(_request: Request, { params }: RouteContext) {
   // any Bypass instance (channel and listener count from its playback state).
   const aloneWithBot = await aloneWithAnyInstance(access);
 
-  const groups = {} as Record<Group, { ok: boolean; reason?: string }>;
+  const groups = {} as Record<Group, { ok: boolean; reason?: string; code?: string }>;
   for (const group of GROUPS) {
     const result = checkGroup(access, group, { aloneWithBot });
-    groups[group] = result.ok ? { ok: true } : { ok: false, reason: describeDenial(result) };
+    // `code` lets the dashboard word the reason in the page's language; `reason` stays for older clients.
+    groups[group] = result.ok ? { ok: true } : { ok: false, reason: describeDenial(result), code: result.reason };
   }
 
   return NextResponse.json({

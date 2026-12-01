@@ -9,10 +9,11 @@
  * exact counts per stage.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { fmtCount, fmtListening } from "@/lib/dash/format";
+import { useTranslations } from "next-intl";
 import { stage, stageName } from "@/lib/dash/stages";
 import type { Activity, InstanceSplit } from "@/lib/dash/types";
-import { fmtDay, niceScale, Tip, todayKeys, useRoving, useWidth } from "./chart";
+import { niceScale, Tip, todayKeys, useRoving, useWidth } from "./chart";
+import { useDashFormat } from "./format";
 import { instancesIn, splitOf, StageLegend } from "./stages";
 
 const PLOT_H = 196;
@@ -47,6 +48,8 @@ function segments(split: InstanceSplit, y: (v: number) => number) {
 }
 
 export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; byInstance?: InstanceSplit }) {
+  const t = useTranslations("activity");
+  const fmt = useDashFormat();
   const [wrap, width] = useWidth<HTMLDivElement>();
   const n = daily.length;
   const today = useMemo(() => {
@@ -109,7 +112,7 @@ export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; by
   const a = active !== null ? daily[active] : null;
   const aSplit = active !== null ? splits[active] : {};
   const aStages = instancesIn(aSplit);
-  const dayName = (i: number) => (i === today ? "Today" : fmtDay(daily[i].date));
+  const dayName = (i: number) => (i === today ? t("today") : fmt.day(daily[i].date));
   const fade = (delay: number) => ({
     opacity: risen ? 1 : 0,
     transition: instant ? "none" : `opacity 220ms ease-out ${delay + 380}ms`,
@@ -122,23 +125,23 @@ export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; by
         ref={wrap}
         className="relative rounded-[4px] outline-offset-4"
         role="group"
-        aria-label={`Plays per day${multi ? ", stacked by stage" : ""}. Use the arrow keys to read each day.`}
+        aria-label={multi ? t("daily.labelStacked") : t("daily.label")}
         {...focusProps}
       >
         <svg width={width} height={PAD_T + PLOT_H + PAD_B} className="block overflow-visible" aria-hidden>
-          {ticks.map((t) => (
-            <g key={t}>
+          {ticks.map((tick) => (
+            <g key={tick}>
               <line
                 x1={PAD_L}
                 x2={width}
-                y1={y(t)}
-                y2={y(t)}
-                stroke={t === 0 ? INK : "#e0d8ca"}
+                y1={y(tick)}
+                y2={y(tick)}
+                stroke={tick === 0 ? INK : "#e0d8ca"}
                 strokeWidth={1}
                 shapeRendering="crispEdges"
               />
-              <text x={PAD_L - 8} y={y(t)} dy="0.32em" textAnchor="end" className="clock" fontSize={11} fill="#6b665d">
-                {fmtCount(t)}
+              <text x={PAD_L - 8} y={y(tick)} dy="0.32em" textAnchor="end" className="clock" fontSize={11} fill="#6b665d">
+                {fmt.count(tick)}
               </text>
             </g>
           ))}
@@ -209,8 +212,8 @@ export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; by
                     fontWeight={isToday ? 800 : 700}
                   >
                     {isToday
-                      ? "Today"
-                      : fmtDay(d.date, n <= 10 ? { weekday: "short", day: "numeric" } : { day: "numeric", month: "short" })}
+                      ? t("today")
+                      : fmt.day(d.date, n <= 10 ? { weekday: "short", day: "numeric" } : { day: "numeric", month: "short" })}
                   </text>
                 ) : null}
                 {(isToday || i === peak) && d.plays > 0 ? (
@@ -223,7 +226,7 @@ export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; by
                     fill={INK}
                     style={fade(delay)}
                   >
-                    {fmtCount(d.plays)}
+                    {fmt.count(d.plays)}
                   </text>
                 ) : null}
               </g>
@@ -234,8 +237,8 @@ export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; by
         {a && active !== null ? (
           <Tip x={cx(active)} y={y(a.plays) - (active === today ? RING : 0)} width={width}>
             <p className="flex items-baseline gap-1.5">
-              <span className="clock text-[22px] leading-none">{fmtCount(a.plays)}</span>
-              <span className="text-[12px] text-stock/80">play{a.plays === 1 ? "" : "s"}</span>
+              <span className="clock text-[22px] leading-none">{fmt.count(a.plays)}</span>
+              <span className="text-[12px] text-stock/80">{t("playsUnit", { count: a.plays })}</span>
             </p>
             {multi && aStages.length ? (
               <ul className="mt-1 space-y-0.5">
@@ -243,32 +246,37 @@ export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; by
                   <li key={inst} className="flex items-center gap-1.5 text-[12px]">
                     <span aria-hidden className="h-2 w-2 shrink-0 rounded-[1px]" style={{ background: stage(inst).color }} />
                     <span className="text-stock/85">{stageName(inst)}</span>
-                    <span className="clock ml-auto pl-3 text-[13px]">{fmtCount(aSplit[String(inst)] ?? 0)}</span>
+                    <span className="clock ml-auto pl-3 text-[13px]">{fmt.count(aSplit[String(inst)] ?? 0)}</span>
                   </li>
                 ))}
               </ul>
             ) : null}
             <p className="mt-0.5 text-[12px] text-stock/75">
-              {dayName(active)} · {fmtListening(a.listeningMs)}
+              {dayName(active)} · {fmt.listening(a.listeningMs)}
             </p>
           </Tip>
         ) : null}
         <p className="sr-only" aria-live="polite">
           {a && active !== null
-            ? `${dayName(active)}: ${a.plays} plays${
-                multi && aStages.length ? ` (${aStages.map((inst) => `${stageName(inst)} ${aSplit[String(inst)] ?? 0}`).join(", ")})` : ""
-              }, ${fmtListening(a.listeningMs)} listened`
+            ? multi && aStages.length
+              ? t("daily.liveStages", {
+                  day: dayName(active),
+                  count: a.plays,
+                  stages: aStages.map((inst) => `${stageName(inst)} ${aSplit[String(inst)] ?? 0}`).join(", "),
+                  listening: fmt.listening(a.listeningMs),
+                })
+              : t("daily.live", { day: dayName(active), count: a.plays, listening: fmt.listening(a.listeningMs) })
             : ""}
         </p>
       </div>
 
       <div className="sr-only">
 <table>
-        <caption>Plays per day{multi ? ", by stage" : ""}</caption>
+        <caption>{multi ? t("daily.captionStages") : t("daily.caption")}</caption>
         <thead>
           <tr>
-            <th scope="col">Day</th>
-            <th scope="col">Plays</th>
+            <th scope="col">{t("daily.day")}</th>
+            <th scope="col">{t("daily.plays")}</th>
             {multi
               ? present.map((inst) => (
                   <th key={inst} scope="col">
@@ -276,16 +284,16 @@ export function DailyChart({ daily, byInstance }: { daily: Activity["daily"]; by
                   </th>
                 ))
               : null}
-            <th scope="col">Listening</th>
+            <th scope="col">{t("daily.listening")}</th>
           </tr>
         </thead>
         <tbody>
           {daily.map((d, i) => (
             <tr key={d.date}>
-              <td>{fmtDay(d.date)}</td>
+              <td>{fmt.day(d.date)}</td>
               <td>{d.plays}</td>
               {multi ? present.map((inst) => <td key={inst}>{splits[i][String(inst)] ?? 0}</td>) : null}
-              <td>{fmtListening(d.listeningMs)}</td>
+              <td>{fmt.listening(d.listeningMs)}</td>
             </tr>
           ))}
         </tbody>

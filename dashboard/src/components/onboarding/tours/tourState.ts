@@ -9,7 +9,7 @@
  * otherwise show it on every visit. The "?" button still works.
  */
 
-import { ASSISTANT_TARGET, TOUR_PAGES, type TourPage, type TourStep } from "./tours";
+import { ASSISTANT_TARGET, TOUR_PAGES, type TourPage } from "./tours";
 
 export const TOURS_KEY = "bypass_tours_v1";
 const PROBE_KEY = `${TOURS_KEY}:probe`;
@@ -135,7 +135,7 @@ export interface TourDoc {
 export const targetSelector = (target: string): string => `[data-tour="${target}"]`;
 
 /** Steps whose target is on the page with a size; a missing or zero-size one (hidden at this width) is dropped. */
-export function filterVisibleSteps(steps: TourStep[], doc: TourDoc): TourStep[] {
+export function filterVisibleSteps<S extends { target: string }>(steps: S[], doc: TourDoc): S[] {
   return steps.filter((step) => {
     const rect = doc.querySelector(targetSelector(step.target))?.getBoundingClientRect();
     return !!rect && rect.width > 0 && rect.height > 0;
@@ -147,7 +147,7 @@ export function filterVisibleSteps(steps: TourStep[], doc: TourDoc): TourStep[] 
  * assistant handoff, which always stays (it sits mid-page when the bubble is
  * not on screen). Empty when no page step is visible: that tour does not start.
  */
-export function playableSteps(steps: TourStep[], doc: TourDoc): TourStep[] {
+export function playableSteps<S extends { target: string }>(steps: S[], doc: TourDoc): S[] {
   const page = filterVisibleSteps(
     steps.filter((s) => s.target !== ASSISTANT_TARGET),
     doc,

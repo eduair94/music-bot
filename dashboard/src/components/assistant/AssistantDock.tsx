@@ -11,10 +11,10 @@
 
 import { track } from "@/lib/analytics/track";
 import { MessageSquare } from "lucide-react";
+import { usePathname } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { strings } from "./strings";
 import { isDashboardPath } from "./suggestions";
 import { isBubbleHidden, OFFLINE_KEY } from "./widget";
 import { failedModule } from "./WidgetBoundary";
@@ -57,6 +57,8 @@ function readOffline(): boolean {
 
 /** `openRequest`: AssistantBubble's count of ASSISTANT_OPEN_EVENTs; each new value opens the panel. */
 export default function AssistantDock({ openRequest = 0 }: { openRequest?: number }) {
+  const t = useTranslations("assistant");
+  // Without the language prefix, so /es/servers is a dashboard page too.
   const pathname = usePathname() ?? "/";
   const [offline, setOffline] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -132,14 +134,14 @@ export default function AssistantDock({ openRequest = 0 }: { openRequest?: numbe
           aria-haspopup="dialog"
           aria-busy={open || undefined}
           data-tour="assistant"
-          aria-label={unread ? `${strings.bubbleLabel}, ${strings.unread}` : strings.bubbleLabel}
+          aria-label={unread ? t("bubbleUnread") : t("bubbleLabel")}
           className={cx(
             "assistant-dock inline-flex h-12 min-w-12 cursor-pointer items-center justify-center gap-2 px-3.5 text-sm font-semibold transition-colors sm:pr-4",
             look.bubble,
           )}
         >
           <MessageSquare aria-hidden strokeWidth={2} className="size-5 shrink-0" />
-          <span className="hidden sm:inline">{strings.bubbleLabel}</span>
+          <span className="hidden sm:inline">{t("bubbleLabel")}</span>
           {unread ? <span aria-hidden className={cx("absolute right-0.5 top-0.5 size-2.5 rounded-full", look.dot)} /> : null}
         </button>
       ) : null}

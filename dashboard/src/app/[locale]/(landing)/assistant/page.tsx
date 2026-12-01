@@ -5,42 +5,52 @@
  */
 
 import AssistantPanel from "@/components/assistant/AssistantPanel";
-import { strings } from "@/components/assistant/strings";
 import { WidgetBoundary } from "@/components/assistant/WidgetBoundary";
-import { Metadata } from "next";
-import Link from "next/link";
+import type { Locale } from "@/i18n/locales";
+import { Link } from "@/i18n/navigation";
+import { localizedPath, pageAlternates } from "@/i18n/seo";
 import { social } from "@/lib/seo";
+import { Metadata } from "next";
+import { useTranslations } from "next-intl";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
-const description =
-  "Ask the Bypass assistant how to add the bot, what a command does or what Premium includes. Signed in with Discord, it can run the player on your servers.";
+type Props = { params: Promise<{ locale: string }> };
 
-export const metadata: Metadata = {
-  title: "AI assistant",
-  description,
-  alternates: { canonical: "/assistant" },
-  ...social({ title: "Bypass AI assistant", description, url: "/assistant" }),
-};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: "assistant.page" });
+  const description = t("metaDescription");
+  return {
+    title: t("title"),
+    description,
+    alternates: pageAlternates(locale, "/assistant"),
+    ...social({ locale, title: t("socialTitle"), description, url: localizedPath(locale, "/assistant") }),
+  };
+}
 
 /** What the page shows if the chat itself fails: the offline line, never the site's error screen. */
 function Unavailable() {
+  const t = useTranslations("assistant");
   return (
     <div role="status" className="rounded-xl border border-line bg-panel px-5 py-6">
-      <p className="text-[15px] leading-relaxed text-dune">{strings.offline}</p>
+      <p className="text-[15px] leading-relaxed text-dune">{t("offline")}</p>
       <Link prefetch={false} href="/commands" className="mt-2 inline-block text-sm text-amber underline underline-offset-2 hover:text-amber-hot">
-        {strings.offlineLink}
+        {t("offlineLink")}
       </Link>
     </div>
   );
 }
 
-export default function AssistantPage() {
+export default async function AssistantPage({ params }: Props) {
+  setRequestLocale((await params).locale as Locale);
+  const t = await getTranslations("assistant.page");
   return (
     <div className="pt-18">
       <section className="py-10 lg:py-16">
         <div className="shell">
           <div className="max-w-3xl">
-            <h1 className="font-display text-4xl font-bold tracking-tight text-balance md:text-5xl">{strings.pageTitle}</h1>
-            <p className="mt-3 max-w-[60ch] text-dune">{strings.pageLede}</p>
+            <h1 className="font-display text-4xl font-bold tracking-tight text-balance md:text-5xl">{t("title")}</h1>
+            <p className="mt-3 max-w-[60ch] text-dune">{t("lede")}</p>
             <div className="mt-8">
               <WidgetBoundary fallback={<Unavailable />}>
                 <AssistantPanel mode="page" />
