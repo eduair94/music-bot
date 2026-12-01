@@ -38,6 +38,7 @@ export const config = {
      * Everything except Auth.js routes, public API, Next internals, files with an
      * extension and the root-level metadata images (they live outside [locale]).
      */
-    "/((?!api/auth|api/public|_next/static|_next/image|_vercel|opengraph-image|twitter-image|apple-icon|icon|manifest\.webmanifest|sitemap\.xml|robots\.txt|.*\..*).*)",
+    // Double backslashes: the string must hold `\.` (a literal dot) for Next's matcher.
+    "/((?!api/auth|api/public|_next/static|_next/image|_vercel|opengraph-image|twitter-image|apple-icon|icon|manifest\\.webmanifest|sitemap\\.xml|robots\\.txt|.*\\..*).*)",
   ],
 };
