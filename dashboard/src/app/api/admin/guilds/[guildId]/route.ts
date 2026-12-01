@@ -43,7 +43,12 @@ function summarize(e: IBotEventRecord): GuildEventRow {
       return {
         ts,
         kind: `guild:${e.event}`,
-        summary: `${e.event === "join" ? "Bot joined" : "Bot left"} (${e.memberCount ?? "?"} members)`
+        summary:
+          e.event === "setup_applied"
+            ? `Quick setup applied${e.preset ? ` (${e.preset})` : ""}`
+            : e.event === "setup_undone"
+              ? `Quick setup undone${e.preset ? ` (${e.preset})` : ""}`
+              : `${e.event === "join" ? "Bot joined" : "Bot left"} (${e.memberCount ?? "?"} members)`
       };
     default:
       return { ts, kind: `error:${e.scope}`, ok: false, summary: e.message || "Error" };

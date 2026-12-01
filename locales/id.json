@@ -867,32 +867,6 @@
     "status": "Status",
     "footer": "Kamu terhubung ke shard #{shardId}"
   },
-  "setup": {
-    "description": "Panduan pengaturan bot",
-    "title": "🔧 Panduan Pengaturan Bot",
-    "welcome": "Selamat datang! Ikuti langkah-langkah ini untuk mengatur bot:",
-    "step1": {
-      "title": "Masuk ke Voice Channel",
-      "desc": "Masuk ke voice channel, lalu gunakan `/play <song>` untuk mulai memutar musik."
-    },
-    "step2": {
-      "title": "Atur Pengaturan",
-      "desc": "Gunakan `/settings` untuk melihat dan menyesuaikan bot untuk servermu."
-    },
-    "step3": {
-      "title": "Atur Izin",
-      "desc": "Admin bisa membatasi perintah ke role tertentu menggunakan izin bawaan Discord."
-    },
-    "step4": {
-      "title": "Jelajahi Fitur",
-      "desc": "Gunakan `/help` untuk melihat semua perintah, atau `/categories` untuk menjelajah per kategori."
-    },
-    "commands": {
-      "title": "Perintah Penting",
-      "desc": "`/play` - Putar musik\n`/skip` - Lewati lagu\n`/queue` - Lihat antrean\n`/help` - Dapatkan bantuan"
-    },
-    "footer": "Butuh bantuan? Gunakan /support untuk bergabung ke server dukungan kami."
-  },
   "playleave": {
     "description": "Putar lagu dan keluar setelah selesai",
     "notInVoice": "Kamu harus berada di voice channel.",
@@ -1220,6 +1194,8 @@
     "autoplayPick": "dipilih oleh autoplay",
     "upNext": "Berikutnya: {title}",
     "upNextMore": "Berikutnya: {title} (+{count} lagi)",
+    "fromAlbum": "Dari album {title}",
+    "fromPlaylist": "Dari playlist {title}",
     "upNextAutoplay": "Autoplay akan memilih lagu berikutnya",
     "queueEmpty": "Antrean kosong. Tambahkan lagu dengan /play",
     "loopOff": "Loop mati",
@@ -1250,6 +1226,7 @@
     "saveButton": "Simpan",
     "trackFailed": "Tidak bisa memutar **{title}**, dilewati. Coba link atau pencarian lain.",
     "guessRunning": "Game tebak lagu sedang berlangsung di sini. Pemutar akan kembali setelah selesai.",
+    "inviteButton": "Tambahkan ke servermu",
     "followButton": "Ikuti artis"
   },
   "queueView": {
@@ -1275,7 +1252,8 @@
     "support": "Server dukungan",
     "vote": "Vote",
     "voiceStatusHint": "Mau lagu yang sedang diputar tampil di bawah nama voice channel? [Otorisasi ulang aku]({url}) untuk memberi izin Set Voice Channel Status.",
-    "fleet": "Mau musik di lebih dari satu voice channel sekaligus? Tambahkan juga {bots}. Gratis, dan mereka akan mengambil alih /play saat Bypass sedang sibuk di channel lain."
+    "fleet": "Mau musik di lebih dari satu voice channel sekaligus? Tambahkan juga {bots}. Gratis, dan mereka akan mengambil alih /play saat Bypass sedang sibuk di channel lain.",
+    "setup": "Pengaturan cepat"
   },
   "router": {
     "guildOnly": "Perintah ini hanya bisa digunakan di server.",
@@ -2258,6 +2236,244 @@
     "empty": "Playlist itu tidak punya lagu yang bisa diputar.",
     "imported": "Berhasil mengimpor **{count}** lagu ke koleksi **{name}** kamu.",
     "howTo": "Hubungkan akun di dashboard, lalu gunakan /library play untuk memutar playlist dan lagu yang kamu sukai."
+  },
+  "feedback": {
+    "description": "Kirim ide, laporan bug, atau kata-kata baik ke tim",
+    "modalTitle": "Kirim masukan",
+    "kindLabel": "Masukan jenis apa?",
+    "kindPlaceholder": "Pilih salah satu (opsional)",
+    "kinds": {
+      "idea": "Ide",
+      "bug": "Bug",
+      "praise": "Pujian",
+      "other": "Lainnya"
+    },
+    "kindDescriptions": {
+      "idea": "Sesuatu yang ingin kamu lihat di Bypass",
+      "bug": "Ada yang rusak atau bertingkah aneh",
+      "praise": "Sesuatu yang kamu suka",
+      "other": "Hal lainnya"
+    },
+    "messageLabel": "Apa yang perlu kami tahu?",
+    "messageDescription": "Untuk bug: apa yang kamu lakukan, apa yang terjadi, dan lagu atau link-nya kalau membantu.",
+    "messagePlaceholder": "Tulis sebanyak yang kamu mau.",
+    "thanksTitle": "Makasih, sudah kami terima",
+    "thanksBody": "Orang-orang yang membuat Bypass membaca setiap pesan. Mau dibalas atau butuh bantuan sekarang? Tanya di server support.",
+    "supportButton": "Server support",
+    "helpHint": "Punya ide, bug, atau kata-kata baik? Kirim lewat {command}.",
+    "quoteLabel": "Boleh kami kutip ini di situs web Bypass?",
+    "quoteDescription": "Kami hanya akan menampilkan pesannya, tidak pernah nama pengguna atau nama servermu."
+  },
+  "growth": {
+    "nudge": {
+      "title": "Makasih sudah mendengarkan, tadi ada {count} lagu!",
+      "body": "Kalau Bypass bikin sesi ini lebih seru, vote atau tambahkan ke server lain yang kamu ikuti untuk membantunya berkembang.",
+      "feedback": "Ada yang kurang atau nemu bug? Kasih tahu kami lewat {command}.",
+      "vote": "Vote",
+      "invite": "Tambahkan ke server lain"
+    },
+    "invite": {
+      "personal": "Link undangan ini milikmu: setiap server baru yang bergabung lewat link ini dan memutar musik memberimu {hours} jam 24/7 dan kualitas studio.",
+      "referrals": "Server yang kamu bawa ke Bypass lewat link-mu: **{count}**. Setiap server baru yang memutar musik memberimu {hours} jam 24/7 dan kualitas studio."
+    },
+    "activation": {
+      "title": "Siap kapan pun kamu siap",
+      "body": "Belum ada yang diputar di sini. Masuk ke voice channel dan ketik {play} dengan judul lagu, link, atau playlist, atau mulai {radio} untuk musik non-stop.",
+      "hint": "Admin: ⚡ Setup cepat memilih pengaturan terbaik dalam satu klik. Bingung? Tanyakan di server support kami."
+    }
+  },
+  "setup": {
+    "description": "Pengaturan cepat: siapa yang mengontrol musik, bahasa, dan di mana perintah bisa dipakai",
+    "title": "Pengaturan cepat",
+    "intro": "Sekitar satu menit. Tidak ada yang berubah sampai kamu menekan Terapkan.",
+    "progress": "Langkah {step} dari {total}",
+    "expired": "Pengaturan ini sudah kedaluwarsa — jalankan /setup lagi",
+    "notYours": "Pengaturan ini milik orang lain. Jalankan /setup untuk memulai milikmu sendiri.",
+    "adminsOnly": "Hanya admin server yang bisa menjalankan pengaturan — minta salah satu admin menekan tombol ini atau mengetik /setup.",
+    "startAgain": "Mulai lagi",
+    "nav": {
+      "back": "Kembali",
+      "next": "Lanjut",
+      "review": "Tinjau perubahan",
+      "backToSummary": "Kembali ke ringkasan"
+    },
+    "preset": {
+      "heading": "Bagaimana Bypass sebaiknya bekerja di sini?",
+      "hint": "Pilih yang paling cocok. Kamu bisa menyesuaikan semuanya nanti dengan /settings.",
+      "recommended": "Disarankan",
+      "useRecommended": "Pakai yang disarankan dan selesai",
+      "useRecommendedHint": "Buru-buru? Pakai pengaturan {preset} yang disarankan. Kamu akan melihat persis apa yang berubah sebelum apa pun disimpan.",
+      "friends": {
+        "name": "Teman",
+        "blurb": "Semua orang bisa melakukan semuanya. Cocok untuk grup teman dan server kecil."
+      },
+      "community": {
+        "name": "Komunitas",
+        "blurb": "Semua orang bisa menambah lagu dan voting untuk skip. DJ mengontrol volume, antrean, dan menghentikan musik."
+      },
+      "djs": {
+        "name": "Khusus DJ",
+        "blurb": "Hanya DJ yang memilih dan mengontrol musik. Semua orang tetap bisa melihat lirik."
+      }
+    },
+    "role": {
+      "heading": "Siapa DJ-mu?",
+      "hint": "DJ mengontrol volume, skip, antrean, dan menghentikan musik. Pilih role yang dimiliki DJ-mu.",
+      "placeholder": "Pilih role",
+      "keeps": "Role ini tetap jadi role DJ: {roles}.",
+      "chosen": "Role DJ baru: {role}",
+      "alreadyDj": "{role} sudah menjadi role DJ.",
+      "none": "Tanpa role DJ baru",
+      "noneHint": "Admin, dan siapa pun yang sendirian bersama Bypass, tetap mengontrol musik.",
+      "members": "{count} anggota memilikinya.",
+      "member": "1 anggota memilikinya.",
+      "invalid": "Role itu tidak bisa jadi role DJ: role itu @everyone atau dikelola oleh aplikasi. Pilih role lain."
+    },
+    "language": {
+      "heading": "Bypass sebaiknya membalas dalam bahasa apa?",
+      "hint": "Pesan Bypass di Discord memakai bahasa ini.",
+      "placeholder": "Bahasa",
+      "auto": "Bahasa Discord masing-masing anggota (disarankan)",
+      "current": "Pengaturan saat ini",
+      "more": "Bahasa lainnya: {command}"
+    },
+    "channel": {
+      "heading": "Di mana anggota bisa memakai Bypass?",
+      "hint": "Perintah yang diketik di tempat lain akan ditolak. Orang dengan izin Manage Server tidak pernah dibatasi.",
+      "now": "Saat ini: {value}.",
+      "keep": "Biarkan seperti sekarang",
+      "any": "Channel mana saja",
+      "only": "Hanya di {channel}",
+      "placeholder": "Atau pilih satu channel",
+      "notPostable": "Bypass tidak bisa mengirim pesan di {channel}: butuh izin View Channel dan Send Messages di sana. Pilih channel lain, atau biarkan seperti sekarang."
+    },
+    "summary": {
+      "heading": "Ini yang akan berubah",
+      "hint": "Periksa dulu. Tidak ada yang disimpan sampai kamu menekan Terapkan.",
+      "choices": "Pilihanmu: {choices}",
+      "members": "Yang bisa dilakukan anggota",
+      "warnings": "Sebelum kamu menerapkan",
+      "changes": "Pengaturan yang berubah",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} menjadi role DJ. Role DJ yang sudah ada tetap.",
+      "djRoleCap": "{role} tidak bisa ditambahkan: server ini sudah punya 25 role DJ.",
+      "noChanges": "Tidak ada pengaturan lain yang berubah.",
+      "noop": "Ini sudah pengaturanmu saat ini: menerapkannya tidak mengubah apa pun.",
+      "apply": "Terapkan pengaturan",
+      "undoNote": "Kamu bisa membatalkan ini selama 7 hari.",
+      "play": {
+        "everyone": "Semua orang bisa menambah lagu serta menjeda atau melanjutkannya.",
+        "dj": "Hanya DJ yang bisa menambah lagu serta menjeda atau melanjutkannya."
+      },
+      "skip": {
+        "everyone": "Siapa pun bisa skip lagu.",
+        "vote": "Anggota voting untuk skip: separuh pendengar harus setuju. DJ bisa langsung skip.",
+        "dj": "Hanya DJ yang bisa skip lagu."
+      },
+      "control": {
+        "everyone": "Siapa pun bisa mengubah volume, antrean, dan efek, atau menghentikan musik.",
+        "dj": "Hanya DJ yang bisa mengubah volume, antrean, dan efek, atau menghentikan musik."
+      },
+      "requesterOwn": "Siapa pun yang menambahkan lagu selalu bisa skip lagu itu.",
+      "autoplay": {
+        "on": "Saat antrean habis, Bypass terus memutar lagu yang mirip.",
+        "off": "Saat antrean habis, musik berhenti."
+      },
+      "duplicates": {
+        "blocked": "Lagu yang sudah ada di antrean tidak bisa ditambahkan lagi."
+      },
+      "songLimit": {
+        "10min": "Lagu yang lebih dari 10 menit tidak bisa ditambahkan."
+      },
+      "aloneIsDj": "Siapa pun yang sendirian bersama Bypass di voice channel dianggap DJ."
+    },
+    "warning": {
+      "no_dj_role": "Tanpa role DJ: hanya admin (dan siapa pun yang sendirian bersama Bypass) yang akan mengontrol volume, antrean, dan menghentikan musik.",
+      "empty_role": "Belum ada yang punya role ini — sampai ada, hanya admin (dan siapa pun yang sendirian bersama Bypass) yang bisa mengontrol musik.",
+      "role_count_unknown": "Pastikan ada yang punya role ini, atau hanya admin yang akan mengontrol musik.",
+      "pickRole": "Pilih role DJ",
+      "pickAnother": "Pilih role lain",
+      "useFriends": "Pakai Teman saja"
+    },
+    "change": {
+      "autoplay": "Autoplay saat antrean habis",
+      "preventDuplicates": "Blokir lagu duplikat",
+      "maxQueueSize": "Batas antrean",
+      "maxSongDuration": "Durasi lagu maksimum",
+      "defaultVolume": "Volume awal",
+      "autoLeaveEmpty": "Keluar dari voice channel kosong",
+      "autoLeaveTimeout": "Tunggu sebelum keluar",
+      "language": "Bahasa",
+      "allowedTextChannels": "Channel untuk perintah"
+    },
+    "value": {
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "default": "Default",
+      "noLimit": "Tanpa batas",
+      "song": "1 lagu",
+      "songs": "{count} lagu",
+      "second": "1 detik",
+      "seconds": "{count} detik",
+      "minute": "1 menit",
+      "minutes": "{count} menit",
+      "hour": "1 jam",
+      "percent": "{value}%",
+      "anyChannel": "Channel mana saja"
+    },
+    "done": {
+      "heading": "Pengaturan selesai",
+      "applied": "{guild} sekarang memakai pengaturan {preset}.",
+      "noopHeading": "Tidak ada yang diubah",
+      "noop": "Sudah diterapkan: ini memang sudah pengaturanmu, jadi tidak ada yang berubah.",
+      "roleAdded": "{role} sekarang jadi role DJ.",
+      "roleSkipped": "{role} tidak ditambahkan sebagai role DJ: server ini sudah punya 25. Kelola lewat /settings.",
+      "firstSong": "Putar lagu pertamamu: masuk ke voice channel lalu ketik {command}.",
+      "fineTune": "Sesuaikan kapan saja dengan {command}.",
+      "undo": "Batalkan pengaturan"
+    },
+    "undo": {
+      "offer": "Pengaturan {preset} dari {date} masih bisa dibatalkan.",
+      "offerButton": "Batalkan pengaturan terakhir",
+      "confirmTitle": "Batalkan pengaturan ini?",
+      "confirmBody": "Pengaturan dan izin akan kembali seperti sebelumnya.",
+      "editedSince": "Ini juga membatalkan perubahan yang dibuat setelah {date}.",
+      "confirm": "Batalkan pengaturan",
+      "cancel": "Biarkan saja",
+      "undoneHeading": "Pengaturan dibatalkan",
+      "undone": "Semuanya sudah kembali seperti sebelumnya.",
+      "none": "Sudah tidak ada pengaturan yang bisa dibatalkan.",
+      "expired": "Pengaturan ini sudah tidak bisa dibatalkan: sudah lewat lebih dari 7 hari."
+    },
+    "dbDown": "Gagal terhubung ke database — tidak ada yang diubah. Coba lagi sebentar lagi, ya."
+  },
+  "charts": {
+    "description": "Putar Top 50 atau Viral 50 Spotify hari ini dari negara mana pun",
+    "optionCountry": "Negara (default: negaramu dari bahasa Discord-mu; Global jika tidak diketahui)",
+    "optionChart": "Chart mana: Top 50 (paling banyak diputar) atau Viral 50 (paling cepat naik)",
+    "optionSongs": "Berapa lagu dari puncak chart (5-100, default 50)",
+    "unknownCountry": "Tidak ada chart Spotify untuk \"{country}\". Pilih negara dari daftar."
+  },
+  "trackStats": {
+    "description": "Statistik Spotify lagu: jumlah putar, pendengar bulanan, BPM, kunci nada, kredit",
+    "optionSong": "Lagu yang dicari (default: yang sedang diputar)",
+    "needSong": "Tidak ada yang diputar. Sebutkan lagunya: /songinfo song:<name>",
+    "notFound": "Tidak dapat menemukan \"{title}\" di Spotify.",
+    "title": "Info lagu",
+    "plays": "{count} kali diputar di Spotify",
+    "under1000": "Kurang dari 1.000",
+    "monthlyListeners": "{artist}: {count} pendengar bulanan",
+    "worldRank": "#{rank} di dunia",
+    "major": "mayor",
+    "minor": "minor",
+    "energy": "Energi {value}",
+    "danceability": "Danceability {value}",
+    "mood": "Keceriaan {value}",
+    "writers": "Ditulis oleh {names}",
+    "producers": "Diproduseri oleh {names}",
+    "nextConcert": "Konser berikutnya: {concert}",
+    "fullStats": "Statistik lengkap",
+    "openSpotify": "Buka di Spotify"
   },
   "releases": {
     "card": {

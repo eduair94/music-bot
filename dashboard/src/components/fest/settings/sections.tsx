@@ -8,17 +8,20 @@ import Link from "next/link";
 import { AlertTriangle, ArrowUpRight, Volume2 } from "lucide-react";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, GuildMeta } from "@/lib/dash/types";
+import { recommendedLabel, SETTINGS_HELP } from "../../onboarding/strings";
 import { FieldRow, Select, Switch, TextInput, cx } from "../ui";
 import { ChannelOptions, ChannelSet, ChipList, FieldError, ListAdder, NumberField, PercentField } from "./controls";
 import type { ChannelOption } from "./controls";
 import type { StageChannelScope } from "./stageChannels";
-import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, STAGE_COLOUR_NAMES, stay247Of } from "./model";
+import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, STAGE_COLOUR_NAMES, stay247Of, type Doc } from "./model";
 
 export interface SectionProps {
   get: (k: string) => unknown;
   set: (k: string, v: unknown) => void;
   errors: Record<string, string>;
   readOnly: boolean;
+  /** The recommended value of each field (model.ts recommendedValues); null until GET /setup has answered. */
+  recommended: Readonly<Doc> | null;
 }
 
 export function voiceOptions(meta: GuildMeta | null): ChannelOption[] {
@@ -29,14 +32,26 @@ export function textOptions(meta: GuildMeta | null): ChannelOption[] {
   return (meta?.textChannels ?? []).map((c) => ({ id: c.id, name: c.name }));
 }
 
+/** "Recommended: X" for each field that has a recommended value; nothing while the values are unknown. */
+function recommendedHints(recommended: Readonly<Doc> | null): (key: string) => string | undefined {
+  return (key) => (recommended && key in recommended ? SETTINGS_HELP.recommended(recommendedLabel(key, recommended[key])) : undefined);
+}
+
 // ── Playback ────────────────────────────────────────────────────────────────
 
-export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
+export function PlaybackFields({ get, set, errors, readOnly, recommended }: SectionProps) {
+  const rec = recommendedHints(recommended);
   const maxSec = num(get("maxSongDuration"), Number.NaN);
   const minutes = Number.isFinite(maxSec) ? Math.round((maxSec / 60) * 100) / 100 : Number.NaN;
   return (
     <>
-      <FieldRow label="Default volume" htmlFor="defaultVolume" hint="Where the volume starts when Bypass begins a new queue.">
+      <FieldRow
+        label="Default volume"
+        htmlFor="defaultVolume"
+        hint="Where the volume starts when Bypass begins a new queue."
+        recommended={rec("defaultVolume")}
+        data-tour="settings.field"
+      >
         <PercentField
           id="defaultVolume"
           label="Default volume"
@@ -46,7 +61,7 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
           error={errors.defaultVolume}
         />
       </FieldRow>
-      <FieldRow label="Max volume" htmlFor="maxVolume" hint="Nobody can turn a bot above this, from Discord or here.">
+      <FieldRow label="Max volume" htmlFor="maxVolume" hint="Nobody can turn a bot above this, from Discord or here." recommended={rec("maxVolume")}>
         <PercentField
           id="maxVolume"
           label="Max volume"
@@ -56,7 +71,7 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
           error={errors.maxVolume}
         />
       </FieldRow>
-      <FieldRow label="Queue limit" htmlFor="maxQueueSize" hint="Most songs a queue can hold, 1 to 1,000.">
+      <FieldRow label="Queue limit" htmlFor="maxQueueSize" hint="Most songs a queue can hold, 1 to 1,000." recommended={rec("maxQueueSize")}>
         <NumberField
           id="maxQueueSize"
           value={num(get("maxQueueSize"), Number.NaN)}
@@ -68,7 +83,12 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
           error={errors.maxQueueSize}
         />
       </FieldRow>
-      <FieldRow label="Longest song" htmlFor="maxSongDuration" hint="Songs longer than this are refused. 0 means no limit.">
+      <FieldRow
+        label="Longest song"
+        htmlFor="maxSongDuration"
+        hint="Songs longer than this are refused. 0 means no limit."
+        recommended={rec("maxSongDuration")}
+      >
         <NumberField
           id="maxSongDuration"
           value={minutes}
@@ -79,7 +99,7 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
           error={errors.maxSongDuration}
         />
       </FieldRow>
-      <FieldRow label="Block duplicates" hint="Refuse a song that is already waiting in the queue.">
+      <FieldRow label="Block duplicates" hint="Refuse a song that is already waiting in the queue." recommended={rec("preventDuplicates")}>
         <div className="flex sm:justify-end">
           <Switch
             label="Block duplicates"
@@ -89,7 +109,7 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
           />
         </div>
       </FieldRow>
-      <FieldRow label="Autoplay" hint="When the queue runs out, keep going with similar songs.">
+      <FieldRow label="Autoplay" hint="When the queue runs out, keep going with similar songs." recommended={rec("autoplay")}>
         <div className="flex sm:justify-end">
           <Switch label="Autoplay" checked={Boolean(get("autoplay"))} onChange={(v) => set("autoplay", v)} disabled={readOnly} />
         </div>
@@ -98,6 +118,7 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
         label="Vote to skip"
         htmlFor="voteSkipPercentage"
         hint="Share of the listeners in the channel who must vote before a song is skipped."
+        recommended={rec("voteSkipPercentage")}
       >
         <PercentField
           id="voteSkipPercentage"
@@ -115,7 +136,8 @@ export function PlaybackFields({ get, set, errors, readOnly }: SectionProps) {
 
 // ── Voice ───────────────────────────────────────────────────────────────────
 
-export function VoiceFields({ get, set, errors, readOnly, meta }: SectionProps & { meta: GuildMeta | null }) {
+export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: SectionProps & { meta: GuildMeta | null }) {
+  const rec = recommendedHints(recommended);
   const timeout = num(get("autoLeaveTimeout"), 300);
   const presets =
     LEAVE_PRESETS.includes(timeout) || !Number.isFinite(timeout) ? LEAVE_PRESETS : [...LEAVE_PRESETS, timeout].sort((a, b) => a - b);
@@ -123,7 +145,7 @@ export function VoiceFields({ get, set, errors, readOnly, meta }: SectionProps &
   const voice = voiceOptions(meta);
   return (
     <>
-      <FieldRow label="Leave an empty channel" hint="Leave once everyone else has left the voice channel.">
+      <FieldRow label="Leave an empty channel" hint="Leave once everyone else has left the voice channel." recommended={rec("autoLeaveEmpty")}>
         <div className="flex sm:justify-end">
           <Switch
             label="Leave an empty channel"
@@ -137,6 +159,7 @@ export function VoiceFields({ get, set, errors, readOnly, meta }: SectionProps &
         label="Wait before leaving"
         htmlFor="autoLeaveTimeout"
         hint="How long Bypass stays in an empty channel, or after the queue ends, before it goes."
+        recommended={rec("autoLeaveTimeout")}
       >
         <Select
           id="autoLeaveTimeout"
@@ -281,7 +304,8 @@ export function StageRows({
               : "On the bench";
         const selectId = `binding-${inst.instance}`;
         return (
-          <div key={inst.instance} className="border-t border-rule py-5 first:border-t-0">
+          // Every bot's row carries the tour target; the tour points at the first.
+          <div key={inst.instance} data-tour="settings.stages" className="border-t border-rule py-5 first:border-t-0">
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] sm:items-end sm:gap-8">
               <div className="min-w-0">
                 <span
@@ -306,13 +330,17 @@ export function StageRows({
               <div className="min-w-0 sm:w-full sm:justify-self-end">
                 {inst.inGuild ? (
                   <>
-                    <label htmlFor={selectId} className="mb-1 block text-[13px] font-semibold text-ink">
+                    <label htmlFor={selectId} className="block text-[13px] font-semibold text-ink">
                       Home channel
                     </label>
+                    <p id={`${selectId}-hint`} className="mb-1.5 mt-0.5 text-[12.5px] leading-snug text-ink-3">
+                      {SETTINGS_HELP.homeChannel}
+                    </p>
                     <Select
                       id={selectId}
                       value={value ?? ""}
                       disabled={readOnly}
+                      aria-describedby={errors[inst.instance] ? `${selectId}-hint ${selectId}-err` : `${selectId}-hint`}
                       aria-invalid={errors[inst.instance] ? true : undefined}
                       onChange={(e) => setBinding(inst.instance, e.target.value || null)}
                     >
@@ -473,7 +501,8 @@ function ServeList({
 
 // ── Language & look ─────────────────────────────────────────────────────────
 
-export function LookFields({ get, set, errors, readOnly }: SectionProps) {
+export function LookFields({ get, set, errors, readOnly, recommended }: SectionProps) {
+  const rec = recommendedHints(recommended);
   const lang = normLanguage(get("language"));
   const known = lang === "auto" || LANGUAGES.some((l) => l.code === lang);
   const color = typeof get("embedColor") === "string" ? (get("embedColor") as string) : "";
@@ -484,6 +513,7 @@ export function LookFields({ get, set, errors, readOnly }: SectionProps) {
         label="Language"
         htmlFor="language"
         hint="What Bypass speaks in this server. Automatic follows each member's Discord language."
+        recommended={rec("language")}
       >
         <Select id="language" value={lang} disabled={readOnly} onChange={(e) => set("language", e.target.value)}>
           <option value="auto">Automatic</option>

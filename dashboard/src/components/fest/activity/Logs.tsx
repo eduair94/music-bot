@@ -8,6 +8,7 @@
 import { useState } from "react";
 import { fmtAgo } from "@/lib/dash/format";
 import type { AuditItem, HistoryItem } from "@/lib/dash/types";
+import { EMPTY } from "../../onboarding/strings";
 import { Button } from "../ui";
 import { StageChip } from "./stages";
 
@@ -20,12 +21,13 @@ function exact(iso: string): string {
 /** `showBots` adds the bot that played each song (off when the server has one bot). */
 export function RecentTable({ items, now, showBots = false }: { items: HistoryItem[]; now: number; showBots?: boolean }) {
   const [all, setAll] = useState(false);
-  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">Nothing has played here yet.</p>;
+  if (!items.length) return <p className="py-6 text-[14px] text-ink-2">{EMPTY.activityRecentNone}</p>;
   const shown = all ? items : items.slice(0, ROWS);
   return (
     <div>
-      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-        <table className="w-full min-w-[20rem] border-collapse text-left text-[14px] sm:min-w-[36rem]">
+      {/* Phones: fixed columns and truncated cells, so the table never scrolls sideways. */}
+      <div className="sm:overflow-x-auto">
+        <table className="w-full table-fixed border-collapse text-left text-[14px] sm:min-w-[36rem] sm:table-auto">
           <thead>
             <tr className="border-b border-ink text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-3">
               <th scope="col" className="w-20 py-2 pr-3 font-semibold sm:w-24">
@@ -42,7 +44,7 @@ export function RecentTable({ items, now, showBots = false }: { items: HistoryIt
               <th scope="col" className="hidden py-2 pr-3 font-semibold sm:table-cell">
                 Artist
               </th>
-              <th scope="col" className="w-28 py-2 font-semibold sm:w-36">
+              <th scope="col" className="w-24 py-2 font-semibold sm:w-36">
                 Requested by
               </th>
             </tr>
@@ -60,7 +62,7 @@ export function RecentTable({ items, now, showBots = false }: { items: HistoryIt
                     <StageChip instance={h.instance || 1} />
                   </td>
                 ) : null}
-                <td className="max-w-[10rem] py-2.5 pr-3 sm:max-w-[18rem]">
+                <td className="py-2.5 pr-3 sm:max-w-[18rem]">
                   {h.url && h.url !== "#" && /^https?:\/\//.test(h.url) ? (
                     <a
                       href={h.url}
@@ -83,7 +85,7 @@ export function RecentTable({ items, now, showBots = false }: { items: HistoryIt
                   {h.autoplay || !h.requestedBy ? (
                     <span className="dashed inline-flex rounded-[3px] px-1.5 py-px text-[12px] font-semibold text-ink-2">Autoplay</span>
                   ) : (
-                    <span className="font-semibold">{h.requestedBy.username}</span>
+                    <span className="block truncate font-semibold">{h.requestedBy.username}</span>
                   )}
                 </td>
               </tr>
@@ -110,9 +112,7 @@ const ACTION_LABEL: Record<string, string> = {
 export function ChangeLog({ items, now }: { items: AuditItem[]; now: number }) {
   if (!items.length) {
     return (
-      <p className="py-6 text-[14px] leading-relaxed text-ink-2">
-        No changes from the dashboard yet. Edits to settings, permissions and stage home channels are listed here.
-      </p>
+      <p className="py-6 text-[14px] leading-relaxed text-ink-2">{EMPTY.changeLogNone}</p>
     );
   }
   return (

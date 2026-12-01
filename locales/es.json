@@ -872,32 +872,6 @@
     "status": "Estado",
     "footer": "Estás conectado al shard #{shardId}"
   },
-  "setup": {
-    "description": "Guía de configuración del bot",
-    "title": "🔧 Guía de configuración del bot",
-    "welcome": "¡Bienvenido! Sigue estos pasos para configurar el bot:",
-    "step1": {
-      "title": "Únete a un canal de voz",
-      "desc": "Únete a un canal de voz y luego usa `/play <song>` para empezar a reproducir música."
-    },
-    "step2": {
-      "title": "Configura los ajustes",
-      "desc": "Usa `/settings` para ver y personalizar el bot en tu servidor."
-    },
-    "step3": {
-      "title": "Configura los permisos",
-      "desc": "Los administradores pueden restringir comandos a roles específicos usando los permisos integrados de Discord."
-    },
-    "step4": {
-      "title": "Explora las funciones",
-      "desc": "Usa `/help` para ver todos los comandos o `/categories` para explorarlos por categoría."
-    },
-    "commands": {
-      "title": "Comandos esenciales",
-      "desc": "`/play` - Reproducir música\n`/skip` - Saltar canción\n`/queue` - Ver cola\n`/help` - Obtener ayuda"
-    },
-    "footer": "¿Necesitas ayuda? Usa /support para unirte a nuestro servidor de soporte."
-  },
   "playleave": {
     "description": "Reproduce una canción y sal al terminar",
     "notInVoice": "Tienes que estar en un canal de voz.",
@@ -1220,6 +1194,8 @@
     "autoplayPick": "elegida por autoplay",
     "upNext": "A continuación: {title}",
     "upNextMore": "A continuación: {title} (+{count} más)",
+    "fromAlbum": "Del álbum {title}",
+    "fromPlaylist": "De la playlist {title}",
     "upNextAutoplay": "Autoplay elegirá la siguiente canción",
     "queueEmpty": "No hay nada más en cola. Añade canciones con /play",
     "loopOff": "Repetición desactivada",
@@ -1250,6 +1226,7 @@
     "saveButton": "Guardar",
     "trackFailed": "No se pudo reproducir **{title}**, la salto. Prueba otro enlace o búsqueda.",
     "guessRunning": "Hay un juego de adivinar la canción en curso. El reproductor volverá cuando termine.",
+    "inviteButton": "Añadir a tu servidor",
     "followButton": "Seguir artista"
   },
   "queueView": {
@@ -1275,7 +1252,8 @@
     "support": "Servidor de soporte",
     "vote": "Votar",
     "voiceStatusHint": "¿Quieres que la canción que suena aparezca bajo el nombre del canal de voz? [Vuelve a autorizarme]({url}) para conceder el permiso Establecer estado del canal de voz.",
-    "fleet": "¿Quieres música en más de un canal de voz a la vez? Añade también {bots}. Son gratis y se encargan de /play cuando Bypass está ocupado en otro canal."
+    "fleet": "¿Quieres música en más de un canal de voz a la vez? Añade también {bots}. Son gratis y se encargan de /play cuando Bypass está ocupado en otro canal.",
+    "setup": "Configuración rápida"
   },
   "router": {
     "guildOnly": "Este comando solo funciona en un servidor.",
@@ -2258,6 +2236,244 @@
     "empty": "Esa playlist no tiene canciones reproducibles.",
     "imported": "Se importaron **{count}** canciones a tu colección **{name}**.",
     "howTo": "Conecta tus cuentas en el panel y luego usa /library play para reproducir tus propias playlists y canciones favoritas."
+  },
+  "feedback": {
+    "description": "Envía al equipo una idea, un reporte de error o unas palabras bonitas",
+    "modalTitle": "Enviar comentarios",
+    "kindLabel": "¿Qué tipo de comentario?",
+    "kindPlaceholder": "Elige uno (opcional)",
+    "kinds": {
+      "idea": "Idea",
+      "bug": "Error",
+      "praise": "Elogio",
+      "other": "Otro"
+    },
+    "kindDescriptions": {
+      "idea": "Algo que te gustaría que Bypass hiciera",
+      "bug": "Algo se rompió o funciona raro",
+      "praise": "Algo que te gusta",
+      "other": "Cualquier otra cosa"
+    },
+    "messageLabel": "¿Qué deberíamos saber?",
+    "messageDescription": "Para errores: qué hiciste, qué pasó y la canción o el enlace si sirve.",
+    "messagePlaceholder": "Escribe todo lo que quieras.",
+    "thanksTitle": "¡Gracias, lo recibimos!",
+    "thanksBody": "Las personas que crean Bypass leen cada mensaje. ¿Quieres una respuesta o ayuda ahora mismo? Pregunta en el servidor de soporte.",
+    "supportButton": "Servidor de soporte",
+    "helpHint": "¿Ideas, errores o palabras bonitas? Envíalas con {command}.",
+    "quoteLabel": "¿Podemos citar esto en la web de Bypass?",
+    "quoteDescription": "Solo mostraríamos el mensaje, nunca tu nombre de usuario ni el nombre de tu servidor."
+  },
+  "growth": {
+    "nudge": {
+      "title": "¡Gracias por escuchar, fueron {count} canciones!",
+      "body": "Si Bypass mejoró esta sesión, un voto o añadirlo a otro servidor donde estés lo ayuda a crecer.",
+      "feedback": "¿Echas algo en falta o encontraste un error? Cuéntanos con {command}.",
+      "vote": "Votar",
+      "invite": "Añadir a otro servidor"
+    },
+    "invite": {
+      "personal": "Este enlace de invitación es tuyo: cada servidor nuevo que se una con él y reproduzca música te da {hours} h de 24/7 y calidad de estudio.",
+      "referrals": "Servidores que trajiste a Bypass con tu enlace: **{count}**. Cada nuevo que reproduzca música te da {hours} h de 24/7 y calidad de estudio."
+    },
+    "activation": {
+      "title": "Listo cuando tú lo estés",
+      "body": "Aquí todavía no ha sonado nada. Únete a un canal de voz y escribe {play} con el nombre de una canción, un enlace o una playlist, o inicia {radio} para música sin parar.",
+      "hint": "Admins: ⚡ La configuración rápida elige buenos ajustes con un solo clic. ¿Atascado? Pregunta en nuestro servidor de soporte."
+    }
+  },
+  "setup": {
+    "description": "Configuración rápida: quién controla la música, el idioma y dónde funcionan los comandos",
+    "title": "Configuración rápida",
+    "intro": "Tarda un minuto. Nada cambia hasta que pulses Aplicar.",
+    "progress": "Paso {step} de {total}",
+    "expired": "Esta configuración caducó — vuelve a usar /setup",
+    "notYours": "Esta configuración es de otra persona. Usa /setup para empezar la tuya.",
+    "adminsOnly": "Solo los admins del servidor pueden hacer la configuración — pídele a uno que pulse este botón o escriba /setup.",
+    "startAgain": "Empezar de nuevo",
+    "nav": {
+      "back": "Atrás",
+      "next": "Siguiente",
+      "review": "Revisar cambios",
+      "backToSummary": "Volver al resumen"
+    },
+    "preset": {
+      "heading": "¿Cómo debería funcionar Bypass aquí?",
+      "hint": "Elige la opción más parecida. Puedes ajustarlo todo después con /settings.",
+      "recommended": "Recomendado",
+      "useRecommended": "Usar lo recomendado y terminar",
+      "useRecommendedHint": "¿Tienes prisa? Usa la configuración recomendada {preset}. Verás exactamente qué cambia antes de guardar nada.",
+      "friends": {
+        "name": "Amigos",
+        "blurb": "Todos pueden hacer de todo. Ideal para grupos de amigos y servidores pequeños."
+      },
+      "community": {
+        "name": "Comunidad",
+        "blurb": "Todos añaden canciones y votan para saltar. Los DJs controlan el volumen, la cola y detener la música."
+      },
+      "djs": {
+        "name": "Solo DJs",
+        "blurb": "Solo los DJs eligen y controlan la música. Todos pueden seguir viendo las letras."
+      }
+    },
+    "role": {
+      "heading": "¿Quiénes son tus DJs?",
+      "hint": "Los DJs controlan el volumen, los saltos, la cola y detener la música. Elige el rol que tienen tus DJs.",
+      "placeholder": "Elige un rol",
+      "keeps": "Estos siguen siendo roles de DJ: {roles}.",
+      "chosen": "Nuevo rol de DJ: {role}",
+      "alreadyDj": "{role} ya es un rol de DJ.",
+      "none": "Ningún rol de DJ nuevo",
+      "noneHint": "Los admins, y quien esté a solas con Bypass, siguen controlando la música.",
+      "members": "{count} miembros lo tienen.",
+      "member": "1 miembro lo tiene.",
+      "invalid": "Ese rol no puede ser de DJ: es @everyone o lo gestiona una app. Elige otro."
+    },
+    "language": {
+      "heading": "¿En qué idioma debería responder Bypass?",
+      "hint": "Los mensajes de Bypass en Discord usan este idioma.",
+      "placeholder": "Idioma",
+      "auto": "El idioma de Discord de cada miembro (recomendado)",
+      "current": "Configuración actual",
+      "more": "Más idiomas: {command}"
+    },
+    "channel": {
+      "heading": "¿Dónde pueden usar Bypass los miembros?",
+      "hint": "Los comandos escritos en otro sitio se rechazan. Quienes tienen Gestionar servidor nunca tienen límites.",
+      "now": "Ahora mismo: {value}.",
+      "keep": "Dejar como está",
+      "any": "Cualquier canal",
+      "only": "Solo en {channel}",
+      "placeholder": "O elige un canal",
+      "notPostable": "Bypass no puede publicar en {channel}: necesita Ver canal y Enviar mensajes ahí. Elige otro canal o deja todo como está."
+    },
+    "summary": {
+      "heading": "Esto es lo que cambia",
+      "hint": "Revísalo. Nada se guarda hasta que pulses Aplicar.",
+      "choices": "Tus elecciones: {choices}",
+      "members": "Qué pueden hacer los miembros",
+      "warnings": "Antes de aplicar",
+      "changes": "Ajustes que cambian",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} pasa a ser un rol de DJ. Los roles de DJ existentes se mantienen.",
+      "djRoleCap": "No se puede añadir {role}: este servidor ya tiene 25 roles de DJ.",
+      "noChanges": "No cambia ningún otro ajuste.",
+      "noop": "Estos ya son tus ajustes: aplicar no cambia nada.",
+      "apply": "Aplicar configuración",
+      "undoNote": "Puedes deshacerlo durante 7 días.",
+      "play": {
+        "everyone": "Todos pueden añadir canciones y pausarlas o reanudarlas.",
+        "dj": "Solo los DJs pueden añadir canciones y pausarlas o reanudarlas."
+      },
+      "skip": {
+        "everyone": "Cualquiera puede saltar una canción.",
+        "vote": "Los miembros votan para saltar: la mitad de los oyentes debe estar de acuerdo. Los DJs saltan al instante.",
+        "dj": "Solo los DJs pueden saltar canciones."
+      },
+      "control": {
+        "everyone": "Cualquiera puede cambiar el volumen, la cola y los efectos, o detener la música.",
+        "dj": "Solo los DJs pueden cambiar el volumen, la cola y los efectos, o detener la música."
+      },
+      "requesterOwn": "Quien añadió una canción siempre puede saltarla.",
+      "autoplay": {
+        "on": "Cuando se acaba la cola, Bypass sigue reproduciendo canciones similares.",
+        "off": "Cuando se acaba la cola, la música se detiene."
+      },
+      "duplicates": {
+        "blocked": "Una canción que ya está en la cola no se puede volver a añadir."
+      },
+      "songLimit": {
+        "10min": "No se pueden añadir canciones de más de 10 minutos."
+      },
+      "aloneIsDj": "Quien esté a solas con Bypass en un canal de voz cuenta como DJ."
+    },
+    "warning": {
+      "no_dj_role": "Sin rol de DJ: solo los admins (y quien esté a solas con Bypass) controlarán el volumen, la cola y detener la música.",
+      "empty_role": "Nadie tiene este rol todavía — hasta que alguien lo tenga, solo los admins (y quien esté a solas con Bypass) pueden controlar la música.",
+      "role_count_unknown": "Asegúrate de que alguien tenga este rol, o solo los admins controlarán la música.",
+      "pickRole": "Elige un rol de DJ",
+      "pickAnother": "Elige otro rol",
+      "useFriends": "Usar Amigos en su lugar"
+    },
+    "change": {
+      "autoplay": "Reproducción automática al acabarse la cola",
+      "preventDuplicates": "Bloquear canciones duplicadas",
+      "maxQueueSize": "Límite de la cola",
+      "maxSongDuration": "Duración máxima de canción",
+      "defaultVolume": "Volumen inicial",
+      "autoLeaveEmpty": "Salir de un canal de voz vacío",
+      "autoLeaveTimeout": "Espera antes de salir",
+      "language": "Idioma",
+      "allowedTextChannels": "Canales para comandos"
+    },
+    "value": {
+      "on": "Activado",
+      "off": "Desactivado",
+      "default": "Predeterminado",
+      "noLimit": "Sin límite",
+      "song": "1 canción",
+      "songs": "{count} canciones",
+      "second": "1 segundo",
+      "seconds": "{count} segundos",
+      "minute": "1 minuto",
+      "minutes": "{count} minutos",
+      "hour": "1 hora",
+      "percent": "{value}%",
+      "anyChannel": "Cualquier canal"
+    },
+    "done": {
+      "heading": "¡Todo listo!",
+      "applied": "{guild} ahora usa la configuración {preset}.",
+      "noopHeading": "Nada que cambiar",
+      "noop": "Ya aplicada: esta ya era tu configuración, así que no cambió nada.",
+      "roleAdded": "{role} es un rol de DJ.",
+      "roleSkipped": "{role} no se añadió como rol de DJ: este servidor ya tiene 25. Adminístralos con /settings.",
+      "firstSong": "Reproduce tu primera canción: únete a un canal de voz y escribe {command}.",
+      "fineTune": "Ajústalo cuando quieras con {command}.",
+      "undo": "Deshacer configuración"
+    },
+    "undo": {
+      "offer": "La configuración {preset} del {date} todavía se puede deshacer.",
+      "offerButton": "Deshacer última configuración",
+      "confirmTitle": "¿Deshacer esta configuración?",
+      "confirmBody": "Los ajustes y permisos volverán a como estaban antes.",
+      "editedSince": "Esto también revierte los cambios hechos después del {date}.",
+      "confirm": "Deshacer configuración",
+      "cancel": "Conservarla",
+      "undoneHeading": "Configuración deshecha",
+      "undone": "Todo volvió a como estaba antes.",
+      "none": "Ya no hay ninguna configuración que deshacer.",
+      "expired": "Esta configuración ya no se puede deshacer: han pasado más de 7 días."
+    },
+    "dbDown": "No se pudo conectar con la base de datos — no se cambió nada. Vuelve a intentarlo en un minuto."
+  },
+  "charts": {
+    "description": "Reproduce el Top 50 o el Viral 50 de Spotify de hoy de cualquier país",
+    "optionCountry": "País (por defecto: el tuyo según tu idioma de Discord; Global si no se sabe)",
+    "optionChart": "Qué lista: Top 50 (lo más escuchado) o Viral 50 (lo que más sube)",
+    "optionSongs": "Cuántas canciones desde lo alto de la lista (5-100, por defecto 50)",
+    "unknownCountry": "No hay lista de Spotify para \"{country}\". Elige un país de la lista."
+  },
+  "trackStats": {
+    "description": "Estadísticas de Spotify de una canción: reproducciones, oyentes mensuales, BPM, tonalidad, créditos",
+    "optionSong": "Canción a buscar (por defecto: la que está sonando)",
+    "needSong": "No está sonando nada. Indica una canción: /songinfo song:<nombre>",
+    "notFound": "No se encontró \"{title}\" en Spotify.",
+    "title": "Info de la canción",
+    "plays": "{count} reproducciones en Spotify",
+    "under1000": "Menos de 1000",
+    "monthlyListeners": "{artist}: {count} oyentes mensuales",
+    "worldRank": "#{rank} en el mundo",
+    "major": "mayor",
+    "minor": "menor",
+    "energy": "Energía {value}",
+    "danceability": "Bailabilidad {value}",
+    "mood": "Alegría {value}",
+    "writers": "Escrita por {names}",
+    "producers": "Producida por {names}",
+    "nextConcert": "Próximo concierto: {concert}",
+    "fullStats": "Estadísticas completas",
+    "openSpotify": "Abrir en Spotify"
   },
   "releases": {
     "card": {

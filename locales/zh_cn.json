@@ -867,32 +867,6 @@
     "status": "状态",
     "footer": "你已连接到分片 #{shardId}"
   },
-  "setup": {
-    "description": "机器人设置指南",
-    "title": "🔧 机器人设置指南",
-    "welcome": "欢迎！按照以下步骤设置机器人：",
-    "step1": {
-      "title": "加入语音频道",
-      "desc": "加入一个语音频道，然后使用 `/play <song>` 开始播放音乐。"
-    },
-    "step2": {
-      "title": "配置设置",
-      "desc": "使用 `/settings` 查看并为你的服务器自定义机器人。"
-    },
-    "step3": {
-      "title": "设置权限",
-      "desc": "管理员可以使用 Discord 内置权限将命令限制给特定身份组。"
-    },
-    "step4": {
-      "title": "探索功能",
-      "desc": "使用 `/help` 查看所有命令，或使用 `/categories` 按分类浏览。"
-    },
-    "commands": {
-      "title": "常用命令",
-      "desc": "`/play` - 播放音乐\n`/skip` - 跳过曲目\n`/queue` - 查看队列\n`/help` - 获取帮助"
-    },
-    "footer": "需要帮助？使用 /support 加入我们的支持服务器。"
-  },
   "playleave": {
     "description": "播放一首曲目并在结束后离开",
     "notInVoice": "你需要先加入语音频道。",
@@ -1220,6 +1194,8 @@
     "autoplayPick": "由自动播放选择",
     "upNext": "下一首：{title}",
     "upNextMore": "下一首：{title}（还有 {count} 首）",
+    "fromAlbum": "来自专辑《{title}》",
+    "fromPlaylist": "来自歌单《{title}》",
     "upNextAutoplay": "自动播放将选择下一首歌",
     "queueEmpty": "队列已空。用 /play 添加歌曲吧",
     "loopOff": "循环关闭",
@@ -1250,6 +1226,7 @@
     "saveButton": "保存",
     "trackFailed": "无法播放 **{title}**，已跳过。试试其他链接或搜索吧。",
     "guessRunning": "这里正在进行猜歌游戏，游戏结束后播放器会回来。",
+    "inviteButton": "添加到你的服务器",
     "followButton": "关注艺人"
   },
   "queueView": {
@@ -1275,7 +1252,8 @@
     "support": "支持服务器",
     "vote": "投票",
     "voiceStatusHint": "想在语音频道名称下显示正在播放的歌曲吗？[重新授权我]({url})以授予“设置语音频道状态”权限。",
-    "fleet": "想同时在多个语音频道放音乐？把 {bots} 也加进来吧。它们是免费的，当 Bypass 在其他频道忙碌时会自动接管 /play。"
+    "fleet": "想同时在多个语音频道放音乐？把 {bots} 也加进来吧。它们是免费的，当 Bypass 在其他频道忙碌时会自动接管 /play。",
+    "setup": "快速设置"
   },
   "router": {
     "guildOnly": "此命令只能在服务器中使用。",
@@ -2258,6 +2236,244 @@
     "empty": "该歌单中没有可播放的歌曲。",
     "imported": "已将 **{count}** 首歌曲导入你的收藏 **{name}**。",
     "howTo": "先在控制面板中关联账号，然后使用 /library play 播放你自己的歌单和喜欢的歌曲。"
+  },
+  "feedback": {
+    "description": "向团队发送想法、错误报告或鼓励的话",
+    "modalTitle": "发送反馈",
+    "kindLabel": "是哪种反馈？",
+    "kindPlaceholder": "选择一项（可选）",
+    "kinds": {
+      "idea": "想法",
+      "bug": "错误",
+      "praise": "夸奖",
+      "other": "其他"
+    },
+    "kindDescriptions": {
+      "idea": "你希望 Bypass 能做的事",
+      "bug": "有东西坏了或表现异常",
+      "praise": "你喜欢的地方",
+      "other": "其他任何内容"
+    },
+    "messageLabel": "我们需要了解什么？",
+    "messageDescription": "如果是错误：说明你做了什么、发生了什么，如有帮助请附上歌曲或链接。",
+    "messagePlaceholder": "想写多少都可以。",
+    "thanksTitle": "谢谢，我们收到了",
+    "thanksBody": "开发 Bypass 的团队会阅读每一条消息。想要回复或立即获得帮助？请到支持服务器提问。",
+    "supportButton": "支持服务器",
+    "helpHint": "有想法、发现错误或想说点好话？用 {command} 发给我们。",
+    "quoteLabel": "我们可以在 Bypass 网站上引用这条反馈吗？",
+    "quoteDescription": "我们只会展示反馈内容，绝不会显示你的用户名或服务器名称。"
+  },
+  "growth": {
+    "nudge": {
+      "title": "感谢收听，一共播放了 {count} 首歌！",
+      "body": "如果 Bypass 让这次听歌更愉快，投个票或把它添加到你所在的其他服务器，都能帮助它成长。",
+      "feedback": "缺少什么功能或发现了错误？用 {command} 告诉我们。",
+      "vote": "投票",
+      "invite": "添加到其他服务器"
+    },
+    "invite": {
+      "personal": "这是你的专属邀请链接：每个通过它加入并播放音乐的新服务器，都会为你带来 {hours} 小时的 24/7 和录音室音质。",
+      "referrals": "你通过链接带到 Bypass 的服务器：**{count}** 个。每个播放音乐的新服务器都会为你带来 {hours} 小时的 24/7 和录音室音质。"
+    },
+    "activation": {
+      "title": "随时为你准备就绪",
+      "body": "这里还没有播放过任何音乐。加入语音频道，输入 {play} 加上歌曲名、链接或歌单，或者开启 {radio} 畅听不间断的音乐。",
+      "hint": "管理员：⚡ 快速设置可一键选好推荐设置。遇到问题？来我们的支持服务器提问吧。"
+    }
+  },
+  "setup": {
+    "description": "快速设置：谁来控制音乐、使用的语言以及命令可用的频道",
+    "title": "快速设置",
+    "intro": "大约一分钟。在你按下“应用”之前，什么都不会改变。",
+    "progress": "第 {step} 步，共 {total} 步",
+    "expired": "此设置已过期 — 请重新运行 /setup",
+    "notYours": "这个设置属于其他人。运行 /setup 开始你自己的设置。",
+    "adminsOnly": "只有服务器管理员才能进行设置 — 请让管理员点击此按钮或输入 /setup。",
+    "startAgain": "重新开始",
+    "nav": {
+      "back": "上一步",
+      "next": "下一步",
+      "review": "查看更改",
+      "backToSummary": "返回摘要"
+    },
+    "preset": {
+      "heading": "Bypass 在这里应该如何工作？",
+      "hint": "选择最接近的一项。之后可以随时用 /settings 微调所有设置。",
+      "recommended": "推荐",
+      "useRecommended": "使用推荐设置并完成",
+      "useRecommendedHint": "赶时间？使用推荐的 {preset} 设置。保存之前你会看到具体的更改内容。",
+      "friends": {
+        "name": "好友",
+        "blurb": "所有人都能做任何事。最适合好友群和小型服务器。"
+      },
+      "community": {
+        "name": "社区",
+        "blurb": "所有人都能添加歌曲并投票跳过。DJ 控制音量、队列和停止播放。"
+      },
+      "djs": {
+        "name": "仅限 DJ",
+        "blurb": "只有 DJ 能选择和控制音乐。所有人仍可查看歌词。"
+      }
+    },
+    "role": {
+      "heading": "谁是你的 DJ？",
+      "hint": "DJ 控制音量、跳过、队列和停止播放。选择你的 DJ 所拥有的身份组。",
+      "placeholder": "选择一个身份组",
+      "keeps": "以下身份组仍为 DJ 身份组：{roles}。",
+      "chosen": "新的 DJ 身份组：{role}",
+      "alreadyDj": "{role} 已经是 DJ 身份组。",
+      "none": "不添加新的 DJ 身份组",
+      "noneHint": "管理员以及单独与 Bypass 在一起的人仍可控制音乐。",
+      "members": "{count} 名成员拥有此身份组。",
+      "member": "1 名成员拥有此身份组。",
+      "invalid": "该身份组不能作为 DJ 身份组：它是 @everyone 或由应用管理。请选择其他身份组。"
+    },
+    "language": {
+      "heading": "Bypass 应该用哪种语言回复？",
+      "hint": "Bypass 在 Discord 中的消息将使用此语言。",
+      "placeholder": "语言",
+      "auto": "每位成员自己的 Discord 语言（推荐）",
+      "current": "当前设置",
+      "more": "更多语言：{command}"
+    },
+    "channel": {
+      "heading": "成员可以在哪里使用 Bypass？",
+      "hint": "在其他地方输入的命令会被拒绝。拥有“管理服务器”权限的人不受限制。",
+      "now": "当前：{value}。",
+      "keep": "保持不变",
+      "any": "任意频道",
+      "only": "仅限 {channel}",
+      "placeholder": "或选择一个频道",
+      "notPostable": "Bypass 无法在 {channel} 发消息：需要该频道的“查看频道”和“发送消息”权限。请选择其他频道，或保持不变。"
+    },
+    "summary": {
+      "heading": "以下是更改内容",
+      "hint": "请检查一下。在你按下“应用”之前，不会保存任何内容。",
+      "choices": "你的选择：{choices}",
+      "members": "成员可以做什么",
+      "warnings": "应用之前",
+      "changes": "将更改的设置",
+      "change": "{setting}：{before} → {after}",
+      "djRoleAdded": "{role} 将成为 DJ 身份组。现有的 DJ 身份组保持不变。",
+      "djRoleCap": "无法添加 {role}：此服务器已有 25 个 DJ 身份组。",
+      "noChanges": "没有其他设置更改。",
+      "noop": "这些已经是你的当前设置：应用后不会有任何变化。",
+      "apply": "应用设置",
+      "undoNote": "你可以在 7 天内撤销此操作。",
+      "play": {
+        "everyone": "所有人都能添加歌曲以及暂停或继续播放。",
+        "dj": "只有 DJ 能添加歌曲以及暂停或继续播放。"
+      },
+      "skip": {
+        "everyone": "任何人都能跳过歌曲。",
+        "vote": "成员投票跳过：需要一半听众同意。DJ 可直接跳过。",
+        "dj": "只有 DJ 能跳过歌曲。"
+      },
+      "control": {
+        "everyone": "任何人都能调整音量、队列和音效，或停止音乐。",
+        "dj": "只有 DJ 能调整音量、队列和音效，或停止音乐。"
+      },
+      "requesterOwn": "添加歌曲的人始终可以跳过该歌曲。",
+      "autoplay": {
+        "on": "队列播完后，Bypass 会继续播放相似的歌曲。",
+        "off": "队列播完后，音乐停止。"
+      },
+      "duplicates": {
+        "blocked": "已在队列中的歌曲不能再次添加。"
+      },
+      "songLimit": {
+        "10min": "超过 10 分钟的歌曲无法添加。"
+      },
+      "aloneIsDj": "在语音频道中单独与 Bypass 在一起的人都算作 DJ。"
+    },
+    "warning": {
+      "no_dj_role": "没有 DJ 身份组：只有管理员（以及单独与 Bypass 在一起的人）能控制音量、队列和停止播放。",
+      "empty_role": "目前还没有人拥有此身份组 — 在有人获得之前，只有管理员（以及单独与 Bypass 在一起的人）能控制音乐。",
+      "role_count_unknown": "请确保有人拥有此身份组，否则只有管理员能控制音乐。",
+      "pickRole": "选择 DJ 身份组",
+      "pickAnother": "选择其他身份组",
+      "useFriends": "改用“好友”模式"
+    },
+    "change": {
+      "autoplay": "队列播完后自动播放",
+      "preventDuplicates": "禁止重复歌曲",
+      "maxQueueSize": "队列上限",
+      "maxSongDuration": "最长歌曲时长",
+      "defaultVolume": "初始音量",
+      "autoLeaveEmpty": "离开空的语音频道",
+      "autoLeaveTimeout": "离开前等待时间",
+      "language": "语言",
+      "allowedTextChannels": "命令可用频道"
+    },
+    "value": {
+      "on": "开启",
+      "off": "关闭",
+      "default": "默认",
+      "noLimit": "无限制",
+      "song": "1 首歌",
+      "songs": "{count} 首歌",
+      "second": "1 秒",
+      "seconds": "{count} 秒",
+      "minute": "1 分钟",
+      "minutes": "{count} 分钟",
+      "hour": "1 小时",
+      "percent": "{value}%",
+      "anyChannel": "任意频道"
+    },
+    "done": {
+      "heading": "设置完成",
+      "applied": "{guild} 现在使用 {preset} 设置。",
+      "noopHeading": "无需更改",
+      "noop": "已应用：这些本来就是你的设置，所以没有任何更改。",
+      "roleAdded": "{role} 已设为 DJ 身份组。",
+      "roleSkipped": "{role} 未被添加为 DJ 身份组：此服务器已有 25 个。可使用 /settings 进行管理。",
+      "firstSong": "播放你的第一首歌：加入语音频道并输入 {command}。",
+      "fineTune": "随时可用 {command} 进行微调。",
+      "undo": "撤销设置"
+    },
+    "undo": {
+      "offer": "{date} 的 {preset} 设置仍可撤销。",
+      "offerButton": "撤销上次设置",
+      "confirmTitle": "要撤销此设置吗？",
+      "confirmBody": "设置和权限将恢复到之前的状态。",
+      "editedSince": "这也会还原 {date} 之后所做的更改。",
+      "confirm": "撤销设置",
+      "cancel": "保留",
+      "undoneHeading": "设置已撤销",
+      "undone": "一切已恢复原样。",
+      "none": "已没有可撤销的设置。",
+      "expired": "此设置已无法撤销：已超过 7 天。"
+    },
+    "dbDown": "无法连接到数据库，未做任何更改。请稍后再试。"
+  },
+  "charts": {
+    "description": "播放任意国家今日的 Spotify Top 50 或 Viral 50",
+    "optionCountry": "国家（默认：根据你的 Discord 语言判断；无法判断时为全球）",
+    "optionChart": "选择榜单：Top 50（播放最多）或 Viral 50（上升最快）",
+    "optionSongs": "从榜首开始播放多少首歌（5-100，默认 50）",
+    "unknownCountry": "没有找到“{country}”的 Spotify 榜单。请从列表中选择一个国家。"
+  },
+  "trackStats": {
+    "description": "查看歌曲的 Spotify 数据：播放量、月听众、BPM、调性、创作人员、下一场演出",
+    "optionSong": "要查询的歌曲（默认：当前播放的歌曲）",
+    "needSong": "当前没有在播放。请输入歌曲名：/songinfo song:<name>",
+    "notFound": "在 Spotify 上找不到“{title}”。",
+    "title": "歌曲信息",
+    "plays": "Spotify 播放量 {count} 次",
+    "under1000": "少于 1,000",
+    "monthlyListeners": "{artist}：{count} 位月听众",
+    "worldRank": "全球第 {rank} 名",
+    "major": "大调",
+    "minor": "小调",
+    "energy": "能量 {value}",
+    "danceability": "舞曲性 {value}",
+    "mood": "欢快度 {value}",
+    "writers": "作者：{names}",
+    "producers": "制作人：{names}",
+    "nextConcert": "下一场演出：{concert}",
+    "fullStats": "完整数据",
+    "openSpotify": "在 Spotify 中打开"
   },
   "releases": {
     "card": {

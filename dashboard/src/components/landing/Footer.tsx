@@ -1,4 +1,7 @@
+import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import BrandMark from "@/components/common/BrandMark";
+import FeedbackTrigger from "@/components/feedback/FeedbackTrigger";
+import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
 import { GITHUB_ISSUES_URL, GITHUB_URL, PATREON_URL, SPOTIFY_PROVIDER_HOST, SPOTIFY_PROVIDER_URL } from "@/lib/site";
 import { Github } from "lucide-react";
 import Link from "next/link";
@@ -73,11 +76,13 @@ export default function Footer() {
           <nav aria-labelledby="footer-product" className="md:col-span-3 lg:col-span-2 lg:col-start-9">
             <h2 id="footer-product" className="console-label mb-4">Product</h2>
             <ul className="space-y-1.5 text-sm">
-              <li><Link href="/#features" className={linkClass}>Features</Link></li>
-              <li><Link href="/commands" className={linkClass}>Commands</Link></li>
-              <li><Link href="/install" className={linkClass}>Installation guide</Link></li>
-              <li><Link href="/#pricing" className={linkClass}>Premium</Link></li>
-              <li><Link href="/invite" prefetch={false} className={linkClass}>Add to Discord</Link></li>
+              <li><Link prefetch={false} href="/#features" className={linkClass}>Features</Link></li>
+              <li><Link prefetch={false} href="/commands" className={linkClass}>Commands</Link></li>
+              <li><Link prefetch={false} href="/install" className={linkClass}>Installation guide</Link></li>
+              <li><Link prefetch={false} href="/#pricing" className={linkClass}>Premium</Link></li>
+              <li><Link prefetch={false} href="/compare" className={linkClass}>Compare</Link></li>
+              <li><Link prefetch={false} href="/alternatives" className={linkClass}>Alternatives</Link></li>
+              <li><Link href="/invite?ref=site-footer" prefetch={false} data-track-location="footer" className={linkClass}>Add to Discord</Link></li>
             </ul>
           </nav>
 
@@ -85,6 +90,8 @@ export default function Footer() {
             <h2 id="footer-support" className="console-label mb-4">Support</h2>
             <ul className="space-y-1.5 text-sm">
               <li><Link href="/support" prefetch={false} className={linkClass}>Discord server</Link></li>
+              <li><Link href="/status" prefetch={false} className={linkClass}>Status</Link></li>
+              <li><FeedbackTrigger skin="studio" className={linkClass}>Send feedback</FeedbackTrigger></li>
               <li>
                 <a href={GITHUB_ISSUES_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
                   Report a bug<span className="sr-only"> (opens in a new tab)</span>
@@ -92,7 +99,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                  GitHub<span className="sr-only"> (opens in a new tab)</span>
+                  Source code (MIT)<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
               <li>
@@ -109,9 +116,10 @@ export default function Footer() {
             © {currentYear} Bypass · Made for the Discord community
           </p>
           <nav aria-label="Legal">
-            <ul className="flex gap-6 text-sm">
-              <li><Link href="/privacy" className={linkClass}>Privacy Policy</Link></li>
-              <li><Link href="/terms" className={linkClass}>Terms of Service</Link></li>
+            <ul className="flex flex-wrap gap-x-6 text-sm">
+              <li><Link prefetch={false} href="/privacy" className={linkClass}>Privacy Policy</Link></li>
+              <li><Link prefetch={false} href="/terms" className={linkClass}>Terms of Service</Link></li>
+              {ANALYTICS_ENABLED ? <li><CookieSettingsButton className={linkClass} /></li> : null}
             </ul>
           </nav>
         </div>

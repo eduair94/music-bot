@@ -9,13 +9,14 @@
  *
  * Usage (token stays in the environment, never printed):
  *   TOKEN=... npx ts-node --transpile-only scripts/syncAppProfile.ts [--apply]
- * Without --apply it only shows the difference.
+ * Without --apply it only shows the difference; --only=description,tags limits the fields.
  */
 import { INVITE_PERMISSIONS } from "../shared/links";
 
 const DESCRIPTION = [
-  "Hi-fi music for your server. /play from YouTube, Spotify, SoundCloud, Apple Music or Deezer with live search as you type, " +
-    "a button player, autoplay radio, lyrics, effects (bass boost, nightcore, 8D), saved playlists and 24/7 mode. " +
+  "Hi-fi music for your server. /play from YouTube, Spotify, SoundCloud, Apple Music or Deezer with live search, " +
+    "a button player, autoplay radio, lyrics, effects (bass boost, nightcore, 8D) and 24/7 mode. " +
+    "New: /charts plays today's Spotify Top 50 of 72 countries, /songinfo shows plays, BPM and credits. " +
     "Speaks 28 languages.",
   "",
   "Support: discord.gg/KwKwtasGZE",
@@ -39,7 +40,13 @@ async function main() {
   const current = await (await fetch("https://discord.com/api/v10/applications/@me", { headers })).json();
   if (!current.id) throw new Error(`could not read the application: ${JSON.stringify(current).slice(0, 200)}`);
 
-  const desired = { description: DESCRIPTION, tags: TAGS, integration_types_config: INTEGRATION_TYPES_CONFIG };
+  // `--only description,tags` limits the sync to those fields (e.g. to keep install
+  // permissions someone changed in the Developer Portal).
+  const onlyArg = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
+  const all = { description: DESCRIPTION, tags: TAGS, integration_types_config: INTEGRATION_TYPES_CONFIG };
+  const desired = onlyArg
+    ? Object.fromEntries(Object.entries(all).filter(([key]) => onlyArg.split(",").includes(key)))
+    : all;
   console.log(`application: ${current.name} (${current.id})`);
   for (const [key, value] of Object.entries(desired)) {
     const before = JSON.stringify(current[key]);

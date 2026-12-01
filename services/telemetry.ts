@@ -9,6 +9,7 @@ import { DiscordPlayerService } from "./discordPlayer";
 import { PatreonService } from "./patreon";
 import { errorMessage } from "./telemetry/events";
 import { buildHeartbeat, cpuPercent } from "./telemetry/heartbeat";
+import { recordUsageEvent, UsageTracker } from "./usage/tracker";
 
 const HEARTBEAT_MS = 20_000;
 
@@ -84,6 +85,7 @@ export class TelemetryService {
     this.timer = setInterval(() => void this.tick(), HEARTBEAT_MS);
     this.timer.unref?.();
     console.log("[Telemetry] ✅ Heartbeat started");
+    UsageTracker.getInstance().start(client);
   }
 
   public stop(): void {
@@ -126,7 +128,10 @@ export class TelemetryService {
 
   /** Fire-and-forget event write. Drops silently when Mongo is not ready. */
   public record(event: BotEvent): void {
-    if (isLinked || !DatabaseService.getInstance().isReady()) return;
+    if (isLinked) return;
+    // Daily actives live in Redis, so they keep counting while Mongo is down.
+    recordUsageEvent(event);
+    if (!DatabaseService.getInstance().isReady()) return;
     BotEventModel.create(event).then(
       () => undefined,
       (err: unknown) => {
@@ -197,13 +202,16 @@ export class TelemetryService {
   }
 
   private queueStats(): IBotHeartbeat["queues"] {
-    const stats = { total: 0, playing: 0, paused: 0, voiceConnections: 0 };
+    const stats = { total: 0, playing: 0, paused: 0, voiceConnections: 0, listeners: 0 };
     const player = DiscordPlayerService.getInstance().getPlayer();
     if (!player) return stats;
     for (const q of player.nodes.cache.values()) {
       if (!q || q.deleted) continue;
       stats.total++;
-      if (q.node.isPlaying()) stats.playing++;
+      if (q.node.isPlaying()) {
+        stats.playing++;
+        stats.listeners += q.channel ? q.channel.members.filter((m) => !m.user.bot).size : 0;
+      }
       if (q.node.isPaused()) stats.paused++;
       if (q.connection) stats.voiceConnections++;
     }

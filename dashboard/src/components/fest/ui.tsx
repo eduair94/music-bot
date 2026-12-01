@@ -205,11 +205,13 @@ export function Menu({
   children,
   align = "left",
   label,
+  className,
 }: {
   trigger: (props: { open: boolean; toggle: () => void; id: string }) => ReactNode;
   children: (close: () => void) => ReactNode;
   align?: "left" | "right";
   label: string;
+  className?: string;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -228,7 +230,7 @@ export function Menu({
     };
   }, [open]);
   return (
-    <div ref={ref} className="relative">
+    <div ref={ref} className={cx("relative", className)}>
       {trigger({ open, toggle: () => setOpen((o) => !o), id })}
       {open ? (
         <div
@@ -296,21 +298,31 @@ export function BillHeading({
 export function FieldRow({
   label,
   hint,
+  recommended,
   htmlFor,
   children,
+  "data-tour": tourTarget,
 }: {
   label: string;
   hint?: ReactNode;
+  /** The line under the hint that names the recommended value ("Recommended: 70%"), already worded. */
+  recommended?: string;
   htmlFor?: string;
   children: ReactNode;
+  /** Where a guided tour points (`<page>.<id>`). */
+  "data-tour"?: string;
 }) {
   return (
-    <div className="grid gap-3 border-t border-rule py-4 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] sm:items-center sm:gap-8">
+    <div
+      data-tour={tourTarget}
+      className="grid gap-3 border-t border-rule py-4 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] sm:items-center sm:gap-8"
+    >
       <div className="min-w-0">
         <label htmlFor={htmlFor} className="block text-[15px] font-semibold text-ink">
           {label}
         </label>
         {hint ? <p className="mt-0.5 text-[13px] leading-snug text-ink-3">{hint}</p> : null}
+        {recommended ? <p className="mt-1 text-[12.5px] font-semibold leading-snug text-ink-2">{recommended}</p> : null}
       </div>
       <div className="min-w-0 sm:justify-self-end sm:w-full">{children}</div>
     </div>

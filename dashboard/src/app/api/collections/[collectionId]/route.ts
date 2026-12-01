@@ -1,6 +1,5 @@
 import { auth } from "@/auth";
-import { Collection } from "@/lib/models/Collection";
-import { connectToDatabase } from "@/lib/mongodb";
+import { deleteCollection, duplicateNameError, getCollection } from "@/lib/collections";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 
@@ -21,12 +20,7 @@ export async function GET(request: Request, { params }: RouteContext) {
   const { collectionId } = await params;
 
   try {
-    await connectToDatabase();
-    
-    const collection = await Collection.findOne({
-      _id: collectionId,
-      userId: session.user.discordId,
-    }).lean();
+    const collection = await getCollection(session.user.discordId, collectionId);
 
     if (!collection) {
       return NextResponse.json({ error: "Collection not found" }, { status: 404 });
@@ -53,12 +47,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
     const body = await request.json();
     const { name, description, isPublic, tracks } = body;
 
-    await connectToDatabase();
-
-    const collection = await Collection.findOne({
-      _id: collectionId,
-      userId: session.user.discordId,
-    });
+    const collection = await getCollection(session.user.discordId, collectionId);
 
     if (!collection) {
       return NextResponse.json({ error: "Collection not found" }, { status: 404 });
@@ -69,14 +58,9 @@ export async function PUT(request: Request, { params }: RouteContext) {
       if (typeof name !== "string" || name.trim().length === 0) {
         return NextResponse.json({ error: "Invalid collection name" }, { status: 400 });
       }
-      // Check for duplicate name
-      const existing = await Collection.findOne({
-        userId: session.user.discordId,
-        name: name.trim(),
-        _id: { $ne: collectionId },
-      });
-      if (existing) {
-        return NextResponse.json({ error: "A collection with this name already exists" }, { status: 400 });
+      const duplicate = await duplicateNameError(session.user.discordId, name, collectionId);
+      if (duplicate) {
+        return NextResponse.json({ error: duplicate }, { status: 400 });
       }
       collection.name = name.trim();
     }
@@ -116,15 +100,9 @@ export async function DELETE(request: Request, { params }: RouteContext) {
   const { collectionId } = await params;
 
   try {
-    await connectToDatabase();
-
-    const result = await Collection.deleteOne({
-      _id: collectionId,
-      userId: session.user.discordId,
-    });
-
-    if (result.deletedCount === 0) {
-      return NextResponse.json({ error: "Collection not found" }, { status: 404 });
+    const result = await deleteCollection(session.user.discordId, collectionId);
+    if (!result.ok) {
+      return NextResponse.json({ error: result.error }, { status: result.status });
     }
 
     return NextResponse.json({ success: true });

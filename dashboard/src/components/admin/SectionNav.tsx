@@ -2,8 +2,11 @@
 
 export const SECTIONS = [
   { id: "overview", label: "Overview" },
+  { id: "growth", label: "Growth" },
+  { id: "usage", label: "Usage" },
   { id: "servers", label: "Servers" },
   { id: "activity", label: "Activity" },
+  { id: "feedback", label: "Feedback" },
   { id: "premium", label: "Premium & Bots" },
   { id: "logs", label: "Logs" },
   { id: "audit", label: "Audit" }

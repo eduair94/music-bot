@@ -867,32 +867,6 @@
     "status": "Stav",
     "footer": "Jsi připojen ke shardu #{shardId}"
   },
-  "setup": {
-    "description": "Průvodce nastavením bota",
-    "title": "🔧 Průvodce nastavením bota",
-    "welcome": "Vítej! Postupuj podle těchto kroků a nastav si bota:",
-    "step1": {
-      "title": "Připoj se do hlasového kanálu",
-      "desc": "Připoj se do hlasového kanálu a pak použij `/play <song>` a pusť si hudbu."
-    },
-    "step2": {
-      "title": "Uprav nastavení",
-      "desc": "Použij `/settings` a zobraz si nebo uprav bota pro svůj server."
-    },
-    "step3": {
-      "title": "Nastav oprávnění",
-      "desc": "Admini můžou omezit příkazy na konkrétní role pomocí vestavěných oprávnění Discordu."
-    },
-    "step4": {
-      "title": "Objevuj funkce",
-      "desc": "Použij `/help` pro zobrazení všech příkazů nebo `/categories` pro procházení podle kategorií."
-    },
-    "commands": {
-      "title": "Základní příkazy",
-      "desc": "`/play` - Přehrát hudbu\n`/skip` - Přeskočit skladbu\n`/queue` - Zobrazit frontu\n`/help` - Nápověda"
-    },
-    "footer": "Potřebuješ pomoc? Použij /support a připoj se na náš support server."
-  },
   "playleave": {
     "description": "Přehraj skladbu a po jejím skončení se odpoj",
     "notInVoice": "Musíš být v hlasovém kanálu.",
@@ -1220,6 +1194,8 @@
     "autoplayPick": "vybráno autoplayem",
     "upNext": "Další: {title}",
     "upNextMore": "Další: {title} (+{count} dalších)",
+    "fromAlbum": "Z alba {title}",
+    "fromPlaylist": "Z playlistu {title}",
     "upNextAutoplay": "Další skladbu vybere autoplay",
     "queueEmpty": "Ve frontě už nic není. Přidej skladby přes /play",
     "loopOff": "Opakování vypnuto",
@@ -1250,6 +1226,7 @@
     "saveButton": "Uložit",
     "trackFailed": "Nepodařilo se přehrát **{title}**, přeskakuju. Zkus jiný odkaz nebo hledání.",
     "guessRunning": "Tady běží hra Hádej písničku. Přehrávač se vrátí, až skončí.",
+    "inviteButton": "Přidat na tvůj server",
     "followButton": "Sledovat interpreta"
   },
   "queueView": {
@@ -1275,7 +1252,8 @@
     "support": "Server podpory",
     "vote": "Hlasovat",
     "voiceStatusHint": "Chceš, aby se právě hraná skladba zobrazovala pod názvem hlasového kanálu? [Autorizuj mě znovu]({url}) a uděl oprávnění Nastavit stav hlasového kanálu.",
-    "fleet": "Chceš hudbu ve více hlasových kanálech najednou? Přidej taky {bots}. Jsou zdarma a převezmou /play, když je Bypass zaneprázdněný v jiném kanálu."
+    "fleet": "Chceš hudbu ve více hlasových kanálech najednou? Přidej taky {bots}. Jsou zdarma a převezmou /play, když je Bypass zaneprázdněný v jiném kanálu.",
+    "setup": "Rychlé nastavení"
   },
   "router": {
     "guildOnly": "Tento příkaz funguje jen na serveru.",
@@ -2258,6 +2236,244 @@
     "empty": "Tento playlist neobsahuje žádné přehratelné skladby.",
     "imported": "Importováno **{count}** skladeb do tvé kolekce **{name}**.",
     "howTo": "Propoj účty na dashboardu a pak použij /library play k přehrání svých playlistů a oblíbených skladeb."
+  },
+  "feedback": {
+    "description": "Pošli týmu nápad, hlášení chyby nebo pár milých slov",
+    "modalTitle": "Poslat zpětnou vazbu",
+    "kindLabel": "O jakou zpětnou vazbu jde?",
+    "kindPlaceholder": "Vyber jednu možnost (nepovinné)",
+    "kinds": {
+      "idea": "Nápad",
+      "bug": "Chyba",
+      "praise": "Pochvala",
+      "other": "Jiné"
+    },
+    "kindDescriptions": {
+      "idea": "Něco, co bys chtěl, aby Bypass uměl",
+      "bug": "Něco se rozbilo nebo se chová divně",
+      "praise": "Něco, co se ti líbí",
+      "other": "Cokoli jiného"
+    },
+    "messageLabel": "Co bychom měli vědět?",
+    "messageDescription": "U chyb: co jsi udělal, co se stalo a případně skladbu nebo odkaz, pokud to pomůže.",
+    "messagePlaceholder": "Napiš, kolik chceš.",
+    "thanksTitle": "Díky, máme to",
+    "thanksBody": "Lidé, kteří Bypass vyvíjejí, čtou každou zprávu. Chceš odpověď nebo pomoc hned teď? Zeptej se na support serveru.",
+    "supportButton": "Support server",
+    "helpHint": "Nápady, chyby nebo milá slova? Pošli je pomocí {command}.",
+    "quoteLabel": "Můžeme tohle citovat na webu Bypass?",
+    "quoteDescription": "Zobrazili bychom jen samotnou zprávu, nikdy tvoje uživatelské jméno ani název serveru."
+  },
+  "growth": {
+    "nudge": {
+      "title": "Díky za poslech, bylo to {count} skladeb!",
+      "body": "Pokud ti Bypass zpříjemnil poslech, hlas nebo přidání na další server, kde jsi, mu pomůže růst.",
+      "feedback": "Něco ti chybí nebo jsi našel chybu? Dej nám vědět pomocí {command}.",
+      "vote": "Hlasovat",
+      "invite": "Přidat na další server"
+    },
+    "invite": {
+      "personal": "Tento pozvánkový odkaz je tvůj: každý nový server, který se přes něj připojí a pustí hudbu, ti dá {hours} h režimu 24/7 a studiové kvality.",
+      "referrals": "Servery, které jsi přivedl k Bypass svým odkazem: **{count}**. Každý nový, který pustí hudbu, ti dá {hours} h režimu 24/7 a studiové kvality."
+    },
+    "activation": {
+      "title": "Připraveno, až budeš ty",
+      "body": "Zatím se tu nic nehrálo. Připoj se do hlasového kanálu a napiš {play} s názvem písničky, odkazem nebo playlistem, nebo spusť {radio} pro nonstop hudbu.",
+      "hint": "Admini: ⚡ Rychlé nastavení vybere dobrá nastavení jedním kliknutím. Nevíš si rady? Zeptej se na našem support serveru."
+    }
+  },
+  "setup": {
+    "description": "Rychlé nastavení: kdo ovládá hudbu, jazyk a kde fungují příkazy",
+    "title": "Rychlé nastavení",
+    "intro": "Zabere asi minutu. Nic se nezmění, dokud nestiskneš Použít.",
+    "progress": "Krok {step} z {total}",
+    "expired": "Platnost tohoto nastavení vypršela — spusť znovu /setup",
+    "notYours": "Tohle nastavení patří někomu jinému. Spusť /setup a začni vlastní.",
+    "adminsOnly": "Nastavení můžou spustit jen správci serveru — požádej některého, ať stiskne toto tlačítko nebo napíše /setup.",
+    "startAgain": "Začít znovu",
+    "nav": {
+      "back": "Zpět",
+      "next": "Další",
+      "review": "Zkontrolovat změny",
+      "backToSummary": "Zpět na shrnutí"
+    },
+    "preset": {
+      "heading": "Jak má tu Bypass fungovat?",
+      "hint": "Vyber, co nejvíc sedí. Všechno můžeš později doladit přes /settings.",
+      "recommended": "Doporučeno",
+      "useRecommended": "Použít doporučené a dokončit",
+      "useRecommendedHint": "Spěcháš? Použij doporučené nastavení {preset}. Než se cokoli uloží, uvidíš přesně, co se změní.",
+      "friends": {
+        "name": "Přátelé",
+        "blurb": "Každý může všechno. Ideální pro partu přátel a malé servery."
+      },
+      "community": {
+        "name": "Komunita",
+        "blurb": "Každý přidává skladby a hlasuje o přeskočení. DJové ovládají hlasitost, frontu a zastavení."
+      },
+      "djs": {
+        "name": "Jen DJové",
+        "blurb": "Hudbu vybírají a ovládají jen DJové. Texty písní vidí všichni."
+      }
+    },
+    "role": {
+      "heading": "Kdo jsou tvoji DJové?",
+      "hint": "DJové ovládají hlasitost, přeskakování, frontu a zastavení. Vyber roli, kterou tvoji DJové mají.",
+      "placeholder": "Vyber roli",
+      "keeps": "Tyto role zůstanou DJ rolemi: {roles}.",
+      "chosen": "Nová DJ role: {role}",
+      "alreadyDj": "{role} už je DJ role.",
+      "none": "Žádná nová DJ role",
+      "noneHint": "Správci a každý, kdo je s Bypassem sám, hudbu ovládat můžou i tak.",
+      "members": "Počet členů s touto rolí: {count}.",
+      "member": "Má ji 1 člen.",
+      "invalid": "Tahle role nemůže být DJ role: je to @everyone nebo ji spravuje aplikace. Vyber jinou."
+    },
+    "language": {
+      "heading": "V jakém jazyce má Bypass odpovídat?",
+      "hint": "V tomto jazyce budou zprávy Bypassu na Discordu.",
+      "placeholder": "Jazyk",
+      "auto": "Vlastní jazyk Discordu každého člena (doporučeno)",
+      "current": "Aktuální nastavení",
+      "more": "Další jazyky: {command}"
+    },
+    "channel": {
+      "heading": "Kde můžou členové Bypass používat?",
+      "hint": "Příkazy napsané jinde budou odmítnuty. Lidé s oprávněním Spravovat server omezeni nejsou.",
+      "now": "Aktuálně: {value}.",
+      "keep": "Ponechat beze změny",
+      "any": "Libovolný kanál",
+      "only": "Jen v {channel}",
+      "placeholder": "Nebo vyber jeden kanál",
+      "notPostable": "Bypass nemůže psát do {channel}: potřebuje tam oprávnění Zobrazit kanál a Odesílat zprávy. Vyber jiný kanál, nebo nech vše, jak je."
+    },
+    "summary": {
+      "heading": "Tohle se změní",
+      "hint": "Zkontroluj to. Nic se neuloží, dokud nestiskneš Použít.",
+      "choices": "Tvoje volby: {choices}",
+      "members": "Co můžou členové dělat",
+      "warnings": "Než to použiješ",
+      "changes": "Měněná nastavení",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} se stane DJ rolí. Stávající DJ role zůstanou.",
+      "djRoleCap": "{role} nelze přidat: tento server už má 25 DJ rolí.",
+      "noChanges": "Žádná další nastavení se nemění.",
+      "noop": "Tohle už máš nastavené: použitím se nic nezmění.",
+      "apply": "Použít nastavení",
+      "undoNote": "Po dobu 7 dní to můžeš vrátit zpět.",
+      "play": {
+        "everyone": "Každý může přidávat skladby a pozastavit nebo obnovit přehrávání.",
+        "dj": "Jen DJové můžou přidávat skladby a pozastavit nebo obnovit přehrávání."
+      },
+      "skip": {
+        "everyone": "Kdokoli může přeskočit skladbu.",
+        "vote": "Členové hlasují o přeskočení: musí souhlasit polovina posluchačů. DJové přeskakují hned.",
+        "dj": "Skladby můžou přeskakovat jen DJové."
+      },
+      "control": {
+        "everyone": "Kdokoli může měnit hlasitost, frontu a efekty nebo zastavit hudbu.",
+        "dj": "Jen DJové můžou měnit hlasitost, frontu a efekty nebo zastavit hudbu."
+      },
+      "requesterOwn": "Kdo skladbu přidal, ji může vždy přeskočit.",
+      "autoplay": {
+        "on": "Když fronta dojde, Bypass hraje dál podobné skladby.",
+        "off": "Když fronta dojde, hudba se zastaví."
+      },
+      "duplicates": {
+        "blocked": "Skladbu, která už ve frontě je, nelze přidat znovu."
+      },
+      "songLimit": {
+        "10min": "Skladby delší než 10 minut nelze přidat."
+      },
+      "aloneIsDj": "Kdo je s Bypassem v hlasovém kanálu sám, počítá se jako DJ."
+    },
+    "warning": {
+      "no_dj_role": "Žádná DJ role: hlasitost, frontu a zastavení budou ovládat jen správci (a kdo je s Bypassem sám).",
+      "empty_role": "Tuhle roli zatím nikdo nemá — dokud ji někdo nedostane, můžou hudbu ovládat jen správci (a kdo je s Bypassem sám).",
+      "role_count_unknown": "Ujisti se, že tuhle roli někdo má, jinak budou hudbu ovládat jen správci.",
+      "pickRole": "Vyber DJ roli",
+      "pickAnother": "Vyber jinou roli",
+      "useFriends": "Použít raději Přátelé"
+    },
+    "change": {
+      "autoplay": "Automatické přehrávání po dojití fronty",
+      "preventDuplicates": "Blokovat duplicitní skladby",
+      "maxQueueSize": "Limit fronty",
+      "maxSongDuration": "Nejdelší skladba",
+      "defaultVolume": "Výchozí hlasitost",
+      "autoLeaveEmpty": "Opustit prázdný hlasový kanál",
+      "autoLeaveTimeout": "Čekání před odchodem",
+      "language": "Jazyk",
+      "allowedTextChannels": "Kanály pro příkazy"
+    },
+    "value": {
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "default": "Výchozí",
+      "noLimit": "Bez limitu",
+      "song": "1 skladba",
+      "songs": "Skladby: {count}",
+      "second": "1 sekunda",
+      "seconds": "{count} s",
+      "minute": "1 minuta",
+      "minutes": "{count} min",
+      "hour": "1 hodina",
+      "percent": "{value} %",
+      "anyChannel": "Jakýkoli kanál"
+    },
+    "done": {
+      "heading": "Máš nastaveno",
+      "applied": "{guild} teď používá nastavení {preset}.",
+      "noopHeading": "Není co měnit",
+      "noop": "Už použito: tohle už bylo tvoje nastavení, takže se nic nezměnilo.",
+      "roleAdded": "{role} je DJ role.",
+      "roleSkipped": "{role} nebyla přidána jako DJ role: tento server jich už má 25. Spravuj je přes /settings.",
+      "firstSong": "Pusť si první skladbu: připoj se do hlasového kanálu a napiš {command}.",
+      "fineTune": "Doladit to můžeš kdykoli pomocí {command}.",
+      "undo": "Vrátit nastavení"
+    },
+    "undo": {
+      "offer": "Nastavení {preset} z {date} lze ještě vrátit zpět.",
+      "offerButton": "Vrátit poslední nastavení",
+      "confirmTitle": "Vrátit toto nastavení?",
+      "confirmBody": "Nastavení a oprávnění se vrátí do stavu před ním.",
+      "editedSince": "Tím se vrátí i změny provedené po {date}.",
+      "confirm": "Vrátit nastavení",
+      "cancel": "Ponechat",
+      "undoneHeading": "Nastavení vráceno",
+      "undone": "Všechno je zpátky tak, jak to bylo předtím.",
+      "none": "Už tu není žádné nastavení k vrácení.",
+      "expired": "Toto nastavení už nejde vrátit: uplynulo víc než 7 dní."
+    },
+    "dbDown": "Nepodařilo se spojit s databází — nic se nezměnilo. Zkus to znovu za minutu."
+  },
+  "charts": {
+    "description": "Pusť si dnešní Spotify Top 50 nebo Viral 50 jakékoli země",
+    "optionCountry": "Země (výchozí: tvoje podle jazyka v Discordu; Global, pokud není známá)",
+    "optionChart": "Který žebříček: Top 50 (nejvíc streamované) nebo Viral 50 (nejrychleji stoupající)",
+    "optionSongs": "Kolik skladeb ze špičky žebříčku (5–100, výchozí 50)",
+    "unknownCountry": "Pro „{country}“ neexistuje žádný Spotify žebříček. Vyber zemi ze seznamu."
+  },
+  "trackStats": {
+    "description": "Statistiky skladby ze Spotify: přehrání, měsíční posluchači, BPM, tónina, autoři, příští koncert",
+    "optionSong": "Skladba k vyhledání (výchozí: to, co právě hraje)",
+    "needSong": "Nic nehraje. Zadej skladbu: /songinfo song:<název>",
+    "notFound": "Skladbu „{title}“ se na Spotify nepodařilo najít.",
+    "title": "Info o skladbě",
+    "plays": "{count} přehrání na Spotify",
+    "under1000": "Méně než 1 000",
+    "monthlyListeners": "{artist}: {count} měsíčních posluchačů",
+    "worldRank": "#{rank} na světě",
+    "major": "dur",
+    "minor": "moll",
+    "energy": "Energie {value}",
+    "danceability": "Tanečnost {value}",
+    "mood": "Veselost {value}",
+    "writers": "Napsali: {names}",
+    "producers": "Produkce: {names}",
+    "nextConcert": "Příští koncert: {concert}",
+    "fullStats": "Kompletní statistiky",
+    "openSpotify": "Otevřít ve Spotify"
   },
   "releases": {
     "card": {

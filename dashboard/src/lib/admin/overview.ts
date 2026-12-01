@@ -178,7 +178,7 @@ export async function loadOverview(now: Date = new Date()): Promise<AdminOvervie
         BotEventModel.find(ERROR_MATCH).sort({ ts: -1 }).limit(20).lean<IBotEventRecord[]>(),
         BotEventModel.countDocuments({ kind: "guild", event: "join", ts: { $gte: d30 } }),
         BotEventModel.countDocuments({ kind: "guild", event: "leave", ts: { $gte: d30 } }),
-        BotEventModel.find({ kind: "guild", ts: { $gte: d30 } }).sort({ ts: -1 }).limit(10).lean<IBotEventRecord[]>()
+        BotEventModel.find({ kind: "guild", event: { $in: ["join", "leave"] }, ts: { $gte: d30 } }).sort({ ts: -1 }).limit(10).lean<IBotEventRecord[]>()
       ]);
 
       const linkedBots = { ...EMPTY_LINKED };

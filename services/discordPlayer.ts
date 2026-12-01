@@ -6,14 +6,18 @@ import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
 import fs from "fs";
-import { PassThrough, Readable } from "stream";
+import { Readable } from "stream";
 import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { linkedStats, stay247Of } from "../utils/instance";
 import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
 import { applyAudioProfile } from "./audioEncoder";
 import { GuildSettingsService } from "./guildSettings";
+import { onFirstPlay } from "./growth/acquisition";
+import { countSessionTrack, endSession } from "./growth/nudge";
 import { TelemetryService } from "./telemetry";
+import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
+import { resolveSong, SongQuery } from "./songMatch";
 import { errorEvent, trackEvent } from "./telemetry/events";
 
 /**
@@ -182,98 +186,29 @@ export class DiscordPlayerService {
       console.log("[DiscordPlayer] ⚠️ No cookies.txt found – YouTube may throttle requests (slow loading / AbortError)");
     }
 
-    // Custom stream function that uses yt-dlp for reliable streaming.
-    // KEY INSIGHT: return a stream IMMEDIATELY — never await the first data
-    // event.  discord-player pipes the returned stream into FFmpeg →
-    // AudioResource → AudioPlayer in parallel while the voice connection is
-    // being established, so any wait here lets connectionTimeout fire before
-    // audio arrives.  Wrapping in a PassThrough is fine (it returns at once);
-    // waiting on one is what breaks.
+    // Custom stream function that uses yt-dlp for reliable streaming
+    // (services/ytdlpStream.ts: fast YouTube client set first, yt-dlp's
+    // defaults as fallback, in-memory buffer). It returns the stream at once:
+    // discord-player pipes it into FFmpeg while the voice connection is being
+    // established, so any wait here lets connectionTimeout fire first.
+    const playerClient = fastPlayerClients();
     const createYtDlpStream = async (track: Track): Promise<Readable> => {
       console.log(`[DiscordPlayer] 🎧 Creating yt-dlp stream for: ${track.title}`);
       console.log(`[DiscordPlayer] 🔗 Track URL: ${track.url}`);
-      
       if (!track.url) {
         throw new Error(`Track has no URL: ${track.title}`);
       }
-      
-      const cookieArgs = hasCookies ? ['--cookies', './cookies.txt'] : [];
-      
-      const ytdlpArgs = [
-        '--format', 'bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio[ext=opus]/bestaudio*/bestaudio/best',
-        '--no-playlist',
-        '--no-check-certificates',
-        '--no-warnings',
-        '--extractor-retries', '3',
-        '--socket-timeout', '15',
-        '--retries', '3',
-        '--fragment-retries', '3',
-        '--force-ipv4',
-        '--geo-bypass',
-        '--js-runtimes', 'node',
-        '--output', '-',
-        ...cookieArgs,
-        track.url,
-      ];
-      
       if (process.env.PLAYER_DEBUG) {
-        console.log(`[DiscordPlayer] 🛠️ yt-dlp args: ${ytdlpArgs.join(' ')}`);
+        console.log(`[DiscordPlayer] 🛠️ yt-dlp args: ${ytdlpAttempts(track.url, hasCookies, playerClient).map((a) => a.join(" ")).join(" || ")}`);
       }
-
-      const proc = spawn('yt-dlp', ytdlpArgs, {
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-
-      let stderrOutput = '';
-
-      // Buffer yt-dlp's output in memory rather than handing FFmpeg the raw
-      // OS pipe.  A pipe only holds ~64KB, so FFmpeg's real-time reads
-      // backpressure yt-dlp within a fraction of a second and its HTTP
-      // connection then sits idle for minutes at a time.  YouTube drops
-      // those idle connections, yt-dlp reconnects (--retries/--fragment-
-      // retries), and every reconnect is an audible gap — choppy, robotic
-      // playback.  With headroom yt-dlp runs flat out (measured 8-11Mbit/s
-      // against the ~130kbps we actually consume) and usually finishes the
-      // whole track before playback needs the tail, so the network drops
-      // out of the real-time path entirely.
-      const buffered = new PassThrough({ highWaterMark: YTDLP_BUFFER_BYTES });
-      // discord-player currently brings a second Node stream type into the
-      // dependency graph. The objects are runtime-compatible; normalize the
-      // destination type here so production builds remain reproducible.
-      proc.stdout.pipe(buffered as unknown as NodeJS.WritableStream);
-
-      // Log stderr for diagnostics (but don't block on it)
-      proc.stderr.on('data', (data: Buffer) => {
-        const msg = data.toString().trim();
-        stderrOutput += msg + '\n';
-        if (msg.includes('ERROR') || msg.includes('error')) {
-          console.error(`[DiscordPlayer] ⚠️ yt-dlp stderr: ${msg}`);
-        }
-      });
-
-      // Failures must reach the buffer, not just stdout: discord-player is
-      // reading `buffered`, so destroying stdout alone would look like a
-      // clean end-of-stream and play silence instead of skipping the track.
-      proc.stdout.on('error', (err) => buffered.destroy(err));
-
-      proc.on('error', (err) => {
-        console.error(`[DiscordPlayer] ❌ yt-dlp spawn error:`, err);
-        buffered.destroy(err);
-      });
-
-      proc.on('exit', (code, signal) => {
-        if (code !== 0 && code !== null) {
-          const errorLine = stderrOutput.split('\n').find(l => l.includes('ERROR'))?.trim()
-            || `yt-dlp exited with code ${code}`;
-          console.error(`[DiscordPlayer] ❌ yt-dlp failed for: ${track.title} — ${errorLine}`);
-          buffered.destroy(new Error(errorLine));
-        }
-      });
-
-      // Return the buffer immediately — discord-player's FFmpeg pipeline
-      // pulls from it as soon as data lands, so nothing here delays the
-      // voice connection handshake.
-      return buffered;
+      // discord-player brings a second Node stream type into the dependency
+      // graph; the objects are runtime-compatible.
+      return openYtDlpStream(DiscordPlayerService.needsMatch(track) ? () => this.matchTrack(track) : track.url, {
+        cookies: hasCookies,
+        playerClient,
+        highWaterMark: YTDLP_BUFFER_BYTES,
+        label: track.title,
+      }) as unknown as Readable;
     };
 
     // Register YoutubeiExtractor with custom stream function using yt-dlp
@@ -399,9 +334,17 @@ export class DiscordPlayerService {
       this.recordTrack(queue, track, "start");
       if (queue.guild?.id) void GuildSettingsService.getInstance().incrementSongPlayed(queue.guild.id);
       linkedStats.songsPlayed++;
+      // Growth: a server's first song marks it activated (GA, referral reward); songs per session feed the share nudge.
+      if (queue.guild) {
+        void onFirstPlay(queue.guild);
+        countSessionTrack(queue.guild.id);
+      }
 
       console.log(`[DiscordPlayer] ▶️ Now playing: ${track.title} (${track.source}, ${track.duration})`);
       debug("url:", track.url);
+      // Look up the next song now so its turn starts without the search.
+      const next = queue.tracks.at(0);
+      if (next && DiscordPlayerService.needsMatch(next)) void this.matchTrack(next).catch(() => undefined);
       // The player panel (services/playerPanel.ts) announces the song.
     });
 
@@ -480,11 +423,13 @@ export class DiscordPlayerService {
 
     this.player.events.on("disconnect", (queue: GuildQueue) => {
       console.log("[DiscordPlayer] 🔇 Disconnected from voice channel");
+      if (queue.guild) endSession(queue.guild.id);
     });
 
     // Queue deleted event
     this.player.events.on("queueDelete", (queue: GuildQueue) => {
       console.log(`[DiscordPlayer] 🗑️ Queue deleted for guild: ${queue.guild?.id}`);
+      if (queue.guild) endSession(queue.guild.id);
     });
 
     // Debug event - very noisy, enable only with PLAYER_DEBUG=1
@@ -844,14 +789,18 @@ export class DiscordPlayerService {
     return this.player.nodes.create(guild, await this.buildNodeOptions(settings, metadata));
   }
 
-  /** A lazily-resolved YouTube track for a bridged (Apple Music / Deezer) song. */
-  private buildBridgedTrack(song: BridgedSong, requestedBy: User | null): Track {
+  /**
+   * A song from Spotify / Apple Music / Deezer, matched on YouTube when its
+   * turn comes (matchTrack). Shows the service's title, artist and cover;
+   * `cover` is the album/playlist art for songs without their own.
+   */
+  private buildBridgedTrack(song: BridgedSong, requestedBy: User | null, cover: string | null = null): Track {
     const track = new Track(this.player!, {
       title: song.title,
       description: "",
       author: song.artist || "Unknown",
       url: ytSearchUrl(song),
-      thumbnail: song.thumbnail ?? "",
+      thumbnail: song.thumbnail ?? cover ?? "",
       duration: DiscordPlayerService.formatDuration(song.durationSec),
       views: 0,
       requestedBy: requestedBy ?? undefined,
@@ -861,6 +810,47 @@ export class DiscordPlayerService {
     });
     track.extractor = this.getYouTubeExtractor();
     return track;
+  }
+
+  /** Tracks queued as "ytsearch1:Artist - Title" (bridged links, saved playlists, imports). */
+  public static needsMatch(track: Track): boolean {
+    return /^ytsearch\d*:/i.test(track.url || "");
+  }
+
+  /** What we know about a lazily matched track: the service's own data when we have it. */
+  private static songQueryOf(track: Track): SongQuery {
+    const raw = (track.raw ?? {}) as Partial<BridgedSong> & { author?: string };
+    const artist = [raw.artist, raw.author, track.author].find((a) => a && a !== "Unknown" && a !== "Unknown Artist") ?? "";
+    return {
+      title: raw.title || track.title,
+      artist,
+      durationSec: raw.durationSec ?? (track.durationMS ? Math.round(track.durationMS / 1000) : null),
+    };
+  }
+
+  /**
+   * The URL to stream for a lazily matched track: the YouTube Music (or
+   * duration-checked YouTube) match, else its "ytsearch1:" query for yt-dlp.
+   * A match also fills in the cover when the song had none of its own.
+   */
+  public async matchTrack(track: Track): Promise<string> {
+    if (!DiscordPlayerService.needsMatch(track)) return track.url;
+    const song = DiscordPlayerService.songQueryOf(track);
+    const started = Date.now();
+    const match = await resolveSong(song).catch(() => null);
+    if (!match) {
+      console.log(`[SongMatch] ❔ No checked match for "${song.artist} - ${song.title}", using yt-dlp's first result`);
+      return track.url;
+    }
+    const raw = (track.raw ?? {}) as Partial<BridgedSong>;
+    if (match.thumbnail && (!raw.thumbnail || !track.thumbnail)) track.thumbnail = match.thumbnail;
+    const fallback = track.url;
+    track.url = match.url;
+    track.raw = { ...(track.raw ?? {}), matchedFrom: fallback, matchVia: match.via };
+    console.log(
+      `[SongMatch] 🎯 "${song.artist} - ${song.title}" → ${match.id} via ${match.via} (${match.durationSec ?? "?"}s vs ${song.durationSec ?? "?"}s) in ${Date.now() - started}ms`
+    );
+    return match.url;
   }
 
   private async playBridgedCollection(
@@ -876,12 +866,12 @@ export class DiscordPlayerService {
     if (maxDurationMs > 0) songs = songs.filter((s) => !s.durationSec || s.durationSec * 1000 <= maxDurationMs);
     if (songs.length === 0) throw new PlayError("tooLong", { max: maxDurationMs });
 
-    const tracks = songs.map((song) => this.buildBridgedTrack(song, requestedBy));
+    const tracks = songs.map((song) => this.buildBridgedTrack(song, requestedBy, collection.thumbnail));
     const playlist = new Playlist(player, {
       title: collection.title,
       description: "",
       thumbnail: collection.thumbnail ?? tracks[0].thumbnail,
-      type: "playlist",
+      type: collection.type === "album" ? "album" : "playlist",
       source: "arbitrary",
       author: { name: tracks[0].author, url: "" },
       tracks,
@@ -950,9 +940,8 @@ export class DiscordPlayerService {
     console.log(`[DiscordPlayer] 🔍 Searching: ${query}`);
     const startTime = Date.now();
 
-    // Apple Music / Deezer: read real metadata and match on YouTube.
+    // Spotify / Apple Music / Deezer: read real metadata and match on YouTube.
     const bridged = await bridgeLink(query, playlistLimit);
-    if (bridged?.kind === "song") query = bridged.query;
 
     // Determine if query is a URL, a local audio file (e.g. generated TTS), or a search term
     const isUrl = query.startsWith("http://") || query.startsWith("https://");
@@ -1013,11 +1002,20 @@ export class DiscordPlayerService {
     }
 
     const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
-    let searchResult = await this.player.search(query, {
-      requestedBy: requestedBy ?? undefined,
-      // Local files go to AttachmentExtractor; non-URL queries are YouTube searches
-      searchEngine,
-    });
+    let searchResult: SearchResult | null =
+      bridged?.kind === "song"
+        ? new SearchResult(this.player, {
+            query,
+            queryType: QueryType.AUTO,
+            tracks: [this.buildBridgedTrack(bridged.song, requestedBy)],
+            extractor: this.getYouTubeExtractor(),
+            requestedBy: requestedBy ?? undefined,
+          } as any)
+        : await this.player.search(query, {
+            requestedBy: requestedBy ?? undefined,
+            // Local files go to AttachmentExtractor; non-URL queries are YouTube searches
+            searchEngine,
+          });
 
     // youtubei.js sometimes cannot parse the search page YouTube serves (the
     // layout varies by request: "Type mismatch, got DecoratedAvatarView"),

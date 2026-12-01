@@ -1,0 +1,72 @@
+/**
+ * Request validator for the assistant chat route.
+ *
+ * The browser sends the whole (already trimmed) history on every turn, so this
+ * is the only place that bounds what reaches the model. Pure: no `server-only`,
+ * no `@/` imports. Unknown keys are dropped; text is kept exactly as sent.
+ */
+
+export interface ChatMessage {
+  role: "user" | "assistant";
+  content: string;
+}
+
+export interface ChatRequest {
+  messages: ChatMessage[];
+  context: { path: string };
+}
+
+export const MAX_MESSAGES = 20;
+export const MAX_USER_CHARS = 1000;
+export const MAX_ASSISTANT_CHARS = 1500;
+export const MAX_TOTAL_CHARS = 12_000;
+
+/** Same-origin pathname only: no query, no hash, no scheme, no backslash. */
+const PATH_RE = /^\/[\w\-/.%]{0,199}$/;
+
+type Result = { ok: true; value: ChatRequest } | { ok: false; error: string };
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
+
+const fail = (error: string): Result => ({ ok: false, error });
+
+export function parseChatRequest(body: unknown): Result {
+  if (!isRecord(body)) return fail("Request body must be a JSON object.");
+
+  const { messages: rawMessages, context: rawContext } = body;
+  if (!Array.isArray(rawMessages)) return fail("`messages` must be an array.");
+  if (rawMessages.length < 1 || rawMessages.length > MAX_MESSAGES) {
+    return fail(`\`messages\` must hold between 1 and ${MAX_MESSAGES} entries.`);
+  }
+
+  const messages: ChatMessage[] = [];
+  let total = 0;
+  for (let i = 0; i < rawMessages.length; i++) {
+    const m = rawMessages[i];
+    if (!isRecord(m)) return fail(`Message ${i + 1} must be an object.`);
+    const role = i % 2 === 0 ? "user" : "assistant";
+    if (m.role !== role) return fail(`Message ${i + 1} must have role "${role}" (roles alternate, starting with "user").`);
+    const content = m.content;
+    if (typeof content !== "string") return fail(`Message ${i + 1} must have text content.`);
+    if (role === "user") {
+      if (content.trim().length === 0) return fail(`Message ${i + 1} is empty.`);
+      if (content.length > MAX_USER_CHARS) return fail(`Message ${i + 1} is longer than ${MAX_USER_CHARS} characters.`);
+    } else if (content.length > MAX_ASSISTANT_CHARS) {
+      return fail(`Message ${i + 1} is longer than ${MAX_ASSISTANT_CHARS} characters.`);
+    }
+    total += content.length;
+    if (total > MAX_TOTAL_CHARS) return fail(`The conversation is longer than ${MAX_TOTAL_CHARS} characters.`);
+    messages.push({ role, content });
+  }
+
+  // Roles alternate starting with `user`, so a history that ends on `user` has an odd length.
+  if (messages.length % 2 === 0) return fail("The last message must come from the user.");
+
+  if (!isRecord(rawContext)) return fail("`context` must be an object.");
+  const path = rawContext.path;
+  if (typeof path !== "string" || !PATH_RE.test(path)) return fail("`context.path` must be a site path such as /commands.");
+
+  return { ok: true, value: { messages, context: { path } } };
+}

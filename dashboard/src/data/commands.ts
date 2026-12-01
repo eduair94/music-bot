@@ -35,6 +35,11 @@ export const commands: Command[] = [
   { name: "/playnext", description: "Play a track next, or start playback if nothing is on", usage: "/playnext <song or URL>", category: "Music" },
   { name: "/playnow", description: "Play a track right away, skipping the current one", usage: "/playnow <song or URL>", category: "Music" },
   { name: "/radio", description: "Start an endless station from one song", usage: "/radio <song>", category: "Music", isNew: true },
+  { name: "/charts", description: "Play today's Spotify Top 50 (up to 100) or Viral 50 of any of 72 countries, or Global", usage: "/charts [country] [chart] [songs]", category: "Music", isNew: true },
+  { name: "/ai playlist", description: "AI DJ: describe a mood or occasion and get a playlist that starts playing", usage: "/ai playlist <prompt> [count] [play] [next]", category: "Music", isNew: true },
+  { name: "/ai radio", description: "AI DJ: endless radio that keeps to your description", usage: "/ai radio <prompt>", category: "Music", isNew: true },
+  { name: "/guess start", description: "Guess-the-song game in your voice channel, from 30-second previews", usage: "/guess start [rounds] [genre]", category: "Music", isNew: true },
+  { name: "/guess stop", description: "Stop the guess-the-song game", usage: "/guess stop", category: "Music" },
 
   // Queue
   { name: "/queue", description: "View the current queue with pagination", usage: "/queue", category: "Queue" },
@@ -92,7 +97,9 @@ export const commands: Command[] = [
   { name: "/nowplaying", description: "Bring the live player with its buttons to the bottom of the chat", usage: "/nowplaying", category: "Info" },
   { name: "/info song", description: "Details for the playing track: artist, length, requester, and source", usage: "/info song", category: "Info" },
   { name: "/lyrics", description: "Lyrics for what's playing or any song, also in DMs", usage: "/lyrics [song]", category: "Info" },
+  { name: "/songinfo", description: "Spotify plays, monthly listeners, BPM, key, writers, producers and next concert for any song", usage: "/songinfo [song]", category: "Info", isNew: true },
   { name: "/stats history", description: "Recently played tracks", usage: "/stats history", category: "Info" },
+  { name: "/history", description: "Songs played in this server lately, optionally only one member's requests", usage: "/history [user]", category: "Info", isNew: true },
   { name: "/grab", description: "Send the current track info to your DMs", usage: "/grab", category: "Info" },
   { name: "/vote", description: "Vote for the bot and unlock 24/7 and studio quality for 12 hours", usage: "/vote", category: "Premium", isNew: true },
   { name: "/stats bot", description: "Bot statistics and performance", usage: "/stats bot", category: "Info" },
@@ -106,10 +113,12 @@ export const commands: Command[] = [
   { name: "/stats uptime", description: "How long the bot has been online", usage: "/stats uptime", category: "Utility" },
   { name: "/invite", description: "Get the link to add Bypass to another server", usage: "/invite", category: "Utility" },
   { name: "/dashboard", description: "Get the link to the web dashboard", usage: "/dashboard", category: "Utility" },
+  { name: "/feedback", description: "Send the team an idea, a bug report or kind words", usage: "/feedback", category: "Utility", isNew: true },
   { name: "/info support", description: "Get an invite to the support server", usage: "/info support", category: "Utility" },
   { name: "/info faq", description: "Answers to common questions", usage: "/info faq", category: "Utility" },
 
   // Settings (admin)
+  { name: "/setup", description: "Quick setup in about a minute: who controls the music, the DJ role, the language and where commands work. Undo for 7 days", usage: "/setup", category: "Settings", isNew: true, adminOnly: true },
   { name: "/language", description: "Pick the server language, or let each member use their own", usage: "/language <language|auto>", category: "Settings", isNew: true, adminOnly: true },
   { name: "/settings view", description: "Show the current server settings", usage: "/settings view", category: "Settings", adminOnly: true },
   { name: "/settings djrole", description: "Pick the DJ role allowed to control music", usage: "/settings djrole", category: "Settings", adminOnly: true },

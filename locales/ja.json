@@ -867,32 +867,6 @@
     "status": "ステータス",
     "footer": "シャード #{shardId} に接続中"
   },
-  "setup": {
-    "description": "Botのセットアップガイド",
-    "title": "🔧 Botセットアップガイド",
-    "welcome": "ようこそ！以下の手順でBotをセットアップしよう：",
-    "step1": {
-      "title": "ボイスチャンネルに参加",
-      "desc": "ボイスチャンネルに参加して、`/play <song>` で音楽を再生しよう。"
-    },
-    "step2": {
-      "title": "設定をカスタマイズ",
-      "desc": "`/settings` でサーバー用のBot設定を確認・変更できます。"
-    },
-    "step3": {
-      "title": "権限を設定",
-      "desc": "管理者はDiscordの標準権限機能で、コマンドを特定のロールに制限できます。"
-    },
-    "step4": {
-      "title": "機能を探索",
-      "desc": "`/help` で全コマンドを確認、`/categories` でカテゴリ別に見られます。"
-    },
-    "commands": {
-      "title": "基本コマンド",
-      "desc": "`/play` - 音楽を再生\n`/skip` - 曲をスキップ\n`/queue` - キューを表示\n`/help` - ヘルプ"
-    },
-    "footer": "困ったら /support でサポートサーバーに参加してね。"
-  },
   "playleave": {
     "description": "曲を再生し、終了後に退出",
     "notInVoice": "ボイスチャンネルに参加してください。",
@@ -1220,6 +1194,8 @@
     "autoplayPick": "自動再生で選曲",
     "upNext": "次の曲: {title}",
     "upNextMore": "次の曲: {title}(他 {count} 曲)",
+    "fromAlbum": "アルバム「{title}」より",
+    "fromPlaylist": "プレイリスト「{title}」より",
     "upNextAutoplay": "次の曲は自動再生で選ばれるよ",
     "queueEmpty": "キューは空だよ。/play で曲を追加しよう",
     "loopOff": "ループ オフ",
@@ -1250,6 +1226,7 @@
     "saveButton": "保存",
     "trackFailed": "**{title}** を再生できなかったのでスキップします。別のリンクや検索を試してね。",
     "guessRunning": "ここで曲当てゲームが進行中です。終了するとプレイヤーが戻ります。",
+    "inviteButton": "サーバーに追加",
     "followButton": "アーティストをフォロー"
   },
   "queueView": {
@@ -1275,7 +1252,8 @@
     "support": "サポートサーバー",
     "vote": "投票",
     "voiceStatusHint": "再生中の曲をボイスチャンネル名の下に表示したい？[再認証]({url})して「ボイスチャンネルステータスの設定」権限を付与してね。",
-    "fleet": "複数のボイスチャンネルで同時に音楽を流したい？{bots}も追加しよう。無料で使えて、Bypassが別のチャンネルで使用中のときは/playを代わりに担当してくれるよ。"
+    "fleet": "複数のボイスチャンネルで同時に音楽を流したい？{bots}も追加しよう。無料で使えて、Bypassが別のチャンネルで使用中のときは/playを代わりに担当してくれるよ。",
+    "setup": "クイックセットアップ"
   },
   "router": {
     "guildOnly": "このコマンドはサーバー内でのみ使えます。",
@@ -2258,6 +2236,244 @@
     "empty": "そのプレイリストには再生できる曲がありません。",
     "imported": "**{count}**曲をコレクション**{name}**にインポートしました。",
     "howTo": "ダッシュボードでアカウントを連携したら、/library play で自分のプレイリストやお気に入りの曲を再生できるよ。"
+  },
+  "feedback": {
+    "description": "アイデアやバグ報告、応援の言葉をチームに送ろう",
+    "modalTitle": "フィードバックを送る",
+    "kindLabel": "フィードバックの種類は？",
+    "kindPlaceholder": "1つ選んでね（任意）",
+    "kinds": {
+      "idea": "アイデア",
+      "bug": "バグ",
+      "praise": "応援・感想",
+      "other": "その他"
+    },
+    "kindDescriptions": {
+      "idea": "Bypassにやってほしいこと",
+      "bug": "何かが壊れた・動きがおかしい",
+      "praise": "気に入っているところ",
+      "other": "その他なんでも"
+    },
+    "messageLabel": "伝えたいことは？",
+    "messageDescription": "バグの場合：何をしたか、何が起きたか、役立ちそうなら曲名やリンクも教えてね。",
+    "messagePlaceholder": "好きなだけ書いてね。",
+    "thanksTitle": "ありがとう、受け取ったよ",
+    "thanksBody": "Bypassの開発メンバーがすべてのメッセージを読んでいます。返信や今すぐのサポートが必要なら、サポートサーバーで聞いてね。",
+    "supportButton": "サポートサーバー",
+    "helpHint": "アイデア、バグ、応援の言葉は {command} で送ってね。",
+    "quoteLabel": "このメッセージをBypassのウェブサイトで紹介してもいい？",
+    "quoteDescription": "表示するのはメッセージだけで、ユーザー名やサーバー名は絶対に表示しないよ。"
+  },
+  "growth": {
+    "nudge": {
+      "title": "聴いてくれてありがとう、{count}曲も再生したよ！",
+      "body": "Bypassで今回のセッションが楽しくなったなら、投票や、参加している別のサーバーへの追加で応援してね。",
+      "feedback": "足りない機能やバグがあった？ {command} で教えてね。",
+      "vote": "投票する",
+      "invite": "別のサーバーに追加"
+    },
+    "invite": {
+      "personal": "これはあなた専用の招待リンクです：このリンクで新しいサーバーが参加して音楽を再生するたびに、24/7とスタジオ品質が{hours}時間もらえます。",
+      "referrals": "あなたのリンクでBypassに招待したサーバー：**{count}**。新しいサーバーが音楽を再生するたびに、24/7とスタジオ品質が{hours}時間もらえます。"
+    },
+    "activation": {
+      "title": "準備はバッチリ！",
+      "body": "ここではまだ何も再生されていません。ボイスチャンネルに参加して、{play} に曲名・リンク・プレイリストを入力するか、{radio} でノンストップ再生を始めよう。",
+      "hint": "管理者の方へ：⚡ クイックセットアップなら、ワンクリックでおすすめ設定にできます。困ったときはサポートサーバーで気軽に質問してね。"
+    }
+  },
+  "setup": {
+    "description": "クイック設定：音楽を操作できる人、言語、コマンドを使えるチャンネル",
+    "title": "クイック設定",
+    "intro": "1分ほどで終わるよ。「適用」を押すまで何も変わらないよ。",
+    "progress": "ステップ {step}/{total}",
+    "expired": "この設定は期限切れです — もう一度 /setup を実行してね",
+    "notYours": "この設定は他の人のものです。/setup で自分の設定を始めてね。",
+    "adminsOnly": "設定できるのはサーバー管理者だけです — 管理者にこのボタンを押すか /setup を入力してもらってね。",
+    "startAgain": "最初からやり直す",
+    "nav": {
+      "back": "戻る",
+      "next": "次へ",
+      "review": "変更を確認",
+      "backToSummary": "概要に戻る"
+    },
+    "preset": {
+      "heading": "このサーバーでBypassをどう使う？",
+      "hint": "一番近いものを選んでね。細かい設定はあとで /settings から変えられるよ。",
+      "recommended": "おすすめ",
+      "useRecommended": "おすすめ設定で完了",
+      "useRecommendedHint": "急いでる？おすすめの{preset}設定を使おう。保存する前に何が変わるか確認できるよ。",
+      "friends": {
+        "name": "フレンド",
+        "blurb": "全員が何でもできる。友達グループや小さなサーバーに最適。"
+      },
+      "community": {
+        "name": "コミュニティ",
+        "blurb": "全員が曲を追加して投票でスキップ。音量、キュー、停止はDJが操作。"
+      },
+      "djs": {
+        "name": "DJのみ",
+        "blurb": "曲の選択と操作はDJだけ。歌詞は全員が見られるよ。"
+      }
+    },
+    "role": {
+      "heading": "DJは誰？",
+      "hint": "DJは音量、スキップ、キュー、停止を操作できるよ。DJが持っているロールを選んでね。",
+      "placeholder": "ロールを選択",
+      "keeps": "これらは引き続きDJロールです：{roles}",
+      "chosen": "新しいDJロール：{role}",
+      "alreadyDj": "{role} はすでにDJロールです。",
+      "none": "新しいDJロールなし",
+      "noneHint": "管理者と、Bypassと二人きりの人は引き続き音楽を操作できるよ。",
+      "members": "{count}人のメンバーが持っています。",
+      "member": "1人のメンバーが持っています。",
+      "invalid": "このロールはDJロールにできません：@everyone か、アプリが管理するロールです。別のロールを選んでね。"
+    },
+    "language": {
+      "heading": "Bypassは何語で返信する？",
+      "hint": "Discord内のBypassのメッセージはこの言語になるよ。",
+      "placeholder": "言語",
+      "auto": "各メンバーのDiscordの言語（おすすめ）",
+      "current": "現在の設定",
+      "more": "その他の言語：{command}"
+    },
+    "channel": {
+      "heading": "メンバーはどこでBypassを使える？",
+      "hint": "それ以外の場所で入力されたコマンドは拒否されるよ。「サーバー管理」権限を持つ人は制限されないよ。",
+      "now": "現在：{value}",
+      "keep": "そのままにする",
+      "any": "すべてのチャンネル",
+      "only": "{channel} のみ",
+      "placeholder": "またはチャンネルを1つ選択",
+      "notPostable": "Bypassは {channel} に投稿できません：「チャンネルを見る」と「メッセージを送信」の権限が必要です。別のチャンネルを選ぶか、そのままにしてね。"
+    },
+    "summary": {
+      "heading": "変更内容",
+      "hint": "確認してね。「適用」を押すまで何も保存されないよ。",
+      "choices": "選んだ内容：{choices}",
+      "members": "メンバーができること",
+      "warnings": "適用する前に",
+      "changes": "変更される設定",
+      "change": "{setting}：{before} → {after}",
+      "djRoleAdded": "{role} がDJロールになります。既存のDJロールはそのままです。",
+      "djRoleCap": "{role} を追加できません：このサーバーにはすでに25個のDJロールがあります。",
+      "noChanges": "他の設定は変更されません。",
+      "noop": "すでにこの設定になっています：適用しても何も変わりません。",
+      "apply": "設定を適用",
+      "undoNote": "7日間は元に戻せるよ。",
+      "play": {
+        "everyone": "全員が曲の追加、一時停止、再開をできます。",
+        "dj": "曲の追加、一時停止、再開はDJだけができます。"
+      },
+      "skip": {
+        "everyone": "誰でも曲をスキップできます。",
+        "vote": "投票でスキップ：リスナーの半数の賛成が必要です。DJはすぐにスキップできます。",
+        "dj": "曲をスキップできるのはDJだけです。"
+      },
+      "control": {
+        "everyone": "誰でも音量、キュー、エフェクトの変更や音楽の停止ができます。",
+        "dj": "音量、キュー、エフェクトの変更や音楽の停止はDJだけができます。"
+      },
+      "requesterOwn": "曲を追加した人はいつでもその曲をスキップできます。",
+      "autoplay": {
+        "on": "キューが空になると、Bypassが似た曲を再生し続けます。",
+        "off": "キューが空になると、音楽が止まります。"
+      },
+      "duplicates": {
+        "blocked": "すでにキューにある曲は追加できません。"
+      },
+      "songLimit": {
+        "10min": "10分を超える曲は追加できません。"
+      },
+      "aloneIsDj": "ボイスチャンネルでBypassと二人きりの人はDJとして扱われます。"
+    },
+    "warning": {
+      "no_dj_role": "DJロールなし：音量、キュー、停止を操作できるのは管理者（とBypassと二人きりの人）だけになります。",
+      "empty_role": "このロールを持っている人はまだいません — 誰かに付与されるまで、音楽を操作できるのは管理者（とBypassと二人きりの人）だけです。",
+      "role_count_unknown": "このロールを誰かが持っているか確認してね。いないと音楽を操作できるのは管理者だけになります。",
+      "pickRole": "DJロールを選ぶ",
+      "pickAnother": "別のロールを選ぶ",
+      "useFriends": "代わりにフレンドを使う"
+    },
+    "change": {
+      "autoplay": "キューが空になったら自動再生",
+      "preventDuplicates": "重複した曲をブロック",
+      "maxQueueSize": "キューの上限",
+      "maxSongDuration": "曲の最大長",
+      "defaultVolume": "初期音量",
+      "autoLeaveEmpty": "空のボイスチャンネルから退出",
+      "autoLeaveTimeout": "退出までの待ち時間",
+      "language": "言語",
+      "allowedTextChannels": "コマンド用チャンネル"
+    },
+    "value": {
+      "on": "オン",
+      "off": "オフ",
+      "default": "デフォルト",
+      "noLimit": "制限なし",
+      "song": "1曲",
+      "songs": "{count}曲",
+      "second": "1秒",
+      "seconds": "{count}秒",
+      "minute": "1分",
+      "minutes": "{count}分",
+      "hour": "1時間",
+      "percent": "{value}%",
+      "anyChannel": "すべてのチャンネル"
+    },
+    "done": {
+      "heading": "セットアップ完了",
+      "applied": "{guild} に {preset} セットアップを適用しました。",
+      "noopHeading": "変更はありません",
+      "noop": "適用済み：すでにこの設定になっているため、何も変更されませんでした。",
+      "roleAdded": "{role} をDJロールにしました。",
+      "roleSkipped": "{role} はDJロールに追加されませんでした：このサーバーにはすでに25個あります。/settings で管理してね。",
+      "firstSong": "最初の曲を再生しよう：ボイスチャンネルに参加して {command} と入力してね。",
+      "fineTune": "{command} でいつでも細かく調整できます。",
+      "undo": "セットアップを元に戻す"
+    },
+    "undo": {
+      "offer": "{date} の {preset} セットアップはまだ元に戻せます。",
+      "offerButton": "前回のセットアップを元に戻す",
+      "confirmTitle": "このセットアップを元に戻しますか？",
+      "confirmBody": "設定と権限がセットアップ前の状態に戻ります。",
+      "editedSince": "{date} 以降に行った変更も元に戻ります。",
+      "confirm": "元に戻す",
+      "cancel": "そのままにする",
+      "undoneHeading": "セットアップを元に戻しました",
+      "undone": "すべて以前の状態に戻りました。",
+      "none": "元に戻せるセットアップはもうありません。",
+      "expired": "このセットアップは元に戻せません：7日以上経過しています。"
+    },
+    "dbDown": "データベースに接続できなかったため、何も変更されていないよ。少し待ってからもう一度試してね。"
+  },
+  "charts": {
+    "description": "どの国でも、今日のSpotify Top 50またはViral 50を再生しよう",
+    "optionCountry": "国（デフォルト：Discordの言語設定から判定、不明な場合はグローバル）",
+    "optionChart": "チャートの種類：Top 50（再生回数が多い順）またはViral 50（急上昇中）",
+    "optionSongs": "チャート上位から何曲再生するか（5〜100、デフォルト50）",
+    "unknownCountry": "「{country}」のSpotifyチャートはありません。リストから国を選んでね。"
+  },
+  "trackStats": {
+    "description": "曲のSpotify統計：再生回数、月間リスナー、BPM、キー、クレジット、次のコンサート",
+    "optionSong": "調べる曲（デフォルト：再生中の曲）",
+    "needSong": "何も再生されていません。曲名を指定してね：/songinfo song:<name>",
+    "notFound": "Spotifyで「{title}」が見つかりませんでした。",
+    "title": "曲の情報",
+    "plays": "Spotifyで{count}回再生",
+    "under1000": "1,000未満",
+    "monthlyListeners": "{artist}：月間リスナー{count}人",
+    "worldRank": "世界{rank}位",
+    "major": "メジャー",
+    "minor": "マイナー",
+    "energy": "エネルギー {value}",
+    "danceability": "ダンサビリティ {value}",
+    "mood": "ハッピー度 {value}",
+    "writers": "作詞・作曲：{names}",
+    "producers": "プロデュース：{names}",
+    "nextConcert": "次のコンサート：{concert}",
+    "fullStats": "詳しい統計",
+    "openSpotify": "Spotifyで開く"
   },
   "releases": {
     "card": {

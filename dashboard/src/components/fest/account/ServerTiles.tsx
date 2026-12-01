@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Pause, Plus, ShieldCheck, User, Volume2 } from "lucide-react";
 import { stage } from "@/lib/dash/stages";
 import type { StageLane, StagePresence } from "@/lib/stage-presence";
+import { ENTRY } from "../../onboarding/strings";
 import { GuildBadge } from "../TopBar";
 import { SetupInviteLink } from "./SetupInviteLink";
 import { cx } from "./styles";
@@ -12,26 +13,34 @@ export interface ServerTile {
   name: string;
   icon: string | null;
   manage: boolean;
+  /** Quick setup or saved settings exist (computed on the server); undefined when unknown, which shows no badge. */
+  setUp?: boolean;
 }
 
 /**
  * A server with Bypass, set as one row of the bill: the server's name, then
  * one lane per Bypass bot in its stage colour (on air with what it plays and
  * where, on the bench, off air, or a dashed lane when it isn't in the
- * server). The whole row opens the server's Fleet.
+ * server). The whole row opens the server's Fleet: the name's link is
+ * stretched over it, so a server you manage that isn't set up can also carry
+ * its own "Set up" link to the wizard.
  */
 export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; presence?: StagePresence; row?: number }) {
   const lanes = presence?.lanes ?? [];
   const cols = Math.max(2, Math.min(lanes.length || 1, 4));
+  const needsSetup = guild.manage && guild.setUp === false;
   return (
-    <Link
-      href={`/servers/${guild.id}`}
-      className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-4 border-t-2 border-ink px-2 py-5 transition-colors duration-150 hover:bg-paper/80 focus-visible:bg-paper/80 sm:px-3 lg:grid-cols-12 lg:gap-x-8"
-    >
+    <div className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-4 border-t-2 border-ink px-2 py-5 transition-colors duration-150 hover:bg-paper/80 has-[[data-row-link]:focus-visible]:bg-paper/80 sm:px-3 lg:grid-cols-12 lg:gap-x-8">
       <span className="col-start-1 row-start-1 flex min-w-0 items-center gap-4 lg:col-span-4">
         <GuildBadge guild={guild} size={56} />
         <span className="min-w-0">
-          <span className="bill block truncate text-[34px] leading-[0.9] sm:text-[40px]">{guild.name}</span>
+          <Link
+            href={`/servers/${guild.id}`}
+            data-row-link
+            className="bill block truncate text-[34px] leading-[0.9] after:absolute after:inset-0 after:z-[1] after:content-[''] sm:text-[40px]"
+          >
+            {guild.name}
+          </Link>
           <span className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] font-semibold text-ink-2">
             <span className="flex items-center gap-1.5">
               {guild.manage ? <ShieldCheck size={14} aria-hidden /> : <User size={14} aria-hidden />}
@@ -43,6 +52,16 @@ export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; pre
                 <span className="clock text-[15px] text-ink">{presence.bench}</span> on the bench
               </span>
             ) : null}
+            {needsSetup ? (
+              // Above the row's stretched link; dashed because the setup is what's missing.
+              <Link
+                href={`/servers/${guild.id}/setup`}
+                aria-label={ENTRY.badgeLabel(guild.name)}
+                className="relative z-[2] inline-flex h-6 items-center gap-1 rounded-[3px] border-[1.5px] border-dashed border-ink/60 px-2 text-[12.5px] font-semibold text-ink transition-colors duration-150 hover:border-solid hover:border-ink hover:bg-ink hover:text-stock"
+              >
+                {ENTRY.badge} <ArrowRight size={12} aria-hidden />
+              </Link>
+            ) : null}
           </span>
         </span>
       </span>
@@ -50,10 +69,12 @@ export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; pre
       <ArrowRight
         size={22}
         aria-hidden
-        className="col-start-2 row-start-1 shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-1 group-focus-visible:translate-x-1 lg:absolute lg:right-3 lg:top-1/2 lg:-mt-[11px]"
+        className="col-start-2 row-start-1 shrink-0 transition-transform duration-150 ease-out group-hover:translate-x-1 group-has-[[data-row-link]:focus-visible]:translate-x-1 lg:absolute lg:right-3 lg:top-1/2 lg:-mt-[11px]"
       />
 
+      {/* Every row carries the tour target; the tour points at the first. */}
       <span
+        data-tour="servers.stages"
         className="col-span-2 row-start-2 grid grid-cols-2 gap-1.5 sm:[grid-template-columns:repeat(var(--lanes),minmax(0,1fr))] lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:pr-11"
         style={{ "--lanes": cols } as CSSProperties}
       >
@@ -63,7 +84,7 @@ export function ServerRow({ guild, presence, row = 0 }: { guild: ServerTile; pre
           <UnknownLane />
         )}
       </span>
-    </Link>
+    </div>
   );
 }
 

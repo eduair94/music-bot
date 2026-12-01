@@ -44,7 +44,7 @@ export function DjRoles({
 }) {
   const ids = config.djRoles;
   return (
-    <section aria-labelledby="perm-dj" className="mt-16">
+    <section aria-labelledby="perm-dj" data-tour="permissions.djs" className="mt-16">
       <SectionHead
         id="perm-dj"
         title="DJ roles"

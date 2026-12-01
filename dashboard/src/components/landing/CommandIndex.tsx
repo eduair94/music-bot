@@ -68,7 +68,7 @@ export default function CommandIndex() {
           ))}
         </ul>
 
-        <Link
+        <Link prefetch={false}
           href="/commands"
           className="mt-8 inline-flex h-11 items-center rounded-lg border border-line-strong px-5 text-sm font-semibold text-cream transition-colors hover:border-amber/60"
         >

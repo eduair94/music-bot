@@ -4,9 +4,11 @@ import { PageHead } from "@/components/fest/account/PageHead";
 import { SignOutButton } from "@/components/fest/account/SignOutButton";
 import { InviteTile, ServerRow, type ServerTile } from "@/components/fest/account/ServerTiles";
 import { btn } from "@/components/fest/account/styles";
-import { demoFleet } from "@/lib/dash/demo";
+import { PageTour } from "@/components/onboarding/tours/useTour";
+import { demoFleet, demoSetupState } from "@/lib/dash/demo";
 import { fetchUserGuilds, hasManagePermission } from "@/lib/discord";
 import { enhanceGuildsWithBotInfo } from "@/lib/discord-server";
+import { readSetUpFlags } from "@/lib/quick-setup";
 import { presenceFrom, readStagePresence, type PresenceSource, type StagePresence } from "@/lib/stage-presence";
 import type { GuildWithBot } from "@/types/discord";
 import { RotateCw } from "lucide-react";
@@ -110,6 +112,15 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
     ? demoPresence()
     : await readStagePresence(open.filter((g) => g.id !== "demo").map((g) => g.id));
   if (DEMO && open.some((g) => g.id === "demo")) presence.set("demo", presenceFrom(demoFleet().instances));
+
+  // "Set up" badges for the servers you manage: one settings query for all of them (none when it fails).
+  // The previews mark Ranked Grind (the one you manage) as not set up; the demo server follows its GET /setup fixture.
+  const setUp = preview
+    ? new Map([["p2", false]])
+    : await readSetUpFlags(open.filter((g) => g.manage && g.id !== "demo").map((g) => g.id));
+  if (DEMO && open.some((g) => g.id === "demo")) setUp.set("demo", demoSetupState().setUp);
+  for (const g of open) g.setUp = setUp.get(g.id);
+
   const onAir = open.reduce((n, g) => n + (presence.get(g.id)?.onAir ?? 0), 0);
   const live = open.some((g) => presence.has(g.id));
 
@@ -126,6 +137,8 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHead title="Your servers" status={status} />
+      {/* The list is server-rendered, so it is ready on mount; an error page gets no tour. */}
+      <PageTour page="servers" dataReady={!error} />
 
       <div className="px-4 pb-24 pt-8 sm:px-6">
         {error ? (
@@ -149,7 +162,7 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
         ) : null}
 
         {open.length > 0 ? (
-          <ul className="border-b border-ink" aria-label="Servers with Bypass">
+          <ul className="border-b border-ink" aria-label="Servers with Bypass" data-tour="servers.list">
             {open.map((g, i) => (
               <li key={g.id} className="min-w-0">
                 <ServerRow guild={g} presence={presence.get(g.id)} row={i} />
@@ -162,7 +175,7 @@ export default async function ServersPage({ searchParams }: { searchParams: Prom
 
         {!slab && invites.length > 0 ? (
           <section aria-labelledby="add-bypass" className="mt-16">
-            <div className="flex flex-wrap items-end gap-x-5 gap-y-1">
+            <div className="flex flex-wrap items-end gap-x-5 gap-y-1" data-tour="servers.invite">
               <h2 id="add-bypass" className="bill text-[36px]">
                 Add Bypass
               </h2>

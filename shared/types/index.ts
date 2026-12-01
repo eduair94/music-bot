@@ -198,6 +198,9 @@ export interface IGuildSettings {
   /** Permission rules per action group (shared/permissions.ts). Absent = derived from djRoleId. */
   permissionConfig?: import("../permissions").PermissionConfig | null;
 
+  /** The last quick setup and its undo snapshot (shared/quickSetup.ts). Null until one ran. */
+  quickSetup?: import("../quickSetup").QuickSetupRecord | null;
+
   /** Custom command prefixes */
   prefixes?: string[];
   
@@ -808,7 +811,14 @@ export interface IBotHeartbeat {
   guildCount: number;
   memberCount: number;
   ws: { ping: number; status: number };
-  queues: { total: number; playing: number; paused: number; voiceConnections: number };
+  queues: {
+    total: number;
+    playing: number;
+    paused: number;
+    voiceConnections: number;
+    /** People (not bots) in the voice channels this instance is playing in. Missing before 2026-11-28. */
+    listeners?: number;
+  };
   process: {
     rss: number;
     heapUsed: number;
@@ -825,7 +835,7 @@ export interface IBotHeartbeat {
 
 export type BotEventKind = "command" | "track" | "guild" | "error";
 export type TrackEventType = "start" | "finish" | "skip" | "error";
-export type GuildEventType = "join" | "leave";
+export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone";
 export type ErrorScope = "command" | "player" | "process";
 
 export interface CommandBotEvent {
@@ -862,6 +872,8 @@ export interface GuildBotEvent {
   event: GuildEventType;
   name: string;
   memberCount: number;
+  /** `setup_applied` / `setup_undone` only: the quick-setup preset ("friends" | "community" | "djs"). */
+  preset?: string;
 }
 
 export interface ErrorBotEvent {
@@ -898,6 +910,7 @@ export interface IBotEventRecord {
   reason?: string;
   name?: string;
   memberCount?: number;
+  preset?: string;
   scope?: string;
   message?: string;
   stack?: string;

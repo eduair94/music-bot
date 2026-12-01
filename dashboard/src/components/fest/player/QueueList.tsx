@@ -82,7 +82,7 @@ export function QueueList({ instance, p, me }: { instance: number; p: PlaybackSt
     p.loopMode === "track" ? "the current song is on repeat" : p.loopMode === "queue" ? "the queue loops" : null;
 
   return (
-    <section aria-labelledby="queue-title">
+    <section aria-labelledby="queue-title" data-tour="player.queue">
       <div className="flex flex-wrap items-end gap-x-4 gap-y-3">
         <h2 id="queue-title" className="bill text-[36px] leading-[0.85] sm:text-[40px]">
           Queue
@@ -114,6 +114,7 @@ export function QueueList({ instance, p, me }: { instance: number; p: PlaybackSt
           <Button
             variant="ink"
             size="sm"
+            data-tour="player.add"
             {...lockProps(playGate)}
             className="aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
             onClick={() => playGate.ok && openAdd(instance)}

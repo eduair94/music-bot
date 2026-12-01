@@ -74,7 +74,7 @@ export function MemberCheck({
           : `@${roleName(subject.slice(5))}`;
 
   return (
-    <section aria-labelledby="perm-check" className="mt-16 xl:mt-0">
+    <section aria-labelledby="perm-check" data-tour="permissions.check" className="mt-16 xl:mt-0">
       <h2 id="perm-check" className="bill text-[34px] sm:text-[40px]">
         Check a member
       </h2>

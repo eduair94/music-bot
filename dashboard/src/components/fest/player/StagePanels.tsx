@@ -1,9 +1,10 @@
 "use client";
 
 /** A stage with no set on: on the bench, off air, or not invited yet. */
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, Me } from "@/lib/dash/types";
+import { EMPTY } from "../../onboarding/strings";
 import { Button } from "../ui";
 import { gateOf, lockProps, openAdd } from "./shared";
 
@@ -27,9 +28,10 @@ export function BenchPanel({ inst, me }: { inst: FleetInstance; me: Me | null })
           {p?.isConnected
             ? `${inst.name} is waiting in ${p.voiceChannelName ?? "a voice channel"} with nothing playing.`
             : `${inst.name} is free.`}{" "}
-          Pick a song and the voice channel, and it opens there.
+          {EMPTY.playerIdle}
         </p>
         <Button
+          data-tour="player.add"
           className="mt-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-55"
           variant="stage"
           stageColor={s.color}
@@ -37,7 +39,7 @@ export function BenchPanel({ inst, me }: { inst: FleetInstance; me: Me | null })
           {...lockProps(play)}
           onClick={() => play.ok && openAdd(inst.instance)}
         >
-          <Play size={15} fill="currentColor" /> Start music here
+          <Plus size={15} aria-hidden /> {EMPTY.playerAdd}
         </Button>
         {!play.ok ? <p className="mt-2 text-[13px] text-ink-2">{play.reason}</p> : null}
       </div>

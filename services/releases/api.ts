@@ -7,13 +7,13 @@ import {
   parseDiscographyCounts,
   parsePreRelease,
   parseReleaseList,
-  RELEASES_API_BASE,
   type ArtistSummary,
   type DiscographyCounts,
   type ReleasePrecision,
   type ReleaseSummary,
   type ReleaseType
 } from "../../shared/releases";
+import { spotifyDataBase, spotifyDataHeaders } from "../spotifyData";
 
 /** The API (or Spotify behind it) asked us to slow down; retry after `retryAfterMs`. */
 export class ApiBackoff extends Error {
@@ -61,9 +61,10 @@ const ALBUM_BATCH = 50;
 
 function defaultGet(): HttpGet {
   const http = axios.create({
-    baseURL: RELEASES_API_BASE,
+    // Internal key + proxy when SPOTIFY_API_KEY is set (no shared rate limit), else the keyless origin.
+    baseURL: spotifyDataBase(),
     timeout: TIMEOUT_MS,
-    headers: { "User-Agent": "Discord-Music-Bot/2.9.0" },
+    headers: spotifyDataHeaders(),
     validateStatus: () => true
   });
   return async (path, params, timeoutMs) => {

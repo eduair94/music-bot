@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-const get = vi.fn();
+const { get } = vi.hoisted(() => ({ get: vi.fn() }));
 vi.mock("axios", () => ({ default: { create: () => ({ get }) } }));
 
 import { SpotifyService } from "../../services/spotify";

@@ -1,6 +1,7 @@
 "use client";
 
 import BrandMark from "@/components/common/BrandMark";
+import { settleHashScroll } from "@/lib/hashScroll";
 import { PATREON_URL } from "@/lib/site";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -12,8 +13,8 @@ const NAV_LINKS = [
   { href: "/#features", label: "Features" },
   { href: "/commands", label: "Commands" },
   { href: "/install", label: "Install" },
-  { href: "/support", label: "Support", prefetch: false },
-  { href: "/dashboard", label: "Dashboard", prefetch: false },
+  { href: "/support", label: "Support" },
+  { href: "/dashboard", label: "Dashboard" },
 ];
 
 export default function Header() {
@@ -23,6 +24,9 @@ export default function Header() {
   const menuId = useId();
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Deep links like /#pricing: correct the jump once the lazily rendered sections have real heights.
+  useEffect(() => settleHashScroll(), [pathname]);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
@@ -75,7 +79,7 @@ export default function Header() {
             className="grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 h-18"
             aria-label="Primary"
           >
-            <Link href="/" className="justify-self-start flex items-center gap-3 rounded-md" aria-label="Bypass home">
+            <Link prefetch={false} href="/" className="justify-self-start flex items-center gap-3 rounded-md" aria-label="Bypass home">
               <BrandMark size={36} />
               <span className="font-display text-xl font-bold tracking-tight">
                 Bypass
@@ -87,7 +91,7 @@ export default function Header() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    prefetch={link.prefetch}
+                    prefetch={false}
                     aria-current={pathname === link.href ? "page" : undefined}
                     className="inline-flex items-center px-3 py-2.5 text-sm text-dune hover:text-cream aria-[current=page]:text-cream transition-colors font-medium rounded-md"
                   >
@@ -110,8 +114,9 @@ export default function Header() {
                 <span className="hidden xl:inline">Patreon</span>
               </a>
               <Link
-                href="/invite"
+                href="/invite?ref=site-header"
                 prefetch={false}
+                data-track-location="header"
                 className="hidden sm:inline-flex h-10 items-center gap-2 px-5 text-sm bg-amber hover:bg-amber-hot text-coal rounded-lg transition-colors font-semibold"
               >
                 <FaDiscord className="w-4 h-4" aria-hidden="true" />
@@ -160,7 +165,7 @@ export default function Header() {
       >
         <div className="flex flex-col h-full">
           <div className="flex items-center justify-between p-5 border-b border-line">
-            <Link
+            <Link prefetch={false}
               href="/"
               className="flex items-center gap-3 rounded-md"
               onClick={closeMenu}
@@ -186,7 +191,7 @@ export default function Header() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    prefetch={link.prefetch}
+                    prefetch={false}
                     onClick={closeMenu}
                     aria-current={pathname === link.href ? "page" : undefined}
                     className="flex items-center min-h-11 px-4 py-3 text-dune hover:text-cream aria-[current=page]:text-cream hover:bg-panel-raised rounded-lg transition-colors font-medium"
@@ -210,8 +215,9 @@ export default function Header() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
             <Link
-              href="/invite"
+              href="/invite?ref=site-header"
               prefetch={false}
+              data-track-location="header-menu"
               onClick={closeMenu}
               className="flex items-center justify-center gap-2 min-h-11 px-4 py-3 bg-amber hover:bg-amber-hot text-coal rounded-lg font-semibold transition-colors"
             >

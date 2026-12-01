@@ -1,8 +1,10 @@
 /**
  * Settings screen model: which fields each section owns, how a draft value is
- * compared with the saved one, what gets sent on save, and inline validation.
- * Field names follow the bot's settings document (models/GuildSettings.ts).
+ * compared with the saved one, what gets sent on save, inline validation, and
+ * the recommended value of each field. Field names follow the bot's settings
+ * document (models/GuildSettings.ts).
  */
+import { PRESET_IDS, PRESET_SETTINGS, type PresetId } from "../../../../../shared/quickSetup";
 
 export type Doc = Record<string, unknown>;
 
@@ -28,6 +30,75 @@ export const SECTIONS: SectionDef[] = [
   { id: "commands", title: "Commands", keys: ["disabledCommands"] },
   { id: "safety", title: "Safety", keys: ["blacklistedUsers"] },
 ];
+
+/** What GET /setup says that decides the "Recommended" values (a subset of SetupState). */
+export interface RecommendationSource {
+  quickSetup: { preset: PresetId; undone?: boolean } | null;
+  recommendedPreset: PresetId;
+}
+
+/**
+ * The preset whose values Settings recommends, so they agree with what the
+ * setup wizard told this server: the preset it applied (unless that setup was
+ * undone), else the one quick setup recommends for it (Friends on most
+ * servers). Null until GET /setup has loaded: no "Recommended" hint shows
+ * before then, rather than a wrong one that changes a moment later.
+ */
+export function recommendationPreset(setup: RecommendationSource | null | undefined): PresetId | null {
+  if (!setup) return null;
+  const applied = setup.quickSetup;
+  return applied && !applied.undone ? applied.preset : setup.recommendedPreset;
+}
+
+/** A preset's recommended values for each field: the preset's own numbers, else the GuildSettings model default. */
+function presetRecommendation(preset: PresetId): Readonly<Doc> {
+  const values = PRESET_SETTINGS[preset];
+  return Object.freeze({
+    defaultVolume: values.defaultVolume,
+    maxVolume: 100,
+    maxQueueSize: values.maxQueueSize,
+    maxSongDuration: values.maxSongDuration,
+    preventDuplicates: values.preventDuplicates,
+    autoplay: values.autoplay,
+    // The vote share a preset that votes writes, which is also the model default.
+    voteSkipPercentage: 50,
+    autoLeaveEmpty: values.autoLeaveEmpty,
+    autoLeaveTimeout: values.autoLeaveTimeout,
+    language: "auto",
+  });
+}
+
+const RECOMMENDED_BY_PRESET = Object.fromEntries(PRESET_IDS.map((preset) => [preset, presetRecommendation(preset)])) as Record<
+  PresetId,
+  Readonly<Doc>
+>;
+
+/**
+ * What each field is recommended to be under a preset ("Recommended: X" and
+ * "Reset to recommended"; frozen, never mutated). Channels, lists, the log
+ * channel, the message colour and 24/7 have no recommendation.
+ */
+export function recommendedValues(preset: PresetId): Readonly<Doc> {
+  return RECOMMENDED_BY_PRESET[preset];
+}
+
+/**
+ * The recommended values of the section's keys that have one (empty when none
+ * do, and for every section while `recommended` is null: not loaded yet).
+ */
+export function recommendedFor(id: SectionId, recommended: Readonly<Doc> | null): Doc {
+  if (!recommended) return {};
+  const keys = SECTIONS.find((s) => s.id === id)?.keys ?? [];
+  return Object.fromEntries(keys.filter((k) => k in recommended).map((k) => [k, recommended[k]]));
+}
+
+/**
+ * "Reset to recommended": the draft with the section's recommended values in
+ * it. Only the draft changes; the member still presses Save.
+ */
+export function resetToRecommended(edits: Doc, id: SectionId, recommended: Readonly<Doc> | null): Doc {
+  return { ...edits, ...recommendedFor(id, recommended) };
+}
 
 /**
  * The bot's shipped locales (utils/i18n.ts BOT_LOCALES), stored exactly the

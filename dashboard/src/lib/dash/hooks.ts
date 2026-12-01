@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { guildApi } from "./api";
-import { demoActivity, demoAudit, demoHistory, demoMeta, demoPermissions, demoSettings, isDemo } from "./demo";
+import type { SetupState } from "../quick-setup";
+import { demoActivity, demoAudit, demoHistory, demoMeta, demoPermissions, demoSettings, demoSetupState, isDemo } from "./demo";
 import { useGuildLive } from "./live";
 import type { Activity, AuditItem, GuildMeta, HistoryItem, PermissionConfig } from "./types";
 
@@ -10,7 +11,8 @@ interface Resource<T> {
   data: T | null;
   error: string | null;
   loading: boolean;
-  reload: () => Promise<void>;
+  /** Refetch; resolves to the fresh data, or null when it could not load (the previous data stays). */
+  reload: () => Promise<T | null>;
   setData: (d: T) => void;
 }
 
@@ -22,17 +24,21 @@ function useGuildResource<T>(path: string, demo: () => T, version = 0): Resource
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(!offline);
 
-  const reload = useCallback(async () => {
+  const reload = useCallback(async (): Promise<T | null> => {
     if (offline) {
-      setData(demo());
-      return;
+      const fixture = demo();
+      setData(fixture);
+      return fixture;
     }
     setLoading(true);
     try {
-      setData(await guildApi<T>(guildId, path));
+      const fresh = await guildApi<T>(guildId, path);
+      setData(fresh);
       setError(null);
+      return fresh;
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not load");
+      return null;
     } finally {
       setLoading(false);
     }
@@ -57,6 +63,12 @@ export function usePermissions() {
 export function useSettings() {
   const { settingsVersion } = useGuildLive();
   return useGuildResource<Record<string, unknown>>("settings", demoSettings, settingsVersion);
+}
+
+/** GET /setup: what the quick-setup wizard needs (roles with counts, postable channels, the last setup). */
+export function useSetupState() {
+  const { settingsVersion } = useGuildLive();
+  return useGuildResource<SetupState>("setup", demoSetupState, settingsVersion);
 }
 
 export function useActivity(days: 7 | 30) {

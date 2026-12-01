@@ -12,13 +12,19 @@ interface Feature {
 const features: Feature[] = [
   {
     title: "Multi-Source Playback",
-    description: "Play music from YouTube, Spotify, SoundCloud, Apple Music and Deezer. Paste a link, or pick from results that appear as you type.",
+    description: "Play music from YouTube, Spotify, SoundCloud, Apple Music and Deezer. Spotify, Apple Music and Deezer songs play the official album audio, matched on YouTube Music.",
     commands: ["/play <song or URL>"],
   },
   {
     title: "Playlist Support",
-    description: "Add entire playlists from YouTube or Spotify. Perfect for parties, gaming sessions, or background music.",
+    description: "Add whole playlists and albums from YouTube, Spotify, Apple Music or Deezer, cover art included.",
     commands: ["/play <playlist URL>"],
+  },
+  {
+    title: "Spotify Charts",
+    description: "Today's Spotify Top 50 or Viral 50 of 72 countries, or Global, playing in your voice channel with one command.",
+    commands: ["/charts", "/charts country:Argentina chart:Viral 50"],
+    isNew: true,
   },
   {
     title: "Audio Filters",
@@ -57,14 +63,10 @@ const features: Feature[] = [
     commands: ["/language"],
   },
   {
-    title: "Save to DMs",
-    description: "Love a song? Send the track info to your DMs to listen later or share with friends.",
-    commands: ["/grab"],
-  },
-  {
-    title: "Vote Skip",
-    description: "Democratic skipping. Let the channel decide which songs to skip together.",
-    commands: ["/voteskip"],
+    title: "Song Stats",
+    description: "Spotify plays, the artist's monthly listeners, BPM, key, writers, producers and the next concert for any song.",
+    commands: ["/songinfo"],
+    isNew: true,
   },
   {
     title: "Premium Features",

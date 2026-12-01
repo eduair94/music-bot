@@ -27,6 +27,33 @@
     "description": "Send bot invite link",
     "fleet": "Extra players: Bypass 2, 3 and 4 play in other voice channels at the same time, with the same /play."
   },
+  "feedback": {
+    "description": "Send the team an idea, a bug report or kind words",
+    "modalTitle": "Send feedback",
+    "kindLabel": "What kind of feedback?",
+    "kindPlaceholder": "Pick one (optional)",
+    "kinds": {
+      "idea": "Idea",
+      "bug": "Bug",
+      "praise": "Praise",
+      "other": "Other"
+    },
+    "kindDescriptions": {
+      "idea": "Something you would like Bypass to do",
+      "bug": "Something broke or acts strangely",
+      "praise": "Something you like",
+      "other": "Anything else"
+    },
+    "messageLabel": "What should we know?",
+    "messageDescription": "For bugs: what you did, what happened, and the song or link if it helps.",
+    "messagePlaceholder": "Write as much as you like.",
+    "quoteLabel": "Can we quote this on the Bypass website?",
+    "quoteDescription": "We would show only the message, never your username or server name.",
+    "thanksTitle": "Thanks, we got it",
+    "thanksBody": "The people who build Bypass read every message. Want a reply or help right now? Ask in the support server.",
+    "supportButton": "Support server",
+    "helpHint": "Ideas, bugs or kind words? Send them with {command}."
+  },
   "loop": {
     "description": "Toggle music loop",
     "errorNotQueue": "There is nothing playing.",
@@ -868,30 +895,169 @@
     "footer": "You are connected to shard #{shardId}"
   },
   "setup": {
-    "description": "Setup guide for the bot",
-    "title": "🔧 Bot Setup Guide",
-    "welcome": "Welcome! Follow these steps to set up the bot:",
-    "step1": {
-      "title": "Join a Voice Channel",
-      "desc": "Join a voice channel, then use `/play <song>` to start playing music."
+    "description": "Quick setup: who controls the music, the language and where commands work",
+    "title": "Quick setup",
+    "intro": "About a minute. Nothing changes until you press Apply.",
+    "progress": "Step {step} of {total}",
+    "expired": "This setup expired — run /setup again",
+    "notYours": "This setup belongs to someone else. Run /setup to start your own.",
+    "adminsOnly": "Only server admins can run setup — ask one to press this button or type /setup.",
+    "startAgain": "Start again",
+    "dbDown": "Couldn't reach the database — nothing was changed. Try again in a minute.",
+    "nav": {
+      "back": "Back",
+      "next": "Next",
+      "review": "Review changes",
+      "backToSummary": "Back to the summary"
     },
-    "step2": {
-      "title": "Configure Settings",
-      "desc": "Use `/settings` to view and customize the bot for your server."
+    "preset": {
+      "heading": "How should Bypass work here?",
+      "hint": "Pick the closest match. You can fine-tune everything later with /settings.",
+      "recommended": "Recommended",
+      "useRecommended": "Use recommended and finish",
+      "useRecommendedHint": "In a hurry? Use the recommended {preset} setup. You will see exactly what changes before anything is saved.",
+      "friends": {
+        "name": "Friends",
+        "blurb": "Everyone can do everything. Best for friend groups and small servers."
+      },
+      "community": {
+        "name": "Community",
+        "blurb": "Everyone adds songs and votes to skip. DJs control the volume, the queue and stopping."
+      },
+      "djs": {
+        "name": "DJs only",
+        "blurb": "Only DJs pick and control the music. Everyone can still see the lyrics."
+      }
     },
-    "step3": {
-      "title": "Set Permissions",
-      "desc": "Admins can restrict commands to specific roles using Discord's built-in permissions."
+    "role": {
+      "heading": "Who are your DJs?",
+      "hint": "DJs control the volume, skipping, the queue and stopping. Pick the role your DJs have.",
+      "placeholder": "Pick a role",
+      "keeps": "These stay DJ roles: {roles}.",
+      "chosen": "New DJ role: {role}",
+      "alreadyDj": "{role} is already a DJ role.",
+      "none": "No new DJ role",
+      "noneHint": "Admins, and anyone alone with Bypass, still control the music.",
+      "members": "{count} members have it.",
+      "member": "1 member has it.",
+      "invalid": "That role can't be a DJ role: it is @everyone or managed by an app. Pick another one."
     },
-    "step4": {
-      "title": "Explore Features",
-      "desc": "Use `/help` to see all commands, or `/categories` to browse by category."
+    "language": {
+      "heading": "Which language should Bypass reply in?",
+      "hint": "Bypass's messages in Discord use this language.",
+      "placeholder": "Language",
+      "auto": "Each member's own Discord language (recommended)",
+      "current": "Current setting",
+      "more": "More languages: {command}"
     },
-    "commands": {
-      "title": "Essential Commands",
-      "desc": "`/play` - Play music\n`/skip` - Skip track\n`/queue` - View queue\n`/help` - Get help"
+    "channel": {
+      "heading": "Where can members use Bypass?",
+      "hint": "Commands typed anywhere else are refused. People with Manage Server are never limited.",
+      "now": "Right now: {value}.",
+      "keep": "Keep as is",
+      "any": "Any channel",
+      "only": "Only in {channel}",
+      "placeholder": "Or pick one channel",
+      "notPostable": "Bypass can't post in {channel}: it needs View Channel and Send Messages there. Pick another channel, or keep things as they are."
     },
-    "footer": "Need help? Use /support to join our support server."
+    "summary": {
+      "heading": "Here's what changes",
+      "hint": "Check it over. Nothing is saved until you press Apply.",
+      "choices": "Your choices: {choices}",
+      "members": "What members can do",
+      "warnings": "Before you apply",
+      "changes": "Settings that change",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} becomes a DJ role. Existing DJ roles stay.",
+      "djRoleCap": "{role} can't be added: this server already has 25 DJ roles.",
+      "noChanges": "No other settings change.",
+      "noop": "These are already your settings: applying changes nothing.",
+      "apply": "Apply setup",
+      "undoNote": "You can undo this for 7 days.",
+      "play": {
+        "everyone": "Everyone can add songs and pause or resume them.",
+        "dj": "Only DJs can add songs and pause or resume them."
+      },
+      "skip": {
+        "everyone": "Anyone can skip a song.",
+        "vote": "Members vote to skip: half the listeners must agree. DJs skip right away.",
+        "dj": "Only DJs can skip songs."
+      },
+      "control": {
+        "everyone": "Anyone can change the volume, the queue and effects, or stop the music.",
+        "dj": "Only DJs can change the volume, the queue and effects, or stop the music."
+      },
+      "requesterOwn": "Whoever added a song can always skip it.",
+      "autoplay": {
+        "on": "When the queue runs out, Bypass keeps playing similar songs.",
+        "off": "When the queue runs out, the music stops."
+      },
+      "duplicates": {
+        "blocked": "A song that is already queued can't be added again."
+      },
+      "songLimit": {
+        "10min": "Songs longer than 10 minutes can't be added."
+      },
+      "aloneIsDj": "Anyone alone with Bypass in a voice channel counts as a DJ."
+    },
+    "warning": {
+      "no_dj_role": "No DJ role: only admins (and anyone alone with Bypass) will control volume, the queue and stopping.",
+      "empty_role": "Nobody has this role yet — until someone does, only admins (and anyone alone with Bypass) can control the music.",
+      "role_count_unknown": "Make sure someone has this role, or only admins will control the music.",
+      "pickRole": "Pick a DJ role",
+      "pickAnother": "Pick another role",
+      "useFriends": "Use Friends instead"
+    },
+    "change": {
+      "autoplay": "Autoplay when the queue runs out",
+      "preventDuplicates": "Block duplicate songs",
+      "maxQueueSize": "Queue limit",
+      "maxSongDuration": "Longest song",
+      "defaultVolume": "Starting volume",
+      "autoLeaveEmpty": "Leave an empty voice channel",
+      "autoLeaveTimeout": "Wait before leaving",
+      "language": "Language",
+      "allowedTextChannels": "Channels for commands"
+    },
+    "value": {
+      "on": "On",
+      "off": "Off",
+      "default": "Default",
+      "noLimit": "No limit",
+      "song": "1 song",
+      "songs": "{count} songs",
+      "second": "1 second",
+      "seconds": "{count} seconds",
+      "minute": "1 minute",
+      "minutes": "{count} minutes",
+      "hour": "1 hour",
+      "percent": "{value}%",
+      "anyChannel": "Any channel"
+    },
+    "done": {
+      "heading": "You're set up",
+      "applied": "{guild} now uses the {preset} setup.",
+      "noopHeading": "Nothing to change",
+      "noop": "Already applied: these were already your settings, so nothing changed.",
+      "roleAdded": "{role} is a DJ role.",
+      "roleSkipped": "{role} wasn't added as a DJ role: this server already has 25. Manage them with /settings.",
+      "firstSong": "Play your first song: join a voice channel and type {command}.",
+      "fineTune": "Fine-tune anytime with {command}.",
+      "undo": "Undo setup"
+    },
+    "undo": {
+      "offer": "The {preset} setup from {date} can still be undone.",
+      "offerButton": "Undo last setup",
+      "confirmTitle": "Undo this setup?",
+      "confirmBody": "Settings and permissions go back to how they were before it.",
+      "editedSince": "This also reverts changes made after {date}.",
+      "confirm": "Undo setup",
+      "cancel": "Keep it",
+      "undoneHeading": "Setup undone",
+      "undone": "Everything is back to how it was before.",
+      "none": "There's no setup to undo anymore.",
+      "expired": "This setup can no longer be undone: more than 7 days have passed."
+    }
   },
   "playleave": {
     "description": "Play a track and leave after it ends",
@@ -1220,6 +1386,8 @@
     "autoplayPick": "picked by autoplay",
     "upNext": "Up next: {title}",
     "upNextMore": "Up next: {title} (+{count} more)",
+    "fromAlbum": "From the album {title}",
+    "fromPlaylist": "From the playlist {title}",
     "upNextAutoplay": "Autoplay will pick the next song",
     "queueEmpty": "Nothing else queued. Add songs with /play",
     "loopOff": "Loop off",
@@ -1248,6 +1416,7 @@
     "volumeLimit": "This server caps the volume at {max}%.",
     "lyricsButton": "Lyrics",
     "saveButton": "Save",
+    "inviteButton": "Add to your server",
     "trackFailed": "Couldn't play **{title}**, skipping it. Try another link or search.",
     "guessRunning": "A guess-the-song game is running here. The player comes back when it ends.",
     "followButton": "Follow artist"
@@ -1271,6 +1440,7 @@
     "body": "Join a voice channel and type **/play** with a song name or a link from YouTube, Spotify, SoundCloud or Apple Music. Buttons under each song let anyone in the channel pause, skip, loop and more.",
     "tips": "**/help** lists every command · **/settings** sets a DJ role, language and limits · **/autoplay** keeps related songs going",
     "commands": "Commands",
+    "setup": "Quick setup",
     "dashboard": "Dashboard",
     "support": "Support server",
     "vote": "Vote",
@@ -2258,6 +2428,52 @@
     "empty": "That playlist has no playable songs.",
     "imported": "Imported **{count}** songs into your collection **{name}**.",
     "howTo": "Connect accounts on the dashboard, then use /library play to play your own playlists and liked songs."
+  },
+  "growth": {
+    "nudge": {
+      "title": "Thanks for listening, that was {count} songs!",
+      "body": "If Bypass made this session better, a vote or adding it to another server you are in helps it grow.",
+      "feedback": "Missing something or found a bug? Tell us with {command}.",
+      "vote": "Vote",
+      "invite": "Add to another server"
+    },
+    "invite": {
+      "personal": "This Invite link is yours: every new server that joins with it and plays music gives you {hours} h of 24/7 and studio quality.",
+      "referrals": "Servers you brought to Bypass with your link: **{count}**. Each new one that plays music gives you {hours} h of 24/7 and studio quality."
+    },
+    "activation": {
+      "title": "Ready when you are",
+      "body": "Nothing has played here yet. Join a voice channel and type {play} with a song name, a link or a playlist, or start {radio} for non-stop music.",
+      "hint": "Admins: ⚡ Quick setup picks good settings in one click. Stuck? Ask in our support server."
+    }
+  },
+  "charts": {
+    "description": "Play today's Spotify Top 50 or Viral 50 of any country",
+    "optionCountry": "Country (default: yours from your Discord language; Global if unknown)",
+    "optionChart": "Which chart: Top 50 (most streamed) or Viral 50 (fastest rising)",
+    "optionSongs": "How many songs from the top of the chart (5-100, default 50)",
+    "unknownCountry": "No Spotify chart for \"{country}\". Pick a country from the list."
+  },
+  "trackStats": {
+    "description": "Spotify stats for a song: plays, monthly listeners, BPM, key, credits, next concert",
+    "optionSong": "Song to look up (default: what is playing)",
+    "needSong": "Nothing is playing. Name a song: /songinfo song:<name>",
+    "notFound": "Couldn't find \"{title}\" on Spotify.",
+    "title": "Song info",
+    "plays": "{count} plays on Spotify",
+    "under1000": "Fewer than 1,000",
+    "monthlyListeners": "{artist}: {count} monthly listeners",
+    "worldRank": "#{rank} in the world",
+    "major": "major",
+    "minor": "minor",
+    "energy": "Energy {value}",
+    "danceability": "Danceability {value}",
+    "mood": "Happiness {value}",
+    "writers": "Written by {names}",
+    "producers": "Produced by {names}",
+    "nextConcert": "Next concert: {concert}",
+    "fullStats": "Full stats",
+    "openSpotify": "Open in Spotify"
   },
   "releases": {
     "card": {

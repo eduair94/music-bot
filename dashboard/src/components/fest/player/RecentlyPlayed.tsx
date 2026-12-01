@@ -7,6 +7,7 @@ import { useHistory } from "@/lib/dash/hooks";
 import { fmtAgo } from "@/lib/dash/format";
 import { stage } from "@/lib/dash/stages";
 import type { HistoryItem, Me } from "@/lib/dash/types";
+import { EMPTY } from "../../onboarding/strings";
 import { useToast } from "../Toast";
 import { Button } from "../ui";
 import { gateOf, lockProps, playQuery, useControl } from "./shared";
@@ -70,7 +71,7 @@ export function RecentlyPlayed({
           ))}
         </ul>
       ) : items.length === 0 ? (
-        <p className="mt-3 border-t border-rule pt-3 text-[14px] text-ink-2">No songs played in this server yet.</p>
+        <p className="mt-3 border-t border-rule pt-3 text-[14px] text-ink-2">{EMPTY.recentNone}</p>
       ) : (
         <ul className="mt-3 border-t border-rule">
           {items.map((it, idx) => (

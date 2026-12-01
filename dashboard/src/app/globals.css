@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/*
+ * Utilities here are generated only from code the public site can render. The
+ * signed-in app (Clash Finder dashboard, admin, insights, login, onboarding tours)
+ * gets the rest from app/dashboard.css, imported by its route-group layouts, so
+ * marketing pages don't download ~60 KB of dashboard-only CSS before the first paint.
+ */
+@source not "../components/fest";
+@source not "../components/admin";
+@source not "../components/insights";
+@source not "../components/onboarding";
+@source not "../components/auth";
+@source not "./(dashboard)";
+@source not "./(insights)";
+@source not "./(auth)";
+
 /* ────────────────────────────────────────────────────────────
    BYPASS — Studio Console design system
    Warm near-black chassis, VU-meter amber, engineered type.
@@ -52,6 +67,17 @@
 
 /* ── Shell: the one content frame. Header, every section and the footer share
    these edges, so nothing on a page starts or stops anywhere else. ── */
+/*
+ * Below-the-fold landing sections: the browser skips their style, layout and
+ * paint until they near the viewport. On throttled mobile that work was ~1 s
+ * of main thread before the first paint. The intrinsic size is a placeholder
+ * height (remembered once rendered, via `auto`) so the scrollbar stays sane.
+ */
+@utility below-fold {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
 @utility shell {
   width: 100%;
   max-width: calc(78rem + 2 * var(--gutter));
@@ -172,7 +198,23 @@ body {
   pointer-events: none;
   z-index: 1;
   opacity: 0.5;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.05'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /*
+   * Pre-rendered tile of the old inline SVG feTurbulence grain (same pixels, rasterised by Chrome).
+   * The live SVG filter cost ~0.5 s of first paint on a throttled mobile profile (A/B, 2026-11-29);
+   * a bitmap tile looks the same and does not block the first paint.
+   */
+  background-size: 160px 160px;
+  /*
+   * The tile arrives after the first paint: a delayed one-shot animation sets it, so its
+   * 17 KB request doesn't compete with the CSS, fonts and HTML that the first paint waits on.
+   */
+  animation: noise-in 0s linear 1.2s forwards;
+}
+
+@keyframes noise-in {
+  to {
+    background-image: url("./noise.png");
+  }
 }
 
 .raster {
@@ -213,6 +255,12 @@ body {
 .led--amber {
   background: var(--amber);
   box-shadow: 0 0 6px var(--amber), 0 0 14px rgba(248, 170, 42, 0.5);
+}
+/* Dark lamp: a player that is not sending heartbeats. */
+.led--off {
+  background: var(--clip);
+  box-shadow: none;
+  animation: none;
 }
 @keyframes led-breathe {
   0%, 100% { opacity: 1; }
@@ -598,4 +646,80 @@ body:has(.fest) {
 }
 .fest-range:active::-webkit-slider-thumb {
   transform: scale(1.2);
+}
+
+/* ────────────────────────────────────────────────────────────
+   SITE ASSISTANT (components/assistant), shared by both skins.
+   The bubble and the floating panel sit bottom-right: above the
+   permissions SaveBar (z 60) and the NPS card (z 50), under the
+   toasts (z 70) and the consent banner (z 75). Bars that call
+   useAssistantLift set --assistant-lift on <html>; the dock and
+   the panel rise to clear them.
+   ──────────────────────────────────────────────────────────── */
+
+.assistant-dock {
+  position: fixed;
+  z-index: 65;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(calc(1rem + env(safe-area-inset-bottom, 0px)), calc(var(--assistant-lift, 0px) + 0.75rem));
+  transition: bottom 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: assistant-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* Phones: a full-screen sheet bound to the visual viewport, so the composer
+   stays above the on-screen keyboard (the panel sets both variables). */
+.assistant-sheet {
+  position: fixed;
+  z-index: 65;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--assistant-vvh, 100dvh);
+  transform: translateY(var(--assistant-vvtop, 0px));
+  animation: assistant-in 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* ≥ md: a 400px card in the bubble's corner. */
+@media (min-width: 48rem) {
+  .assistant-sheet {
+    left: auto;
+    top: auto;
+    right: max(1rem, env(safe-area-inset-right, 0px));
+    bottom: max(calc(1rem + env(safe-area-inset-bottom, 0px)), calc(var(--assistant-lift, 0px) + 0.75rem));
+    width: 25rem;
+    height: min(40rem, calc(100dvh - 120px - var(--assistant-lift, 0px)));
+    transform: none;
+    transition:
+      bottom 300ms cubic-bezier(0.16, 1, 0.3, 1),
+      height 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* A one-line state (assistant offline) needs no 640px card. */
+  .assistant-sheet[data-compact] {
+    height: auto;
+  }
+}
+
+/* The composer draws its focus ring on its own edge: the site-wide 2px offset
+   ring would crowd the send button and the panel's border. */
+.assistant-field:focus-visible {
+  outline-offset: -1px;
+}
+/* .fest rounds every focused control to 2px; the field keeps its 4px corners. */
+.fest .assistant-field:focus-visible {
+  border-radius: 4px;
+}
+
+@keyframes assistant-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assistant-dock,
+  .assistant-sheet {
+    transition: none;
+    animation: none;
+  }
 }

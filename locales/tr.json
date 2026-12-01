@@ -867,32 +867,6 @@
     "status": "Durum",
     "footer": "#{shardId} numaralı shard'a bağlısın"
   },
-  "setup": {
-    "description": "Bot kurulum rehberi",
-    "title": "🔧 Bot Kurulum Rehberi",
-    "welcome": "Hoş geldin! Botu kurmak için şu adımları izle:",
-    "step1": {
-      "title": "Bir Ses Kanalına Katıl",
-      "desc": "Bir ses kanalına katıl, ardından müzik çalmaya başlamak için `/play <şarkı>` kullan."
-    },
-    "step2": {
-      "title": "Ayarları Yapılandır",
-      "desc": "Botu sunucun için görüntülemek ve özelleştirmek için `/settings` kullan."
-    },
-    "step3": {
-      "title": "İzinleri Ayarla",
-      "desc": "Yöneticiler, Discord'un yerleşik izinlerini kullanarak komutları belirli rollerle sınırlayabilir."
-    },
-    "step4": {
-      "title": "Özellikleri Keşfet",
-      "desc": "Tüm komutları görmek için `/help`, kategoriye göre göz atmak için `/categories` kullan."
-    },
-    "commands": {
-      "title": "Temel Komutlar",
-      "desc": "`/play` - Müzik çal\n`/skip` - Parçayı atla\n`/queue` - Sırayı görüntüle\n`/help` - Yardım al"
-    },
-    "footer": "Yardıma mı ihtiyacın var? Destek sunucumuza katılmak için /support kullan."
-  },
   "playleave": {
     "description": "Bir parça çal ve bitince ayrıl",
     "notInVoice": "Bir ses kanalında olman gerekiyor.",
@@ -1220,6 +1194,8 @@
     "autoplayPick": "otomatik oynatma seçti",
     "upNext": "Sıradaki: {title}",
     "upNextMore": "Sıradaki: {title} (+{count} şarkı daha)",
+    "fromAlbum": "{title} albümünden",
+    "fromPlaylist": "{title} çalma listesinden",
     "upNextAutoplay": "Sonraki şarkıyı otomatik oynatma seçecek",
     "queueEmpty": "Sırada başka şarkı yok. /play ile şarkı ekle",
     "loopOff": "Döngü kapalı",
@@ -1250,6 +1226,7 @@
     "saveButton": "Kaydet",
     "trackFailed": "**{title}** çalınamadı, atlanıyor. Başka bir link veya arama dene.",
     "guessRunning": "Burada bir şarkı tahmin oyunu sürüyor. Oyun bitince oynatıcı geri gelecek.",
+    "inviteButton": "Sunucuna ekle",
     "followButton": "Sanatçıyı takip et"
   },
   "queueView": {
@@ -1275,7 +1252,8 @@
     "support": "Destek sunucusu",
     "vote": "Oy ver",
     "voiceStatusHint": "Çalan şarkının ses kanalı adının altında görünmesini ister misin? Ses Kanalı Durumunu Ayarla iznini vermek için [beni yeniden yetkilendir]({url}).",
-    "fleet": "Aynı anda birden fazla ses kanalında müzik mi istiyorsun? {bots} botlarını da ekle. Ücretsizler ve Bypass başka bir kanalda meşgulken /play komutunu devralırlar."
+    "fleet": "Aynı anda birden fazla ses kanalında müzik mi istiyorsun? {bots} botlarını da ekle. Ücretsizler ve Bypass başka bir kanalda meşgulken /play komutunu devralırlar.",
+    "setup": "Hızlı kurulum"
   },
   "router": {
     "guildOnly": "Bu komut yalnızca bir sunucuda çalışır.",
@@ -2258,6 +2236,244 @@
     "empty": "Bu çalma listesinde çalınabilir şarkı yok.",
     "imported": "**{count}** şarkı **{name}** koleksiyonuna aktarıldı.",
     "howTo": "Hesaplarını panelden bağla, ardından kendi çalma listelerini ve beğendiğin şarkıları çalmak için /library play kullan."
+  },
+  "feedback": {
+    "description": "Ekibe bir fikir, hata bildirimi ya da güzel sözler gönder",
+    "modalTitle": "Geri bildirim gönder",
+    "kindLabel": "Ne tür bir geri bildirim?",
+    "kindPlaceholder": "Birini seç (isteğe bağlı)",
+    "kinds": {
+      "idea": "Fikir",
+      "bug": "Hata",
+      "praise": "Övgü",
+      "other": "Diğer"
+    },
+    "kindDescriptions": {
+      "idea": "Bypass'in yapmasını istediğin bir şey",
+      "bug": "Bir şey bozuldu ya da tuhaf davranıyor",
+      "praise": "Sevdiğin bir şey",
+      "other": "Başka herhangi bir şey"
+    },
+    "messageLabel": "Neyi bilmemiz gerekiyor?",
+    "messageDescription": "Hatalar için: ne yaptın, ne oldu ve işe yarayacaksa şarkı ya da bağlantı.",
+    "messagePlaceholder": "İstediğin kadar yazabilirsin.",
+    "thanksTitle": "Teşekkürler, aldık",
+    "thanksBody": "Bypass'i geliştirenler her mesajı okuyor. Yanıt ya da hemen yardım mı istiyorsun? Destek sunucusunda sor.",
+    "supportButton": "Destek sunucusu",
+    "helpHint": "Fikir, hata ya da güzel sözler mi? {command} ile gönder.",
+    "quoteLabel": "Bunu Bypass web sitesinde alıntılayabilir miyiz?",
+    "quoteDescription": "Sadece mesajı gösteririz, kullanıcı adını veya sunucu adını asla göstermeyiz."
+  },
+  "growth": {
+    "nudge": {
+      "title": "Dinlediğin için teşekkürler, tam {count} şarkı oldu!",
+      "body": "Bypass bu oturumu daha iyi yaptıysa, oy vermen ya da onu bulunduğun başka bir sunucuya eklemen büyümesine yardımcı olur.",
+      "feedback": "Eksik bir şey mi var ya da hata mı buldun? {command} ile bize söyle.",
+      "vote": "Oy ver",
+      "invite": "Başka bir sunucuya ekle"
+    },
+    "invite": {
+      "personal": "Bu davet bağlantısı senin: bununla katılan ve müzik çalan her yeni sunucu sana {hours} saat 24/7 ve stüdyo kalitesi kazandırır.",
+      "referrals": "Bağlantınla Bypass'e getirdiğin sunucular: **{count}**. Müzik çalan her yeni sunucu sana {hours} saat 24/7 ve stüdyo kalitesi kazandırır."
+    },
+    "activation": {
+      "title": "Sen hazır olduğunda buradayım",
+      "body": "Burada henüz hiçbir şey çalınmadı. Bir ses kanalına katıl ve bir şarkı adı, bağlantı ya da çalma listesiyle {play} yaz veya kesintisiz müzik için {radio} başlat.",
+      "hint": "Yöneticiler: ⚡ Hızlı kurulum tek tıkla iyi ayarları seçer. Takıldın mı? Destek sunucumuzda sor."
+    }
+  },
+  "setup": {
+    "description": "Hızlı kurulum: müziği kimin kontrol edeceği, dil ve komutların nerede çalışacağı",
+    "title": "Hızlı kurulum",
+    "intro": "Yaklaşık bir dakika sürer. Uygula'ya basana kadar hiçbir şey değişmez.",
+    "progress": "Adım {step}/{total}",
+    "expired": "Bu kurulumun süresi doldu — /setup komutunu tekrar çalıştır",
+    "notYours": "Bu kurulum başka birine ait. Kendi kurulumunu başlatmak için /setup komutunu çalıştır.",
+    "adminsOnly": "Kurulumu yalnızca sunucu yöneticileri çalıştırabilir — bir yöneticiden bu düğmeye basmasını ya da /setup yazmasını iste.",
+    "startAgain": "Baştan başla",
+    "nav": {
+      "back": "Geri",
+      "next": "İleri",
+      "review": "Değişiklikleri incele",
+      "backToSummary": "Özete dön"
+    },
+    "preset": {
+      "heading": "Bypass burada nasıl çalışsın?",
+      "hint": "En yakın olanı seç. Her şeyi daha sonra /settings ile ince ayarlayabilirsin.",
+      "recommended": "Önerilen",
+      "useRecommended": "Önerileni kullan ve bitir",
+      "useRecommendedHint": "Acelen mi var? Önerilen {preset} kurulumunu kullan. Bir şey kaydedilmeden önce tam olarak neyin değişeceğini göreceksin.",
+      "friends": {
+        "name": "Arkadaşlar",
+        "blurb": "Herkes her şeyi yapabilir. Arkadaş grupları ve küçük sunucular için ideal."
+      },
+      "community": {
+        "name": "Topluluk",
+        "blurb": "Herkes şarkı ekler ve geçmek için oy verir. Ses seviyesini, sırayı ve durdurmayı DJ'ler kontrol eder."
+      },
+      "djs": {
+        "name": "Sadece DJ'ler",
+        "blurb": "Müziği yalnızca DJ'ler seçer ve kontrol eder. Şarkı sözlerini yine herkes görebilir."
+      }
+    },
+    "role": {
+      "heading": "DJ'lerin kimler?",
+      "hint": "DJ'ler ses seviyesini, şarkı geçmeyi, sırayı ve durdurmayı kontrol eder. DJ'lerinin sahip olduğu rolü seç.",
+      "placeholder": "Bir rol seç",
+      "keeps": "Bunlar DJ rolü olarak kalır: {roles}.",
+      "chosen": "Yeni DJ rolü: {role}",
+      "alreadyDj": "{role} zaten bir DJ rolü.",
+      "none": "Yeni DJ rolü yok",
+      "noneHint": "Yöneticiler ve Bypass ile yalnız olan herkes müziği yine kontrol edebilir.",
+      "members": "{count} üyede bu rol var.",
+      "member": "1 üyede bu rol var.",
+      "invalid": "Bu rol DJ rolü olamaz: @everyone ya da bir uygulama tarafından yönetiliyor. Başka bir rol seç."
+    },
+    "language": {
+      "heading": "Bypass hangi dilde yanıt versin?",
+      "hint": "Bypass'ın Discord'daki mesajları bu dili kullanır.",
+      "placeholder": "Dil",
+      "auto": "Her üyenin kendi Discord dili (önerilen)",
+      "current": "Mevcut ayar",
+      "more": "Daha fazla dil: {command}"
+    },
+    "channel": {
+      "heading": "Üyeler Bypass'ı nerede kullanabilir?",
+      "hint": "Başka yerlerde yazılan komutlar reddedilir. Sunucuyu Yönet iznine sahip olanlar hiçbir zaman kısıtlanmaz.",
+      "now": "Şu anda: {value}.",
+      "keep": "Olduğu gibi bırak",
+      "any": "Herhangi bir kanal",
+      "only": "Sadece {channel}",
+      "placeholder": "Ya da bir kanal seç",
+      "notPostable": "Bypass {channel} kanalına mesaj gönderemiyor: orada Kanalı Görüntüle ve Mesaj Gönder izinlerine ihtiyacı var. Başka bir kanal seç ya da her şeyi olduğu gibi bırak."
+    },
+    "summary": {
+      "heading": "Değişecekler şunlar",
+      "hint": "Bir göz at. Uygula'ya basana kadar hiçbir şey kaydedilmez.",
+      "choices": "Seçimlerin: {choices}",
+      "members": "Üyelerin yapabilecekleri",
+      "warnings": "Uygulamadan önce",
+      "changes": "Değişen ayarlar",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} bir DJ rolü olur. Mevcut DJ rolleri kalır.",
+      "djRoleCap": "{role} eklenemiyor: bu sunucuda zaten 25 DJ rolü var.",
+      "noChanges": "Başka hiçbir ayar değişmiyor.",
+      "noop": "Bunlar zaten mevcut ayarların: uygulamak hiçbir şeyi değiştirmez.",
+      "apply": "Kurulumu uygula",
+      "undoNote": "Bunu 7 gün boyunca geri alabilirsin.",
+      "play": {
+        "everyone": "Herkes şarkı ekleyebilir, duraklatabilir veya devam ettirebilir.",
+        "dj": "Yalnızca DJ'ler şarkı ekleyebilir, duraklatabilir veya devam ettirebilir."
+      },
+      "skip": {
+        "everyone": "Herkes şarkı geçebilir.",
+        "vote": "Üyeler geçmek için oy verir: dinleyicilerin yarısı kabul etmeli. DJ'ler anında geçer.",
+        "dj": "Yalnızca DJ'ler şarkı geçebilir."
+      },
+      "control": {
+        "everyone": "Herkes ses seviyesini, sırayı ve efektleri değiştirebilir ya da müziği durdurabilir.",
+        "dj": "Yalnızca DJ'ler ses seviyesini, sırayı ve efektleri değiştirebilir ya da müziği durdurabilir."
+      },
+      "requesterOwn": "Şarkıyı ekleyen kişi onu her zaman geçebilir.",
+      "autoplay": {
+        "on": "Sıra bittiğinde Bypass benzer şarkılar çalmaya devam eder.",
+        "off": "Sıra bittiğinde müzik durur."
+      },
+      "duplicates": {
+        "blocked": "Sırada zaten olan bir şarkı tekrar eklenemez."
+      },
+      "songLimit": {
+        "10min": "10 dakikadan uzun şarkılar eklenemez."
+      },
+      "aloneIsDj": "Ses kanalında Bypass ile yalnız olan herkes DJ sayılır."
+    },
+    "warning": {
+      "no_dj_role": "DJ rolü yok: ses seviyesini, sırayı ve durdurmayı yalnızca yöneticiler (ve Bypass ile yalnız olan herkes) kontrol edecek.",
+      "empty_role": "Henüz kimsede bu rol yok — biri bu role sahip olana kadar müziği yalnızca yöneticiler (ve Bypass ile yalnız olan herkes) kontrol edebilir.",
+      "role_count_unknown": "Bu rolün birinde olduğundan emin ol, yoksa müziği yalnızca yöneticiler kontrol eder.",
+      "pickRole": "Bir DJ rolü seç",
+      "pickAnother": "Başka bir rol seç",
+      "useFriends": "Bunun yerine Arkadaşlar'ı kullan"
+    },
+    "change": {
+      "autoplay": "Sıra bitince otomatik çalma",
+      "preventDuplicates": "Tekrarlanan şarkıları engelle",
+      "maxQueueSize": "Sıra sınırı",
+      "maxSongDuration": "En uzun şarkı",
+      "defaultVolume": "Başlangıç ses seviyesi",
+      "autoLeaveEmpty": "Boş ses kanalından ayrıl",
+      "autoLeaveTimeout": "Ayrılmadan önce bekleme",
+      "language": "Dil",
+      "allowedTextChannels": "Komut kanalları"
+    },
+    "value": {
+      "on": "Açık",
+      "off": "Kapalı",
+      "default": "Varsayılan",
+      "noLimit": "Sınır yok",
+      "song": "1 şarkı",
+      "songs": "{count} şarkı",
+      "second": "1 saniye",
+      "seconds": "{count} saniye",
+      "minute": "1 dakika",
+      "minutes": "{count} dakika",
+      "hour": "1 saat",
+      "percent": "%{value}",
+      "anyChannel": "Herhangi bir kanal"
+    },
+    "done": {
+      "heading": "Kurulum tamam",
+      "applied": "{guild} artık {preset} kurulumunu kullanıyor.",
+      "noopHeading": "Değişecek bir şey yok",
+      "noop": "Zaten uygulanmış: bunlar zaten mevcut ayarlarındı, hiçbir şey değişmedi.",
+      "roleAdded": "{role} artık bir DJ rolü.",
+      "roleSkipped": "{role} DJ rolü olarak eklenmedi: bu sunucuda zaten 25 tane var. Onları /settings ile yönet.",
+      "firstSong": "İlk şarkını çal: bir ses kanalına katıl ve {command} yaz.",
+      "fineTune": "İstediğin zaman {command} ile ince ayar yapabilirsin.",
+      "undo": "Kurulumu geri al"
+    },
+    "undo": {
+      "offer": "{date} tarihli {preset} kurulumu hâlâ geri alınabilir.",
+      "offerButton": "Son kurulumu geri al",
+      "confirmTitle": "Bu kurulum geri alınsın mı?",
+      "confirmBody": "Ayarlar ve izinler kurulumdan önceki hâline döner.",
+      "editedSince": "Bu, {date} sonrasında yapılan değişiklikleri de geri alır.",
+      "confirm": "Kurulumu geri al",
+      "cancel": "Kalsın",
+      "undoneHeading": "Kurulum geri alındı",
+      "undone": "Her şey eski hâline döndü.",
+      "none": "Artık geri alınacak bir kurulum yok.",
+      "expired": "Bu kurulum artık geri alınamaz: 7 günden fazla geçti."
+    },
+    "dbDown": "Veritabanına ulaşılamadı — hiçbir şey değiştirilmedi. Bir dakika sonra tekrar dene."
+  },
+  "charts": {
+    "description": "Herhangi bir ülkenin bugünkü Spotify Top 50 veya Viral 50 listesini çal",
+    "optionCountry": "Ülke (varsayılan: Discord dilinden seninki; bilinmiyorsa Global)",
+    "optionChart": "Hangi liste: Top 50 (en çok dinlenen) veya Viral 50 (en hızlı yükselen)",
+    "optionSongs": "Listenin başından kaç şarkı (5-100, varsayılan 50)",
+    "unknownCountry": "\"{country}\" için Spotify listesi yok. Listeden bir ülke seç."
+  },
+  "trackStats": {
+    "description": "Bir şarkının Spotify istatistikleri: dinlenmeler, aylık dinleyiciler, BPM, ton, emeği geçenler",
+    "optionSong": "Aranacak şarkı (varsayılan: çalan şarkı)",
+    "needSong": "Şu an hiçbir şey çalmıyor. Bir şarkı adı yaz: /songinfo song:<name>",
+    "notFound": "\"{title}\" Spotify'da bulunamadı.",
+    "title": "Şarkı bilgisi",
+    "plays": "Spotify'da {count} dinlenme",
+    "under1000": "1.000'den az",
+    "monthlyListeners": "{artist}: {count} aylık dinleyici",
+    "worldRank": "Dünyada #{rank}",
+    "major": "majör",
+    "minor": "minör",
+    "energy": "Enerji {value}",
+    "danceability": "Dans edilebilirlik {value}",
+    "mood": "Mutluluk {value}",
+    "writers": "Yazanlar: {names}",
+    "producers": "Yapımcılar: {names}",
+    "nextConcert": "Sonraki konser: {concert}",
+    "fullStats": "Tüm istatistikler",
+    "openSpotify": "Spotify'da aç"
   },
   "releases": {
     "card": {

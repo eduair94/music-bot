@@ -27,6 +27,7 @@ import { DatabaseService } from "../services/database";
 import { DebugPanel } from "../services/debugPanel";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { setBoosterClient } from "../services/boosters";
+import { backfillAcquisitions, onGuildJoin, onGuildLeave } from "../services/growth/acquisition";
 import { forwardSlash, forwardTarget, routesAwayFromPrimary } from "../services/fleet/dispatcher";
 import { GuildSettingsService } from "../services/guildSettings";
 import { isGuessGameRunning } from "../services/guessGame";
@@ -183,6 +184,8 @@ export class Bot {
       TelemetryService.getInstance().record(
         guildEvent({ guildId: guild.id, event: "join", name: guild.name, memberCount: guild.memberCount })
       );
+      // Install attribution: which /invite click (if any) brought this server.
+      void onGuildJoin(guild);
       const { sendWelcome } = await import("../services/welcome");
       await sendWelcome(guild);
       await this.notifyListsSoon();
@@ -202,6 +205,7 @@ export class Bot {
       TelemetryService.getInstance().record(
         guildEvent({ guildId: guild.id, event: "leave", name: guild.name, memberCount: guild.memberCount })
       );
+      void onGuildLeave(guild);
       await this.notifyListsSoon();
     });
 
@@ -373,6 +377,20 @@ export class Bot {
     } catch (error) {
       console.error("⚠️ TTS service initialization failed:", error);
     }
+
+    // Install attribution rows for every current server (once per boot; never throws)
+    void backfillAcquisitions(this.client);
+
+    // Weekly growth digest in the staff channel: hourly check, posts Mondays from
+    // 13:00 UTC, once per ISO week through a Redis lock (primary only; never throws)
+    void import("../services/growth/digest")
+      .then(({ startGrowthDigest }) => startGrowthDigest())
+      .catch((error) => console.error("⚠️ Growth digest failed to start:", error));
+
+    // One "ready when you are" card for servers that joined 24-72 h ago and never played (primary only; never throws)
+    void import("../services/growth/activation")
+      .then(({ startActivationNudges }) => startActivationNudges(this.client))
+      .catch((error) => console.error("⚠️ Activation nudges failed to start:", error));
 
     // Start daily metrics snapshots (powers the dashboard growth analytics)
     try {

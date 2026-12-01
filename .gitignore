@@ -72,3 +72,7 @@ temp/
 
 # Playwright MCP snapshots and screenshots (can hold page text such as tokens)
 .playwright-mcp/
+
+# YouTube session cookies (yt-dlp). Secret, never commit.
+cookies.txt
+*cookies*.txt

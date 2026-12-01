@@ -7,13 +7,16 @@
  * the bill upward and the next one is printed in, ink wiping down.
  */
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Crosshair, ListPlus, MoreHorizontal, Pause, Play, Plus, SkipBack, SkipForward, Trash2, Volume2 } from "lucide-react";
 import { useActivity } from "@/lib/dash/hooks";
 import { useGuildLive, useTicker } from "@/lib/dash/live";
 import { fmtClock, fmtCount, fmtListening, fmtMs, livePosition, trackMs } from "@/lib/dash/format";
 import { stage } from "@/lib/dash/stages";
 import type { FleetInstance, PlaybackState, Track } from "@/lib/dash/types";
+import { useAssistantLift } from "../assistant/lift";
+import { Checklist } from "../onboarding/GettingStarted";
+import { useTour } from "../onboarding/tours/useTour";
 import { StageInvites, useStageInvites } from "./StageInvites";
 import { useToast } from "./Toast";
 import { Button, cx, IconButton, Menu, MenuItem } from "./ui";
@@ -45,6 +48,11 @@ export function FleetBill() {
   const [follow, setFollow] = useState(true);
   const lastUserScroll = useRef(0);
   const invites = useStageInvites();
+  // The getting-started card above the bill says when it has settled, so the tour never starts while the bill moves down.
+  const [checklistSettled, setChecklistSettled] = useState(false);
+  const settleChecklist = useCallback(() => setChecklistSettled(true), []);
+  // The bill is ready once the fleet has loaded (and the card above it has settled), and stays ready through live updates.
+  useTour("fleet", { dataReady: fleet !== null && checklistSettled });
 
   const instances = useMemo(() => fleet?.instances ?? [], [fleet]);
   const live = instances.filter((i) => i.playback?.currentTrack);
@@ -166,6 +174,9 @@ export function FleetBill() {
         </div>
       </div>
 
+      {/* Getting started: quick setup, a first song, the tour (or a /play hint for members). */}
+      <Checklist invites={invites} onSettled={settleChecklist} />
+
       {/* Free stages that aren't in the server yet, and the run that adds them. */}
       <StageInvites flow={invites} />
 
@@ -248,6 +259,7 @@ export function FleetBill() {
         </div>
         <div
           aria-hidden
+          data-tour="fleet.now"
           className="pointer-events-none absolute left-14 right-0 z-[2] h-[2px] -translate-y-1/2 bg-now"
           style={{ top: HEADER_H, transform: `translateY(${nowY}px)`, transition: "transform 1s linear" }}
         />
@@ -280,7 +292,8 @@ function StageHeader({ inst, guildId }: { inst: FleetInstance; guildId: string }
         ? `${p.voiceChannelName ?? "Voice"} · ${p.listeners ?? 0} listening`
         : "On the bench";
   return (
-    <div className="sticky top-0 z-20 border-b border-ink bg-stock px-3 pb-2" style={{ height: HEADER_H }}>
+    // Every header carries the tour target; the tour points at the first.
+    <div data-tour="fleet.stages" className="sticky top-0 z-20 border-b border-ink bg-stock px-3 pb-2" style={{ height: HEADER_H }}>
       <div
         className={cx("mb-3 h-2", !inst.inGuild && "bg-[length:14px_8px]")}
         style={
@@ -463,6 +476,7 @@ function StageColumn({
       {/* Now playing set */}
       <article
         key={curKey}
+        data-tour="fleet.set"
         aria-label={`Now on ${inst.name}: ${p.currentTrack.title} by ${p.currentTrack.author}`}
         className="print-pull absolute inset-x-1.5 z-[3] overflow-hidden rounded-[3px]"
         style={{ top: curTop, height: curH, background: s.color, color: s.on }}
@@ -667,8 +681,11 @@ function MoreColumn({ height }: { height: number }) {
 
 function Strip({ guildId }: { guildId: string }) {
   const { data } = useActivity(30);
+  const ref = useRef<HTMLDivElement>(null);
+  // Pinned to the bottom of the bill: keep the assistant bubble off the "Last 30 days" link.
+  useAssistantLift(true, ref);
   return (
-    <div className="relative z-30 flex items-center gap-4 border-t-2 border-ink bg-ink px-4 py-2.5 text-stock max-md:sticky max-md:bottom-0 sm:gap-6 sm:px-6">
+    <div ref={ref} className="relative z-30 flex items-center gap-4 border-t-2 border-ink bg-ink px-4 py-2.5 text-stock max-md:sticky max-md:bottom-0 sm:gap-6 sm:px-6">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/dash/crowd-strip.webp"
@@ -779,7 +796,9 @@ function CompactStage({
   let body: React.ReactNode;
   if (!inst.inGuild) {
     body = (
-      <div className="rounded-[4px] border-[1.5px] border-dashed border-ink/45 p-3">
+      // The tour's "add another bot" step points at the missing-stages banner; with no banner a phone falls back to
+      // this card (wide screens hide it, so the step is skipped there).
+      <div data-tour="fleet.invite" className="rounded-[4px] border-[1.5px] border-dashed border-ink/45 p-3">
         <p className="text-[14px] leading-snug text-ink-2">
           Invite {inst.name} to run another voice channel in {guildName} at the same time.
         </p>
@@ -859,7 +878,8 @@ function CompactStage({
   }
 
   return (
-    <section aria-label={inst.name}>
+    // Every row carries the tour target; the tour points at the first.
+    <section aria-label={inst.name} data-tour="fleet.rows">
       <div
         className="h-1.5"
         style={

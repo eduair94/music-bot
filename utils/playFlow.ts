@@ -193,7 +193,8 @@ export function buildPlayReply(result: PlayResult, query: string, qualityBadge: 
 
   const text = `-# ${header}\n${body}` + (qualityBadge ? `\n-# ${qualityBadge}` : "");
   const thumb = playlist?.thumbnail || track.thumbnail;
-  if (isHttpUrl(thumb) && position !== 0) {
+  // A single song that starts now gets its cover in the player panel; an album or playlist shows its own here.
+  if (isHttpUrl(thumb) && (position !== 0 || (playlist && added > 1))) {
     container.addSectionComponents((s) => s.addTextDisplayComponents((t) => t.setContent(text)).setThumbnailAccessory((th) => th.setURL(thumb)));
   } else {
     container.addTextDisplayComponents((t) => t.setContent(text));

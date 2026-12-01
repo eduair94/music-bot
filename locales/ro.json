@@ -868,32 +868,6 @@
     "status": "Stare",
     "footer": "Ești conectat la shard-ul #{shardId}"
   },
-  "setup": {
-    "description": "Ghid de configurare a botului",
-    "title": "🔧 Ghid de configurare",
-    "welcome": "Bine ai venit! Urmează acești pași pentru a configura botul:",
-    "step1": {
-      "title": "Intră într-un canal vocal",
-      "desc": "Intră într-un canal vocal, apoi folosește `/play <song>` ca să pornești muzica."
-    },
-    "step2": {
-      "title": "Configurează setările",
-      "desc": "Folosește `/settings` ca să vezi și să personalizezi botul pentru serverul tău."
-    },
-    "step3": {
-      "title": "Setează permisiunile",
-      "desc": "Adminii pot restricționa comenzile la anumite roluri folosind permisiunile integrate din Discord."
-    },
-    "step4": {
-      "title": "Explorează funcțiile",
-      "desc": "Folosește `/help` ca să vezi toate comenzile sau `/categories` ca să le răsfoiești pe categorii."
-    },
-    "commands": {
-      "title": "Comenzi esențiale",
-      "desc": "`/play` - Redă muzică\n`/skip` - Sari peste piesă\n`/queue` - Vezi coada\n`/help` - Primește ajutor"
-    },
-    "footer": "Ai nevoie de ajutor? Folosește /support ca să intri pe serverul nostru de suport."
-  },
   "playleave": {
     "description": "Redă o piesă și ieși după ce se termină",
     "notInVoice": "Trebuie să fii într-un canal vocal.",
@@ -1221,6 +1195,8 @@
     "autoplayPick": "aleasă de autoplay",
     "upNext": "Urmează: {title}",
     "upNextMore": "Urmează: {title} (+încă {count})",
+    "fromAlbum": "De pe albumul {title}",
+    "fromPlaylist": "Din playlistul {title}",
     "upNextAutoplay": "Autoplay va alege următoarea melodie",
     "queueEmpty": "Nimic altceva în coadă. Adaugă melodii cu /play",
     "loopOff": "Repetare oprită",
@@ -1251,6 +1227,7 @@
     "saveButton": "Salvează",
     "trackFailed": "Nu am putut reda **{title}**, trec peste. Încearcă alt link sau altă căutare.",
     "guessRunning": "Aici rulează un joc de ghicit melodia. Playerul revine când se termină.",
+    "inviteButton": "Adaugă pe serverul tău",
     "followButton": "Urmărește artistul"
   },
   "queueView": {
@@ -1276,7 +1253,8 @@
     "support": "Server de suport",
     "vote": "Votează",
     "voiceStatusHint": "Vrei ca melodia care rulează să apară sub numele canalului vocal? [Reautorizează-mă]({url}) ca să acorzi permisiunea Set Voice Channel Status.",
-    "fleet": "Vrei muzică în mai multe canale vocale deodată? Adaugă și {bots}. Sunt gratuiți și preiau /play când Bypass e ocupat în alt canal."
+    "fleet": "Vrei muzică în mai multe canale vocale deodată? Adaugă și {bots}. Sunt gratuiți și preiau /play când Bypass e ocupat în alt canal.",
+    "setup": "Configurare rapidă"
   },
   "router": {
     "guildOnly": "Această comandă funcționează doar pe un server.",
@@ -2259,6 +2237,244 @@
     "empty": "Acel playlist nu are melodii care pot fi redate.",
     "imported": "Am importat **{count}** melodii în colecția ta **{name}**.",
     "howTo": "Conectează-ți conturile în dashboard, apoi folosește /library play ca să redai playlisturile tale și melodiile apreciate."
+  },
+  "feedback": {
+    "description": "Trimite echipei o idee, un raport de bug sau câteva vorbe bune",
+    "modalTitle": "Trimite feedback",
+    "kindLabel": "Ce fel de feedback?",
+    "kindPlaceholder": "Alege unul (opțional)",
+    "kinds": {
+      "idea": "Idee",
+      "bug": "Bug",
+      "praise": "Laudă",
+      "other": "Altceva"
+    },
+    "kindDescriptions": {
+      "idea": "Ceva ce ai vrea să facă Bypass",
+      "bug": "Ceva s-a stricat sau se comportă ciudat",
+      "praise": "Ceva ce îți place",
+      "other": "Orice altceva"
+    },
+    "messageLabel": "Ce ar trebui să știm?",
+    "messageDescription": "Pentru bug-uri: ce ai făcut, ce s-a întâmplat și melodia sau linkul, dacă ajută.",
+    "messagePlaceholder": "Scrie cât de mult vrei.",
+    "thanksTitle": "Mulțumim, l-am primit",
+    "thanksBody": "Oamenii care construiesc Bypass citesc fiecare mesaj. Vrei un răspuns sau ajutor chiar acum? Întreabă pe serverul de suport.",
+    "supportButton": "Server de suport",
+    "helpHint": "Idei, bug-uri sau vorbe bune? Trimite-le cu {command}.",
+    "quoteLabel": "Putem cita asta pe site-ul Bypass?",
+    "quoteDescription": "Am afișa doar mesajul, niciodată numele tău de utilizator sau numele serverului."
+  },
+  "growth": {
+    "nudge": {
+      "title": "Mulțumim că ai ascultat, au fost {count} melodii!",
+      "body": "Dacă Bypass ți-a făcut sesiunea mai bună, un vot sau adăugarea lui pe alt server pe care ești îl ajută să crească.",
+      "feedback": "Îți lipsește ceva sau ai găsit un bug? Spune-ne cu {command}.",
+      "vote": "Votează",
+      "invite": "Adaugă pe alt server"
+    },
+    "invite": {
+      "personal": "Acest link de invitație e al tău: fiecare server nou care intră prin el și pune muzică îți oferă {hours} h de 24/7 și calitate de studio.",
+      "referrals": "Servere aduse la Bypass cu linkul tău: **{count}**. Fiecare server nou care pune muzică îți oferă {hours} h de 24/7 și calitate de studio."
+    },
+    "activation": {
+      "title": "Gata când ești și tu",
+      "body": "Încă nu s-a redat nimic aici. Intră pe un canal vocal și scrie {play} cu numele unei melodii, un link sau un playlist, sau pornește {radio} pentru muzică non-stop.",
+      "hint": "Admini: ⚡ Configurarea rapidă alege setări bune dintr-un singur clic. Te-ai blocat? Întreabă pe serverul nostru de suport."
+    }
+  },
+  "setup": {
+    "description": "Configurare rapidă: cine controlează muzica, limba și unde funcționează comenzile",
+    "title": "Configurare rapidă",
+    "intro": "Durează cam un minut. Nimic nu se schimbă până nu apeși Aplică.",
+    "progress": "Pasul {step} din {total}",
+    "expired": "Configurarea a expirat — rulează din nou /setup",
+    "notYours": "Configurarea asta aparține altcuiva. Rulează /setup ca să o începi pe a ta.",
+    "adminsOnly": "Doar adminii serverului pot rula configurarea — roagă unul să apese butonul ăsta sau să scrie /setup.",
+    "startAgain": "Ia-o de la capăt",
+    "nav": {
+      "back": "Înapoi",
+      "next": "Înainte",
+      "review": "Verifică schimbările",
+      "backToSummary": "Înapoi la rezumat"
+    },
+    "preset": {
+      "heading": "Cum să funcționeze Bypass aici?",
+      "hint": "Alege varianta cea mai potrivită. Poți ajusta totul mai târziu cu /settings.",
+      "recommended": "Recomandat",
+      "useRecommended": "Folosește recomandarea și termină",
+      "useRecommendedHint": "Te grăbești? Folosește configurarea recomandată {preset}. Vei vedea exact ce se schimbă înainte să se salveze ceva.",
+      "friends": {
+        "name": "Prieteni",
+        "blurb": "Oricine poate face orice. Ideal pentru grupuri de prieteni și servere mici."
+      },
+      "community": {
+        "name": "Comunitate",
+        "blurb": "Toată lumea adaugă melodii și votează pentru skip. DJ-ii controlează volumul, coada și oprirea."
+      },
+      "djs": {
+        "name": "Doar DJ-i",
+        "blurb": "Doar DJ-ii aleg și controlează muzica. Toată lumea poate vedea în continuare versurile."
+      }
+    },
+    "role": {
+      "heading": "Cine sunt DJ-ii tăi?",
+      "hint": "DJ-ii controlează volumul, skip-ul, coada și oprirea. Alege rolul pe care îl au DJ-ii tăi.",
+      "placeholder": "Alege un rol",
+      "keeps": "Acestea rămân roluri de DJ: {roles}.",
+      "chosen": "Rol nou de DJ: {role}",
+      "alreadyDj": "{role} este deja rol de DJ.",
+      "none": "Fără rol nou de DJ",
+      "noneHint": "Adminii și oricine e singur cu Bypass controlează în continuare muzica.",
+      "members": "{count} membri îl au.",
+      "member": "1 membru îl are.",
+      "invalid": "Rolul ăsta nu poate fi rol de DJ: este @everyone sau e gestionat de o aplicație. Alege altul."
+    },
+    "language": {
+      "heading": "În ce limbă să răspundă Bypass?",
+      "hint": "Mesajele Bypass din Discord folosesc această limbă.",
+      "placeholder": "Limbă",
+      "auto": "Limba de Discord a fiecărui membru (recomandat)",
+      "current": "Setarea actuală",
+      "more": "Mai multe limbi: {command}"
+    },
+    "channel": {
+      "heading": "Unde pot membrii folosi Bypass?",
+      "hint": "Comenzile scrise în altă parte sunt refuzate. Cei cu permisiunea Gestionare server nu sunt niciodată limitați.",
+      "now": "Acum: {value}.",
+      "keep": "Lasă așa",
+      "any": "Orice canal",
+      "only": "Doar în {channel}",
+      "placeholder": "Sau alege un canal",
+      "notPostable": "Bypass nu poate posta în {channel}: are nevoie acolo de Vizualizare canal și Trimitere mesaje. Alege alt canal sau lasă lucrurile cum sunt."
+    },
+    "summary": {
+      "heading": "Iată ce se schimbă",
+      "hint": "Verifică. Nimic nu se salvează până nu apeși Aplică.",
+      "choices": "Alegerile tale: {choices}",
+      "members": "Ce pot face membrii",
+      "warnings": "Înainte să aplici",
+      "changes": "Setări care se schimbă",
+      "change": "{setting}: {before} → {after}",
+      "djRoleAdded": "{role} devine rol de DJ. Rolurile de DJ existente rămân.",
+      "djRoleCap": "{role} nu poate fi adăugat: serverul are deja 25 de roluri de DJ.",
+      "noChanges": "Nicio altă setare nu se schimbă.",
+      "noop": "Acestea sunt deja setările tale: aplicarea nu schimbă nimic.",
+      "apply": "Aplică configurarea",
+      "undoNote": "Poți anula asta timp de 7 zile.",
+      "play": {
+        "everyone": "Toată lumea poate adăuga melodii și le poate pune pe pauză sau relua.",
+        "dj": "Doar DJ-ii pot adăuga melodii și le pot pune pe pauză sau relua."
+      },
+      "skip": {
+        "everyone": "Oricine poate da skip unei melodii.",
+        "vote": "Membrii votează pentru skip: jumătate dintre ascultători trebuie să fie de acord. DJ-ii dau skip imediat.",
+        "dj": "Doar DJ-ii pot da skip melodiilor."
+      },
+      "control": {
+        "everyone": "Oricine poate schimba volumul, coada și efectele sau poate opri muzica.",
+        "dj": "Doar DJ-ii pot schimba volumul, coada și efectele sau pot opri muzica."
+      },
+      "requesterOwn": "Cine a adăugat o melodie îi poate da oricând skip.",
+      "autoplay": {
+        "on": "Când se termină coada, Bypass continuă cu melodii similare.",
+        "off": "Când se termină coada, muzica se oprește."
+      },
+      "duplicates": {
+        "blocked": "O melodie deja aflată în coadă nu poate fi adăugată din nou."
+      },
+      "songLimit": {
+        "10min": "Melodiile mai lungi de 10 minute nu pot fi adăugate."
+      },
+      "aloneIsDj": "Oricine e singur cu Bypass într-un canal vocal contează ca DJ."
+    },
+    "warning": {
+      "no_dj_role": "Fără rol de DJ: doar adminii (și oricine e singur cu Bypass) vor controla volumul, coada și oprirea.",
+      "empty_role": "Nimeni nu are încă acest rol — până nu îl primește cineva, doar adminii (și oricine e singur cu Bypass) pot controla muzica.",
+      "role_count_unknown": "Asigură-te că cineva are acest rol, altfel doar adminii vor controla muzica.",
+      "pickRole": "Alege un rol de DJ",
+      "pickAnother": "Alege alt rol",
+      "useFriends": "Folosește Prieteni în schimb"
+    },
+    "change": {
+      "autoplay": "Autoplay când se termină coada",
+      "preventDuplicates": "Blochează melodiile duplicate",
+      "maxQueueSize": "Limita cozii",
+      "maxSongDuration": "Durata maximă a melodiei",
+      "defaultVolume": "Volum inițial",
+      "autoLeaveEmpty": "Părăsește canalul vocal gol",
+      "autoLeaveTimeout": "Așteptare înainte de ieșire",
+      "language": "Limbă",
+      "allowedTextChannels": "Canale pentru comenzi"
+    },
+    "value": {
+      "on": "Pornit",
+      "off": "Oprit",
+      "default": "Implicit",
+      "noLimit": "Fără limită",
+      "song": "1 melodie",
+      "songs": "{count} melodii",
+      "second": "1 secundă",
+      "seconds": "{count} secunde",
+      "minute": "1 minut",
+      "minutes": "{count} minute",
+      "hour": "1 oră",
+      "percent": "{value}%",
+      "anyChannel": "Orice canal"
+    },
+    "done": {
+      "heading": "Gata, ești configurat",
+      "applied": "{guild} folosește acum configurarea {preset}.",
+      "noopHeading": "Nimic de schimbat",
+      "noop": "Deja aplicat: acestea erau deja setările tale, așa că nu s-a schimbat nimic.",
+      "roleAdded": "{role} este un rol de DJ.",
+      "roleSkipped": "{role} nu a fost adăugat ca rol de DJ: serverul are deja 25. Gestionează-le cu /settings.",
+      "firstSong": "Pune prima melodie: intră într-un canal vocal și scrie {command}.",
+      "fineTune": "Poți ajusta oricând cu {command}.",
+      "undo": "Anulează configurarea"
+    },
+    "undo": {
+      "offer": "Configurarea {preset} din {date} poate fi încă anulată.",
+      "offerButton": "Anulează ultima configurare",
+      "confirmTitle": "Anulezi această configurare?",
+      "confirmBody": "Setările și permisiunile revin la cum erau înainte.",
+      "editedSince": "Se anulează și modificările făcute după {date}.",
+      "confirm": "Anulează configurarea",
+      "cancel": "Păstreaz-o",
+      "undoneHeading": "Configurare anulată",
+      "undone": "Totul a revenit la cum era înainte.",
+      "none": "Nu mai există nicio configurare de anulat.",
+      "expired": "Această configurare nu mai poate fi anulată: au trecut mai mult de 7 zile."
+    },
+    "dbDown": "Nu am putut accesa baza de date — nu s-a modificat nimic. Încearcă din nou peste un minut."
+  },
+  "charts": {
+    "description": "Pune Spotify Top 50 sau Viral 50 de azi din orice țară",
+    "optionCountry": "Țara (implicit: a ta, după limba din Discord; Global dacă nu se știe)",
+    "optionChart": "Ce clasament: Top 50 (cele mai ascultate) sau Viral 50 (în cea mai rapidă creștere)",
+    "optionSongs": "Câte melodii din vârful clasamentului (5-100, implicit 50)",
+    "unknownCountry": "Nu există clasament Spotify pentru „{country}”. Alege o țară din listă."
+  },
+  "trackStats": {
+    "description": "Statistici Spotify pentru o melodie: ascultări, ascultători lunari, BPM, tonalitate, credite",
+    "optionSong": "Melodia căutată (implicit: ce se aude acum)",
+    "needSong": "Nu se aude nimic. Numește o melodie: /songinfo song:<name>",
+    "notFound": "Nu am găsit „{title}” pe Spotify.",
+    "title": "Info melodie",
+    "plays": "{count} ascultări pe Spotify",
+    "under1000": "Sub 1.000",
+    "monthlyListeners": "{artist}: {count} ascultători lunari",
+    "worldRank": "Locul #{rank} în lume",
+    "major": "major",
+    "minor": "minor",
+    "energy": "Energie {value}",
+    "danceability": "Dansabilitate {value}",
+    "mood": "Veselie {value}",
+    "writers": "Scrisă de {names}",
+    "producers": "Produsă de {names}",
+    "nextConcert": "Următorul concert: {concert}",
+    "fullStats": "Statistici complete",
+    "openSpotify": "Deschide în Spotify"
   },
   "releases": {
     "card": {

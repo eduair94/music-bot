@@ -112,6 +112,15 @@ export interface LiveTrack {
   durationMs?: number;
   source?: string;
   requestedBy?: { id: string; username: string; avatar?: string };
+  /** The album or playlist the song was queued from (current track only). */
+  collection?: LiveCollection;
+}
+
+export interface LiveCollection {
+  title: string;
+  type: "album" | "playlist";
+  url?: string;
+  thumbnail?: string;
 }
 
 /** Playback state of one instance in one server (Redis `playback:<guildId>:<n>`, SSE `event: playback`). */

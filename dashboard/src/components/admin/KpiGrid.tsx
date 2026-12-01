@@ -49,7 +49,7 @@ export function KpiGrid({ overview }: { overview: AdminOverview }) {
         sub={`${a.errors24h} errors`}
         tone={a.errorRate24h > 5 ? "clip" : "signal"}
       />
-      <Kpi label="Active 7d" value={a.uniqueUsers7d.toLocaleString()} sub={`users · ${a.uniqueGuilds7d} servers`} />
+      <Kpi label="Command users 7d" value={a.uniqueUsers7d.toLocaleString()} sub={`${a.uniqueGuilds7d} servers · listeners in Usage`} />
       <Kpi
         label="Premium"
         value={t.premiumUsers.toLocaleString()}

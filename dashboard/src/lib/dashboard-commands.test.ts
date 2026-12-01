@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { checkCommandParams, commandContext, isAloneWithBot, searchData, type PlaybackSnapshot } from "./dashboard-commands";
+import { createDefaultConfig, emptyRule } from "../../../shared/permissions";
+import { checkCommandParams, commandContext, isAloneWithBot, planDashboardCommand, searchData, type PlaybackSnapshot } from "./dashboard-commands";
 
 const ME = "111111111111111111";
 const OTHER = "222222222222222222";
@@ -68,5 +69,26 @@ describe("searchData", () => {
     expect(data.results[0]).toMatchObject({ title: "A", duration: "3:45", durationMs: 225000, source: "youtube", thumbnail: "t" });
     expect(data.results[1]).toMatchObject({ duration: "1:01", durationMs: 61000 });
     expect(searchData(undefined)).toEqual({ results: [] });
+  });
+});
+
+describe("planDashboardCommand", () => {
+  const member = { userId: ME, voiceChannelId: null, isAdmin: false, roleIds: [], config: createDefaultConfig(), settings: { maxVolume: 70 } };
+  it("refuses unknown commands", () => {
+    expect(planDashboardCommand(member, "nuke", {}, null)).toEqual({ ok: false, status: 400, message: "Invalid command" });
+  });
+  it("clamps volume to the server's maximum", () => {
+    expect(planDashboardCommand(member, "volume", { volume: 100 }, null)).toMatchObject({ ok: true, params: { volume: 70 } });
+  });
+  it("returns the denial reason the API gives", () => {
+    const config = { ...createDefaultConfig(), groups: { ...createDefaultConfig().groups, skip: emptyRule("admins") } };
+    const plan = planDashboardCommand({ ...member, config }, "skip", {}, null);
+    expect(plan).toMatchObject({ ok: false, status: 403, message: "Forbidden", group: "skip" });
+    expect((plan as { reason: string }).reason.length).toBeGreaterThan(0);
+  });
+  it("lets the requester skip their own song", () => {
+    const config = { ...createDefaultConfig(), groups: { ...createDefaultConfig().groups, skip: emptyRule("dj") } };
+    const playback = { voiceChannelId: undefined, listeners: 0, currentTrack: track(ME), queue: [] };
+    expect(planDashboardCommand({ ...member, config }, "skip", {}, playback as never).ok).toBe(true);
   });
 });

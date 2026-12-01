@@ -1,11 +1,11 @@
 import { isSameOrigin } from "@/lib/admin/guards";
-import { checkCommandParams, commandContext, DASHBOARD_COMMANDS, searchData } from "@/lib/dashboard-commands";
-import { getGuildAccess, readPlaybackSnapshot, requireGroup } from "@/lib/guild-access";
-import { BotCommand, IBotCommand } from "@/lib/models/BotCommand";
+import { DASHBOARD_COMMANDS } from "@/lib/dashboard-commands";
+import { getGuildAccess } from "@/lib/guild-access";
+import { BotCommand } from "@/lib/models/BotCommand";
 import { connectToDatabase } from "@/lib/mongodb";
+import { runDashboardCommand } from "@/lib/run-dashboard-command";
 import { NextResponse } from "next/server";
 import { FLEET_MAX_INSTANCES, parseInstance } from "../../../../../../../shared/fleet";
-import { commandGroup } from "../../../../../../../shared/permissions";
 
 export const dynamic = 'force-dynamic';
 
@@ -44,74 +44,26 @@ export async function POST(request: Request, { params }: RouteContext) {
     instance = parsed;
   }
 
-  const maxVolume = Math.min(100, Math.max(0, Number(access.settings?.maxVolume ?? 100)));
-  const checked = checkCommandParams(command, body.params, Number.isFinite(maxVolume) ? maxVolume : 100);
-  if (!checked.ok) return refused(checked.error, 400);
-
-  // The server's rule for the command's group, with the same context the bot
-  // uses (own song by its requester id, alone with the bot by the instance's
-  // listener count). Positions are already 0-based here.
-  const group = commandGroup(command);
-  if (group) {
-    const playback = await readPlaybackSnapshot(guildId, instance ?? 1);
-    const denied = requireGroup(access, group, commandContext(access, command, checked.params, playback));
-    if (denied) return denied;
+  const outcome = await runDashboardCommand(access, command, body.params, instance);
+  if (outcome.status === 403) {
+    return NextResponse.json({ error: "Forbidden", reason: outcome.reason, group: outcome.group }, { status: 403 });
   }
-
-  try {
-    await connectToDatabase();
-
-    const botCommand = await BotCommand.create({
-      guildId,
-      command,
-      params: checked.params,
-      status: "pending",
-      requestedBy: { id: access.userId, username: access.username },
-      userId: access.userId,
-      ...(instance !== undefined ? { instance } : {})
-    });
-
-    // Wait for the command to be processed. "play" runs the full bot pipeline
-    // (search, playlists), so give it longer to report its result or refusal.
-    const startTime = Date.now();
-    const timeout = command === "play" || command === "search" ? 20000 : 5000;
-
-    while (Date.now() - startTime < timeout) {
-      const updated = (await BotCommand.findById(botCommand._id).lean()) as (IBotCommand & { data?: unknown }) | null;
-
-      if (updated && updated.status !== "pending" && updated.status !== "processing") {
-        if (updated.status === "completed") {
-          const message = updated.result || "Done";
-          const data = command === "search" ? searchData(updated.data) : updated.data;
-          return NextResponse.json({
-            success: true,
-            message,
-            ...(data !== undefined && data !== null ? { data } : {}),
-            // v1 player reads `result`
-            result: message
-          });
-        }
-        return refused(updated.error || "Command failed", 400);
-      }
-
-      await new Promise((resolve) => setTimeout(resolve, 100));
-    }
-
-    // Timeout: the command is still pending. A search without results is of no use.
-    if (command === "search") return refused("The bot did not answer in time, try again", 504);
+  if (!outcome.ok) return refused(outcome.message, outcome.status);
+  if (outcome.queued) {
     return NextResponse.json({
       success: true,
       message: "Command queued",
       result: "Command queued",
-      commandId: botCommand._id
+      commandId: outcome.commandId
     });
-  } catch (error) {
-    if ((error as { name?: string })?.name === "ValidationError") {
-      return refused("The bot does not accept this command yet", 400);
-    }
-    console.error("Error creating command:", error);
-    return refused("Internal server error", 500);
   }
+  return NextResponse.json({
+    success: true,
+    message: outcome.message,
+    ...(outcome.data !== undefined && outcome.data !== null ? { data: outcome.data } : {}),
+    // v1 player reads `result`
+    result: outcome.message
+  });
 }
 
 // GET recent commands for a guild (any member)

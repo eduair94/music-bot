@@ -76,6 +76,7 @@ export function RolePicker({
   label = "Add role",
   disabled,
   unavailable,
+  note,
 }: {
   roles: GuildRole[];
   exclude: string[];
@@ -84,6 +85,8 @@ export function RolePicker({
   disabled?: boolean;
   /** Shown instead of the list when roles could not be loaded. */
   unavailable?: string | null;
+  /** Short text at the right of a role's row (e.g. its member count); defaults to "App role" for managed roles. */
+  note?: (role: GuildRole) => string | null;
 }) {
   const [open, setOpen] = useState(false);
   const [q, setQ] = useState("");
@@ -92,6 +95,7 @@ export function RolePicker({
   const trigger = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const listId = useId();
+  const noteOf = (r: GuildRole): string | null => (note ? note(r) : r.managed ? "App role" : null);
 
   const options = useMemo(() => {
     const needle = q.trim().toLowerCase();
@@ -198,7 +202,9 @@ export function RolePicker({
                     >
                       <RoleDot color={roleColor(r)} className={i === active ? "ring-1 ring-stock/60" : undefined} />
                       <span className="truncate">@{r.name}</span>
-                      {r.managed ? <span className={cx("ml-auto shrink-0 text-[11px]", i === active ? "text-stock/70" : "text-ink-3")}>App role</span> : null}
+                      {noteOf(r) ? (
+                        <span className={cx("ml-auto shrink-0 pl-2 text-[11px]", i === active ? "text-stock/70" : "text-ink-3")}>{noteOf(r)}</span>
+                      ) : null}
                     </li>
                   ))
                 )}

@@ -1,26 +1,44 @@
 import axios from "axios";
+import { fetchChart, parseChartUrl } from "./charts";
+import { spotifyData, SPOTIFY_DATA_SITE } from "./spotifyData";
+
+const SPOTIFY_SITE_HOST = new URL(SPOTIFY_DATA_SITE).hostname;
 
 /**
- * Apple Music and Deezer links → songs we can find on YouTube.
+ * Spotify, Apple Music and Deezer links → songs we can find on YouTube.
  *
- * discord-player's Apple Music extractor now reads titles from the URL slug
- * ("bohemian-rhapsody — Apple Music, 0:00") because Apple's pages became a
- * client-rendered shell. Both services have public metadata APIs (iTunes
- * lookup, api.deezer.com), so we read the real title/artist there and play
- * the best YouTube match. Collections become "ytsearch1:" entries that
- * yt-dlp resolves when each song's turn comes, so a 100-song album doesn't
- * need 100 searches up front.
+ * None of them hand out audio, so we read the real title/artist/duration and
+ * cover art and play the matching YouTube upload (services/songMatch.ts picks
+ * it on YouTube Music when the song's turn comes). Every song, single or in a
+ * collection, becomes a "ytsearch1:" track resolved lazily, so a 100-song
+ * album doesn't need 100 searches up front.
+ *
+ * - Apple Music: discord-player's extractor reads titles from the URL slug
+ *   ("bohemian-rhapsody — Apple Music, 0:00"); the iTunes lookup API has the
+ *   real data.
+ * - Deezer: api.deezer.com.
+ * - Spotify: discord-player's extractor needs an anonymous web token that
+ *   Spotify now refuses (403), and our app's client-credentials token gets
+ *   403 on playlist tracks (2026 dev-mode limits). Songs and playlists come
+ *   from our Spotify data API (trustpilot repo, `/spotify-data`: Web API
+ *   shape, every playlist song with its album cover, editorial playlists
+ *   too, ~0.6 s per page of 100). The public embed page
+ *   (open.spotify.com/embed/...) is the fallback, and the source for albums:
+ *   name, artists, duration and cover, first 100 songs, no key needed.
  */
 export interface BridgedSong {
   title: string;
   artist: string;
   durationSec: number | null;
+  /** The song's own cover; null when only the collection's is known (filled in from the YouTube Music match). */
   thumbnail: string | null;
 }
 
 export type BridgeResult =
   | { kind: "song"; song: BridgedSong; query: string }
-  | { kind: "collection"; title: string; url: string; thumbnail: string | null; songs: BridgedSong[] };
+  | { kind: "collection"; title: string; url: string; thumbnail: string | null; songs: BridgedSong[]; type?: "album" | "playlist" };
+
+export type BridgeService = "spotify" | "apple" | "deezer";
 
 const http = axios.create({ timeout: 8000, headers: { "User-Agent": "Mozilla/5.0 (BypassMusicBot)" } });
 
@@ -31,6 +49,11 @@ export function searchQueryFor(song: BridgedSong): string {
 /** yt-dlp "URL" that streams the first YouTube result for a song. */
 export function ytSearchUrl(song: BridgedSong): string {
   return `ytsearch1:${searchQueryFor(song)} audio`;
+}
+
+/** iTunes artwork URLs carry their size ("…/100x100bb.jpg"); ask for 600 px. */
+export function appleArt(url: string | undefined | null): string | null {
+  return url ? url.replace(/\/\d+x\d+bb\./, "/600x600bb.") : null;
 }
 
 async function appleMusic(url: URL, limit: number): Promise<BridgeResult | null> {
@@ -45,7 +68,7 @@ async function appleMusic(url: URL, limit: number): Promise<BridgeResult | null>
       title: r.trackName,
       artist: r.artistName,
       durationSec: r.trackTimeMillis ? Math.round(r.trackTimeMillis / 1000) : null,
-      thumbnail: r.artworkUrl100 ?? null
+      thumbnail: appleArt(r.artworkUrl100)
     };
     return { kind: "song", song, query: searchQueryFor(song) };
   }
@@ -64,10 +87,10 @@ async function appleMusic(url: URL, limit: number): Promise<BridgeResult | null>
         title: r.trackName,
         artist: r.artistName,
         durationSec: r.trackTimeMillis ? Math.round(r.trackTimeMillis / 1000) : null,
-        thumbnail: r.artworkUrl100 ?? null
+        thumbnail: appleArt(r.artworkUrl100)
       }));
     if (!songs.length) return null;
-    return { kind: "collection", title: album?.collectionName ?? "Apple Music album", url: url.toString(), thumbnail: album?.artworkUrl100 ?? null, songs };
+    return { kind: "collection", title: album?.collectionName ?? "Apple Music album", url: url.toString(), thumbnail: appleArt(album?.artworkUrl100), songs, type: "album" };
   }
   return null; // playlists etc.: let the extractor try
 }
@@ -88,7 +111,7 @@ async function deezer(url: URL, limit: number): Promise<BridgeResult | null> {
     title: t.title,
     artist: t.artist?.name ?? "",
     durationSec: typeof t.duration === "number" ? t.duration : null,
-    thumbnail: t.album?.cover_medium ?? null
+    thumbnail: t.album?.cover_big ?? t.album?.cover_medium ?? null
   });
 
   if (type === "track") {
@@ -114,12 +137,167 @@ async function deezer(url: URL, limit: number): Promise<BridgeResult | null> {
     kind: "collection",
     title: data.title,
     url: data.link ?? url.toString(),
-    thumbnail: data.picture_medium ?? data.cover_medium ?? null,
-    songs
+    thumbnail: data.picture_big ?? data.cover_big ?? data.picture_medium ?? data.cover_medium ?? null,
+    songs,
+    type: type === "album" ? "album" : "playlist"
   };
 }
 
-/** Bridge an Apple Music / Deezer link; null for anything else (or on failure). */
+
+/** open.spotify.com/(intl-xx/)(track|album|playlist)/<id>; null for other paths. */
+export function parseSpotifyUrl(url: URL): { type: "track" | "album" | "playlist"; id: string } | null {
+  if (url.hostname !== "open.spotify.com") return null;
+  const match = url.pathname.match(/^\/(?:intl-[a-z-]+\/)?(?:embed\/)?(track|album|playlist)\/([A-Za-z0-9]{10,40})/i);
+  return match ? { type: match[1].toLowerCase() as "track" | "album" | "playlist", id: match[2] } : null;
+}
+
+/** Largest image of an embed entity (visualIdentity.image or coverArt.sources). */
+function spotifyImage(entity: any): string | null {
+  const images: Array<{ url?: string; maxWidth?: number; width?: number }> = [
+    ...(entity?.visualIdentity?.image ?? []),
+    ...(entity?.coverArt?.sources ?? [])
+  ].filter((i) => i?.url);
+  if (!images.length) return null;
+  images.sort((a, b) => (b.maxWidth ?? b.width ?? 0) - (a.maxWidth ?? a.width ?? 0));
+  return images[0].url ?? null;
+}
+
+/** The page data of an open.spotify.com/embed page: { type, name, artists?, trackList?, ... }. */
+export function parseSpotifyEmbed(html: string): any | null {
+  const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
+  if (!match) return null;
+  try {
+    return JSON.parse(match[1])?.props?.pageProps?.state?.data?.entity ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export function spotifyEntityToBridge(entity: any, type: "track" | "album" | "playlist", url: string, limit: number): BridgeResult | null {
+  if (!entity) return null;
+  const cover = spotifyImage(entity);
+  if (type === "track") {
+    const title = entity.name ?? entity.title;
+    if (!title) return null;
+    const artists: string[] = (entity.artists ?? []).map((a: any) => a?.name).filter(Boolean);
+    const song: BridgedSong = {
+      title,
+      artist: artists.join(", "),
+      durationSec: typeof entity.duration === "number" && entity.duration > 0 ? Math.round(entity.duration / 1000) : null,
+      thumbnail: cover
+    };
+    return { kind: "song", song, query: searchQueryFor(song) };
+  }
+  const songs: BridgedSong[] = (entity.trackList ?? [])
+    .filter((t: any) => t?.title && t.isPlayable !== false)
+    .slice(0, limit)
+    .map((t: any) => ({
+      title: t.title,
+      artist: t.subtitle ?? "",
+      durationSec: typeof t.duration === "number" && t.duration > 0 ? Math.round(t.duration / 1000) : null,
+      // Album songs share the album cover; playlist songs get theirs from the YouTube Music match.
+      thumbnail: type === "album" ? cover : null
+    }));
+  if (!songs.length) return null;
+  return { kind: "collection", title: entity.name ?? entity.title ?? "Spotify", url, thumbnail: cover, songs, type };
+}
+
+const SPOTIFY_PAGE = 100;
+
+function largestImage(images: Array<{ url?: string; width?: number | null }> | undefined): string | null {
+  const list = (images ?? []).filter((i) => i?.url);
+  if (!list.length) return null;
+  return [...list].sort((a, b) => (b.width ?? 0) - (a.width ?? 0))[0].url ?? null;
+}
+
+/** A Web API track object → song (null for local files and unplayable entries). */
+export function spotifyApiTrackToSong(t: any): BridgedSong | null {
+  if (!t?.name || t.is_local || t.is_playable === false) return null;
+  return {
+    title: t.name,
+    artist: (t.artists ?? []).map((a: any) => a?.name).filter(Boolean).join(", "),
+    durationSec: typeof t.duration_ms === "number" && t.duration_ms > 0 ? Math.round(t.duration_ms / 1000) : null,
+    thumbnail: largestImage(t.album?.images)
+  };
+}
+
+async function spotifyFromDataApi(type: "track" | "album" | "playlist", id: string, url: string, limit: number): Promise<BridgeResult | null> {
+  if (type === "track") {
+    const data = await spotifyData(`tracks/${id}`);
+    const song = spotifyApiTrackToSong(data);
+    return song ? { kind: "song", song, query: searchQueryFor(song) } : null;
+  }
+  if (type !== "playlist") return null;
+  const page = (offset: number) =>
+    spotifyData("playlist_tracks", { id, limit: SPOTIFY_PAGE, offset }, 15000);
+  const [meta, first] = await Promise.all([
+    spotifyData("playlist", { id }, 15000).catch(() => null),
+    page(0)
+  ]);
+  const total = Math.min(limit, Number(first?.total) || 0);
+  const offsets: number[] = [];
+  for (let offset = SPOTIFY_PAGE; offset < total; offset += SPOTIFY_PAGE) offsets.push(offset);
+  const rest = await Promise.all(offsets.map((o) => page(o).catch(() => null)));
+  const items: any[] = [first, ...rest].flatMap((p) => p?.items ?? []);
+  const songs = items
+    .map((item) => spotifyApiTrackToSong(item?.track))
+    .filter((song): song is BridgedSong => song !== null)
+    .slice(0, limit);
+  if (!songs.length) return null;
+  return {
+    kind: "collection",
+    title: meta?.name ?? "Spotify playlist",
+    url,
+    thumbnail: largestImage(meta?.images) ?? songs[0].thumbnail,
+    songs,
+    type: "playlist"
+  };
+}
+
+async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
+  // Our API's site: charts, and track/album stat pages (same ids as open.spotify.com).
+  if (url.hostname === SPOTIFY_SITE_HOST) {
+    const chart = parseChartUrl(url);
+    if (chart) return fetchChart(chart.market, chart.kind, chart.size, limit);
+    const page = url.pathname.match(/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(tracks|albums)\/([A-Za-z0-9]{10,40})/i);
+    if (!page) return null;
+    return spotify(new URL(`https://open.spotify.com/${page[1].toLowerCase().replace(/s$/, "")}/${page[2]}`), limit);
+  }
+  // spotify.link short links redirect to open.spotify.com.
+  if (url.hostname === "spotify.link") {
+    const res = await http.get(url.toString(), { maxRedirects: 5, validateStatus: () => true });
+    const finalUrl = res.request?.res?.responseUrl as string | undefined;
+    if (!finalUrl || finalUrl === url.toString()) return null;
+    return spotify(new URL(finalUrl), limit);
+  }
+  const parsed = parseSpotifyUrl(url);
+  if (!parsed) return null;
+  const canonical = `https://open.spotify.com/${parsed.type}/${parsed.id}`;
+  try {
+    const viaApi = await spotifyFromDataApi(parsed.type, parsed.id, canonical, limit);
+    if (viaApi) return viaApi;
+  } catch (error) {
+    console.warn(`[LinkBridge] Spotify data API failed for ${canonical}, using the embed page:`, (error as Error)?.message ?? error);
+  }
+  const { data } = await http.get(`https://open.spotify.com/embed/${parsed.type}/${parsed.id}`, { responseType: "text" });
+  return spotifyEntityToBridge(parseSpotifyEmbed(String(data)), parsed.type, canonical, limit);
+}
+
+/** Which service a link belongs to, when we bridge it. */
+export function bridgeServiceOf(query: string): BridgeService | null {
+  let host: string;
+  try {
+    host = new URL(query).hostname;
+  } catch {
+    return null;
+  }
+  if (host === "open.spotify.com" || host === "spotify.link" || host === SPOTIFY_SITE_HOST) return "spotify";
+  if (host === "music.apple.com" || host === "itunes.apple.com") return "apple";
+  if (/(^|\.)deezer\.(com|page\.link)$/.test(host) || host === "deezer.page.link") return "deezer";
+  return null;
+}
+
+/** Bridge a Spotify / Apple Music / Deezer link; null for anything else (or on failure). */
 export async function bridgeLink(query: string, limit = 100): Promise<BridgeResult | null> {
   let url: URL;
   try {
@@ -128,8 +306,10 @@ export async function bridgeLink(query: string, limit = 100): Promise<BridgeResu
     return null;
   }
   try {
-    if (url.hostname === "music.apple.com" || url.hostname === "itunes.apple.com") return await appleMusic(url, limit);
-    if (/(^|\.)deezer\.(com|page\.link)$/.test(url.hostname) || url.hostname === "deezer.page.link") return await deezer(url, limit);
+    const service = bridgeServiceOf(query);
+    if (service === "spotify") return await spotify(url, limit);
+    if (service === "apple") return await appleMusic(url, limit);
+    if (service === "deezer") return await deezer(url, limit);
   } catch (error) {
     console.warn(`[LinkBridge] ${url.hostname} lookup failed:`, (error as Error)?.message ?? error);
   }

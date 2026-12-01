@@ -11,21 +11,21 @@ Everything needed to list **Bypass Hi-Fi Music Bot** on bot directories. Every c
 | Prefix | `/` (slash commands only; no message prefix) |
 | Help command | `/help` |
 | Library | discord.js (TypeScript) |
-| Invite URL | https://music-bot.checkleaked.com/invite |
+| Invite URL | `https://music-bot.checkleaked.com/invite?ref=<site code>` — one code per site so joins are attributed (top.gg `topgg`, discordbotlist.com `discordbotlist`, discord.bots.gg `discordbotsgg`, botlist.me `botlistme`, voidbots.net `voidbots`, discordlist.gg `discordlistgg`, discord.place `discordplace`, radarcord.net `radarcord`). See docs/growth/README.md. Lists that only accept a discord.com link: add `&integration_type=0&response_type=code&redirect_uri=https%3A%2F%2Fmusic-bot.checkleaked.com%2Finvite%2Fadded&state=<code>` (code must be in REF_LABELS). |
 | Website | https://music-bot.checkleaked.com |
 | Support server | https://discord.gg/KwKwtasGZE (permanent invite) |
 | Privacy policy | https://music-bot.checkleaked.com/privacy |
 | Terms | https://music-bot.checkleaked.com/terms |
 | Source | https://github.com/eduair94/music-bot |
 | Premium | Optional. Founder on Patreon ($3/month). Voting unlocks 24/7 and studio quality for 12 h. |
-| Permissions | No Administrator. View/Send/Embed/Attach/Read History/External Emojis in text; Connect/Speak/Voice Activity/Request to Speak in voice; Set Voice Channel Status. |
+| Permissions | 10 permissions, no Administrator or moderation. View/Send/Send in Threads/Embed/Read History in text; Connect/Speak/Voice Activity/Request to Speak in voice; Set Voice Channel Status. Each one explained at /install#permissions. |
 | Tags | Music, Radio, Spotify, YouTube, Lyrics, 24/7, Playlists, Multilingual |
 | Languages | 28: English, Spanish, Portuguese (BR), French, German, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Arabic, Persian, Japanese, Korean, Chinese (Simplified, Singapore, Traditional), Thai, Vietnamese, Indonesian, Czech, Bulgarian, Greek, Romanian, Swedish, Norwegian, Māori |
 
 ## Short descriptions
 
-- **≤ 140 chars (top.gg):** Hi-fi music with a button player: YouTube, Spotify, SoundCloud, Apple Music, Deezer. Autoplay radio, lyrics, effects, 24/7, 28 languages.
-- **≤ 191 chars (discordbotlist.com, botlist.me):** Hi-fi music bot with a button player that never expires. Play YouTube, Spotify, SoundCloud, Apple Music and Deezer, with live search, autoplay radio, lyrics, effects, playlists and 24/7.
+- **≤ 140 chars (top.gg):** Hi-fi music with a button player: YouTube, Spotify, Apple Music, Deezer. Spotify charts of 72 countries, lyrics, 24/7.
+- **≤ 191 chars (discordbotlist.com, botlist.me):** Hi-fi music bot with a button player. YouTube, Spotify, SoundCloud, Apple Music, Deezer; today's Spotify Top 50 of 72 countries; song stats, lyrics, 24/7.
 - **≤ 200 chars (discords.com):** Same as above.
 
 ## Long description (Markdown)
@@ -37,12 +37,16 @@ Join a voice channel and type **/play**. Results show up while you type, so you 
 
 ## Play anything
 - **YouTube & YouTube Music**: songs, live streams and whole playlists
-- **Spotify**: tracks, albums and playlists
-- **SoundCloud**, **Apple Music** and **Deezer** links
+- **Spotify**: tracks, albums and playlists, played as the official album audio (matched on YouTube Music, same length)
+- **SoundCloud**, **Apple Music** and **Deezer** links, with their cover art on the player
 - Audio files: right-click any message with a link or file → *Apps → Play in voice channel*
 
 ## A player you can actually use
 Every song gets a live player card with buttons: previous, pause, skip, stop, loop, shuffle, volume, autoplay, queue, lyrics and save-to-DMs. The buttons keep working for as long as the music plays, with no timeouts. The voice channel's status shows what's playing.
+
+## Spotify charts and song stats
+- **/charts** plays today's Spotify **Top 50** (up to 100) or **Viral 50** of any of 72 countries, or Global. It picks your country from your Discord language
+- **/songinfo** shows a song's Spotify plays, the artist's monthly listeners and world rank, BPM, key, writers, producers and next concert
 
 ## Never runs out
 - **Autoplay** queues related songs when your queue ends (from the YouTube mix of the last song)
@@ -65,7 +69,7 @@ Support: https://discord.gg/KwKwtasGZE · Website: https://music-bot.checkleaked
 
 ## Plain-sentence description (bots.ondiscord.xyz forbids lists and pipes)
 
-Bypass is a music bot that plays YouTube, Spotify, SoundCloud, Apple Music and Deezer in your voice channel with a button player that keeps working all session. Search results appear while you type in /play, autoplay keeps related songs going when the queue ends, and /radio starts an endless station from one song. It shows lyrics, applies effects such as bass boost and nightcore, saves playlists, and can stay in your channel around the clock. Server admins can set a DJ role, allowed channels and limits, and every member sees the bot in their own language, with 28 to choose from.
+Bypass is a music bot that plays YouTube, Spotify, SoundCloud, Apple Music and Deezer in your voice channel with a button player that keeps working all session. Search results appear while you type in /play, autoplay keeps related songs going when the queue ends, and /radio starts an endless station from one song. The /charts command plays today's Spotify Top 50 or Viral 50 of 72 countries, and /songinfo shows a song's Spotify plays, tempo, key and credits. It shows lyrics, applies effects such as bass boost and nightcore, saves playlists, and can stay in your channel around the clock. Server admins can set a DJ role, allowed channels and limits, and every member sees the bot in their own language, with 28 to choose from.
 
 ## Reviewer note
 
@@ -82,11 +86,29 @@ Support invite switched to discord.gg/KwKwtasGZE (lands in #welcome) on top.gg, 
 | discord.bots.gg | Listed; copy updated | API key set, stats posting (200) |
 | botlist.me | Submitted 2026-11-26, in review queue (~1 day). Owner joined their server (required) | Token after approval |
 | voidbots.net | Submitted, pending review. Owner joined their server (required; leaving removes the bot) | Token + webhook after approval |
-| discordlist.gg | Submitted (API answered 200); the page appears after approval | Token after approval |
+| discordlist.gg | Approved, live at https://discordlist.gg/bot/1315125264786653225. Stats: DISCORDLISTGG_TOKEN in prod .env since 2026-11-29 (PUT guilds 200). Invite: the edit form only accepts discord.com links, so since 2026-11-29 it is the raw OAuth URL plus `response_type=code&redirect_uri=https%3A%2F%2Fmusic-bot.checkleaked.com%2Finvite%2Fadded&state=discordlistgg` (redirect registered in the Developer Portal; a0c3e4e) | Joins attributed as discordlistgg via the exact guild id |
 | radarcord.net | Submitted, "Not Approved" (pending review). Owner joined their server | Token after approval |
 | bots.ondiscord.xyz | Closed: "Submissions are currently closed, you may only resubmit bots" | — |
 | discords.com | Broken on their side: `/bots/api/bot/<id>/actions/check` answers `no_matches` for every unlisted bot (tested with other well-known bots) | Retry when they fix it |
 | discord.place | Submitted 2026-11-26 from the owner's Chrome (POST → 200; average approval ~5.5 h). Owner joined their server (required) | API key after approval; the bot posts at most once per 6 h |
+
+### Round 2 (2026-11-29)
+
+Ownership checks on these sites read a code from the app's Description (About Me, max 400 chars). Codes were added through the Discord API (`PATCH /applications/@me` with the bot token) and removed right after each check; the description is back to its normal text.
+
+| Site | State | Notes |
+|---|---|---|
+| botboard.gg | **Live** (no review queue): https://www.botboard.gg/bots/bypass-hi-fi-music-bot | Ranked by a health score, not votes. Invite `ref=botboard`. Stats API not wired yet. |
+| discordforge.org | Submitted, manual review 1–7 days | Invite is generated from permissions (exact 10 perms, 281754186370048), so no `ref=`; website has `utm_source=discordforge`. Has vote webhooks + stats API (not wired). |
+| justdiscord.org | Bot **and** support server submitted, both "waiting for a moderator" | Owner joined their server (required). Their bot "JD" was added to the support server with Create Invite only (it makes the listing invite). Link the support server to the bot listing once both are live. |
+| discordextremelist.xyz | Submitted (page exists, pending) | Joined their server via OAuth (`guilds.join`). Marked "uses AI" for /ai. "Manage Token" on the bot page for stats. |
+| thediscordlist.com | Submitted, in review queue | Owner joined their server (required). Tags #spotify #youtube, category Music. |
+| alternativeto.net | Submitted (free queue: "several thousand apps, may not be reviewed for a long time"); listed as an alternative to Rythm, Jockie Music, Vocard, Chip Bot | Account airaudoeduardo (Google sign-in). Priority review is paid; not bought. |
+| voidbots.net | Still "not verified" by their team; invite changed to `ref=voidbots`, website added | Vote webhook form is ready (needs `VOIDBOTS_WEBHOOK_SECRET` in dashboard `.env`). |
+| disboard.org | Support server form filled, **blocked**: Cloudflare challenges every POST from the automated browser | Owner submits by hand: English, tags music, music-bot, bot-support, discord-bot, community. Bump with `/bump` every 2 h, no auto-bump. |
+| saashub.com | Submitted 2026-11-29, **verified** (status ACTIVE, re-verify quarterly), free queue "one week to a few months" | Account admin@checkleaked.cc (login link mail → shellixs750). Competitors: Fredboat, Vexera, Hydra Bot, Groovy Bot, Rhythm Bot, BMO, MusicBot4You, AMP Music. Pricing freemium ($3/mo), description, status page, logo and 3 screenshots (home, commands, compare) set. |
+
+Contact address for listings: **bypass@checkleaked.com** (Cloudflare Email Routing → shellixs750@gmail.com, since 2026-11-29; replaced the old Namecheap forwarding MX on checkleaked.com).
 
 ## Where to list it
 

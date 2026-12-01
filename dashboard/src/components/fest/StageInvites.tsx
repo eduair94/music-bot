@@ -341,6 +341,7 @@ export function StageInvites({ flow }: { flow: StageInviteFlow }) {
   return (
     <section
       aria-label="Missing stages"
+      data-tour="fleet.invite"
       className="relative mx-4 mb-3 grid gap-x-6 gap-y-3 rounded-[4px] border-[1.5px] border-dashed border-ink/50 bg-paper/50 p-3.5 pr-11 sm:mx-6 sm:p-4 sm:pr-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
     >
       <div className="min-w-0">

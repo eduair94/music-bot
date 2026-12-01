@@ -592,7 +592,7 @@ export class DashboardSyncService {
     let results: LiveTrack[] = [];
     if (/^https?:\/\//i.test(query)) {
       const found = await this.playerService?.search(query);
-      results = (found?.tracks ?? []).slice(0, 10).map(toLiveTrack);
+      results = (found?.tracks ?? []).slice(0, 10).map((t) => toLiveTrack(t));
     } else {
       const videos = await searchYouTube(query, 10).catch(() => null);
       if (!videos) return { ok: false, message: i18n.__("fleet.bus.searchFailed") };

@@ -79,6 +79,9 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     permissions: { type: Object, default: {} },
     // Rule per action group (shared/permissions.ts); null = derived from djRoleId.
     permissionConfig: { type: Schema.Types.Mixed, default: null },
+    // Last quick setup and its undo snapshot (shared/quickSetup.ts); written by
+    // the setup routes and the bot's /setup, never by PATCH.
+    quickSetup: { type: Schema.Types.Mixed, default: null },
     prefixes: { type: [String], default: ["!"] },
     mappings: { type: Object, default: {} },
 
