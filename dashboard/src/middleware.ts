@@ -1,14 +1,43 @@
-export { auth as middleware } from "@/auth";
+import { auth } from "@/auth";
+import { LOCALES } from "@/i18n/locales";
+import { routing } from "@/i18n/routing";
+import createIntlMiddleware from "next-intl/middleware";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+
+/**
+ * next-intl maps /x to the English route and /es/x to the Spanish one (and sends
+ * /en/x to /x). It never reads cookies or Accept-Language (routing.ts), so a URL
+ * always returns the same HTML.
+ */
+const intl = createIntlMiddleware(routing);
+
+/** API routes keep the session roll but have no locale segment. */
+const apiWithSession = auth(() => NextResponse.next());
+
+const LOCALE_SEGMENT = LOCALES.map((l) => l.replace("-", "\-")).join("|");
+
+/** Prerendered marketing pages (in any language) never read a session; they only need the locale routing. */
+const PUBLIC_PAGE = new RegExp(
+  `^(?:/(?:${LOCALE_SEGMENT}))?(?:/|/(?:login|commands|install|privacy|terms|invite|support|status|assistant|alternatives)(?:/.*)?)?$`,
+);
+
+export default function middleware(req: NextRequest, event: NextFetchEvent) {
+  const { pathname } = req.nextUrl;
+  if (pathname.startsWith("/api/")) return apiWithSession(req, event as never);
+  if (PUBLIC_PAGE.test(pathname)) return intl(req);
+  // Signed-in areas: Auth.js reads (and rolls) the session cookie, then the locale
+  // routing runs. It must use the ORIGINAL request: the copy Auth.js hands its
+  // callback has its origin swapped for AUTH_URL, and a rewrite to another origin
+  // becomes an external proxy request.
+  return auth(() => intl(req))(req, event as never);
+}
 
 export const config = {
   matcher: [
     /*
-     * Run the auth middleware on everything except:
-     * - api/auth (Auth.js routes), api/public (unauthenticated stats)
-     * - _next/static, _next/image, files with an extension (static assets)
-     * - login
-     * - public marketing pages (and /assistant, /alternatives), which are prerendered and never read a session
+     * Everything except Auth.js routes, public API, Next internals, files with an
+     * extension and the root-level metadata images (they live outside [locale]).
      */
-    "/((?!api/auth|api/public|_next/static|_next/image|favicon.ico|.*\\..*|login|commands|install|privacy|terms|invite|support|status|assistant|alternatives|opengraph-image|apple-icon|$).*)",
+    "/((?!api/auth|api/public|_next/static|_next/image|_vercel|opengraph-image|twitter-image|apple-icon|icon|manifest\.webmanifest|sitemap\.xml|robots\.txt|.*\..*).*)",
   ],
 };
