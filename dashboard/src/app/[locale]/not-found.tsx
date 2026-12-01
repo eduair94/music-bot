@@ -1,13 +1,14 @@
-"use client";
-
 import NotFoundView from "@/components/common/NotFoundView";
 import { routing } from "@/i18n/routing";
-import { useLocale, useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
 
-/** Client component: its copy comes from the [locale] layout's provider (see layout.tsx). */
-export default function NotFound() {
-  const t = useTranslations("notFound");
-  const locale = useLocale();
+/**
+ * Server component: the locale comes from the middleware's request header, so the
+ * 404 renders as full HTML in the visitor's language (no client-side fallback).
+ */
+export default async function NotFound() {
+  const locale = await getLocale();
+  const t = await getTranslations("notFound");
   return (
     <NotFoundView
       prefix={locale === routing.defaultLocale ? "" : `/${locale}`}
