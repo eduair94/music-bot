@@ -35,6 +35,8 @@ export function commandEvent(p: {
   ok: boolean;
   durationMs: number;
   error?: unknown;
+  /** Why a command that ran fine still did nothing for the user (see noteRefusal). */
+  refused?: string;
   now?: Date;
 }): CommandBotEvent {
   const ev: CommandBotEvent = {
@@ -49,7 +51,27 @@ export function commandEvent(p: {
   if (p.subcommand) ev.subcommand = p.subcommand;
   const msg = p.ok ? undefined : truncate(errorMessage(p.error), MAX_MESSAGE);
   if (msg) ev.error = msg;
+  const refused = truncate(p.refused, 60);
+  if (refused) ev.refused = refused;
   return ev;
+}
+
+/**
+ * Refusals a command answered itself ("join a voice channel first", "no
+ * results"): the command still succeeds, so without this the telemetry
+ * shows a working /play when the user got nothing. The command notes the
+ * code on its interaction; the router takes it for the command event.
+ */
+const refusals = new WeakMap<object, string>();
+
+export function noteRefusal(interaction: object, code: string): void {
+  refusals.set(interaction, code);
+}
+
+export function takeRefusal(interaction: object): string | undefined {
+  const code = refusals.get(interaction);
+  refusals.delete(interaction);
+  return code;
 }
 
 export function trackEvent(p: {

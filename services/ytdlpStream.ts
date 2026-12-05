@@ -133,8 +133,15 @@ export function openYtDlpStream(
     // `close` fires after stdout has been fully read, so every byte is already in the buffer.
     proc.on("close", (code) => {
       if (failed || closed) return;
-      if (code === 0) {
+      if (code === 0 && gotBytes) {
         buffered.end();
+        return;
+      }
+      // Exit 0 with nothing written (a "ytsearch1:" query with no hits) is a
+      // failure too: ending the stream would "finish" the song in 200 ms with
+      // no notice to the listener and no error in telemetry.
+      if (code === 0) {
+        fail(new Error("yt-dlp exited without any audio (no search result?)"));
         return;
       }
       const line = stderr.split("\n").find((l) => l.includes("ERROR"))?.trim() || `yt-dlp exited with code ${code}`;

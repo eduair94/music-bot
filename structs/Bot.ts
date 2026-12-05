@@ -34,7 +34,7 @@ import { isGuessGameRunning } from "../services/guessGame";
 import { logBuffer } from "../services/logBuffer";
 import { PatreonService } from "../services/patreon";
 import { syncGuildPresence, TelemetryService } from "../services/telemetry";
-import { commandEvent, errorEvent, guildEvent } from "../services/telemetry/events";
+import { commandEvent, errorEvent, guildEvent, takeRefusal } from "../services/telemetry/events";
 import { ttsService } from "../services/tts";
 import { configuredInstances, fleetMember } from "../shared/fleet";
 import { botInviteUrl } from "../shared/links";
@@ -738,7 +738,8 @@ export class Bot {
           command: interaction.commandName,
           subcommand,
           ok: true,
-          durationMs: Date.now() - startedAt
+          durationMs: Date.now() - startedAt,
+          refused: takeRefusal(interaction)
         })
       );
     } catch (error: any) {

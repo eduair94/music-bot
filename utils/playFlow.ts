@@ -20,6 +20,7 @@ import { i18n } from "./i18n";
 import { hasPremiumFeature } from "./premiumCheck";
 import { isChannelAllowedForInstance } from "../shared/permissions";
 import { canUse, denialMessage, permissionConfigFor } from "./permissions";
+import { noteRefusal } from "../services/telemetry/events";
 
 const V2 = MessageFlags.IsComponentsV2;
 
@@ -373,6 +374,7 @@ export async function runPlay(request: PlayRequest): Promise<PlayResult | null> 
     );
     return result;
   } catch (error) {
+    noteRefusal(interaction, error instanceof PlayRejection || error instanceof PlayError ? error.code : "error");
     // Instant refusals are always private and come before the reply is deferred.
     if (!accepted) {
       if (error instanceof PlayRejection) {

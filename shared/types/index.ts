@@ -848,6 +848,8 @@ export interface CommandBotEvent {
   ok: boolean;
   durationMs: number;
   error?: string;
+  /** Handled refusal code (ok stays true): "notInVoice", "noResults", a PlayError code... */
+  refused?: string;
 }
 
 export interface TrackBotEvent {
@@ -900,6 +902,7 @@ export interface IBotEventRecord {
   ok?: boolean;
   durationMs?: number;
   error?: string;
+  refused?: string;
   event?: string;
   title?: string;
   author?: string;

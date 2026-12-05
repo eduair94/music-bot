@@ -23,6 +23,8 @@ const botEventSchema = new Schema<IBotEventRecord>(
     ok: Boolean,
     durationMs: Number,
     error: String,
+    // handled refusal (/play with no voice channel, no results...): ok stays true
+    refused: String,
     // track / guild
     event: String,
     title: String,

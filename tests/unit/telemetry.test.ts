@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildHeartbeat, cpuPercent, HeartbeatInput } from "../../services/telemetry/heartbeat";
-import { commandEvent, errorEvent, guildEvent, MAX_STACK, trackEvent, truncate } from "../../services/telemetry/events";
+import { commandEvent, errorEvent, guildEvent, MAX_STACK, noteRefusal, takeRefusal, trackEvent, truncate } from "../../services/telemetry/events";
 
 const base: HeartbeatInput = {
   id: "1",
@@ -66,6 +66,20 @@ describe("events", () => {
   it("captures the error message of a failed command", () => {
     const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: false, durationMs: 1, error: new Error("nope") });
     expect(ev.error).toBe("nope");
+  });
+
+  it("keeps why a handled command refused (e.g. /play with no voice channel)", () => {
+    const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, refused: "notInVoice" });
+    expect(ev).toMatchObject({ ok: true, refused: "notInVoice" });
+    expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1 }).refused).toBeUndefined();
+  });
+
+  it("hands a refusal noted on an interaction to its command event once", () => {
+    const interaction = {};
+    expect(takeRefusal(interaction)).toBeUndefined();
+    noteRefusal(interaction, "noResults");
+    expect(takeRefusal(interaction)).toBe("noResults");
+    expect(takeRefusal(interaction)).toBeUndefined();
   });
 
   it("shapes a track start", () => {

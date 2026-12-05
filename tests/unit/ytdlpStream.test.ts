@@ -95,6 +95,30 @@ describe("openYtDlpStream", () => {
     expect(calls).toHaveLength(1);
   });
 
+  it("treats a clean exit with no audio as a failure and retries with the defaults", async () => {
+    // A "ytsearch1:" query with no hits exits 0 and writes nothing: the song
+    // must not "finish" in 200 ms without a word to the listener.
+    const { procs, calls, spawn } = setup();
+    const out = openYtDlpStream("ytsearch1:Artist - Song audio", { cookies: false, playerClient: FAST_PLAYER_CLIENTS, highWaterMark: 1024 }, spawn);
+    const result = collect(out);
+    finish(procs[0], 0);
+    await new Promise((r) => setTimeout(r, 5));
+    expect(calls).toHaveLength(2);
+    procs[1].stdout.write("audio");
+    finish(procs[1], 0);
+    expect(await result).toEqual({ data: "audio", error: null });
+  });
+
+  it("errors when no attempt produced any audio, even with exit code 0", async () => {
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream("ytsearch1:Artist - Song audio", { cookies: false, playerClient: FAST_PLAYER_CLIENTS, highWaterMark: 1024 }, spawn);
+    const result = collect(out);
+    finish(procs[0], 0);
+    await new Promise((r) => setTimeout(r, 5));
+    finish(procs[1], 0);
+    expect((await result).error?.message).toMatch(/without any audio/i);
+  });
+
   it("errors when every attempt fails", async () => {
     const { procs, spawn } = setup();
     const out = openYtDlpStream(URL, { cookies: false, playerClient: FAST_PLAYER_CLIENTS, highWaterMark: 1024 }, spawn);
