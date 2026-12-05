@@ -712,8 +712,8 @@
       "metal": "Metal",
       "jazz": "Caz",
       "classical": "Klasik",
-      "eighties": "80'ler hitleri",
-      "twothousands": "2000'ler hitleri",
+      "eighties": "80'lerin şarkıları",
+      "twothousands": "2000'lerin şarkıları",
       "kpop": "K-pop",
       "anime": "Anime",
       "reggae": "Reggae"
@@ -1996,9 +1996,9 @@
     "startDescription": "Sesli kanalında bir şarkı tahmin oyunu başlat",
     "stopDescription": "Şarkı tahmin oyununu durdur",
     "optionRounds": "Kaç şarkı tahmin edilecek (3-15, varsayılan 5)",
-    "optionGenre": "Hangi müzik çalınsın (varsayılan: popüler hitler)",
+    "optionGenre": "Hangi müzik çalınsın (varsayılan: popüler şarkılar)",
     "genre": {
-      "top": "Popüler hitler",
+      "top": "Popüler şarkılar",
       "pop": "Pop",
       "rock": "Rock",
       "hiphop": "Hip-hop",

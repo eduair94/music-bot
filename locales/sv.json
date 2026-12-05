@@ -320,7 +320,7 @@
     "result": "💾 Skickade **{title}** till dina DM!"
   },
   "autoplay": {
-    "description": "Växla autouppspelning (spelar liknande låtar när kön tar slut)",
+    "description": "Växla autouppspelning (spelar liknande låtar när kön är tom)",
     "errorNotQueue": "Det finns ingen aktiv kö.",
     "result": "🔄 Autouppspelning är nu {status}",
     "optionDefault": "Gör även detta till standard för den här servern (Hantera server)"

@@ -1736,7 +1736,7 @@
       "logChannel": "Canal de logs",
       "logDefault": "Padrão (#bot-commands)",
       "blacklist": "Lista negra",
-      "noBlacklist": "Nenhum usuário na lista negra",
+      "noBlacklist": "Nenhum usuário na lista de bloqueio",
       "premium": "Premium",
       "tier": "Nível",
       "expires": "Expira",

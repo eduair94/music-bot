@@ -946,37 +946,37 @@
     "footer": "Haz clic en los enlaces para descubrir más de este artista"
   },
   "blacklist": {
-    "description": "Gestiona los autores y títulos de la lista negra",
+    "description": "Gestiona los autores y títulos de la lista de bloqueo",
     "author": {
-      "description": "Añade un autor/artista a la lista negra",
-      "title": "🚫 Autor en la lista negra",
-      "exists": "El autor **{name}** ya está en la lista negra.",
-      "added": "El autor **{name}** se ha añadido a la lista negra. No se reproducirán canciones de este artista."
+      "description": "Añade un autor/artista a la lista de bloqueo",
+      "title": "🚫 Autor en la lista de bloqueo",
+      "exists": "El autor **{name}** ya está en la lista de bloqueo.",
+      "added": "El autor **{name}** se ha añadido a la lista de bloqueo. No se reproducirán canciones de este artista."
     },
     "title": {
-      "description": "Añade una palabra clave de título a la lista negra",
-      "addedTitle": "🚫 Título en la lista negra",
-      "exists": "La palabra clave **{keyword}** ya está en la lista negra.",
-      "added": "La palabra clave **{keyword}** se ha añadido a la lista negra. No se reproducirán canciones que la tengan en el título."
+      "description": "Añade una palabra clave de título a la lista de bloqueo",
+      "addedTitle": "🚫 Título en la lista de bloqueo",
+      "exists": "La palabra clave **{keyword}** ya está en la lista de bloqueo.",
+      "added": "La palabra clave **{keyword}** se ha añadido a la lista de bloqueo. No se reproducirán canciones que la tengan en el título."
     },
     "list": {
-      "description": "Ver todos los elementos de la lista negra",
+      "description": "Ver todos los elementos de la lista de bloqueo",
       "title": "📋 Lista negra",
-      "empty": "No hay elementos en la lista negra.",
-      "authors": "Autores en la lista negra",
-      "titles": "Palabras clave de título en la lista negra"
+      "empty": "No hay elementos en la lista de bloqueo.",
+      "authors": "Autores en la lista de bloqueo",
+      "titles": "Palabras clave de título en la lista de bloqueo"
     },
     "removeauthor": {
-      "description": "Quita un autor de la lista negra",
-      "title": "✅ Autor quitado de la lista negra",
-      "notfound": "El autor **{name}** no está en la lista negra.",
-      "removed": "El autor **{name}** se ha quitado de la lista negra."
+      "description": "Quita un autor de la lista de bloqueo",
+      "title": "✅ Autor quitado de la lista de bloqueo",
+      "notfound": "El autor **{name}** no está en la lista de bloqueo.",
+      "removed": "El autor **{name}** se ha quitado de la lista de bloqueo."
     },
     "removetitle": {
-      "description": "Quita una palabra clave de título de la lista negra",
-      "title": "✅ Título quitado de la lista negra",
-      "notfound": "La palabra clave **{keyword}** no está en la lista negra.",
-      "removed": "La palabra clave **{keyword}** se eliminó de la lista negra."
+      "description": "Quita una palabra clave de título de la lista de bloqueo",
+      "title": "✅ Título quitado de la lista de bloqueo",
+      "notfound": "La palabra clave **{keyword}** no está en la lista de bloqueo.",
+      "removed": "La palabra clave **{keyword}** se eliminó de la lista de bloqueo."
     }
   },
   "profile": {
@@ -1736,7 +1736,7 @@
       "logChannel": "Canal de registros",
       "logDefault": "Predeterminado (#bot-commands)",
       "blacklist": "Lista negra",
-      "noBlacklist": "No hay usuarios en la lista negra",
+      "noBlacklist": "No hay usuarios en la lista de bloqueo",
       "premium": "Premium",
       "tier": "Nivel",
       "expires": "Caduca",
@@ -1823,15 +1823,15 @@
       "disabled": "Se han desactivado los mensajes de registro."
     },
     "blacklist": {
-      "description": "Gestiona la lista negra de usuarios",
-      "optionAdd": "Añadir usuario a la lista negra",
-      "optionRemove": "Quitar usuario de la lista negra",
-      "title": "Usuarios en la lista negra",
-      "none": "No hay usuarios en la lista negra.",
-      "already": "{user} ya está en la lista negra.",
-      "added": "{user} ha sido añadido a la lista negra y no puede usar el bot.",
-      "notListed": "{user} no está en la lista negra.",
-      "removed": "{user} ha sido quitado de la lista negra."
+      "description": "Gestiona la lista de bloqueo de usuarios",
+      "optionAdd": "Añadir usuario a la lista de bloqueo",
+      "optionRemove": "Quitar usuario de la lista de bloqueo",
+      "title": "Usuarios en la lista de bloqueo",
+      "none": "No hay usuarios en la lista de bloqueo.",
+      "already": "{user} ya está en la lista de bloqueo.",
+      "added": "{user} ha sido añadido a la lista de bloqueo y no puede usar el bot.",
+      "notListed": "{user} no está en la lista de bloqueo.",
+      "removed": "{user} ha sido quitado de la lista de bloqueo."
     },
     "language": {
       "description": "Configura el idioma del bot para este servidor",

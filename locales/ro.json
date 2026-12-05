@@ -243,7 +243,7 @@
     "queueFull": "Coada e plină! Sunt permise maximum {max} melodii.",
     "invalidFileType": "Tip de fișier invalid. Formate acceptate: {formats}",
     "fileTooLarge": "Fișierul e prea mare ({size}MB). Dimensiunea maximă este {max}MB.",
-    "optionToggle": "Pornit sau oprit (implicit: comută)",
+    "optionToggle": "Activat sau dezactivat (implicit: comută)",
     "requestedBy": "Cerut de {user}",
     "yes": "Da",
     "no": "Nu",
@@ -687,8 +687,8 @@
     "noQueue": "Nu rulează nicio piesă pe care să se bazeze radioul.",
     "success": "📻 Am pornit radioul bazat pe **{title}**",
     "error": "Nu am putut porni radioul. Te rog încearcă din nou.",
-    "description": "Radio nesfârșit pornind de la o melodie, un post de gen sau un prompt pentru AI DJ",
-    "optionSong": "Melodia sau artistul de la care pornești",
+    "description": "Radio nesfârșit plecând de la o melodie, un post de gen sau un prompt pentru AI DJ",
+    "optionSong": "Melodia sau artistul de la care începi",
     "optionStation": "Un post de gen",
     "optionPrompt": "AI DJ: descrie muzica (ex. jazz pentru o noapte ploioasă)",
     "pickOne": "Alege doar una: o melodie, un post sau un prompt.",
@@ -1508,7 +1508,7 @@
       "error": "A apărut o eroare la sincronizarea datelor Patreon. Încearcă din nou mai târziu."
     },
     "info": {
-      "description": "Află despre beneficiile Patreon și cum să-ți conectezi contul",
+      "description": "Află despre beneficiile Patreon și conectarea contului",
       "title": "Beneficii Patreon",
       "intro": "Susține-ne pe Patreon ca să deblochezi beneficii exclusive!",
       "benefits": "Beneficii Premium",
@@ -1994,7 +1994,7 @@
   },
   "guess": {
     "description": "Ghicește melodia din fragmente de 30 de secunde, cu prietenii pe voice",
-    "startDescription": "Pornește un joc de ghicit melodia în canalul tău de voce",
+    "startDescription": "Începe un joc de ghicit melodia în canalul tău de voce",
     "stopDescription": "Oprește jocul de ghicit melodia",
     "optionRounds": "Câte melodii de ghicit (3-15, implicit 5)",
     "optionGenre": "Ce muzică să pun (implicit: hituri de top)",
