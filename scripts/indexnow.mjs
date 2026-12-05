@@ -11,7 +11,7 @@
  * https://<host>/<key>.txt, which dashboard/public/<key>.txt serves.
  */
 
-const SITE = process.env.SITE_URL || "https://music-bot.checkleaked.com";
+const SITE = process.env.SITE_URL || "https://bypassmusicbot.com";
 const KEY = "05ca3d8ae44bbe2e7183e7359f2d8141";
 const prefix = process.argv[2];
 

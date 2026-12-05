@@ -14,7 +14,7 @@ describe("purgeRequest", () => {
     expect(req?.url).toBe("https://api.cloudflare.com/client/v4/zones/zone1/purge_cache");
     expect(req?.init.method).toBe("POST");
     expect((req?.init.headers as Record<string, string>).Authorization).toBe("Bearer tok");
-    expect(JSON.parse(String(req?.init.body))).toEqual({ hosts: ["music-bot.checkleaked.com"] });
+    expect(JSON.parse(String(req?.init.body))).toEqual({ hosts: ["bypassmusicbot.com"] });
   });
 
   it("honours a host override", () => {

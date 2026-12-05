@@ -83,7 +83,7 @@ Since 2026-11-28 every Bypass instance runs a usage tracker (`services/usage/tra
 
 ## Invite attribution
 
-Every "Add to Discord" link goes through `https://music-bot.checkleaked.com/invite?ref=<code>`. The route logs the click (ref, UTMs, GA ids, country) to Redis and redirects to Discord. When the bot joins within 30 minutes of a click, that click is the source (`shared/growth.ts` → `pickAttribution`). At our volume the time match is reliable.
+Every "Add to Discord" link goes through `https://bypassmusicbot.com/invite?ref=<code>`. The route logs the click (ref, UTMs, GA ids, country) to Redis and redirects to Discord. When the bot joins within 30 minutes of a click, that click is the source (`shared/growth.ts` → `pickAttribution`). At our volume the time match is reliable.
 
 Ref codes (one spelling per source; full list with labels in `REF_LABELS`):
 
@@ -113,7 +113,7 @@ Links the bot posts to the website carry `utm_source=discord&utm_medium=bot&utm_
 
 ## Clarity configuration
 
-- Project *Bypass*, ID `zksruvm76b`, site `music-bot.checkleaked.com`, in the same Clarity account as the CheckLeaked and Shellix projects.
+- Project *Bypass*, ID `zksruvm76b`, site `bypassmusicbot.com`, in the same Clarity account as the CheckLeaked and Shellix projects.
 - Masking: **Balanced** (default). Form fields are masked; the dashboard also masks the logged-in user's name/avatar with `data-clarity-mask`.
 - Custom tags available for filtering: `page_group`, `internal`, `<event>_location`.
 - Exclude internal traffic in filters with `internal = 1`.

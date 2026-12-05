@@ -214,6 +214,6 @@ describe("pushPayloadFor", () => {
     const payload = pushPayloadFor([record(1), record(2)]);
     expect(payload.title).toBe("2 new releases");
     expect(payload.body).toContain("Release 1");
-    expect(payload.url).toBe("https://music-bot.checkleaked.com/releases");
+    expect(payload.url).toBe("https://bypassmusicbot.com/releases");
   });
 });

@@ -17,7 +17,7 @@ export const FOUNDER_PRICE_USD = 3;
 export const FOUNDER_SPOTS = 50;
 
 /** Public website (landing + dashboard). */
-export const SITE_URL = "https://music-bot.checkleaked.com";
+export const SITE_URL = "https://bypassmusicbot.com";
 
 /**
  * Our own Spotify scraper + YouTube download provider that powers track

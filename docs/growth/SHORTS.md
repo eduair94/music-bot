@@ -14,8 +14,8 @@ Six scripts of about 30 seconds, each a screen recording of real Discord and the
 ## Links (one per video, so `/admin` → Growth can judge each one)
 
 ```
-https://music-bot.checkleaked.com/?utm_source=youtube&utm_medium=video&utm_campaign=short-<slug>
-https://music-bot.checkleaked.com/?utm_source=tiktok&utm_medium=video&utm_campaign=short-<slug>
+https://bypassmusicbot.com/?utm_source=youtube&utm_medium=video&utm_campaign=short-<slug>
+https://bypassmusicbot.com/?utm_source=tiktok&utm_medium=video&utm_campaign=short-<slug>
 ```
 
 YouTube: put the link first in the description and in a pinned comment. TikTok: link in bio, and say "link in bio" in the last second. The first-touch cookie keeps the source when the viewer clicks *Add to Discord* later.
@@ -46,7 +46,7 @@ People search this every day; it's the evergreen one. Post it first.
 FredBoat was retired in June 2026 (source on `/alternatives/fredboat`). People with a dead bot in their member list search for a replacement.
 
 **Title:** FredBoat was retired. Here's a free replacement for your Discord
-**Description:** The FredBoat team retired the bot in June 2026. Bypass is a free Discord music bot: /play, buttons, lyrics, autoplay, radio. What happened + sources: https://music-bot.checkleaked.com/alternatives/fredboat [UTM link]
+**Description:** The FredBoat team retired the bot in June 2026. Bypass is a free Discord music bot: /play, buttons, lyrics, autoplay, radio. What happened + sources: https://bypassmusicbot.com/alternatives/fredboat [UTM link]
 
 | Time | Screen | Text on screen |
 |---|---|---|

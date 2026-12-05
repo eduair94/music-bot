@@ -70,7 +70,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     title: "Release alerts",
     items: [
       "**Follow your favorite artists with `/releases follow`** and Bypass DMs you when they drop a new album, single or EP.",
-      "**Browser alerts:** turn them on at music-bot.checkleaked.com/releases to get a notification even when Discord is closed.",
+      "**Browser alerts:** turn them on at bypassmusicbot.com/releases to get a notification even when Discord is closed.",
       "**Server release feed:** admins pick a channel (and an optional role to ping) with `/releasefeed channel`, then add artists with `/releasefeed follow`.",
       "Every alert has a 🎧 **Play** button. Press 🔔 **Follow artist** on the player card to follow whoever is playing.",
       "Choose what you hear about per artist: albums, singles & EPs, compilations or features. See it all in `/releases list` and `/releases latest`."

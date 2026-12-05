@@ -128,7 +128,7 @@ describe("buildFeedView", () => {
     expect(body).toContain("Artist 1");
     expect(body).toContain("Send Messages");
     expect(body).toContain("1/50");
-    expect(ids(json)).toContain("https://music-bot.checkleaked.com/servers/g1/releases");
+    expect(ids(json)).toContain("https://bypassmusicbot.com/servers/g1/releases");
   });
 
   it("without channel shows the setup hint, and paused feeds say so", async () => {

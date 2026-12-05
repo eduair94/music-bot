@@ -30,38 +30,38 @@
 
 ## Links
 
-- [Add Bypass to a Discord server](https://music-bot.checkleaked.com/invite?ref=llms): opens Discord's authorization screen
-- [Website](https://music-bot.checkleaked.com)
-- [Commands](https://music-bot.checkleaked.com/commands): every slash command with usage
-- [Install guide](https://music-bot.checkleaked.com/install): the three steps and what each permission is for
-- [Status](https://music-bot.checkleaked.com/status): live bot status
-- [Comparison](https://music-bot.checkleaked.com/compare): Bypass, Jockie Music, Uzox and Green-bot side by side, every claim linked to its source
-- [Alternatives](https://music-bot.checkleaked.com/alternatives): replacements for Rythm, Groovy, FredBoat and Hydra (bots that shut down or dropped music) and Bypass vs Jockie Music, with sources
+- [Add Bypass to a Discord server](https://bypassmusicbot.com/invite?ref=llms): opens Discord's authorization screen
+- [Website](https://bypassmusicbot.com)
+- [Commands](https://bypassmusicbot.com/commands): every slash command with usage
+- [Install guide](https://bypassmusicbot.com/install): the three steps and what each permission is for
+- [Status](https://bypassmusicbot.com/status): live bot status
+- [Comparison](https://bypassmusicbot.com/compare): Bypass, Jockie Music, Uzox and Green-bot side by side, every claim linked to its source
+- [Alternatives](https://bypassmusicbot.com/alternatives): replacements for Rythm, Groovy, FredBoat and Hydra (bots that shut down or dropped music) and Bypass vs Jockie Music, with sources
 - [Support server](https://discord.gg/KwKwtasGZE)
-- [Privacy policy](https://music-bot.checkleaked.com/privacy)
-- [Terms of service](https://music-bot.checkleaked.com/terms)
+- [Privacy policy](https://bypassmusicbot.com/privacy)
+- [Terms of service](https://bypassmusicbot.com/terms)
 - [Source code](https://github.com/eduair94/music-bot)
 
 ## Command guides
 
 One page per command with every option, examples, who can use it and its limits:
 
-- [/play](https://music-bot.checkleaked.com/commands/play)
-- [/search](https://music-bot.checkleaked.com/commands/search)
-- [/radio](https://music-bot.checkleaked.com/commands/radio)
-- [/lyrics](https://music-bot.checkleaked.com/commands/lyrics)
-- [/effects](https://music-bot.checkleaked.com/commands/effects)
-- [/247](https://music-bot.checkleaked.com/commands/247)
-- [/volume](https://music-bot.checkleaked.com/commands/volume)
-- [/queue](https://music-bot.checkleaked.com/commands/queue)
-- [/loop](https://music-bot.checkleaked.com/commands/loop)
-- [/shuffle](https://music-bot.checkleaked.com/commands/shuffle)
-- [/skip](https://music-bot.checkleaked.com/commands/skip)
-- [/voteskip](https://music-bot.checkleaked.com/commands/voteskip)
-- [/nowplaying](https://music-bot.checkleaked.com/commands/nowplaying)
-- [/autoplay](https://music-bot.checkleaked.com/commands/autoplay)
-- [/seek](https://music-bot.checkleaked.com/commands/seek)
-- [/play_file](https://music-bot.checkleaked.com/commands/play-file)
-- [/ai](https://music-bot.checkleaked.com/commands/ai)
-- [/guess](https://music-bot.checkleaked.com/commands/guess)
-- [/history](https://music-bot.checkleaked.com/commands/history)
+- [/play](https://bypassmusicbot.com/commands/play)
+- [/search](https://bypassmusicbot.com/commands/search)
+- [/radio](https://bypassmusicbot.com/commands/radio)
+- [/lyrics](https://bypassmusicbot.com/commands/lyrics)
+- [/effects](https://bypassmusicbot.com/commands/effects)
+- [/247](https://bypassmusicbot.com/commands/247)
+- [/volume](https://bypassmusicbot.com/commands/volume)
+- [/queue](https://bypassmusicbot.com/commands/queue)
+- [/loop](https://bypassmusicbot.com/commands/loop)
+- [/shuffle](https://bypassmusicbot.com/commands/shuffle)
+- [/skip](https://bypassmusicbot.com/commands/skip)
+- [/voteskip](https://bypassmusicbot.com/commands/voteskip)
+- [/nowplaying](https://bypassmusicbot.com/commands/nowplaying)
+- [/autoplay](https://bypassmusicbot.com/commands/autoplay)
+- [/seek](https://bypassmusicbot.com/commands/seek)
+- [/play_file](https://bypassmusicbot.com/commands/play-file)
+- [/ai](https://bypassmusicbot.com/commands/ai)
+- [/guess](https://bypassmusicbot.com/commands/guess)
+- [/history](https://bypassmusicbot.com/commands/history)

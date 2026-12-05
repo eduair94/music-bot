@@ -37,7 +37,7 @@ const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const CACHE_MAX = 500;
 
 const LRCLIB = "https://lrclib.net/api";
-const LRCLIB_HEADERS = { "User-Agent": "BypassMusicBot/1.0 (+https://music-bot.checkleaked.com)" };
+const LRCLIB_HEADERS = { "User-Agent": "BypassMusicBot/1.0 (+https://bypassmusicbot.com)" };
 
 interface LrclibHit {
   trackName?: string;

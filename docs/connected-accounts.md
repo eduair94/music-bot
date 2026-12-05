@@ -29,7 +29,7 @@ Users connect their own Spotify and YouTube accounts on the dashboard, under
 
 Redirect URIs come from the dashboard's public site URL (`SITE_URL` in
 `dashboard/src/lib/site.ts`: `NEXT_PUBLIC_SITE_URL`, which defaults to
-`https://music-bot.checkleaked.com`), never from `NEXTAUTH_URL`. Next.js
+`https://bypassmusicbot.com`), never from `NEXTAUTH_URL`. Next.js
 inlines `NEXT_PUBLIC_*` values at build time.
 
 ## Owner setup
@@ -51,7 +51,7 @@ user has to connect again.
    one behind `DP_SPOTIFY_CLIENT_ID`; adding a redirect URI doesn't affect the
    bot's existing client-credentials search. Tick **Web API**.
 2. Under **Redirect URIs**, add exactly:
-   `https://music-bot.checkleaked.com/api/connect/spotify/callback`
+   `https://bypassmusicbot.com/api/connect/spotify/callback`
 3. Copy the Client ID and Client secret into `SPOTIFY_OAUTH_CLIENT_ID` and
    `SPOTIFY_OAUTH_CLIENT_SECRET`. If those are unset, the code uses
    `DP_SPOTIFY_CLIENT_ID` and `DP_SPOTIFY_CLIENT_SECRET` instead.
@@ -80,15 +80,15 @@ Scopes requested: `playlist-read-private`, `playlist-read-collaborative`,
 2. Set up the **OAuth consent screen** (Google Auth Platform):
    - User type: **External**.
    - App name "Bypass", a support email, home page
-     `https://music-bot.checkleaked.com`, privacy policy
-     `https://music-bot.checkleaked.com/privacy`, terms
-     `https://music-bot.checkleaked.com/terms`, authorized domain
+     `https://bypassmusicbot.com`, privacy policy
+     `https://bypassmusicbot.com/privacy`, terms
+     `https://bypassmusicbot.com/terms`, authorized domain
      `checkleaked.com`.
    - **Data access**: add the scope
      `https://www.googleapis.com/auth/youtube.readonly`.
 3. Go to **Credentials → Create credentials → OAuth client ID** and choose
    type **Web application**. Under **Authorized redirect URIs**, add exactly:
-   `https://music-bot.checkleaked.com/api/connect/youtube/callback`
+   `https://bypassmusicbot.com/api/connect/youtube/callback`
 4. Copy the client ID and secret into `GOOGLE_OAUTH_CLIENT_ID` and
    `GOOGLE_OAUTH_CLIENT_SECRET`.
 5. Publishing status and verification:

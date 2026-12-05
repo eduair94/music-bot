@@ -3,6 +3,7 @@ import express, { Express, Request, Response } from "express";
 import path from "path";
 import { config } from "../utils/config";
 import { PatreonService } from "./patreon";
+import { SITE_URL } from "../shared/links";
 
 /**
  * @deprecated The webhook server is now optional. Webhooks can be handled by the
@@ -17,7 +18,7 @@ import { PatreonService } from "./patreon";
  */
 
 const DEFAULT_PORT = 4123;
-const WEBHOOK_BASE_URL = "https://music-bot.checkleaked.com";
+const WEBHOOK_BASE_URL = SITE_URL;
 
 /**
  * WebhookServer - Express server for handling Patreon webhooks

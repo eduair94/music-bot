@@ -4,7 +4,7 @@ import { CONSENT_COUNTRIES, countryRequiresConsent, isExcludedPath, pageGroup, t
 import { analyticsUserHash } from "./identity";
 import { clarityScript, ENGAGE_FALLBACK_MS, gtagInitScript, whenEngaged } from "./scripts";
 
-const ORIGIN = "https://music-bot.checkleaked.com";
+const ORIGIN = "https://bypassmusicbot.com";
 const at = (href: string) => classifyUrl(new URL(href, `${ORIGIN}/`), ORIGIN);
 
 describe("classifyUrl", () => {

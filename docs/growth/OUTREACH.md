@@ -10,8 +10,8 @@ Before posting anywhere:
 
 ## Reddit: "I built" post
 
-Link: `https://music-bot.checkleaked.com/?utm_source=reddit&utm_medium=social&utm_campaign=built-post`
-Invite (if the sub allows direct links): `https://music-bot.checkleaked.com/invite?ref=reddit`
+Link: `https://bypassmusicbot.com/?utm_source=reddit&utm_medium=social&utm_campaign=built-post`
+Invite (if the sub allows direct links): `https://bypassmusicbot.com/invite?ref=reddit`
 
 **Title:** I built an open-source Discord music bot with a live web player for each bot in your server
 
@@ -34,7 +34,7 @@ Adjust the first line to your own voice; the list is the factual part.
 
 ## Partner servers
 
-For mid-size music, gaming or study communities (roughly 200–5,000 members) that already have a music bot. Make one link per partner: `https://music-bot.checkleaked.com/invite?ref=partner-<name>` (lowercase, hyphens, e.g. `partner-lofi-lounge`). Their joins and first songs show up under that code in `/admin` → Growth.
+For mid-size music, gaming or study communities (roughly 200–5,000 members) that already have a music bot. Make one link per partner: `https://bypassmusicbot.com/invite?ref=partner-<name>` (lowercase, hyphens, e.g. `partner-lofi-lounge`). Their joins and first songs show up under that code in `/admin` → Growth.
 
 **DM to the server owner or admin:**
 

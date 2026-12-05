@@ -10,7 +10,9 @@
  * CLOUDFLARE_ZONE_ID; without them it does nothing.
  */
 
-const DEFAULT_HOST = "music-bot.checkleaked.com";
+import { SITE_URL as PUBLIC_SITE_URL } from "../../../shared/links";
+
+const DEFAULT_HOST = new URL(PUBLIC_SITE_URL).host;
 
 export type PurgeEnv = Record<string, string | undefined> & {
   CLOUDFLARE_PURGE_TOKEN?: string;

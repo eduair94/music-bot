@@ -23,12 +23,12 @@ Read `DATA_JSON`. Then collect, for the last 7 days and the 7 before:
   `add_bot_click`, `support_click`, `premium_click`, `vote_click`, `bot_added`,
   `first_play`); `country`. Internal (owner) traffic is filtered out by GA.
 - **Microsoft Clarity** (MCP `microsoft-clarity`, project `zksruvm76b` =
-  music-bot.checkleaked.com; the API only covers the last 3 days): sessions,
+  bypassmusicbot.com; the API only covers the last 3 days): sessions,
   dead clicks, rage clicks, quick backs, scroll depth, top pages, devices.
   Watch up to 5 recent session recordings if the tool allows, focusing on
   /, /install and /commands, and note what visitors did.
-- **Search Console** (Composio; property `sc-domain:checkleaked.com`, filter
-  pages containing `music-bot.checkleaked.com`): clicks, impressions, CTR,
+- **Search Console** (Composio; property `sc-domain:bypassmusicbot.com`, filter
+  pages containing `bypassmusicbot.com`): clicks, impressions, CTR,
   position, top queries and pages. Skip with a note if not connected.
 - **Bot lists**: `BOT_LISTING.md` lists sites with pending reviews. Fetch each
   listing URL (curl) and note any whose state changed (approved, rejected,

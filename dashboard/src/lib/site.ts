@@ -3,7 +3,7 @@
  * used across metadata, structured data, and landing components.
  */
 
-import { SUPPORT_INVITE_URL } from "../../../shared/links";
+import { SITE_URL as PUBLIC_SITE_URL, SUPPORT_INVITE_URL } from "../../../shared/links";
 
 export const SITE_NAME = "Bypass";
 
@@ -13,7 +13,7 @@ export const SITE_NAME = "Bypass";
  * leak into prerendered metadata.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://music-bot.checkleaked.com"
+  process.env.NEXT_PUBLIC_SITE_URL || PUBLIC_SITE_URL
 ).replace(/\/+$/, "");
 
 export const SITE_TAGLINE = "Studio-Grade Discord Music Bot";

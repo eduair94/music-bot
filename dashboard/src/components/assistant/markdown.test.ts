@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseMarkdown, safeHref, type MdInline } from "./markdown";
 
-const O = "https://music-bot.checkleaked.com";
+const O = "https://bypassmusicbot.com";
 
 describe("safeHref", () => {
   it.each(["javascript:alert(1)", "/\\evil.com", "//evil.com", "https://evil.com", `${O}/install`, "data:text/html,x", " /install"])("refuses %s", (h) =>

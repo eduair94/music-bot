@@ -11,11 +11,11 @@ Everything needed to list **Bypass Hi-Fi Music Bot** on bot directories. Every c
 | Prefix | `/` (slash commands only; no message prefix) |
 | Help command | `/help` |
 | Library | discord.js (TypeScript) |
-| Invite URL | `https://music-bot.checkleaked.com/invite?ref=<site code>` — one code per site so joins are attributed (top.gg `topgg`, discordbotlist.com `discordbotlist`, discord.bots.gg `discordbotsgg`, botlist.me `botlistme`, voidbots.net `voidbots`, discordlist.gg `discordlistgg`, discord.place `discordplace`, radarcord.net `radarcord`). See docs/growth/README.md. Lists that only accept a discord.com link: add `&integration_type=0&response_type=code&redirect_uri=https%3A%2F%2Fmusic-bot.checkleaked.com%2Finvite%2Fadded&state=<code>` (code must be in REF_LABELS). |
-| Website | https://music-bot.checkleaked.com |
+| Invite URL | `https://bypassmusicbot.com/invite?ref=<site code>` — one code per site so joins are attributed (top.gg `topgg`, discordbotlist.com `discordbotlist`, discord.bots.gg `discordbotsgg`, botlist.me `botlistme`, voidbots.net `voidbots`, discordlist.gg `discordlistgg`, discord.place `discordplace`, radarcord.net `radarcord`). See docs/growth/README.md. Lists that only accept a discord.com link: add `&integration_type=0&response_type=code&redirect_uri=https%3A%2F%2Fbypassmusicbot.com%2Finvite%2Fadded&state=<code>` (code must be in REF_LABELS). |
+| Website | https://bypassmusicbot.com |
 | Support server | https://discord.gg/KwKwtasGZE (permanent invite) |
-| Privacy policy | https://music-bot.checkleaked.com/privacy |
-| Terms | https://music-bot.checkleaked.com/terms |
+| Privacy policy | https://bypassmusicbot.com/privacy |
+| Terms | https://bypassmusicbot.com/terms |
 | Source | https://github.com/eduair94/music-bot |
 | Premium | Optional. Founder on Patreon ($3/month). Voting unlocks 24/7 and studio quality for 12 h. |
 | Permissions | 10 permissions, no Administrator or moderation. View/Send/Send in Threads/Embed/Read History in text; Connect/Speak/Voice Activity/Request to Speak in voice; Set Voice Channel Status. Each one explained at /install#permissions. |
@@ -64,7 +64,7 @@ Every song gets a live player card with buttons: previous, pause, skip, stop, lo
 ## Free, with optional perks
 Everything above is free. Voting unlocks 24/7 mode and studio quality for 12 hours. Founder supporters ($3/month on Patreon) keep them permanently.
 
-Support: https://discord.gg/KwKwtasGZE · Website: https://music-bot.checkleaked.com
+Support: https://discord.gg/KwKwtasGZE · Website: https://bypassmusicbot.com
 ```
 
 ## Plain-sentence description (bots.ondiscord.xyz forbids lists and pipes)
@@ -86,7 +86,7 @@ Support invite switched to discord.gg/KwKwtasGZE (lands in #welcome) on top.gg, 
 | discord.bots.gg | Listed; copy updated | API key set, stats posting (200) |
 | botlist.me | Submitted 2026-11-26, in review queue (~1 day). Owner joined their server (required) | Token after approval |
 | voidbots.net | Submitted, pending review. Owner joined their server (required; leaving removes the bot) | Token + webhook after approval |
-| discordlist.gg | Approved, live at https://discordlist.gg/bot/1315125264786653225. Stats: DISCORDLISTGG_TOKEN in prod .env since 2026-11-29 (PUT guilds 200). Invite: the edit form only accepts discord.com links, so since 2026-11-29 it is the raw OAuth URL plus `response_type=code&redirect_uri=https%3A%2F%2Fmusic-bot.checkleaked.com%2Finvite%2Fadded&state=discordlistgg` (redirect registered in the Developer Portal; a0c3e4e) | Joins attributed as discordlistgg via the exact guild id |
+| discordlist.gg | Approved, live at https://discordlist.gg/bot/1315125264786653225. Stats: DISCORDLISTGG_TOKEN in prod .env since 2026-11-29 (PUT guilds 200). Invite: the edit form only accepts discord.com links, so since 2026-11-29 it is the raw OAuth URL plus `response_type=code&redirect_uri=https%3A%2F%2Fbypassmusicbot.com%2Finvite%2Fadded&state=discordlistgg` (redirect registered in the Developer Portal; a0c3e4e) | Joins attributed as discordlistgg via the exact guild id |
 | radarcord.net | Submitted, "Not Approved" (pending review). Owner joined their server | Token after approval |
 | bots.ondiscord.xyz | Closed: "Submissions are currently closed, you may only resubmit bots" | — |
 | discords.com | Broken on their side: `/bots/api/bot/<id>/actions/check` answers `no_matches` for every unlisted bot (tested with other well-known bots) | Retry when they fix it |
@@ -133,7 +133,7 @@ Approval needs an owner login on each site. Order by reach:
 
 1. Put each site's API token in the **bot** `.env` (names above). The bot posts the server count every 30 minutes and syncs its command list to top.gg and discordbotlist.com.
 2. Put each webhook secret in the **dashboard** `.env`. Vote webhook URLs:
-   - top.gg: `https://music-bot.checkleaked.com/api/webhooks/vote/topgg` (v1 signed webhooks and the legacy secret both work)
+   - top.gg: `https://bypassmusicbot.com/api/webhooks/vote/topgg` (v1 signed webhooks and the legacy secret both work)
    - discordbotlist.com: `.../api/webhooks/vote/discordbotlist`
    - discords.com: `.../api/webhooks/vote/discords`
    - botlist.me: `.../api/webhooks/vote/botlistme`

@@ -20,7 +20,7 @@ const DESCRIPTION = [
     "Speaks 28 languages.",
   "",
   "Support: discord.gg/KwKwtasGZE",
-  "Website: music-bot.checkleaked.com"
+  "Website: bypassmusicbot.com"
 ].join("\n");
 
 const TAGS = ["music", "24/7", "spotify", "lyrics", "playlists"];

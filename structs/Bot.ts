@@ -495,7 +495,7 @@ export class Bot {
     // Fleet instances register no commands: /play is typed to Bypass, which
     // sends one of them when it is already busy in another channel.
     const state = isPrimary
-      ? "🎶 /play · /help · music-bot.checkleaked.com"
+      ? "🎶 /play · /help · bypassmusicbot.com"
       : isLinked
         ? "🎶 /play · /help"
         : "🎶 Extra stage: /play with Bypass in another voice channel";

@@ -7,7 +7,7 @@ export default {
     .setDescription(i18n.__("support.description")),
   cooldown: 5,
   async execute(interaction: CommandInteraction) {
-    const supportUrl = process.env.SUPPORT_SERVER || "https://music-bot.checkleaked.com/support";
+    const supportUrl = process.env.SUPPORT_SERVER || "https://bypassmusicbot.com/support";
     
     const embed = new EmbedBuilder()
       .setTitle("Support Server")

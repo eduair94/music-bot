@@ -1,5 +1,6 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, CommandInteraction, EmbedBuilder, SlashCommandBuilder } from "discord.js";
 import { i18n } from "../utils/i18n";
+import { SITE_URL } from "../shared/links";
 
 export default {
   data: new SlashCommandBuilder()
@@ -7,7 +8,7 @@ export default {
     .setDescription(i18n.__("dashboard.description")),
   cooldown: 5,
   async execute(interaction: CommandInteraction) {
-    const dashboardUrl = process.env.DASHBOARD_URL || "https://music-bot.checkleaked.com";
+    const dashboardUrl = process.env.DASHBOARD_URL || SITE_URL;
     
     const embed = new EmbedBuilder()
       .setTitle(`🎛️ ${i18n.__("dashboard.title")}`)

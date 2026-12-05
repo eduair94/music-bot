@@ -2820,7 +2820,7 @@
       },
       "cookies": {
         "heading": "8. 网站分析与 Cookie",
-        "intro": "本网站（music-bot.checkleaked.com，包括控制面板）使用两种分析工具，以了解哪些页面帮助人们发现并使用 Bypass。Discord 中的机器人不使用这些工具。网站所有者的访问会被标记，并从报告中排除。",
+        "intro": "本网站（bypassmusicbot.com，包括控制面板）使用两种分析工具，以了解哪些页面帮助人们发现并使用 Bypass。Discord 中的机器人不使用这些工具。网站所有者的访问会被标记，并从报告中排除。",
         "ga": "<b>Google Analytics 4：</b>你访问的页面、对关键链接的点击（添加到 Discord、支持服务器、Patreon、机器人列表投票）、你的设备和浏览器，以及你的大致位置。Google Analytics 4 不存储 IP 地址。Cookie：<code>_ga</code> 和 <code>_ga_'<'id></code>，最长保留 2 年。当你登录控制面板时，我们还会发送一个由你的账户派生的随机代码，以便你多台设备的访问计为同一人；该代码绝不是你的 Discord ID、名称或邮箱。详见 <link>Google 隐私政策</link>。",
         "clarity": "<b>Microsoft Clarity：</b>网站使用情况的会话回放和热图（滚动、点击、指针移动位置）。在表单字段中输入的文字会被遮蔽，已登录用户的名称和头像也会被遮蔽。Cookie：<code>_clck</code>（1 年）、<code>_clsk</code>（1 天）和 <code>CLID</code>（1 年，位于 Clarity 自己的域名下）。详见 <link>Microsoft 隐私声明</link>。",
         "firstTouch": "<b>首次访问 Cookie <code>bp_ft</code>（90 天）：</b>记录您最初的来源（推广标签或引导您访问本站的网站，以及您首次打开的页面），以便之后点击“添加到 Discord”时可归因于该来源。仅在允许分析时设置。",
