@@ -2568,7 +2568,7 @@
     },
     "opt": {
       "channel": "Textkanal för inlägg om nya släpp",
-      "role": "Roll att pinga vid varje inlägg (valfritt)",
+      "role": "Roll att nämna vid varje inlägg (valfritt)",
       "artist": "Artistnamn eller Spotify-artistlänk",
       "followed": "En artist i serverns flöde"
     },
