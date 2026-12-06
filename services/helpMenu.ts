@@ -8,10 +8,12 @@ import {
   StringSelectMenuBuilder
 } from "discord.js";
 import { CommandCategory } from "../interfaces/Command";
+import { type ClipId } from "../shared/clips";
 import { botSiteLink, trackedInviteUrl } from "../shared/growth";
 import { PATREON_URL, SITE_URL, SUPPORT_INVITE_URL, TOPGG_VOTE_URL } from "../shared/links";
 import { categoryOf, commandId, commands, mention } from "../structs/commandRegistry";
 import { registerComponentHandler } from "../structs/componentRouter";
+import { addClip } from "./clipMedia";
 import { truncate } from "../utils/format";
 import { currentLocale, i18n, ownTranslation } from "../utils/i18n";
 import { isPrimary } from "../utils/instance";
@@ -26,6 +28,14 @@ const ICON: Record<CommandCategory, string> = {
   settings: "⚙️",
   premium: "⭐",
   other: "🧩"
+};
+
+/** The clip shown at the top of a category page: what its commands look like in use. */
+const CATEGORY_CLIP: Partial<Record<CommandCategory, ClipId>> = {
+  music: "first-song",
+  queue: "panel",
+  info: "lyrics",
+  other: "guess"
 };
 
 /**
@@ -55,7 +65,11 @@ function linesFor(category: CommandCategory): string[] {
   return lines.sort();
 }
 
-export function buildHelp(botName: string, category?: CommandCategory): { components: (ContainerBuilder | ActionRowBuilder<any>)[] } {
+export function buildHelp(
+  botName: string,
+  category?: CommandCategory,
+  withClip = true
+): { components: (ContainerBuilder | ActionRowBuilder<any>)[] } {
   const container = new ContainerBuilder().setAccentColor(0xf8aa2a);
   container.addTextDisplayComponents((t) => t.setContent(`## ${i18n.__mf("helpMenu.title", { bot: botName })}`));
 
@@ -76,6 +90,8 @@ export function buildHelp(botName: string, category?: CommandCategory): { compon
   } else {
     const lines = linesFor(category);
     container.addTextDisplayComponents((t) => t.setContent(`### ${ICON[category]} ${i18n.__(`helpMenu.category.${category}`)}`));
+    const clip = CATEGORY_CLIP[category];
+    if (withClip && clip) addClip(container, clip);
     // A text display holds up to 4000 characters; split long categories.
     let chunk = "";
     for (const line of lines) {

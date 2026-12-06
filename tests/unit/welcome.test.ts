@@ -3,6 +3,7 @@ import setupCommand from "../../commands/setup";
 import en from "../../locales/en.json";
 import { buildWelcome } from "../../services/welcome";
 import { buildHelp } from "../../services/helpMenu";
+import { clipUrl } from "../../shared/clips";
 import { categoryOf, commands } from "../../structs/commandRegistry";
 
 /** The ordered action rows of a built welcome container, as Discord receives them. */
@@ -42,6 +43,40 @@ describe("buildWelcome", () => {
 
   it("fits the label in Discord's 80-character button limit", () => {
     expect(en.welcome.setup.length).toBeLessThanOrEqual(80);
+  });
+});
+
+describe("clips", () => {
+  const gallery = (json: any) => json.components.find((c: any) => c.type === 12);
+
+  it("shows the first-song clip under the body", () => {
+    const json = buildWelcome("Bypass").toJSON() as any;
+    expect(gallery(json).items[0].media.url).toBe(clipUrl("first-song"));
+    // Right after the title and the body, before the tips.
+    expect(json.components.findIndex((c: any) => c.type === 12)).toBe(2);
+  });
+
+  it("has no media gallery when withClip is false", () => {
+    expect((buildWelcome("Bypass", {}, false).toJSON() as any).components.some((c: any) => c.type === 12)).toBe(false);
+  });
+
+  it("help shows the category clip, not on the overview", () => {
+    const helpGallery = (category?: any, withClip?: boolean) =>
+      gallery(buildHelp("Bypass", category, withClip).components[0].toJSON() as any);
+    expect(helpGallery("music").items[0].media.url).toBe(clipUrl("first-song"));
+    expect(helpGallery("queue").items[0].media.url).toBe(clipUrl("panel"));
+    expect(helpGallery("info").items[0].media.url).toBe(clipUrl("lyrics"));
+    expect(helpGallery("other").items[0].media.url).toBe(clipUrl("guess"));
+    // The overview lists categories; it needs at least one registered command to render.
+    commands.set("setup", setupCommand as any);
+    try {
+      expect(helpGallery()).toBeUndefined();
+    } finally {
+      commands.delete("setup");
+    }
+    expect(helpGallery("effects")).toBeUndefined();
+    expect(helpGallery("settings")).toBeUndefined();
+    expect(helpGallery("music", false)).toBeUndefined();
   });
 });
 

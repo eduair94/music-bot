@@ -1,4 +1,4 @@
-import { ButtonBuilder, ButtonStyle, type Client, ContainerBuilder, MessageFlags } from "discord.js";
+import { ButtonBuilder, ButtonStyle, type Client, ContainerBuilder } from "discord.js";
 import { GuildAcquisition, type IGuildAcquisition } from "../../models/GuildAcquisition";
 import { pseudoClientId, sendGaEvents } from "../../shared/gaMeasurement";
 import { SUPPORT_INVITE_URL } from "../../shared/links";
@@ -6,6 +6,7 @@ import { mention } from "../../structs/commandRegistry";
 import { localeForGuild } from "../../utils/guildLocale";
 import { i18n, runWithLocale } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
+import { addClip, sendWithClipFallback } from "../clipMedia";
 import { DatabaseService } from "../database";
 import { pickChannel } from "../welcome";
 import { activationNudgeEligible, activationNudgeWindow } from "./logic";
@@ -25,16 +26,15 @@ const MAX_PER_SWEEP = 20;
 
 let started = false;
 
-export function buildActivationNudge(): ContainerBuilder {
+export function buildActivationNudge(withClip = true): ContainerBuilder {
   const text = [
     `### 🎧 ${i18n.__("growth.activation.title")}`,
     i18n.__mf("growth.activation.body", { play: mention("play"), radio: mention("radio") }),
     `-# ${i18n.__("growth.activation.hint")}`
   ].join("\n");
-  return new ContainerBuilder()
-    .setAccentColor(0xf8aa2a)
-    .addTextDisplayComponents((t) => t.setContent(text))
-    .addActionRowComponents((row) =>
+  const container = new ContainerBuilder().setAccentColor(0xf8aa2a).addTextDisplayComponents((t) => t.setContent(text));
+  if (withClip) addClip(container, "first-song");
+  return container.addActionRowComponents((row) =>
       row.setComponents(
         new ButtonBuilder().setCustomId("setup:open").setEmoji("⚡").setLabel(i18n.__("welcome.setup")).setStyle(ButtonStyle.Success),
         new ButtonBuilder().setCustomId("help:open").setEmoji("📖").setLabel(i18n.__("welcome.commands")).setStyle(ButtonStyle.Primary),
@@ -72,8 +72,7 @@ export async function sweepActivationNudges(client: Client, now = Date.now()): P
     if (claim.modifiedCount !== 1) continue;
     try {
       const locale = await localeForGuild(guild);
-      const container = runWithLocale(locale, () => buildActivationNudge());
-      await channel.send({ components: [container], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: [] } });
+      await sendWithClipFallback(channel, (withClip) => runWithLocale(locale, () => buildActivationNudge(withClip)));
       sent++;
       console.log(`[Growth] Activation nudge posted in ${guild.name} (${guild.id}) #${channel.name}`);
       await sendGaEvents({ clientId: pseudoClientId(`guild.${guild.id}`) }, [{ name: "activation_nudge", params: { source: row.ref } }]);

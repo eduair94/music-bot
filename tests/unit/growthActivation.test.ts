@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import en from "../../locales/en.json";
 import { buildActivationNudge } from "../../services/growth/activation";
+import { clipUrl } from "../../shared/clips";
 import {
   ACTIVATION_NUDGE_MAX_AGE_MS,
   ACTIVATION_NUDGE_MIN_AGE_MS,
@@ -54,5 +55,14 @@ describe("buildActivationNudge", () => {
   it("offers Quick setup, the command list and the support server", () => {
     expect(buttons.map((b: any) => b.custom_id ?? "link")).toEqual(["setup:open", "help:open", "link"]);
     expect(buttons[2].url).toMatch(/^https:\/\/discord\.gg\//);
+  });
+});
+
+describe("activation nudge card", () => {
+  it("activation nudge carries the first-song clip", () => {
+    const json = buildActivationNudge().toJSON() as any;
+    const gallery = json.components.find((c: any) => c.type === 12);
+    expect(gallery.items[0].media.url).toBe(clipUrl("first-song"));
+    expect((buildActivationNudge(false).toJSON() as any).components.some((c: any) => c.type === 12)).toBe(false);
   });
 });

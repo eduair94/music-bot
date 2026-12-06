@@ -5,11 +5,11 @@ import {
   ContainerBuilder,
   Guild,
   GuildTextBasedChannel,
-  MessageFlags,
   PermissionFlagsBits,
   SeparatorSpacingSize
 } from "discord.js";
 import { configuredInstances, inviteUrl } from "../shared/fleet";
+import { addClip, sendWithClipFallback } from "./clipMedia";
 import { botSiteLink } from "../shared/growth";
 import { botInviteUrl, SITE_URL, SUPPORT_INVITE_URL } from "../shared/links";
 import { mention } from "../structs/commandRegistry";
@@ -66,7 +66,7 @@ function joinNames(names: string[]): string {
   }
 }
 
-export function buildWelcome(botName: string, options: WelcomeOptions = {}): ContainerBuilder {
+export function buildWelcome(botName: string, options: WelcomeOptions = {}, withClip = true): ContainerBuilder {
   const tips = [
     `-# ${i18n
       .__("welcome.tips")
@@ -83,7 +83,10 @@ export function buildWelcome(botName: string, options: WelcomeOptions = {}): Con
     .addTextDisplayComponents((t) => t.setContent(`## 🎶 ${i18n.__mf("welcome.title", { bot: botName })}`))
     .addTextDisplayComponents((t) =>
       t.setContent(i18n.__("welcome.body").replace("**/play**", `**${mention("play")}**`))
-    )
+    );
+  // What /play looks like, right under the line that tells them to use it.
+  if (withClip) addClip(container, "first-song");
+  container
     .addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small))
     .addTextDisplayComponents((t) => t.setContent(tips.join("\n")))
     .addActionRowComponents((row) =>
@@ -120,14 +123,10 @@ export async function sendWelcome(guild: Guild): Promise<void> {
     const locale = await localeForGuild(guild);
     // Shown only when the invite left out Set Voice Channel Status ("♪ Song" under the channel name).
     const missingVoiceStatus = !(guild.members.me?.permissions.has(PermissionFlagsBits.SetVoiceChannelStatus) ?? true);
-    const container = runWithLocale(locale, () =>
-      buildWelcome(guild.client.user.username, {
-        missingVoiceStatus,
-        inviteUrl: botInviteUrl(guild.client.user.id, guild.id),
-        fleet: fleetInvites(guild.id)
-      })
+    const options = { missingVoiceStatus, inviteUrl: botInviteUrl(guild.client.user.id, guild.id), fleet: fleetInvites(guild.id) };
+    await sendWithClipFallback(channel, (withClip) =>
+      runWithLocale(locale, () => buildWelcome(guild.client.user.username, options, withClip))
     );
-    await channel.send({ components: [container], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: [] } });
     console.log(`[Welcome] Sent onboarding to ${guild.name} #${channel.name}`);
   } catch (error) {
     console.warn(`[Welcome] Could not send onboarding to ${guild.id}:`, (error as Error)?.message ?? error);

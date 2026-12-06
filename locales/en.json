@@ -2606,5 +2606,12 @@
   "contextMenus": {
     "playInVoice": "Play in voice channel",
     "playNext": "Play next"
+  },
+  "featureClips": {
+    "firstSong": "This is all it takes: /play and a song name.",
+    "panel": "Pause, skip, loop and volume right on the player.",
+    "lyrics": "Lyrics that follow the song, line by line.",
+    "guess": "Guess the song with your friends.",
+    "radio": "Tell the AI radio a vibe and it keeps the music going."
   }
 }
