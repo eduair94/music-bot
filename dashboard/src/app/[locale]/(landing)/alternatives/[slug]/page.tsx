@@ -25,8 +25,9 @@ import { notFound } from "next/navigation";
 import { FaDiscord } from "react-icons/fa";
 import { social } from "@/lib/seo";
 
-export const dynamicParams = false;
-
+// Only English is prerendered (see the [locale] layout); other locales render
+// on first request. Unknown slugs still 404 through notFound() in the page, so
+// dynamicParams must stay on: `false` turned every non-English page into a 404.
 export function generateStaticParams() {
   return englishAlternatives.map((alt) => ({ slug: alt.slug }));
 }
