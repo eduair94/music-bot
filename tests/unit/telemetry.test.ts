@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildHeartbeat, cpuPercent, HeartbeatInput } from "../../services/telemetry/heartbeat";
-import { commandEvent, errorEvent, guildEvent, MAX_STACK, noteRefusal, takeRefusal, trackEvent, truncate } from "../../services/telemetry/events";
+import { commandEvent, errorEvent, guildEvent, MAX_STACK, noteRefusal, playedMs, takeRefusal, trackEvent, truncate } from "../../services/telemetry/events";
 
 const base: HeartbeatInput = {
   id: "1",
@@ -94,6 +94,33 @@ describe("events", () => {
       requestedById: "u"
     });
     expect(ev).toMatchObject({ kind: "track", event: "start", source: "youtube", requestedById: "u" });
+  });
+
+  it("shapes a track stopped mid-song with how long it played", () => {
+    const ev = trackEvent({
+      guildId: "g",
+      event: "stop",
+      title: "T",
+      author: "A",
+      url: "https://x",
+      source: "youtube",
+      trackDurationMs: 1_224_000,
+      reason: "emptyChannel",
+      playedMs: 95_400.7
+    });
+    expect(ev).toMatchObject({ kind: "track", event: "stop", reason: "emptyChannel", playedMs: 95_401 });
+    // Other events keep the documents they always had: no playedMs key.
+    expect("playedMs" in trackEvent({ guildId: "g", event: "start", title: "T", author: "A", url: "", source: "youtube", trackDurationMs: 1 })).toBe(false);
+  });
+
+  it("measures play time from the track start, capped at the track length", () => {
+    const start = new Date("2026-12-06T15:15:36Z");
+    expect(playedMs(start.getTime(), new Date("2026-12-06T15:17:06Z"), 1_224_000)).toBe(90_000);
+    expect(playedMs(start.getTime(), new Date("2026-12-06T16:00:00Z"), 1_224_000)).toBe(1_224_000);
+    // Live streams (length 0) are not capped; a clock skew never goes negative.
+    expect(playedMs(start.getTime(), new Date("2026-12-06T16:15:36Z"), 0)).toBe(3_600_000);
+    expect(playedMs(start.getTime(), new Date("2026-12-06T15:15:00Z"), 1000)).toBe(0);
+    expect(playedMs(undefined, new Date(), 1000)).toBe(0);
   });
 
   it("shapes a guild join", () => {

@@ -834,7 +834,8 @@ export interface IBotHeartbeat {
 }
 
 export type BotEventKind = "command" | "track" | "guild" | "error";
-export type TrackEventType = "start" | "finish" | "skip" | "error";
+/** "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice). */
+export type TrackEventType = "start" | "finish" | "skip" | "error" | "stop";
 export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone";
 export type ErrorScope = "command" | "player" | "process";
 
@@ -865,6 +866,8 @@ export interface TrackBotEvent {
   requestedById?: string;
   reason?: string;
   error?: string;
+  /** "stop" only: how long the song played before the queue went away. */
+  playedMs?: number;
 }
 
 export interface GuildBotEvent {
@@ -909,6 +912,7 @@ export interface IBotEventRecord {
   url?: string;
   source?: string;
   trackDurationMs?: number;
+  playedMs?: number;
   requestedById?: string;
   reason?: string;
   name?: string;

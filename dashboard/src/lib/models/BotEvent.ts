@@ -22,6 +22,7 @@ const botEventSchema = new Schema<IBotEventRecord>(
     url: String,
     source: String,
     trackDurationMs: Number,
+    playedMs: Number,
     requestedById: String,
     reason: String,
     name: String,

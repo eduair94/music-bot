@@ -85,6 +85,7 @@ export function trackEvent(p: {
   requestedById?: string;
   reason?: string;
   error?: unknown;
+  playedMs?: number;
   now?: Date;
 }): TrackBotEvent {
   const ev: TrackBotEvent = {
@@ -102,7 +103,18 @@ export function trackEvent(p: {
   if (p.reason) ev.reason = truncate(p.reason, 120);
   const msg = truncate(errorMessage(p.error), MAX_MESSAGE);
   if (msg) ev.error = msg;
+  if (p.playedMs !== undefined) ev.playedMs = Math.max(0, Math.round(p.playedMs));
   return ev;
+}
+
+/**
+ * How long a song played, from its start to `now`, capped at its length
+ * (0 = live stream, not capped). Pauses are counted: close enough for stats.
+ */
+export function playedMs(startedAt: number | undefined, now: Date, trackDurationMs: number): number {
+  if (!startedAt) return 0;
+  const elapsed = Math.max(0, now.getTime() - startedAt);
+  return trackDurationMs > 0 ? Math.min(elapsed, trackDurationMs) : elapsed;
 }
 
 export function guildEvent(p: {

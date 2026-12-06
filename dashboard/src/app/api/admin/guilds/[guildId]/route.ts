@@ -22,6 +22,14 @@ interface PremiumDoc {
   linkedAt: Date;
 }
 
+/** "stopped after 1:35 (emptyChannel)" for a song the queue cut short. */
+function stopNote(e: IBotEventRecord): string {
+  if (e.event !== "stop") return "";
+  const secs = Math.round((e.playedMs ?? 0) / 1000);
+  const played = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+  return ` — stopped after ${played}${e.reason ? ` (${e.reason})` : ""}`;
+}
+
 function summarize(e: IBotEventRecord): GuildEventRow {
   const ts = new Date(e.ts).toISOString();
   switch (e.kind) {
@@ -37,7 +45,7 @@ function summarize(e: IBotEventRecord): GuildEventRow {
         ts,
         kind: `track:${e.event}`,
         ok: e.event !== "error",
-        summary: `${e.title || "?"} · ${e.source || "?"}${e.error ? " — " + e.error : ""}`
+        summary: `${e.title || "?"} · ${e.source || "?"}${e.error ? " — " + e.error : ""}${stopNote(e)}`
       };
     case "guild":
       return {

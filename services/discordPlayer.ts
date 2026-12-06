@@ -18,7 +18,8 @@ import { countSessionTrack, endSession } from "./growth/nudge";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
 import { resolveSong, SongQuery } from "./songMatch";
-import { errorEvent, trackEvent } from "./telemetry/events";
+import { errorEvent, playedMs, trackEvent } from "./telemetry/events";
+import type { TrackEventType } from "../shared/types";
 
 /**
  * Extended metadata interface for queue
@@ -70,6 +71,12 @@ export interface QueueMetadata {
    * timers stay off between rounds.
    */
   guessGame?: boolean;
+  /**
+   * The song that started and has not finished, skipped or failed yet, with
+   * its start time. If the queue is deleted while it is set (/stop, everyone
+   * left, kicked from voice) the song gets a "stop" event instead of none.
+   */
+  openTrack?: { track: Track; startedAt: number };
 }
 
 /** Whether a guess-the-song game owns this queue (see QueueMetadata.guessGame). */
@@ -331,6 +338,7 @@ export class DiscordPlayerService {
         return;
       }
 
+      metadata.openTrack = { track, startedAt: Date.now() };
       this.recordTrack(queue, track, "start");
       if (queue.guild?.id) void GuildSettingsService.getInstance().incrementSongPlayed(queue.guild.id);
       linkedStats.songsPlayed++;
@@ -352,6 +360,7 @@ export class DiscordPlayerService {
     this.player.events.on("playerFinish", (queue: GuildQueue, track: Track) => {
       if (isGuessGameQueue(queue)) return;
       console.log(`[DiscordPlayer] ✅ Finished: ${track.title} (${queue.tracks.size} left)`);
+      this.closeTrack(queue);
       this.recordTrack(queue, track, "finish");
       if (queue.guild?.id && track.durationMS > 0) {
         void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(track.durationMS / 1000));
@@ -364,6 +373,7 @@ export class DiscordPlayerService {
       // The guess game handles its own failed previews.
       if (isGuessGameQueue(queue)) return;
       console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
+      this.closeTrack(queue);
       this.recordTrack(queue, track, "skip", { reason: String(reason) });
       debug("description:", description, "queue size:", queue.tracks.size, "playing:", queue.node.isPlaying(), "idle:", queue.node.isIdle());
 
@@ -408,6 +418,7 @@ export class DiscordPlayerService {
         TelemetryService.getInstance().noteError("player", error);
         return;
       }
+      this.closeTrack(queue);
       this.recordTrack(queue, track, "error", { error });
       TelemetryService.getInstance().noteError("player", error);
       TelemetryService.getInstance().record(
@@ -423,12 +434,17 @@ export class DiscordPlayerService {
 
     this.player.events.on("disconnect", (queue: GuildQueue) => {
       console.log("[DiscordPlayer] 🔇 Disconnected from voice channel");
+      this.recordStopped(queue, "disconnect");
       if (queue.guild) endSession(queue.guild.id);
     });
 
     // Queue deleted event
     this.player.events.on("queueDelete", (queue: GuildQueue) => {
       console.log(`[DiscordPlayer] 🗑️ Queue deleted for guild: ${queue.guild?.id}`);
+      // discord-player deletes the queue before it emits emptyChannel, so tell
+      // "everyone left" from "/stop" by who is still in the channel.
+      const listeners = queue.channel?.members.filter((m) => !m.user.bot).size ?? 0;
+      this.recordStopped(queue, !queue.channel ? "disconnect" : listeners === 0 ? "emptyChannel" : "stopped");
       if (queue.guild) endSession(queue.guild.id);
     });
 
@@ -492,12 +508,34 @@ export class DiscordPlayerService {
     }
   }
 
+  /** The open song ended on its own terms (finish, failure): nothing to stop. */
+  private closeTrack(queue: GuildQueue): void {
+    const metadata = queue.metadata as QueueMetadata | null | undefined;
+    if (metadata) metadata.openTrack = undefined;
+  }
+
+  /**
+   * The queue went away mid-song: record a "stop" with how long it played and
+   * count that time, which playerFinish never will. Once per song.
+   */
+  private recordStopped(queue: GuildQueue, reason: "stopped" | "emptyChannel" | "disconnect"): void {
+    const metadata = queue.metadata as QueueMetadata | null | undefined;
+    const open = metadata?.openTrack;
+    if (!metadata || !open) return;
+    metadata.openTrack = undefined;
+    const played = playedMs(open.startedAt, new Date(), open.track.durationMS);
+    this.recordTrack(queue, open.track, "stop", { reason, playedMs: played });
+    if (queue.guild?.id && played >= 1000) {
+      void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(played / 1000));
+    }
+  }
+
   /** Shape a track lifecycle event for telemetry (never throws). */
   private recordTrack(
     queue: GuildQueue,
     track: Track | undefined,
-    event: "start" | "finish" | "skip" | "error",
-    extra?: { reason?: string; error?: unknown }
+    event: TrackEventType,
+    extra?: { reason?: string; error?: unknown; playedMs?: number }
   ): void {
     const guildId = queue.guild?.id;
     if (!guildId || !track) return;
@@ -512,7 +550,8 @@ export class DiscordPlayerService {
         trackDurationMs: track.durationMS,
         requestedById: track.requestedBy?.id,
         reason: extra?.reason,
-        error: extra?.error
+        error: extra?.error,
+        playedMs: extra?.playedMs
       })
     );
   }

@@ -32,6 +32,8 @@ const botEventSchema = new Schema<IBotEventRecord>(
     url: String,
     source: String,
     trackDurationMs: Number,
+    // track "stop": how long it played before the queue was deleted
+    playedMs: Number,
     requestedById: String,
     reason: String,
     name: String,
