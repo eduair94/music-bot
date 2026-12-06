@@ -124,6 +124,8 @@ export function guildEvent(p: {
   memberCount: number;
   /** Quick-setup events only (`setup_applied` / `setup_undone`): the preset applied or undone. */
   preset?: string;
+  /** Tip events only (`tip_shown` / `tip_followed`): the feature the tip taught. */
+  feature?: string;
   now?: Date;
 }): GuildBotEvent {
   const ev: GuildBotEvent = {
@@ -135,6 +137,7 @@ export function guildEvent(p: {
     memberCount: Math.max(0, p.memberCount || 0)
   };
   if (p.preset) ev.preset = p.preset;
+  if (p.feature) ev.feature = p.feature;
   return ev;
 }
 

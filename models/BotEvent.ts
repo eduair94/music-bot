@@ -40,6 +40,8 @@ const botEventSchema = new Schema<IBotEventRecord>(
     memberCount: Number,
     // guild setup_applied / setup_undone
     preset: String,
+    // guild tip_shown / tip_followed
+    feature: String,
     // error
     scope: String,
     message: String,

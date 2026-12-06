@@ -6,7 +6,8 @@ import { IPlaybackState, PlaybackState } from "@/lib/models/PlaybackState";
 import { PremiumGuild } from "@/lib/models/PremiumGuild";
 import { connectToDatabase } from "@/lib/mongodb";
 import { getBotGuildData } from "@/lib/redis";
-import type { AdminGuildDetail, GuildEventRow } from "@/types/admin";
+import { summarize } from "@/lib/admin/eventSummary";
+import type { AdminGuildDetail } from "@/types/admin";
 import { IGuildSettings } from "../../../../../../../shared/types";
 
 export const dynamic = "force-dynamic";
@@ -20,47 +21,6 @@ interface PremiumDoc {
   audioBitrate: number;
   discordId: string;
   linkedAt: Date;
-}
-
-/** "stopped after 1:35 (emptyChannel)" for a song the queue cut short. */
-function stopNote(e: IBotEventRecord): string {
-  if (e.event !== "stop") return "";
-  const secs = Math.round((e.playedMs ?? 0) / 1000);
-  const played = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-  return ` — stopped after ${played}${e.reason ? ` (${e.reason})` : ""}`;
-}
-
-function summarize(e: IBotEventRecord): GuildEventRow {
-  const ts = new Date(e.ts).toISOString();
-  switch (e.kind) {
-    case "command":
-      return {
-        ts,
-        kind: "command",
-        ok: e.ok,
-        summary: `/${e.command}${e.subcommand ? " " + e.subcommand : ""}${e.ok ? "" : " — " + (e.error || "failed")}`
-      };
-    case "track":
-      return {
-        ts,
-        kind: `track:${e.event}`,
-        ok: e.event !== "error",
-        summary: `${e.title || "?"} · ${e.source || "?"}${e.error ? " — " + e.error : ""}${stopNote(e)}`
-      };
-    case "guild":
-      return {
-        ts,
-        kind: `guild:${e.event}`,
-        summary:
-          e.event === "setup_applied"
-            ? `Quick setup applied${e.preset ? ` (${e.preset})` : ""}`
-            : e.event === "setup_undone"
-              ? `Quick setup undone${e.preset ? ` (${e.preset})` : ""}`
-              : `${e.event === "join" ? "Bot joined" : "Bot left"} (${e.memberCount ?? "?"} members)`
-      };
-    default:
-      return { ts, kind: `error:${e.scope}`, ok: false, summary: e.message || "Error" };
-  }
 }
 
 export async function GET(_request: Request, { params }: RouteContext) {

@@ -35,6 +35,7 @@ import { logBuffer } from "../services/logBuffer";
 import { PatreonService } from "../services/patreon";
 import { syncGuildPresence, TelemetryService } from "../services/telemetry";
 import { commandEvent, errorEvent, guildEvent, takeRefusal } from "../services/telemetry/events";
+import { featureForCommand, featureForComponent, noteFeatureUse } from "../services/tips/featureUse";
 import { ttsService } from "../services/tts";
 import { configuredInstances, fleetMember } from "../shared/fleet";
 import { botInviteUrl } from "../shared/links";
@@ -742,6 +743,8 @@ export class Bot {
           refused: takeRefusal(interaction)
         })
       );
+      const feature = featureForCommand(interaction.commandName);
+      if (feature && interaction.guild) void noteFeatureUse(interaction.guild, feature);
     } catch (error: any) {
       console.error(error);
 
@@ -817,6 +820,8 @@ export class Bot {
 
     try {
       await found.handler(interaction, found.args);
+      const feature = featureForComponent(interaction.customId);
+      if (feature && interaction.guild) void noteFeatureUse(interaction.guild, feature);
     } catch (error) {
       console.error(`[Bot] Component "${interaction.customId}" failed:`, error);
       TelemetryService.getInstance().noteError("command", error);

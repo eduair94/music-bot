@@ -836,7 +836,7 @@ export interface IBotHeartbeat {
 export type BotEventKind = "command" | "track" | "guild" | "error";
 /** "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice). */
 export type TrackEventType = "start" | "finish" | "skip" | "error" | "stop";
-export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone";
+export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed";
 export type ErrorScope = "command" | "player" | "process";
 
 export interface CommandBotEvent {
@@ -879,6 +879,8 @@ export interface GuildBotEvent {
   memberCount: number;
   /** `setup_applied` / `setup_undone` only: the quick-setup preset ("friends" | "community" | "djs"). */
   preset?: string;
+  /** `tip_shown` / `tip_followed` only: the feature the tip taught ("lyrics" | "radio" | "guess" | "panel"). */
+  feature?: string;
 }
 
 export interface ErrorBotEvent {
@@ -918,6 +920,7 @@ export interface IBotEventRecord {
   name?: string;
   memberCount?: number;
   preset?: string;
+  feature?: string;
   scope?: string;
   message?: string;
   stack?: string;

@@ -28,6 +28,7 @@ const botEventSchema = new Schema<IBotEventRecord>(
     name: String,
     memberCount: Number,
     preset: String,
+    feature: String,
     scope: String,
     message: String,
     stack: String,

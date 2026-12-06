@@ -138,6 +138,16 @@ describe("events", () => {
     expect(guildEvent({ guildId: "g", event: "setup_undone", name: "N", memberCount: 5, preset: "djs" })).toMatchObject({ preset: "djs" });
   });
 
+  it("carries the feature on tip events", () => {
+    expect(guildEvent({ guildId: "g", event: "tip_shown", name: "N", memberCount: 5, feature: "lyrics" })).toMatchObject({
+      kind: "guild",
+      event: "tip_shown",
+      feature: "lyrics"
+    });
+    expect(guildEvent({ guildId: "g", event: "tip_followed", name: "N", memberCount: 5, feature: "radio" })).toMatchObject({ feature: "radio" });
+    expect(guildEvent({ guildId: "g", event: "join", name: "N", memberCount: 5 })).not.toHaveProperty("feature");
+  });
+
   it("truncates stacks and falls back to a message", () => {
     const err = new Error("x");
     err.stack = "s".repeat(5000);
