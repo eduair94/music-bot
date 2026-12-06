@@ -2613,5 +2613,17 @@
     "lyrics": "Lyrics that follow the song, line by line.",
     "guess": "Guess the song with your friends.",
     "radio": "Tell the AI radio a vibe and it keeps the music going."
+  },
+  "tips": {
+    "title": "Did you know?",
+    "body": {
+      "lyrics": "Lyrics can follow the song line by line, right here in the chat. Try {command} while something plays.",
+      "radio": "Out of ideas? Describe a vibe and the AI radio keeps the music coming. Try {command}.",
+      "guess": "Turn the voice channel into a game: everyone guesses the song, fastest answer wins. Try {command}.",
+      "panel": "Pause, skip, loop, shuffle and volume are buttons on the player card, no commands needed. {command} brings it back."
+    },
+    "off": "Turn off tips",
+    "offDone": "Tips are off for this server. Turn them back on in {command}.",
+    "offNoPermission": "Only members with Manage Server can turn tips off."
   }
 }

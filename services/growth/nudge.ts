@@ -21,15 +21,35 @@ import { NUDGE_COOLDOWN_S, NUDGE_TTL_MS, nudgeEligible, nudgeKey, withTimeout } 
 
 /** Songs started in the current session, per server (this process only). */
 const sessionTracks = new Map<string, number>();
+/** Servers whose session already got its one extra bot post (a tip or this nudge). */
+const sessionPosts = new Set<string>();
 
 /** playerStart: one more song in this server's session. */
 export function countSessionTrack(guildId: string): void {
   sessionTracks.set(guildId, (sessionTracks.get(guildId) ?? 0) + 1);
 }
 
+/** Songs started so far in this server's session. */
+export function sessionTrackCount(guildId: string): number {
+  return sessionTracks.get(guildId) ?? 0;
+}
+
+/** Whether this session already got its extra post. */
+export function hasSessionPost(guildId: string): boolean {
+  return sessionPosts.has(guildId);
+}
+
+/** Takes the session's single extra post; false when a tip or the nudge already took it. */
+export function claimSessionPost(guildId: string): boolean {
+  if (sessionPosts.has(guildId)) return false;
+  sessionPosts.add(guildId);
+  return true;
+}
+
 /** The session ended without reaching the end of the queue (stop, disconnect). */
 export function endSession(guildId: string): void {
   sessionTracks.delete(guildId);
+  sessionPosts.delete(guildId);
 }
 
 function voteListed(): boolean {
@@ -66,7 +86,8 @@ export function buildShareNudge(tracksPlayed: number): ContainerBuilder {
     .addActionRowComponents((row) => row.setComponents(...buttons));
 }
 
-function writableChannel(queue: GuildQueue): TextBasedChannel | null {
+/** The player's text channel, when the bot may post there. */
+export function writableChannel(queue: GuildQueue): TextBasedChannel | null {
   const channel = ((queue.metadata || {}) as QueueMetadata).channel as TextBasedChannel | undefined;
   if (!channel || !("send" in channel)) return null;
   const me = queue.guild.members.me;
@@ -80,7 +101,10 @@ export async function maybeShareNudge(queue: GuildQueue): Promise<void> {
   const guildId = queue.guild.id;
   const tracksPlayed = sessionTracks.get(guildId) ?? 0;
   sessionTracks.delete(guildId);
+  // The queue ran out: this session ends here, whatever the nudge does.
+  const tipped = sessionPosts.delete(guildId);
   try {
+    if (tipped) return;
     const metadata = (queue.metadata || {}) as QueueMetadata;
     if (!nudgeEligible({ linked: isLinked, tracksPlayed, guessGame: Boolean(metadata.guessGame) })) return;
     const settings = await GuildSettingsService.getInstance()

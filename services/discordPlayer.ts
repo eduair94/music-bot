@@ -15,6 +15,7 @@ import { applyAudioProfile } from "./audioEncoder";
 import { GuildSettingsService } from "./guildSettings";
 import { onFirstPlay } from "./growth/acquisition";
 import { countSessionTrack, endSession } from "./growth/nudge";
+import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
 import { resolveSong, SongQuery } from "./songMatch";
@@ -342,10 +343,11 @@ export class DiscordPlayerService {
       this.recordTrack(queue, track, "start");
       if (queue.guild?.id) void GuildSettingsService.getInstance().incrementSongPlayed(queue.guild.id);
       linkedStats.songsPlayed++;
-      // Growth: a server's first song marks it activated (GA, referral reward); songs per session feed the share nudge.
+      // Growth: a server's first song marks it activated (GA, referral reward); songs per session feed the share nudge and tips.
       if (queue.guild) {
         void onFirstPlay(queue.guild);
         countSessionTrack(queue.guild.id);
+        void maybeTip(queue);
       }
 
       console.log(`[DiscordPlayer] ▶️ Now playing: ${track.title} (${track.source}, ${track.duration})`);
