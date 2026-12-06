@@ -99,20 +99,23 @@ export async function handleBehavior({ interaction, guildId, settings, settingsS
   const announcements = interaction.options.getBoolean("announcements");
   const autoLeave = interaction.options.getBoolean("autoleave");
   const leaveTimeout = interaction.options.getInteger("leavetimeout");
+  const tips = interaction.options.getBoolean("tips");
 
-  if (announcements === null && autoLeave === null && leaveTimeout === null) {
+  if (announcements === null && autoLeave === null && leaveTimeout === null && tips === null) {
     return interaction.reply({
       content: [
         `**${i18n.__("settings.behavior.currentTitle")}:**`,
         `${label("announcements")}: ${onOff(settings.announceNowPlaying)}`,
         `${label("autoLeave")}: ${onOff(settings.autoLeaveEmpty)}`,
-        `${label("leaveTimeout")}: ${settings.autoLeaveTimeout}s`
+        `${label("leaveTimeout")}: ${settings.autoLeaveTimeout}s`,
+        // Unset means on (servers from before the setting existed).
+        `${label("tips")}: ${onOff(settings.tips !== false)}`
       ].join("\n"),
       flags: MessageFlags.Ephemeral,
     });
   }
 
-  const updates: { announceNowPlaying?: boolean; autoLeaveEmpty?: boolean; autoLeaveTimeout?: number } = {};
+  const updates: { announceNowPlaying?: boolean; autoLeaveEmpty?: boolean; autoLeaveTimeout?: number; tips?: boolean } = {};
   const messages: string[] = [];
 
   if (announcements !== null) {
@@ -126,6 +129,10 @@ export async function handleBehavior({ interaction, guildId, settings, settingsS
   if (leaveTimeout !== null) {
     updates.autoLeaveTimeout = leaveTimeout;
     messages.push(i18n.__mf("settings.behavior.timeoutSet", { value: leaveTimeout }));
+  }
+  if (tips !== null) {
+    updates.tips = tips;
+    messages.push(i18n.__mf("settings.behavior.tipsSet", { value: enabledDisabled(tips) }));
   }
 
   await settingsService.updateSettings(guildId, updates);

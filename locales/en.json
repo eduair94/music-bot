@@ -1937,7 +1937,8 @@
       "customization": "Customization",
       "language": "Language",
       "embedColor": "Embed Color",
-      "footer": "Use /settings <option> to change settings"
+      "footer": "Use /settings <option> to change settings",
+      "tips": "Tips"
     },
     "djrole": {
       "description": "Set the DJ role for music control",
@@ -1983,7 +1984,9 @@
       "currentTitle": "Current Behavior Settings",
       "announcementsSet": "Now playing announcements: {value}",
       "autoLeaveSet": "Auto leave when empty: {value}",
-      "timeoutSet": "Leave timeout set to {value} seconds"
+      "timeoutSet": "Leave timeout set to {value} seconds",
+      "optionTips": "Show \"Did you know?\" tips with a short clip",
+      "tipsSet": "Tips: {value}"
     },
     "voicechannels": {
       "description": "Set allowed voice channels",

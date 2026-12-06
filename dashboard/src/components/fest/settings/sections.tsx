@@ -614,6 +614,12 @@ export function LookFields({ get, set, errors, readOnly, recommended }: SectionP
           </div>
         </div>
       </FieldRow>
+      <FieldRow label={t("tips.label")} hint={t("tips.hint")}>
+        <div className="flex sm:justify-end">
+          {/* Unset means on: servers from before the setting existed get tips. */}
+          <Switch label={t("tips.label")} checked={get("tips") !== false} onChange={(v) => set("tips", v)} disabled={readOnly} />
+        </div>
+      </FieldRow>
     </>
   );
 }

@@ -11,6 +11,13 @@ describe("validateSettingsPatch", () => {
     expect(r.updates).toEqual({ autoplay: true });
   });
 
+  it("accepts the tips switch as a boolean only", () => {
+    expect(validateSettingsPatch({ tips: false }, stored, { strict: true }).updates).toEqual({ tips: false });
+    const r = validateSettingsPatch({ tips: "no" }, stored, { strict: true });
+    expect(r.ok).toBe(false);
+    expect(r.errors.tips).toBeDefined();
+  });
+
   it("caps volume at 100 like the bot", () => {
     const r = validateSettingsPatch({ maxVolume: 200 }, stored, { strict: true });
     expect(r.ok).toBe(false);

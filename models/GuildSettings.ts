@@ -72,6 +72,11 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
       type: Boolean, 
       default: true 
     },
+    // "Did you know?" tips on the 3rd song (services/tips)
+    tips: {
+      type: Boolean,
+      default: true
+    },
     autoLeaveEmpty: { 
       type: Boolean, 
       default: true 

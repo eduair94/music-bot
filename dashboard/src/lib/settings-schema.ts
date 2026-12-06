@@ -72,6 +72,7 @@ export const SETTINGS_FIELDS: Readonly<Record<string, Validator>> = Object.freez
   maxQueueSize: int(1, 1000),
   maxSongDuration: int(0, 86400),
   announceNowPlaying: bool,
+  tips: bool,
   autoLeaveEmpty: bool,
   autoLeaveTimeout: int(30, 3600),
   preventDuplicates: bool,

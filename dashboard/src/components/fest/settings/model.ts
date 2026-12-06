@@ -25,7 +25,7 @@ export const SECTIONS: SectionDef[] = [
   { id: "voice", keys: ["autoLeaveEmpty", "autoLeaveTimeout"] },
   { id: "channels", keys: ["allowedTextChannels", "allowedVoiceChannels", "logChannelId"] },
   { id: "stages", keys: [] },
-  { id: "look", keys: ["language", "embedColor"] },
+  { id: "look", keys: ["language", "embedColor", "tips"] },
   { id: "commands", keys: ["disabledCommands"] },
   { id: "safety", keys: ["blacklistedUsers"] },
 ];

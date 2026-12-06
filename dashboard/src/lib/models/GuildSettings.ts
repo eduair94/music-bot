@@ -33,6 +33,7 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
 
     // Behavior Settings
     announceNowPlaying: { type: Boolean, default: true },
+    tips: { type: Boolean, default: true },
     autoLeaveEmpty: { type: Boolean, default: true },
     autoLeaveTimeout: { type: Number, default: 300, min: 30, max: 3600 },
     preventDuplicates: { type: Boolean, default: false },

@@ -61,6 +61,7 @@ export async function handleView({ interaction, settings }: SettingsHandlerConte
           line("announcements", onOff(settings.announceNowPlaying)),
           line("autoLeave", onOff(settings.autoLeaveEmpty)),
           line("leaveTimeout", settings.autoLeaveTimeout + "s"),
+          line("tips", onOff(settings.tips !== false)),
         ].join("\n"),
         inline: true,
       },
