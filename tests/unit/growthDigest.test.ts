@@ -351,3 +351,34 @@ describe("feedback previews", () => {
     expect(value.split("\n").filter((l) => l.startsWith("• "))).toHaveLength(3);
   });
 });
+
+describe("tips and early leaves", () => {
+  const field = (input: GrowthDigestInput, name: string) => buildGrowthDigest(input).fields.find((f) => f.name === name);
+
+  it("shows how many tips led to the feature being used", () => {
+    expect(field({ ...fixture(), tips: { shown: 4, followed: 1 } }, "Tips → feature used")?.value).toBe("1/4 (25%)");
+    expect(field({ ...fixture(), tips: { shown: 0, followed: 0 } }, "Tips → feature used")?.value).toBe("—");
+    expect(field({ ...fixture(), tips: null }, "Tips → feature used")).toBeUndefined();
+  });
+
+  it("counts servers that removed Bypass within an hour of joining", () => {
+    const input: GrowthDigestInput = {
+      ...fixture(),
+      acquisitions: [
+        row({ joinedAt: "2026-11-24T10:00:00Z", leftAt: "2026-11-24T10:20:00Z" }),
+        row({ joinedAt: "2026-11-25T10:00:00Z" }),
+        // Exactly an hour is not "within" one.
+        row({ joinedAt: "2026-11-26T10:00:00Z", leftAt: "2026-11-26T11:00:00Z" }),
+        // Servers from before tracking never count as joins.
+        row({ backfilled: true, joinedAt: "2026-11-26T10:00:00Z", leftAt: "2026-11-26T10:05:00Z" }),
+        // Previous week.
+        row({ joinedAt: "2026-11-17T10:00:00Z", leftAt: "2026-11-17T10:01:00Z" }),
+        row({ joinedAt: "2026-11-18T10:00:00Z", leftAt: "2026-11-18T10:01:00Z" })
+      ]
+    };
+    const stats = digestStats(input);
+    expect(stats.current.leftWithinHour).toBe(1);
+    expect(stats.previous.leftWithinHour).toBe(2);
+    expect(field(input, "Left within 1 h")?.value).toBe(`1${formatDelta(1, 2)}`);
+  });
+});

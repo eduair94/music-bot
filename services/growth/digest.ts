@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { BotEvent } from "../../models/BotEvent";
 import { Feedback } from "../../models/Feedback";
 import { GuildAcquisition } from "../../models/GuildAcquisition";
 import { postWebhook, usableWebhookUrl } from "../../shared/feedbackWebhook";
@@ -47,6 +48,7 @@ export const FEEDBACK_PREVIEW_MAX = 150;
 export const FEEDBACK_PREVIEW_COUNT = 3;
 
 const DAY_MS = 86_400_000;
+const HOUR_MS = 3_600_000;
 const REDIS_TIMEOUT_MS = 5000;
 const MONGO_TIMEOUT_MS = 10_000;
 const WEBHOOK_TIMEOUT_MS = 8000;
@@ -113,6 +115,8 @@ export interface GrowthDigestInput {
   feedback: DigestFeedback[];
   /** Usage tracker numbers for both windows; null/missing when Redis was unavailable. */
   usage?: { current: DigestUsage; previous: DigestUsage } | null;
+  /** "Did you know?" tips in the current window (botevents); null/missing when Mongo was unavailable. */
+  tips?: { shown: number; followed: number } | null;
   sources: { redis: boolean; mongo: boolean };
 }
 
@@ -150,6 +154,8 @@ export interface WeekStats {
   removed: number;
   /** joins − removed. */
   net: number;
+  /** Tracked joins in the window whose bot was removed less than an hour later. */
+  leftWithinHour: number;
   referralJoins: number;
   /** Sources by joins then clicks; personal referral links merged into one row. */
   channels: ChannelRow[];
@@ -208,6 +214,11 @@ function weekStats(input: GrowthDigestInput, endDay: Date): WeekStats {
   };
 
   const removed = input.acquisitions.filter((row) => inWindow(row.leftAt)).length;
+  const leftWithinHour = input.acquisitions.filter((row) => {
+    const joined = toMs(row.joinedAt);
+    const left = toMs(row.leftAt);
+    return !row.backfilled && inWindow(row.joinedAt) && joined !== null && left !== null && left - joined < HOUR_MS;
+  }).length;
 
   // Personal referral links (`u-<id>`) are one source here: per-referrer rows stay in /admin.
   const channels: ChannelRow[] = [];
@@ -242,6 +253,7 @@ function weekStats(input: GrowthDigestInput, endDay: Date): WeekStats {
     medianHoursToFirstPlay: report.totals.medianHoursToFirstPlay,
     removed,
     net: report.totals.joins - removed,
+    leftWithinHour,
     referralJoins: referrals.joins,
     channels,
     placements: report.placements,
@@ -433,6 +445,7 @@ export function buildGrowthDigest(input: GrowthDigestInput): DigestEmbed {
       { name: "Median time to first song", value: median, inline: true },
       { name: "Removed", value: `${cur.removed}${formatDelta(cur.removed, prev.removed)}`, inline: true },
       { name: "Net installs", value: `${signed(cur.net)}${formatDelta(cur.net, prev.net)}`, inline: true },
+      { name: "Left within 1 h", value: `${cur.leftWithinHour}${formatDelta(cur.leftWithinHour, prev.leftWithinHour)}`, inline: true },
       {
         name: "Referral joins",
         value: `${cur.referralJoins}${formatDelta(cur.referralJoins, prev.referralJoins)}`,
@@ -465,6 +478,8 @@ export function buildGrowthDigest(input: GrowthDigestInput): DigestEmbed {
   }
   const usage = usageField(input.usage);
   if (usage) fields.push(usage);
+  const tips = tipsField(input.tips);
+  if (tips) fields.push(tips);
   if (stats.sources.mongo)
     fields.push({
       name: "Look at",
@@ -479,6 +494,13 @@ export function buildGrowthDigest(input: GrowthDigestInput): DigestEmbed {
     footer: { text: "Bypass growth · details in /admin → Growth and Feedback" },
     timestamp: input.now.toISOString()
   };
+}
+
+/** "Tips → feature used": tips posted this week and how many led to the feature being used. */
+export function tipsField(tips: GrowthDigestInput["tips"]): DigestEmbed["fields"][number] | null {
+  if (!tips) return null;
+  const value = tips.shown > 0 ? `${tips.followed}/${tips.shown} (${fmt(rate(tips.followed, tips.shown) ?? 0)}%)` : "—";
+  return { name: "Tips → feature used", value, inline: true };
 }
 
 /** "Usage" field: active servers and people, voice peak and listening time, vs the week before. */
@@ -571,7 +593,21 @@ async function readFeedback(since: Date): Promise<DigestFeedback[] | null> {
   }
 }
 
-/** Reads the digest's data from Redis and Mongo (each with a timeout); never throws. */
+/** Tips shown and followed in [from, to); null when Mongo is unavailable. */
+async function readTips(from: Date, to: Date): Promise<{ shown: number; followed: number } | null> {
+  try {
+    const count = (event: string) =>
+      BotEvent.countDocuments({ kind: "guild", event, ts: { $gte: from, $lt: to } })
+        .maxTimeMS(MONGO_TIMEOUT_MS)
+        .exec();
+    const both = Promise.all([count("tip_shown"), count("tip_followed")]).then(([shown, followed]) => ({ shown, followed }));
+    return await withTimeout(both, MONGO_TIMEOUT_MS + 1000, null);
+  } catch (error) {
+    warn("digest tips unavailable", error);
+    return null;
+  }
+}
+
 /** One window of usage from the Redis tracker; null when Redis is unavailable. */
 async function readWindowUsage(days: string[]): Promise<DigestUsage | null> {
   const redis = getRedis() as unknown as UsageRedis;
@@ -602,11 +638,13 @@ async function readUsage(now: Date): Promise<GrowthDigestInput["usage"]> {
 }
 
 export async function collectDigestInput(now: Date = new Date()): Promise<GrowthDigestInput> {
-  const [dailyClicks, acquisitions, feedback, usage] = await Promise.all([
+  const windowEnd = new Date(lastFullDay(now).getTime() + DAY_MS);
+  const [dailyClicks, acquisitions, feedback, usage, tips] = await Promise.all([
     readDailyClicks(digestDays(now)),
     readAcquisitions(),
     readFeedback(new Date(now.getTime() - DIGEST_NPS_DAYS * DAY_MS)),
-    readUsage(now)
+    readUsage(now),
+    readTips(new Date(windowEnd.getTime() - DIGEST_DAYS * DAY_MS), windowEnd)
   ]);
   return {
     now,
@@ -614,6 +652,7 @@ export async function collectDigestInput(now: Date = new Date()): Promise<Growth
     acquisitions: acquisitions ?? [],
     feedback: feedback ?? [],
     usage,
+    tips,
     sources: { redis: dailyClicks !== null, mongo: acquisitions !== null && feedback !== null }
   };
 }
