@@ -1747,7 +1747,8 @@
       "customization": "Personnalisation",
       "language": "Langue",
       "embedColor": "Couleur de l'embed",
-      "footer": "Utilise /settings <option> pour modifier les paramètres"
+      "footer": "Utilise /settings <option> pour modifier les paramètres",
+      "tips": "Astuces"
     },
     "djrole": {
       "description": "Définir le rôle DJ pour contrôler la musique",
@@ -1793,7 +1794,9 @@
       "currentTitle": "Paramètres de comportement actuels",
       "announcementsSet": "Annonces du titre en cours : {value}",
       "autoLeaveSet": "Départ auto si vide : {value}",
-      "timeoutSet": "Délai avant départ réglé sur {value} secondes"
+      "timeoutSet": "Délai avant départ réglé sur {value} secondes",
+      "optionTips": "Afficher les astuces « Le saviez-vous ? » avec un court extrait",
+      "tipsSet": "Astuces : {value}"
     },
     "voicechannels": {
       "description": "Définir les salons vocaux autorisés",
@@ -2608,5 +2611,24 @@
   "contextMenus": {
     "playInVoice": "Jouer dans le salon vocal",
     "playNext": "Jouer ensuite"
+  },
+  "featureClips": {
+    "firstSong": "Il suffit de /play et du nom d'une chanson.",
+    "panel": "Pause, passer, boucle et volume directement sur le lecteur.",
+    "lyrics": "Des paroles qui suivent la chanson, ligne par ligne.",
+    "guess": "Devine la chanson avec tes amis.",
+    "radio": "Dis à la radio IA l'ambiance que tu veux et elle garde la musique en route."
+  },
+  "tips": {
+    "title": "Le saviez-vous ?",
+    "body": {
+      "lyrics": "Les paroles peuvent suivre la chanson ligne par ligne, directement ici dans le chat. Essaie {command} pendant qu'un morceau joue.",
+      "radio": "Pas d'idée ? Décris une ambiance et la radio IA enchaîne les morceaux. Essaie {command}.",
+      "guess": "Transforme le salon vocal en jeu : tout le monde devine la chanson, la réponse la plus rapide gagne. Essaie {command}.",
+      "panel": "Pause, passer, boucle, lecture aléatoire et volume sont des boutons sur la carte du lecteur, sans commande. {command} la fait revenir."
+    },
+    "off": "Désactiver les astuces",
+    "offDone": "Les astuces sont désactivées pour ce serveur. Réactive-les avec {command}.",
+    "offNoPermission": "Seuls les membres disposant de la permission Gérer le serveur peuvent désactiver les astuces."
   }
 }

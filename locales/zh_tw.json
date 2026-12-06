@@ -1745,7 +1745,8 @@
       "customization": "自訂",
       "language": "語言",
       "embedColor": "嵌入顏色",
-      "footer": "使用 /settings <option> 來變更設定"
+      "footer": "使用 /settings <option> 來變更設定",
+      "tips": "小提示"
     },
     "djrole": {
       "description": "設定控制音樂的 DJ 身分組",
@@ -1791,7 +1792,9 @@
       "currentTitle": "目前的行為設定",
       "announcementsSet": "正在播放公告：{value}",
       "autoLeaveSet": "沒人時自動離開：{value}",
-      "timeoutSet": "離開等待時間已設為 {value} 秒"
+      "timeoutSet": "離開等待時間已設為 {value} 秒",
+      "optionTips": "播放時顯示「你知道嗎？」小提示與簡短片段",
+      "tipsSet": "小提示：{value}"
     },
     "voicechannels": {
       "description": "設定允許的語音頻道",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "在語音頻道中播放",
     "playNext": "下一首播放"
+  },
+  "featureClips": {
+    "firstSong": "就這麼簡單：輸入 /play 加上歌名就好。",
+    "panel": "直接在播放器上暫停、跳過、循環和調整音量。",
+    "lyrics": "歌詞會隨歌曲逐行跟著顯示。",
+    "guess": "和朋友一起猜歌吧！",
+    "radio": "告訴 AI 電台你想要的氛圍，它就會持續播放音樂。"
+  },
+  "tips": {
+    "title": "你知道嗎？",
+    "body": {
+      "lyrics": "歌詞可以在聊天室裡隨歌曲逐行顯示。播放音樂時試試 {command} 吧。",
+      "radio": "沒有想法？描述一種氛圍，AI 電台就會持續為你播放音樂。試試 {command}。",
+      "guess": "把語音頻道變成遊戲：大家一起猜歌，最快答對的人獲勝。試試 {command}。",
+      "panel": "暫停、跳過、循環、隨機播放和音量都是播放器卡片上的按鈕，不需要指令。{command} 可以把它叫回來。"
+    },
+    "off": "關閉小提示",
+    "offDone": "此伺服器已關閉小提示。可在 {command} 中重新開啟。",
+    "offNoPermission": "只有具備「管理伺服器」權限的成員才能關閉小提示。"
   }
 }

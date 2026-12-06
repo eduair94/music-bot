@@ -1745,7 +1745,8 @@
       "customization": "Anpassning",
       "language": "Språk",
       "embedColor": "Embed-färg",
-      "footer": "Använd /settings <option> för att ändra inställningar"
+      "footer": "Använd /settings <option> för att ändra inställningar",
+      "tips": "Tips"
     },
     "djrole": {
       "description": "Ange DJ-rollen för musikstyrning",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Nuvarande beteendeinställningar",
       "announcementsSet": "Meddelanden om vad som spelas: {value}",
       "autoLeaveSet": "Lämna automatiskt när tom: {value}",
-      "timeoutSet": "Tidsgräns för att lämna är nu {value} sekunder"
+      "timeoutSet": "Tidsgräns för att lämna är nu {value} sekunder",
+      "optionTips": "Visa \"Visste du?\"-tips med ett kort klipp",
+      "tipsSet": "Tips: {value}"
     },
     "voicechannels": {
       "description": "Ställ in tillåtna röstkanaler",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Spela i röstkanal",
     "playNext": "Spela nästa"
+  },
+  "featureClips": {
+    "firstSong": "Så enkelt är det: /play och ett låtnamn.",
+    "panel": "Pausa, hoppa över, loopa och justera volymen direkt på spelaren.",
+    "lyrics": "Låttexter som följer låten, rad för rad.",
+    "guess": "Gissa låten tillsammans med dina vänner.",
+    "radio": "Berätta för AI-radion vilken stämning du vill ha, så fortsätter musiken av sig själv."
+  },
+  "tips": {
+    "title": "Visste du?",
+    "body": {
+      "lyrics": "Låttexter kan följa låten rad för rad, direkt här i chatten. Prova {command} medan något spelas.",
+      "radio": "Tar slut på idéer? Beskriv en stämning så ser AI-radion till att musiken fortsätter. Prova {command}.",
+      "guess": "Gör röstkanalen till ett spel: alla gissar låten och snabbast svar vinner. Prova {command}.",
+      "panel": "Pausa, hoppa över, loopa, blanda och volym finns som knappar på spelarkortet, inga kommandon behövs. {command} visar det igen."
+    },
+    "off": "Stäng av tips",
+    "offDone": "Tips är avstängda på den här servern. Slå på dem igen i {command}.",
+    "offNoPermission": "Bara medlemmar med behörigheten Hantera server kan stänga av tips."
   }
 }

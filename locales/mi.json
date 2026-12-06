@@ -1745,7 +1745,8 @@
       "customization": "Whakaritenga",
       "language": "Reo",
       "embedColor": "Tae Tāmau",
-      "footer": "Whakamahia te /settings <option> hei huri i ngā tautuhinga"
+      "footer": "Whakamahia te /settings <option> hei huri i ngā tautuhinga",
+      "tips": "Ngā Akoranga"
     },
     "djrole": {
       "description": "Tautuhia te tūranga DJ mō te whakahaere puoro",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Ngā Tautuhinga Whanonga o Nāianei",
       "announcementsSet": "Ngā pānui waiata e whakatangihia ana: {value}",
       "autoLeaveSet": "Wehe aunoa ina kau: {value}",
-      "timeoutSet": "Kua tautuhia te wā wehe ki ngā hēkona {value}"
+      "timeoutSet": "Kua tautuhia te wā wehe ki ngā hēkona {value}",
+      "optionTips": "Whakaatu ngā akoranga \"Kua mōhio koe?\" me tētahi kiriata poto",
+      "tipsSet": "Ngā akoranga: {value}"
     },
     "voicechannels": {
       "description": "Tautuhia ngā hongere reo e whakaaetia ana",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Tākaro i te hongere kōrero",
     "playNext": "Tākaro ā muri ake"
+  },
+  "featureClips": {
+    "firstSong": "Ko tērā anake te mahi: /play me te ingoa o te waiata.",
+    "panel": "Whakatārewa, whakawhiti, tukuruatia me te oro tonu i runga i te kaitākaro.",
+    "lyrics": "Ngā kupu waiata e whai ana i te waiata, rārangi ki te rārangi.",
+    "guess": "Whakaarohia te waiata me ō hoa.",
+    "radio": "Kiia te reio AI he āhua, ā, ka haere tonu te waiata."
+  },
+  "tips": {
+    "title": "Kua mōhio koe?",
+    "body": {
+      "lyrics": "Ka whai ngā kupu waiata i te waiata, rārangi ki te rārangi, ki konei tonu i te kōrerorero. Ngana ki {command} i te wā e takaro ana tētahi mea.",
+      "radio": "Kāore he whakaaro? Whakaahuatia he āhua, ā, ka tuku tonu te reio AI i te waiata. Ngana ki {command}.",
+      "guess": "Huria te hongere kōrero ki tētahi tākaro: ka whakaaro katoa ki te waiata, ko te whakautu tere rawa atu te toa. Ngana ki {command}.",
+      "panel": "Ko te whakatārewa, te whakawhiti, te tukuruatia, te whakakōtahi me te oro he pātene kei runga i te kāri kaitākaro, kāore e hiahiatia he whakahau. Ka whakahoki mai {command} ia."
+    },
+    "off": "Whakakore ngā akoranga",
+    "offDone": "Kua whakakorea ngā akoranga mō tēnei kāhui. Whakahokia mai ki {command}.",
+    "offNoPermission": "Ko ngā mema whai whakaaetanga Whakahaere Kāhui anake ka taea te whakakore ngā akoranga."
   }
 }

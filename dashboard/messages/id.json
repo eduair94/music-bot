@@ -4189,6 +4189,10 @@
         "preview": "Pratinjau pesan Bypass di Discord",
         "nowPlaying": "Sedang diputar",
         "sample": "Judul lagu · Artis · 4:18"
+      },
+      "tips": {
+        "label": "Tips",
+        "hint": "Sesekali, pada lagu ke-3, Bypass menampilkan satu tips singkat tentang fitur yang belum pernah dicoba server ini. Pesan itu akan terhapus sendiri setelah 10 menit."
       }
     },
     "commands": {

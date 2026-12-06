@@ -1745,7 +1745,8 @@
       "customization": "Přizpůsobení",
       "language": "Jazyk",
       "embedColor": "Barva embedu",
-      "footer": "Pro změnu nastavení použij /settings <možnost>"
+      "footer": "Pro změnu nastavení použij /settings <možnost>",
+      "tips": "Tipy"
     },
     "djrole": {
       "description": "Nastavit roli DJ pro ovládání hudby",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Aktuální nastavení chování",
       "announcementsSet": "Oznámení o právě hrající skladbě: {value}",
       "autoLeaveSet": "Automatický odchod z prázdného kanálu: {value}",
-      "timeoutSet": "Čas do odchodu nastaven na {value} sekund"
+      "timeoutSet": "Čas do odchodu nastaven na {value} sekund",
+      "optionTips": "Zobrazovat tipy \"Věděli jste?\" s krátkým klipem",
+      "tipsSet": "Tipy: {value}"
     },
     "voicechannels": {
       "description": "Nastav povolené hlasové kanály",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Přehrát v hlasovém kanálu",
     "playNext": "Přehrát jako další"
+  },
+  "featureClips": {
+    "firstSong": "Stačí tohle: /play a název písničky.",
+    "panel": "Pauza, přeskakování, opakování a hlasitost přímo na přehrávači.",
+    "lyrics": "Texty, které sledují písničku řádek po řádku.",
+    "guess": "Hádej písničku spolu s kamarády.",
+    "radio": "Řekni AI rádiu, jakou chceš náladu, a ono hudbu udrží v chodu."
+  },
+  "tips": {
+    "title": "Věděli jste?",
+    "body": {
+      "lyrics": "Texty mohou sledovat písničku řádek po řádku přímo tady v chatu. Zkuste {command}, když něco hraje.",
+      "radio": "Nemáte nápady? Popište náladu a AI rádio bude hudbu neustále přehrávat. Zkuste {command}.",
+      "guess": "Proměňte hlasový kanál ve hru: všichni hádají písničku, vyhrává nejrychlejší odpověď. Zkuste {command}.",
+      "panel": "Pauza, přeskakování, opakování, náhodné přehrávání a hlasitost jsou tlačítka na kartě přehrávače, žádné příkazy nejsou potřeba. {command} ji vrátí zpět."
+    },
+    "off": "Vypnout tipy",
+    "offDone": "Tipy jsou na tomto serveru vypnuté. Znovu je zapnete v {command}.",
+    "offNoPermission": "Tipy mohou vypnout pouze členové s oprávněním Spravovat server."
   }
 }

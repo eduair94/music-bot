@@ -1745,7 +1745,8 @@
       "customization": "Tùy chỉnh",
       "language": "Ngôn ngữ",
       "embedColor": "Màu embed",
-      "footer": "Dùng /settings <option> để thay đổi cài đặt"
+      "footer": "Dùng /settings <option> để thay đổi cài đặt",
+      "tips": "Mẹo"
     },
     "djrole": {
       "description": "Đặt vai trò DJ để điều khiển nhạc",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Cài đặt hành vi hiện tại",
       "announcementsSet": "Thông báo bài đang phát: {value}",
       "autoLeaveSet": "Tự rời khi kênh trống: {value}",
-      "timeoutSet": "Đã đặt thời gian chờ rời kênh thành {value} giây"
+      "timeoutSet": "Đã đặt thời gian chờ rời kênh thành {value} giây",
+      "optionTips": "Hiện mẹo \"Bạn có biết?\" kèm đoạn clip ngắn",
+      "tipsSet": "Mẹo: {value}"
     },
     "voicechannels": {
       "description": "Đặt các kênh thoại được phép",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Phát trong kênh thoại",
     "playNext": "Phát tiếp theo"
+  },
+  "featureClips": {
+    "firstSong": "Chỉ cần vậy thôi: /play và tên bài hát.",
+    "panel": "Tạm dừng, bỏ qua, lặp lại và chỉnh âm lượng ngay trên trình phát.",
+    "lyrics": "Lời bài hát chạy theo nhạc, từng dòng một.",
+    "guess": "Đoán bài hát cùng bạn bè.",
+    "radio": "Nói với radio AI không khí bạn muốn, và nó sẽ giữ nhạc tiếp tục phát."
+  },
+  "tips": {
+    "title": "Bạn có biết?",
+    "body": {
+      "lyrics": "Lời bài hát có thể chạy theo nhạc từng dòng ngay trong chat này. Thử {command} khi đang có nhạc phát nhé.",
+      "radio": "Hết ý tưởng? Mô tả không khí bạn muốn và radio AI sẽ tiếp tục phát nhạc. Thử {command} nhé.",
+      "guess": "Biến kênh thoại thành trò chơi: mọi người cùng đoán bài hát, ai trả lời nhanh nhất sẽ thắng. Thử {command} nhé.",
+      "panel": "Tạm dừng, bỏ qua, lặp lại, phát ngẫu nhiên và âm lượng đều là nút trên thẻ trình phát, không cần lệnh. {command} sẽ đưa nó trở lại."
+    },
+    "off": "Tắt mẹo",
+    "offDone": "Đã tắt mẹo cho máy chủ này. Bật lại trong {command}.",
+    "offNoPermission": "Chỉ thành viên có quyền Quản lý máy chủ mới tắt được mẹo."
   }
 }

@@ -1745,7 +1745,8 @@
       "customization": "Personalização",
       "language": "Idioma",
       "embedColor": "Cor do embed",
-      "footer": "Use /settings <opção> para alterar as configurações"
+      "footer": "Use /settings <opção> para alterar as configurações",
+      "tips": "Dicas"
     },
     "djrole": {
       "description": "Definir o cargo de DJ para controlar a música",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Configurações de comportamento atuais",
       "announcementsSet": "Anúncios de música tocando: {value}",
       "autoLeaveSet": "Sair automaticamente quando vazio: {value}",
-      "timeoutSet": "Tempo para sair definido para {value} segundos"
+      "timeoutSet": "Tempo para sair definido para {value} segundos",
+      "optionTips": "Mostrar dicas \"Você sabia?\" com um clipe curto",
+      "tipsSet": "Dicas: {value}"
     },
     "voicechannels": {
       "description": "Definir canais de voz permitidos",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Tocar no canal de voz",
     "playNext": "Tocar em seguida"
+  },
+  "featureClips": {
+    "firstSong": "Só isso: /play e o nome de uma música.",
+    "panel": "Pause, pule, repita e ajuste o volume direto no player.",
+    "lyrics": "Letras que acompanham a música, linha por linha.",
+    "guess": "Adivinhe a música com seus amigos.",
+    "radio": "Diga ao rádio com IA o clima que você quer e ele mantém a música rolando."
+  },
+  "tips": {
+    "title": "Você sabia?",
+    "body": {
+      "lyrics": "As letras podem acompanhar a música linha por linha, bem aqui no chat. Experimente {command} enquanto algo toca.",
+      "radio": "Sem ideias? Descreva um clima e o rádio com IA mantém a música vindo. Experimente {command}.",
+      "guess": "Transforme o canal de voz em um jogo: todos tentam adivinhar a música, vence quem responder mais rápido. Experimente {command}.",
+      "panel": "Pausar, pular, repetir, embaralhar e volume são botões no card do player, sem precisar de comandos. {command} traz ele de volta."
+    },
+    "off": "Desativar dicas",
+    "offDone": "As dicas foram desativadas neste servidor. Ative-as novamente em {command}.",
+    "offNoPermission": "Só membros com a permissão Gerenciar Servidor podem desativar as dicas."
   }
 }

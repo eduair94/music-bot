@@ -1745,7 +1745,8 @@
       "customization": "Kustomisasi",
       "language": "Bahasa",
       "embedColor": "Warna Embed",
-      "footer": "Gunakan /settings <option> untuk mengubah pengaturan"
+      "footer": "Gunakan /settings <option> untuk mengubah pengaturan",
+      "tips": "Tips"
     },
     "djrole": {
       "description": "Atur role DJ untuk kontrol musik",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Pengaturan Perilaku Saat Ini",
       "announcementsSet": "Pengumuman lagu yang diputar: {value}",
       "autoLeaveSet": "Keluar otomatis saat kosong: {value}",
-      "timeoutSet": "Batas waktu keluar diatur ke {value} detik"
+      "timeoutSet": "Batas waktu keluar diatur ke {value} detik",
+      "optionTips": "Tampilkan tips \"Tahukah kamu?\" dengan klip singkat",
+      "tipsSet": "Tips: {value}"
     },
     "voicechannels": {
       "description": "Atur voice channel yang diizinkan",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Putar di kanal suara",
     "playNext": "Putar berikutnya"
+  },
+  "featureClips": {
+    "firstSong": "Cuma perlu /play dan nama lagu.",
+    "panel": "Jeda, lewati, ulangi, dan atur volume langsung dari pemutar.",
+    "lyrics": "Lirik yang mengikuti lagu, baris demi baris.",
+    "guess": "Tebak lagunya bareng teman-temanmu.",
+    "radio": "Beri tahu radio AI suasana yang kamu mau, dan musiknya terus mengalir."
+  },
+  "tips": {
+    "title": "Tahukah kamu?",
+    "body": {
+      "lyrics": "Lirik bisa mengikuti lagu baris demi baris, langsung di chat ini. Coba {command} saat ada lagu yang diputar.",
+      "radio": "Lagi bingung mau dengar apa? Deskripsikan suasananya dan radio AI akan terus memutar musik. Coba {command}.",
+      "guess": "Jadikan voice channel sebagai permainan: semua orang menebak lagunya, jawaban tercepat menang. Coba {command}.",
+      "panel": "Jeda, lewati, ulangi, acak, dan volume ada sebagai tombol di kartu pemutar, tanpa perlu perintah. {command} untuk memunculkannya lagi."
+    },
+    "off": "Matikan tips",
+    "offDone": "Tips dinonaktifkan untuk server ini. Aktifkan lagi lewat {command}.",
+    "offNoPermission": "Hanya anggota dengan izin Kelola Server yang bisa mematikan tips."
   }
 }

@@ -4189,6 +4189,10 @@
         "preview": "Prévia de uma mensagem do Bypass no Discord",
         "nowPlaying": "Tocando agora",
         "sample": "Título da música · Artista · 4:18"
+      },
+      "tips": {
+        "label": "Dicas",
+        "hint": "De vez em quando, na 3ª música, o Bypass posta uma dica curta sobre um recurso que este servidor ainda não usou. Ela se apaga sozinha depois de 10 minutos."
       }
     },
     "commands": {

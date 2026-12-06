@@ -1745,7 +1745,8 @@
       "customization": "Tilpasning",
       "language": "Språk",
       "embedColor": "Embed-farge",
-      "footer": "Bruk /settings <option> for å endre innstillinger"
+      "footer": "Bruk /settings <option> for å endre innstillinger",
+      "tips": "Tips"
     },
     "djrole": {
       "description": "Velg DJ-rollen for musikkstyring",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Gjeldende oppførselsinnstillinger",
       "announcementsSet": "Kunngjøringer av hva som spilles nå: {value}",
       "autoLeaveSet": "Forlat automatisk når tom: {value}",
-      "timeoutSet": "Tidsavbrudd for å forlate er satt til {value} sekunder"
+      "timeoutSet": "Tidsavbrudd for å forlate er satt til {value} sekunder",
+      "optionTips": "Vis \"Visste du?\"-tips med et kort klipp",
+      "tipsSet": "Tips: {value}"
     },
     "voicechannels": {
       "description": "Angi tillatte talekanaler",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Spill i talekanal",
     "playNext": "Spill neste"
+  },
+  "featureClips": {
+    "firstSong": "Dette er alt du trenger: /play og et sangnavn.",
+    "panel": "Pause, hopp over, gjenta og volum rett på spilleren.",
+    "lyrics": "Sangtekster som følger sangen, linje for linje.",
+    "guess": "Gjett sangen sammen med vennene dine.",
+    "radio": "Fortell AI-radioen hvilken stemning du vil ha, så holder den musikken i gang."
+  },
+  "tips": {
+    "title": "Visste du at?",
+    "body": {
+      "lyrics": "Sangtekster kan følge sangen linje for linje, rett her i chatten. Prøv {command} mens noe spiller.",
+      "radio": "Tomme for ideer? Beskriv en stemning, så holder AI-radioen musikken i gang. Prøv {command}.",
+      "guess": "Gjør talekanalen om til et spill: alle gjetter sangen, og den raskeste svaret vinner. Prøv {command}.",
+      "panel": "Pause, hopp over, gjenta, stokk og volum er knapper på spillerkortet, uten kommandoer. {command} henter det tilbake."
+    },
+    "off": "Slå av tips",
+    "offDone": "Tips er slått av for denne serveren. Slå dem på igjen i {command}.",
+    "offNoPermission": "Bare medlemmer med tillatelsen Administrer server kan slå av tips."
   }
 }

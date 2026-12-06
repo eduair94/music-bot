@@ -1746,7 +1746,8 @@
       "customization": "Personalizare",
       "language": "Limbă",
       "embedColor": "Culoare embed",
-      "footer": "Folosește /settings <opțiune> ca să schimbi setările"
+      "footer": "Folosește /settings <opțiune> ca să schimbi setările",
+      "tips": "Sfaturi"
     },
     "djrole": {
       "description": "Setează rolul de DJ pentru controlul muzicii",
@@ -1792,7 +1793,9 @@
       "currentTitle": "Setări actuale de comportament",
       "announcementsSet": "Anunțuri pentru melodia curentă: {value}",
       "autoLeaveSet": "Ieșire automată când e gol: {value}",
-      "timeoutSet": "Timpul de ieșire a fost setat la {value} secunde"
+      "timeoutSet": "Timpul de ieșire a fost setat la {value} secunde",
+      "optionTips": "Afișează sfaturi \"Știai că?\" cu un scurt clip",
+      "tipsSet": "Sfaturi: {value}"
     },
     "voicechannels": {
       "description": "Setează canalele vocale permise",
@@ -2607,5 +2610,24 @@
   "contextMenus": {
     "playInVoice": "Redă în canalul vocal",
     "playNext": "Redă următoarea"
+  },
+  "featureClips": {
+    "firstSong": "Atât e nevoie: /play și numele unei melodii.",
+    "panel": "Pauză, skip, loop și volum direct pe player.",
+    "lyrics": "Versuri care urmăresc melodia, rând cu rând.",
+    "guess": "Ghicește melodia împreună cu prietenii tăi.",
+    "radio": "Spune radioului AI o stare și el ține muzica mereu pornită."
+  },
+  "tips": {
+    "title": "Știai că?",
+    "body": {
+      "lyrics": "Versurile pot urmări melodia rând cu rând, chiar aici în chat. Încearcă {command} cât timp ascultați ceva.",
+      "radio": "Nu ai idei? Descrie o stare și radioul AI aduce muzica în continuare. Încearcă {command}.",
+      "guess": "Transformă canalul vocal într-un joc: toată lumea ghicește melodia, câștigă cel mai rapid răspuns. Încearcă {command}.",
+      "panel": "Pauză, skip, loop, shuffle și volum sunt butoane pe cardul playerului, fără comenzi. {command} îl aduce înapoi."
+    },
+    "off": "Dezactivează sfaturile",
+    "offDone": "Sfaturile sunt dezactivate pentru acest server. Le poți reactiva din {command}.",
+    "offNoPermission": "Doar membrii cu permisiunea Gestionează serverul pot dezactiva sfaturile."
   }
 }

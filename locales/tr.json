@@ -1745,7 +1745,8 @@
       "customization": "Özelleştirme",
       "language": "Dil",
       "embedColor": "Embed Rengi",
-      "footer": "Ayarları değiştirmek için /settings <seçenek> kullan"
+      "footer": "Ayarları değiştirmek için /settings <seçenek> kullan",
+      "tips": "İpuçları"
     },
     "djrole": {
       "description": "Müzik kontrolü için DJ rolünü ayarla",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Mevcut Davranış Ayarları",
       "announcementsSet": "Şimdi çalıyor duyuruları: {value}",
       "autoLeaveSet": "Boşken otomatik ayrıl: {value}",
-      "timeoutSet": "Ayrılma süresi {value} saniye olarak ayarlandı"
+      "timeoutSet": "Ayrılma süresi {value} saniye olarak ayarlandı",
+      "optionTips": "Kısa bir klipli \"Biliyor muydun?\" ipuçlarını göster",
+      "tipsSet": "İpuçları: {value}"
     },
     "voicechannels": {
       "description": "İzin verilen ses kanallarını ayarla",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Ses kanalında çal",
     "playNext": "Sonraki olarak çal"
+  },
+  "featureClips": {
+    "firstSong": "Tek yapman gereken bu: /play ve bir şarkı adı.",
+    "panel": "Duraklat, atla, döngü ve ses ayarını doğrudan oynatıcıda kullan.",
+    "lyrics": "Şarkıyı satır satır takip eden şarkı sözleri.",
+    "guess": "Arkadaşlarınla şarkıyı tahmin et.",
+    "radio": "Yapay zeka radyosuna bir hava anlat, müziği o devam ettirsin."
+  },
+  "tips": {
+    "title": "Biliyor muydun?",
+    "body": {
+      "lyrics": "Şarkı sözleri şarkıyı satır satır, tam burada sohbette takip edebilir. Bir şey çalarken {command} komutunu dene.",
+      "radio": "Fikrin mi yok? Bir hava tarif et, yapay zeka radyosu müziği akıtmaya devam etsin. {command} komutunu dene.",
+      "guess": "Ses kanalını bir oyuna çevir: herkes şarkıyı tahmin etsin, en hızlı cevap kazansın. {command} komutunu dene.",
+      "panel": "Duraklat, atla, döngü, karıştır ve ses ayarı oynatıcı kartındaki düğmelerdir, komut gerekmez. {command} onu geri getirir."
+    },
+    "off": "İpuçlarını kapat",
+    "offDone": "Bu sunucu için ipuçları kapatıldı. Tekrar açmak için {command} kullan.",
+    "offNoPermission": "İpuçlarını yalnızca Sunucuyu Yönet yetkisine sahip üyeler kapatabilir."
   }
 }

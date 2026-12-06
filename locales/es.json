@@ -1745,7 +1745,8 @@
       "customization": "Personalización",
       "language": "Idioma",
       "embedColor": "Color del embed",
-      "footer": "Usa /settings <opción> para cambiar los ajustes"
+      "footer": "Usa /settings <opción> para cambiar los ajustes",
+      "tips": "Consejos"
     },
     "djrole": {
       "description": "Configura el rol de DJ para controlar la música",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Ajustes de comportamiento actuales",
       "announcementsSet": "Anuncios de reproducción: {value}",
       "autoLeaveSet": "Salir automáticamente si está vacío: {value}",
-      "timeoutSet": "Tiempo de salida establecido en {value} segundos"
+      "timeoutSet": "Tiempo de salida establecido en {value} segundos",
+      "optionTips": "Mostrar consejos \"¿Sabías que?\" con un breve clip",
+      "tipsSet": "Consejos: {value}"
     },
     "voicechannels": {
       "description": "Configura los canales de voz permitidos",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Reproducir en el canal de voz",
     "playNext": "Reproducir siguiente"
+  },
+  "featureClips": {
+    "firstSong": "Solo necesitas esto: /play y el nombre de una canción.",
+    "panel": "Pausa, salta, repite y ajusta el volumen directamente en el reproductor.",
+    "lyrics": "Letras que siguen la canción, línea por línea.",
+    "guess": "Adivina la canción con tus amigos.",
+    "radio": "Dile a la radio IA un estilo y ella mantendrá la música sonando."
+  },
+  "tips": {
+    "title": "¿Sabías que?",
+    "body": {
+      "lyrics": "Las letras pueden seguir la canción línea por línea, justo aquí en el chat. Prueba {command} mientras suena algo.",
+      "radio": "¿Sin ideas? Describe un estilo y la radio IA seguirá poniendo música. Prueba {command}.",
+      "guess": "Convierte el canal de voz en un juego: todos adivinan la canción y gana la respuesta más rápida. Prueba {command}.",
+      "panel": "Pausa, salta, repite, mezcla y volumen son botones en la tarjeta del reproductor, sin necesidad de comandos. {command} la vuelve a mostrar."
+    },
+    "off": "Desactivar consejos",
+    "offDone": "Los consejos están desactivados en este servidor. Vuelve a activarlos con {command}.",
+    "offNoPermission": "Solo los miembros con el permiso Gestionar servidor pueden desactivar los consejos."
   }
 }

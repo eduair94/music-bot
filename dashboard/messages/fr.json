@@ -4189,6 +4189,10 @@
         "preview": "Aperçu d’un message de Bypass dans Discord",
         "nowPlaying": "En cours de lecture",
         "sample": "Titre du morceau · Artiste · 4:18"
+      },
+      "tips": {
+        "label": "Astuces",
+        "hint": "De temps en temps, à la 3e chanson, Bypass affiche un court message présentant une fonctionnalité que ce serveur n’a pas encore essayée. Il se supprime automatiquement au bout de 10 minutes."
       }
     },
     "commands": {

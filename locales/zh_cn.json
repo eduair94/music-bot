@@ -1745,7 +1745,8 @@
       "customization": "个性化",
       "language": "语言",
       "embedColor": "嵌入颜色",
-      "footer": "使用 /settings <选项> 更改设置"
+      "footer": "使用 /settings <选项> 更改设置",
+      "tips": "提示"
     },
     "djrole": {
       "description": "设置控制音乐的 DJ 身份组",
@@ -1791,7 +1792,9 @@
       "currentTitle": "当前行为设置",
       "announcementsSet": "正在播放通知：{value}",
       "autoLeaveSet": "无人时自动离开：{value}",
-      "timeoutSet": "离开等待时间已设为 {value} 秒"
+      "timeoutSet": "离开等待时间已设为 {value} 秒",
+      "optionTips": "显示带短片段的「你知道吗？」提示",
+      "tipsSet": "提示：{value}"
     },
     "voicechannels": {
       "description": "设置允许的语音频道",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "在语音频道中播放",
     "playNext": "下一首播放"
+  },
+  "featureClips": {
+    "firstSong": "只需这样：/play 加上歌名即可。",
+    "panel": "直接在播放器上暂停、跳过、循环和调节音量。",
+    "lyrics": "歌词逐行跟随歌曲滚动显示。",
+    "guess": "和朋友一起猜歌吧。",
+    "radio": "告诉 AI 电台你想要的氛围，它会持续为你播放音乐。"
+  },
+  "tips": {
+    "title": "你知道吗？",
+    "body": {
+      "lyrics": "歌词可以逐行跟随歌曲显示，就在聊天里。播放时试试 {command}。",
+      "radio": "没有想法？描述一种氛围，AI 电台就会持续为你播放音乐。试试 {command}。",
+      "guess": "把语音频道变成游戏：大家一起猜歌，回答最快的人获胜。试试 {command}。",
+      "panel": "暂停、跳过、循环、随机播放和音量都是播放器卡片上的按钮，无需输入命令。{command} 可以把它调出来。"
+    },
+    "off": "关闭提示",
+    "offDone": "已为此服务器关闭提示。可在 {command} 中重新开启。",
+    "offNoPermission": "只有拥有「管理服务器」权限的成员才能关闭提示。"
   }
 }

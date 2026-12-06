@@ -1745,7 +1745,8 @@
       "customization": "Personalisatie",
       "language": "Taal",
       "embedColor": "Embedkleur",
-      "footer": "Gebruik /settings <optie> om instellingen te wijzigen"
+      "footer": "Gebruik /settings <optie> om instellingen te wijzigen",
+      "tips": "Tips"
     },
     "djrole": {
       "description": "Stel de DJ-rol in voor muziekbediening",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Huidige gedragsinstellingen",
       "announcementsSet": "Meldingen van huidig nummer: {value}",
       "autoLeaveSet": "Automatisch verlaten als leeg: {value}",
-      "timeoutSet": "Verlaattijd ingesteld op {value} seconden"
+      "timeoutSet": "Verlaattijd ingesteld op {value} seconden",
+      "optionTips": "Toon \"Wist je dat?\"-tips met een kort fragment",
+      "tipsSet": "Tips: {value}"
     },
     "voicechannels": {
       "description": "Toegestane spraakkanalen instellen",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Afspelen in spraakkanaal",
     "playNext": "Hierna afspelen"
+  },
+  "featureClips": {
+    "firstSong": "Dit is alles wat je nodig hebt: /play en een liedjesnaam.",
+    "panel": "Pauzeren, overslaan, herhalen en volume direct op de speler.",
+    "lyrics": "Songteksten die de muziek volgen, regel voor regel.",
+    "guess": "Raad het liedje samen met je vrienden.",
+    "radio": "Vertel de AI-radio welke sfeer je wilt en hij houdt de muziek aan de gang."
+  },
+  "tips": {
+    "title": "Wist je dat?",
+    "body": {
+      "lyrics": "Songteksten kunnen de muziek regel voor regel volgen, direct hier in de chat. Probeer {command} terwijl er iets speelt.",
+      "radio": "Geen ideeën? Beschrijf een sfeer en de AI-radio blijft muziek draaien. Probeer {command}.",
+      "guess": "Maak van het spraakkanaal een spel: iedereen raadt het liedje en het snelste antwoord wint. Probeer {command}.",
+      "panel": "Pauzeren, overslaan, herhalen, shuffle en volume zijn knoppen op de spelerkaart, zonder commando's. {command} brengt hem terug."
+    },
+    "off": "Tips uitschakelen",
+    "offDone": "Tips staan uit voor deze server. Zet ze weer aan via {command}.",
+    "offNoPermission": "Alleen leden met de rechten Server beheren kunnen tips uitschakelen."
   }
 }

@@ -4189,6 +4189,10 @@
         "preview": "Vorschau einer Bypass-Nachricht in Discord",
         "nowPlaying": "Gerade läuft",
         "sample": "Songtitel · Künstler · 4:18"
+      },
+      "tips": {
+        "label": "Tipps",
+        "hint": "Ab und zu, beim 3. Song, zeigt Bypass einen kurzen Hinweis zu einer Funktion, die dieser Server noch nicht ausprobiert hat. Er löscht sich nach 10 Minuten selbst."
       }
     },
     "commands": {

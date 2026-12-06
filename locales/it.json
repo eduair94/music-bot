@@ -1745,7 +1745,8 @@
       "customization": "Personalizzazione",
       "language": "Lingua",
       "embedColor": "Colore embed",
-      "footer": "Usa /settings <opzione> per modificare le impostazioni"
+      "footer": "Usa /settings <opzione> per modificare le impostazioni",
+      "tips": "Suggerimenti"
     },
     "djrole": {
       "description": "Imposta il ruolo DJ per controllare la musica",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Impostazioni comportamento attuali",
       "announcementsSet": "Annunci in riproduzione: {value}",
       "autoLeaveSet": "Uscita automatica quando vuoto: {value}",
-      "timeoutSet": "Timeout di uscita impostato a {value} secondi"
+      "timeoutSet": "Timeout di uscita impostato a {value} secondi",
+      "optionTips": "Mostra i suggerimenti \"Lo sapevi?\" con una breve clip",
+      "tipsSet": "Suggerimenti: {value}"
     },
     "voicechannels": {
       "description": "Imposta i canali vocali consentiti",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Riproduci nel canale vocale",
     "playNext": "Riproduci dopo"
+  },
+  "featureClips": {
+    "firstSong": "Tutto qui: /play e il nome di una canzone.",
+    "panel": "Pausa, salta, ripeti e volume direttamente dal player.",
+    "lyrics": "Testi che seguono la canzone, riga per riga.",
+    "guess": "Indovina la canzone con i tuoi amici.",
+    "radio": "Descrivi un'atmosfera alla radio IA e lei tiene viva la musica."
+  },
+  "tips": {
+    "title": "Lo sapevi?",
+    "body": {
+      "lyrics": "I testi possono seguire la canzone riga per riga, proprio qui in chat. Prova {command} mentre qualcosa sta suonando.",
+      "radio": "Ti mancano le idee? Descrivi un'atmosfera e la radio IA continua a far suonare musica. Prova {command}.",
+      "guess": "Trasforma il canale vocale in un gioco: tutti indovinano la canzone, vince la risposta più veloce. Prova {command}.",
+      "panel": "Pausa, salta, ripeti, mescola e volume sono pulsanti sulla scheda del player, senza bisogno di comandi. {command} la riporta a schermo."
+    },
+    "off": "Disattiva i suggerimenti",
+    "offDone": "I suggerimenti sono disattivati per questo server. Riattivali con {command}.",
+    "offNoPermission": "Solo i membri con il permesso Gestisci server possono disattivare i suggerimenti."
   }
 }

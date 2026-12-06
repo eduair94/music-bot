@@ -2818,7 +2818,9 @@
     "settings.help.resetDone": "Already on the recommended values",
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
-    "settings.values.noLimit": "No limit"
+    "settings.values.noLimit": "No limit",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "pt-BR": {
     "account.signOut": "Sign out",
@@ -5639,7 +5641,9 @@
     "settings.help.resetDone": "Already on the recommended values",
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
-    "settings.values.noLimit": "No limit"
+    "settings.values.noLimit": "No limit",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "fr": {
     "account.signOut": "Sign out",
@@ -8460,7 +8464,9 @@
     "settings.help.resetDone": "Already on the recommended values",
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
-    "settings.values.noLimit": "No limit"
+    "settings.values.noLimit": "No limit",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "de": {
     "account.signOut": "Sign out",
@@ -11281,7 +11287,9 @@
     "settings.help.resetDone": "Already on the recommended values",
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
-    "settings.values.noLimit": "No limit"
+    "settings.values.noLimit": "No limit",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "ru": {
     "account.signOut": "Sign out",
@@ -14102,7 +14110,9 @@
     "settings.help.resetDone": "Already on the recommended values",
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
-    "settings.values.noLimit": "No limit"
+    "settings.values.noLimit": "No limit",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "zh-CN": {
     "account.signOut": "Sign out",
@@ -16923,7 +16933,9 @@
     "settings.help.resetDone": "Already on the recommended values",
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
-    "settings.values.noLimit": "No limit"
+    "settings.values.noLimit": "No limit",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "ja": {
     "account.signOut": "Sign out",
@@ -19744,7 +19756,9 @@
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
-    "commandsData.docs.setup.dashboard": "The web dashboard has the same quick setup at /servers/'<'server id>/setup: the same three presets, the same summary before Apply and the same 7-day undo."
+    "commandsData.docs.setup.dashboard": "The web dashboard has the same quick setup at /servers/'<'server id>/setup: the same three presets, the same summary before Apply and the same 7-day undo.",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "ar": {
     "account.signOut": "Sign out",
@@ -22565,7 +22579,9 @@
     "settings.help.resetDone": "Already on the recommended values",
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
-    "settings.values.noLimit": "No limit"
+    "settings.values.noLimit": "No limit",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   },
   "id": {
     "account.signOut": "Sign out",
@@ -25386,6 +25402,8 @@
     "settings.help.homeChannel": "Members playing from this voice channel get this bot first, when it’s free.",
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
-    "landing.install.steps.authorize.summary": "{count, plural, one {<num>#</num> permission} other {<num>#</num> permissions}}, all for voice playback and the player message. No Administrator, moderation or Manage permissions."
+    "landing.install.steps.authorize.summary": "{count, plural, one {<num>#</num> permission} other {<num>#</num> permissions}}, all for voice playback and the player message. No Administrator, moderation or Manage permissions.",
+    "settings.look.tips.label": "Tips",
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
   }
 }

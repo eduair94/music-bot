@@ -4189,6 +4189,10 @@
         "preview": "Discord 中 Bypass 消息的预览",
         "nowPlaying": "正在播放",
         "sample": "歌曲名 · 艺人 · 4:18"
+      },
+      "tips": {
+        "label": "小贴士",
+        "hint": "Bypass 偶尔会在第 3 首歌时发布一条简短提示，介绍本服务器尚未尝试过的功能。提示会在 10 分钟后自动删除。"
       }
     },
     "commands": {

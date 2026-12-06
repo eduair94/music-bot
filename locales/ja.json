@@ -1745,7 +1745,8 @@
       "customization": "カスタマイズ",
       "language": "言語",
       "embedColor": "埋め込みの色",
-      "footer": "/settings <option> で設定を変更できます"
+      "footer": "/settings <option> で設定を変更できます",
+      "tips": "ヒント"
     },
     "djrole": {
       "description": "音楽操作用のDJロールを設定する",
@@ -1791,7 +1792,9 @@
       "currentTitle": "現在の動作設定",
       "announcementsSet": "再生中の通知：{value}",
       "autoLeaveSet": "無人時の自動退出：{value}",
-      "timeoutSet": "退出までの時間を{value}秒に設定しました"
+      "timeoutSet": "退出までの時間を{value}秒に設定しました",
+      "optionTips": "短い動画付きで「知ってた？」のヒントを表示",
+      "tipsSet": "ヒント: {value}"
     },
     "voicechannels": {
       "description": "許可するボイスチャンネルを設定",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "ボイスチャンネルで再生",
     "playNext": "次に再生"
+  },
+  "featureClips": {
+    "firstSong": "必要なのはこれだけ: /play と曲名を入力するだけ。",
+    "panel": "再生の一時停止、スキップ、ループ、音量調整をプレイヤーからそのまま操作できます。",
+    "lyrics": "曲に合わせて、歌詞が一行ずつ表示されます。",
+    "guess": "友達と一緒に曲当てゲームを楽しもう。",
+    "radio": "AIラジオに雰囲気を伝えると、音楽を流し続けてくれます。"
+  },
+  "tips": {
+    "title": "知ってた？",
+    "body": {
+      "lyrics": "歌詞は曲に合わせて一行ずつ、このチャットに表示できます。何か再生中に {command} を試してみてね。",
+      "radio": "何を聴くか迷ったら？ 雰囲気を伝えると、AIラジオが音楽を流し続けます。{command} を試してみてね。",
+      "guess": "ボイスチャンネルをゲームに変えよう。みんなで曲を当てて、一番早く答えた人の勝ち。{command} を試してみてね。",
+      "panel": "一時停止、スキップ、ループ、シャッフル、音量調整は、コマンドなしでプレイヤーカードのボタンから操作できます。{command} で再表示できます。"
+    },
+    "off": "ヒントをオフにする",
+    "offDone": "このサーバーではヒントをオフにしました。再度オンにするには {command} を使ってください。",
+    "offNoPermission": "ヒントをオフにできるのは「サーバーを管理」権限を持つメンバーだけです。"
   }
 }

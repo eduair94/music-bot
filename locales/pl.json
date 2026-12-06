@@ -1752,7 +1752,8 @@
       "customization": "Personalizacja",
       "language": "Język",
       "embedColor": "Kolor embeda",
-      "footer": "Użyj /settings <opcja>, aby zmienić ustawienia"
+      "footer": "Użyj /settings <opcja>, aby zmienić ustawienia",
+      "tips": "Wskazówki"
     },
     "djrole": {
       "description": "Ustaw rolę DJ do sterowania muzyką",
@@ -1798,7 +1799,9 @@
       "currentTitle": "Obecne ustawienia zachowania",
       "announcementsSet": "Ogłaszanie granych utworów: {value}",
       "autoLeaveSet": "Automatyczne wyjście z pustego kanału: {value}",
-      "timeoutSet": "Czas do wyjścia ustawiony na {value} s"
+      "timeoutSet": "Czas do wyjścia ustawiony na {value} s",
+      "optionTips": "Pokazuj wskazówki \"Czy wiesz, że?\" z krótkim klipem",
+      "tipsSet": "Wskazówki: {value}"
     },
     "voicechannels": {
       "description": "Ustaw dozwolone kanały głosowe",
@@ -2613,5 +2616,24 @@
   "contextMenus": {
     "playInVoice": "Odtwórz na kanale głosowym",
     "playNext": "Odtwórz jako następne"
+  },
+  "featureClips": {
+    "firstSong": "Wystarczy tyle: /play i nazwa piosenki.",
+    "panel": "Pauza, pomijanie, zapętlanie i głośność prosto z odtwarzacza.",
+    "lyrics": "Tekst piosenki, który nadąża za muzyką, wiersz po wierszu.",
+    "guess": "Zgaduj piosenki razem ze znajomymi.",
+    "radio": "Opisz radiu AI klimat, a ono zadba o to, żeby muzyka nie ustawała."
+  },
+  "tips": {
+    "title": "Czy wiesz, że?",
+    "body": {
+      "lyrics": "Tekst może nadążać za piosenką wiersz po wierszu, prosto tutaj, na czacie. Spróbuj {command}, gdy coś gra.",
+      "radio": "Brak pomysłów? Opisz klimat, a radio AI będzie dorzucać muzykę. Spróbuj {command}.",
+      "guess": "Zamień kanał głosowy w grę: wszyscy zgadują piosenkę, wygrywa najszybsza odpowiedź. Spróbuj {command}.",
+      "panel": "Pauza, pomijanie, zapętlanie, losowanie i głośność to przyciski na karcie odtwarzacza, bez żadnych komend. {command} przywraca ją."
+    },
+    "off": "Wyłącz wskazówki",
+    "offDone": "Wskazówki są wyłączone na tym serwerze. Włączysz je ponownie w {command}.",
+    "offNoPermission": "Wyłączyć wskazówki mogą tylko członkowie z uprawnieniem Zarządzanie serwerem."
   }
 }

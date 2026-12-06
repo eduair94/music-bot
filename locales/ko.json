@@ -1745,7 +1745,8 @@
       "customization": "커스터마이징",
       "language": "언어",
       "embedColor": "임베드 색상",
-      "footer": "/settings <option>으로 설정을 변경할 수 있어요"
+      "footer": "/settings <option>으로 설정을 변경할 수 있어요",
+      "tips": "팁"
     },
     "djrole": {
       "description": "음악 조작용 DJ 역할 설정",
@@ -1791,7 +1792,9 @@
       "currentTitle": "현재 동작 설정",
       "announcementsSet": "재생 중 알림: {value}",
       "autoLeaveSet": "빈 채널 자동 나가기: {value}",
-      "timeoutSet": "나가기 대기 시간이 {value}초로 설정됐어요"
+      "timeoutSet": "나가기 대기 시간이 {value}초로 설정됐어요",
+      "optionTips": "짧은 클립과 함께 \"알고 계셨나요?\" 팁 보기",
+      "tipsSet": "팁: {value}"
     },
     "voicechannels": {
       "description": "허용할 음성 채널 설정",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "음성 채널에서 재생",
     "playNext": "다음 곡으로 재생"
+  },
+  "featureClips": {
+    "firstSong": "이것만 하면 돼요: /play 와 노래 제목.",
+    "panel": "플레이어에서 바로 일시정지, 건너뛰기, 반복, 볼륨 조절을 할 수 있어요.",
+    "lyrics": "노래에 맞춰 한 줄씩 따라가는 가사.",
+    "guess": "친구들과 함께 노래 맞히기.",
+    "radio": "AI 라디오에 분위기를 알려주면 음악을 계속 틀어줘요."
+  },
+  "tips": {
+    "title": "알고 계셨나요?",
+    "body": {
+      "lyrics": "노래가 재생되는 동안 가사를 한 줄씩 채팅에서 바로 볼 수 있어요. {command} 를 입력해 보세요.",
+      "radio": "떠오르는 게 없나요? 분위기를 설명하면 AI 라디오가 음악을 계속 틀어줘요. {command} 를 입력해 보세요.",
+      "guess": "음성 채널을 게임으로 바꿔보세요: 모두가 노래를 맞히고, 가장 빨리 맞힌 사람이 이겨요. {command} 를 입력해 보세요.",
+      "panel": "일시정지, 건너뛰기, 반복, 셔플, 볼륨은 명령어 없이 플레이어 카드의 버튼으로 조작할 수 있어요. {command} 로 다시 불러올 수 있어요."
+    },
+    "off": "팁 끄기",
+    "offDone": "이 서버에서 팁을 껐어요. 다시 켜려면 {command} 를 사용하세요.",
+    "offNoPermission": "서버 관리 권한이 있는 멤버만 팁을 끌 수 있어요."
   }
 }

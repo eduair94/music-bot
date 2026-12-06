@@ -1745,7 +1745,8 @@
       "customization": "Anpassung",
       "language": "Sprache",
       "embedColor": "Embed-Farbe",
-      "footer": "Nutze /settings <option>, um Einstellungen zu ändern"
+      "footer": "Nutze /settings <option>, um Einstellungen zu ändern",
+      "tips": "Tipps"
     },
     "djrole": {
       "description": "DJ-Rolle für die Musiksteuerung festlegen",
@@ -1791,7 +1792,9 @@
       "currentTitle": "Aktuelle Verhaltens-Einstellungen",
       "announcementsSet": "„Läuft gerade“-Ankündigungen: {value}",
       "autoLeaveSet": "Automatisch verlassen, wenn leer: {value}",
-      "timeoutSet": "Timeout zum Verlassen auf {value} Sekunden gesetzt"
+      "timeoutSet": "Timeout zum Verlassen auf {value} Sekunden gesetzt",
+      "optionTips": "\"Wusstest du schon?\"-Tipps mit einem kurzen Clip anzeigen",
+      "tipsSet": "Tipps: {value}"
     },
     "voicechannels": {
       "description": "Erlaubte Sprachkanäle festlegen",
@@ -2606,5 +2609,24 @@
   "contextMenus": {
     "playInVoice": "Im Sprachkanal abspielen",
     "playNext": "Als Nächstes abspielen"
+  },
+  "featureClips": {
+    "firstSong": "Mehr brauchst du nicht: /play und einen Songnamen.",
+    "panel": "Pausieren, überspringen, wiederholen und Lautstärke direkt am Player.",
+    "lyrics": "Songtexte, die dem Lied Zeile für Zeile folgen.",
+    "guess": "Errate den Song zusammen mit deinen Freunden.",
+    "radio": "Beschreibe dem KI-Radio deine Stimmung und es hält die Musik am Laufen."
+  },
+  "tips": {
+    "title": "Wusstest du schon?",
+    "body": {
+      "lyrics": "Songtexte können dem Lied Zeile für Zeile folgen, direkt hier im Chat. Probier {command} aus, während etwas läuft.",
+      "radio": "Keine Ideen? Beschreib eine Stimmung und das KI-Radio sorgt für passende Musik. Probier {command} aus.",
+      "guess": "Mach den Sprachkanal zum Spiel: Alle raten den Song, wer am schnellsten antwortet, gewinnt. Probier {command} aus.",
+      "panel": "Pausieren, überspringen, wiederholen, mischen und Lautstärke sind Buttons auf der Player-Karte, ganz ohne Befehle. {command} holt sie zurück."
+    },
+    "off": "Tipps deaktivieren",
+    "offDone": "Tipps sind für diesen Server deaktiviert. Aktiviere sie mit {command} wieder.",
+    "offNoPermission": "Nur Mitglieder mit der Berechtigung Server verwalten können Tipps deaktivieren."
   }
 }
