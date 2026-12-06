@@ -91,7 +91,8 @@ export const REF_LABELS: Record<string, string> = {
   copilot: "Copilot",
   llms: "llms.txt (AI assistants)",
   support: "Support server",
-  patreon: "Patreon page"
+  patreon: "Patreon page",
+  "spotify-site": "spotify.checkleaked.cc (entity pages)"
 };
 
 /** Lowercase letters, digits and hyphens; referral codes look like `u-<discord id>`. */
