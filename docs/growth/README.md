@@ -75,6 +75,7 @@ Already done on 2026-11-28: staff channels `#📮・feedback` and `#📈・growt
 
 - Open the site in a private window → GA4 *Realtime* shows you; Clarity shows a live session within ~2 minutes.
 - Click "Add to Discord" on the hero → GA4 Realtime event `add_bot_click` with `location=hero`. Redis: `LRANGE growth:invite_clicks 0 0` shows the click.
+  Use a browser and press the button: `/invite` logs a click only when the request comes from a browser (it carries `Sec-Fetch-Site`), and a website button (`?ref=site-…`) only when it was pressed on the site. A button's link opened from the address bar, curl or a link checker is not a click, by design: programs that fetch every link of a page used to fill the funnel with them (`isPersonsClick` in `dashboard/src/lib/invite-click.ts`).
 - Add the bot to a test server within 30 minutes → `/admin` → Growth shows the join under `site-hero`; GA4 Realtime shows `bot_added`.
 - From a VPN in Germany: the consent banner appears; Reject keeps `_ga`/`_clck` cookies off.
 - `/feedback` in Discord and "Send feedback" on the site → message in `#feedback` and in `/admin` → Feedback.
