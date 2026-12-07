@@ -18,7 +18,10 @@ Inputs (paths are given in the first lines of the user message):
   `events.refused` lists the commands the bot answered but did nothing for
   (`play` + `notInVoice`, `247` + `premium:stay_24_7`), with how often (`n`)
   and in how many servers (commands typed in a direct message count in `n`
-  and are no server): what people tried and could not do.
+  and are no server): what people tried and could not do. `noBotFree` =
+  every Bypass in the server was playing for people in another voice
+  channel (the member was offered the bots the server lacks): demand for a
+  second bot there.
   `events.joinWaits` is about music asked for from outside a voice
   channel: the bot now waits 3 minutes for the member to join one instead
   of refusing. Each count is a request, not a member. `played` = they

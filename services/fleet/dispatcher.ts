@@ -43,6 +43,7 @@ import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
 import { EFFECT_FILTERS } from "../effects";
 import { GuildSettingsService } from "../guildSettings";
 import { PremiumGuildService } from "../premiumGuild";
+import { noteRefusal } from "../telemetry/events";
 import { sendToInstance, BusResult } from "./bus";
 
 /**
@@ -426,6 +427,8 @@ async function refuse(
   premium: boolean,
   overNotice: boolean
 ) {
+  // The command still succeeds: without this the telemetry shows music that played.
+  noteRefusal(interaction, "noBotFree");
   const lines = [`🎧 ${i18n.__mf("fleet.dispatch.noneFree", { channel: `<#${voice.id}>` })}`];
   for (const s of snapshot) {
     if (!s.inGuild) continue;
