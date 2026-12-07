@@ -225,7 +225,7 @@ async function handleAdd(interaction: Cached, owner: string) {
       ? await player.search(query, { requestedBy: interaction.user, searchEngine: isHttpUrl(query) ? QueryType.AUTO : QueryType.YOUTUBE_SEARCH }).catch(() => null)
       : null;
     track = result?.tracks[0] ?? null;
-    if (!track) return interaction.editReply({ content: `🔍 ${i18n.__mf("play.errorNoResults", { query: safeText(query, 100) })}` });
+    if (!track) return interaction.editReply({ content: `🔍 ${i18n.__mf("play.errorNoResults", { url: safeText(query, 100) })}`, allowedMentions: NO_PINGS });
   } else if (!track) {
     return interaction.reply(ephemeral(i18n.__("playlists.add.nothing")));
   }
