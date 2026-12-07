@@ -22,6 +22,21 @@ describe("summarize", () => {
   });
 });
 
+describe("summarize: stopped songs", () => {
+  const stop = (reason?: string) =>
+    summarize({ kind: "track", ts, event: "stop", title: "Song", source: "youtube", playedMs: 95_000, reason } as any).summary;
+
+  it("says why the session went away when it was not someone stopping it", () => {
+    expect(stop("disconnect")).toBe("Song · youtube — stopped after 1:35 (disconnect)");
+    expect(stop("restart")).toBe("Song · youtube — stopped after 1:35 (restart)");
+  });
+
+  it("does not say \"stopped\" twice for a plain stop", () => {
+    expect(stop("stopped")).toBe("Song · youtube — stopped after 1:35");
+    expect(stop()).toBe("Song · youtube — stopped after 1:35");
+  });
+});
+
 describe("summarize: skipped songs", () => {
   it("says how long the song played before the skip", () => {
     const row = summarize({ kind: "track", ts, event: "skip", title: "Song", source: "youtube", playedMs: 35_000, reason: "MANUAL" } as any);
