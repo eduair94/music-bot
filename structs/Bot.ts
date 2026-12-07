@@ -33,6 +33,7 @@ import { logBuffer } from "../services/logBuffer";
 import { PatreonService } from "../services/patreon";
 import { syncGuildPresence, TelemetryService } from "../services/telemetry";
 import { commandEvent, errorEvent, guildEvent, takeRefusal } from "../services/telemetry/events";
+import { startYtDlpUpdates } from "../services/ytdlpUpdater";
 import { featureForCommand, featureForComponent, noteFeatureUse } from "../services/tips/featureUse";
 import { ttsService } from "../services/tts";
 import { configuredInstances, fleetMember } from "../shared/fleet";
@@ -299,6 +300,9 @@ export class Bot {
     } catch (error) {
       console.error("⚠️ Telemetry failed to start:", error);
     }
+
+    // A private bot runs in the primary's container, which keeps yt-dlp current for both.
+    if (!isLinked) startYtDlpUpdates();
 
     // Initialize Dashboard Sync service (for web dashboard communication).
     // Private bots stay off the bus: its commands are addressed to Bypass's instances.

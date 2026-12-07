@@ -1,4 +1,3 @@
-import { execFile } from "child_process";
 import { Client, version as discordJsVersion } from "discord.js";
 import { BotEvent as BotEventModel } from "../models/BotEvent";
 import { GuildData, isRedisAvailable, setBotStatus, syncBotGuildsWithData, syncInstanceGuilds } from "../shared/services/redis";
@@ -10,6 +9,7 @@ import { PatreonService } from "./patreon";
 import { errorMessage } from "./telemetry/events";
 import { buildHeartbeat, cpuPercent } from "./telemetry/heartbeat";
 import { recordUsageEvent, UsageTracker } from "./usage/tracker";
+import { checkYtDlpVersion, installedYtDlp } from "./ytdlpUpdater";
 
 const HEARTBEAT_MS = 20_000;
 
@@ -63,7 +63,6 @@ export class TelemetryService {
   private readonly startedAt = new Date();
   private lastCpu = process.cpuUsage();
   private lastTick = Date.now();
-  private ytDlpVersion: string | null = null;
   private lastError: IBotHeartbeat["lastError"];
   private lastRecordFailureLog = 0;
   private readonly botVersion = readVersion(["../package.json", "../../package.json"]);
@@ -80,7 +79,7 @@ export class TelemetryService {
     // Private bots publish no heartbeat: the admin console tracks Bypass's own processes.
     if (isLinked) return;
     this.client = client;
-    void this.resolveYtDlpVersion();
+    void checkYtDlpVersion();
     void this.tick();
     this.timer = setInterval(() => void this.tick(), HEARTBEAT_MS);
     this.timer.unref?.();
@@ -186,7 +185,7 @@ export class TelemetryService {
           bot: this.botVersion,
           discordJs: discordJsVersion,
           discordPlayer: this.discordPlayerVersion,
-          ytDlp: this.ytDlpVersion
+          ytDlp: installedYtDlp()
         },
         services: {
           mongo: DatabaseService.getInstance().isReady(),
@@ -216,14 +215,5 @@ export class TelemetryService {
       if (q.connection) stats.voiceConnections++;
     }
     return stats;
-  }
-
-  private resolveYtDlpVersion(): Promise<void> {
-    return new Promise((resolve) => {
-      execFile("yt-dlp", ["--version"], { timeout: 10_000 }, (err, stdout) => {
-        this.ytDlpVersion = err ? null : String(stdout).trim() || null;
-        resolve();
-      });
-    });
   }
 }

@@ -36,12 +36,19 @@ FROM node:22-slim
 
 WORKDIR /app
 
-RUN apt-get update && \
+COPY update-ytdlp.sh /usr/local/bin/update-ytdlp
+
+RUN chmod +x /usr/local/bin/update-ytdlp && \
+    apt-get update && \
     apt-get install -y --no-install-recommends ffmpeg python3 python3-pip curl ca-certificates && \
-    # Install yt-dlp nightly for latest YouTube fixes
-    pip install --break-system-packages yt-dlp[default]@https://github.com/yt-dlp/yt-dlp-nightly-builds/releases/latest/download/yt-dlp.tar.gz && \
+    # yt-dlp nightly, for the latest YouTube fixes
+    update-ytdlp && \
     apt-get purge -y curl && apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* /root/.cache/pip
+
+# The bot runs update-ytdlp again every this many hours (services/ytdlpUpdater.ts).
+# 0 = only when the container starts.
+ENV YTDLP_UPDATE_HOURS=24
 
 COPY --from=build /app/dist ./dist
 COPY --from=prod-deps /app/node_modules ./node_modules

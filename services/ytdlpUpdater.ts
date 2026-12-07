@@ -1,0 +1,103 @@
+import { execFile } from "child_process";
+import os from "os";
+import { INSTANCE } from "../utils/instance";
+
+/**
+ * Keeps yt-dlp current while the bot runs. YouTube starts rejecting a build
+ * within weeks (HTTP 403 on every song). The image refreshes yt-dlp when a
+ * container starts (docker-entrypoint.sh), which does nothing for a container
+ * that is simply left running: this refreshes it on a timer as well, with the
+ * same script. yt-dlp runs once per song, so the next song uses the new build.
+ */
+
+const HOUR_MS = 60 * 60 * 1000;
+/** setInterval cannot wait longer than 24.8 days; a build that old is the problem anyway. */
+const LONGEST_WAIT_MS = 7 * 24 * HOUR_MS;
+/** Between two bots of the fleet: each container builds its own copy, on the same host. */
+const STAGGER_MS = 10 * 60 * 1000;
+const VERSION_TIMEOUT_MS = 10_000;
+
+/** Runs a program to its end (or `timeout` ms, then it is killed) and resolves with what it printed. */
+export type Run = (file: string, args?: string[], options?: { timeout?: number }) => Promise<string>;
+
+const runInBackground: Run = (file, args = [], options = {}) =>
+  new Promise((resolve, reject) => {
+    const child = execFile(file, args, options, (error, stdout) => (error ? reject(error) : resolve(String(stdout).trim())));
+    try {
+      // The build takes seconds of CPU next to the audio of the songs playing.
+      if (child.pid) os.setPriority(child.pid, os.constants.priority.PRIORITY_BELOW_NORMAL);
+    } catch {
+      // Already over, or not ours to change: it runs at the bot's priority.
+    }
+  });
+
+/** Why a command failed, in one line: pip prints each retry first and the reason last. */
+function reasonOf(error: unknown): string {
+  const lines = (error instanceof Error ? error.message : String(error)).trim().split(/\r?\n/);
+  return lines[lines.length - 1].trim().slice(0, 300);
+}
+
+let installed: string | null = null;
+
+/** The yt-dlp build found by the last check (heartbeat, admin console). */
+export function installedYtDlp(): string | null {
+  return installed;
+}
+
+/** Ask yt-dlp which build it is; null when it cannot be run. */
+export async function checkYtDlpVersion(run: Run = runInBackground): Promise<string | null> {
+  installed = (await run("yt-dlp", ["--version"], { timeout: VERSION_TIMEOUT_MS }).catch(() => "")) || null;
+  return installed;
+}
+
+/**
+ * The wait between two updates, or null where the bot leaves yt-dlp alone:
+ * outside the image (which sets YTDLP_UPDATE_HOURS), with YTDLP_UPDATE_HOURS=0,
+ * and on a host that keeps the build it was given (YTDLP_SKIP_UPDATE=1).
+ */
+export function updateEveryMs(env: NodeJS.ProcessEnv = process.env): number | null {
+  if (env.YTDLP_SKIP_UPDATE === "1") return null;
+  const hours = Number(env.YTDLP_UPDATE_HOURS);
+  if (!Number.isFinite(hours) || hours <= 0) return null;
+  return Math.min(hours * HOUR_MS, LONGEST_WAIT_MS);
+}
+
+/**
+ * Install the newest build with the image's `update-ytdlp`. Rejects when it
+ * fails; the build in place stays. No time limit: pip gives up on a dead
+ * network by itself, and killing it while it swaps the files would leave no
+ * yt-dlp at all.
+ */
+export async function updateYtDlp(run: Run = runInBackground): Promise<{ before: string | null; after: string | null }> {
+  const before = await checkYtDlpVersion(run);
+  await run("update-ytdlp");
+  return { before, after: await checkYtDlpVersion(run) };
+}
+
+/**
+ * Start updating yt-dlp on a timer (see updateEveryMs). Returns the timer,
+ * or null when there is nothing to do here.
+ */
+export function startYtDlpUpdates(
+  { env = process.env, run = runInBackground, instance = INSTANCE }: { env?: NodeJS.ProcessEnv; run?: Run; instance?: number } = {}
+): NodeJS.Timeout | null {
+  const every = updateEveryMs(env);
+  if (every === null) return null;
+
+  let updating = false;
+  const update = async () => {
+    if (updating) return;
+    updating = true;
+    try {
+      const { before, after } = await updateYtDlp(run);
+      console.log(before === after ? `[yt-dlp] ✅ Still the newest build (${after})` : `[yt-dlp] ⬆️ Updated ${before} → ${after}`);
+    } catch (error) {
+      console.warn(`[yt-dlp] ⚠️ Update failed, still on ${installed ?? "an unknown build"}: ${reasonOf(error)}`);
+    } finally {
+      updating = false;
+    }
+  };
+  const timer = setInterval(() => void update(), every + Math.max(0, instance - 1) * STAGGER_MS);
+  timer.unref();
+  return timer;
+}
