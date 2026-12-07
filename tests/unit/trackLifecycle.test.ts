@@ -157,6 +157,42 @@ describe("the last song played", () => {
   });
 });
 
+// discord-player pauses a queue whose voice channel emptied and resumes it
+// when someone joins. A skip from the web dashboard needs nobody in voice.
+describe("a song that starts while everyone is away", () => {
+  const away = (queue: any) => {
+    queue.__pausedOnEmpty = true;
+    queue.channel = { members: { filter: () => ({ size: 0 }) } };
+    return queue;
+  };
+
+  it("waits paused, like the song before it, until someone is back", () => {
+    const queue = away(fakeQueue());
+
+    events.emit("playerStart", queue, song());
+
+    expect(queue.node.setPaused).toHaveBeenCalledWith(true);
+  });
+
+  it("plays when people are listening, whatever the player last noted", () => {
+    const queue = away(fakeQueue());
+    queue.channel = { members: { filter: () => ({ size: 2 }) } };
+
+    events.emit("playerStart", queue, song());
+
+    expect(queue.node.setPaused).not.toHaveBeenCalled();
+  });
+
+  it("plays in an empty channel the player did not pause for (a song started from the dashboard)", () => {
+    const queue = away(fakeQueue());
+    queue.__pausedOnEmpty = false;
+
+    events.emit("playerStart", queue, song());
+
+    expect(queue.node.setPaused).not.toHaveBeenCalled();
+  });
+});
+
 describe("skipping a song", () => {
   beforeEach(() => {
     record.mockClear();

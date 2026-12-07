@@ -109,6 +109,20 @@ export function isGuessGameQueue(queue: GuildQueue | null | undefined): boolean 
   return Boolean((queue?.metadata as QueueMetadata | null | undefined)?.guessGame);
 }
 
+/** People (not bots) in the queue's voice channel. */
+function listenerCount(queue: GuildQueue): number {
+  return queue.channel?.members.filter((m) => !m.user.bot).size ?? 0;
+}
+
+/**
+ * Whether discord-player has the queue paused because everyone left its voice
+ * channel. It notes that in a private flag and resumes by it when someone
+ * joins, so a song that starts meanwhile must be paused under the same flag.
+ */
+function isPausedForEmptyChannel(queue: GuildQueue): boolean {
+  return Reflect.get(queue, "__pausedOnEmpty") === true && listenerCount(queue) === 0;
+}
+
 /**
  * Make a skip or stop take effect now. The player drops a song by playing a
  * moment of silence to its end, and a song that is paused or still loading
@@ -403,6 +417,11 @@ export class DiscordPlayerService {
         // Only now is there audio to pause: the player ignores a pause while the stream is still buffering.
         queue.node.setPaused(true);
       }
+      // Everyone had left and the player was paused for it; a skip from the
+      // dashboard still moved on. This song waits too, until someone is back.
+      if (isPausedForEmptyChannel(queue)) {
+        queue.node.setPaused(true);
+      }
       // Growth: a server's first song marks it activated (GA, referral reward); songs per session feed the share nudge and tips.
       if (queue.guild) {
         void onFirstPlay(queue.guild);
@@ -521,8 +540,7 @@ export class DiscordPlayerService {
       console.log(`[DiscordPlayer] 🗑️ Queue deleted for guild: ${queue.guild?.id}`);
       // discord-player deletes the queue before it emits emptyChannel, so tell
       // "everyone left" from "/stop" by who is still in the channel.
-      const listeners = queue.channel?.members.filter((m) => !m.user.bot).size ?? 0;
-      this.recordStopped(queue, !queue.channel ? "disconnect" : listeners === 0 ? "emptyChannel" : "stopped");
+      this.recordStopped(queue, !queue.channel ? "disconnect" : listenerCount(queue) === 0 ? "emptyChannel" : "stopped");
       if (queue.guild) endSession(queue.guild.id);
     });
 
