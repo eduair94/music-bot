@@ -21,6 +21,14 @@ Inputs (paths are given in the first lines of the user message):
   `events.games` counts guess-the-song starts by where they came from
   (`command` = /guess start; `panel`, `again` and `stop` are buttons, which
   `events.commands` does not count) and the servers that played.
+  Invite clicks (`digest.current.clicks`, `channels`, `placements`) are
+  requests to `/invite`, not people. A website button (`site-*`) was also
+  counted when a program fetched every link of a page (several buttons in
+  the same second: 197 clicks in the week of 2026-12-05). The fix (commit
+  02a2b97, `isPersonsClick`) counts only presses made on the site, once it
+  is deployed. While website clicks are far above GA4's `add_bot_click`,
+  the difference is programs: report GA4's number and draw no conclusion
+  about a button from its clicks or join rate.
   `returning` says whether servers come back: `playedThisWeek` and
   `playedLastWeek` count servers where someone asked for a song, `cameBack`
   the ones in both, `firstSeen` the ones with no song in the 30 days of
