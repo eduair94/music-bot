@@ -33,6 +33,15 @@ export function whenEngaged(fn: string): string {
 const DENIED_ADS = "ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'";
 
 /**
+ * JS that adds to `n` (internal traffic) the browsers no person drives:
+ * Lighthouse and PageSpeed Insights, headless Chrome, and any browser under
+ * automation (WebDriver, Playwright, Puppeteer set `navigator.webdriver`).
+ * Our own audits were 8 of 18 GA4 sessions in the week of 2026-11-29.
+ */
+const AUTOMATED =
+  "try{n=n||navigator.webdriver===true||/HeadlessChrome|Chrome-Lighthouse/.test(navigator.userAgent);}catch(e){}";
+
+/**
  * GA4 with Consent Mode v2: analytics denied by default in the consent
  * countries (Google geolocates the hit), granted elsewhere, ads always denied.
  * When our own lookup (Cloudflare country, cached in bp_geo) already said this
@@ -62,6 +71,7 @@ export function gtagInitScript(id: string, group: PageGroup): string {
     `gtag('consent','default',{analytics_storage:'denied',${DENIED_ADS},wait_for_update:500,region:${js(CONSENT_COUNTRIES)}});`,
     "var c=null,n=false,g=null;",
     `try{c=localStorage.getItem(${js(CONSENT_KEY)});n=localStorage.getItem(${js(INTERNAL_KEY)})==='1';g=JSON.parse(localStorage.getItem(${js(GEO_KEY)})||'null');}catch(e){}`,
+    AUTOMATED,
     `gtag('consent','default',{analytics_storage:g&&g.r===true?'denied':'granted',${DENIED_ADS}});`,
     "if(c==='granted'||c==='denied')gtag('consent','update',{analytics_storage:c});",
     "gtag('js',new Date());",
@@ -95,6 +105,7 @@ export function clarityScript(id: string, group: PageGroup, mustAsk: boolean): s
     `})(window,document,"clarity","script",${js(id)});`,
     "(function(){var k=null,n=false;",
     `try{k=localStorage.getItem(${js(CONSENT_KEY)});n=localStorage.getItem(${js(INTERNAL_KEY)})==='1';}catch(e){}`,
+    AUTOMATED,
     `if(k!=='granted'&&k!=='denied'&&${mustAsk ? "true" : "false"})k='denied';`,
     "if(k==='granted'||k==='denied')window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:k});",
     `window.clarity('set','page_group',${js(group)});`,

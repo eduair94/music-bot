@@ -154,3 +154,43 @@ describe("bootstrap scripts", () => {
     expect(calls).toBe(1);
   });
 });
+
+describe("visits from automated browsers", () => {
+  const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36";
+
+  /** Runs a bootstrap script as a page would, with these navigator values; returns what it handed GA and Clarity. */
+  function run(script: string, navigator: { userAgent: string; webdriver?: boolean }, stored: Record<string, string> = {}) {
+    const window: Record<string, unknown> = { addEventListener() {}, removeEventListener() {} };
+    const clarity: unknown[][] = [];
+    window.clarity = (...args: unknown[]) => clarity.push(args);
+    const localStorage = { getItem: (key: string) => stored[key] ?? null };
+    new Function("window", "navigator", "localStorage", "document", "setTimeout", script)(
+      window,
+      navigator,
+      localStorage,
+      { readyState: "loading", getElementsByTagName: () => [] },
+      () => 0
+    );
+    const config = ((window.dataLayer as IArguments[] | undefined) ?? []).map((a) => [...a]).find((a) => a[0] === "config");
+    return { gaParams: config?.[2] as Record<string, unknown> | undefined, clarity };
+  }
+
+  it.each([
+    ["Lighthouse and PageSpeed Insights", { userAgent: `${CHROME} Chrome-Lighthouse` }],
+    ["a headless Chrome", { userAgent: CHROME.replace("Chrome/", "HeadlessChrome/") }],
+    ["a browser driven by automation (Playwright, Puppeteer, WebDriver)", { userAgent: CHROME, webdriver: true }]
+  ])("count %s as internal traffic", (_name, navigator) => {
+    expect(run(gtagInitScript("G-TEST000000", "landing"), navigator).gaParams?.traffic_type).toBe("internal");
+    expect(run(clarityScript("testclarity", "landing", false), navigator).clarity).toContainEqual(["set", "internal", "1"]);
+  });
+
+  it("leave a person's browser alone", () => {
+    expect(run(gtagInitScript("G-TEST000000", "landing"), { userAgent: CHROME, webdriver: false }).gaParams).not.toHaveProperty("traffic_type");
+    expect(run(clarityScript("testclarity", "landing", false), { userAgent: CHROME }).clarity).not.toContainEqual(["set", "internal", "1"]);
+  });
+
+  it("still count the owner's marked browsers as internal", () => {
+    const owner = { bp_internal: "1" };
+    expect(run(gtagInitScript("G-TEST000000", "landing"), { userAgent: CHROME }, owner).gaParams?.traffic_type).toBe("internal");
+  });
+});
