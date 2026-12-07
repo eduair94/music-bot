@@ -1227,7 +1227,8 @@
     "trackFailed": "Nepodařilo se přehrát **{title}**, přeskakuju. Zkus jiný odkaz nebo hledání.",
     "guessRunning": "Tady běží hra Hádej písničku. Přehrávač se vrátí, až skončí.",
     "inviteButton": "Přidat na tvůj server",
-    "followButton": "Sledovat interpreta"
+    "followButton": "Sledovat interpreta",
+    "restarting": "Restartuji se kvůli aktualizaci. Hudba se za chvíli obnoví přesně tam, kde skončila."
   },
   "queueView": {
     "title": "Fronta",

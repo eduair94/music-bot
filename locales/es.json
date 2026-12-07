@@ -1227,7 +1227,8 @@
     "trackFailed": "No se pudo reproducir **{title}**, la salto. Prueba otro enlace o búsqueda.",
     "guessRunning": "Hay un juego de adivinar la canción en curso. El reproductor volverá cuando termine.",
     "inviteButton": "Añadir a tu servidor",
-    "followButton": "Seguir artista"
+    "followButton": "Seguir artista",
+    "restarting": "Reiniciando para una actualización. La música continuará desde donde se quedó en un momento."
   },
   "queueView": {
     "title": "Cola",

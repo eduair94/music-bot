@@ -27,7 +27,7 @@ process.on("uncaughtException", (error) => {
 // Graceful shutdown: stop voice connections and close connections cleanly
 // so restarts (pm2/docker) don't leave the bot lingering in voice channels.
 let shuttingDown = false;
-async function shutdown(signal: string) {
+async function shutdown(signal: string, { resume = true }: { resume?: boolean } = {}) {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log(`[Process] 🛑 ${signal} received, shutting down...`);
@@ -38,6 +38,19 @@ async function shutdown(signal: string) {
   }, 10_000);
 
   TelemetryService.getInstance().stop();
+
+  // Sessions in progress are saved first, while there is time: the next start
+  // picks them up where the music was cut (services/resume). Not when this bot
+  // is being stopped for good: its panels must not promise a return.
+  if (resume) {
+    try {
+      const { saveSessions } = await import("./services/resume/sessions");
+      const saved = await saveSessions(bot.client);
+      if (saved) console.log(`[Process] 💾 Saved ${saved} session(s) to resume after the restart`);
+    } catch (error) {
+      console.error("[Process] Saving sessions failed:", error);
+    }
+  }
 
   const { INSTANCE, isLinked, isPrimary } = await import("./utils/instance");
   if (isPrimary) {
@@ -108,6 +121,8 @@ process.on("SIGTERM", () => void shutdown("SIGTERM"));
 // pm2 on Windows signals shutdown via IPC message instead of POSIX signals
 process.on("message", (msg) => {
   if (msg === "shutdown") void shutdown("pm2 shutdown");
+  // The bot manager stopping a private bot for good (its owner's Stop, a membership that ended).
+  if (msg === "stop") void shutdown("stopped by its manager", { resume: false });
 });
 // A private bot whose manager (the primary) died must not keep playing unsupervised.
 if (process.env.LINKED_BOT_ID) process.on("disconnect", () => void shutdown("manager disconnected"));

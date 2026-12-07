@@ -1227,7 +1227,8 @@
     "trackFailed": "Kon **{title}** niet afspelen, wordt overgeslagen. Probeer een andere link of zoekopdracht.",
     "guessRunning": "Er is hier een raad-het-nummer-spel bezig. De speler komt terug als het afgelopen is.",
     "inviteButton": "Toevoegen aan je server",
-    "followButton": "Volg artiest"
+    "followButton": "Volg artiest",
+    "restarting": "Bezig met herstarten voor een update. De muziek gaat zo weer verder waar hij gebleven was."
   },
   "queueView": {
     "title": "Wachtrij",

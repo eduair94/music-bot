@@ -836,8 +836,11 @@ export interface IBotHeartbeat {
 }
 
 export type BotEventKind = "command" | "track" | "guild" | "error" | "game";
-/** "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice). */
-export type TrackEventType = "start" | "finish" | "skip" | "error" | "stop";
+/**
+ * "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice, a restart).
+ * "resume": the song a restart cut is back (services/resume): the same play going on, not a new "start".
+ */
+export type TrackEventType = "start" | "resume" | "finish" | "skip" | "error" | "stop";
 export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed";
 export type ErrorScope = "command" | "player" | "process";
 

@@ -1228,7 +1228,8 @@
     "trackFailed": "Nu am putut reda **{title}**, trec peste. Încearcă alt link sau altă căutare.",
     "guessRunning": "Aici rulează un joc de ghicit melodia. Playerul revine când se termină.",
     "inviteButton": "Adaugă pe serverul tău",
-    "followButton": "Urmărește artistul"
+    "followButton": "Urmărește artistul",
+    "restarting": "Se repornește pentru o actualizare. Muzica va continua de unde a rămas în câteva clipe."
   },
   "queueView": {
     "title": "Coadă",

@@ -1234,7 +1234,8 @@
     "trackFailed": "Nie udało się odtworzyć **{title}**, pomijam. Spróbuj innego linku lub wyszukiwania.",
     "guessRunning": "Trwa tu gra w zgadywanie piosenek. Odtwarzacz wróci po jej zakończeniu.",
     "inviteButton": "Dodaj na swój serwer",
-    "followButton": "Obserwuj artystę"
+    "followButton": "Obserwuj artystę",
+    "restarting": "Restart po aktualizacji. Muzyka wznowi odtwarzanie za chwilę, w miejscu, w którym się zatrzymała."
   },
   "queueView": {
     "title": "Kolejka",

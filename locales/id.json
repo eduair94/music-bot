@@ -1227,7 +1227,8 @@
     "trackFailed": "Tidak bisa memutar **{title}**, dilewati. Coba link atau pencarian lain.",
     "guessRunning": "Game tebak lagu sedang berlangsung di sini. Pemutar akan kembali setelah selesai.",
     "inviteButton": "Tambahkan ke servermu",
-    "followButton": "Ikuti artis"
+    "followButton": "Ikuti artis",
+    "restarting": "Sedang dimulai ulang untuk pembaruan. Musiknya akan dilanjutkan dari posisi terakhir sebentar lagi."
   },
   "queueView": {
     "title": "Antrean",

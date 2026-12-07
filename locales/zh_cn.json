@@ -1227,7 +1227,8 @@
     "trackFailed": "无法播放 **{title}**，已跳过。试试其他链接或搜索吧。",
     "guessRunning": "这里正在进行猜歌游戏，游戏结束后播放器会回来。",
     "inviteButton": "添加到你的服务器",
-    "followButton": "关注艺人"
+    "followButton": "关注艺人",
+    "restarting": "正在为更新重启，音乐稍后会从中断处继续播放。"
   },
   "queueView": {
     "title": "播放队列",

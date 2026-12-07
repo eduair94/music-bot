@@ -1227,7 +1227,8 @@
     "trackFailed": "Không phát được **{title}**, bỏ qua bài này. Thử link khác hoặc tìm lại nhé.",
     "guessRunning": "Đang có trò đoán bài hát ở đây. Trình phát sẽ quay lại khi trò chơi kết thúc.",
     "inviteButton": "Thêm vào server của bạn",
-    "followButton": "Theo dõi nghệ sĩ"
+    "followButton": "Theo dõi nghệ sĩ",
+    "restarting": "Đang khởi động lại để cập nhật. Nhạc sẽ tiếp tục từ chỗ đang dừng trong giây lát."
   },
   "queueView": {
     "title": "Hàng chờ",

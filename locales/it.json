@@ -1227,7 +1227,8 @@
     "trackFailed": "Impossibile riprodurre **{title}**, la salto. Prova un altro link o un'altra ricerca.",
     "guessRunning": "Qui è in corso una partita di indovina la canzone. Il player tornerà quando finisce.",
     "inviteButton": "Aggiungi al tuo server",
-    "followButton": "Segui artista"
+    "followButton": "Segui artista",
+    "restarting": "Riavvio in corso per un aggiornamento. La musica riprende da dove si era interrotta tra poco."
   },
   "queueView": {
     "title": "Coda",

@@ -1,0 +1,443 @@
+import { Collection } from "discord.js";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ResumeSnapshot } from "../../services/resume/logic";
+import { ResumePanels, ResumeStore, restoreSessions, reviveSession, saveSessions } from "../../services/resume/sessions";
+
+const client = { user: { id: "bot-1" } } as any;
+
+const track = (id: string) => ({
+  title: `Song ${id}`,
+  author: "Artist",
+  url: `https://www.youtube.com/watch?v=${id}`,
+  thumbnail: "",
+  durationMS: 240_000,
+  source: "youtube",
+  requestedBy: { id: "user-1" }
+});
+
+const people = (...ids: string[]) => new Collection(ids.map((id) => [id, { id, user: { bot: id.startsWith("bot") } }] as const));
+
+function fakeQueue(guildId: string, over: Record<string, unknown> = {}, metadata: Record<string, unknown> = {}): any {
+  const queue: any = {
+    deleted: false,
+    guild: { id: guildId },
+    channel: { id: `voice-${guildId}`, members: people("user-1", "bot-1") },
+    metadata: { channel: { id: `text-${guildId}` }, autoplay: true, audioBitrate: 256, autoplaySeen: new Set(["seen-1"]), ...metadata },
+    currentTrack: track("aaaaaaaaaaa"),
+    tracks: { toArray: () => [track("bbbbbbbbbbb")] },
+    // Nightcore: the song is further along than its stream.
+    node: { getTimestamp: (stream?: boolean) => ({ current: { value: stream ? 50_000 : 61_000 } }), volume: 70 },
+    dispatcher: { paused: false },
+    repeatMode: 2,
+    filters: { ffmpeg: { getFiltersEnabled: () => ["nightcore"] } },
+    delete: vi.fn(() => {
+      queue.deleted = true;
+    }),
+    ...over
+  };
+  return queue;
+}
+
+function memoryStore(initial: ResumeSnapshot[] = []) {
+  const state = { saved: initial, replaced: 0 };
+  const store: ResumeStore = {
+    replace: vi.fn(async (_botId, snapshots) => {
+      state.saved = snapshots;
+      state.replaced++;
+    }),
+    take: vi.fn(async () => {
+      const taken = state.saved;
+      state.saved = [];
+      return taken;
+    })
+  };
+  return { store, state };
+}
+
+function fakePanels(): ResumePanels & { ended: string[] } {
+  const ended: string[] = [];
+  return {
+    ended,
+    panelRef: (guildId) => ({ channelId: `text-${guildId}`, messageId: `panel-${guildId}` }),
+    end: async (queue) => {
+      // The panel is frozen while the session is still there.
+      expect(queue.deleted).toBe(false);
+      ended.push(queue.guild.id);
+    }
+  };
+}
+
+describe("saveSessions", () => {
+  it("saves each live session, says so on its panel and stops it there", async () => {
+    const { store, state } = memoryStore();
+    const panels = fakePanels();
+    const queues = [fakeQueue("g1"), fakeQueue("g2", { currentTrack: null, repeatMode: 0 })];
+
+    expect(await saveSessions(client, { store, panels, queues: () => queues })).toBe(2);
+
+    expect(store.replace).toHaveBeenCalledWith("bot-1", expect.any(Array));
+    expect(state.saved[0]).toMatchObject({
+      botId: "bot-1",
+      guildId: "g1",
+      voiceChannelId: "voice-g1",
+      textChannelId: "text-g1",
+      panel: { channelId: "text-g1", messageId: "panel-g1" },
+      positionMs: 61_000,
+      streamMs: 50_000,
+      paused: false,
+      volume: 70,
+      repeatMode: 2,
+      autoplay: true,
+      autoplaySeen: ["seen-1"],
+      audioBitrate: 256,
+      filters: ["nightcore"]
+    });
+    expect(state.saved[0].current?.url).toContain("aaaaaaaaaaa");
+    expect(state.saved[1]).toMatchObject({ guildId: "g2", current: null, positionMs: 0, streamMs: 0 });
+    expect(queues.map((q) => q.metadata.restarting)).toEqual([true, true]);
+    expect(panels.ended).toEqual(["g1", "g2"]);
+    // Nothing plays on, or changes, between the save and the end of the shutdown.
+    expect(queues.map((q) => q.deleted)).toEqual([true, true]);
+  });
+
+  it("keeps a pause someone made, not one from an empty room", async () => {
+    const { store, state } = memoryStore();
+    const queues = [
+      fakeQueue("held", { dispatcher: { paused: true } }),
+      fakeQueue("empty", { dispatcher: { paused: true }, channel: { id: "voice-empty", members: people("bot-1") } })
+    ];
+
+    await saveSessions(client, { store, panels: fakePanels(), queues: () => queues });
+
+    expect(state.saved.map((s) => s.paused)).toEqual([true, false]);
+  });
+
+  it("saves the volume people set even between two songs", async () => {
+    const { store, state } = memoryStore();
+    // With no stream running the player reports 100; what was set is kept with the filters.
+    const queue = fakeQueue("g1", {
+      currentTrack: null,
+      node: { getTimestamp: () => null, volume: 100 },
+      filters: { ffmpeg: { getFiltersEnabled: () => [] }, _lastFiltersCache: { volume: 35 } }
+    });
+
+    await saveSessions(client, { store, panels: fakePanels(), queues: () => [queue] });
+
+    expect(state.saved[0].volume).toBe(35);
+  });
+
+  it("leaves guess games, deleted queues and idle queues alone, and still clears old snapshots", async () => {
+    const { store, state } = memoryStore([{ guildId: "stale" } as ResumeSnapshot]);
+    const panels = fakePanels();
+    const queues = [
+      fakeQueue("game", {}, { guessGame: true }),
+      fakeQueue("gone", { deleted: true }),
+      fakeQueue("idle", { currentTrack: null, tracks: { toArray: () => [] } })
+    ];
+
+    expect(await saveSessions(client, { store, panels, queues: () => queues })).toBe(0);
+
+    expect(state.saved).toEqual([]);
+    expect(state.replaced).toBe(1);
+    expect(queues.some((q) => q.metadata.restarting)).toBe(false);
+    expect(panels.ended).toEqual([]);
+    expect(queues.map((q) => q.delete.mock.calls.length)).toEqual([0, 0, 0]);
+  });
+
+  it("promises nothing on the panel, and keeps playing, when the save failed", async () => {
+    const panels = fakePanels();
+    const queue = fakeQueue("g1");
+    const store: ResumeStore = { replace: vi.fn().mockRejectedValue(new Error("database not connected")), take: vi.fn() };
+
+    expect(await saveSessions(client, { store, panels, queues: () => [queue] })).toBe(0);
+
+    expect(queue.metadata.restarting).toBeUndefined();
+    expect(panels.ended).toEqual([]);
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  it("saves the other sessions when one cannot be read", async () => {
+    const { store, state } = memoryStore();
+    const broken = fakeQueue("broken", {
+      node: {
+        getTimestamp: () => {
+          throw new Error("no dispatcher");
+        }
+      }
+    });
+
+    expect(await saveSessions(client, { store, panels: fakePanels(), queues: () => [broken, fakeQueue("g2")] })).toBe(1);
+    expect(state.saved.map((s) => s.guildId)).toEqual(["g2"]);
+    expect(broken.delete).not.toHaveBeenCalled();
+  });
+
+  it("does nothing before the bot is logged in", async () => {
+    const { store } = memoryStore();
+    expect(await saveSessions({ user: null } as any, { store, panels: fakePanels(), queues: () => [fakeQueue("g1")] })).toBe(0);
+    expect(store.replace).not.toHaveBeenCalled();
+  });
+});
+
+describe("restoreSessions", () => {
+  const saved = (guildId: string) => ({ guildId, botId: "bot-1" }) as ResumeSnapshot;
+
+  it("takes the saved sessions once and counts the ones that came back", async () => {
+    const { store, state } = memoryStore([saved("g1"), saved("g2"), saved("g3")]);
+    const revive = vi.fn(async (_client: unknown, snapshot: ResumeSnapshot) => {
+      // Already removed from the store when the first one is revived.
+      expect(state.saved).toEqual([]);
+      return snapshot.guildId === "g2" ? ("nobodyListening" as const) : ("resumed" as const);
+    });
+
+    expect(await restoreSessions(client, { store, revive, staggerMs: 0 })).toBe(2);
+    expect(revive.mock.calls.map(([, snapshot]) => snapshot.guildId)).toEqual(["g1", "g2", "g3"]);
+    expect(await restoreSessions(client, { store, revive, staggerMs: 0 })).toBe(0);
+    expect(revive).toHaveBeenCalledTimes(3);
+  });
+
+  it("keeps going when one session fails", async () => {
+    const { store } = memoryStore([saved("g1"), saved("g2")]);
+    const revive = vi.fn(async (_client: unknown, snapshot: ResumeSnapshot) => {
+      if (snapshot.guildId === "g1") throw new Error("voice connection timed out");
+      return "resumed" as const;
+    });
+
+    expect(await restoreSessions(client, { store, revive, staggerMs: 0 })).toBe(1);
+  });
+
+  it("resumes nothing when the store cannot be read", async () => {
+    const store: ResumeStore = { replace: vi.fn(), take: vi.fn().mockRejectedValue(new Error("timeout")) };
+    const revive = vi.fn();
+
+    expect(await restoreSessions(client, { store, revive, staggerMs: 0 })).toBe(0);
+    expect(revive).not.toHaveBeenCalled();
+  });
+});
+
+describe("reviveSession", () => {
+  const FLEET_BOT = "222222222222222222";
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  const savedTrack = (id: string) => ({
+    title: `Song ${id}`,
+    author: "Artist",
+    url: `https://www.youtube.com/watch?v=${id}`,
+    thumbnail: "",
+    durationSec: 240,
+    requestedById: "user-1",
+    autoplay: false,
+    aiRadio: false
+  });
+
+  const snapshot = (over: Partial<ResumeSnapshot> = {}): ResumeSnapshot => ({
+    botId: "bot-1",
+    guildId: "g1",
+    savedAt: new Date(),
+    voiceChannelId: "voice-1",
+    textChannelId: "text-1",
+    panel: { channelId: "text-1", messageId: "panel-1" },
+    current: savedTrack("aaaaaaaaaaa"),
+    positionMs: 120_000,
+    streamMs: 100_000,
+    paused: false,
+    tracks: [savedTrack("bbbbbbbbbbb")],
+    volume: 35,
+    repeatMode: 2,
+    autoplay: true,
+    autoplaySeen: ["seen-1"],
+    radio: null,
+    audioBitrate: 256,
+    filters: ["nightcore"],
+    ...over
+  });
+
+  /** A voice connection that is ready at once, later (`readyAfterMs`), or never. */
+  function fakeConnection(readyAfterMs: number | null) {
+    const listeners = new Set<() => void>();
+    const connection = {
+      state: { status: readyAfterMs === 0 ? "ready" : "signalling" },
+      on: (_event: string, fn: () => void) => listeners.add(fn),
+      off: (_event: string, fn: () => void) => listeners.delete(fn),
+      listeners
+    };
+    if (readyAfterMs) {
+      setTimeout(() => {
+        connection.state = { status: "ready" };
+        for (const fn of [...listeners]) fn();
+      }, readyAfterMs);
+    }
+    return connection;
+  }
+
+  function world(options: { members?: string[]; joinable?: boolean; readyAfterMs?: number | null; existing?: Record<string, unknown> | null } = {}) {
+    const calls: string[] = [];
+    const voice: any = {
+      id: "voice-1",
+      isVoiceBased: () => true,
+      joinable: options.joinable ?? true,
+      permissionsFor: () => ({ has: () => true }),
+      members: people(...(options.members ?? ["user-1"]))
+    };
+    const text: any = { id: "text-1", isTextBased: () => true, send: vi.fn() };
+    const guild: any = {
+      id: "g1",
+      name: "Server",
+      channels: { cache: new Map<string, unknown>([["voice-1", voice], ["text-1", text]]) },
+      members: { me: { id: "bot-1" } }
+    };
+    const queue: any = {
+      deleted: false,
+      guild,
+      metadata: {},
+      currentTrack: null,
+      tracks: { size: 0 },
+      connection: null,
+      channel: null,
+      repeatMode: 0,
+      tasksQueue: {
+        acquire: () => ({ getTask: async () => void calls.push("lock") }),
+        release: () => void calls.push("unlock")
+      },
+      setRepeatMode: vi.fn((mode: number) => {
+        queue.repeatMode = mode;
+      }),
+      connect: vi.fn(async () => {
+        calls.push("connect");
+        queue.connection = fakeConnection(options.readyAfterMs === undefined ? 0 : options.readyAfterMs);
+        queue.channel = voice;
+      }),
+      filters: { ffmpeg: { setFilters: vi.fn(async () => void calls.push("effects")) } },
+      addTrack: vi.fn(() => void calls.push("queue")),
+      node: {
+        play: vi.fn(async () => void calls.push("play")),
+        setPaused: vi.fn()
+      },
+      delete: vi.fn(() => {
+        queue.deleted = true;
+      }),
+      ...(options.existing ?? {})
+    };
+    const player = {
+      getQueue: vi.fn(() => (options.existing ? queue : null)),
+      createQueue: vi.fn(async () => queue)
+    };
+    const bot: any = {
+      user: { id: "bot-1" },
+      guilds: { cache: new Map([["g1", guild]]) },
+      users: { cache: new Map(), fetch: vi.fn(async (id: string) => ({ id })) },
+      rest: { delete: vi.fn(async () => undefined) }
+    };
+    const makeTrack = vi.fn((saved: { url: string }, requestedBy: { id: string }) => ({ url: saved.url, requestedBy, setMetadata: vi.fn() }) as any);
+    return { bot, queue, player, calls, makeTrack, deps: { player, makeTrack, voiceTimeoutMs: 40 } };
+  }
+
+  it("rejoins, puts the session back and continues the song where its stream was cut", async () => {
+    const w = world();
+
+    expect(await reviveSession(w.bot, snapshot(), w.deps)).toBe("resumed");
+
+    expect(w.calls).toEqual(["lock", "connect", "effects", "queue", "play", "unlock"]);
+    expect(w.player.createQueue).toHaveBeenCalledWith(expect.objectContaining({ id: "g1" }), expect.objectContaining({ id: "text-1" }), 35);
+    const [first, how] = w.queue.node.play.mock.calls[0];
+    expect(first.url).toContain("aaaaaaaaaaa");
+    // The seek is on the stream's clock (100 s), not the song's (120 s under nightcore).
+    expect(how).toEqual({ queue: false, seek: 97_000 });
+    expect(w.queue.filters.ffmpeg.setFilters).toHaveBeenCalledWith(["nightcore"]);
+    expect(w.queue.addTrack.mock.calls[0][0].map((t: { url: string }) => t.url)).toEqual(["https://www.youtube.com/watch?v=bbbbbbbbbbb"]);
+    expect(w.queue.setRepeatMode).toHaveBeenCalledWith(2);
+    expect(w.queue.metadata).toMatchObject({ autoplay: true, audioBitrate: 256, resumed: { track: first, fromMs: 117_000, paused: false } });
+    expect([...w.queue.metadata.autoplaySeen]).toEqual(["seen-1"]);
+    // The "restarting" panel goes; the new session posts its own.
+    expect(w.bot.rest.delete).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves the pause to the moment the song starts, when there is audio to pause", async () => {
+    const w = world();
+
+    expect(await reviveSession(w.bot, snapshot({ paused: true }), w.deps)).toBe("resumed");
+
+    expect(w.queue.metadata.resumed.paused).toBe(true);
+    expect(w.queue.node.setPaused).not.toHaveBeenCalled();
+  });
+
+  it("starts the next song as a new play when the cut one was ending", async () => {
+    const w = world();
+
+    expect(await reviveSession(w.bot, snapshot({ positionMs: 238_000, streamMs: 238_000, repeatMode: 0 }), w.deps)).toBe("resumed");
+
+    const [first, how] = w.queue.node.play.mock.calls[0];
+    expect(first.url).toContain("bbbbbbbbbbb");
+    expect(how).toEqual({ queue: false, seek: 0 });
+    expect(w.queue.metadata.resumed).toBeUndefined();
+    expect(w.queue.addTrack).not.toHaveBeenCalled();
+  });
+
+  it("waits for the voice connection before playing", async () => {
+    const w = world({ readyAfterMs: 10 });
+
+    expect(await reviveSession(w.bot, snapshot(), w.deps)).toBe("resumed");
+
+    expect(w.calls).toEqual(["lock", "connect", "effects", "queue", "play", "unlock"]);
+    expect(w.queue.connection.listeners.size).toBe(0);
+  });
+
+  it("gives up, leaving no silent bot in the channel, when voice never connects", async () => {
+    const w = world({ readyAfterMs: null });
+
+    await expect(reviveSession(w.bot, snapshot(), w.deps)).rejects.toThrow(/voice/i);
+
+    expect(w.queue.node.play).not.toHaveBeenCalled();
+    expect(w.queue.delete).toHaveBeenCalledTimes(1);
+    expect(w.calls.at(-1)).toBe("unlock");
+    expect(w.queue.connection.listeners.size).toBe(0);
+  });
+
+  it("stays ended when nobody is listening or the bot cannot get in", async () => {
+    const empty = world({ members: ["bot-9"] });
+    expect(await reviveSession(empty.bot, snapshot(), empty.deps)).toBe("nobodyListening");
+    expect(empty.player.createQueue).not.toHaveBeenCalled();
+    expect(empty.bot.rest.delete).toHaveBeenCalledTimes(1);
+
+    const full = world({ joinable: false });
+    expect(await reviveSession(full.bot, snapshot(), full.deps)).toBe("cannotJoin");
+    expect(full.player.createQueue).not.toHaveBeenCalled();
+  });
+
+  it("leaves the channel to another bot of the fleet that got there first", async () => {
+    vi.stubEnv("FLEET_APPLICATION_IDS", `2:${FLEET_BOT}`);
+    const w = world({ members: ["user-1", FLEET_BOT] });
+
+    expect(await reviveSession(w.bot, snapshot(), w.deps)).toBe("busy");
+    expect(w.player.createQueue).not.toHaveBeenCalled();
+  });
+
+  it("leaves a session someone started in the meantime alone", async () => {
+    const before = world({ existing: { currentTrack: { url: "x" } } });
+    expect(await reviveSession(before.bot, snapshot(), before.deps)).toBe("busy");
+    expect(before.player.createQueue).not.toHaveBeenCalled();
+
+    // The /play landed between the check and the queue lock.
+    const during = world();
+    during.player.createQueue.mockImplementation(async () => {
+      during.queue.tracks = { size: 1 };
+      return during.queue;
+    });
+    expect(await reviveSession(during.bot, snapshot(), during.deps)).toBe("busy");
+    expect(during.queue.node.play).not.toHaveBeenCalled();
+    expect(during.queue.delete).not.toHaveBeenCalled();
+    expect(during.calls).toEqual(["lock", "unlock"]);
+  });
+
+  it("does not take down a queue that was already there when it fails", async () => {
+    const w = world({ existing: {} });
+    w.queue.node.play.mockRejectedValue(new Error("no stream"));
+
+    await expect(reviveSession(w.bot, snapshot(), w.deps)).rejects.toThrow("no stream");
+
+    expect(w.queue.delete).not.toHaveBeenCalled();
+    expect(w.calls.at(-1)).toBe("unlock");
+  });
+});

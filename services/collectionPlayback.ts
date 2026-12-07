@@ -74,7 +74,7 @@ export function playQueryFor(track: BusCollectionTrack): string {
 }
 
 /** A queue track for a stored one, resolved by yt-dlp when it plays. */
-function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Track | null {
+export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Track | null {
   const playerService = DiscordPlayerService.getInstance();
   const player = playerService.getPlayer();
   const extractor = playerService.getYouTubeExtractor();

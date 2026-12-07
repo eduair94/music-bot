@@ -1227,7 +1227,8 @@
     "trackFailed": "Kunde inte spela **{title}**, hoppar över den. Testa en annan länk eller sökning.",
     "guessRunning": "Ett gissa låten-spel pågår här. Spelaren kommer tillbaka när det är slut.",
     "inviteButton": "Lägg till på din server",
-    "followButton": "Följ artist"
+    "followButton": "Följ artist",
+    "restarting": "Startar om för en uppdatering. Musiken fortsätter där den slutade om en stund."
   },
   "queueView": {
     "title": "Kö",

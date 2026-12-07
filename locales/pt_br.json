@@ -1227,7 +1227,8 @@
     "trackFailed": "Não consegui tocar **{title}**, pulando. Tenta outro link ou outra busca.",
     "guessRunning": "Tem um jogo de adivinhar a música rolando aqui. O player volta quando ele acabar.",
     "inviteButton": "Adicionar ao seu servidor",
-    "followButton": "Seguir artista"
+    "followButton": "Seguir artista",
+    "restarting": "Reiniciando para uma atualização. A música continua de onde parou em instantes."
   },
   "queueView": {
     "title": "Fila",

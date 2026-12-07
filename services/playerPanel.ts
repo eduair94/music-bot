@@ -25,9 +25,11 @@ import { isCommandDisabled } from "../utils/serverRules";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
 import { DiscordPlayerService, isGuessGameQueue, QueueMetadata } from "./discordPlayer";
+import { scheduleDelete } from "./expiringPosts";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
 import { maybeShareNudge } from "./growth/nudge";
+import { PanelRef, RESUME_MAX_AGE_MS } from "./resume/logic";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
 import { buildQueueView } from "./queueView";
@@ -39,6 +41,8 @@ const NO_MENTIONS = { parse: [] as never[] };
 const FROZEN_PANEL_TTL_MS = 3 * 60 * 1000;
 /** A finished panel offering a guess-the-song game stays longer: people are still in voice. */
 export const FROZEN_PANEL_WITH_GAME_TTL_MS = 10 * 60 * 1000;
+/** "Restarting" stays until the session is back (services/resume replaces it) or clearly isn't coming. */
+const RESTARTING_PANEL_TTL_MS = RESUME_MAX_AGE_MS;
 const SETTINGS_TIMEOUT_MS = 1_500;
 
 function summaryContainer(text: string, accent = DEFAULT_ACCENT): ContainerBuilder {
@@ -59,11 +63,6 @@ export function buildEndedPanel(text: string, offerGame: boolean): ContainerBuil
     );
   }
   return container;
-}
-
-interface PanelRef {
-  channelId: string;
-  messageId: string;
 }
 
 function accentFrom(hex: string | undefined | null): number {
@@ -295,6 +294,8 @@ export class PlayerPanelService {
   public announce(queue: GuildQueue): Promise<unknown> {
     // Guess-the-song: no panel and no voice status, they would give the answer away.
     if (isGuessGameQueue(queue)) return Promise.resolve();
+    // Shutting down with the session saved: its panel already says so, and a new one would be orphaned.
+    if (((queue.metadata || {}) as QueueMetadata).restarting) return Promise.resolve();
     const guildId = queue.guild.id;
     const track = currentTrackOf(queue);
     if (track) {
@@ -372,8 +373,16 @@ export class PlayerPanelService {
     this.refreshTimers.set(guildId, setTimeout(run, 1500).unref());
   }
 
-  /** Playback ended: freeze the panel into a one-line summary. */
-  public end(queue: GuildQueue, reason: "ended" | "stopped" | "disconnected"): Promise<unknown> {
+  /** Where this server's live panel is, if it has one. */
+  public panelRef(guildId: string): PanelRef | null {
+    return this.panels.get(guildId) ?? null;
+  }
+
+  /**
+   * Playback ended: freeze the panel into a one-line summary. "restarting" is
+   * the bot shutting down with the session saved to come back (services/resume).
+   */
+  public end(queue: GuildQueue, reason: "ended" | "stopped" | "disconnected" | "restarting"): Promise<unknown> {
     const guildId = queue.guild.id;
     // A guess game never set a status; don't touch the channel's.
     if (!isGuessGameQueue(queue)) {
@@ -392,14 +401,16 @@ export class PlayerPanelService {
       const offerGame =
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
       const container = runWithLocale(locale, () => {
+        if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
         if (reason === "stopped") return this.finalContainer(`⏹️ ${i18n.__("player.stopped")}`);
         if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
         return buildEndedPanel(`🏁 ${i18n.__("player.ended")}\n-# ${i18n.__("player.endedAutoplayHint")}`, offerGame);
       });
       const edited = await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
       // The summary is only useful for a moment; don't let finished sessions pile up in the channel.
-      const ttl = offerGame ? FROZEN_PANEL_WITH_GAME_TTL_MS : FROZEN_PANEL_TTL_MS;
-      if (edited) setTimeout(() => void edited.delete().catch(() => undefined), ttl).unref();
+      const ttl = reason === "restarting" ? RESTARTING_PANEL_TTL_MS : offerGame ? FROZEN_PANEL_WITH_GAME_TTL_MS : FROZEN_PANEL_TTL_MS;
+      // Kept in Redis too: a restart before the timer fires must not leave the summary behind.
+      if (edited) void scheduleDelete(edited, ttl);
     });
   }
 

@@ -1227,7 +1227,8 @@
     "trackFailed": "Klarte ikke å spille **{title}**, hopper over. Prøv en annen lenke eller et annet søk.",
     "guessRunning": "Et gjett sangen-spill pågår her. Spilleren kommer tilbake når det er ferdig.",
     "inviteButton": "Legg til på serveren din",
-    "followButton": "Følg artist"
+    "followButton": "Følg artist",
+    "restarting": "Starter på nytt for en oppdatering. Musikken fortsetter der den slapp om et øyeblikk."
   },
   "queueView": {
     "title": "Kø",

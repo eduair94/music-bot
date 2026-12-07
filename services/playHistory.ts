@@ -4,7 +4,7 @@ import { isHttpUrl, truncate } from "../utils/format";
 import { INSTANCE } from "../utils/instance";
 import { isAutoplayTrack } from "./autoplay";
 import { DatabaseService } from "./database";
-import { DiscordPlayerService } from "./discordPlayer";
+import { DiscordPlayerService, isResumedStart } from "./discordPlayer";
 
 /** Most plays /history reads for one server (or one member in it). */
 export const HISTORY_LIMIT = 100;
@@ -86,6 +86,8 @@ export class PlayHistoryService {
       if (!isReplayable(url)) return;
       if (queue.repeatMode === QueueRepeatMode.TRACK && this.lastUrl.get(guildId) === url) return;
       this.lastUrl.set(guildId, url);
+      // Back after a restart: this play is already in the history (and its loop repeats stay out of it too).
+      if (isResumedStart(queue, track)) return;
 
       if (!this.isAvailable()) return;
       const requester = track.requestedBy;

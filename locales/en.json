@@ -1400,6 +1400,7 @@
     "endedAutoplayHint": "Tip: turn on autoplay and the music never stops.",
     "stopped": "Playback stopped.",
     "disconnected": "Left the voice channel.",
+    "restarting": "Restarting for an update. The music picks up where it left off in a moment.",
     "notInVoice": "Join my voice channel to use the controls.",
     "needDj": "You need the DJ role to do that.",
     "nothingPlaying": "Nothing is playing right now.",

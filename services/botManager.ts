@@ -290,8 +290,10 @@ export class BotManagerService {
     entry.stopping = true;
     const exited = new Promise<void>((resolve) => entry.child.once("exit", () => resolve()));
     try {
-      // index.ts shuts down cleanly (leaves voice, clears statuses) on this message.
-      entry.child.send("shutdown");
+      // index.ts shuts down cleanly (leaves voice, clears statuses) on either message.
+      // "shutdown": the bot starts again afterwards, so it saves its sessions to
+      // pick them up (services/resume). "stop": it is being stopped for good.
+      entry.child.send(status === "offline" ? "shutdown" : "stop");
     } catch {
       entry.child.kill("SIGTERM");
     }

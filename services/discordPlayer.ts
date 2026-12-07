@@ -78,6 +78,20 @@ export interface QueueMetadata {
    * left, kicked from voice) the song gets a "stop" event instead of none.
    */
   openTrack?: { track: Track; startedAt: number };
+  /**
+   * The song a restart cut, back from `fromMs` (services/resume). Its start
+   * is the same play continuing: not counted or added to the history again.
+   * `paused`: someone had paused it, so it is paused again as soon as it starts.
+   */
+  resumed?: { track: Track; fromMs: number; paused?: boolean };
+  /** The bot is shutting down and this session is saved to come back (services/resume). */
+  restarting?: boolean;
+}
+
+/** Whether `track` starting now is the song a restart cut coming back (see QueueMetadata.resumed). */
+export function isResumedStart(queue: GuildQueue | null | undefined, track: Track | null | undefined): boolean {
+  const resumed = (queue?.metadata as QueueMetadata | null | undefined)?.resumed;
+  return Boolean(resumed && track && resumed.track === track);
 }
 
 /** Whether a guess-the-song game owns this queue (see QueueMetadata.guessGame). */
@@ -340,9 +354,16 @@ export class DiscordPlayerService {
       }
 
       metadata.openTrack = { track, startedAt: Date.now() };
-      this.recordTrack(queue, track, "start");
-      if (queue.guild?.id) void GuildSettingsService.getInstance().incrementSongPlayed(queue.guild.id);
-      linkedStats.songsPlayed++;
+      // A song coming back after a restart was counted when it first started: a "resume", not another play.
+      const resumed = isResumedStart(queue, track);
+      this.recordTrack(queue, track, resumed ? "resume" : "start");
+      if (!resumed) {
+        if (queue.guild?.id) void GuildSettingsService.getInstance().incrementSongPlayed(queue.guild.id);
+        linkedStats.songsPlayed++;
+      } else if (metadata.resumed?.paused) {
+        // Only now is there audio to pause: the player ignores a pause while the stream is still buffering.
+        queue.node.setPaused(true);
+      }
       // Growth: a server's first song marks it activated (GA, referral reward); songs per session feed the share nudge and tips.
       if (queue.guild) {
         void onFirstPlay(queue.guild);
@@ -362,10 +383,12 @@ export class DiscordPlayerService {
     this.player.events.on("playerFinish", (queue: GuildQueue, track: Track) => {
       if (isGuessGameQueue(queue)) return;
       console.log(`[DiscordPlayer] ✅ Finished: ${track.title} (${queue.tracks.size} left)`);
+      // The part before a restart was counted when the restart stopped it.
+      const resumedFromMs = isResumedStart(queue, track) ? ((queue.metadata as QueueMetadata).resumed?.fromMs ?? 0) : 0;
       this.closeTrack(queue);
       this.recordTrack(queue, track, "finish");
-      if (queue.guild?.id && track.durationMS > 0) {
-        void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(track.durationMS / 1000));
+      if (queue.guild?.id && track.durationMS > resumedFromMs) {
+        void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round((track.durationMS - resumedFromMs) / 1000));
       }
       debug("next:", queue.tracks.at(0)?.title || "none", "deleted:", queue.deleted);
     });
@@ -513,12 +536,15 @@ export class DiscordPlayerService {
   /** The open song ended on its own terms (finish, failure): nothing to stop. */
   private closeTrack(queue: GuildQueue): void {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
-    if (metadata) metadata.openTrack = undefined;
+    if (!metadata) return;
+    metadata.openTrack = undefined;
+    metadata.resumed = undefined;
   }
 
   /**
    * The queue went away mid-song: record a "stop" with how long it played and
-   * count that time, which playerFinish never will. Once per song.
+   * count that time, which playerFinish never will. Once per song. A session
+   * saved for after a restart reports "restart" whatever tore the queue down.
    */
   private recordStopped(queue: GuildQueue, reason: "stopped" | "emptyChannel" | "disconnect"): void {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
@@ -526,7 +552,7 @@ export class DiscordPlayerService {
     if (!metadata || !open) return;
     metadata.openTrack = undefined;
     const played = playedMs(open.startedAt, new Date(), open.track.durationMS);
-    this.recordTrack(queue, open.track, "stop", { reason, playedMs: played });
+    this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
     if (queue.guild?.id && played >= 1000) {
       void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(played / 1000));
     }
@@ -819,15 +845,18 @@ export class DiscordPlayerService {
 
   /**
    * Create (or reuse) the guild queue with the server's settings applied,
-   * without playing anything (/join, 24/7).
+   * without playing anything (/join, 24/7, a session resumed after a restart).
+   * `volume` replaces the server's default on a new queue, within its maximum.
    */
-  public async createQueue(guild: import("discord.js").Guild, textChannel: TextChannel | null) {
+  public async createQueue(guild: import("discord.js").Guild, textChannel: TextChannel | null, volume?: number) {
     if (!this.player) throw new Error("Player not initialized");
     const existing = this.player.nodes.get(guild.id);
     if (existing && !existing.deleted) return existing;
     const settings = await this.settingsFor(guild.id);
     const metadata: QueueMetadata = { channel: textChannel ?? undefined, audioBitrate: 128 };
-    return this.player.nodes.create(guild, await this.buildNodeOptions(settings, metadata));
+    const options = await this.buildNodeOptions(settings, metadata);
+    if (volume !== undefined) options.volume = Math.max(0, Math.min(settings?.maxVolume ?? 100, volume));
+    return this.player.nodes.create(guild, options);
   }
 
   /**

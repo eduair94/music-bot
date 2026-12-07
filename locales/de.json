@@ -1227,7 +1227,8 @@
     "trackFailed": "**{title}** konnte nicht abgespielt werden und wird übersprungen. Probier einen anderen Link oder eine andere Suche.",
     "guessRunning": "Hier läuft gerade ein Song-Raten-Spiel. Der Player kommt zurück, wenn es vorbei ist.",
     "inviteButton": "Zu deinem Server hinzufügen",
-    "followButton": "Künstler folgen"
+    "followButton": "Künstler folgen",
+    "restarting": "Neustart für ein Update. Die Musik geht in einem Moment dort weiter, wo sie aufgehört hat."
   },
   "queueView": {
     "title": "Warteschlange",

@@ -30,6 +30,7 @@ Join a voice channel and type `/play`. Results appear while you type.
 | `services/discordPlayer.ts` | discord-player setup; streams through yt-dlp with an 8 MB buffer |
 | `services/playerPanel.ts` | The now-playing card, voice channel status, autoplay hooks |
 | `utils/playFlow.ts` | The single play pipeline behind every way of starting music |
+| `services/resume/` | Sessions saved at shutdown and picked up at startup, so a restart or deploy continues the music where it was cut |
 | `utils/i18n.ts` | Per-request language (AsyncLocalStorage) over `locales/*.json` |
 | `dashboard/` | Next.js website, dashboard, Patreon and vote webhooks |
 

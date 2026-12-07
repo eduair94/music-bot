@@ -1227,7 +1227,8 @@
     "trackFailed": "**{title}**을(를) 재생할 수 없어서 건너뛸게요. 다른 링크나 검색어로 시도해 보세요.",
     "guessRunning": "여기서 노래 맞히기 게임이 진행 중이에요. 게임이 끝나면 플레이어가 돌아와요.",
     "inviteButton": "내 서버에 추가하기",
-    "followButton": "아티스트 팔로우"
+    "followButton": "아티스트 팔로우",
+    "restarting": "업데이트를 위해 재시작 중입니다. 곧 음악이 멈춘 지점부터 다시 재생됩니다."
   },
   "queueView": {
     "title": "대기열",

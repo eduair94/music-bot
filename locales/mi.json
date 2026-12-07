@@ -1227,7 +1227,8 @@
     "trackFailed": "Kāore i taea te pūrei i **{title}**, ka peke. Whakamātauria he hono kē, he rapunga kē rānei.",
     "guessRunning": "He kēmu matapae waiata e haere ana i konei. Ka hoki mai te pūrei ina mutu.",
     "inviteButton": "Tāpiri ki tō tūmau",
-    "followButton": "Whai i te kaitoi"
+    "followButton": "Whai i te kaitoi",
+    "restarting": "Kei te tīmata anō mō te whakahou. Ka haere tonu te waiata i te wāhi i mutu ai i roto i te wā poto."
   },
   "queueView": {
     "title": "Rārangi",

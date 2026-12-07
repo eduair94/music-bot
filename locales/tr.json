@@ -1227,7 +1227,8 @@
     "trackFailed": "**{title}** çalınamadı, atlanıyor. Başka bir link veya arama dene.",
     "guessRunning": "Burada bir şarkı tahmin oyunu sürüyor. Oyun bitince oynatıcı geri gelecek.",
     "inviteButton": "Sunucuna ekle",
-    "followButton": "Sanatçıyı takip et"
+    "followButton": "Sanatçıyı takip et",
+    "restarting": "Bir güncelleme için yeniden başlatılıyor. Müzik birazdan kaldığı yerden devam edecek."
   },
   "queueView": {
     "title": "Sıra",

@@ -1229,7 +1229,8 @@
     "trackFailed": "Impossible de lire **{title}**, on passe au suivant. Essaie un autre lien ou une autre recherche.",
     "guessRunning": "Une partie de blind test est en cours ici. Le lecteur reviendra à la fin.",
     "inviteButton": "Ajouter à ton serveur",
-    "followButton": "Suivre l'artiste"
+    "followButton": "Suivre l'artiste",
+    "restarting": "Redémarrage pour une mise à jour. La musique reprendra là où elle s'était arrêtée dans un instant."
   },
   "queueView": {
     "title": "File d'attente",
