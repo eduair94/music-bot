@@ -492,13 +492,30 @@ async function revealRound(game: Game, round: RoundState): Promise<void> {
     .catch((error) => console.warn("[GuessGame] Could not reveal:", (error as Error)?.message ?? error));
 }
 
+/**
+ * End the preview that is still playing, now, while the queue is still the
+ * game's. Ended after the queue was handed back, it was a song like any
+ * other: kept in the history, where "previous" played the clip again,
+ * recorded as a skip, started over by a loop put back on the queue. The
+ * player ends a song after a moment of silence, so it is forced: the end has
+ * arrived by the time this returns. With music queued behind it the preview
+ * is skipped and the player moves on to that music; a stop would empty the
+ * queue.
+ */
+function endPreview(queue: GuildQueue, musicQueued: boolean): void {
+  if (musicQueued) queue.node.skip();
+  else DiscordPlayerService.getInstance().stopMusic(queue);
+  queue.dispatcher?.audioPlayer.stop(true);
+}
+
 /** Give the queue back: leave, or hand it to 24/7 / music queued meanwhile. */
-async function releaseQueue(game: Game): Promise<void> {
+export async function releaseQueue(game: Pick<Game, "queue" | "saved" | "savedPlayback">): Promise<void> {
   const queue = game.queue;
   if (queue.deleted) return;
   const metadata = (queue.metadata || {}) as QueueMetadata;
   const current = queue.currentTrack;
   const userPlaying = Boolean(current && !isGameTrack(current));
+  const previewPlaying = Boolean(current && isGameTrack(current));
   const userQueued = queue.tracks.toArray().filter((t) => !isGameTrack(t));
 
   if (!metadata.stay247 && !userPlaying && userQueued.length === 0) {
@@ -507,6 +524,7 @@ async function releaseQueue(game: Game): Promise<void> {
   }
 
   for (const t of queue.tracks.toArray()) if (isGameTrack(t)) queue.removeTrack(t);
+  if (previewPlaying) endPreview(queue, userQueued.length > 0);
   queue.history.tracks.store = queue.history.tracks.store.filter((t) => !isGameTrack(t));
   metadata.guessGame = false;
   queue.metadata = metadata;
@@ -524,10 +542,7 @@ async function releaseQueue(game: Game): Promise<void> {
     // Music took over mid-game: show the panel the flag suppressed.
     void PlayerPanelService.getInstance().announce(queue);
     void ensureAutoplayNext(queue);
-  } else if (current && isGameTrack(current)) {
-    if (userQueued.length) queue.node.skip();
-    else DiscordPlayerService.getInstance().stopMusic(queue);
-  } else if (userQueued.length && !queue.node.isPlaying()) {
+  } else if (!previewPlaying && userQueued.length && !queue.node.isPlaying()) {
     await queue.node.play().catch(() => undefined);
   }
 }
