@@ -34,6 +34,28 @@ export function dominantInstance(split: InstanceSplit): number {
   return best;
 }
 
+/** One day's plays, as counted from the play history. */
+export interface DailyPlays {
+  _id: string;
+  plays: number;
+  byInstance?: InstanceSplit;
+}
+
+/**
+ * Each day's plays with its listening time. The two are counted apart (songs
+ * that started, and how long songs played before they ended), so a day can
+ * have one without the other.
+ */
+export function withListening(plays: DailyPlays[], listening: { _id: string; listeningMs: number }[]): (DailyPlays & { listeningMs: number })[] {
+  const byDate = new Map(plays.map((day) => [day._id, { ...day, listeningMs: 0 }]));
+  for (const day of listening) {
+    const row = byDate.get(day._id);
+    if (row) row.listeningMs += day.listeningMs;
+    else byDate.set(day._id, { _id: day._id, plays: 0, listeningMs: day.listeningMs });
+  }
+  return [...byDate.values()];
+}
+
 /** One entry per UTC day of the window, oldest first, zero-filled. */
 export function fillDaily(
   days: number,

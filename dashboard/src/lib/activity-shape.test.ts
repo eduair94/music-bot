@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { dominantInstance, fillDaily, fillHours, instanceKey, parseDays, parseLimit, splitByInstance } from "./activity-shape";
+import { dominantInstance, fillDaily, fillHours, instanceKey, parseDays, parseLimit, splitByInstance, withListening } from "./activity-shape";
 
 describe("activity shaping", () => {
   it("zero-fills every day of the window, oldest first", () => {
@@ -19,6 +19,31 @@ describe("activity shaping", () => {
     // A day without a split is all Bypass; an empty day has no split.
     expect(daily[5].byInstance).toEqual({ "1": 2 });
     expect(daily[6]).toEqual({ date: "2026-11-27", plays: 0, listeningMs: 0, byInstance: {} });
+  });
+
+  it("puts each day's listening time beside its plays", () => {
+    const days = withListening(
+      [
+        { _id: "2026-11-25", plays: 3, byInstance: { "1": 2, "2": 1 } },
+        { _id: "2026-11-26", plays: 2 }
+      ],
+      [
+        { _id: "2026-11-25", listeningMs: 600_000 },
+        // A song that started before midnight and ended after it: time listened on a day nothing started.
+        { _id: "2026-11-27", listeningMs: 90_000 }
+      ]
+    );
+
+    expect(days).toEqual([
+      { _id: "2026-11-25", plays: 3, listeningMs: 600_000, byInstance: { "1": 2, "2": 1 } },
+      { _id: "2026-11-26", plays: 2, listeningMs: 0 },
+      { _id: "2026-11-27", plays: 0, listeningMs: 90_000 }
+    ]);
+    expect(fillDaily(3, days, new Date("2026-11-27T15:00:00Z")).map((d) => [d.date, d.plays, d.listeningMs])).toEqual([
+      ["2026-11-25", 3, 600_000],
+      ["2026-11-26", 2, 0],
+      ["2026-11-27", 0, 90_000]
+    ]);
   });
 
   it("splits plays by the bot that played them; old rows count as Bypass", () => {
