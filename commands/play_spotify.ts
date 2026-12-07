@@ -1,9 +1,10 @@
 import { ChatInputCommandInteraction, EmbedBuilder, PermissionsBitField, SlashCommandBuilder } from "discord.js";
 import { dispatchPlay } from "../services/fleet/dispatcher";
+import { bridgeServiceOf } from "../services/linkBridge";
 import { SpotifyService, SpotifyTrack } from "../services/spotify";
 import { getPlaybackSettings } from "../utils/audioSettings";
 import { SPOTIFY_PROVIDER_HOST } from "../shared/links";
-import { safeText } from "../utils/format";
+import { isHttpUrl, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
 import { enqueueFor, PlayRejection } from "../utils/playFlow";
 
@@ -39,13 +40,13 @@ export default {
     if (!interaction.inCachedGuild()) return;
     const startTime = Date.now();
     const query = (interaction.options.getString("query") || input || "").trim();
-    const isLink = query.includes("spotify.com");
+    const isLink = isHttpUrl(query);
 
     // Fleet: another Bypass instance may serve the member's channel.
     if (await dispatchPlay({ interaction, query })) return;
 
-    // A Spotify link is played as /play plays it. Words are looked up on
-    // Spotify, and the song found is searched on YouTube by name and artist.
+    // A link is played as /play plays it. Words are looked up on Spotify,
+    // and the song found is searched on YouTube by name and artist.
     const spotify: { song: SpotifyTrack | null } = { song: null };
     const result = await enqueueFor(
       interaction,
@@ -72,13 +73,13 @@ export default {
 
     const { quality, identity } = await getPlaybackSettings(interaction.user.id, interaction.guild.id);
     const loadTime = Date.now() - startTime;
-    const { track, queue, playlist, searchResult } = result;
+    const { track, playlist, searchResult } = result;
     const unknown = i18n.__("common.unknown");
     const embed = new EmbedBuilder().setColor(SPOTIFY_GREEN).setFooter({
       text: `${quality.qualityBadge} • ${identity.displayName} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })} • ${i18n.__mf("common.poweredBy", { provider: SPOTIFY_PROVIDER_HOST })}`
     });
 
-    if (playlist !== null && isLink && query.includes("/playlist/")) {
+    if (playlist !== null && bridgeServiceOf(query) === "spotify" && query.includes("/playlist/")) {
       embed
         .setTitle(`📋 ${i18n.__("play_spotify.playlistAdded")}`)
         .setDescription(`**[${playlist.title || i18n.__("play_spotify.playlistFallback")}](${playlist.url || query})**`)
@@ -97,8 +98,15 @@ export default {
       // A song looked up on Spotify is named as Spotify names it; a link, as the player found it.
       const song = spotify.song
         ? { title: `**${spotify.song.name}**`, artist: spotify.song.artist, duration: spotify.song.durationFormatted, art: spotify.song.albumArt }
-        : { title: `**[${track.title}](${track.url})**`, artist: track.author || unknown, duration: track.duration || unknown, art: track.thumbnail || null };
-      const isFirstTrack = queue.size === 0;
+        : {
+            // A song matched from a link has no web address until it is about to play.
+            title: isHttpUrl(track.url) ? `**[${track.title}](${track.url})**` : `**${track.title}**`,
+            artist: track.author || unknown,
+            duration: track.duration || unknown,
+            art: track.thumbnail || null
+          };
+      // An album's first song starts now with the rest queued behind it: the queue's size says nothing of this song.
+      const isFirstTrack = result.position === 0;
       embed
         .setTitle(isFirstTrack ? `🎵 ${i18n.__("play_spotify.nowPlayingTitle")}` : `➕ ${i18n.__("play_spotify.addedTitle")}`)
         .setDescription(song.title)
@@ -109,7 +117,7 @@ export default {
         )
         .setThumbnail(song.art);
       if (!isFirstTrack) {
-        embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${queue.size}`, inline: true });
+        embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${result.position}`, inline: true });
       }
     }
 

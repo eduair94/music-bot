@@ -164,12 +164,14 @@ export async function playGate(guildId: string, member: GuildMember, commandName
 
 async function send(interaction: RepliableInteraction, payload: Record<string, unknown>, ephemeral: boolean) {
   const flags = ((payload.flags as number) ?? 0) | (ephemeral ? MessageFlags.Ephemeral : 0);
+  // An answer repeats what the member typed (a query, a file's name): it never pings anyone.
+  const body = { allowedMentions: { parse: [] }, ...payload };
   if (interaction.deferred || interaction.replied) {
     // Ephemerality is fixed when deferring; the Components V2 flag may be added on edit.
     const editFlags = flags & ~MessageFlags.Ephemeral;
-    return interaction.editReply({ ...payload, flags: editFlags || undefined } as any).catch(console.error);
+    return interaction.editReply({ ...body, flags: editFlags || undefined } as any).catch(console.error);
   }
-  return interaction.reply({ ...payload, flags } as any).catch(console.error);
+  return interaction.reply({ ...body, flags } as any).catch(console.error);
 }
 
 /** The confirmation shown after a successful /play. */

@@ -28,11 +28,12 @@ vi.mock("../../services/spotify", () => ({ SpotifyService: { getInstance: () => 
 import playCommand from "../../commands/play";
 import playFile from "../../commands/play_file";
 import playSpotify from "../../commands/play_spotify";
-import { DiscordPlayerService } from "../../services/discordPlayer";
+import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
 import { takeRefusal } from "../../services/telemetry/events";
 
 const FILE = { name: "Demo.MP3", url: "https://cdn.discordapp.com/attachments/1/2/Demo.MP3", size: 3 * 1024 * 1024 };
 const PLAYLIST = "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M";
+const ALBUM = "https://open.spotify.com/album/6i6folBtxKV28WX3msQ4FE";
 
 /** A slash command typed by a member, in a voice channel unless `inVoice` is false. */
 function slash(options: Record<string, unknown>, inVoice = true): any {
@@ -192,6 +193,72 @@ describe("/play_spotify", () => {
     expect(takeRefusal(interaction)).toBe("noResults");
   });
 
+  it("says so when the Spotify lookup itself fails", async () => {
+    spotify.searchTrack.mockRejectedValue(new Error("Failed to search Spotify: 500"));
+    const interaction = slash({ query: "bohemian rhapsody" });
+
+    await playSpotify.execute(interaction);
+
+    expect(play).not.toHaveBeenCalled();
+    expect(replyOf(interaction).content).toContain("Failed to search Spotify");
+    expect(takeRefusal(interaction)).toBe("error");
+  });
+
+  // The words come back in the answer, and the answer is public.
+  it("does not let a refusal mention anyone", async () => {
+    spotify.searchTrack.mockResolvedValue(null);
+    const interaction = slash({ query: "@everyone <@&222222222222222222> zzzz" });
+
+    await playSpotify.execute(interaction);
+
+    expect(replyOf(interaction).content).toContain("@everyone");
+    expect(replyOf(interaction).allowedMentions).toEqual({ parse: [] });
+  });
+
+  it("plays a short Spotify link as a link, without looking its address up as words", async () => {
+    const interaction = slash({ query: "https://spotify.link/AbCdEf123" });
+
+    await playSpotify.execute(interaction);
+
+    expect(spotify.searchTrack).not.toHaveBeenCalled();
+    expect(play.mock.calls[0][1]).toBe("https://spotify.link/AbCdEf123");
+  });
+
+  it("says an album's first song is playing now, not where the queue ends", async () => {
+    play.mockResolvedValue({
+      ...started(),
+      queue: { size: 11, tracks: { size: 11, at: () => undefined }, metadata: { audioBitrate: 128 } },
+      playlist: { title: "A Night at the Opera", url: ALBUM, thumbnail: null },
+      searchResult: { tracks: new Array(12).fill({}) },
+      added: 12,
+      position: 0
+    } as never);
+    const interaction = slash({ query: ALBUM });
+
+    await playSpotify.execute(interaction);
+
+    const embed = replyOf(interaction).embeds[0].data;
+    expect(embed.title).toContain("Now Playing");
+    expect(embed.fields.map((f: { name: string }) => f.name)).not.toContain("Position in Queue");
+  });
+
+  it("gives a song from a link its place in the queue, and no link when it has no web address yet", async () => {
+    play.mockResolvedValue({
+      ...started(),
+      track: { ...started().track, url: "ytsearch1:Song Artist" },
+      queue: { size: 2, tracks: { size: 2, at: () => undefined }, metadata: { audioBitrate: 128 } },
+      position: 2
+    } as never);
+    const interaction = slash({ query: "https://open.spotify.com/track/4u7EnebtmKWzUH433cf5Qv" });
+
+    await playSpotify.execute(interaction);
+
+    const embed = replyOf(interaction).embeds[0].data;
+    expect(embed.title).toContain("Added to Queue");
+    expect(embed.description).toBe("**Song**");
+    expect(embed.fields).toContainEqual({ name: "Position in Queue", value: "#2", inline: true });
+  });
+
   it("confirms with the song Spotify found", async () => {
     const interaction = slash({ query: "bohemian rhapsody" });
 
@@ -206,7 +273,7 @@ describe("/play_spotify", () => {
 
 describe("/play_file", () => {
   it("names the file, not its address, when the player finds nothing in it", async () => {
-    play.mockResolvedValue(null as never);
+    play.mockRejectedValue(new PlayError("noResults"));
     const interaction = slash({ file: FILE });
 
     await playFile.execute(interaction);
@@ -227,12 +294,23 @@ describe("/play_file", () => {
     expect(embed.footer.text).toContain("ana");
   });
 
-  it("refuses a file that is not audio before anything else", async () => {
+  it("refuses a file that is not audio before anything else, and notes why", async () => {
     const interaction = slash({ file: { ...FILE, name: "notes.txt" } });
 
     await playFile.execute(interaction);
 
     expect(play).not.toHaveBeenCalled();
     expect(interaction.reply).toHaveBeenCalledTimes(1);
+    expect(takeRefusal(interaction)).toBe("invalidFile");
+  });
+
+  it("refuses a file over 25 MB, and notes why", async () => {
+    const interaction = slash({ file: { ...FILE, size: 30 * 1024 * 1024 } });
+
+    await playFile.execute(interaction);
+
+    expect(play).not.toHaveBeenCalled();
+    expect(replyOf(interaction).content).toContain("30.00");
+    expect(takeRefusal(interaction)).toBe("fileTooLarge");
   });
 });

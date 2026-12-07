@@ -1,6 +1,7 @@
 import { ChatInputCommandInteraction, EmbedBuilder, PermissionsBitField, SlashCommandBuilder } from "discord.js";
 import { GuildSettingsService } from "../services/guildSettings";
 import { dispatchPlay } from "../services/fleet/dispatcher";
+import { noteRefusal } from "../services/telemetry/events";
 import { getPlaybackSettings } from "../utils/audioSettings";
 import { i18n } from "../utils/i18n";
 import { enqueueFor } from "../utils/playFlow";
@@ -53,6 +54,7 @@ export default {
     const isAudioFile = audioExtensions.some(ext => fileName.endsWith(ext));
 
     if (!isAudioFile) {
+      noteRefusal(interaction, "invalidFile");
       return interaction.reply({
         content: `❌ ${i18n.__mf("common.invalidFileType", { formats: `\n\`\`\`\n${audioExtensions.join(', ')}\n\`\`\`` })}`,
         ephemeral: true
@@ -62,6 +64,7 @@ export default {
     // Check file size (Discord limit is 25MB for non-boosted servers)
     const maxSize = 25 * 1024 * 1024; // 25MB in bytes
     if (attachment.size > maxSize) {
+      noteRefusal(interaction, "fileTooLarge");
       return interaction.reply({
         content: `❌ ${i18n.__mf("common.fileTooLarge", { size: (attachment.size / 1024 / 1024).toFixed(2), max: 25 })}`,
         ephemeral: true
