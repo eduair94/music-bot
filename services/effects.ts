@@ -1,4 +1,5 @@
 import type { GuildQueue, QueueFilters } from "discord-player";
+import { i18n } from "../utils/i18n";
 
 export type FilterName = keyof QueueFilters;
 
@@ -57,6 +58,19 @@ export function activeEffects(queue: GuildQueue): string[] {
     names.add(effect ?? filter);
   }
   return [...names];
+}
+
+/** An effect's name for people ("Distortion", "Bass boost"); a filter no effect stands for keeps its raw name. */
+export function effectLabel(effect: string): string {
+  if (effect === "bassboost") return i18n.__("fleet.bus.bassBoostName");
+  return EFFECT_FILTERS[effect] ? i18n.__(`effects.${effect}.name`) : effect;
+}
+
+/** The active effects by the names people know them by, bass boost with its level: "Bass boost (Low)". */
+export function activeEffectLabels(queue: GuildQueue): string[] {
+  return activeEffects(queue).map((effect) =>
+    effect === "bassboost" ? `${effectLabel(effect)} (${i18n.__(`effects.bassboost.level.${bassLevel(queue)}`)})` : effectLabel(effect)
+  );
 }
 
 /** An effect name from user input ("Nightcore", "8D", "earrape" → "distortion"), or null. */

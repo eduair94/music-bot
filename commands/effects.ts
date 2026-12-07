@@ -1,6 +1,6 @@
 import { ChatInputCommandInteraction, GuildMember, SlashCommandBuilder, SlashCommandSubcommandBuilder, EmbedBuilder } from "discord.js";
 import { DiscordPlayerService } from "../services/discordPlayer";
-import { BASS_PRESETS, BassLevel, clearEffects, EFFECT_FILTERS, enabledFilters, setBassBoost, setEffect } from "../services/effects";
+import { activeEffectLabels, BASS_PRESETS, BassLevel, clearEffects, EFFECT_FILTERS, effectLabel, setBassBoost, setEffect } from "../services/effects";
 import { logAction } from "../utils/actionLog";
 import { i18n } from "../utils/i18n";
 import { canModifyQueue } from "../utils/queue";
@@ -64,11 +64,6 @@ const builder = new SlashCommandBuilder()
     .setName("clear")
     .setDescription(i18n.__("effects.clear.description")));
 
-/** Display name of an effect subcommand, e.g. "Karaoke". */
-function effectName(subcommand: string): string {
-  return i18n.__(`effects.${subcommand}.name`);
-}
-
 const EMOJI: Record<string, string> = {
   "8d": "🎧",
   haas: "🔊",
@@ -109,12 +104,12 @@ export default {
 
     // Handle list subcommand
     if (subcommand === "list") {
-      const currentFilters = enabledFilters(queue);
+      const active = activeEffectLabels(queue);
       const embed = new EmbedBuilder()
         .setTitle(`🎛️ ${i18n.__("effects.list.title")}`)
         .setColor(0x3498db)
-        .setDescription(currentFilters.length > 0
-          ? currentFilters.map(f => `• ${f}`).join("\n")
+        .setDescription(active.length > 0
+          ? active.map(f => `• ${f}`).join("\n")
           : i18n.__("effects.list.empty"));
       return interaction.editReply({ embeds: [embed] }).catch(console.error);
     }
@@ -149,13 +144,13 @@ export default {
     const shouldEnable = await setEffect(queue, subcommand, interaction.options.getBoolean("enabled"));
 
     await logAction(interaction.guild!, interaction.user, "setting_change", () =>
-      i18n.__mf(shouldEnable ? "actionLog.detail.effectOn" : "actionLog.detail.effectOff", { effect: effectName(subcommand) })
+      i18n.__mf(shouldEnable ? "actionLog.detail.effectOn" : "actionLog.detail.effectOff", { effect: effectLabel(subcommand) })
     );
 
     const emoji = shouldEnable ? (EMOJI[subcommand] || "✅") : "❌";
     const key = shouldEnable ? "effects.enabledBy" : "effects.disabledBy";
     // Nightcore and vaporwave were announced without bold before; keep that.
-    const label = subcommand === "nightcore" || subcommand === "vaporwave" ? effectName(subcommand) : `**${effectName(subcommand)}**`;
+    const label = subcommand === "nightcore" || subcommand === "vaporwave" ? effectLabel(subcommand) : `**${effectLabel(subcommand)}**`;
     return interaction.editReply({ content: `${emoji} ${i18n.__mf(key, { effect: label, user })}` }).catch(console.error);
   }
 };

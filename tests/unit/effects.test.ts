@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { activeEffects, bassLevel, clearEffects, setBassBoost, setEffect } from "../../services/effects";
+import { activeEffectLabels, activeEffects, bassLevel, clearEffects, setBassBoost, setEffect } from "../../services/effects";
+import { i18n } from "../../utils/i18n";
 
 /**
  * A queue whose FFmpeg filter list behaves like discord-player's: every call
@@ -118,5 +119,32 @@ describe("clearEffects", () => {
     expect(restarts).toHaveLength(1);
     await clearEffects(queue);
     expect(restarts).toHaveLength(1);
+  });
+});
+
+describe("the effects that are on, as /effects list shows them", () => {
+  it("names them as the command does, not as the audio library does", () => {
+    const { queue } = fakeQueue(["earrape", "8D", "nightcore"]);
+
+    expect(activeEffectLabels(queue)).toEqual([
+      i18n.__("effects.distortion.name"),
+      i18n.__("effects.8d.name"),
+      i18n.__("effects.nightcore.name")
+    ]);
+    expect(activeEffectLabels(queue)).not.toContain("earrape");
+  });
+
+  it("says which bass boost level is on", () => {
+    const { queue } = fakeQueue(["bassboost_low"]);
+
+    expect(activeEffectLabels(queue)).toEqual([`${i18n.__("fleet.bus.bassBoostName")} (${i18n.__("effects.bassboost.level.low")})`]);
+  });
+
+  it("keeps the raw name of a filter no effect stands for", () => {
+    expect(activeEffectLabels(fakeQueue(["phaser"]).queue)).toEqual(["phaser"]);
+  });
+
+  it("is empty when nothing is on", () => {
+    expect(activeEffectLabels(fakeQueue().queue)).toEqual([]);
   });
 });

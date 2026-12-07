@@ -29,7 +29,7 @@ import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
 import { RadioRequest, startRadio } from "./radio";
 import { DiscordPlayerService, isGuessGameQueue, PlayError, QueueMetadata } from "./discordPlayer";
-import { clearEffects, resolveEffect, setBassBoost, setEffect } from "./effects";
+import { clearEffects, effectLabel, resolveEffect, setBassBoost, setEffect } from "./effects";
 import { clearPlayback, ensurePlaybackIndexes, publishPlayback, startPlaybackRefresher, toLiveTrack } from "./fleet/playbackState";
 import { GuildSettingsService } from "./guildSettings";
 import { PlayerPanelService } from "./playerPanel";
@@ -533,8 +533,7 @@ export class DashboardSyncService {
           return ok(i18n.__mf("fleet.bus.bassBoost", { level: i18n.__(`effects.bassboost.level.${params.level}`) }), queue);
         }
         const on = await setEffect(queue, effect, typeof params.enabled === "boolean" ? params.enabled : null);
-        const name = effect === "bassboost" ? i18n.__("fleet.bus.bassBoostName") : i18n.__(`effects.${effect}.name`);
-        return ok(i18n.__mf(on ? "fleet.bus.effectOn" : "fleet.bus.effectOff", { effect: name }), queue);
+        return ok(i18n.__mf(on ? "fleet.bus.effectOn" : "fleet.bus.effectOff", { effect: effectLabel(effect) }), queue);
       }
 
       case "remove": {
