@@ -43,5 +43,5 @@ export async function sendWithClipFallback(
     flags: MessageFlags.IsComponentsV2,
     allowedMentions: { parse: [] }
   });
-  return withClipFallback((withClip) => channel.send(payload(withClip) as any));
+  return withClipFallback<Message>((withClip) => channel.send(payload(withClip) as any));
 }
