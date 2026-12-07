@@ -25,7 +25,13 @@ import { waitForVoiceJoin } from "../services/voiceJoin";
 
 const V2 = MessageFlags.IsComponentsV2;
 
-/** How long music asked for from outside voice waits for its member to join a channel. */
+/**
+ * How long music asked for from outside voice waits for its member to join a
+ * channel. The notice names it in minutes (`play.joinToPlay`), and the
+ * translations are worded for this number (Arabic says "minutes" one way
+ * for 3 to 10 and another above; most languages differ for 1): read them
+ * again when it changes.
+ */
 export const JOIN_WAIT_MS = 3 * 60_000;
 
 export interface PlayRequest {
