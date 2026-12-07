@@ -274,6 +274,101 @@ describe("skipping a song", () => {
   });
 });
 
+describe("a song whose stream failed", () => {
+  const failure = () => new Error("ERROR: [youtube] abc: Video unavailable");
+  const notified = vi.spyOn(service, "notifyTrackFailed").mockResolvedValue(undefined);
+
+  beforeEach(() => {
+    record.mockClear();
+    playtime.mockClear();
+    notified.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const tracks = () =>
+    recorded()
+      .filter((e) => e.kind === "track")
+      .map((e) => [e.event, e.playedMs]);
+  const errors = () => recorded().filter((e) => e.kind === "error");
+
+  it("is not a song played to its end when it never started", () => {
+    const queue = fakeQueue();
+    const track = song();
+
+    // The player reports the failure, drops the song and reports it finished.
+    events.emit("playerError", queue, failure(), track);
+    events.emit("playerFinish", queue, track);
+
+    expect(tracks()).toEqual([["error", undefined]]);
+    expect(playtime).not.toHaveBeenCalled();
+    expect(notified).toHaveBeenCalledTimes(1);
+  });
+
+  it("counts the part that played when it failed mid-song", () => {
+    const queue = fakeQueue();
+    const track = song();
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(30_000);
+
+    events.emit("playerError", queue, failure(), track);
+    events.emit("playerFinish", queue, track);
+
+    expect(tracks()).toEqual([
+      ["start", undefined],
+      ["error", 30_000]
+    ]);
+    expect(playtime.mock.calls).toEqual([["g1", 30]]);
+  });
+
+  it("is reported once, though the player repeats the failure as queue errors", () => {
+    const queue = fakeQueue();
+
+    events.emit("playerError", queue, failure(), song());
+    events.emit("error", queue, failure());
+    events.emit("error", queue, failure());
+
+    expect(errors()).toHaveLength(1);
+  });
+
+  it("still reports other queue errors, and the same failure on a later song", () => {
+    const queue = fakeQueue();
+    const next = song();
+    events.emit("playerError", queue, failure(), song());
+
+    events.emit("error", queue, new Error("voice connection lost"));
+    events.emit("playerStart", queue, next);
+    events.emit("error", queue, failure());
+
+    expect(errors().map((e) => e.message)).toEqual([failure().message, "voice connection lost", failure().message]);
+  });
+
+  it("tells the channel once when the player reports it as both a skip and an error", () => {
+    const queue = fakeQueue({}, { state: "idle" });
+    const track = song();
+
+    // A song the player could not get a stream for at all.
+    events.emit("playerSkip", queue, track, "ERR_NO_STREAM", "Could not extract stream for this track");
+    events.emit("playerError", queue, new Error("Could not extract stream for this track"), track);
+
+    expect(notified).toHaveBeenCalledTimes(1);
+    expect(tracks().map(([event]) => event)).toEqual(["skip", "error"]);
+  });
+
+  it("lets the same song count normally when it plays later", () => {
+    const queue = fakeQueue();
+    const track = song();
+    events.emit("playerError", queue, failure(), track);
+    record.mockClear();
+
+    events.emit("playerStart", queue, track);
+    events.emit("playerFinish", queue, track);
+
+    expect(tracks().map(([event]) => event)).toEqual(["start", "finish"]);
+    expect(playtime.mock.calls).toEqual([["g1", 240]]);
+  });
+});
+
 describe("a session saved for after a restart", () => {
   beforeEach(() => {
     record.mockClear();

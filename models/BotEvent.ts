@@ -32,7 +32,7 @@ const botEventSchema = new Schema<IBotEventRecord>(
     url: String,
     source: String,
     trackDurationMs: Number,
-    // track "stop" and "skip": how long it played before it was cut short
+    // track "stop", "skip" and "error": how long it played before it was cut short
     playedMs: Number,
     requestedById: String,
     reason: String,

@@ -233,6 +233,55 @@ describe("openYtDlpStream", () => {
     expect(procs[0].killed).toBe(true);
   }, 20_000);
 
+  // discord-player answers an error on the download by stopping FFmpeg without
+  // telling the player, which then waits forever for a song that had not
+  // started. The reader has to get the error itself.
+  it("hands a failed download's error to its reader", async () => {
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);
+    out.on("error", () => undefined);
+    const errors: Error[] = [];
+    const reader = new Writable({ write: (_chunk, _encoding, done) => done() });
+    reader.on("error", (error) => errors.push(error));
+    out.pipe(reader);
+
+    finish(procs[0], 1, "ERROR: [youtube] abc: Video unavailable");
+    await vi.waitFor(() => expect(errors).toHaveLength(1));
+
+    expect(errors[0].message).toContain("Video unavailable");
+    expect(reader.destroyed).toBe(true);
+  });
+
+  it("passes on a failure that came before its reader was attached", async () => {
+    const { spawn } = setup();
+    const out = openYtDlpStream(() => Promise.reject(new Error("lookup failed")), { cookies: false, highWaterMark: 1024 }, spawn);
+    out.on("error", () => undefined);
+    await new Promise((r) => setTimeout(r, 5));
+    const errors: Error[] = [];
+    const reader = new Writable({ write: (_chunk, _encoding, done) => done() });
+    reader.on("error", (error) => errors.push(error));
+
+    out.pipe(reader);
+    await vi.waitFor(() => expect(errors).toHaveLength(1));
+
+    expect(errors[0].message).toBe("lookup failed");
+  });
+
+  it.skipIf(!hasFfmpeg)("makes discord-player's FFmpeg stream report a failed download", async () => {
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 64 * 1024 }, spawn);
+    // The player listens for errors here; an error on the download alone it swallows.
+    const transcoder = createFFmpegStream(out, { fmt: "s16le", seek: 0 });
+    const errors: Error[] = [];
+    transcoder.on("error", (error: Error) => errors.push(error));
+
+    finish(procs[0], 1, "ERROR: [youtube] abc: Video unavailable");
+    await vi.waitFor(() => expect(errors).toHaveLength(1), { timeout: 5000 });
+
+    expect(errors[0].message).toContain("Video unavailable");
+    expect(transcoder.destroyed).toBe(true);
+  }, 20_000);
+
   it("still hands FFmpeg the whole song", async () => {
     const { procs, spawn } = setup();
     const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);

@@ -79,11 +79,11 @@ export interface QueueMetadata {
    */
   openTrack?: { track: Track; startedAt: number };
   /**
-   * The song a skip just dropped. The player still reports it as finished (a
-   * moment later, or at once when it was not playing); that report is not a
-   * song played to its end.
+   * The song that just ended before its time (a skip, a failed stream). The
+   * player still reports it as finished (a moment later, or at once when it
+   * was not playing); that report is not a song played to its end.
    */
-  skipped?: Track;
+  endedEarly?: Track;
   /**
    * The song a restart cut, back from `fromMs` (services/resume). Its start
    * is the same play continuing: not counted or added to the history again.
@@ -185,6 +185,8 @@ export class DiscordPlayerService {
   private static instance: DiscordPlayerService;
   private player: Player | null = null;
   private initialized = false;
+  /** The stream failure last reported for a queue (see the "error" listener). */
+  private readonly reportedFailures = new WeakMap<GuildQueue, string>();
 
   private constructor() {}
 
@@ -371,7 +373,8 @@ export class DiscordPlayerService {
       }
 
       metadata.openTrack = { track, startedAt: Date.now() };
-      metadata.skipped = undefined;
+      metadata.endedEarly = undefined;
+      this.reportedFailures.delete(queue);
       // A song coming back after a restart was counted when it first started: a "resume", not another play.
       const resumed = isResumedStart(queue, track);
       this.recordTrack(queue, track, resumed ? "resume" : "start");
@@ -401,9 +404,9 @@ export class DiscordPlayerService {
     this.player.events.on("playerFinish", (queue: GuildQueue, track: Track) => {
       if (isGuessGameQueue(queue)) return;
       const metadata = queue.metadata as QueueMetadata | null | undefined;
-      if (metadata?.skipped === track) {
-        // Its skip was recorded, with the part that played: this is not a second ending.
-        metadata.skipped = undefined;
+      if (metadata?.endedEarly === track) {
+        // Its skip or failure was recorded, with the part that played: this is not a second ending.
+        metadata.endedEarly = undefined;
         return;
       }
       console.log(`[DiscordPlayer] ✅ Finished: ${track.title} (${queue.tracks.size} left)`);
@@ -424,7 +427,7 @@ export class DiscordPlayerService {
       // The guess game handles its own failed previews.
       if (!isGuessGameQueue(queue)) {
         console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
-        this.recordSkipped(queue, track, String(reason));
+        this.recordCutShort(queue, track, "skip", { reason: String(reason) });
         debug("description:", description, "queue size:", queue.tracks.size, "playing:", queue.node.isPlaying(), "idle:", queue.node.isIdle());
         if (failedToLoad) {
           console.error(`[DiscordPlayer] ❌ Stream extraction failed for: ${track.title}`);
@@ -455,6 +458,8 @@ export class DiscordPlayerService {
 
     // Error handling
     this.player.events.on("error", (queue: GuildQueue, error: Error) => {
+      // The player repeats a failed stream, already reported as a player error, as queue errors.
+      if (this.reportedFailures.get(queue) === error.message) return;
       console.error("[DiscordPlayer] ❌ Queue error:", error);
       console.error("[DiscordPlayer] ❌ Error stack:", error.stack);
       TelemetryService.getInstance().noteError("player", error);
@@ -466,17 +471,19 @@ export class DiscordPlayerService {
       console.error(`[DiscordPlayer] ❌ Player error on track: ${guessGame ? "(guess game preview)" : track?.title || 'unknown'}`);
       console.error("[DiscordPlayer] ❌ Error:", error.message);
       console.error("[DiscordPlayer] ❌ Stack:", error.stack);
+      this.reportedFailures.set(queue, error.message);
       if (guessGame) {
         TelemetryService.getInstance().noteError("player", error);
         return;
       }
-      this.closeTrack(queue);
-      this.recordTrack(queue, track, "error", { error });
+      // A song the player could not get a stream for is reported as a skip first, with its own note.
+      const announced = Boolean(track) && (queue.metadata as QueueMetadata | null | undefined)?.endedEarly === track;
+      this.recordCutShort(queue, track, "error", { error });
       TelemetryService.getInstance().noteError("player", error);
       TelemetryService.getInstance().record(
         errorEvent({ scope: "player", error, guildId: queue.guild?.id, track: track?.title })
       );
-      if (track) void this.notifyTrackFailed(queue, track);
+      if (track && !announced) void this.notifyTrackFailed(queue, track);
     });
 
     // Connection events
@@ -584,18 +591,24 @@ export class DiscordPlayerService {
   }
 
   /**
-   * `track` was skipped: the "finished" the player reports for it next is
-   * ignored (QueueMetadata.skipped). When it is the song that was playing, the
-   * skip carries how long it played and that time is counted. A song skipped
-   * before it started (still loading, or it failed to load) played nothing.
+   * `track` ended before its time: it was skipped, or its stream failed. The
+   * "finished" the player reports for it next is ignored
+   * (QueueMetadata.endedEarly). When it is the song that was playing, the
+   * event carries how long it played and that time is counted. A song that
+   * never started (still loading, or it failed to load) played nothing.
    */
-  private recordSkipped(queue: GuildQueue, track: Track, reason: string): void {
+  private recordCutShort(
+    queue: GuildQueue,
+    track: Track | undefined,
+    event: "skip" | "error",
+    cause: { reason?: string; error?: unknown }
+  ): void {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
-    const open = metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
-    const played = open ? playedMs(open.startedAt, new Date(), track.durationMS) : undefined;
+    const open = track && metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
+    const played = open ? playedMs(open.startedAt, new Date(), open.track.durationMS) : undefined;
     this.closeTrack(queue);
-    this.recordTrack(queue, track, "skip", { reason, playedMs: played });
-    if (metadata) metadata.skipped = track;
+    this.recordTrack(queue, track, event, { ...cause, playedMs: played });
+    if (metadata) metadata.endedEarly = track;
     if (played !== undefined) this.creditPlayed(queue, played);
   }
 

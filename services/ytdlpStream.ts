@@ -69,7 +69,10 @@ type SpawnFn = typeof nodeSpawn;
  * restarts. Losing its reader ends the download.
  */
 class DownloadBuffer extends PassThrough {
+  private reader: (NodeJS.WritableStream & { destroy?(error?: Error): unknown }) | null = null;
+
   pipe<T extends NodeJS.WritableStream>(destination: T, options?: { end?: boolean }): T {
+    this.reader = destination;
     const release = (): void => {
       this.destroy();
     };
@@ -79,7 +82,21 @@ class DownloadBuffer extends PassThrough {
     // FFmpeg process is the only sign that it is gone.
     const reader = destination as NodeJS.WritableStream & { process?: ChildProcess | null };
     reader.process?.once("exit", release);
+    // The download failed before discord-player got to pipe it.
+    if (this.errored) this.reader.destroy?.(this.errored);
     return super.pipe(destination, options);
+  }
+
+  /**
+   * The download failed. discord-player answers an error on this stream by
+   * stopping FFmpeg without a word to the player, which then waits for audio
+   * that never comes: a song that had not started would block the queue for
+   * good. So FFmpeg's stream is given the error first: the player reports it
+   * and moves on to the next song.
+   */
+  fail(error: Error): void {
+    this.reader?.destroy?.(error);
+    this.destroy(error);
   }
 }
 
@@ -130,7 +147,7 @@ export function openYtDlpStream(
         run(index + 1);
       } else {
         console.error(`[DiscordPlayer] ❌ yt-dlp failed for: ${label} — ${err.message}`);
-        buffered.destroy(err);
+        buffered.fail(err);
       }
     };
 
@@ -181,7 +198,7 @@ export function openYtDlpStream(
         attempts = ytdlpAttempts(url, opts.cookies, opts.playerClient);
         run(0);
       },
-      (err: Error) => buffered.destroy(err)
+      (err: Error) => buffered.fail(err)
     );
   }
   return buffered;
