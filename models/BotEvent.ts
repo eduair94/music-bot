@@ -13,7 +13,7 @@ const TTL_DAYS = Math.max(1, Number(process.env.BOT_EVENTS_TTL_DAYS) || 90);
 
 const botEventSchema = new Schema<IBotEventRecord>(
   {
-    kind: { type: String, required: true, enum: ["command", "track", "guild", "error"] },
+    kind: { type: String, required: true, enum: ["command", "track", "guild", "error", "game"] },
     ts: { type: Date, required: true, default: Date.now },
     guildId: String,
     // command
@@ -44,6 +44,10 @@ const botEventSchema = new Schema<IBotEventRecord>(
     feature: String,
     // guild tip_followed: when the tip was shown
     shownAt: Date,
+    // game start (source above: command | panel | again)
+    game: String,
+    rounds: Number,
+    genre: String,
     // error
     scope: String,
     message: String,

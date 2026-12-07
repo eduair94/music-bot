@@ -45,7 +45,7 @@ export function featureForComponent(customId: string): TipFeature | null {
   const [prefix, action] = customId.split(":");
   if (prefix === "lyrics" || (prefix === "player" && action === "lyrics")) return "lyrics";
   if (prefix === "player") return "panel";
-  if (prefix === "guess") return "guess";
+  if (prefix === "guess" || prefix === "guessplay") return "guess";
   return null;
 }
 

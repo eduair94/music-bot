@@ -17,11 +17,13 @@ import {
   SeparatorSpacingSize,
   TextChannel
 } from "discord.js";
+import type { GameSource } from "../shared/types";
 import { mention } from "../structs/commandRegistry";
 import { isButton, registerComponentHandler } from "../structs/componentRouter";
 import { safeText, truncate } from "../utils/format";
 import { localeForGuild } from "../utils/guildLocale";
 import { BotLocale, i18n, runWithLocale } from "../utils/i18n";
+import { serverRuleMessage } from "../utils/serverRules";
 import { ensureAutoplayNext } from "./autoplay";
 import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
 import { servedByOtherInstance } from "./fleet/dispatcher";
@@ -29,7 +31,9 @@ import { buildChoices, CHOICES_PER_ROUND, displayTitle, pickRoundTracks, Preview
 import { GuildSettingsService } from "./guildSettings";
 import { stopLiveLyrics } from "./liveLyrics";
 import { PlayerPanelService } from "./playerPanel";
-import { freshPreviewUrl, GenreKey, loadPreviewPool } from "./previewSource";
+import { freshPreviewUrl, GenreKey, isGenreKey, loadPreviewPool } from "./previewSource";
+import { TelemetryService } from "./telemetry";
+import { gameEvent } from "./telemetry/events";
 
 /**
  * Guess the song: each round plays a 30-second preview in the voice channel
@@ -569,8 +573,14 @@ function ensureListeners(client: Client): void {
 
 // --------------------------------------------------------------- commands
 
-/** /guess start */
-export async function startGame(interaction: ChatInputCommandInteraction<"cached">, rounds: number, genre: GenreKey): Promise<unknown> {
+/** What can start a game: /guess start, or the panel / Play again buttons. */
+export type GuessStartInteraction = ChatInputCommandInteraction<"cached"> | ButtonInteraction<"cached">;
+
+/**
+ * /guess start, the 🎮 button on a finished player panel and 🔁 Play again.
+ * A button start posts its intro as a new message; the card it was pressed on stays.
+ */
+export async function startGame(interaction: GuessStartInteraction, rounds: number, genre: GenreKey, source: GameSource): Promise<unknown> {
   const guild = interaction.guild;
   const voice = interaction.member.voice.channel;
   if (!voice) return interaction.reply({ content: `🔇 ${i18n.__("guess.notInVoice")}`, flags: EPHEMERAL });
@@ -709,7 +719,8 @@ export async function startGame(interaction: ChatInputCommandInteraction<"cached
     games.set(guild.id, game);
     byId.set(game.id, game);
     ensureListeners(interaction.client);
-    console.log(`[GuessGame] Game ${game.id} started in ${guild.id}: ${totalRounds} rounds of ${genre} (${pool.length} songs)`);
+    TelemetryService.getInstance().record(gameEvent({ guildId: guild.id, userId: interaction.user.id, source, rounds: totalRounds, genre }));
+    console.log(`[GuessGame] Game ${game.id} started in ${guild.id} from ${source}: ${totalRounds} rounds of ${genre} (${pool.length} songs)`);
     schedule(game, () => startRound(game, 1), INTRO_MS);
   } finally {
     starting.delete(guild.id);
@@ -783,4 +794,30 @@ registerComponentHandler("guess", async (interaction, args) => {
     return endGame(game, "stopped", interaction.user.id);
   }
   return onAnswer(interaction, game, Number(roundArg), Number(choiceArg));
+});
+
+// ------------------------------------------------- start-a-game buttons
+
+/**
+ * `guessplay:panel` (finished player panel) and `guessplay:again:<genre>:<rounds>`
+ * (final scores card). They carry no game id, so they keep working after a
+ * restart. Unknown genres fall back to top hits; rounds are clamped.
+ */
+export function parsePlayCustomId(args: string[]): { source: "panel" | "again"; genre: GenreKey; rounds: number } | null {
+  const [action, genreArg, roundsArg] = args;
+  if (action === "panel") return { source: "panel", genre: "top", rounds: DEFAULT_ROUNDS };
+  if (action !== "again") return null;
+  const parsed = Number.parseInt(roundsArg ?? "", 10);
+  const rounds = Number.isFinite(parsed) ? Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, parsed)) : DEFAULT_ROUNDS;
+  return { source: "again", genre: isGenreKey(genreArg) ? genreArg : "top", rounds };
+}
+
+registerComponentHandler("guessplay", async (interaction, args) => {
+  if (!isButton(interaction) || !interaction.inCachedGuild()) return;
+  // Same server rules as /guess: blacklist, allowed channels, disabled command.
+  const refused = await serverRuleMessage(interaction, "guess");
+  if (refused) return interaction.reply({ content: refused, flags: EPHEMERAL });
+  const play = parsePlayCustomId(args);
+  if (!play) return interaction.reply({ content: `🏁 ${i18n.__("guess.gameOver")}`, flags: EPHEMERAL });
+  return startGame(interaction, play.rounds, play.genre, play.source);
 });

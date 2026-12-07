@@ -53,6 +53,6 @@ export default {
     const rounds = interaction.options.getInteger("rounds") ?? DEFAULT_ROUNDS;
     const genreOption = interaction.options.getString("genre");
     const genre = isGenreKey(genreOption) ? genreOption : "top";
-    return startGame(interaction, Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, rounds)), genre);
+    return startGame(interaction, Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, rounds)), genre, "command");
   }
 };

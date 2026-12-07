@@ -835,7 +835,7 @@ export interface IBotHeartbeat {
   lastError?: { ts: string; scope: string; message: string };
 }
 
-export type BotEventKind = "command" | "track" | "guild" | "error";
+export type BotEventKind = "command" | "track" | "guild" | "error" | "game";
 /** "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice). */
 export type TrackEventType = "start" | "finish" | "skip" | "error" | "stop";
 export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed";
@@ -898,7 +898,23 @@ export interface ErrorBotEvent {
   track?: string;
 }
 
-export type BotEvent = CommandBotEvent | TrackBotEvent | GuildBotEvent | ErrorBotEvent;
+/** Where a guess-the-song game was started from. */
+export type GameSource = "command" | "panel" | "again";
+
+/** A game that actually began (its intro was posted); refused starts are not recorded. */
+export interface GameBotEvent {
+  kind: "game";
+  ts: Date;
+  guildId: string;
+  userId: string;
+  game: "guess";
+  event: "start";
+  source: GameSource;
+  rounds: number;
+  genre: string;
+}
+
+export type BotEvent = CommandBotEvent | TrackBotEvent | GuildBotEvent | ErrorBotEvent | GameBotEvent;
 
 /** Flat document shape stored in the `botevents` collection (every union field optional). */
 export interface IBotEventRecord {
@@ -926,6 +942,9 @@ export interface IBotEventRecord {
   preset?: string;
   feature?: string;
   shownAt?: Date;
+  game?: string;
+  rounds?: number;
+  genre?: string;
   scope?: string;
   message?: string;
   stack?: string;

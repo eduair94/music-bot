@@ -104,3 +104,10 @@ describe("noteFeatureUse", () => {
     expect(await readFeatureUse("g1", { redis })).toEqual({ radio: NOW });
   });
 });
+
+describe("featureForComponent: start-a-game buttons", () => {
+  it("counts the panel and Play again buttons as guess use", () => {
+    expect(featureForComponent("guessplay:panel")).toBe("guess");
+    expect(featureForComponent("guessplay:again:80s:7")).toBe("guess");
+  });
+});

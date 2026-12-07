@@ -2,6 +2,7 @@ import type {
   CommandBotEvent,
   ErrorBotEvent,
   ErrorScope,
+  GameBotEvent,
   GuildBotEvent,
   GuildEventType,
   TrackBotEvent,
@@ -163,4 +164,19 @@ export function errorEvent(p: {
   if (p.command) ev.command = p.command;
   if (p.track) ev.track = truncate(p.track, 200);
   return ev;
+}
+
+/** A guess-the-song game that began, and where it was started from. */
+export function gameEvent(p: Omit<GameBotEvent, "kind" | "ts" | "game" | "event"> & { now?: Date }): GameBotEvent {
+  return {
+    kind: "game",
+    ts: p.now ?? new Date(),
+    guildId: p.guildId,
+    userId: p.userId,
+    game: "guess",
+    event: "start",
+    source: p.source,
+    rounds: p.rounds,
+    genre: p.genre
+  };
 }
