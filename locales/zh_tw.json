@@ -1253,7 +1253,8 @@
     "vote": "投票",
     "voiceStatusHint": "想讓正在播放的歌曲顯示在語音頻道名稱下方嗎？[重新授權我]({url})以授予「設定語音頻道狀態」權限。",
     "fleet": "想同時在多個語音頻道播音樂嗎？把 {bots} 也加進來吧。它們完全免費，當 Bypass 在其他頻道忙碌時，會自動接手 /play。",
-    "setup": "快速設定"
+    "setup": "快速設定",
+    "guessTip": "🎮 {command} 會和語音頻道裡的大家一起玩猜歌遊戲"
   },
   "router": {
     "guildOnly": "這個指令只能在伺服器中使用。",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "只有開始遊戲的人或擁有「管理伺服器」權限的人才能停止。",
     "noGame": "這裡沒有正在進行的猜歌遊戲。",
     "stopped": "遊戲已停止。",
-    "blockedDuringGame": "這個伺服器正在進行猜歌遊戲。請等遊戲結束，或用 {stop} 結束遊戲。"
+    "blockedDuringGame": "這個伺服器正在進行猜歌遊戲。請等遊戲結束，或用 {stop} 結束遊戲。",
+    "playAgainButton": "再玩一次",
+    "winnerRank": "🏅 {user} 本月在這個伺服器排名第 {rank} 名",
+    "leaderboardDescription": "顯示這個伺服器的猜歌排行榜",
+    "optionPeriod": "要顯示哪個排行榜",
+    "period": {
+      "month": "本月",
+      "all": "總排行"
+    },
+    "leaderboardTitle": "🏆 猜歌排行榜 · {period}",
+    "leaderboardEmpty": "還沒有人得分。用 {command} 開始一場遊戲吧。",
+    "yourRank": "你：第 {rank} 名 · {points} 分",
+    "leaderboardUnavailable": "目前無法顯示排行榜，請一分鐘後再試一次。",
+    "panelButton": "猜歌",
+    "helpHint": "🎮 想玩一場嗎？{command} 會和你的語音頻道一起玩猜歌遊戲"
   },
   "fleet": {
     "bus": {

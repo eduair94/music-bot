@@ -2038,7 +2038,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -2820,7 +2820,14 @@
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "pt-BR": {
     "account.signOut": "Sign out",
@@ -4861,7 +4868,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -5643,7 +5650,14 @@
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "fr": {
     "account.signOut": "Sign out",
@@ -7684,7 +7698,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -8466,7 +8480,14 @@
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "de": {
     "account.signOut": "Sign out",
@@ -10507,7 +10528,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -11289,7 +11310,14 @@
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "ru": {
     "account.signOut": "Sign out",
@@ -13330,7 +13358,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -14112,7 +14140,14 @@
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "zh-CN": {
     "account.signOut": "Sign out",
@@ -16153,7 +16188,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -16935,7 +16970,14 @@
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "ja": {
     "account.signOut": "Sign out",
@@ -18976,7 +19018,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -19758,7 +19800,14 @@
     "settings.values.noLimit": "No limit",
     "commandsData.docs.setup.dashboard": "The web dashboard has the same quick setup at /servers/'<'server id>/setup: the same three presets, the same summary before Apply and the same 7-day undo.",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "ar": {
     "account.signOut": "Sign out",
@@ -21799,7 +21848,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -22581,7 +22630,14 @@
     "settings.values.on": "On",
     "settings.values.noLimit": "No limit",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   },
   "id": {
     "account.signOut": "Sign out",
@@ -24622,7 +24678,7 @@
     "commandsData.docs.guess.limits.3": "Each round uses a different artist when the genre has enough songs.",
     "commandsData.docs.guess.limits.4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
     "commandsData.docs.guess.limits.5": "Game rounds are not saved in `/history`.",
-    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
+    "commandsData.docs.guess.limits.6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
     "commandsData.docs.guess.limits.7": "Cooldown: 5 seconds per member.",
     "commandsData.docs.history.title": "/history command: songs played in your server lately",
     "commandsData.docs.history.description": "See what Bypass played in your server in the last 30 days with /history, show only one member’s requests, and play any song again from the list.",
@@ -25404,6 +25460,13 @@
     "settings.values.noLimit": "No limit",
     "landing.install.steps.authorize.summary": "{count, plural, one {<num>#</num> permission} other {<num>#</num> permissions}}, all for voice playback and the player message. No Administrator, moderation or Manage permissions.",
     "settings.look.tips.label": "Tips",
-    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes."
+    "settings.look.tips.hint": "Now and then, on the 3rd song, Bypass posts one short clip of a feature this server hasn’t tried yet. It deletes itself after 10 minutes.",
+    "commandsData.client.commands.guessLeaderboard": "This server's guess-the-song ranking, this month or all time",
+    "commandsData.docs.guess.intro.2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too.",
+    "commandsData.docs.guess.subcommands.leaderboard.description": "Shows this server's top 10 players, and your own place if you are further down.",
+    "commandsData.docs.guess.subcommands.leaderboard.options.period": "This month or All time. This month when left out.",
+    "commandsData.docs.guess.examples.3": "The all-time ranking of the server.",
+    "commandsData.docs.guess.permissions.5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed.",
+    "commandsData.docs.guess.limits.8": "Months follow UTC. Only members who scored in a game appear in the ranking."
   }
 }

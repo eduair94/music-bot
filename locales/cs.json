@@ -1253,7 +1253,8 @@
     "vote": "Hlasovat",
     "voiceStatusHint": "Chceš, aby se právě hraná skladba zobrazovala pod názvem hlasového kanálu? [Autorizuj mě znovu]({url}) a uděl oprávnění Nastavit stav hlasového kanálu.",
     "fleet": "Chceš hudbu ve více hlasových kanálech najednou? Přidej taky {bots}. Jsou zdarma a převezmou /play, když je Bypass zaneprázdněný v jiném kanálu.",
-    "setup": "Rychlé nastavení"
+    "setup": "Rychlé nastavení",
+    "guessTip": "🎮 {command} spustí hádání písniček se všemi ve tvém hlasovém kanálu"
   },
   "router": {
     "guildOnly": "Tento příkaz funguje jen na serveru.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Hru může zastavit jen ten, kdo ji spustil, nebo někdo s oprávněním Spravovat server.",
     "noGame": "Tady neběží žádná hra Hádej písničku.",
     "stopped": "Hra zastavena.",
-    "blockedDuringGame": "Na tomhle serveru běží hra Hádej písničku. Počkej, až skončí, nebo ji ukonči pomocí {stop}."
+    "blockedDuringGame": "Na tomhle serveru běží hra Hádej písničku. Počkej, až skončí, nebo ji ukonči pomocí {stop}.",
+    "playAgainButton": "Hrát znovu",
+    "winnerRank": "🏅 {user} je tento měsíc na #{rank} na tomto serveru",
+    "leaderboardDescription": "Zobrazí žebříček hádání písniček na tomto serveru",
+    "optionPeriod": "Který žebříček zobrazit",
+    "period": {
+      "month": "Tento měsíc",
+      "all": "Celkem"
+    },
+    "leaderboardTitle": "🏆 Žebříček hádání písniček · {period}",
+    "leaderboardEmpty": "Zatím nikdo nezískal body. Začni hru příkazem {command}.",
+    "yourRank": "Ty: #{rank} · {points} b.",
+    "leaderboardUnavailable": "Žebříček teď není k dispozici. Zkus to znovu za minutu.",
+    "panelButton": "Hádat písničku",
+    "helpHint": "🎮 Chceš si zahrát? {command} spustí hádání písniček s tvým hlasovým kanálem"
   },
   "fleet": {
     "bus": {

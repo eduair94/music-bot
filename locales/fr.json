@@ -1255,7 +1255,8 @@
     "vote": "Voter",
     "voiceStatusHint": "Tu veux afficher la chanson en cours sous le nom du salon vocal ? [Réautorise-moi]({url}) pour accorder la permission Définir le statut du salon vocal.",
     "fleet": "Tu veux de la musique dans plusieurs salons vocaux à la fois ? Ajoute aussi {bots}. Ils sont gratuits et prennent le relais de /play quand Bypass est occupé dans un autre salon.",
-    "setup": "Configuration rapide"
+    "setup": "Configuration rapide",
+    "guessTip": "🎮 {command} lance le jeu « devine la chanson » avec tous ceux qui sont dans ton salon vocal"
   },
   "router": {
     "guildOnly": "Cette commande ne fonctionne que dans un serveur.",
@@ -2059,7 +2060,21 @@
     "stopNotAllowed": "Seule la personne qui a lancé la partie ou quelqu'un avec la permission Gérer le serveur peut l'arrêter.",
     "noGame": "Aucun blind test en cours ici.",
     "stopped": "Partie arrêtée.",
-    "blockedDuringGame": "Un blind test est en cours sur ce serveur. Attends qu'il se termine ou arrête-le avec {stop}."
+    "blockedDuringGame": "Un blind test est en cours sur ce serveur. Attends qu'il se termine ou arrête-le avec {stop}.",
+    "playAgainButton": "Rejouer",
+    "winnerRank": "🏅 {user} est #{rank} ce mois-ci sur ce serveur",
+    "leaderboardDescription": "Affiche le classement du jeu « devine la chanson » de ce serveur",
+    "optionPeriod": "Le classement à afficher",
+    "period": {
+      "month": "Ce mois-ci",
+      "all": "Depuis toujours"
+    },
+    "leaderboardTitle": "🏆 Classement devine la chanson · {period}",
+    "leaderboardEmpty": "Personne n'a encore marqué de points. Lance une partie avec {command}.",
+    "yourRank": "Toi : #{rank} · {points} pts",
+    "leaderboardUnavailable": "Le classement n'est pas disponible pour le moment. Réessaie dans une minute.",
+    "panelButton": "Devine la chanson",
+    "helpHint": "🎮 Tu veux jouer ? {command} lance le jeu « devine la chanson » avec ton salon vocal"
   },
   "fleet": {
     "bus": {

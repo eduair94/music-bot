@@ -370,16 +370,18 @@ const shapes: DocShape[] = [
   {
     slug: "guess",
     command: "/guess",
-    usage: "/guess <start|stop> [rounds:<3-15>] [genre:<genre>]",
+    usage: "/guess <start|stop|leaderboard> [rounds:<3-15>] [genre:<genre>] [period:<period>]",
     options: [],
     subcommands: [
       { name: "start", options: [{ name: "rounds", type: "whole number", required: false }, { name: "genre", type: "choice", required: false, choices: ["Top hits", "Pop", "Rock", "Hip-hop", "Latin", "Electronic", "80s", "90s", "2000s"] }] },
       { name: "stop", options: [] },
+      { name: "leaderboard", options: [{ name: "period", type: "choice", required: false, choices: ["This month", "All time"] }] },
     ],
     examples: [
       "/guess start",
       "/guess start rounds:10 genre:80s",
       "/guess stop",
+      "/guess leaderboard period:All time",
     ],
     related: ["play", "nowplaying", "247"],
   },

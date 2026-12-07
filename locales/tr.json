@@ -1253,7 +1253,8 @@
     "vote": "Oy ver",
     "voiceStatusHint": "Çalan şarkının ses kanalı adının altında görünmesini ister misin? Ses Kanalı Durumunu Ayarla iznini vermek için [beni yeniden yetkilendir]({url}).",
     "fleet": "Aynı anda birden fazla ses kanalında müzik mi istiyorsun? {bots} botlarını da ekle. Ücretsizler ve Bypass başka bir kanalda meşgulken /play komutunu devralırlar.",
-    "setup": "Hızlı kurulum"
+    "setup": "Hızlı kurulum",
+    "guessTip": "🎮 {command} ile sesli kanalındaki herkesle şarkı tahmin oyunu oynayabilirsin"
   },
   "router": {
     "guildOnly": "Bu komut yalnızca bir sunucuda çalışır.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Oyunu yalnızca başlatan kişi veya Sunucuyu Yönet yetkisi olan biri durdurabilir.",
     "noGame": "Burada süren bir şarkı tahmin oyunu yok.",
     "stopped": "Oyun durduruldu.",
-    "blockedDuringGame": "Bu sunucuda bir şarkı tahmin oyunu sürüyor. Bitmesini bekle ya da {stop} ile sonlandır."
+    "blockedDuringGame": "Bu sunucuda bir şarkı tahmin oyunu sürüyor. Bitmesini bekle ya da {stop} ile sonlandır.",
+    "playAgainButton": "Tekrar oyna",
+    "winnerRank": "🏅 {user} bu ay bu sunucuda #{rank} sırada",
+    "leaderboardDescription": "Bu sunucunun şarkı tahmin sıralamasını göster",
+    "optionPeriod": "Hangi sıralamanın gösterileceği",
+    "period": {
+      "month": "Bu ay",
+      "all": "Tüm zamanlar"
+    },
+    "leaderboardTitle": "🏆 Şarkı tahmin sıralaması · {period}",
+    "leaderboardEmpty": "Henüz kimse puan almadı. {command} ile bir oyun başlat.",
+    "yourRank": "Sen: #{rank} · {points} puan",
+    "leaderboardUnavailable": "Sıralama şu an kullanılamıyor. Bir dakika sonra tekrar dene.",
+    "panelButton": "Şarkıyı tahmin et",
+    "helpHint": "🎮 Oyun oynamaya hazır mısın? {command} ile sesli kanalında şarkı tahmin oyunu başlat"
   },
   "fleet": {
     "bus": {

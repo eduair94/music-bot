@@ -1253,7 +1253,8 @@
     "vote": "Stemmen",
     "voiceStatusHint": "Wil je het nummer dat speelt onder de naam van het spraakkanaal zien? [Autoriseer me opnieuw]({url}) om de machtiging Spraakkanaalstatus instellen te geven.",
     "fleet": "Wil je muziek in meer dan één spraakkanaal tegelijk? Voeg dan ook {bots} toe. Ze zijn gratis en nemen /play over als Bypass bezig is in een ander kanaal.",
-    "setup": "Snelle setup"
+    "setup": "Snelle setup",
+    "guessTip": "🎮 {command} speelt raad het liedje af met iedereen in je spraakkanaal"
   },
   "router": {
     "guildOnly": "Dit commando werkt alleen in een server.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Alleen degene die het spel heeft gestart of iemand met Server beheren kan het stoppen.",
     "noGame": "Er is hier geen raad-het-nummer-spel bezig.",
     "stopped": "Spel gestopt.",
-    "blockedDuringGame": "Er is een raad-het-nummer-spel bezig in deze server. Wacht tot het klaar is of beëindig het met {stop}."
+    "blockedDuringGame": "Er is een raad-het-nummer-spel bezig in deze server. Wacht tot het klaar is of beëindig het met {stop}.",
+    "playAgainButton": "Opnieuw spelen",
+    "winnerRank": "🏅 {user} staat deze maand op #{rank} in deze server",
+    "leaderboardDescription": "Toon de raad-het-liedje-ranglijst van deze server",
+    "optionPeriod": "Welke ranglijst je wilt zien",
+    "period": {
+      "month": "Deze maand",
+      "all": "Alle tijd"
+    },
+    "leaderboardTitle": "🏆 Raad het liedje-ranglijst · {period}",
+    "leaderboardEmpty": "Niemand heeft nog punten gescoord. Start een spel met {command}.",
+    "yourRank": "Jij: #{rank} · {points} pt",
+    "leaderboardUnavailable": "De ranglijst is op dit moment niet beschikbaar. Probeer het over een minuutje opnieuw.",
+    "panelButton": "Raad het liedje",
+    "helpHint": "🎮 Zin in een spelletje? {command} speelt raad het liedje af met je spraakkanaal"
   },
   "fleet": {
     "bus": {

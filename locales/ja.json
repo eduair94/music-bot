@@ -1253,7 +1253,8 @@
     "vote": "投票",
     "voiceStatusHint": "再生中の曲をボイスチャンネル名の下に表示したい？[再認証]({url})して「ボイスチャンネルステータスの設定」権限を付与してね。",
     "fleet": "複数のボイスチャンネルで同時に音楽を流したい？{bots}も追加しよう。無料で使えて、Bypassが別のチャンネルで使用中のときは/playを代わりに担当してくれるよ。",
-    "setup": "クイックセットアップ"
+    "setup": "クイックセットアップ",
+    "guessTip": "🎮 {command} でボイスチャンネルのみんなと曲当てゲームができるよ"
   },
   "router": {
     "guildOnly": "このコマンドはサーバー内でのみ使えます。",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "ゲームを停止できるのは、開始した人か「サーバー管理」権限を持つ人だけです。",
     "noGame": "ここでは曲当てゲームは行われていません。",
     "stopped": "ゲームを停止しました。",
-    "blockedDuringGame": "このサーバーで曲当てゲームが進行中です。終わるまで待つか、{stop} で終了してね。"
+    "blockedDuringGame": "このサーバーで曲当てゲームが進行中です。終わるまで待つか、{stop} で終了してね。",
+    "playAgainButton": "もう一回",
+    "winnerRank": "🏅 {user} は今月このサーバーで #{rank} 位だよ",
+    "leaderboardDescription": "このサーバーの曲当てランキングを表示",
+    "optionPeriod": "表示するランキング",
+    "period": {
+      "month": "今月",
+      "all": "全期間"
+    },
+    "leaderboardTitle": "🏆 曲当てランキング · {period}",
+    "leaderboardEmpty": "まだ誰もスコアを獲得していないよ。{command} でゲームを始めよう！",
+    "yourRank": "あなた: #{rank} 位 · {points} pts",
+    "leaderboardUnavailable": "ランキングは今利用できないよ。1分後にもう一度試してね。",
+    "panelButton": "曲を当てる",
+    "helpHint": "🎮 ゲームしない？ {command} でボイスチャンネルで曲当てゲームができるよ"
   },
   "fleet": {
     "bus": {

@@ -1253,7 +1253,8 @@
     "vote": "Vote",
     "voiceStatusHint": "Mau lagu yang sedang diputar tampil di bawah nama voice channel? [Otorisasi ulang aku]({url}) untuk memberi izin Set Voice Channel Status.",
     "fleet": "Mau musik di lebih dari satu voice channel sekaligus? Tambahkan juga {bots}. Gratis, dan mereka akan mengambil alih /play saat Bypass sedang sibuk di channel lain.",
-    "setup": "Pengaturan cepat"
+    "setup": "Pengaturan cepat",
+    "guessTip": "🎮 {command} memainkan tebak lagu bersama semua orang di voice channel kamu"
   },
   "router": {
     "guildOnly": "Perintah ini hanya bisa digunakan di server.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Hanya orang yang memulai game atau yang punya izin Kelola Server yang bisa menghentikannya.",
     "noGame": "Tidak ada game tebak lagu yang berlangsung di sini.",
     "stopped": "Game dihentikan.",
-    "blockedDuringGame": "Game tebak lagu sedang berlangsung di server ini. Tunggu sampai selesai atau hentikan dengan {stop}."
+    "blockedDuringGame": "Game tebak lagu sedang berlangsung di server ini. Tunggu sampai selesai atau hentikan dengan {stop}.",
+    "playAgainButton": "Main lagi",
+    "winnerRank": "🏅 {user} ada di peringkat #{rank} bulan ini di server ini",
+    "leaderboardDescription": "Tampilkan peringkat tebak lagu server ini",
+    "optionPeriod": "Peringkat mana yang ingin ditampilkan",
+    "period": {
+      "month": "Bulan ini",
+      "all": "Sepanjang waktu"
+    },
+    "leaderboardTitle": "🏆 Peringkat tebak lagu · {period}",
+    "leaderboardEmpty": "Belum ada yang mendapat skor. Mulai permainan dengan {command}.",
+    "yourRank": "Kamu: #{rank} · {points} poin",
+    "leaderboardUnavailable": "Peringkat belum tersedia saat ini. Coba lagi dalam semenit.",
+    "panelButton": "Tebak lagunya",
+    "helpHint": "🎮 Mau main? {command} memainkan tebak lagu bersama voice channel kamu"
   },
   "fleet": {
     "bus": {

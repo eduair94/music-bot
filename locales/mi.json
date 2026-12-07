@@ -1253,7 +1253,8 @@
     "vote": "Pōti",
     "voiceStatusHint": "Kei te hiahia koe kia whakaaturia te waiata e pūrei ana i raro i te ingoa o te hongere reo? [Whakamana anō i ahau]({url}) kia whakaaetia te mana Set Voice Channel Status.",
     "fleet": "Kei te hiahia waiata koe i ngā hongere reo maha i te wā kotahi? Tāpirihia hoki a {bots}. He kore utu rātou, ā, ka riro mā rātou te /play ina pukumahi a Bypass i tētahi atu hongere.",
-    "setup": "Tatūnga tere"
+    "setup": "Tatūnga tere",
+    "guessTip": "🎮 {command} ka tākaro i te waiata tahi me te katoa kei roto i tō rūma kōrero"
   },
   "router": {
     "guildOnly": "Ka mahi noa tēnei tono i roto i tētahi tūmau.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Ko te tangata nāna i tīmata te kēmu, ko tētahi rānei whai Manage Server anake ka taea te kati.",
     "noGame": "Kāore he kēmu matapae waiata e haere ana i konei.",
     "stopped": "Kua katia te kēmu.",
-    "blockedDuringGame": "He kēmu matapae waiata e haere ana i tēnei tūmau. Tatari kia mutu, katia rānei mā {stop}."
+    "blockedDuringGame": "He kēmu matapae waiata e haere ana i tēnei tūmau. Tatari kia mutu, katia rānei mā {stop}.",
+    "playAgainButton": "Tākaro anō",
+    "winnerRank": "🏅 Ko {user} te #{rank} i tēnei marama i tēnei tūmau",
+    "leaderboardDescription": "Whakaatu i te whakarangatanga tākaro-waiata o tēnei tūmau",
+    "optionPeriod": "Ko tēhea whakarangatanga hei whakaatu",
+    "period": {
+      "month": "Tēnei marama",
+      "all": "Mo ake tonu"
+    },
+    "leaderboardTitle": "🏆 Whakarangatanga Tākaro Waiata · {period}",
+    "leaderboardEmpty": "Kāore anō tētahi kia whiwhi piro. Tīmataa he tākaro mā {command}.",
+    "yourRank": "Koe: #{rank} · {points} pūmanawa",
+    "leaderboardUnavailable": "Kāore e wātea ana te whakarangatanga i tēnei wā. Whakamātauria anō i roto i te meneti.",
+    "panelButton": "Tākaro i te waiata",
+    "helpHint": "🎮 Kei te pirangi ki tētahi tākaro? {command} ka tākaro i te waiata tahi ki tō rūma kōrero"
   },
   "fleet": {
     "bus": {

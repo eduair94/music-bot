@@ -1253,7 +1253,8 @@
     "vote": "Vota",
     "voiceStatusHint": "Vuoi vedere il brano in riproduzione sotto il nome del canale vocale? [Autorizzami di nuovo]({url}) per concedere il permesso Imposta stato canale vocale.",
     "fleet": "Vuoi la musica in più canali vocali contemporaneamente? Aggiungi anche {bots}. Sono gratis e gestiscono /play quando Bypass è occupato in un altro canale.",
-    "setup": "Configurazione rapida"
+    "setup": "Configurazione rapida",
+    "guessTip": "🎮 {command} avvia l'indovina la canzone con tutti nel tuo canale vocale"
   },
   "router": {
     "guildOnly": "Questo comando funziona solo in un server.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Solo chi ha avviato la partita o chi ha il permesso Gestisci server può fermarla.",
     "noGame": "Qui non c'è nessuna partita di indovina la canzone in corso.",
     "stopped": "Partita fermata.",
-    "blockedDuringGame": "In questo server è in corso una partita di indovina la canzone. Aspetta che finisca o terminala con {stop}."
+    "blockedDuringGame": "In questo server è in corso una partita di indovina la canzone. Aspetta che finisca o terminala con {stop}.",
+    "playAgainButton": "Gioca di nuovo",
+    "winnerRank": "🏅 {user} è #{rank} questo mese in questo server",
+    "leaderboardDescription": "Mostra la classifica di indovina la canzone di questo server",
+    "optionPeriod": "Quale classifica mostrare",
+    "period": {
+      "month": "Questo mese",
+      "all": "Di sempre"
+    },
+    "leaderboardTitle": "🏆 Classifica indovina la canzone · {period}",
+    "leaderboardEmpty": "Nessuno ha ancora fatto punti. Avvia una partita con {command}.",
+    "yourRank": "Tu: #{rank} · {points} pt",
+    "leaderboardUnavailable": "La classifica non è disponibile al momento. Riprova tra un minuto.",
+    "panelButton": "Indovina la canzone",
+    "helpHint": "🎮 Ti va di giocare? {command} avvia indovina la canzone con il tuo canale vocale"
   },
   "fleet": {
     "bus": {

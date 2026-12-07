@@ -910,7 +910,8 @@
         "patreonSync": "Actualiza tus beneficios de Patreon",
         "patreonInfo": "Cómo funcionan los beneficios de Patreon y la vinculación",
         "perksView": "Qué incluyen los niveles Free y Founder",
-        "perksUser": "Las ventajas premium de tu cuenta"
+        "perksUser": "Las ventajas premium de tu cuenta",
+        "guessLeaderboard": "Clasificación de adivinanzas de este servidor, de este mes o de todos los tiempos"
       },
       "args": {
         "songOrUrl": "canción o URL",
@@ -1551,7 +1552,8 @@
         "summary": "Un juego de adivinar la canción en tu canal de voz, con fragmentos de 30 segundos.",
         "intro": {
           "0": "`/guess start` convierte tu canal de voz en un concurso musical. Cada ronda reproduce un fragmento de 30 segundos de una canción y publica cuatro botones de respuesta, cada uno con un título y un artista. La primera respuesta correcta gana la ronda, y cuanto más rápida, más puntos: 100 por una respuesta instantánea, bajando hasta 50 al final del tiempo.",
-          "1": "Una respuesta incorrecta te bloquea hasta la siguiente ronda. Una ronda termina con la primera respuesta correcta, a los 25 segundos, o en cuanto todos en el canal de voz hayan respondido mal. Después se revela la respuesta junto con las puntuaciones actuales, y la siguiente canción llega unos segundos más tarde. Tras la última ronda, Bypass publica las puntuaciones finales y el ganador. Las canciones y sus fragmentos proceden de las listas y playlists de Deezer, con iTunes como alternativa."
+          "1": "Una respuesta incorrecta te bloquea hasta la siguiente ronda. Una ronda termina con la primera respuesta correcta, a los 25 segundos, o en cuanto todos en el canal de voz hayan respondido mal. Después se revela la respuesta junto con las puntuaciones actuales, y la siguiente canción llega unos segundos más tarde. Tras la última ronda, Bypass publica las puntuaciones finales y el ganador. Las canciones y sus fragmentos proceden de las listas y playlists de Deezer, con iTunes como alternativa.",
+          "2": "Cada partida suma sus puntuaciones a la clasificación del servidor, la del mes y la de todos los tiempos: puntos, respuestas correctas, partidas jugadas y victorias (una victoria cuenta solo si la partida llega a su última ronda). Las puntuaciones finales muestran la posición del ganador este mes, y un botón de Jugar otra vez inicia una nueva partida con el mismo género y las mismas rondas. Cuando se acaba la cola de música, el panel del reproductor terminado también ofrece un botón de Adivina la canción."
         },
         "subcommands": {
           "start": {
@@ -1563,19 +1565,27 @@
           },
           "stop": {
             "description": "Termina el juego antes de tiempo y publica las puntuaciones finales."
+          },
+          "leaderboard": {
+            "description": "Muestra los 10 mejores jugadores de este servidor y tu propia posición si estás más abajo.",
+            "options": {
+              "period": "Este mes o Todos los tiempos. Si lo omites, se usa Este mes."
+            }
           }
         },
         "examples": {
           "0": "Cinco rondas de éxitos del momento. La primera canción suena unos segundos después de anunciar el juego.",
           "1": "Diez rondas de éxitos de los 80.",
-          "2": "Termina el juego. La ronda en curso muestra su respuesta y se publican las puntuaciones finales."
+          "2": "Termina el juego. La ronda en curso muestra su respuesta y se publican las puntuaciones finales.",
+          "3": "La clasificación de todos los tiempos del servidor."
         },
         "permissions": {
           "0": "Cualquiera puede iniciar un juego; las reglas de permisos del panel web no se aplican a él.",
           "1": "Necesitas estar en un canal de voz. Si Bypass está reproduciendo música en el servidor, el juego se rechaza: primero detén la música con `/stop`. Si 24/7 mantiene Bypass en otro canal de voz, inicia el juego desde ahí.",
           "2": "Bypass necesita los permisos Ver canal, Conectar y Hablar en el canal de voz, y permiso para enviar mensajes en el canal de texto.",
           "3": "Solo los miembros del canal de voz del juego pueden responder.",
-          "4": "Solo quien inició el juego, o alguien con el permiso Gestionar servidor, puede detenerlo, con `/guess stop` o con el botón Detener juego."
+          "4": "Solo quien inició el juego, o alguien con el permiso Gestionar servidor, puede detenerlo, con `/guess stop` o con el botón Detener juego.",
+          "5": "Cualquiera puede ver la clasificación. Los botones de Adivina la canción y Jugar otra vez siguen las mismas reglas del servidor que `/guess`: se ocultan cuando el comando está desactivado y se rechazan en los canales donde no se permiten comandos."
         },
         "premium": "No es necesario.",
         "limits": {
@@ -1585,8 +1595,9 @@
           "3": "Cada ronda usa un artista distinto cuando el género tiene suficientes canciones.",
           "4": "Cuando el juego termina, Bypass sale del canal de voz, salvo que 24/7 esté activado: entonces se queda y recupera su modo de repetición y sus efectos.",
           "5": "Las rondas del juego no se guardan en `/history`.",
-          "6": "El juego vive en la memoria del bot: tras un reinicio, sus botones solo responden que el juego ha terminado.",
-          "7": "Tiempo de espera: 5 segundos por miembro."
+          "6": "Una partida vive en la memoria del bot: tras un reinicio, sus botones de respuesta solo responden que la partida ha terminado. Jugar otra vez sigue funcionando.",
+          "7": "Tiempo de espera: 5 segundos por miembro.",
+          "8": "Los meses siguen la hora UTC. Solo aparecen en la clasificación los miembros que han puntuado en alguna partida."
         }
       },
       "history": {

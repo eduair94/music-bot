@@ -910,7 +910,8 @@
         "patreonSync": "Segarkan manfaat Patreon kamu",
         "patreonInfo": "Cara kerja manfaat Patreon dan penautan",
         "perksView": "Isi paket Free dan Founder",
-        "perksUser": "Keuntungan premium di akun kamu"
+        "perksUser": "Keuntungan premium di akun kamu",
+        "guessLeaderboard": "Peringkat tebak lagu server ini, bulan ini atau sepanjang masa"
       },
       "args": {
         "songOrUrl": "lagu atau URL",
@@ -1551,7 +1552,8 @@
         "summary": "Permainan tebak lagu di saluran suaramu, dengan pratinjau 30 detik.",
         "intro": {
           "0": "`/guess start` mengubah saluran suaramu menjadi kuis musik. Setiap ronde memutar pratinjau 30 detik sebuah lagu dan menampilkan empat tombol jawaban, masing-masing dengan judul dan artis. Jawaban benar pertama memenangkan ronde, dan semakin cepat jawabannya, semakin tinggi skornya: 100 poin untuk jawaban instan, turun hingga 50 saat detik-detik terakhir.",
-          "1": "Jawaban salah membuatmu terkunci sampai ronde berikutnya. Ronde ditutup saat jawaban benar pertama, setelah 25 detik, atau segera setelah semua orang di saluran suara menjawab salah. Lalu jawabannya diungkap bersama skor saat ini, dan lagu berikutnya menyusul beberapa detik kemudian. Setelah ronde terakhir, Bypass memposting skor akhir dan pemenangnya. Lagu dan pratinjaunya berasal dari tangga lagu dan playlist Deezer, dengan iTunes sebagai cadangan."
+          "1": "Jawaban salah membuatmu terkunci sampai ronde berikutnya. Ronde ditutup saat jawaban benar pertama, setelah 25 detik, atau segera setelah semua orang di saluran suara menjawab salah. Lalu jawabannya diungkap bersama skor saat ini, dan lagu berikutnya menyusul beberapa detik kemudian. Setelah ronde terakhir, Bypass memposting skor akhir dan pemenangnya. Lagu dan pratinjaunya berasal dari tangga lagu dan playlist Deezer, dengan iTunes sebagai cadangan.",
+          "2": "Setiap permainan menambahkan skornya ke peringkat server, untuk bulan ini dan sepanjang masa: poin, jawaban benar, jumlah permainan, dan kemenangan (kemenangan hanya dihitung jika permainan mencapai ronde terakhir). Skor akhir menampilkan posisi pemenang bulan ini, dan tombol Main lagi memulai permainan baru dengan genre dan jumlah ronde yang sama. Saat antrean musik habis, panel pemutar yang sudah selesai juga menampilkan tombol Tebak lagu."
         },
         "subcommands": {
           "start": {
@@ -1563,19 +1565,27 @@
           },
           "stop": {
             "description": "Mengakhiri permainan lebih awal dan memposting skor akhir."
+          },
+          "leaderboard": {
+            "description": "Menampilkan 10 pemain teratas di server ini, serta posisimu jika berada di bawah itu.",
+            "options": {
+              "period": "Bulan ini atau Sepanjang masa. Jika dikosongkan, akan menggunakan Bulan ini."
+            }
           }
         },
         "examples": {
           "0": "Lima ronde hits teratas. Lagu pertama diputar beberapa detik setelah permainan diumumkan.",
           "1": "Sepuluh ronde hits tahun 80-an.",
-          "2": "Mengakhiri permainan. Ronde yang sedang berjalan menampilkan jawabannya, dan skor akhir akan diposting."
+          "2": "Mengakhiri permainan. Ronde yang sedang berjalan menampilkan jawabannya, dan skor akhir akan diposting.",
+          "3": "Peringkat sepanjang masa dari server."
         },
         "permissions": {
           "0": "Siapa pun bisa memulai permainan; aturan izin di dashboard web tidak berlaku untuk permainan ini.",
           "1": "Kamu harus berada di voice channel. Jika Bypass sedang memutar musik di server, permainan ditolak: hentikan musik terlebih dahulu dengan `/stop`. Jika mode 24/7 membuat Bypass tetap berada di voice channel lain, mulai permainan dari sana.",
           "2": "Bypass memerlukan izin Lihat Channel, Terhubung, dan Berbicara di voice channel, serta izin untuk mengirim pesan di text channel.",
           "3": "Hanya anggota di voice channel permainan yang bisa menjawab.",
-          "4": "Hanya anggota yang memulai permainan, atau seseorang dengan izin Kelola Server, yang bisa menghentikannya, dengan `/guess stop` atau tombol Hentikan permainan."
+          "4": "Hanya anggota yang memulai permainan, atau seseorang dengan izin Kelola Server, yang bisa menghentikannya, dengan `/guess stop` atau tombol Hentikan permainan.",
+          "5": "Semua orang dapat melihat peringkat. Tombol Tebak lagu dan Main lagi mengikuti aturan server yang sama dengan `/guess`: tombol disembunyikan jika perintah dinonaktifkan, dan ditolak di channel yang tidak mengizinkan perintah."
         },
         "premium": "Tidak diperlukan.",
         "limits": {
@@ -1585,8 +1595,9 @@
           "3": "Setiap ronde menggunakan artis yang berbeda jika genre tersebut memiliki cukup lagu.",
           "4": "Saat permainan berakhir, Bypass keluar dari voice channel, kecuali mode 24/7 aktif: dalam kasus itu Bypass tetap berada di sana dan mengembalikan mode loop serta efeknya.",
           "5": "Ronde permainan tidak disimpan di `/history`.",
-          "6": "Permainan disimpan di memori bot: setelah restart, tombol-tombolnya hanya akan membalas bahwa permainan sudah berakhir.",
-          "7": "Cooldown: 5 detik per anggota."
+          "6": "Permainan disimpan di memori bot: setelah bot dimulai ulang, tombol jawabannya hanya akan membalas bahwa permainan sudah berakhir. Main lagi tetap berfungsi.",
+          "7": "Cooldown: 5 detik per anggota.",
+          "8": "Bulan mengikuti UTC. Hanya anggota yang pernah mencetak skor dalam permainan yang muncul di peringkat."
         }
       },
       "history": {

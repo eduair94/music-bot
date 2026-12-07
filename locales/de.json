@@ -1253,7 +1253,8 @@
     "vote": "Voten",
     "voiceStatusHint": "Soll der aktuelle Song unter dem Namen des Sprachkanals angezeigt werden? [Autorisiere mich erneut]({url}), um die Berechtigung „Sprachkanalstatus festlegen“ zu erteilen.",
     "fleet": "Willst du Musik in mehreren Sprachkanälen gleichzeitig? Füge auch {bots} hinzu. Sie sind kostenlos und übernehmen /play, wenn Bypass in einem anderen Kanal beschäftigt ist.",
-    "setup": "Schnelleinrichtung"
+    "setup": "Schnelleinrichtung",
+    "guessTip": "🎮 {command} spielt Errate den Song mit allen in deinem Sprachkanal"
   },
   "router": {
     "guildOnly": "Dieser Befehl funktioniert nur auf einem Server.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Nur die Person, die das Spiel gestartet hat, oder jemand mit „Server verwalten“ kann es beenden.",
     "noGame": "Hier läuft kein Song-Raten-Spiel.",
     "stopped": "Spiel beendet.",
-    "blockedDuringGame": "Auf diesem Server läuft ein Song-Raten-Spiel. Warte, bis es vorbei ist, oder beende es mit {stop}."
+    "blockedDuringGame": "Auf diesem Server läuft ein Song-Raten-Spiel. Warte, bis es vorbei ist, oder beende es mit {stop}.",
+    "playAgainButton": "Nochmal spielen",
+    "winnerRank": "🏅 {user} ist diesen Monat auf Platz #{rank} in diesem Server",
+    "leaderboardDescription": "Zeigt die Rangliste von Errate den Song für diesen Server",
+    "optionPeriod": "Welche Rangliste angezeigt werden soll",
+    "period": {
+      "month": "Diesen Monat",
+      "all": "Gesamte Zeit"
+    },
+    "leaderboardTitle": "🏆 Rangliste Errate den Song · {period}",
+    "leaderboardEmpty": "Noch niemand hat Punkte gesammelt. Starte ein Spiel mit {command}.",
+    "yourRank": "Du: #{rank} · {points} Pkt.",
+    "leaderboardUnavailable": "Die Rangliste ist gerade nicht verfügbar. Versuch es in einer Minute noch einmal.",
+    "panelButton": "Errate den Song",
+    "helpHint": "🎮 Lust auf ein Spiel? {command} spielt Errate den Song mit deinem Sprachkanal"
   },
   "fleet": {
     "bus": {

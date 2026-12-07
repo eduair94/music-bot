@@ -1253,7 +1253,8 @@
     "vote": "Bình chọn",
     "voiceStatusHint": "Muốn hiển thị bài đang phát dưới tên kênh thoại? [Cấp quyền lại cho mình]({url}) để cho phép quyền Đặt trạng thái kênh thoại.",
     "fleet": "Muốn có nhạc ở nhiều kênh thoại cùng lúc? Hãy thêm cả {bots}. Chúng miễn phí và sẽ đảm nhận /play khi Bypass đang bận ở kênh khác.",
-    "setup": "Thiết lập nhanh"
+    "setup": "Thiết lập nhanh",
+    "guessTip": "🎮 {command} phát trò đoán bài hát cùng mọi người trong kênh thoại của bạn"
   },
   "router": {
     "guildOnly": "Lệnh này chỉ dùng được trong server.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Chỉ người bắt đầu trò chơi hoặc người có quyền Quản lý máy chủ mới dừng được.",
     "noGame": "Không có trò đoán bài hát nào đang chạy ở đây.",
     "stopped": "Trò chơi đã dừng.",
-    "blockedDuringGame": "Đang có trò đoán bài hát trong server này. Đợi trò chơi kết thúc hoặc dừng nó bằng {stop}."
+    "blockedDuringGame": "Đang có trò đoán bài hát trong server này. Đợi trò chơi kết thúc hoặc dừng nó bằng {stop}.",
+    "playAgainButton": "Chơi lại",
+    "winnerRank": "🏅 {user} đang đứng hạng #{rank} trong tháng này ở máy chủ này",
+    "leaderboardDescription": "Xem bảng xếp hạng đoán bài hát của máy chủ này",
+    "optionPeriod": "Bảng xếp hạng muốn xem",
+    "period": {
+      "month": "Tháng này",
+      "all": "Mọi thời gian"
+    },
+    "leaderboardTitle": "🏆 Bảng xếp hạng đoán bài hát · {period}",
+    "leaderboardEmpty": "Chưa ai ghi điểm. Bắt đầu một trò chơi bằng {command}.",
+    "yourRank": "Bạn: #{rank} · {points} điểm",
+    "leaderboardUnavailable": "Bảng xếp hạng hiện không khả dụng. Thử lại sau một phút nhé.",
+    "panelButton": "Đoán bài hát",
+    "helpHint": "🎮 Muốn chơi một ván? {command} phát trò đoán bài hát trong kênh thoại của bạn"
   },
   "fleet": {
     "bus": {

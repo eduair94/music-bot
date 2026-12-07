@@ -142,7 +142,8 @@
       "patreonSync": "Refresh your Patreon benefits",
       "patreonInfo": "How Patreon benefits and linking work",
       "perksView": "What the Free and Founder tiers include",
-      "perksUser": "The premium perks on your account"
+      "perksUser": "The premium perks on your account",
+      "guessLeaderboard": "This server's guess-the-song ranking, this month or all time"
     },
     "args": {
       "songOrUrl": "song or URL",
@@ -783,7 +784,8 @@
       "summary": "A guess-the-song game in your voice channel, from 30-second previews.",
       "intro": {
         "0": "`/guess start` turns your voice channel into a music quiz. Each round plays a 30-second preview of a song and posts four answer buttons, each with a title and an artist. The first correct answer wins the round, and the faster it comes, the more it scores: 100 points for an instant answer, down to 50 at the buzzer.",
-        "1": "A wrong answer locks you out until the next round. A round closes at the first correct answer, after 25 seconds, or as soon as everyone in the voice channel has answered wrong. Then the answer is revealed with the scores so far, and the next song follows a few seconds later. After the last round Bypass posts the final scores and the winner. Songs and their previews come from Deezer charts and playlists, with iTunes as a fallback."
+        "1": "A wrong answer locks you out until the next round. A round closes at the first correct answer, after 25 seconds, or as soon as everyone in the voice channel has answered wrong. Then the answer is revealed with the scores so far, and the next song follows a few seconds later. After the last round Bypass posts the final scores and the winner. Songs and their previews come from Deezer charts and playlists, with iTunes as a fallback.",
+        "2": "Every game adds its scores to the server's ranking, for the month and for all time: points, correct answers, games played and wins (a win counts only when the game reaches its last round). The final scores show the winner's place this month, and a Play again button starts a new game with the same genre and rounds. When the music queue runs out, the finished player panel offers a Guess the song button too."
       },
       "subcommands": {
         "start": {
@@ -795,19 +797,27 @@
         },
         "stop": {
           "description": "Ends the game early and posts the final scores."
+        },
+        "leaderboard": {
+          "description": "Shows this server's top 10 players, and your own place if you are further down.",
+          "options": {
+            "period": "This month or All time. This month when left out."
+          }
         }
       },
       "examples": {
         "0": "Five rounds of top hits. The first song plays a few seconds after the game is announced.",
         "1": "Ten rounds of 80s hits.",
-        "2": "Ends the game. The round in progress shows its answer, and the final scores are posted."
+        "2": "Ends the game. The round in progress shows its answer, and the final scores are posted.",
+        "3": "The all-time ranking of the server."
       },
       "permissions": {
         "0": "Anyone can start a game; the permission rules on the web dashboard don’t apply to it.",
         "1": "You need to be in a voice channel. If Bypass is playing music in the server, the game is refused: stop the music first with `/stop`. If 24/7 keeps Bypass in another voice channel, start the game from there.",
         "2": "Bypass needs the View Channel, Connect and Speak permissions in the voice channel, and permission to send messages in the text channel.",
         "3": "Only members in the game’s voice channel can answer.",
-        "4": "Only the member who started the game, or someone with the Manage Server permission, can stop it, with `/guess stop` or the Stop game button."
+        "4": "Only the member who started the game, or someone with the Manage Server permission, can stop it, with `/guess stop` or the Stop game button.",
+        "5": "Anyone can see the ranking. The Guess the song and Play again buttons follow the same server rules as `/guess`: they are hidden when the command is disabled, and refused in channels where commands are not allowed."
       },
       "premium": "Not needed.",
       "limits": {
@@ -817,8 +827,9 @@
         "3": "Each round uses a different artist when the genre has enough songs.",
         "4": "When the game ends, Bypass leaves the voice channel, unless 24/7 is on: then it stays and gets its loop mode and effects back.",
         "5": "Game rounds are not saved in `/history`.",
-        "6": "A game lives in the bot’s memory: after a restart, its buttons only reply that the game is over.",
-        "7": "Cooldown: 5 seconds per member."
+        "6": "A game lives in the bot’s memory: after a restart, its answer buttons only reply that the game is over. Play again keeps working.",
+        "7": "Cooldown: 5 seconds per member.",
+        "8": "Months follow UTC. Only members who scored in a game appear in the ranking."
       }
     },
     "history": {

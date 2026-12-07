@@ -1253,7 +1253,8 @@
     "vote": "Votar",
     "voiceStatusHint": "Quer mostrar a música tocando embaixo do nome do canal de voz? [Me autorize de novo]({url}) para dar a permissão Definir status do canal de voz.",
     "fleet": "Quer música em mais de um canal de voz ao mesmo tempo? Adicione {bots} também. Eles são grátis e assumem o /play quando o Bypass está ocupado em outro canal.",
-    "setup": "Configuração rápida"
+    "setup": "Configuração rápida",
+    "guessTip": "🎮 {command} toca adivinhe a música com todo mundo no seu canal de voz"
   },
   "router": {
     "guildOnly": "Este comando só funciona em um servidor.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Só quem começou o jogo ou alguém com Gerenciar Servidor pode parar.",
     "noGame": "Não tem nenhum jogo de adivinhar a música rolando aqui.",
     "stopped": "Jogo parado.",
-    "blockedDuringGame": "Tem um jogo de adivinhar a música rolando neste servidor. Espera ele terminar ou encerra com {stop}."
+    "blockedDuringGame": "Tem um jogo de adivinhar a música rolando neste servidor. Espera ele terminar ou encerra com {stop}.",
+    "playAgainButton": "Jogar de novo",
+    "winnerRank": "🏅 {user} está em #{rank} este mês neste servidor",
+    "leaderboardDescription": "Mostra o ranking de adivinhe a música deste servidor",
+    "optionPeriod": "Qual ranking mostrar",
+    "period": {
+      "month": "Este mês",
+      "all": "Geral"
+    },
+    "leaderboardTitle": "🏆 Ranking de adivinhe a música · {period}",
+    "leaderboardEmpty": "Ninguém pontuou ainda. Comece um jogo com {command}.",
+    "yourRank": "Você: #{rank} · {points} pts",
+    "leaderboardUnavailable": "O ranking não está disponível no momento. Tente de novo em um minuto.",
+    "panelButton": "Adivinhe a música",
+    "helpHint": "🎮 Quer jogar? {command} toca adivinhe a música com o seu canal de voz"
   },
   "fleet": {
     "bus": {

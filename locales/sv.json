@@ -1253,7 +1253,8 @@
     "vote": "Rösta",
     "voiceStatusHint": "Vill du att låten som spelas visas under röstkanalens namn? [Auktorisera mig igen]({url}) för att ge behörigheten Ange röstkanalstatus.",
     "fleet": "Vill du ha musik i mer än en röstkanal samtidigt? Lägg till {bots} också. De är gratis och tar över /play när Bypass är upptagen i en annan kanal.",
-    "setup": "Snabbinställning"
+    "setup": "Snabbinställning",
+    "guessTip": "🎮 {command} spelar gissa låten med alla i din röstkanal"
   },
   "router": {
     "guildOnly": "Det här kommandot fungerar bara på en server.",
@@ -2057,7 +2058,21 @@
     "stopNotAllowed": "Bara den som startade spelet eller någon med Hantera server kan stoppa det.",
     "noGame": "Inget gissa låten-spel pågår här.",
     "stopped": "Spelet stoppades.",
-    "blockedDuringGame": "Ett gissa låten-spel pågår på den här servern. Vänta tills det är klart eller avsluta det med {stop}."
+    "blockedDuringGame": "Ett gissa låten-spel pågår på den här servern. Vänta tills det är klart eller avsluta det med {stop}.",
+    "playAgainButton": "Spela igen",
+    "winnerRank": "🏅 {user} är #{rank} den här månaden på den här servern",
+    "leaderboardDescription": "Visa den här serverns rankning för gissa låten",
+    "optionPeriod": "Vilken rankning som ska visas",
+    "period": {
+      "month": "Den här månaden",
+      "all": "Totalt"
+    },
+    "leaderboardTitle": "🏆 Gissa låten-rankning · {period}",
+    "leaderboardEmpty": "Ingen har fått några poäng än. Starta ett spel med {command}.",
+    "yourRank": "Du: #{rank} · {points} p",
+    "leaderboardUnavailable": "Rankningen är inte tillgänglig just nu. Försök igen om en minut.",
+    "panelButton": "Gissa låten",
+    "helpHint": "🎮 Redo för ett spel? {command} spelar gissa låten med din röstkanal"
   },
   "fleet": {
     "bus": {

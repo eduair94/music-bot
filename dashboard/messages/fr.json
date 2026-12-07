@@ -910,7 +910,8 @@
         "patreonSync": "Actualise tes avantages Patreon",
         "patreonInfo": "Fonctionnement des avantages Patreon et de la liaison de compte",
         "perksView": "Ce que comprennent les offres Gratuit et Fondateur",
-        "perksUser": "Les avantages premium de ton compte"
+        "perksUser": "Les avantages premium de ton compte",
+        "guessLeaderboard": "Le classement du jeu « devine la chanson » de ce serveur, ce mois-ci ou depuis toujours"
       },
       "args": {
         "songOrUrl": "morceau ou URL",
@@ -1551,7 +1552,8 @@
         "summary": "Un jeu de devinette musicale dans ton salon vocal, à partir d'aperçus de 30 secondes.",
         "intro": {
           "0": "`/guess start` transforme ton salon vocal en quiz musical. Chaque manche joue un aperçu de 30 secondes d'une chanson et affiche quatre boutons de réponse, chacun avec un titre et un artiste. La première bonne réponse remporte la manche, et plus elle arrive vite, plus elle rapporte : 100 points pour une réponse instantanée, jusqu'à 50 au dernier moment.",
-          "1": "Une mauvaise réponse te bloque jusqu'à la manche suivante. Une manche se termine à la première bonne réponse, après 25 secondes, ou dès que tout le monde dans le salon vocal a mal répondu. La réponse est alors révélée avec les scores actuels, et la chanson suivante arrive quelques secondes plus tard. Après la dernière manche, Bypass publie les scores finaux et le gagnant. Les chansons et leurs aperçus proviennent des classements et playlists de Deezer, avec iTunes en secours."
+          "1": "Une mauvaise réponse te bloque jusqu'à la manche suivante. Une manche se termine à la première bonne réponse, après 25 secondes, ou dès que tout le monde dans le salon vocal a mal répondu. La réponse est alors révélée avec les scores actuels, et la chanson suivante arrive quelques secondes plus tard. Après la dernière manche, Bypass publie les scores finaux et le gagnant. Les chansons et leurs aperçus proviennent des classements et playlists de Deezer, avec iTunes en secours.",
+          "2": "Chaque partie ajoute ses scores au classement du serveur, pour le mois et pour toujours : points, bonnes réponses, parties jouées et victoires (une victoire ne compte que si la partie atteint sa dernière manche). Les scores finaux affichent la place du gagnant ce mois-ci, et un bouton Rejouer lance une nouvelle partie avec le même genre et le même nombre de manches. Quand la file d’attente musicale se termine, le panneau du lecteur terminé propose aussi un bouton Devine la chanson."
         },
         "subcommands": {
           "start": {
@@ -1563,19 +1565,27 @@
           },
           "stop": {
             "description": "Termine la partie plus tôt et publie les scores finaux."
+          },
+          "leaderboard": {
+            "description": "Affiche les 10 meilleurs joueurs de ce serveur, ainsi que ta propre place si tu es plus bas dans le classement.",
+            "options": {
+              "period": "Ce mois-ci ou Depuis toujours. Ce mois-ci par défaut."
+            }
           }
         },
         "examples": {
           "0": "Cinq manches de tubes du moment. Le premier morceau se lance quelques secondes après l’annonce de la partie.",
           "1": "Dix manches de tubes des années 80.",
-          "2": "Termine la partie. La manche en cours affiche sa réponse et les scores finaux sont publiés."
+          "2": "Termine la partie. La manche en cours affiche sa réponse et les scores finaux sont publiés.",
+          "3": "Le classement global du serveur."
         },
         "permissions": {
           "0": "Tout le monde peut lancer une partie ; les règles de permissions du tableau de bord web ne s’y appliquent pas.",
           "1": "Tu dois être dans un salon vocal. Si Bypass joue de la musique sur le serveur, la partie est refusée : arrête d’abord la musique avec `/stop`. Si 24/7 maintient Bypass dans un autre salon vocal, lance la partie depuis celui-ci.",
           "2": "Bypass a besoin des permissions Voir le salon, Se connecter et Parler dans le salon vocal, ainsi que de la permission d’envoyer des messages dans le salon textuel.",
           "3": "Seuls les membres du salon vocal de la partie peuvent répondre.",
-          "4": "Seul le membre qui a lancé la partie, ou quelqu’un disposant de la permission Gérer le serveur, peut l’arrêter, avec `/guess stop` ou le bouton Arrêter la partie."
+          "4": "Seul le membre qui a lancé la partie, ou quelqu’un disposant de la permission Gérer le serveur, peut l’arrêter, avec `/guess stop` ou le bouton Arrêter la partie.",
+          "5": "Tout le monde peut voir le classement. Les boutons Devine la chanson et Rejouer suivent les mêmes règles de serveur que `/guess` : ils sont masqués quand la commande est désactivée, et refusés dans les salons où les commandes ne sont pas autorisées."
         },
         "premium": "Pas nécessaire.",
         "limits": {
@@ -1585,8 +1595,9 @@
           "3": "Chaque manche utilise un artiste différent lorsque le genre compte assez de morceaux.",
           "4": "À la fin de la partie, Bypass quitte le salon vocal, sauf si 24/7 est activé : il reste alors et retrouve son mode de boucle et ses effets.",
           "5": "Les manches de la partie ne sont pas enregistrées dans `/history`.",
-          "6": "Une partie est conservée dans la mémoire du bot : après un redémarrage, ses boutons indiquent seulement que la partie est terminée.",
-          "7": "Délai d’attente : 5 secondes par membre."
+          "6": "Une partie est stockée dans la mémoire du bot : après un redémarrage, ses boutons de réponse indiquent seulement que la partie est terminée. Rejouer continue de fonctionner.",
+          "7": "Délai d’attente : 5 secondes par membre.",
+          "8": "Les mois suivent l’heure UTC. Seuls les membres ayant marqué des points dans une partie apparaissent dans le classement."
         }
       },
       "history": {

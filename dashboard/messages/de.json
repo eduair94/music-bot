@@ -910,7 +910,8 @@
         "patreonSync": "Aktualisiere deine Patreon-Vorteile",
         "patreonInfo": "Wie Patreon-Vorteile und die Verknüpfung funktionieren",
         "perksView": "Was die Free- und Founder-Stufen enthalten",
-        "perksUser": "Die Premium-Vorteile deines Kontos"
+        "perksUser": "Die Premium-Vorteile deines Kontos",
+        "guessLeaderboard": "Die Rangliste für Song-erraten dieses Servers, für diesen Monat oder insgesamt"
       },
       "args": {
         "songOrUrl": "Song oder URL",
@@ -1551,7 +1552,8 @@
         "summary": "Ein Ratespiel in deinem Sprachkanal mit 30-Sekunden-Vorschauen.",
         "intro": {
           "0": "`/guess start` verwandelt deinen Sprachkanal in ein Musikquiz. Jede Runde spielt eine 30-Sekunden-Vorschau eines Songs ab und zeigt vier Antwort-Buttons mit je einem Titel und einem Künstler. Die erste richtige Antwort gewinnt die Runde, und je schneller sie kommt, desto mehr Punkte gibt es: 100 Punkte für eine sofortige Antwort, bis hinab zu 50 kurz vor Schluss.",
-          "1": "Eine falsche Antwort sperrt dich bis zur nächsten Runde. Eine Runde endet bei der ersten richtigen Antwort, nach 25 Sekunden oder sobald alle im Sprachkanal falsch geantwortet haben. Dann wird die Lösung mit den bisherigen Punkten aufgedeckt, und der nächste Song folgt einige Sekunden später. Nach der letzten Runde postet Bypass die Endstände und den Gewinner. Songs und ihre Vorschauen stammen aus den Deezer-Charts und -Playlists, mit iTunes als Ersatz."
+          "1": "Eine falsche Antwort sperrt dich bis zur nächsten Runde. Eine Runde endet bei der ersten richtigen Antwort, nach 25 Sekunden oder sobald alle im Sprachkanal falsch geantwortet haben. Dann wird die Lösung mit den bisherigen Punkten aufgedeckt, und der nächste Song folgt einige Sekunden später. Nach der letzten Runde postet Bypass die Endstände und den Gewinner. Songs und ihre Vorschauen stammen aus den Deezer-Charts und -Playlists, mit iTunes als Ersatz.",
+          "2": "Jedes Spiel fügt seine Punkte der Rangliste des Servers hinzu, für den Monat und insgesamt: Punkte, richtige Antworten, gespielte Spiele und Siege (ein Sieg zählt nur, wenn das Spiel bis zur letzten Runde läuft). Die Endergebnisse zeigen den Platz des Gewinners in diesem Monat, und ein Button „Nochmal spielen“ startet ein neues Spiel mit demselben Genre und denselben Runden. Wenn die Musikwarteschlange leer ist, bietet das beendete Player-Panel zusätzlich einen Button „Song erraten“ an."
         },
         "subcommands": {
           "start": {
@@ -1563,19 +1565,27 @@
           },
           "stop": {
             "description": "Beendet das Spiel vorzeitig und postet die Endergebnisse."
+          },
+          "leaderboard": {
+            "description": "Zeigt die Top 10 der Spieler dieses Servers und deinen eigenen Platz, falls du weiter unten stehst.",
+            "options": {
+              "period": "Dieser Monat oder Insgesamt. Ohne Angabe wird „Dieser Monat“ verwendet."
+            }
           }
         },
         "examples": {
           "0": "Fünf Runden mit Top-Hits. Der erste Song spielt ein paar Sekunden, nachdem das Spiel angekündigt wurde.",
           "1": "Zehn Runden mit Hits aus den 80ern.",
-          "2": "Beendet das Spiel. Die laufende Runde zeigt ihre Antwort, und die Endergebnisse werden gepostet."
+          "2": "Beendet das Spiel. Die laufende Runde zeigt ihre Antwort, und die Endergebnisse werden gepostet.",
+          "3": "Die Gesamtrangliste des Servers."
         },
         "permissions": {
           "0": "Jeder kann ein Spiel starten; die Berechtigungsregeln im Web-Dashboard gelten dafür nicht.",
           "1": "Du musst in einem Sprachkanal sein. Spielt Bypass auf dem Server gerade Musik, wird das Spiel abgelehnt: Stoppe die Musik zuerst mit `/stop`. Hält 24/7 Bypass in einem anderen Sprachkanal, starte das Spiel von dort aus.",
           "2": "Bypass braucht im Sprachkanal die Berechtigungen Kanal anzeigen, Verbinden und Sprechen sowie die Berechtigung, im Textkanal Nachrichten zu senden.",
           "3": "Nur Mitglieder im Sprachkanal des Spiels können antworten.",
-          "4": "Nur das Mitglied, das das Spiel gestartet hat, oder jemand mit der Berechtigung Server verwalten kann es mit `/guess stop` oder dem Button Spiel beenden stoppen."
+          "4": "Nur das Mitglied, das das Spiel gestartet hat, oder jemand mit der Berechtigung Server verwalten kann es mit `/guess stop` oder dem Button Spiel beenden stoppen.",
+          "5": "Die Rangliste können alle sehen. Die Buttons „Song erraten“ und „Nochmal spielen“ folgen denselben Serverregeln wie `/guess`: Sie sind ausgeblendet, wenn der Befehl deaktiviert ist, und werden in Kanälen abgelehnt, in denen Befehle nicht erlaubt sind."
         },
         "premium": "Nicht nötig.",
         "limits": {
@@ -1585,8 +1595,9 @@
           "3": "Jede Runde verwendet einen anderen Künstler, wenn das Genre genug Songs hat.",
           "4": "Wenn das Spiel endet, verlässt Bypass den Sprachkanal, sofern 24/7 nicht aktiv ist: Dann bleibt der Bot und erhält seinen Wiederholungsmodus und seine Effekte zurück.",
           "5": "Spielrunden werden nicht in `/history` gespeichert.",
-          "6": "Ein Spiel lebt im Speicher des Bots: Nach einem Neustart antworten seine Buttons nur noch, dass das Spiel vorbei ist.",
-          "7": "Cooldown: 5 Sekunden pro Mitglied."
+          "6": "Ein Spiel existiert im Speicher des Bots: Nach einem Neustart antworten seine Antwort-Buttons nur noch, dass das Spiel vorbei ist. „Nochmal spielen“ funktioniert weiterhin.",
+          "7": "Cooldown: 5 Sekunden pro Mitglied.",
+          "8": "Monate richten sich nach UTC. In der Rangliste erscheinen nur Mitglieder, die in einem Spiel Punkte erzielt haben."
         }
       },
       "history": {

@@ -63,6 +63,7 @@ export const commands: Command[] = [
   { id: "aiRadio", name: "/ai radio", description: "AI DJ: endless radio that keeps to your description", usage: "/ai radio <prompt>", category: "Music", isNew: true },
   { id: "guessStart", name: "/guess start", description: "Guess-the-song game in your voice channel, from 30-second previews", usage: "/guess start [rounds] [genre]", category: "Music", isNew: true },
   { id: "guessStop", name: "/guess stop", description: "Stop the guess-the-song game", usage: "/guess stop", category: "Music" },
+  { id: "guessLeaderboard", name: "/guess leaderboard", description: "This server's guess-the-song ranking, this month or all time", usage: "/guess leaderboard [period]", category: "Music", isNew: true },
 
   // Queue
   { id: "queue", name: "/queue", description: "View the current queue with pagination", usage: "/queue", category: "Queue" },

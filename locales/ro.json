@@ -1254,7 +1254,8 @@
     "vote": "Votează",
     "voiceStatusHint": "Vrei ca melodia care rulează să apară sub numele canalului vocal? [Reautorizează-mă]({url}) ca să acorzi permisiunea Set Voice Channel Status.",
     "fleet": "Vrei muzică în mai multe canale vocale deodată? Adaugă și {bots}. Sunt gratuiți și preiau /play când Bypass e ocupat în alt canal.",
-    "setup": "Configurare rapidă"
+    "setup": "Configurare rapidă",
+    "guessTip": "🎮 {command} redă ghicește melodia cu toți cei din canalul tău vocal"
   },
   "router": {
     "guildOnly": "Această comandă funcționează doar pe un server.",
@@ -2058,7 +2059,21 @@
     "stopNotAllowed": "Doar cine a pornit jocul sau cineva cu permisiunea Manage Server îl poate opri.",
     "noGame": "Aici nu rulează niciun joc de ghicit melodia.",
     "stopped": "Joc oprit.",
-    "blockedDuringGame": "Pe acest server rulează un joc de ghicit melodia. Așteaptă să se termine sau oprește-l cu {stop}."
+    "blockedDuringGame": "Pe acest server rulează un joc de ghicit melodia. Așteaptă să se termine sau oprește-l cu {stop}.",
+    "playAgainButton": "Joacă din nou",
+    "winnerRank": "🏅 {user} este #{rank} luna aceasta pe acest server",
+    "leaderboardDescription": "Afișează clasamentul ghicește melodia al acestui server",
+    "optionPeriod": "Ce clasament să afișez",
+    "period": {
+      "month": "Luna aceasta",
+      "all": "Tot timpul"
+    },
+    "leaderboardTitle": "🏆 Clasament ghicește melodia · {period}",
+    "leaderboardEmpty": "Nimeni nu a acumulat puncte încă. Începe un joc cu {command}.",
+    "yourRank": "Tu: #{rank} · {points} pcte",
+    "leaderboardUnavailable": "Clasamentul nu este disponibil momentan. Încearcă din nou peste un minut.",
+    "panelButton": "Ghicește melodia",
+    "helpHint": "🎮 Vrei un joc? {command} redă ghicește melodia cu canalul tău vocal"
   },
   "fleet": {
     "bus": {
