@@ -74,6 +74,8 @@ export function buildWelcome(botName: string, options: WelcomeOptions = {}, with
       .replace("**/settings**", mention("settings"))
       .replace("**/autoplay**", mention("autoplay"))}`
   ];
+  // The game nobody found before: one line, next to the other tips.
+  tips.push(`-# ${i18n.__mf("welcome.guessTip", { command: mention("guess", "start") })}`);
   if (options.missingVoiceStatus) {
     tips.push(`-# 🔑 ${i18n.__mf("welcome.voiceStatusHint", { url: options.inviteUrl ?? botInviteUrl() })}`);
   }

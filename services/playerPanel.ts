@@ -11,6 +11,7 @@ import {
   SeparatorSpacingSize,
   TextBasedChannel
 } from "discord.js";
+import { commands } from "../structs/commandRegistry";
 import { registerComponentHandler } from "../structs/componentRouter";
 import { commandGroup } from "../shared/permissions";
 import { trackedInviteUrl } from "../shared/growth";
@@ -20,10 +21,12 @@ import { localeForGuild, localeForInteraction } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { isLinked } from "../utils/instance";
 import { canUse, denialMessage, isRequesterOf } from "../utils/permissions";
+import { isCommandDisabled } from "../utils/serverRules";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
 import { DiscordPlayerService, isGuessGameQueue, QueueMetadata } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
+import { withTimeout } from "./growth/logic";
 import { maybeShareNudge } from "./growth/nudge";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
@@ -34,6 +37,29 @@ const DEFAULT_ACCENT = 0xf8aa2a;
 const V2 = MessageFlags.IsComponentsV2;
 const NO_MENTIONS = { parse: [] as never[] };
 const FROZEN_PANEL_TTL_MS = 3 * 60 * 1000;
+/** A finished panel offering a guess-the-song game stays longer: people are still in voice. */
+export const FROZEN_PANEL_WITH_GAME_TTL_MS = 10 * 60 * 1000;
+const SETTINGS_TIMEOUT_MS = 1_500;
+
+function summaryContainer(text: string, accent = DEFAULT_ACCENT): ContainerBuilder {
+  return new ContainerBuilder().setAccentColor(accent).addTextDisplayComponents((t) => t.setContent(text));
+}
+
+/**
+ * The panel once the queue ran out: its summary line and, when `offerGame`,
+ * a 🎮 button that starts guess the song (handled in services/guessGame.ts).
+ */
+export function buildEndedPanel(text: string, offerGame: boolean): ContainerBuilder {
+  const container = summaryContainer(text);
+  if (offerGame) {
+    container.addActionRowComponents((row) =>
+      row.setComponents(
+        new ButtonBuilder().setCustomId("guessplay:panel").setEmoji("🎮").setLabel(i18n.__("guess.panelButton")).setStyle(ButtonStyle.Success)
+      )
+    );
+  }
+  return container;
+}
 
 interface PanelRef {
   channelId: string;
@@ -241,7 +267,7 @@ export class PlayerPanelService {
   }
 
   private finalContainer(text: string, accent = DEFAULT_ACCENT): ContainerBuilder {
-    return new ContainerBuilder().setAccentColor(accent).addTextDisplayComponents((t) => t.setContent(text));
+    return summaryContainer(text, accent);
   }
 
   // ------------------------------------------------------------ lifecycle
@@ -362,14 +388,18 @@ export class PlayerPanelService {
       this.panels.delete(guildId);
       if (!message) return;
       const locale = await localeForGuild(queue.guild);
-      const text = runWithLocale(locale, () => {
-        if (reason === "stopped") return `⏹️ ${i18n.__("player.stopped")}`;
-        if (reason === "disconnected") return `👋 ${i18n.__("player.disconnected")}`;
-        return `🏁 ${i18n.__("player.ended")}\n-# ${i18n.__("player.endedAutoplayHint")}`;
+      // Queue ran out with people still around: offer a game, unless the server turned /guess off.
+      const offerGame =
+        reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
+      const container = runWithLocale(locale, () => {
+        if (reason === "stopped") return this.finalContainer(`⏹️ ${i18n.__("player.stopped")}`);
+        if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
+        return buildEndedPanel(`🏁 ${i18n.__("player.ended")}\n-# ${i18n.__("player.endedAutoplayHint")}`, offerGame);
       });
-      const edited = await message.edit({ components: [this.finalContainer(text)], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
+      const edited = await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
       // The summary is only useful for a moment; don't let finished sessions pile up in the channel.
-      if (edited) setTimeout(() => void edited.delete().catch(() => undefined), FROZEN_PANEL_TTL_MS).unref();
+      const ttl = offerGame ? FROZEN_PANEL_WITH_GAME_TTL_MS : FROZEN_PANEL_TTL_MS;
+      if (edited) setTimeout(() => void edited.delete().catch(() => undefined), ttl).unref();
     });
   }
 

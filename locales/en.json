@@ -1445,7 +1445,8 @@
     "support": "Support server",
     "vote": "Vote",
     "voiceStatusHint": "Want the song that's playing shown under the voice channel name? [Re-authorize me]({url}) to grant the Set Voice Channel Status permission.",
-    "fleet": "Want music in more than one voice channel at once? Add {bots} too. They are free and take over /play when Bypass is busy in another channel."
+    "fleet": "Want music in more than one voice channel at once? Add {bots} too. They are free and take over /play when Bypass is busy in another channel.",
+    "guessTip": "🎮 {command} plays guess the song with everyone in your voice channel"
   },
   "router": {
     "guildOnly": "This command only works in a server.",
@@ -2261,7 +2262,9 @@
     "leaderboardTitle": "🏆 Guess the song ranking · {period}",
     "leaderboardEmpty": "Nobody has scored yet. Start a game with {command}.",
     "yourRank": "You: #{rank} · {points} pts",
-    "leaderboardUnavailable": "The ranking isn't available right now. Try again in a minute."
+    "leaderboardUnavailable": "The ranking isn't available right now. Try again in a minute.",
+    "panelButton": "Guess the song",
+    "helpHint": "🎮 Up for a game? {command} plays guess the song with your voice channel"
   },
   "fleet": {
     "bus": {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import guessCommand from "../../commands/guess";
 import setupCommand from "../../commands/setup";
 import en from "../../locales/en.json";
 import { buildWelcome } from "../../services/welcome";
@@ -88,6 +89,34 @@ describe("/help and /setup", () => {
       const help = JSON.stringify(buildHelp("Bypass", "settings").components.map((c) => c.toJSON()));
       expect(help).toContain("/setup");
       expect(help).toContain(en.setup.description.slice(0, 40));
+    } finally {
+      commands.delete("setup");
+    }
+  });
+});
+
+describe("guess the song discovery", () => {
+  it("mentions the game in the welcome tips", () => {
+    const json = JSON.stringify(buildWelcome("Bypass", {}, false).toJSON());
+    expect(json).toContain("plays guess the song with everyone in your voice channel");
+  });
+
+  it("hints the game on the help overview when /guess exists", () => {
+    commands.set("guess", guessCommand as any);
+    try {
+      const help = JSON.stringify(buildHelp("Bypass").components.map((c) => c.toJSON()));
+      expect(help).toContain("Up for a game?");
+    } finally {
+      commands.delete("guess");
+    }
+  });
+
+  it("leaves the hint out when /guess is not loaded", () => {
+    // The overview needs at least one command to list.
+    commands.set("setup", setupCommand as any);
+    try {
+      const help = JSON.stringify(buildHelp("Bypass").components.map((c) => c.toJSON()));
+      expect(help.includes("Up for a game?")).toBe(false);
     } finally {
       commands.delete("setup");
     }
