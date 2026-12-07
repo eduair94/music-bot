@@ -117,6 +117,29 @@ describe("a song coming back after a restart", () => {
     expect(songPlayed).toHaveBeenCalledTimes(1);
   });
 
+  it("says in its \"finish\" how much played after the restart, for whoever adds up listening time", () => {
+    const track = song();
+    const queue = fakeQueue({ resumed: { track, fromMs: 97_000 } });
+
+    events.emit("playerStart", queue, track);
+    events.emit("playerFinish", queue, track);
+
+    expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
+      ["resume", undefined],
+      ["finish", 143_000]
+    ]);
+
+    // Any other "finish" stands for the whole song.
+    record.mockClear();
+    const other = song();
+    events.emit("playerStart", queue, other);
+    events.emit("playerFinish", queue, other);
+    expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
+      ["start", undefined],
+      ["finish", undefined]
+    ]);
+  });
+
   it("leaves other songs counted as before", () => {
     const track = song();
     const other = song();

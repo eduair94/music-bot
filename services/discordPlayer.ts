@@ -471,10 +471,12 @@ export class DiscordPlayerService {
       console.log(`[DiscordPlayer] ✅ Finished: ${track.title} (${queue.tracks.size} left)`);
       // The part before a restart was counted when the restart stopped it.
       const resumedFromMs = isResumedStart(queue, track) ? (metadata?.resumed?.fromMs ?? 0) : 0;
+      const played = Math.max(0, track.durationMS - resumedFromMs);
       this.closeTrack(queue);
-      this.recordTrack(queue, track, "finish");
-      if (queue.guild?.id && track.durationMS > resumedFromMs) {
-        void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round((track.durationMS - resumedFromMs) / 1000));
+      // A "finish" stands for the whole song unless it says how much played.
+      this.recordTrack(queue, track, "finish", resumedFromMs ? { playedMs: played } : undefined);
+      if (queue.guild?.id && played > 0) {
+        void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(played / 1000));
       }
       debug("next:", queue.tracks.at(0)?.title || "none", "deleted:", queue.deleted);
     });

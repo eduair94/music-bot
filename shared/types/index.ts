@@ -872,7 +872,11 @@ export interface TrackBotEvent {
   requestedById?: string;
   reason?: string;
   error?: string;
-  /** "stop", "skip" and "error": how long the song played before it was cut short (absent for a song that had not started). */
+  /**
+   * "stop", "skip" and "error": how long the song played before it was cut
+   * short (absent for a song that had not started). "finish": only for a song
+   * that came back after a restart, the part that played after it.
+   */
   playedMs?: number;
 }
 
