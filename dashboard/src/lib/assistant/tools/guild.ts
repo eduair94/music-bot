@@ -341,6 +341,7 @@ export const SETTING_LABELS: Readonly<Record<string, string>> = Object.freeze({
   maxQueueSize: "Queue limit",
   maxSongDuration: "Longest song (seconds)",
   announceNowPlaying: "Announce now playing",
+  tips: "Did you know? tips",
   autoLeaveEmpty: "Leave an empty channel",
   autoLeaveTimeout: "Wait before leaving (seconds)",
   preventDuplicates: "Block duplicates",
@@ -372,6 +373,7 @@ const SETTING_KINDS: Readonly<Record<string, SettingKind>> = Object.freeze({
   maxQueueSize: "number",
   maxSongDuration: "number",
   announceNowPlaying: "flag",
+  tips: "flag",
   autoLeaveEmpty: "flag",
   autoLeaveTimeout: "number",
   preventDuplicates: "flag",
@@ -561,7 +563,7 @@ export const updateSettingsTool: AssistantTool<SettingsInput> = {
   description:
     "Change server settings. Shows the visitor a Confirm card with each change; nothing changes until they press Confirm. Needs the server-settings permission. " +
     "Fields: maxVolume (1-100), defaultVolume (0-100, at most maxVolume), maxQueueSize (1-1000), maxSongDuration (seconds, 0 = no limit), " +
-    "voteSkipPercentage (1-100), autoLeaveTimeout (30-3600 seconds), autoLeaveEmpty, announceNowPlaying, preventDuplicates, autoplay (true/false), " +
+    "voteSkipPercentage (1-100), autoLeaveTimeout (30-3600 seconds), autoLeaveEmpty, announceNowPlaying, tips (the Did-you-know clip tips), preventDuplicates, autoplay (true/false), " +
     'language ("auto" or a code like "en", "es", "pt_br"), embedColor ("#RRGGBB"), djRoleId and adminRoleId (role id or null), ' +
     'logChannelId (channel id, "disabled" or null), allowedVoiceChannels, allowedTextChannels and blacklistedUsers (lists of ids), ' +
     "blacklistedSongs, blacklistedAuthors, blacklistedTitles (lists of text) and disabledCommands (command names). " +
