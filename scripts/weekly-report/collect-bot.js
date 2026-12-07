@@ -18,36 +18,32 @@ const DAY = 86_400_000;
 /** How far back the play history goes (models/PlayHistory.ts keeps 30 days). */
 const HISTORY_DAYS = 30;
 
-/** A visit ends when no song starts in a server for this long. */
+/** A visit ends when nobody asks for a song in a server for this long. */
 const VISIT_GAP_MS = 8 * 3_600_000;
-/** Music that goes on longer than this is a new visit when someone asks for a song. */
+/** Requests that never pause this long start a new visit every so often. */
 const VISIT_MAX_MS = 24 * 3_600_000;
 
 /**
  * When each of a server's visits started (ms, oldest first). A visit is a
- * run of songs with less than VISIT_GAP_MS from one start to the next
- * (calendar days would split an evening that crosses midnight UTC in two),
- * and it starts at the first song someone asked for in it: autoplay's songs
- * (`a: true`) hold a visit together, but autoplay playing on alone is nobody
- * visiting. Where the music never stops, a song asked for VISIT_MAX_MS into
- * a visit starts the next one, so such a server counts once a day and is not
- * lost for having started before the week did.
+ * run of songs people asked for with less than VISIT_GAP_MS from one start
+ * to the next (calendar days would split an evening that crosses midnight
+ * UTC in two). Only a request says someone is there: what autoplay queued
+ * (`a: true`) is no visit and keeps none going, however long it plays.
+ * Requests that never pause (around the clock, or a queue left looping)
+ * start a new visit VISIT_MAX_MS into the last, so such a server counts
+ * once a day and is not lost for having started before the week did.
  */
 function visitStarts(plays) {
-  const songs = plays.map((play) => ({ at: new Date(play.t).getTime(), asked: play.a !== true })).sort((a, b) => a.at - b.at);
+  const asked = plays
+    .filter((play) => play.a !== true)
+    .map((play) => new Date(play.t).getTime())
+    .sort((a, b) => a - b);
   const starts = [];
   let last = -Infinity;
-  /** When the visit under way started; null while nobody has asked for a song in this run. */
-  let from = null;
-  for (const song of songs) {
-    const afterSilence = song.at - last >= VISIT_GAP_MS;
-    const dayLater = from !== null && song.at - from >= VISIT_MAX_MS;
-    if (afterSilence || dayLater) from = null;
-    if (song.asked && from === null) {
-      from = song.at;
-      starts.push(from);
-    }
-    last = song.at;
+  for (const at of asked) {
+    const from = starts.length ? starts[starts.length - 1] : -Infinity;
+    if (at - last >= VISIT_GAP_MS || at - from >= VISIT_MAX_MS) starts.push(at);
+    last = at;
   }
   return starts;
 }

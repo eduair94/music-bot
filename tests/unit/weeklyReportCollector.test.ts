@@ -85,11 +85,12 @@ describe("servers that came back, in the weekly report", () => {
     expect(twoVisits.visits).toEqual({ "1": 0, "2": 1, "3+": 0 });
   });
 
-  it("lets autoplay hold a visit together, but not be one", () => {
+  // Only a request says someone is there: what autoplay plays by itself neither is a visit nor keeps one going.
+  it("counts what people asked for, not what autoplay played", () => {
     const report = returningServers(
       [
-        // Asked for one song at 14:00, autoplay carried on, asked again at 23:30: still listening.
-        { _id: "listening", plays: [...asked("2026-12-01T14:00"), ...autoplay("2026-12-01T17:00", "2026-12-01T20:30"), ...asked("2026-12-01T23:30")] },
+        // Asked for one song at 14:00, autoplay carried on, asked again at 23:30: someone came back to the bot.
+        { _id: "back-at-night", plays: [...asked("2026-12-01T14:00"), ...autoplay("2026-12-01T17:00", "2026-12-01T20:30"), ...asked("2026-12-01T23:30")] },
         // Autoplay playing on its own two days later is nobody coming back.
         { _id: "left-running", plays: [...asked("2026-12-01T14:00"), ...autoplay("2026-12-03T14:00", "2026-12-03T14:05")] }
       ],
@@ -97,7 +98,26 @@ describe("servers that came back, in the weekly report", () => {
       prevStart
     );
 
-    expect(report).toMatchObject({ visitedThisWeek: 2, cameBack: 0, visits: { "1": 2, "2": 0, "3+": 0 } });
+    expect(report).toMatchObject({ visitedThisWeek: 2, cameBack: 1, visits: { "1": 1, "2": 1, "3+": 0 } });
+  });
+
+  it("sees two evenings under autoplay that never stops, the second a little earlier than the first", () => {
+    const plays = [...everyHours(4, "2026-11-30T00:00", "2026-12-07T00:00", true), ...asked("2026-12-01T20:00", "2026-12-02T19:50")];
+
+    expect(returningServers([{ _id: "evenings", plays }], start, prevStart)).toMatchObject({ visitedThisWeek: 1, cameBack: 1, visits: { "1": 0, "2": 1, "3+": 0 } });
+  });
+
+  it("puts Monday's requests in this week when autoplay ran on from Sunday's", () => {
+    const plays = [...asked("2026-11-29T22:00"), ...everyHours(2, "2026-11-29T23:00", "2026-11-30T09:00", true), ...asked("2026-11-30T10:00", "2026-11-30T21:00")];
+
+    expect(returningServers([{ _id: "overnight", plays }], start, prevStart)).toEqual({
+      visitedThisWeek: 1,
+      visitedLastWeek: 1,
+      both: 1,
+      firstSeen: 0,
+      cameBack: 1,
+      visits: { "1": 0, "2": 1, "3+": 0 }
+    });
   });
 
   it("dates a visit by the first song someone asked for, not by autoplay before it", () => {
@@ -133,6 +153,15 @@ describe("servers that came back, in the weekly report", () => {
       cameBack: 1,
       visits: { "1": 0, "2": 0, "3+": 1 }
     });
+  });
+
+  it("starts the next visit of music that never stops 24 hours in, not before", () => {
+    // `everyHours` stops before `to`: the last songs are 23 and 24 hours after the first.
+    const aDay = everyHours(1, "2026-12-01T10:00", "2026-12-02T10:00", false);
+    const aDayAndASong = everyHours(1, "2026-12-01T10:00", "2026-12-02T11:00", false);
+
+    expect(returningServers([{ _id: "a", plays: aDay }], start, prevStart).visits).toEqual({ "1": 1, "2": 0, "3+": 0 });
+    expect(returningServers([{ _id: "b", plays: aDayAndASong }], start, prevStart).visits).toEqual({ "1": 0, "2": 1, "3+": 0 });
   });
 
   it("does not start a visit a day for autoplay carrying on alone", () => {

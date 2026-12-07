@@ -37,18 +37,20 @@ Inputs (paths are given in the first lines of the user message):
   bound, and draw no conclusion about a button or a channel from its
   clicks or join rate. Joins are real either way.
   `returning` says whether servers come back, counted in visits: a visit is
-  a run of songs with less than 8 hours from one to the next (an evening
-  that crosses midnight UTC is one visit), it starts at the first song
-  someone asked for in it (autoplay playing on alone is nobody visiting) and
-  belongs to the week that song is in. Where the music never stops (requests
-  around the clock, or a queue left looping: the history cannot tell them
-  apart) a server counts one visit a day. `visitedThisWeek` and `visitedLastWeek`
-  count servers with a visit in each week, `both` the ones in both,
-  `firstSeen` the ones whose first visit in the history is this week's (the
-  history holds 30 days, so 23 before this week), `cameBack` the ones whose
-  visit this week was not their first, and `visits` how many visits a
-  server made this week (`1`, `2`, `3+`). A server with one visit tried the
-  bot and has not come back yet.
+  a run of songs people asked for with less than 8 hours from one to the
+  next (an evening that crosses midnight UTC is one visit) and belongs to
+  the week its first song is in. Only a request says someone is there: what
+  autoplay plays by itself is no visit and keeps none going. Where requests
+  never pause (around the clock, or a queue of several songs left looping:
+  the history cannot tell them apart) a server counts one visit a day.
+  `visitedThisWeek` and `visitedLastWeek` count servers with a visit in each
+  week, `both` the ones in both, `firstSeen` the ones whose first visit in
+  the history is this week's (the history holds 30 days, so 23 before this
+  week), `cameBack` the ones that visited this week and have more than one
+  visit in the history, and `visits` how many visits a server made this
+  week (`1`, `2`, `3+`). `1` mixes new servers with older ones that came
+  once this week: the servers that tried the bot and have not come back yet
+  are `visitedThisWeek` minus `cameBack`.
 - `STATE_DIR`: previous weeks' `summary-<week>.json` files, `artifact-url.txt`
   (the report page's link, if it exists) and this run's log.
 - `WEEK`: the ISO week being reported (e.g. 2026-W48 = the last 7 full UTC days).
