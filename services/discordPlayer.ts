@@ -130,10 +130,9 @@ export function isGuessGameQueue(queue: GuildQueue | null | undefined): boolean 
  * Whether the queue has a song on: playing, paused, or loaded and waiting for
  * its first sound. A queue that is only kept open (24/7, or a finished one
  * about to leave) has none. Neither has one whose first song is not loaded
- * yet (the bot is still joining voice, or the source is still being asked for
- * the stream): the player knows nothing of a song until it has its stream.
- * YouTube and matched songs get theirs at once, SoundCloud and uploaded files
- * ask the network first.
+ * yet: the player knows nothing of a song until it has its stream. YouTube,
+ * matched songs and uploaded files get theirs at once (joining voice is not
+ * waited for); SoundCloud asks the network first.
  */
 export function hasSongOn(queue: GuildQueue): boolean {
   return Boolean(queue.currentTrack || queue.node.isPlaying());
