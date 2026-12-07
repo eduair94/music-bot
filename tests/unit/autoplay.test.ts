@@ -98,6 +98,43 @@ describe("ensureAutoplayNext", () => {
     expect(await ensureAutoplayNext(queue)).toBeNull();
   });
 
+  // Stop on a 24/7 server turns autoplay off and keeps the session: a lookup
+  // that was out at that moment must not start the music again.
+  it("drops what it found when autoplay was turned off meanwhile", async () => {
+    const answer = slowListing();
+    const queue = fakeQueue({ current: null });
+    const lookup = ensureAutoplayNext(queue);
+    await new Promise((r) => setTimeout(r, 5));
+    queue.metadata.autoplay = false;
+
+    answer(mix);
+
+    expect(await lookup).toBeNull();
+    expect(queue.addTrack).not.toHaveBeenCalled();
+    expect(queue.node.play).not.toHaveBeenCalled();
+  });
+
+  // /stop, then /play at once: a new session in the same server while the
+  // old one's lookup is still out.
+  it("looks up for a new session instead of waiting on the old session's lookup", async () => {
+    const answerOld = slowListing();
+    const old = fakeQueue();
+    const stale = ensureAutoplayNext(old);
+    await new Promise((r) => setTimeout(r, 5));
+    old.deleted = true;
+    const fresh = fakeQueue();
+    fresh.guild = old.guild;
+    listing.mockResolvedValueOnce(mix as never);
+
+    const added = await ensureAutoplayNext(fresh);
+    answerOld(mix);
+
+    expect(added?.title).toBe("Related song");
+    expect(fresh.addTrack).toHaveBeenCalledTimes(1);
+    expect(await stale).toBeNull();
+    expect(old.addTrack).not.toHaveBeenCalled();
+  });
+
   it("finds nothing when the mix has no new song", async () => {
     listing.mockResolvedValue({ entries: [] } as never);
 

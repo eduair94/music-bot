@@ -18,8 +18,8 @@ import { radioSeedId, refillAiRadio } from "./radio";
 
 const MIN_SECONDS = 60;
 const MAX_SECONDS = 12 * 60;
-/** Lookups in flight, one per server: whoever asks meanwhile gets the same answer. */
-const pending = new Map<string, Promise<Track | null>>();
+/** Lookups in flight, one per queue: whoever asks meanwhile gets the same answer. */
+const pending = new WeakMap<GuildQueue, Promise<Track | null>>();
 
 function normalizeTitle(title: string): string {
   return title
@@ -97,7 +97,7 @@ export function isAutoplayTrack(track: Track | null | undefined): boolean {
 /**
  * If autoplay is on and nothing is queued after the current song, queue one
  * related song now. Returns that song, or null when there is none or it could
- * not be started. Safe to call repeatedly: one lookup per guild at a time,
+ * not be started. Safe to call repeatedly: one lookup per queue at a time,
  * and a call made while it runs gets its result (the song that starts it may
  * be skipped before the lookup is back, and the caller asking then must not
  * be told that nothing is coming).
@@ -112,11 +112,10 @@ export async function ensureAutoplayNext(queue: GuildQueue): Promise<Track | nul
   const seed = queue.currentTrack ?? metadata.currentTrack ?? queue.history.previousTrack;
   if (!seed) return null;
 
-  const guildId = queue.guild.id;
-  const running = pending.get(guildId);
+  const running = pending.get(queue);
   if (running) return running;
-  const lookup = queueRelated(queue, metadata, seed).finally(() => pending.delete(guildId));
-  pending.set(guildId, lookup);
+  const lookup = queueRelated(queue, metadata, seed).finally(() => pending.delete(queue));
+  pending.set(queue, lookup);
   return lookup;
 }
 
@@ -127,8 +126,11 @@ async function queueRelated(queue: GuildQueue, metadata: QueueMetadata, seed: Tr
       const batch = await refillAiRadio(queue);
       if (batch?.length) return (await startIfRanDry(queue)) ? batch[0] : null;
     }
+    // Autoplay may be off by the time a lookup is back (Stop on a 24/7 server
+    // turns it off and keeps the queue): what it found must not start music.
+    if (!metadata.autoplay) return null;
     const next = await findRelatedTrack(queue, seed);
-    if (!next || queue.deleted || queue.tracks.size > 0 || metadata.guessGame) return null;
+    if (!next || !metadata.autoplay || queue.deleted || queue.tracks.size > 0 || metadata.guessGame) return null;
     queue.addTrack(next);
     console.log(`[Autoplay] ➕ ${queue.guild.name}: ${next.title}`);
     return (await startIfRanDry(queue)) ? next : null;
