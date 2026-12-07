@@ -1,6 +1,6 @@
 import { AttachmentExtractor, SoundCloudExtractor, SpotifyExtractor } from "@discord-player/extractor";
 import { spawn } from "child_process";
-import { GuildQueue, Player, Playlist, QueryType, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
+import { GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
 import { bridgeLink, BridgedSong, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User, VoiceBasedChannel } from "discord.js";
@@ -678,13 +678,16 @@ export class DiscordPlayerService {
    * Stop the music and empty the queue, but keep the session: the bot stays
    * in the voice channel (24/7, a game handing a borrowed queue back). The
    * song that was playing is recorded as stopped, with the time it played,
-   * and not as finished when the player reports it so.
+   * and not as finished when the player reports it so. A loop is turned off,
+   * as it is where stopping makes the bot leave: the player would start a
+   * looped song again the moment it ended.
    */
   public stopMusic(queue: GuildQueue): void {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
     const current = queue.currentTrack;
     this.recordStopped(queue, "stopped");
     if (metadata && current) metadata.endedEarly = current;
+    queue.setRepeatMode(QueueRepeatMode.OFF);
     queue.node.stop();
     endDroppedSong(queue);
   }

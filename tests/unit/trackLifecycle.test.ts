@@ -1,4 +1,5 @@
 import { EventEmitter } from "events";
+import { QueueRepeatMode } from "discord-player";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // What a song start touches besides the counters under test.
@@ -49,6 +50,16 @@ function fakeQueue(metadata: Record<string, unknown> = {}, { state = "playing", 
     tracks: { size: 0, at: () => undefined },
     state,
     currentTrack: loaded ?? null,
+    repeatMode: QueueRepeatMode.OFF,
+    setRepeatMode: vi.fn((mode: QueueRepeatMode) => {
+      queue.repeatMode = mode;
+    }),
+    // A seek or effect change in progress: the player ignores the end of a song meanwhile.
+    transitioning: false,
+    isTransitioning: () => queue.transitioning,
+    setTransitioning: (value: boolean) => {
+      queue.transitioning = value;
+    },
     node: {
       setPaused: vi.fn(),
       stop: vi.fn(),
@@ -572,6 +583,19 @@ describe("stopping the music but keeping the session", () => {
     expect(queue.state).toBe("idle");
     expect(record).not.toHaveBeenCalled();
     expect(playtime).not.toHaveBeenCalled();
+  });
+
+  // The player decides what comes next when a song ends: a looped song starts again.
+  it.each([QueueRepeatMode.TRACK, QueueRepeatMode.QUEUE])("turns the loop off before the song ends (repeat mode %i)", (mode) => {
+    const track = song();
+    const queue = fakeQueue({}, { loaded: track });
+    queue.repeatMode = mode;
+    events.emit("playerStart", queue, track);
+
+    service.stopMusic(queue);
+
+    expect(queue.repeatMode).toBe(QueueRepeatMode.OFF);
+    expect(queue.setRepeatMode.mock.invocationCallOrder[0]).toBeLessThan(queue.node.stop.mock.invocationCallOrder[0]);
   });
 });
 
