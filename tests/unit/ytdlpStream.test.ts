@@ -1,5 +1,8 @@
+import { createFFmpegStream } from "discord-player";
 import { EventEmitter } from "events";
-import { PassThrough } from "stream";
+import ffmpegPath from "ffmpeg-static";
+import { existsSync } from "fs";
+import { PassThrough, Writable } from "stream";
 import { describe, expect, it, vi } from "vitest";
 import { FAST_PLAYER_CLIENTS, fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "../../services/ytdlpStream";
 
@@ -31,6 +34,26 @@ function collect(stream: PassThrough): Promise<{ data: string; error: Error | nu
     stream.on("error", (error) => resolve({ data, error }));
   });
 }
+
+/** The start of an endless 48 kHz stereo WAV: audio FFmpeg accepts for as long as it is fed. */
+function wavHeader(): Buffer {
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0);
+  header.writeUInt32LE(0xffffffff, 4);
+  header.write("WAVEfmt ", 8);
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20);
+  header.writeUInt16LE(2, 22);
+  header.writeUInt32LE(48000, 24);
+  header.writeUInt32LE(48000 * 4, 28);
+  header.writeUInt16LE(4, 32);
+  header.writeUInt16LE(16, 34);
+  header.write("data", 36);
+  header.writeUInt32LE(0xffffffff, 40);
+  return header;
+}
+
+const hasFfmpeg = Boolean(ffmpegPath && existsSync(ffmpegPath));
 
 function setup() {
   const procs: ReturnType<typeof fakeProc>[] = [];
@@ -147,11 +170,84 @@ describe("openYtDlpStream", () => {
     expect(calls).toHaveLength(0);
   });
 
-  it("kills yt-dlp when the player drops the stream (skip/stop)", async () => {
+  it("kills yt-dlp when the stream is destroyed", async () => {
     const { procs, spawn } = setup();
     const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);
     out.destroy();
     await new Promise((r) => setImmediate(r));
     expect(procs[0].killed).toBe(true);
+  });
+
+  // discord-player pipes the stream into FFmpeg and never destroys it. On a
+  // skip, stop, seek or filter change FFmpeg goes away, and a long song would
+  // keep downloading into a buffer nobody reads until yt-dlp blocks on it.
+  it("stops downloading when its reader closes", async () => {
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);
+    const reader = new PassThrough();
+    out.pipe(reader);
+    procs[0].stdout.write("audio");
+    await new Promise((r) => setTimeout(r, 5));
+    expect(procs[0].killed).toBe(false);
+
+    reader.destroy();
+    await new Promise((r) => setTimeout(r, 5));
+
+    expect(out.destroyed).toBe(true);
+    expect(procs[0].killed).toBe(true);
+  });
+
+  it("stops downloading when the reader's process exits without a close event", async () => {
+    // What discord-player's FFmpeg stream does: it never emits "close".
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);
+    const ffmpeg = Object.assign(new Writable({ emitClose: false, write: () => undefined }), { process: new EventEmitter() });
+    out.pipe(ffmpeg);
+    procs[0].stdout.write("audio");
+    await new Promise((r) => setTimeout(r, 5));
+    expect(procs[0].killed).toBe(false);
+
+    ffmpeg.destroy();
+    ffmpeg.process.emit("exit", null, "SIGKILL");
+    await new Promise((r) => setTimeout(r, 5));
+
+    expect(out.destroyed).toBe(true);
+    expect(procs[0].killed).toBe(true);
+  });
+
+  it.skipIf(!hasFfmpeg)("stops downloading when discord-player tears its FFmpeg down mid-song", async () => {
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 64 * 1024 }, spawn);
+    // The player's own call. Nobody reads the transcoder here, so FFmpeg
+    // blocks and the buffer fills: a song playing in real time.
+    const transcoder = createFFmpegStream(out, { fmt: "s16le", seek: 0 });
+    procs[0].stdout.write(wavHeader());
+    for (let i = 0; i < 64; i++) procs[0].stdout.write(Buffer.alloc(64 * 1024));
+    await new Promise((r) => setTimeout(r, 500));
+    expect(out.destroyed).toBe(false);
+    expect(procs[0].killed).toBe(false);
+
+    transcoder.destroy();
+
+    await vi.waitFor(() => expect(out.destroyed).toBe(true), { timeout: 5000 });
+    expect(procs[0].killed).toBe(true);
+  }, 20_000);
+
+  it("still hands FFmpeg the whole song", async () => {
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);
+    const errors: Error[] = [];
+    out.on("error", (error) => errors.push(error));
+    const ffmpeg = new PassThrough();
+    const received = collect(ffmpeg);
+    out.pipe(ffmpeg);
+
+    procs[0].stdout.write("au");
+    procs[0].stdout.write("dio");
+    finish(procs[0], 0);
+
+    expect(await received).toEqual({ data: "audio", error: null });
+    await new Promise((r) => setTimeout(r, 5));
+    expect(errors).toEqual([]);
   });
 });

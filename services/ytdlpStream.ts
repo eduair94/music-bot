@@ -1,4 +1,4 @@
-import { spawn as nodeSpawn } from "child_process";
+import { spawn as nodeSpawn, type ChildProcess } from "child_process";
 import { PassThrough } from "stream";
 
 /**
@@ -62,6 +62,28 @@ export function ytdlpAttempts(url: string, cookies: boolean, playerClient?: stri
 type SpawnFn = typeof nodeSpawn;
 
 /**
+ * The buffer between yt-dlp and FFmpeg. discord-player pipes it into FFmpeg
+ * and never destroys it: once FFmpeg is gone (skip, stop, seek, a filter
+ * change) the download would go on into a buffer nobody reads, and for a song
+ * bigger than the buffer yt-dlp would stay blocked on it until the bot
+ * restarts. Losing its reader ends the download.
+ */
+class DownloadBuffer extends PassThrough {
+  pipe<T extends NodeJS.WritableStream>(destination: T, options?: { end?: boolean }): T {
+    const release = (): void => {
+      this.destroy();
+    };
+    destination.once("close", release);
+    // discord-player's FFmpeg stream never emits "close" (its stream state is
+    // that of its child's stdio, which Node closes silently): the end of the
+    // FFmpeg process is the only sign that it is gone.
+    const reader = destination as NodeJS.WritableStream & { process?: ChildProcess | null };
+    reader.process?.once("exit", release);
+    return super.pipe(destination, options);
+  }
+}
+
+/**
  * Start yt-dlp and return its audio as a stream at once (never wait for the
  * first byte here: discord-player connects to voice in parallel, and a wait
  * lets its connection timeout fire). Failures before the first byte move on
@@ -80,13 +102,13 @@ export function openYtDlpStream(
   // its idle HTTP connection gets dropped by YouTube and every reconnect is
   // an audible gap. With headroom yt-dlp runs flat out and usually finishes
   // the whole track early.
-  const buffered = new PassThrough({ highWaterMark: opts.highWaterMark });
+  const buffered = new DownloadBuffer({ highWaterMark: opts.highWaterMark });
   const started = Date.now();
   let current: ReturnType<SpawnFn> | null = null;
   let gotBytes = false;
   let closed = false;
 
-  // Skip/stop destroys the buffer: stop downloading too.
+  // The buffer is gone (its reader left, or the download failed): stop downloading too.
   buffered.on("close", () => {
     closed = true;
     current?.kill();
