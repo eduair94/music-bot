@@ -2251,7 +2251,17 @@
     "stopped": "Game stopped.",
     "blockedDuringGame": "A guess-the-song game is running in this server. Wait for it to finish or end it with {stop}.",
     "playAgainButton": "Play again",
-    "winnerRank": "🏅 {user} is #{rank} this month in this server"
+    "winnerRank": "🏅 {user} is #{rank} this month in this server",
+    "leaderboardDescription": "Show this server's guess-the-song ranking",
+    "optionPeriod": "Which ranking to show",
+    "period": {
+      "month": "This month",
+      "all": "All time"
+    },
+    "leaderboardTitle": "🏆 Guess the song ranking · {period}",
+    "leaderboardEmpty": "Nobody has scored yet. Start a game with {command}.",
+    "yourRank": "You: #{rank} · {points} pts",
+    "leaderboardUnavailable": "The ranking isn't available right now. Try again in a minute."
   },
   "fleet": {
     "bus": {

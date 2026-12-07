@@ -29,7 +29,7 @@ import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
 import { withTimeout } from "./growth/logic";
 import { servedByOtherInstance } from "./fleet/dispatcher";
 import { buildChoices, CHOICES_PER_ROUND, displayTitle, pickRoundTracks, PreviewTrack, rankingUpdates, rankScores, scoreFor, shuffle } from "./guessLogic";
-import { rankOf, recordGame } from "./guessRanking";
+import { GuessPeriod, rankOf, RankRow, recordGame, topScores } from "./guessRanking";
 import { GuildSettingsService } from "./guildSettings";
 import { stopLiveLyrics } from "./liveLyrics";
 import { PlayerPanelService } from "./playerPanel";
@@ -853,6 +853,52 @@ registerComponentHandler("guess", async (interaction, args) => {
   }
   return onAnswer(interaction, game, Number(roundArg), Number(choiceArg));
 });
+
+// ------------------------------------------------------------ leaderboard
+
+const LEADERBOARD_SIZE = 10;
+
+/** The server ranking card: top 10, plus the caller's own line when they rank lower. */
+export function buildLeaderboard(
+  rows: RankRow[],
+  period: GuessPeriod,
+  caller: (RankRow & { rank: number }) | null,
+  callerId: string
+): ContainerBuilder {
+  const top = rows.slice(0, LEADERBOARD_SIZE);
+  const lines = [`### ${i18n.__mf("guess.leaderboardTitle", { period: i18n.__(`guess.period.${period}`) })}`];
+  if (!top.length) {
+    lines.push(i18n.__mf("guess.leaderboardEmpty", { command: mention("guess", "start") }));
+  } else {
+    lines.push(...formatScoreLines(top));
+    const listed = top.some((r) => r.userId === callerId);
+    if (caller && !listed && caller.rank > top.length) {
+      lines.push("", `-# ${i18n.__mf("guess.yourRank", { rank: caller.rank, points: caller.points })}`);
+    }
+  }
+  return new ContainerBuilder().setAccentColor(ACCENT).addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
+}
+
+/** /guess leaderboard */
+export async function showLeaderboard(interaction: ChatInputCommandInteraction<"cached">, period: GuessPeriod): Promise<unknown> {
+  const data = await withTimeout(
+    Promise.all([topScores(interaction.guildId, period, LEADERBOARD_SIZE), rankOf(interaction.guildId, period, interaction.user.id)]).catch(
+      (error) => {
+        console.warn("[GuessGame] Leaderboard read failed:", (error as Error)?.message ?? error);
+        return null;
+      }
+    ),
+    RANKING_TIMEOUT_MS,
+    null
+  );
+  if (!data) return interaction.reply({ content: `⚠️ ${i18n.__("guess.leaderboardUnavailable")}`, flags: EPHEMERAL });
+  const [rows, caller] = data;
+  return interaction.reply({
+    components: [buildLeaderboard(rows, period, caller, interaction.user.id)],
+    flags: V2,
+    allowedMentions: NO_MENTIONS
+  });
+}
 
 // ------------------------------------------------- start-a-game buttons
 
