@@ -133,7 +133,8 @@
     "contextName": "在语音频道播放",
     "contextNextName": "下一首播放",
     "contextNoQuery": "这条消息里没有我能播放的链接、音频文件或文字。",
-    "description": "播放来自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的歌曲或歌单"
+    "description": "播放来自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的歌曲或歌单",
+    "joinToPlay": "你还没有加入语音频道。请在接下来的 {minutes} 分钟内加入一个频道，我就会开始播放。"
   },
   "playlist": {
     "description": "播放 YouTube 的播放清单",

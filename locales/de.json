@@ -133,7 +133,8 @@
     "contextName": "Im Sprachkanal abspielen",
     "contextNextName": "Als Nächstes abspielen",
     "contextNoQuery": "Diese Nachricht enthält keinen Link, keine Audiodatei und keinen Text, den ich abspielen kann.",
-    "description": "Spiele einen Song oder eine Playlist von YouTube, Spotify, SoundCloud, Apple Music oder Deezer ab"
+    "description": "Spiele einen Song oder eine Playlist von YouTube, Spotify, SoundCloud, Apple Music oder Deezer ab",
+    "joinToPlay": "Du bist noch nicht in einem Sprachkanal. Tritt innerhalb der nächsten {minutes} Minuten einem bei, dann starte ich die Wiedergabe."
   },
   "playlist": {
     "description": "Spielt eine Playlist von Youtube ab",

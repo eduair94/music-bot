@@ -133,7 +133,8 @@
     "contextName": "Reproducir en canal de voz",
     "contextNextName": "Reproducir a continuación",
     "contextNoQuery": "Ese mensaje no tiene ningún enlace, archivo de audio ni texto que pueda reproducir.",
-    "description": "Reproduce una canción o playlist de YouTube, Spotify, SoundCloud, Apple Music o Deezer"
+    "description": "Reproduce una canción o playlist de YouTube, Spotify, SoundCloud, Apple Music o Deezer",
+    "joinToPlay": "Todavía no estás en un canal de voz. Únete a uno en los próximos {minutes} minutos y empezaré a reproducir."
   },
   "playlist": {
     "description": "Reproduce una lista de reproducción de YouTube",

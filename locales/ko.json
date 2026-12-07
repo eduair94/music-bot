@@ -133,7 +133,8 @@
     "contextName": "음성 채널에서 재생",
     "contextNextName": "다음에 재생",
     "contextNoQuery": "이 메시지에는 재생할 수 있는 링크, 오디오 파일 또는 텍스트가 없어요.",
-    "description": "YouTube, Spotify, SoundCloud, Apple Music 또는 Deezer에서 곡이나 플레이리스트 재생"
+    "description": "YouTube, Spotify, SoundCloud, Apple Music 또는 Deezer에서 곡이나 플레이리스트 재생",
+    "joinToPlay": "아직 음성 채널에 없어요. {minutes}분 안에 채널에 들어오시면 바로 재생을 시작할게요."
   },
   "playlist": {
     "description": "Youtube 부터 재생목록을 재생합니다.",

@@ -133,7 +133,8 @@
     "contextName": "Включить в голосовом канале",
     "contextNextName": "Включить следующей",
     "contextNoQuery": "В этом сообщении нет ссылки, аудиофайла или текста, который я могу включить.",
-    "description": "Включи песню или плейлист из YouTube, Spotify, SoundCloud, Apple Music или Deezer"
+    "description": "Включи песню или плейлист из YouTube, Spotify, SoundCloud, Apple Music или Deezer",
+    "joinToPlay": "Ты ещё не в голосовом канале. Зайди в любой в течение {minutes} минут, и я начну воспроизведение."
   },
   "playlist": {
     "description": "Воспроизвести плейлист с YouTube",

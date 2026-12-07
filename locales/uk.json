@@ -133,7 +133,8 @@
     "contextName": "Відтворити в голосовому каналі",
     "contextNextName": "Відтворити наступною",
     "contextNoQuery": "У цьому повідомленні немає посилання, аудіофайлу чи тексту, який я можу відтворити.",
-    "description": "Увімкни пісню або плейлист з YouTube, Spotify, SoundCloud, Apple Music або Deezer"
+    "description": "Увімкни пісню або плейлист з YouTube, Spotify, SoundCloud, Apple Music або Deezer",
+    "joinToPlay": "Ти ще не в голосовому каналі. Зайди в один з них протягом наступних {minutes} хвилин, і я почну відтворення."
   },
   "playlist": {
     "description": "Відтворити плейлист з YouTube",

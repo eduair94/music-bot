@@ -1,12 +1,11 @@
 import { ChatInputCommandInteraction, EmbedBuilder, PermissionsBitField, SlashCommandBuilder } from "discord.js";
-import { dispatchPlay } from "../services/fleet/dispatcher";
 import { bridgeServiceOf } from "../services/linkBridge";
 import { SpotifyService, SpotifyTrack } from "../services/spotify";
 import { getPlaybackSettings } from "../utils/audioSettings";
 import { SPOTIFY_PROVIDER_HOST } from "../shared/links";
 import { isHttpUrl, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
-import { enqueueFor, PlayRejection } from "../utils/playFlow";
+import { answer, enqueueFor, PlayRejection, playsHere } from "../utils/playFlow";
 
 /**
  * /play_spotify command - Search and play music from Spotify
@@ -38,12 +37,11 @@ export default {
   
   async execute(interaction: ChatInputCommandInteraction, input?: string) {
     if (!interaction.inCachedGuild()) return;
-    const startTime = Date.now();
     const query = (interaction.options.getString("query") || input || "").trim();
     const isLink = isHttpUrl(query);
 
-    // Fleet: another Bypass instance may serve the member's channel.
-    if (await dispatchPlay({ interaction, query })) return;
+    if (!(await playsHere({ interaction, query }))) return;
+    const startTime = Date.now();
 
     // A link is played as /play plays it. Words are looked up on Spotify,
     // and the song found is searched on YouTube by name and artist.
@@ -121,7 +119,7 @@ export default {
       }
     }
 
-    return interaction.editReply({ embeds: [embed] }).catch(console.error);
+    return answer(interaction, { embeds: [embed] });
   }
 };
 

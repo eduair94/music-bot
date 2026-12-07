@@ -133,7 +133,8 @@
     "contextName": "Spela i röstkanal",
     "contextNextName": "Spela härnäst",
     "contextNoQuery": "Meddelandet har ingen länk, ljudfil eller text som jag kan spela.",
-    "description": "Spela en låt eller spellista från YouTube, Spotify, SoundCloud, Apple Music eller Deezer"
+    "description": "Spela en låt eller spellista från YouTube, Spotify, SoundCloud, Apple Music eller Deezer",
+    "joinToPlay": "Du är inte i en röstkanal än. Gå med i en inom de närmaste {minutes} minuterna så börjar jag spela."
   },
   "playlist": {
     "description": "Spela en spellista från youtube",

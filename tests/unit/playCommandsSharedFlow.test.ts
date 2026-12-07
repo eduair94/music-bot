@@ -1,3 +1,4 @@
+import { MessageFlags } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // /play, /play_file and /play_spotify go through one pipeline
@@ -29,13 +30,15 @@ import playCommand from "../../commands/play";
 import playFile from "../../commands/play_file";
 import playSpotify from "../../commands/play_spotify";
 import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
-import { takeRefusal } from "../../services/telemetry/events";
+import { takeRefusal, takeWait } from "../../services/telemetry/events";
+import { memberJoinedVoice } from "../../services/voiceJoin";
+import { JOIN_WAIT_MS } from "../../utils/playFlow";
 
 const FILE = { name: "Demo.MP3", url: "https://cdn.discordapp.com/attachments/1/2/Demo.MP3", size: 3 * 1024 * 1024 };
 const PLAYLIST = "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M";
 const ALBUM = "https://open.spotify.com/album/6i6folBtxKV28WX3msQ4FE";
 
-/** A slash command typed by a member, in a voice channel unless `inVoice` is false. */
+/** A slash command typed by a member, in a voice channel unless `inVoice` is false: then `joinVoice()` puts them in one. */
 function slash(options: Record<string, unknown>, inVoice = true): any {
   const guild: any = { id: "g1", members: { me: { id: "bot", voice: { channel: null } } }, systemChannel: null };
   const voiceChannel = { id: "vc1", name: "Music", guild, bitrate: 64_000, permissionsFor: () => ({ has: () => true }) };
@@ -60,7 +63,11 @@ function slash(options: Record<string, unknown>, inVoice = true): any {
     deferReply: vi.fn(async () => {
       interaction.deferred = true;
     }),
-    editReply: vi.fn(async () => undefined)
+    editReply: vi.fn(async () => undefined),
+    joinVoice: () => {
+      interaction.member.voice.channel = voiceChannel;
+      memberJoinedVoice(guild.id, user.id);
+    }
   };
   return interaction;
 }
@@ -85,7 +92,10 @@ beforeEach(() => {
   play = vi.spyOn(service, "play").mockResolvedValue(started() as never);
   spotify.searchTrack.mockResolvedValue({ name: "Bohemian Rhapsody", artist: "Queen", durationFormatted: "5:55", albumArt: null });
 });
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 const replyOf = (interaction: any) => (interaction.editReply.mock.calls.at(-1) ?? interaction.reply.mock.calls.at(-1))?.[0];
 
@@ -115,15 +125,44 @@ describe.each([
     expect(takeRefusal(interaction)).toBe("gameRunning");
   });
 
-  it("tells a member outside voice to join a channel, in private, and notes the refusal", async () => {
+  it("waits for a member outside voice to join a channel, then plays what they asked for", async () => {
+    vi.useFakeTimers();
     const interaction = slash({ song: "bohemian rhapsody", file: FILE, query: "bohemian rhapsody" }, false);
 
-    await run(interaction);
+    const running = run(interaction);
+    await vi.advanceTimersByTimeAsync(40_000);
+
+    // Told what to do, in private; the player has not been asked for anything.
+    expect(interaction.reply).toHaveBeenCalledTimes(1);
+    expect(interaction.reply.mock.calls[0][0]).toMatchObject({ flags: MessageFlags.Ephemeral });
+    expect(interaction.reply.mock.calls[0][0].content).toContain("3 minutes");
+    expect(play).not.toHaveBeenCalled();
+
+    interaction.joinVoice();
+    await running;
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(play.mock.calls[0][1]).toBe(playedQuery);
+    expect(play.mock.calls[0][5]).toMatchObject({ requestedBy: interaction.user });
+    // The confirmation takes the notice's place, its text included.
+    expect(interaction.deferReply).not.toHaveBeenCalled();
+    expect(replyOf(interaction)).toMatchObject({ content: null });
+    expect(takeRefusal(interaction)).toBeUndefined();
+    expect(takeWait(interaction)).toBe(40_000);
+  });
+
+  it("gives up on a member who does not join in time, and notes the refusal", async () => {
+    vi.useFakeTimers();
+    const interaction = slash({ song: "bohemian rhapsody", file: FILE, query: "bohemian rhapsody" }, false);
+
+    const running = run(interaction);
+    await vi.advanceTimersByTimeAsync(JOIN_WAIT_MS);
+    await running;
 
     expect(play).not.toHaveBeenCalled();
-    expect(interaction.deferReply).not.toHaveBeenCalled();
-    expect(interaction.reply).toHaveBeenCalledTimes(1);
+    expect(replyOf(interaction).content).toContain("join a voice channel first");
     expect(takeRefusal(interaction)).toBe("notInVoice");
+    expect(takeWait(interaction)).toBe(JOIN_WAIT_MS);
   });
 
   it("says the queue is full instead of adding to it", async () => {
@@ -158,6 +197,65 @@ describe("/play", () => {
     expect(replyOf(interaction).content).toContain("🚫");
     expect(takeRefusal(interaction)).toBe("error");
   });
+
+  // Someone told to join a channel often types the command again before they do.
+  it("plays once the song a member outside voice asked for twice", async () => {
+    vi.useFakeTimers();
+    const first = slash({ song: "bohemian rhapsody" }, false);
+    const second = slash({ song: "bohemian rhapsody" }, false);
+
+    const firstRun = playCommand.execute(first);
+    await vi.advanceTimersByTimeAsync(20_000);
+    const secondRun = playCommand.execute(second);
+    await firstRun;
+
+    expect(replyOf(first).content).toContain("join a voice channel first");
+    expect(takeRefusal(first)).toBe("notInVoice");
+    expect(takeWait(first)).toBe(20_000);
+
+    second.joinVoice();
+    await secondRun;
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(takeRefusal(second)).toBeUndefined();
+  });
+
+  // A search pick, a command that answered before asking for the song: the notice cannot be its first answer.
+  it("does not wait behind an answer that is already there: the request is refused at once", async () => {
+    const interaction = slash({ song: "bohemian rhapsody" }, false);
+    interaction.deferred = true;
+
+    await playCommand.execute(interaction);
+
+    expect(play).not.toHaveBeenCalled();
+    expect(replyOf(interaction).content).toContain("join a voice channel first");
+    expect(takeRefusal(interaction)).toBe("notInVoice");
+    expect(takeWait(interaction)).toBe(0);
+  });
+
+  it("goes on at once when the member joined while the notice was on its way", async () => {
+    const interaction = slash({ song: "bohemian rhapsody" }, false);
+    interaction.reply.mockImplementation(async () => {
+      interaction.replied = true;
+      interaction.joinVoice();
+    });
+
+    await playCommand.execute(interaction);
+
+    expect(play).toHaveBeenCalledTimes(1);
+  });
+
+  it("goes on, to be refused as before, when the notice could not be sent", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const interaction = slash({ song: "bohemian rhapsody" }, false);
+    interaction.reply.mockRejectedValue(new Error("Unknown interaction"));
+
+    await playCommand.execute(interaction);
+
+    expect(play).not.toHaveBeenCalled();
+    expect(takeRefusal(interaction)).toBe("notInVoice");
+    expect(takeWait(interaction)).toBe(0);
+  });
 });
 
 describe("/play_spotify", () => {
@@ -172,12 +270,28 @@ describe("/play_spotify", () => {
     expect(spotify.searchTrack).not.toHaveBeenCalled();
   });
 
-  it("looks words up on Spotify only once the request is accepted", async () => {
-    const interaction = slash({ query: "bohemian rhapsody" }, false);
+  it("does not look anything up on Spotify for a request it refuses", async () => {
+    getQueue.mockReturnValue({ deleted: false, metadata: { guessGame: true }, tracks: { size: 0 }, size: 0 } as never);
+    const interaction = slash({ query: "bohemian rhapsody" });
 
     await playSpotify.execute(interaction);
 
     expect(spotify.searchTrack).not.toHaveBeenCalled();
+  });
+
+  it("looks words up on Spotify once the member is in a voice channel, and does not count the wait as load time", async () => {
+    vi.useFakeTimers();
+    const interaction = slash({ query: "bohemian rhapsody" }, false);
+
+    const running = playSpotify.execute(interaction);
+    await vi.advanceTimersByTimeAsync(40_000);
+    expect(spotify.searchTrack).not.toHaveBeenCalled();
+
+    interaction.joinVoice();
+    await running;
+
+    expect(spotify.searchTrack).toHaveBeenCalledTimes(1);
+    expect(replyOf(interaction).embeds[0].data.fields).toContainEqual({ name: "Load Time", value: "0ms", inline: true });
   });
 
   it("says so when Spotify has no such song", async () => {
@@ -292,6 +406,18 @@ describe("/play_file", () => {
     expect(embed.description).toBe("**My demo**");
     expect(embed.fields.map((f: { value: string }) => f.value)).toEqual(expect.arrayContaining([".MP3", "3.00 MB", "3:20"]));
     expect(embed.footer.text).toContain("ana");
+  });
+
+  it("does not count the wait for the member to join voice as load time", async () => {
+    vi.useFakeTimers();
+    const interaction = slash({ file: FILE }, false);
+
+    const running = playFile.execute(interaction);
+    await vi.advanceTimersByTimeAsync(40_000);
+    interaction.joinVoice();
+    await running;
+
+    expect(replyOf(interaction).embeds[0].data.fields).toContainEqual({ name: "Load Time", value: "0ms", inline: true });
   });
 
   it("refuses a file that is not audio before anything else, and notes why", async () => {

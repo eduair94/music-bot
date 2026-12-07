@@ -1,10 +1,9 @@
 import { ChatInputCommandInteraction, EmbedBuilder, PermissionsBitField, SlashCommandBuilder } from "discord.js";
 import { GuildSettingsService } from "../services/guildSettings";
-import { dispatchPlay } from "../services/fleet/dispatcher";
 import { noteRefusal } from "../services/telemetry/events";
 import { getPlaybackSettings } from "../utils/audioSettings";
 import { i18n } from "../utils/i18n";
-import { enqueueFor } from "../utils/playFlow";
+import { answer, enqueueFor, playsHere } from "../utils/playFlow";
 
 /**
  * /play_file command - Play an attached audio file
@@ -38,7 +37,6 @@ export default {
 
   async execute(interaction: ChatInputCommandInteraction) {
     if (!interaction.inCachedGuild()) return;
-    const startTime = Date.now();
     const attachment = interaction.options.getAttachment("file", true);
     const customTitle = interaction.options.getString("title");
     const guildId = interaction.guild.id;
@@ -71,8 +69,8 @@ export default {
       }).catch(console.error);
     }
 
-    // Fleet: another Bypass instance may serve the member's channel.
-    if (await dispatchPlay({ interaction, query: attachment.url })) return;
+    if (!(await playsHere({ interaction, query: attachment.url }))) return;
+    const startTime = Date.now();
 
     console.log(`[play_file] 📎 File asked for: "${attachment.name}" from ${attachment.url}`);
     const result = await enqueueFor(
@@ -116,7 +114,7 @@ export default {
     // Add load time
     embed.addFields({ name: i18n.__("common.field.loadTime"), value: `${loadTime}ms`, inline: true });
 
-    return interaction.editReply({ embeds: [embed] }).catch(console.error);
+    return answer(interaction, { embeds: [embed] });
   }
 };
 

@@ -133,7 +133,8 @@
     "contextName": "Tākaro i te hongere reo",
     "contextNextName": "Tākaro ā muri",
     "contextNoQuery": "Kāore he hono, kōnae ororongo, kupu rānei i taua karere e taea ana e au te tākaro.",
-    "description": "Purei i tētahi waiata, rārangi waiata rānei mai i YouTube, Spotify, SoundCloud, Apple Music, Deezer rānei"
+    "description": "Purei i tētahi waiata, rārangi waiata rānei mai i YouTube, Spotify, SoundCloud, Apple Music, Deezer rānei",
+    "joinToPlay": "Kāore anō koe i tētahi reo-rōnaki. Uru ki tētahi i roto i ngā meneti {minutes} e heke mai nei, ka tīmata au ki te purei."
   },
   "playlist": {
     "description": "Hopa a playlist da youtube",

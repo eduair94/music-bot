@@ -113,6 +113,7 @@
   "play": {
     "description": "Play a song or playlist from YouTube, Spotify, SoundCloud, Apple Music or Deezer",
     "errorNotChannel": "You need to join a voice channel first!",
+    "joinToPlay": "You're not in a voice channel yet. Join one in the next {minutes} minutes and I'll start playing.",
     "errorNotInSameChannel": "You must be in the same channel as {user}",
     "usageReply": "Usage: {prefix}play <YouTube URL | Video Name>",
     "missingPermissionConnect": "Cannot connect to voice channel, missing permissions",

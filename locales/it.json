@@ -133,7 +133,8 @@
     "contextName": "Riproduci nel canale vocale",
     "contextNextName": "Riproduci dopo",
     "contextNoQuery": "Questo messaggio non contiene link, file audio o testo che io possa riprodurre.",
-    "description": "Riproduci una canzone o una playlist da YouTube, Spotify, SoundCloud, Apple Music o Deezer"
+    "description": "Riproduci una canzone o una playlist da YouTube, Spotify, SoundCloud, Apple Music o Deezer",
+    "joinToPlay": "Non sei ancora in un canale vocale. Entra in uno nei prossimi {minutes} minuti e inizierò a riprodurre."
   },
   "playlist": {
     "description": "Riproduce una playlist da YouTube",

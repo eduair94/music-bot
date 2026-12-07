@@ -20,9 +20,13 @@ import { i18n } from "./i18n";
 import { hasPremiumFeature } from "./premiumCheck";
 import { isChannelAllowedForInstance } from "../shared/permissions";
 import { canUse, denialMessage, permissionConfigFor } from "./permissions";
-import { noteRefusal } from "../services/telemetry/events";
+import { noteRefusal, noteWait } from "../services/telemetry/events";
+import { waitForVoiceJoin } from "../services/voiceJoin";
 
 const V2 = MessageFlags.IsComponentsV2;
+
+/** How long music asked for from outside voice waits for its member to join a channel. */
+export const JOIN_WAIT_MS = 3 * 60_000;
 
 export interface PlayRequest {
   interaction: RepliableInteraction<"cached">;
@@ -162,16 +166,67 @@ export async function playGate(guildId: string, member: GuildMember, commandName
   return null;
 }
 
-async function send(interaction: RepliableInteraction, payload: Record<string, unknown>, ephemeral: boolean) {
+/** Replies that still show the "join a voice channel" notice of `awaitVoiceJoin`. */
+const joinNotices = new WeakSet<object>();
+
+/** Answer a play request: the reply, or a change to the reply already there. Never throws. */
+export async function answer(interaction: RepliableInteraction, payload: Record<string, unknown>, ephemeral = false) {
   const flags = ((payload.flags as number) ?? 0) | (ephemeral ? MessageFlags.Ephemeral : 0);
   // An answer repeats what the member typed (a query, a file's name): it never pings anyone.
   const body = { allowedMentions: { parse: [] }, ...payload };
   if (interaction.deferred || interaction.replied) {
     // Ephemerality is fixed when deferring; the Components V2 flag may be added on edit.
     const editFlags = flags & ~MessageFlags.Ephemeral;
-    return interaction.editReply({ ...body, flags: editFlags || undefined } as any).catch(console.error);
+    // The notice is text. An answer with none of its own (an embed, a container) takes it
+    // away: Discord turns a reply into a Components V2 one only when its text is removed.
+    const overNotice = joinNotices.delete(interaction) ? { content: null } : {};
+    return interaction.editReply({ ...overNotice, ...body, flags: editFlags || undefined } as any).catch(console.error);
   }
   return interaction.reply({ ...body, flags } as any).catch(console.error);
+}
+
+/**
+ * Gives a member who asked for music from outside voice the time to join a
+ * channel: they are told so in private, and the request goes on by itself
+ * once they are in one. False when they did not within JOIN_WAIT_MS (or
+ * asked again meanwhile: only their newest request waits): they have been
+ * told, and the refusal is noted.
+ *
+ * Only a request nothing has answered yet waits, so that the notice is its
+ * first answer. Any other (a search pick, a command that answered before
+ * asking for the song) goes straight on and is refused as before.
+ */
+export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">): Promise<boolean> {
+  const inVoice = () => Boolean((interaction.member as GuildMember | null)?.voice?.channel);
+  if (inVoice() || interaction.deferred || interaction.replied) return true;
+
+  await answer(interaction, { content: `🔊 ${i18n.__mf("play.joinToPlay", { minutes: JOIN_WAIT_MS / 60_000 })}` }, true);
+  // The notice did not get through: there is nothing to wait behind.
+  if (!interaction.replied) return true;
+  joinNotices.add(interaction);
+
+  const askedAt = Date.now();
+  // They may have joined while the notice was on its way.
+  const joined = inVoice() || (await waitForVoiceJoin(interaction.guildId, interaction.user.id, JOIN_WAIT_MS));
+  noteWait(interaction, Date.now() - askedAt);
+  if (joined) return true;
+
+  noteRefusal(interaction, "notInVoice");
+  await answer(interaction, { content: playRejectionMessage(new PlayRejection("notInVoice"), "") }, true);
+  return false;
+}
+
+/**
+ * Whether this instance goes on with a play request. The member is given
+ * the time to join a voice channel (`awaitVoiceJoin`); with a fleet, another
+ * Bypass instance may serve that channel, and then the request is handed
+ * over (or refused) and answered there. A `local` request was routed by its
+ * caller.
+ */
+export async function playsHere(request: PlayRequest): Promise<boolean> {
+  if (request.local) return true;
+  if (!(await awaitVoiceJoin(request.interaction))) return false;
+  return !(await dispatchPlay(request));
 }
 
 /** The confirmation shown after a successful /play. */
@@ -392,19 +447,19 @@ export async function enqueueFor(
     // Instant refusals are always private and come before the reply is deferred.
     if (!accepted) {
       if (error instanceof PlayRejection) {
-        await send(interaction, { content: playRejectionMessage(error, named) }, true);
+        await answer(interaction, { content: playRejectionMessage(error, named) }, true);
         return null;
       }
       throw error;
     }
     if (error instanceof PlayRejection) {
-      await send(interaction, { content: playRejectionMessage(error, named) }, ephemeral);
+      await answer(interaction, { content: playRejectionMessage(error, named) }, ephemeral);
       return null;
     }
     const coded = error instanceof PlayError;
     if (!coded) console.error("[play] ❌ Error:", error);
     const text = coded || !replies.failureMessage ? playErrorMessage(error, named) : replies.failureMessage(error);
-    await send(interaction, { content: text, components: [] }, ephemeral);
+    await answer(interaction, { content: text, components: [] }, ephemeral);
     return null;
   }
 }
@@ -419,13 +474,11 @@ export async function runPlay(request: PlayRequest): Promise<PlayResult | null> 
   const ephemeral = Boolean(request.ephemeral);
   const query = request.query.trim();
 
-  // Fleet: another Bypass instance may serve the requester's channel; then
-  // the request is handed over (or refused) and answered there.
-  if (!request.local && (await dispatchPlay(request))) return null;
+  if (!(await playsHere(request))) return null;
 
   const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral });
   if (!result) return null;
-  await send(
+  await answer(
     interaction,
     { components: [buildPlayReply(result, query, result.qualityBadge)], flags: V2, allowedMentions: { parse: [] } },
     ephemeral

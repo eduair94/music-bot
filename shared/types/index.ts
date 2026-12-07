@@ -857,6 +857,8 @@ export interface CommandBotEvent {
   error?: string;
   /** Handled refusal code (ok stays true): "notInVoice", "noResults", a PlayError code... */
   refused?: string;
+  /** How long the command waited for its member to join a voice channel; not part of `durationMs`. */
+  waitedMs?: number;
 }
 
 export interface TrackBotEvent {
@@ -936,6 +938,7 @@ export interface IBotEventRecord {
   durationMs?: number;
   error?: string;
   refused?: string;
+  waitedMs?: number;
   event?: string;
   title?: string;
   author?: string;

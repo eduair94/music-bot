@@ -133,7 +133,8 @@
     "contextName": "Redă în canalul vocal",
     "contextNextName": "Redă următoarea",
     "contextNoQuery": "Mesajul nu are niciun link, fișier audio sau text pe care să-l pot reda.",
-    "description": "Redă o melodie sau un playlist de pe YouTube, Spotify, SoundCloud, Apple Music sau Deezer"
+    "description": "Redă o melodie sau un playlist de pe YouTube, Spotify, SoundCloud, Apple Music sau Deezer",
+    "joinToPlay": "Nu ești încă într-un canal vocal. Intră într-unul în următoarele {minutes} minute și voi începe să redau muzica."
   },
   "playlist": {
     "description": "Redă o listă de redare de pe YouTube",

@@ -133,7 +133,8 @@
     "contextName": "Αναπαραγωγή σε φωνητικό κανάλι",
     "contextNextName": "Αναπαραγωγή επόμενο",
     "contextNoQuery": "Αυτό το μήνυμα δεν έχει σύνδεσμο, αρχείο ήχου ή κείμενο που μπορώ να παίξω.",
-    "description": "Παίξε ένα τραγούδι ή playlist από YouTube, Spotify, SoundCloud, Apple Music ή Deezer"
+    "description": "Παίξε ένα τραγούδι ή playlist από YouTube, Spotify, SoundCloud, Apple Music ή Deezer",
+    "joinToPlay": "Δεν βρίσκεσαι ακόμα σε κανάλι φωνής. Μπες σε ένα μέσα στα επόμενα {minutes} λεπτά και θα ξεκινήσω την αναπαραγωγή."
   },
   "playlist": {
     "description": "Αναπαραγωγή playlist από το youtube",

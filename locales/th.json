@@ -133,7 +133,8 @@
     "contextName": "เล่นในห้องเสียง",
     "contextNextName": "เล่นถัดไป",
     "contextNoQuery": "ข้อความนี้ไม่มีลิงก์ ไฟล์เสียง หรือข้อความที่ฉันเล่นได้",
-    "description": "เล่นเพลงหรือเพลย์ลิสต์จาก YouTube, Spotify, SoundCloud, Apple Music หรือ Deezer"
+    "description": "เล่นเพลงหรือเพลย์ลิสต์จาก YouTube, Spotify, SoundCloud, Apple Music หรือ Deezer",
+    "joinToPlay": "คุณยังไม่ได้อยู่ในห้องเสียง เข้าห้องภายใน {minutes} นาทีข้างหน้าแล้วฉันจะเริ่มเล่นให้เลย"
   },
   "playlist": {
     "description": "เล่นเพลย์ลิสต์จาก YouTube",

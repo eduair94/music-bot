@@ -133,7 +133,8 @@
     "contextName": "Пусни в гласов канал",
     "contextNextName": "Пусни следваща",
     "contextNoQuery": "Това съобщение няма линк, аудио файл или текст, който да пусна.",
-    "description": "Пусни песен или плейлист от YouTube, Spotify, SoundCloud, Apple Music или Deezer"
+    "description": "Пусни песен или плейлист от YouTube, Spotify, SoundCloud, Apple Music или Deezer",
+    "joinToPlay": "Все още не си във voice канал. Влез в някой в следващите {minutes} минути и ще започна да пускам музика."
   },
   "playlist": {
     "description": "Възпроизвеждане на плейлист от youtube",

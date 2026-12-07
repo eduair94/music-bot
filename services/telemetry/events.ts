@@ -38,6 +38,8 @@ export function commandEvent(p: {
   error?: unknown;
   /** Why a command that ran fine still did nothing for the user (see noteRefusal). */
   refused?: string;
+  /** Time spent waiting for the member, which `durationMs` leaves out (see noteWait). */
+  waitedMs?: number;
   now?: Date;
 }): CommandBotEvent {
   const ev: CommandBotEvent = {
@@ -54,6 +56,7 @@ export function commandEvent(p: {
   if (msg) ev.error = msg;
   const refused = truncate(p.refused, 60);
   if (refused) ev.refused = refused;
+  if (p.waitedMs && p.waitedMs > 0) ev.waitedMs = Math.round(p.waitedMs);
   return ev;
 }
 
@@ -73,6 +76,24 @@ export function takeRefusal(interaction: object): string | undefined {
   const code = refusals.get(interaction);
   refusals.delete(interaction);
   return code;
+}
+
+/**
+ * Time a command spent waiting for its member rather than working: music
+ * asked for from outside voice waits for the member to join a channel. The
+ * command notes it on its interaction; the router leaves it out of the
+ * command's duration and records it apart.
+ */
+const waits = new WeakMap<object, number>();
+
+export function noteWait(interaction: object, ms: number): void {
+  waits.set(interaction, (waits.get(interaction) ?? 0) + ms);
+}
+
+export function takeWait(interaction: object): number {
+  const ms = waits.get(interaction) ?? 0;
+  waits.delete(interaction);
+  return ms;
 }
 
 export function trackEvent(p: {

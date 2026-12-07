@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { buildHeartbeat, cpuPercent, HeartbeatInput } from "../../services/telemetry/heartbeat";
-import { commandEvent, errorEvent, guildEvent, MAX_STACK, noteRefusal, playedMs, takeRefusal, trackEvent, truncate } from "../../services/telemetry/events";
+import {
+  commandEvent,
+  errorEvent,
+  guildEvent,
+  MAX_STACK,
+  noteRefusal,
+  noteWait,
+  playedMs,
+  takeRefusal,
+  takeWait,
+  trackEvent,
+  truncate
+} from "../../services/telemetry/events";
 
 const base: HeartbeatInput = {
   id: "1",
@@ -80,6 +92,23 @@ describe("events", () => {
     noteRefusal(interaction, "noResults");
     expect(takeRefusal(interaction)).toBe("noResults");
     expect(takeRefusal(interaction)).toBeUndefined();
+  });
+
+  // /play typed from outside voice waits for the member to join a channel.
+  it("keeps the time a command waited for its member out of how long it took", () => {
+    const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 2_400, waitedMs: 41_200.4 });
+    expect(ev).toMatchObject({ durationMs: 2_400, waitedMs: 41_200 });
+    expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1 })).not.toHaveProperty("waitedMs");
+    expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, waitedMs: 0 })).not.toHaveProperty("waitedMs");
+  });
+
+  it("adds up the waits noted on an interaction and hands them over once", () => {
+    const interaction = {};
+    expect(takeWait(interaction)).toBe(0);
+    noteWait(interaction, 30_000);
+    noteWait(interaction, 5_000);
+    expect(takeWait(interaction)).toBe(35_000);
+    expect(takeWait(interaction)).toBe(0);
   });
 
   it("shapes a track start", () => {

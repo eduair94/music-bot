@@ -25,6 +25,8 @@ const botEventSchema = new Schema<IBotEventRecord>(
     error: String,
     // handled refusal (/play with no voice channel, no results...): ok stays true
     refused: String,
+    // time the command waited for its member to join voice; not in durationMs
+    waitedMs: Number,
     // track / guild
     event: String,
     title: String,

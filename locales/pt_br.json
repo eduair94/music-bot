@@ -133,7 +133,8 @@
     "contextName": "Tocar no canal de voz",
     "contextNextName": "Tocar em seguida",
     "contextNoQuery": "Essa mensagem não tem link, arquivo de áudio ou texto que eu possa tocar.",
-    "description": "Toque uma música ou playlist do YouTube, Spotify, SoundCloud, Apple Music ou Deezer"
+    "description": "Toque uma música ou playlist do YouTube, Spotify, SoundCloud, Apple Music ou Deezer",
+    "joinToPlay": "Você ainda não está em um canal de voz. Entre em um nos próximos {minutes} minutos e eu começo a tocar."
   },
   "playlist": {
     "description": "Reproduz uma playlist do youtube",

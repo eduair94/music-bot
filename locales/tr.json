@@ -133,7 +133,8 @@
     "contextName": "Ses kanalında çal",
     "contextNextName": "Sıradaki olarak çal",
     "contextNoQuery": "Bu mesajda çalabileceğim bir link, ses dosyası veya metin yok.",
-    "description": "YouTube, Spotify, SoundCloud, Apple Music veya Deezer'dan şarkı ya da çalma listesi çal"
+    "description": "YouTube, Spotify, SoundCloud, Apple Music veya Deezer'dan şarkı ya da çalma listesi çal",
+    "joinToPlay": "Henüz bir ses kanalında değilsin. Önümüzdeki {minutes} dakika içinde bir tane katıl, ben de çalmaya başlayayım."
   },
   "playlist": {
     "description": "Youtubeden bir çalma listesi oynat",

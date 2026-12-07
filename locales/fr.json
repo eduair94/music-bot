@@ -133,7 +133,8 @@
     "contextName": "Jouer dans le salon vocal",
     "contextNextName": "Jouer ensuite",
     "contextNoQuery": "Ce message ne contient aucun lien, fichier audio ou texte que je peux jouer.",
-    "description": "Joue une chanson ou une playlist depuis YouTube, Spotify, SoundCloud, Apple Music ou Deezer"
+    "description": "Joue une chanson ou une playlist depuis YouTube, Spotify, SoundCloud, Apple Music ou Deezer",
+    "joinToPlay": "Tu n'es pas encore dans un salon vocal. Rejoins-en un dans les {minutes} prochaines minutes et je commencerai la lecture."
   },
   "playlist": {
     "description": "Joue une liste de lecture depuis YouTube",

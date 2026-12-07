@@ -133,7 +133,8 @@
     "contextName": "پخش در کانال صوتی",
     "contextNextName": "پخش بعدی",
     "contextNoQuery": "این پیام هیچ لینک، فایل صوتی یا متنی برای پخش ندارد.",
-    "description": "پخش آهنگ یا پلی‌لیست از YouTube، Spotify، SoundCloud، Apple Music یا Deezer"
+    "description": "پخش آهنگ یا پلی‌لیست از YouTube، Spotify، SoundCloud، Apple Music یا Deezer",
+    "joinToPlay": "هنوز داخل کانال صوتی نیستی. اگر تا {minutes} دقیقهٔ آینده وارد یکی بشی، پخش رو شروع می‌کنم."
   },
   "playlist": {
     "description": "پخش پلی لیست از یوتوب",

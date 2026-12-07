@@ -133,7 +133,8 @@
     "contextName": "在語音頻道播放",
     "contextNextName": "下一首播放",
     "contextNoQuery": "這則訊息沒有我能播放的連結、音訊檔或文字。",
-    "description": "播放來自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的歌曲或播放清單"
+    "description": "播放來自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的歌曲或播放清單",
+    "joinToPlay": "你還沒有加入語音頻道。請在接下來的 {minutes} 分鐘內加入，我就會開始播放。"
   },
   "playlist": {
     "description": "播放 YouTube 的播放清單",

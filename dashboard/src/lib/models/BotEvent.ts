@@ -17,6 +17,7 @@ const botEventSchema = new Schema<IBotEventRecord>(
     durationMs: Number,
     error: String,
     refused: String,
+    waitedMs: Number,
     event: String,
     title: String,
     author: String,

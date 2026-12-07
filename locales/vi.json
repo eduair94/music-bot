@@ -133,7 +133,8 @@
     "contextName": "Phát trong kênh thoại",
     "contextNextName": "Phát tiếp theo",
     "contextNoQuery": "Tin nhắn này không có link, file âm thanh hay nội dung nào để phát.",
-    "description": "Phát bài hát hoặc playlist từ YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer"
+    "description": "Phát bài hát hoặc playlist từ YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer",
+    "joinToPlay": "Bạn chưa vào kênh thoại. Hãy tham gia trong vòng {minutes} phút tới và mình sẽ bắt đầu phát nhạc."
   },
   "playlist": {
     "description": "Phát danh sách phát từ youtube",

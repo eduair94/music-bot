@@ -133,7 +133,8 @@
     "contextName": "Přehrát v hlasovém kanálu",
     "contextNextName": "Přehrát jako další",
     "contextNoQuery": "Ta zpráva neobsahuje odkaz, zvukový soubor ani text, který bych mohl přehrát.",
-    "description": "Pusť písničku nebo playlist z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer"
+    "description": "Pusť písničku nebo playlist z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer",
+    "joinToPlay": "Ještě nejsi v hlasovém kanálu. Připoj se do {minutes} minut a já začnu přehrávat."
   },
   "playlist": {
     "description": "Přehrát playlist z YouTube",

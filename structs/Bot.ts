@@ -32,7 +32,8 @@ import { isGuessGameRunning } from "../services/guessGame";
 import { logBuffer } from "../services/logBuffer";
 import { PatreonService } from "../services/patreon";
 import { syncGuildPresence, TelemetryService } from "../services/telemetry";
-import { commandEvent, errorEvent, guildEvent, takeRefusal } from "../services/telemetry/events";
+import { commandEvent, errorEvent, guildEvent, takeRefusal, takeWait } from "../services/telemetry/events";
+import { startVoiceJoinWatch } from "../services/voiceJoin";
 import { startYtDlpUpdates } from "../services/ytdlpUpdater";
 import { featureForCommand, featureForComponent, noteFeatureUse } from "../services/tips/featureUse";
 import { ttsService } from "../services/tts";
@@ -212,6 +213,8 @@ export class Bot {
     });
 
     this.client.on(Events.InteractionCreate, (interaction) => void this.handleInteraction(interaction));
+    // Music asked for from outside voice goes on when its member joins a channel.
+    startVoiceJoinWatch(this.client);
   }
 
   // ------------------------------------------------------------------ startup
@@ -737,6 +740,7 @@ export class Bot {
       }
 
       const refused = takeRefusal(interaction);
+      const waitedMs = takeWait(interaction);
       telemetry.record(
         commandEvent({
           guildId: guildIdForEvent,
@@ -744,8 +748,9 @@ export class Bot {
           command: interaction.commandName,
           subcommand,
           ok: true,
-          durationMs: Date.now() - startedAt,
-          refused
+          durationMs: Date.now() - startedAt - waitedMs,
+          refused,
+          waitedMs
         })
       );
       // A refused command ("nothing is playing") did not show the user the feature.
@@ -754,6 +759,7 @@ export class Bot {
     } catch (error: any) {
       console.error(error);
 
+      const waitedMs = takeWait(interaction);
       telemetry.record(
         commandEvent({
           guildId: guildIdForEvent,
@@ -761,8 +767,9 @@ export class Bot {
           command: interaction.commandName,
           subcommand,
           ok: false,
-          durationMs: Date.now() - startedAt,
-          error
+          durationMs: Date.now() - startedAt - waitedMs,
+          error,
+          waitedMs
         })
       );
 

@@ -133,7 +133,8 @@
     "contextName": "Spill i talekanal",
     "contextNextName": "Spill neste",
     "contextNoQuery": "Den meldingen har ingen lenke, lydfil eller tekst jeg kan spille.",
-    "description": "Spill av en sang eller spilleliste fra YouTube, Spotify, SoundCloud, Apple Music eller Deezer"
+    "description": "Spill av en sang eller spilleliste fra YouTube, Spotify, SoundCloud, Apple Music eller Deezer",
+    "joinToPlay": "Du er ikke i en talekanal ennå. Bli med i en innen {minutes} minutter, så starter jeg avspillingen."
   },
   "playlist": {
     "description": "Spill av en spilleliste fra youtube",

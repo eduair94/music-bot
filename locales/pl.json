@@ -136,7 +136,8 @@
     "contextName": "Odtwórz na kanale głosowym",
     "contextNextName": "Odtwórz jako następny",
     "contextNoQuery": "Ta wiadomość nie zawiera linku, pliku audio ani tekstu, który mogę odtworzyć.",
-    "description": "Odtwórz utwór lub playlistę z YouTube, Spotify, SoundCloud, Apple Music lub Deezer"
+    "description": "Odtwórz utwór lub playlistę z YouTube, Spotify, SoundCloud, Apple Music lub Deezer",
+    "joinToPlay": "Nie jesteś jeszcze na kanale głosowym. Dołącz do niego w ciągu {minutes} minut, a zacznę odtwarzać."
   },
   "playlist": {
     "description": "Odtwarza listę odtwarzania z youtuba",
