@@ -1,12 +1,11 @@
-import { ChatInputCommandInteraction, EmbedBuilder, GuildMember, PermissionsBitField, SlashCommandBuilder, TextChannel } from "discord.js";
-import { DiscordPlayerService } from "../services/discordPlayer";
-import { GuildSettingsService } from "../services/guildSettings";
+import { ChatInputCommandInteraction, EmbedBuilder, PermissionsBitField, SlashCommandBuilder } from "discord.js";
 import { dispatchPlay } from "../services/fleet/dispatcher";
-import { SpotifyService } from "../services/spotify";
+import { SpotifyService, SpotifyTrack } from "../services/spotify";
 import { getPlaybackSettings } from "../utils/audioSettings";
 import { SPOTIFY_PROVIDER_HOST } from "../shared/links";
+import { safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
-import { listenersElsewhere } from "../utils/playFlow";
+import { enqueueFor, PlayRejection } from "../utils/playFlow";
 
 /**
  * /play_spotify command - Search and play music from Spotify
@@ -16,7 +15,13 @@ import { listenersElsewhere } from "../utils/playFlow";
  * - Plays the best match from Spotify
  * - Supports Spotify tracks, albums, and playlists
  * - Uses discord-player's Spotify integration
+ *
+ * Who may play, where and how much is the same pipeline as /play
+ * (utils/playFlow enqueueFor); only the Spotify lookup and the confirmation
+ * are this command's own.
  */
+const SPOTIFY_GREEN = 0x1db954;
+
 export default {
   data: new SlashCommandBuilder()
     .setName("play_spotify")
@@ -31,230 +36,88 @@ export default {
   permissions: [PermissionsBitField.Flags.Connect, PermissionsBitField.Flags.Speak],
   
   async execute(interaction: ChatInputCommandInteraction, input?: string) {
+    if (!interaction.inCachedGuild()) return;
     const startTime = Date.now();
-    const query = interaction.options.getString("query") || input;
-    const guildMember = interaction.member as GuildMember;
-    const voiceChannel = guildMember?.voice?.channel;
-    const guildId = interaction.guild!.id;
-
-    // Validation checks
-    if (!voiceChannel) {
-      return interaction.reply({ 
-        content: i18n.__("play.errorNotChannel"), 
-        ephemeral: true 
-      }).catch(console.error);
-    }
-
-    if (!query) {
-      return interaction.reply({ 
-        content: i18n.__mf("play.usageReply", { prefix: "/" }), 
-        ephemeral: true 
-      }).catch(console.error);
-    }
-
-    // Check guild settings for voice channel restriction
-    const settingsService = GuildSettingsService.getInstance();
-    const isVoiceChannelAllowed = await settingsService.isVoiceChannelAllowed(guildId, voiceChannel.id);
-    
-    if (!isVoiceChannelAllowed) {
-      return interaction.reply({
-        content: `❌ ${i18n.__("common.voiceChannelNotAllowed")}`,
-        ephemeral: true
-      }).catch(console.error);
-    }
+    const query = (interaction.options.getString("query") || input || "").trim();
+    const isLink = query.includes("spotify.com");
 
     // Fleet: another Bypass instance may serve the member's channel.
-    if (interaction.inCachedGuild() && (await dispatchPlay({ interaction, query }))) return;
+    if (await dispatchPlay({ interaction, query })) return;
 
-    const playerService = DiscordPlayerService.getInstance();
+    // A Spotify link is played as /play plays it. Words are looked up on
+    // Spotify, and the song found is searched on YouTube by name and artist.
+    const spotify: { song: SpotifyTrack | null } = { song: null };
+    const result = await enqueueFor(
+      interaction,
+      {
+        query,
+        resolve: isLink
+          ? undefined
+          : async (words) => {
+              console.log(`[play_spotify] 🔍 Searching Spotify for: "${words}"`);
+              const song = await SpotifyService.getInstance().searchTrack(words);
+              if (!song) {
+                throw new PlayRejection("noResults", {
+                  message: `❌ ${i18n.__mf("play_spotify.noResults", { query: `**${safeText(words, 80)}**` })}`
+                });
+              }
+              console.log(`[play_spotify] ✅ Found: "${song.name}" by ${song.artist}`);
+              spotify.song = song;
+              return `${song.name} ${song.artist}`;
+            }
+      },
+      { failureMessage: (error) => getErrorMessage(error, query) }
+    );
+    if (!result) return;
 
-    if (!playerService.isInitialized()) {
-      return interaction.reply({ 
-        content: `❌ ${i18n.__("common.playerInitializing")}`, 
-        ephemeral: true 
-      }).catch(console.error);
-    }
+    const { quality, identity } = await getPlaybackSettings(interaction.user.id, interaction.guild.id);
+    const loadTime = Date.now() - startTime;
+    const { track, queue, playlist, searchResult } = result;
+    const unknown = i18n.__("common.unknown");
+    const embed = new EmbedBuilder().setColor(SPOTIFY_GREEN).setFooter({
+      text: `${quality.qualityBadge} • ${identity.displayName} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })} • ${i18n.__mf("common.poweredBy", { provider: SPOTIFY_PROVIDER_HOST })}`
+    });
 
-    // Get settings for queue size check and volume
-    const settings = await settingsService.getSettings(guildId);
-
-    // Check queue size limit
-    const existingQueue = playerService.getQueue(guildId);
-    if (existingQueue && existingQueue.size >= settings.maxQueueSize) {
-      return interaction.reply({
-        content: `❌ ${i18n.__mf("common.queueFull", { max: settings.maxQueueSize })}`,
-        ephemeral: true
-      }).catch(console.error);
-    }
-
-    // Never pull the bot away from people listening in another channel.
-    const busyIn = listenersElsewhere(interaction.guild!, voiceChannel.id);
-    if (busyIn) {
-      return interaction.reply({
-        content: `🎧 ${i18n.__mf("play.botNotInChannel", { channel: `<#${busyIn.id}>` })}`,
-        ephemeral: true
-      }).catch(console.error);
-    }
-
-    // Move bot to user's channel if in different channel (nobody is listening there)
-    if (existingQueue?.channel && existingQueue.channel.id !== voiceChannel.id) {
-      try {
-        existingQueue.delete();
-        console.log(`[play] 🔄 Moving bot to ${voiceChannel.id}`);
-      } catch (error) {
-        console.error("[play] Error moving to new channel:", error);
-      }
-    }
-
-    await interaction.deferReply();
-    const textChannel = interaction.channel as TextChannel;
-
-    try {
-      // Get audio settings using centralized utility
-      const { quality, identity } = await getPlaybackSettings(interaction.user.id, guildId);
-      const audioBitrate = quality.bitrate;
-
-      // If it's a direct Spotify URL, use it directly
-      if (query.includes("spotify.com")) {
-        console.log(`[play_spotify] 🔗 Using direct Spotify URL: "${query}" @ ${audioBitrate}kbps`);
-        const result = await playerService.play(voiceChannel, query, textChannel, audioBitrate);
-
-        if (!result) {
-          return interaction.editReply({ 
-            content: `❌ ${i18n.__mf("play_spotify.cantPlayLink", { query: `**${query}**` })}`
-          }).catch(console.error);
-        }
-
-        const loadTime = Date.now() - startTime;
-        const { track, queue, playlist, searchResult } = result;
-
-        const embedColor = 0x1DB954; // Spotify green
-
-        // Check if this is a playlist
-        const isSpotifyPlaylist = query.includes("spotify.com") && query.includes("/playlist/");
-        const isPlaylist = playlist !== null && isSpotifyPlaylist;
-        const totalTracks = isPlaylist ? searchResult.tracks.length : 1;
-
-        // Build quality badge from centralized utility
-        const qualityBadge = quality.qualityBadge;
-        const botIdentity = identity.displayName;
-
-        let embed: EmbedBuilder;
-
-        if (isPlaylist) {
-          const playlistTitle = playlist?.title || i18n.__("play_spotify.playlistFallback");
-          const playlistUrl = playlist?.url || query;
-          const playlistThumbnail = playlist?.thumbnail || track.thumbnail || null;
-
-          embed = new EmbedBuilder()
-            .setColor(embedColor)
-            .setTitle(`📋 ${i18n.__("play_spotify.playlistAdded")}`)
-            .setDescription(`**[${playlistTitle}](${playlistUrl})**`)
-            .addFields(
-              { name: i18n.__("common.field.tracks"), value: i18n.__mf("play_spotify.songs", { count: totalTracks }), inline: true },
-              { name: i18n.__("common.field.source"), value: "🎵 Spotify", inline: true },
-              { name: i18n.__("common.field.loadTime"), value: `${loadTime}ms`, inline: true }
-            )
-            .setThumbnail(playlistThumbnail)
-            .setFooter({ text: `${qualityBadge} • ${botIdentity} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })} • ${i18n.__mf("common.poweredBy", { provider: SPOTIFY_PROVIDER_HOST })}` });
-
-          embed.addFields({ 
-            name: `▶️ ${i18n.__("play_spotify.nowPlaying")}`, 
-            value: i18n.__mf("play_spotify.trackBy", { title: `**${track.title}**`, author: track.author || i18n.__("common.unknown") }), 
-            inline: false 
-          });
-        } else {
-          const isFirstTrack = queue.size === 0;
-          embed = new EmbedBuilder()
-            .setColor(embedColor)
-            .setTitle(isFirstTrack ? `🎵 ${i18n.__("play_spotify.nowPlayingTitle")}` : `➕ ${i18n.__("play_spotify.addedTitle")}`)
-            .setDescription(`**[${track.title}](${track.url})**`)
-            .addFields(
-              { name: i18n.__("common.field.artist"), value: track.author || i18n.__("common.unknown"), inline: true },
-              { name: i18n.__("common.field.duration"), value: track.duration || i18n.__("common.unknown"), inline: true },
-              { name: i18n.__("common.field.loadTime"), value: `${loadTime}ms`, inline: true }
-            )
-            .setThumbnail(track.thumbnail || null)
-            .setFooter({ text: `${qualityBadge} • ${botIdentity} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })} • ${i18n.__mf("common.poweredBy", { provider: SPOTIFY_PROVIDER_HOST })}` });
-
-          if (!isFirstTrack) {
-            embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${queue.size}`, inline: true });
-          }
-        }
-
-        return interaction.editReply({ embeds: [embed] }).catch(console.error);
-      }
-
-      // Otherwise, search using custom Spotify API
-      console.log(`[play_spotify] 🔍 Searching Spotify for: "${query}"`);
-      
-      const spotifyService = SpotifyService.getInstance();
-      const trackResult = await spotifyService.searchTrack(query);
-      
-      if (!trackResult) {
-        return interaction.editReply({ 
-          content: `❌ ${i18n.__mf("play_spotify.noResults", { query: `**${query}**` })}`
-        }).catch(console.error);
-      }
-
-      console.log(`[play_spotify] ✅ Found: "${trackResult.name}" by ${trackResult.artist}`);
-
-      // Build YouTube search query from Spotify track info
-      const youtubeSearchQuery = `${trackResult.name} ${trackResult.artist}`;
-      console.log(`[play_spotify] 🎬 Searching YouTube for: "${youtubeSearchQuery}"`);
-
-      // Play using YouTube search (discord-player will find the best match)
-      const result = await playerService.play(voiceChannel, youtubeSearchQuery, textChannel, audioBitrate);
-
-      if (!result) {
-        return interaction.editReply({ 
-          content: `❌ ${i18n.__mf("play_spotify.notOnYoutube", { title: `**${trackResult.name}**`, artist: trackResult.artist })}`
-        }).catch(console.error);
-      }
-
-      const loadTime = Date.now() - startTime;
-      const { track, queue } = result;
-
-      const embedColor = 0x1DB954; // Spotify green
-      const isFirstTrack = queue.size === 0;
-
-      // Use centralized quality badge and bot identity
-      const qualityBadge = quality.qualityBadge;
-      const botIdentity = identity.displayName;
-
-      const embed = new EmbedBuilder()
-        .setColor(embedColor)
-        .setTitle(isFirstTrack ? `🎵 ${i18n.__("play_spotify.nowPlayingTitle")}` : `➕ ${i18n.__("play_spotify.addedTitle")}`)
-        .setDescription(`**${trackResult.name}**`)
+    if (playlist !== null && isLink && query.includes("/playlist/")) {
+      embed
+        .setTitle(`📋 ${i18n.__("play_spotify.playlistAdded")}`)
+        .setDescription(`**[${playlist.title || i18n.__("play_spotify.playlistFallback")}](${playlist.url || query})**`)
         .addFields(
-          { name: i18n.__("common.field.artist"), value: trackResult.artist, inline: true },
-          { name: i18n.__("common.field.duration"), value: trackResult.durationFormatted, inline: true },
+          { name: i18n.__("common.field.tracks"), value: i18n.__mf("play_spotify.songs", { count: searchResult.tracks.length }), inline: true },
+          { name: i18n.__("common.field.source"), value: "🎵 Spotify", inline: true },
+          { name: i18n.__("common.field.loadTime"), value: `${loadTime}ms`, inline: true },
+          {
+            name: `▶️ ${i18n.__("play_spotify.nowPlaying")}`,
+            value: i18n.__mf("play_spotify.trackBy", { title: `**${track.title}**`, author: track.author || unknown }),
+            inline: false
+          }
+        )
+        .setThumbnail(playlist.thumbnail || track.thumbnail || null);
+    } else {
+      // A song looked up on Spotify is named as Spotify names it; a link, as the player found it.
+      const song = spotify.song
+        ? { title: `**${spotify.song.name}**`, artist: spotify.song.artist, duration: spotify.song.durationFormatted, art: spotify.song.albumArt }
+        : { title: `**[${track.title}](${track.url})**`, artist: track.author || unknown, duration: track.duration || unknown, art: track.thumbnail || null };
+      const isFirstTrack = queue.size === 0;
+      embed
+        .setTitle(isFirstTrack ? `🎵 ${i18n.__("play_spotify.nowPlayingTitle")}` : `➕ ${i18n.__("play_spotify.addedTitle")}`)
+        .setDescription(song.title)
+        .addFields(
+          { name: i18n.__("common.field.artist"), value: song.artist, inline: true },
+          { name: i18n.__("common.field.duration"), value: song.duration, inline: true },
           { name: i18n.__("common.field.loadTime"), value: `${loadTime}ms`, inline: true }
         )
-        .setThumbnail(trackResult.albumArt)
-        .setFooter({ text: `${qualityBadge} • ${botIdentity} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })} • ${i18n.__mf("common.poweredBy", { provider: SPOTIFY_PROVIDER_HOST })}` });
-
+        .setThumbnail(song.art);
       if (!isFirstTrack) {
         embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${queue.size}`, inline: true });
       }
-
-      return interaction.editReply({ embeds: [embed] }).catch(console.error);
-
-    } catch (error: any) {
-      console.error("[play_spotify] ❌ Error:", error);
-      const errorMessage = getErrorMessage(error, query);
-
-      if (interaction.deferred || interaction.replied) {
-        return interaction.editReply({ content: errorMessage }).catch(console.error);
-      }
-      return interaction.reply({ content: errorMessage, ephemeral: true }).catch(console.error);
     }
+
+    return interaction.editReply({ embeds: [embed] }).catch(console.error);
   }
 };
 
-/**
- * Get user-friendly error message based on error type
- */
+/** How a failure the player has no code for is worded (the coded ones are worded as /play words them). */
 function getErrorMessage(error: any, query: string): string {
   const message = error.message?.toLowerCase() || '';
   

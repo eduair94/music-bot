@@ -1,10 +1,9 @@
-import { ChatInputCommandInteraction, EmbedBuilder, GuildMember, PermissionsBitField, SlashCommandBuilder, TextChannel } from "discord.js";
-import { DiscordPlayerService } from "../services/discordPlayer";
+import { ChatInputCommandInteraction, EmbedBuilder, PermissionsBitField, SlashCommandBuilder } from "discord.js";
 import { GuildSettingsService } from "../services/guildSettings";
 import { dispatchPlay } from "../services/fleet/dispatcher";
 import { getPlaybackSettings } from "../utils/audioSettings";
 import { i18n } from "../utils/i18n";
-import { listenersElsewhere } from "../utils/playFlow";
+import { enqueueFor } from "../utils/playFlow";
 
 /**
  * /play_file command - Play an attached audio file
@@ -13,6 +12,9 @@ import { listenersElsewhere } from "../utils/playFlow";
  * - MP3, M4A, AAC, WAV, FLAC, OGG, OPUS
  * - WMA, AIFF, APE, AC3, DTS
  * - And many more audio formats supported by FFmpeg
+ *
+ * The file itself is checked here; who may play, where and how much is the
+ * same pipeline as /play (utils/playFlow enqueueFor).
  */
 export default {
   data: new SlashCommandBuilder()
@@ -34,31 +36,11 @@ export default {
   permissions: [PermissionsBitField.Flags.Connect, PermissionsBitField.Flags.Speak],
 
   async execute(interaction: ChatInputCommandInteraction) {
+    if (!interaction.inCachedGuild()) return;
     const startTime = Date.now();
     const attachment = interaction.options.getAttachment("file", true);
     const customTitle = interaction.options.getString("title");
-    const guildMember = interaction.member as GuildMember;
-    const voiceChannel = guildMember?.voice?.channel;
-    const guildId = interaction.guild!.id;
-
-    // Validation checks
-    if (!voiceChannel) {
-      return interaction.reply({
-        content: i18n.__("play.errorNotChannel"),
-        ephemeral: true
-      }).catch(console.error);
-    }
-
-    // Check guild settings for voice channel restriction
-    const settingsService = GuildSettingsService.getInstance();
-    const isVoiceChannelAllowed = await settingsService.isVoiceChannelAllowed(guildId, voiceChannel.id);
-
-    if (!isVoiceChannelAllowed) {
-      return interaction.reply({
-        content: `❌ ${i18n.__("common.voiceChannelNotAllowed")}`,
-        ephemeral: true
-      }).catch(console.error);
-    }
+    const guildId = interaction.guild.id;
 
     // Validate attachment is an audio file
     const audioExtensions = [
@@ -87,113 +69,55 @@ export default {
     }
 
     // Fleet: another Bypass instance may serve the member's channel.
-    if (interaction.inCachedGuild() && (await dispatchPlay({ interaction, query: attachment.url }))) return;
+    if (await dispatchPlay({ interaction, query: attachment.url })) return;
 
-    const playerService = DiscordPlayerService.getInstance();
+    console.log(`[play_file] 📎 File asked for: "${attachment.name}" from ${attachment.url}`);
+    const result = await enqueueFor(
+      interaction,
+      { query: attachment.url },
+      { label: attachment.name, failureMessage: (error) => getErrorMessage(error, attachment.name) }
+    );
+    if (!result) return;
 
-    if (!playerService.isInitialized()) {
-      return interaction.reply({
-        content: `❌ ${i18n.__("common.playerInitializing")}`,
-        ephemeral: true
-      }).catch(console.error);
+    const [settings, { quality, identity }] = await Promise.all([
+      GuildSettingsService.getInstance().getSettings(guildId),
+      getPlaybackSettings(interaction.user.id, guildId)
+    ]);
+    const loadTime = Date.now() - startTime;
+    const { track, queue } = result;
+
+    const embedColor = parseInt(settings.embedColor.replace("#", ""), 16);
+    const isFirstTrack = queue.size === 0;
+
+    // Format file size
+    const fileSizeMB = (attachment.size / 1024 / 1024).toFixed(2);
+
+    // Get file extension for icon
+    const fileExt = fileName.substring(fileName.lastIndexOf('.')).toUpperCase();
+
+    const embed = new EmbedBuilder()
+      .setColor(embedColor)
+      .setTitle(isFirstTrack ? `🎵 ${i18n.__("play_file.nowPlayingTitle")}` : `📎 ${i18n.__("play_file.addedTitle")}`)
+      .setDescription(`**${customTitle || attachment.name}**`)
+      .addFields(
+        { name: i18n.__("play_file.format"), value: fileExt, inline: true },
+        { name: i18n.__("play_file.size"), value: `${fileSizeMB} MB`, inline: true },
+        { name: i18n.__("common.field.duration"), value: track.duration || i18n.__("common.unknown"), inline: true }
+      )
+      .setFooter({ text: `${quality.qualityBadge} • ${identity.displayName} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })}` });
+
+    if (!isFirstTrack) {
+      embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${queue.size}`, inline: true });
     }
 
-    // Get settings for queue size check
-    const settings = await settingsService.getSettings(guildId);
+    // Add load time
+    embed.addFields({ name: i18n.__("common.field.loadTime"), value: `${loadTime}ms`, inline: true });
 
-    // Check queue size limit
-    const existingQueue = playerService.getQueue(guildId);
-    if (existingQueue && existingQueue.size >= settings.maxQueueSize) {
-      return interaction.reply({
-        content: `❌ ${i18n.__mf("common.queueFull", { max: settings.maxQueueSize })}`,
-        ephemeral: true
-      }).catch(console.error);
-    }
-
-    // Never pull the bot away from people listening in another channel.
-    const busyIn = listenersElsewhere(interaction.guild!, voiceChannel.id);
-    if (busyIn) {
-      return interaction.reply({
-        content: `🎧 ${i18n.__mf("play.botNotInChannel", { channel: `<#${busyIn.id}>` })}`,
-        ephemeral: true
-      }).catch(console.error);
-    }
-
-    // Move bot to user's channel if in different channel (nobody is listening there)
-    if (existingQueue?.channel && existingQueue.channel.id !== voiceChannel.id) {
-      try {
-        existingQueue.delete();
-        console.log(`[play_file]  Moving bot to ${voiceChannel.id}`);
-      } catch (error) {
-        console.error("[play_file] Error moving to new channel:", error);
-      }
-    }
-
-    await interaction.deferReply();
-    const textChannel = interaction.channel as TextChannel;
-
-    try {
-      console.log(`[play_file] 🎵 Playing file: "${attachment.name}" from ${attachment.url}`);
-
-      // Get audio settings using centralized utility (owner > user patreon > guild premium > default)
-      const { quality, identity } = await getPlaybackSettings(interaction.user.id, guildId);
-
-      // Play the attachment URL directly
-      const result = await playerService.play(voiceChannel, attachment.url, textChannel, quality.bitrate);
-
-      if (!result) {
-        return interaction.editReply({
-          content: `❌ ${i18n.__mf("play_file.cantPlay", { name: `**${attachment.name}**` })}`
-        }).catch(console.error);
-      }
-
-      const loadTime = Date.now() - startTime;
-      const { track, queue } = result;
-
-      const embedColor = parseInt(settings.embedColor.replace("#", ""), 16);
-      const isFirstTrack = queue.size === 0;
-
-      // Format file size
-      const fileSizeMB = (attachment.size / 1024 / 1024).toFixed(2);
-
-      // Get file extension for icon
-      const fileExt = fileName.substring(fileName.lastIndexOf('.')).toUpperCase();
-
-      const embed = new EmbedBuilder()
-        .setColor(embedColor)
-        .setTitle(isFirstTrack ? `🎵 ${i18n.__("play_file.nowPlayingTitle")}` : `📎 ${i18n.__("play_file.addedTitle")}`)
-        .setDescription(`**${customTitle || attachment.name}**`)
-        .addFields(
-          { name: i18n.__("play_file.format"), value: fileExt, inline: true },
-          { name: i18n.__("play_file.size"), value: `${fileSizeMB} MB`, inline: true },
-          { name: i18n.__("common.field.duration"), value: track.duration || i18n.__("common.unknown"), inline: true }
-        )
-        .setFooter({ text: `${quality.qualityBadge} • ${identity.displayName} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })}` });
-
-      if (!isFirstTrack) {
-        embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${queue.size}`, inline: true });
-      }
-
-      // Add load time
-      embed.addFields({ name: i18n.__("common.field.loadTime"), value: `${loadTime}ms`, inline: true });
-
-      return interaction.editReply({ embeds: [embed] }).catch(console.error);
-
-    } catch (error: any) {
-      console.error("[play_file] ❌ Error:", error);
-      const errorMessage = getErrorMessage(error, attachment.name);
-
-      if (interaction.deferred || interaction.replied) {
-        return interaction.editReply({ content: errorMessage }).catch(console.error);
-      }
-      return interaction.reply({ content: errorMessage, ephemeral: true }).catch(console.error);
-    }
+    return interaction.editReply({ embeds: [embed] }).catch(console.error);
   }
 };
 
-/**
- * Get user-friendly error message based on error type
- */
+/** How a failure to load the file is worded (failures the player has a code for are worded as /play words them). */
 function getErrorMessage(error: any, fileName: string): string {
   const message = error.message?.toLowerCase() || '';
 

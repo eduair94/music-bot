@@ -63,7 +63,7 @@ export type PlayRejectCode =
   | "cantJoin"
   /** The server restricts music to other voice channels. */
   | "channelNotAllowed"
-  /** The player found nothing to queue. */
+  /** Nothing to queue was found. detail: message (already localized), when the lookup has its own words for it */
   | "noResults"
   /** The requester is on the server's blacklist. */
   | "blacklisted"
@@ -127,7 +127,7 @@ export function playRejectionMessage(rejection: PlayRejection, query: string, ch
     case "channelNotAllowed":
       return `🚫 ${i18n.__("play.notAllowedChannel")}`;
     case "noResults":
-      return playErrorMessage(new PlayError("noResults"), query);
+      return detail.message || playErrorMessage(new PlayError("noResults"), query);
     case "blacklisted":
       return `❌ ${i18n.__("router.blacklisted")}`;
     case "commandDisabled":
@@ -225,6 +225,13 @@ export interface EnqueueRequest {
   query: string;
   next?: boolean;
   searchEngine?: SearchQueryType;
+  /**
+   * What to play for what was typed, when that takes a lookup (/play_spotify
+   * finds the song on Spotify first). Called once the request is accepted
+   * and the server's limits allow a song; a lookup that finds nothing
+   * throws `PlayRejection("noResults")`, with its own message if it has one.
+   */
+  resolve?: (query: string) => Promise<string>;
 }
 
 export interface EnqueueHooks {
@@ -296,6 +303,8 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     throw new PlayError("queueFull", { max: settings.maxQueueSize });
   }
 
+  const playable = request.resolve ? await request.resolve(query) : query;
+
   // Idle bot in another (empty) channel: follow the requester.
   if (live?.channel && live.channel.id !== voiceChannel.id) {
     try {
@@ -316,7 +325,7 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
   const playlistLimit = Math.max(1, settings.maxQueueSize - (live?.tracks.size ?? 0));
 
   // play() only uses the text channel as a new queue's panel channel.
-  const result = await playerService.play(voiceChannel, query, request.textChannel as TextChannel, quality.bitrate, playlistLimit, {
+  const result = await playerService.play(voiceChannel, playable, request.textChannel as TextChannel, quality.bitrate, playlistLimit, {
     requestedBy: member.user,
     next,
     searchEngine,
@@ -329,33 +338,43 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
   return { ...result, qualityBadge: quality.bitrate > 128 ? getQualityBadge(sendKbps) : null };
 }
 
+export interface EnqueueReplies {
+  /** Answer privately. Refusals before the request is accepted always are. */
+  ephemeral?: boolean;
+  /** What to call the request in a refusal ("no results for …"): a file's name rather than its address. The query when left out. */
+  label?: string;
+  /** How to word a failure the player gave no code for; `playErrorMessage` when left out. */
+  failureMessage?: (error: unknown) => string;
+}
+
 /**
- * The one play pipeline behind /play, /playnext, search picks and the
- * "Play in voice channel" context menu: `enqueue` plus the replies. The
- * player panel (services/playerPanel.ts) shows the controls.
+ * `enqueue` for a member's interaction, for every command that adds songs:
+ * the reply is deferred once the request is accepted, and a refusal or a
+ * player error is answered here (and noted for the command's telemetry).
+ * Returns what was queued, for the caller to confirm, or null when the
+ * member has been told why nothing was.
  */
-export async function runPlay(request: PlayRequest): Promise<PlayResult | null> {
-  const { interaction, next, searchEngine } = request;
-  const ephemeral = Boolean(request.ephemeral);
+export async function enqueueFor(
+  interaction: RepliableInteraction<"cached">,
+  request: Pick<EnqueueRequest, "query" | "next" | "searchEngine" | "resolve">,
+  replies: EnqueueReplies = {}
+): Promise<EnqueueResult | null> {
+  const ephemeral = Boolean(replies.ephemeral);
   const query = request.query.trim();
+  const named = replies.label ?? query;
   const guild = interaction.guild;
   const member = interaction.member as GuildMember;
   let accepted = false;
 
-  // Fleet: another Bypass instance may serve the requester's channel; then
-  // the request is handed over (or refused) and answered there.
-  if (!request.local && (await dispatchPlay(request))) return null;
-
   try {
-    const result = await enqueue(
+    return await enqueue(
       {
+        ...request,
         guild,
         member,
         voiceChannel: member?.voice?.channel ?? null,
         textChannel: (interaction.channel ?? guild.systemChannel) as TextChannel | null,
-        query,
-        next,
-        searchEngine
+        query
       },
       {
         onAccepted: async () => {
@@ -366,29 +385,48 @@ export async function runPlay(request: PlayRequest): Promise<PlayResult | null> 
         }
       }
     );
-
-    await send(
-      interaction,
-      { components: [buildPlayReply(result, query, result.qualityBadge)], flags: V2, allowedMentions: { parse: [] } },
-      ephemeral
-    );
-    return result;
   } catch (error) {
     noteRefusal(interaction, error instanceof PlayRejection || error instanceof PlayError ? error.code : "error");
     // Instant refusals are always private and come before the reply is deferred.
     if (!accepted) {
       if (error instanceof PlayRejection) {
-        await send(interaction, { content: playRejectionMessage(error, query) }, true);
+        await send(interaction, { content: playRejectionMessage(error, named) }, true);
         return null;
       }
       throw error;
     }
     if (error instanceof PlayRejection) {
-      await send(interaction, { content: playRejectionMessage(error, query) }, ephemeral);
+      await send(interaction, { content: playRejectionMessage(error, named) }, ephemeral);
       return null;
     }
-    if (!(error instanceof PlayError)) console.error("[play] ❌ Error:", error);
-    await send(interaction, { content: playErrorMessage(error, query), components: [] }, ephemeral);
+    const coded = error instanceof PlayError;
+    if (!coded) console.error("[play] ❌ Error:", error);
+    const text = coded || !replies.failureMessage ? playErrorMessage(error, named) : replies.failureMessage(error);
+    await send(interaction, { content: text, components: [] }, ephemeral);
     return null;
   }
+}
+
+/**
+ * The one play pipeline behind /play, /playnext, search picks and the
+ * "Play in voice channel" context menu: `enqueueFor` plus the confirmation.
+ * The player panel (services/playerPanel.ts) shows the controls.
+ */
+export async function runPlay(request: PlayRequest): Promise<PlayResult | null> {
+  const { interaction, next, searchEngine } = request;
+  const ephemeral = Boolean(request.ephemeral);
+  const query = request.query.trim();
+
+  // Fleet: another Bypass instance may serve the requester's channel; then
+  // the request is handed over (or refused) and answered there.
+  if (!request.local && (await dispatchPlay(request))) return null;
+
+  const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral });
+  if (!result) return null;
+  await send(
+    interaction,
+    { components: [buildPlayReply(result, query, result.qualityBadge)], flags: V2, allowedMentions: { parse: [] } },
+    ephemeral
+  );
+  return result;
 }
