@@ -13,6 +13,21 @@ export function addClip(container: ContainerBuilder, id: ClipId): ContainerBuild
 }
 
 /**
+ * Runs `run(true)`; if Discord rejects the payload (50035, e.g. the clip's
+ * media URL), runs `run(false)` so the reply itself never gets lost. Any
+ * other error is rethrown.
+ */
+export async function withClipFallback<T>(run: (withClip: boolean) => Promise<T>): Promise<T> {
+  try {
+    return await run(true);
+  } catch (error) {
+    if ((error as { code?: unknown })?.code !== INVALID_FORM_BODY) throw error;
+    console.warn("[Clips] Card refused with its clip, resending without:", (error as Error)?.message ?? error);
+    return run(false);
+  }
+}
+
+/**
  * Sends a Components V2 card with its clip; if Discord rejects the payload
  * (50035, e.g. the media URL), sends the same card without it so the message
  * itself never gets lost. Never pings.
@@ -28,11 +43,5 @@ export async function sendWithClipFallback(
     flags: MessageFlags.IsComponentsV2,
     allowedMentions: { parse: [] }
   });
-  try {
-    return await channel.send(payload(true) as any);
-  } catch (error) {
-    if ((error as { code?: unknown })?.code !== INVALID_FORM_BODY) throw error;
-    console.warn("[Clips] Card refused with its clip, resending without:", (error as Error)?.message ?? error);
-    return channel.send(payload(false) as any);
-  }
+  return withClipFallback((withClip) => channel.send(payload(withClip) as any));
 }

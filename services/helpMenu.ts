@@ -13,7 +13,7 @@ import { botSiteLink, trackedInviteUrl } from "../shared/growth";
 import { PATREON_URL, SITE_URL, SUPPORT_INVITE_URL, TOPGG_VOTE_URL } from "../shared/links";
 import { categoryOf, commandId, commands, mention } from "../structs/commandRegistry";
 import { registerComponentHandler } from "../structs/componentRouter";
-import { addClip } from "./clipMedia";
+import { addClip, withClipFallback } from "./clipMedia";
 import { truncate } from "../utils/format";
 import { currentLocale, i18n, ownTranslation } from "../utils/i18n";
 import { isPrimary } from "../utils/instance";
@@ -142,7 +142,8 @@ registerComponentHandler("help", async (interaction, args) => {
     return interaction.reply({ ...buildHelp(botName), flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2 });
   }
   if (args[0] === "cat" && interaction.isStringSelectMenu()) {
-    const category = interaction.values[0] as CommandCategory;
-    return interaction.update({ ...buildHelp(botName, ORDER.includes(category) ? category : undefined) } as any);
+    const picked = interaction.values[0] as CommandCategory;
+    const category = ORDER.includes(picked) ? picked : undefined;
+    return withClipFallback((withClip) => interaction.update({ ...buildHelp(botName, category, withClip) } as any));
   }
 });
