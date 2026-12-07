@@ -38,8 +38,11 @@ Inputs (paths are given in the first lines of the user message):
   number for the website, take a channel's clicks as an upper bound, and
   draw no conclusion about a button or a channel from its clicks or join
   rate. The number of joins is real either way. The channel or button a
-  join is credited to is not: a join takes the newest click of the half
-  hour before it, and that click can be a program's.
+  join is credited to is certain only where the click names the server it
+  was for: the listings whose link brings people back to the site once
+  the bot is added (discordlist.gg, the App Directory). Any other join
+  takes the newest click no other join took from the half hour before it,
+  or the minute after, and that click can be a program's.
   `returning` says whether servers come back, counted in visits: a visit is
   a run of songs people asked for with less than 8 hours from one to the
   next (an evening that crosses midnight UTC is one visit) and belongs to
@@ -54,7 +57,13 @@ Inputs (paths are given in the first lines of the user message):
   visit in the history, and `visits` how many visits a server made this
   week (`1`, `2`, `3+`). `1` mixes new servers with older ones that came
   once this week: the servers that tried the bot and have not come back yet
-  are `visitedThisWeek` minus `cameBack`.
+  are `visitedThisWeek` minus `cameBack`. Three limits. A server whose
+  requests never pause counts a visit a day, so it shows in `cameBack` and
+  under `2` or `3+` without anyone having left. Coming back only to press
+  "Keep playing", to start `/radio` from the song that is on or to play
+  guess-the-song asks for no song, so it is no visit. And `visitedThisWeek`
+  can be lower than `plays.current.guildsPlaying`, which also counts
+  servers where only autoplay played.
 - `STATE_DIR`: previous weeks' `summary-<week>.json` files, `artifact-url.txt`
   (the report page's link, if it exists) and this run's log.
 - `WEEK`: the ISO week being reported (e.g. 2026-W48 = the last 7 full UTC days).

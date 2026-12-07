@@ -8,9 +8,12 @@
  *      cookie) in the Redis list INVITE_CLICKS_KEY, then redirects to Discord.
  *   2. When the primary bot joins a guild it calls `pickAttribution` on the
  *      recent clicks: the newest click inside ATTRIBUTION_WINDOW_MS that no
- *      other join has claimed is the source. At our volume (a few joins a day)
- *      the time match is reliable; a join with no click is "direct" (bot list
- *      buttons that skip our site, Discord's own "Add App", shared links).
+ *      other join has claimed is the source. The time match is a guess: at
+ *      our volume (a few joins a day) two people's clicks rarely overlap, but
+ *      a program that fetches the link leaves a click too, and a join can take
+ *      it (the site counts only what `isPersonsClick` lets through). A join
+ *      with no click is "direct" (bot list buttons that skip our site,
+ *      Discord's own "Add App", shared links).
  *   Bot lists that only accept a raw discord.com link (discordlist.gg, the
  *   App Directory) use OAuth's redirect instead: their link carries
  *   `redirect_uri=<site>/invite/added&state=<ref>`, Discord sends the person
