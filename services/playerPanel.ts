@@ -395,6 +395,24 @@ export class PlayerPanelService {
   }
 
   /**
+   * Someone stopped the music: the Stop button, /stop, the dashboard.
+   * Autoplay and radio end with it. The bot leaves the channel, unless 24/7
+   * keeps it there: then only the music stops (nothing would bring the bot
+   * back before its next restart).
+   */
+  public stop(queue: GuildQueue): Promise<unknown> {
+    const metadata = (queue.metadata || {}) as QueueMetadata;
+    metadata.autoplay = false;
+    delete metadata.radio;
+    if (!metadata.stay247) return Promise.resolve(queue.delete());
+    // The summary is asked for first, so it says "stopped" and not "queue
+    // finished" (the queue reports itself empty while the music stops).
+    const summary = this.end(queue, "stopped");
+    DiscordPlayerService.getInstance().stopMusic(queue);
+    return summary;
+  }
+
+  /**
    * Playback ended: freeze the panel into a one-line summary. "restarting" is
    * the bot shutting down with the session saved to come back (services/resume).
    */
@@ -577,17 +595,7 @@ export class PlayerPanelService {
         return queue.history.previous().catch(() => undefined);
       case "stop":
         await interaction.deferUpdate();
-        metadata.autoplay = false;
-        delete metadata.radio;
-        if (metadata.stay247) {
-          // 24/7 keeps the bot in the channel: only the music stops. The
-          // summary is asked for first, so it says "stopped" and not "queue
-          // finished" (the queue reports itself empty while the music stops).
-          const summary = this.end(queue, "stopped");
-          DiscordPlayerService.getInstance().stopMusic(queue);
-          return summary;
-        }
-        return queue.delete();
+        return this.stop(queue);
       case "loop": {
         // OFF → TRACK → QUEUE → OFF (AUTOPLAY is our own metadata flag, not a repeat mode here)
         const order: number[] = [QueueRepeatMode.OFF, QueueRepeatMode.TRACK, QueueRepeatMode.QUEUE];

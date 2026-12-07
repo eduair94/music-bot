@@ -476,7 +476,7 @@ export class DashboardSyncService {
         return ok(i18n.__("fleet.bus.previous"), queue);
 
       case "stop":
-        queue.delete();
+        await panel.stop(queue);
         return ok(i18n.__("fleet.bus.stopped"));
 
       case "volume": {

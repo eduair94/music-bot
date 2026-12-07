@@ -1,5 +1,6 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 import { DiscordPlayerService } from "../services/discordPlayer";
+import { PlayerPanelService } from "../services/playerPanel";
 import { logAction } from "../utils/actionLog";
 import { i18n } from "../utils/i18n";
 import { canModifyQueue } from "../utils/queue";
@@ -26,10 +27,10 @@ export default {
 
     const trackTitle = queue.currentTrack?.title;
     
-    // Log the action before deleting
+    // Log the action before the queue goes away
     await logAction(interaction.guild!, interaction.user, "stop", () => trackTitle || i18n.__("actionLog.detail.queue"));
-    
-    queue.delete();
+
+    await PlayerPanelService.getInstance().stop(queue);
     return interaction.editReply({ content: i18n.__mf("stop.result", { author: interaction.user.id }) }).catch(console.error);
   }
 };
