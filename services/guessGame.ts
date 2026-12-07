@@ -23,11 +23,13 @@ import { isButton, registerComponentHandler } from "../structs/componentRouter";
 import { safeText, truncate } from "../utils/format";
 import { localeForGuild } from "../utils/guildLocale";
 import { BotLocale, i18n, runWithLocale } from "../utils/i18n";
-import { serverRuleMessage } from "../utils/serverRules";
+import { isCommandDisabled, serverRuleMessage } from "../utils/serverRules";
 import { ensureAutoplayNext } from "./autoplay";
 import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
+import { withTimeout } from "./growth/logic";
 import { servedByOtherInstance } from "./fleet/dispatcher";
-import { buildChoices, CHOICES_PER_ROUND, displayTitle, pickRoundTracks, PreviewTrack, rankScores, scoreFor, shuffle } from "./guessLogic";
+import { buildChoices, CHOICES_PER_ROUND, displayTitle, pickRoundTracks, PreviewTrack, rankingUpdates, rankScores, scoreFor, shuffle } from "./guessLogic";
+import { rankOf, recordGame } from "./guessRanking";
 import { GuildSettingsService } from "./guildSettings";
 import { stopLiveLyrics } from "./liveLyrics";
 import { PlayerPanelService } from "./playerPanel";
@@ -56,6 +58,9 @@ const FINAL_DELAY_MS = 3_000;
 const START_TIMEOUT_MS = 15_000;
 const EMPTY_GRACE_MS = 6_000;
 const MAX_PLAY_ATTEMPTS = 3;
+/** The ranking write/read at game end never holds the final card longer than this. */
+const RANKING_TIMEOUT_MS = 3_000;
+const SETTINGS_TIMEOUT_MS = 1_500;
 export const MIN_ROUNDS = 3;
 export const MAX_ROUNDS = 15;
 export const DEFAULT_ROUNDS = 5;
@@ -67,7 +72,7 @@ const NO_MENTIONS = { parse: [] as never[] };
 const NUMBER_EMOJI = ["1️⃣", "2️⃣", "3️⃣", "4️⃣"];
 const MEDALS = ["🥇", "🥈", "🥉"];
 
-type EndReason = "finished" | "stopped" | "empty" | "disconnected" | "music" | "error";
+export type EndReason = "finished" | "stopped" | "empty" | "disconnected" | "music" | "error";
 
 interface RoundState {
   index: number;
@@ -163,12 +168,27 @@ function optionLabel(track: PreviewTrack): string {
   return truncate(`${displayTitle(track.title)} — ${track.artist}`, 80);
 }
 
+/** Ranked score lines: medals for 1-3, then `4.`, `5.`… counting from `startRank`. */
+export function formatScoreLines(entries: Array<{ userId: string; points: number; correct: number }>, startRank = 1): string[] {
+  return entries.map((entry, i) => {
+    const rank = startRank + i;
+    const badge = MEDALS[rank - 1] ?? `\`${rank}.\``;
+    return `${badge} ${i18n.__mf("guess.scoreLine", { user: `<@${entry.userId}>`, points: entry.points, correct: entry.correct })}`;
+  });
+}
+
 function scoreLines(game: Game, limit: number): string[] {
-  return rankScores(game.scores)
-    .slice(0, limit)
-    .map((entry, i) =>
-      `${MEDALS[i] ?? `\`${i + 1}.\``} ${i18n.__mf("guess.scoreLine", { user: `<@${entry.userId}>`, points: entry.points, correct: entry.correct })}`
-    );
+  return formatScoreLines(rankScores(game.scores).slice(0, limit));
+}
+
+/** 🔁 Play again: same genre and rounds. Only after a game that ended normally or was stopped. */
+export function playAgainButton(reason: EndReason, genre: GenreKey, rounds: number): ButtonBuilder | null {
+  if (reason !== "finished" && reason !== "stopped") return null;
+  return new ButtonBuilder()
+    .setCustomId(`guessplay:again:${genre}:${rounds}`)
+    .setEmoji("🔁")
+    .setLabel(i18n.__("guess.playAgainButton"))
+    .setStyle(ButtonStyle.Primary);
 }
 
 function renderIntro(game: Game, over = false): ContainerBuilder {
@@ -273,7 +293,14 @@ function endNote(reason: EndReason, by?: string): string | null {
   }
 }
 
-function renderFinal(game: Game, reason: EndReason, by?: string): ContainerBuilder {
+interface FinalExtras {
+  /** The winner's position in this month's server ranking, after this game. */
+  winnerRank?: number | null;
+  /** Show 🔁 Play again (false when the server disabled /guess). */
+  offerAgain?: boolean;
+}
+
+function renderFinal(game: Game, reason: EndReason, by?: string, extras: FinalExtras = {}): ContainerBuilder {
   return runWithLocale(game.locale, () => {
     const ranked = rankScores(game.scores);
     const lines = [`### 🏆 ${i18n.__("guess.finalTitle")}`];
@@ -283,11 +310,17 @@ function renderFinal(game: Game, reason: EndReason, by?: string): ContainerBuild
     if (scores.length) lines.push("", ...scores, "");
     if (ranked[0]) {
       lines.push(`**${i18n.__mf("guess.winner", { user: `<@${ranked[0].userId}>`, points: ranked[0].points })}**`);
+      if (typeof extras.winnerRank === "number") {
+        lines.push(i18n.__mf("guess.winnerRank", { user: `<@${ranked[0].userId}>`, rank: extras.winnerRank }));
+      }
     } else {
       lines.push(i18n.__("guess.noWinner"));
     }
     lines.push(`-# ${i18n.__mf("guess.playAgain", { command: mention("guess", "start") })}`);
-    return new ContainerBuilder().setAccentColor(ACCENT).addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
+    const container = new ContainerBuilder().setAccentColor(ACCENT).addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
+    const again = extras.offerAgain ? playAgainButton(reason, game.genre, game.totalRounds) : null;
+    if (again) container.addActionRowComponents((row) => row.setComponents(again));
+    return container;
   });
 }
 
@@ -520,12 +553,37 @@ async function endGame(game: Game, reason: EndReason, by?: string): Promise<void
       .catch(() => undefined);
   }
 
+  // Ranking and settings lookups run while the queue is handed back; neither can hold the card up.
+  const extras = finalExtras(game, reason);
   await releaseQueue(game).catch((error) => console.warn("[GuessGame] Could not release the queue:", error));
   await pendingReveal;
   await game.textChannel
-    .send({ components: [renderFinal(game, reason, by)], flags: V2, allowedMentions: NO_MENTIONS })
+    .send({ components: [renderFinal(game, reason, by, await extras)], flags: V2, allowedMentions: NO_MENTIONS })
     .catch((error) => console.warn("[GuessGame] Could not post final scores:", (error as Error)?.message ?? error));
   await game.introMessage?.edit({ components: [renderIntro(game, true)], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => undefined);
+}
+
+/**
+ * Save the game to the server ranking (players who scored; the win only for
+ * a finished game) and look up the winner's monthly position. Mongo down or
+ * slow: no rank line, the card still posts.
+ */
+export async function finalExtras(game: Pick<Game, "guildId" | "scores">, reason: EndReason): Promise<FinalExtras> {
+  const updates = rankingUpdates(game.scores, reason === "finished");
+  const rankJob = updates.length
+    ? recordGame(game.guildId, updates)
+        .then(() => rankOf(game.guildId, "month", updates[0].userId))
+        .then((row) => row?.rank ?? null)
+        .catch((error) => {
+          console.warn("[GuessGame] Ranking write failed:", (error as Error)?.message ?? error);
+          return null;
+        })
+    : Promise.resolve(null);
+  const [winnerRank, disabled] = await Promise.all([
+    withTimeout(rankJob, RANKING_TIMEOUT_MS, null),
+    withTimeout(isCommandDisabled(game.guildId, "guess"), SETTINGS_TIMEOUT_MS, true)
+  ]);
+  return { winnerRank, offerAgain: !disabled };
 }
 
 // ------------------------------------------------------------- listeners
