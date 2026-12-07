@@ -25,6 +25,14 @@ function commandNote(e: IBotEventRecord): string {
   return e.refused ? ` — refused (${e.refused})` : "";
 }
 
+/** Where a guess-the-song game was started, in the words people typed or pressed (the bot's GameSource). */
+const GAME_SOURCES: Record<string, string> = {
+  command: "/guess start",
+  panel: "the player panel",
+  again: "Play again",
+  stop: "Stop the music and start the game"
+};
+
 /** What happened to the server: join/leave, quick setup, tips. */
 function guildLabel(e: IBotEventRecord): string {
   switch (e.event) {
@@ -69,7 +77,7 @@ export function summarize(e: IBotEventRecord): GuildEventRow {
         ts,
         kind: "game:start",
         ok: true,
-        summary: `Guess the song started from ${e.source || "?"} · ${e.rounds ?? "?"} rounds of ${e.genre || "?"}`
+        summary: `Guess the song started from ${GAME_SOURCES[e.source ?? ""] ?? (e.source || "?")} · ${e.rounds ?? "?"} rounds of ${e.genre || "?"}`
       };
     default:
       return { ts, kind: `error:${e.scope}`, ok: false, summary: e.message || "Error" };

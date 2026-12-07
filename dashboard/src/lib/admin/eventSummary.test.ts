@@ -86,6 +86,21 @@ describe("summarize: commands the bot turned down", () => {
 describe("summarize: game starts", () => {
   it("shows a guess-the-song start as a game row, not an error", () => {
     const row = summarize({ kind: "game", ts, game: "guess", event: "start", source: "panel", rounds: 5, genre: "top" } as any);
-    expect(row).toMatchObject({ kind: "game:start", ok: true, summary: "Guess the song started from panel · 5 rounds of top" });
+    expect(row).toMatchObject({ kind: "game:start", ok: true, summary: "Guess the song started from the player panel · 5 rounds of top" });
+  });
+
+  it("names where the game was started in the words people pressed or typed", () => {
+    const from = (source?: string) =>
+      summarize({ kind: "game", ts, game: "guess", event: "start", source, rounds: 7, genre: "80s" } as any).summary;
+    expect(from("command")).toBe("Guess the song started from /guess start · 7 rounds of 80s");
+    expect(from("again")).toBe("Guess the song started from Play again · 7 rounds of 80s");
+    expect(from("stop")).toBe("Guess the song started from Stop the music and start the game · 7 rounds of 80s");
+  });
+
+  it("keeps a source it does not know as it is recorded", () => {
+    const from = (source?: string) =>
+      summarize({ kind: "game", ts, game: "guess", event: "start", source, rounds: 7, genre: "80s" } as any).summary;
+    expect(from("later")).toBe("Guess the song started from later · 7 rounds of 80s");
+    expect(from(undefined)).toBe("Guess the song started from ? · 7 rounds of 80s");
   });
 });
