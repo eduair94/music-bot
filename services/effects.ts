@@ -75,13 +75,22 @@ export function bassLevel(queue: GuildQueue): BassLevel {
   return level ?? "off";
 }
 
+/**
+ * Make `filters` the enabled list, in one go. Each change to the list restarts
+ * the stream and waits out the player's buffering window (seconds), so "this
+ * one off, that one on" is sent as the resulting list, never as two changes.
+ * Same list: nothing happens.
+ */
+async function applyFilters(queue: GuildQueue, filters: string[]): Promise<void> {
+  await queue.filters.ffmpeg.setFilters(filters as FilterName[]);
+}
+
 /** Set the bass boost level. Returns whether a level was active before. */
 export async function setBassBoost(queue: GuildQueue, level: BassLevel): Promise<{ wasActive: boolean }> {
   const enabled = enabledFilters(queue);
-  const active = BASS_FILTERS.filter((f) => enabled.includes(f)) as FilterName[];
-  if (active.length) await queue.filters.ffmpeg.toggle(active);
-  if (level !== "off") await queue.filters.ffmpeg.toggle([BASS_PRESETS[level]]);
-  return { wasActive: active.length > 0 };
+  const others = enabled.filter((f) => !BASS_FILTERS.includes(f));
+  await applyFilters(queue, level === "off" ? others : [...others, BASS_PRESETS[level]]);
+  return { wasActive: others.length < enabled.length };
 }
 
 /**
@@ -103,16 +112,17 @@ export async function setEffect(queue: GuildQueue, effect: string, enabled: bool
   const isEnabled = current.includes(filter);
   const shouldEnable = enabled ?? !isEnabled;
 
-  const rival = EXCLUSIVE[effect];
-  if (shouldEnable && rival && current.includes(EFFECT_FILTERS[rival])) {
-    await queue.filters.ffmpeg.toggle([EFFECT_FILTERS[rival]]);
+  if (!shouldEnable) {
+    await applyFilters(queue, current.filter((f) => f !== filter));
+    return false;
   }
-  if (shouldEnable !== isEnabled) await queue.filters.ffmpeg.toggle([filter]);
-  return shouldEnable;
+  const rival = EXCLUSIVE[effect];
+  const kept = rival ? current.filter((f) => f !== EFFECT_FILTERS[rival]) : current;
+  await applyFilters(queue, isEnabled ? kept : [...kept, filter]);
+  return true;
 }
 
 /** Turn every effect off. */
 export async function clearEffects(queue: GuildQueue): Promise<void> {
-  const current = enabledFilters(queue) as FilterName[];
-  if (current.length > 0) await queue.filters.ffmpeg.toggle(current);
+  await applyFilters(queue, []);
 }
