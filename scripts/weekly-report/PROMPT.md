@@ -15,6 +15,12 @@ Inputs (paths are given in the first lines of the user message):
   while a song played, `restart` = a deploy) with the average seconds a song
   had played. Read `removed` and short `emptyChannel` stops next to the
   week's leaves: they are how a first session went wrong.
+  `returning` says whether servers come back: `playedThisWeek` and
+  `playedLastWeek` count servers where someone asked for a song, `cameBack`
+  the ones in both, `firstSeen` the ones with no song in the 30 days of
+  history before this week, and `daysPlayed` on how many days of the week a
+  server played (`1`, `2`, `3+`). A server that played on one day only tried
+  the bot and has not come back yet.
 - `STATE_DIR`: previous weeks' `summary-<week>.json` files, `artifact-url.txt`
   (the report page's link, if it exists) and this run's log.
 - `WEEK`: the ISO week being reported (e.g. 2026-W48 = the last 7 full UTC days).
@@ -70,7 +76,8 @@ Load the `artifact-design` skill, then write one HTML page: title
 2. Uso del bot (servers, active users, plays, commands, errors, joins/leaves)
    with deltas vs last week.
 3. Sitio web (GA4 + Clarity + Search Console).
-4. Embudo (invite clicks → joins → first song → still installed).
+4. Embudo (invite clicks → joins → first song → still installed → came
+   back: `returning`).
 5. Propuestas de mejora (the list above).
 6. Bot lists y otros canales.
 7. Tendencia: a small table or chart from the `summary-*.json` history.

@@ -10,13 +10,37 @@
  * server names only for servers that joined or left in the window.
  */
 /* eslint-disable */
-console.log = console.info = console.warn = console.error; // stdout carries only the JSON
-
 const path = require("path");
 const mongoose = require("mongoose");
 const dist = (p) => require(path.join(process.cwd(), "dist", p));
 
 const DAY = 86_400_000;
+/** How far back the play history goes (models/PlayHistory.ts keeps 30 days). */
+const HISTORY_DAYS = 30;
+
+/**
+ * Servers that came back. `rows` is one per server with the UTC days
+ * ("2026-12-01") on which someone asked it for a song, over the whole play
+ * history; `start` opens the week reported, `prevStart` the one before.
+ * `firstSeen` = played this week and on no earlier day the history still holds.
+ */
+function returningServers(rows, start, prevStart) {
+  const day = (date) => date.toISOString().slice(0, 10);
+  const from = day(start);
+  const prevFrom = day(prevStart);
+  const out = { playedThisWeek: 0, playedLastWeek: 0, cameBack: 0, firstSeen: 0, daysPlayed: { "1": 0, "2": 0, "3+": 0 } };
+  for (const row of rows) {
+    const thisWeek = row.days.filter((d) => d >= from).length;
+    const lastWeek = row.days.some((d) => d >= prevFrom && d < from);
+    if (lastWeek) out.playedLastWeek++;
+    if (!thisWeek) continue;
+    out.playedThisWeek++;
+    if (lastWeek) out.cameBack++;
+    if (thisWeek === row.days.length) out.firstSeen++;
+    out.daysPlayed[thisWeek >= 3 ? "3+" : String(thisWeek)]++;
+  }
+  return out;
+}
 
 async function main() {
   const now = new Date();
@@ -75,6 +99,16 @@ async function main() {
     out.plays = { current: await playsBy(start, end), previous: await playsBy(prevStart, start) };
     out.plays.historyRows = await ph.estimatedDocumentCount();
   } catch (e) { out.errors.push("plays: " + e.message); }
+
+  // Servers that came back: a server counts on each UTC day someone asked it
+  // for a song (autoplay carrying on alone is nobody coming back).
+  try {
+    const rows = await db.collection("playhistory").aggregate([
+      { $match: { playedAt: range(new Date(end.getTime() - HISTORY_DAYS * DAY), end), autoplay: { $ne: true } } },
+      { $group: { _id: "$guildId", days: { $addToSet: { $dateToString: { format: "%Y-%m-%d", date: "$playedAt" } } } } }
+    ]).toArray();
+    out.returning = returningServers(rows, start, prevStart);
+  } catch (e) { out.errors.push("returning: " + e.message); }
 
   // Telemetry events: commands (usage + failures), errors, joins/leaves.
   try {
@@ -148,10 +182,18 @@ async function main() {
   process.stdout.write(JSON.stringify(out));
 }
 
-main()
-  .catch((e) => { process.stdout.write(JSON.stringify({ fatal: e.message })); process.exitCode = 1; })
-  .finally(async () => {
-    try { await mongoose.disconnect(); } catch {}
-    try { await dist("shared/services/redis").closeRedis(); } catch {}
-    setTimeout(() => process.exit(), 500).unref();
-  });
+// Run when executed: the runner pipes this file to `node -`, where it is the
+// "[stdin]" module and not require.main. A test that requires it only gets
+// the pure parts.
+if (require.main === module || module.id === "[stdin]") {
+  console.log = console.info = console.warn = console.error; // stdout carries only the JSON
+  main()
+    .catch((e) => { process.stdout.write(JSON.stringify({ fatal: e.message })); process.exitCode = 1; })
+    .finally(async () => {
+      try { await mongoose.disconnect(); } catch {}
+      try { await dist("shared/services/redis").closeRedis(); } catch {}
+      setTimeout(() => process.exit(), 500).unref();
+    });
+}
+
+module.exports = { returningServers };
