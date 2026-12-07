@@ -680,6 +680,34 @@ describe("a song whose stream failed", () => {
     expect(tracks().map(([event]) => event)).toEqual(["skip", "error"]);
   });
 
+  // A seek or an effect change plays the song again through a new download.
+  // Until that one plays, the player ignores the end of a song.
+  describe("while the song was being replayed for a seek or an effect", () => {
+    it("calls the switch off, so the end of the dead stream moves the queue on", () => {
+      const queue = fakeQueue();
+      const track = song();
+      events.emit("playerStart", queue, track);
+      events.emit("playerError", queue, failure(), track);
+      queue.transitioning = true;
+      queue.dispatcher.audioResource = { ended: true, metadata: track };
+
+      // The player's own repeat of the failure: nothing to report, but the last word before it goes idle.
+      events.emit("error", queue, failure());
+
+      expect(queue.transitioning).toBe(false);
+    });
+
+    it("leaves a switch alone while its stream is alive", () => {
+      const queue = fakeQueue();
+      queue.transitioning = true;
+      queue.dispatcher.audioResource = { ended: false };
+
+      events.emit("error", queue, new Error("voice connection hiccup"));
+
+      expect(queue.transitioning).toBe(true);
+    });
+  });
+
   // The download failed while the bot was still joining the voice channel:
   // the player then refuses the dead stream and leaves the queue waiting.
   describe("before the bot had joined voice", () => {

@@ -179,6 +179,17 @@ function moveOnFromDeadSong(queue: GuildQueue): void {
   dispatcher.audioResource = null;
 }
 
+/**
+ * Call off a seek or effect change whose new download failed. Those play the
+ * song again through a new stream, and until that stream plays the player
+ * ignores the end of a song: left with a dead stream it goes idle and stays
+ * there, the songs behind it waiting. Once the switch is called off, the end
+ * of the dead stream counts and the queue moves on.
+ */
+function abandonDeadReplay(queue: GuildQueue): void {
+  if (queue.isTransitioning() && queue.dispatcher?.audioResource?.ended) queue.setTransitioning(false);
+}
+
 export type PlayErrorCode = "noResults" | "tooLong" | "duplicate" | "queueFull";
 
 /** A user-facing refusal from the play pipeline (mapped to a localized message). */
@@ -544,6 +555,7 @@ export class DiscordPlayerService {
 
     // Error handling
     this.player.events.on("error", (queue: GuildQueue, error: Error) => {
+      abandonDeadReplay(queue);
       // The player repeats a failed stream, already reported as a player error, as queue errors.
       if (this.reportedFailures.get(queue) === error.message) return;
       console.error("[DiscordPlayer] ❌ Queue error:", error);
