@@ -31,11 +31,15 @@ Inputs (paths are given in the first lines of the user message):
   and the clicks and join rates of `channels` alike. The fix (commits
   02a2b97 and b149dcb, `isPersonsClick`) counts only requests a real
   browser makes, and a website button only when it was pressed on the
-  site, once it is deployed. While website clicks are far above GA4's
-  `add_bot_click`, the fix is not live and the difference is programs:
-  report GA4's number for the website, take a channel's clicks as an upper
-  bound, and draw no conclusion about a button or a channel from its
-  clicks or join rate. Joins are real either way.
+  site, once it is deployed. Nothing in the data says whether it is, and
+  GA4's `add_bot_click` misses real presses too (consent refused, ad
+  blockers), so a gap between the two proves nothing by itself; website
+  clicks several times GA4's number are mostly programs. Then report GA4's
+  number for the website, take a channel's clicks as an upper bound, and
+  draw no conclusion about a button or a channel from its clicks or join
+  rate. The number of joins is real either way. The channel or button a
+  join is credited to is not: a join takes the newest click of the half
+  hour before it, and that click can be a program's.
   `returning` says whether servers come back, counted in visits: a visit is
   a run of songs people asked for with less than 8 hours from one to the
   next (an evening that crosses midnight UTC is one visit) and belongs to
