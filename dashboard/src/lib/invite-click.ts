@@ -171,11 +171,14 @@ export function buildInviteClick(req: InviteRequest, id: string, now: number, in
  * listing's raw link): a click for exactly that guild, with the listing's
  * `state` as ref. Null when the add was cancelled (`error`), the guild id is
  * not a snowflake, or the state is not a listing code (see isRedirectStateRef).
- * The OAuth `code` is never read.
+ * Null too when the request comes from this site: Discord returns to the
+ * English address, and a browser in another language then loads the page
+ * again under its own (`/es/invite/added`, same query). That second load is
+ * the same return, not another one. The OAuth `code` is never read.
  */
 export function buildRedirectClick(req: InviteRequest, id: string, now: number): InviteClick | null {
   const sp = req.searchParams;
-  if (first(sp.error)) return null;
+  if (first(sp.error) || isPressOnSite(req.headers)) return null;
   const guildId = first(sp.guild_id)?.trim() ?? "";
   if (!/^\d{17,20}$/.test(guildId)) return null;
   const ref = normalizeRef(first(sp.state));

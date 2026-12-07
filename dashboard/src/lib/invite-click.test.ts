@@ -182,6 +182,18 @@ describe("buildRedirectClick", () => {
     expect(JSON.stringify(c)).not.toContain("abc");
   });
 
+  // Discord returns to the English address; a browser in another language
+  // then loads /es/invite/added with the same query, from the page itself.
+  it("does not count the page loading again in the visitor's language", () => {
+    const searchParams = { guild_id: GUILD, state: "discordlistgg" };
+    const landed = (site: string) => req({ searchParams, headers: { "user-agent": CHROME, "sec-fetch-site": site } });
+
+    expect(buildRedirectClick(landed("cross-site"), "x", NOW)).toMatchObject({ ref: "discordlistgg", guildId: GUILD });
+    expect(buildRedirectClick(landed("none"), "x", NOW)).toMatchObject({ guildId: GUILD });
+    expect(buildRedirectClick(landed("same-origin"), "x", NOW)).toBeNull();
+    expect(buildRedirectClick(landed("same-site"), "x", NOW)).toBeNull();
+  });
+
   it("refuses a bad guild id, a non-listing state or a cancelled add", () => {
     expect(buildRedirectClick(req({ searchParams: { guild_id: "12", state: "discordlistgg" } }), "x", NOW)).toBeNull();
     expect(buildRedirectClick(req({ searchParams: { guild_id: GUILD, state: "u-123456789012345678" } }), "x", NOW)).toBeNull();
