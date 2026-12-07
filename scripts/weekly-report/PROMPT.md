@@ -81,6 +81,14 @@ if `STATE_DIR/artifact-url.txt` exists, publish to that `url` (same link every
 week); otherwise publish a new one with icon `chart` and write the returned
 link to `artifact-url.txt`.
 
+Which publishing tool a session has depends on where it runs. With no
+`Artifact` tool, look for the `mcp__claude-artifacts__*` tools instead: read
+`guide` (topic `pages`), then `get_artifact` with the id at the end of the
+saved link for the current version, and `publish_version` with that `slug`
+and `base_version`. With neither, keep the HTML, write `"published": false`
+in the summary and say so in the #growth message: the 2026-W48 run ended
+that way.
+
 ## 4. Notify
 
 Post one short message to the staff #growth channel: read the webhook from
