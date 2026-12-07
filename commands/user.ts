@@ -7,15 +7,6 @@ import { PatreonService } from "../services/patreon";
 import { i18n } from "../utils/i18n";
 import { premiumFeatureName } from "../utils/premiumFeatures";
 
-interface UserProfile {
-  discordId: string;
-  visibility?: "public" | "private";
-  serverVisibility?: boolean;
-}
-
-// Simple in-memory cache (in production, use database)
-const userProfiles: Map<string, UserProfile> = new Map();
-
 export default {
   data: new SlashCommandBuilder()
     .setName("user")
@@ -29,7 +20,6 @@ export default {
 
   async execute(interaction: ChatInputCommandInteraction) {
     const subcommand = interaction.options.getSubcommand();
-    const userId = interaction.user.id;
 
     switch (subcommand) {
       case "profile": {
@@ -65,61 +55,6 @@ export default {
         }
 
         return interaction.editReply({ embeds: [embed] });
-      }
-
-      case "visibility": {
-        const level = interaction.options.getString("level", true) as "public" | "private";
-        const profile = userProfiles.get(userId) || { discordId: userId };
-        profile.visibility = level;
-        userProfiles.set(userId, profile);
-
-        const embed = new EmbedBuilder()
-          .setTitle("👤 Visibility Updated")
-          .setColor(0x2ecc71)
-          .setDescription(`Profile visibility set to: **${level}**`);
-
-        return interaction.reply({ embeds: [embed] });
-      }
-
-      case "leaderboard": {
-        const visible = interaction.options.getBoolean("visible", true);
-        const profile = userProfiles.get(userId) || { discordId: userId };
-        profile.serverVisibility = visible;
-        userProfiles.set(userId, profile);
-
-        const embed = new EmbedBuilder()
-          .setTitle("📊 Leaderboard Visibility")
-          .setColor(visible ? 0x2ecc71 : 0xe74c3c)
-          .setDescription(visible 
-            ? "You will now appear on server leaderboards."
-            : "You will no longer appear on server leaderboards.");
-
-        return interaction.reply({ embeds: [embed] });
-      }
-
-      case "settings": {
-        const profile = userProfiles.get(userId) || { discordId: userId };
-
-        const embed = new EmbedBuilder()
-          .setTitle("⚙️ Your Settings")
-          .setColor("#3498db")
-          .addFields(
-            { name: "Profile Visibility", value: profile.visibility || "public", inline: true },
-            { name: "Leaderboard", value: profile.serverVisibility !== false ? "Visible" : "Hidden", inline: true }
-          );
-
-        return interaction.reply({ embeds: [embed], ephemeral: true });
-      }
-
-      case "reset": {
-        userProfiles.delete(userId);
-
-        const embed = new EmbedBuilder()
-          .setTitle("🔄 Profile Reset")
-          .setColor(0xf39c12)
-          .setDescription("Your profile has been reset to defaults.");
-
-        return interaction.reply({ embeds: [embed] });
       }
 
       default:
