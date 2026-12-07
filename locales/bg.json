@@ -239,7 +239,6 @@
     "voiceChannel": "гласов канал",
     "playerInitializing": "Музикалният плейър още се зарежда. Опитай отново след няколко секунди.",
     "voiceChannelNotAllowed": "Ботът няма право да свири в този гласов канал. Използвай разрешен канал.",
-    "queueFull": "Опашката е пълна! Позволени са максимум {max} песни.",
     "invalidFileType": "Невалиден тип файл. Поддържани формати: {formats}",
     "fileTooLarge": "Файлът е твърде голям ({size}MB). Максималният размер е {max}MB.",
     "optionToggle": "Вкл. или изкл. (по подразбиране: превключване)",
@@ -1526,7 +1525,6 @@
     "description": "Пусни аудио файл от прикачен файл",
     "optionFile": "Аудио файл за пускане (MP3, WAV, FLAC, M4A, OGG и др.)",
     "optionTitle": "Незадължително собствено заглавие на песента",
-    "cantPlay": "Файлът не може да бъде пуснат: {name}",
     "nowPlayingTitle": "Сега свири файл",
     "addedTitle": "Файлът е добавен към опашката",
     "format": "Формат",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Търси и пусни песен от Spotify",
     "optionQuery": "Име на песен, изпълнител или Spotify линк за търсене",
-    "cantPlayLink": "Не успях да пусна Spotify линка: {query}",
     "playlistFallback": "Spotify плейлист",
     "playlistAdded": "Spotify плейлистът е добавен",
     "songs": "{count} песни",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Сега свири от Spotify",
     "addedTitle": "Добавено към опашката от Spotify",
     "noResults": "Няма резултати в Spotify за: {query}\n\nОпитай:\n• Различни ключови думи\n• Да добавиш името на изпълнителя\n• Директен Spotify линк",
-    "notOnYoutube": "Не е намерено в YouTube: {title} от {artist}",
     "error": {
       "auth": "Тази Spotify песен изисква удостоверяване. Опитай друга песен.",
       "premium": "Тази песен изисква Spotify Premium.",

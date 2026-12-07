@@ -239,7 +239,6 @@
     "voiceChannel": "ses kanalı",
     "playerInitializing": "Müzik çalar hâlâ başlatılıyor. Lütfen birkaç saniye sonra tekrar dene.",
     "voiceChannelNotAllowed": "Botun bu ses kanalında çalmasına izin verilmiyor. Lütfen izin verilen bir kanal kullan.",
-    "queueFull": "Kuyruk dolu! En fazla {max} şarkıya izin veriliyor.",
     "invalidFileType": "Geçersiz dosya türü. Desteklenen formatlar: {formats}",
     "fileTooLarge": "Dosya çok büyük ({size}MB). En fazla {max}MB olabilir.",
     "optionToggle": "Açık veya kapalı (varsayılan: değiştir)",
@@ -1526,7 +1525,6 @@
     "description": "Ekteki bir ses dosyasını çal",
     "optionFile": "Çalınacak ses dosyası (MP3, WAV, FLAC, M4A, OGG vb.)",
     "optionTitle": "Parça için isteğe bağlı özel başlık",
-    "cantPlay": "Dosya çalınamadı: {name}",
     "nowPlayingTitle": "Şimdi Çalan Dosya",
     "addedTitle": "Dosya Sıraya Eklendi",
     "format": "Biçim",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Spotify'da bir şarkı ara ve çal",
     "optionQuery": "Aranacak şarkı adı, sanatçı veya Spotify URL'si",
-    "cantPlayLink": "Spotify bağlantısı oynatılamadı: {query}",
     "playlistFallback": "Spotify Çalma Listesi",
     "playlistAdded": "Spotify Çalma Listesi Eklendi",
     "songs": "{count} şarkı",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Spotify'dan Şimdi Çalıyor",
     "addedTitle": "Spotify'dan Sıraya Eklendi",
     "noResults": "Spotify'da sonuç bulunamadı: {query}\n\nŞunları dene:\n• Farklı anahtar kelimeler\n• Sanatçı adını eklemek\n• Doğrudan Spotify bağlantısı kullanmak",
-    "notOnYoutube": "YouTube'da bulunamadı: {artist} - {title}",
     "error": {
       "auth": "Bu Spotify parçası kimlik doğrulama gerektiriyor. Başka bir parça dene.",
       "premium": "Bu parça Spotify Premium gerektiriyor.",

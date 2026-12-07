@@ -239,7 +239,6 @@
     "voiceChannel": "Sprachkanal",
     "playerInitializing": "Der Musikplayer startet noch. Bitte versuch es in ein paar Sekunden erneut.",
     "voiceChannelNotAllowed": "Der Bot darf in diesem Sprachkanal nicht spielen. Bitte nutze einen erlaubten Kanal.",
-    "queueFull": "Die Warteschlange ist voll! Maximal {max} Songs erlaubt.",
     "invalidFileType": "Ungültiger Dateityp. Unterstützte Formate: {formats}",
     "fileTooLarge": "Die Datei ist zu groß ({size}MB). Maximale Größe: {max}MB.",
     "optionToggle": "An oder aus (Standard: umschalten)",
@@ -1526,7 +1525,6 @@
     "description": "Eine Audiodatei aus einem Anhang abspielen",
     "optionFile": "Abzuspielende Audiodatei (MP3, WAV, FLAC, M4A, OGG usw.)",
     "optionTitle": "Optionaler eigener Titel für den Track",
-    "cantPlay": "Die Datei konnte nicht abgespielt werden: {name}",
     "nowPlayingTitle": "Datei wird abgespielt",
     "addedTitle": "Datei zur Warteschlange hinzugefügt",
     "format": "Format",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Einen Song auf Spotify suchen und abspielen",
     "optionQuery": "Songname, Künstler oder Spotify-URL zum Suchen",
-    "cantPlayLink": "Der Spotify-Link konnte nicht abgespielt werden: {query}",
     "playlistFallback": "Spotify-Playlist",
     "playlistAdded": "Spotify-Playlist hinzugefügt",
     "songs": "{count} Songs",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Läuft gerade von Spotify",
     "addedTitle": "Von Spotify zur Warteschlange hinzugefügt",
     "noResults": "Keine Ergebnisse auf Spotify für: {query}\n\nVersuch es mit:\n• Anderen Suchbegriffen\n• Dem Namen des Künstlers\n• Einem direkten Spotify-Link",
-    "notOnYoutube": "Nicht auf YouTube gefunden: {title} von {artist}",
     "error": {
       "auth": "Dieser Spotify-Track erfordert eine Anmeldung. Versuch einen anderen Track.",
       "premium": "Dieser Track erfordert Spotify Premium.",

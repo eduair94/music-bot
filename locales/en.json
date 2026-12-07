@@ -266,7 +266,6 @@
     "voiceChannel": "voice channel",
     "playerInitializing": "Music player is still initializing. Please try again in a few seconds.",
     "voiceChannelNotAllowed": "The bot is not allowed to play in this voice channel. Please use an allowed channel.",
-    "queueFull": "Queue is full! Maximum {max} songs allowed.",
     "invalidFileType": "Invalid file type. Supported formats: {formats}",
     "fileTooLarge": "File is too large ({size}MB). Maximum size is {max}MB.",
     "optionToggle": "On or off (default: toggle)",
@@ -1718,7 +1717,6 @@
     "description": "Play an audio file from attachment",
     "optionFile": "Audio file to play (MP3, WAV, FLAC, M4A, OGG, etc.)",
     "optionTitle": "Optional custom title for the track",
-    "cantPlay": "Could not play the file: {name}",
     "nowPlayingTitle": "Now Playing File",
     "addedTitle": "File Added to Queue",
     "format": "Format",
@@ -1734,7 +1732,6 @@
   "play_spotify": {
     "description": "Search and play a song from Spotify",
     "optionQuery": "Song name, artist, or Spotify URL to search for",
-    "cantPlayLink": "Could not play the Spotify link: {query}",
     "playlistFallback": "Spotify Playlist",
     "playlistAdded": "Spotify Playlist Added",
     "songs": "{count} songs",
@@ -1743,7 +1740,6 @@
     "nowPlayingTitle": "Now Playing from Spotify",
     "addedTitle": "Added to Queue from Spotify",
     "noResults": "No results found on Spotify for: {query}\n\nTry:\n• Different keywords\n• Adding the artist name\n• Using a direct Spotify link",
-    "notOnYoutube": "Could not find on YouTube: {title} by {artist}",
     "error": {
       "auth": "This Spotify track requires authentication. Try a different track.",
       "premium": "This track requires Spotify Premium.",

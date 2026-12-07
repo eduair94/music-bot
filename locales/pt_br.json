@@ -239,7 +239,6 @@
     "voiceChannel": "canal de voz",
     "playerInitializing": "O player de música ainda está iniciando. Tente de novo em alguns segundos.",
     "voiceChannelNotAllowed": "O bot não tem permissão para tocar neste canal de voz. Use um canal permitido.",
-    "queueFull": "A fila está cheia! Máximo de {max} músicas.",
     "invalidFileType": "Tipo de arquivo inválido. Formatos suportados: {formats}",
     "fileTooLarge": "O arquivo é grande demais ({size}MB). O tamanho máximo é {max}MB.",
     "optionToggle": "Ligar ou desligar (padrão: alternar)",
@@ -1526,7 +1525,6 @@
     "description": "Toque um arquivo de áudio anexado",
     "optionFile": "Arquivo de áudio para tocar (MP3, WAV, FLAC, M4A, OGG, etc.)",
     "optionTitle": "Título personalizado opcional para a música",
-    "cantPlay": "Não foi possível tocar o arquivo: {name}",
     "nowPlayingTitle": "Tocando arquivo agora",
     "addedTitle": "Arquivo adicionado à fila",
     "format": "Formato",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Pesquise e toque uma música do Spotify",
     "optionQuery": "Nome da música, artista ou URL do Spotify para pesquisar",
-    "cantPlayLink": "Não foi possível tocar o link do Spotify: {query}",
     "playlistFallback": "Playlist do Spotify",
     "playlistAdded": "Playlist do Spotify adicionada",
     "songs": "{count} músicas",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Tocando agora do Spotify",
     "addedTitle": "Adicionada à fila do Spotify",
     "noResults": "Nenhum resultado encontrado no Spotify para: {query}\n\nTente:\n• Outras palavras-chave\n• Adicionar o nome do artista\n• Usar um link direto do Spotify",
-    "notOnYoutube": "Não foi possível encontrar no YouTube: {title} de {artist}",
     "error": {
       "auth": "Esta faixa do Spotify exige autenticação. Tente outra faixa.",
       "premium": "Esta faixa exige Spotify Premium.",

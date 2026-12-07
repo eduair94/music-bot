@@ -239,7 +239,6 @@
     "voiceChannel": "语音频道",
     "playerInitializing": "音乐播放器仍在初始化中，请几秒后再试。",
     "voiceChannelNotAllowed": "机器人不允许在这个语音频道播放，请使用允许的频道。",
-    "queueFull": "队列已满！最多允许 {max} 首歌。",
     "invalidFileType": "文件类型无效。支持的格式：{formats}",
     "fileTooLarge": "文件太大（{size}MB）。最大为 {max}MB。",
     "optionToggle": "开启或关闭（默认：切换）",
@@ -1526,7 +1525,6 @@
     "description": "播放附件中的音频文件",
     "optionFile": "要播放的音频文件（MP3、WAV、FLAC、M4A、OGG 等）",
     "optionTitle": "歌曲的自定义标题（可选）",
-    "cantPlay": "无法播放文件：{name}",
     "nowPlayingTitle": "正在播放文件",
     "addedTitle": "文件已加入队列",
     "format": "格式",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "从 Spotify 搜索并播放歌曲",
     "optionQuery": "要搜索的歌曲名、歌手或 Spotify 链接",
-    "cantPlayLink": "无法播放 Spotify 链接：{query}",
     "playlistFallback": "Spotify 歌单",
     "playlistAdded": "已添加 Spotify 歌单",
     "songs": "{count} 首歌曲",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "正在播放 Spotify 歌曲",
     "addedTitle": "已从 Spotify 加入队列",
     "noResults": "在 Spotify 上找不到相关结果：{query}\n\n试试：\n• 换个关键词\n• 加上歌手名字\n• 直接使用 Spotify 链接",
-    "notOnYoutube": "在 YouTube 上找不到：{title} - {artist}",
     "error": {
       "auth": "这首 Spotify 歌曲需要验证身份。请换一首试试。",
       "premium": "这首歌曲需要 Spotify Premium。",

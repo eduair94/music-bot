@@ -239,7 +239,6 @@
     "voiceChannel": "spraakkanaal",
     "playerInitializing": "De muziekspeler wordt nog opgestart. Probeer het over een paar seconden opnieuw.",
     "voiceChannelNotAllowed": "De bot mag niet afspelen in dit spraakkanaal. Gebruik een toegestaan kanaal.",
-    "queueFull": "Wachtrij is vol! Maximaal {max} nummers toegestaan.",
     "invalidFileType": "Ongeldig bestandstype. Ondersteunde formaten: {formats}",
     "fileTooLarge": "Bestand is te groot ({size}MB). Maximale grootte is {max}MB.",
     "optionToggle": "Aan of uit (standaard: omschakelen)",
@@ -1526,7 +1525,6 @@
     "description": "Speel een audiobestand uit een bijlage af",
     "optionFile": "Audiobestand om af te spelen (MP3, WAV, FLAC, M4A, OGG, enz.)",
     "optionTitle": "Optionele eigen titel voor het nummer",
-    "cantPlay": "Kon het bestand niet afspelen: {name}",
     "nowPlayingTitle": "Bestand wordt afgespeeld",
     "addedTitle": "Bestand toegevoegd aan wachtrij",
     "format": "Formaat",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Zoek en speel een nummer van Spotify",
     "optionQuery": "Songtitel, artiest of Spotify-URL om te zoeken",
-    "cantPlayLink": "Kon de Spotify-link niet afspelen: {query}",
     "playlistFallback": "Spotify-playlist",
     "playlistAdded": "Spotify-playlist toegevoegd",
     "songs": "{count} nummers",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Nu aan het spelen via Spotify",
     "addedTitle": "Toegevoegd aan wachtrij via Spotify",
     "noResults": "Geen resultaten gevonden op Spotify voor: {query}\n\nProbeer:\n• Andere zoekwoorden\n• De naam van de artiest toe te voegen\n• Een directe Spotify-link",
-    "notOnYoutube": "Niet gevonden op YouTube: {title} van {artist}",
     "error": {
       "auth": "Dit Spotify-nummer vereist authenticatie. Probeer een ander nummer.",
       "premium": "Dit nummer vereist Spotify Premium.",

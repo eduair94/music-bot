@@ -239,7 +239,6 @@
     "voiceChannel": "語音頻道",
     "playerInitializing": "音樂播放器還在初始化中，請幾秒後再試一次。",
     "voiceChannelNotAllowed": "機器人不允許在這個語音頻道播放，請使用允許的頻道。",
-    "queueFull": "佇列已滿！最多只能有 {max} 首歌。",
     "invalidFileType": "檔案類型無效。支援的格式：{formats}",
     "fileTooLarge": "檔案太大（{size}MB）。上限為 {max}MB。",
     "optionToggle": "開啟或關閉（預設：切換）",
@@ -1526,7 +1525,6 @@
     "description": "播放附件中的音訊檔案",
     "optionFile": "要播放的音訊檔案（MP3、WAV、FLAC、M4A、OGG 等）",
     "optionTitle": "自訂歌曲標題（選填）",
-    "cantPlay": "無法播放檔案：{name}",
     "nowPlayingTitle": "正在播放檔案",
     "addedTitle": "檔案已加入佇列",
     "format": "格式",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "從 Spotify 搜尋並播放歌曲",
     "optionQuery": "要搜尋的歌名、歌手或 Spotify 網址",
-    "cantPlayLink": "無法播放 Spotify 連結：{query}",
     "playlistFallback": "Spotify 播放清單",
     "playlistAdded": "已加入 Spotify 播放清單",
     "songs": "{count} 首歌",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "正在播放 Spotify 歌曲",
     "addedTitle": "已從 Spotify 加入佇列",
     "noResults": "在 Spotify 上找不到結果：{query}\n\n試試看：\n• 換個關鍵字\n• 加上歌手名稱\n• 使用 Spotify 直接連結",
-    "notOnYoutube": "在 YouTube 上找不到：{title} - {artist}",
     "error": {
       "auth": "這首 Spotify 歌曲需要驗證。請試試其他歌曲。",
       "premium": "這首歌需要 Spotify Premium。",

@@ -239,7 +239,6 @@
     "voiceChannel": "голосовой канал",
     "playerInitializing": "Плеер ещё запускается. Попробуй снова через пару секунд.",
     "voiceChannelNotAllowed": "Боту нельзя играть в этом голосовом канале. Используй разрешённый канал.",
-    "queueFull": "Очередь заполнена! Максимум {max} треков.",
     "invalidFileType": "Неподдерживаемый тип файла. Поддерживаемые форматы: {formats}",
     "fileTooLarge": "Файл слишком большой ({size} МБ). Максимальный размер — {max} МБ.",
     "optionToggle": "Вкл. или выкл. (по умолчанию: переключить)",
@@ -1526,7 +1525,6 @@
     "description": "Воспроизвести аудиофайл из вложения",
     "optionFile": "Аудиофайл для воспроизведения (MP3, WAV, FLAC, M4A, OGG и др.)",
     "optionTitle": "Своё название трека (необязательно)",
-    "cantPlay": "Не удалось воспроизвести файл: {name}",
     "nowPlayingTitle": "Сейчас играет файл",
     "addedTitle": "Файл добавлен в очередь",
     "format": "Формат",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Найти и включить песню из Spotify",
     "optionQuery": "Название песни, исполнитель или ссылка Spotify для поиска",
-    "cantPlayLink": "Не удалось воспроизвести ссылку Spotify: {query}",
     "playlistFallback": "Плейлист Spotify",
     "playlistAdded": "Плейлист Spotify добавлен",
     "songs": "Песен: {count}",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Сейчас играет из Spotify",
     "addedTitle": "Добавлено в очередь из Spotify",
     "noResults": "В Spotify ничего не найдено по запросу: {query}\n\nПопробуй:\n• Другие ключевые слова\n• Добавить имя исполнителя\n• Прямую ссылку Spotify",
-    "notOnYoutube": "Не удалось найти на YouTube: {title} — {artist}",
     "error": {
       "auth": "Этот трек Spotify требует авторизации. Попробуй другой трек.",
       "premium": "Для этого трека нужен Spotify Premium.",

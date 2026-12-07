@@ -239,7 +239,6 @@
     "voiceChannel": "kênh thoại",
     "playerInitializing": "Trình phát nhạc vẫn đang khởi động. Vui lòng thử lại sau vài giây.",
     "voiceChannelNotAllowed": "Bot không được phép phát trong kênh thoại này. Vui lòng dùng kênh được cho phép.",
-    "queueFull": "Hàng chờ đã đầy! Tối đa {max} bài.",
     "invalidFileType": "Loại tệp không hợp lệ. Định dạng hỗ trợ: {formats}",
     "fileTooLarge": "Tệp quá lớn ({size}MB). Kích thước tối đa là {max}MB.",
     "optionToggle": "Bật hoặc tắt (mặc định: chuyển đổi)",
@@ -1526,7 +1525,6 @@
     "description": "Phát tệp âm thanh từ tệp đính kèm",
     "optionFile": "Tệp âm thanh để phát (MP3, WAV, FLAC, M4A, OGG, v.v.)",
     "optionTitle": "Tiêu đề tùy chỉnh cho bài (không bắt buộc)",
-    "cantPlay": "Không thể phát tệp: {name}",
     "nowPlayingTitle": "Đang phát tệp",
     "addedTitle": "Đã thêm tệp vào hàng chờ",
     "format": "Định dạng",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Tìm và phát bài hát từ Spotify",
     "optionQuery": "Tên bài hát, nghệ sĩ hoặc URL Spotify để tìm kiếm",
-    "cantPlayLink": "Không thể phát liên kết Spotify: {query}",
     "playlistFallback": "Playlist Spotify",
     "playlistAdded": "Đã thêm playlist Spotify",
     "songs": "{count} bài hát",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Đang phát từ Spotify",
     "addedTitle": "Đã thêm vào hàng chờ từ Spotify",
     "noResults": "Không tìm thấy kết quả trên Spotify cho: {query}\n\nHãy thử:\n• Dùng từ khóa khác\n• Thêm tên nghệ sĩ\n• Dùng liên kết Spotify trực tiếp",
-    "notOnYoutube": "Không tìm thấy trên YouTube: {title} - {artist}",
     "error": {
       "auth": "Bài hát Spotify này yêu cầu xác thực. Hãy thử bài khác.",
       "premium": "Bài hát này yêu cầu Spotify Premium.",

@@ -239,7 +239,6 @@
     "voiceChannel": "hongere reo",
     "playerInitializing": "Kei te whakarite tonu te pūrei waiata. Me ngana anō ā ngā hēkona torutoru.",
     "voiceChannelNotAllowed": "Kāore te bot e whakaaetia ki te pūrei i tēnei hongere reo. Whakamahia tētahi hongere kua whakaaetia.",
-    "queueFull": "Kua kī te rārangi! E {max} ngā waiata mōrahi.",
     "invalidFileType": "He momo kōnae hē. Ngā hōputu e tautokona ana: {formats}",
     "fileTooLarge": "He nui rawa te kōnae ({size}MB). Ko te rahi mōrahi ko {max}MB.",
     "optionToggle": "Kā, weto rānei (taunoa: huri)",
@@ -1526,7 +1525,6 @@
     "description": "Whakatangihia tētahi kōnae oro mai i tētahi āpitihanga",
     "optionFile": "Kōnae oro hei pūrei (MP3, WAV, FLAC, M4A, OGG, me ētahi atu)",
     "optionTitle": "He taitara ritenga kōwhiringa mō te waiata",
-    "cantPlay": "Kāore i taea te pūrei i te kōnae: {name}",
     "nowPlayingTitle": "E Pūrei Ana te Kōnae",
     "addedTitle": "Kua Tāpiritia te Kōnae ki te Rārangi",
     "format": "Hōputu",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Rapua, ka whakatangi i tētahi waiata mai i Spotify",
     "optionQuery": "Ingoa waiata, kaiwaiata, URL Spotify rānei hei rapu",
-    "cantPlayLink": "Kāore i taea te whakatangi i te hononga Spotify: {query}",
     "playlistFallback": "Rārangi Waiata Spotify",
     "playlistAdded": "Kua Tāpiritia te Rārangi Waiata Spotify",
     "songs": "{count} waiata",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "E Tangi Ana Ināianei mai i Spotify",
     "addedTitle": "Kua Tāpiritia ki te Rārangi mai i Spotify",
     "noResults": "Kāore he hua i kitea ki Spotify mō: {query}\n\nNgana:\n• He kupu matua rerekē\n• Te tāpiri i te ingoa o te kaiwaiata\n• Te whakamahi i tētahi hononga Spotify tika",
-    "notOnYoutube": "Kāore i kitea ki YouTube: {title} nā {artist}",
     "error": {
       "auth": "Me whakamotuhēhē tēnei waiata Spotify. Ngana i tētahi atu waiata.",
       "premium": "Me whai Spotify Premium mō tēnei waiata.",

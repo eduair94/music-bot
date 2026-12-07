@@ -239,7 +239,6 @@
     "voiceChannel": "φωνητικό κανάλι",
     "playerInitializing": "Το music player ακόμα ξεκινάει. Δοκίμασε ξανά σε λίγα δευτερόλεπτα.",
     "voiceChannelNotAllowed": "Το bot δεν επιτρέπεται να παίζει σε αυτό το φωνητικό κανάλι. Χρησιμοποίησε ένα επιτρεπόμενο κανάλι.",
-    "queueFull": "Η ουρά είναι γεμάτη! Επιτρέπονται έως {max} τραγούδια.",
     "invalidFileType": "Μη έγκυρος τύπος αρχείου. Υποστηριζόμενες μορφές: {formats}",
     "fileTooLarge": "Το αρχείο είναι πολύ μεγάλο ({size}MB). Μέγιστο μέγεθος: {max}MB.",
     "optionToggle": "Ενεργό ή ανενεργό (προεπιλογή: εναλλαγή)",
@@ -1526,7 +1525,6 @@
     "description": "Παίξε ένα αρχείο ήχου από συνημμένο",
     "optionFile": "Αρχείο ήχου για αναπαραγωγή (MP3, WAV, FLAC, M4A, OGG κ.λπ.)",
     "optionTitle": "Προαιρετικός προσαρμοσμένος τίτλος για το κομμάτι",
-    "cantPlay": "Δεν ήταν δυνατή η αναπαραγωγή του αρχείου: {name}",
     "nowPlayingTitle": "Παίζει τώρα αρχείο",
     "addedTitle": "Το αρχείο προστέθηκε στην ουρά",
     "format": "Μορφή",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Αναζήτησε και παίξε ένα τραγούδι από το Spotify",
     "optionQuery": "Τίτλος τραγουδιού, καλλιτέχνης ή URL του Spotify για αναζήτηση",
-    "cantPlayLink": "Δεν ήταν δυνατή η αναπαραγωγή του συνδέσμου Spotify: {query}",
     "playlistFallback": "Playlist Spotify",
     "playlistAdded": "Η playlist Spotify προστέθηκε",
     "songs": "{count} τραγούδια",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Παίζει τώρα από Spotify",
     "addedTitle": "Προστέθηκε στην ουρά από Spotify",
     "noResults": "Δεν βρέθηκαν αποτελέσματα στο Spotify για: {query}\n\nΔοκίμασε:\n• Διαφορετικές λέξεις-κλειδιά\n• Να προσθέσεις το όνομα του καλλιτέχνη\n• Έναν απευθείας σύνδεσμο Spotify",
-    "notOnYoutube": "Δεν βρέθηκε στο YouTube: {title} από {artist}",
     "error": {
       "auth": "Αυτό το κομμάτι του Spotify απαιτεί έλεγχο ταυτότητας. Δοκίμασε άλλο κομμάτι.",
       "premium": "Αυτό το κομμάτι απαιτεί Spotify Premium.",

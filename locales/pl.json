@@ -246,7 +246,6 @@
     "voiceChannel": "kanał głosowy",
     "playerInitializing": "Odtwarzacz muzyki wciąż się uruchamia. Spróbuj ponownie za kilka sekund.",
     "voiceChannelNotAllowed": "Bot nie może grać na tym kanale głosowym. Użyj dozwolonego kanału.",
-    "queueFull": "Kolejka jest pełna! Maksymalnie {max} utworów.",
     "invalidFileType": "Nieprawidłowy typ pliku. Obsługiwane formaty: {formats}",
     "fileTooLarge": "Plik jest za duży ({size}MB). Maksymalny rozmiar to {max}MB.",
     "optionToggle": "Włącz lub wyłącz (domyślnie: przełącz)",
@@ -1533,7 +1532,6 @@
     "description": "Odtwórz plik audio z załącznika",
     "optionFile": "Plik audio do odtworzenia (MP3, WAV, FLAC, M4A, OGG itp.)",
     "optionTitle": "Opcjonalny własny tytuł utworu",
-    "cantPlay": "Nie udało się odtworzyć pliku: {name}",
     "nowPlayingTitle": "Teraz gra plik",
     "addedTitle": "Plik dodany do kolejki",
     "format": "Format",
@@ -1549,7 +1547,6 @@
   "play_spotify": {
     "description": "Wyszukaj i odtwórz utwór ze Spotify",
     "optionQuery": "Tytuł utworu, wykonawca lub link do Spotify",
-    "cantPlayLink": "Nie udało się odtworzyć linku Spotify: {query}",
     "playlistFallback": "Playlista Spotify",
     "playlistAdded": "Dodano playlistę Spotify",
     "songs": "Utwory: {count}",
@@ -1558,7 +1555,6 @@
     "nowPlayingTitle": "Teraz gra ze Spotify",
     "addedTitle": "Dodano do kolejki ze Spotify",
     "noResults": "Brak wyników na Spotify dla: {query}\n\nSpróbuj:\n• Innych słów kluczowych\n• Dodać nazwę wykonawcy\n• Użyć bezpośredniego linku Spotify",
-    "notOnYoutube": "Nie znaleziono na YouTube: {title} – {artist}",
     "error": {
       "auth": "Ten utwór Spotify wymaga uwierzytelnienia. Spróbuj innego utworu.",
       "premium": "Ten utwór wymaga Spotify Premium.",

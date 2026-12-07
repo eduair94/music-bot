@@ -239,7 +239,6 @@
     "voiceChannel": "음성 채널",
     "playerInitializing": "음악 플레이어를 아직 준비 중이에요. 몇 초 후에 다시 시도해 주세요.",
     "voiceChannelNotAllowed": "봇이 이 음성 채널에서는 재생할 수 없어요. 허용된 채널을 이용해 주세요.",
-    "queueFull": "대기열이 가득 찼어요! 최대 {max}곡까지 가능해요.",
     "invalidFileType": "지원하지 않는 파일 형식이에요. 지원 형식: {formats}",
     "fileTooLarge": "파일이 너무 커요 ({size}MB). 최대 크기는 {max}MB예요.",
     "optionToggle": "켜기 또는 끄기 (기본값: 전환)",
@@ -1526,7 +1525,6 @@
     "description": "첨부된 오디오 파일 재생하기",
     "optionFile": "재생할 오디오 파일 (MP3, WAV, FLAC, M4A, OGG 등)",
     "optionTitle": "곡 제목 직접 지정 (선택)",
-    "cantPlay": "파일을 재생할 수 없어: {name}",
     "nowPlayingTitle": "지금 재생 중인 파일",
     "addedTitle": "파일을 대기열에 추가했어요",
     "format": "형식",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Spotify에서 노래 검색 및 재생하기",
     "optionQuery": "검색할 곡 이름, 아티스트 또는 Spotify URL",
-    "cantPlayLink": "Spotify 링크를 재생할 수 없어요: {query}",
     "playlistFallback": "Spotify 플레이리스트",
     "playlistAdded": "Spotify 플레이리스트를 추가했어요",
     "songs": "{count}곡",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Spotify에서 재생 중",
     "addedTitle": "Spotify에서 대기열에 추가했어요",
     "noResults": "Spotify에서 검색 결과가 없어요: {query}\n\n이렇게 해 보세요:\n• 다른 키워드 사용\n• 아티스트 이름 추가\n• Spotify 링크 직접 사용",
-    "notOnYoutube": "YouTube에서 찾을 수 없어요: {title} - {artist}",
     "error": {
       "auth": "이 Spotify 트랙은 인증이 필요해요. 다른 트랙을 시도해 주세요.",
       "premium": "이 트랙은 Spotify Premium이 필요해요.",

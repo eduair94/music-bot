@@ -240,7 +240,6 @@
     "voiceChannel": "canal vocal",
     "playerInitializing": "Playerul de muzică încă se inițializează. Încearcă din nou în câteva secunde.",
     "voiceChannelNotAllowed": "Botul nu are voie să cânte în acest canal vocal. Folosește un canal permis.",
-    "queueFull": "Coada e plină! Sunt permise maximum {max} melodii.",
     "invalidFileType": "Tip de fișier invalid. Formate acceptate: {formats}",
     "fileTooLarge": "Fișierul e prea mare ({size}MB). Dimensiunea maximă este {max}MB.",
     "optionToggle": "Activat sau dezactivat (implicit: comută)",
@@ -1527,7 +1526,6 @@
     "description": "Redă un fișier audio din atașament",
     "optionFile": "Fișierul audio de redat (MP3, WAV, FLAC, M4A, OGG etc.)",
     "optionTitle": "Titlu personalizat opțional pentru piesă",
-    "cantPlay": "Nu am putut reda fișierul: {name}",
     "nowPlayingTitle": "Se redă fișierul",
     "addedTitle": "Fișier adăugat în coadă",
     "format": "Format",
@@ -1543,7 +1541,6 @@
   "play_spotify": {
     "description": "Caută și redă o melodie de pe Spotify",
     "optionQuery": "Numele piesei, artistul sau URL-ul Spotify de căutat",
-    "cantPlayLink": "Nu am putut reda linkul Spotify: {query}",
     "playlistFallback": "Playlist Spotify",
     "playlistAdded": "Playlist Spotify adăugat",
     "songs": "{count} piese",
@@ -1552,7 +1549,6 @@
     "nowPlayingTitle": "Se redă acum de pe Spotify",
     "addedTitle": "Adăugat în coadă de pe Spotify",
     "noResults": "Niciun rezultat pe Spotify pentru: {query}\n\nÎncearcă:\n• Alte cuvinte cheie\n• Să adaugi numele artistului\n• Un link Spotify direct",
-    "notOnYoutube": "Nu am găsit pe YouTube: {title} de {artist}",
     "error": {
       "auth": "Această piesă Spotify necesită autentificare. Încearcă altă piesă.",
       "premium": "Această piesă necesită Spotify Premium.",

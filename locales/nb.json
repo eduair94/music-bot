@@ -239,7 +239,6 @@
     "voiceChannel": "talekanal",
     "playerInitializing": "Musikkspilleren starter fortsatt opp. Prøv igjen om noen sekunder.",
     "voiceChannelNotAllowed": "Boten har ikke lov til å spille i denne talekanalen. Bruk en tillatt kanal.",
-    "queueFull": "Køen er full! Maks {max} sanger er tillatt.",
     "invalidFileType": "Ugyldig filtype. Støttede formater: {formats}",
     "fileTooLarge": "Filen er for stor ({size}MB). Maks størrelse er {max}MB.",
     "optionToggle": "På eller av (standard: veksle)",
@@ -1526,7 +1525,6 @@
     "description": "Spill av en lydfil fra et vedlegg",
     "optionFile": "Lydfil som skal spilles (MP3, WAV, FLAC, M4A, OGG osv.)",
     "optionTitle": "Valgfri egen tittel for sporet",
-    "cantPlay": "Kunne ikke spille av filen: {name}",
     "nowPlayingTitle": "Spiller fil nå",
     "addedTitle": "Fil lagt til i køen",
     "format": "Format",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Søk etter og spill av en sang fra Spotify",
     "optionQuery": "Sangnavn, artist eller Spotify-URL å søke etter",
-    "cantPlayLink": "Kunne ikke spille av Spotify-lenken: {query}",
     "playlistFallback": "Spotify-spilleliste",
     "playlistAdded": "Spotify-spilleliste lagt til",
     "songs": "{count} sanger",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Spilles nå fra Spotify",
     "addedTitle": "Lagt til i køen fra Spotify",
     "noResults": "Fant ingen resultater på Spotify for: {query}\n\nPrøv:\n• Andre søkeord\n• Å legge til artistnavnet\n• En direkte Spotify-lenke",
-    "notOnYoutube": "Fant ikke på YouTube: {title} av {artist}",
     "error": {
       "auth": "Dette Spotify-sporet krever autentisering. Prøv et annet spor.",
       "premium": "Dette sporet krever Spotify Premium.",

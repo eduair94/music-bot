@@ -239,7 +239,6 @@
     "voiceChannel": "voice channel",
     "playerInitializing": "Pemutar musik masih disiapkan. Coba lagi dalam beberapa detik ya.",
     "voiceChannelNotAllowed": "Bot tidak diizinkan memutar di voice channel ini. Gunakan channel yang diizinkan.",
-    "queueFull": "Antrean penuh! Maksimal {max} lagu.",
     "invalidFileType": "Jenis file tidak valid. Format yang didukung: {formats}",
     "fileTooLarge": "File terlalu besar ({size}MB). Ukuran maksimal {max}MB.",
     "optionToggle": "Nyala atau mati (default: bergantian)",
@@ -1526,7 +1525,6 @@
     "description": "Putar file audio dari lampiran",
     "optionFile": "File audio yang mau diputar (MP3, WAV, FLAC, M4A, OGG, dll.)",
     "optionTitle": "Judul kustom untuk lagu (opsional)",
-    "cantPlay": "Tidak bisa memutar file: {name}",
     "nowPlayingTitle": "Sedang Memutar File",
     "addedTitle": "File Ditambahkan ke Antrean",
     "format": "Format",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Cari dan putar lagu dari Spotify",
     "optionQuery": "Judul lagu, artis, atau URL Spotify yang ingin dicari",
-    "cantPlayLink": "Gagal memutar link Spotify: {query}",
     "playlistFallback": "Playlist Spotify",
     "playlistAdded": "Playlist Spotify Ditambahkan",
     "songs": "{count} lagu",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Sedang Diputar dari Spotify",
     "addedTitle": "Ditambahkan ke Antrean dari Spotify",
     "noResults": "Tidak ada hasil di Spotify untuk: {query}\n\nCoba:\n• Kata kunci lain\n• Tambahkan nama artis\n• Gunakan link Spotify langsung",
-    "notOnYoutube": "Tidak ditemukan di YouTube: {title} oleh {artist}",
     "error": {
       "auth": "Lagu Spotify ini memerlukan autentikasi. Coba lagu lain.",
       "premium": "Lagu ini memerlukan Spotify Premium.",

@@ -305,7 +305,6 @@
     "voiceChannel": "canal de voz",
     "playerInitializing": "El reproductor de música aún se está iniciando. Inténtalo de nuevo en unos segundos.",
     "voiceChannelNotAllowed": "El bot no tiene permitido reproducir en este canal de voz. Usa un canal permitido.",
-    "queueFull": "¡La cola está llena! Máximo {max} canciones.",
     "invalidFileType": "Tipo de archivo no válido. Formatos compatibles: {formats}",
     "fileTooLarge": "El archivo es demasiado grande ({size}MB). El tamaño máximo es {max}MB.",
     "optionToggle": "Activar o desactivar (por defecto: alternar)",
@@ -1526,7 +1525,6 @@
     "description": "Reproduce un archivo de audio adjunto",
     "optionFile": "Archivo de audio a reproducir (MP3, WAV, FLAC, M4A, OGG, etc.)",
     "optionTitle": "Título personalizado opcional para la canción",
-    "cantPlay": "No se pudo reproducir el archivo: {name}",
     "nowPlayingTitle": "Reproduciendo archivo",
     "addedTitle": "Archivo añadido a la cola",
     "format": "Formato",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Busca y reproduce una canción de Spotify",
     "optionQuery": "Nombre de la canción, artista o URL de Spotify a buscar",
-    "cantPlayLink": "No se pudo reproducir el enlace de Spotify: {query}",
     "playlistFallback": "Playlist de Spotify",
     "playlistAdded": "Playlist de Spotify añadida",
     "songs": "{count} canciones",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Reproduciendo ahora desde Spotify",
     "addedTitle": "Añadido a la cola desde Spotify",
     "noResults": "No se encontraron resultados en Spotify para: {query}\n\nPrueba:\n• Otras palabras clave\n• Añadir el nombre del artista\n• Usar un enlace directo de Spotify",
-    "notOnYoutube": "No se encontró en YouTube: {title} de {artist}",
     "error": {
       "auth": "Esta canción de Spotify requiere autenticación. Prueba con otra.",
       "premium": "Esta canción requiere Spotify Premium.",

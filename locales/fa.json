@@ -238,7 +238,6 @@
     "voiceChannel": "کانال صوتی",
     "playerInitializing": "پخش‌کننده موسیقی هنوز در حال راه‌اندازی است. لطفاً چند ثانیه دیگر دوباره امتحان کن.",
     "voiceChannelNotAllowed": "ربات اجازه پخش در این کانال صوتی را ندارد. لطفاً از یک کانال مجاز استفاده کن.",
-    "queueFull": "صف پر است! حداکثر {max} آهنگ مجاز است.",
     "invalidFileType": "نوع فایل نامعتبر است. فرمت‌های پشتیبانی‌شده: {formats}",
     "fileTooLarge": "فایل خیلی بزرگ است ({size}MB). حداکثر حجم {max}MB است.",
     "optionToggle": "روشن یا خاموش (پیش‌فرض: تغییر وضعیت)",
@@ -1526,7 +1525,6 @@
     "description": "پخش یک فایل صوتی از پیوست",
     "optionFile": "فایل صوتی برای پخش (MP3، WAV، FLAC، M4A، OGG و...)",
     "optionTitle": "عنوان دلخواه برای آهنگ (اختیاری)",
-    "cantPlay": "پخش فایل ممکن نشد: {name}",
     "nowPlayingTitle": "در حال پخش فایل",
     "addedTitle": "فایل به صف اضافه شد",
     "format": "فرمت",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "جستجو و پخش آهنگ از Spotify",
     "optionQuery": "نام آهنگ، خواننده یا لینک Spotify برای جستجو",
-    "cantPlayLink": "پخش لینک Spotify ممکن نشد: {query}",
     "playlistFallback": "پلی‌لیست Spotify",
     "playlistAdded": "پلی‌لیست Spotify اضافه شد",
     "songs": "{count} آهنگ",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "در حال پخش از Spotify",
     "addedTitle": "از Spotify به صف اضافه شد",
     "noResults": "نتیجه‌ای در Spotify برای {query} پیدا نشد\n\nامتحان کن:\n• کلمات کلیدی دیگر\n• اضافه کردن نام خواننده\n• استفاده از لینک مستقیم Spotify",
-    "notOnYoutube": "در YouTube پیدا نشد: {title} از {artist}",
     "error": {
       "auth": "این آهنگ Spotify نیاز به احراز هویت دارد. آهنگ دیگری را امتحان کن.",
       "premium": "این آهنگ به Spotify Premium نیاز دارد.",

@@ -239,7 +239,6 @@
     "voiceChannel": "hlasový kanál",
     "playerInitializing": "Hudební přehrávač se ještě spouští. Zkus to prosím znovu za pár sekund.",
     "voiceChannelNotAllowed": "Bot nesmí hrát v tomto hlasovém kanálu. Použij prosím povolený kanál.",
-    "queueFull": "Fronta je plná! Maximálně {max} skladeb.",
     "invalidFileType": "Neplatný typ souboru. Podporované formáty: {formats}",
     "fileTooLarge": "Soubor je příliš velký ({size} MB). Maximální velikost je {max} MB.",
     "optionToggle": "Zapnout nebo vypnout (výchozí: přepnout)",
@@ -1526,7 +1525,6 @@
     "description": "Přehraj zvukový soubor z přílohy",
     "optionFile": "Zvukový soubor k přehrání (MP3, WAV, FLAC, M4A, OGG atd.)",
     "optionTitle": "Volitelný vlastní název skladby",
-    "cantPlay": "Soubor nelze přehrát: {name}",
     "nowPlayingTitle": "Právě hraje soubor",
     "addedTitle": "Soubor přidán do fronty",
     "format": "Formát",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Vyhledej a přehraj skladbu ze Spotify",
     "optionQuery": "Název skladby, interpret nebo Spotify URL k vyhledání",
-    "cantPlayLink": "Spotify odkaz se nepodařilo přehrát: {query}",
     "playlistFallback": "Spotify playlist",
     "playlistAdded": "Spotify playlist přidán",
     "songs": "Skladeb: {count}",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Právě hraje ze Spotify",
     "addedTitle": "Přidáno do fronty ze Spotify",
     "noResults": "Na Spotify nebyly nalezeny žádné výsledky pro: {query}\n\nZkus:\n• Jiná klíčová slova\n• Přidat jméno interpreta\n• Použít přímý odkaz na Spotify",
-    "notOnYoutube": "Na YouTube nenalezeno: {title} od {artist}",
     "error": {
       "auth": "Tato skladba na Spotify vyžaduje ověření. Zkus jinou skladbu.",
       "premium": "Tato skladba vyžaduje Spotify Premium.",

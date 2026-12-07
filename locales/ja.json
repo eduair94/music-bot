@@ -239,7 +239,6 @@
     "voiceChannel": "ボイスチャンネル",
     "playerInitializing": "音楽プレイヤーを準備中です。数秒後にもう一度試してね。",
     "voiceChannelNotAllowed": "このボイスチャンネルではBotが再生できません。許可されたチャンネルを使ってね。",
-    "queueFull": "キューがいっぱいです！最大{max}曲までだよ。",
     "invalidFileType": "無効なファイル形式です。対応形式: {formats}",
     "fileTooLarge": "ファイルが大きすぎます（{size}MB）。最大サイズは{max}MBだよ。",
     "optionToggle": "オンまたはオフ（デフォルト: 切り替え）",
@@ -1526,7 +1525,6 @@
     "description": "添付した音声ファイルを再生",
     "optionFile": "再生する音声ファイル（MP3、WAV、FLAC、M4A、OGGなど）",
     "optionTitle": "曲のカスタムタイトル（任意）",
-    "cantPlay": "ファイルを再生できませんでした：{name}",
     "nowPlayingTitle": "ファイルを再生中",
     "addedTitle": "ファイルをキューに追加しました",
     "format": "形式",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Spotifyで曲を検索して再生",
     "optionQuery": "検索する曲名、アーティスト、またはSpotifyのURL",
-    "cantPlayLink": "Spotifyのリンクを再生できませんでした: {query}",
     "playlistFallback": "Spotifyプレイリスト",
     "playlistAdded": "Spotifyプレイリストを追加しました",
     "songs": "{count}曲",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Spotifyから再生中",
     "addedTitle": "Spotifyからキューに追加しました",
     "noResults": "Spotifyで見つかりませんでした: {query}\n\n試してみて:\n• 別のキーワード\n• アーティスト名を追加\n• Spotifyの直接リンクを使う",
-    "notOnYoutube": "YouTubeで見つかりませんでした: {title} - {artist}",
     "error": {
       "auth": "このSpotifyトラックは認証が必要です。別のトラックを試してください。",
       "premium": "このトラックにはSpotify Premiumが必要です。",

@@ -239,7 +239,6 @@
     "voiceChannel": "röstkanal",
     "playerInitializing": "Musikspelaren startar fortfarande. Försök igen om några sekunder.",
     "voiceChannelNotAllowed": "Boten får inte spela i den här röstkanalen. Använd en tillåten kanal.",
-    "queueFull": "Kön är full! Max {max} låtar tillåtna.",
     "invalidFileType": "Ogiltig filtyp. Format som stöds: {formats}",
     "fileTooLarge": "Filen är för stor ({size}MB). Maxstorleken är {max}MB.",
     "optionToggle": "På eller av (standard: växla)",
@@ -1526,7 +1525,6 @@
     "description": "Spela upp en ljudfil från en bilaga",
     "optionFile": "Ljudfil att spela (MP3, WAV, FLAC, M4A, OGG osv.)",
     "optionTitle": "Valfri egen titel för spåret",
-    "cantPlay": "Kunde inte spela filen: {name}",
     "nowPlayingTitle": "Spelar fil nu",
     "addedTitle": "Fil tillagd i kön",
     "format": "Format",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "Sök och spela en låt från Spotify",
     "optionQuery": "Låtnamn, artist eller Spotify-URL att söka efter",
-    "cantPlayLink": "Kunde inte spela Spotify-länken: {query}",
     "playlistFallback": "Spotify-spellista",
     "playlistAdded": "Spotify-spellista tillagd",
     "songs": "{count} låtar",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "Spelas nu från Spotify",
     "addedTitle": "Tillagd i kön från Spotify",
     "noResults": "Inga resultat på Spotify för: {query}\n\nTesta:\n• Andra sökord\n• Att lägga till artistnamnet\n• En direktlänk till Spotify",
-    "notOnYoutube": "Kunde inte hitta på YouTube: {title} av {artist}",
     "error": {
       "auth": "Det här Spotify-spåret kräver autentisering. Testa ett annat spår.",
       "premium": "Det här spåret kräver Spotify Premium.",

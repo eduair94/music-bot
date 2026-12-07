@@ -239,7 +239,6 @@
     "voiceChannel": "ช่องเสียง",
     "playerInitializing": "เครื่องเล่นเพลงกำลังเริ่มต้นอยู่ ลองใหม่อีกครั้งในอีกไม่กี่วินาทีนะ",
     "voiceChannelNotAllowed": "บอทไม่ได้รับอนุญาตให้เล่นในช่องเสียงนี้ กรุณาใช้ช่องที่อนุญาต",
-    "queueFull": "คิวเต็มแล้ว! เพิ่มได้สูงสุด {max} เพลง",
     "invalidFileType": "ประเภทไฟล์ไม่ถูกต้อง รูปแบบที่รองรับ: {formats}",
     "fileTooLarge": "ไฟล์ใหญ่เกินไป ({size}MB) ขนาดสูงสุดคือ {max}MB",
     "optionToggle": "เปิดหรือปิด (ค่าเริ่มต้น: สลับ)",
@@ -1526,7 +1525,6 @@
     "description": "เล่นไฟล์เสียงจากไฟล์แนบ",
     "optionFile": "ไฟล์เสียงที่จะเล่น (MP3, WAV, FLAC, M4A, OGG ฯลฯ)",
     "optionTitle": "ชื่อเพลงที่กำหนดเอง (ไม่บังคับ)",
-    "cantPlay": "ไม่สามารถเล่นไฟล์ได้: {name}",
     "nowPlayingTitle": "กำลังเล่นไฟล์",
     "addedTitle": "เพิ่มไฟล์ลงคิวแล้ว",
     "format": "รูปแบบ",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "ค้นหาและเล่นเพลงจาก Spotify",
     "optionQuery": "ชื่อเพลง ศิลปิน หรือ URL ของ Spotify ที่ต้องการค้นหา",
-    "cantPlayLink": "เล่นลิงก์ Spotify ไม่ได้: {query}",
     "playlistFallback": "เพลย์ลิสต์ Spotify",
     "playlistAdded": "เพิ่มเพลย์ลิสต์ Spotify แล้ว",
     "songs": "{count} เพลง",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "กำลังเล่นจาก Spotify",
     "addedTitle": "เพิ่มลงคิวจาก Spotify แล้ว",
     "noResults": "ไม่พบผลลัพธ์บน Spotify สำหรับ: {query}\n\nลอง:\n• ใช้คำค้นหาอื่น\n• เพิ่มชื่อศิลปิน\n• ใช้ลิงก์ Spotify โดยตรง",
-    "notOnYoutube": "ไม่พบบน YouTube: {title} โดย {artist}",
     "error": {
       "auth": "เพลง Spotify นี้ต้องยืนยันตัวตน ลองเพลงอื่นดูนะ",
       "premium": "เพลงนี้ต้องใช้ Spotify Premium",

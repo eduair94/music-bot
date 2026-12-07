@@ -239,7 +239,6 @@
     "voiceChannel": "قناة صوتية",
     "playerInitializing": "مشغل الموسيقى لا يزال قيد التشغيل. حاول مرة أخرى بعد بضع ثوانٍ.",
     "voiceChannelNotAllowed": "غير مسموح للبوت بالتشغيل في هذه القناة الصوتية. استخدم قناة مسموحًا بها.",
-    "queueFull": "قائمة الانتظار ممتلئة! الحد الأقصى {max} أغنية.",
     "invalidFileType": "نوع الملف غير صالح. الصيغ المدعومة: {formats}",
     "fileTooLarge": "الملف كبير جدًا ({size}MB). الحد الأقصى {max}MB.",
     "optionToggle": "تشغيل أو إيقاف (الافتراضي: تبديل)",
@@ -1526,7 +1525,6 @@
     "description": "شغّل ملفًا صوتيًا من مرفق",
     "optionFile": "الملف الصوتي المراد تشغيله (MP3، WAV، FLAC، M4A، OGG، إلخ)",
     "optionTitle": "عنوان مخصص اختياري للمقطع",
-    "cantPlay": "تعذّر تشغيل الملف: {name}",
     "nowPlayingTitle": "يتم تشغيل الملف الآن",
     "addedTitle": "تمت إضافة الملف إلى قائمة الانتظار",
     "format": "الصيغة",
@@ -1542,7 +1540,6 @@
   "play_spotify": {
     "description": "ابحث عن أغنية من Spotify وشغّلها",
     "optionQuery": "اسم الأغنية أو الفنان أو رابط Spotify للبحث عنه",
-    "cantPlayLink": "تعذّر تشغيل رابط Spotify: {query}",
     "playlistFallback": "قائمة تشغيل Spotify",
     "playlistAdded": "تمت إضافة قائمة تشغيل Spotify",
     "songs": "{count} أغنية",
@@ -1551,7 +1548,6 @@
     "nowPlayingTitle": "يتم التشغيل الآن من Spotify",
     "addedTitle": "تمت الإضافة إلى قائمة الانتظار من Spotify",
     "noResults": "لا توجد نتائج على Spotify لـ: {query}\n\nجرّب:\n• كلمات بحث مختلفة\n• إضافة اسم الفنان\n• استخدام رابط Spotify مباشر",
-    "notOnYoutube": "تعذّر العثور على YouTube على: {title} - {artist}",
     "error": {
       "auth": "هذا المقطع من Spotify يتطلب تسجيل الدخول. جرّب مقطعًا آخر.",
       "premium": "هذا المقطع يتطلب Spotify Premium.",

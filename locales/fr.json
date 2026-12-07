@@ -239,7 +239,6 @@
     "voiceChannel": "salon vocal",
     "playerInitializing": "Le lecteur de musique est encore en cours d'initialisation. Réessaie dans quelques secondes.",
     "voiceChannelNotAllowed": "Le bot n'est pas autorisé à jouer dans ce salon vocal. Utilise un salon autorisé.",
-    "queueFull": "La file est pleine ! {max} morceaux maximum.",
     "invalidFileType": "Type de fichier invalide. Formats pris en charge : {formats}",
     "fileTooLarge": "Le fichier est trop volumineux ({size} Mo). Taille maximale : {max} Mo.",
     "optionToggle": "Activer ou désactiver (par défaut : basculer)",
@@ -1528,7 +1527,6 @@
     "description": "Lire un fichier audio en pièce jointe",
     "optionFile": "Fichier audio à lire (MP3, WAV, FLAC, M4A, OGG, etc.)",
     "optionTitle": "Titre personnalisé du morceau (facultatif)",
-    "cantPlay": "Impossible de lire le fichier : {name}",
     "nowPlayingTitle": "Lecture du fichier en cours",
     "addedTitle": "Fichier ajouté à la file",
     "format": "Format",
@@ -1544,7 +1542,6 @@
   "play_spotify": {
     "description": "Rechercher et lire un titre depuis Spotify",
     "optionQuery": "Titre, artiste ou URL Spotify à rechercher",
-    "cantPlayLink": "Impossible de lire le lien Spotify : {query}",
     "playlistFallback": "Playlist Spotify",
     "playlistAdded": "Playlist Spotify ajoutée",
     "songs": "{count} titres",
@@ -1553,7 +1550,6 @@
     "nowPlayingTitle": "En cours de lecture depuis Spotify",
     "addedTitle": "Ajouté à la file depuis Spotify",
     "noResults": "Aucun résultat sur Spotify pour : {query}\n\nEssaie :\n• D'autres mots-clés\n• D'ajouter le nom de l'artiste\n• Un lien Spotify direct",
-    "notOnYoutube": "Introuvable sur YouTube : {title} par {artist}",
     "error": {
       "auth": "Ce titre Spotify nécessite une authentification. Essaie un autre titre.",
       "premium": "Ce titre nécessite Spotify Premium.",
