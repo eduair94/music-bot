@@ -16,7 +16,8 @@ import {
   type GrowthDigestInput,
   isoWeekKey,
   lookAtNotes,
-  postGrowthDigest
+  postGrowthDigest,
+  tipsFilters
 } from "../../services/growth/digest";
 import type { AcquisitionRow } from "../../shared/growthReport";
 
@@ -380,5 +381,15 @@ describe("tips and early leaves", () => {
     expect(stats.current.leftWithinHour).toBe(1);
     expect(stats.previous.leftWithinHour).toBe(2);
     expect(field(input, "Left within 1 h")?.value).toBe(`1${formatDelta(1, 2)}`);
+  });
+});
+
+describe("tipsFilters", () => {
+  it("counts follows by when their tip was shown, so a week never passes 100%", () => {
+    const from = new Date("2026-11-23T00:00:00Z");
+    const to = new Date("2026-11-30T00:00:00Z");
+    const { shown, followed } = tipsFilters(from, to);
+    expect(shown).toEqual({ kind: "guild", event: "tip_shown", ts: { $gte: from, $lt: to } });
+    expect(followed).toEqual({ kind: "guild", event: "tip_followed", shownAt: { $gte: from, $lt: to } });
   });
 });

@@ -126,6 +126,8 @@ export function guildEvent(p: {
   preset?: string;
   /** Tip events only (`tip_shown` / `tip_followed`): the feature the tip taught. */
   feature?: string;
+  /** `tip_followed` only: when the tip it answers was shown. */
+  shownAt?: Date;
   now?: Date;
 }): GuildBotEvent {
   const ev: GuildBotEvent = {
@@ -138,6 +140,7 @@ export function guildEvent(p: {
   };
   if (p.preset) ev.preset = p.preset;
   if (p.feature) ev.feature = p.feature;
+  if (p.shownAt) ev.shownAt = p.shownAt;
   return ev;
 }
 

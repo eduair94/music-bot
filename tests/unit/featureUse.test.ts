@@ -76,6 +76,7 @@ describe("noteFeatureUse", () => {
     await noteFeatureUse(guild, "lyrics", NOW, deps);
     expect(events).toHaveLength(1);
     expect(events[0]).toMatchObject({ kind: "guild", event: "tip_followed", feature: "lyrics", guildId: "g1" });
+    expect((events[0] as any).shownAt).toEqual(new Date(NOW - 1000));
     expect(redis.strings.has("tips:pending:g1:lyrics")).toBe(false);
     await noteFeatureUse(guild, "lyrics", NOW + 1, deps);
     expect(events).toHaveLength(1);

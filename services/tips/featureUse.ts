@@ -62,7 +62,9 @@ export async function noteFeatureUse(
     await redis.hset(featuresKey(guild.id), feature, now);
     const pending = await redis.getdel(tipPendingKey(guild.id, feature));
     if (pending !== null) {
-      record(guildEvent({ guildId: guild.id, event: "tip_followed", name: guild.name, memberCount: guild.memberCount, feature }));
+      const shownMs = Number(pending);
+      const shownAt = Number.isFinite(shownMs) && shownMs > 0 ? new Date(shownMs) : undefined;
+      record(guildEvent({ guildId: guild.id, event: "tip_followed", name: guild.name, memberCount: guild.memberCount, feature, shownAt }));
     }
   })();
   await withTimeout(work, REDIS_TIMEOUT_MS, undefined);

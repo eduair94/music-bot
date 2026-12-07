@@ -42,6 +42,8 @@ const botEventSchema = new Schema<IBotEventRecord>(
     preset: String,
     // guild tip_shown / tip_followed
     feature: String,
+    // guild tip_followed: when the tip was shown
+    shownAt: Date,
     // error
     scope: String,
     message: String,

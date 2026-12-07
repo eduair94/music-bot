@@ -883,6 +883,8 @@ export interface GuildBotEvent {
   preset?: string;
   /** `tip_shown` / `tip_followed` only: the feature the tip taught ("lyrics" | "radio" | "guess" | "panel"). */
   feature?: string;
+  /** `tip_followed` only: when the tip was shown, so follow-through is counted per week of tips. */
+  shownAt?: Date;
 }
 
 export interface ErrorBotEvent {
@@ -923,6 +925,7 @@ export interface IBotEventRecord {
   memberCount?: number;
   preset?: string;
   feature?: string;
+  shownAt?: Date;
   scope?: string;
   message?: string;
   stack?: string;

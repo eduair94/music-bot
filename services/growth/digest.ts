@@ -594,13 +594,24 @@ async function readFeedback(since: Date): Promise<DigestFeedback[] | null> {
 }
 
 /** Tips shown and followed in [from, to); null when Mongo is unavailable. */
+/**
+ * Tips shown in the window, and follows of those same tips (by `shownAt`, not
+ * by when the follow happened), so a follow of last week's tip never lifts
+ * this week's rate past 100%.
+ */
+export function tipsFilters(from: Date, to: Date) {
+  const range = { $gte: from, $lt: to };
+  return {
+    shown: { kind: "guild", event: "tip_shown", ts: range },
+    followed: { kind: "guild", event: "tip_followed", shownAt: range }
+  };
+}
+
 async function readTips(from: Date, to: Date): Promise<{ shown: number; followed: number } | null> {
   try {
-    const count = (event: string) =>
-      BotEvent.countDocuments({ kind: "guild", event, ts: { $gte: from, $lt: to } })
-        .maxTimeMS(MONGO_TIMEOUT_MS)
-        .exec();
-    const both = Promise.all([count("tip_shown"), count("tip_followed")]).then(([shown, followed]) => ({ shown, followed }));
+    const filters = tipsFilters(from, to);
+    const count = (filter: object) => BotEvent.countDocuments(filter).maxTimeMS(MONGO_TIMEOUT_MS).exec();
+    const both = Promise.all([count(filters.shown), count(filters.followed)]).then(([shown, followed]) => ({ shown, followed }));
     return await withTimeout(both, MONGO_TIMEOUT_MS + 1000, null);
   } catch (error) {
     warn("digest tips unavailable", error);

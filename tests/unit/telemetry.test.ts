@@ -148,6 +148,12 @@ describe("events", () => {
     expect(guildEvent({ guildId: "g", event: "join", name: "N", memberCount: 5 })).not.toHaveProperty("feature");
   });
 
+  it("carries when the tip was shown on tip_followed", () => {
+    const shownAt = new Date("2026-12-01T10:00:00Z");
+    expect(guildEvent({ guildId: "g", event: "tip_followed", name: "N", memberCount: 5, feature: "radio", shownAt })).toMatchObject({ shownAt });
+    expect(guildEvent({ guildId: "g", event: "tip_shown", name: "N", memberCount: 5, feature: "radio" })).not.toHaveProperty("shownAt");
+  });
+
   it("truncates stacks and falls back to a message", () => {
     const err = new Error("x");
     err.stack = "s".repeat(5000);
