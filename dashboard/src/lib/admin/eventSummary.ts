@@ -48,6 +48,13 @@ export function summarize(e: IBotEventRecord): GuildEventRow {
         kind: `guild:${e.event}`,
         summary: guildLabel(e)
       };
+    case "game":
+      return {
+        ts,
+        kind: "game:start",
+        ok: true,
+        summary: `Guess the song started from ${e.source || "?"} · ${e.rounds ?? "?"} rounds of ${e.genre || "?"}`
+      };
     default:
       return { ts, kind: `error:${e.scope}`, ok: false, summary: e.message || "Error" };
   }

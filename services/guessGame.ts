@@ -893,6 +893,8 @@ export function buildLeaderboard(
 
 /** /guess leaderboard */
 export async function showLeaderboard(interaction: ChatInputCommandInteraction<"cached">, period: GuessPeriod): Promise<unknown> {
+  // Acknowledge first: a slow Mongo must not run past Discord's 3-second deadline.
+  await interaction.deferReply();
   const data = await withTimeout(
     Promise.all([topScores(interaction.guildId, period, LEADERBOARD_SIZE), rankOf(interaction.guildId, period, interaction.user.id)]).catch(
       (error) => {
@@ -903,9 +905,9 @@ export async function showLeaderboard(interaction: ChatInputCommandInteraction<"
     RANKING_TIMEOUT_MS,
     null
   );
-  if (!data) return interaction.reply({ content: `⚠️ ${i18n.__("guess.leaderboardUnavailable")}`, flags: EPHEMERAL });
+  if (!data) return interaction.editReply({ content: `⚠️ ${i18n.__("guess.leaderboardUnavailable")}` });
   const [rows, caller] = data;
-  return interaction.reply({
+  return interaction.editReply({
     components: [buildLeaderboard(rows, period, caller, interaction.user.id)],
     flags: V2,
     allowedMentions: NO_MENTIONS
@@ -932,7 +934,10 @@ registerComponentHandler("guessplay", async (interaction, args) => {
   if (!isButton(interaction) || !interaction.inCachedGuild()) return;
   // Same server rules as /guess: blacklist, allowed channels, disabled command.
   const refused = await serverRuleMessage(interaction, "guess");
-  if (refused) return interaction.reply({ content: refused, flags: EPHEMERAL });
+  if (refused) {
+    noteRefusal(interaction, "serverRule");
+    return interaction.reply({ content: refused, flags: EPHEMERAL });
+  }
   const play = parsePlayCustomId(args);
   if (!play) return interaction.reply({ content: `🏁 ${i18n.__("guess.gameOver")}`, flags: EPHEMERAL });
   return startGame(interaction, play.rounds, play.genre, play.source);

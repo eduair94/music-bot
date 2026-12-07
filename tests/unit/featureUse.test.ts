@@ -111,3 +111,10 @@ describe("featureForComponent: start-a-game buttons", () => {
     expect(featureForComponent("guessplay:again:80s:7")).toBe("guess");
   });
 });
+
+describe("featureForCommand: guess leaderboard", () => {
+  it("does not count viewing the ranking as playing", () => {
+    expect(featureForCommand("guess", "leaderboard")).toBeNull();
+    expect(featureForCommand("guess", "start")).toBe("guess");
+  });
+});

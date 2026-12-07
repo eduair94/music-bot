@@ -817,7 +817,8 @@ export class Bot {
 
     try {
       await found.handler(interaction, found.args);
-      const feature = featureForComponent(interaction.customId);
+      // A press the handler refused (not in voice, game already running...) is not feature use.
+      const feature = takeRefusal(interaction) ? null : featureForComponent(interaction.customId);
       if (feature && interaction.guild) void noteFeatureUse(interaction.guild, feature);
     } catch (error) {
       console.error(`[Bot] Component "${interaction.customId}" failed:`, error);

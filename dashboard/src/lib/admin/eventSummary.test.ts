@@ -21,3 +21,10 @@ describe("summarize", () => {
     ).toBe("Song · youtube — stopped after 1:35 (emptyChannel)");
   });
 });
+
+describe("summarize: game starts", () => {
+  it("shows a guess-the-song start as a game row, not an error", () => {
+    const row = summarize({ kind: "game", ts, game: "guess", event: "start", source: "panel", rounds: 5, genre: "top" } as any);
+    expect(row).toMatchObject({ kind: "game:start", ok: true, summary: "Guess the song started from panel · 5 rounds of top" });
+  });
+});
