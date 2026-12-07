@@ -15,6 +15,7 @@ import { type ComponentInteraction, registerComponentHandler } from "../../struc
 import { localeForGuild } from "../../utils/guildLocale";
 import { type BotLocale, i18n, runWithLocale } from "../../utils/i18n";
 import { addClip, sendWithClipFallback } from "../clipMedia";
+import { scheduleDelete } from "../expiringPosts";
 import type { QueueMetadata } from "../discordPlayer";
 import { withTimeout } from "../growth/logic";
 import { claimSessionPost, hasSessionPost, releaseSessionPost, sessionTrackCount, writableChannel } from "../growth/nudge";
@@ -149,7 +150,7 @@ export async function maybeTip(queue: GuildQueue, overrides: Partial<TipDeps> = 
       await withTimeout(deps.redis.del(cooldownKey), TIMEOUT_MS, 0);
       throw error;
     }
-    setTimeout(() => void sent?.delete?.().catch(() => undefined), TIP_TTL_MS).unref?.();
+    void scheduleDelete(sent, TIP_TTL_MS);
 
     await Promise.all([
       withTimeout(deps.redis.hincrby(tipCountKey(guild.id), feature, 1), TIMEOUT_MS, 0),

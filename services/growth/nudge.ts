@@ -8,6 +8,7 @@ import { localeForGuild } from "../../utils/guildLocale";
 import { i18n, runWithLocale } from "../../utils/i18n";
 import { isLinked } from "../../utils/instance";
 import type { QueueMetadata } from "../discordPlayer";
+import { scheduleDelete } from "../expiringPosts";
 import { GuildSettingsService } from "../guildSettings";
 import { NUDGE_COOLDOWN_S, NUDGE_TTL_MS, nudgeEligible, nudgeKey, withTimeout } from "./logic";
 
@@ -131,7 +132,7 @@ export async function maybeShareNudge(queue: GuildQueue): Promise<void> {
       flags: MessageFlags.IsComponentsV2,
       allowedMentions: { parse: [] }
     });
-    setTimeout(() => void sent?.delete?.().catch(() => undefined), NUDGE_TTL_MS).unref();
+    void scheduleDelete(sent, NUDGE_TTL_MS);
     console.log(`[Growth] Share nudge posted in ${queue.guild.name} (${guildId}) after ${tracksPlayed} songs`);
   } catch (error) {
     console.warn(`[Growth] Share nudge failed for ${guildId}:`, (error as Error)?.message ?? error);

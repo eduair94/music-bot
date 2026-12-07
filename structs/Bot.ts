@@ -227,6 +227,12 @@ export class Bot {
       if (await isRedisAvailable()) {
         await syncGuildPresence(this.client);
         console.log("✅ Redis sync completed");
+        // Tips and nudges posted before a restart still get deleted on time.
+        void import("../services/expiringPosts").then(({ sweepExpiringPosts }) =>
+          sweepExpiringPosts(this.client.user!.id, {
+            deleteMessage: (channelId, messageId) => this.client.rest.delete(Routes.channelMessage(channelId, messageId))
+          })
+        ).catch((error) => console.warn("[Bot] Expiring posts sweep failed:", error?.message ?? error));
         void this.publishFleetPresence();
 
         // Dashboard edits apply at once: drop a server's cached settings when they change.
