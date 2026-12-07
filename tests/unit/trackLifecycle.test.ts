@@ -256,6 +256,49 @@ describe("why a session ended", () => {
   });
 });
 
+// discord.js tears the voice connection down when the bot is kicked, without
+// the voice state update the player goes by: the player hears of nothing.
+describe("the bot is removed from a server", () => {
+  beforeEach(() => record.mockClear());
+  afterEach(() => {
+    delete service.player.nodes;
+  });
+
+  /** The player's queues, with `queue` as the one of server g1. */
+  const sessions = (queue?: any) => {
+    service.player.nodes = { get: (id: string) => (queue && id === queue.guild.id ? queue : undefined) };
+  };
+
+  it("ends the session there: the song is recorded as stopped, with the time it played", () => {
+    vi.useFakeTimers();
+    try {
+      const queue = fakeQueue();
+      queue.delete = vi.fn(() => events.emit("queueDelete", queue));
+      sessions(queue);
+      events.emit("playerStart", queue, song());
+      vi.advanceTimersByTime(40_000);
+      // The server's channels are forgotten before the bot hears it was removed.
+      queue.guild.members.me.voice = { channel: null };
+      queue.channel = null;
+
+      service.onRemovedFromGuild("g1");
+
+      expect(queue.delete).toHaveBeenCalledTimes(1);
+      expect(recorded().filter((e) => e.event === "stop").map((e) => [e.reason, e.playedMs])).toEqual([["removed", 40_000]]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("has nothing to end where no music was playing", () => {
+    sessions();
+
+    service.onRemovedFromGuild("g1");
+
+    expect(recorded()).toEqual([]);
+  });
+});
+
 // "Previous" plays the song before over the one playing: the player starts it
 // and reports no end for the song it cut.
 describe("a song another one is played over", () => {

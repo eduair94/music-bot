@@ -193,6 +193,7 @@ export class Bot {
 
     this.client.on(Events.GuildDelete, async (guild) => {
       console.log(`[Bot] Left guild: ${guild.name} (${guild.id})`);
+      DiscordPlayerService.getInstance().onRemovedFromGuild(guild.id);
       if (isLinked) return this.reportLinked("stats");
       try {
         if (isPrimary) await removeBotFromGuild(guild.id);

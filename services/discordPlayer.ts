@@ -700,7 +700,7 @@ export class DiscordPlayerService {
    * count that time, which playerFinish never will. Once per song. A session
    * saved for after a restart reports "restart" whatever tore the queue down.
    */
-  private recordStopped(queue: GuildQueue, reason: "stopped" | "emptyChannel" | "disconnect"): void {
+  private recordStopped(queue: GuildQueue, reason: ReturnType<typeof stopReason> | "removed"): void {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
     const open = metadata?.openTrack;
     if (!metadata || !open) return;
@@ -708,6 +708,20 @@ export class DiscordPlayerService {
     const played = playedSoFar(open);
     this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
     this.creditPlayed(queue, played);
+  }
+
+  /**
+   * The bot is no longer in a server (kicked, banned, the server deleted).
+   * discord.js tears the voice connection down without the voice state
+   * update the player goes by, so the player hears of nothing: the song
+   * would stay "playing" with no end record and the queue would stay
+   * cached. The session ends here, the song recorded as stopped.
+   */
+  public onRemovedFromGuild(guildId: string): void {
+    const queue = this.getQueue(guildId);
+    if (!queue) return;
+    this.recordStopped(queue, "removed");
+    queue.delete();
   }
 
   /**
