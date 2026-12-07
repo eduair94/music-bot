@@ -2299,6 +2299,12 @@
       "title": "Pronto quando você quiser",
       "body": "Nada tocou aqui ainda. Entre em um canal de voz e digite {play} com o nome de uma música, um link ou uma playlist, ou inicie {radio} para música sem parar.",
       "hint": "Admins: ⚡ A Configuração rápida escolhe boas configurações em um clique. Travou? Pergunte no nosso servidor de suporte."
+    },
+    "returning": {
+      "title": "De volta para mais uma rodada?",
+      "bodySong": "A última música por aqui: {song}. Entre em um canal de voz e continue de onde parou com {play}, ou inicie {radio} e a música segue sozinha.",
+      "body": "Entre em um canal de voz e continue de onde parou com {play}, ou inicie {radio} e a música segue sozinha.",
+      "hint": "Quer jogar? {guess} toca prévias de 30 segundos e quem está na call escolhe a música."
     }
   },
   "setup": {

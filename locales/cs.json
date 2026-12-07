@@ -2299,6 +2299,12 @@
       "title": "Připraveno, až budeš ty",
       "body": "Zatím se tu nic nehrálo. Připoj se do hlasového kanálu a napiš {play} s názvem písničky, odkazem nebo playlistem, nebo spusť {radio} pro nonstop hudbu.",
       "hint": "Admini: ⚡ Rychlé nastavení vybere dobrá nastavení jedním kliknutím. Nevíš si rady? Zeptej se na našem support serveru."
+    },
+    "returning": {
+      "title": "Zpátky pro další kolo?",
+      "bodySong": "Naposledy jsi tu poslouchal: {song}. Připoj se do hlasového kanálu a naváž tam, kde jsi skončil, pomocí {play}, nebo spusť {radio} a hudba bude hrát sama od sebe.",
+      "body": "Připoj se do hlasového kanálu a naváž tam, kde jsi skončil, pomocí {play}, nebo spusť {radio} a hudba bude hrát sama od sebe.",
+      "hint": "Máš chuť na hru? {guess} přehrává 30sekundové ukázky a všichni v hlasovém kanálu hádají písničku."
     }
   },
   "setup": {

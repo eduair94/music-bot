@@ -2301,6 +2301,12 @@
       "title": "Prêt quand tu l'es",
       "body": "Rien n'a encore été joué ici. Rejoins un salon vocal et tape {play} avec le nom d'une chanson, un lien ou une playlist, ou lance {radio} pour de la musique non-stop.",
       "hint": "Admins : ⚡ La configuration rapide choisit les bons paramètres en un clic. Bloqué ? Demande sur notre serveur de support."
+    },
+    "returning": {
+      "title": "De retour pour un tour ?",
+      "bodySong": "Dernier titre écouté ici : {song}. Rejoins un salon vocal et reprends là où tu t'étais arrêté avec {play}, ou lance {radio} et la musique continue toute seule.",
+      "body": "Rejoins un salon vocal et reprends là où tu t'étais arrêté avec {play}, ou lance {radio} et la musique continue toute seule.",
+      "hint": "Envie d'un jeu ? {guess} joue des extraits de 30 secondes et tout le monde en vocal choisit la chanson."
     }
   },
   "setup": {

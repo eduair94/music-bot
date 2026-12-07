@@ -2299,6 +2299,12 @@
       "title": "Klaar wanneer jij het bent",
       "body": "Hier is nog niets afgespeeld. Ga in een spraakkanaal en typ {play} met een songtitel, een link of een playlist, of start {radio} voor non-stop muziek.",
       "hint": "Admins: ⚡ Snelle setup kiest met één klik goede instellingen. Kom je er niet uit? Vraag het in onze supportserver."
+    },
+    "returning": {
+      "title": "Weer terug voor nog een ronde?",
+      "bodySong": "Laatste nummer hier: {song}. Ga naar een spraakkanaal en pak het weer op met {play}, of start {radio} en de muziek blijft vanzelf doorgaan.",
+      "body": "Ga naar een spraakkanaal en pak het weer op met {play}, of start {radio} en de muziek blijft vanzelf doorgaan.",
+      "hint": "Zin in een spelletje? {guess} speelt previews van 30 seconden af en iedereen in het spraakkanaal kiest het nummer."
     }
   },
   "setup": {

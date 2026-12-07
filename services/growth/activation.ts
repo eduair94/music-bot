@@ -1,27 +1,34 @@
-import { ButtonBuilder, ButtonStyle, type Client, ContainerBuilder } from "discord.js";
+import { ButtonBuilder, ButtonStyle, type Client, ContainerBuilder, type Guild } from "discord.js";
 import { GuildAcquisition, type IGuildAcquisition } from "../../models/GuildAcquisition";
+import { PlayHistory } from "../../models/PlayHistory";
 import { pseudoClientId, sendGaEvents } from "../../shared/gaMeasurement";
 import { SUPPORT_INVITE_URL } from "../../shared/links";
 import { mention } from "../../structs/commandRegistry";
+import { safeText } from "../../utils/format";
 import { localeForGuild } from "../../utils/guildLocale";
 import { i18n, runWithLocale } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
 import { addClip, sendWithClipFallback } from "../clipMedia";
 import { DatabaseService } from "../database";
 import { pickChannel } from "../welcome";
-import { activationNudgeEligible, activationNudgeWindow } from "./logic";
+import { activationNudgeEligible, activationNudgeWindow, returnNudgeEligible, returnNudgeWindow } from "./logic";
 
 /**
- * Activation nudge: a server that added Bypass 24-72 h ago and never played a
- * song gets ONE short "ready when you are" card (how to start, Quick setup,
- * help), in the same channel the welcome card picks. Primary only, hourly,
- * claimed in Mongo (`activationNudgeAt`) before posting so it never repeats.
- * Never pings. Whether it works: rows with firstPlayAt > activationNudgeAt.
+ * Two one-time cards for new servers, in the channel the welcome card picks.
+ * Primary only, hourly, claimed in Mongo before posting so they never repeat.
+ * Never ping.
+ *
+ * - Activation nudge: added Bypass 24-72 h ago and never played a song: "ready
+ *   when you are" (how to start, Quick setup, help). Claim `activationNudgeAt`;
+ *   whether it works: rows with firstPlayAt > activationNudgeAt.
+ * - Return nudge: first song 48-96 h ago and nothing since that first session:
+ *   "back for another round?" with the last song played there, /play, /radio
+ *   and /guess. Claim `returnNudgeAt`; whether it works: plays after it.
  */
 
 const SWEEP_MS = 60 * 60 * 1000;
 const FIRST_SWEEP_MS = 5 * 60 * 1000;
-/** Upper bound per sweep, so a backlog never floods Discord. */
+/** Upper bound per sweep and card, so a backlog never floods Discord. */
 const MAX_PER_SWEEP = 20;
 
 let started = false;
@@ -43,6 +50,58 @@ export function buildActivationNudge(withClip = true): ContainerBuilder {
     );
 }
 
+/** The "come back" card; `song` is the last song a member asked for there (null: none known). */
+export function buildReturnNudge(song: string | null, withClip = true): ContainerBuilder {
+  const commands = { play: mention("play"), radio: mention("radio") };
+  const text = [
+    `### 🎶 ${i18n.__("growth.returning.title")}`,
+    song
+      ? i18n.__mf("growth.returning.bodySong", { ...commands, song: `**${safeText(song, 100)}**` })
+      : i18n.__mf("growth.returning.body", commands),
+    `-# ${i18n.__mf("growth.returning.hint", { guess: mention("guess", "start") })}`
+  ].join("\n");
+  const container = new ContainerBuilder().setAccentColor(0xf8aa2a).addTextDisplayComponents((t) => t.setContent(text));
+  if (withClip) addClip(container, "guess");
+  return container.addActionRowComponents((row) =>
+    row.setComponents(
+      new ButtonBuilder().setCustomId("help:open").setEmoji("📖").setLabel(i18n.__("welcome.commands")).setStyle(ButtonStyle.Primary),
+      new ButtonBuilder().setURL(SUPPORT_INVITE_URL).setEmoji("💬").setLabel(i18n.__("welcome.support")).setStyle(ButtonStyle.Link)
+    )
+  );
+}
+
+interface OneTimeCard {
+  /** Acquisition field that marks the card as posted; claimed before posting. */
+  claimField: "activationNudgeAt" | "returnNudgeAt";
+  /** Extra condition the claim re-checks, so a change since the read stops the post. */
+  claimAlso?: Record<string, unknown>;
+  build: (withClip: boolean) => ContainerBuilder;
+  gaEvent: string;
+  label: string;
+}
+
+/** Claim the card for this server, then post it. True when this process posted it. */
+async function postOnce(guild: Guild, row: IGuildAcquisition, card: OneTimeCard, now: number): Promise<boolean> {
+  const channel = pickChannel(guild);
+  if (!channel) return false;
+  // Claim first: two primaries (deploy overlap) never double-post.
+  const claim = await GuildAcquisition.updateOne(
+    { guildId: row.guildId, [card.claimField]: { $exists: false }, ...card.claimAlso },
+    { $set: { [card.claimField]: new Date(now) } }
+  );
+  if (claim.modifiedCount !== 1) return false;
+  try {
+    const locale = await localeForGuild(guild);
+    await sendWithClipFallback(channel, (withClip) => runWithLocale(locale, () => card.build(withClip)));
+    console.log(`[Growth] ${card.label} posted in ${guild.name} (${guild.id}) #${channel.name}`);
+    await sendGaEvents({ clientId: pseudoClientId(`guild.${guild.id}`) }, [{ name: card.gaEvent, params: { source: row.ref } }]);
+    return true;
+  } catch (error) {
+    console.warn(`[Growth] ${card.label} failed for ${guild.id}:`, (error as Error)?.message ?? error);
+    return false;
+  }
+}
+
 /** One pass: remind every eligible quiet server the primary is in. Returns how many were reminded. */
 export async function sweepActivationNudges(client: Client, now = Date.now()): Promise<number> {
   if (!isPrimary || !DatabaseService.getInstance().isConnected()) return 0;
@@ -62,23 +121,56 @@ export async function sweepActivationNudges(client: Client, now = Date.now()): P
     if (!activationNudgeEligible(row, now)) continue;
     const guild = client.guilds.cache.get(row.guildId);
     if (!guild) continue;
-    const channel = pickChannel(guild);
-    if (!channel) continue;
-    // Claim first: two primaries (deploy overlap) or a song arriving meanwhile never double-post.
-    const claim = await GuildAcquisition.updateOne(
-      { guildId: row.guildId, activationNudgeAt: { $exists: false }, firstPlayAt: { $exists: false } },
-      { $set: { activationNudgeAt: new Date(now) } }
-    );
-    if (claim.modifiedCount !== 1) continue;
-    try {
-      const locale = await localeForGuild(guild);
-      await sendWithClipFallback(channel, (withClip) => runWithLocale(locale, () => buildActivationNudge(withClip)));
-      sent++;
-      console.log(`[Growth] Activation nudge posted in ${guild.name} (${guild.id}) #${channel.name}`);
-      await sendGaEvents({ clientId: pseudoClientId(`guild.${guild.id}`) }, [{ name: "activation_nudge", params: { source: row.ref } }]);
-    } catch (error) {
-      console.warn(`[Growth] Activation nudge failed for ${guild.id}:`, (error as Error)?.message ?? error);
-    }
+    const posted = await postOnce(guild, row, {
+      claimField: "activationNudgeAt",
+      // A song arriving meanwhile stops the reminder.
+      claimAlso: { firstPlayAt: { $exists: false } },
+      build: (withClip) => buildActivationNudge(withClip),
+      gaEvent: "activation_nudge",
+      label: "Activation nudge"
+    }, now);
+    if (posted) sent++;
+  }
+  return sent;
+}
+
+/** The latest song played in a server (autoplay included when `requestedOnly` is false). */
+async function latestPlay(guildId: string, requestedOnly: boolean): Promise<{ playedAt: Date; title: string } | null> {
+  const filter = requestedOnly ? { guildId, autoplay: false } : { guildId };
+  const [row] = await PlayHistory.find(filter, { _id: 0, playedAt: 1, title: 1 })
+    .sort({ playedAt: -1 })
+    .limit(1)
+    .lean<{ playedAt: Date; title: string }[]>();
+  return row ?? null;
+}
+
+/** One pass: invite back every server that played once and stopped. Returns how many got the card. */
+export async function sweepReturnNudges(client: Client, now = Date.now()): Promise<number> {
+  if (!isPrimary || !DatabaseService.getInstance().isConnected()) return 0;
+  const { firstPlayAfter, firstPlayBefore } = returnNudgeWindow(now);
+  const rows = await GuildAcquisition.find({
+    firstPlayAt: { $gte: firstPlayAfter, $lte: firstPlayBefore },
+    leftAt: { $exists: false },
+    returnNudgeAt: { $exists: false },
+    backfilled: { $ne: true }
+  })
+    .limit(MAX_PER_SWEEP)
+    .lean<IGuildAcquisition[]>();
+
+  let sent = 0;
+  for (const row of rows) {
+    const guild = client.guilds.cache.get(row.guildId);
+    if (!guild) continue;
+    const last = await latestPlay(row.guildId, false);
+    if (!returnNudgeEligible(row, last?.playedAt, now)) continue;
+    const song = (await latestPlay(row.guildId, true))?.title ?? null;
+    const posted = await postOnce(guild, row, {
+      claimField: "returnNudgeAt",
+      build: (withClip) => buildReturnNudge(song, withClip),
+      gaEvent: "return_nudge",
+      label: "Return nudge"
+    }, now);
+    if (posted) sent++;
   }
   return sent;
 }
@@ -87,9 +179,11 @@ export async function sweepActivationNudges(client: Client, now = Date.now()): P
 export function startActivationNudges(client: Client): void {
   if (!isPrimary || started) return;
   started = true;
-  const tick = () =>
+  const tick = () => {
     void sweepActivationNudges(client).catch((error) => console.warn("[Growth] Activation sweep failed:", (error as Error)?.message ?? error));
+    void sweepReturnNudges(client).catch((error) => console.warn("[Growth] Return sweep failed:", (error as Error)?.message ?? error));
+  };
   setTimeout(tick, FIRST_SWEEP_MS).unref();
   setInterval(tick, SWEEP_MS).unref();
-  console.log("[Growth] Activation nudges on: hourly, servers quiet 24-72 h after joining");
+  console.log("[Growth] Activation nudges on: hourly, servers quiet 24-72 h after joining or 48-96 h after one session");
 }

@@ -2306,6 +2306,12 @@
       "title": "Gotowy, kiedy ty jesteś",
       "body": "Nic tu jeszcze nie grało. Dołącz do kanału głosowego i wpisz {play} z nazwą utworu, linkiem lub playlistą albo włącz {radio}, żeby muzyka grała bez przerwy.",
       "hint": "Admini: ⚡ Szybka konfiguracja ustawi dobre opcje jednym kliknięciem. Utknąłeś? Zapytaj na naszym serwerze wsparcia."
+    },
+    "returning": {
+      "title": "Wracasz na kolejną rundę?",
+      "bodySong": "Ostatnia piosenka tutaj: {song}. Dołącz do kanału głosowego i wróć do słuchania z {play} albo uruchom {radio}, a muzyka będzie grać dalej sama.",
+      "body": "Dołącz do kanału głosowego i wróć do słuchania z {play} albo uruchom {radio}, a muzyka będzie grać dalej sama.",
+      "hint": "Masz ochotę na grę? {guess} odtwarza 30-sekundowe podglądy, a osoby na kanale głosowym wybierają piosenkę."
     }
   },
   "setup": {

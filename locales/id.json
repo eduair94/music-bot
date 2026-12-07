@@ -2299,6 +2299,12 @@
       "title": "Siap kapan pun kamu siap",
       "body": "Belum ada yang diputar di sini. Masuk ke voice channel dan ketik {play} dengan judul lagu, link, atau playlist, atau mulai {radio} untuk musik non-stop.",
       "hint": "Admin: ⚡ Setup cepat memilih pengaturan terbaik dalam satu klik. Bingung? Tanyakan di server support kami."
+    },
+    "returning": {
+      "title": "Kembali lagi untuk putaran berikutnya?",
+      "bodySong": "Lagu terakhir di sini: {song}. Masuk ke voice channel dan lanjutkan dari situ dengan {play}, atau mulai {radio} dan musiknya akan terus berjalan sendiri.",
+      "body": "Masuk ke voice channel dan lanjutkan dari situ dengan {play}, atau mulai {radio} dan musiknya akan terus berjalan sendiri.",
+      "hint": "Mau main tebak-tebakan? {guess} memutar cuplikan 30 detik dan semua orang di voice channel menebak lagunya."
     }
   },
   "setup": {

@@ -39,6 +39,8 @@ export interface IGuildAcquisition {
   referralRewardedAt?: Date;
   /** The "still quiet?" reminder was posted (services/growth/activation.ts); compare with firstPlayAt to judge it. */
   activationNudgeAt?: Date;
+  /** The "come back" card was posted (services/growth/activation.ts); compare with later plays to judge it. */
+  returnNudgeAt?: Date;
 }
 
 const guildAcquisitionSchema = new Schema<IGuildAcquisition>(
@@ -61,7 +63,8 @@ const guildAcquisitionSchema = new Schema<IGuildAcquisition>(
     rejoins: { type: Number, default: 0 },
     backfilled: Boolean,
     referralRewardedAt: Date,
-    activationNudgeAt: Date
+    activationNudgeAt: Date,
+    returnNudgeAt: Date
   },
   { collection: "guildacquisitions", versionKey: false, minimize: true }
 );

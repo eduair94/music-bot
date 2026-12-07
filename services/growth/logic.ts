@@ -1,7 +1,7 @@
 /**
  * Pure growth rules for the bot (no I/O): attribution candidates, activation
- * buckets, referral reward limits, share-nudge and activation-nudge eligibility. Unit tested in
- * tests/unit/growthBot.test.ts and growthActivation.test.ts.
+ * buckets, referral reward limits, share-nudge, activation-nudge and return-nudge eligibility. Unit tested in
+ * tests/unit/growthBot.test.ts, growthActivation.test.ts and growthReturnNudge.test.ts.
  */
 import { type InviteClick, pickAttribution, REDIRECT_ATTRIBUTION_WAIT_MS } from "../../shared/growth";
 
@@ -165,4 +165,35 @@ export function activationNudgeEligible(
   if (row.firstPlayAt || row.leftAt || row.backfilled || row.activationNudgeAt) return false;
   const age = now - new Date(row.joinedAt).getTime();
   return Number.isFinite(age) && age >= ACTIVATION_NUDGE_MIN_AGE_MS && age <= ACTIVATION_NUDGE_MAX_AGE_MS;
+}
+
+// ── Return nudge ────────────────────────────────────────────────────────────
+
+/** A server that played only in its first session gets the "come back" card this long after its first song… */
+export const RETURN_NUDGE_MIN_AGE_MS = 48 * 3_600_000;
+/** …and no later than this. */
+export const RETURN_NUDGE_MAX_AGE_MS = 96 * 3_600_000;
+/** Songs this soon after the first one are the same first session. */
+export const FIRST_SESSION_MS = 6 * 3_600_000;
+
+/** First-play range the hourly sweep looks at. */
+export function returnNudgeWindow(now: number): { firstPlayAfter: Date; firstPlayBefore: Date } {
+  return { firstPlayAfter: new Date(now - RETURN_NUDGE_MAX_AGE_MS), firstPlayBefore: new Date(now - RETURN_NUDGE_MIN_AGE_MS) };
+}
+
+/**
+ * One card per server: it played, inside the window, nothing since its first
+ * session (`lastPlayAt` = its latest song, autoplay included), still here,
+ * tracked, not nudged yet.
+ */
+export function returnNudgeEligible(
+  row: { firstPlayAt?: Date; leftAt?: Date; backfilled?: boolean; returnNudgeAt?: Date },
+  lastPlayAt: Date | null | undefined,
+  now: number
+): boolean {
+  if (!row.firstPlayAt || row.leftAt || row.backfilled || row.returnNudgeAt) return false;
+  const firstPlay = new Date(row.firstPlayAt).getTime();
+  const age = now - firstPlay;
+  if (!Number.isFinite(age) || age < RETURN_NUDGE_MIN_AGE_MS || age > RETURN_NUDGE_MAX_AGE_MS) return false;
+  return !lastPlayAt || new Date(lastPlayAt).getTime() <= firstPlay + FIRST_SESSION_MS;
 }

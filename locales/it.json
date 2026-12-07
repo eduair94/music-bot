@@ -2299,6 +2299,12 @@
       "title": "Pronto quando vuoi",
       "body": "Qui non è ancora stato riprodotto nulla. Entra in un canale vocale e scrivi {play} con il nome di una canzone, un link o una playlist, oppure avvia {radio} per musica senza sosta.",
       "hint": "Admin: ⚡ Configurazione rapida sceglie le impostazioni giuste con un clic. Bloccato? Chiedi nel nostro server di supporto."
+    },
+    "returning": {
+      "title": "Di nuovo qui per un altro giro?",
+      "bodySong": "Ultima canzone ascoltata qui: {song}. Entra in un canale vocale e riprendi da dove avevi lasciato con {play}, oppure avvia {radio} e la musica continuerà da sola.",
+      "body": "Entra in un canale vocale e riprendi da dove avevi lasciato con {play}, oppure avvia {radio} e la musica continuerà da sola.",
+      "hint": "Hai voglia di giocare? {guess} riproduce anteprime di 30 secondi e tutti in vocale indovinano la canzone."
     }
   },
   "setup": {

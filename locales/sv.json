@@ -2299,6 +2299,12 @@
       "title": "Redo när du är",
       "body": "Inget har spelats här än. Gå med i en röstkanal och skriv {play} med ett låtnamn, en länk eller en spellista, eller starta {radio} för musik non-stop.",
       "hint": "Admins: ⚡ Snabbinställning väljer bra inställningar med ett klick. Har du fastnat? Fråga på vår supportserver."
+    },
+    "returning": {
+      "title": "Tillbaka för en omgång till?",
+      "bodySong": "Senaste låten här: {song}. Gå med i en röstkanal och fortsätt där du slutade med {play}, eller starta {radio} så fortsätter musiken av sig själv.",
+      "body": "Gå med i en röstkanal och fortsätt där du slutade med {play}, eller starta {radio} så fortsätter musiken av sig själv.",
+      "hint": "Vill du spela ett spel? {guess} spelar upp 30-sekunders förhandsvisningar och alla i röstkanalen väljer låten."
     }
   },
   "setup": {

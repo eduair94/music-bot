@@ -2299,6 +2299,12 @@
       "title": "Sẵn sàng khi bạn cần",
       "body": "Chưa có bài nào được phát ở đây. Hãy vào một kênh thoại và gõ {play} kèm tên bài hát, link hoặc playlist, hoặc bật {radio} để nghe nhạc không ngừng.",
       "hint": "Admin: ⚡ Thiết lập nhanh sẽ chọn cài đặt phù hợp chỉ với một cú nhấp. Gặp khó khăn? Hãy hỏi trong server hỗ trợ của chúng mình."
+    },
+    "returning": {
+      "title": "Quay lại thưởng thức tiếp chứ?",
+      "bodySong": "Bài hát gần nhất ở đây: {song}. Tham gia kênh thoại và tiếp tục nghe với {play}, hoặc bật {radio} để nhạc tự động phát tiếp.",
+      "body": "Tham gia kênh thoại và tiếp tục nghe với {play}, hoặc bật {radio} để nhạc tự động phát tiếp.",
+      "hint": "Muốn chơi một trò không? {guess} phát đoạn xem trước 30 giây và mọi người trong kênh thoại sẽ chọn bài hát."
     }
   },
   "setup": {

@@ -2299,6 +2299,12 @@
       "title": "Sen hazır olduğunda buradayım",
       "body": "Burada henüz hiçbir şey çalınmadı. Bir ses kanalına katıl ve bir şarkı adı, bağlantı ya da çalma listesiyle {play} yaz veya kesintisiz müzik için {radio} başlat.",
       "hint": "Yöneticiler: ⚡ Hızlı kurulum tek tıkla iyi ayarları seçer. Takıldın mı? Destek sunucumuzda sor."
+    },
+    "returning": {
+      "title": "Yine bir tur atmaya var mısın?",
+      "bodySong": "Buradaki son şarkı: {song}. Bir ses kanalına katıl ve {play} ile kaldığın yerden devam et ya da {radio} başlat, müzik kendi kendine devam etsin.",
+      "body": "Bir ses kanalına katıl ve {play} ile kaldığın yerden devam et ya da {radio} başlat, müzik kendi kendine devam etsin.",
+      "hint": "Oyun oynamak ister misin? {guess} 30 saniyelik önizlemeler çalar ve ses kanalındaki herkes şarkıyı seçer."
     }
   },
   "setup": {

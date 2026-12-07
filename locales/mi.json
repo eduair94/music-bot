@@ -2299,6 +2299,12 @@
       "title": "Kua rite mō koe",
       "body": "Kāore anō kia whakatangihia he mea i konei. Hono atu ki tētahi hongere reo, ka patopato i te {play} me te ingoa o tētahi waiata, he hono, he rārangi waiata rānei, ka tīmata rānei i te {radio} mō te puoro mutunga kore.",
       "hint": "Ngā kaiwhakahaere: Mā te ⚡ Whakaritenga tere e kōwhiri ngā tautuhinga pai i te pāwhiri kotahi. Kua raru? Pātai mai i tō mātou tūmau tautoko."
+    },
+    "returning": {
+      "title": "Hoki mai ano mō tētahi atu huringa?",
+      "bodySong": "Te waiata whakamutunga i konei: {song}. Uru ki tētahi rōpū kōrero me te haere tonu i reira ki te {play}, me te tīmata {radio} ka haere tonu te puoro i a ia anō.",
+      "body": "Uru ki tētahi rōpū kōrero me te haere tonu i reira ki te {play}, me te tīmata {radio} ka haere tonu te puoro i a ia anō.",
+      "hint": "Kei te pirangi ki te tākaro? Ka whakatangi {guess} i ngā whakakitenga 30 hēkona, ā, ka kōwhiri te katoa kei te rōpū kōrero i te waiata."
     }
   },
   "setup": {

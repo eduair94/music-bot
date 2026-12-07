@@ -2299,6 +2299,12 @@
       "title": "Listo cuando tú lo estés",
       "body": "Aquí todavía no ha sonado nada. Únete a un canal de voz y escribe {play} con el nombre de una canción, un enlace o una playlist, o inicia {radio} para música sin parar.",
       "hint": "Admins: ⚡ La configuración rápida elige buenos ajustes con un solo clic. ¿Atascado? Pregunta en nuestro servidor de soporte."
+    },
+    "returning": {
+      "title": "¿De vuelta para otra ronda?",
+      "bodySong": "La última canción aquí: {song}. Únete a un canal de voz y retoma donde lo dejaste con {play}, o inicia {radio} y la música seguirá sola.",
+      "body": "Únete a un canal de voz y retoma donde lo dejaste con {play}, o inicia {radio} y la música seguirá sola.",
+      "hint": "¿Te animas a un juego? {guess} reproduce fragmentos de 30 segundos y todos en el canal de voz adivinan la canción."
     }
   },
   "setup": {

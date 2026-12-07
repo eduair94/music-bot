@@ -2464,6 +2464,12 @@
       "title": "Ready when you are",
       "body": "Nothing has played here yet. Join a voice channel and type {play} with a song name, a link or a playlist, or start {radio} for non-stop music.",
       "hint": "Admins: ⚡ Quick setup picks good settings in one click. Stuck? Ask in our support server."
+    },
+    "returning": {
+      "title": "Back for another round?",
+      "bodySong": "Last song here: {song}. Join a voice channel and pick up where you left off with {play}, or start {radio} and the music keeps going on its own.",
+      "body": "Join a voice channel and pick up where you left off with {play}, or start {radio} and the music keeps going on its own.",
+      "hint": "Up for a game? {guess} plays 30-second previews and everyone in voice picks the song."
     }
   },
   "charts": {

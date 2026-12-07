@@ -2299,6 +2299,12 @@
       "title": "Bereit, wenn du es bist",
       "body": "Hier wurde noch nichts abgespielt. Tritt einem Sprachkanal bei und gib {play} mit einem Songnamen, einem Link oder einer Playlist ein – oder starte {radio} für Musik ohne Pause.",
       "hint": "Admins: ⚡ Die Schnelleinrichtung wählt mit einem Klick passende Einstellungen. Kommst du nicht weiter? Frag auf unserem Support-Server."
+    },
+    "returning": {
+      "title": "Wieder dabei für eine weitere Runde?",
+      "bodySong": "Zuletzt hier gespielt: {song}. Tritt einem Sprachkanal bei und mach dort weiter, wo du aufgehört hast, mit {play}, oder starte {radio}, dann läuft die Musik ganz von allein weiter.",
+      "body": "Tritt einem Sprachkanal bei und mach dort weiter, wo du aufgehört hast, mit {play}, oder starte {radio}, dann läuft die Musik ganz von allein weiter.",
+      "hint": "Lust auf ein Spiel? {guess} spielt 30-Sekunden-Vorschauen ab, und alle im Sprachkanal raten den Song."
     }
   },
   "setup": {

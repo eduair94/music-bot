@@ -2299,6 +2299,12 @@
       "title": "Klar når du er det",
       "body": "Ingenting har blitt spilt her ennå. Bli med i en talekanal og skriv {play} med et sangnavn, en lenke eller en spilleliste, eller start {radio} for musikk uten stopp.",
       "hint": "Admins: ⚡ Hurtigoppsett velger gode innstillinger med ett klikk. Står du fast? Spør på supportserveren vår."
+    },
+    "returning": {
+      "title": "Tilbake for en runde til?",
+      "bodySong": "Sist spilt her: {song}. Bli med i en talekanal og fortsett der du slapp med {play}, eller start {radio} så fortsetter musikken av seg selv.",
+      "body": "Bli med i en talekanal og fortsett der du slapp med {play}, eller start {radio} så fortsetter musikken av seg selv.",
+      "hint": "Lyst på et spill? {guess} spiller 30-sekunderssnutter, og alle i talekanalen gjetter sangen."
     }
   },
   "setup": {

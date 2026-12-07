@@ -2300,6 +2300,12 @@
       "title": "Gata când ești și tu",
       "body": "Încă nu s-a redat nimic aici. Intră pe un canal vocal și scrie {play} cu numele unei melodii, un link sau un playlist, sau pornește {radio} pentru muzică non-stop.",
       "hint": "Admini: ⚡ Configurarea rapidă alege setări bune dintr-un singur clic. Te-ai blocat? Întreabă pe serverul nostru de suport."
+    },
+    "returning": {
+      "title": "Revii pentru o nouă rundă?",
+      "bodySong": "Ultima melodie de aici: {song}. Intră într-un canal vocal și continuă de unde ai rămas cu {play}, sau pornește {radio} și muzica continuă de una singură.",
+      "body": "Intră într-un canal vocal și continuă de unde ai rămas cu {play}, sau pornește {radio} și muzica continuă de una singură.",
+      "hint": "Vrei un joc? {guess} redă previzualizări de 30 de secunde, iar toți cei din canalul vocal aleg melodia."
     }
   },
   "setup": {
