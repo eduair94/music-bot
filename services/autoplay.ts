@@ -18,7 +18,8 @@ import { radioSeedId, refillAiRadio } from "./radio";
 
 const MIN_SECONDS = 60;
 const MAX_SECONDS = 12 * 60;
-const pending = new Set<string>();
+/** Lookups in flight, one per server: whoever asks meanwhile gets the same answer. */
+const pending = new Map<string, Promise<Track | null>>();
 
 function normalizeTitle(title: string): string {
   return title
@@ -95,7 +96,11 @@ export function isAutoplayTrack(track: Track | null | undefined): boolean {
 
 /**
  * If autoplay is on and nothing is queued after the current song, queue one
- * related song now. Safe to call repeatedly; one lookup per guild at a time.
+ * related song now. Returns that song, or null when there is none or it could
+ * not be started. Safe to call repeatedly: one lookup per guild at a time,
+ * and a call made while it runs gets its result (the song that starts it may
+ * be skipped before the lookup is back, and the caller asking then must not
+ * be told that nothing is coming).
  */
 export async function ensureAutoplayNext(queue: GuildQueue): Promise<Track | null> {
   const metadata = (queue.metadata || {}) as QueueMetadata;
@@ -108,31 +113,39 @@ export async function ensureAutoplayNext(queue: GuildQueue): Promise<Track | nul
   if (!seed) return null;
 
   const guildId = queue.guild.id;
-  if (pending.has(guildId)) return null;
-  pending.add(guildId);
+  const running = pending.get(guildId);
+  if (running) return running;
+  const lookup = queueRelated(queue, metadata, seed).finally(() => pending.delete(guildId));
+  pending.set(guildId, lookup);
+  return lookup;
+}
+
+/** The lookup itself: add a related song (an AI radio: its next batch) and make sure it plays. Never throws. */
+async function queueRelated(queue: GuildQueue, metadata: QueueMetadata, seed: Track): Promise<Track | null> {
   try {
     if (metadata.radio?.kind === "ai") {
       const batch = await refillAiRadio(queue);
-      if (batch?.length) {
-        if (!queue.currentTrack && !queue.node.isPlaying()) {
-          await queue.node.play().catch((error) => console.error("[Autoplay] Could not start:", error));
-        }
-        return batch[0];
-      }
+      if (batch?.length) return (await startIfRanDry(queue)) ? batch[0] : null;
     }
     const next = await findRelatedTrack(queue, seed);
     if (!next || queue.deleted || queue.tracks.size > 0 || metadata.guessGame) return null;
     queue.addTrack(next);
     console.log(`[Autoplay] ➕ ${queue.guild.name}: ${next.title}`);
-    // Queue already ran dry while we were looking: start it.
-    if (!queue.currentTrack && !queue.node.isPlaying()) {
-      await queue.node.play().catch((error) => console.error("[Autoplay] Could not start:", error));
-    }
-    return next;
+    return (await startIfRanDry(queue)) ? next : null;
   } catch (error) {
     console.error("[Autoplay] Lookup failed:", error);
     return null;
-  } finally {
-    pending.delete(guildId);
+  }
+}
+
+/** The queue may have run dry while we were looking: start it then. False when it could not start. */
+async function startIfRanDry(queue: GuildQueue): Promise<boolean> {
+  if (queue.currentTrack || queue.node.isPlaying()) return true;
+  try {
+    await queue.node.play();
+    return true;
+  } catch (error) {
+    console.error("[Autoplay] Could not start:", error);
+    return false;
   }
 }
