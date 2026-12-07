@@ -69,6 +69,8 @@ function fakeQueue(metadata: Record<string, unknown> = {}, { state = "playing", 
     },
     dispatcher: {
       audioPlayer: {
+        state: { status: "idle" } as Record<string, unknown>,
+        once: vi.fn(),
         stop: vi.fn((force?: boolean) => {
           if (!force || queue.state === "idle") return false;
           queue.state = "idle";
@@ -541,6 +543,70 @@ describe("skipping a song", () => {
 
     expect(playStream.destroy).toHaveBeenCalled();
     expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
+  });
+
+  // Between two songs the player is idle with nothing loaded while the next
+  // one's stream is fetched, and it starts that song when the stream arrives.
+  describe("while its stream is still being fetched", () => {
+    /** The player takes the stream of `loaded` and starts buffering it; returns once the service has reacted. */
+    async function streamArrives(queue: any, loaded: unknown): Promise<void> {
+      const [, onChange] = queue.dispatcher.audioPlayer.once.mock.calls[0];
+      queue.state = "loading";
+      queue.dispatcher.audioPlayer.state = { status: "buffering", resource: { metadata: loaded } };
+      onChange({ status: "idle" }, queue.dispatcher.audioPlayer.state);
+      await Promise.resolve();
+    }
+
+    it("ends the song the moment the player takes its stream, before any of it plays", async () => {
+      const track = song();
+      const queue = fakeQueue({}, { state: "idle", loaded: track });
+
+      events.emit("playerSkip", queue, track, "MANUAL", "");
+      expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
+      await streamArrives(queue, track);
+
+      expect(queue.dispatcher.audioPlayer.stop).toHaveBeenCalledWith(true);
+      expect(queue.state).toBe("idle");
+      expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([["skip", undefined]]);
+    });
+
+    it("does the same for a song stopped on a server where the bot stays", async () => {
+      const track = song();
+      const queue = fakeQueue({}, { state: "idle", loaded: track });
+
+      service.stopMusic(queue);
+      await streamArrives(queue, track);
+
+      expect(queue.state).toBe("idle");
+      expect(recorded()).toEqual([]);
+    });
+
+    it("leaves another song alone when that is what the player takes next", async () => {
+      const track = song();
+      const queue = fakeQueue({}, { state: "idle", loaded: track });
+
+      events.emit("playerSkip", queue, track, "MANUAL", "");
+      await streamArrives(queue, song());
+
+      expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
+    });
+  });
+
+  it("is recorded once when skip is pressed twice before the song is over", () => {
+    const track = song();
+    const queue = fakeQueue();
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(35_000);
+
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    events.emit("playerFinish", queue, track);
+
+    expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
+      ["start", undefined],
+      ["skip", 35_000]
+    ]);
+    expect(playtime.mock.calls).toEqual([["g1", 35]]);
   });
 
   it("leaves an idle player alone when the song it holds is already over", () => {

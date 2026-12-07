@@ -154,22 +154,37 @@ function isPausedForEmptyChannel(queue: GuildQueue): boolean {
 }
 
 /**
- * Make a skip or stop take effect now. The player drops a song by playing a
- * moment of silence to its end, and a song that is paused or still loading
- * never plays it: the paused one would stay until someone pressed resume, the
- * loading one for good, with every later /play queued behind it.
+ * Make a skip or stop of `track` take effect now. The player drops a song by
+ * playing a moment of silence to its end, and a song that is paused or still
+ * loading never plays it: the paused one would stay until someone pressed
+ * resume, the loading one for good, with every later /play queued behind it.
  */
-function endDroppedSong(queue: GuildQueue): void {
+function endDroppedSong(queue: GuildQueue, track: Track | null | undefined): void {
   if (queue.node.isPlaying()) return;
+  const audioPlayer = queue.dispatcher?.audioPlayer;
   if (!queue.node.isIdle()) {
-    queue.dispatcher?.audioPlayer.stop(true);
+    audioPlayer?.stop(true);
     return;
   }
-  // Idle with a song loaded: the bot is still joining the voice channel, and
-  // the player would start the song once it is in. Its stream is ended here;
-  // the player then refuses it and moveOnFromDeadSong takes over.
   const waiting = queue.dispatcher?.audioResource;
-  if (waiting && !waiting.ended) waiting.playStream.destroy();
+  if (waiting) {
+    // Idle with a song loaded: the bot is still joining the voice channel, and
+    // the player would start the song once it is in. Its stream is ended here;
+    // the player then refuses it and moveOnFromDeadSong takes over.
+    if (!waiting.ended) waiting.playStream.destroy();
+    return;
+  }
+  // Idle with nothing loaded: the song's stream is still being fetched, and
+  // the player would start the song when it arrives. It is ended the moment
+  // the player takes it, before any of it plays (and once the player is done
+  // changing state, not from inside that change).
+  if (!track || !audioPlayer) return;
+  audioPlayer.once("stateChange", () =>
+    queueMicrotask(() => {
+      const state = audioPlayer.state;
+      if ("resource" in state && state.resource.metadata === track) audioPlayer.stop(true);
+    })
+  );
 }
 
 /** What the player says when asked to play a stream that is over. */
@@ -545,6 +560,8 @@ export class DiscordPlayerService {
       const failedToLoad = reason === TrackSkipReason.NoStream;
       // The guess game handles its own failed previews.
       if (!isGuessGameQueue(queue)) {
+        // Skip pressed again before the song was over: it is recorded and on its way out.
+        if ((queue.metadata as QueueMetadata | null | undefined)?.endedEarly === track) return;
         console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
         this.recordCutShort(queue, track, "skip", { reason: String(reason) });
         debug("description:", description, "queue size:", queue.tracks.size, "playing:", queue.node.isPlaying(), "idle:", queue.node.isIdle());
@@ -556,7 +573,7 @@ export class DiscordPlayerService {
       }
       // The player moves on by itself from a song that failed to load. Kept
       // last: it reports the song finished from inside this call.
-      if (!failedToLoad) endDroppedSong(queue);
+      if (!failedToLoad) endDroppedSong(queue, track);
     });
 
     // Audio track add
@@ -739,7 +756,7 @@ export class DiscordPlayerService {
     if (metadata && current) metadata.endedEarly = current;
     queue.setRepeatMode(QueueRepeatMode.OFF);
     queue.node.stop();
-    endDroppedSong(queue);
+    endDroppedSong(queue, current);
   }
 
   /**
