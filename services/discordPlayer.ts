@@ -558,10 +558,10 @@ export class DiscordPlayerService {
     this.player.events.on("playerSkip", (queue: GuildQueue, track: Track, reason: TrackSkipReason, description: string) => {
       // NoStream (ERR_NO_STREAM): the stream extraction failed.
       const failedToLoad = reason === TrackSkipReason.NoStream;
+      // Skip pressed again before the song was over: it is already recorded as ended early.
+      const recorded = (queue.metadata as QueueMetadata | null | undefined)?.endedEarly === track;
       // The guess game handles its own failed previews.
-      if (!isGuessGameQueue(queue)) {
-        // Skip pressed again before the song was over: it is recorded and on its way out.
-        if ((queue.metadata as QueueMetadata | null | undefined)?.endedEarly === track) return;
+      if (!isGuessGameQueue(queue) && !recorded) {
         console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
         this.recordCutShort(queue, track, "skip", { reason: String(reason) });
         debug("description:", description, "queue size:", queue.tracks.size, "playing:", queue.node.isPlaying(), "idle:", queue.node.isIdle());
@@ -571,8 +571,10 @@ export class DiscordPlayerService {
           void this.notifyTrackFailed(queue, track);
         }
       }
-      // The player moves on by itself from a song that failed to load. Kept
-      // last: it reports the song finished from inside this call.
+      // The player moves on by itself from a song that failed to load. A
+      // repeated skip gets here too: the first one may not have ended the song
+      // (playing then, paused since). Kept last: it reports the song finished
+      // from inside this call.
       if (!failedToLoad) endDroppedSong(queue, track);
     });
 

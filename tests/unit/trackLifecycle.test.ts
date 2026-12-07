@@ -609,6 +609,21 @@ describe("skipping a song", () => {
     expect(playtime.mock.calls).toEqual([["g1", 35]]);
   });
 
+  it("still ends the song on the second press when the first did not", () => {
+    const track = song();
+    const queue = fakeQueue({}, { loaded: track });
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(35_000);
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    // Everyone left before the moment of silence had played: the player paused, and the song stays.
+    queue.state = "paused";
+
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+
+    expect(queue.state).toBe("idle");
+    expect(recorded().filter((e) => e.event === "skip")).toHaveLength(1);
+  });
+
   it("leaves an idle player alone when the song it holds is already over", () => {
     const queue = fakeQueue({}, { state: "idle" });
     const playStream = { destroy: vi.fn() };
