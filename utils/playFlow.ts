@@ -51,6 +51,8 @@ export interface PlayRequest {
   radio?: boolean | import("../services/radio").RadioRequest;
   /** Play here, skipping fleet routing: the caller already routed the request. */
   local?: boolean;
+  /** A fleet instance's answer comes as a private follow-up (the reply is no place for it: see DispatchRequest). */
+  followUp?: boolean;
   /** Set when fleet routing handed the request to another instance and it played there. */
   outcome?: { handedOff: boolean };
 }
@@ -178,19 +180,39 @@ export async function playGate(guildId: string, member: GuildMember, commandName
  */
 const joinNotices = new WeakSet<object>();
 
+/**
+ * Replies that are Components V2 messages. Discord takes no `content` on
+ * those (and a message never goes back to plain text), so a text answer
+ * there goes in a container.
+ */
+const cardReplies = new WeakSet<object>();
+
+/** For a caller that made the reply a Components V2 message itself (a search pick's `update`). */
+export function markCardReply(interaction: object): void {
+  cardReplies.add(interaction);
+}
+
 /** Answer a play request: the reply, or a change to the reply already there. Never throws. */
 export async function answer(interaction: RepliableInteraction, payload: Record<string, unknown>, ephemeral = false) {
   const flags = ((payload.flags as number) ?? 0) | (ephemeral ? MessageFlags.Ephemeral : 0);
   // An answer repeats what the member typed (a query, a file's name): it never pings anyone.
-  const body = { allowedMentions: { parse: [] }, ...payload };
+  const body: Record<string, unknown> = { allowedMentions: { parse: [] }, ...payload };
   if (interaction.deferred || interaction.replied) {
     // Ephemerality is fixed when deferring; the Components V2 flag may be added on edit.
-    const editFlags = flags & ~MessageFlags.Ephemeral;
+    let editFlags = flags & ~MessageFlags.Ephemeral;
+    let edit: Record<string, unknown> = body;
+    if (cardReplies.has(interaction) && !(editFlags & V2) && typeof body.content === "string") {
+      const { content, ...rest } = body;
+      edit = { ...rest, components: [new ContainerBuilder().addTextDisplayComponents((t) => t.setContent(content))] };
+      editFlags |= V2;
+    }
+    if (editFlags & V2) cardReplies.add(interaction);
     // The notice is text. An answer with none of its own (an embed, a container) takes it
     // away: Discord turns a reply into a Components V2 one only when its text is removed.
     const overNotice = joinNotices.delete(interaction) ? { content: null } : {};
-    return interaction.editReply({ ...overNotice, ...body, flags: editFlags || undefined } as any).catch(console.error);
+    return interaction.editReply({ ...overNotice, ...edit, flags: editFlags || undefined } as any).catch(console.error);
   }
+  if (flags & V2) cardReplies.add(interaction);
   return interaction.reply({ ...body, flags } as any).catch(console.error);
 }
 

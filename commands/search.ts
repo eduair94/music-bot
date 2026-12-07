@@ -10,7 +10,7 @@ import { searchYouTube, VideoResult } from "../services/youtubeSearch";
 import { registerComponentHandler } from "../structs/componentRouter";
 import { linkLabel, safeText, truncate } from "../utils/format";
 import { i18n } from "../utils/i18n";
-import { runPlay } from "../utils/playFlow";
+import { markCardReply, runPlay } from "../utils/playFlow";
 
 /**
  * /search — pick one or more results from a menu. The menu's custom id
@@ -47,9 +47,11 @@ registerComponentHandler("search", async (interaction, args) => {
     .setAccentColor(0xf8aa2a)
     .addTextDisplayComponents((t) => t.setContent(picked.map((r) => `🎵 [${linkLabel(r.title, 70)}](${r.url})`).join("\n") || "—"));
   await interaction.update({ components: [done] } as any);
+  // The pipeline's answers edit this Components V2 message; the fleet's text could not.
+  markCardReply(interaction);
 
   for (const result of picked) {
-    await runPlay({ interaction, query: result.url, ephemeral: true });
+    await runPlay({ interaction, query: result.url, ephemeral: true, followUp: true });
   }
 });
 
