@@ -1228,7 +1228,9 @@
     "guessRunning": "He kēmu matapae waiata e haere ana i konei. Ka hoki mai te pūrei ina mutu.",
     "inviteButton": "Tāpiri ki tō tūmau",
     "followButton": "Whai i te kaitoi",
-    "restarting": "Kei te tīmata anō mō te whakahou. Ka haere tonu te waiata i te wāhi i mutu ai i roto i te wā poto."
+    "restarting": "Kei te tīmata anō mō te whakahou. Ka haere tonu te waiata i te wāhi i mutu ai i roto i te wā poto.",
+    "keepPlaying": "Haere tonu te purei",
+    "keepPlayingNothing": "Kare i kitea he waiata e rite ana i tenei wa. Tāpirihia tētahi mā /play, ā, ka haere tonu te autoplay mai i reira."
   },
   "queueView": {
     "title": "Rārangi",

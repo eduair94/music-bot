@@ -1230,7 +1230,9 @@
     "guessRunning": "Une partie de blind test est en cours ici. Le lecteur reviendra à la fin.",
     "inviteButton": "Ajouter à ton serveur",
     "followButton": "Suivre l'artiste",
-    "restarting": "Redémarrage pour une mise à jour. La musique reprendra là où elle s'était arrêtée dans un instant."
+    "restarting": "Redémarrage pour une mise à jour. La musique reprendra là où elle s'était arrêtée dans un instant.",
+    "keepPlaying": "Continuer la lecture",
+    "keepPlayingNothing": "Impossible de trouver un titre similaire cette fois. Ajoute-en un avec /play et la lecture automatique reprendra à partir de là."
   },
   "queueView": {
     "title": "File d'attente",

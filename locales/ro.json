@@ -1229,7 +1229,9 @@
     "guessRunning": "Aici rulează un joc de ghicit melodia. Playerul revine când se termină.",
     "inviteButton": "Adaugă pe serverul tău",
     "followButton": "Urmărește artistul",
-    "restarting": "Se repornește pentru o actualizare. Muzica va continua de unde a rămas în câteva clipe."
+    "restarting": "Se repornește pentru o actualizare. Muzica va continua de unde a rămas în câteva clipe.",
+    "keepPlaying": "Continuă să redai",
+    "keepPlayingNothing": "Nu am găsit o melodie similară de data asta. Adaugă una cu /play și redarea automată continuă de acolo."
   },
   "queueView": {
     "title": "Coadă",

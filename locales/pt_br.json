@@ -1228,7 +1228,9 @@
     "guessRunning": "Tem um jogo de adivinhar a música rolando aqui. O player volta quando ele acabar.",
     "inviteButton": "Adicionar ao seu servidor",
     "followButton": "Seguir artista",
-    "restarting": "Reiniciando para uma atualização. A música continua de onde parou em instantes."
+    "restarting": "Reiniciando para uma atualização. A música continua de onde parou em instantes.",
+    "keepPlaying": "Continuar tocando",
+    "keepPlayingNothing": "Não consegui encontrar uma música relacionada desta vez. Adicione uma com /play e a reprodução automática continua a partir daí."
   },
   "queueView": {
     "title": "Fila",

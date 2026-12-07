@@ -9,16 +9,25 @@ function buttons(container: ReturnType<typeof buildEndedPanel>): any[] {
 
 describe("buildEndedPanel", () => {
   it("offers a guess-the-song game when the queue ended", () => {
-    const [button, ...rest] = buttons(buildEndedPanel("🏁 Queue ended", true));
+    const [button, ...rest] = buttons(buildEndedPanel("🏁 Queue ended", { game: true }));
     expect(rest).toHaveLength(0);
     expect(button.custom_id).toBe("guessplay:panel");
     expect(button.label).toBe(en.guess.panelButton);
     expect(button.emoji?.name).toBe("🎮");
   });
 
+  it("offers to keep the music going, ahead of the game", () => {
+    const [keep, game, ...rest] = buttons(buildEndedPanel("🏁 Queue ended", { keepPlaying: true, game: true }));
+    expect(rest).toHaveLength(0);
+    expect(keep.custom_id).toBe("player:keepplaying");
+    expect(keep.label).toBe(en.player.keepPlaying);
+    expect(keep.emoji?.name).toBe("♾️");
+    expect(game.custom_id).toBe("guessplay:panel");
+  });
+
   it("is just the summary line otherwise", () => {
-    expect(buttons(buildEndedPanel("🏁 Queue ended", false))).toHaveLength(0);
-    const json = JSON.stringify(buildEndedPanel("🏁 Queue ended", false).toJSON());
+    expect(buttons(buildEndedPanel("🏁 Queue ended"))).toHaveLength(0);
+    const json = JSON.stringify(buildEndedPanel("🏁 Queue ended", { keepPlaying: false, game: false }).toJSON());
     expect(json).toContain("Queue ended");
   });
 });

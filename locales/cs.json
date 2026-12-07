@@ -1228,7 +1228,9 @@
     "guessRunning": "Tady běží hra Hádej písničku. Přehrávač se vrátí, až skončí.",
     "inviteButton": "Přidat na tvůj server",
     "followButton": "Sledovat interpreta",
-    "restarting": "Restartuji se kvůli aktualizaci. Hudba se za chvíli obnoví přesně tam, kde skončila."
+    "restarting": "Restartuji se kvůli aktualizaci. Hudba se za chvíli obnoví přesně tam, kde skončila.",
+    "keepPlaying": "Pokračovat v přehrávání",
+    "keepPlayingNothing": "Tentokrát jsem nenašel žádnou související skladbu. Přidej jednu pomocí /play a automatické přehrávání bude pokračovat odtud."
   },
   "queueView": {
     "title": "Fronta",

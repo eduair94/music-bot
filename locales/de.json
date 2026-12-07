@@ -1228,7 +1228,9 @@
     "guessRunning": "Hier läuft gerade ein Song-Raten-Spiel. Der Player kommt zurück, wenn es vorbei ist.",
     "inviteButton": "Zu deinem Server hinzufügen",
     "followButton": "Künstler folgen",
-    "restarting": "Neustart für ein Update. Die Musik geht in einem Moment dort weiter, wo sie aufgehört hat."
+    "restarting": "Neustart für ein Update. Die Musik geht in einem Moment dort weiter, wo sie aufgehört hat.",
+    "keepPlaying": "Weiterspielen",
+    "keepPlayingNothing": "Diesmal konnte ich keinen passenden Song finden. Füg einen mit /play hinzu, dann macht die Autoplay-Funktion von dort aus weiter."
   },
   "queueView": {
     "title": "Warteschlange",

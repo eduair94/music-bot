@@ -1228,7 +1228,9 @@
     "guessRunning": "Qui è in corso una partita di indovina la canzone. Il player tornerà quando finisce.",
     "inviteButton": "Aggiungi al tuo server",
     "followButton": "Segui artista",
-    "restarting": "Riavvio in corso per un aggiornamento. La musica riprende da dove si era interrotta tra poco."
+    "restarting": "Riavvio in corso per un aggiornamento. La musica riprende da dove si era interrotta tra poco.",
+    "keepPlaying": "Continua a riprodurre",
+    "keepPlayingNothing": "Questa volta non ho trovato un brano correlato. Aggiungine uno con /play e la riproduzione automatica continuerà da lì."
   },
   "queueView": {
     "title": "Coda",

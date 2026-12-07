@@ -1228,7 +1228,9 @@
     "guessRunning": "Hay un juego de adivinar la canción en curso. El reproductor volverá cuando termine.",
     "inviteButton": "Añadir a tu servidor",
     "followButton": "Seguir artista",
-    "restarting": "Reiniciando para una actualización. La música continuará desde donde se quedó en un momento."
+    "restarting": "Reiniciando para una actualización. La música continuará desde donde se quedó en un momento.",
+    "keepPlaying": "Seguir reproduciendo",
+    "keepPlayingNothing": "No encontré una canción relacionada esta vez. Agrega una con /play y la reproducción automática continuará desde ahí."
   },
   "queueView": {
     "title": "Cola",

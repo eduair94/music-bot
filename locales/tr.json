@@ -1228,7 +1228,9 @@
     "guessRunning": "Burada bir şarkı tahmin oyunu sürüyor. Oyun bitince oynatıcı geri gelecek.",
     "inviteButton": "Sunucuna ekle",
     "followButton": "Sanatçıyı takip et",
-    "restarting": "Bir güncelleme için yeniden başlatılıyor. Müzik birazdan kaldığı yerden devam edecek."
+    "restarting": "Bir güncelleme için yeniden başlatılıyor. Müzik birazdan kaldığı yerden devam edecek.",
+    "keepPlaying": "Çalmaya devam et",
+    "keepPlayingNothing": "Bu sefer ilgili bir şarkı bulamadık. /play ile bir tane ekle, otomatik oynatma oradan devam etsin."
   },
   "queueView": {
     "title": "Sıra",

@@ -1398,6 +1398,8 @@
     "stay247On": "24/7 on",
     "ended": "Queue finished. Use /play to keep the music going.",
     "endedAutoplayHint": "Tip: turn on autoplay and the music never stops.",
+    "keepPlaying": "Keep playing",
+    "keepPlayingNothing": "Couldn't find a related song this time. Add one with /play and autoplay carries on from there.",
     "stopped": "Playback stopped.",
     "disconnected": "Left the voice channel.",
     "restarting": "Restarting for an update. The music picks up where it left off in a moment.",

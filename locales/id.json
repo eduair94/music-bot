@@ -1228,7 +1228,9 @@
     "guessRunning": "Game tebak lagu sedang berlangsung di sini. Pemutar akan kembali setelah selesai.",
     "inviteButton": "Tambahkan ke servermu",
     "followButton": "Ikuti artis",
-    "restarting": "Sedang dimulai ulang untuk pembaruan. Musiknya akan dilanjutkan dari posisi terakhir sebentar lagi."
+    "restarting": "Sedang dimulai ulang untuk pembaruan. Musiknya akan dilanjutkan dari posisi terakhir sebentar lagi.",
+    "keepPlaying": "Lanjutkan memutar",
+    "keepPlayingNothing": "Kali ini tidak menemukan lagu yang terkait. Tambahkan satu dengan /play dan autoplay akan lanjut dari sana."
   },
   "queueView": {
     "title": "Antrean",

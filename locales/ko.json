@@ -1228,7 +1228,9 @@
     "guessRunning": "여기서 노래 맞히기 게임이 진행 중이에요. 게임이 끝나면 플레이어가 돌아와요.",
     "inviteButton": "내 서버에 추가하기",
     "followButton": "아티스트 팔로우",
-    "restarting": "업데이트를 위해 재시작 중입니다. 곧 음악이 멈춘 지점부터 다시 재생됩니다."
+    "restarting": "업데이트를 위해 재시작 중입니다. 곧 음악이 멈춘 지점부터 다시 재생됩니다.",
+    "keepPlaying": "계속 재생",
+    "keepPlayingNothing": "이번에는 관련된 곡을 찾지 못했어요. /play로 곡을 추가하면 그 곡을 바탕으로 자동 재생이 이어져요."
   },
   "queueView": {
     "title": "대기열",

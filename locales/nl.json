@@ -1228,7 +1228,9 @@
     "guessRunning": "Er is hier een raad-het-nummer-spel bezig. De speler komt terug als het afgelopen is.",
     "inviteButton": "Toevoegen aan je server",
     "followButton": "Volg artiest",
-    "restarting": "Bezig met herstarten voor een update. De muziek gaat zo weer verder waar hij gebleven was."
+    "restarting": "Bezig met herstarten voor een update. De muziek gaat zo weer verder waar hij gebleven was.",
+    "keepPlaying": "Blijf afspelen",
+    "keepPlayingNothing": "Ik kon deze keer geen gerelateerd nummer vinden. Voeg er een toe met /play en autoplay gaat vanaf daar verder."
   },
   "queueView": {
     "title": "Wachtrij",

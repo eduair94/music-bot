@@ -1228,7 +1228,9 @@
     "guessRunning": "Ett gissa låten-spel pågår här. Spelaren kommer tillbaka när det är slut.",
     "inviteButton": "Lägg till på din server",
     "followButton": "Följ artist",
-    "restarting": "Startar om för en uppdatering. Musiken fortsätter där den slutade om en stund."
+    "restarting": "Startar om för en uppdatering. Musiken fortsätter där den slutade om en stund.",
+    "keepPlaying": "Fortsätt spela",
+    "keepPlayingNothing": "Hittade ingen relaterad låt den här gången. Lägg till en med /play så fortsätter autoplay därifrån."
   },
   "queueView": {
     "title": "Kö",

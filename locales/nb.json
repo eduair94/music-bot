@@ -1228,7 +1228,9 @@
     "guessRunning": "Et gjett sangen-spill pågår her. Spilleren kommer tilbake når det er ferdig.",
     "inviteButton": "Legg til på serveren din",
     "followButton": "Følg artist",
-    "restarting": "Starter på nytt for en oppdatering. Musikken fortsetter der den slapp om et øyeblikk."
+    "restarting": "Starter på nytt for en oppdatering. Musikken fortsetter der den slapp om et øyeblikk.",
+    "keepPlaying": "Fortsett å spille",
+    "keepPlayingNothing": "Fant ikke en relatert sang denne gangen. Legg til en med /play, så fortsetter autoavspilling derfra."
   },
   "queueView": {
     "title": "Kø",

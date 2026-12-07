@@ -1228,7 +1228,9 @@
     "guessRunning": "这里正在进行猜歌游戏，游戏结束后播放器会回来。",
     "inviteButton": "添加到你的服务器",
     "followButton": "关注艺人",
-    "restarting": "正在为更新重启，音乐稍后会从中断处继续播放。"
+    "restarting": "正在为更新重启，音乐稍后会从中断处继续播放。",
+    "keepPlaying": "继续播放",
+    "keepPlayingNothing": "这次没有找到相关的歌曲。用 /play 添加一首歌，自动播放就会从那里继续。"
   },
   "queueView": {
     "title": "播放队列",

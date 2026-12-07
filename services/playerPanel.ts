@@ -50,18 +50,25 @@ function summaryContainer(text: string, accent = DEFAULT_ACCENT): ContainerBuild
 }
 
 /**
- * The panel once the queue ran out: its summary line and, when `offerGame`,
- * a 🎮 button that starts guess the song (handled in services/guessGame.ts).
+ * The panel once the queue ran out: its summary line and what to do next.
+ * `keepPlaying`: ♾️ turns autoplay on and carries on from the last song
+ * (PlayerPanelService.keepPlaying). `game`: 🎮 starts guess the song
+ * (services/guessGame.ts).
  */
-export function buildEndedPanel(text: string, offerGame: boolean): ContainerBuilder {
+export function buildEndedPanel(text: string, offer: { keepPlaying?: boolean; game?: boolean } = {}): ContainerBuilder {
   const container = summaryContainer(text);
-  if (offerGame) {
-    container.addActionRowComponents((row) =>
-      row.setComponents(
-        new ButtonBuilder().setCustomId("guessplay:panel").setEmoji("🎮").setLabel(i18n.__("guess.panelButton")).setStyle(ButtonStyle.Success)
-      )
+  const buttons: ButtonBuilder[] = [];
+  if (offer.keepPlaying) {
+    buttons.push(
+      new ButtonBuilder().setCustomId("player:keepplaying").setEmoji("♾️").setLabel(i18n.__("player.keepPlaying")).setStyle(ButtonStyle.Primary)
     );
   }
+  if (offer.game) {
+    buttons.push(
+      new ButtonBuilder().setCustomId("guessplay:panel").setEmoji("🎮").setLabel(i18n.__("guess.panelButton")).setStyle(ButtonStyle.Success)
+    );
+  }
+  if (buttons.length) container.addActionRowComponents((row) => row.setComponents(buttons));
   return container;
 }
 
@@ -400,11 +407,16 @@ export class PlayerPanelService {
       // Queue ran out with people still around: offer a game, unless the server turned /guess off.
       const offerGame =
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
+      // With autoplay off the music stopped for lack of songs: one tap keeps it going.
+      const offerKeepPlaying = reason === "ended" && !((queue.metadata || {}) as QueueMetadata).autoplay;
       const container = runWithLocale(locale, () => {
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
         if (reason === "stopped") return this.finalContainer(`⏹️ ${i18n.__("player.stopped")}`);
         if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
-        return buildEndedPanel(`🏁 ${i18n.__("player.ended")}\n-# ${i18n.__("player.endedAutoplayHint")}`, offerGame);
+        return buildEndedPanel(`🏁 ${i18n.__("player.ended")}\n-# ${i18n.__("player.endedAutoplayHint")}`, {
+          keepPlaying: offerKeepPlaying,
+          game: offerGame
+        });
       });
       const edited = await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
       // The summary is only useful for a moment; don't let finished sessions pile up in the channel.
@@ -452,9 +464,67 @@ export class PlayerPanelService {
 
   // -------------------------------------------------------------- buttons
 
+  /**
+   * Why the member may not use the control `action` (the name of the command
+   * it stands for): they must be in the bot's voice channel and pass the
+   * server's rule for the control's group. Null when they may.
+   */
+  private async controlRefusal(interaction: ButtonInteraction<"cached">, action: string, track: Track | null): Promise<string | null> {
+    const member = interaction.member;
+    const botChannelId = interaction.guild.members.me?.voice.channelId;
+    if (!botChannelId || member.voice.channelId !== botChannelId) return `🔇 ${i18n.__("player.notInVoice")}`;
+    const group = commandGroup(action);
+    if (!group) return null;
+    const verdict = await canUse(member, group, { isRequester: action === "skip" && isRequesterOf(track, member.id) });
+    return verdict.ok ? null : denialMessage(verdict);
+  }
+
+  /**
+   * ♾️ on the ended panel: turn autoplay on and carry on with a song related
+   * to the last one. Same rules as the live panel's ♾️. The summary gives way
+   * to the new song's panel; when nothing related is found it says so.
+   */
+  private async keepPlaying(interaction: ButtonInteraction<"cached">): Promise<unknown> {
+    const ephemeral = MessageFlags.Ephemeral;
+    const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
+    // The bot already left the voice channel: there is no session to continue.
+    if (!queue || queue.deleted || !interaction.guild.members.me?.voice.channelId) {
+      return interaction.reply({ content: `🏁 ${i18n.__("player.ended")}`, flags: ephemeral });
+    }
+    if (isGuessGameQueue(queue)) {
+      return interaction.reply({ content: `🎮 ${i18n.__("player.guessRunning")}`, flags: ephemeral });
+    }
+    const refusal = await this.controlRefusal(interaction, "autoplay", null);
+    if (refusal) return interaction.reply({ content: refusal, flags: ephemeral });
+
+    const metadata = (queue.metadata || {}) as QueueMetadata;
+    const alreadyOn = Boolean(metadata.autoplay);
+    metadata.autoplay = true;
+    queue.metadata = metadata;
+    await interaction.update({
+      components: [summaryContainer(`♾️ ${i18n.__("player.autoplayEnabled")}`)],
+      allowedMentions: NO_MENTIONS
+    } as any);
+    // Someone else turned it on a moment ago: their lookup is already under way.
+    if (alreadyOn) return;
+
+    console.log(`[PlayerPanel] ♾️ Keep playing in ${queue.guild.name} (${queue.guild.id})`);
+    const next = await ensureAutoplayNext(queue);
+    if (next || queue.currentTrack) {
+      // The song has its own panel (or is about to): this summary is done.
+      return interaction.deleteReply().catch(() => undefined);
+    }
+    return interaction
+      .editReply({ components: [summaryContainer(`😕 ${i18n.__("player.keepPlayingNothing")}`)], flags: V2, allowedMentions: NO_MENTIONS } as any)
+      .catch(() => undefined);
+  }
+
   private async handleButton(interaction: ButtonInteraction, action: string): Promise<unknown> {
     if (!interaction.inCachedGuild()) return;
     const ephemeral = MessageFlags.Ephemeral;
+    // The ended panel's button: there is no song playing to act on.
+    if (action === "keepplaying") return this.keepPlaying(interaction);
+
     const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
     const track = queue ? currentTrackOf(queue) : null;
 
@@ -478,16 +548,8 @@ export class PlayerPanelService {
     }
     if (action === "save") return this.saveToDm(interaction, track);
 
-    // Controls: same voice channel + the server's rule for the button's group.
-    const botChannelId = interaction.guild.members.me?.voice.channelId;
-    if (!botChannelId || member.voice.channelId !== botChannelId) {
-      return interaction.reply({ content: `🔇 ${i18n.__("player.notInVoice")}`, flags: ephemeral });
-    }
-    const group = commandGroup(action);
-    if (group) {
-      const verdict = await canUse(member, group, { isRequester: action === "skip" && isRequesterOf(track, member.id) });
-      if (!verdict.ok) return interaction.reply({ content: denialMessage(verdict), flags: ephemeral });
-    }
+    const refusal = await this.controlRefusal(interaction, action, track);
+    if (refusal) return interaction.reply({ content: refusal, flags: ephemeral });
 
     const metadata = (queue.metadata || {}) as QueueMetadata;
     const update = async () =>

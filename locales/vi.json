@@ -1228,7 +1228,9 @@
     "guessRunning": "Đang có trò đoán bài hát ở đây. Trình phát sẽ quay lại khi trò chơi kết thúc.",
     "inviteButton": "Thêm vào server của bạn",
     "followButton": "Theo dõi nghệ sĩ",
-    "restarting": "Đang khởi động lại để cập nhật. Nhạc sẽ tiếp tục từ chỗ đang dừng trong giây lát."
+    "restarting": "Đang khởi động lại để cập nhật. Nhạc sẽ tiếp tục từ chỗ đang dừng trong giây lát.",
+    "keepPlaying": "Tiếp tục phát",
+    "keepPlayingNothing": "Lần này không tìm thấy bài hát liên quan. Thêm một bài bằng /play và tính năng tự động phát sẽ tiếp tục từ đó."
   },
   "queueView": {
     "title": "Hàng chờ",

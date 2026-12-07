@@ -1228,7 +1228,9 @@
     "guessRunning": "這裡正在進行猜歌遊戲，遊戲結束後播放器就會回來。",
     "inviteButton": "加到你的伺服器",
     "followButton": "追蹤歌手",
-    "restarting": "正在為更新重新啟動，音樂稍後會從原本的位置繼續播放。"
+    "restarting": "正在為更新重新啟動，音樂稍後會從原本的位置繼續播放。",
+    "keepPlaying": "繼續播放",
+    "keepPlayingNothing": "這次找不到相關的歌曲。用 /play 加入一首，自動播放就會從那裡繼續。"
   },
   "queueView": {
     "title": "播放佇列",
