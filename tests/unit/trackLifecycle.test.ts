@@ -355,6 +355,39 @@ describe("a song whose stream failed", () => {
     expect(tracks().map(([event]) => event)).toEqual(["skip", "error"]);
   });
 
+  // The download failed while the bot was still joining the voice channel:
+  // the player then refuses the dead stream and leaves the queue waiting.
+  describe("before the bot had joined voice", () => {
+    const refused = () => new Error("Cannot play a resource that has already ended.");
+
+    function waitingQueue(state: PlayerState, resource: { ended: boolean } | null): any {
+      const queue = fakeQueue({}, { state });
+      queue.dispatcher.audioResource = resource;
+      queue.dispatcher.playStream = vi.fn(async () => undefined);
+      return queue;
+    }
+
+    it("has the player report the dead song finished, so the next one starts", () => {
+      const resource = { ended: true };
+      const queue = waitingQueue("idle", resource);
+
+      events.emit("error", queue, refused());
+      events.emit("error", queue, new Error("voice connection lost"));
+
+      expect(queue.dispatcher.playStream.mock.calls).toEqual([[resource]]);
+    });
+
+    it("does not touch a player that has a live song, is busy, or has nothing loaded", () => {
+      const live = waitingQueue("idle", { ended: false });
+      const busy = waitingQueue("loading", { ended: true });
+      const empty = waitingQueue("idle", null);
+
+      for (const queue of [live, busy, empty]) events.emit("error", queue, new Error("voice connection lost"));
+
+      for (const queue of [live, busy, empty]) expect(queue.dispatcher.playStream).not.toHaveBeenCalled();
+    });
+  });
+
   it("lets the same song count normally when it plays later", () => {
     const queue = fakeQueue();
     const track = song();

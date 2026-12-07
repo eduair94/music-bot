@@ -116,6 +116,21 @@ function endSkippedSong(queue: GuildQueue): void {
   queue.dispatcher?.audioPlayer.stop(true);
 }
 
+/**
+ * Get the queue past a song whose stream died while the bot was still joining
+ * the voice channel. Once connected, the player refuses the dead stream with
+ * an error and stops there: nothing plays and the songs behind it wait. Asked
+ * to play that stream again, it reports the song finished and moves on.
+ */
+function moveOnFromDeadSong(queue: GuildQueue): void {
+  const dispatcher = queue.dispatcher;
+  const resource = dispatcher?.audioResource;
+  if (!dispatcher || !resource?.ended || !queue.node.isIdle()) return;
+  void dispatcher.playStream(resource);
+  // As the player itself does once a song is over: the dead stream is dealt with.
+  dispatcher.audioResource = null;
+}
+
 export type PlayErrorCode = "noResults" | "tooLong" | "duplicate" | "queueFull";
 
 /** A user-facing refusal from the play pipeline (mapped to a localized message). */
@@ -464,6 +479,7 @@ export class DiscordPlayerService {
       console.error("[DiscordPlayer] ❌ Error stack:", error.stack);
       TelemetryService.getInstance().noteError("player", error);
       TelemetryService.getInstance().record(errorEvent({ scope: "player", error, guildId: queue.guild?.id }));
+      moveOnFromDeadSong(queue);
     });
 
     this.player.events.on("playerError", async (queue: GuildQueue, error: Error, track: Track) => {
