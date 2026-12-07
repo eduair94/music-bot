@@ -15,6 +15,12 @@ Inputs (paths are given in the first lines of the user message):
   while a song played, `restart` = a deploy) with the average seconds a song
   had played. Read `removed` and short `emptyChannel` stops next to the
   week's leaves: they are how a first session went wrong.
+  `events.refused` lists the commands the bot answered but did nothing for
+  (`play` + `notInVoice`, `247` + `premium:stay_24_7`), with how often (`n`)
+  and in how many servers: what people tried and could not do.
+  `events.games` counts guess-the-song starts by where they came from
+  (`command` = /guess start; `panel`, `again` and `stop` are buttons, which
+  `events.commands` does not count) and the servers that played.
   `returning` says whether servers come back: `playedThisWeek` and
   `playedLastWeek` count servers where someone asked for a song, `cameBack`
   the ones in both, `firstSeen` the ones with no song in the 30 days of

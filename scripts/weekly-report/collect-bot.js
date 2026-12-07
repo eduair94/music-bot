@@ -42,6 +42,34 @@ function returningServers(rows, start, prevStart) {
   return out;
 }
 
+/**
+ * Commands the bot answered but did nothing for ("notInVoice",
+ * "premium:stay_24_7"), the most frequent first. `rows` is one per command
+ * and reason, with the server of every refusal.
+ */
+function refusedCommands(rows) {
+  return rows
+    .map((row) => ({ command: row._id.command || "unknown", refused: row._id.refused, n: row.n, servers: new Set(row.guilds).size }))
+    .sort((a, b) => b.n - a.n || a.command.localeCompare(b.command) || a.refused.localeCompare(b.refused));
+}
+
+/**
+ * Guess-the-song starts by where they came from (`command` = /guess start,
+ * `panel` / `again` / `stop` = the buttons, which no command row counts).
+ * `rows` is one per source, with the server of every start.
+ */
+function gameStarts(rows) {
+  const servers = new Set();
+  const out = { total: 0, servers: 0, bySource: {} };
+  for (const row of rows) {
+    out.total += row.n;
+    out.bySource[row._id || "unknown"] = row.n;
+    row.guilds.forEach((guild) => servers.add(guild));
+  }
+  out.servers = servers.size;
+  return out;
+}
+
 async function main() {
   const now = new Date();
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -123,6 +151,15 @@ async function main() {
       { $group: { _id: "$command", uses: { $sum: 1 }, failed: { $sum: { $cond: [{ $eq: ["$ok", false] }, 1, 0] } }, avgMs: { $avg: "$durationMs" } } },
       { $sort: { uses: -1 } }, { $limit: 25 }
     ]).toArray();
+    out.events.refused = refusedCommands(await ev.aggregate([
+      { $match: { kind: "command", refused: { $type: "string" }, ts: range(start, end) } },
+      { $group: { _id: { command: "$command", refused: "$refused" }, n: { $sum: 1 }, guilds: { $addToSet: "$guildId" } } }
+    ]).toArray());
+    const startsBy = async (from, to) => gameStarts(await ev.aggregate([
+      { $match: { kind: "game", event: "start", ts: range(from, to) } },
+      { $group: { _id: "$source", n: { $sum: 1 }, guilds: { $addToSet: "$guildId" } } }
+    ]).toArray());
+    out.events.games = { current: await startsBy(start, end), previous: await startsBy(prevStart, start) };
     out.events.topErrors = await ev.aggregate([
       { $match: { kind: "error", ts: range(start, end) } },
       { $group: { _id: { $substrCP: [{ $ifNull: ["$error", { $ifNull: ["$name", { $ifNull: ["$event", "unknown"] }] }] }, 0, 160] }, n: { $sum: 1 }, last: { $max: "$ts" } } },
@@ -196,4 +233,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers };
+module.exports = { returningServers, refusedCommands, gameStarts };
