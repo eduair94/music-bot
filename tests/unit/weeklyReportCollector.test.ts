@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 // The collector is a plain script the runner pipes into the prod container;
 // required here, it only hands over its pure parts.
-const { returningServers, refusedCommands, gameStarts } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+const { returningServers, refusedCommands, gameStarts, joinWaits } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
   returningServers: (
     rows: { _id: string; plays: { t: Date | string; a?: boolean }[] }[],
     start: Date,
@@ -15,6 +15,9 @@ const { returningServers, refusedCommands, gameStarts } = createRequire(import.m
   gameStarts: (
     rows: { _id: string | null; n: number; guilds: string[] }[]
   ) => { total: number; servers: number; bySource: Record<string, number> };
+  joinWaits: (
+    rows: { _id: boolean; n: number; waitedMs: number; guilds: string[] }[]
+  ) => { joined: number; gaveUp: number; servers: number; avgWaitS: number | null };
 };
 
 // The report of Monday 2026-12-07: this week is 11-30..12-06, the one before 11-23..11-29.
@@ -237,5 +240,24 @@ describe("guess-the-song starts, in the weekly report", () => {
 
   it("is all zeros for a week without games", () => {
     expect(gameStarts([])).toEqual({ total: 0, servers: 0, bySource: {} });
+  });
+});
+
+describe("music asked for from outside voice, in the weekly report", () => {
+  it("counts the members who joined and the ones who did not, with how long joining took", () => {
+    const report = joinWaits([
+      { _id: true, n: 5, waitedMs: 21_400, guilds: ["g1", "g2"] },
+      { _id: false, n: 2, waitedMs: 150_000, guilds: ["g2", "g3"] }
+    ]);
+
+    expect(report).toEqual({ joined: 5, gaveUp: 2, servers: 3, avgWaitS: 21 });
+  });
+
+  it("has no joining time when nobody joined", () => {
+    expect(joinWaits([{ _id: false, n: 1, waitedMs: 180_000, guilds: ["g1"] }])).toEqual({ joined: 0, gaveUp: 1, servers: 1, avgWaitS: null });
+  });
+
+  it("is all zeros before the bot that waits is deployed", () => {
+    expect(joinWaits([])).toEqual({ joined: 0, gaveUp: 0, servers: 0, avgWaitS: null });
   });
 });

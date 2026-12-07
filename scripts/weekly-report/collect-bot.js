@@ -108,6 +108,29 @@ function gameStarts(rows) {
   return out;
 }
 
+/**
+ * Music asked for from outside a voice channel waits for its member to join
+ * one (`waitedMs` on the command's event). `rows` is one per outcome: `_id`
+ * true for the requests that went on (the member joined), false for the
+ * ones given up (no join in time, or the member asked again), each with its
+ * average wait and the server of every request.
+ */
+function joinWaits(rows) {
+  const servers = new Set();
+  const out = { joined: 0, gaveUp: 0, servers: 0, avgWaitS: null };
+  for (const row of rows) {
+    if (row._id) {
+      out.joined += row.n;
+      out.avgWaitS = Math.round(row.waitedMs / 1000);
+    } else {
+      out.gaveUp += row.n;
+    }
+    row.guilds.forEach((guild) => servers.add(guild));
+  }
+  out.servers = servers.size;
+  return out;
+}
+
 async function main() {
   const now = new Date();
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -198,6 +221,10 @@ async function main() {
       { $group: { _id: "$source", n: { $sum: 1 }, guilds: { $addToSet: "$guildId" } } }
     ]).toArray());
     out.events.games = { current: await startsBy(start, end), previous: await startsBy(prevStart, start) };
+    out.events.joinWaits = joinWaits(await ev.aggregate([
+      { $match: { kind: "command", waitedMs: { $gt: 0 }, ts: range(start, end) } },
+      { $group: { _id: { $ne: ["$refused", "notInVoice"] }, n: { $sum: 1 }, waitedMs: { $avg: "$waitedMs" }, guilds: { $addToSet: "$guildId" } } }
+    ]).toArray());
     out.events.topErrors = await ev.aggregate([
       { $match: { kind: "error", ts: range(start, end) } },
       { $group: { _id: { $substrCP: [{ $ifNull: ["$error", { $ifNull: ["$name", { $ifNull: ["$event", "unknown"] }] }] }, 0, 160] }, n: { $sum: 1 }, last: { $max: "$ts" } } },
@@ -271,4 +298,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers, refusedCommands, gameStarts };
+module.exports = { returningServers, refusedCommands, gameStarts, joinWaits };
