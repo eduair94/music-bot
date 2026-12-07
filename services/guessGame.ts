@@ -1,6 +1,6 @@
 import { AttachmentExtractor } from "@discord-player/extractor";
 import { randomBytes } from "crypto";
-import { GuildQueue, QueryType, QueueRepeatMode, Track } from "discord-player";
+import { GuildQueue, QueryType, QueueFilters, QueueRepeatMode, Track } from "discord-player";
 import {
   ButtonBuilder,
   ButtonInteraction,
@@ -100,7 +100,7 @@ interface SavedOptions {
 /** Loop mode and audio filters of a borrowed (24/7) queue, put back after the game. */
 interface SavedPlayback {
   repeatMode: QueueRepeatMode;
-  filters: string[];
+  filters: (keyof QueueFilters)[];
 }
 
 interface Game {
@@ -531,7 +531,12 @@ export async function releaseQueue(game: Pick<Game, "queue" | "saved" | "savedPl
   if (game.saved) Object.assign(queue.options as any, game.saved);
   if (game.savedPlayback) {
     queue.setRepeatMode(game.savedPlayback.repeatMode);
-    if (game.savedPlayback.filters.length) await queue.filters.ffmpeg.setFilters(game.savedPlayback.filters).catch(() => undefined);
+    const effects = game.savedPlayback.filters;
+    // Applying effects plays the current song again through them. Right after
+    // a preview was ended the only current song is one that is about to
+    // start, and it would start twice: the effects are kept for it instead.
+    if (effects.length && previewPlaying) queue.filters.ffmpeg.setDefaults(effects);
+    else if (effects.length) await queue.filters.ffmpeg.setFilters(effects).catch(() => undefined);
   }
   if (!game.saved) {
     Object.assign(queue.options as any, { disableHistory: false, disableFallbackStream: false });

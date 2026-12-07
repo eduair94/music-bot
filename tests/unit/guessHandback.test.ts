@@ -1,7 +1,16 @@
 import { QueueRepeatMode } from "discord-player";
 import { describe, expect, it, vi } from "vitest";
 
+// What handing the queue to music that is already playing touches besides the queue.
+vi.mock("../../services/autoplay", async (original) => ({
+  ...(await original<typeof import("../../services/autoplay")>()),
+  ensureAutoplayNext: vi.fn(async () => null)
+}));
+
 import { releaseQueue } from "../../services/guessGame";
+import { PlayerPanelService } from "../../services/playerPanel";
+
+vi.spyOn(PlayerPanelService.getInstance(), "announce").mockResolvedValue(undefined as never);
 
 const preview = { title: "Guess the song", metadata: { guessGame: "game-1" } };
 const userSong = { title: "Song", metadata: null };
@@ -28,7 +37,8 @@ function lentQueue({ queued = [] as unknown[] } = {}) {
     setRepeatMode: (mode: QueueRepeatMode) => {
       queue.repeatMode = mode;
     },
-    filters: { ffmpeg: { setFilters: vi.fn(async () => true) } },
+    // As on the real player: setFilters plays the current song again through the effects, setDefaults only keeps them for what plays next.
+    filters: { ffmpeg: { setFilters: vi.fn(async () => true), setDefaults: vi.fn() } },
     node: {
       skip: vi.fn(() => true),
       stop: vi.fn(),
@@ -72,6 +82,26 @@ describe("a game handing a 24/7 queue back while a preview plays", () => {
     // A stop would empty the queue: the preview is skipped, and the player moves on to the music.
     expect(queue.node.stop).not.toHaveBeenCalled();
     expect(queue.node.play).not.toHaveBeenCalled();
+  });
+
+  it("keeps the server's effects for what plays next, without playing anything again", async () => {
+    const { queue } = lentQueue({ queued: [userSong] });
+
+    await releaseQueue({ queue, saved, savedPlayback: { repeatMode: QueueRepeatMode.OFF, filters: ["bassboost_low"] } });
+
+    // The song behind the preview is already starting: applying the effects would start it a second time.
+    expect(queue.filters.ffmpeg.setDefaults).toHaveBeenCalledWith(["bassboost_low"]);
+    expect(queue.filters.ffmpeg.setFilters).not.toHaveBeenCalled();
+  });
+
+  it("applies the effects to music that took over during the game", async () => {
+    const { queue } = lentQueue();
+    queue.currentTrack = userSong;
+
+    await releaseQueue({ queue, saved, savedPlayback: { repeatMode: QueueRepeatMode.OFF, filters: ["bassboost_low"] } });
+
+    expect(queue.filters.ffmpeg.setFilters).toHaveBeenCalledWith(["bassboost_low"]);
+    expect(queue.filters.ffmpeg.setDefaults).not.toHaveBeenCalled();
   });
 
   it("puts the server's loop back once the preview is over", async () => {
