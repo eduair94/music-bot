@@ -128,9 +128,6 @@ export default {
         const loadTime = Date.now() - startTime;
         const { track, queue, playlist, searchResult } = result;
 
-        // Increment song played counter
-        await settingsService.incrementSongPlayed(guildId);
-
         const embedColor = 0x1DB954; // Spotify green
 
         // Check if this is a playlist
@@ -217,9 +214,6 @@ export default {
 
       const loadTime = Date.now() - startTime;
       const { track, queue } = result;
-
-      // Increment song played counter
-      await settingsService.incrementSongPlayed(guildId);
 
       const embedColor = 0x1DB954; // Spotify green
       const isFirstTrack = queue.size === 0;

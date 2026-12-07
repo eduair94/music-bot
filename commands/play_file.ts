@@ -150,9 +150,6 @@ export default {
       const loadTime = Date.now() - startTime;
       const { track, queue } = result;
 
-      // Increment song played counter
-      await settingsService.incrementSongPlayed(guildId);
-
       const embedColor = parseInt(settings.embedColor.replace("#", ""), 16);
       const isFirstTrack = queue.size === 0;
 
