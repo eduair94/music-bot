@@ -9,11 +9,9 @@ import {
   Collection,
   ContextMenuCommandInteraction,
   Events,
-  GuildMember,
   Interaction,
   InteractionContextType,
   MessageFlags,
-  PermissionFlagsBits,
   REST,
   Routes,
   Snowflake,
@@ -54,6 +52,7 @@ import { contextMenuLocalizations, i18n, localizeCommandJson, runWithLocale } fr
 import { INSTANCE, INSTANCE_NAME, isLinked, isPrimary, LINKED_ALLOWED_GUILDS, LINKED_BOT_ID, linkedStats } from "../utils/instance";
 import { MissingPermissionsException } from "../utils/MissingPermissionsException";
 import { commandGate } from "../utils/permissions";
+import { serverRuleMessage } from "../utils/serverRules";
 import { commands as commandRegistry, contextMenus, mention, setCommandId } from "./commandRegistry";
 import { getComponentHandler } from "./componentRouter";
 
@@ -650,25 +649,10 @@ export class Bot {
   /** Blacklist, allowed channels and disabled commands. Returns an error message or null. */
   private async guildGate(interaction: ChatInputCommandInteraction | ContextMenuCommandInteraction, name: string): Promise<string | null> {
     if (!interaction.inCachedGuild()) return null;
-    const settingsService = GuildSettingsService.getInstance();
-    const settings = await settingsService.getSettings(interaction.guildId);
 
-    if (settings.blacklistedUsers?.includes(interaction.user.id)) return `❌ ${i18n.__("router.blacklisted")}`;
-
-    const member = interaction.member as GuildMember;
-    const isManager = member.permissions.has(PermissionFlagsBits.ManageGuild);
-
-    if (!isManager && interaction.channelId && settings.allowedTextChannels?.length) {
-      // Threads inherit their parent's permission.
-      const channel = interaction.channel;
-      const parentId = channel && "parentId" in channel && channel.isThread() ? channel.parentId : null;
-      const allowed = settings.allowedTextChannels.includes(interaction.channelId) || (parentId && settings.allowedTextChannels.includes(parentId));
-      if (!allowed) return `❌ ${i18n.__("router.channelNotAllowed")}`;
-    }
-
-    if (!isManager && settings.disabledCommands?.includes(name)) {
-      return `🚫 ${i18n.__mf("router.commandDisabled", { name })}`;
-    }
+    // Blacklist, allowed text channels, disabled commands (shared with buttons).
+    const refused = await serverRuleMessage(interaction, name);
+    if (refused) return refused;
 
     // A guess-the-song round owns the player: skipping, seeking or queueing
     // music mid-round would break it (or reveal the answer). Members in
