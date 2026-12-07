@@ -9,7 +9,7 @@ import { noteRefusal } from "../services/telemetry/events";
 import { isStationId, RADIO_STATIONS, RadioRequest, shuffledSeeds, startRadio, STATION_IDS } from "../services/radio";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
 import { currentLocale, i18n } from "../utils/i18n";
-import { runPlay } from "../utils/playFlow";
+import { awaitVoiceJoin, runPlay } from "../utils/playFlow";
 import play from "./play";
 
 /**
@@ -109,13 +109,11 @@ async function startFromCurrent(interaction: ChatInputCommandInteraction<"cached
 
 /** AI DJ radio for a prompt (also behind /ai radio). */
 export async function startAiRadio(interaction: ChatInputCommandInteraction<"cached">, prompt: string) {
-  const member = interaction.member as GuildMember;
-  if (!member.voice.channel) {
-    noteRefusal(interaction, "notInVoice");
-    return interaction.reply({ content: `🔇 ${i18n.__("radio.notInVoice")}`, flags: MessageFlags.Ephemeral });
-  }
+  // Outside voice, the member is given the time to join, before the AI is asked (like /play).
+  if (!(await awaitVoiceJoin(interaction))) return;
   // Premium and quota lookups hit Mongo and Discord: defer first (3-second deadline).
-  await interaction.deferReply();
+  // After a wait the notice is the reply, and what follows edits it.
+  if (!interaction.replied) await interaction.deferReply();
   const access = await aiAccess(interaction.user.id, interaction.guildId);
   const bucket = genBucket(access);
   if (!(await consumeQuota(bucket, interaction.guildId, access.daily))) {

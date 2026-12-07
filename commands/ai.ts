@@ -22,6 +22,7 @@ import { registerComponentHandler } from "../structs/componentRouter";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
 import { safeText, truncate } from "../utils/format";
 import { currentLocale, descriptionLocalizations, i18n } from "../utils/i18n";
+import { awaitVoiceJoin } from "../utils/playFlow";
 import { startAiRadio } from "./radio";
 
 /**
@@ -207,13 +208,12 @@ async function makePlaylist(interaction: ChatInputCommandInteraction<"cached">, 
   const count = interaction.options.getInteger("count") ?? 20;
   const play = interaction.options.getBoolean("play") ?? true;
   const next = interaction.options.getBoolean("next") ?? false;
-  const member = interaction.member as GuildMember;
 
-  if (play && !member.voice.channel) {
-    return interaction.reply({ content: `🔇 ${i18n.__("ai.notInVoice")}`, flags: EPHEMERAL });
-  }
+  // Outside voice, the member is given the time to join, before the AI is asked (like /play).
+  if (play && !(await awaitVoiceJoin(interaction, `🔇 ${i18n.__("ai.notInVoice")}`))) return;
   // Premium and quota lookups hit Mongo and Discord: defer first (3-second deadline).
-  await interaction.deferReply();
+  // After a wait the notice is the reply, and what follows edits it.
+  if (!interaction.replied) await interaction.deferReply();
   const access = await aiAccess(interaction.user.id, interaction.guildId);
   const bucket = genBucket(access);
   if (!(await consumeQuota(bucket, interaction.guildId, access.daily))) {

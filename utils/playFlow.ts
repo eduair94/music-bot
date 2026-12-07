@@ -10,7 +10,7 @@ import {
   VoiceBasedChannel
 } from "discord.js";
 import { DiscordPlayerService, isGuessGameQueue, PlayError, PlayResult, QueueMetadata } from "../services/discordPlayer";
-import { dispatchPlay } from "../services/fleet/dispatcher";
+import { DispatchRequest, dispatchPlay } from "../services/fleet/dispatcher";
 import { mention } from "../structs/commandRegistry";
 import { GuildSettingsService } from "../services/guildSettings";
 import { targetKbps } from "../services/audioEncoder";
@@ -204,8 +204,9 @@ export async function answer(interaction: RepliableInteraction, payload: Record<
  * Only a request nothing has answered yet waits, so that the notice is its
  * first answer. Any other (a search pick, a command that answered before
  * asking for the song) goes straight on and is refused as before.
+ * `giveUp` replaces the usual refusal when the member does not join.
  */
-export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">): Promise<boolean> {
+export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">, giveUp?: string): Promise<boolean> {
   const inVoice = () => Boolean((interaction.member as GuildMember | null)?.voice?.channel);
   if (inVoice() || interaction.deferred || interaction.replied) return true;
 
@@ -224,8 +225,20 @@ export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">
   if (outcome === "joined" || (outcome === "timedOut" && inVoice())) return true;
 
   noteRefusal(interaction, outcome === "replaced" ? "askedAgain" : "notInVoice");
-  await answer(interaction, { content: playRejectionMessage(new PlayRejection("notInVoice"), "") }, true);
+  await answer(interaction, { content: giveUp ?? playRejectionMessage(new PlayRejection("notInVoice"), "") }, true);
   return false;
+}
+
+/**
+ * `dispatchPlay` for a request that may have waited for its member: an
+ * answer from the fleet (handed over, or no bot free) takes the notice's
+ * place instead of following it.
+ */
+export async function dispatchAfterWait(request: DispatchRequest): Promise<boolean> {
+  const { interaction } = request;
+  const answeredThere = await dispatchPlay({ ...request, overNotice: joinNotices.has(interaction) });
+  if (answeredThere) joinNotices.delete(interaction);
+  return answeredThere;
 }
 
 /**
@@ -239,9 +252,7 @@ export async function playsHere(request: PlayRequest): Promise<boolean> {
   if (request.local) return true;
   const { interaction } = request;
   if (!(await awaitVoiceJoin(interaction))) return false;
-  const answeredThere = await dispatchPlay({ ...request, overNotice: joinNotices.has(interaction) });
-  if (answeredThere) joinNotices.delete(interaction);
-  return !answeredThere;
+  return !(await dispatchAfterWait(request));
 }
 
 /** The confirmation shown after a successful /play. */

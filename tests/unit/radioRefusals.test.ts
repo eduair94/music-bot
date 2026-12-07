@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import radio, { startAiRadio } from "../../commands/radio";
+import radio from "../../commands/radio";
 import { takeRefusal } from "../../services/telemetry/events";
 
 function interaction(options: Record<string, string | null> = {}) {
@@ -20,10 +20,5 @@ describe("/radio refusals", () => {
     expect(takeRefusal(i)).toBe("pickOne");
   });
 
-  it("notes a refusal when AI radio is asked outside a voice channel", async () => {
-    const i = interaction();
-    await startAiRadio(i as any, "rainy day jazz");
-    expect(i.reply).toHaveBeenCalledOnce();
-    expect(takeRefusal(i)).toBe("notInVoice");
-  });
+  // AI radio outside voice waits for a join like /play: tests/unit/aiVoiceWait.test.ts.
 });

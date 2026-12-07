@@ -11,8 +11,7 @@ import type { ICollection } from "../models/Collection";
 import type { BusCollectionTrack } from "../shared/types";
 import { formatDuration, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
-import { PlayRejection, playRejectionMessage, runPlay } from "../utils/playFlow";
-import { dispatchPlay } from "./fleet/dispatcher";
+import { dispatchAfterWait, PlayRejection, playRejectionMessage, runPlay } from "../utils/playFlow";
 import { hasPremiumFeature } from "../utils/premiumCheck";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
@@ -199,7 +198,7 @@ export async function loadCollection(
   // Fleet: when another Bypass instance serves (or should serve) the member's
   // voice channel, the whole collection goes there in one hand-off, before the
   // checks below that only describe this instance.
-  const handedOff = await dispatchPlay({
+  const handedOff = await dispatchAfterWait({
     interaction,
     query: playQueryFor(playable[0]),
     next: mode === "next",
