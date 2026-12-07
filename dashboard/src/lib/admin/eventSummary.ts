@@ -1,12 +1,16 @@
 import type { IBotEventRecord } from "@/lib/models/BotEvent";
 import type { GuildEventRow } from "@/types/admin";
+import { fmtMs } from "../dash/format";
 
-/** "stopped after 1:35 (emptyChannel)" for a song the queue cut short. */
-function stopNote(e: IBotEventRecord): string {
-  if (e.event !== "stop") return "";
-  const secs = Math.round((e.playedMs ?? 0) / 1000);
-  const played = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-  return ` — stopped after ${played}${e.reason ? ` (${e.reason})` : ""}`;
+/**
+ * How long a song played when it was cut short: " — stopped after 1:35
+ * (emptyChannel)" when the queue went away, " — skipped after 0:35" for a skip
+ * (nothing for a skip without a time: older events, a song that never started).
+ */
+function cutNote(e: IBotEventRecord): string {
+  if (e.event === "stop") return ` — stopped after ${fmtMs(e.playedMs ?? 0)}${e.reason ? ` (${e.reason})` : ""}`;
+  if (e.event === "skip" && e.playedMs != null) return ` — skipped after ${fmtMs(e.playedMs)}`;
+  return "";
 }
 
 /**
@@ -49,7 +53,7 @@ export function summarize(e: IBotEventRecord): GuildEventRow {
         ts,
         kind: `track:${e.event}`,
         ok: e.event !== "error",
-        summary: `${e.title || "?"} · ${e.source || "?"}${e.error ? " — " + e.error : ""}${stopNote(e)}`
+        summary: `${e.title || "?"} · ${e.source || "?"}${e.error ? " — " + e.error : ""}${cutNote(e)}`
       };
     case "guild":
       return {

@@ -22,6 +22,22 @@ describe("summarize", () => {
   });
 });
 
+describe("summarize: skipped songs", () => {
+  it("says how long the song played before the skip", () => {
+    const row = summarize({ kind: "track", ts, event: "skip", title: "Song", source: "youtube", playedMs: 35_000, reason: "MANUAL" } as any);
+    expect(row).toMatchObject({ kind: "track:skip", ok: true, summary: "Song · youtube — skipped after 0:35" });
+  });
+
+  it("adds nothing when the time is not known (older events, a song that never started)", () => {
+    expect(summarize({ kind: "track", ts, event: "skip", title: "Song", source: "youtube", reason: "MANUAL" } as any).summary).toBe(
+      "Song · youtube"
+    );
+    expect(summarize({ kind: "track", ts, event: "skip", title: "Song", source: "youtube", playedMs: null } as any).summary).toBe(
+      "Song · youtube"
+    );
+  });
+});
+
 describe("summarize: commands the bot turned down", () => {
   it("says the command was refused, and why", () => {
     const row = summarize({ kind: "command", ts, command: "play", ok: true, refused: "notInVoice" } as any);
