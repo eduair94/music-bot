@@ -29,12 +29,17 @@ Inputs (paths are given in the first lines of the user message):
   is deployed. While website clicks are far above GA4's `add_bot_click`,
   the difference is programs: report GA4's number and draw no conclusion
   about a button from its clicks or join rate.
-  `returning` says whether servers come back: `playedThisWeek` and
-  `playedLastWeek` count servers where someone asked for a song, `cameBack`
-  the ones in both, `firstSeen` the ones with no song in the 30 days of
-  history before this week, and `daysPlayed` on how many days of the week a
-  server played (`1`, `2`, `3+`). A server that played on one day only tried
-  the bot and has not come back yet.
+  `returning` says whether servers come back, counted in visits: a visit is
+  a run of songs with less than 8 hours from one to the next (an evening
+  that crosses midnight UTC is one visit, and so is a queue left looping
+  for days), it belongs to the week it started in, and it counts only if
+  someone asked for a song in it. `visitedThisWeek` and `visitedLastWeek`
+  count servers with a visit in each week, `both` the ones in both,
+  `firstSeen` the ones whose first visit in the history is this week's (the
+  history holds 30 days, so 23 before this week), `cameBack` the ones whose
+  visit this week was not their first, and `visits` how many visits a
+  server made this week (`1`, `2`, `3+`). A server with one visit tried the
+  bot and has not come back yet.
 - `STATE_DIR`: previous weeks' `summary-<week>.json` files, `artifact-url.txt`
   (the report page's link, if it exists) and this run's log.
 - `WEEK`: the ISO week being reported (e.g. 2026-W48 = the last 7 full UTC days).

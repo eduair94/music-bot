@@ -18,26 +18,52 @@ const DAY = 86_400_000;
 /** How far back the play history goes (models/PlayHistory.ts keeps 30 days). */
 const HISTORY_DAYS = 30;
 
+/** A visit ends when no song starts in a server for this long. */
+const VISIT_GAP_MS = 8 * 3_600_000;
+
 /**
- * Servers that came back. `rows` is one per server with the UTC days
- * ("2026-12-01") on which someone asked it for a song, over the whole play
- * history; `start` opens the week reported, `prevStart` the one before.
- * `firstSeen` = played this week and on no earlier day the history still holds.
+ * When each of a server's visits started (ms, oldest first). A visit is a
+ * run of songs with less than VISIT_GAP_MS from one start to the next:
+ * calendar days would split an evening that crosses midnight UTC in two and
+ * make every day of a queue left looping a return. Autoplay's songs
+ * (`a: true`) hold a visit together, but a visit counts only if someone
+ * asked for a song in it.
+ */
+function visitStarts(plays) {
+  const songs = plays.map((play) => ({ at: new Date(play.t).getTime(), asked: play.a !== true })).sort((a, b) => a.at - b.at);
+  const visits = [];
+  let last = -Infinity;
+  for (const song of songs) {
+    if (song.at - last >= VISIT_GAP_MS) visits.push({ from: song.at, asked: false });
+    if (song.asked) visits[visits.length - 1].asked = true;
+    last = song.at;
+  }
+  return visits.filter((visit) => visit.asked).map((visit) => visit.from);
+}
+
+/**
+ * Servers that came back. `rows` is one per server with every song it
+ * started in the play history (`t` when, `a` whether autoplay queued it);
+ * `start` opens the week reported, `prevStart` the one before. A visit
+ * belongs to the week it started in. `firstSeen` = the server's first visit
+ * the history still holds is this week's; `cameBack` = it visited this week
+ * and that was not its first visit.
  */
 function returningServers(rows, start, prevStart) {
-  const day = (date) => date.toISOString().slice(0, 10);
-  const from = day(start);
-  const prevFrom = day(prevStart);
-  const out = { playedThisWeek: 0, playedLastWeek: 0, cameBack: 0, firstSeen: 0, daysPlayed: { "1": 0, "2": 0, "3+": 0 } };
+  const from = start.getTime();
+  const prevFrom = prevStart.getTime();
+  const out = { visitedThisWeek: 0, visitedLastWeek: 0, both: 0, firstSeen: 0, cameBack: 0, visits: { "1": 0, "2": 0, "3+": 0 } };
   for (const row of rows) {
-    const thisWeek = row.days.filter((d) => d >= from).length;
-    const lastWeek = row.days.some((d) => d >= prevFrom && d < from);
-    if (lastWeek) out.playedLastWeek++;
+    const visits = visitStarts(row.plays);
+    const thisWeek = visits.filter((at) => at >= from).length;
+    const lastWeek = visits.some((at) => at >= prevFrom && at < from);
+    if (lastWeek) out.visitedLastWeek++;
     if (!thisWeek) continue;
-    out.playedThisWeek++;
-    if (lastWeek) out.cameBack++;
-    if (thisWeek === row.days.length) out.firstSeen++;
-    out.daysPlayed[thisWeek >= 3 ? "3+" : String(thisWeek)]++;
+    out.visitedThisWeek++;
+    if (lastWeek) out.both++;
+    if (thisWeek === visits.length) out.firstSeen++;
+    if (visits.length > 1) out.cameBack++;
+    out.visits[thisWeek >= 3 ? "3+" : String(thisWeek)]++;
   }
   return out;
 }
@@ -128,12 +154,12 @@ async function main() {
     out.plays.historyRows = await ph.estimatedDocumentCount();
   } catch (e) { out.errors.push("plays: " + e.message); }
 
-  // Servers that came back: a server counts on each UTC day someone asked it
-  // for a song (autoplay carrying on alone is nobody coming back).
+  // Servers that came back, by visits (see visitStarts): every song the
+  // history holds, per server.
   try {
     const rows = await db.collection("playhistory").aggregate([
-      { $match: { playedAt: range(new Date(end.getTime() - HISTORY_DAYS * DAY), end), autoplay: { $ne: true } } },
-      { $group: { _id: "$guildId", days: { $addToSet: { $dateToString: { format: "%Y-%m-%d", date: "$playedAt" } } } } }
+      { $match: { playedAt: range(new Date(end.getTime() - HISTORY_DAYS * DAY), end) } },
+      { $group: { _id: "$guildId", plays: { $push: { t: "$playedAt", a: "$autoplay" } } } }
     ]).toArray();
     out.returning = returningServers(rows, start, prevStart);
   } catch (e) { out.errors.push("returning: " + e.message); }
