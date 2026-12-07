@@ -578,10 +578,12 @@ export class PlayerPanelService {
         metadata.autoplay = false;
         delete metadata.radio;
         if (metadata.stay247) {
-          // 24/7 keeps the bot in the channel; just clear and stop the music.
-          queue.tracks.clear();
-          queue.node.stop();
-          return this.end(queue, "stopped");
+          // 24/7 keeps the bot in the channel: only the music stops. The
+          // summary is asked for first, so it says "stopped" and not "queue
+          // finished" (the queue reports itself empty while the music stops).
+          const summary = this.end(queue, "stopped");
+          DiscordPlayerService.getInstance().stopMusic(queue);
+          return summary;
         }
         return queue.delete();
       case "loop": {

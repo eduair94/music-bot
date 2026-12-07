@@ -110,12 +110,12 @@ export function isGuessGameQueue(queue: GuildQueue | null | undefined): boolean 
 }
 
 /**
- * Make a skip take effect now. The player drops a skipped song by playing a
+ * Make a skip or stop take effect now. The player drops a song by playing a
  * moment of silence to its end, and a song that is paused or still loading
  * never plays it: the paused one would stay until someone pressed resume, the
  * loading one for good, with every later /play queued behind it.
  */
-function endSkippedSong(queue: GuildQueue): void {
+function endDroppedSong(queue: GuildQueue): void {
   if (queue.node.isPlaying() || queue.node.isIdle()) return;
   queue.dispatcher?.audioPlayer.stop(true);
 }
@@ -455,7 +455,7 @@ export class DiscordPlayerService {
       }
       // The player moves on by itself from a song that failed to load. Kept
       // last: it reports the song finished from inside this call.
-      if (!failedToLoad) endSkippedSong(queue);
+      if (!failedToLoad) endDroppedSong(queue);
     });
 
     // Audio track add
@@ -607,6 +607,21 @@ export class DiscordPlayerService {
     const played = playedMs(open.startedAt, new Date(), open.track.durationMS);
     this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
     this.creditPlayed(queue, played);
+  }
+
+  /**
+   * Stop the music and empty the queue, but keep the session: the bot stays
+   * in the voice channel (24/7, a game handing a borrowed queue back). The
+   * song that was playing is recorded as stopped, with the time it played,
+   * and not as finished when the player reports it so.
+   */
+  public stopMusic(queue: GuildQueue): void {
+    const metadata = queue.metadata as QueueMetadata | null | undefined;
+    const current = queue.currentTrack;
+    this.recordStopped(queue, "stopped");
+    if (metadata && current) metadata.endedEarly = current;
+    queue.node.stop();
+    endDroppedSong(queue);
   }
 
   /**

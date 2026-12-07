@@ -47,8 +47,10 @@ function fakeQueue(metadata: Record<string, unknown> = {}, { state = "playing", 
     metadata,
     tracks: { size: 0, at: () => undefined },
     state,
+    currentTrack: loaded ?? null,
     node: {
       setPaused: vi.fn(),
+      stop: vi.fn(),
       isPaused: () => queue.state === "paused",
       isPlaying: () => queue.state === "playing",
       isIdle: () => queue.state === "idle"
@@ -296,6 +298,59 @@ describe("skipping a song", () => {
 
     expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
     expect(queue.node.setPaused).not.toHaveBeenCalled();
+  });
+});
+
+// The stop button on a 24/7 server: the music stops, the bot stays.
+describe("stopping the music but keeping the session", () => {
+  beforeEach(() => {
+    record.mockClear();
+    playtime.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("records the song as stopped, with the time it played, not as finished", () => {
+    const track = song();
+    const queue = fakeQueue({}, { loaded: track });
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(35_000);
+
+    service.stopMusic(queue);
+    // A playing song ends by itself a moment later, and the player reports it finished.
+    events.emit("playerFinish", queue, track);
+
+    expect(queue.node.stop).toHaveBeenCalled();
+    expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
+    expect(recorded().map((e) => [e.event, e.reason, e.playedMs])).toEqual([
+      ["start", undefined, undefined],
+      ["stop", "stopped", 35_000]
+    ]);
+    expect(playtime.mock.calls).toEqual([["g1", 35]]);
+  });
+
+  // Left to itself the player keeps a paused or still loading song, and every later /play waits behind it.
+  it("ends a paused song outright", () => {
+    const track = song();
+    const queue = fakeQueue({}, { loaded: track });
+    events.emit("playerStart", queue, track);
+    queue.state = "paused";
+
+    service.stopMusic(queue);
+
+    expect(queue.state).toBe("idle");
+    expect(recorded().map((e) => e.event)).toEqual(["start", "stop"]);
+  });
+
+  it("ends a song that is still loading, which is not a song played", () => {
+    const track = song();
+    const queue = fakeQueue({}, { state: "loading", loaded: track });
+
+    service.stopMusic(queue);
+
+    expect(queue.state).toBe("idle");
+    expect(record).not.toHaveBeenCalled();
+    expect(playtime).not.toHaveBeenCalled();
   });
 });
 

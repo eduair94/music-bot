@@ -526,7 +526,7 @@ async function releaseQueue(game: Game): Promise<void> {
     void ensureAutoplayNext(queue);
   } else if (current && isGameTrack(current)) {
     if (userQueued.length) queue.node.skip();
-    else queue.node.stop();
+    else DiscordPlayerService.getInstance().stopMusic(queue);
   } else if (userQueued.length && !queue.node.isPlaying()) {
     await queue.node.play().catch(() => undefined);
   }
