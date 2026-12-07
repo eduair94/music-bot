@@ -2075,7 +2075,8 @@
     "yourRank": "Kamu: #{rank} · {points} poin",
     "leaderboardUnavailable": "Peringkat belum tersedia saat ini. Coba lagi dalam semenit.",
     "panelButton": "Tebak lagunya",
-    "helpHint": "🎮 Mau main? {command} memainkan tebak lagu bersama voice channel kamu"
+    "helpHint": "🎮 Mau main? {command} memainkan tebak lagu bersama voice channel kamu",
+    "stopAndPlay": "Hentikan musik dan mulai permainan"
   },
   "fleet": {
     "bus": {

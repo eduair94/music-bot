@@ -2075,7 +2075,8 @@
     "yourRank": "Tú: #{rank} · {points} pts",
     "leaderboardUnavailable": "El ranking no está disponible en este momento. Inténtalo de nuevo en un minuto.",
     "panelButton": "Adivina la canción",
-    "helpHint": "🎮 ¿Te animas a jugar? {command} reproduce adivina la canción con tu canal de voz"
+    "helpHint": "🎮 ¿Te animas a jugar? {command} reproduce adivina la canción con tu canal de voz",
+    "stopAndPlay": "Detén la música y empieza el juego"
   },
   "fleet": {
     "bus": {

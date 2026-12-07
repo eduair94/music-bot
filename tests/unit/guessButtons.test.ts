@@ -20,6 +20,11 @@ describe("parsePlayCustomId", () => {
     expect(parsePlayCustomId(["again", "rock", "x"])).toEqual({ source: "again", genre: "rock", rounds: 5 });
   });
 
+  it("reads Stop the music and start the game like Play again: the game that was asked for", () => {
+    expect(parsePlayCustomId(["stop", "80s", "7"])).toEqual({ source: "stop", genre: "80s", rounds: 7 });
+    expect(parsePlayCustomId(["stop", "jazz", "99"])).toEqual({ source: "stop", genre: "top", rounds: 15 });
+  });
+
   it("rejects an unknown action", () => {
     expect(parsePlayCustomId(["nope"])).toBeNull();
     expect(parsePlayCustomId([])).toBeNull();

@@ -11,21 +11,30 @@ import { DashboardSyncService } from "../../services/dashboardSync";
 import { DiscordPlayerService } from "../../services/discordPlayer";
 import { PlayerPanelService } from "../../services/playerPanel";
 import { getComponentHandler } from "../../structs/componentRouter";
+import { i18n } from "../../utils/i18n";
 
 const panel = PlayerPanelService.getInstance();
 const getQueue = vi.spyOn(DiscordPlayerService.getInstance(), "getQueue");
-const stopMusic = vi.spyOn(DiscordPlayerService.getInstance(), "stopMusic").mockImplementation(() => undefined);
+// As on the real player, the song a stop ends is over a moment later.
+const SONG_ENDS_AFTER_MS = 60;
+const stopMusic = vi.spyOn(DiscordPlayerService.getInstance(), "stopMusic").mockImplementation((queue: any) => {
+  setTimeout(() => (queue.currentTrack = null), SONG_ENDS_AFTER_MS);
+});
 const end = vi.spyOn(panel, "end").mockResolvedValue(undefined);
 
 function playingQueue(metadata: Record<string, unknown>): any {
-  return {
+  const queue: any = {
     guild: { id: "g1", name: "Server" },
     metadata: { autoplay: true, radio: { kind: "station" }, ...metadata },
     deleted: false,
     currentTrack: { id: "t1", title: "Song", requestedBy: { id: "user-1" } },
     tracks: { size: 0 },
-    delete: vi.fn()
+    node: { isPlaying: () => queue.currentTrack !== null },
+    delete: vi.fn(() => {
+      queue.deleted = true;
+    })
   };
+  return queue;
 }
 
 function press(): any {
@@ -70,7 +79,8 @@ function dashboardStop(queue: any) {
 describe.each([
   ["⏹️ Stop on the player panel", (_queue: any) => run(press())],
   ["/stop", (_queue: any) => stopCommand.execute(slashStop())],
-  ["Stop on the dashboard", (queue: any) => dashboardStop(queue)]
+  ["Stop on the dashboard", (queue: any) => dashboardStop(queue)],
+  ["Stop the music and start the game, on a refused /guess start", (_queue: any) => panel.stopFor(press())]
 ])("%s", (_name, stop) => {
   beforeEach(() => {
     getQueue.mockReset();
@@ -102,5 +112,51 @@ describe.each([
 
     expect(queue.delete).toHaveBeenCalled();
     expect(stopMusic).not.toHaveBeenCalled();
+  });
+});
+
+describe("stopping the music for a button that is not on the panel", () => {
+  beforeEach(() => {
+    getQueue.mockReset();
+    stopMusic.mockClear();
+  });
+
+  it("follows the Stop button's rules: a member who is not listening with the bot stops nothing", async () => {
+    const queue = playingQueue({});
+    getQueue.mockReturnValue(queue);
+    const outsider = press();
+    outsider.member.voice.channelId = "voice-2";
+
+    await expect(panel.stopFor(outsider)).resolves.toContain(i18n.__("player.notInVoice"));
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  // On a 24/7 server the queue stays and the song takes a moment to end: a
+  // game started the instant the stop was asked for still found music playing.
+  it("is done only when the music is over, so what comes next finds the player free", async () => {
+    const queue = playingQueue({ stay247: true });
+    getQueue.mockReturnValue(queue);
+
+    await expect(panel.stopFor(press())).resolves.toBeNull();
+
+    expect(queue.currentTrack).toBeNull();
+    expect(queue.node.isPlaying()).toBe(false);
+  });
+
+  it("leaves a running game alone: it is not music", async () => {
+    const queue = playingQueue({ guessGame: true });
+    getQueue.mockReturnValue(queue);
+
+    await expect(panel.stopFor(press())).resolves.toBeNull();
+
+    expect(queue.delete).not.toHaveBeenCalled();
+    expect(stopMusic).not.toHaveBeenCalled();
+  });
+
+  it("has nothing to refuse when no music is left", async () => {
+    getQueue.mockReturnValue(null as any);
+
+    await expect(panel.stopFor(press())).resolves.toBeNull();
   });
 });

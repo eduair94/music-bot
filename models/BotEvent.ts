@@ -45,7 +45,7 @@ const botEventSchema = new Schema<IBotEventRecord>(
     feature: String,
     // guild tip_followed: when the tip was shown
     shownAt: Date,
-    // game start (source above: command | panel | again)
+    // game start (source above: command | panel | again | stop)
     game: String,
     rounds: Number,
     genre: String,

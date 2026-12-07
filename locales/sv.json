@@ -2075,7 +2075,8 @@
     "yourRank": "Du: #{rank} · {points} p",
     "leaderboardUnavailable": "Rankningen är inte tillgänglig just nu. Försök igen om en minut.",
     "panelButton": "Gissa låten",
-    "helpHint": "🎮 Redo för ett spel? {command} spelar gissa låten med din röstkanal"
+    "helpHint": "🎮 Redo för ett spel? {command} spelar gissa låten med din röstkanal",
+    "stopAndPlay": "Stoppa musiken och starta spelet"
   },
   "fleet": {
     "bus": {

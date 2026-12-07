@@ -2075,7 +2075,8 @@
     "yourRank": "你：第 {rank} 名 · {points} 分",
     "leaderboardUnavailable": "目前無法顯示排行榜，請一分鐘後再試一次。",
     "panelButton": "猜歌",
-    "helpHint": "🎮 想玩一場嗎？{command} 會和你的語音頻道一起玩猜歌遊戲"
+    "helpHint": "🎮 想玩一場嗎？{command} 會和你的語音頻道一起玩猜歌遊戲",
+    "stopAndPlay": "停止音樂並開始遊戲"
   },
   "fleet": {
     "bus": {

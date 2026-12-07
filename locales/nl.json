@@ -2075,7 +2075,8 @@
     "yourRank": "Jij: #{rank} · {points} pt",
     "leaderboardUnavailable": "De ranglijst is op dit moment niet beschikbaar. Probeer het over een minuutje opnieuw.",
     "panelButton": "Raad het liedje",
-    "helpHint": "🎮 Zin in een spelletje? {command} speelt raad het liedje af met je spraakkanaal"
+    "helpHint": "🎮 Zin in een spelletje? {command} speelt raad het liedje af met je spraakkanaal",
+    "stopAndPlay": "Stop de muziek en start het spel"
   },
   "fleet": {
     "bus": {

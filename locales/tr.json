@@ -2075,7 +2075,8 @@
     "yourRank": "Sen: #{rank} · {points} puan",
     "leaderboardUnavailable": "Sıralama şu an kullanılamıyor. Bir dakika sonra tekrar dene.",
     "panelButton": "Şarkıyı tahmin et",
-    "helpHint": "🎮 Oyun oynamaya hazır mısın? {command} ile sesli kanalında şarkı tahmin oyunu başlat"
+    "helpHint": "🎮 Oyun oynamaya hazır mısın? {command} ile sesli kanalında şarkı tahmin oyunu başlat",
+    "stopAndPlay": "Müziği durdur ve oyunu başlat"
   },
   "fleet": {
     "bus": {

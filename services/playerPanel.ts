@@ -86,6 +86,18 @@ function accentFrom(hex: string | undefined | null): number {
   return Number.isNaN(parsed) ? DEFAULT_ACCENT : parsed;
 }
 
+/**
+ * Resolves once the queue has let go of its song. A stop that keeps the queue
+ * (24/7) takes about a tenth of a second to play out; until then the queue
+ * still names the song and reports itself as playing. Gives up after `limitMs`.
+ */
+async function musicOver(queue: GuildQueue, limitMs = 1500): Promise<void> {
+  const until = Date.now() + limitMs;
+  while (!queue.deleted && (queue.currentTrack || queue.node.isPlaying()) && Date.now() < until) {
+    await new Promise((resolve) => setTimeout(resolve, 25));
+  }
+}
+
 function currentTrackOf(queue: GuildQueue): Track | null {
   const metadata = (queue.metadata || {}) as QueueMetadata;
   return queue.currentTrack ?? metadata.currentTrack ?? null;
@@ -486,6 +498,23 @@ export class PlayerPanelService {
     // because the bot was disconnected or left alone: the summary says which.
     player.events.on("queueDelete", (queue) => void this.end(queue, stopReason(queue) === "stopped" ? "stopped" : "disconnected"));
     player.events.on("disconnect", (queue) => void this.end(queue, "disconnected"));
+  }
+
+  /**
+   * Stop the music for a button that is not on the panel (the guess game's
+   * "Stop the music and start the game"), by the rules of the panel's ⏹️. Resolves with
+   * why the member may not, or null once no music is playing: what the
+   * caller does next finds the player free. A running game is not music: it
+   * is left alone.
+   */
+  public async stopFor(interaction: ButtonInteraction<"cached">): Promise<string | null> {
+    const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
+    if (!queue || queue.deleted || isGuessGameQueue(queue)) return null;
+    const refusal = await this.controlRefusal(interaction, "stop", currentTrackOf(queue));
+    if (refusal) return refusal;
+    await this.stop(queue);
+    await musicOver(queue);
+    return null;
   }
 
   // -------------------------------------------------------------- buttons

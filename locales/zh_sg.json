@@ -2075,7 +2075,8 @@
     "yourRank": "你：第 {rank} 名 · {points} 分",
     "leaderboardUnavailable": "排行榜暂时无法查看，请过一分钟再试。",
     "panelButton": "猜歌",
-    "helpHint": "🎮 想来一局吗？{command} 和你的语音频道一起玩猜歌游戏"
+    "helpHint": "🎮 想来一局吗？{command} 和你的语音频道一起玩猜歌游戏",
+    "stopAndPlay": "停止音乐并开始游戏"
   },
   "fleet": {
     "bus": {

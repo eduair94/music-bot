@@ -2075,7 +2075,8 @@
     "yourRank": "あなた: #{rank} 位 · {points} pts",
     "leaderboardUnavailable": "ランキングは今利用できないよ。1分後にもう一度試してね。",
     "panelButton": "曲を当てる",
-    "helpHint": "🎮 ゲームしない？ {command} でボイスチャンネルで曲当てゲームができるよ"
+    "helpHint": "🎮 ゲームしない？ {command} でボイスチャンネルで曲当てゲームができるよ",
+    "stopAndPlay": "音楽を止めて、ゲームを始めよう"
   },
   "fleet": {
     "bus": {

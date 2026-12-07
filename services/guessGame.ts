@@ -2,6 +2,7 @@ import { AttachmentExtractor } from "@discord-player/extractor";
 import { randomBytes } from "crypto";
 import { GuildQueue, QueryType, QueueFilters, QueueRepeatMode, Track } from "discord-player";
 import {
+  ActionRowBuilder,
   ButtonBuilder,
   ButtonInteraction,
   ButtonStyle,
@@ -651,13 +652,29 @@ function ensureListeners(client: Client): void {
 
 // --------------------------------------------------------------- commands
 
-/** What can start a game: /guess start, or the panel / Play again buttons. */
+/** What can start a game: /guess start, or the panel / Play again / Stop the music and start the game buttons. */
 export type GuessStartInteraction = ChatInputCommandInteraction<"cached"> | ButtonInteraction<"cached">;
 
 /** Refuse a start privately and note why, so telemetry doesn't count it as playing. */
-function refuse(interaction: GuessStartInteraction, code: string, content: string): Promise<unknown> {
+function refuse(
+  interaction: GuessStartInteraction,
+  code: string,
+  content: string,
+  components: ActionRowBuilder<ButtonBuilder>[] = []
+): Promise<unknown> {
   noteRefusal(interaction, code);
-  return interaction.reply({ content, flags: EPHEMERAL });
+  return interaction.reply({ content, components, flags: EPHEMERAL });
+}
+
+/** ⏹️ Stop the music and start the game: the game that music stood in the way of, one press away (`guessplay:stop`). */
+function stopMusicRow(genre: GenreKey, rounds: number): ActionRowBuilder<ButtonBuilder> {
+  return new ActionRowBuilder<ButtonBuilder>().addComponents(
+    new ButtonBuilder()
+      .setCustomId(`guessplay:stop:${genre}:${rounds}`)
+      .setEmoji("⏹️")
+      .setLabel(i18n.__("guess.stopAndPlay"))
+      .setStyle(ButtonStyle.Danger)
+  );
 }
 
 /** Same, after the reply was deferred. */
@@ -686,7 +703,7 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
   let borrowed = service.getQueue(guild.id);
   if (borrowed?.deleted) borrowed = null;
   if (borrowed && (borrowed.currentTrack || borrowed.node.isPlaying())) {
-    return refuse(interaction, "musicPlaying", `🎶 ${i18n.__("guess.musicPlaying")}`);
+    return refuse(interaction, "musicPlaying", `🎶 ${i18n.__("guess.musicPlaying")}`, [stopMusicRow(genre, rounds)]);
   }
   const me = guild.members.me;
   const botChannelId = me?.voice.channelId ?? null;
@@ -937,17 +954,18 @@ export async function showLeaderboard(interaction: ChatInputCommandInteraction<"
 // ------------------------------------------------- start-a-game buttons
 
 /**
- * `guessplay:panel` (finished player panel) and `guessplay:again:<genre>:<rounds>`
- * (final scores card). They carry no game id, so they keep working after a
- * restart. Unknown genres fall back to top hits; rounds are clamped.
+ * `guessplay:panel` (finished player panel), `guessplay:again:<genre>:<rounds>`
+ * (final scores card) and `guessplay:stop:<genre>:<rounds>` (a start refused
+ * because music was playing). They carry no game id, so they keep working
+ * after a restart. Unknown genres fall back to top hits; rounds are clamped.
  */
-export function parsePlayCustomId(args: string[]): { source: "panel" | "again"; genre: GenreKey; rounds: number } | null {
+export function parsePlayCustomId(args: string[]): { source: Exclude<GameSource, "command">; genre: GenreKey; rounds: number } | null {
   const [action, genreArg, roundsArg] = args;
   if (action === "panel") return { source: "panel", genre: "top", rounds: DEFAULT_ROUNDS };
-  if (action !== "again") return null;
+  if (action !== "again" && action !== "stop") return null;
   const parsed = Number.parseInt(roundsArg ?? "", 10);
   const rounds = Number.isFinite(parsed) ? Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, parsed)) : DEFAULT_ROUNDS;
-  return { source: "again", genre: isGenreKey(genreArg) ? genreArg : "top", rounds };
+  return { source: action, genre: isGenreKey(genreArg) ? genreArg : "top", rounds };
 }
 
 registerComponentHandler("guessplay", async (interaction, args) => {
@@ -960,5 +978,13 @@ registerComponentHandler("guessplay", async (interaction, args) => {
   }
   const play = parsePlayCustomId(args);
   if (!play) return interaction.reply({ content: `🏁 ${i18n.__("guess.gameOver")}`, flags: EPHEMERAL });
+  if (play.source === "stop") {
+    // The music is other people's too: it stops by the rules of the panel's ⏹️.
+    const refusal = await PlayerPanelService.getInstance().stopFor(interaction);
+    if (refusal) {
+      noteRefusal(interaction, "stopRefused");
+      return interaction.reply({ content: refusal, flags: EPHEMERAL });
+    }
+  }
   return startGame(interaction, play.rounds, play.genre, play.source);
 });

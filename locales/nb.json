@@ -2075,7 +2075,8 @@
     "yourRank": "Du: #{rank} · {points} poeng",
     "leaderboardUnavailable": "Rangeringen er ikke tilgjengelig akkurat nå. Prøv igjen om et minutt.",
     "panelButton": "Gjett sangen",
-    "helpHint": "🎮 Har du lyst på et spill? {command} spiller gjett sangen med talekanalen din"
+    "helpHint": "🎮 Har du lyst på et spill? {command} spiller gjett sangen med talekanalen din",
+    "stopAndPlay": "Stopp musikken og start spillet"
   },
   "fleet": {
     "bus": {

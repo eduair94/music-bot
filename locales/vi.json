@@ -2075,7 +2075,8 @@
     "yourRank": "Bạn: #{rank} · {points} điểm",
     "leaderboardUnavailable": "Bảng xếp hạng hiện không khả dụng. Thử lại sau một phút nhé.",
     "panelButton": "Đoán bài hát",
-    "helpHint": "🎮 Muốn chơi một ván? {command} phát trò đoán bài hát trong kênh thoại của bạn"
+    "helpHint": "🎮 Muốn chơi một ván? {command} phát trò đoán bài hát trong kênh thoại của bạn",
+    "stopAndPlay": "Dừng nhạc và bắt đầu trò chơi"
   },
   "fleet": {
     "bus": {

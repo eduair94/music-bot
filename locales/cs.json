@@ -2075,7 +2075,8 @@
     "yourRank": "Ty: #{rank} · {points} b.",
     "leaderboardUnavailable": "Žebříček teď není k dispozici. Zkus to znovu za minutu.",
     "panelButton": "Hádat písničku",
-    "helpHint": "🎮 Chceš si zahrát? {command} spustí hádání písniček s tvým hlasovým kanálem"
+    "helpHint": "🎮 Chceš si zahrát? {command} spustí hádání písniček s tvým hlasovým kanálem",
+    "stopAndPlay": "Zastav hudbu a spusť hru"
   },
   "fleet": {
     "bus": {

@@ -2075,7 +2075,8 @@
     "yourRank": "Du: #{rank} · {points} Pkt.",
     "leaderboardUnavailable": "Die Rangliste ist gerade nicht verfügbar. Versuch es in einer Minute noch einmal.",
     "panelButton": "Errate den Song",
-    "helpHint": "🎮 Lust auf ein Spiel? {command} spielt Errate den Song mit deinem Sprachkanal"
+    "helpHint": "🎮 Lust auf ein Spiel? {command} spielt Errate den Song mit deinem Sprachkanal",
+    "stopAndPlay": "Stoppe die Musik und starte das Spiel"
   },
   "fleet": {
     "bus": {

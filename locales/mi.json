@@ -2075,7 +2075,8 @@
     "yourRank": "Koe: #{rank} · {points} pūmanawa",
     "leaderboardUnavailable": "Kāore e wātea ana te whakarangatanga i tēnei wā. Whakamātauria anō i roto i te meneti.",
     "panelButton": "Tākaro i te waiata",
-    "helpHint": "🎮 Kei te pirangi ki tētahi tākaro? {command} ka tākaro i te waiata tahi ki tō rūma kōrero"
+    "helpHint": "🎮 Kei te pirangi ki tētahi tākaro? {command} ka tākaro i te waiata tahi ki tō rūma kōrero",
+    "stopAndPlay": "Whakamutua te waiata, kia timata te keemu"
   },
   "fleet": {
     "bus": {

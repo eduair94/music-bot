@@ -2212,6 +2212,7 @@
     "notInVoice": "Join a voice channel first, then start the game.",
     "alreadyRunning": "A guess-the-song game is already running in this server.",
     "musicPlaying": "Music is playing here. Stop it first (/stop), then start the game.",
+    "stopAndPlay": "Stop the music and start the game",
     "otherChannel": "I'm staying in {channel} (24/7). Start the game from there.",
     "noVoicePermission": "I can't join or speak in your voice channel.",
     "noChannelAccess": "I can't post in this channel. Start the game where I can send messages.",

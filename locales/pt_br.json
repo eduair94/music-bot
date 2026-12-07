@@ -2075,7 +2075,8 @@
     "yourRank": "Você: #{rank} · {points} pts",
     "leaderboardUnavailable": "O ranking não está disponível no momento. Tente de novo em um minuto.",
     "panelButton": "Adivinhe a música",
-    "helpHint": "🎮 Quer jogar? {command} toca adivinhe a música com o seu canal de voz"
+    "helpHint": "🎮 Quer jogar? {command} toca adivinhe a música com o seu canal de voz",
+    "stopAndPlay": "Pare a música e comece o jogo"
   },
   "fleet": {
     "bus": {

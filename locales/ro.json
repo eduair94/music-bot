@@ -2076,7 +2076,8 @@
     "yourRank": "Tu: #{rank} · {points} pcte",
     "leaderboardUnavailable": "Clasamentul nu este disponibil momentan. Încearcă din nou peste un minut.",
     "panelButton": "Ghicește melodia",
-    "helpHint": "🎮 Vrei un joc? {command} redă ghicește melodia cu canalul tău vocal"
+    "helpHint": "🎮 Vrei un joc? {command} redă ghicește melodia cu canalul tău vocal",
+    "stopAndPlay": "Oprește muzica și începe jocul"
   },
   "fleet": {
     "bus": {

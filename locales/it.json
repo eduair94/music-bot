@@ -2075,7 +2075,8 @@
     "yourRank": "Tu: #{rank} · {points} pt",
     "leaderboardUnavailable": "La classifica non è disponibile al momento. Riprova tra un minuto.",
     "panelButton": "Indovina la canzone",
-    "helpHint": "🎮 Ti va di giocare? {command} avvia indovina la canzone con il tuo canale vocale"
+    "helpHint": "🎮 Ti va di giocare? {command} avvia indovina la canzone con il tuo canale vocale",
+    "stopAndPlay": "Ferma la musica e avvia il gioco"
   },
   "fleet": {
     "bus": {

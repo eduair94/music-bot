@@ -906,8 +906,8 @@ export interface ErrorBotEvent {
   track?: string;
 }
 
-/** Where a guess-the-song game was started from. */
-export type GameSource = "command" | "panel" | "again";
+/** Where a guess-the-song game was started from ("stop" = the Stop the music and start the game button). */
+export type GameSource = "command" | "panel" | "again" | "stop";
 
 /** A game that actually began (its intro was posted); refused starts are not recorded. */
 export interface GameBotEvent {

@@ -2082,7 +2082,8 @@
     "yourRank": "Ty: #{rank} · {points} pkt",
     "leaderboardUnavailable": "Ranking jest teraz niedostępny. Spróbuj ponownie za minutę.",
     "panelButton": "Zgadnij piosenkę",
-    "helpHint": "🎮 Masz ochotę na grę? {command} odtwarza zgadnij piosenkę z twoim kanałem głosowym"
+    "helpHint": "🎮 Masz ochotę na grę? {command} odtwarza zgadnij piosenkę z twoim kanałem głosowym",
+    "stopAndPlay": "Zatrzymaj muzykę i rozpocznij grę"
   },
   "fleet": {
     "bus": {

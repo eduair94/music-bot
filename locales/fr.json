@@ -2077,7 +2077,8 @@
     "yourRank": "Toi : #{rank} · {points} pts",
     "leaderboardUnavailable": "Le classement n'est pas disponible pour le moment. Réessaie dans une minute.",
     "panelButton": "Devine la chanson",
-    "helpHint": "🎮 Tu veux jouer ? {command} lance le jeu « devine la chanson » avec ton salon vocal"
+    "helpHint": "🎮 Tu veux jouer ? {command} lance le jeu « devine la chanson » avec ton salon vocal",
+    "stopAndPlay": "Arrête la musique et lance le jeu"
   },
   "fleet": {
     "bus": {
