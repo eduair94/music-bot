@@ -46,7 +46,11 @@ interface PlaylistEntry {
 export interface QueueMetadata {
   /** The text channel where commands are sent */
   channel?: TextChannel;
-  /** Current track workaround for when queue.currentTrack is not updated */
+  /**
+   * The last song that started, for when queue.currentTrack is empty (the
+   * queue ended): what "now playing" falls back to and what autoplay goes on
+   * from. Guess-the-song previews are not songs and never land here.
+   */
   currentTrack?: Track;
   /**
    * The audio tier this queue is entitled to, in kbps (128 free; 320 for
@@ -376,9 +380,7 @@ export class DiscordPlayerService {
 
     // Track start event
     this.player.events.on("playerStart", async (queue: GuildQueue, track: Track) => {
-      // Workaround: store current track in queue.metadata using QueueMetadata interface
       const metadata = (queue.metadata || {}) as QueueMetadata;
-      metadata.currentTrack = track;
       queue.metadata = metadata;
 
       // Guess-the-song previews: no stats, telemetry or log line naming the song.
@@ -387,6 +389,7 @@ export class DiscordPlayerService {
         return;
       }
 
+      metadata.currentTrack = track;
       metadata.openTrack = { track, startedAt: Date.now() };
       metadata.endedEarly = undefined;
       this.reportedFailures.delete(queue);

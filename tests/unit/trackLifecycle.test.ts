@@ -130,6 +130,31 @@ describe("a song coming back after a restart", () => {
   });
 });
 
+describe("the last song played", () => {
+  beforeEach(() => record.mockClear());
+
+  it("is remembered for when the queue is empty (now playing, autoplay's next pick)", () => {
+    const queue = fakeQueue();
+    const track = song();
+
+    events.emit("playerStart", queue, track);
+
+    expect(queue.metadata.currentTrack).toBe(track);
+  });
+
+  // A game can borrow a 24/7 queue after the music ended: "Keep playing" and
+  // autoplay must go on from the last real song, not from a round's preview.
+  it("is not replaced by a guess-the-song preview", () => {
+    const lastSong = song();
+    const queue = fakeQueue({ guessGame: true, currentTrack: lastSong });
+
+    events.emit("playerStart", queue, { ...song(), title: "Guess the song · round 1", author: "Guess the Song" });
+
+    expect(queue.metadata.currentTrack).toBe(lastSong);
+    expect(record).not.toHaveBeenCalled();
+  });
+});
+
 describe("skipping a song", () => {
   beforeEach(() => {
     record.mockClear();
