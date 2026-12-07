@@ -57,8 +57,9 @@ const playbackStateSchema = new Schema<IPlaybackState>(
     playbackStartedAt: { type: Date, default: null },
   },
   // The bot owns this collection's indexes; never recreate the pre-fleet
-  // unique guildId index from here.
-  { autoIndex: false }
+  // unique guildId index from here. `listeners` shadows Document#listeners,
+  // which nothing calls: states are read lean (Mongoose itself uses $listeners).
+  { autoIndex: false, suppressReservedKeysWarning: true }
 );
 
 export const PlaybackState = models.PlaybackState || model<IPlaybackState>("PlaybackState", playbackStateSchema);

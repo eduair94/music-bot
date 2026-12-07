@@ -89,6 +89,9 @@ const playbackStateSchema = new Schema<IPlaybackState>(
     // which first drops the pre-fleet unique guildId index (autoIndex would
     // collide with it).
     autoIndex: false,
+    // `listeners` shadows Document#listeners, which nothing calls: states are
+    // written with update operators and read lean (Mongoose itself uses $listeners).
+    suppressReservedKeysWarning: true,
   }
 );
 

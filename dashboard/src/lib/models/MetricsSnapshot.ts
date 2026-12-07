@@ -40,6 +40,10 @@ const metricsSnapshotSchema = new Schema<IMetricsSnapshot>({
   mauUsers: Number,
   usageSource: { type: String, enum: ["live", "events"] },
   capturedAt: { type: Date, default: Date.now },
+}, {
+  // `listeners` shadows Document#listeners, which nothing calls: snapshots are
+  // written with update operators and read lean (Mongoose itself uses $listeners).
+  suppressReservedKeysWarning: true,
 });
 
 export const MetricsSnapshot =
