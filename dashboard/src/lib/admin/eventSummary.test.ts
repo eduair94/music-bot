@@ -38,6 +38,19 @@ describe("summarize: skipped songs", () => {
   });
 });
 
+describe("summarize: songs that failed", () => {
+  it("says how far into the song the failure came", () => {
+    const row = summarize({ kind: "track", ts, event: "error", title: "Song", source: "youtube", error: "HTTP Error 403: Forbidden", playedMs: 95_000 } as any);
+    expect(row).toMatchObject({ kind: "track:error", ok: false, summary: "Song · youtube — HTTP Error 403: Forbidden (after 1:35)" });
+  });
+
+  it("adds nothing for a song that never started", () => {
+    expect(summarize({ kind: "track", ts, event: "error", title: "Song", source: "youtube", error: "Video unavailable" } as any).summary).toBe(
+      "Song · youtube — Video unavailable"
+    );
+  });
+});
+
 describe("summarize: commands the bot turned down", () => {
   it("says the command was refused, and why", () => {
     const row = summarize({ kind: "command", ts, command: "play", ok: true, refused: "notInVoice" } as any);

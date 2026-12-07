@@ -4,12 +4,14 @@ import { fmtMs } from "../dash/format";
 
 /**
  * How long a song played when it was cut short: " — stopped after 1:35
- * (emptyChannel)" when the queue went away, " — skipped after 0:35" for a skip
- * (nothing for a skip without a time: older events, a song that never started).
+ * (emptyChannel)" when the queue went away, " — skipped after 0:35" for a
+ * skip, " (after 1:35)" behind the error of a song that failed. Nothing for
+ * a skip or failure without a time: older events, a song that never started.
  */
 function cutNote(e: IBotEventRecord): string {
   if (e.event === "stop") return ` — stopped after ${fmtMs(e.playedMs ?? 0)}${e.reason ? ` (${e.reason})` : ""}`;
   if (e.event === "skip" && e.playedMs != null) return ` — skipped after ${fmtMs(e.playedMs)}`;
+  if (e.event === "error" && e.playedMs != null) return ` (after ${fmtMs(e.playedMs)})`;
   return "";
 }
 
