@@ -35,7 +35,7 @@ import { stopLiveLyrics } from "./liveLyrics";
 import { PlayerPanelService } from "./playerPanel";
 import { freshPreviewUrl, GenreKey, isGenreKey, loadPreviewPool } from "./previewSource";
 import { TelemetryService } from "./telemetry";
-import { gameEvent } from "./telemetry/events";
+import { gameEvent, noteRefusal } from "./telemetry/events";
 
 /**
  * Guess the song: each round plays a 30-second preview in the voice channel
@@ -634,6 +634,18 @@ function ensureListeners(client: Client): void {
 /** What can start a game: /guess start, or the panel / Play again buttons. */
 export type GuessStartInteraction = ChatInputCommandInteraction<"cached"> | ButtonInteraction<"cached">;
 
+/** Refuse a start privately and note why, so telemetry doesn't count it as playing. */
+function refuse(interaction: GuessStartInteraction, code: string, content: string): Promise<unknown> {
+  noteRefusal(interaction, code);
+  return interaction.reply({ content, flags: EPHEMERAL });
+}
+
+/** Same, after the reply was deferred. */
+function refuseDeferred(interaction: GuessStartInteraction, code: string, content: string): Promise<unknown> {
+  noteRefusal(interaction, code);
+  return interaction.editReply({ content });
+}
+
 /**
  * /guess start, the 🎮 button on a finished player panel and 🔁 Play again.
  * A button start posts its intro as a new message; the card it was pressed on stays.
@@ -641,36 +653,36 @@ export type GuessStartInteraction = ChatInputCommandInteraction<"cached"> | Butt
 export async function startGame(interaction: GuessStartInteraction, rounds: number, genre: GenreKey, source: GameSource): Promise<unknown> {
   const guild = interaction.guild;
   const voice = interaction.member.voice.channel;
-  if (!voice) return interaction.reply({ content: `🔇 ${i18n.__("guess.notInVoice")}`, flags: EPHEMERAL });
-  if (isGuessGameRunning(guild.id)) return interaction.reply({ content: `🎮 ${i18n.__("guess.alreadyRunning")}`, flags: EPHEMERAL });
+  if (!voice) return refuse(interaction, "notInVoice", `🔇 ${i18n.__("guess.notInVoice")}`);
+  if (isGuessGameRunning(guild.id)) return refuse(interaction, "alreadyRunning", `🎮 ${i18n.__("guess.alreadyRunning")}`);
   // Another Bypass instance plays music in this channel: the game would talk over it.
   const servedBy = await servedByOtherInstance(interaction);
-  if (servedBy) return interaction.reply({ content: servedBy, flags: EPHEMERAL });
+  if (servedBy) return refuse(interaction, "otherInstance", servedBy);
 
   const service = DiscordPlayerService.getInstance();
   const player = service.getPlayer();
-  if (!player) return interaction.reply({ content: `⚠️ ${i18n.__("guess.connectFailed")}`, flags: EPHEMERAL });
+  if (!player) return refuse(interaction, "connectFailed", `⚠️ ${i18n.__("guess.connectFailed")}`);
 
   let borrowed = service.getQueue(guild.id);
   if (borrowed?.deleted) borrowed = null;
   if (borrowed && (borrowed.currentTrack || borrowed.node.isPlaying())) {
-    return interaction.reply({ content: `🎶 ${i18n.__("guess.musicPlaying")}`, flags: EPHEMERAL });
+    return refuse(interaction, "musicPlaying", `🎶 ${i18n.__("guess.musicPlaying")}`);
   }
   const me = guild.members.me;
   const botChannelId = me?.voice.channelId ?? null;
   const borrowedMeta = borrowed ? ((borrowed.metadata || {}) as QueueMetadata) : null;
   if (borrowedMeta?.stay247 && botChannelId && botChannelId !== voice.id) {
-    return interaction.reply({ content: `🌙 ${i18n.__mf("guess.otherChannel", { channel: `<#${botChannelId}>` })}`, flags: EPHEMERAL });
+    return refuse(interaction, "otherChannel", `🌙 ${i18n.__mf("guess.otherChannel", { channel: `<#${botChannelId}>` })}`);
   }
   const voicePerms = me ? voice.permissionsFor(me) : null;
   if (!voicePerms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak]) || (botChannelId !== voice.id && !voice.joinable)) {
-    return interaction.reply({ content: `🔒 ${i18n.__("guess.noVoicePermission")}`, flags: EPHEMERAL });
+    return refuse(interaction, "noVoicePermission", `🔒 ${i18n.__("guess.noVoicePermission")}`);
   }
   const text = interaction.channel;
   const textPerms = text && me ? text.permissionsFor(me) : null;
   const sendPerm = text?.isThread() ? PermissionFlagsBits.SendMessagesInThreads : PermissionFlagsBits.SendMessages;
   if (!text || !textPerms?.has([PermissionFlagsBits.ViewChannel, sendPerm])) {
-    return interaction.reply({ content: `🔒 ${i18n.__("guess.noChannelAccess")}`, flags: EPHEMERAL });
+    return refuse(interaction, "noChannelAccess", `🔒 ${i18n.__("guess.noChannelAccess")}`);
   }
 
   starting.add(guild.id);
@@ -678,7 +690,7 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
     await interaction.deferReply();
     const pool = shuffle(await loadPreviewPool(genre));
     if (pool.length < CHOICES_PER_ROUND) {
-      return interaction.editReply({ content: `😕 ${i18n.__("guess.noTracks")}` });
+      return refuseDeferred(interaction, "noTracks", `😕 ${i18n.__("guess.noTracks")}`);
     }
     const totalRounds = Math.min(rounds, pool.length);
 
@@ -732,7 +744,7 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
       } else if (!queue.deleted) {
         queue.delete();
       }
-      return interaction.editReply({ content: `⚠️ ${i18n.__("guess.connectFailed")}` });
+      return refuseDeferred(interaction, "connectFailed", `⚠️ ${i18n.__("guess.connectFailed")}`);
     }
 
     const game: Game = {
