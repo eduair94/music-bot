@@ -86,6 +86,9 @@ function accentFrom(hex: string | undefined | null): number {
   return Number.isNaN(parsed) ? DEFAULT_ACCENT : parsed;
 }
 
+/** Who is asking to use a control: a press on a button, or a command that offers one. */
+type ControlUser = Pick<ButtonInteraction<"cached">, "member" | "guild">;
+
 /**
  * Resolves once the queue has let go of its song. A stop that keeps the queue
  * (24/7) takes about a tenth of a second to play out; until then the queue
@@ -512,12 +515,17 @@ export class PlayerPanelService {
   public async stopFor(interaction: ButtonInteraction<"cached">): Promise<string | null> {
     const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
     if (!queue || queue.deleted || isGuessGameQueue(queue) || !hasSongOn(queue)) return null;
-    const refusal = await this.controlRefusal(interaction, "stop", currentTrackOf(queue));
+    const refusal = await this.stopRefusal(interaction, queue);
     if (refusal) return refusal;
     // The summary is a message edit that can wait on Discord; the press has three seconds.
     void this.stop(queue);
     await musicOver(queue);
     return null;
+  }
+
+  /** Why the member may not stop the queue's music, by the rules of the panel's ⏹️; null when they may. */
+  public stopRefusal(interaction: ControlUser, queue: GuildQueue): Promise<string | null> {
+    return this.controlRefusal(interaction, "stop", currentTrackOf(queue));
   }
 
   // -------------------------------------------------------------- buttons
@@ -527,7 +535,7 @@ export class PlayerPanelService {
    * it stands for): they must be in the bot's voice channel and pass the
    * server's rule for the control's group. Null when they may.
    */
-  private async controlRefusal(interaction: ButtonInteraction<"cached">, action: string, track: Track | null): Promise<string | null> {
+  private async controlRefusal(interaction: ControlUser, action: string, track: Track | null): Promise<string | null> {
     const member = interaction.member;
     const botChannelId = interaction.guild.members.me?.voice.channelId;
     if (!botChannelId || member.voice.channelId !== botChannelId) return `🔇 ${i18n.__("player.notInVoice")}`;

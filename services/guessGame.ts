@@ -704,9 +704,6 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
 
   let borrowed = service.getQueue(guild.id);
   if (borrowed?.deleted) borrowed = null;
-  if (borrowed && hasSongOn(borrowed)) {
-    return refuse(interaction, "musicPlaying", `🎶 ${i18n.__("guess.musicPlaying")}`, [stopMusicRow(genre, rounds)]);
-  }
   const me = guild.members.me;
   const botChannelId = me?.voice.channelId ?? null;
   const borrowedMeta = borrowed ? ((borrowed.metadata || {}) as QueueMetadata) : null;
@@ -722,6 +719,17 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
   const sendPerm = text?.isThread() ? PermissionFlagsBits.SendMessagesInThreads : PermissionFlagsBits.SendMessages;
   if (!text || !textPerms?.has([PermissionFlagsBits.ViewChannel, sendPerm])) {
     return refuse(interaction, "noChannelAccess", `🔒 ${i18n.__("guess.noChannelAccess")}`);
+  }
+  // Music in the way is checked last: the button stops it for everyone, so
+  // it is offered only when nothing above would still refuse the game, and
+  // only to a member who may stop the music. (What can still fail after the
+  // press is the song catalogue or the voice connection.) Rules that cannot
+  // be read offer no button; the refusal itself still goes out.
+  if (borrowed && hasSongOn(borrowed)) {
+    const mayStop = await PlayerPanelService.getInstance()
+      .stopRefusal(interaction, borrowed)
+      .then((refusal) => !refusal, () => false);
+    return refuse(interaction, "musicPlaying", `🎶 ${i18n.__("guess.musicPlaying")}`, mayStop ? [stopMusicRow(genre, rounds)] : []);
   }
 
   starting.add(guild.id);
