@@ -9,6 +9,15 @@ function stopNote(e: IBotEventRecord): string {
   return ` — stopped after ${played}${e.reason ? ` (${e.reason})` : ""}`;
 }
 
+/**
+ * How a command ended when it did not simply run: " — <error>" for a failure,
+ * " — refused (notInVoice)" when the bot answered but turned it down.
+ */
+function commandNote(e: IBotEventRecord): string {
+  if (!e.ok) return ` — ${e.error || "failed"}`;
+  return e.refused ? ` — refused (${e.refused})` : "";
+}
+
 /** What happened to the server: join/leave, quick setup, tips. */
 function guildLabel(e: IBotEventRecord): string {
   switch (e.event) {
@@ -33,7 +42,7 @@ export function summarize(e: IBotEventRecord): GuildEventRow {
         ts,
         kind: "command",
         ok: e.ok,
-        summary: `/${e.command}${e.subcommand ? " " + e.subcommand : ""}${e.ok ? "" : " — " + (e.error || "failed")}`
+        summary: `/${e.command}${e.subcommand ? " " + e.subcommand : ""}${commandNote(e)}`
       };
     case "track":
       return {

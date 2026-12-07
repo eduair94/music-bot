@@ -22,6 +22,23 @@ describe("summarize", () => {
   });
 });
 
+describe("summarize: commands the bot turned down", () => {
+  it("says the command was refused, and why", () => {
+    const row = summarize({ kind: "command", ts, command: "play", ok: true, refused: "notInVoice" } as any);
+    expect(row).toMatchObject({ kind: "command", ok: true, summary: "/play — refused (notInVoice)" });
+    expect(summarize({ kind: "command", ts, command: "247", ok: true, refused: "premium:stay_24_7" } as any).summary).toBe(
+      "/247 — refused (premium:stay_24_7)"
+    );
+  });
+
+  it("keeps the error for a command that failed", () => {
+    expect(summarize({ kind: "command", ts, command: "radio", subcommand: "start", ok: false, error: "boom" } as any).summary).toBe(
+      "/radio start — boom"
+    );
+    expect(summarize({ kind: "command", ts, command: "play", ok: false, refused: "error" } as any).summary).toBe("/play — failed");
+  });
+});
+
 describe("summarize: game starts", () => {
   it("shows a guess-the-song start as a game row, not an error", () => {
     const row = summarize({ kind: "game", ts, game: "guess", event: "start", source: "panel", rounds: 5, genre: "top" } as any);
