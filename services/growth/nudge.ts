@@ -46,6 +46,11 @@ export function claimSessionPost(guildId: string): boolean {
   return true;
 }
 
+/** Gives back a claim whose post never went out (the send failed). */
+export function releaseSessionPost(guildId: string): void {
+  sessionPosts.delete(guildId);
+}
+
 /** The session ended without reaching the end of the queue (stop, disconnect). */
 export function endSession(guildId: string): void {
   sessionTracks.delete(guildId);
@@ -86,14 +91,14 @@ export function buildShareNudge(tracksPlayed: number): ContainerBuilder {
     .addActionRowComponents((row) => row.setComponents(...buttons));
 }
 
-/** The player's text channel, when the bot may post there. */
-export function writableChannel(queue: GuildQueue): TextBasedChannel | null {
+/** The player's text channel, when the bot may post there (plus `extra` permissions, e.g. Embed Links for media). */
+export function writableChannel(queue: GuildQueue, extra: bigint[] = []): TextBasedChannel | null {
   const channel = ((queue.metadata || {}) as QueueMetadata).channel as TextBasedChannel | undefined;
   if (!channel || !("send" in channel)) return null;
   const me = queue.guild.members.me;
   if (!me || !("permissionsFor" in channel)) return null;
   const perms = (channel as any).permissionsFor(me);
-  return perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages]) ? channel : null;
+  return perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, ...extra]) ? channel : null;
 }
 
 /** emptyQueue (the queue really ran out): maybe post the share nudge, then start a new session count. */

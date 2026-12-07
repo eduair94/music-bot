@@ -17,7 +17,7 @@ import { type BotLocale, i18n, runWithLocale } from "../../utils/i18n";
 import { addClip, sendWithClipFallback } from "../clipMedia";
 import type { QueueMetadata } from "../discordPlayer";
 import { withTimeout } from "../growth/logic";
-import { claimSessionPost, hasSessionPost, sessionTrackCount, writableChannel } from "../growth/nudge";
+import { claimSessionPost, hasSessionPost, releaseSessionPost, sessionTrackCount, writableChannel } from "../growth/nudge";
 import { GuildSettingsService } from "../guildSettings";
 import { TelemetryService } from "../telemetry";
 import { guildEvent } from "../telemetry/events";
@@ -25,6 +25,7 @@ import { type FeatureRedis, readFeatureUse } from "./featureUse";
 import {
   pickTipFeature,
   TIP_COOLDOWN_S,
+  TIP_SONG,
   TIP_PENDING_S,
   TIP_TTL_MS,
   tipCooldownKey,
@@ -46,6 +47,7 @@ const TIMEOUT_MS = 2000;
 export interface TipRedis extends FeatureRedis {
   set(key: string, value: string, ...args: (string | number)[]): Promise<string | null>;
   hincrby(key: string, field: string, by: number): Promise<number>;
+  del(key: string): Promise<number>;
 }
 
 export interface TipDeps {
@@ -63,7 +65,8 @@ function resolveDeps(o: Partial<TipDeps>): TipDeps {
     redis: o.redis ?? (getRedis() as unknown as TipRedis),
     settings: o.settings ?? ((guildId) => GuildSettingsService.getInstance().getSettings(guildId)),
     now: o.now ?? Date.now,
-    channel: o.channel ?? ((queue) => writableChannel(queue) as Pick<SendableChannels, "send"> | null),
+    // The clip is media: without Embed Links the card would post bare or be refused.
+    channel: o.channel ?? ((queue) => writableChannel(queue, [PermissionFlagsBits.EmbedLinks]) as Pick<SendableChannels, "send"> | null),
     record: o.record ?? ((event) => TelemetryService.getInstance().record(event)),
     locale: o.locale ?? ((queue) => localeForGuild(queue.guild))
   };
@@ -124,13 +127,28 @@ export async function maybeTip(queue: GuildQueue, overrides: Partial<TipDeps> = 
 
     const channel = deps.channel(queue);
     if (!channel) return false;
+    // The awaits above leave room for /stop, a disconnect or the queue running out: that session is over.
+    if (queue.deleted || sessionTrackCount(guild.id) !== TIP_SONG) return false;
 
     // Spend the server's 3-day slot (shared by every Bypass instance) only once we know we can post.
-    const slot = await withTimeout(deps.redis.set(tipCooldownKey(guild.id), String(now), "EX", TIP_COOLDOWN_S, "NX"), TIMEOUT_MS, null);
-    if (slot !== "OK" || !claimSessionPost(guild.id)) return false;
+    const cooldownKey = tipCooldownKey(guild.id);
+    const slot = await withTimeout(deps.redis.set(cooldownKey, String(now), "EX", TIP_COOLDOWN_S, "NX"), TIMEOUT_MS, null);
+    if (slot !== "OK") return false;
+    if (!claimSessionPost(guild.id)) {
+      await withTimeout(deps.redis.del(cooldownKey), TIMEOUT_MS, 0);
+      return false;
+    }
 
-    const locale = await deps.locale(queue);
-    const sent = await sendWithClipFallback(channel, (withClip) => runWithLocale(locale, () => buildTip(feature, withClip)));
+    let sent: Awaited<ReturnType<typeof sendWithClipFallback>>;
+    try {
+      const locale = await deps.locale(queue);
+      sent = await sendWithClipFallback(channel, (withClip) => runWithLocale(locale, () => buildTip(feature, withClip)));
+    } catch (error) {
+      // Nothing was posted: give back the server's slot and the session's extra post.
+      releaseSessionPost(guild.id);
+      await withTimeout(deps.redis.del(cooldownKey), TIMEOUT_MS, 0);
+      throw error;
+    }
     setTimeout(() => void sent?.delete?.().catch(() => undefined), TIP_TTL_MS).unref?.();
 
     await Promise.all([

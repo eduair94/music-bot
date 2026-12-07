@@ -10,7 +10,15 @@ vi.mock("../../services/guildSettings", () => ({
 vi.mock("../../utils/guildLocale", () => ({ localeForGuild: async () => "en" }));
 import en from "../../locales/en.json";
 import { NUDGE_MIN_TRACKS } from "../../services/growth/logic";
-import { claimSessionPost, countSessionTrack, endSession, hasSessionPost, maybeShareNudge, sessionTrackCount } from "../../services/growth/nudge";
+import {
+  claimSessionPost,
+  countSessionTrack,
+  endSession,
+  hasSessionPost,
+  maybeShareNudge,
+  sessionTrackCount,
+  writableChannel
+} from "../../services/growth/nudge";
 import { buildTip, handleTipsComponent, maybeTip, type TipDeps } from "../../services/tips/tips";
 import { clipUrl } from "../../shared/clips";
 import type { BotEvent } from "../../shared/types";
@@ -48,6 +56,9 @@ function fakeRedis() {
       const v = strings.get(key) ?? null;
       strings.delete(key);
       return v;
+    },
+    async del(key: string) {
+      return strings.delete(key) ? 1 : 0;
     }
   };
 }
@@ -128,6 +139,35 @@ describe("maybeTip", () => {
     expect(t2.events[0]).toMatchObject({ feature: "radio" });
   });
 
+  it("gives the slot and the session post back when Discord refuses the tip", async () => {
+    const t = setup();
+    t.channel.send.mockRejectedValueOnce(Object.assign(new Error("Missing Permissions"), { code: 50013 }));
+    expect(await maybeTip(t.queue, t.deps)).toBe(false);
+    expect(t.redis.strings.has(`tips:cooldown:${t.guildId}`)).toBe(false);
+    expect(hasSessionPost(t.guildId)).toBe(false);
+    expect(t.events).toEqual([]);
+  });
+
+  it("drops a tip whose session ended while it was being prepared", async () => {
+    const t = setup();
+    const settings = t.deps.settings!;
+    t.deps.settings = async (id) => {
+      endSession(id); // /stop or a disconnect lands while settings load
+      return settings(id);
+    };
+    expect(await maybeTip(t.queue, t.deps)).toBe(false);
+    expect(t.channel.send).not.toHaveBeenCalled();
+    expect(hasSessionPost(t.guildId)).toBe(false);
+    expect(t.redis.strings.has(`tips:cooldown:${t.guildId}`)).toBe(false);
+  });
+
+  it("drops a tip for a queue deleted meanwhile", async () => {
+    const t = setup();
+    t.queue.deleted = true;
+    expect(await maybeTip(t.queue, t.deps)).toBe(false);
+    expect(t.channel.send).not.toHaveBeenCalled();
+  });
+
   it("deletes the tip after 10 minutes", async () => {
     vi.useFakeTimers();
     const t = setup();
@@ -191,6 +231,21 @@ describe("tip and share nudge", () => {
     expect(channel.send).not.toHaveBeenCalled();
     // The session ended with the nudge's turn: the next one starts clean.
     expect(hasSessionPost(t.guildId)).toBe(false);
+  });
+});
+
+describe("writableChannel", () => {
+  const queueWith = (granted: bigint[]) =>
+    ({
+      guild: { members: { me: {} } },
+      metadata: { channel: { send: () => undefined, permissionsFor: () => ({ has: (need: bigint[]) => need.every((p) => granted.includes(p)) }) } }
+    }) as any;
+
+  it("asks for Embed Links when the post carries media", () => {
+    const base = [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages];
+    expect(writableChannel(queueWith(base))).not.toBeNull();
+    expect(writableChannel(queueWith(base), [PermissionFlagsBits.EmbedLinks])).toBeNull();
+    expect(writableChannel(queueWith([...base, PermissionFlagsBits.EmbedLinks]), [PermissionFlagsBits.EmbedLinks])).not.toBeNull();
   });
 });
 
