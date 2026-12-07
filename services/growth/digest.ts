@@ -14,6 +14,7 @@ import {
 import { getRedis } from "../../shared/services/redis";
 import { readActives, readUsageDays, type UsageRedis } from "../../shared/usageRead";
 import { isPrimary } from "../../utils/instance";
+import { TIP_PENDING_S } from "../tips/logic";
 import { referrerIdFromRef, withTimeout } from "./logic";
 
 /**
@@ -496,11 +497,11 @@ export function buildGrowthDigest(input: GrowthDigestInput): DigestEmbed {
   };
 }
 
-/** "Tips → feature used": tips posted this week and how many led to the feature being used. */
+/** "Tips → feature used (prior week)": tips posted in the cohort week (see tipsCohort) and how many led to the feature being used. */
 export function tipsField(tips: GrowthDigestInput["tips"]): DigestEmbed["fields"][number] | null {
   if (!tips) return null;
   const value = tips.shown > 0 ? `${tips.followed}/${tips.shown} (${fmt(rate(tips.followed, tips.shown) ?? 0)}%)` : "—";
-  return { name: "Tips → feature used", value, inline: true };
+  return { name: "Tips → feature used (prior week)", value, inline: true };
 }
 
 /** "Usage" field: active servers and people, voice peak and listening time, vs the week before. */
@@ -593,7 +594,16 @@ async function readFeedback(since: Date): Promise<DigestFeedback[] | null> {
   }
 }
 
-/** Tips shown and followed in [from, to); null when Mongo is unavailable. */
+/**
+ * The tips a digest reports: the week before its window. A tip stays
+ * followable for TIP_PENDING_S (7 days), so by the digest every tip in that
+ * week has had its full chance and later follows can no longer change it.
+ */
+export function tipsCohort(windowEnd: Date): { from: Date; to: Date } {
+  const to = new Date(windowEnd.getTime() - TIP_PENDING_S * 1000);
+  return { from: new Date(to.getTime() - DIGEST_DAYS * DAY_MS), to };
+}
+
 /**
  * Tips shown in the window, and follows of those same tips (by `shownAt`, not
  * by when the follow happened), so a follow of last week's tip never lifts
@@ -607,7 +617,8 @@ export function tipsFilters(from: Date, to: Date) {
   };
 }
 
-async function readTips(from: Date, to: Date): Promise<{ shown: number; followed: number } | null> {
+/** Tips shown and followed in the cohort; null when Mongo is unavailable. */
+async function readTips({ from, to }: { from: Date; to: Date }): Promise<{ shown: number; followed: number } | null> {
   try {
     const filters = tipsFilters(from, to);
     const count = (filter: object) => BotEvent.countDocuments(filter).maxTimeMS(MONGO_TIMEOUT_MS).exec();
@@ -655,7 +666,7 @@ export async function collectDigestInput(now: Date = new Date()): Promise<Growth
     readAcquisitions(),
     readFeedback(new Date(now.getTime() - DIGEST_NPS_DAYS * DAY_MS)),
     readUsage(now),
-    readTips(new Date(windowEnd.getTime() - DIGEST_DAYS * DAY_MS), windowEnd)
+    readTips(tipsCohort(windowEnd))
   ]);
   return {
     now,

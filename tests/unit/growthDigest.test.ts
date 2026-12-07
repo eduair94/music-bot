@@ -17,6 +17,7 @@ import {
   isoWeekKey,
   lookAtNotes,
   postGrowthDigest,
+  tipsCohort,
   tipsFilters
 } from "../../services/growth/digest";
 import type { AcquisitionRow } from "../../shared/growthReport";
@@ -357,9 +358,9 @@ describe("tips and early leaves", () => {
   const field = (input: GrowthDigestInput, name: string) => buildGrowthDigest(input).fields.find((f) => f.name === name);
 
   it("shows how many tips led to the feature being used", () => {
-    expect(field({ ...fixture(), tips: { shown: 4, followed: 1 } }, "Tips → feature used")?.value).toBe("1/4 (25%)");
-    expect(field({ ...fixture(), tips: { shown: 0, followed: 0 } }, "Tips → feature used")?.value).toBe("—");
-    expect(field({ ...fixture(), tips: null }, "Tips → feature used")).toBeUndefined();
+    expect(field({ ...fixture(), tips: { shown: 4, followed: 1 } }, "Tips → feature used (prior week)")?.value).toBe("1/4 (25%)");
+    expect(field({ ...fixture(), tips: { shown: 0, followed: 0 } }, "Tips → feature used (prior week)")?.value).toBe("—");
+    expect(field({ ...fixture(), tips: null }, "Tips → feature used (prior week)")).toBeUndefined();
   });
 
   it("counts servers that removed Bypass within an hour of joining", () => {
@@ -391,5 +392,12 @@ describe("tipsFilters", () => {
     const { shown, followed } = tipsFilters(from, to);
     expect(shown).toEqual({ kind: "guild", event: "tip_shown", ts: { $gte: from, $lt: to } });
     expect(followed).toEqual({ kind: "guild", event: "tip_followed", shownAt: { $gte: from, $lt: to } });
+  });
+});
+
+describe("tipsCohort", () => {
+  it("is the week before the digest window, so every tip has had its full 7 days to be followed", () => {
+    const windowEnd = new Date("2026-11-30T00:00:00Z");
+    expect(tipsCohort(windowEnd)).toEqual({ from: new Date("2026-11-16T00:00:00Z"), to: new Date("2026-11-23T00:00:00Z") });
   });
 });

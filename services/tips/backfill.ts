@@ -53,7 +53,8 @@ async function loadCommandRows(from: Date): Promise<CommandUseRow[]> {
         kind: "command",
         ok: true,
         refused: { $exists: false },
-        guildId: { $exists: true },
+        // Commands outside a server are logged as "dm".
+        guildId: { $exists: true, $ne: "dm" },
         command: { $in: BACKFILL_COMMANDS },
         ts: { $gte: from }
       }

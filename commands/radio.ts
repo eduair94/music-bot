@@ -5,6 +5,7 @@ import { generatePlaylist, MAX_PROMPT_LENGTH, songLine } from "../services/ai/pl
 import { ensureAutoplayNext } from "../services/autoplay";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { PlayerPanelService } from "../services/playerPanel";
+import { noteRefusal } from "../services/telemetry/events";
 import { isStationId, RADIO_STATIONS, RadioRequest, shuffledSeeds, startRadio, STATION_IDS } from "../services/radio";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
 import { currentLocale, i18n } from "../utils/i18n";
@@ -48,6 +49,7 @@ export default {
 
     const chosen = [song, station, prompt].filter(Boolean).length;
     if (chosen > 1) {
+      noteRefusal(interaction, "pickOne");
       return interaction.reply({ content: `📻 ${i18n.__("radio.pickOne")}`, flags: MessageFlags.Ephemeral });
     }
     if (prompt) return startAiRadio(interaction, prompt);
@@ -91,10 +93,12 @@ async function startFromCurrent(interaction: ChatInputCommandInteraction<"cached
   const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
   const track = queue && !queue.deleted ? queue.currentTrack : null;
   if (!queue || !track) {
+    noteRefusal(interaction, "noQueue");
     return interaction.reply({ content: `📻 ${i18n.__("radio.noQueue")}`, flags: MessageFlags.Ephemeral });
   }
   const member = interaction.member as GuildMember;
   if (member.voice.channelId !== queue.channel?.id) {
+    noteRefusal(interaction, "notInVoice");
     return interaction.reply({ content: `🔇 ${i18n.__("radio.notInVoice")}`, flags: MessageFlags.Ephemeral });
   }
   startRadio(queue, { kind: "song", label: track.title, startedBy: interaction.user.id }, track, interaction.user);
@@ -107,6 +111,7 @@ async function startFromCurrent(interaction: ChatInputCommandInteraction<"cached
 export async function startAiRadio(interaction: ChatInputCommandInteraction<"cached">, prompt: string) {
   const member = interaction.member as GuildMember;
   if (!member.voice.channel) {
+    noteRefusal(interaction, "notInVoice");
     return interaction.reply({ content: `🔇 ${i18n.__("radio.notInVoice")}`, flags: MessageFlags.Ephemeral });
   }
   // Premium and quota lookups hit Mongo and Discord: defer first (3-second deadline).
@@ -114,6 +119,7 @@ export async function startAiRadio(interaction: ChatInputCommandInteraction<"cac
   const access = await aiAccess(interaction.user.id, interaction.guildId);
   const bucket = genBucket(access);
   if (!(await consumeQuota(bucket, interaction.guildId, access.daily))) {
+    noteRefusal(interaction, "aiQuota");
     return interaction.editReply(publicReply(aiQuotaMessage(access)));
   }
 
@@ -125,6 +131,7 @@ export async function startAiRadio(interaction: ChatInputCommandInteraction<"cac
     await refundQuota(bucket, interaction.guildId, access);
     const reason = error instanceof ClaudeCallError ? error.reason : "error";
     if (reason === "error") console.error("[radio] AI radio failed:", error);
+    noteRefusal(interaction, `ai_${reason}`);
     return interaction.editReply({ content: aiFailureMessage(reason) });
   }
 
