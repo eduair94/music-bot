@@ -206,14 +206,18 @@ export async function answer(interaction: RepliableInteraction, payload: Record<
       edit = { ...rest, components: [new ContainerBuilder().addTextDisplayComponents((t) => t.setContent(content))] };
       editFlags |= V2;
     }
-    if (editFlags & V2) cardReplies.add(interaction);
     // The notice is text. An answer with none of its own (an embed, a container) takes it
     // away: Discord turns a reply into a Components V2 one only when its text is removed.
     const overNotice = joinNotices.delete(interaction) ? { content: null } : {};
-    return interaction.editReply({ ...overNotice, ...edit, flags: editFlags || undefined } as any).catch(console.error);
+    return interaction
+      .editReply({ ...overNotice, ...edit, flags: editFlags || undefined } as any)
+      .then((message) => (editFlags & V2 && cardReplies.add(interaction), message))
+      .catch(console.error);
   }
-  if (flags & V2) cardReplies.add(interaction);
-  return interaction.reply({ ...body, flags } as any).catch(console.error);
+  return interaction
+    .reply({ ...body, flags } as any)
+    .then((response) => (flags & V2 && cardReplies.add(interaction), response))
+    .catch(console.error);
 }
 
 /**
@@ -221,7 +225,10 @@ export async function answer(interaction: RepliableInteraction, payload: Record<
  * channel: they are told so in private, and the request goes on by itself
  * once they are in one. False when they did not within JOIN_WAIT_MS
  * (`notInVoice`) or asked again meanwhile (`askedAgain`: only their newest
- * request waits): they have been told, and the refusal is noted.
+ * request waits): they have been told, and the refusal is noted. False
+ * too when the notice could not be sent (the interaction is gone) and the
+ * member is not in voice: nothing would be heard, and a caller that spends
+ * something first (an AI use) must not.
  *
  * Only a request nothing has answered yet waits, so that the notice is its
  * first answer. Any other (a search pick, a command that answered before
@@ -237,8 +244,12 @@ export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">
   // an older request of the member stops waiting now (the command typed again plays once).
   const waited = waitForVoiceJoin(interaction.guildId, interaction.user.id, JOIN_WAIT_MS);
   await answer(interaction, { content: `🔊 ${i18n.__mf("play.joinToPlay", { minutes: JOIN_WAIT_MS / 60_000 })}` }, true);
-  // The notice did not get through: there is nothing to wait behind.
-  if (!interaction.replied) return true;
+  // The notice did not get through: there is nobody to wait for, nor to tell.
+  if (!interaction.replied) {
+    if (inVoice()) return true;
+    noteRefusal(interaction, "notInVoice");
+    return false;
+  }
   joinNotices.add(interaction);
 
   const outcome = await waited;

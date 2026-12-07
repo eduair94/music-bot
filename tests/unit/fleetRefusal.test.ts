@@ -63,4 +63,15 @@ describe("a play request no bot of the fleet can take", () => {
     expect(i.reply).toHaveBeenCalledOnce();
     expect(takeRefusal(i)).toBe("noBotFree");
   });
+
+  it("takes away a public reply that was deferred and is still thinking, and refuses in private", async () => {
+    // The AI commands defer before the song is routed.
+    const i = { ...interaction(), deferred: true, deleteReply: vi.fn(async () => undefined) };
+
+    await dispatchPlay({ interaction: i as any, query: "a song" });
+
+    expect(i.deleteReply).toHaveBeenCalledOnce();
+    expect(i.editReply).not.toHaveBeenCalled();
+    expect(i.followUp).toHaveBeenCalledWith(expect.objectContaining({ flags: 64 }));
+  });
 });

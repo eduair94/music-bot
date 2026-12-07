@@ -26,6 +26,7 @@ vi.mock("../../services/collectionPlayback", () => ({ loadCollection: vi.fn() })
 import ai from "../../commands/ai";
 import { startAiRadio } from "../../commands/radio";
 import { consumeQuota } from "../../services/ai/aiAccess";
+import { takeRefusal } from "../../services/telemetry/events";
 import { generatePlaylist } from "../../services/ai/playlistGenerator";
 import { awaitVoiceJoin } from "../../utils/playFlow";
 
@@ -110,6 +111,31 @@ describe.each([
 
     expect(i.deferReply).toHaveBeenCalledOnce();
     expect(generatePlaylist).toHaveBeenCalledOnce();
+  });
+});
+
+describe.each([
+  ["AI radio", (i: ReturnType<typeof interaction>) => startAiRadio(i as any, "rainy day jazz")],
+  ["/ai playlist", (i: ReturnType<typeof interaction>) => ai.execute(i as any)]
+])("%s that plays nothing after the member joined", (_name, run) => {
+  // A refusal noted after a wait tells the weekly report the member joined and got no music.
+  it("notes the day's AI uses running out", async () => {
+    joinsAfterNotice();
+    vi.mocked(consumeQuota).mockResolvedValueOnce(false);
+    const i = interaction();
+
+    await run(i);
+
+    expect(takeRefusal(i)).toBe("aiQuota");
+  });
+
+  it("notes the AI failing", async () => {
+    joinsAfterNotice();
+    const i = interaction();
+
+    await run(i);
+
+    expect(takeRefusal(i)).toBe("ai_error");
   });
 });
 

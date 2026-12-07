@@ -456,7 +456,12 @@ async function refuse(
   if (!premium && snapshot.some((s) => s.premium)) lines.push(`-# 💎 ${i18n.__("fleet.dispatch.premium")}`);
 
   if (overNotice) await reply(interaction, { content: lines.join("\n"), components }, true);
-  else await privately(interaction, lines.join("\n"), components);
+  else {
+    // A public reply deferred and not answered yet (the AI commands defer before routing)
+    // would stay "thinking…" in the channel: the refusal is private.
+    if (interaction.deferred && !interaction.replied) await interaction.deleteReply().catch(() => undefined);
+    await privately(interaction, lines.join("\n"), components);
+  }
 
   // The member can't add bots: tell the channel once in a while so a manager sees it.
   if (missing.length && !canInvite && shouldPostNotice(interaction.guildId)) {

@@ -17,6 +17,7 @@ import { AiPlaylist, generatePlaylist, MAX_AI_TRACKS, MAX_PROMPT_LENGTH, MIN_AI_
 import { collectionService } from "../services/collection";
 import { loadCollection } from "../services/collectionPlayback";
 import { DatabaseService } from "../services/database";
+import { noteRefusal } from "../services/telemetry/events";
 import { canManageServerPlaylists, serverOwnerKey } from "../services/serverPlaylists";
 import { registerComponentHandler } from "../structs/componentRouter";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
@@ -213,10 +214,11 @@ async function makePlaylist(interaction: ChatInputCommandInteraction<"cached">, 
   if (play && !(await awaitVoiceJoin(interaction, `🔇 ${i18n.__("ai.notInVoice")}`))) return;
   // Premium and quota lookups hit Mongo and Discord: defer first (3-second deadline).
   // After a wait the notice is the reply, and what follows edits it.
-  if (!interaction.replied) await interaction.deferReply();
+  if (!interaction.deferred && !interaction.replied) await interaction.deferReply();
   const access = await aiAccess(interaction.user.id, interaction.guildId);
   const bucket = genBucket(access);
   if (!(await consumeQuota(bucket, interaction.guildId, access.daily))) {
+    noteRefusal(interaction, "aiQuota");
     return interaction.editReply(publicReply(aiQuotaMessage(access)));
   }
 
@@ -227,6 +229,7 @@ async function makePlaylist(interaction: ChatInputCommandInteraction<"cached">, 
     await refundQuota(bucket, interaction.guildId, access);
     const reason = error instanceof ClaudeCallError ? error.reason : "error";
     if (reason === "error") console.error("[ai] playlist failed:", error);
+    noteRefusal(interaction, `ai_${reason}`);
     return interaction.editReply({ content: aiFailureMessage(reason) });
   }
 

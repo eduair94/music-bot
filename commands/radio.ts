@@ -113,7 +113,7 @@ export async function startAiRadio(interaction: ChatInputCommandInteraction<"cac
   if (!(await awaitVoiceJoin(interaction))) return;
   // Premium and quota lookups hit Mongo and Discord: defer first (3-second deadline).
   // After a wait the notice is the reply, and what follows edits it.
-  if (!interaction.replied) await interaction.deferReply();
+  if (!interaction.deferred && !interaction.replied) await interaction.deferReply();
   const access = await aiAccess(interaction.user.id, interaction.guildId);
   const bucket = genBucket(access);
   if (!(await consumeQuota(bucket, interaction.guildId, access.daily))) {

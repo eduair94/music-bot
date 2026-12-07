@@ -329,7 +329,7 @@ describe("/play", () => {
     expect(play).toHaveBeenCalledTimes(1);
   });
 
-  it("goes on, to be refused as before, when the notice could not be sent", async () => {
+  it("refuses without waiting when the notice could not be sent and the member is not in voice", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     const interaction = slash({ song: "bohemian rhapsody" }, false);
     interaction.reply.mockRejectedValue(new Error("Unknown interaction"));

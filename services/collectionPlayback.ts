@@ -15,6 +15,7 @@ import { dispatchAfterWait, PlayRejection, playRejectionMessage, runPlay } from 
 import { hasPremiumFeature } from "../utils/premiumCheck";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
+import { noteRefusal } from "./telemetry/events";
 
 /**
  * Loading a collection into the queue (/collections load and the Play / Add
@@ -134,42 +135,45 @@ async function respond(interaction: RepliableInteraction, content: string): Prom
 }
 
 /**
- * Why /play would refuse right now (same checks and messages as runPlay),
- * or null. Checked before the first attempt and after a failed one, so a
+ * Why /play would refuse right now (same checks, codes and messages as
+ * runPlay), or null. Checked before the first attempt and after a failed one, so a
  * song that won't play is retried with the next one, but a voice or
  * permission problem is reported once.
  */
-async function blockedReason(interaction: RepliableInteraction<"cached">): Promise<string | null> {
+async function blockedReason(interaction: RepliableInteraction<"cached">): Promise<{ code: string; message: string } | null> {
   const guild = interaction.guild;
   const voiceChannel = (interaction.member as GuildMember | null)?.voice?.channel;
   const playerService = DiscordPlayerService.getInstance();
+  const refused = (code: string, message: string) => ({ code, message });
 
-  if (!voiceChannel) return `🔇 ${i18n.__("play.errorNotChannel")}`;
-  if (!playerService.isInitialized()) return `⏳ ${i18n.__("play.initializing")}`;
-  if (isGuessGameQueue(playerService.getQueue(guild.id))) return playRejectionMessage(new PlayRejection("gameRunning"), "");
+  if (!voiceChannel) return refused("notInVoice", `🔇 ${i18n.__("play.errorNotChannel")}`);
+  if (!playerService.isInitialized()) return refused("initializing", `⏳ ${i18n.__("play.initializing")}`);
+  if (isGuessGameQueue(playerService.getQueue(guild.id))) {
+    return refused("gameRunning", playRejectionMessage(new PlayRejection("gameRunning"), ""));
+  }
 
   const existing = playerService.getQueue(guild.id);
   const live = existing && !existing.deleted ? existing : null;
   const botChannel = guild.members.me?.voice.channel;
   if (botChannel && botChannel.id !== voiceChannel.id && live?.currentTrack) {
     if (botChannel.members.filter((m) => !m.user.bot).size > 0) {
-      return `🎧 ${i18n.__mf("play.botNotInChannel", { channel: `<#${botChannel.id}>` })}`;
+      return refused("botBusy", `🎧 ${i18n.__mf("play.botNotInChannel", { channel: `<#${botChannel.id}>` })}`);
     }
   }
 
   const me = guild.members.me;
   const perms = me ? voiceChannel.permissionsFor(me) : null;
   if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak])) {
-    return `🔒 ${i18n.__mf("play.cantJoin", { channel: `<#${voiceChannel.id}>` })}`;
+    return refused("cantJoin", `🔒 ${i18n.__mf("play.cantJoin", { channel: `<#${voiceChannel.id}>` })}`);
   }
 
   const settingsService = GuildSettingsService.getInstance();
   if (!(await settingsService.isVoiceChannelAllowed(guild.id, voiceChannel.id))) {
-    return `🚫 ${i18n.__("play.notAllowedChannel")}`;
+    return refused("channelNotAllowed", `🚫 ${i18n.__("play.notAllowedChannel")}`);
   }
   const settings = await settingsService.getSettings(guild.id);
   if (live && live.tracks.size >= settings.maxQueueSize) {
-    return `📜 ${i18n.__mf("play.queueFull", { max: settings.maxQueueSize })}`;
+    return refused("queueFull", `📜 ${i18n.__mf("play.queueFull", { max: settings.maxQueueSize })}`);
   }
   return null;
 }
@@ -184,7 +188,10 @@ export async function loadCollection(
   mode: LoadMode,
   ephemeral: boolean
 ): Promise<void> {
-  if (collection.tracks.length === 0) return respond(interaction, `📭 ${i18n.__("collections.load.empty")}`);
+  if (collection.tracks.length === 0) {
+    noteRefusal(interaction, "empty");
+    return respond(interaction, `📭 ${i18n.__("collections.load.empty")}`);
+  }
 
   const guildId = interaction.guildId;
   const settings = await GuildSettingsService.getInstance().getSettings(guildId);
@@ -192,6 +199,7 @@ export async function loadCollection(
   const maxSeconds = longer ? 0 : settings.maxSongDuration ?? 0;
   const playable = collection.tracks.filter((t) => !maxSeconds || !t.duration || t.duration <= maxSeconds);
   if (playable.length === 0) {
+    noteRefusal(interaction, "tooLong");
     return respond(interaction, `⏱️ ${i18n.__mf("play.tooLong", { max: formatDuration(maxSeconds * 1000) })}`);
   }
 
@@ -208,7 +216,10 @@ export async function loadCollection(
   if (handedOff) return;
 
   const blocked = await blockedReason(interaction);
-  if (blocked) return respond(interaction, blocked);
+  if (blocked) {
+    noteRefusal(interaction, blocked.code);
+    return respond(interaction, blocked.message);
+  }
 
   if (!interaction.deferred && !interaction.replied) {
     await interaction.deferReply(ephemeral ? { flags: MessageFlags.Ephemeral } : {});
