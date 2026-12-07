@@ -25,6 +25,14 @@ const prevStart = new Date("2026-11-23T00:00:00Z");
 const asked = (...times: string[]) => times.map((t) => ({ t: new Date(t + ":00Z"), a: false }));
 /** Songs autoplay queued. */
 const autoplay = (...times: string[]) => times.map((t) => ({ t: new Date(t + ":00Z"), a: true }));
+/** A song every `hours` from `from` up to `to`, asked for or queued by autoplay. */
+function everyHours(hours: number, from: string, to: string, byAutoplay: boolean): { t: Date; a: boolean }[] {
+  const plays = [];
+  for (let at = Date.parse(from + ":00Z"); at < Date.parse(to + ":00Z"); at += hours * 3_600_000) {
+    plays.push({ t: new Date(at), a: byAutoplay });
+  }
+  return plays;
+}
 const NOBODY = { visitedThisWeek: 0, visitedLastWeek: 0, both: 0, firstSeen: 0, cameBack: 0, visits: { "1": 0, "2": 0, "3+": 0 } };
 
 describe("servers that came back, in the weekly report", () => {
@@ -92,13 +100,45 @@ describe("servers that came back, in the weekly report", () => {
     expect(report).toMatchObject({ visitedThisWeek: 2, cameBack: 0, visits: { "1": 2, "2": 0, "3+": 0 } });
   });
 
-  it("does not take a queue left looping for weeks for a server that keeps coming back", () => {
-    const plays = [];
-    for (let at = Date.parse("2026-11-20T00:00:00Z"); at < Date.parse("2026-12-07T00:00:00Z"); at += 3 * 3_600_000) {
-      plays.push({ t: new Date(at), a: false });
-    }
+  it("dates a visit by the first song someone asked for, not by autoplay before it", () => {
+    // Autoplay alone since Sunday evening; the first request is Monday's.
+    const plays = [...autoplay("2026-11-29T20:00", "2026-11-29T23:00", "2026-11-30T02:00"), ...asked("2026-11-30T03:30")];
 
-    expect(returningServers([{ _id: "always-on", plays }], start, prevStart)).toEqual(NOBODY);
+    expect(returningServers([{ _id: "monday", plays }], start, prevStart)).toEqual({ ...NOBODY, visitedThisWeek: 1, firstSeen: 1, visits: { "1": 1, "2": 0, "3+": 0 } });
+  });
+
+  it("sees the days people asked for songs in a server where autoplay never stops", () => {
+    const plays = [...everyHours(4, "2026-11-20T00:00", "2026-12-07T00:00", true), ...asked("2026-12-01T10:00", "2026-12-01T11:00", "2026-12-03T10:00", "2026-12-05T10:00")];
+
+    expect(returningServers([{ _id: "radio", plays }], start, prevStart)).toEqual({
+      ...NOBODY,
+      visitedThisWeek: 1,
+      firstSeen: 1,
+      cameBack: 1,
+      visits: { "1": 0, "2": 0, "3+": 1 }
+    });
+  });
+
+  // Requests around the clock and a queue left looping look the same in the
+  // history. Either way the server did not leave: it counts once a day, and
+  // is not lost for having started before the week did.
+  it("counts music that never stops as one visit a day", () => {
+    const plays = everyHours(3, "2026-11-20T00:00", "2026-12-07T00:00", false);
+
+    expect(returningServers([{ _id: "always-on", plays }], start, prevStart)).toEqual({
+      visitedThisWeek: 1,
+      visitedLastWeek: 1,
+      both: 1,
+      firstSeen: 0,
+      cameBack: 1,
+      visits: { "1": 0, "2": 0, "3+": 1 }
+    });
+  });
+
+  it("does not start a visit a day for autoplay carrying on alone", () => {
+    const plays = [...asked("2026-12-01T14:00"), ...everyHours(4, "2026-12-01T16:00", "2026-12-06T00:00", true)];
+
+    expect(returningServers([{ _id: "left-on", plays }], start, prevStart)).toMatchObject({ visitedThisWeek: 1, cameBack: 0, visits: { "1": 1, "2": 0, "3+": 0 } });
   });
 
   it("reads the plays in whatever order they come", () => {

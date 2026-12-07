@@ -31,9 +31,11 @@ Inputs (paths are given in the first lines of the user message):
   about a button from its clicks or join rate.
   `returning` says whether servers come back, counted in visits: a visit is
   a run of songs with less than 8 hours from one to the next (an evening
-  that crosses midnight UTC is one visit, and so is a queue left looping
-  for days), it belongs to the week it started in, and it counts only if
-  someone asked for a song in it. `visitedThisWeek` and `visitedLastWeek`
+  that crosses midnight UTC is one visit), it starts at the first song
+  someone asked for in it (autoplay playing on alone is nobody visiting) and
+  belongs to the week that song is in. Where the music never stops (requests
+  around the clock, or a queue left looping: the history cannot tell them
+  apart) a server counts one visit a day. `visitedThisWeek` and `visitedLastWeek`
   count servers with a visit in each week, `both` the ones in both,
   `firstSeen` the ones whose first visit in the history is this week's (the
   history holds 30 days, so 23 before this week), `cameBack` the ones whose
