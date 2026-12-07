@@ -98,16 +98,19 @@ describe("♾️ Keep playing on the ended panel", () => {
     expect(interaction.editReply).not.toHaveBeenCalled();
   });
 
-  it("does not look twice when autoplay is already on", async () => {
+  // Autoplay can already be on with nothing playing: an earlier press that
+  // failed half-way, or /autoplay turned on after the queue ended. The button
+  // must still start a song (a lookup already under way is shared, not doubled).
+  it("still starts a song when autoplay was already on", async () => {
     const queue = endedQueue({ autoplay: true });
     getQueue.mockReturnValue(queue);
+    findNext.mockResolvedValue({ title: "Next song" } as never);
     const interaction = press();
 
     await run(interaction);
 
-    expect(interaction.update).toHaveBeenCalled();
-    expect(findNext).not.toHaveBeenCalled();
-    expect(interaction.deleteReply).not.toHaveBeenCalled();
+    expect(findNext).toHaveBeenCalledWith(queue);
+    expect(interaction.deleteReply).toHaveBeenCalled();
   });
 
   it("points to /play once the bot has left", async () => {

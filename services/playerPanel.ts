@@ -504,17 +504,16 @@ export class PlayerPanelService {
     if (refusal) return interaction.reply({ content: refusal, flags: ephemeral });
 
     const metadata = (queue.metadata || {}) as QueueMetadata;
-    const alreadyOn = Boolean(metadata.autoplay);
     metadata.autoplay = true;
     queue.metadata = metadata;
     await interaction.update({
       components: [summaryContainer(`♾️ ${i18n.__("player.autoplayEnabled")}`)],
       allowedMentions: NO_MENTIONS
     } as any);
-    // Someone else turned it on a moment ago: their lookup is already under way.
-    if (alreadyOn) return;
 
     console.log(`[PlayerPanel] ♾️ Keep playing in ${queue.guild.name} (${queue.guild.id})`);
+    // Also when autoplay was already on (an earlier press that failed half-way,
+    // /autoplay after the queue ended): a lookup under way is shared, not doubled.
     const next = await ensureAutoplayNext(queue);
     if (next || queue.currentTrack) {
       // The song has its own panel (or is about to): this summary is done.
