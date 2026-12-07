@@ -420,6 +420,11 @@ export class DiscordPlayerService {
         return;
       }
 
+      // "Previous" plays a song over the one playing, and the player reports
+      // no end for the song it cut: it ends here, with the time it played.
+      const cut = metadata.openTrack;
+      if (cut) this.recordCutShort(queue, cut.track, "skip", { reason: "replaced" });
+
       metadata.currentTrack = track;
       metadata.openTrack = { track, startedAt: Date.now() };
       metadata.endedEarly = undefined;

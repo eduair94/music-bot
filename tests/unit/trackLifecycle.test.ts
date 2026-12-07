@@ -193,6 +193,61 @@ describe("a song that starts while everyone is away", () => {
   });
 });
 
+// "Previous" plays the song before over the one playing: the player starts it
+// and reports no end for the song it cut.
+describe("a song another one is played over", () => {
+  beforeEach(() => {
+    record.mockClear();
+    playtime.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("is recorded as cut short, with the time it played", () => {
+    const queue = fakeQueue();
+    const cut = { ...song(), title: "Cut" };
+    events.emit("playerStart", queue, cut);
+    vi.advanceTimersByTime(35_000);
+
+    events.emit("playerStart", queue, { ...song(), title: "Before" });
+
+    expect(recorded().map((e) => [e.title, e.event, e.reason, e.playedMs])).toEqual([
+      ["Cut", "start", undefined, undefined],
+      ["Cut", "skip", "replaced", 35_000],
+      ["Before", "start", undefined, undefined]
+    ]);
+    expect(playtime.mock.calls).toEqual([["g1", 35]]);
+  });
+
+  it("leaves the song that replaced it playing and counted as any other", () => {
+    const queue = fakeQueue();
+    const before = song();
+    events.emit("playerStart", queue, song());
+    vi.advanceTimersByTime(35_000);
+    events.emit("playerStart", queue, before);
+    record.mockClear();
+    playtime.mockClear();
+
+    events.emit("playerFinish", queue, before);
+
+    expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
+    expect(recorded().map((e) => e.event)).toEqual(["finish"]);
+    expect(playtime.mock.calls).toEqual([["g1", 240]]);
+  });
+
+  it("is not there when the song before it ended first", () => {
+    const queue = fakeQueue();
+    const first = song();
+    events.emit("playerStart", queue, first);
+    events.emit("playerFinish", queue, first);
+    record.mockClear();
+
+    events.emit("playerStart", queue, song());
+
+    expect(recorded().map((e) => e.event)).toEqual(["start"]);
+  });
+});
+
 describe("the time a song sat paused", () => {
   beforeEach(() => {
     record.mockClear();
