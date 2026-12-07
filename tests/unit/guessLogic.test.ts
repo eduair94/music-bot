@@ -4,9 +4,11 @@ import {
   buildChoices,
   CHOICES_PER_ROUND,
   dedupeTracks,
+  monthKey,
   displayTitle,
   pickRoundTracks,
   PreviewTrack,
+  rankingUpdates,
   rankScores,
   scoreFor,
   titleKey
@@ -165,5 +167,37 @@ describe("rankScores", () => {
       ["fourth", { points: 150, correct: 3 }]
     ]);
     expect(rankScores(scores).map((s) => s.userId)).toEqual(["second", "fourth", "first", "third"]);
+  });
+});
+
+describe("monthKey", () => {
+  it("uses the UTC calendar month", () => {
+    expect(monthKey(new Date("2026-12-31T23:59:59Z"))).toBe("2026-12");
+    expect(monthKey(new Date("2027-01-01T00:00:00Z"))).toBe("2027-01");
+    expect(monthKey(new Date("2026-03-05T12:00:00Z"))).toBe("2026-03");
+  });
+});
+
+describe("rankingUpdates", () => {
+  const scores = new Map([
+    ["a", { points: 180, correct: 2 }],
+    ["b", { points: 90, correct: 1 }],
+    ["c", { points: 0, correct: 0 }]
+  ]);
+
+  it("gives the win to the top player of a finished game and skips players without points", () => {
+    expect(rankingUpdates(scores, true)).toEqual([
+      { userId: "a", points: 180, correct: 2, games: 1, wins: 1 },
+      { userId: "b", points: 90, correct: 1, games: 1, wins: 0 }
+    ]);
+  });
+
+  it("gives no win when the game did not reach its last round", () => {
+    expect(rankingUpdates(scores, false).map((u) => u.wins)).toEqual([0, 0]);
+  });
+
+  it("returns nothing for a game nobody scored in", () => {
+    expect(rankingUpdates(new Map(), true)).toEqual([]);
+    expect(rankingUpdates(new Map([["c", { points: 0, correct: 0 }]]), true)).toEqual([]);
   });
 });

@@ -158,3 +158,32 @@ export function rankScores(scores: ReadonlyMap<string, ScoreEntry>): Array<{ use
     .sort((a, b) => b.points - a.points || b.correct - a.correct || a.order - b.order)
     .map(({ order: _order, ...rest }) => rest);
 }
+
+/** UTC calendar month, "YYYY-MM": the key of a server's monthly ranking. */
+export function monthKey(date: Date): string {
+  return `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+
+/** What one finished (or stopped) game adds to a player's ranking row. */
+export interface RankingUpdate {
+  userId: string;
+  points: number;
+  correct: number;
+  games: 1;
+  wins: 0 | 1;
+}
+
+/**
+ * Ranking rows to add for a game: only players who scored. The top player
+ * gets the win only when the game reached its last round (`finished`).
+ */
+export function rankingUpdates(scores: ReadonlyMap<string, ScoreEntry>, finished: boolean): RankingUpdate[] {
+  const ranked = rankScores(scores).filter((entry) => entry.points > 0);
+  return ranked.map((entry, i) => ({
+    userId: entry.userId,
+    points: entry.points,
+    correct: entry.correct,
+    games: 1 as const,
+    wins: finished && i === 0 ? (1 as const) : (0 as const)
+  }));
+}
