@@ -486,6 +486,30 @@ describe("skipping a song", () => {
     expect(playtime).not.toHaveBeenCalled();
   });
 
+  // The first song of a session loads while the bot is still joining the
+  // voice channel. The player sits idle with it and starts it once it is in.
+  it("ends the stream of a song that is waiting for the voice connection, so it never starts", () => {
+    const track = song();
+    const queue = fakeQueue({}, { state: "idle" });
+    const playStream = { destroy: vi.fn() };
+    queue.dispatcher.audioResource = { ended: false, metadata: track, playStream };
+
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+
+    expect(playStream.destroy).toHaveBeenCalled();
+    expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
+  });
+
+  it("leaves an idle player alone when the song it holds is already over", () => {
+    const queue = fakeQueue({}, { state: "idle" });
+    const playStream = { destroy: vi.fn() };
+    queue.dispatcher.audioResource = { ended: true, playStream };
+
+    events.emit("playerSkip", queue, song(), "MANUAL", "");
+
+    expect(playStream.destroy).not.toHaveBeenCalled();
+  });
+
   it("ends a paused song at once, without playing any more of it", () => {
     const track = song();
     const queue = fakeQueue({}, { loaded: track });
@@ -713,7 +737,7 @@ describe("a song whose stream failed", () => {
   describe("before the bot had joined voice", () => {
     const refused = () => new Error("Cannot play a resource that has already ended.");
 
-    function waitingQueue(state: PlayerState, resource: { ended: boolean } | null): any {
+    function waitingQueue(state: PlayerState, resource: Record<string, unknown> | null): any {
       const queue = fakeQueue({}, { state });
       queue.dispatcher.audioResource = resource;
       queue.dispatcher.playStream = vi.fn(async () => undefined);
@@ -727,6 +751,22 @@ describe("a song whose stream failed", () => {
       events.emit("error", queue, refused());
       events.emit("error", queue, new Error("voice connection lost"));
 
+      expect(queue.dispatcher.playStream.mock.calls).toEqual([[resource]]);
+    });
+
+    // Skipped or stopped before the bot was in: the song's stream was ended on
+    // purpose, and the player refusing it is how the queue gets to move on.
+    it("is not an error when the song was dropped on purpose", () => {
+      const track = song();
+      const resource = { ended: false, metadata: track, playStream: { destroy: vi.fn() } };
+      const queue = waitingQueue("idle", resource);
+      events.emit("playerSkip", queue, track, "MANUAL", "");
+      resource.ended = true;
+      record.mockClear();
+
+      events.emit("error", queue, refused());
+
+      expect(recorded().filter((e) => e.kind === "error")).toEqual([]);
       expect(queue.dispatcher.playStream.mock.calls).toEqual([[resource]]);
     });
 

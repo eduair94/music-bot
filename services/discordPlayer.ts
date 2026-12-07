@@ -160,8 +160,30 @@ function isPausedForEmptyChannel(queue: GuildQueue): boolean {
  * loading one for good, with every later /play queued behind it.
  */
 function endDroppedSong(queue: GuildQueue): void {
-  if (queue.node.isPlaying() || queue.node.isIdle()) return;
-  queue.dispatcher?.audioPlayer.stop(true);
+  if (queue.node.isPlaying()) return;
+  if (!queue.node.isIdle()) {
+    queue.dispatcher?.audioPlayer.stop(true);
+    return;
+  }
+  // Idle with a song loaded: the bot is still joining the voice channel, and
+  // the player would start the song once it is in. Its stream is ended here;
+  // the player then refuses it and moveOnFromDeadSong takes over.
+  const waiting = queue.dispatcher?.audioResource;
+  if (waiting && !waiting.ended) waiting.playStream.destroy();
+}
+
+/** What the player says when asked to play a stream that is over. */
+const STREAM_ALREADY_ENDED = /already ended/i;
+
+/**
+ * Whether a queue error is the player refusing a song this service already
+ * recorded as ended early (skipped, stopped or failed before the bot was in
+ * the voice channel): how the queue gets past it, not a failure of its own.
+ */
+function isRefusalOfEndedSong(queue: GuildQueue, error: Error): boolean {
+  const resource = queue.dispatcher?.audioResource;
+  const endedEarly = (queue.metadata as QueueMetadata | null | undefined)?.endedEarly;
+  return Boolean(resource?.ended && endedEarly && resource.metadata === endedEarly && STREAM_ALREADY_ENDED.test(error.message));
 }
 
 /**
@@ -558,10 +580,12 @@ export class DiscordPlayerService {
       abandonDeadReplay(queue);
       // The player repeats a failed stream, already reported as a player error, as queue errors.
       if (this.reportedFailures.get(queue) === error.message) return;
-      console.error("[DiscordPlayer] ❌ Queue error:", error);
-      console.error("[DiscordPlayer] ❌ Error stack:", error.stack);
-      TelemetryService.getInstance().noteError("player", error);
-      TelemetryService.getInstance().record(errorEvent({ scope: "player", error, guildId: queue.guild?.id }));
+      if (!isRefusalOfEndedSong(queue, error)) {
+        console.error("[DiscordPlayer] ❌ Queue error:", error);
+        console.error("[DiscordPlayer] ❌ Error stack:", error.stack);
+        TelemetryService.getInstance().noteError("player", error);
+        TelemetryService.getInstance().record(errorEvent({ scope: "player", error, guildId: queue.guild?.id }));
+      }
       moveOnFromDeadSong(queue);
     });
 
