@@ -3945,7 +3945,7 @@
       "voice": "Quando o Bypass sai de um canal de voz e se ele fica ativo o tempo todo.",
       "channels": "Onde os membros podem usar o Bypass e onde ele guarda o registro.",
       "stages": "Cada bot é um palco com sua própria cor no painel. Dê a um bot um canal principal e ele leva a música para lá; sem isso, o primeiro bot livre responde. Você também pode limitar um bot a uma lista de canais.",
-      "look": "O idioma em que o Bypass responde e a cor das mensagens dele.",
+      "look": "O idioma em que o Bypass responde, a cor das suas mensagens e as dicas de recursos.",
       "commands": "Desative os comandos que você não quer que os membros usem.",
       "safety": "Membros que não podem usar o Bypass aqui."
     },

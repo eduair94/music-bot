@@ -3945,7 +3945,7 @@
       "voice": "Kapan Bypass keluar dari kanal suara, dan apakah bot tetap berada di sana sepanjang waktu.",
       "channels": "Di mana anggota dapat menggunakan Bypass, dan di mana log-nya disimpan.",
       "stages": "Setiap bot adalah panggung dengan warnanya sendiri di seluruh dasbor. Beri bot kanal utama dan bot akan memutar musik di sana; tanpa itu, bot yang kosong pertama yang akan merespons. Bot juga bisa dibatasi pada daftar kanal tertentu.",
-      "look": "Bahasa yang digunakan Bypass untuk membalas dan warna pesannya.",
+      "look": "Bahasa yang digunakan Bypass saat membalas, warna pesannya, dan tips fiturnya.",
       "commands": "Nonaktifkan perintah yang tidak ingin digunakan anggota.",
       "safety": "Anggota yang tidak dapat menggunakan Bypass di sini."
     },

@@ -3945,7 +3945,7 @@
       "voice": "Quand Bypass quitte un salon vocal, et s’il reste présent en permanence.",
       "channels": "Où les membres peuvent utiliser Bypass, et où il garde son journal.",
       "stages": "Chaque bot est une scène avec sa propre couleur dans le tableau de bord. Donne un salon d’attache à un bot et il y diffusera la musique ; sans cela, le premier bot libre répond. Un bot peut aussi être limité à une liste de salons.",
-      "look": "La langue dans laquelle Bypass répond et la couleur de ses messages.",
+      "look": "La langue dans laquelle Bypass répond, la couleur de ses messages et ses astuces.",
       "commands": "Désactive les commandes que tu ne veux pas voir utilisées par les membres.",
       "safety": "Membres qui ne peuvent pas utiliser Bypass ici."
     },

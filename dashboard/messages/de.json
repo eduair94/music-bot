@@ -3945,7 +3945,7 @@
       "voice": "Wann Bypass einen Sprachkanal verlässt und ob es rund um die Uhr dabeibleibt.",
       "channels": "Wo Mitglieder Bypass nutzen können und wo es sein Protokoll speichert.",
       "stages": "Jeder Bot ist eine Bühne mit eigener Farbe im Dashboard. Gib einem Bot einen Heimatkanal, dann spielt er die Musik dort ab; ohne Heimatkanal antwortet der erste freie Bot. Ein Bot kann außerdem auf eine Liste von Kanälen beschränkt werden.",
-      "look": "Die Sprache, in der Bypass antwortet, und die Farbe seiner Nachrichten.",
+      "look": "Die Sprache, in der Bypass antwortet, die Farbe seiner Nachrichten und seine Funktionstipps.",
       "commands": "Deaktiviere Befehle, die Mitglieder nicht nutzen sollen.",
       "safety": "Mitglieder, die Bypass hier nicht nutzen können."
     },
