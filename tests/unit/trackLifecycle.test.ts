@@ -1,5 +1,5 @@
 import { EventEmitter } from "events";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // What a song start touches besides the counters under test.
 vi.mock("../../services/growth/acquisition", async (original) => ({
@@ -16,8 +16,10 @@ vi.mock("../../services/tips/tips", async (original) => ({
   maybeTip: vi.fn(async () => undefined)
 }));
 
+import { PlayHistory } from "../../models/PlayHistory";
 import { DiscordPlayerService } from "../../services/discordPlayer";
 import { GuildSettingsService } from "../../services/guildSettings";
+import { PlayHistoryService } from "../../services/playHistory";
 import { TelemetryService } from "../../services/telemetry";
 
 const events = new EventEmitter();
@@ -105,7 +107,85 @@ describe("a song coming back after a restart", () => {
 });
 
 describe("skipping a song", () => {
-  beforeEach(() => record.mockClear());
+  beforeEach(() => {
+    record.mockClear();
+    playtime.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  /** A song that starts, plays for `ms` and is skipped; the player reports it finished a moment later. */
+  function skipAfter(queue: any, track: any, ms: number): void {
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(ms);
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    events.emit("playerFinish", queue, track);
+  }
+
+  it("counts the part that played, not the whole song, and is not a finished song", () => {
+    const queue = fakeQueue();
+
+    skipAfter(queue, song(), 35_000);
+
+    expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
+      ["start", undefined],
+      ["skip", 35_000]
+    ]);
+    expect(playtime.mock.calls).toEqual([["g1", 35]]);
+  });
+
+  it("counts only what played after a restart for a song that came back and was skipped", () => {
+    const track = song();
+    const queue = fakeQueue({ resumed: { track, fromMs: 97_000 } });
+
+    skipAfter(queue, track, 20_000);
+
+    expect(playtime.mock.calls).toEqual([["g1", 20]]);
+    expect(queue.metadata.resumed).toBeUndefined();
+  });
+
+  it("lets the same song finish normally when it plays again", () => {
+    const track = song();
+    const queue = fakeQueue();
+    skipAfter(queue, track, 35_000);
+    record.mockClear();
+    playtime.mockClear();
+
+    events.emit("playerStart", queue, track);
+    events.emit("playerFinish", queue, track);
+
+    expect(recorded().map((e) => e.event)).toEqual(["start", "finish"]);
+    expect(playtime.mock.calls).toEqual([["g1", 240]]);
+  });
+
+  it("does not hold a skip against the song's next play when the player never reported the first one finished", () => {
+    const track = song();
+    const queue = fakeQueue();
+    events.emit("playerStart", queue, track);
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    record.mockClear();
+
+    events.emit("playerStart", queue, track);
+    events.emit("playerFinish", queue, track);
+
+    expect(recorded().map((e) => e.event)).toEqual(["start", "finish"]);
+  });
+
+  it("counts nothing for a song skipped before it started", () => {
+    const queue = fakeQueue();
+    const failed = song();
+
+    // It failed to load: the player skips it without ever starting it.
+    events.emit("playerSkip", queue, failed, "ERR_NO_STREAM", "");
+
+    expect(recorded().map((e) => [e.event, e.reason, e.playedMs])).toEqual([["skip", "ERR_NO_STREAM", undefined]]);
+    expect(playtime).not.toHaveBeenCalled();
+
+    // Queued again later, it loads and plays through: a finished song like any other.
+    events.emit("playerStart", queue, failed);
+    events.emit("playerFinish", queue, failed);
+    expect(playtime.mock.calls).toEqual([["g1", 240]]);
+  });
 
   // A paused player never reaches the end of the song it was told to drop: the
   // skip would only happen once someone pressed resume.
@@ -158,8 +238,6 @@ describe("a session saved for after a restart", () => {
 
 describe("play history across a restart", () => {
   it("has one entry for a looping song that was cut and came back", async () => {
-    const { PlayHistoryService } = await import("../../services/playHistory");
-    const { PlayHistory } = await import("../../models/PlayHistory");
     const history = PlayHistoryService.getInstance();
     vi.spyOn(history, "isAvailable").mockReturnValue(true);
     const create = vi.spyOn(PlayHistory, "create").mockResolvedValue(undefined as never);

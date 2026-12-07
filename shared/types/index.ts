@@ -837,6 +837,7 @@ export interface IBotHeartbeat {
 
 export type BotEventKind = "command" | "track" | "guild" | "error" | "game";
 /**
+ * "finish": the song played to its end. A skipped song gets a "skip" and no "finish".
  * "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice, a restart).
  * "resume": the song a restart cut is back (services/resume): the same play going on, not a new "start".
  */
@@ -871,7 +872,7 @@ export interface TrackBotEvent {
   requestedById?: string;
   reason?: string;
   error?: string;
-  /** "stop" only: how long the song played before the queue went away. */
+  /** "stop" and "skip": how long the song played before it was cut short (absent for a song skipped before it started). */
   playedMs?: number;
 }
 

@@ -79,6 +79,11 @@ export interface QueueMetadata {
    */
   openTrack?: { track: Track; startedAt: number };
   /**
+   * The song a skip just cut short. The player still reports it as finished a
+   * moment later; that report is not a song played to its end.
+   */
+  skipped?: Track;
+  /**
    * The song a restart cut, back from `fromMs` (services/resume). Its start
    * is the same play continuing: not counted or added to the history again.
    * `paused`: someone had paused it, so it is paused again as soon as it starts.
@@ -354,6 +359,7 @@ export class DiscordPlayerService {
       }
 
       metadata.openTrack = { track, startedAt: Date.now() };
+      metadata.skipped = undefined;
       // A song coming back after a restart was counted when it first started: a "resume", not another play.
       const resumed = isResumedStart(queue, track);
       this.recordTrack(queue, track, resumed ? "resume" : "start");
@@ -382,9 +388,15 @@ export class DiscordPlayerService {
     // Player finish - track finished playing
     this.player.events.on("playerFinish", (queue: GuildQueue, track: Track) => {
       if (isGuessGameQueue(queue)) return;
+      const metadata = queue.metadata as QueueMetadata | null | undefined;
+      if (metadata?.skipped === track) {
+        // Its skip was recorded, with the part that played: this is not a second ending.
+        metadata.skipped = undefined;
+        return;
+      }
       console.log(`[DiscordPlayer] ✅ Finished: ${track.title} (${queue.tracks.size} left)`);
       // The part before a restart was counted when the restart stopped it.
-      const resumedFromMs = isResumedStart(queue, track) ? ((queue.metadata as QueueMetadata).resumed?.fromMs ?? 0) : 0;
+      const resumedFromMs = isResumedStart(queue, track) ? (metadata?.resumed?.fromMs ?? 0) : 0;
       this.closeTrack(queue);
       this.recordTrack(queue, track, "finish");
       if (queue.guild?.id && track.durationMS > resumedFromMs) {
@@ -401,8 +413,7 @@ export class DiscordPlayerService {
       // The guess game handles its own failed previews.
       if (isGuessGameQueue(queue)) return;
       console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
-      this.closeTrack(queue);
-      this.recordTrack(queue, track, "skip", { reason: String(reason) });
+      this.recordSkipped(queue, track, String(reason));
       debug("description:", description, "queue size:", queue.tracks.size, "playing:", queue.node.isPlaying(), "idle:", queue.node.isIdle());
 
       // If skip reason is NoStream (ERR_NO_STREAM), the stream extraction failed
@@ -556,6 +567,28 @@ export class DiscordPlayerService {
     metadata.openTrack = undefined;
     const played = playedMs(open.startedAt, new Date(), open.track.durationMS);
     this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
+    this.creditPlayed(queue, played);
+  }
+
+  /**
+   * `track` was skipped. When it is the song that was playing, the skip carries
+   * how long it played, that time is counted, and the "finished" the player
+   * reports next is ignored (QueueMetadata.skipped). A song skipped before it
+   * started (it failed to load) played nothing.
+   */
+  private recordSkipped(queue: GuildQueue, track: Track, reason: string): void {
+    const metadata = queue.metadata as QueueMetadata | null | undefined;
+    const open = metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
+    const played = open ? playedMs(open.startedAt, new Date(), track.durationMS) : undefined;
+    this.closeTrack(queue);
+    this.recordTrack(queue, track, "skip", { reason, playedMs: played });
+    if (!metadata || played === undefined) return;
+    metadata.skipped = track;
+    this.creditPlayed(queue, played);
+  }
+
+  /** Add the part of a song that played before it was cut short to the server's listening time. */
+  private creditPlayed(queue: GuildQueue, played: number): void {
     if (queue.guild?.id && played >= 1000) {
       void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(played / 1000));
     }
