@@ -4,6 +4,7 @@ import { PremiumFeature } from "./premiumFeatures";
 import { premiumUpsell } from "./upsell";
 import { hasActiveVote, isVotePerk } from "../services/votes";
 import { isBoosterPerk, isSupportBooster } from "../services/boosters";
+import { noteRefusal } from "../services/telemetry/events";
 import { isLinked } from "./instance";
 
 export { PREMIUM_FEATURES, type PremiumFeature } from "./premiumFeatures";
@@ -28,7 +29,9 @@ export async function hasPremiumFeature(
 
 /**
  * Check premium and, when the user does not have it, reply with the Founder
- * offer. Returns true if the user has the feature.
+ * offer. Returns true if the user has the feature. A refusal is noted on the
+ * command event (`premium:<feature>`), so telemetry shows which perks people
+ * reach for without having them.
  */
 export async function requirePremiumFeature(
   interaction: ChatInputCommandInteraction,
@@ -36,6 +39,7 @@ export async function requirePremiumFeature(
 ): Promise<boolean> {
   if (await hasPremiumFeature(interaction.user.id, feature)) return true;
 
+  noteRefusal(interaction, `premium:${feature}`);
   if (interaction.deferred || interaction.replied) await interaction.editReply(premiumUpsell(feature) as any);
   else await interaction.reply(premiumUpsell(feature));
   return false;
