@@ -34,15 +34,39 @@ const playtime = vi.spyOn(GuildSettingsService.getInstance(), "addPlaytime").moc
 const song = () =>
   ({ title: "Song", author: "Artist", url: "https://www.youtube.com/watch?v=aaaaaaaaaaa", source: "youtube", durationMS: 240_000, duration: "4:00", requestedBy: { id: "user-1" } }) as any;
 
-function fakeQueue(metadata: Record<string, unknown> = {}, { paused = false }: { paused?: boolean } = {}): any {
-  return {
+type PlayerState = "playing" | "paused" | "loading" | "idle";
+
+/**
+ * A queue with the part of the audio player a skip depends on, as measured on
+ * the real one: a forced stop ends the loaded song at once, and the player
+ * reports that song finished from inside the call.
+ */
+function fakeQueue(metadata: Record<string, unknown> = {}, { state = "playing", loaded }: { state?: PlayerState; loaded?: unknown } = {}): any {
+  const queue: any = {
     guild: { id: "g1" },
     metadata,
     tracks: { size: 0, at: () => undefined },
-    node: { setPaused: vi.fn(), isPaused: () => paused, isPlaying: () => !paused, isIdle: () => false },
+    state,
+    node: {
+      setPaused: vi.fn(),
+      isPaused: () => queue.state === "paused",
+      isPlaying: () => queue.state === "playing",
+      isIdle: () => queue.state === "idle"
+    },
+    dispatcher: {
+      audioPlayer: {
+        stop: vi.fn((force?: boolean) => {
+          if (!force || queue.state === "idle") return false;
+          queue.state = "idle";
+          if (loaded) events.emit("playerFinish", queue, loaded);
+          return true;
+        })
+      }
+    },
     channel: { members: { filter: () => ({ size: 1 }) } },
     deleted: false
   };
+  return queue;
 }
 
 const recorded = () => record.mock.calls.map(([event]) => event as any);
@@ -175,8 +199,10 @@ describe("skipping a song", () => {
     const queue = fakeQueue();
     const failed = song();
 
-    // It failed to load: the player skips it without ever starting it.
+    // It failed to load: the player skips it without ever starting it and,
+    // with nothing queued behind it, still reports it finished.
     events.emit("playerSkip", queue, failed, "ERR_NO_STREAM", "");
+    events.emit("playerFinish", queue, failed);
 
     expect(recorded().map((e) => [e.event, e.reason, e.playedMs])).toEqual([["skip", "ERR_NO_STREAM", undefined]]);
     expect(playtime).not.toHaveBeenCalled();
@@ -187,32 +213,64 @@ describe("skipping a song", () => {
     expect(playtime.mock.calls).toEqual([["g1", 240]]);
   });
 
-  // A paused player never reaches the end of the song it was told to drop: the
-  // skip would only happen once someone pressed resume.
-  it("takes the pause off, so the next song starts now", () => {
-    const queue = fakeQueue({}, { paused: true });
+  // The player drops a skipped song by playing a moment of silence to its
+  // end. A song that is still loading or paused never plays it: the queue
+  // would wait behind it, for good if it was loading.
+  it("ends a song that is still loading at once, and counts nothing for it", () => {
+    const track = song();
+    const queue = fakeQueue({}, { state: "loading", loaded: track });
 
-    events.emit("playerSkip", queue, song(), "MANUAL", "");
+    events.emit("playerSkip", queue, track, "MANUAL", "");
 
-    expect(queue.node.setPaused).toHaveBeenCalledWith(false);
+    expect(queue.state).toBe("idle");
+    expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([["skip", undefined]]);
+    expect(playtime).not.toHaveBeenCalled();
+  });
+
+  it("ends a paused song at once, without playing any more of it", () => {
+    const track = song();
+    const queue = fakeQueue({}, { loaded: track });
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(35_000);
+    queue.state = "paused";
+
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+
+    expect(queue.state).toBe("idle");
+    expect(queue.node.setPaused).not.toHaveBeenCalled();
+    expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
+      ["start", undefined],
+      ["skip", 35_000]
+    ]);
+    expect(playtime.mock.calls).toEqual([["g1", 35]]);
   });
 
   it("does the same in a guess-the-song game", () => {
-    const queue = fakeQueue({ guessGame: true }, { paused: true });
+    const track = song();
+    const queue = fakeQueue({ guessGame: true }, { state: "loading", loaded: track });
 
-    events.emit("playerSkip", queue, song(), "MANUAL", "");
+    events.emit("playerSkip", queue, track, "MANUAL", "");
 
-    expect(queue.node.setPaused).toHaveBeenCalledWith(false);
+    expect(queue.state).toBe("idle");
     expect(record).not.toHaveBeenCalled();
   });
 
-  it("leaves a playing queue alone", () => {
+  it("lets a playing song end by itself", () => {
     const queue = fakeQueue();
 
     events.emit("playerSkip", queue, song(), "MANUAL", "");
 
-    expect(queue.node.setPaused).not.toHaveBeenCalled();
+    expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
     expect(recorded().map((e) => [e.event, e.reason])).toEqual([["skip", "MANUAL"]]);
+  });
+
+  it("leaves the player alone when a song failed to load: it moves on by itself", () => {
+    const queue = fakeQueue({}, { state: "paused" });
+
+    events.emit("playerSkip", queue, song(), "ERR_NO_STREAM", "");
+
+    expect(queue.dispatcher.audioPlayer.stop).not.toHaveBeenCalled();
+    expect(queue.node.setPaused).not.toHaveBeenCalled();
   });
 });
 

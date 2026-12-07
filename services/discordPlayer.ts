@@ -79,8 +79,9 @@ export interface QueueMetadata {
    */
   openTrack?: { track: Track; startedAt: number };
   /**
-   * The song a skip just cut short. The player still reports it as finished a
-   * moment later; that report is not a song played to its end.
+   * The song a skip just dropped. The player still reports it as finished (a
+   * moment later, or at once when it was not playing); that report is not a
+   * song played to its end.
    */
   skipped?: Track;
   /**
@@ -102,6 +103,17 @@ export function isResumedStart(queue: GuildQueue | null | undefined, track: Trac
 /** Whether a guess-the-song game owns this queue (see QueueMetadata.guessGame). */
 export function isGuessGameQueue(queue: GuildQueue | null | undefined): boolean {
   return Boolean((queue?.metadata as QueueMetadata | null | undefined)?.guessGame);
+}
+
+/**
+ * Make a skip take effect now. The player drops a skipped song by playing a
+ * moment of silence to its end, and a song that is paused or still loading
+ * never plays it: the paused one would stay until someone pressed resume, the
+ * loading one for good, with every later /play queued behind it.
+ */
+function endSkippedSong(queue: GuildQueue): void {
+  if (queue.node.isPlaying() || queue.node.isIdle()) return;
+  queue.dispatcher?.audioPlayer.stop(true);
 }
 
 export type PlayErrorCode = "noResults" | "tooLong" | "duplicate" | "queueFull";
@@ -407,21 +419,22 @@ export class DiscordPlayerService {
 
     // Player skip - track was skipped
     this.player.events.on("playerSkip", (queue: GuildQueue, track: Track, reason: TrackSkipReason, description: string) => {
-      // A paused player never reaches the end of the song it was told to drop:
-      // without this the skip only happens once someone presses resume.
-      if (queue.node.isPaused()) queue.node.setPaused(false);
+      // NoStream (ERR_NO_STREAM): the stream extraction failed.
+      const failedToLoad = reason === TrackSkipReason.NoStream;
       // The guess game handles its own failed previews.
-      if (isGuessGameQueue(queue)) return;
-      console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
-      this.recordSkipped(queue, track, String(reason));
-      debug("description:", description, "queue size:", queue.tracks.size, "playing:", queue.node.isPlaying(), "idle:", queue.node.isIdle());
-
-      // If skip reason is NoStream (ERR_NO_STREAM), the stream extraction failed
-      if (reason === TrackSkipReason.NoStream) {
-        console.error(`[DiscordPlayer] ❌ Stream extraction failed for: ${track.title}`);
-        console.error(`[DiscordPlayer] ❌ Reason: ${description}`);
-        void this.notifyTrackFailed(queue, track);
+      if (!isGuessGameQueue(queue)) {
+        console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
+        this.recordSkipped(queue, track, String(reason));
+        debug("description:", description, "queue size:", queue.tracks.size, "playing:", queue.node.isPlaying(), "idle:", queue.node.isIdle());
+        if (failedToLoad) {
+          console.error(`[DiscordPlayer] ❌ Stream extraction failed for: ${track.title}`);
+          console.error(`[DiscordPlayer] ❌ Reason: ${description}`);
+          void this.notifyTrackFailed(queue, track);
+        }
       }
+      // The player moves on by itself from a song that failed to load. Kept
+      // last: it reports the song finished from inside this call.
+      if (!failedToLoad) endSkippedSong(queue);
     });
 
     // Audio track add
@@ -571,10 +584,10 @@ export class DiscordPlayerService {
   }
 
   /**
-   * `track` was skipped. When it is the song that was playing, the skip carries
-   * how long it played, that time is counted, and the "finished" the player
-   * reports next is ignored (QueueMetadata.skipped). A song skipped before it
-   * started (it failed to load) played nothing.
+   * `track` was skipped: the "finished" the player reports for it next is
+   * ignored (QueueMetadata.skipped). When it is the song that was playing, the
+   * skip carries how long it played and that time is counted. A song skipped
+   * before it started (still loading, or it failed to load) played nothing.
    */
   private recordSkipped(queue: GuildQueue, track: Track, reason: string): void {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
@@ -582,9 +595,8 @@ export class DiscordPlayerService {
     const played = open ? playedMs(open.startedAt, new Date(), track.durationMS) : undefined;
     this.closeTrack(queue);
     this.recordTrack(queue, track, "skip", { reason, playedMs: played });
-    if (!metadata || played === undefined) return;
-    metadata.skipped = track;
-    this.creditPlayed(queue, played);
+    if (metadata) metadata.skipped = track;
+    if (played !== undefined) this.creditPlayed(queue, played);
   }
 
   /** Add the part of a song that played before it was cut short to the server's listening time. */
