@@ -691,10 +691,12 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
   const guild = interaction.guild;
   const voice = interaction.member.voice.channel;
   if (!voice) return refuse(interaction, "notInVoice", `🔇 ${i18n.__("guess.notInVoice")}`);
-  if (isGuessGameRunning(guild.id)) return refuse(interaction, "alreadyRunning", `🎮 ${i18n.__("guess.alreadyRunning")}`);
   // Another Bypass instance plays music in this channel: the game would talk over it.
   const servedBy = await servedByOtherInstance(interaction);
   if (servedBy) return refuse(interaction, "otherInstance", servedBy);
+  // Nothing waits between this check and `starting.add` below, so of two
+  // starts at the same moment (Play again is on a public card) one gets through.
+  if (isGuessGameRunning(guild.id)) return refuse(interaction, "alreadyRunning", `🎮 ${i18n.__("guess.alreadyRunning")}`);
 
   const service = DiscordPlayerService.getInstance();
   const player = service.getPlayer();
