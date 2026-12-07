@@ -108,25 +108,42 @@ function gameStarts(rows) {
   return out;
 }
 
+/** How long the bot waits for a member to join (JOIN_WAIT_MS in utils/playFlow.ts; a test keeps them equal). */
+const JOIN_WAIT_MS = 3 * 60_000;
+
 /**
  * Music asked for from outside a voice channel waits for its member to join
- * one (`waitedMs` on the command's event). `rows` is one per outcome: `_id`
- * true for the requests that went on (the member joined), false for the
- * ones given up (no join in time, or the member asked again), each with its
- * average wait and the server of every request.
+ * one (`waitedMs` on the command's event). `events` are those command
+ * events (a few a week). Each wait ended one way:
+ * - `timedOut`: nobody joined (refused "notInVoice" after the whole wait);
+ * - `askedAgain`: the member asked again and the newer request took over;
+ * - `joinedNotPlayed`: the member joined, then the request was refused or
+ *   failed (no results, or they left before the song was found: also
+ *   "notInVoice", but after a shorter wait);
+ * - `played`: the member joined and the request went on.
+ * `avgJoinS` is how long joining took, over the waits that ended in a join.
  */
-function joinWaits(rows) {
+function joinWaits(events) {
+  const out = { played: 0, joinedNotPlayed: 0, timedOut: 0, askedAgain: 0, servers: 0, avgJoinS: null };
   const servers = new Set();
-  const out = { joined: 0, gaveUp: 0, servers: 0, avgWaitS: null };
-  for (const row of rows) {
-    if (row._id) {
-      out.joined += row.n;
-      out.avgWaitS = Math.round(row.waitedMs / 1000);
-    } else {
-      out.gaveUp += row.n;
+  let joinedMs = 0;
+  for (const event of events) {
+    servers.add(event.guildId);
+    if (event.refused === "askedAgain") {
+      out.askedAgain++;
+      continue;
     }
-    row.guilds.forEach((guild) => servers.add(guild));
+    // A timer never fires early; the second of slack covers how the wait was measured.
+    if (event.refused === "notInVoice" && event.waitedMs >= JOIN_WAIT_MS - 1000) {
+      out.timedOut++;
+      continue;
+    }
+    if (event.ok === false || event.refused) out.joinedNotPlayed++;
+    else out.played++;
+    joinedMs += event.waitedMs;
   }
+  const joined = out.played + out.joinedNotPlayed;
+  if (joined) out.avgJoinS = Math.round(joinedMs / joined / 1000);
   out.servers = servers.size;
   return out;
 }
@@ -221,10 +238,10 @@ async function main() {
       { $group: { _id: "$source", n: { $sum: 1 }, guilds: { $addToSet: "$guildId" } } }
     ]).toArray());
     out.events.games = { current: await startsBy(start, end), previous: await startsBy(prevStart, start) };
-    out.events.joinWaits = joinWaits(await ev.aggregate([
-      { $match: { kind: "command", waitedMs: { $gt: 0 }, ts: range(start, end) } },
-      { $group: { _id: { $ne: ["$refused", "notInVoice"] }, n: { $sum: 1 }, waitedMs: { $avg: "$waitedMs" }, guilds: { $addToSet: "$guildId" } } }
-    ]).toArray());
+    out.events.joinWaits = joinWaits(await ev.find(
+      { kind: "command", waitedMs: { $gt: 0 }, ts: range(start, end) },
+      { projection: { _id: 0, ok: 1, refused: 1, waitedMs: 1, guildId: 1 } }
+    ).toArray());
     out.events.topErrors = await ev.aggregate([
       { $match: { kind: "error", ts: range(start, end) } },
       { $group: { _id: { $substrCP: [{ $ifNull: ["$error", { $ifNull: ["$name", { $ifNull: ["$event", "unknown"] }] }] }, 0, 160] }, n: { $sum: 1 }, last: { $max: "$ts" } } },
@@ -298,4 +315,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers, refusedCommands, gameStarts, joinWaits };
+module.exports = { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS };

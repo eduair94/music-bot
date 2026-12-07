@@ -1,9 +1,15 @@
 import { createRequire } from "module";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+// Only for reading the bot's JOIN_WAIT_MS: with the real fleet, settings and
+// premium modules, loading the play flow took over a minute.
+vi.mock("../../services/fleet/dispatcher", () => ({ dispatchPlay: vi.fn() }));
+vi.mock("../../services/guildSettings", () => ({ GuildSettingsService: { getInstance: () => ({}) } }));
+vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn() }));
 
 // The collector is a plain script the runner pipes into the prod container;
 // required here, it only hands over its pure parts.
-const { returningServers, refusedCommands, gameStarts, joinWaits } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+const { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
   returningServers: (
     rows: { _id: string; plays: { t: Date | string; a?: boolean }[] }[],
     start: Date,
@@ -16,8 +22,9 @@ const { returningServers, refusedCommands, gameStarts, joinWaits } = createRequi
     rows: { _id: string | null; n: number; guilds: string[] }[]
   ) => { total: number; servers: number; bySource: Record<string, number> };
   joinWaits: (
-    rows: { _id: boolean; n: number; waitedMs: number; guilds: string[] }[]
-  ) => { joined: number; gaveUp: number; servers: number; avgWaitS: number | null };
+    events: { ok: boolean; refused?: string; waitedMs: number; guildId: string }[]
+  ) => { played: number; joinedNotPlayed: number; timedOut: number; askedAgain: number; servers: number; avgJoinS: number | null };
+  JOIN_WAIT_MS: number;
 };
 
 // The report of Monday 2026-12-07: this week is 11-30..12-06, the one before 11-23..11-29.
@@ -244,20 +251,53 @@ describe("guess-the-song starts, in the weekly report", () => {
 });
 
 describe("music asked for from outside voice, in the weekly report", () => {
-  it("counts the members who joined and the ones who did not, with how long joining took", () => {
-    const report = joinWaits([
-      { _id: true, n: 5, waitedMs: 21_400, guilds: ["g1", "g2"] },
-      { _id: false, n: 2, waitedMs: 150_000, guilds: ["g2", "g3"] }
-    ]);
+  /** `n` command events of requests that waited `waitedMs` for their member, as the collector reads them. */
+  const waited = (n: number, waitedMs: number, guildId: string, ok = true, refused?: string) =>
+    Array.from({ length: n }, () => ({ ok, waitedMs, guildId, ...(refused ? { refused } : {}) }));
+  const report = (...groups: ReturnType<typeof waited>[]) => joinWaits(groups.flat());
 
-    expect(report).toEqual({ joined: 5, gaveUp: 2, servers: 3, avgWaitS: 21 });
+  it("counts each way a wait ended, with how long joining took for the members who joined", () => {
+    const week = report(
+      waited(2, 20_000, "g1"),
+      waited(1, 20_000, "g2"),
+      waited(1, 40_000, "g2", true, "noResults"),
+      waited(2, 180_004, "g3", true, "notInVoice"),
+      waited(1, 9_000, "g1", true, "askedAgain")
+    );
+
+    // Joining took (3 x 20 s + 1 x 40 s) / 4 = 25 s; the waits that ended without a join are not part of it.
+    expect(week).toEqual({ played: 3, joinedNotPlayed: 1, timedOut: 2, askedAgain: 1, servers: 3, avgJoinS: 25 });
+  });
+
+  it("counts a member who joined and left before the song was found as joined, not as a wait that ran out", () => {
+    // Both are refused "notInVoice"; only the length of the wait tells them apart.
+    const week = report(waited(1, 30_000, "g1", true, "notInVoice"), waited(1, 180_000, "g2", true, "notInVoice"));
+
+    expect(week).toMatchObject({ joinedNotPlayed: 1, timedOut: 1, avgJoinS: 30 });
+  });
+
+  it("counts a request that failed after the join as joined and not played", () => {
+    expect(report(waited(1, 12_000, "g1", false, "error"))).toMatchObject({ played: 0, joinedNotPlayed: 1, avgJoinS: 12 });
   });
 
   it("has no joining time when nobody joined", () => {
-    expect(joinWaits([{ _id: false, n: 1, waitedMs: 180_000, guilds: ["g1"] }])).toEqual({ joined: 0, gaveUp: 1, servers: 1, avgWaitS: null });
+    expect(report(waited(1, 180_000, "g1", true, "notInVoice"))).toEqual({
+      played: 0,
+      joinedNotPlayed: 0,
+      timedOut: 1,
+      askedAgain: 0,
+      servers: 1,
+      avgJoinS: null
+    });
   });
 
   it("is all zeros before the bot that waits is deployed", () => {
-    expect(joinWaits([])).toEqual({ joined: 0, gaveUp: 0, servers: 0, avgWaitS: null });
+    expect(joinWaits([])).toEqual({ played: 0, joinedNotPlayed: 0, timedOut: 0, askedAgain: 0, servers: 0, avgJoinS: null });
+  });
+
+  // Loading the bot's play flow takes a few seconds (discord.js, the player).
+  it("waits as long as the bot does", { timeout: 30_000 }, async () => {
+    const { JOIN_WAIT_MS: botWait } = await import("../../utils/playFlow");
+    expect(JOIN_WAIT_MS).toBe(botWait);
   });
 });

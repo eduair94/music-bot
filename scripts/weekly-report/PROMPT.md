@@ -21,10 +21,19 @@ Inputs (paths are given in the first lines of the user message):
   and are no server): what people tried and could not do.
   `events.joinWaits` is about music asked for from outside a voice
   channel: the bot now waits 3 minutes for the member to join one instead
-  of refusing. `joined` = they did and the request went on (after
-  `avgWaitS` seconds on average), `gaveUp` = they did not, or asked again;
-  those are among the `notInVoice` rows of `events.refused` too. All zero
-  until that bot is deployed.
+  of refusing. Each count is a request, not a member. `played` = they
+  joined and the music went on; `joinedNotPlayed` = they joined, then the
+  request was refused or failed (no results, or they left again first);
+  `timedOut` = nobody joined in 3 minutes; `askedAgain` = they typed the
+  command again while waiting and the newer request took over (not a
+  failure: the newer one is counted on its own). `avgJoinS` = seconds
+  joining took, over `played` and `joinedNotPlayed`. `timedOut` and
+  `askedAgain` also show in `events.refused`, as `notInVoice` and
+  `askedAgain` rows of /play and the other play commands, so once that bot
+  is deployed `play` + `notInVoice` falls for this reason alone, not
+  because people found voice first. The "Play in voice channel" message
+  menu waits too but records no command, so it is in none of these. All
+  zero until that bot is deployed.
   `events.games` counts guess-the-song starts by where they came from
   (`command` = /guess start; `panel`, `again` and `stop` are buttons, which
   `events.commands` does not count) and the servers that played.
