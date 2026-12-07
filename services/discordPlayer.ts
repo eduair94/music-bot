@@ -126,6 +126,14 @@ export function isGuessGameQueue(queue: GuildQueue | null | undefined): boolean 
   return Boolean((queue?.metadata as QueueMetadata | null | undefined)?.guessGame);
 }
 
+/**
+ * Whether the queue has a song on: playing, paused or still loading. A queue
+ * that is only kept open (24/7, or a finished one about to leave) has none.
+ */
+export function hasSongOn(queue: GuildQueue): boolean {
+  return Boolean(queue.currentTrack || queue.node.isPlaying());
+}
+
 /** People (not bots) in a voice channel. */
 function listenersIn(channel: VoiceBasedChannel | null | undefined): number {
   return channel?.members.filter((m) => !m.user.bot).size ?? 0;

@@ -159,4 +159,41 @@ describe("stopping the music for a button that is not on the panel", () => {
 
     await expect(panel.stopFor(press())).resolves.toBeNull();
   });
+
+  // The button stays on screen after the song it was offered for has ended.
+  it("leaves a session with no song playing alone, whoever presses", async () => {
+    const queue = playingQueue({});
+    queue.currentTrack = null;
+    getQueue.mockReturnValue(queue);
+    const outsider = press();
+    outsider.member.voice.channelId = "voice-2";
+
+    await expect(panel.stopFor(outsider)).resolves.toBeNull();
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  it("leaves an idle 24/7 session as it is: its autoplay and radio stay on", async () => {
+    const queue = playingQueue({ stay247: true });
+    queue.currentTrack = null;
+    getQueue.mockReturnValue(queue);
+
+    await expect(panel.stopFor(press())).resolves.toBeNull();
+
+    expect(stopMusic).not.toHaveBeenCalled();
+    expect(queue.metadata.autoplay).toBe(true);
+    expect(queue.metadata.radio).toEqual({ kind: "station" });
+  });
+
+  // The summary is a message edit that can wait on Discord; the press has three seconds.
+  it("does not wait for the panel's summary", async () => {
+    const queue = playingQueue({ stay247: true });
+    getQueue.mockReturnValue(queue);
+    end.mockReturnValueOnce(new Promise(() => undefined));
+
+    const stopped = await Promise.race([panel.stopFor(press()), new Promise((resolve) => setTimeout(() => resolve("waited"), 1000))]);
+
+    expect(stopped).toBeNull();
+    expect(queue.currentTrack).toBeNull();
+  });
 });

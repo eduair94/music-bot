@@ -24,7 +24,7 @@ import { canUse, denialMessage, isRequesterOf } from "../utils/permissions";
 import { isCommandDisabled } from "../utils/serverRules";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
-import { DiscordPlayerService, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
@@ -93,7 +93,7 @@ function accentFrom(hex: string | undefined | null): number {
  */
 async function musicOver(queue: GuildQueue, limitMs = 1500): Promise<void> {
   const until = Date.now() + limitMs;
-  while (!queue.deleted && (queue.currentTrack || queue.node.isPlaying()) && Date.now() < until) {
+  while (!queue.deleted && hasSongOn(queue) && Date.now() < until) {
     await new Promise((resolve) => setTimeout(resolve, 25));
   }
 }
@@ -505,14 +505,17 @@ export class PlayerPanelService {
    * "Stop the music and start the game"), by the rules of the panel's ⏹️. Resolves with
    * why the member may not, or null once no music is playing: what the
    * caller does next finds the player free. A running game is not music: it
-   * is left alone.
+   * is left alone. So is a session with no song on (the button outlives the
+   * song it was offered for): there is nothing to stop, and stopping would
+   * end its autoplay or radio, or take the queue from someone starting a game.
    */
   public async stopFor(interaction: ButtonInteraction<"cached">): Promise<string | null> {
     const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
-    if (!queue || queue.deleted || isGuessGameQueue(queue)) return null;
+    if (!queue || queue.deleted || isGuessGameQueue(queue) || !hasSongOn(queue)) return null;
     const refusal = await this.controlRefusal(interaction, "stop", currentTrackOf(queue));
     if (refusal) return refusal;
-    await this.stop(queue);
+    // The summary is a message edit that can wait on Discord; the press has three seconds.
+    void this.stop(queue);
     await musicOver(queue);
     return null;
   }

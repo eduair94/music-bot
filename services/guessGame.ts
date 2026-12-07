@@ -26,7 +26,7 @@ import { localeForGuild } from "../utils/guildLocale";
 import { BotLocale, i18n, runWithLocale } from "../utils/i18n";
 import { isCommandDisabled, serverRuleMessage } from "../utils/serverRules";
 import { ensureAutoplayNext } from "./autoplay";
-import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, QueueMetadata } from "./discordPlayer";
 import { withTimeout } from "./growth/logic";
 import { servedByOtherInstance } from "./fleet/dispatcher";
 import { buildChoices, CHOICES_PER_ROUND, displayTitle, pickRoundTracks, PreviewTrack, rankingUpdates, rankScores, scoreFor, shuffle } from "./guessLogic";
@@ -704,7 +704,7 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
 
   let borrowed = service.getQueue(guild.id);
   if (borrowed?.deleted) borrowed = null;
-  if (borrowed && (borrowed.currentTrack || borrowed.node.isPlaying())) {
+  if (borrowed && hasSongOn(borrowed)) {
     return refuse(interaction, "musicPlaying", `🎶 ${i18n.__("guess.musicPlaying")}`, [stopMusicRow(genre, rounds)]);
   }
   const me = guild.members.me;
