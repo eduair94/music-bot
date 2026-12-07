@@ -24,7 +24,7 @@ import { canUse, denialMessage, isRequesterOf } from "../utils/permissions";
 import { isCommandDisabled } from "../utils/serverRules";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
-import { DiscordPlayerService, isGuessGameQueue, QueueMetadata } from "./discordPlayer";
+import { DiscordPlayerService, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
@@ -464,7 +464,9 @@ export class PlayerPanelService {
       // A good session ran its course: thanks + vote / add-to-server card (rate limited inside).
       void maybeShareNudge(queue);
     });
-    player.events.on("queueDelete", (queue) => void this.end(queue, "stopped"));
+    // The player reports every deleted queue here first, also one it deleted
+    // because the bot was disconnected or left alone: the summary says which.
+    player.events.on("queueDelete", (queue) => void this.end(queue, stopReason(queue) === "stopped" ? "stopped" : "disconnected"));
     player.events.on("disconnect", (queue) => void this.end(queue, "disconnected"));
   }
 

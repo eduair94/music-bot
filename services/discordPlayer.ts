@@ -138,7 +138,7 @@ function listenersIn(channel: VoiceBasedChannel | null | undefined): number {
  * left (discord-player deletes the queue before it emits emptyChannel);
  * otherwise someone stopped it.
  */
-function stopReason(queue: GuildQueue): "stopped" | "emptyChannel" | "disconnect" {
+export function stopReason(queue: GuildQueue): "stopped" | "emptyChannel" | "disconnect" {
   const channel = queue.guild?.members.me?.voice.channel;
   if (!channel) return "disconnect";
   return listenersIn(channel) === 0 ? "emptyChannel" : "stopped";
