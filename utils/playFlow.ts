@@ -166,7 +166,10 @@ export async function playGate(guildId: string, member: GuildMember, commandName
   return null;
 }
 
-/** Replies that still show the "join a voice channel" notice of `awaitVoiceJoin`. */
+/**
+ * Replies that still show the "join a voice channel" notice of
+ * `awaitVoiceJoin`: until an answer here, or the fleet's, takes its place.
+ */
 const joinNotices = new WeakSet<object>();
 
 /** Answer a play request: the reply, or a change to the reply already there. Never throws. */
@@ -188,9 +191,9 @@ export async function answer(interaction: RepliableInteraction, payload: Record<
 /**
  * Gives a member who asked for music from outside voice the time to join a
  * channel: they are told so in private, and the request goes on by itself
- * once they are in one. False when they did not within JOIN_WAIT_MS (or
- * asked again meanwhile: only their newest request waits): they have been
- * told, and the refusal is noted.
+ * once they are in one. False when they did not within JOIN_WAIT_MS
+ * (`notInVoice`) or asked again meanwhile (`askedAgain`: only their newest
+ * request waits): they have been told, and the refusal is noted.
  *
  * Only a request nothing has answered yet waits, so that the notice is its
  * first answer. Any other (a search pick, a command that answered before
@@ -200,18 +203,21 @@ export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">
   const inVoice = () => Boolean((interaction.member as GuildMember | null)?.voice?.channel);
   if (inVoice() || interaction.deferred || interaction.replied) return true;
 
+  const askedAt = Date.now();
+  // The wait starts before the notice goes out: a join while it is on its way counts, and
+  // an older request of the member stops waiting now (the command typed again plays once).
+  const waited = waitForVoiceJoin(interaction.guildId, interaction.user.id, JOIN_WAIT_MS);
   await answer(interaction, { content: `🔊 ${i18n.__mf("play.joinToPlay", { minutes: JOIN_WAIT_MS / 60_000 })}` }, true);
   // The notice did not get through: there is nothing to wait behind.
   if (!interaction.replied) return true;
   joinNotices.add(interaction);
 
-  const askedAt = Date.now();
-  // They may have joined while the notice was on its way.
-  const joined = inVoice() || (await waitForVoiceJoin(interaction.guildId, interaction.user.id, JOIN_WAIT_MS));
+  const outcome = await waited;
   noteWait(interaction, Date.now() - askedAt);
-  if (joined) return true;
+  // Members found in voice when the bot reconnects come without an event: look once more.
+  if (outcome === "joined" || (outcome === "timedOut" && inVoice())) return true;
 
-  noteRefusal(interaction, "notInVoice");
+  noteRefusal(interaction, outcome === "replaced" ? "askedAgain" : "notInVoice");
   await answer(interaction, { content: playRejectionMessage(new PlayRejection("notInVoice"), "") }, true);
   return false;
 }
@@ -225,8 +231,11 @@ export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">
  */
 export async function playsHere(request: PlayRequest): Promise<boolean> {
   if (request.local) return true;
-  if (!(await awaitVoiceJoin(request.interaction))) return false;
-  return !(await dispatchPlay(request));
+  const { interaction } = request;
+  if (!(await awaitVoiceJoin(interaction))) return false;
+  const answeredThere = await dispatchPlay({ ...request, overNotice: joinNotices.has(interaction) });
+  if (answeredThere) joinNotices.delete(interaction);
+  return !answeredThere;
 }
 
 /** The confirmation shown after a successful /play. */

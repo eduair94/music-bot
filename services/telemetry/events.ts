@@ -34,14 +34,16 @@ export function commandEvent(p: {
   command: string;
   subcommand?: string | null;
   ok: boolean;
+  /** Time since the command arrived. The event's `durationMs` is this without `waitedMs`. */
   durationMs: number;
   error?: unknown;
   /** Why a command that ran fine still did nothing for the user (see noteRefusal). */
   refused?: string;
-  /** Time spent waiting for the member, which `durationMs` leaves out (see noteWait). */
+  /** How much of that time went waiting for the member (see noteWait); recorded apart. */
   waitedMs?: number;
   now?: Date;
 }): CommandBotEvent {
+  const waitedMs = Math.max(0, Math.round(p.waitedMs ?? 0));
   const ev: CommandBotEvent = {
     kind: "command",
     ts: p.now ?? new Date(),
@@ -49,14 +51,14 @@ export function commandEvent(p: {
     userId: p.userId,
     command: p.command,
     ok: p.ok,
-    durationMs: Math.max(0, Math.round(p.durationMs))
+    durationMs: Math.max(0, Math.round(p.durationMs) - waitedMs)
   };
   if (p.subcommand) ev.subcommand = p.subcommand;
   const msg = p.ok ? undefined : truncate(errorMessage(p.error), MAX_MESSAGE);
   if (msg) ev.error = msg;
   const refused = truncate(p.refused, 60);
   if (refused) ev.refused = refused;
-  if (p.waitedMs && p.waitedMs > 0) ev.waitedMs = Math.round(p.waitedMs);
+  if (waitedMs > 0) ev.waitedMs = waitedMs;
   return ev;
 }
 
@@ -81,8 +83,8 @@ export function takeRefusal(interaction: object): string | undefined {
 /**
  * Time a command spent waiting for its member rather than working: music
  * asked for from outside voice waits for the member to join a channel. The
- * command notes it on its interaction; the router leaves it out of the
- * command's duration and records it apart.
+ * command notes it on its interaction; the router hands it to `commandEvent`,
+ * which leaves it out of the command's duration and records it apart.
  */
 const waits = new WeakMap<object, number>();
 

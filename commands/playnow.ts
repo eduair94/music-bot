@@ -2,7 +2,7 @@ import { ChatInputCommandInteraction, PermissionsBitField, SlashCommandBuilder }
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import { gate, isRequesterOf } from "../utils/permissions";
-import { runPlay } from "../utils/playFlow";
+import { awaitVoiceJoin, runPlay } from "../utils/playFlow";
 import play from "./play";
 
 /** /playnow — play a song immediately, skipping the current one (needs the "skip" permission). */
@@ -24,6 +24,9 @@ export default {
   autocomplete: play.autocomplete,
 
   async execute(interaction: ChatInputCommandInteraction<"cached">) {
+    // What this cuts off is what plays once the member is in a voice channel, not what played when they typed.
+    if (!(await awaitVoiceJoin(interaction))) return;
+
     const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
     const replacing = Boolean(queue && !queue.deleted && queue.currentTrack);
 

@@ -16,7 +16,9 @@ vi.mock("../../services/guildSettings", () => ({
 vi.mock("../../utils/permissions", () => ({
   canUse: vi.fn(async () => ({ ok: true })),
   denialMessage: () => "denied",
-  permissionConfigFor: vi.fn(async () => ({}))
+  permissionConfigFor: vi.fn(async () => ({})),
+  gate: vi.fn(async () => true),
+  isRequesterOf: () => false
 }));
 vi.mock("../../shared/permissions", async (original) => ({ ...(await original<object>()), isChannelAllowedForInstance: () => true }));
 vi.mock("../../utils/audioSettings", () => ({
@@ -29,16 +31,22 @@ vi.mock("../../services/spotify", () => ({ SpotifyService: { getInstance: () => 
 import playCommand from "../../commands/play";
 import playFile from "../../commands/play_file";
 import playSpotify from "../../commands/play_spotify";
+import playNow from "../../commands/playnow";
 import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
+import { dispatchPlay } from "../../services/fleet/dispatcher";
 import { takeRefusal, takeWait } from "../../services/telemetry/events";
 import { memberJoinedVoice } from "../../services/voiceJoin";
-import { JOIN_WAIT_MS } from "../../utils/playFlow";
+import { JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
 
 const FILE = { name: "Demo.MP3", url: "https://cdn.discordapp.com/attachments/1/2/Demo.MP3", size: 3 * 1024 * 1024 };
 const PLAYLIST = "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M";
 const ALBUM = "https://open.spotify.com/album/6i6folBtxKV28WX3msQ4FE";
 
-/** A slash command typed by a member, in a voice channel unless `inVoice` is false: then `joinVoice()` puts them in one. */
+/**
+ * A slash command typed by a member, in a voice channel unless `inVoice` is
+ * false: then `joinVoice()` puts them in one (`joinVoice(false)` without
+ * Discord sending the event for it).
+ */
 function slash(options: Record<string, unknown>, inVoice = true): any {
   const guild: any = { id: "g1", members: { me: { id: "bot", voice: { channel: null } } }, systemChannel: null };
   const voiceChannel = { id: "vc1", name: "Music", guild, bitrate: 64_000, permissionsFor: () => ({ has: () => true }) };
@@ -63,10 +71,13 @@ function slash(options: Record<string, unknown>, inVoice = true): any {
     deferReply: vi.fn(async () => {
       interaction.deferred = true;
     }),
-    editReply: vi.fn(async () => undefined),
-    joinVoice: () => {
+    // As discord.js does: a reply that was only deferred counts as replied once it is edited.
+    editReply: vi.fn(async () => {
+      interaction.replied = true;
+    }),
+    joinVoice: (seen = true) => {
       interaction.member.voice.channel = voiceChannel;
-      memberJoinedVoice(guild.id, user.id);
+      if (seen) memberJoinedVoice(guild.id, user.id);
     }
   };
   return interaction;
@@ -210,7 +221,7 @@ describe("/play", () => {
     await firstRun;
 
     expect(replyOf(first).content).toContain("join a voice channel first");
-    expect(takeRefusal(first)).toBe("notInVoice");
+    expect(takeRefusal(first)).toBe("askedAgain");
     expect(takeWait(first)).toBe(20_000);
 
     second.joinVoice();
@@ -218,6 +229,79 @@ describe("/play", () => {
 
     expect(play).toHaveBeenCalledTimes(1);
     expect(takeRefusal(second)).toBeUndefined();
+  });
+
+  it("plays it once as well when they join while the second notice is on its way", async () => {
+    vi.useFakeTimers();
+    const first = slash({ song: "bohemian rhapsody" }, false);
+    const second = slash({ song: "bohemian rhapsody" }, false);
+    second.reply.mockImplementation(async () => {
+      second.replied = true;
+      await Promise.resolve();
+      second.joinVoice();
+    });
+
+    const firstRun = playCommand.execute(first);
+    await vi.advanceTimersByTimeAsync(20_000);
+    await Promise.all([firstRun, playCommand.execute(second)]);
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(takeRefusal(first)).toBe("askedAgain");
+    expect(takeRefusal(second)).toBeUndefined();
+  });
+
+  // After the bot reconnects, Discord hands over who is in voice without an event per member.
+  it("goes on when the time runs out and the member is in a channel after all", async () => {
+    vi.useFakeTimers();
+    const interaction = slash({ song: "bohemian rhapsody" }, false);
+
+    const running = playCommand.execute(interaction);
+    await vi.advanceTimersByTimeAsync(60_000);
+    interaction.joinVoice(false);
+    await vi.advanceTimersByTimeAsync(JOIN_WAIT_MS);
+    await running;
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(takeRefusal(interaction)).toBeUndefined();
+  });
+
+  it("lets a fleet refusal take the notice's place after a wait, and follow any other reply", async () => {
+    vi.useFakeTimers();
+    const waited = slash({ song: "bohemian rhapsody" }, false);
+    const running = playCommand.execute(waited);
+    await vi.advanceTimersByTimeAsync(5_000);
+    waited.joinVoice();
+    await running;
+
+    await playCommand.execute(slash({ song: "bohemian rhapsody" }));
+
+    const requests = vi.mocked(dispatchPlay).mock.calls.map(([request]) => request as { overNotice?: boolean });
+    expect(requests.map((request) => request.overNotice)).toEqual([true, false]);
+  });
+
+  it("leaves a request the fleet took after the wait to the fleet", async () => {
+    vi.useFakeTimers();
+    vi.mocked(dispatchPlay).mockResolvedValueOnce(true);
+    const interaction = slash({ song: "bohemian rhapsody" }, false);
+
+    const running = playCommand.execute(interaction);
+    await vi.advanceTimersByTimeAsync(5_000);
+    interaction.joinVoice();
+    await running;
+
+    expect(play).not.toHaveBeenCalled();
+    expect(interaction.editReply).not.toHaveBeenCalled();
+  });
+
+  // A collection's songs are routed by its caller, which answers a member outside voice itself.
+  it("does not wait for a request its caller routed", async () => {
+    const interaction = slash({ song: "bohemian rhapsody" }, false);
+
+    await runPlay({ interaction, query: "bohemian rhapsody", local: true });
+
+    expect(play).not.toHaveBeenCalled();
+    expect(replyOf(interaction).content).toContain("join a voice channel first");
+    expect(takeWait(interaction)).toBe(0);
   });
 
   // A search pick, a command that answered before asking for the song: the notice cannot be its first answer.
@@ -255,6 +339,34 @@ describe("/play", () => {
     expect(play).not.toHaveBeenCalled();
     expect(takeRefusal(interaction)).toBe("notInVoice");
     expect(takeWait(interaction)).toBe(0);
+  });
+});
+
+describe("/playnow", () => {
+  it("cuts off what plays when the member is in a voice channel, not what played when they typed", async () => {
+    vi.useFakeTimers();
+    const interaction = slash({ song: "bohemian rhapsody" }, false);
+
+    const running = playNow.execute(interaction);
+    await vi.advanceTimersByTimeAsync(30_000);
+    // Someone started music while the member was on their way.
+    const skip = vi.fn();
+    const live = {
+      deleted: false,
+      metadata: { audioBitrate: 128 },
+      tracks: { size: 0, at: () => undefined },
+      size: 0,
+      channel: null,
+      currentTrack: { requestedBy: null },
+      node: { skip }
+    };
+    getQueue.mockReturnValue(live as never);
+    play.mockResolvedValue({ ...started(), queue: live, position: 1 } as never);
+    interaction.joinVoice();
+    await running;
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(skip).toHaveBeenCalledTimes(1);
   });
 });
 

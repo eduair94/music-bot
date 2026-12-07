@@ -1,15 +1,15 @@
 import { EventEmitter } from "node:events";
 import { Events } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { memberJoinedVoice, startVoiceJoinWatch, waitForVoiceJoin } from "../../services/voiceJoin";
+import { JoinWait, memberJoinedVoice, startVoiceJoinWatch, waitForVoiceJoin } from "../../services/voiceJoin";
 
 const THREE_MINUTES = 180_000;
 
-/** What became of a wait, readable without awaiting it: "waiting", true (joined) or false. */
-function watch(wait: Promise<boolean>): { outcome: boolean | "waiting" } {
-  const state: { outcome: boolean | "waiting" } = { outcome: "waiting" };
-  void wait.then((joined) => {
-    state.outcome = joined;
+/** What became of a wait, readable without awaiting it: "waiting" until it ends. */
+function watch(wait: Promise<JoinWait>): { outcome: JoinWait | "waiting" } {
+  const state: { outcome: JoinWait | "waiting" } = { outcome: "waiting" };
+  void wait.then((outcome) => {
+    state.outcome = outcome;
   });
   return state;
 }
@@ -30,7 +30,7 @@ describe("waiting for a member to join a voice channel", () => {
 
     memberJoinedVoice("g1", "ana");
     await vi.advanceTimersByTimeAsync(0);
-    expect(wait.outcome).toBe(true);
+    expect(wait.outcome).toBe("joined");
   });
 
   it("gives up when the time runs out", async () => {
@@ -39,12 +39,12 @@ describe("waiting for a member to join a voice channel", () => {
     await vi.advanceTimersByTimeAsync(THREE_MINUTES - 1);
     expect(wait.outcome).toBe("waiting");
     await vi.advanceTimersByTimeAsync(1);
-    expect(wait.outcome).toBe(false);
+    expect(wait.outcome).toBe("timedOut");
 
     // Joining afterwards finds nothing waiting.
     memberJoinedVoice("g1", "ana");
     await vi.advanceTimersByTimeAsync(0);
-    expect(wait.outcome).toBe(false);
+    expect(wait.outcome).toBe("timedOut");
   });
 
   it("is not set off by someone else joining, or by the member joining in another server", async () => {
@@ -63,11 +63,11 @@ describe("waiting for a member to join a voice channel", () => {
     const newer = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES));
     await vi.advanceTimersByTimeAsync(0);
 
-    expect([older.outcome, newer.outcome]).toEqual([false, "waiting"]);
+    expect([older.outcome, newer.outcome]).toEqual(["replaced", "waiting"]);
 
     memberJoinedVoice("g1", "ana");
     await vi.advanceTimersByTimeAsync(0);
-    expect([older.outcome, newer.outcome]).toEqual([false, true]);
+    expect([older.outcome, newer.outcome]).toEqual(["replaced", "joined"]);
   });
 
   it("lets a request wait its whole time when an older one of the member has run out", async () => {
@@ -76,11 +76,11 @@ describe("waiting for a member to join a voice channel", () => {
     const newer = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES));
 
     await vi.advanceTimersByTimeAsync(THREE_MINUTES - 1);
-    expect([older.outcome, newer.outcome]).toEqual([false, "waiting"]);
+    expect([older.outcome, newer.outcome]).toEqual(["timedOut", "waiting"]);
 
     memberJoinedVoice("g1", "ana");
     await vi.advanceTimersByTimeAsync(0);
-    expect(newer.outcome).toBe(true);
+    expect(newer.outcome).toBe("joined");
   });
 
   it("keeps the requests of two members apart", async () => {
@@ -90,7 +90,7 @@ describe("waiting for a member to join a voice channel", () => {
     memberJoinedVoice("g1", "bea");
     await vi.advanceTimersByTimeAsync(0);
 
-    expect([ana.outcome, bea.outcome]).toEqual(["waiting", true]);
+    expect([ana.outcome, bea.outcome]).toEqual(["waiting", "joined"]);
   });
 });
 
@@ -105,7 +105,7 @@ describe("watching the server's voice channels", () => {
     client.emit(Events.VoiceStateUpdate, voice(null), voice("vc1"));
     await vi.advanceTimersByTimeAsync(0);
 
-    expect(wait.outcome).toBe(true);
+    expect(wait.outcome).toBe("joined");
   });
 
   it("does not take leaving, or a change inside the same channel (mute, camera), for one", async () => {

@@ -96,7 +96,8 @@ describe("events", () => {
 
   // /play typed from outside voice waits for the member to join a channel.
   it("keeps the time a command waited for its member out of how long it took", () => {
-    const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 2_400, waitedMs: 41_200.4 });
+    // 43.6 s from the command to its answer, 41.2 s of them waiting for the member.
+    const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 43_600, waitedMs: 41_200.4 });
     expect(ev).toMatchObject({ durationMs: 2_400, waitedMs: 41_200 });
     expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1 })).not.toHaveProperty("waitedMs");
     expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, waitedMs: 0 })).not.toHaveProperty("waitedMs");

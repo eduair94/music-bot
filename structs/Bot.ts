@@ -740,7 +740,6 @@ export class Bot {
       }
 
       const refused = takeRefusal(interaction);
-      const waitedMs = takeWait(interaction);
       telemetry.record(
         commandEvent({
           guildId: guildIdForEvent,
@@ -748,9 +747,9 @@ export class Bot {
           command: interaction.commandName,
           subcommand,
           ok: true,
-          durationMs: Date.now() - startedAt - waitedMs,
+          durationMs: Date.now() - startedAt,
           refused,
-          waitedMs
+          waitedMs: takeWait(interaction)
         })
       );
       // A refused command ("nothing is playing") did not show the user the feature.
@@ -759,7 +758,6 @@ export class Bot {
     } catch (error: any) {
       console.error(error);
 
-      const waitedMs = takeWait(interaction);
       telemetry.record(
         commandEvent({
           guildId: guildIdForEvent,
@@ -767,9 +765,9 @@ export class Bot {
           command: interaction.commandName,
           subcommand,
           ok: false,
-          durationMs: Date.now() - startedAt - waitedMs,
+          durationMs: Date.now() - startedAt,
           error,
-          waitedMs
+          waitedMs: takeWait(interaction)
         })
       );
 

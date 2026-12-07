@@ -313,6 +313,11 @@ export interface DispatchRequest {
   followUp?: boolean;
   /** Filled in when the request was handed to another instance: whether that instance played it. */
   outcome?: { handedOff: boolean };
+  /**
+   * The reply so far is the private "join a voice channel" notice (utils/playFlow
+   * `awaitVoiceJoin`): a refusal is written over it instead of sent after it.
+   */
+  overNotice?: boolean;
 }
 
 /**
@@ -335,7 +340,7 @@ export async function dispatchPlay(request: DispatchRequest): Promise<boolean> {
 
   if (decision.kind === "instance" && decision.instance === 1) return false;
   if (decision.kind === "none") {
-    await refuse(interaction, voice, snapshot, premium);
+    await refuse(interaction, voice, snapshot, premium, Boolean(request.overNotice));
     return true;
   }
   await handOff(request, decision.instance, voice);
@@ -414,7 +419,13 @@ export async function handStay247(
 }
 
 /** No instance can take the channel: say who is busy where, offer the missing bots. */
-async function refuse(interaction: RepliableInteraction<"cached">, voice: VoiceBasedChannel, snapshot: InstanceSnapshot[], premium: boolean) {
+async function refuse(
+  interaction: RepliableInteraction<"cached">,
+  voice: VoiceBasedChannel,
+  snapshot: InstanceSnapshot[],
+  premium: boolean,
+  overNotice: boolean
+) {
   const lines = [`🎧 ${i18n.__mf("fleet.dispatch.noneFree", { channel: `<#${voice.id}>` })}`];
   for (const s of snapshot) {
     if (!s.inGuild) continue;
@@ -441,7 +452,8 @@ async function refuse(interaction: RepliableInteraction<"cached">, voice: VoiceB
   // Only once the Premium bots exist (claims follow production).
   if (!premium && snapshot.some((s) => s.premium)) lines.push(`-# 💎 ${i18n.__("fleet.dispatch.premium")}`);
 
-  await privately(interaction, lines.join("\n"), components);
+  if (overNotice) await reply(interaction, { content: lines.join("\n"), components }, true);
+  else await privately(interaction, lines.join("\n"), components);
 
   // The member can't add bots: tell the channel once in a while so a manager sees it.
   if (missing.length && !canInvite && shouldPostNotice(interaction.guildId)) {
