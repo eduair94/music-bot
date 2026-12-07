@@ -9,6 +9,7 @@ import fs from "fs";
 import { Readable } from "stream";
 import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
+import { isHttpUrl } from "../utils/format";
 import { linkedStats, stay247Of } from "../utils/instance";
 import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
 import { applyAudioProfile } from "./audioEncoder";
@@ -260,6 +261,18 @@ export interface PlayOptions {
   searchEngine?: SearchQueryType;
   /** Skip the per-server max song duration (premium). */
   ignoreDurationLimit?: boolean;
+  /** The query is a file this bot wrote to its own disk (generated speech); see `isLocalFileQuery`. */
+  localFile?: boolean;
+}
+
+/**
+ * Whether a play request names a file on the bot's own disk. Only the code
+ * that made the file can say so: what a member types is searched for, never
+ * opened as a path, even when the words name a file that is there.
+ */
+export function isLocalFileQuery(query: string, options: Pick<PlayOptions, "localFile">): boolean {
+  if (!options.localFile || isHttpUrl(query)) return false;
+  return fs.existsSync(query) && fs.statSync(query).isFile();
 }
 
 export interface PlayResult {
@@ -1261,7 +1274,7 @@ export class DiscordPlayerService {
 
     // Determine if query is a URL, a local audio file (e.g. generated TTS), or a search term
     const isUrl = query.startsWith("http://") || query.startsWith("https://");
-    const isLocalFile = !isUrl && fs.existsSync(query) && fs.statSync(query).isFile();
+    const isLocalFile = isLocalFileQuery(query, options);
 
     const settings = await this.settingsFor(guildId);
     const maxDurationMs = options.ignoreDurationLimit ? 0 : (settings?.maxSongDuration ?? 0) * 1000;

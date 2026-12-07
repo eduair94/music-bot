@@ -118,7 +118,7 @@ export default {
       }, userConfig);
 
       // Play the generated audio
-      const playResult = await playerService.play(voiceChannel, result.url, textChannel);
+      const playResult = await playerService.play(voiceChannel, result.url, textChannel, undefined, undefined, { localFile: true });
 
       if (!playResult) {
         return interaction.editReply({
