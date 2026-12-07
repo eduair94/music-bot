@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 /** A few per category, chosen not to repeat the commands Features already shows. */
 const EXAMPLES: Record<CommandCategory, string[]> = {
   Music: ["/play_spotify", "/playnow", "/play_file"],
+  Playlists: ["/collections save", "/playlists play", "/releases follow"],
   Queue: ["/jump", "/previous", "/queuemanage removedupes"],
   Controls: ["/pause", "/seek", "/loop"],
   Filters: ["/effects vaporwave", "/effects lofi", "/effects karaoke"],
@@ -44,13 +45,18 @@ export default function CommandIndex() {
 
         {/* One panel cut into cells: the 1px gaps show the line colour behind them.
             Each cell is a three-row subgrid, so names, descriptions and command
-            lists start on the same line across a row. */}
+            lists start on the same line across a row. Nine groups fill three
+            rows of three; in two columns the last one takes the whole row, so
+            no empty cell shows the line colour. */}
         <ul
-          className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3"
           role="list"
         >
           {groups.map((group) => (
-            <li key={group.category} className="row-span-3 grid grid-rows-subgrid gap-y-0 bg-panel p-6">
+            <li
+              key={group.category}
+              className="row-span-3 grid grid-rows-subgrid gap-y-0 bg-panel p-6 sm:max-lg:last:odd:col-span-2"
+            >
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="font-display text-lg font-semibold text-cream">{tc(`${group.category}.name`)}</h3>
                 <span className="font-mono text-sm text-dust">

@@ -2,8 +2,9 @@
  * Public slash-command catalogue shown on the landing site.
  * Every entry is a path the bot registers: structs/Bot.ts loads the top-level
  * files in commands/ (commands_disabled/ is not loaded). A command that is only
- * a group of subcommands is listed once per subcommand. Admin-only
- * tools that only toggle other commands (/commanddisable etc.) are left out.
+ * a group of subcommands is listed once per subcommand. The commands left
+ * out on purpose are in commands.test.ts (LEFT_OUT), each with its reason;
+ * that test fails when a command or subcommand has no entry here.
  *
  * The site shows this copy translated, from messages/en/commandsData.json. Client
  * components read it, so it sits under commandsData.client:
@@ -26,6 +27,7 @@ export type CommandId = keyof (typeof commandsCopy)["client"]["commands"];
 
 export type CommandCategory =
   | "Music"
+  | "Playlists"
   | "Queue"
   | "Controls"
   | "Filters"
@@ -64,6 +66,44 @@ export const commands: Command[] = [
   { id: "guessStart", name: "/guess start", description: "Guess-the-song game in your voice channel, from 30-second previews", usage: "/guess start [rounds] [genre]", category: "Music", isNew: true },
   { id: "guessStop", name: "/guess stop", description: "Stop the guess-the-song game", usage: "/guess stop", category: "Music" },
   { id: "guessLeaderboard", name: "/guess leaderboard", description: "This server's guess-the-song ranking, this month or all time", usage: "/guess leaderboard [period]", category: "Music", isNew: true },
+
+  // Playlists: your collections, the server's playlists, release alerts
+  { id: "collectionsList", name: "/collections list", description: "View all your collections", usage: "/collections list", category: "Playlists" },
+  { id: "collectionsCreate", name: "/collections create", description: "Create a new collection", usage: "/collections create <name> [description]", category: "Playlists" },
+  { id: "collectionsSave", name: "/collections save", description: "Save current queue as a collection", usage: "/collections save <name>", category: "Playlists" },
+  { id: "collectionsAddcurrent", name: "/collections addcurrent", description: "Add the current playing track to a collection", usage: "/collections addcurrent <name>", category: "Playlists" },
+  { id: "collectionsImport", name: "/collections import", description: "Import a playlist from Spotify, YouTube, Deezer or Apple Music", usage: "/collections import <url> [name]", category: "Playlists" },
+  { id: "collectionsLoad", name: "/collections load", description: "Load a collection into the queue", usage: "/collections load <name>", category: "Playlists" },
+  { id: "collectionsView", name: "/collections view", description: "View a collection's tracks", usage: "/collections view <name>", category: "Playlists" },
+  { id: "collectionsRemovetrack", name: "/collections removetrack", description: "Remove a track from a collection", usage: "/collections removetrack <name> <position>", category: "Playlists" },
+  { id: "collectionsRename", name: "/collections rename", description: "Rename a collection", usage: "/collections rename <old_name> <new_name>", category: "Playlists" },
+  { id: "collectionsMerge", name: "/collections merge", description: "Merge one collection into another", usage: "/collections merge <source> <target>", category: "Playlists" },
+  { id: "collectionsShare", name: "/collections share", description: "Create a share code for a collection", usage: "/collections share <name>", category: "Playlists" },
+  { id: "collectionsUnshare", name: "/collections unshare", description: "Remove share code from a collection", usage: "/collections unshare <name>", category: "Playlists" },
+  { id: "collectionsClone", name: "/collections clone", description: "Clone a collection from a share code", usage: "/collections clone <share_code> <name>", category: "Playlists" },
+  { id: "collectionsDelete", name: "/collections delete", description: "Delete a collection", usage: "/collections delete <name>", category: "Playlists" },
+  { id: "playlistsList", name: "/playlists list", description: "List the server playlists", usage: "/playlists list", category: "Playlists" },
+  { id: "playlistsView", name: "/playlists view", description: "Show the songs of a server playlist", usage: "/playlists view <name>", category: "Playlists" },
+  { id: "playlistsPlay", name: "/playlists play", description: "Queue a server playlist", usage: "/playlists play <name> [next]", category: "Playlists" },
+  { id: "playlistsCopy", name: "/playlists copy", description: "Copy a server playlist into your own collections", usage: "/playlists copy <name> [as]", category: "Playlists" },
+  { id: "playlistsCreate", name: "/playlists create", description: "Create an empty server playlist (DJs)", usage: "/playlists create <name> [description]", category: "Playlists" },
+  { id: "playlistsSave", name: "/playlists save", description: "Save the current queue as a server playlist (DJs)", usage: "/playlists save <name>", category: "Playlists" },
+  { id: "playlistsAdd", name: "/playlists add", description: "Add the current song, or a song you name, to a server playlist (DJs)", usage: "/playlists add <name> [song]", category: "Playlists" },
+  { id: "playlistsImport", name: "/playlists import", description: "Import a Spotify, YouTube, Deezer or Apple Music playlist as a server playlist (DJs)", usage: "/playlists import <url> [name]", category: "Playlists" },
+  { id: "playlistsRemove", name: "/playlists remove", description: "Remove a song from a server playlist (DJs)", usage: "/playlists remove <name> <position>", category: "Playlists" },
+  { id: "playlistsRename", name: "/playlists rename", description: "Rename a server playlist (DJs)", usage: "/playlists rename <name> <new_name>", category: "Playlists" },
+  { id: "playlistsDelete", name: "/playlists delete", description: "Delete a server playlist (DJs)", usage: "/playlists delete <name>", category: "Playlists" },
+  { id: "releasesFollow", name: "/releases follow", description: "Follow an artist to hear about their new releases", usage: "/releases follow <artist>", category: "Playlists" },
+  { id: "releasesUnfollow", name: "/releases unfollow", description: "Stop following an artist", usage: "/releases unfollow <artist>", category: "Playlists" },
+  { id: "releasesList", name: "/releases list", description: "See the artists you follow and change their alerts", usage: "/releases list", category: "Playlists" },
+  { id: "releasesLatest", name: "/releases latest", description: "New music from the artists you follow", usage: "/releases latest", category: "Playlists" },
+  { id: "releasesAlerts", name: "/releases alerts", description: "Turn release DMs on or off", usage: "/releases alerts <dm>", category: "Playlists" },
+  { id: "releasefeedChannel", name: "/releasefeed channel", description: "Choose the channel where new releases are posted", usage: "/releasefeed channel <channel> [role]", category: "Playlists", adminOnly: true },
+  { id: "releasefeedFollow", name: "/releasefeed follow", description: "Add an artist to this server's release feed", usage: "/releasefeed follow <artist>", category: "Playlists", adminOnly: true },
+  { id: "releasefeedUnfollow", name: "/releasefeed unfollow", description: "Remove an artist from this server's release feed", usage: "/releasefeed unfollow <artist>", category: "Playlists", adminOnly: true },
+  { id: "releasefeedList", name: "/releasefeed list", description: "See this server's release feed", usage: "/releasefeed list", category: "Playlists", adminOnly: true },
+  { id: "releasefeedTest", name: "/releasefeed test", description: "Post a test card in the feed channel", usage: "/releasefeed test", category: "Playlists", adminOnly: true },
+  { id: "releasefeedOff", name: "/releasefeed off", description: "Pause this server's release feed", usage: "/releasefeed off", category: "Playlists", adminOnly: true },
 
   // Queue
   { id: "queue", name: "/queue", description: "View the current queue with pagination", usage: "/queue", category: "Queue" },
@@ -130,6 +170,7 @@ export const commands: Command[] = [
   { id: "statsSession", name: "/stats session", description: "This session’s queue size, total length, and loop mode", usage: "/stats session", category: "Info" },
   { id: "statsLeaderboard", name: "/stats leaderboard", description: "Who queued the most tracks in the current queue", usage: "/stats leaderboard", category: "Info" },
   { id: "infoAbout", name: "/info about", description: "About Bypass: servers, uptime, and versions", usage: "/info about", category: "Info" },
+  { id: "infoChangelogs", name: "/info changelogs", description: "Recent updates and changes", usage: "/info changelogs", category: "Info" },
 
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },
@@ -153,6 +194,7 @@ export const commands: Command[] = [
   { id: "settingsVoicechannels", name: "/settings voicechannels", description: "Restrict the bot to specific voice channels", usage: "/settings voicechannels", category: "Settings", adminOnly: true },
   { id: "settingsTextchannels", name: "/settings textchannels", description: "Restrict commands to specific text channels", usage: "/settings textchannels", category: "Settings", adminOnly: true },
   { id: "settingsLogchannel", name: "/settings logchannel", description: "Pick the channel for now-playing and bot logs", usage: "/settings logchannel", category: "Settings", adminOnly: true },
+  { id: "rebind", name: "/rebind", description: "Rebind bot announcements to a different channel", usage: "/rebind [channel]", category: "Settings", adminOnly: true },
   { id: "settingsBlacklist", name: "/settings blacklist", description: "Block, unblock, or list users barred from the bot", usage: "/settings blacklist [add] [remove]", category: "Settings", adminOnly: true },
   { id: "settingsLanguage", name: "/settings language", description: "Pick the bot language for this server", usage: "/settings language", category: "Settings", adminOnly: true },
   { id: "settingsEmbedcolor", name: "/settings embedcolor", description: "Custom accent color for bot embeds", usage: "/settings embedcolor <hex>", category: "Settings", adminOnly: true },
@@ -182,6 +224,7 @@ export const EFFECT_COUNT = commands.filter(
 export const categories: Array<CommandCategory | "All"> = [
   "All",
   "Music",
+  "Playlists",
   "Queue",
   "Controls",
   "Filters",
@@ -194,6 +237,7 @@ export const categories: Array<CommandCategory | "All"> = [
 export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   All: "Every command Bypass answers to",
   Music: "Start playback from YouTube, Spotify, SoundCloud, or a file",
+  Playlists: "Your collections, the server's playlists, and new-release alerts",
   Queue: "Reorder, trim, and inspect what plays next",
   Controls: "Transport, volume, seeking, and loops",
   Filters: "Audio effects that stack on the live stream",

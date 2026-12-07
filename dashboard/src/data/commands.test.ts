@@ -1,9 +1,61 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 // Relative imports keep this test loadable from the repo root's vitest run (no "@/" alias there).
 import copy from "../../messages/en/commandsData.json";
 import { categories, categoryDescriptions, commands, localizeUsage } from "./commands";
 
+/** Commands the bot registers that the site leaves out on purpose, and why. */
+const LEFT_OUT: Record<string, string> = {
+  "/commanddisable": "an admin switch for other commands, not a feature",
+  "/commanddisableall": "an admin switch for other commands, not a feature",
+  "/commandenable": "an admin switch for other commands, not a feature",
+  "/commandenableall": "an admin switch for other commands, not a feature",
+  "/library": "needs the Spotify app out of development mode (5 users); listing it is the owner's call",
+  "/say": "text-to-speech is off in production (no TTS key), so the command hides itself",
+  "/sayconfig": "text-to-speech is off in production (no TTS key), so the command hides itself",
+  "/user": "its settings are not applied: \"per-user /user settings\" is in the assistant's DO_NOT_CLAIM",
+};
+
+/**
+ * What the bot registers, read from its source (commands/*.ts at the repo root):
+ * each command's name and the names of its subcommands. Subcommands built in a
+ * loop (the effects) are not seen, so they are not checked.
+ */
+function registeredCommands(): { name: string; subcommands: string[] }[] {
+  const dir = fileURLToPath(new URL("../../../commands/", import.meta.url));
+  return readdirSync(dir)
+    .filter((file) => file.endsWith(".ts"))
+    .map((file) => {
+      const source = readFileSync(dir + file, "utf8");
+      const name = /SlashCommandBuilder\(\)\s*\.setName\("([^"]+)"\)/.exec(source)?.[1];
+      if (!name) throw new Error(`commands/${file}: no SlashCommandBuilder().setName("…") found`);
+      const subcommands = source
+        .split("addSubcommand(")
+        .slice(1)
+        .map((part) => /setName\("([^"]+)"\)/.exec(part)?.[1])
+        .filter((sub): sub is string => Boolean(sub));
+      return { name: `/${name}`, subcommands };
+    });
+}
+
 describe("commands catalogue", () => {
+  it("lists every command and subcommand the bot registers, or says why not", () => {
+    const listed = new Set(commands.map((c) => c.name));
+    const missing = registeredCommands().flatMap(({ name, subcommands }) => {
+      if (name in LEFT_OUT) return [];
+      if (subcommands.length === 0) return listed.has(name) ? [] : [name];
+      return subcommands.map((sub) => `${name} ${sub}`).filter((full) => !listed.has(full));
+    });
+    expect(missing).toEqual([]);
+  });
+
+  it("lists only commands the bot registers, and leaves out only ones it has", () => {
+    const registered = new Set(registeredCommands().map((c) => c.name));
+    expect(commands.map((c) => c.name.split(" ")[0]).filter((name) => !registered.has(name))).toEqual([]);
+    expect(Object.keys(LEFT_OUT).filter((name) => !registered.has(name))).toEqual([]);
+  });
+
   it("has a unique id and name per command", () => {
     expect(new Set(commands.map((c) => c.id)).size).toBe(commands.length);
     expect(new Set(commands.map((c) => c.name)).size).toBe(commands.length);
