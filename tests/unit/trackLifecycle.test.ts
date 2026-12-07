@@ -42,8 +42,9 @@ type PlayerState = "playing" | "paused" | "loading" | "idle";
  * reports that song finished from inside the call.
  */
 function fakeQueue(metadata: Record<string, unknown> = {}, { state = "playing", loaded }: { state?: PlayerState; loaded?: unknown } = {}): any {
+  const channel = { members: { filter: () => ({ size: 1 }) } };
   const queue: any = {
-    guild: { id: "g1" },
+    guild: { id: "g1", members: { me: { voice: { channel } } } },
     metadata,
     tracks: { size: 0, at: () => undefined },
     state,
@@ -65,7 +66,7 @@ function fakeQueue(metadata: Record<string, unknown> = {}, { state = "playing", 
         })
       }
     },
-    channel: { members: { filter: () => ({ size: 1 }) } },
+    channel,
     deleted: false
   };
   return queue;
@@ -213,6 +214,34 @@ describe("a song that starts while everyone is away", () => {
     events.emit("playerStart", queue, song());
 
     expect(queue.node.setPaused).not.toHaveBeenCalled();
+  });
+});
+
+// A deleted queue has let go of its voice channel by the time the player
+// reports it: what is left to go by is the bot's own voice state.
+describe("why a session ended", () => {
+  beforeEach(() => record.mockClear());
+
+  const voiceWith = (people: number) => ({ channel: { members: { filter: () => ({ size: people }) } } });
+  const reasonWhen = (voice: unknown) => {
+    const queue = fakeQueue();
+    queue.guild.members.me.voice = voice;
+    events.emit("playerStart", queue, song());
+    queue.channel = null;
+    events.emit("queueDelete", queue);
+    return recorded().find((e) => e.event === "stop")?.reason;
+  };
+
+  it("is a stop when someone ended it with people still listening", () => {
+    expect(reasonWhen(voiceWith(2))).toBe("stopped");
+  });
+
+  it("is an empty channel when nobody was left to play for", () => {
+    expect(reasonWhen(voiceWith(0))).toBe("emptyChannel");
+  });
+
+  it("is a disconnect when the bot is no longer in a voice channel", () => {
+    expect(reasonWhen({ channel: null })).toBe("disconnect");
   });
 });
 

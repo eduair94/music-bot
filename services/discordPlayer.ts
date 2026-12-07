@@ -3,7 +3,7 @@ import { spawn } from "child_process";
 import { GuildQueue, Player, Playlist, QueryType, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
 import { bridgeLink, BridgedSong, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
-import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
+import { ChannelType, Client, GuildMember, TextChannel, User, VoiceBasedChannel } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
 import fs from "fs";
 import { Readable } from "stream";
@@ -126,9 +126,22 @@ export function isGuessGameQueue(queue: GuildQueue | null | undefined): boolean 
   return Boolean((queue?.metadata as QueueMetadata | null | undefined)?.guessGame);
 }
 
-/** People (not bots) in the queue's voice channel. */
-function listenerCount(queue: GuildQueue): number {
-  return queue.channel?.members.filter((m) => !m.user.bot).size ?? 0;
+/** People (not bots) in a voice channel. */
+function listenersIn(channel: VoiceBasedChannel | null | undefined): number {
+  return channel?.members.filter((m) => !m.user.bot).size ?? 0;
+}
+
+/**
+ * Why a queue that was just deleted went away. The queue has let go of its
+ * voice channel by then, so this goes by the bot's own voice state: out of
+ * voice, it was disconnected; still there with nobody to play for, everyone
+ * left (discord-player deletes the queue before it emits emptyChannel);
+ * otherwise someone stopped it.
+ */
+function stopReason(queue: GuildQueue): "stopped" | "emptyChannel" | "disconnect" {
+  const channel = queue.guild?.members.me?.voice.channel;
+  if (!channel) return "disconnect";
+  return listenersIn(channel) === 0 ? "emptyChannel" : "stopped";
 }
 
 /**
@@ -137,7 +150,7 @@ function listenerCount(queue: GuildQueue): number {
  * joins, so a song that starts meanwhile must be paused under the same flag.
  */
 function isPausedForEmptyChannel(queue: GuildQueue): boolean {
-  return Reflect.get(queue, "__pausedOnEmpty") === true && listenerCount(queue) === 0;
+  return Reflect.get(queue, "__pausedOnEmpty") === true && listenersIn(queue.channel) === 0;
 }
 
 /**
@@ -574,9 +587,7 @@ export class DiscordPlayerService {
     // Queue deleted event
     this.player.events.on("queueDelete", (queue: GuildQueue) => {
       console.log(`[DiscordPlayer] 🗑️ Queue deleted for guild: ${queue.guild?.id}`);
-      // discord-player deletes the queue before it emits emptyChannel, so tell
-      // "everyone left" from "/stop" by who is still in the channel.
-      this.recordStopped(queue, !queue.channel ? "disconnect" : listenerCount(queue) === 0 ? "emptyChannel" : "stopped");
+      this.recordStopped(queue, stopReason(queue));
       if (queue.guild) endSession(queue.guild.id);
     });
 
