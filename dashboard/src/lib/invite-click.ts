@@ -66,31 +66,38 @@ export function isNonHumanRequest(headers: InviteRequest["headers"]): boolean {
 }
 
 /**
- * Whether the navigation started on a page of this site, as the browser
- * reports it (`Sec-Fetch-Site`; Chrome 76, Firefox 90, Safari 16.4). A browser
- * sent straight to an address says `none`, a link on another site
- * `cross-site`, and an HTTP client that only wears a browser's name says
- * nothing.
+ * Where the navigation started, as the browser reports it (`Sec-Fetch-Site`;
+ * Chrome 76, Firefox 90, Safari 16.4): `same-origin` or `same-site` for a
+ * page of this site, `cross-site` for a link on another site, `none` for a
+ * browser sent straight to the address. Empty for an HTTP client that only
+ * wears a browser's name: it says nothing.
  */
+function navigationFrom(headers: InviteRequest["headers"]): string {
+  return (headers["sec-fetch-site"] ?? "").trim().toLowerCase();
+}
+
+/** Whether the navigation started on a page of this site. */
 export function isPressOnSite(headers: InviteRequest["headers"]): boolean {
-  const from = (headers["sec-fetch-site"] ?? "").trim().toLowerCase();
+  const from = navigationFrom(headers);
   return from === "same-origin" || from === "same-site";
 }
 
 /**
  * Whether the request is a person's click to log. Besides the unfurlers,
- * crawlers and prefetches of `isNonHumanRequest`, a website button's link
- * (`?ref=site-hero`) counts only when the button was pressed on the site:
- * programs that collect a page's links and fetch them all look like a
- * visitor pressing every button in the same second, and such a "click"
- * could then claim the next real join. Links that live outside the site
- * (listings, referral links, the bare address) are not held to this: a
- * person reaches them from anywhere. Visitors on browsers too old to say
- * where a navigation started are the price: their button presses are not
- * counted.
+ * crawlers and prefetches of `isNonHumanRequest`:
+ *  - it must come from a browser, which always says where a navigation
+ *    started; programs that collect links and fetch them with a browser's
+ *    user agent do not;
+ *  - a website button's link (`?ref=site-hero`) counts only when the button
+ *    was pressed on the site. Fetched links look like a visitor pressing
+ *    every button of a page in the same second, and such a "click" could
+ *    then claim the next real join. Links that live outside the site
+ *    (listings, referral links, the bare address) are reached from anywhere.
+ * The price: clicks from browsers too old to say where a navigation started
+ * are not counted.
  */
 export function isPersonsClick(searchParams: SearchParamsLike, headers: InviteRequest["headers"]): boolean {
-  if (isNonHumanRequest(headers)) return false;
+  if (isNonHumanRequest(headers) || !navigationFrom(headers)) return false;
   return !isPlacementRef(normalizeRef(first(searchParams.ref))) || isPressOnSite(headers);
 }
 

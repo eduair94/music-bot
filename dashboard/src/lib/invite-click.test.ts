@@ -123,14 +123,23 @@ describe("a website button counts when it was pressed on the site", () => {
     expect(isPersonsClick({ ref: "Site_Hero" }, from("same-origin"))).toBe(true);
   });
 
-  it("leaves links that live outside the site alone", () => {
+  it("takes links that live outside the site from wherever a browser comes", () => {
     // Listings link from their own pages, a referral link is pasted in
     // Discord and opens the browser, the bare link is typed.
     expect(isPersonsClick({ ref: "topgg" }, from("cross-site"))).toBe(true);
     expect(isPersonsClick({ ref: "u-123456789012345678" }, from("none"))).toBe(true);
     expect(isPersonsClick({}, from("none"))).toBe(true);
-    expect(isPersonsClick({ utm_source: "reddit" }, from())).toBe(true);
-    expect(isPersonsClick({ ref: "topgg" }, from())).toBe(true);
+    expect(isPersonsClick({ utm_source: "reddit" }, from("cross-site"))).toBe(true);
+    expect(isPersonsClick({}, from("same-origin"))).toBe(true);
+  });
+
+  // The programs that fetched every button also fetched the bare link and
+  // the listings' links. A browser always says how a navigation started.
+  it("does not count any link fetched by something that only has a browser's name", () => {
+    expect(isPersonsClick({}, from())).toBe(false);
+    expect(isPersonsClick({ ref: "topgg" }, from())).toBe(false);
+    expect(isPersonsClick({ utm_source: "reddit" }, from(""))).toBe(false);
+    expect(isPersonsClick({ ref: "u-123456789012345678" }, from("  "))).toBe(false);
   });
 
   it("still turns unfurlers, crawlers and prefetches away, whatever the link", () => {
