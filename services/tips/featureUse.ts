@@ -28,7 +28,7 @@ export interface TipGuild {
   memberCount: number;
 }
 
-const featuresKey = (guildId: string) => `features:${guildId}`;
+export const featuresKey = (guildId: string) => `features:${guildId}`;
 const defaultRedis = () => getRedis() as unknown as FeatureRedis;
 const defaultRecord = (event: BotEvent) => TelemetryService.getInstance().record(event);
 

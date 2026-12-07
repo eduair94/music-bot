@@ -382,6 +382,11 @@ export class Bot {
     // Install attribution rows for every current server (once per boot; never throws)
     void backfillAcquisitions(this.client);
 
+    // Seed feature-use history for tips from past commands (once, primary only; never throws)
+    void import("../services/tips/backfill")
+      .then(({ startFeatureBackfill }) => startFeatureBackfill())
+      .catch((error) => console.error("⚠️ Feature use backfill failed to start:", error));
+
     // Weekly growth digest in the staff channel: hourly check, posts Mondays from
     // 13:00 UTC, once per ISO week through a Redis lock (primary only; never throws)
     void import("../services/growth/digest")
