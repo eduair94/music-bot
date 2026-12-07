@@ -10,6 +10,7 @@ import {
 import { DiscordPlayerService, isGuessGameQueue } from "../services/discordPlayer";
 import { canGoLive } from "../services/liveLyrics";
 import { findLyrics } from "../services/lyrics";
+import { noteRefusal } from "../services/telemetry/events";
 import { safeText, truncate } from "../utils/format";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 
@@ -41,9 +42,11 @@ export default {
     const track = queue && !queue.deleted ? queue.currentTrack : null;
 
     if (!query && !track) {
+      noteRefusal(interaction, "needQuery");
       return interaction.reply({ content: `🎤 ${i18n.__("lyricsCmd.needQuery")}`, flags: MessageFlags.Ephemeral });
     }
     if (!query && isGuessGameQueue(queue)) {
+      noteRefusal(interaction, "liveNotDuringGame");
       return interaction.reply({ content: `🎮 ${i18n.__("lyrics.liveNotDuringGame")}`, flags: MessageFlags.Ephemeral });
     }
 

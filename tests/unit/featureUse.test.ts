@@ -36,6 +36,17 @@ describe("feature mapping", () => {
     expect(featureForCommand("help")).toBeNull();
   });
 
+  it("maps /ai radio to radio and leaves /ai playlist alone", () => {
+    expect(featureForCommand("ai", "radio")).toBe("radio");
+    expect(featureForCommand("ai", "playlist")).toBeNull();
+    expect(featureForCommand("ai")).toBeNull();
+  });
+
+  it("does not count stopping a game as using guess", () => {
+    expect(featureForCommand("guess", "start")).toBe("guess");
+    expect(featureForCommand("guess", "stop")).toBeNull();
+  });
+
   it("maps buttons to the feature they use", () => {
     expect(featureForComponent("player:skip")).toBe("panel");
     expect(featureForComponent("player:pause")).toBe("panel");

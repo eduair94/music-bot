@@ -732,6 +732,7 @@ export class Bot {
         await command.execute(interaction);
       }
 
+      const refused = takeRefusal(interaction);
       telemetry.record(
         commandEvent({
           guildId: guildIdForEvent,
@@ -740,10 +741,11 @@ export class Bot {
           subcommand,
           ok: true,
           durationMs: Date.now() - startedAt,
-          refused: takeRefusal(interaction)
+          refused
         })
       );
-      const feature = featureForCommand(interaction.commandName);
+      // A refused command ("nothing is playing") did not show the user the feature.
+      const feature = refused ? null : featureForCommand(interaction.commandName, subcommand);
       if (feature && interaction.guild) void noteFeatureUse(interaction.guild, feature);
     } catch (error: any) {
       console.error(error);

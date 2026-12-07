@@ -34,7 +34,10 @@ const defaultRecord = (event: BotEvent) => TelemetryService.getInstance().record
 
 const COMMAND_FEATURE: Record<string, TipFeature> = { lyrics: "lyrics", radio: "radio", guess: "guess" };
 
-export function featureForCommand(name: string): TipFeature | null {
+/** The feature a slash command uses; `/guess stop` and `/ai playlist` use none, `/ai radio` is radio. */
+export function featureForCommand(name: string, subcommand?: string | null): TipFeature | null {
+  if (name === "ai") return subcommand === "radio" ? "radio" : null;
+  if (name === "guess" && subcommand === "stop") return null;
   return COMMAND_FEATURE[name] ?? null;
 }
 
