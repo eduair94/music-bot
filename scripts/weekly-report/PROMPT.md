@@ -17,7 +17,8 @@ Inputs (paths are given in the first lines of the user message):
   week's leaves: they are how a first session went wrong.
   `events.refused` lists the commands the bot answered but did nothing for
   (`play` + `notInVoice`, `247` + `premium:stay_24_7`), with how often (`n`)
-  and in how many servers: what people tried and could not do.
+  and in how many servers (commands typed in a direct message count in `n`
+  and are no server): what people tried and could not do.
   `events.games` counts guess-the-song starts by where they came from
   (`command` = /guess start; `panel`, `again` and `stop` are buttons, which
   `events.commands` does not count) and the servers that played.

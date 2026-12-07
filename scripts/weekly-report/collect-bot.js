@@ -79,14 +79,19 @@ function returningServers(rows, start, prevStart) {
   return out;
 }
 
+/** The server a command typed in a direct message is logged under (structs/Bot.ts). */
+const DIRECT_MESSAGES = "dm";
+
 /**
  * Commands the bot answered but did nothing for ("notInVoice",
  * "premium:stay_24_7"), the most frequent first. `rows` is one per command
- * and reason, with the server of every refusal.
+ * and reason, with the server of every refusal. Direct messages count in
+ * `n` and are no server.
  */
 function refusedCommands(rows) {
+  const serversIn = (guilds) => new Set(guilds.filter((guild) => guild !== DIRECT_MESSAGES)).size;
   return rows
-    .map((row) => ({ command: row._id.command || "unknown", refused: row._id.refused, n: row.n, servers: new Set(row.guilds).size }))
+    .map((row) => ({ command: row._id.command || "unknown", refused: row._id.refused, n: row.n, servers: serversIn(row.guilds) }))
     .sort((a, b) => b.n - a.n || a.command.localeCompare(b.command) || a.refused.localeCompare(b.refused));
 }
 

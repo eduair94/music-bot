@@ -167,6 +167,19 @@ describe("commands the bot refused, in the weekly report", () => {
     ]);
   });
 
+  // A command typed in a direct message is logged under the server "dm".
+  it("does not take direct messages for a server", () => {
+    const report = refusedCommands([
+      { _id: { command: "play", refused: "guildOnly" }, n: 3, guilds: ["dm", "dm", "dm"] },
+      { _id: { command: "help", refused: "serverRule" }, n: 2, guilds: ["dm", "g1"] }
+    ]);
+
+    expect(report).toEqual([
+      { command: "play", refused: "guildOnly", n: 3, servers: 0 },
+      { command: "help", refused: "serverRule", n: 2, servers: 1 }
+    ]);
+  });
+
   it("keeps a refusal recorded without a command name", () => {
     expect(refusedCommands([{ _id: { command: null, refused: "serverRule" }, n: 1, guilds: ["g1"] }])).toEqual([
       { command: "unknown", refused: "serverRule", n: 1, servers: 1 }
