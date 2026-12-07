@@ -98,6 +98,24 @@ async function main() {
       { kind: "guild", ts: range(start, end) },
       { projection: { _id: 0, ts: 1, event: 1, name: 1, memberCount: 1 } }
     ).sort({ ts: -1 }).limit(30).toArray();
+    // How songs ended: played through, skipped, failed, or cut by the session
+    // ending ("stop": someone stopped it, everyone left, the bot was
+    // disconnected, removed from the server, or restarted), with the average
+    // time a song had played by then.
+    const endsBy = async (from, to) => {
+      const rows = await ev.aggregate([
+        { $match: { kind: "track", event: { $in: ["finish", "skip", "stop", "error"] }, ts: range(from, to) } },
+        { $group: { _id: { event: "$event", reason: { $cond: [{ $eq: ["$event", "stop"] }, { $ifNull: ["$reason", "unknown"] }, null] } }, n: { $sum: 1 }, avgPlayedMs: { $avg: "$playedMs" } } },
+        { $sort: { "_id.event": 1, n: -1 } }
+      ]).toArray();
+      return rows.map((r) => ({
+        event: r._id.event,
+        ...(r._id.reason ? { reason: r._id.reason } : {}),
+        n: r.n,
+        avgPlayedSec: r.avgPlayedMs == null ? null : Math.round(r.avgPlayedMs / 1000)
+      }));
+    };
+    out.events.trackEnds = { current: await endsBy(start, end), previous: await endsBy(prevStart, start) };
   } catch (e) { out.errors.push("events: " + e.message); }
 
   // Votes per bot list.

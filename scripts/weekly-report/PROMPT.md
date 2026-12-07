@@ -8,7 +8,13 @@ reasonable calls and note them in the report. Write the report in **Spanish
 Inputs (paths are given in the first lines of the user message):
 - `DATA_JSON`: this week's bot data, produced by `collect-bot.js` inside the
   prod container (funnel, usage, plays, commands, errors, joins/leaves, votes,
-  website assistant, daily snapshots).
+  website assistant, daily snapshots). `events.trackEnds` says how songs
+  ended (`finish`, `skip`, `error`, and `stop` by reason: `stopped` = someone
+  stopped the music, `emptyChannel` = everyone left the voice channel,
+  `disconnect` = the bot was disconnected, `removed` = the bot was kicked
+  while a song played, `restart` = a deploy) with the average seconds a song
+  had played. Read `removed` and short `emptyChannel` stops next to the
+  week's leaves: they are how a first session went wrong.
 - `STATE_DIR`: previous weeks' `summary-<week>.json` files, `artifact-url.txt`
   (the report page's link, if it exists) and this run's log.
 - `WEEK`: the ISO week being reported (e.g. 2026-W48 = the last 7 full UTC days).
