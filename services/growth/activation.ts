@@ -1,8 +1,10 @@
 import { ButtonBuilder, ButtonStyle, type Client, ContainerBuilder, type Guild } from "discord.js";
+import { BotEvent } from "../../models/BotEvent";
 import { GuildAcquisition, type IGuildAcquisition } from "../../models/GuildAcquisition";
 import { PlayHistory } from "../../models/PlayHistory";
 import { pseudoClientId, sendGaEvents } from "../../shared/gaMeasurement";
 import { SUPPORT_INVITE_URL } from "../../shared/links";
+import type { BotEventKind } from "../../shared/types";
 import { mention } from "../../structs/commandRegistry";
 import { safeText } from "../../utils/format";
 import { localeForGuild } from "../../utils/guildLocale";
@@ -21,14 +23,19 @@ import { activationNudgeEligible, activationNudgeWindow, returnNudgeEligible, re
  * - Activation nudge: added Bypass 24-72 h ago and never played a song: "ready
  *   when you are" (how to start, Quick setup, help). Claim `activationNudgeAt`;
  *   whether it works: rows with firstPlayAt > activationNudgeAt.
- * - Return nudge: first song 48-96 h ago and nothing since that first session:
- *   "back for another round?" with the last song played there, /play, /radio
- *   and /guess. Claim `returnNudgeAt`; whether it works: plays after it.
+ * - Return nudge: first song 48-96 h ago and nothing since that first session
+ *   (no song, command or game): "back for another round?" with the last song
+ *   played there, /play, /radio and /guess. Claim `returnNudgeAt`; whether it
+ *   works: plays after it.
  */
 
 const SWEEP_MS = 60 * 60 * 1000;
 const FIRST_SWEEP_MS = 5 * 60 * 1000;
-/** Upper bound per sweep and card, so a backlog never floods Discord. */
+/**
+ * Upper bound of cards posted per sweep and card, so a backlog never floods
+ * Discord. Rows are not capped: the windows hold a few rows, and a cap there
+ * would let rows that need no card hide the ones that do.
+ */
 const MAX_PER_SWEEP = 20;
 
 let started = false;
@@ -112,12 +119,11 @@ export async function sweepActivationNudges(client: Client, now = Date.now()): P
     leftAt: { $exists: false },
     activationNudgeAt: { $exists: false },
     backfilled: { $ne: true }
-  })
-    .limit(MAX_PER_SWEEP)
-    .lean<IGuildAcquisition[]>();
+  }).lean<IGuildAcquisition[]>();
 
   let sent = 0;
   for (const row of rows) {
+    if (sent >= MAX_PER_SWEEP) break;
     if (!activationNudgeEligible(row, now)) continue;
     const guild = client.guilds.cache.get(row.guildId);
     if (!guild) continue;
@@ -144,6 +150,19 @@ async function latestPlay(guildId: string, requestedOnly: boolean): Promise<{ pl
   return row ?? null;
 }
 
+/** When members last did anything in a server: a song (autoplay included), a command or a game. */
+async function lastActivity(guildId: string): Promise<Date | null> {
+  const [play, [event]] = await Promise.all([
+    latestPlay(guildId, false),
+    BotEvent.find({ guildId, kind: { $in: ["command", "game"] as BotEventKind[] } }, "ts -_id")
+      .sort({ ts: -1 })
+      .limit(1)
+      .lean<{ ts: Date }[]>()
+  ]);
+  const times = [play?.playedAt, event?.ts].filter((d): d is Date => Boolean(d)).map((d) => new Date(d).getTime());
+  return times.length ? new Date(Math.max(...times)) : null;
+}
+
 /** One pass: invite back every server that played once and stopped. Returns how many got the card. */
 export async function sweepReturnNudges(client: Client, now = Date.now()): Promise<number> {
   if (!isPrimary || !DatabaseService.getInstance().isConnected()) return 0;
@@ -153,16 +172,15 @@ export async function sweepReturnNudges(client: Client, now = Date.now()): Promi
     leftAt: { $exists: false },
     returnNudgeAt: { $exists: false },
     backfilled: { $ne: true }
-  })
-    .limit(MAX_PER_SWEEP)
-    .lean<IGuildAcquisition[]>();
+  }).lean<IGuildAcquisition[]>();
 
   let sent = 0;
   for (const row of rows) {
+    if (sent >= MAX_PER_SWEEP) break;
+    if (!returnNudgeEligible(row, null, now)) continue;
     const guild = client.guilds.cache.get(row.guildId);
     if (!guild) continue;
-    const last = await latestPlay(row.guildId, false);
-    if (!returnNudgeEligible(row, last?.playedAt, now)) continue;
+    if (!returnNudgeEligible(row, await lastActivity(row.guildId), now)) continue;
     const song = (await latestPlay(row.guildId, true))?.title ?? null;
     const posted = await postOnce(guild, row, {
       claimField: "returnNudgeAt",

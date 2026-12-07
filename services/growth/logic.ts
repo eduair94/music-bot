@@ -183,17 +183,20 @@ export function returnNudgeWindow(now: number): { firstPlayAfter: Date; firstPla
 
 /**
  * One card per server: it played, inside the window, nothing since its first
- * session (`lastPlayAt` = its latest song, autoplay included), still here,
- * tracked, not nudged yet.
+ * session (`lastActivityAt` = its latest song, autoplay included, command or
+ * game), still here, tracked, not nudged yet. A server that added Bypass
+ * again after its first session was just welcomed: no second card.
  */
 export function returnNudgeEligible(
-  row: { firstPlayAt?: Date; leftAt?: Date; backfilled?: boolean; returnNudgeAt?: Date },
-  lastPlayAt: Date | null | undefined,
+  row: { firstPlayAt?: Date; joinedAt?: Date; leftAt?: Date; backfilled?: boolean; returnNudgeAt?: Date },
+  lastActivityAt: Date | null | undefined,
   now: number
 ): boolean {
   if (!row.firstPlayAt || row.leftAt || row.backfilled || row.returnNudgeAt) return false;
   const firstPlay = new Date(row.firstPlayAt).getTime();
   const age = now - firstPlay;
   if (!Number.isFinite(age) || age < RETURN_NUDGE_MIN_AGE_MS || age > RETURN_NUDGE_MAX_AGE_MS) return false;
-  return !lastPlayAt || new Date(lastPlayAt).getTime() <= firstPlay + FIRST_SESSION_MS;
+  const firstSessionEnd = firstPlay + FIRST_SESSION_MS;
+  if (row.joinedAt && new Date(row.joinedAt).getTime() > firstSessionEnd) return false;
+  return !lastActivityAt || new Date(lastActivityAt).getTime() <= firstSessionEnd;
 }

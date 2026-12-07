@@ -8,6 +8,7 @@ vi.mock("../../utils/instance", async (original) => ({ ...(await original<object
 vi.mock("../../shared/gaMeasurement", async (original) => ({ ...(await original<object>()), sendGaEvents: vi.fn(async () => undefined) }));
 
 import en from "../../locales/en.json";
+import { BotEvent } from "../../models/BotEvent";
 import { GuildAcquisition } from "../../models/GuildAcquisition";
 import { PlayHistory } from "../../models/PlayHistory";
 import { DatabaseService } from "../../services/database";
@@ -49,6 +50,14 @@ describe("return nudge: who gets it", () => {
   it("leaves alone a server that came back by itself", () => {
     const row = firstPlayedHoursAgo(60);
     expect(returnNudgeEligible(row, new Date(row.firstPlayAt.getTime() + FIRST_SESSION_MS + 1000), NOW)).toBe(false);
+  });
+
+  it("leaves alone a server that added Bypass again after its first session (it just got the welcome card)", () => {
+    const row = firstPlayedHoursAgo(60);
+    const rejoined = { ...row, joinedAt: new Date(row.firstPlayAt.getTime() + FIRST_SESSION_MS + 1000) };
+    expect(returnNudgeEligible(rejoined, null, NOW)).toBe(false);
+    const joinedThenPlayed = { ...row, joinedAt: new Date(row.firstPlayAt.getTime() - 60_000) };
+    expect(returnNudgeEligible(joinedThenPlayed, null, NOW)).toBe(true);
   });
 
   it("skips servers that never played, left, predate tracking or were already nudged", () => {
@@ -97,13 +106,21 @@ describe("buildReturnNudge", () => {
 });
 
 describe("sweepReturnNudges", () => {
-  function setup(rows: Record<string, unknown>[], lastPlays: Record<string, { playedAt: Date; title: string }[]>) {
+  function setup(
+    rows: Record<string, unknown>[],
+    lastPlays: Record<string, { playedAt: Date; title: string }[]>,
+    lastEvents: Record<string, { ts: Date }[]> = {}
+  ) {
     vi.spyOn(DatabaseService.getInstance(), "isConnected").mockReturnValue(true);
     // The card's language comes from the server settings: defaults, no database.
     vi.spyOn(GuildSettingsService.getInstance(), "getSettings").mockImplementation(async (id) => GuildSettingsService.getInstance().getDefaultSettings(id));
-    const find =vi.spyOn(GuildAcquisition, "find").mockReturnValue({ limit: () => ({ lean: async () => rows }) } as any);
+    // Every row in the window is read: a cap on rows would let servers that need no card hide those that do.
+    const find = vi.spyOn(GuildAcquisition, "find").mockReturnValue({ lean: async () => rows } as any);
     vi.spyOn(PlayHistory, "find").mockImplementation(((filter: { guildId: string; autoplay?: boolean }) => ({
       sort: () => ({ limit: () => ({ lean: async () => (lastPlays[filter.guildId] ?? []).slice(0, 1) }) })
+    })) as any);
+    const events = vi.spyOn(BotEvent, "find").mockImplementation(((filter: { guildId: string }) => ({
+      sort: () => ({ limit: () => ({ lean: async () => (lastEvents[filter.guildId] ?? []).slice(0, 1) }) })
     })) as any);
     const claim = vi.spyOn(GuildAcquisition, "updateOne").mockResolvedValue({ modifiedCount: 1 } as any);
     const sent: unknown[] = [];
@@ -122,7 +139,7 @@ describe("sweepReturnNudges", () => {
       channels: { cache: { filter: () => ({ sort: () => [] }) } }
     });
     const client = { guilds: { cache: new Map(rows.map((r) => [r.guildId as string, guild(r.guildId as string)])) } };
-    return { find, claim, channel, sent, client: client as any };
+    return { find, events, claim, channel, sent, client: client as any };
   }
 
   it("posts once in a server that played only on its first day, naming its last requested song", async () => {
@@ -151,6 +168,30 @@ describe("sweepReturnNudges", () => {
     expect(await sweepReturnNudges(client, NOW)).toBe(0);
     expect(claim).not.toHaveBeenCalled();
     expect(channel.send).not.toHaveBeenCalled();
+  });
+
+  it("does not post in a server that came back for something other than a song (a guess game, a command)", async () => {
+    const first = new Date(NOW - 60 * HOUR);
+    const { events, channel, client } = setup([{ guildId: "g4", ref: "direct", joinedAt: first, firstPlayAt: first }], {
+      g4: [{ playedAt: new Date(first.getTime() + 10 * 60_000), title: "One More Time" }]
+    }, {
+      g4: [{ ts: new Date(NOW - 3 * HOUR) }]
+    });
+
+    expect(await sweepReturnNudges(client, NOW)).toBe(0);
+    expect(channel.send).not.toHaveBeenCalled();
+    expect(events).toHaveBeenCalledWith({ guildId: "g4", kind: { $in: ["command", "game"] } }, expect.anything());
+  });
+
+  it("is not held up by servers that need no card, and posts at most 20 cards a sweep", async () => {
+    const first = new Date(NOW - 60 * HOUR);
+    const cameBack = Array.from({ length: 25 }, (_, i) => ({ guildId: `back${i}`, ref: "direct", joinedAt: first, firstPlayAt: first }));
+    const quiet = Array.from({ length: 25 }, (_, i) => ({ guildId: `quiet${i}`, ref: "direct", joinedAt: first, firstPlayAt: first }));
+    const plays = Object.fromEntries(cameBack.map((r) => [r.guildId, [{ playedAt: new Date(NOW - HOUR), title: "x" }]]));
+    const { channel, client } = setup([...cameBack, ...quiet], plays);
+
+    expect(await sweepReturnNudges(client, NOW)).toBe(20);
+    expect(channel.send).toHaveBeenCalledTimes(20);
   });
 
   it("does not post when another process claimed the server first", async () => {
