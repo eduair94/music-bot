@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { buildInviteClick, buildRedirectClick, countryFrom, gaSessionCookie, isNonHumanRequest, requestedInstance, utcDayKey } from "./invite-click";
+import {
+  buildInviteClick,
+  buildRedirectClick,
+  countryFrom,
+  gaSessionCookie,
+  inviteHeaders,
+  isNonHumanRequest,
+  isPersonsClick,
+  requestedInstance,
+  utcDayKey,
+} from "./invite-click";
 
 const CHROME = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36";
 const NOW = Date.parse("2026-11-27T12:00:00Z");
@@ -86,6 +96,71 @@ describe("helpers", () => {
     expect(countryFrom("T1")).toBeUndefined();
     expect(countryFrom("de")).toBe("DE");
     expect(utcDayKey(Date.parse("2026-11-27T23:59:59Z"))).toBe("2026-11-27");
+  });
+});
+
+describe("a website button counts when it was pressed on the site", () => {
+  const from = (site?: string) => ({ "user-agent": CHROME, ...(site === undefined ? {} : { "sec-fetch-site": site }) });
+
+  it("counts a button pressed on a page of the site", () => {
+    expect(isPersonsClick({ ref: "site-hero" }, from("same-origin"))).toBe(true);
+    expect(isPersonsClick({ ref: "site-footer" }, from("same-site"))).toBe(true);
+    expect(isPersonsClick({ ref: "site-pricing" }, from(" Same-Origin "))).toBe(true);
+  });
+
+  it("does not count a button's link that a program collected and fetched", () => {
+    // A browser driven to the address says "none", a link on another site
+    // "cross-site", an HTTP client with a browser's name says nothing.
+    expect(isPersonsClick({ ref: "site-hero" }, from("none"))).toBe(false);
+    expect(isPersonsClick({ ref: "site-hero" }, from("cross-site"))).toBe(false);
+    expect(isPersonsClick({ ref: "site-hero" }, from())).toBe(false);
+    expect(isPersonsClick({ ref: "site-hero" }, from(""))).toBe(false);
+  });
+
+  it("reads the button's code as the click does", () => {
+    expect(isPersonsClick({ ref: "Site_Hero" }, from("none"))).toBe(false);
+    expect(isPersonsClick({ ref: ["site-header", "topgg"] }, from("none"))).toBe(false);
+    expect(isPersonsClick({ ref: "Site_Hero" }, from("same-origin"))).toBe(true);
+  });
+
+  it("leaves links that live outside the site alone", () => {
+    // Listings link from their own pages, a referral link is pasted in
+    // Discord and opens the browser, the bare link is typed.
+    expect(isPersonsClick({ ref: "topgg" }, from("cross-site"))).toBe(true);
+    expect(isPersonsClick({ ref: "u-123456789012345678" }, from("none"))).toBe(true);
+    expect(isPersonsClick({}, from("none"))).toBe(true);
+    expect(isPersonsClick({ utm_source: "reddit" }, from())).toBe(true);
+    expect(isPersonsClick({ ref: "topgg" }, from())).toBe(true);
+  });
+
+  it("still turns unfurlers, crawlers and prefetches away, whatever the link", () => {
+    const bot = "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)";
+    expect(isPersonsClick({ ref: "site-hero" }, { "user-agent": bot, "sec-fetch-site": "same-origin" })).toBe(false);
+    expect(isPersonsClick({ ref: "topgg" }, { "user-agent": bot })).toBe(false);
+    expect(isPersonsClick({ ref: "site-hero" }, { ...from("same-origin"), "next-router-prefetch": "1" })).toBe(false);
+  });
+});
+
+describe("inviteHeaders", () => {
+  const request = (sent: Record<string, string>) => inviteHeaders((name) => sent[name] ?? null);
+
+  it("takes from the request what the click logging decides on", () => {
+    const headers = request({ "user-agent": CHROME, "sec-fetch-site": "same-origin", "cf-ipcountry": "UY", cookie: "session=1" });
+
+    expect(isPersonsClick({ ref: "site-hero" }, headers)).toBe(true);
+    expect(countryFrom(headers["cf-ipcountry"])).toBe("UY");
+    expect(headers).not.toHaveProperty("cookie");
+  });
+
+  it("carries what tells a fetched button link and a prefetch from a press", () => {
+    expect(isPersonsClick({ ref: "site-hero" }, request({ "user-agent": CHROME, "sec-fetch-site": "none" }))).toBe(false);
+    expect(isPersonsClick({ ref: "site-hero" }, request({ "user-agent": CHROME }))).toBe(false);
+    const prefetches: Record<string, string>[] = [{ "next-router-prefetch": "1" }, { purpose: "prefetch" }, { "sec-purpose": "prefetch" }, { "x-purpose": "prefetch" }];
+    for (const prefetch of prefetches) {
+      const headers = request({ "user-agent": CHROME, "sec-fetch-site": "same-origin", ...prefetch });
+      expect(isPersonsClick({ ref: "site-hero" }, headers), JSON.stringify(prefetch)).toBe(false);
+    }
+    expect(isPersonsClick({ ref: "topgg" }, request({}))).toBe(false);
   });
 });
 

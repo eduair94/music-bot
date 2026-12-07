@@ -12,7 +12,7 @@ import {
   inviteDailyKey,
   type InviteClick,
 } from "../../../shared/growth";
-import { type InviteRequest, isNonHumanRequest, utcDayKey } from "@/lib/invite-click";
+import { type InviteRequest, inviteHeaders, isPersonsClick, utcDayKey } from "@/lib/invite-click";
 import { getRedis } from "@/lib/redis";
 
 /** Clicks older than this can't match a join anyway (window is 30 min); the list just ages out. */
@@ -73,20 +73,13 @@ export async function recordClick(click: InviteClick): Promise<void> {
   if (timer) clearTimeout(timer);
 }
 
-/** The request as `buildInviteClick` wants it, or null for unfurlers, crawlers and prefetches. */
+/** The request as `buildInviteClick` wants it, or null when it is not a person's click (see `isPersonsClick`). */
 export async function humanInviteRequest(
   searchParams: InviteRequest["searchParams"]
 ): Promise<InviteRequest | null> {
   const headerStore = await headers();
-  const headerMap: Record<string, string | null> = {
-    "user-agent": headerStore.get("user-agent"),
-    "cf-ipcountry": headerStore.get("cf-ipcountry"),
-    "next-router-prefetch": headerStore.get("next-router-prefetch"),
-    purpose: headerStore.get("purpose"),
-    "sec-purpose": headerStore.get("sec-purpose"),
-    "x-purpose": headerStore.get("x-purpose"),
-  };
-  if (isNonHumanRequest(headerMap)) return null;
+  const headerMap = inviteHeaders((name) => headerStore.get(name));
+  if (!isPersonsClick(searchParams, headerMap)) return null;
   const cookieStore = await cookies();
   const cookieMap = Object.fromEntries(cookieStore.getAll().map((c) => [c.name, c.value]));
   return { searchParams, cookies: cookieMap, headers: headerMap, gaMeasurementId: process.env.NEXT_PUBLIC_GA_ID };

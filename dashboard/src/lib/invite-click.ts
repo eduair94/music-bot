@@ -33,6 +33,22 @@ function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
+/** The request headers click logging reads, lowercase. */
+const READ_HEADERS = [
+  "user-agent",
+  "cf-ipcountry",
+  "next-router-prefetch",
+  "purpose",
+  "sec-purpose",
+  "x-purpose",
+  "sec-fetch-site",
+] as const;
+
+/** Those headers, from whatever holds the request's (`next/headers` on the server). */
+export function inviteHeaders(get: (name: string) => string | null | undefined): InviteRequest["headers"] {
+  return Object.fromEntries(READ_HEADERS.map((name) => [name, get(name)]));
+}
+
 /**
  * Requests that are not a person clicking "Add": link unfurlers (Discordbot
  * fetches every `/invite?ref=u-…` pasted in chat, which would otherwise claim
@@ -47,6 +63,35 @@ export function isNonHumanRequest(headers: InviteRequest["headers"]): boolean {
   const ua = headers["user-agent"] ?? "";
   // "CUBOT" is a phone brand, not a crawler.
   return !ua || BOT_UA.test(ua.replace(/cubot/gi, ""));
+}
+
+/**
+ * Whether the navigation started on a page of this site, as the browser
+ * reports it (`Sec-Fetch-Site`; Chrome 76, Firefox 90, Safari 16.4). A browser
+ * sent straight to an address says `none`, a link on another site
+ * `cross-site`, and an HTTP client that only wears a browser's name says
+ * nothing.
+ */
+export function isPressOnSite(headers: InviteRequest["headers"]): boolean {
+  const from = (headers["sec-fetch-site"] ?? "").trim().toLowerCase();
+  return from === "same-origin" || from === "same-site";
+}
+
+/**
+ * Whether the request is a person's click to log. Besides the unfurlers,
+ * crawlers and prefetches of `isNonHumanRequest`, a website button's link
+ * (`?ref=site-hero`) counts only when the button was pressed on the site:
+ * programs that collect a page's links and fetch them all look like a
+ * visitor pressing every button in the same second, and such a "click"
+ * could then claim the next real join. Links that live outside the site
+ * (listings, referral links, the bare address) are not held to this: a
+ * person reaches them from anywhere. Visitors on browsers too old to say
+ * where a navigation started are the price: their button presses are not
+ * counted.
+ */
+export function isPersonsClick(searchParams: SearchParamsLike, headers: InviteRequest["headers"]): boolean {
+  if (isNonHumanRequest(headers)) return false;
+  return !isPlacementRef(normalizeRef(first(searchParams.ref))) || isPressOnSite(headers);
 }
 
 /** The `_ga_<container>` cookie: the configured property's, else the first `_ga_*` one. */
