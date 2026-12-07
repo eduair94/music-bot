@@ -50,6 +50,15 @@ function summaryContainer(text: string, accent = DEFAULT_ACCENT): ContainerBuild
 }
 
 /**
+ * What the ended panel says. With autoplay off the small print suggests it;
+ * with autoplay on the queue only ends when no related song was found.
+ */
+export function endedSummary(autoplayOn: boolean): string {
+  const hint = autoplayOn ? "player.keepPlayingNothing" : "player.endedAutoplayHint";
+  return `🏁 ${i18n.__("player.ended")}\n-# ${i18n.__(hint)}`;
+}
+
+/**
  * The panel once the queue ran out: its summary line and what to do next.
  * `keepPlaying`: ♾️ turns autoplay on and carries on from the last song
  * (PlayerPanelService.keepPlaying). `game`: 🎮 starts guess the song
@@ -408,15 +417,12 @@ export class PlayerPanelService {
       const offerGame =
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
       // With autoplay off the music stopped for lack of songs: one tap keeps it going.
-      const offerKeepPlaying = reason === "ended" && !((queue.metadata || {}) as QueueMetadata).autoplay;
+      const autoplayOn = Boolean(((queue.metadata || {}) as QueueMetadata).autoplay);
       const container = runWithLocale(locale, () => {
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
         if (reason === "stopped") return this.finalContainer(`⏹️ ${i18n.__("player.stopped")}`);
         if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
-        return buildEndedPanel(`🏁 ${i18n.__("player.ended")}\n-# ${i18n.__("player.endedAutoplayHint")}`, {
-          keepPlaying: offerKeepPlaying,
-          game: offerGame
-        });
+        return buildEndedPanel(endedSummary(autoplayOn), { keepPlaying: !autoplayOn, game: offerGame });
       });
       const edited = await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
       // The summary is only useful for a moment; don't let finished sessions pile up in the channel.

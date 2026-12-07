@@ -1,11 +1,23 @@
 import { describe, expect, it } from "vitest";
 import en from "../../locales/en.json";
-import { buildEndedPanel } from "../../services/playerPanel";
+import { buildEndedPanel, endedSummary } from "../../services/playerPanel";
 
 function buttons(container: ReturnType<typeof buildEndedPanel>): any[] {
   const json = container.toJSON() as any;
   return json.components.filter((c: any) => c.type === 1).flatMap((r: any) => r.components);
 }
+
+describe("endedSummary", () => {
+  it("suggests autoplay when it was off", () => {
+    expect(endedSummary(false)).toBe(`🏁 ${en.player.ended}
+-# ${en.player.endedAutoplayHint}`);
+  });
+
+  it("says autoplay found nothing when it was on, instead of suggesting it", () => {
+    expect(endedSummary(true)).toBe(`🏁 ${en.player.ended}
+-# ${en.player.keepPlayingNothing}`);
+  });
+});
 
 describe("buildEndedPanel", () => {
   it("offers a guess-the-song game when the queue ended", () => {
