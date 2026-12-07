@@ -23,13 +23,19 @@ Inputs (paths are given in the first lines of the user message):
   (`command` = /guess start; `panel`, `again` and `stop` are buttons, which
   `events.commands` does not count) and the servers that played.
   Invite clicks (`digest.current.clicks`, `channels`, `placements`) are
-  requests to `/invite`, not people. A website button (`site-*`) was also
-  counted when a program fetched every link of a page (several buttons in
-  the same second: 197 clicks in the week of 2026-12-05). The fix (commit
-  02a2b97, `isPersonsClick`) counts only presses made on the site, once it
-  is deployed. While website clicks are far above GA4's `add_bot_click`,
-  the difference is programs: report GA4's number and draw no conclusion
-  about a button from its clicks or join rate.
+  requests to `/invite`, not people. Any request with a browser's user
+  agent was counted, so programs that fetch every link of a page counted
+  too: several website buttons (`site-*`) in the same second, and the bare
+  link and the listings' links the same way (197 clicks in the week of
+  2026-12-05, against a handful a day before). That inflates `placements`
+  and the clicks and join rates of `channels` alike. The fix (commits
+  02a2b97 and b149dcb, `isPersonsClick`) counts only requests a real
+  browser makes, and a website button only when it was pressed on the
+  site, once it is deployed. While website clicks are far above GA4's
+  `add_bot_click`, the fix is not live and the difference is programs:
+  report GA4's number for the website, take a channel's clicks as an upper
+  bound, and draw no conclusion about a button or a channel from its
+  clicks or join rate. Joins are real either way.
   `returning` says whether servers come back, counted in visits: a visit is
   a run of songs with less than 8 hours from one to the next (an evening
   that crosses midnight UTC is one visit), it starts at the first song
