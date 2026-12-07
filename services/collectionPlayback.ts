@@ -14,7 +14,7 @@ import { i18n } from "../utils/i18n";
 import { PlayRejection, playRejectionMessage, runPlay } from "../utils/playFlow";
 import { dispatchPlay } from "./fleet/dispatcher";
 import { hasPremiumFeature } from "../utils/premiumCheck";
-import { DiscordPlayerService, isGuessGameQueue } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
 
 /**
@@ -217,7 +217,7 @@ export async function loadCollection(
 
   const playerService = DiscordPlayerService.getInstance();
   const before = playerService.getQueue(guildId);
-  const wasActive = Boolean(before && !before.deleted && (before.currentTrack || before.node.isPlaying()));
+  const wasActive = Boolean(before && !before.deleted && hasSongOn(before));
 
   // First song through /play's pipeline; skip ones that can't be found.
   let result: Awaited<ReturnType<typeof runPlay>> = null;

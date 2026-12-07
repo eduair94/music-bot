@@ -28,7 +28,7 @@ import {
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
 import { RadioRequest, startRadio } from "./radio";
-import { DiscordPlayerService, isGuessGameQueue, PlayError, QueueMetadata } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError, QueueMetadata } from "./discordPlayer";
 import { clearEffects, effectLabel, resolveEffect, setBassBoost, setEffect } from "./effects";
 import { clearPlayback, ensurePlaybackIndexes, publishPlayback, startPlaybackRefresher, toLiveTrack } from "./fleet/playbackState";
 import { GuildSettingsService } from "./guildSettings";
@@ -707,7 +707,7 @@ export class DashboardSyncService {
       }
 
       const collection = params.savedCollection;
-      const wasActive = Boolean(before && !before.deleted && (before.currentTrack || before.node.isPlaying()));
+      const wasActive = Boolean(before && !before.deleted && hasSongOn(before));
       const textChannel = await this.panelChannel(guild, params.textChannelId);
       const play = (q: string) =>
         enqueue({

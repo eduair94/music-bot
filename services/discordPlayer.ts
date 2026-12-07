@@ -1263,7 +1263,7 @@ export class DiscordPlayerService {
     const existing = this.getQueue(guildId);
     const live = existing && !existing.deleted ? existing : null;
     const existingSize = live ? live.tracks.size : 0;
-    const isActive = Boolean(live && (live.currentTrack || live.node.isPlaying()));
+    const isActive = Boolean(live && hasSongOn(live));
     if (live) this.raiseAudioTier(live, audioBitrate);
 
     const queueMetadata: QueueMetadata = {

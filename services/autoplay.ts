@@ -1,5 +1,5 @@
 import { GuildQueue, QueryType, QueueRepeatMode, Track } from "discord-player";
-import { DiscordPlayerService, QueueMetadata, youTubeVideoId } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, QueueMetadata, youTubeVideoId } from "./discordPlayer";
 import { radioSeedId, refillAiRadio } from "./radio";
 
 /**
@@ -142,7 +142,7 @@ async function queueRelated(queue: GuildQueue, metadata: QueueMetadata, seed: Tr
 
 /** The queue may have run dry while we were looking: start it then. False when it could not start. */
 async function startIfRanDry(queue: GuildQueue): Promise<boolean> {
-  if (queue.currentTrack || queue.node.isPlaying()) return true;
+  if (hasSongOn(queue)) return true;
   try {
     await queue.node.play();
     return true;
