@@ -1,4 +1,5 @@
 import { GuildSettings, IGuildSettings } from "../models/GuildSettings";
+import { STORED_WITHOUT_KEY } from "../shared/newServerDefaults";
 import { DatabaseService } from "./database";
 import { publishSettingsChanged, startSettingsInvalidation } from "./settingsBus";
 
@@ -47,7 +48,9 @@ export class GuildSettingsService {
       autoLeaveTimeout: 300,
       preventDuplicates: false,
       voteSkipPercentage: 50,
-      autoplay: false,
+      // Quick setup fills a stored document's missing keys from here. A server's
+      // first stored settings get NEW_SERVER_AUTOPLAY from the schema instead.
+      autoplay: STORED_WITHOUT_KEY.autoplay,
       stay247: { enabled: false, voiceChannelId: null, textChannelId: null, enabledBy: null, enabledAt: null },
       premium: {
         enabled: false,
@@ -373,6 +376,25 @@ export class GuildSettingsService {
       return res.modifiedCount ?? 0;
     } catch (error) {
       console.error("[GuildSettings] Language migration failed:", error);
+      return 0;
+    }
+  }
+
+  /**
+   * One-time migration: documents stored before `autoplay` was saved with
+   * every new server have no key, which the bot reads as off. Writing that
+   * `false` keeps them off now that a new document starts with autoplay on
+   * (NEW_SERVER_AUTOPLAY): the dashboard fills a missing key from the schema
+   * default. Idempotent.
+   */
+  public async migrateMissingAutoplay(): Promise<number> {
+    if (!DatabaseService.getInstance().isConnected()) return 0;
+    try {
+      const res = await GuildSettings.updateMany({ autoplay: { $exists: false } }, { $set: { autoplay: false } });
+      this.cache.clear();
+      return res.modifiedCount ?? 0;
+    } catch (error) {
+      console.error("[GuildSettings] Autoplay migration failed:", error);
       return 0;
     }
   }

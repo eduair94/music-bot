@@ -268,6 +268,8 @@ export class Bot {
         console.log("✅ Database service initialized");
         const migrated = isPrimary ? await GuildSettingsService.getInstance().migrateUnusedLanguage() : 0;
         if (migrated) console.log(`✅ ${migrated} servers now follow each member's Discord language`);
+        const autoplayKept = isPrimary ? await GuildSettingsService.getInstance().migrateMissingAutoplay() : 0;
+        if (autoplayKept) console.log(`✅ ${autoplayKept} servers keep autoplay off (stored before it was saved)`);
       } else {
         console.log("⚠️ Database service initialized but not ready - commands may fail initially");
       }

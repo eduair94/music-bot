@@ -109,9 +109,13 @@ export const PRESET_SETTINGS: Record<PresetId, PresetSettings> = {
   }
 };
 
-/** The GuildSettings model defaults of the keys a preset writes. */
-const MODEL_DEFAULTS: PresetSettings = {
-  autoplay: false,
+/**
+ * The GuildSettings model defaults of the keys a preset writes, except
+ * autoplay: its default changed (NEW_SERVER_AUTOPLAY), so a stored false is the
+ * old default and a stored true the new one, and neither says the server was
+ * configured.
+ */
+const MODEL_DEFAULTS: Omit<PresetSettings, "autoplay"> = {
   preventDuplicates: false,
   maxQueueSize: 100,
   maxSongDuration: 0,
@@ -238,8 +242,8 @@ export function recommendPreset(memberCount: number, hasDjRole: boolean): Preset
  * Whether the server was configured already (so it is not nagged; spec: "any
  * non-default setting"): quick setup ran, rules were saved, a legacy DJ or
  * admin role is set, the language is not "auto", commands or voice are kept
- * to a list of channels, or any setting a preset writes is off its model
- * default.
+ * to a list of channels, or any setting a preset writes (but autoplay) is off
+ * its model default.
  */
 export function isSetUp(current: SettingsLike): boolean {
   if (asRecord(current.quickSetup)?.appliedAt) return true;
@@ -250,7 +254,7 @@ export function isSetUp(current: SettingsLike): boolean {
     const list = current[key];
     if (Array.isArray(list) && list.length > 0) return true;
   }
-  return (Object.keys(MODEL_DEFAULTS) as (keyof PresetSettings)[]).some((key) => {
+  return (Object.keys(MODEL_DEFAULTS) as (keyof typeof MODEL_DEFAULTS)[]).some((key) => {
     const value = current[key];
     return value !== undefined && value !== null && value !== MODEL_DEFAULTS[key];
   });

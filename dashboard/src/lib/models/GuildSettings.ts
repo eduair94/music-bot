@@ -1,4 +1,5 @@
 import { Schema, model, models } from "mongoose";
+import { NEW_SERVER_AUTOPLAY } from "../../../../shared/newServerDefaults";
 import type { IGuildSettings } from "../../../../shared/types";
 
 /**
@@ -38,7 +39,7 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     autoLeaveTimeout: { type: Number, default: 300, min: 30, max: 3600 },
     preventDuplicates: { type: Boolean, default: false },
     voteSkipPercentage: { type: Number, default: 50, min: 0, max: 100 },
-    autoplay: { type: Boolean, default: false },
+    autoplay: { type: Boolean, default: NEW_SERVER_AUTOPLAY },
     stay247: {
       enabled: { type: Boolean, default: false },
       voiceChannelId: { type: String, default: null },

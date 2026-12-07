@@ -374,7 +374,7 @@ describe("isSetUp", () => {
   it("is false for untouched servers and true once anything was configured", () => {
     expect(isSetUp({})).toBe(false);
     expect(isSetUp({ autoplay: false, maxQueueSize: 100, defaultVolume: 80, autoLeaveEmpty: true, autoLeaveTimeout: 300, permissionConfig: null, quickSetup: null })).toBe(false);
-    expect(isSetUp({ autoplay: true })).toBe(true);
+    expect(isSetUp({ autoplay: true, preventDuplicates: true })).toBe(true);
     expect(isSetUp({ maxQueueSize: 50 })).toBe(true);
     expect(isSetUp({ quickSetup: { appliedAt: "x" } })).toBe(true);
     expect(isSetUp({ permissionConfig: { djRoles: [OLD_ROLE] } })).toBe(true);

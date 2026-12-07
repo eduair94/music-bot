@@ -1,4 +1,5 @@
 import "server-only";
+import { STORED_WITHOUT_KEY } from "../../../shared/newServerDefaults";
 import { resolveConfig } from "../../../shared/permissions";
 import {
   PRESET_IDS,
@@ -110,10 +111,14 @@ export interface SetupParseContext {
 
 // -------------------------------------------------------------- helpers
 
-/** A stored settings document with the schema defaults filled in, as a plain object (what shared/quickSetup expects). */
+/**
+ * A stored settings document with the schema defaults filled in, as a plain
+ * object (what shared/quickSetup expects). A key a stored document lacks
+ * means what the bot reads there (STORED_WITHOUT_KEY), not a new server's default.
+ */
 function withSchemaDefaults(guildId: string, stored: Doc | null | undefined): SettingsLike {
   const defaults = new GuildSettingsModel({ guildId }).toObject() as Doc;
-  const current: Doc = { ...defaults, ...(stored ?? {}) };
+  const current: Doc = { ...defaults, ...(stored ? STORED_WITHOUT_KEY : {}), ...(stored ?? {}) };
   delete current._id;
   delete current.__v;
   return current;

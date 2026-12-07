@@ -1,4 +1,5 @@
 import { Document, Schema, model } from "mongoose";
+import { NEW_SERVER_AUTOPLAY } from "../shared/newServerDefaults";
 import type { IGuildSettings as IGuildSettingsBase } from "../shared/types";
 
 /**
@@ -99,7 +100,7 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     },
     autoplay: {
       type: Boolean,
-      default: false
+      default: NEW_SERVER_AUTOPLAY
     },
     stay247: {
       enabled: { type: Boolean, default: false },
