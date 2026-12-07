@@ -32,12 +32,12 @@ const playtime = vi.spyOn(GuildSettingsService.getInstance(), "addPlaytime").moc
 const song = () =>
   ({ title: "Song", author: "Artist", url: "https://www.youtube.com/watch?v=aaaaaaaaaaa", source: "youtube", durationMS: 240_000, duration: "4:00", requestedBy: { id: "user-1" } }) as any;
 
-function fakeQueue(metadata: Record<string, unknown> = {}): any {
+function fakeQueue(metadata: Record<string, unknown> = {}, { paused = false }: { paused?: boolean } = {}): any {
   return {
     guild: { id: "g1" },
     metadata,
     tracks: { size: 0, at: () => undefined },
-    node: { setPaused: vi.fn(), isPlaying: () => true, isIdle: () => false },
+    node: { setPaused: vi.fn(), isPaused: () => paused, isPlaying: () => !paused, isIdle: () => false },
     channel: { members: { filter: () => ({ size: 1 }) } },
     deleted: false
   };
@@ -101,6 +101,38 @@ describe("a song coming back after a restart", () => {
     expect(songPlayed).toHaveBeenCalledWith("g1");
     expect(queue.node.setPaused).not.toHaveBeenCalled();
     expect(playtime).toHaveBeenCalledWith("g1", 240);
+  });
+});
+
+describe("skipping a song", () => {
+  beforeEach(() => record.mockClear());
+
+  // A paused player never reaches the end of the song it was told to drop: the
+  // skip would only happen once someone pressed resume.
+  it("takes the pause off, so the next song starts now", () => {
+    const queue = fakeQueue({}, { paused: true });
+
+    events.emit("playerSkip", queue, song(), "MANUAL", "");
+
+    expect(queue.node.setPaused).toHaveBeenCalledWith(false);
+  });
+
+  it("does the same in a guess-the-song game", () => {
+    const queue = fakeQueue({ guessGame: true }, { paused: true });
+
+    events.emit("playerSkip", queue, song(), "MANUAL", "");
+
+    expect(queue.node.setPaused).toHaveBeenCalledWith(false);
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it("leaves a playing queue alone", () => {
+    const queue = fakeQueue();
+
+    events.emit("playerSkip", queue, song(), "MANUAL", "");
+
+    expect(queue.node.setPaused).not.toHaveBeenCalled();
+    expect(recorded().map((e) => [e.event, e.reason])).toEqual([["skip", "MANUAL"]]);
   });
 });
 

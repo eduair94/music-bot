@@ -395,6 +395,9 @@ export class DiscordPlayerService {
 
     // Player skip - track was skipped
     this.player.events.on("playerSkip", (queue: GuildQueue, track: Track, reason: TrackSkipReason, description: string) => {
+      // A paused player never reaches the end of the song it was told to drop:
+      // without this the skip only happens once someone presses resume.
+      if (queue.node.isPaused()) queue.node.setPaused(false);
       // The guess game handles its own failed previews.
       if (isGuessGameQueue(queue)) return;
       console.log(`[DiscordPlayer] ⏭️ Skipped: ${track.title} (${reason})`);
