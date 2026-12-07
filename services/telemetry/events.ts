@@ -110,7 +110,8 @@ export function trackEvent(p: {
 
 /**
  * How long a song played, from its start to `now`, capped at its length
- * (0 = live stream, not capped). Pauses are counted: close enough for stats.
+ * (0 = live stream, not capped). Pauses are the caller's to take out, by
+ * moving `startedAt` forward by the time the song sat paused.
  */
 export function playedMs(startedAt: number | undefined, now: Date, trackDurationMs: number): number {
   if (!startedAt) return 0;

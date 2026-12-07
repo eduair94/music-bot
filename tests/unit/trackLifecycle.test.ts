@@ -193,6 +193,84 @@ describe("a song that starts while everyone is away", () => {
   });
 });
 
+describe("the time a song sat paused", () => {
+  beforeEach(() => {
+    record.mockClear();
+    playtime.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const played = () =>
+    recorded()
+      .filter((e) => e.playedMs !== undefined)
+      .map((e) => [e.event, e.playedMs]);
+
+  it("is not listening time when the song is then skipped", () => {
+    const queue = fakeQueue();
+    const track = song();
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(30_000);
+    events.emit("playerPause", queue);
+    vi.advanceTimersByTime(10 * 60_000);
+
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+
+    expect(played()).toEqual([["skip", 30_000]]);
+    expect(playtime.mock.calls).toEqual([["g1", 30]]);
+  });
+
+  it("is left out, and what played after the resume is counted", () => {
+    const queue = fakeQueue();
+    const track = song();
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(30_000);
+    events.emit("playerPause", queue);
+    vi.advanceTimersByTime(60_000);
+    events.emit("playerResume", queue);
+    vi.advanceTimersByTime(20_000);
+    events.emit("playerPause", queue);
+    vi.advanceTimersByTime(5_000);
+    events.emit("playerResume", queue);
+    vi.advanceTimersByTime(10_000);
+
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+
+    expect(played()).toEqual([["skip", 60_000]]);
+  });
+
+  it("is not listening time when the session is then stopped", () => {
+    const queue = fakeQueue();
+    events.emit("playerStart", queue, song());
+    vi.advanceTimersByTime(30_000);
+    events.emit("playerPause", queue);
+    vi.advanceTimersByTime(5 * 60_000);
+
+    events.emit("queueDelete", queue);
+
+    expect(played()).toEqual([["stop", 30_000]]);
+    expect(playtime.mock.calls).toEqual([["g1", 30]]);
+  });
+
+  it("does not carry over to the next song", () => {
+    const queue = fakeQueue();
+    const first = song();
+    const second = song();
+    events.emit("playerStart", queue, first);
+    events.emit("playerPause", queue);
+    vi.advanceTimersByTime(60_000);
+    events.emit("playerSkip", queue, first, "MANUAL", "");
+    events.emit("playerResume", queue);
+    record.mockClear();
+
+    events.emit("playerStart", queue, second);
+    vi.advanceTimersByTime(15_000);
+    events.emit("playerSkip", queue, second, "MANUAL", "");
+
+    expect(played()).toEqual([["skip", 15_000]]);
+  });
+});
+
 describe("skipping a song", () => {
   beforeEach(() => {
     record.mockClear();

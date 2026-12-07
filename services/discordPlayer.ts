@@ -81,7 +81,7 @@ export interface QueueMetadata {
    * its start time. If the queue is deleted while it is set (/stop, everyone
    * left, kicked from voice) the song gets a "stop" event instead of none.
    */
-  openTrack?: { track: Track; startedAt: number };
+  openTrack?: OpenTrack;
   /**
    * The song that just ended before its time (a skip, a failed stream). The
    * player still reports it as finished (a moment later, or at once when it
@@ -96,6 +96,23 @@ export interface QueueMetadata {
   resumed?: { track: Track; fromMs: number; paused?: boolean };
   /** The bot is shutting down and this session is saved to come back (services/resume). */
   restarting?: boolean;
+}
+
+/** A song that started and is not over yet (QueueMetadata.openTrack). */
+interface OpenTrack {
+  track: Track;
+  startedAt: number;
+  /** When the pause it is in began. */
+  pausedAt?: number;
+  /** The time it has sat paused, without the pause it is in. */
+  pausedMs?: number;
+}
+
+/** How long the open song has played: the time since it started, without its pauses. */
+function playedSoFar(open: OpenTrack): number {
+  const now = Date.now();
+  const paused = (open.pausedMs ?? 0) + (open.pausedAt ? now - open.pausedAt : 0);
+  return playedMs(open.startedAt + paused, new Date(now), open.track.durationMS);
 }
 
 /** Whether `track` starting now is the song a restart cut coming back (see QueueMetadata.resumed). */
@@ -457,6 +474,18 @@ export class DiscordPlayerService {
       debug("next:", queue.tracks.at(0)?.title || "none", "deleted:", queue.deleted);
     });
 
+    // Paused time is not listening time (QueueMetadata.openTrack).
+    this.player.events.on("playerPause", (queue: GuildQueue) => {
+      const open = (queue.metadata as QueueMetadata | null | undefined)?.openTrack;
+      if (open) open.pausedAt ??= Date.now();
+    });
+    this.player.events.on("playerResume", (queue: GuildQueue) => {
+      const open = (queue.metadata as QueueMetadata | null | undefined)?.openTrack;
+      if (!open?.pausedAt) return;
+      open.pausedMs = (open.pausedMs ?? 0) + Date.now() - open.pausedAt;
+      open.pausedAt = undefined;
+    });
+
     // Player skip - track was skipped
     this.player.events.on("playerSkip", (queue: GuildQueue, track: Track, reason: TrackSkipReason, description: string) => {
       // NoStream (ERR_NO_STREAM): the stream extraction failed.
@@ -622,7 +651,7 @@ export class DiscordPlayerService {
     const open = metadata?.openTrack;
     if (!metadata || !open) return;
     metadata.openTrack = undefined;
-    const played = playedMs(open.startedAt, new Date(), open.track.durationMS);
+    const played = playedSoFar(open);
     this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
     this.creditPlayed(queue, played);
   }
@@ -657,7 +686,7 @@ export class DiscordPlayerService {
   ): void {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
     const open = track && metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
-    const played = open ? playedMs(open.startedAt, new Date(), open.track.durationMS) : undefined;
+    const played = open ? playedSoFar(open) : undefined;
     this.closeTrack(queue);
     this.recordTrack(queue, track, event, { ...cause, playedMs: played });
     if (metadata) metadata.endedEarly = track;
