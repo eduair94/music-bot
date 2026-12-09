@@ -147,6 +147,11 @@ installs, retention; POLICY section 3):
   `music-bot`) and settle due entries from earlier weeks first.
 Put what you did under "Hecho esta semana" in the page and the #growth message.
 
+REQUIRED every week (POLICY section 3b):
+- at least 1 revenue change, or a backlog idea with numbers when nothing qualifies;
+- the `music-bot` lines of `~/daily-care/improvement-backlog.md` read first and updated;
+- the one self-edit of this prompt (or why none), after judging the previous auto-edit.
+
 ## 3. Publish the page
 
 Load the `artifact-design` skill, then write one HTML page: title
@@ -158,7 +163,9 @@ Load the `artifact-design` skill, then write one HTML page: title
 3. Sitio web (GA4 + Clarity + Search Console).
 4. Embudo (invite clicks → joins → first song → still installed → came
    back: `returning`).
-5. Propuestas de mejora (the list above).
+5. Propuestas de mejora (the list above) and "Mejoras incrementales" (POLICY
+   section 3b: what shipped, the prompt edit and the verdict on the previous one,
+   the next 3 backlog ideas with USD estimates).
 6. Bot lists y otros canales.
 7. Tendencia: a small table or chart from the `summary-*.json` history.
 8. Fuentes y huecos de datos.
@@ -182,7 +189,8 @@ Post one short message to the staff #growth channel: read the webhook from
 prod without printing it
 (`ssh root@83.147.54.179 "grep '^GROWTH_DIGEST_WEBHOOK_URL=' /root/music-bot/.env | cut -d= -f2-"`)
 and POST JSON `{"username":"Bypass report","content":"..."}` with: the week,
-3 key numbers, the top proposal in one line, and the report link. Keep it
+3 key numbers, the top proposal in one line, the line
+`📈 Próxima: <top backlog idea> (~USD x/mes)`, and the report link. Keep it
 under 900 characters. Never print the webhook URL.
 
 ## 5. Remember
@@ -194,8 +202,8 @@ the proposals (title + status "nueva"/"pendiente"), for next week.
 
 - Read-only everywhere except: the files in `STATE_DIR`, the Artifact page,
   the one Discord message, the ledger, and what step 2b allows (PR branches,
-  listings/dashboards per POLICY, one edit of this prompt per run per POLICY
-  section 6).
+  listings/dashboards per POLICY, the shared backlog, one edit of this prompt
+  per run per POLICY sections 3b and 6).
 - Do not commit to `music` or `master`, deploy, restart anything, or change
   account settings, billing or permissions anywhere.
 - Do not include user ids, usernames, emails or tokens in the page or message.
