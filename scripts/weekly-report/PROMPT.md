@@ -106,7 +106,9 @@ Read `DATA_JSON`. Then collect, for the last 7 days and the 7 before:
   position, top queries and pages. Skip with a note if not connected.
 - **Bot lists**: `BOT_LISTING.md` lists sites with pending reviews. Fetch each
   listing URL (curl) and note any whose state changed (approved, rejected,
-  404). Don't log in anywhere.
+  404). You may sign in only as `~/.claude/tools/scheduled-agents/POLICY.md`
+  section 1 allows (SSO with an owner account already signed in, never a
+  password), to update a listing the owner already has (section 2).
 
 A source that fails is not a reason to stop: write "sin datos: <reason>" for
 it and continue.
@@ -128,6 +130,22 @@ Check the repo before proposing code changes so you don't propose something
 that already exists. Prefer fixes to things that broke or confused real
 users over new features. Don't repeat last week's proposals unless the data
 changed; list unresolved ones briefly under "Pendientes de semanas anteriores".
+
+## 2b. Act on the top proposals (owner, 2026-12-09)
+
+Read `~/.claude/tools/scheduled-agents/POLICY.md` and follow it. Then take
+the 1-2 proposals with the best evidence that are reversible (revenue/Patreon,
+installs, retention; POLICY section 3):
+- **Listings, bot lists, site copy in external dashboards:** do it yourself
+  (POLICY sections 1-2), verify it, record before → after in the report.
+- **Code in this repo:** prod deploys of music-bot are by hand on box83, and
+  `~/.claude/CLAUDE.md` allows production changes only through CI. So work in
+  a worktree off `origin/music`, add a test where the code can be tested, run
+  it, push a branch `weekly/<WEEK>-<slug>` and open a PR (`gh pr create`) with
+  the evidence. Never deploy, restart or touch box83.
+- Log each change in `~/daily-care/revenue-ledger.jsonl` (product
+  `music-bot`) and settle due entries from earlier weeks first.
+Put what you did under "Hecho esta semana" in the page and the #growth message.
 
 ## 3. Publish the page
 
@@ -175,7 +193,9 @@ the proposals (title + status "nueva"/"pendiente"), for next week.
 ## Limits
 
 - Read-only everywhere except: the files in `STATE_DIR`, the Artifact page,
-  and the one Discord message.
-- Do not edit the repo, commit, deploy, restart anything, or change any
-  external account or listing.
+  the one Discord message, the ledger, and what step 2b allows (PR branches,
+  listings/dashboards per POLICY, one edit of this prompt per run per POLICY
+  section 6).
+- Do not commit to `music` or `master`, deploy, restart anything, or change
+  account settings, billing or permissions anywhere.
 - Do not include user ids, usernames, emails or tokens in the page or message.
