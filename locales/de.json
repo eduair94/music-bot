@@ -134,7 +134,9 @@
     "contextNextName": "Als Nächstes abspielen",
     "contextNoQuery": "Diese Nachricht enthält keinen Link, keine Audiodatei und keinen Text, den ich abspielen kann.",
     "description": "Spiele einen Song oder eine Playlist von YouTube, Spotify, SoundCloud, Apple Music oder Deezer ab",
-    "joinToPlay": "Du bist noch nicht in einem Sprachkanal. Tritt innerhalb der nächsten {minutes} Minuten einem bei, dann starte ich die Wiedergabe."
+    "joinToPlay": "Du bist noch nicht in einem Sprachkanal. Tritt innerhalb der nächsten {minutes} Minuten einem bei, dann starte ich die Wiedergabe.",
+    "noResultsWordsHint": "Versuch es mit dem Künstler und dem Songtitel zusammen, oder füg einen Link von YouTube, Spotify, SoundCloud, Apple Music oder Deezer ein.",
+    "noResultsLinkHint": "Dieser Link ist vielleicht privat, wurde entfernt oder stammt von einer Seite, die Bypass nicht abspielen kann. Links von YouTube, Spotify, SoundCloud, Apple Music und Deezer funktionieren, oder gib einfach den Künstler und den Songtitel ein."
   },
   "playlist": {
     "description": "Spielt eine Playlist von Youtube ab",

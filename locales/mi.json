@@ -134,7 +134,9 @@
     "contextNextName": "Tākaro ā muri",
     "contextNoQuery": "Kāore he hono, kōnae ororongo, kupu rānei i taua karere e taea ana e au te tākaro.",
     "description": "Purei i tētahi waiata, rārangi waiata rānei mai i YouTube, Spotify, SoundCloud, Apple Music, Deezer rānei",
-    "joinToPlay": "Kāore anō koe i tētahi reo-rōnaki. Uru ki tētahi i roto i ngā meneti {minutes} e heke mai nei, ka tīmata au ki te purei."
+    "joinToPlay": "Kāore anō koe i tētahi reo-rōnaki. Uru ki tētahi i roto i ngā meneti {minutes} e heke mai nei, ka tīmata au ki te purei.",
+    "noResultsWordsHint": "Ngā mea ngātahi te ingoa o te kaiwaiata me te waiata, tērā pea, me te tuku mai rānei i tētahi hono YouTube, Spotify, SoundCloud, Apple Music, Deezer rānei.",
+    "noResultsLinkHint": "Akene he tūmataiti, kua tangohia rānei tēnei hono, he pae hoki rānei e kore ai e taea e Bypass te whakatākaro. Ka mahi ngā hono mai i YouTube, Spotify, SoundCloud, Apple Music me Deezer, tērā pea, tuhia mai rānei te ingoa o te kaiwaiata me te waiata."
   },
   "playlist": {
     "description": "Hopa a playlist da youtube",

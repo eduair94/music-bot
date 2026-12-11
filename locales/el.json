@@ -134,7 +134,9 @@
     "contextNextName": "Αναπαραγωγή επόμενο",
     "contextNoQuery": "Αυτό το μήνυμα δεν έχει σύνδεσμο, αρχείο ήχου ή κείμενο που μπορώ να παίξω.",
     "description": "Παίξε ένα τραγούδι ή playlist από YouTube, Spotify, SoundCloud, Apple Music ή Deezer",
-    "joinToPlay": "Δεν βρίσκεσαι ακόμα σε κανάλι φωνής. Μπες σε ένα μέσα στα επόμενα {minutes} λεπτά και θα ξεκινήσω την αναπαραγωγή."
+    "joinToPlay": "Δεν βρίσκεσαι ακόμα σε κανάλι φωνής. Μπες σε ένα μέσα στα επόμενα {minutes} λεπτά και θα ξεκινήσω την αναπαραγωγή.",
+    "noResultsWordsHint": "Δοκίμασε το όνομα του καλλιτέχνη και του τραγουδιού μαζί, ή επικόλλησε έναν σύνδεσμο από YouTube, Spotify, SoundCloud, Apple Music ή Deezer.",
+    "noResultsLinkHint": "Αυτός ο σύνδεσμος μπορεί να είναι ιδιωτικός, να έχει αφαιρεθεί ή να προέρχεται από ιστότοπο που το Bypass δεν μπορεί να παίξει. Οι σύνδεσμοι από YouTube, Spotify, SoundCloud, Apple Music και Deezer λειτουργούν, ή γράψε το όνομα του καλλιτέχνη και του τραγουδιού."
   },
   "playlist": {
     "description": "Αναπαραγωγή playlist από το youtube",

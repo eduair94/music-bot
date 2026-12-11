@@ -134,7 +134,9 @@
     "contextNextName": "Jouer ensuite",
     "contextNoQuery": "Ce message ne contient aucun lien, fichier audio ou texte que je peux jouer.",
     "description": "Joue une chanson ou une playlist depuis YouTube, Spotify, SoundCloud, Apple Music ou Deezer",
-    "joinToPlay": "Tu n'es pas encore dans un salon vocal. Rejoins-en un dans les {minutes} prochaines minutes et je commencerai la lecture."
+    "joinToPlay": "Tu n'es pas encore dans un salon vocal. Rejoins-en un dans les {minutes} prochaines minutes et je commencerai la lecture.",
+    "noResultsWordsHint": "Essaie avec le nom de l'artiste et celui de la chanson ensemble, ou colle un lien YouTube, Spotify, SoundCloud, Apple Music ou Deezer.",
+    "noResultsLinkHint": "Ce lien est peut-être privé, supprimé ou provient d'un site que Bypass ne peut pas lire. Les liens YouTube, Spotify, SoundCloud, Apple Music et Deezer fonctionnent, ou tape le nom de l'artiste et celui de la chanson."
   },
   "playlist": {
     "description": "Joue une liste de lecture depuis YouTube",

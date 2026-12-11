@@ -151,6 +151,8 @@
     "tooLong": "That song is longer than this server's limit ({max}).",
     "duplicate": "**{title}** is already in the queue.",
     "noResults": "Nothing found for {query}.",
+    "noResultsWordsHint": "Try the artist and the song name together, or paste a YouTube, Spotify, SoundCloud, Apple Music or Deezer link.",
+    "noResultsLinkHint": "That link may be private, removed or from a site Bypass can't play. Links from YouTube, Spotify, SoundCloud, Apple Music and Deezer work, or type the artist and the song name.",
     "initializing": "The player is starting up, try again in a few seconds.",
     "ageRestricted": "That video is age-restricted.",
     "private": "That video is private.",

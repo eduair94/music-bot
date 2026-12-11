@@ -134,7 +134,9 @@
     "contextNextName": "Spill neste",
     "contextNoQuery": "Den meldingen har ingen lenke, lydfil eller tekst jeg kan spille.",
     "description": "Spill av en sang eller spilleliste fra YouTube, Spotify, SoundCloud, Apple Music eller Deezer",
-    "joinToPlay": "Du er ikke i en talekanal ennå. Bli med i en innen {minutes} minutter, så starter jeg avspillingen."
+    "joinToPlay": "Du er ikke i en talekanal ennå. Bli med i en innen {minutes} minutter, så starter jeg avspillingen.",
+    "noResultsWordsHint": "Prøv artisten og sangnavnet sammen, eller lim inn en lenke fra YouTube, Spotify, SoundCloud, Apple Music eller Deezer.",
+    "noResultsLinkHint": "Den lenken kan være privat, fjernet eller fra en side Bypass ikke kan spille av. Lenker fra YouTube, Spotify, SoundCloud, Apple Music og Deezer fungerer, eller skriv inn artisten og sangnavnet."
   },
   "playlist": {
     "description": "Spill av en spilleliste fra youtube",

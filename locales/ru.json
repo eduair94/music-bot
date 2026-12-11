@@ -134,7 +134,9 @@
     "contextNextName": "Включить следующей",
     "contextNoQuery": "В этом сообщении нет ссылки, аудиофайла или текста, который я могу включить.",
     "description": "Включи песню или плейлист из YouTube, Spotify, SoundCloud, Apple Music или Deezer",
-    "joinToPlay": "Ты ещё не в голосовом канале. Зайди в любой в течение {minutes} минут, и я начну воспроизведение."
+    "joinToPlay": "Ты ещё не в голосовом канале. Зайди в любой в течение {minutes} минут, и я начну воспроизведение.",
+    "noResultsWordsHint": "Попробуй указать вместе имя исполнителя и название песни или вставь ссылку с YouTube, Spotify, SoundCloud, Apple Music или Deezer.",
+    "noResultsLinkHint": "Эта ссылка может быть приватной, удалённой или с сайта, который Bypass не может воспроизвести. Ссылки с YouTube, Spotify, SoundCloud, Apple Music и Deezer работают, а также можно просто написать имя исполнителя и название песни."
   },
   "playlist": {
     "description": "Воспроизвести плейлист с YouTube",

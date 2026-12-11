@@ -134,7 +134,9 @@
     "contextNextName": "Reproducir a continuación",
     "contextNoQuery": "Ese mensaje no tiene ningún enlace, archivo de audio ni texto que pueda reproducir.",
     "description": "Reproduce una canción o playlist de YouTube, Spotify, SoundCloud, Apple Music o Deezer",
-    "joinToPlay": "Todavía no estás en un canal de voz. Únete a uno en los próximos {minutes} minutos y empezaré a reproducir."
+    "joinToPlay": "Todavía no estás en un canal de voz. Únete a uno en los próximos {minutes} minutos y empezaré a reproducir.",
+    "noResultsWordsHint": "Prueba con el nombre del artista y el de la canción juntos, o pega un enlace de YouTube, Spotify, SoundCloud, Apple Music o Deezer.",
+    "noResultsLinkHint": "Ese enlace puede ser privado, haber sido eliminado o ser de un sitio que Bypass no puede reproducir. Los enlaces de YouTube, Spotify, SoundCloud, Apple Music y Deezer funcionan, o escribe el nombre del artista y el de la canción."
   },
   "playlist": {
     "description": "Reproduce una lista de reproducción de YouTube",

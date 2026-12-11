@@ -134,7 +134,9 @@
     "contextNextName": "次に再生",
     "contextNoQuery": "そのメッセージには再生できるリンク、音声ファイル、テキストがありません。",
     "description": "YouTube、Spotify、SoundCloud、Apple Music、Deezerから曲やプレイリストを再生",
-    "joinToPlay": "まだボイスチャンネルに参加していません。{minutes}分以内に参加してくれれば、再生を開始します。"
+    "joinToPlay": "まだボイスチャンネルに参加していません。{minutes}分以内に参加してくれれば、再生を開始します。",
+    "noResultsWordsHint": "アーティスト名と曲名を一緒に入力してみるか、YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクを貼り付けてください。",
+    "noResultsLinkHint": "そのリンクは非公開か削除されている、または Bypass が再生できないサイトのものかもしれません。YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクは使えます。アーティスト名と曲名を入力することもできます。"
   },
   "playlist": {
     "description": "YouTube プレイリストから再生",

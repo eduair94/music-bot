@@ -134,7 +134,9 @@
     "contextNextName": "Phát tiếp theo",
     "contextNoQuery": "Tin nhắn này không có link, file âm thanh hay nội dung nào để phát.",
     "description": "Phát bài hát hoặc playlist từ YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer",
-    "joinToPlay": "Bạn chưa vào kênh thoại. Hãy tham gia trong vòng {minutes} phút tới và mình sẽ bắt đầu phát nhạc."
+    "joinToPlay": "Bạn chưa vào kênh thoại. Hãy tham gia trong vòng {minutes} phút tới và mình sẽ bắt đầu phát nhạc.",
+    "noResultsWordsHint": "Thử nhập tên nghệ sĩ và tên bài hát cùng lúc, hoặc dán liên kết YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer.",
+    "noResultsLinkHint": "Liên kết đó có thể là riêng tư, đã bị xóa hoặc đến từ một trang mà Bypass không thể phát. Liên kết từ YouTube, Spotify, SoundCloud, Apple Music và Deezer đều hoạt động, hoặc bạn có thể nhập tên nghệ sĩ và tên bài hát."
   },
   "playlist": {
     "description": "Phát danh sách phát từ youtube",

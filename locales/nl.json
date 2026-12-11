@@ -134,7 +134,9 @@
     "contextNextName": "Hierna afspelen",
     "contextNoQuery": "Dat bericht bevat geen link, audiobestand of tekst die ik kan afspelen.",
     "description": "Speel een nummer of playlist af van YouTube, Spotify, SoundCloud, Apple Music of Deezer",
-    "joinToPlay": "Je zit nog niet in een spraakkanaal. Join er binnen de komende {minutes} minuten een en ik begin met afspelen."
+    "joinToPlay": "Je zit nog niet in een spraakkanaal. Join er binnen de komende {minutes} minuten een en ik begin met afspelen.",
+    "noResultsWordsHint": "Probeer de artiest en de songnaam samen, of plak een YouTube-, Spotify-, SoundCloud-, Apple Music- of Deezer-link.",
+    "noResultsLinkHint": "Die link is mogelijk privé, verwijderd of afkomstig van een site die Bypass niet kan afspelen. Links van YouTube, Spotify, SoundCloud, Apple Music en Deezer werken wel, of typ de artiest en de songnaam."
   },
   "playlist": {
     "description": "Speel een playlist af van youtube",

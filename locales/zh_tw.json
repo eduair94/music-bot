@@ -134,7 +134,9 @@
     "contextNextName": "下一首播放",
     "contextNoQuery": "這則訊息沒有我能播放的連結、音訊檔或文字。",
     "description": "播放來自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的歌曲或播放清單",
-    "joinToPlay": "你還沒有加入語音頻道。請在接下來的 {minutes} 分鐘內加入，我就會開始播放。"
+    "joinToPlay": "你還沒有加入語音頻道。請在接下來的 {minutes} 分鐘內加入，我就會開始播放。",
+    "noResultsWordsHint": "試著同時輸入歌手和歌名，或貼上 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的連結。",
+    "noResultsLinkHint": "這個連結可能是私人的、已被移除，或來自 Bypass 無法播放的網站。YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 的連結都可以使用，也可以直接輸入歌手和歌名。"
   },
   "playlist": {
     "description": "播放 YouTube 的播放清單",

@@ -134,7 +134,9 @@
     "contextNextName": "Tocar em seguida",
     "contextNoQuery": "Essa mensagem não tem link, arquivo de áudio ou texto que eu possa tocar.",
     "description": "Toque uma música ou playlist do YouTube, Spotify, SoundCloud, Apple Music ou Deezer",
-    "joinToPlay": "Você ainda não está em um canal de voz. Entre em um nos próximos {minutes} minutos e eu começo a tocar."
+    "joinToPlay": "Você ainda não está em um canal de voz. Entre em um nos próximos {minutes} minutos e eu começo a tocar.",
+    "noResultsWordsHint": "Tente o nome do artista e o da música juntos, ou cole um link do YouTube, Spotify, SoundCloud, Apple Music ou Deezer.",
+    "noResultsLinkHint": "Esse link pode estar privado, ter sido removido ou ser de um site que o Bypass não consegue tocar. Links do YouTube, Spotify, SoundCloud, Apple Music e Deezer funcionam, ou digite o nome do artista e o da música."
   },
   "playlist": {
     "description": "Reproduz uma playlist do youtube",
