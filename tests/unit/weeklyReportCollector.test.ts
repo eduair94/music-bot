@@ -9,7 +9,7 @@ vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn() }));
 
 // The collector is a plain script the runner pipes into the prod container;
 // required here, it only hands over its pure parts.
-const { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+const { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
   returningServers: (
     rows: { _id: string; plays: { t: Date | string; a?: boolean }[] }[],
     start: Date,
@@ -25,6 +25,11 @@ const { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS }
     events: { ok: boolean; refused?: string; waitedMs: number; guildId: string }[]
   ) => { played: number; joinedNotPlayed: number; timedOut: number; askedAgain: number; servers: number; avgJoinS: number | null };
   JOIN_WAIT_MS: number;
+  silentPlays: (
+    commands: { ts: Date | string; guildId: string; command: string; subcommand?: string; ok?: boolean; refused?: string }[],
+    tracks: { ts: Date | string; guildId: string; event: string }[]
+  ) => { accepted: number; silent: number; servers: number; byCommand: Record<string, number>; examples: { ts: string; command: string; server: string }[] };
+  SILENT_PLAY_MS: number;
 };
 
 // The report of Monday 2026-12-07: this week is 11-30..12-06, the one before 11-23..11-29.
@@ -299,5 +304,51 @@ describe("music asked for from outside voice, in the weekly report", () => {
   it("waits as long as the bot does", { timeout: 30_000 }, async () => {
     const { JOIN_WAIT_MS: botWait } = await import("../../utils/playFlow");
     expect(JOIN_WAIT_MS).toBe(botWait);
+  });
+});
+
+describe("accepted requests that never made a sound, in the weekly report", () => {
+  const at = (min: number) => new Date(Date.UTC(2026, 11, 8, 17, 0) + min * 60_000);
+  const cmd = (min: number, guildId: string, command = "play", extra: Record<string, unknown> = {}) => ({ ts: at(min), guildId, command, ok: true, ...extra });
+  const track = (min: number, guildId: string, event: string) => ({ ts: at(min), guildId, event });
+
+  // The 12-08 first session of a 59-member server: /play, two /ai playlist, nothing played for 16 minutes.
+  it("counts a request after which its server heard nothing", () => {
+    const week = silentPlays(
+      [cmd(1, "g1"), cmd(5, "g1", "ai", { subcommand: "playlist" }), cmd(6, "g1", "ai", { subcommand: "playlist" }), cmd(17, "g1")],
+      [track(17.05, "g1", "start")]
+    );
+
+    expect(week).toMatchObject({ accepted: 4, silent: 3, servers: 1, byCommand: { play: 1, "ai playlist": 2 } });
+    expect(week.examples.map((e) => e.command)).toEqual(["play", "ai playlist", "ai playlist"]);
+  });
+
+  it("does not count a request whose song started, resumed or failed in time", () => {
+    const limit = SILENT_PLAY_MS / 60_000;
+    const week = silentPlays(
+      [cmd(0, "g1"), cmd(0, "g2"), cmd(0, "g3"), cmd(0, "g4")],
+      [track(limit - 0.1, "g1", "start"), track(0.5, "g2", "resume"), track(0.2, "g3", "error"), track(limit + 0.5, "g4", "start")]
+    );
+
+    // g4's song came too late: the member had already been left in silence.
+    expect(week).toMatchObject({ accepted: 4, silent: 1, servers: 1 });
+    expect(week.examples[0].server).toBe("g4");
+  });
+
+  it("does not count a song queued while another one plays", () => {
+    const week = silentPlays([cmd(10, "g1"), cmd(30, "g2")], [track(8, "g1", "start"), track(5, "g2", "start"), track(20, "g2", "finish")]);
+
+    // g1 is still playing; g2's song had ended, so its request should have started one.
+    expect(week).toMatchObject({ accepted: 2, silent: 1, byCommand: { play: 1 } });
+    expect(week.examples[0].server).toBe("g2");
+  });
+
+  it("leaves out refused, failed and other commands", () => {
+    const week = silentPlays(
+      [cmd(0, "g1", "play", { refused: "noResults" }), cmd(0, "g1", "play", { ok: false }), cmd(0, "g1", "skip"), cmd(0, "g1", "guess")],
+      []
+    );
+
+    expect(week).toEqual({ accepted: 0, silent: 0, servers: 0, byCommand: {}, examples: [] });
   });
 });

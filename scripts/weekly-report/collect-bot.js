@@ -148,6 +148,52 @@ function joinWaits(events) {
   return out;
 }
 
+/** Commands whose accepted request should start a song (the AI ones only by default: `play:False` looks the same here). */
+const SILENT_PLAY_COMMANDS = ["play", "playnow", "playnext", "play_spotify", "play_file", "radio", "ai"];
+/** How long an accepted request may take to start its song before it counts as silent. */
+const SILENT_PLAY_MS = 90_000;
+/** A song that started less than this long before a request, with no end since, is still playing. */
+const STILL_PLAYING_MS = 6 * 3_600_000;
+
+/**
+ * Requests the bot accepted that never made a sound: an accepted play
+ * command (not refused, not failed) after which its server saw no song
+ * start, resume or fail within SILENT_PLAY_MS, while nothing was playing
+ * there (a song queued behind another one is not expected to start).
+ * Members see a confirmation and then silence, so they type it again: one
+ * server sent 5 such requests in 8 minutes on 2026-12-04, another 4 in 16
+ * minutes on 12-08. `commands` are the accepted command events of the week,
+ * `tracks` the track events from STILL_PLAYING_MS before it to
+ * SILENT_PLAY_MS after it.
+ */
+function silentPlays(commands, tracks) {
+  const byGuild = new Map();
+  for (const t of tracks) {
+    if (!byGuild.has(t.guildId)) byGuild.set(t.guildId, []);
+    byGuild.get(t.guildId).push({ at: +new Date(t.ts), event: t.event });
+  }
+  for (const list of byGuild.values()) list.sort((a, b) => a.at - b.at);
+  const out = { accepted: 0, silent: 0, servers: 0, byCommand: {}, examples: [] };
+  const servers = new Set();
+  for (const c of commands) {
+    if (!SILENT_PLAY_COMMANDS.includes(c.command) || c.refused || c.ok === false) continue;
+    out.accepted++;
+    const at = +new Date(c.ts);
+    const list = byGuild.get(c.guildId) || [];
+    const before = list.filter((t) => t.at <= at && t.at >= at - STILL_PLAYING_MS).pop();
+    if (before && (before.event === "start" || before.event === "resume")) continue;
+    const sounded = list.some((t) => t.at >= at && t.at <= at + SILENT_PLAY_MS && ["start", "resume", "error"].includes(t.event));
+    if (sounded) continue;
+    const name = c.subcommand ? `${c.command} ${c.subcommand}` : c.command;
+    out.silent++;
+    out.byCommand[name] = (out.byCommand[name] || 0) + 1;
+    servers.add(c.guildId);
+    if (out.examples.length < 8) out.examples.push({ ts: new Date(at).toISOString().slice(0, 16), command: name, server: String(c.guildId).slice(-5) });
+  }
+  out.servers = servers.size;
+  return out;
+}
+
 async function main() {
   const now = new Date();
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -247,6 +293,16 @@ async function main() {
       { kind: "command", waitedMs: { $gt: 0 }, ts: range(start, end) },
       { projection: { _id: 0, ok: 1, refused: 1, waitedMs: 1, guildId: 1 } }
     ).toArray());
+    out.events.silentPlays = silentPlays(
+      await ev.find(
+        { kind: "command", command: { $in: SILENT_PLAY_COMMANDS }, ts: range(start, end) },
+        { projection: { _id: 0, ts: 1, guildId: 1, command: 1, subcommand: 1, ok: 1, refused: 1 } }
+      ).toArray(),
+      await ev.find(
+        { kind: "track", ts: range(new Date(start.getTime() - STILL_PLAYING_MS), new Date(end.getTime() + SILENT_PLAY_MS)) },
+        { projection: { _id: 0, ts: 1, guildId: 1, event: 1 } }
+      ).toArray()
+    );
     out.events.topErrors = await ev.aggregate([
       { $match: { kind: "error", ts: range(start, end) } },
       { $group: { _id: { $substrCP: [{ $ifNull: ["$error", { $ifNull: ["$name", { $ifNull: ["$event", "unknown"] }] }] }, 0, 160] }, n: { $sum: 1 }, last: { $max: "$ts" } } },
@@ -320,4 +376,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS };
+module.exports = { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS };
