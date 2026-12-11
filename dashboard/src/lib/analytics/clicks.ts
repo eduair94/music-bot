@@ -7,6 +7,7 @@
  *   <button data-track="command_copy" data-track-command="/play"> → command_copy {command, location}
  */
 
+import { pageGroup, stripLocale } from "./config";
 import type { TrackEvent, TrackParams } from "./track";
 
 export interface ClickHit {
@@ -31,14 +32,22 @@ function isBotInvite(url: URL): boolean {
   return scope === null || /(^|\s)(bot|applications\.commands)(\s|$)/.test(scope);
 }
 
-/** The event for following `url` from a page on `origin`, or null when the link is not tracked. */
-export function classifyUrl(url: URL, origin: string): ClickHit | null {
+/**
+ * The event for following `url` from the page `fromPath` on `origin`, or null
+ * when the link is not tracked. Walks to other pages (`nav_click`) count only
+ * from the public site: inside the dashboard every tab is a link.
+ */
+export function classifyUrl(url: URL, origin: string, fromPath = "/"): ClickHit | null {
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (url.origin === origin) {
-    if (path === "/invite") return hit("add_bot_click", { ref: url.searchParams.get("ref") ?? undefined });
-    if (path === "/support") return hit("support_click");
-    if (path === "/login") return hit("login_start");
-    return null;
+    const page = stripLocale(path);
+    if (page === "/invite") return hit("add_bot_click", { ref: url.searchParams.get("ref") ?? undefined });
+    if (page === "/support") return hit("support_click");
+    if (page === "/login") return hit("login_start");
+    // API routes and files are not pages a visitor walks to.
+    if (page.startsWith("/api/") || /\.[a-z0-9]{2,5}$/i.test(page)) return null;
+    if (pageGroup(fromPath) !== "landing") return null;
+    return hit("nav_click", { to: `${page}${url.hash}`.slice(0, 100) });
   }
   if (url.protocol !== "https:" && url.protocol !== "http:") return null;
   const host = url.hostname.toLowerCase().replace(/^www\./, "");
@@ -102,6 +111,6 @@ export function clickEvent(target: EventTarget | null, loc: Location): ClickHit 
   } catch {
     return null;
   }
-  const found = classifyUrl(url, loc.origin);
+  const found = classifyUrl(url, loc.origin, loc.pathname);
   return found ? hit(found.event, { ...found.params, location: trackLocation(el, loc.pathname) }) : null;
 }

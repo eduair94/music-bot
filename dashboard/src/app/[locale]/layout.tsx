@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { pageAlternates } from "@/i18n/seo";
 import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
 import { SITE_NAME } from "@/lib/site";
+import { sentryLoaderUrl, sentryOnLoadScript } from "@/lib/sentry";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -108,6 +109,10 @@ export async function generateMetadata({ params }: Omit<Props, "children">): Pro
  * Done in the browser, not the middleware, so every URL keeps one cacheable
  * HTML and crawlers (English) see the English page. Mirrors localeForLanguage().
  */
+/** Sentry's lazy loader (lib/sentry.ts): a small async stub; the SDK downloads only when an error happens. */
+const SENTRY_LOADER = process.env.NODE_ENV === "production" ? sentryLoaderUrl() : null;
+const SENTRY_ON_LOAD = sentryOnLoadScript("production");
+
 const REDIRECT_SCRIPT = `(function(){try{var L=${JSON.stringify(LOCALES)},c=document.cookie.match(/(?:^|; )${LOCALE_COOKIE}=([^;]+)/),w=c?decodeURIComponent(c[1]):null;if(!w){var n=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||""];for(var i=0;i<n.length&&!w;i++){var t=(n[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en"){w="en";break}if(b==="pt")w="pt-BR";else if(b==="zh"){if(/^zh(-cn|-hans|-sg)?(-|$)/.test(t))w="zh-CN"}else for(var j=0;j<L.length;j++)if(L[j].toLowerCase()===b)w=L[j]}}if(w&&w!=="en"&&L.indexOf(w)>-1){var p=location.pathname;location.replace("/"+w+(p==="/"?"":p)+location.search+location.hash)}}catch(e){}})();`;
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -126,6 +131,12 @@ export default async function LocaleLayout({ children, params }: Props) {
     >
       <body>
         {locale === routing.defaultLocale ? <script dangerouslySetInnerHTML={{ __html: REDIRECT_SCRIPT }} /> : null}
+        {SENTRY_LOADER ? (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: SENTRY_ON_LOAD }} />
+            <script async src={SENTRY_LOADER} crossOrigin="anonymous" />
+          </>
+        ) : null}
         <NextIntlClientProvider locale={locale} messages={messages}>
           {children}
           {/* GA4 + Clarity + consent; absent from the page when neither id is configured. */}

@@ -20,6 +20,8 @@ import { applyConsent, consentRequired, readConsent, saveConsent } from "@/lib/a
 import { captureLanding, writeFirstTouch, type Landing } from "@/lib/analytics/firstTouch";
 import { clarityScript, gtagInitScript } from "@/lib/analytics/scripts";
 import { setTag, track } from "@/lib/analytics/track";
+import { watchVisit } from "@/lib/analytics/visit";
+import { useReportWebVitals } from "next/web-vitals";
 import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
@@ -98,6 +100,50 @@ export default function Analytics() {
     }
     setTag("page_group", group);
   }, [excluded, group]);
+
+  // First-party page-view beacon: counts the quick exits GA never sees (see lib/analytics/visit.ts).
+  const firstPage = useRef(true);
+  useEffect(() => {
+    if (excluded) return;
+    const send = watchVisit(pathname, firstPage.current);
+    firstPage.current = false;
+    return send;
+  }, [pathname, excluded]);
+
+  // Which sections of a public page were seen: once per section per page view.
+  useEffect(() => {
+    if (excluded || group !== "landing" || typeof IntersectionObserver === "undefined") return;
+    const seen = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = (entry.target as HTMLElement).id;
+          if (!entry.isIntersecting || seen.has(id)) continue;
+          seen.add(id);
+          observer.unobserve(entry.target);
+          track("section_view", { section: id });
+        }
+      },
+      { threshold: 0.35 }
+    );
+    // Sections render with the page; one frame later they are all in the DOM.
+    const frame = requestAnimationFrame(() => {
+      document.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [pathname, excluded, group]);
+
+  useReportWebVitals((metric) => {
+    if (excluded || !["LCP", "CLS", "INP", "FCP", "TTFB"].includes(metric.name)) return;
+    track("web_vitals", {
+      metric: metric.name,
+      value: Math.round(metric.name === "CLS" ? metric.value * 1000 : metric.value),
+      rating: metric.rating,
+    });
+  });
 
   const choose = useCallback((next: ConsentChoice) => {
     saveConsent(next);

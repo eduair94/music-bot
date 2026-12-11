@@ -227,7 +227,8 @@ export default function FeedbackDialog({
               target="_blank"
               rel="noopener noreferrer"
               className={s.link}
-              onClick={() => track("support_click", { location: "feedback_dialog" })}
+              // The delegated click listener (Analytics.tsx) sends support_click once.
+              data-track-location="feedback_dialog"
             >
               {t("dialog.doneLink")}
               <span className="sr-only"> {t("newTab")}</span>

@@ -31,8 +31,24 @@ export type TrackEvent =
   | "review_prompt_click"
   /** Consent banner choice (EEA/UK/CH only). */
   | "consent_choice"
-  /** Copy-to-clipboard of a command on /commands. */
+  /** Copy-to-clipboard of a command chip, `{command}` (e.g. "/play"). */
   | "command_copy"
+  /**
+   * Click on a link to another page of this site that no event above covers,
+   * `{to}` = the target path without its language prefix or query (e.g.
+   * "/commands", "/#pricing"). Shows which pages visitors walk to before adding.
+   */
+  | "nav_click"
+  /** A section of a public page scrolled into view, once per page view, `{section}` = its id. */
+  | "section_view"
+  /** An FAQ answer opened, `{question}` = its id from data/faq.ts. */
+  | "faq_open"
+  /** Language picked in the switcher, `{from, to}` locale codes. */
+  | "language_switch"
+  /** Commands page search used, `{length, results}` (never the text), once per pause in typing. */
+  | "command_search"
+  /** Core Web Vitals of the page, `{metric, value, rating}`; CLS is sent x1000 so it stays an integer. */
+  | "web_vitals"
   /** Dashboard: a server's control room opened, a player control used. */
   | "server_open"
   | "player_control"

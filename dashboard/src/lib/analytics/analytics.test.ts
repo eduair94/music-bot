@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { classifyUrl, paramsFromDataset } from "./clicks";
-import { CONSENT_COUNTRIES, countryRequiresConsent, isExcludedPath, pageGroup, timeZoneRequiresConsent } from "./config";
+import { stripLocale, CONSENT_COUNTRIES, countryRequiresConsent, isExcludedPath, pageGroup, timeZoneRequiresConsent } from "./config";
 import { analyticsUserHash } from "./identity";
 import { clarityScript, ENGAGE_FALLBACK_MS, gtagInitScript, whenEngaged } from "./scripts";
 
@@ -31,10 +31,33 @@ describe("classifyUrl", () => {
     expect(at("/login")?.event).toBe("login_start");
   });
 
+  it("counts walks to other pages of the site, without the language prefix or query", () => {
+    expect(at("/commands")).toEqual({ event: "nav_click", params: { to: "/commands" } });
+    expect(at("/es/compare?x=1")).toEqual({ event: "nav_click", params: { to: "/compare" } });
+    expect(at("/es#pricing")).toEqual({ event: "nav_click", params: { to: "/#pricing" } });
+    expect(at("/es/invite?ref=site-hero")).toEqual({ event: "add_bot_click", params: { ref: "site-hero" } });
+    expect(at("/api/public/stats")).toBeNull();
+    expect(at("/llms.txt")).toBeNull();
+  });
+
+  it("does not count dashboard tabs as page walks", () => {
+    const fromDashboard = (href: string) => classifyUrl(new URL(href, `${ORIGIN}/`), ORIGIN, "/es/servers/1");
+    expect(fromDashboard("/servers/1/player")).toBeNull();
+    expect(fromDashboard("/invite?ref=dash")?.event).toBe("add_bot_click");
+  });
+
   it("ignores everything else", () => {
-    expect(at("/commands")).toBeNull();
     expect(at("https://example.com/invite")).toBeNull();
     expect(at("mailto:someone@example.com")).toBeNull();
+  });
+});
+
+describe("stripLocale", () => {
+  it("drops a leading locale segment only", () => {
+    expect(stripLocale("/es/commands")).toBe("/commands");
+    expect(stripLocale("/pt-BR")).toBe("/");
+    expect(stripLocale("/commands")).toBe("/commands");
+    expect(stripLocale("/espanol")).toBe("/espanol");
   });
 });
 
@@ -55,6 +78,8 @@ describe("page groups and exclusions", () => {
     expect(pageGroup("/servers/123/player")).toBe("dashboard");
     expect(pageGroup("/profile")).toBe("dashboard");
     expect(pageGroup("/serverside")).toBe("landing");
+    expect(pageGroup("/es/servers/123")).toBe("dashboard");
+    expect(pageGroup("/fr/login")).toBe("auth");
   });
 
   it("excludes the owner pages only", () => {

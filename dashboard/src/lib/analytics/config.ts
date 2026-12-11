@@ -6,6 +6,9 @@
  * that tool is off; with both off nothing analytics-related renders.
  */
 
+// Relative, not "@/": the unit tests run without the path alias.
+import { LOCALES } from "../../i18n/locales";
+
 const rawGa = (process.env.NEXT_PUBLIC_GA_ID || "").trim();
 const rawClarity = (process.env.NEXT_PUBLIC_CLARITY_ID || "").trim();
 
@@ -55,6 +58,13 @@ export function timeZoneRequiresConsent(timeZone: string | undefined): boolean {
   return timeZone.startsWith("Europe/") || /^Atlantic\/(Reykjavik|Canary|Madeira|Azores)$/.test(timeZone);
 }
 
+/** A path without its language prefix: "/es/commands" → "/commands", "/es" → "/". */
+export function stripLocale(path: string): string {
+  const first = path.split("/")[1] ?? "";
+  if (!(LOCALES as readonly string[]).includes(first)) return path;
+  return path.slice(first.length + 1) || "/";
+}
+
 export type PageGroup = "landing" | "dashboard" | "auth";
 
 const DASHBOARD_ROOTS = ["/servers", "/collections", "/premium", "/profile", "/my-bots", "/help", "/dashboard", "/admin"];
@@ -62,13 +72,15 @@ const DASHBOARD_ROOTS = ["/servers", "/collections", "/premium", "/profile", "/m
 const under = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 
 /** GA `page_group` / `content_group` and Clarity tag for a path. */
-export function pageGroup(pathname: string): PageGroup {
+export function pageGroup(localizedPath: string): PageGroup {
+  const pathname = stripLocale(localizedPath);
   if (under(pathname, "/login")) return "auth";
   if (DASHBOARD_ROOTS.some((root) => under(pathname, root))) return "dashboard";
   return "landing";
 }
 
 /** Owner-only pages: GA and Clarity never load or report there. */
-export function isExcludedPath(pathname: string): boolean {
+export function isExcludedPath(localizedPath: string): boolean {
+  const pathname = stripLocale(localizedPath);
   return under(pathname, "/admin") || under(pathname, "/insights");
 }

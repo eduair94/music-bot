@@ -200,10 +200,9 @@ export default function NpsCard({
                 href={TOPGG_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() => {
-                  track("review_prompt_click");
-                  onClosed();
-                }}
+                // data-track wins over the URL rule, so this is one review_prompt_click, not also a vote_click.
+                data-track="review_prompt_click"
+                onClick={onClosed}
                 className="inline-flex h-9 items-center rounded-[4px] bg-ink px-4 text-sm font-semibold text-stock transition-colors hover:bg-ink-2"
               >
                 {t("nps.review")}
@@ -223,7 +222,7 @@ export default function NpsCard({
               href={SUPPORT_INVITE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => track("support_click", { location: "nps" })}
+              data-track-location="nps"
               className="mt-3 inline-block text-sm font-semibold underline underline-offset-2"
             >
               {t("nps.support")}
