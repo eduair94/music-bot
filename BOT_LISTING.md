@@ -108,6 +108,23 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | disboard.org | Support server form filled, **blocked**: Cloudflare challenges every POST from the automated browser | Owner submits by hand: English, tags music, music-bot, bot-support, discord-bot, community. Bump with `/bump` every 2 h, no auto-bump. |
 | saashub.com | Submitted 2026-11-29, **verified** (status ACTIVE, re-verify quarterly), free queue "one week to a few months" | Account admin@checkleaked.cc (login link mail → shellixs750). Competitors: Fredboat, Vexera, Hydra Bot, Groovy Bot, Rhythm Bot, BMO, MusicBot4You, AMP Music. Pricing freemium ($3/mo), description, status page, logo and 3 screenshots (home, commands, compare) set. |
 
+### Check of 2026-12-11 (public pages and APIs, no sign-in)
+
+| Site | Seen | Next |
+|---|---|---|
+| discordforge.org | **Listed** in their catalog (API: 40 servers, 0 votes, 0 reviews); brought 1 join (11-29) | Vote webhook / stats API when a token is made |
+| saashub.com | **Live** at https://www.saashub.com/bypass-music-bot | — |
+| discordextremelist.xyz | Still `approved: false`; invite and website still on the old domain `music-bot.checkleaked.com` (301s to bypassmusicbot.com) | Edit links to bypassmusicbot.com once signed in |
+| voidbots.net | Page live; 6 clicks, 0 joins in 12-04..12-10 | — |
+| alternativeto.net | Still 404 (free queue) | — |
+| botlist.me, justdiscord.org, thediscordlist.com | No public page (still in review or dropped) | Check with a Discord sign-in |
+| radarcord.net | Site answers 502 | Retry |
+| infinitybots.gg | Site gone (LiteSpeed 404) | Not a candidate |
+
+The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
+on discord.com and the Developer Portal): every Discord-login list, the App Directory and DEL edits wait
+for the owner to sign in there again.
+
 Contact address for listings: **bypass@checkleaked.com** (Cloudflare Email Routing → shellixs750@gmail.com, since 2026-11-29; replaced the old Namecheap forwarding MX on checkleaked.com).
 
 ## Where to list it
