@@ -224,3 +224,64 @@ export async function resolveSong(song: SongQuery): Promise<SongMatch | null> {
     inflight.delete(key);
   }
 }
+
+/**
+ * The song a YouTube video carries, read from its title and channel: "Artist
+ * - Title" uploads split on the dash, others take the channel's name without
+ * "VEVO", " - Topic" and "Official".
+ */
+export function songFromVideoTitle(title: string, channel: string, durationSec: number | null): SongQuery {
+  const dash = title.match(/^(.+?)\s+[-–—]\s+(.+)$/);
+  if (dash) return { artist: dash[1].trim(), title: dash[2].trim(), durationSec };
+  const artist = channel
+    .replace(/\s*-\s*topic$/i, "")
+    .replace(/vevo$/i, "")
+    .replace(/\bofficial\b/gi, "")
+    .trim();
+  return { artist, title: title.trim(), durationSec };
+}
+
+/** The YouTube video id in a watch/short/youtu.be link, or null. */
+export function videoIdOf(url: string): string | null {
+  return url.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)([\w-]{11})/)?.[1] ?? null;
+}
+
+/**
+ * Like pickBest, among candidates other than `excludeIds`. A music video runs
+ * longer than the album audio (intro, outro, skits), so with the artist
+ * confirmed a length up to 90 s apart still counts.
+ */
+export function pickAlternative(song: SongQuery, candidates: Candidate[], excludeIds: ReadonlySet<string>): (Candidate & { score: number }) | null {
+  const fresh = candidates.filter((c) => !excludeIds.has(c.id));
+  const strict = pickBest(song, fresh);
+  if (strict) return strict;
+  const sameArtist = fresh.filter(
+    (c) => artistSimilarity(song.artist, c) === 1 && (!song.durationSec || !c.durationSec || Math.abs(song.durationSec - c.durationSec) <= 90)
+  );
+  return pickBest({ ...song, durationSec: null }, sameArtist);
+}
+
+/**
+ * Another upload of the same song, for when the one we have cannot be played
+ * (age-restricted, removed, private, or no way to fetch it worked). Searches
+ * YouTube Music first (album audio is rarely age-gated), then YouTube. Never
+ * throws; not cached, since the failure that brings us here is rare.
+ */
+export async function resolveAlternative(song: SongQuery, excludeIds: ReadonlySet<string>): Promise<SongMatch | null> {
+  if (!song.title.trim()) return null;
+  const query = searchTextFor(song);
+  try {
+    const music = (await withTimeout(searchYouTubeMusic(query), SEARCH_TIMEOUT_MS)) ?? [];
+    const best = pickAlternative(song, music, excludeIds);
+    if (best) return { ...best, url: `https://www.youtube.com/watch?v=${best.id}`, via: "ytmusic" };
+  } catch (error) {
+    console.warn(`[SongMatch] YouTube Music search failed for "${query}":`, (error as Error)?.message ?? error);
+  }
+  try {
+    const best = pickAlternative(song, await searchYouTubeVideos(query), excludeIds);
+    if (best) return { ...best, url: `https://www.youtube.com/watch?v=${best.id}`, via: "youtube" };
+  } catch (error) {
+    console.warn(`[SongMatch] YouTube search failed for "${query}":`, (error as Error)?.message ?? error);
+  }
+  return null;
+}

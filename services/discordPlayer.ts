@@ -19,7 +19,8 @@ import { countSessionTrack, endSession } from "./growth/nudge";
 import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
-import { resolveSong, SongQuery } from "./songMatch";
+import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
+import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { errorEvent, playedMs, trackEvent } from "./telemetry/events";
 import type { TrackEventType } from "../shared/types";
 
@@ -387,6 +388,10 @@ export class DiscordPlayerService {
         playerClient,
         highWaterMark: YTDLP_BUFFER_BYTES,
         label: track.title,
+        // Our data API fetches with its own signed-in accounts, PO tokens and
+        // proxies: the way through when YouTube blocks this box's requests.
+        remote: remoteEnabled() ? (source) => remoteAudioUrl(source) : undefined,
+        alternate: (failedUrl) => this.alternateFor(track, failedUrl),
       }) as unknown as Readable;
     };
 
@@ -1179,6 +1184,28 @@ export class DiscordPlayerService {
     console.log(
       `[SongMatch] 🎯 "${song.artist} - ${song.title}" → ${match.id} via ${match.via} (${match.durationSec ?? "?"}s vs ${song.durationSec ?? "?"}s) in ${Date.now() - started}ms`
     );
+    return match.url;
+  }
+
+  /**
+   * Another upload of `track`'s song when `failedUrl` cannot be played
+   * (age-restricted, removed, or every way to fetch it failed). The track
+   * keeps its title and cover; its URL becomes the upload that plays.
+   */
+  public async alternateFor(track: Track, failedUrl: string): Promise<string | null> {
+    const raw = (track.raw ?? {}) as Partial<BridgedSong>;
+    const durationSec = track.durationMS ? Math.round(track.durationMS / 1000) : null;
+    // Songs from Spotify & co. carry their real artist; a YouTube upload only has its title and channel.
+    const song = raw.artist ? DiscordPlayerService.songQueryOf(track) : songFromVideoTitle(track.title, track.author ?? "", durationSec);
+    const exclude = new Set([failedUrl, track.url].map(videoIdOf).filter((id): id is string => Boolean(id)));
+    const match = await resolveAlternative(song, exclude).catch(() => null);
+    if (!match) {
+      console.log(`[SongMatch] ❔ No other upload of "${song.artist} - ${song.title}"`);
+      return null;
+    }
+    track.raw = { ...(track.raw ?? {}), replacedFrom: failedUrl, replacedVia: match.via };
+    track.url = match.url;
+    console.log(`[SongMatch] 🔁 "${song.artist} - ${song.title}": ${failedUrl} → ${match.id} via ${match.via}`);
     return match.url;
   }
 

@@ -1,5 +1,5 @@
 import { spawn as nodeSpawn, type ChildProcess } from "child_process";
-import { PassThrough } from "stream";
+import { PassThrough, Readable } from "stream";
 
 /**
  * yt-dlp audio streaming for the player.
@@ -31,6 +31,18 @@ export interface YtDlpStreamOptions {
   /** Memory between yt-dlp and FFmpeg (see YTDLP_BUFFER_BYTES in discordPlayer). */
   highWaterMark: number;
   label?: string;
+  /**
+   * The address of the song's audio fetched elsewhere (services/youtubeRemote:
+   * our data API, with its account pool and proxies). Tried after the fast
+   * local run fails, before yt-dlp's slow defaults.
+   */
+  remote?: (source: string) => Promise<string>;
+  /**
+   * Another upload of the same song when this one cannot be played at all
+   * (age-restricted, removed, private) or every way to fetch it failed; null
+   * when there is none. Its URL goes through the same attempts, once.
+   */
+  alternate?: (failedSource: string) => Promise<string | null>;
 }
 
 export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: string): string[] {
@@ -57,6 +69,39 @@ export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: st
 export function ytdlpAttempts(url: string, cookies: boolean, playerClient?: string): string[][] {
   const plain = ytdlpStreamArgs(url, cookies);
   return playerClient ? [ytdlpStreamArgs(url, cookies, playerClient), plain] : [plain];
+}
+
+/** One way to get a song's audio. */
+export type Attempt =
+  | { kind: "ytdlp"; args: string[]; source: string }
+  | { kind: "remote"; source: string }
+  | { kind: "alternate"; source: string };
+
+/**
+ * Every way to get `source`, in order: the fast local yt-dlp run (~2 s), the
+ * data API (~0.5-6 s, other accounts and IPs), yt-dlp's slow defaults
+ * (8-19 s), then another upload of the same song. Without a fast client set
+ * the local run is the defaults one, and it goes first.
+ */
+export function planAttempts(source: string, opts: Pick<YtDlpStreamOptions, "cookies" | "playerClient" | "remote" | "alternate">): Attempt[] {
+  const [first, ...rest] = ytdlpAttempts(source, opts.cookies, opts.playerClient).map((args): Attempt => ({ kind: "ytdlp", args, source }));
+  return [
+    first,
+    ...(opts.remote ? [{ kind: "remote", source } as Attempt] : []),
+    ...rest,
+    ...(opts.alternate ? [{ kind: "alternate", source } as Attempt] : []),
+  ];
+}
+
+/**
+ * A failure no other way of fetching this video can fix: YouTube refuses
+ * the video itself (age gate, removed, private, blocked by its owner). The
+ * remaining attempts at the same video are skipped for another upload.
+ */
+export function isVideoUnplayable(message: string): boolean {
+  return /confirm your age|age[- ]restricted|AGE_RESTRICTED|inappropriate for some users|private video|video unavailable|has been removed|no longer available|account associated with this video has been terminated|copyright claim|members-only|join this channel/i.test(
+    message
+  );
 }
 
 type SpawnFn = typeof nodeSpawn;
@@ -101,63 +146,87 @@ class DownloadBuffer extends PassThrough {
 }
 
 /**
- * Start yt-dlp and return its audio as a stream at once (never wait for the
- * first byte here: discord-player connects to voice in parallel, and a wait
- * lets its connection timeout fire). Failures before the first byte move on
- * to the next attempt; failures after it end the stream with an error so the
- * player skips the track instead of playing silence.
+ * Start fetching a song and return its audio as a stream at once (never wait
+ * for the first byte here: discord-player connects to voice in parallel, and
+ * a wait lets its connection timeout fire). The attempts of planAttempts run
+ * one after the other until one gives audio; a failure after audio started
+ * ends the stream with an error so the player skips the track instead of
+ * playing silence.
  */
 export function openYtDlpStream(
   source: string | (() => Promise<string>),
   opts: YtDlpStreamOptions,
-  spawn: SpawnFn = nodeSpawn
+  spawn: SpawnFn = nodeSpawn,
+  fetchAudio: (url: string, signal: AbortSignal) => Promise<Readable> = fetchAudioStream
 ): PassThrough {
   const label = opts.label ?? (typeof source === "string" ? source : "track");
-  let attempts: string[][] = [];
-  // Buffer yt-dlp's output in memory rather than handing FFmpeg the raw OS
-  // pipe: a pipe holds ~64KB, FFmpeg's real-time reads backpressure yt-dlp,
-  // its idle HTTP connection gets dropped by YouTube and every reconnect is
-  // an audible gap. With headroom yt-dlp runs flat out and usually finishes
-  // the whole track early.
+  let attempts: Attempt[] = [];
+  // Buffer the audio in memory rather than handing FFmpeg the raw OS pipe: a
+  // pipe holds ~64KB, FFmpeg's real-time reads backpressure yt-dlp, its idle
+  // HTTP connection gets dropped by YouTube and every reconnect is an audible
+  // gap. With headroom the download runs flat out and usually finishes the
+  // whole track early.
   const buffered = new DownloadBuffer({ highWaterMark: opts.highWaterMark });
   const started = Date.now();
-  let current: ReturnType<SpawnFn> | null = null;
+  let stop: (() => void) | null = null;
   let gotBytes = false;
   let closed = false;
+  let alternated = false;
+  let firstError: Error | null = null;
 
   // The buffer is gone (its reader left, or the download failed): stop downloading too.
   buffered.on("close", () => {
     closed = true;
-    current?.kill();
+    stop?.();
   });
 
-  const run = (index: number): void => {
+  /** Move on from attempt `index` after `err`: the next useful attempt, or the end. */
+  const next = (index: number, err: Error): void => {
     if (closed) return;
-    const args = attempts[index];
+    firstError ??= err;
+    if (gotBytes) {
+      console.error(`[DiscordPlayer] ❌ Audio broke off for: ${label} — ${err.message}`);
+      buffered.fail(err);
+      return;
+    }
+    let to = index + 1;
+    // The video itself cannot be played: no other way of fetching it will do.
+    if (isVideoUnplayable(err.message)) {
+      while (to < attempts.length && attempts[to].kind !== "alternate") to++;
+    }
+    if (to < attempts.length) {
+      console.warn(`[DiscordPlayer] ↪️ ${describe(attempts[index])} failed for: ${label} — ${err.message}; trying ${describe(attempts[to])}`);
+      run(to);
+      return;
+    }
+    console.error(`[DiscordPlayer] ❌ yt-dlp failed for: ${label} — ${err.message}`);
+    buffered.fail(firstError && isVideoUnplayable(firstError.message) ? firstError : err);
+  };
+
+  /** Hand audio to the buffer; false when it is full and the producer should wait for drain. */
+  const take = (chunk: Buffer, index: number): boolean => {
+    if (!gotBytes) {
+      gotBytes = true;
+      const how = index === 0 && !alternated ? "" : ` (${alternated ? "alternate, " : ""}${describe(attempts[index])})`;
+      console.log(`[DiscordPlayer] ⏱️ First audio bytes in ${Date.now() - started}ms${how}: ${label}`);
+    }
+    return closed || buffered.write(chunk);
+  };
+
+  const runYtDlp = (index: number, args: string[]): void => {
     const proc = spawn("yt-dlp", args, { stdio: ["ignore", "pipe", "pipe"] });
-    current = proc;
+    stop = () => proc.kill();
     let stderr = "";
     let failed = false;
-
     const fail = (err: Error): void => {
       if (failed || closed) return;
       failed = true;
-      if (!gotBytes && index + 1 < attempts.length) {
-        console.warn(`[DiscordPlayer] ↪️ yt-dlp fast clients failed for: ${label} — ${err.message}; retrying with defaults`);
-        run(index + 1);
-      } else {
-        console.error(`[DiscordPlayer] ❌ yt-dlp failed for: ${label} — ${err.message}`);
-        buffered.fail(err);
-      }
+      next(index, err);
     };
 
     proc.stdout!.on("data", (chunk: Buffer) => {
-      if (!gotBytes) {
-        gotBytes = true;
-        console.log(`[DiscordPlayer] ⏱️ First audio bytes in ${Date.now() - started}ms${index > 0 ? " (fallback)" : ""}: ${label}`);
-      }
-      if (!closed && !buffered.write(chunk)) {
-        // Only reached when the 8MB headroom is full: let FFmpeg catch up.
+      if (!take(chunk, index)) {
+        // Only reached when the buffer's headroom is full: let FFmpeg catch up.
         proc.stdout!.pause();
         buffered.once("drain", () => proc.stdout!.resume());
       }
@@ -188,18 +257,87 @@ export function openYtDlpStream(
     });
   };
 
-  // A lazily matched song resolves its URL first (YouTube Music lookup, ~0.5 s).
-  if (typeof source === "string") {
-    attempts = ytdlpAttempts(source, opts.cookies, opts.playerClient);
-    run(0);
-  } else {
-    source().then(
+  const runRemote = (index: number, from: string): void => {
+    const controller = new AbortController();
+    stop = () => controller.abort();
+    let failed = false;
+    const fail = (err: Error): void => {
+      if (failed || closed) return;
+      failed = true;
+      next(index, err);
+    };
+    opts.remote!(from)
+      .then((url) => (closed ? null : fetchAudio(url, controller.signal)))
+      .then((body) => {
+        if (!body) return;
+        stop = () => {
+          controller.abort();
+          body.destroy();
+        };
+        body.on("data", (chunk: Buffer) => {
+          if (!take(chunk, index)) {
+            body.pause();
+            buffered.once("drain", () => body.resume());
+          }
+        });
+        body.on("error", (err) => fail(err));
+        body.on("end", () => {
+          if (failed || closed) return;
+          if (gotBytes) buffered.end();
+          else fail(new Error("remote audio file was empty"));
+        });
+      })
+      .catch((err: Error) => fail(err));
+  };
+
+  const runAlternate = (index: number, from: string): void => {
+    alternated = true;
+    stop = null;
+    opts.alternate!(from).then(
       (url) => {
-        attempts = ytdlpAttempts(url, opts.cookies, opts.playerClient);
-        run(0);
+        if (closed) return;
+        if (!url) {
+          next(index, firstError ?? new Error("no other upload of this song"));
+          return;
+        }
+        console.log(`[DiscordPlayer] 🔁 Playing another upload of: ${label} → ${url}`);
+        // The other upload gets every way of fetching it, but no further search.
+        attempts = [...attempts.slice(0, index + 1), ...planAttempts(url, { ...opts, alternate: undefined })];
+        run(index + 1);
       },
-      (err: Error) => buffered.fail(err)
+      (err: Error) => next(index, err)
     );
-  }
+  };
+
+  const run = (index: number): void => {
+    if (closed) return;
+    const attempt = attempts[index];
+    if (attempt.kind === "ytdlp") runYtDlp(index, attempt.args);
+    else if (attempt.kind === "remote") runRemote(index, attempt.source);
+    else runAlternate(index, attempt.source);
+  };
+
+  const begin = (url: string): void => {
+    attempts = planAttempts(url, opts);
+    run(0);
+  };
+
+  // A lazily matched song resolves its URL first (YouTube Music lookup, ~0.5 s).
+  if (typeof source === "string") begin(source);
+  else source().then(begin, (err: Error) => buffered.fail(err));
   return buffered;
+}
+
+function describe(attempt: Attempt | undefined): string {
+  if (!attempt) return "nothing";
+  if (attempt.kind === "remote") return "remote download";
+  if (attempt.kind === "alternate") return "another upload";
+  return attempt.args.includes("--extractor-args") ? "yt-dlp fast clients" : "yt-dlp defaults";
+}
+
+/** GET an audio file as a Node stream (the data API's stored copy of a song). */
+export async function fetchAudioStream(url: string, signal: AbortSignal): Promise<Readable> {
+  const response = await fetch(url, { signal, headers: { "User-Agent": "BypassMusicBot" } });
+  if (!response.ok || !response.body) throw new Error(`remote audio answered HTTP ${response.status}`);
+  return Readable.fromWeb(response.body as import("stream/web").ReadableStream);
 }

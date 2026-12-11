@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Candidate, coreTitle, normalize, pickBest, scoreCandidate, searchTextFor, SongQuery } from "../../services/songMatch";
+import { Candidate, coreTitle, normalize, pickAlternative, pickBest, scoreCandidate, searchTextFor, songFromVideoTitle, SongQuery, videoIdOf } from "../../services/songMatch";
 
 const cand = (id: string, title: string, artists: string[], durationSec: number | null): Candidate => ({ id, title, artists, durationSec, thumbnail: null });
 
@@ -62,5 +62,32 @@ describe("pickBest", () => {
 describe("searchTextFor", () => {
   it("searches artist + core title", () => {
     expect(searchTextFor({ title: "Otis (feat. Otis Redding)", artist: "JAY-Z, Kanye West", durationSec: 179 })).toBe("JAY-Z, Kanye West otis");
+  });
+});
+
+describe("another upload of a song", () => {
+  it("reads artist and title from a YouTube upload", () => {
+    expect(songFromVideoTitle("Cardi B - WAP feat. Megan Thee Stallion [Official Music Video]", "Cardi B", 266)).toEqual({
+      artist: "Cardi B",
+      title: "WAP feat. Megan Thee Stallion [Official Music Video]",
+      durationSec: 266,
+    });
+    expect(songFromVideoTitle("Hello", "AdeleVEVO", 367).artist).toBe("Adele");
+    expect(songFromVideoTitle("Hello", "Adele - Topic", 295).artist).toBe("Adele");
+  });
+
+  it("finds the video id in any YouTube link", () => {
+    expect(videoIdOf("https://www.youtube.com/watch?v=Tq92D6wQ1mg&list=x")).toBe("Tq92D6wQ1mg");
+    expect(videoIdOf("https://youtu.be/6kLq3WMV1nU")).toBe("6kLq3WMV1nU");
+    expect(videoIdOf("ytsearch1:Artist - Song")).toBeNull();
+  });
+
+  it("never returns the failed upload, and lets the artist vouch for a longer music video", () => {
+    const song: SongQuery = { title: "WAP", artist: "Cardi B", durationSec: 266 };
+    const failed = cand("aaaaaaaaaaa", "WAP (feat. Megan Thee Stallion)", ["Cardi B"], 266);
+    const audio = cand("bbbbbbbbbbb", "WAP (feat. Megan Thee Stallion)", ["Cardi B", "Megan Thee Stallion"], 188);
+    expect(pickAlternative(song, [failed, audio], new Set(["aaaaaaaaaaa"]))?.id).toBe("bbbbbbbbbbb");
+    const cover = cand("ccccccccccc", "WAP", ["Some Cover Band"], 230);
+    expect(pickAlternative(song, [failed, cover], new Set(["aaaaaaaaaaa"]))).toBeNull();
   });
 });
