@@ -1,0 +1,84 @@
+name: Deploy to production
+
+# music is the production branch: every push is tested here, then deployed to
+# box83 (Docker, /root/music-bot) over SSH. The deploy key on box83 can only run
+# scripts/deploy/music-bot-deploy, which fast-forwards the checkout and
+# rebuilds the services whose image inputs changed (scripts/deploy/remote-deploy.sh).
+#
+# Secrets: BOX83_SSH_KEY (private deploy key), BOX83_HOST, BOX83_KNOWN_HOSTS.
+# GitHub-hosted runner on purpose: the repository is public, and a self-hosted
+# runner on the production host would run code from forks' pull requests.
+on:
+  push:
+    branches: [music]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.impeccable/**'
+  workflow_dispatch:
+    inputs:
+      rebuild_all:
+        description: Rebuild every service, not only the changed ones
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-box83
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            dashboard/package-lock.json
+
+      - name: Install
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund --prefix dashboard
+
+      - name: Bot unit tests
+        run: npm test
+
+      - name: Dashboard tests
+        run: npm test --prefix dashboard
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: production
+    steps:
+      - name: Deploy on box83
+        env:
+          SSH_KEY: ${{ secrets.BOX83_SSH_KEY }}
+          HOST: ${{ secrets.BOX83_HOST }}
+          KNOWN_HOSTS: ${{ secrets.BOX83_KNOWN_HOSTS }}
+          MODE: ${{ inputs.rebuild_all && 'all' || '' }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The key's forced command reads "<sha> [all]" from the requested command.
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 "root@${HOST}" "${GITHUB_SHA} ${MODE}"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

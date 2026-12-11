@@ -1,0 +1,21 @@
+#!/bin/sh
+#
+# Forced command of the CI deploy key on box83, installed as
+# /usr/local/sbin/music-bot-deploy (root:root, 0755). authorized_keys line:
+#
+#   restrict,command="/usr/local/sbin/music-bot-deploy" ssh-ed25519 AAAA... music-bot-ci
+#
+# Kept deliberately tiny and stable: it only fetches origin/music and runs a
+# copy of scripts/deploy/remote-deploy.sh from that commit. Whatever the client
+# asked to run arrives in SSH_ORIGINAL_COMMAND and is passed on as arguments
+# ("<sha> [all]"); remote-deploy.sh validates them. Change the deploy logic in
+# remote-deploy.sh, not here; if this file changes, reinstall it by hand.
+
+set -eu
+cd /root/music-bot
+git fetch -q origin music
+script="$(mktemp /tmp/music-bot-deploy.XXXXXX)"
+trap 'rm -f "$script"' EXIT
+git show origin/music:scripts/deploy/remote-deploy.sh >"$script"
+# shellcheck disable=SC2086  # word-splitting the client's "<sha> [all]" is intended
+bash "$script" ${SSH_ORIGINAL_COMMAND:-}

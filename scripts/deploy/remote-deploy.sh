@@ -1,0 +1,129 @@
+#!/usr/bin/env bash
+#
+# Production deploy of music-bot on box83, run by CI (.github/workflows/deploy.yml).
+#
+# CI connects with a dedicated key whose forced command is the wrapper
+# scripts/deploy/music-bot-deploy (installed as /usr/local/sbin/music-bot-deploy).
+# The wrapper fetches origin/music and runs a COPY of this file taken from that
+# commit, so the logic is versioned and a running deploy never reads a script
+# that `git merge` is rewriting under it.
+#
+# Usage (by the wrapper): remote-deploy.sh [<sha>] [all]
+#   <sha>  the commit CI tested; must be origin/music or an ancestor of it.
+#   all    rebuild every service, not only the ones whose inputs changed.
+#
+# What it does:
+#   1. fast-forwards /root/music-bot to origin/music (refuses on local edits);
+#   2. picks the services whose image inputs changed since the last good deploy;
+#   3. builds them first (a failed build leaves the running containers alone),
+#      then recreates them;
+#   4. checks they are healthy, records the deployed commit, prunes images.
+
+set -euo pipefail
+
+REPO=/root/music-bot
+STATE_DIR=/var/lib/music-bot-deploy
+LAST_OK="$STATE_DIR/last-ok"
+BOTS=(bot bot-2 bot-3 bot-4)
+
+WANT="${1:-}"
+MODE="${2:-}"
+
+log() { printf '[deploy] %s\n' "$*"; }
+fail() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
+
+[[ -z "$WANT" || "$WANT" =~ ^[0-9a-f]{40}$ ]] || fail "expected a 40-char commit sha, got '$WANT'"
+[[ -z "$MODE" || "$MODE" == all ]] || fail "unknown mode '$MODE'"
+
+# One deploy at a time; a second push waits for the first instead of racing it.
+mkdir -p "$STATE_DIR"
+exec 9>/var/lock/music-bot-deploy.lock
+flock -w 1200 9 || fail "another deploy held the lock for 20 minutes"
+
+cd "$REPO"
+[[ "$(git rev-parse --abbrev-ref HEAD)" == music ]] || fail "$REPO is not on branch music"
+if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
+  git status --short --untracked-files=no >&2
+  fail "tracked files are modified on the host; commit them to music instead of editing production"
+fi
+
+git fetch -q origin music
+TARGET="$(git rev-parse origin/music)"
+if [[ -n "$WANT" && "$WANT" != "$TARGET" ]]; then
+  git merge-base --is-ancestor "$WANT" "$TARGET" || fail "$WANT is not on origin/music"
+  log "music moved on to $TARGET since CI started; deploying that (its own run will find nothing left to do)"
+fi
+
+BEFORE="$(git rev-parse HEAD)"
+git merge -q --ff-only "$TARGET" || fail "cannot fast-forward $BEFORE to $TARGET"
+NOW="$(git rev-parse HEAD)"
+
+# Compare against the last commit that deployed cleanly, so a deploy that failed
+# half-way is retried in full by the next run.
+BASE="$BEFORE"
+if [[ -s "$LAST_OK" ]] && git cat-file -e "$(cat "$LAST_OK")^{commit}" 2>/dev/null; then
+  BASE="$(cat "$LAST_OK")"
+fi
+log "running $BASE, deploying $NOW"
+
+CHANGED="$(git diff --name-only "$BASE" "$NOW" || true)"
+
+# Image inputs, from Dockerfile and Dockerfile.dashboard (plus compose, which both use).
+BOT_INPUTS='^(package(-lock)?\.json|tsconfig\.json|index\.ts|Dockerfile|docker-compose\.yml|docker-entrypoint\.sh|update-ytdlp\.sh|(commands|contextMenus|interfaces|locales|models|services|shared|structs|utils)/)'
+DASH_INPUTS='^(dashboard/|shared/|Dockerfile\.dashboard|docker-compose\.yml)'
+
+SERVICES=()
+if [[ "$MODE" == all ]] || grep -qE "$BOT_INPUTS" <<<"$CHANGED"; then SERVICES+=("${BOTS[@]}"); fi
+if [[ "$MODE" == all ]] || grep -qE "$DASH_INPUTS" <<<"$CHANGED"; then SERVICES+=(dashboard); fi
+
+if [[ ${#SERVICES[@]} -eq 0 ]]; then
+  log "no image inputs changed; nothing to rebuild"
+  echo "$NOW" >"$LAST_OK"
+  exit 0
+fi
+log "services: ${SERVICES[*]}"
+
+df -h / | tail -1 | awk '{ print "[deploy] disk / " $5 " used, " $4 " free" }'
+
+# Build first: if it fails, the old containers keep serving.
+export COMPOSE_BAKE=false
+docker compose --profile fleet build "${SERVICES[@]}"
+docker compose --profile fleet up -d --no-build "${SERVICES[@]}"
+
+healthy=1
+if [[ " ${SERVICES[*]} " == *" dashboard "* ]]; then
+  ok=0
+  for _ in $(seq 1 45); do
+    code="$(curl -s -o /dev/null -m 5 -w '%{http_code}' http://127.0.0.1:4123/ || true)"
+    if [[ "$code" == 200 ]]; then ok=1; break; fi
+    sleep 2
+  done
+  if [[ $ok == 1 ]]; then log "dashboard answers 200"; else
+    healthy=0
+    log "dashboard did not answer 200 (last: ${code:-none})"
+    docker logs --tail 40 music-bot-dashboard 2>&1 || true
+  fi
+fi
+
+if [[ " ${SERVICES[*]} " == *" bot "* ]]; then
+  sleep 25
+  for c in music-bot music-bot-2 music-bot-3 music-bot-4; do
+    state="$(docker inspect -f '{{.State.Running}} {{.RestartCount}}' "$c" 2>/dev/null || echo 'missing 0')"
+    if [[ "$state" != "true 0" ]] || docker logs --since 2m "$c" 2>&1 | grep -q "Cannot find module"; then
+      healthy=0
+      log "$c unhealthy (running restarts: $state)"
+      docker logs --tail 30 "$c" 2>&1 || true
+    else
+      log "$c running"
+    fi
+  done
+fi
+
+[[ $healthy == 1 ]] || fail "deployed $NOW but a service is unhealthy; see the logs above"
+
+echo "$NOW" >"$LAST_OK"
+# Repeated builds filled the disk once (2026-11-28): keep only what runs.
+docker image prune -f >/dev/null
+docker builder prune -f --filter until=72h >/dev/null || true
+df -h / | tail -1 | awk '{ print "[deploy] disk / " $5 " used after prune" }'
+log "deployed $NOW"
