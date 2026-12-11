@@ -114,7 +114,7 @@ Ownership checks on these sites read a code from the app's Description (About Me
 |---|---|---|
 | discordforge.org | **Listed** in their catalog (API: 40 servers, 0 votes, 0 reviews); brought 1 join (11-29) | Vote webhook / stats API when a token is made |
 | saashub.com | **Live** at https://www.saashub.com/bypass-music-bot | — |
-| discordextremelist.xyz | Still `approved: false`; invite and website still on the old domain `music-bot.checkleaked.com` (301s to bypassmusicbot.com) | Edit links to bypassmusicbot.com once signed in |
+| discordextremelist.xyz | Still `approved: false`. Links moved to bypassmusicbot.com on 12-11 (invite `?ref=del`, website `utm_source=del`, privacy, long description), from the servidor Chrome; the public page shows no old-domain link | Wait for approval |
 | voidbots.net | Page live; 6 clicks, 0 joins in 12-04..12-10 | — |
 | alternativeto.net | Still 404 (free queue) | — |
 | botlist.me, justdiscord.org, thediscordlist.com | No public page (still in review or dropped) | Check with a Discord sign-in |
@@ -122,8 +122,11 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | infinitybots.gg | Site gone (LiteSpeed 404) | Not a candidate |
 
 The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
-on discord.com and the Developer Portal): every Discord-login list, the App Directory and DEL edits wait
-for the owner to sign in there again.
+on discord.com and the Developer Portal). **The servidor Chrome is signed in to Discord as deadair3729**
+(checked 12-11): use it (`chrome-servidor` MCP, one tab, close it after) for Discord-login lists.
+discord.me (`/bot/add`) authorizes through Discord there, then Cloudflare shows a "verify you are human"
+checkbox that automation must not solve: the owner submits it by hand (music category, invite
+`?ref=discordme`), like Disboard.
 
 Contact address for listings: **bypass@checkleaked.com** (Cloudflare Email Routing → shellixs750@gmail.com, since 2026-11-29; replaced the old Namecheap forwarding MX on checkleaked.com).
 
