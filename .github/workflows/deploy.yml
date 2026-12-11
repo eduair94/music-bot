@@ -63,6 +63,16 @@ jobs:
     timeout-minutes: 40
     environment: production
     steps:
+      # box83's SSH is reachable from GitHub-hosted runners only over the tailnet;
+      # BOX83_HOST holds its tailnet address.
+      - name: Join the tailnet (box83 SSH is reachable only there)
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: 100.75.115.105
+
       - name: Deploy on box83
         env:
           SSH_KEY: ${{ secrets.BOX83_SSH_KEY }}
