@@ -1,10 +1,13 @@
 /*
- * Tailwind utilities for the whole app, signed-in pages included. globals.css
+ * Tailwind utilities for the whole app, signed-in pages included. site.css
  * (loaded everywhere) skips the dashboard-only folders so the public site stays
  * light; the dashboard, admin, insights and login layouts import this file to
- * get every utility those pages use. `@reference` brings in globals.css's theme
- * and custom utilities without emitting its CSS a second time.
+ * get every utility those pages use. The references bring in Tailwind's and
+ * globals.css's theme and custom utilities without emitting their CSS a second
+ * time, and this file scans every source: it must not reference site.css, whose
+ * `@source not` lines would come along and drop the signed-in utilities.
  */
+@reference "tailwindcss";
 @reference "./globals.css";
 
 @import "tailwindcss/utilities.css" layer(utilities);

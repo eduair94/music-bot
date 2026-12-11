@@ -1,0 +1,23 @@
+/*
+ * Tailwind entry for every page (imported by the root layout).
+ *
+ * Utilities here are generated only from code the public site can render. The
+ * signed-in app (Clash Finder dashboard, admin, insights, login, onboarding tours)
+ * gets the rest from app/dashboard.css, imported by its route-group layouts, so
+ * marketing pages don't download ~60 KB of dashboard-only CSS before the first paint.
+ *
+ * The `@source not` lines live here, not in globals.css: dashboard.css references
+ * globals.css for the theme, and a reference carries its `@source` lines with it.
+ */
+@import "tailwindcss";
+
+@source not "../components/fest";
+@source not "../components/admin";
+@source not "../components/insights";
+@source not "../components/onboarding";
+@source not "../components/auth";
+@source not "./(dashboard)";
+@source not "./(insights)";
+@source not "./(auth)";
+
+@import "./globals.css";

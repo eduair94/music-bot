@@ -1,19 +1,9 @@
-@import "tailwindcss";
-
 /*
- * Utilities here are generated only from code the public site can render. The
- * signed-in app (Clash Finder dashboard, admin, insights, login, onboarding tours)
- * gets the rest from app/dashboard.css, imported by its route-group layouts, so
- * marketing pages don't download ~60 KB of dashboard-only CSS before the first paint.
+ * Theme, custom utilities and global styles for every page. Not a Tailwind entry
+ * on its own: app/site.css imports Tailwind, scopes its source scan, then imports
+ * this file; app/dashboard.css references it for the theme. Keep `@import
+ * "tailwindcss"` and `@source` lines out of here, or dashboard.css inherits them.
  */
-@source not "../components/fest";
-@source not "../components/admin";
-@source not "../components/insights";
-@source not "../components/onboarding";
-@source not "../components/auth";
-@source not "./(dashboard)";
-@source not "./(insights)";
-@source not "./(auth)";
 
 /* ────────────────────────────────────────────────────────────
    BYPASS — Studio Console design system

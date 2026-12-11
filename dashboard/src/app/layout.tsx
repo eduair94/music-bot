@@ -1,6 +1,6 @@
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
+import "./site.css";
 
 /**
  * Every page lives under app/[locale], whose layout renders <html lang dir>, the
