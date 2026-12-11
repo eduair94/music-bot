@@ -540,7 +540,7 @@ function StageColumn({
         style={{ top: endTop + 4, height: QUEUE_END_PX, borderColor: s.color }}
       >
         <div className="flex items-center gap-2">
-          <p className="clock text-[34px] leading-none" style={{ color: s.color === "#f5b700" ? "#9a7300" : s.color }}>
+          <p className="clock text-[34px] leading-none" style={{ color: s.text }}>
             {fmt.clock(cursor)}
           </p>
           <Button size="sm" variant="outline" className="ml-auto" onClick={() => openAdd(inst.instance)}>

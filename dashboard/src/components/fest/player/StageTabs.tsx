@@ -98,7 +98,7 @@ export function StageTabs({
             <span className="min-w-0">
               <span className={cx("bill block truncate text-[21px] leading-none", !i.inGuild && "text-ink-3")}>{i.name}</span>
               <span className={cx("mt-1 flex items-center gap-1 text-[12.5px] font-semibold", active ? "text-ink-2" : "text-ink-3")}>
-                {live ? <Volume2 size={13} className="shrink-0" style={{ color: s.color === "#f5b700" ? "#9a7300" : s.color }} aria-hidden /> : null}
+                {live ? <Volume2 size={13} className="shrink-0" style={{ color: s.text }} aria-hidden /> : null}
                 <span className="max-w-[9rem] truncate">{"channel" in w ? w.channel : t(`status.${w.key}`)}</span>
                 {yours ? (
                   <>

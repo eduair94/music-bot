@@ -51,7 +51,7 @@ typography:
     fontSize: "34px"
     fontWeight: 700
     lineHeight: 1
-    fontVariation: "'wdth' 75"
+    fontVariation: "'wdth' 74"
     fontFeature: "'tnum' 1"
   body:
     fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
@@ -138,7 +138,7 @@ components:
 
 # Design System: Bypass Dashboard and Site
 
-Scope: this system covers the signed-in dashboard (`dashboard/src/app/[locale]/(dashboard)/**`, `[locale]/(auth)/login`), scoped in code under the `.fest` wrapper, and the public site (`[locale]/(landing)/**` and the 404), which prints on the same bill under `.fest.site` (see Layout > Public Site). The owner console (`/admin`) sits inside the dashboard's `.fest` and wraps itself in `.site`, so its studio-token components print on the bill too; its chart and status colours come from `CHART` in `components/admin/ui.tsx` (3:1 on stock). Only `/insights` keeps the older studio-console tokens (coal/amber), in its own layout. Do not mix the two vocabularies on one screen.
+Scope: this system covers the signed-in dashboard (`dashboard/src/app/[locale]/(dashboard)/**`, `dashboard/src/app/[locale]/(auth)/login`), scoped in code under the `.fest` wrapper, and the public site (`dashboard/src/app/[locale]/(landing)/**` and the 404), which prints on the same bill under `.fest.site` (see Layout > Public Site). The owner console (`/admin`) sits inside the dashboard's `.fest` and wraps itself in `.site`, so its studio-token components print on the bill too; its chart and status colours come from `CHART` in `dashboard/src/components/admin/ui.tsx` (3:1 on stock). Only `/insights` keeps the older studio-console tokens (coal/amber), in its own layout. Do not mix the two vocabularies on one screen.
 
 ## Overview
 
@@ -190,8 +190,8 @@ Assigned per bot instance in `dashboard/src/lib/dash/stages.ts`, each with an "o
 
 ## Typography
 
-**Display Font:** Anybody, self-hosted through next/font/local in `dashboard/src/app/fonts/bill.ts` (slimmed by `scripts/slim-fonts.py`: Latin-1, wght 700-800, width pinned at 74), with Arial Narrow, sans-serif
-**Body Font:** Public Sans, same file (wght 400-700), with ui-sans-serif, system-ui, sans-serif. Both use `display: optional`, are preloaded from `[locale]/layout.tsx`, and serve the dashboard and the public site alike (~38 KB together).
+**Display Font:** Anybody, self-hosted through next/font/local in `dashboard/src/app/fonts/bill.ts` (slimmed by `dashboard/scripts/slim-fonts.py`: Latin-1, wght 700-800, width pinned at 74), with Arial Narrow, sans-serif
+**Body Font:** Public Sans, same file (wght 400-700), with ui-sans-serif, system-ui, sans-serif. Both use `display: optional`, are preloaded from `dashboard/src/app/[locale]/layout.tsx`, and serve the dashboard and the public site alike (~38 KB together).
 
 **Character:** Condensed heavy grotesque caps that look set for a festival poster, paired with a plain, legible public-sector sans for everything you read or operate. Tabular numerals are on globally inside the dashboard; the public site resets them to proportional and keeps them on `.clock` numerals.
 
@@ -199,7 +199,7 @@ Assigned per bot instance in `dashboard/src/lib/dash/stages.ts`, each with an "o
 - **Display** (800, 56px mobile / 64px desktop, 0.92): page titles such as FLEET and PERMISSIONS. Condensed (wdth 74), caps.
 - **Headline** (800, 40px, 0.92): stage names at the top of each column, major section heads (WHO CAN DO WHAT, CHECK A MEMBER).
 - **Title** (800, 20-28px, 0.92): set titles inside blocks, sub-sections, card heads (ON THE BENCH).
-- **Clock** (700, 17-34px, tabular, wdth 75): start times, remaining time, queue-end times, the big stat numbers on the strip.
+- **Clock** (700, 17-34px, tabular, wdth 74): start times, remaining time, queue-end times, the big stat numbers on the strip.
 - **Body** (400-600, 15px / 14px): row labels, descriptions, button text (600). Long text capped at 52-68ch.
 - **Body small** (400, 13px): hints under field labels, metadata lines (artist, duration, requester).
 - **Label** (600-700, 11.5-12px, 0.06em, caps): table column headers and short status verdicts (ALLOWED / BLOCKED, LIVE) only.
@@ -215,19 +215,19 @@ The signature layout is the timetable: a narrow left time axis, then one column 
 
 Pages open with a title row: display-size page title, a one-line status summary in body text beside it, and actions right-aligned. Settings and permission screens use a two-zone grid: a main column of ruled rows (label and hint left, control right, `minmax(0,1fr) / 18rem`) and a side panel on wide screens.
 
-The top bar holds the wordmark, server switcher, section tabs, search and user, and is closed by a 2px ink rule. Below lg it splits into a compact bar plus a section row: on a server, one full-width switcher naming the current section that opens the full list over the page (`SectionSwitcher` in `components/fest/TopBar.tsx`); elsewhere, a 2- or 4-column grid of tabs. Nothing scrolls sideways; the timetable collapses to stacked stage sections, each keeping its colour rule, now-playing block and a "Next / queued / ends" line.
+The top bar holds the wordmark, server switcher, section tabs, search and user, and is closed by a 2px ink rule. Below lg it splits into a compact bar plus a section row: on a server, one full-width switcher naming the current section that opens the full list over the page (`SectionSwitcher` in `dashboard/src/components/fest/TopBar.tsx`); elsewhere, a 2- or 4-column grid of tabs. Nothing scrolls sideways; the timetable collapses to stacked stage sections, each keeping its colour rule, now-playing block and a "Next / queued / ends" line.
 
 Spacing runs on a 4px base: 6-8px between inline elements, 12-16px between related blocks, 24px page gutters on desktop (16px on mobile). Breakpoints are Tailwind defaults (sm 640, md 768, lg 1024, xl 1280).
 
 ### Public Site
-The landing layout wraps every public page in `fest site` (`[locale]/(landing)/layout.tsx`; `components/common/NotFoundView.tsx` uses the same pair). `.site` in `dashboard/src/app/globals.css` re-points the studio tokens the marketing pages were written against: coal to stock, panel to paper, panel-raised to stock-deep, line to rule, line-strong to rule-absent (3:1 control edges), cream to ink, dune to ink-2, dust to #5f5a51, amber to ink (so `bg-amber text-coal` prints as an ink button), signal to #17733f (stage green darkened to 4.5:1), clip to NOW red. The old display and body faces resolve to Anybody and Public Sans, radii collapse to 4px (6px at 3xl), old `.font-display` headings print as bill caps, `console-panel` becomes paper with a 1px ink border, `console-label` becomes a sentence-case label, and LEDs and rasters lose their glow and texture.
+The landing layout wraps every public page in `fest site` (`dashboard/src/app/[locale]/(landing)/layout.tsx`; `dashboard/src/components/common/NotFoundView.tsx` uses the same pair). `.site` in `dashboard/src/app/globals.css` re-points the studio tokens the marketing pages were written against: coal to stock, panel to paper, panel-raised to stock-deep, line to rule, line-strong to rule-absent (3:1 control edges), cream to ink, dune to ink-2, dust to #5f5a51, amber to ink (so `bg-amber text-coal` prints as an ink button), signal to #17733f (stage green darkened to 4.5:1), clip to NOW red. The old display and body faces resolve to Anybody and Public Sans, radii collapse to 4px (6px at 3xl), old `.font-display` headings print as bill caps, `console-panel` becomes paper with a 1px ink border, `console-label` becomes a sentence-case label, and LEDs and rasters lose their glow and texture.
 
-- **Frame:** the header, every section and the footer sit in `shell-wide` (max 92rem plus the gutter), so all edges align. The header is sticky stock with a 2px ink bottom rule; the wordmark is `FestMark` (four stage bars, `components/fest/FestMark.tsx`) plus "Bypass" in bill caps; the primary action is an ink Add-to-Discord button; on phones the nav opens as a `.fest` side drawer. The footer opens with a 2px ink rule.
+- **Frame:** the header, every section and the footer sit in `shell-wide` (max 92rem plus the gutter), so all edges align. The header is sticky stock with a 2px ink bottom rule; the wordmark is `FestMark` (four stage bars, `dashboard/src/components/fest/FestMark.tsx`) plus "Bypass" in bill caps; the primary action is an ink Add-to-Discord button; on phones the nav opens as a `.fest` side drawer. The footer opens with a 2px ink rule.
 - **Rhythm:** 8pt grid. `section-y` gives 48px per side on phones and 64px from 64rem (96/128px between stacked sections); `page-intro` opens inner pages at 40/48px (56/64px desktop). The 2px ink rule atop each `SectionHeader` does the separating: title in bill caps up to 72px across eight columns, lede in the last four.
-- **Gate (`components/landing/Hero.tsx`):** one printed offer up to 104px, the blurple Discord button as the turnstile (label in `.bill-cta`: bill face, sentence case), then three numbered signs (add, join, /play): 2px ink boxes topped by a stage-1 rule, a large inked numeral, a pictogram and a block arrow. The signs draw in once on load (`gate-rule`, `gate-arrow`, 160ms stagger) and are simply printed under reduced motion.
-- **Stages (`components/landing/Stages.tsx`):** the four free bots as cards with a 10px rule in their stage colour, name in bill caps, live state and a per-bot invite link; cards enter with `print-pull` on a 110ms stagger. An ink strip below carries live reach in clock numerals.
-- **Screen-print wear:** `.ink-print` masks display lettering and the signs' pictograms with `/dash/ink-grit.webp` (a 5 KB tile built by `dashboard/scripts/make-ink-grit.py`). Display sizes only.
-- **Tables:** `.stack-table` reflows to labelled rows below 48rem (each cell prints its `data-label`). The owner console builds its tables with `ConsoleTable` + `Row` (`components/admin/ui.tsx`), which label the cells from the headers.
+- **Gate (`dashboard/src/components/landing/Hero.tsx`):** one printed offer up to 104px, the blurple Discord button as the turnstile (label in `.bill-cta`: bill face, sentence case), then three numbered signs (add, join, /play): 2px ink boxes topped by a stage-1 rule, a large inked numeral, a pictogram and a block arrow. The signs draw in once on load (`gate-rule`, `gate-arrow`, 160ms stagger) and are simply printed under reduced motion.
+- **Stages (`dashboard/src/components/landing/Stages.tsx`):** the four free bots as cards with a 10px rule in their stage colour, name in bill caps, live state and a per-bot invite link; cards enter with `print-pull` on a 110ms stagger. An ink strip below carries live reach in clock numerals.
+- **Screen-print wear:** `.ink-print` masks display lettering and the signs' pictograms with `dashboard/public/dash/ink-grit.webp` (a 5 KB tile built by `dashboard/scripts/make-ink-grit.py`). Display sizes only.
+- **Tables:** `.stack-table` reflows to labelled rows below 48rem (each cell prints its `data-label`). The owner console builds its tables with `ConsoleTable` + `Row` (`dashboard/src/components/admin/ui.tsx`), which label the cells from the headers.
 - **Below the fold:** home sections sit in `below-fold` wrappers with a measured `--fold-h` per breakpoint, so the scrollbar and footer stay put.
 
 **The No Sideways Scroll Rule.** No public page scrolls horizontally on a phone (check 320 and 390px). Rows wrap, grids collapse, tables stack.
@@ -292,12 +292,12 @@ A full-width ink band with stock text: big clock numerals followed by small body
 Easing out `cubic-bezier(0.16, 1, 0.3, 1)`, in `cubic-bezier(0.7, 0, 0.84, 0)`. The LIVE dot pulses at 2s. All print motions collapse to 1ms and the pulse stops under `prefers-reduced-motion`.
 
 ### Imagery
-Raster art lives in `dashboard/public/dash/*.webp`: flat screen-print illustrations on stock (empty stages per stage colour, band art, crowd silhouette strip, wristbands, setlist, login bill, paper grain). Each file ships with a `.json` provenance sidecar holding its generation prompt. Art uses only the palette's flat inks with ink overprint, halftone and grain: no photography, 3D, glow, text or logos.
+Raster art lives in `dashboard/public/dash/` (WebP): flat screen-print illustrations on stock (empty stages per stage colour, band art, crowd silhouette strip, wristbands, setlist, login bill, paper grain). Each file ships with a `.json` provenance sidecar holding its generation prompt. Art uses only the palette's flat inks with ink overprint, halftone and grain: no photography, 3D, glow, text or logos.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep each bot instance on its stage colour from `stages.ts` everywhere it appears: column rule, blocks, progress, chart series, stamps.
+- **Do** keep each bot instance on its stage colour from `dashboard/src/lib/dash/stages.ts` everywhere it appears: column rule, blocks, progress, chart series, stamps.
 - **Do** use ink-black (#151515) for primary buttons and the active tab, and Public Sans 600 for their labels.
 - **Do** draw absence with a 1.5px dashed outline and played/off-air time with diagonal hatching instead of hiding it.
 - **Do** set names, titles and times in Anybody condensed caps, and use tabular numerals for every time and count.

@@ -1,13 +1,13 @@
 ---
 version: 1
 slug: "dashboard-src-app-dashboard"
-primary_target: "dashboard/src/app/(dashboard)"
+primary_target: "dashboard/src/app/[locale]/(dashboard)"
 related_targets: ["dashboard/src/components"]
 ---
 
 # Surface brief: server dashboard (Operate)
 
-Scope: the signed-in dashboard (`dashboard/src/app/(dashboard)`): servers list, server Fleet home, per-bot Player, Queue, Permissions, Settings, Activity, Collections, Premium, Profile, Help, and the login screen. Landing (`(landing)`), `/admin` and `/insights` keep their own look.
+Scope: the signed-in dashboard (`dashboard/src/app/[locale]/(dashboard)`): servers list, server Fleet home, per-bot Player, Queue, Permissions, Settings, Activity, Collections, Premium, Profile, Help, and the login screen. Landing (`[locale]/(landing)`) prints on the same bill under `.site`; `/admin` wraps itself in `.site` too; `/insights` keeps its own look.
 
 Mode: Operate. Audience: server admins (configure) and DJs (run the music) beside Discord, desktop second screen or phone. Task: see which bot plays what, where and until when; act on it inline; admins invite missing bots, set permissions and settings. Data: live playback per bot instance (SSE), queue, 30-day activity, permission rules, settings. Constraints: true claims only (PRODUCT.md); API contract `docs/plans/2026-11-27-dashboard-api.md`; i18n-ready copy; keyboard-operable transport.
 

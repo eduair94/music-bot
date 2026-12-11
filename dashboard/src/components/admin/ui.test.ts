@@ -4,12 +4,9 @@ import { describe, expect, it } from "vitest";
 import { ConsoleTable, Row } from "./ui";
 
 function render(numeric = false) {
+  const row = h(Row, { className: "row" }, h("td", null, "Guild"), h("td", null, "12"), h("td", null, "2d"));
   return renderToStaticMarkup(
-    h(
-      ConsoleTable,
-      { headers: ["Server", "Members", "Joined"], minWidth: 700, numeric },
-      h(Row, { className: "row" }, h("td", null, "Guild"), h("td", null, "12"), h("td", null, "2d")),
-    ),
+    h(ConsoleTable, { headers: ["Server", "Members", "Joined"], minWidth: 700, numeric, children: row }),
   );
 }
 

@@ -515,14 +515,14 @@
       "refersTo": "set-block",
       "description": "A song as a stage-coloured block on the timetable; height is duration.",
       "html": "<div class=\"ds-set\"><div class=\"ds-set-head\"><span class=\"ds-set-title\">Midnight City</span><span class=\"ds-set-time\">03:27</span></div><p class=\"ds-set-meta\">M83 · 4:03 · Toaster</p></div>",
-      "css": ".ds-set{width:300px;height:68px;padding:10px 12px;border-radius:3px;background:#e8402a;color:#fff;animation:ds-pull 620ms cubic-bezier(.16,1,.3,1) both}.ds-set-head{display:flex;justify-content:space-between;align-items:baseline}.ds-set-title{font:800 20px/0.92 'Anybody', 'Arial Narrow', sans-serif;font-variation-settings:'wdth' 74;text-transform:uppercase;letter-spacing:-.01em}.ds-set-time{font:700 13px 'Anybody', 'Arial Narrow', sans-serif;font-variation-settings:'wdth' 75;font-variant-numeric:tabular-nums}.ds-set-meta{margin:6px 0 0;font:600 13px 'Public Sans', ui-sans-serif, system-ui, sans-serif}.ds-set:hover{filter:brightness(.96)}@keyframes ds-pull{from{clip-path:inset(0 0 100% 0);filter:saturate(1.6) brightness(1.08)}to{clip-path:inset(0);filter:none}}"
+      "css": ".ds-set{width:300px;height:68px;padding:10px 12px;border-radius:3px;background:#e8402a;color:#fff;animation:ds-pull 620ms cubic-bezier(.16,1,.3,1) both}.ds-set-head{display:flex;justify-content:space-between;align-items:baseline}.ds-set-title{font:800 20px/0.92 'Anybody', 'Arial Narrow', sans-serif;font-variation-settings:'wdth' 74;text-transform:uppercase;letter-spacing:-.01em}.ds-set-time{font:700 13px 'Anybody', 'Arial Narrow', sans-serif;font-variation-settings:'wdth' 74;font-variant-numeric:tabular-nums}.ds-set-meta{margin:6px 0 0;font:600 13px 'Public Sans', ui-sans-serif, system-ui, sans-serif}.ds-set:hover{filter:brightness(.96)}@keyframes ds-pull{from{clip-path:inset(0 0 100% 0);filter:saturate(1.6) brightness(1.08)}to{clip-path:inset(0);filter:none}}"
     },
     {
       "name": "Queue End",
       "kind": "card",
       "description": "Dashed outline in the stage colour marking where the queue runs out.",
       "html": "<div class=\"ds-qend\"><span class=\"ds-qend-time\">03:42</span><p>Queue ends. Autoplay is off, the stage goes quiet.</p></div>",
-      "css": ".ds-qend{width:300px;padding:12px;border:1.5px dashed #2a5bd7;border-radius:3px;color:#2a5bd7;background:transparent}.ds-qend-time{font:700 30px/1 'Anybody', 'Arial Narrow', sans-serif;font-variation-settings:'wdth' 75;font-variant-numeric:tabular-nums}.ds-qend p{margin:8px 0 0;color:#3d3a35;font:400 13px 'Public Sans', ui-sans-serif, system-ui, sans-serif}"
+      "css": ".ds-qend{width:300px;padding:12px;border:1.5px dashed #2a5bd7;border-radius:3px;color:#2a5bd7;background:transparent}.ds-qend-time{font:700 30px/1 'Anybody', 'Arial Narrow', sans-serif;font-variation-settings:'wdth' 74;font-variant-numeric:tabular-nums}.ds-qend p{margin:8px 0 0;color:#3d3a35;font:400 13px 'Public Sans', ui-sans-serif, system-ui, sans-serif}"
     },
     {
       "name": "Permission Stamp",
@@ -603,7 +603,7 @@
       }
     ],
     "dos": [
-      "**Do** keep each bot instance on its stage colour from `stages.ts` everywhere it appears: column rule, blocks, progress, chart series, stamps.",
+      "**Do** keep each bot instance on its stage colour from `dashboard/src/lib/dash/stages.ts` everywhere it appears: column rule, blocks, progress, chart series, stamps.",
       "**Do** use ink-black (#151515) for primary buttons and the active tab, and Public Sans 600 for their labels.",
       "**Do** draw absence with a 1.5px dashed outline and played/off-air time with diagonal hatching instead of hiding it.",
       "**Do** set names, titles and times in Anybody condensed caps, and use tabular numerals for every time and count.",

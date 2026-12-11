@@ -95,7 +95,7 @@ export function PlayerScreen() {
           />
           <h1 className={cx("bill text-[52px] leading-[0.85] sm:text-[60px]", !inst.inGuild && "text-ink-3")}>{inst.name}</h1>
           <p className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[15px] text-ink-2">
-            {p?.isConnected ? <Volume2 size={16} className="shrink-0" style={{ color: s.color === "#f5b700" ? "#9a7300" : s.color }} aria-hidden /> : null}
+            {p?.isConnected ? <Volume2 size={16} className="shrink-0" style={{ color: s.text }} aria-hidden /> : null}
             <span>{status}</span>
             {yours ? (
               <span className="inline-flex items-center gap-1 font-semibold text-ink">
