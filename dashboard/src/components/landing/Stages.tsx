@@ -60,7 +60,7 @@ function LiveStrip({ stats }: { stats: PublicStats }) {
             prefetch={false}
             className="inline-flex min-h-11 items-center gap-2.5 text-[15px] font-semibold text-stock underline decoration-stock/50 underline-offset-4 hover:decoration-stock"
           >
-            <span className={`h-2.5 w-2.5 rounded-full ${allDown ? "bg-now" : "bg-[#5be49b]"}`} aria-hidden="true" />
+            <span className={`h-2.5 w-2.5 rounded-full ${allDown ? "bg-now" : "bg-stage-4"}`} aria-hidden="true" />
             {allDown ? t("offline") : t("liveStatus")}
           </Link>
         </li>

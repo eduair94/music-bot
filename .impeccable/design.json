@@ -583,7 +583,7 @@
       },
       {
         "name": "The Pinned Width Rule",
-        "body": "The shipped Anybody has no width axis: every bill line prints at wdth 74, and `wdth` values in `font-variation-settings` (the clock's 75, the unused `.bill-wide` at 90) change nothing. A wider banner cut would need the font rebuilt with the axis; until then there is one bill width.",
+        "body": "The shipped Anybody has no width axis: every bill line prints at wdth 74, and every `font-variation-settings` in the stylesheet names that one width. A wider banner cut would need the font rebuilt with the axis; until then there is one bill width.",
         "section": "typography"
       },
       {
@@ -619,7 +619,7 @@
       "**Don't** put shadows on printed elements; shadows belong to menus, tooltips, toasts, drawers and the save bar only, and are never hard offset blocks.",
       "**Don't** add a dark mode or neon glow, or use Discord blurple outside Discord-branded login and add-to-server buttons.",
       "**Don't** set small caps tracked labels above titles; caps micro-labels are for table column headers and verdict words only.",
-      "**Don't** bring the studio-console styling (coal/amber, glowing LEDs, rasters) into `.fest` or `.site` screens, or mix bill pieces into `/admin` or `/insights`; they keep the studio console until they are redrawn whole.",
+      "**Don't** bring the studio-console styling (coal/amber, glowing LEDs, rasters) into `.fest` or `.site` screens, or mix bill pieces into `/insights`; it keeps the studio console until it is redrawn whole.",
       "**Don't** let a public page scroll sideways on a phone, or pad sections beyond `section-y`."
     ]
   }

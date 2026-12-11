@@ -5,7 +5,7 @@ import { BarRow } from "@/components/insights/BarRow";
 import { pct, relTime } from "@/lib/admin/format";
 import type { GrowthReport } from "../../../../shared/growthReport";
 import { type ReactNode, useMemo, useState } from "react";
-import { Chip, Label, Loader, Panel, Unavailable } from "./ui";
+import { CHART, Chip, ConsoleTable, Label, Loader, Panel, Row, Unavailable } from "./ui";
 import { usePolling } from "./usePolling";
 
 /**
@@ -17,29 +17,11 @@ import { usePolling } from "./usePolling";
 const WINDOWS = [7, 30, 90] as const;
 type Series = "joins" | "clicks";
 // signal green for joins, dune for clicks (amber stays for actions and live state).
-const SERIES_ACCENT: Record<Series, string> = { joins: "#5be49b", clicks: "#a89d90" };
+const SERIES_ACCENT: Record<Series, string> = { joins: CHART.good, clicks: CHART.muted };
 
-const cell = "px-3 py-2 border-b border-line/60 whitespace-nowrap";
+const cell = "px-3 py-2 border-b border-line/60 md:whitespace-nowrap";
 const num = `${cell} stat-readout text-right`;
 
-function Table({ headers, minWidth = 640, children }: { headers: string[]; minWidth?: number; children: ReactNode }) {
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm" style={{ minWidth }}>
-        <thead>
-          <tr className="text-left">
-            {headers.map((h, i) => (
-              <th key={h} className={`console-label font-normal px-3 py-2 border-b border-line ${i > 0 ? "text-right" : ""}`}>
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  );
-}
 
 function Stat({ label, value, sub }: { label: string; value: string; sub?: string }) {
   return (
@@ -154,15 +136,15 @@ export function GrowthPanel() {
         {data.funnel.length === 0 ? (
           <p className="p-4 text-xs text-dust font-mono">No clicks or joins in this window.</p>
         ) : (
-          <Table headers={["Source", "Clicks", "Joins", "Join rate", "Played", "Installed", "Removed", "To 1st song"]} minWidth={760}>
+          <ConsoleTable headers={["Source", "Clicks", "Joins", "Join rate", "Played", "Installed", "Removed", "To 1st song"]} minWidth={760} numeric>
             {data.funnel.map((f) => (
-              <tr key={f.ref}>
+              <Row key={f.ref}>
                 <td className={cell}>
                   <div className="text-cream">{f.label}</div>
                   <div className="flex items-center gap-2 mt-1">
                     <span className="font-mono text-[11px] text-dust w-28 truncate">{f.ref}</span>
                     <div className="w-24">
-                      <BarRow value={f.joins} max={funnelMax} accent="#5be49b" />
+                      <BarRow value={f.joins} max={funnelMax} accent={CHART.good} />
                     </div>
                   </div>
                 </td>
@@ -175,9 +157,9 @@ export function GrowthPanel() {
                 <td className={num}>{f.installed}</td>
                 <td className={`${num} ${f.removed ? "text-clip" : ""}`}>{f.removed}</td>
                 <td className={num}>{hours(f.medianHoursToFirstPlay)}</td>
-              </tr>
+              </Row>
             ))}
-            <tr>
+            <Row>
               <td className={`${cell} console-label`}>{t.label}</td>
               <td className={num}>{t.clicks}</td>
               <td className={`${num} text-cream`}>{t.joins}</td>
@@ -186,8 +168,8 @@ export function GrowthPanel() {
               <td className={num}>{t.installed}</td>
               <td className={num}>{t.removed}</td>
               <td className={num}>{hours(t.medianHoursToFirstPlay)}</td>
-            </tr>
-          </Table>
+            </Row>
+          </ConsoleTable>
         )}
       </Panel>
 
@@ -197,9 +179,9 @@ export function GrowthPanel() {
             <Label>Website buttons · {data.days}d</Label>
             <Label>which button turns visits into servers</Label>
           </div>
-          <Table headers={["Button", "Clicks", "Joins", "Join rate", "Played"]} minWidth={520}>
+          <ConsoleTable headers={["Button", "Clicks", "Joins", "Join rate", "Played"]} minWidth={520} numeric>
             {data.placements.map((p) => (
-              <tr key={p.placement}>
+              <Row key={p.placement}>
                 <td className={cell}>
                   <div className="text-cream">{p.label}</div>
                   <div className="font-mono text-[11px] text-dust">{p.placement}</div>
@@ -208,9 +190,9 @@ export function GrowthPanel() {
                 <td className={`${num} text-cream`}>{p.joins}</td>
                 <td className={num}>{pct(p.joinRate)}</td>
                 <td className={num}>{p.activated}</td>
-              </tr>
+              </Row>
             ))}
-          </Table>
+          </ConsoleTable>
         </Panel>
       )}
 
@@ -222,9 +204,9 @@ export function GrowthPanel() {
           {data.recent.length === 0 ? (
             <p className="p-4 text-xs text-dust font-mono">No tracked joins in this window.</p>
           ) : (
-            <Table headers={["Server", "Source", "Joined", "Status"]} minWidth={560}>
+            <ConsoleTable headers={["Server", "Source", "Joined", "Status"]} minWidth={560} numeric>
               {data.recent.map((r) => (
-                <tr key={`${r.guildId}-${r.joinedAt}`}>
+                <Row key={`${r.guildId}-${r.joinedAt}`}>
                   <td className={cell}>
                     <div className="text-cream truncate max-w-[220px]">{r.name}</div>
                     <div className="font-mono text-[11px] text-dust">
@@ -245,9 +227,9 @@ export function GrowthPanel() {
                       <Chip>no song yet</Chip>
                     )}
                   </td>
-                </tr>
+                </Row>
               ))}
-            </Table>
+            </ConsoleTable>
           )}
         </Panel>
 
@@ -259,17 +241,17 @@ export function GrowthPanel() {
           {data.topReferrers.length === 0 ? (
             <p className="p-4 text-xs text-dust font-mono">No referral joins yet. Every /invite link is personal.</p>
           ) : (
-            <Table headers={["Discord id", "Servers", "Installed", "Played", "Rewarded"]} minWidth={420}>
+            <ConsoleTable headers={["Discord id", "Servers", "Installed", "Played", "Rewarded"]} minWidth={420} numeric>
               {data.topReferrers.map((r) => (
-                <tr key={r.userId}>
+                <Row key={r.userId}>
                   <td className={`${cell} font-mono text-xs text-cream`}>{r.userId}</td>
                   <td className={num}>{r.servers}</td>
                   <td className={num}>{r.installed}</td>
                   <td className={num}>{r.activated}</td>
                   <td className={num}>{r.rewarded}</td>
-                </tr>
+                </Row>
               ))}
-            </Table>
+            </ConsoleTable>
           )}
         </Panel>
       </div>

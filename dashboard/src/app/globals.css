@@ -505,17 +505,12 @@ body:has(.fest) {
   line-height: 0.92;
 }
 
-.bill-wide {
-  font-family: var(--font-anybody), "Arial Narrow", sans-serif;
-  font-variation-settings: "wdth" 90;
-  font-weight: 800;
-  text-transform: uppercase;
-}
-
-/* Times on the clock: condensed, tabular, never wobbling. */
+/* Times on the clock: condensed, tabular, never wobbling. The shipped Anybody
+   has no width axis (pinned at 74 by scripts/slim-fonts.py), so every bill
+   line names that one width. */
 .clock {
   font-family: var(--font-anybody), "Arial Narrow", sans-serif;
-  font-variation-settings: "wdth" 75;
+  font-variation-settings: "wdth" 74;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -758,7 +753,7 @@ body:has(.fest) {
 
 .site .stat-readout {
   font-family: var(--font-anybody), "Arial Narrow", sans-serif;
-  font-variation-settings: "wdth" 75;
+  font-variation-settings: "wdth" 74;
   font-weight: 800;
   letter-spacing: 0;
 }
@@ -865,8 +860,12 @@ body:has(.fest) {
     width: 100%;
   }
   .stack-table tr {
-    padding: 0.75rem 0;
+    padding: 0.75rem var(--stack-pad-x, 0);
     border-bottom: 1px solid var(--color-rule);
+  }
+  /* Owner console tables sit flush in their panels: give the cards an inset. */
+  .console-stack {
+    --stack-pad-x: 0.75rem;
   }
   .stack-table td,
   .stack-table th[scope="row"] {

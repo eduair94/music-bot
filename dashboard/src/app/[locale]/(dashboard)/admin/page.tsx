@@ -12,5 +12,11 @@ export const metadata: Metadata = {
 
 export default async function AdminPage() {
   if (!(await isOwnerSession())) redirect("/dashboard");
-  return <AdminConsole />;
+  // .site re-points the console's studio tokens to the bill's: the console sits
+  // inside the dashboard's .fest stock, where the dark studio values went unread.
+  return (
+    <div className="site shell-wide py-8">
+      <AdminConsole />
+    </div>
+  );
 }

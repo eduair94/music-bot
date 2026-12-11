@@ -2,12 +2,12 @@
 
 import { bytes, uptime } from "@/lib/admin/format";
 import type { AdminOverview } from "@/types/admin";
-import { Chip, Panel } from "./ui";
+import { CHART, Chip, Panel } from "./ui";
 
 const LED: Record<AdminOverview["status"]["state"], { color: string; label: string }> = {
-  fresh: { color: "#5be49b", label: "Online" },
-  stale: { color: "#f8aa2a", label: "Stale heartbeat" },
-  offline: { color: "#ff5a48", label: "Offline" }
+  fresh: { color: CHART.good, label: "Online" },
+  stale: { color: CHART.warn, label: "Stale heartbeat" },
+  offline: { color: CHART.bad, label: "Offline" }
 };
 
 function Readout({ label, value }: { label: string; value: string }) {

@@ -5,7 +5,7 @@ import type { UsageReport, UsageSeriesPoint } from "@/lib/admin/usage";
 import { USAGE_WINDOWS } from "@/lib/admin/usage";
 import { relTime } from "@/lib/admin/format";
 import { useMemo, useState } from "react";
-import { Chip, Label, Loader, Panel, Unavailable } from "./ui";
+import { CHART, Chip, Label, Loader, Panel, Unavailable } from "./ui";
 import { usePolling } from "./usePolling";
 
 /**
@@ -24,11 +24,11 @@ const SERIES: { key: Series; label: string; title: string }[] = [
 ];
 // signal green for people, amber for live voice, dune for songs.
 const ACCENT: Record<Series, string> = {
-  activeGuilds: "#5be49b",
-  activeUsers: "#5be49b",
-  listeners: "#5be49b",
-  peakVoiceChannels: "#f8aa2a",
-  plays: "#a89d90",
+  activeGuilds: CHART.good,
+  activeUsers: CHART.good,
+  listeners: CHART.good,
+  peakVoiceChannels: CHART.main,
+  plays: CHART.muted,
 };
 
 function Stat({ label, value, sub, live }: { label: string; value: string; sub?: string; live?: boolean }) {

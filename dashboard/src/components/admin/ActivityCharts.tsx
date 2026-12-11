@@ -4,10 +4,10 @@ import { AreaChart, AreaPoint } from "@/components/insights/AreaChart";
 import { BarRow } from "@/components/insights/BarRow";
 import type { AdminOverview } from "@/types/admin";
 import { useMemo, useState } from "react";
-import { Label, Panel } from "./ui";
+import { CHART, Label, Panel } from "./ui";
 
 type Metric = "commands" | "tracks" | "errors";
-const ACCENT: Record<Metric, string> = { commands: "#f8aa2a", tracks: "#5be49b", errors: "#ff5a48" };
+const ACCENT: Record<Metric, string> = { commands: CHART.main, tracks: CHART.good, errors: CHART.bad };
 
 export function ActivityCharts({ overview }: { overview: AdminOverview }) {
   const [metric, setMetric] = useState<Metric>("commands");
@@ -61,7 +61,7 @@ export function ActivityCharts({ overview }: { overview: AdminOverview }) {
                     {c.failed > 0 && <span className="text-clip"> · {c.failed} failed</span>}
                   </span>
                 </div>
-                <BarRow value={c.count} max={topMax} />
+                <BarRow value={c.count} max={topMax} accent={CHART.main} />
               </li>
             ))}
           </ul>
@@ -80,7 +80,7 @@ export function ActivityCharts({ overview }: { overview: AdminOverview }) {
                     {s.errors > 0 && <span className="text-clip"> · {s.errors} errors</span>}
                   </span>
                 </div>
-                <BarRow value={s.starts} max={srcMax} accent={s.errors > s.starts / 4 ? "#ff5a48" : "#5be49b"} />
+                <BarRow value={s.starts} max={srcMax} accent={s.errors > s.starts / 4 ? CHART.bad : CHART.good} />
               </li>
             ))}
           </ul>

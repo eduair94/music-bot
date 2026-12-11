@@ -3,7 +3,7 @@
 import { relTime } from "@/lib/admin/format";
 import type { AdminGuild, AdminOverview } from "@/types/admin";
 import { useMemo, useState } from "react";
-import { Chip, Label, Panel, iconUrl } from "./ui";
+import { Chip, ConsoleTable, Label, Panel, Row, iconUrl } from "./ui";
 
 type SortKey = "members" | "joined" | "lastActive" | "tracks" | "commands";
 
@@ -86,35 +86,24 @@ export function ServersTable({
             ))}
           </div>
         </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm min-w-[760px]">
-            <thead>
-              <tr className="text-left">
-                {["Server", "Members", "Status", "7d", "Last active", "Joined"].map((h) => (
-                  <th key={h} className="console-label font-normal px-4 py-2 border-b border-line">
-                    {h}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
+        <ConsoleTable headers={["Server", "Members", "Status", "7d", "Last active", "Joined"]} minWidth={760}>
               {rows.map((g) => (
-                <tr
+                <Row
                   key={g.id}
                   onClick={() => onSelect(g)}
                   className="cursor-pointer border-b border-line/60 hover:bg-panel-raised/60 transition-colors"
                 >
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-2.5">
                     <div className="flex items-center gap-3">
                       <GuildIcon guild={g} size={32} />
                       <div className="min-w-0">
-                        <div className="text-cream font-medium truncate max-w-[260px]">{g.name}</div>
+                        <div className="text-cream font-medium truncate md:max-w-[260px]">{g.name}</div>
                         <div className="font-mono text-[11px] text-dust">{g.id}</div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-2.5 stat-readout text-cream">{g.memberCount.toLocaleString()}</td>
-                  <td className="px-4 py-2.5">
+                  <td className="px-3 py-2.5 stat-readout text-cream">{g.memberCount.toLocaleString()}</td>
+                  <td className="px-3 py-2.5">
                     <div className="flex flex-wrap gap-1">
                       {g.playback?.isPlaying ? (
                         <Chip tone="signal">playing</Chip>
@@ -127,25 +116,23 @@ export function ServersTable({
                       {g.hasSettings && <Chip>configured</Chip>}
                     </div>
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-xs text-dune whitespace-nowrap">
+                  <td className="px-3 py-2.5 font-mono text-xs text-dune md:whitespace-nowrap">
                     {g.activity7d.tracks} tracks · {g.activity7d.commands} cmds
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-xs text-dune whitespace-nowrap">
+                  <td className="px-3 py-2.5 font-mono text-xs text-dune md:whitespace-nowrap">
                     {relTime(g.lastActive ?? null)}
                   </td>
-                  <td className="px-4 py-2.5 font-mono text-xs text-dune whitespace-nowrap">{relTime(g.joinedAt)}</td>
-                </tr>
+                  <td className="px-3 py-2.5 font-mono text-xs text-dune md:whitespace-nowrap">{relTime(g.joinedAt)}</td>
+                </Row>
               ))}
               {rows.length === 0 && (
-                <tr>
+                <Row>
                   <td colSpan={6} className="px-4 py-8 text-center text-dune font-mono text-sm">
                     {query ? "No servers match" : "No servers"}
                   </td>
-                </tr>
+                </Row>
               )}
-            </tbody>
-          </table>
-        </div>
+        </ConsoleTable>
       </Panel>
 
       <Panel>

@@ -138,7 +138,7 @@ components:
 
 # Design System: Bypass Dashboard and Site
 
-Scope: this system covers the signed-in dashboard (`dashboard/src/app/[locale]/(dashboard)/**`, `[locale]/(auth)/login`), scoped in code under the `.fest` wrapper, and the public site (`[locale]/(landing)/**` and the 404), which prints on the same bill under `.fest.site` (see Layout > Public Site). `/admin` and `/insights` keep the older studio-console tokens (coal/amber): they are not under `.site`, so those tokens keep their studio values there. Do not mix the two vocabularies on one screen.
+Scope: this system covers the signed-in dashboard (`dashboard/src/app/[locale]/(dashboard)/**`, `[locale]/(auth)/login`), scoped in code under the `.fest` wrapper, and the public site (`[locale]/(landing)/**` and the 404), which prints on the same bill under `.fest.site` (see Layout > Public Site). The owner console (`/admin`) sits inside the dashboard's `.fest` and wraps itself in `.site`, so its studio-token components print on the bill too; its chart and status colours come from `CHART` in `components/admin/ui.tsx` (3:1 on stock). Only `/insights` keeps the older studio-console tokens (coal/amber), in its own layout. Do not mix the two vocabularies on one screen.
 
 ## Overview
 
@@ -207,7 +207,7 @@ Assigned per bot instance in `dashboard/src/lib/dash/stages.ts`, each with an "o
 ### Named Rules
 **The Bill Voice Rule.** Anybody caps is reserved for names, titles and times: things that would be printed on the bill. Controls, descriptions and form text stay in Public Sans, sentence case.
 
-**The Pinned Width Rule.** The shipped Anybody has no width axis: every bill line prints at wdth 74, and `wdth` values in `font-variation-settings` (the clock's 75, the unused `.bill-wide` at 90) change nothing. A wider banner cut would need the font rebuilt with the axis; until then there is one bill width.
+**The Pinned Width Rule.** The shipped Anybody has no width axis: every bill line prints at wdth 74, and every `font-variation-settings` in the stylesheet names that one width. A wider banner cut would need the font rebuilt with the axis; until then there is one bill width.
 
 ## Layout
 
@@ -215,7 +215,7 @@ The signature layout is the timetable: a narrow left time axis, then one column 
 
 Pages open with a title row: display-size page title, a one-line status summary in body text beside it, and actions right-aligned. Settings and permission screens use a two-zone grid: a main column of ruled rows (label and hint left, control right, `minmax(0,1fr) / 18rem`) and a side panel on wide screens.
 
-The top bar holds the wordmark, server switcher, section tabs, search and user, and is closed by a 2px ink rule. On mobile it splits into a compact bar plus a horizontally scrolling tab row; the timetable collapses to stacked stage sections, each keeping its colour rule, now-playing block and a "Next / queued / ends" line.
+The top bar holds the wordmark, server switcher, section tabs, search and user, and is closed by a 2px ink rule. Below lg it splits into a compact bar plus a section row: on a server, one full-width switcher naming the current section that opens the full list over the page (`SectionSwitcher` in `components/fest/TopBar.tsx`); elsewhere, a 2- or 4-column grid of tabs. Nothing scrolls sideways; the timetable collapses to stacked stage sections, each keeping its colour rule, now-playing block and a "Next / queued / ends" line.
 
 Spacing runs on a 4px base: 6-8px between inline elements, 12-16px between related blocks, 24px page gutters on desktop (16px on mobile). Breakpoints are Tailwind defaults (sm 640, md 768, lg 1024, xl 1280).
 
@@ -227,7 +227,7 @@ The landing layout wraps every public page in `fest site` (`[locale]/(landing)/l
 - **Gate (`components/landing/Hero.tsx`):** one printed offer up to 104px, the blurple Discord button as the turnstile (label in `.bill-cta`: bill face, sentence case), then three numbered signs (add, join, /play): 2px ink boxes topped by a stage-1 rule, a large inked numeral, a pictogram and a block arrow. The signs draw in once on load (`gate-rule`, `gate-arrow`, 160ms stagger) and are simply printed under reduced motion.
 - **Stages (`components/landing/Stages.tsx`):** the four free bots as cards with a 10px rule in their stage colour, name in bill caps, live state and a per-bot invite link; cards enter with `print-pull` on a 110ms stagger. An ink strip below carries live reach in clock numerals.
 - **Screen-print wear:** `.ink-print` masks display lettering and the signs' pictograms with `/dash/ink-grit.webp` (a 5 KB tile built by `dashboard/scripts/make-ink-grit.py`). Display sizes only.
-- **Tables:** `.stack-table` reflows to labelled rows below 48rem (each cell prints its `data-label`).
+- **Tables:** `.stack-table` reflows to labelled rows below 48rem (each cell prints its `data-label`). The owner console builds its tables with `ConsoleTable` + `Row` (`components/admin/ui.tsx`), which label the cells from the headers.
 - **Below the fold:** home sections sit in `below-fold` wrappers with a measured `--fold-h` per breakpoint, so the scrollbar and footer stay put.
 
 **The No Sideways Scroll Rule.** No public page scrolls horizontally on a phone (check 320 and 390px). Rows wrap, grids collapse, tables stack.
@@ -271,7 +271,7 @@ Ink-printed and decisive.
 - **Select:** same field with a hand-drawn chevron. **Switch:** 44x24 pill with ink border; on fills with ink or a stage colour, knob flips from ink to paper. **Slider:** 6px rounded track, stage-coloured fill, 16px square-ish ink thumb with a paper border.
 
 ### Navigation
-Top bar on stock with a 2px ink bottom rule. Section tabs are plain ink text; the active tab is a solid ink block with stock text (4px corners), hover a 7% ink wash. Server switcher is an outlined 4px box with a guild initials chip. Search is a paper field with a `/` key hint. On mobile, tabs move to their own scrolling row under the bar.
+Top bar on stock with a 2px ink bottom rule. Section tabs are plain ink text; the active tab is a solid ink block with stock text (4px corners), hover a 7% ink wash. Server switcher is an outlined 4px box with a guild initials chip. Search is a paper field with a `/` key hint. Below lg, tabs move under the bar as a section switcher (on a server) or a wrapping tab grid; never a sideways-scrolling row.
 
 ### Set Block (signature)
 A stage-coloured block on the timetable whose height is its duration. Title in bill caps, artist / duration / requester in small bold text, start time in clock type at the top right, an overflow menu. The now-playing block adds remaining time in large clock type, transport controls and hatching over the elapsed portion. Blocks enter with **print-pull** (620ms, clip wiping down with a brief over-saturation) and leave with **set-off** (clip up, 12px rise, fade). Fleet-to-player navigation morphs the block via view transitions (420ms).
@@ -313,5 +313,5 @@ Raster art lives in `dashboard/public/dash/*.webp`: flat screen-print illustrati
 - **Don't** put shadows on printed elements; shadows belong to menus, tooltips, toasts, drawers and the save bar only, and are never hard offset blocks.
 - **Don't** add a dark mode or neon glow, or use Discord blurple outside Discord-branded login and add-to-server buttons.
 - **Don't** set small caps tracked labels above titles; caps micro-labels are for table column headers and verdict words only.
-- **Don't** bring the studio-console styling (coal/amber, glowing LEDs, rasters) into `.fest` or `.site` screens, or mix bill pieces into `/admin` or `/insights`; they keep the studio console until they are redrawn whole.
+- **Don't** bring the studio-console styling (coal/amber, glowing LEDs, rasters) into `.fest` or `.site` screens, or mix bill pieces into `/insights`; it keeps the studio console until it is redrawn whole.
 - **Don't** let a public page scroll sideways on a phone, or pad sections beyond `section-y`.

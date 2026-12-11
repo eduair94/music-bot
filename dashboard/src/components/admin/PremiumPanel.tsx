@@ -2,30 +2,11 @@
 
 import { relTime } from "@/lib/admin/format";
 import type { AdminPremium } from "@/types/admin";
-import type { ReactNode } from "react";
-import { Chip, Label, Loader, Panel, Unavailable } from "./ui";
+import { Chip, ConsoleTable, Label, Loader, Panel, Row, Unavailable } from "./ui";
 import { usePolling } from "./usePolling";
 
-function Table({ headers, children }: { headers: string[]; children: ReactNode }) {
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm min-w-[560px]">
-        <thead>
-          <tr className="text-left">
-            {headers.map((h) => (
-              <th key={h} className="console-label font-normal px-3 py-2 border-b border-line">
-                {h}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>{children}</tbody>
-      </table>
-    </div>
-  );
-}
 
-const cell = "px-3 py-2 border-b border-line/60 whitespace-nowrap";
+const cell = "px-3 py-2 border-b border-line/60 md:whitespace-nowrap";
 
 export function PremiumPanel() {
   const { data, error, loading } = usePolling<AdminPremium>("/api/admin/premium", 0);
@@ -42,9 +23,9 @@ export function PremiumPanel() {
         {data.patrons.length === 0 ? (
           <p className="p-4 text-xs text-dust font-mono">No patrons synced.</p>
         ) : (
-          <Table headers={["Patron", "Tier", "Status", "Pledge", "Lifetime", "Last charge"]}>
+          <ConsoleTable headers={["Patron", "Tier", "Status", "Pledge", "Lifetime", "Last charge"]}>
             {data.patrons.map((p) => (
-              <tr key={p.discordId}>
+              <Row key={p.discordId}>
                 <td className={cell}>
                   <div className="text-cream">{p.fullName || p.discordId}</div>
                   <div className="font-mono text-[11px] text-dust">{p.discordId}</div>
@@ -60,9 +41,9 @@ export function PremiumPanel() {
                 <td className={`${cell} font-mono text-xs text-dune`}>
                   {p.lastChargeDate ? relTime(p.lastChargeDate) : "—"} {p.lastChargeStatus && `· ${p.lastChargeStatus}`}
                 </td>
-              </tr>
+              </Row>
             ))}
-          </Table>
+          </ConsoleTable>
         )}
       </Panel>
 
@@ -74,9 +55,9 @@ export function PremiumPanel() {
           {data.premiumGuilds.length === 0 ? (
             <p className="p-4 text-xs text-dust font-mono">None linked.</p>
           ) : (
-            <Table headers={["Server", "Patron", "Bitrate", "Linked"]}>
+            <ConsoleTable headers={["Server", "Patron", "Bitrate", "Linked"]}>
               {data.premiumGuilds.map((g) => (
-                <tr key={g.guildId}>
+                <Row key={g.guildId}>
                   <td className={cell}>
                     <div className="text-cream">{g.guildName || g.guildId}</div>
                     <div className="font-mono text-[11px] text-dust">{g.guildId}</div>
@@ -86,9 +67,9 @@ export function PremiumPanel() {
                     <Chip tone={g.isActive ? "amber" : "dust"}>{g.audioBitrate}kbps</Chip>
                   </td>
                   <td className={`${cell} font-mono text-xs text-dune`}>{relTime(g.linkedAt)}</td>
-                </tr>
+                </Row>
               ))}
-            </Table>
+            </ConsoleTable>
           )}
         </Panel>
 
@@ -99,9 +80,9 @@ export function PremiumPanel() {
           {data.linkedBots.length === 0 ? (
             <p className="p-4 text-xs text-dust font-mono">No linked bots.</p>
           ) : (
-            <Table headers={["Bot", "Owner", "Status", "Guilds", "Plays"]}>
+            <ConsoleTable headers={["Bot", "Owner", "Status", "Guilds", "Plays"]}>
               {data.linkedBots.map((b) => (
-                <tr key={b.botId}>
+                <Row key={b.botId}>
                   <td className={cell}>
                     <div className="text-cream">{b.botUsername}</div>
                     <div className="font-mono text-[11px] text-dust">{b.botId}</div>
@@ -112,9 +93,9 @@ export function PremiumPanel() {
                   </td>
                   <td className={`${cell} stat-readout`}>{b.totalGuilds}</td>
                   <td className={`${cell} stat-readout`}>{b.totalSongsPlayed}</td>
-                </tr>
+                </Row>
               ))}
-            </Table>
+            </ConsoleTable>
           )}
         </Panel>
       </div>
