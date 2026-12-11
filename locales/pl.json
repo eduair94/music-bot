@@ -1308,7 +1308,9 @@
     "enabledHere": "24/7 włączone: zostanę na {channel} i wrócę tam po restarcie.",
     "disabledNow": "24/7 wyłączone: wyjdę po {minutes} min ciszy lub gdy kanał będzie pusty.",
     "lost": "Tryb 24/7 został wyłączony, bo osoba, która go włączyła, nie ma już Founder ani aktywnego głosu.",
-    "needVoice": "Dołącz do kanału głosowego, na którym mam zostać, i użyj /247 ponownie."
+    "needVoice": "Dołącz do kanału głosowego, na którym mam zostać, i użyj /247 ponownie.",
+    "trialOver": "Tryb 24/7 został wyłączony: darmowy pierwszy dzień dla nowych serwerów się skończył. Founder albo głos na liście botów włączy go ponownie komendą /247.",
+    "trialOn": "Darmowe w pierwszym dniu na Twoim serwerze. Darmowy tryb 24/7 kończy się {time}; potem wymaga Founder lub głosu na liście botów."
   },
   "language": {
     "description": "Ustaw język bota na tym serwerze",

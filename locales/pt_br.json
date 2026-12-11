@@ -1301,7 +1301,9 @@
     "enabledHere": "24/7 ativado: vou ficar em {channel} e voltar depois de reinícios.",
     "disabledNow": "24/7 desativado: vou sair após {minutes} minutos de silêncio ou com o canal vazio.",
     "lost": "O modo 24/7 foi desativado porque o membro que o ativou não tem mais Founder nem um voto ativo.",
-    "needVoice": "Entre no canal de voz onde devo ficar e use /247 de novo."
+    "needVoice": "Entre no canal de voz onde devo ficar e use /247 de novo.",
+    "trialOver": "O modo 24/7 foi desativado: o primeiro dia grátis para novos servidores acabou. Ser Founder, ou votar em uma lista de bots, ativa ele de novo com /247.",
+    "trialOn": "Grátis no primeiro dia do seu servidor. O 24/7 grátis termina {time}; depois disso ele precisa de Founder ou de um voto em uma lista de bots."
   },
   "language": {
     "description": "Defina o idioma que o bot usa neste servidor",

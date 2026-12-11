@@ -1301,7 +1301,9 @@
     "enabledHere": "24/7 aktif: aku akan tetap di {channel} dan masuk lagi setelah restart.",
     "disabledNow": "24/7 nonaktif: aku akan keluar setelah {minutes} menit tanpa suara atau jika channel kosong.",
     "lost": "Mode 24/7 dimatikan karena member yang mengaktifkannya sudah tidak punya Founder atau vote aktif.",
-    "needVoice": "Masuk ke voice channel tempat aku harus tetap berada, lalu jalankan /247 lagi."
+    "needVoice": "Masuk ke voice channel tempat aku harus tetap berada, lalu jalankan /247 lagi.",
+    "trialOver": "Mode 24/7 dimatikan: periode gratis hari pertama untuk server baru sudah berakhir. Jadi Founder, atau vote di daftar bot, untuk mengaktifkannya lagi dengan /247.",
+    "trialOn": "Gratis di hari pertama server kamu. 24/7 gratis berakhir {time}; setelah itu butuh Founder atau vote di daftar bot."
   },
   "language": {
     "description": "Atur bahasa yang digunakan bot di server ini",

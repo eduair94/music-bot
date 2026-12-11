@@ -1301,7 +1301,9 @@
     "enabledHere": "24/7 zapnuto: zůstanu v {channel} a po restartu se znovu připojím.",
     "disabledNow": "24/7 vypnuto: odejdu po {minutes} min ticha nebo prázdného kanálu.",
     "lost": "Režim 24/7 byl vypnut, protože člen, který ho zapnul, už nemá Founder ani aktivní hlas.",
-    "needVoice": "Připoj se do hlasového kanálu, ve kterém mám zůstat, a pak znovu spusť /247."
+    "needVoice": "Připoj se do hlasového kanálu, ve kterém mám zůstat, a pak znovu spusť /247.",
+    "trialOver": "Režim 24/7 byl vypnut: bezplatný první den pro nové servery skončil. Founder nebo hlas na seznamu botů ho znovu zapne příkazem /247.",
+    "trialOn": "Zdarma první den na tvém serveru. Bezplatný režim 24/7 končí {time}; poté vyžaduje Founder nebo hlas na seznamu botů."
   },
   "language": {
     "description": "Nastav jazyk, který bot na tomto serveru používá",

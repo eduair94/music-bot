@@ -1301,7 +1301,9 @@
     "enabledHere": "Đã bật 24/7: Mình sẽ ở lại {channel} và vào lại sau khi khởi động lại.",
     "disabledNow": "Đã tắt 24/7: Mình sẽ rời đi sau {minutes} phút im lặng hoặc khi kênh trống.",
     "lost": "Chế độ 24/7 đã bị tắt vì thành viên bật nó không còn Founder hoặc lượt bình chọn còn hiệu lực.",
-    "needVoice": "Hãy vào kênh thoại mà bạn muốn mình ở lại, rồi chạy lại /247."
+    "needVoice": "Hãy vào kênh thoại mà bạn muốn mình ở lại, rồi chạy lại /247.",
+    "trialOver": "Chế độ 24/7 đã bị tắt: thời gian dùng miễn phí ngày đầu cho máy chủ mới đã kết thúc. Founder hoặc bình chọn trên một danh sách bot sẽ bật lại bằng /247.",
+    "trialOn": "Miễn phí trong ngày đầu tiên trên máy chủ của bạn. Chế độ 24/7 miễn phí sẽ kết thúc vào {time}; sau đó bạn cần là Founder hoặc bình chọn trên một danh sách bot."
   },
   "language": {
     "description": "Đặt ngôn ngữ bot dùng trong server này",

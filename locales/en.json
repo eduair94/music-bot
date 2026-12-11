@@ -1493,7 +1493,9 @@
     "enabledHere": "24/7 on: I'll stay in {channel} and rejoin it after restarts.",
     "disabledNow": "24/7 off: I'll leave after {minutes} minutes of silence or an empty channel.",
     "lost": "24/7 mode was turned off because the member who enabled it no longer has Founder or an active vote.",
-    "needVoice": "Join the voice channel I should stay in, then run /247 again."
+    "needVoice": "Join the voice channel I should stay in, then run /247 again.",
+    "trialOn": "Free on your server's first day. The free 24/7 ends {time}; after that it needs Founder or a vote on a bot list.",
+    "trialOver": "24/7 mode was turned off: the free first day for new servers is over. Founder, or a vote on a bot list, turns it back on with /247."
   },
   "language": {
     "description": "Set the language the bot uses in this server",

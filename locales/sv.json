@@ -1301,7 +1301,9 @@
     "enabledHere": "24/7 på: Jag stannar i {channel} och går med igen efter omstarter.",
     "disabledNow": "24/7 av: Jag lämnar efter {minutes} minuters tystnad eller en tom kanal.",
     "lost": "24/7-läget stängdes av eftersom medlemmen som aktiverade det inte längre har Founder eller en aktiv röst.",
-    "needVoice": "Gå med i röstkanalen jag ska stanna i och kör sedan /247 igen."
+    "needVoice": "Gå med i röstkanalen jag ska stanna i och kör sedan /247 igen.",
+    "trialOver": "24/7-läget har stängts av: gratisdagen för nya servrar är över. Founder, eller en röst på en botlista, sätter på det igen med /247.",
+    "trialOn": "Gratis under din servers första dag. Den gratis 24/7-funktionen slutar {time}; efter det krävs Founder eller en röst på en botlista."
   },
   "language": {
     "description": "Ställ in vilket språk boten använder på den här servern",

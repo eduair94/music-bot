@@ -12,14 +12,16 @@ import { PlayerPanelService } from "../services/playerPanel";
 import { Stay247Service } from "../services/stay247";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { i18n } from "../utils/i18n";
-import { requirePremiumFeature } from "../utils/premiumCheck";
+import { hasPremiumFeature, requirePremiumFeature } from "../utils/premiumCheck";
+import { stay247Trial } from "../services/growth/stay247Trial";
 import { handStay247, servingInstance } from "../services/fleet/dispatcher";
 import { stay247Of } from "../utils/instance";
 import { listenersElsewhere } from "../utils/playFlow";
 
 /**
  * /247 — keep the bot in its voice channel (also through restarts).
- * Founder perk, or 12 h with a vote. Turning it off is always allowed.
+ * Founder perk, or 12 h with a vote; free on a server's first day
+ * (services/growth/stay247Trial). Turning it off is always allowed.
  */
 export default {
   data: new SlashCommandBuilder()
@@ -37,7 +39,7 @@ export default {
     const instance = await servingInstance(interaction);
     if (instance) {
       const on = interaction.options.getBoolean("enabled") ?? !stay247Of(settings, instance)?.enabled;
-      if (on && !(await requirePremiumFeature(interaction, "stay_24_7"))) return;
+      if (on && !(await mayTurnOn(interaction))) return;
       return handStay247(interaction, instance, on);
     }
 
@@ -53,8 +55,9 @@ export default {
       });
     }
 
-    // Premium gate: replies with the Founder/vote offer when the user lacks it
-    if (!(await requirePremiumFeature(interaction, "stay_24_7"))) return;
+    // Premium gate (or the first-day trial): replies with the Founder/vote offer when neither applies.
+    const access = await mayTurnOn(interaction);
+    if (!access) return;
 
     const voice = member.voice.channel ?? interaction.guild.members.me?.voice.channel ?? null;
     if (!voice) {
@@ -72,6 +75,20 @@ export default {
     await service.enable(interaction.guild, voice, text, interaction.user.id);
     const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
     if (queue && !queue.deleted) PlayerPanelService.getInstance().refresh(queue, true);
-    return interaction.editReply({ content: `🌙 ${i18n.__mf("stay247.enabledHere", { channel: `<#${voice.id}>` })}` });
+    const lines = [`🌙 ${i18n.__mf("stay247.enabledHere", { channel: `<#${voice.id}>` })}`];
+    if (access !== true) lines.push(`-# 🎁 ${i18n.__mf("stay247.trialOn", { time: `<t:${Math.floor(+access / 1000)}:R>` })}`);
+    return interaction.editReply({ content: lines.join("\n") });
   }
 };
+
+/**
+ * Whether the member may turn 24/7 on: `true` with Founder or a vote, the
+ * end of the server's free first day while that lasts, or `false` after
+ * replying with the Founder/vote offer.
+ */
+async function mayTurnOn(interaction: ChatInputCommandInteraction<"cached">): Promise<true | Date | false> {
+  if (await hasPremiumFeature(interaction.user.id, "stay_24_7")) return true;
+  const trial = await stay247Trial(interaction.guildId);
+  if (trial?.active) return trial.endsAt;
+  return (await requirePremiumFeature(interaction, "stay_24_7")) ? true : false;
+}

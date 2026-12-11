@@ -1301,7 +1301,9 @@
     "enabledHere": "24/7 kua hohe: Ka noho au ki {channel}, ka hoki anō ki reira i muri i ngā tīmata anō.",
     "disabledNow": "24/7 kua weto: Ka wehe au i muri i te {minutes} meneti o te wahangū, o te hongere piako rānei.",
     "lost": "I whakawetohia te aratau 24/7 nā te mea kāore i a te mema nāna i whakahohe te Founder, he pōti hohe rānei.",
-    "needVoice": "Haere atu ki te hongere reo me noho ai au, kātahi ka whakahaere anō i te /247."
+    "needVoice": "Haere atu ki te hongere reo me noho ai au, kātahi ka whakahaere anō i te /247.",
+    "trialOver": "Kua whakakorea te aratohu 24/7: kua pau te rā tuatahi koreutu mō ngā tūranga hou. Mā Founder, mā tō pōti rānei i tētahi rārangi bot, ka whakahokia mai ki te /247.",
+    "trialOn": "He mea koreutu mō te rā tuatahi o tō tūmau. Ka mutu te 24/7 koreutu i {time}; i muri i tērā me Founder, me tō pōti ki tētahi rārangi bot rānei."
   },
   "language": {
     "description": "Tautuhia te reo ka whakamahia e te bot i tēnei tūmau",

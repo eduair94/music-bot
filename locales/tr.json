@@ -1301,7 +1301,9 @@
     "enabledHere": "24/7 açık: {channel} kanalında kalacağım ve yeniden başlatmalardan sonra tekrar katılacağım.",
     "disabledNow": "24/7 kapalı: {minutes} dakika sessizlik ya da boş kanal sonrası ayrılacağım.",
     "lost": "24/7 modu kapatıldı çünkü onu açan üyenin artık Founder'ı veya aktif bir oyu yok.",
-    "needVoice": "Kalmamı istediğin ses kanalına katıl, sonra /247 komutunu tekrar çalıştır."
+    "needVoice": "Kalmamı istediğin ses kanalına katıl, sonra /247 komutunu tekrar çalıştır.",
+    "trialOver": "24/7 modu kapatıldı: yeni sunucular için ücretsiz ilk gün sona erdi. Founder olmak ya da bir bot listesinde oy vermek, /247 komutuyla modu yeniden açar.",
+    "trialOn": "Sunucunun ilk gününde ücretsiz. Ücretsiz 7/24 süresi {time} sona erer; bundan sonra Founder veya bir bot listesinde oy vermen gerekir."
   },
   "language": {
     "description": "Botun bu sunucuda kullanacağı dili ayarla",

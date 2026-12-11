@@ -1302,7 +1302,9 @@
     "enabledHere": "24/7 pornit: rămân în {channel} și revin după reporniri.",
     "disabledNow": "24/7 oprit: plec după {minutes} minute de liniște sau dacă rămâne canalul gol.",
     "lost": "Modul 24/7 a fost dezactivat pentru că membrul care l-a activat nu mai are Founder sau un vot activ.",
-    "needVoice": "Intră pe canalul vocal în care să rămân, apoi rulează din nou /247."
+    "needVoice": "Intră pe canalul vocal în care să rămân, apoi rulează din nou /247.",
+    "trialOver": "Modul 24/7 a fost dezactivat: perioada gratuită de o zi pentru serverele noi s-a încheiat. Founder sau un vot pe o listă de boți îl reactivează cu /247.",
+    "trialOn": "Gratuit în prima zi de pe serverul tău. Gratuitul 24/7 se termină {time}; după aceea are nevoie de Founder sau de un vot pe o listă de boturi."
   },
   "language": {
     "description": "Setează limba folosită de bot pe acest server",

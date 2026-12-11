@@ -1303,7 +1303,9 @@
     "enabledHere": "24/7 activé : je reste dans {channel} et je le rejoins après les redémarrages.",
     "disabledNow": "24/7 désactivé : je partirai après {minutes} minutes de silence ou si le salon est vide.",
     "lost": "Le mode 24/7 a été désactivé car le membre qui l'a activé n'a plus Founder ni de vote actif.",
-    "needVoice": "Rejoins le salon vocal où je dois rester, puis relance /247."
+    "needVoice": "Rejoins le salon vocal où je dois rester, puis relance /247.",
+    "trialOver": "Le mode 24/7 a été désactivé : la période gratuite du premier jour pour les nouveaux serveurs est terminée. Devenir Founder, ou voter sur une liste de bots, le réactive avec /247.",
+    "trialOn": "Gratuit le premier jour sur ton serveur. Le 24/7 gratuit se termine {time} ; ensuite, il nécessite Founder ou un vote sur une liste de bots."
   },
   "language": {
     "description": "Choisis la langue du bot sur ce serveur",

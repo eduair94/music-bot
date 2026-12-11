@@ -8,14 +8,16 @@ import { hasPremiumFeature } from "../utils/premiumCheck";
 import { DatabaseService } from "./database";
 import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
+import { enabledInTrial, stay247Trial } from "./growth/stay247Trial";
 
 const SWEEP_MS = 15 * 60 * 1000;
 
 /**
  * 24/7 mode: the bot stays in its voice channel when the queue ends or the
  * channel empties, and rejoins that channel after a restart. It runs on the
- * entitlement of the member who turned it on (Founder, or an active vote);
- * a periodic sweep turns it off when that runs out.
+ * entitlement of the member who turned it on (Founder, or an active vote),
+ * or on the server's free first day (growth/stay247Trial); a periodic sweep
+ * turns it off when that runs out.
  *
  * Each fleet instance keeps its own 24/7 state (utils/instance.ts
  * stay247Of), so a secondary never rejoins the primary's channel.
@@ -101,7 +103,9 @@ export class Stay247Service {
     if (!queue.currentTrack && queue.tracks.size === 0) queue.delete();
   }
 
-  private async entitled(userId: string | null | undefined): Promise<boolean> {
+  /** Whether 24/7 may stay on in `guildId`: the server's free first day, or its enabler's entitlement. */
+  private async entitled(guildId: string, userId: string | null | undefined): Promise<boolean> {
+    if ((await stay247Trial(guildId))?.active) return true;
     if (!userId) return false;
     try {
       return await hasPremiumFeature(userId, "stay_24_7");
@@ -131,8 +135,8 @@ export class Stay247Service {
       const guild = this.client.guilds.cache.get(settings.guildId);
       const stay = stay247Of(settings);
       if (!guild || !stay?.voiceChannelId) continue;
-      if (!(await this.entitled(stay.enabledBy))) {
-        await this.turnOffLost(guild, stay.textChannelId);
+      if (!(await this.entitled(guild.id, stay.enabledBy))) {
+        await this.turnOffLost(guild, stay);
         continue;
       }
       const voice = guild.channels.cache.get(stay.voiceChannelId);
@@ -158,19 +162,21 @@ export class Stay247Service {
       const guild = this.client.guilds.cache.get(settings.guildId);
       if (!guild) continue;
       const stay = stay247Of(settings);
-      if (!(await this.entitled(stay?.enabledBy))) {
-        await this.turnOffLost(guild, stay?.textChannelId ?? null);
+      if (!(await this.entitled(guild.id, stay?.enabledBy))) {
+        await this.turnOffLost(guild, stay);
       }
     }
   }
 
-  private async turnOffLost(guild: Guild, textChannelId: string | null | undefined): Promise<void> {
+  private async turnOffLost(guild: Guild, stay: { textChannelId?: string | null; enabledAt?: Date | null } | null | undefined): Promise<void> {
+    const textChannelId = stay?.textChannelId;
     await this.disable(guild);
     console.log(`[24/7] Turned off in ${guild.name}: entitlement ended`);
     const channel = textChannelId ? guild.channels.cache.get(textChannelId) : null;
     if (channel && channel.isTextBased() && "send" in channel) {
       const locale = await localeForGuild(guild);
-      await channel.send({ content: `🌙 ${runWithLocale(locale, () => i18n.__("stay247.lost"))}`, allowedMentions: { parse: [] } }).catch(() => undefined);
+      const key = enabledInTrial(await stay247Trial(guild.id), stay?.enabledAt) ? "stay247.trialOver" : "stay247.lost";
+      await channel.send({ content: `🌙 ${runWithLocale(locale, () => i18n.__(key))}`, allowedMentions: { parse: [] } }).catch(() => undefined);
     }
   }
 }
