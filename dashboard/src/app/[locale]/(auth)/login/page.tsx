@@ -70,8 +70,8 @@ export default async function LoginPage({
 
   return (
     <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-      {/* The poster: four stages, one night. A short band on phones, the full column from lg. */}
-      <div className="relative h-[26dvh] min-h-40 overflow-hidden border-b-2 border-ink lg:sticky lg:top-0 lg:h-dvh lg:border-b-0 lg:border-r-2">
+      {/* The poster: four stages, one night. A short band on phones (low enough to keep the sign-in button on the first screen), the full column from lg. */}
+      <div className="relative h-[15dvh] min-h-24 overflow-hidden sm:h-[26dvh] sm:min-h-40 border-b-2 border-ink lg:sticky lg:top-0 lg:h-dvh lg:border-b-0 lg:border-r-2">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/dash/login-bill.webp"
@@ -89,12 +89,13 @@ export default async function LoginPage({
           <span className="bill text-[30px]">Bypass</span>
         </Link>
 
-        <div className="my-auto max-w-[31rem] py-10 lg:py-16">
-          <h1 className="bill text-balance text-[52px] sm:text-[68px] xl:text-[76px]">{t("headline")}</h1>
-          <p className="mt-6 text-[17px] leading-relaxed text-ink-2">
+        {/* On phones the extra-stages note follows the consent line, so the button is on the first screen. */}
+        <div className="my-auto flex max-w-[31rem] flex-col py-6 sm:py-10 lg:py-16">
+          <h1 className="bill text-balance text-[42px] sm:text-[68px] xl:text-[76px]">{t("headline")}</h1>
+          <p className="mt-4 text-[16px] leading-relaxed text-ink-2 sm:mt-6 sm:text-[17px]">
             {t("intro")}
           </p>
-          <p className="mt-3 text-[17px] leading-relaxed text-ink-2">
+          <p className="order-last mt-6 text-[16px] leading-relaxed text-ink-2 sm:order-none sm:mt-3 sm:text-[17px]">
             {t("extraStages")}
           </p>
 
@@ -114,7 +115,7 @@ export default async function LoginPage({
             </div>
           ) : null}
 
-          <div className="mt-8">
+          <div className="mt-6 sm:mt-8">
             <LoginButton callbackUrl={next} />
           </div>
           <p className="mt-4 text-[13px] leading-relaxed text-ink-3">
