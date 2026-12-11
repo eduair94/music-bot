@@ -199,6 +199,31 @@ describe("/play", () => {
     expect(JSON.stringify(reply.components[0].toJSON())).toContain("[Song](https://youtu.be/abc)");
   });
 
+  // 12-04..12-10: a `noResults` in 3 of 9 new servers, and the reply was a dead end.
+  it("says what to type instead when a search finds nothing", async () => {
+    play.mockRejectedValue(new PlayError("noResults"));
+    const interaction = slash({ song: "bierosaufus tbs" });
+
+    await playCommand.execute(interaction);
+
+    const { content } = replyOf(interaction);
+    expect(content).toContain("Nothing found for `bierosaufus tbs`.");
+    expect(content).toContain("\n-# 💡 Try the artist and the song name together");
+    expect(takeRefusal(interaction)).toBe("noResults");
+  });
+
+  it("says which links work when a link finds nothing", async () => {
+    play.mockResolvedValue(null as never);
+    const interaction = slash({ song: "https://tidal.com/browse/track/3135556" });
+
+    await playCommand.execute(interaction);
+
+    const { content } = replyOf(interaction);
+    expect(content).toContain("tidal.com");
+    expect(content).toContain("\n-# 💡 That link may be private, removed or from a site Bypass can't play.");
+    expect(takeRefusal(interaction)).toBe("noResults");
+  });
+
   it("says what went wrong when the player fails", async () => {
     play.mockRejectedValue(new Error("Video unavailable"));
     const interaction = slash({ song: "bohemian rhapsody" });
@@ -508,6 +533,8 @@ describe("/play_file", () => {
     const { content } = replyOf(interaction);
     expect(content).toContain("Demo.MP3");
     expect(content).not.toContain("cdn.discordapp.com");
+    // Other words or a link are no answer for an uploaded file.
+    expect(content).not.toContain("💡");
     // The file's name is kept, never its (signed) address.
     expect(takeRefusalQuery(interaction)).toBe("Demo.MP3");
   });

@@ -134,7 +134,9 @@
     "contextNextName": "Riproduci dopo",
     "contextNoQuery": "Questo messaggio non contiene link, file audio o testo che io possa riprodurre.",
     "description": "Riproduci una canzone o una playlist da YouTube, Spotify, SoundCloud, Apple Music o Deezer",
-    "joinToPlay": "Non sei ancora in un canale vocale. Entra in uno nei prossimi {minutes} minuti e inizierò a riprodurre."
+    "joinToPlay": "Non sei ancora in un canale vocale. Entra in uno nei prossimi {minutes} minuti e inizierò a riprodurre.",
+    "noResultsWordsHint": "Prova a scrivere insieme il nome dell'artista e quello della canzone, oppure incolla un link di YouTube, Spotify, SoundCloud, Apple Music o Deezer.",
+    "noResultsLinkHint": "Quel link potrebbe essere privato, rimosso o provenire da un sito che Bypass non può riprodurre. Funzionano i link di YouTube, Spotify, SoundCloud, Apple Music e Deezer, oppure scrivi il nome dell'artista e quello della canzone."
   },
   "playlist": {
     "description": "Riproduce una playlist da YouTube",

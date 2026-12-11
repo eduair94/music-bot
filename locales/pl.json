@@ -137,7 +137,9 @@
     "contextNextName": "Odtwórz jako następny",
     "contextNoQuery": "Ta wiadomość nie zawiera linku, pliku audio ani tekstu, który mogę odtworzyć.",
     "description": "Odtwórz utwór lub playlistę z YouTube, Spotify, SoundCloud, Apple Music lub Deezer",
-    "joinToPlay": "Nie jesteś jeszcze na kanale głosowym. Dołącz do któregoś w ciągu {minutes} minut, a zacznę odtwarzać."
+    "joinToPlay": "Nie jesteś jeszcze na kanale głosowym. Dołącz do któregoś w ciągu {minutes} minut, a zacznę odtwarzać.",
+    "noResultsWordsHint": "Spróbuj podać wykonawcę i nazwę utworu razem albo wklej link z YouTube, Spotify, SoundCloud, Apple Music lub Deezer.",
+    "noResultsLinkHint": "Ten link może być prywatny, usunięty albo pochodzić z serwisu, którego Bypass nie potrafi odtworzyć. Działają linki z YouTube, Spotify, SoundCloud, Apple Music i Deezer, a możesz też wpisać wykonawcę i nazwę utworu."
   },
   "playlist": {
     "description": "Odtwarza listę odtwarzania z youtuba",

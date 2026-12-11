@@ -122,6 +122,16 @@ export function playErrorMessage(error: unknown, query: string): string {
   return `⚠️ ${i18n.__mf("play.genericError", { error: safeText((error as Error)?.message || "unknown error", 150) })}`;
 }
 
+/**
+ * What to try after a search for `query` found nothing, as a Discord subtext
+ * line: other words for a typed search, a link that works for a link. For
+ * answers in Discord only (the web player shows the bare message).
+ */
+export function noResultsHint(query: string): string {
+  const key = isHttpUrl(query.trim()) ? "play.noResultsLinkHint" : "play.noResultsWordsHint";
+  return `-# 💡 ${i18n.__(key)}`;
+}
+
 /** Localized message for a refusal from `enqueue` or `playGate`. */
 export function playRejectionMessage(rejection: PlayRejection, query: string, channel: ChannelLabel = mentionChannel): string {
   const { code, detail } = rejection;
@@ -513,14 +523,20 @@ export async function enqueueFor(
       }
       throw error;
     }
+    // A search that found nothing says what to try next, unless the command named the
+    // request itself (a file) or the lookup already gave its own words for it.
+    const hint =
+      code === "noResults" && replies.label === undefined && !(error instanceof PlayRejection && error.detail.message)
+        ? `\n${noResultsHint(query)}`
+        : "";
     if (error instanceof PlayRejection) {
-      await answer(interaction, { content: playRejectionMessage(error, named) }, ephemeral);
+      await answer(interaction, { content: playRejectionMessage(error, named) + hint }, ephemeral);
       return null;
     }
     const coded = error instanceof PlayError;
     if (!coded) console.error("[play] ❌ Error:", error);
     const text = coded || !replies.failureMessage ? playErrorMessage(error, named) : replies.failureMessage(error);
-    await answer(interaction, { content: text, components: [] }, ephemeral);
+    await answer(interaction, { content: text + hint, components: [] }, ephemeral);
     return null;
   }
 }

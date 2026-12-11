@@ -134,7 +134,9 @@
     "contextNextName": "เล่นถัดไป",
     "contextNoQuery": "ข้อความนี้ไม่มีลิงก์ ไฟล์เสียง หรือข้อความที่ฉันเล่นได้",
     "description": "เล่นเพลงหรือเพลย์ลิสต์จาก YouTube, Spotify, SoundCloud, Apple Music หรือ Deezer",
-    "joinToPlay": "คุณยังไม่ได้อยู่ในห้องเสียง เข้าห้องภายใน {minutes} นาทีข้างหน้าแล้วฉันจะเริ่มเล่นให้เลย"
+    "joinToPlay": "คุณยังไม่ได้อยู่ในห้องเสียง เข้าห้องภายใน {minutes} นาทีข้างหน้าแล้วฉันจะเริ่มเล่นให้เลย",
+    "noResultsWordsHint": "ลองพิมพ์ชื่อศิลปินและชื่อเพลงพร้อมกัน หรือวางลิงก์จาก YouTube, Spotify, SoundCloud, Apple Music หรือ Deezer",
+    "noResultsLinkHint": "ลิงก์นั้นอาจเป็นส่วนตัว ถูกลบไปแล้ว หรือมาจากเว็บไซต์ที่ Bypass เล่นไม่ได้ ลิงก์จาก YouTube, Spotify, SoundCloud, Apple Music และ Deezer ใช้ได้ หรือจะพิมพ์ชื่อศิลปินและชื่อเพลงก็ได้"
   },
   "playlist": {
     "description": "เล่นเพลย์ลิสต์จาก YouTube",

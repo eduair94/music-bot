@@ -134,7 +134,9 @@
     "contextNextName": "下一首播放",
     "contextNoQuery": "这条消息里没有我能播放的链接、音频文件或文字。",
     "description": "播放来自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的歌曲或歌单",
-    "joinToPlay": "你还没有加入语音频道。请在接下来的 {minutes} 分钟内加入一个频道，我就会开始播放。"
+    "joinToPlay": "你还没有加入语音频道。请在接下来的 {minutes} 分钟内加入一个频道，我就会开始播放。",
+    "noResultsWordsHint": "试试同时输入歌手和歌名，或者粘贴 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的链接。",
+    "noResultsLinkHint": "这个链接可能是私密的、已被删除，或者来自 Bypass 无法播放的网站。来自 YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 的链接都可以用，你也可以直接输入歌手和歌名。"
   },
   "playlist": {
     "description": "播放 YouTube 的播放清单",

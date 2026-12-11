@@ -134,7 +134,9 @@
     "contextNextName": "پخش بعدی",
     "contextNoQuery": "این پیام هیچ لینک، فایل صوتی یا متنی برای پخش ندارد.",
     "description": "پخش آهنگ یا پلی‌لیست از YouTube، Spotify، SoundCloud، Apple Music یا Deezer",
-    "joinToPlay": "هنوز داخل کانال صوتی نیستی. اگر تا {minutes} دقیقهٔ آینده وارد یکی بشی، پخش رو شروع می‌کنم."
+    "joinToPlay": "هنوز داخل کانال صوتی نیستی. اگر تا {minutes} دقیقهٔ آینده وارد یکی بشی، پخش رو شروع می‌کنم.",
+    "noResultsWordsHint": "سعی کن اسم خواننده و اسم آهنگ را با هم بنویسی، یا لینکی از YouTube، Spotify، SoundCloud، Apple Music یا Deezer بفرست.",
+    "noResultsLinkHint": "ممکن است این لینک خصوصی باشد، حذف شده باشد یا مربوط به سایتی باشد که Bypass نمی‌تواند پخش کند. لینک‌های YouTube، Spotify، SoundCloud، Apple Music و Deezer کار می‌کنند، یا اسم خواننده و اسم آهنگ را بنویس."
   },
   "playlist": {
     "description": "پخش پلی لیست از یوتوب",

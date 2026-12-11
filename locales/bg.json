@@ -134,7 +134,9 @@
     "contextNextName": "Пусни следваща",
     "contextNoQuery": "Това съобщение няма линк, аудио файл или текст, който да пусна.",
     "description": "Пусни песен или плейлист от YouTube, Spotify, SoundCloud, Apple Music или Deezer",
-    "joinToPlay": "Все още не си във voice канал. Влез в някой в следващите {minutes} минути и ще започна да пускам музика."
+    "joinToPlay": "Все още не си във voice канал. Влез в някой в следващите {minutes} минути и ще започна да пускам музика.",
+    "noResultsWordsHint": "Опитай с името на изпълнителя и на песента заедно или постави линк от YouTube, Spotify, SoundCloud, Apple Music или Deezer.",
+    "noResultsLinkHint": "Този линк може да е частен, премахнат или от сайт, който Bypass не може да пусне. Линкове от YouTube, Spotify, SoundCloud, Apple Music и Deezer работят, или напиши името на изпълнителя и на песента."
   },
   "playlist": {
     "description": "Възпроизвеждане на плейлист от youtube",

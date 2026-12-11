@@ -134,7 +134,9 @@
     "contextNextName": "Sıradaki olarak çal",
     "contextNoQuery": "Bu mesajda çalabileceğim bir link, ses dosyası veya metin yok.",
     "description": "YouTube, Spotify, SoundCloud, Apple Music veya Deezer'dan şarkı ya da çalma listesi çal",
-    "joinToPlay": "Henüz bir ses kanalında değilsin. Önümüzdeki {minutes} dakika içinde birine katıl, ben de çalmaya başlayayım."
+    "joinToPlay": "Henüz bir ses kanalında değilsin. Önümüzdeki {minutes} dakika içinde birine katıl, ben de çalmaya başlayayım.",
+    "noResultsWordsHint": "Sanatçı adını ve şarkı adını birlikte deneyin ya da bir YouTube, Spotify, SoundCloud, Apple Music veya Deezer bağlantısı yapıştırın.",
+    "noResultsLinkHint": "Bu bağlantı özel, kaldırılmış olabilir ya da Bypass'ın oynatamadığı bir siteden geliyor olabilir. YouTube, Spotify, SoundCloud, Apple Music ve Deezer bağlantıları çalışır; ya da sanatçı adını ve şarkı adını yazın."
   },
   "playlist": {
     "description": "Youtubeden bir çalma listesi oynat",

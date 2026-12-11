@@ -134,7 +134,9 @@
     "contextNextName": "Přehrát jako další",
     "contextNoQuery": "Ta zpráva neobsahuje odkaz, zvukový soubor ani text, který bych mohl přehrát.",
     "description": "Pusť písničku nebo playlist z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer",
-    "joinToPlay": "Ještě nejsi v hlasovém kanálu. Připoj se do {minutes} minut a já začnu přehrávat."
+    "joinToPlay": "Ještě nejsi v hlasovém kanálu. Připoj se do {minutes} minut a já začnu přehrávat.",
+    "noResultsWordsHint": "Zkus zadat jméno interpreta a název písničky dohromady, nebo vlož odkaz z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer.",
+    "noResultsLinkHint": "Tento odkaz může být soukromý, odstraněný, nebo z webu, který Bypass nedokáže přehrát. Odkazy z YouTube, Spotify, SoundCloud, Apple Music a Deezer fungují, nebo napiš jméno interpreta a název písničky."
   },
   "playlist": {
     "description": "Přehrát playlist z YouTube",

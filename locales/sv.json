@@ -134,7 +134,9 @@
     "contextNextName": "Spela härnäst",
     "contextNoQuery": "Meddelandet har ingen länk, ljudfil eller text som jag kan spela.",
     "description": "Spela en låt eller spellista från YouTube, Spotify, SoundCloud, Apple Music eller Deezer",
-    "joinToPlay": "Du är inte i en röstkanal än. Gå med i en inom de närmaste {minutes} minuterna så börjar jag spela."
+    "joinToPlay": "Du är inte i en röstkanal än. Gå med i en inom de närmaste {minutes} minuterna så börjar jag spela.",
+    "noResultsWordsHint": "Försök med artistens namn och låtens titel tillsammans, eller klistra in en länk från YouTube, Spotify, SoundCloud, Apple Music eller Deezer.",
+    "noResultsLinkHint": "Den länken kan vara privat, borttagen eller från en sida som Bypass inte kan spela upp. Länkar från YouTube, Spotify, SoundCloud, Apple Music och Deezer fungerar, eller skriv artistens namn och låtens titel."
   },
   "playlist": {
     "description": "Spela en spellista från youtube",

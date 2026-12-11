@@ -134,7 +134,9 @@
     "contextNextName": "تشغيل التالي",
     "contextNoQuery": "هذه الرسالة ما فيها رابط أو ملف صوتي أو نص أقدر أشغّله.",
     "description": "شغّل أغنية أو قائمة تشغيل من YouTube أو Spotify أو SoundCloud أو Apple Music أو Deezer",
-    "joinToPlay": "أنت لست في قناة صوتية بعد. انضم إلى واحدة خلال {minutes} دقائق وسأبدأ التشغيل."
+    "joinToPlay": "أنت لست في قناة صوتية بعد. انضم إلى واحدة خلال {minutes} دقائق وسأبدأ التشغيل.",
+    "noResultsWordsHint": "جرّب كتابة اسم الفنان واسم الأغنية معًا، أو الصق رابطًا من YouTube أو Spotify أو SoundCloud أو Apple Music أو Deezer.",
+    "noResultsLinkHint": "قد يكون هذا الرابط خاصًا أو محذوفًا، أو من موقع لا يستطيع Bypass تشغيله. الروابط من YouTube وSpotify وSoundCloud وApple Music وDeezer تعمل، أو اكتب اسم الفنان واسم الأغنية."
   },
   "playlist": {
     "description": "تشغيل قائمة تشغيل من يوتيوب",
