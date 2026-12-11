@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-11T12:44:52.000Z",
+  "generatedAt": "2026-12-11T18:25:35.000Z",
   "title": "Design System: Bypass Dashboard and Site",
   "extensions": {
     "colorMeta": {
@@ -437,6 +437,16 @@
         "name": "now-pulse",
         "value": "2s ease-in-out infinite, opacity 1 to 0.35",
         "purpose": "LIVE dot."
+      },
+      {
+        "name": "gate-rule",
+        "value": "520ms ease-out; scaleX(0) to none, delay 180ms + i x 160ms",
+        "purpose": "The stage-1 rule atop each Gate Sign draws in once on load (public site); printed static under reduced motion."
+      },
+      {
+        "name": "gate-arrow",
+        "value": "460ms ease-out; translateY(-14px), opacity 0 to none, delay 420ms + i x 160ms",
+        "purpose": "The Gate Sign's block arrow drops in after its rule; printed static under reduced motion."
       },
       {
         "name": "view-transition",
