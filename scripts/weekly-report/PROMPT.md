@@ -41,6 +41,17 @@ Inputs (paths are given in the first lines of the user message):
   because people found voice first. The "Play in voice channel" message
   menu waits too but records no command, so it is in none of these. All
   zero until that bot is deployed.
+  `events.silentPlays` = play requests the bot accepted (/play, /playnow,
+  /playnext, /play_spotify, /play_file, /radio, /ai) after which their
+  server heard nothing: no song started, resumed or failed within 90 s
+  while nothing was playing there. The member saw a confirmation, then
+  silence, and usually typed again. `silent` of `accepted`, `servers`,
+  `byCommand`, `examples` (time, command, last 5 digits of the server).
+  Baseline 12-04..12-10 (bot before the 12-11 deploy): 11 of 45 in 5
+  servers. Since 12-11 a failed song is a track `error`, so what is left
+  here is a request that hung (voice never connected, an AI playlist whose
+  songs never resolved): worth a look in the logs at those times. An
+  `/ai playlist play:False` looks the same and is a false positive.
   `events.games` counts guess-the-song starts by where they came from
   (`command` = /guess start; `panel`, `again` and `stop` are buttons, which
   `events.commands` does not count) and the servers that played.
