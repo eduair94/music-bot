@@ -45,9 +45,9 @@ export default async function AssistantPage({ params }: Props) {
   setRequestLocale((await params).locale as Locale);
   const t = await getTranslations("assistant.page");
   return (
-    <div className="pt-18">
+    <div>
       <section className="py-10 lg:py-16">
-        <div className="shell">
+        <div className="shell-wide">
           <div className="max-w-3xl">
             <h1 className="font-display text-4xl font-bold tracking-tight text-balance md:text-5xl">{t("title")}</h1>
             <p className="mt-3 max-w-[60ch] text-dune">{t("lede")}</p>

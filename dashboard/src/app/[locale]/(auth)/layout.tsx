@@ -2,21 +2,9 @@ import { pickMessages } from "@/i18n/pick";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
-import { Anybody, Public_Sans } from "next/font/google";
 import "../../dashboard.css";
 
-const anybody = Anybody({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-  variable: "--font-anybody",
-});
 
-const publicSans = Public_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-public",
-});
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -28,7 +16,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   const messages = pickMessages(await getMessages(), ["common", "notFound", "assistant", "auth"]);
   return (
     <NextIntlClientProvider messages={messages}>
-      <div className={`fest ${anybody.variable} ${publicSans.variable}`}>{children}</div>
+      <div className="fest">{children}</div>
     </NextIntlClientProvider>
   );
 }

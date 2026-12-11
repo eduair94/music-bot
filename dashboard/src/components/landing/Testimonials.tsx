@@ -29,7 +29,7 @@ export default function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="mt-20 lg:mt-24">
+    <div className="mt-14 lg:mt-16">
       <div className="mb-8 grid gap-x-8 gap-y-2 lg:grid-cols-12 lg:items-end">
         <h3 id="testimonials-title" className="lg:col-span-8 font-display text-xl font-semibold text-cream">
           {tt("title")}

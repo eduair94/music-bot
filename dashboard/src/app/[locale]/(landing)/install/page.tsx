@@ -100,9 +100,9 @@ export default async function InstallationPage({ params }: Props) {
   const neverName = (key: string) => t(`never.${key}` as Parameters<typeof t>[0]);
   const step = (number: number) => t("stepSr", { number });
   return (
-    <div className="pt-18">
-      <section className="pt-16 lg:pt-24" aria-labelledby="install-title">
-        <div className="shell">
+    <div>
+      <section className="pt-10 lg:pt-14" aria-labelledby="install-title">
+        <div className="shell-wide">
           <SectionHeader
             as="h1"
             id="install-title"
@@ -129,8 +129,8 @@ export default async function InstallationPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24" aria-labelledby="steps-title">
-        <div className="shell">
+      <section className="section-y" aria-labelledby="steps-title">
+        <div className="shell-wide">
           <h2 id="steps-title" className={subheading}>
             {t("stepsTitle")}
           </h2>
@@ -195,8 +195,8 @@ export default async function InstallationPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="permissions" className="scroll-mt-20 py-20 lg:py-24 border-t border-line" aria-labelledby="permissions-title">
-        <div className="shell">
+      <section id="permissions" className="scroll-mt-20 section-y border-t border-line" aria-labelledby="permissions-title">
+        <div className="shell-wide">
           <h2 id="permissions-title" className={subheading}>
             {t("permissionsTitle")}
           </h2>
@@ -237,8 +237,8 @@ export default async function InstallationPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="essentials-title">
-        <div className="shell">
+      <section className="section-y bg-panel/40 border-y border-line" aria-labelledby="essentials-title">
+        <div className="shell-wide">
           <h2 id="essentials-title" className={subheading}>
             {t("essentialsTitle")}
           </h2>
@@ -260,8 +260,8 @@ export default async function InstallationPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24" aria-labelledby="settings-title">
-        <div className="shell">
+      <section className="section-y" aria-labelledby="settings-title">
+        <div className="shell-wide">
           <h2 id="settings-title" className={subheading}>
             {t("settingsTitle")}
           </h2>
@@ -285,8 +285,8 @@ export default async function InstallationPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-t border-line" aria-labelledby="help-title">
-        <div className="shell">
+      <section className="section-y bg-panel/40 border-t border-line" aria-labelledby="help-title">
+        <div className="shell-wide">
           <h2 id="help-title" className={subheading}>
             {t("helpTitle")}
           </h2>

@@ -2063,7 +2063,9 @@
           "commands": "コマンド",
           "install": "導入",
           "support": "サポート",
-          "dashboard": "ダッシュボード"
+          "dashboard": "ダッシュボード",
+          "compare": "比較",
+          "login": "ログイン"
         },
         "patreonNewTab": "Patreon（新しいタブで開きます）",
         "newTab": "（新しいタブで開きます）",
@@ -2112,7 +2114,7 @@
         }
       },
       "commands": {
-        "title": "コマンド一覧。",
+        "title": "ステージのすべてのコマンド。",
         "lede": "Bypassが対応するすべてのスラッシュコマンドです。名前で検索するか、カテゴリーから探せます。",
         "searchLabel": "コマンドを検索",
         "searchPlaceholder": "コマンドを検索…",
@@ -2133,7 +2135,7 @@
         "needsAdmin": "「サーバーの管理」権限、または設定された管理者ロールが必要です。",
         "fullGuide": "{command}の詳しいガイド",
         "empty": {
-          "signal": "// シグナルなし",
+          "signal": "一致する結果がありません",
           "title": "コマンドが見つかりません",
           "body": "このカテゴリには、該当する検索結果がありません。",
           "reset": "フィルターをリセット"
@@ -2152,7 +2154,9 @@
             "title": "フィルターの組み合わせ",
             "body": "フィルターは組み合わせて使えます。<code>/effects bassboost</code> と <code>/effects 8d</code> を一緒に試してみてください。"
           }
-        }
+        },
+        "copyCommand": "{command} をコピー",
+        "copied": "{command} をコピーしました"
       }
     },
     "newTab": "（新しいタブで開きます）",
@@ -2160,7 +2164,7 @@
     "browseCommands": "コマンドを見る",
     "joinSupport": "サポートサーバーに参加",
     "footer": {
-      "blurb": "スタジオ品質のDiscord音楽ボット。強力なキュー管理、最大256kbpsの音声、充実したWebダッシュボードを搭載。永久に無料でご利用いただけます。",
+      "blurb": "無料のDiscord音楽Botです。4つのBotで4つのボイスチャンネルに対応し、最大256 kbpsの音質とWebダッシュボードを提供します。永久に無料でご利用いただけます。",
       "poweredBy": "Spotify検索とYouTubeダウンロードは<link>{provider}</link>の提供です",
       "communityLinks": "コミュニティリンク",
       "discordSupport": "Discordサポートサーバー",
@@ -2185,16 +2189,6 @@
       "terms": "利用規約"
     },
     "hero": {
-      "title": "会場を満たす、<br></br>スタジオの音。",
-      "lede": "Bypassは、Discord向けのスタジオ品質の音楽ボットです。最大256kbpsの音声、即時のキュー追加、YouTubeとSpotifyからのプレイリスト、重ねて使えるオーディオフィルター、そしてサーバー全体で操作できるWebダッシュボードを備えています。",
-      "exploreFeatures": "機能を見る",
-      "atAGlance": "ひと目でわかる",
-      "facts": {
-        "audio": "最大<num>256kbps</num>の音声",
-        "commands": "{count, plural, other {<num>#</num>個のスラッシュコマンド}}",
-        "effects": "{count, plural, other {<num>#</num>個のオーディオエフェクト}}",
-        "free": "<word>無料</word>で追加"
-      },
       "live": {
         "label": "リアルタイムの数値",
         "servers": "{count, plural, other {<num>{value}</num>サーバー}}",
@@ -2209,22 +2203,6 @@
         "liveListeners": "{count, plural, other {現在<num>{value}</num>人が視聴中}}",
         "recordChannels": "同時に最大<num>{value}</num>個のボイスチャンネル",
         "recordListeners": "同時に最大<num>{value}</num>人が視聴"
-      },
-      "caption": "<lead>コマンドではなく、ボタンで操作。</lead>再生するたびに、一時停止、スキップ、ループ、シャッフル、音量、歌詞のボタンが付いたプレイヤーパネルが表示されます。<code>/nowplaying</code>で、パネルをチャットの一番下に呼び戻せます。"
-    },
-    "nowPlaying": {
-      "description": "DiscordのBypassプレイヤーパネル：M83の「Midnight City」を再生中、2分30秒経過。256kbpsのOpusで送信され、前の曲、一時停止、スキップ、停止、キュー、ループ、シャッフル、音量、オートプレイ、歌詞、保存のボタンがあります。",
-      "channel": "music",
-      "used": "<user>{name}</user>が<command>/nowplaying</command>を使用",
-      "timestamp": "今日 {time}",
-      "nowPlaying": "▶ 再生中",
-      "meta": "{artist} · <code>{length}</code> · リクエスト <mention>@{user}</mention>",
-      "state": "🔊 音量 80% · 🎚️ Opus 256 kbps",
-      "upNext": "次の曲：{title}（ほか{count}曲）",
-      "poweredBy": "⚡ 提供：<link>{host}</link>",
-      "buttons": {
-        "lyrics": "歌詞",
-        "save": "保存"
       }
     },
     "features": {
@@ -2460,8 +2438,8 @@
       "viaDiscord": "Discord 経由"
     },
     "pricing": {
-      "title": "適正な価格。フルの音質。",
-      "lede": "基本機能は永久に無料です。ファウンダーは、今後提供する中で最も低い価格でスタジオ機能をロックインできます。",
+      "title": "基本は無料。追加機能はお好みで。",
+      "lede": "基本機能は永久に無料です。Founderプランなら、追加機能を今後提供する中で最も低い価格でご利用いただけます。",
       "perMonth": "/月",
       "opensPatreon": "（Patreonが新しいタブで開きます）",
       "assurances": {
@@ -2787,6 +2765,30 @@
       "errorBody": "料金や機能は変わることがあります。内容に誤りや古い情報がある場合は、リンクを添えてサポートサーバーに投稿してください。ページを修正します。",
       "reportCta": "サポートサーバーで報告する",
       "readMore": "または、<pricing>Bypassの料金</pricing>と<status>稼働状況</status>をご覧ください。"
+    },
+    "gate": {
+      "title": "無料で利用開始。3ステップで音楽再生。",
+      "lede": "Bypass を追加し、ボイスチャンネルに参加して /play と入力するだけです。登録もカード情報も不要です。",
+      "cta": "Discord に追加（無料）",
+      "seeCommands": "コマンドを見る",
+      "stepLabel": "ステップ {n}：",
+      "steps": {
+        "add": "ボットを追加",
+        "join": "ボイスチャンネルに参加",
+        "play": "/play と曲名を入力"
+      }
+    },
+    "stages": {
+      "title": "無料のボットは4つ。ボイスチャンネルごとに1つ。",
+      "lede": "各ボットは、それぞれのボイスチャンネルで独自のキューを再生します。1つだけ追加するもよし、4つすべて追加して4つの部屋で同時に再生するもよしです。",
+      "first": "最初に使うのはこちら。スラッシュコマンド、プレーヤーのボタン、プレイリスト、歌詞に対応しています。",
+      "extra": "同じ機能を、専用のチャンネルとキューで利用できます。1つの部屋では足りないときにどうぞ。",
+      "add": "{name} を追加",
+      "state": {
+        "online": "オンライン",
+        "offline": "現在オフライン",
+        "playing": "{count, plural, other {# 個のボイスチャンネルで再生中}}"
+      }
     }
   },
   "legal": {
@@ -2873,10 +2875,12 @@
       },
       "cookies": {
         "heading": "8. Webサイトのアクセス解析とCookie",
-        "intro": "Webサイト（bypassmusicbot.com、ダッシュボードを含む）では、人々がBypassを見つけて使うのに役立つページを把握するために、2種類のアクセス解析ツールを使用しています。Discord上のBotはこれらを使用しません。サイト運営者による訪問にはタグを付け、レポートから除外しています。",
+        "intro": "ウェブサイト（bypassmusicbot.com、ダッシュボードを含む）では、Bypass を見つけて使ってもらえたページを把握するために、以下の分析ツールを使用しています。Discord 上のボットはこれらを使用しません。サイト運営者によるアクセスにはタグを付け、レポートから除外しています。",
         "ga": "<b>Google Analytics 4：</b>閲覧したページ、主要リンク（Discordに追加、サポートサーバー、Patreon、Botリストへの投票）のクリック、お使いの端末とブラウザ、おおよその所在地。Google Analytics 4はIPアドレスを保存しません。Cookie：<code>_ga</code>および<code>_ga_'<'id></code>、最長2年間保持されます。ダッシュボードにサインインしている場合は、アカウントから生成されたランダムなコードも送信するため、複数の端末からの訪問が1人として集計されます。これはお客様のDiscord ID、名前、メールアドレスではありません。詳しくは<link>Googleのプライバシーポリシー</link>をご覧ください。",
         "clarity": "<b>Microsoft Clarity：</b>サイトの利用状況（スクロール、クリック、ポインターの動き）のセッションリプレイとヒートマップ。フォームに入力されたテキストはマスクされ、サインイン中のユーザーの名前とアバターもマスクされます。Cookie：<code>_clck</code>（1年）、<code>_clsk</code>（1日）、<code>CLID</code>（1年、Clarity自身のドメイン上）。詳しくは<link>Microsoftプライバシーステートメント</link>をご覧ください。",
         "firstTouch": "<b>ファーストタッチCookie <code>bp_ft</code>（90日間）:</b> 初めてどこから訪れたか（キャンペーンタグ、または当サイトへのリンク元のウェブサイト、および最初に開いたページ）を保存します。これにより、後日「Discordに追加」をクリックした際に、その流入元が記録されます。アナリティクスが許可されている場合にのみ設定されます。",
+        "visits": "<b>訪問カウンター（Cookie なし）：</b>ページを離れる際、サイトは自社サーバー上で次の情報を集計します。閲覧したページ、表示言語、スマートフォンかパソコンか、あなたをリンクしたウェブサイト、ページを表示していた時間、スクロールの深さです。あなたを特定する情報は含まれず、ブラウザに何も保存されません。日次の集計データは120日後に削除されます。",
+        "sentry": "<b>Sentry（エラーレポート、Cookie なし）：</b>ページでエラーが発生した場合、そのエラー内容、クエリを除いたページアドレス、ブラウザとデバイスの種類が、修正のために Sentry へ送信されます。IP アドレスや個人情報は送信されません。詳しくは <link>Sentry のプライバシーポリシー</link>をご覧ください。",
         "choice": "<b>お客様の選択。</b> 欧州経済領域（EEA）、英国、スイスからのアクセスでは、まず同意を確認します。同意するまでは、Google Analyticsはクッキーを使用しないコンセントモードで動作し、Clarityはクッキーを設定しません。確認が必要かどうかを判断するため、Cloudflareからお客様の国を取得し、30日間ブラウザに保存します（<code>bp_geo</code>）。お客様の回答もブラウザに保存されます（<code>bp_consent</code>）。フッターの「Cookie設定」からいつでも変更できます。拒否すると、当サイトが設定したアナリティクス用のクッキーは削除されます。"
       },
       "invites": {

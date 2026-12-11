@@ -1,7 +1,7 @@
 "use client";
 
-import BrandMark from "@/components/common/BrandMark";
 import LocaleSwitcher from "@/components/common/LocaleSwitcher";
+import { FestMark } from "@/components/fest/FestMark";
 import { Link, usePathname } from "@/i18n/navigation";
 import { settleHashScroll } from "@/lib/hashScroll";
 import { PATREON_URL } from "@/lib/site";
@@ -13,14 +13,25 @@ import { FaDiscord, FaPatreon } from "react-icons/fa";
 const NAV_LINKS = [
   { href: "/#features", id: "features" },
   { href: "/commands", id: "commands" },
-  { href: "/install", id: "install" },
+  { href: "/compare", id: "compare" },
   { href: "/support", id: "support" },
+] as const;
+
+/** Drawer-only links: the bar keeps to the four the comp names. */
+const MENU_ONLY = [
+  { href: "/install", id: "install" },
   { href: "/dashboard", id: "dashboard" },
 ] as const;
 
+const navLink =
+  "inline-flex min-h-11 items-center px-3 text-[15px] font-medium text-ink-2 underline-offset-[6px] decoration-2 transition-colors hover:text-ink hover:underline aria-[current=page]:text-ink aria-[current=page]:underline";
+
+/**
+ * The site bar, printed like the panel's: stock ground, wordmark left, four
+ * links, Log in, the ink Add to Discord, and a 2px ink rule under it all.
+ */
 export default function Header() {
   const t = useTranslations("landing.client.header");
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const menuId = useId();
@@ -29,13 +40,6 @@ export default function Header() {
 
   // Deep links like /#pricing: correct the jump once the lazily rendered sections have real heights.
   useEffect(() => settleHashScroll(), [pathname]);
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Lock body scroll, keep focus out of the page behind the drawer, and close
   // on Escape or once the desktop nav takes over at lg.
@@ -68,34 +72,24 @@ export default function Header() {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color] duration-300 border-b ${
-          isScrolled
-            ? "bg-coal border-line"
-            : "bg-transparent border-transparent"
-        }`}
-      >
-        <div className="shell">
-          {/* Equal outer columns keep the link group on the page's true centre. */}
-          <nav
-            className="grid grid-cols-[1fr_auto] lg:grid-cols-[1fr_auto_1fr] items-center gap-6 h-18"
-            aria-label={t("primaryNav")}
-          >
-            <Link prefetch={false} href="/" className="justify-self-start flex items-center gap-3 rounded-md" aria-label={t("home")}>
-              <BrandMark size={36} />
-              <span className="font-display text-xl font-bold tracking-tight">
+      <header className="sticky top-0 z-50 border-b-2 border-ink bg-stock">
+        <div className="shell-wide">
+          <nav className="flex h-[var(--header-h)] items-center gap-4 lg:gap-8" aria-label={t("primaryNav")}>
+            <Link prefetch={false} href="/" className="flex shrink-0 items-center gap-2.5 rounded-[2px]" aria-label={t("home")}>
+              <FestMark size={30} />
+              <span className="bill text-[34px] leading-none" aria-hidden="true">
                 Bypass
               </span>
             </Link>
 
-            <ul className="hidden lg:flex items-center gap-1">
+            <ul className="hidden items-center gap-1 lg:flex">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     prefetch={false}
                     aria-current={pathname === link.href ? "page" : undefined}
-                    className="inline-flex items-center px-3 py-2.5 text-sm text-dune hover:text-cream aria-[current=page]:text-cream transition-colors font-medium rounded-md"
+                    className={navLink}
                   >
                     {t(`nav.${link.id}`)}
                   </Link>
@@ -103,32 +97,23 @@ export default function Header() {
               ))}
             </ul>
 
-            <div className="justify-self-end flex items-center gap-3">
-              {/* Icon-only at lg so the side columns stay narrow enough to keep the nav centred.
-                  The language picker is icon-only too: the select is as wide as the box and its
-                  text is transparent, while the open list keeps its own colours. */}
+            <div className="ms-auto flex items-center gap-2 sm:gap-3">
+              {/* Icon-only on the bar: the select spans the box, its text transparent; the open list keeps its colours. */}
               <LocaleSwitcher
-                tone="dark"
-                className="hidden lg:inline-flex text-dune hover:text-cream transition-colors [&_svg]:start-3"
-                selectClassName="h-10 w-10 rounded-lg border border-line-strong hover:border-amber/60 text-sm text-transparent transition-colors"
+                tone="light"
+                className="hidden text-ink-2 hover:text-ink lg:inline-flex [&_svg]:start-3"
+                selectClassName="h-11 w-11 rounded-[4px] text-sm text-transparent hover:bg-ink/[0.06] transition-colors"
               />
-              <a
-                href={PATREON_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("patreonNewTab")}
-                className="hidden lg:inline-flex h-10 w-10 xl:w-auto xl:px-4 items-center justify-center gap-2 text-sm text-dune hover:text-cream border border-line-strong hover:border-amber/60 rounded-lg transition-colors font-medium"
-              >
-                <FaPatreon className="w-4 h-4" aria-hidden="true" />
-                <span className="hidden xl:inline">Patreon</span>
-              </a>
+              <Link href="/login" prefetch={false} className={`${navLink} hidden sm:inline-flex`}>
+                {t("nav.login")}
+              </Link>
               <Link
                 href="/invite?ref=site-header"
                 prefetch={false}
                 data-track-location="header"
-                className="hidden sm:inline-flex h-10 items-center gap-2 px-5 text-sm bg-amber hover:bg-amber-hot text-coal rounded-lg transition-colors font-semibold"
+                className="hidden h-11 items-center gap-2.5 rounded-[4px] bg-ink px-4 text-[15px] font-semibold text-stock transition-colors hover:bg-ink-2 sm:inline-flex"
               >
-                <FaDiscord className="w-4 h-4" aria-hidden="true" />
+                <FaDiscord className="h-5 w-5" aria-hidden="true" />
                 {t("addToDiscord")}
               </Link>
 
@@ -136,16 +121,12 @@ export default function Header() {
                 ref={toggleRef}
                 type="button"
                 onClick={() => setIsMenuOpen((open) => !open)}
-                className="lg:hidden -mr-2.5 p-2.5 text-dune hover:text-cream z-50 rounded-md"
+                className="-me-2 inline-flex h-11 w-11 items-center justify-center rounded-[4px] text-ink hover:bg-ink/[0.06] lg:hidden"
                 aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
                 aria-expanded={isMenuOpen}
                 aria-controls={menuId}
               >
-                {isMenuOpen ? (
-                  <X className="w-6 h-6" aria-hidden="true" />
-                ) : (
-                  <Menu className="w-6 h-6" aria-hidden="true" />
-                )}
+                <Menu className="h-6 w-6" aria-hidden="true" />
               </button>
             </div>
           </nav>
@@ -154,90 +135,94 @@ export default function Header() {
 
       {/* Mobile overlay */}
       <div
-        className={`fixed inset-0 bg-black/70 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300 motion-reduce:transition-none ${
-          isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 z-[55] bg-ink/40 transition-opacity duration-200 motion-reduce:transition-none lg:hidden ${
+          isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={closeMenu}
         aria-hidden="true"
       />
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer: a printed sheet from the right edge, under the thumb. */}
       <aside
         id={menuId}
         role="dialog"
         aria-modal="true"
         aria-label={t("siteMenu")}
         inert={!isMenuOpen}
-        className={`fixed top-0 left-0 h-full w-72 max-w-[85vw] bg-panel border-r border-line z-50 lg:hidden transform transition-transform duration-300 ease-out motion-reduce:transition-none ${
-          isMenuOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fest !min-h-0 fixed inset-y-0 end-0 z-[60] w-80 max-w-[88vw] border-s-2 border-ink transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none lg:hidden ${
+          isMenuOpen ? "translate-x-0" : "translate-x-full rtl:-translate-x-full"
         }`}
       >
-        <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between p-5 border-b border-line">
-            <Link prefetch={false}
-              href="/"
-              className="flex items-center gap-3 rounded-md"
-              onClick={closeMenu}
-              aria-label={t("home")}
-            >
-              <BrandMark size={34} />
-              <span className="font-display text-lg font-bold">Bypass</span>
+        <div className="flex h-full flex-col">
+          <div className="flex h-[var(--header-h)] items-center justify-between border-b-2 border-ink px-5">
+            <Link prefetch={false} href="/" className="flex items-center gap-2.5 rounded-[2px]" onClick={closeMenu} aria-label={t("home")}>
+              <FestMark size={26} />
+              <span className="bill text-[30px] leading-none" aria-hidden="true">
+                Bypass
+              </span>
             </Link>
             <button
               ref={closeRef}
               type="button"
               onClick={closeMenu}
-              className="-mr-2.5 p-2.5 text-dune hover:text-cream transition-colors rounded-md"
+              className="-me-2 inline-flex h-11 w-11 items-center justify-center rounded-[4px] text-ink hover:bg-ink/[0.06]"
               aria-label={t("closeMenu")}
             >
-              <X className="w-6 h-6" aria-hidden="true" />
+              <X className="h-6 w-6" aria-hidden="true" />
             </button>
           </div>
 
-          <nav className="flex-1 py-4" aria-label={t("mobileNav")}>
-            <ul className="flex flex-col gap-1 px-3">
-              {NAV_LINKS.map((link) => (
+          <nav className="flex-1 overflow-y-auto px-5 py-3" aria-label={t("mobileNav")}>
+            <ul className="divide-y divide-rule">
+              {[...NAV_LINKS, ...MENU_ONLY].map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
                     prefetch={false}
                     onClick={closeMenu}
                     aria-current={pathname === link.href ? "page" : undefined}
-                    className="flex items-center min-h-11 px-4 py-3 text-dune hover:text-cream aria-[current=page]:text-cream hover:bg-panel-raised rounded-lg transition-colors font-medium"
+                    className="bill flex min-h-14 items-center text-[28px] text-ink aria-[current=page]:underline decoration-2 underline-offset-4"
                   >
                     {t(`nav.${link.id}`)}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/login" prefetch={false} onClick={closeMenu} className="bill flex min-h-14 items-center text-[28px] text-ink">
+                  {t("nav.login")}
+                </Link>
+              </li>
             </ul>
           </nav>
 
-          <div className="p-5 border-t border-line space-y-3">
-            <LocaleSwitcher
-              tone="dark"
-              className="flex w-full text-dune hover:text-cream transition-colors"
-              selectClassName="w-full min-h-11 py-3 rounded-lg border border-line-strong hover:border-amber/60 font-medium transition-colors"
-            />
-            <a
-              href={PATREON_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 min-h-11 px-4 py-3 text-dune border border-line-strong hover:border-amber/60 hover:text-cream rounded-lg transition-colors font-medium"
-            >
-              <FaPatreon className="w-4 h-4" aria-hidden="true" />
-              Patreon
-              <span className="sr-only"> {t("newTab")}</span>
-            </a>
+          <div className="space-y-3 border-t border-rule p-5">
             <Link
               href="/invite?ref=site-header"
               prefetch={false}
               data-track-location="header-menu"
               onClick={closeMenu}
-              className="flex items-center justify-center gap-2 min-h-11 px-4 py-3 bg-amber hover:bg-amber-hot text-coal rounded-lg font-semibold transition-colors"
+              className="flex min-h-12 items-center justify-center gap-2.5 rounded-[4px] bg-blurple px-4 font-semibold text-white transition-colors hover:bg-blurple-deep"
             >
-              <FaDiscord className="w-4 h-4" aria-hidden="true" />
+              <FaDiscord className="h-5 w-5" aria-hidden="true" />
               {t("addToDiscord")}
             </Link>
+            <div className="grid grid-cols-2 gap-3">
+              <LocaleSwitcher
+                tone="light"
+                className="flex w-full text-ink"
+                selectClassName="w-full min-h-11 rounded-[4px] border border-ink text-sm font-semibold"
+              />
+              <a
+                href={PATREON_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-11 items-center justify-center gap-2 rounded-[4px] border border-ink px-3 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-stock"
+              >
+                <FaPatreon className="h-4 w-4" aria-hidden="true" />
+                Patreon
+                <span className="sr-only"> {t("newTab")}</span>
+              </a>
+            </div>
           </div>
         </div>
       </aside>

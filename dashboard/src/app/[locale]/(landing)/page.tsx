@@ -10,6 +10,7 @@ import FAQ from "@/components/landing/FAQ";
 import Features from "@/components/landing/Features";
 import Hero from "@/components/landing/Hero";
 import Pricing from "@/components/landing/Pricing";
+import Stages from "@/components/landing/Stages";
 import Trust from "@/components/landing/Trust";
 import { FAQ_IDS } from "@/data/faq";
 import type { Locale } from "@/i18n/locales";
@@ -110,24 +111,31 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Hero stats={stats} />
-      {/* Everything after the hero renders lazily (content-visibility); see `below-fold` in globals.css. */}
-      <div className="below-fold">
+      <Hero />
+      <Stages stats={stats} />
+      {/*
+        Everything after the stages renders lazily (content-visibility, see
+        `below-fold` in globals.css). Each wrapper reserves its section's measured
+        height per breakpoint (390 / 768 / 1440 px wide, rounded up): with one
+        generic placeholder the scrollbar jumped as sections rendered, and the
+        footer sat over the taller sections' links until they did.
+      */}
+      <div className="below-fold [--fold-h:2460px] md:[--fold-h:1540px] lg:[--fold-h:1140px]">
         <Features />
       </div>
-      <div className="below-fold">
+      <div className="below-fold [--fold-h:1700px] md:[--fold-h:1200px] lg:[--fold-h:760px]">
         <Comparison />
       </div>
-      <div className="below-fold">
+      <div className="below-fold [--fold-h:1080px] md:[--fold-h:780px] lg:[--fold-h:580px]">
         <Trust stats={stats} pushedAt={pushedAt} testimonials={testimonials} />
       </div>
-      <div className="below-fold">
+      <div className="below-fold [--fold-h:1880px] md:[--fold-h:1540px] lg:[--fold-h:910px]">
         <Pricing />
       </div>
-      <div className="below-fold">
+      <div className="below-fold [--fold-h:2190px] md:[--fold-h:1350px] lg:[--fold-h:1010px]">
         <CommandIndex />
       </div>
-      <div className="below-fold">
+      <div className="below-fold [--fold-h:1320px] md:[--fold-h:1070px] lg:[--fold-h:850px]">
         <FAQ />
       </div>
     </>

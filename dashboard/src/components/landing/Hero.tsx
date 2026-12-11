@@ -1,146 +1,92 @@
-import NowPlayingMock from "@/components/landing/NowPlayingMock";
-import { compactNumber } from "@/components/landing/numbers";
-import { COMMAND_COUNT, EFFECT_COUNT } from "@/data/commands";
 import { Link } from "@/i18n/navigation";
-import { type PublicStats, type VoicePromo, voicePromo } from "@/lib/public-stats-shape";
-import { useFormatter, useTranslations } from "next-intl";
-import { FaDiscord } from "react-icons/fa";
+import { useTranslations } from "next-intl";
+import { FaDiscord, FaVolumeUp } from "react-icons/fa";
 
-/** Product facts anyone can check. Audience numbers are never hardcoded: LiveReach reads them live. */
-const FACTS = [
-  { id: "audio", count: undefined },
-  { id: "commands", count: COMMAND_COUNT },
-  { id: "effects", count: EFFECT_COUNT },
-  { id: "free", count: undefined },
-] as const;
+const STEPS = ["add", "join", "play"] as const;
 
-const figure = "font-mono tabular-nums text-cream";
-// Numbers read as data, in mono; words stay in the text face.
-const num = (chunks: React.ReactNode) => <span className={figure}>{chunks}</span>;
-const word = (chunks: React.ReactNode) => <span className="font-medium text-cream">{chunks}</span>;
-
-/** Listening hours are counted from 2026-11-28; the hero shows them once the figure means something. */
-const LISTENING_HOURS_MIN = 100;
-
-const VOICE_KEY = {
-  "live-channels": "liveChannels",
-  "live-listeners": "liveListeners",
-  "record-channels": "recordChannels",
-  "record-listeners": "recordListeners",
-} as const;
-
-/** Wording per promoted voice figure; the value is always at least VOICE_PROMO_MIN, so plurals are safe. */
-function VoiceFigure({ promo }: { promo: VoicePromo }) {
-  const t = useTranslations("landing.hero.voice");
-  const format = useFormatter();
-  return <>{t.rich(VOICE_KEY[promo.kind], { count: promo.value, value: compactNumber(format, promo.value), num })}</>;
-}
-
-/**
- * Live reach, read from the bots' Redis heartbeats (see lib/public-stats.ts).
- * Rendered only when the numbers are available; never a placeholder.
- */
-function LiveReach({ stats }: { stats: PublicStats }) {
-  const t = useTranslations("landing.hero.live");
-  const format = useFormatter();
-  const figureOf = (n: number) => ({ count: n, value: compactNumber(format, n), num });
-  // Same grid as the facts list below, so the two rows share columns at every width.
-  const allDown = stats.online === 0;
-  const voice = voicePromo(stats);
+/** The signs' printed block arrow: heavier than an icon-font arrow, like painted wayfinding. */
+function SignArrow({ className }: { className: string }) {
   return (
-    <ul
-      className="rise rise-4 mt-10 grid grid-cols-2 items-center gap-y-2 text-sm text-dune sm:flex sm:flex-wrap sm:gap-x-7 lg:grid xl:flex"
-      role="list"
-      aria-label={t("label")}
-    >
-      <li>{t.rich("servers", figureOf(stats.servers))}</li>
-      <li>{t.rich("members", figureOf(stats.members))}</li>
-      {stats.songsPlayed ? <li>{t.rich("songsPlayed", figureOf(stats.songsPlayed))}</li> : null}
-      {voice ? (
-        <li>
-          <VoiceFigure promo={voice} />
-        </li>
-      ) : null}
-      {stats.listeningHours !== null && stats.listeningHours >= LISTENING_HOURS_MIN ? (
-        <li>{t.rich("hoursListened", figureOf(stats.listeningHours))}</li>
-      ) : null}
-      <li className="flex items-center gap-2.5">
-        <span className={allDown ? "led led--off" : "led"} aria-hidden="true" />
-        <Link
-          href="/status"
-          prefetch={false}
-          className="underline decoration-line-strong underline-offset-4 transition-colors hover:text-cream hover:decoration-amber"
-        >
-          {allDown ? t("offline") : t("liveStatus")}
-        </Link>
-      </li>
-    </ul>
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <path d="M17 4h14v22h11L24 45 6 26h11z" fill="currentColor" />
+    </svg>
   );
 }
 
-export default function Hero({ stats }: { stats?: PublicStats | null }) {
-  const t = useTranslations("landing.hero");
-  const tl = useTranslations("landing");
-  const live = stats && stats.servers > 0 ? stats : null;
+/** Each sign's pictogram: what the visitor will actually see in Discord at that step. */
+function StepIcon({ step }: { step: (typeof STEPS)[number] }) {
+  if (step === "add") return <FaDiscord className="h-12 w-12 md:h-[4.5rem] md:w-[4.5rem]" aria-hidden="true" />;
+  if (step === "join") return <FaVolumeUp className="h-11 w-11 md:h-16 md:w-16" aria-hidden="true" />;
   return (
-    <section
-      className="relative border-b border-line pt-32 pb-16 sm:pt-36 lg:pt-44 lg:pb-20"
-      aria-labelledby="hero-title"
+    <span
+      aria-hidden="true"
+      className="relative inline-flex h-11 items-center rounded-[6px] bg-ink px-4 font-mono text-xl font-semibold text-stock md:h-14 md:px-5 md:text-[1.75rem]"
     >
-      <div className="shell grid gap-x-8 gap-y-16 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
-          <h1
-            id="hero-title"
-            className="font-display font-bold text-[clamp(3rem,6.4vw,5.5rem)] leading-[0.95] tracking-[-0.035em]"
+      /play
+      {/* Speech tail: the chip is a message typed into the chat. */}
+      <span className="absolute -bottom-1.5 left-4 h-3 w-3 rotate-45 bg-ink" />
+    </span>
+  );
+}
+
+/**
+ * The gate: one printed banner says the offer, the blurple button is the
+ * turnstile, three numbered signs walk a visitor from add to music. All three
+ * signs carry Bypass's stage colour: they are the steps to its first song.
+ */
+export default function Hero() {
+  const t = useTranslations("landing.gate");
+  return (
+    <section id="hero" aria-labelledby="hero-title" className="pb-10 pt-8 lg:pb-12 lg:pt-7">
+      <div className="shell-wide text-center">
+        <h1 id="hero-title" className="bill ink-print mx-auto text-[clamp(2.75rem,6.8vw,6.5rem)] text-balance">
+          {t("title")}
+        </h1>
+        <p className="mx-auto mt-3 max-w-[54rem] text-lg leading-snug text-ink text-balance sm:text-[1.75rem]">{t("lede")}</p>
+
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <Link
+            href="/invite?ref=site-hero"
+            prefetch={false}
+            data-track-location="hero"
+            className="group inline-flex min-h-16 w-full max-w-[34rem] items-center justify-center gap-4 rounded-[6px] bg-blurple px-5 text-white transition-colors hover:bg-blurple-deep sm:min-h-[5.25rem] sm:w-auto sm:gap-5 sm:px-12"
           >
-            {t.rich("title", { br: () => <br /> })}
-          </h1>
-
-          <p className="rise rise-2 mt-8 max-w-[34rem] text-lg md:text-xl text-dune leading-relaxed text-pretty">
-            {t("lede")}
-          </p>
-
-          <div className="rise rise-3 mt-10 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/invite?ref=site-hero"
-              prefetch={false}
-              data-track-location="hero"
-              className="inline-flex h-13 items-center justify-center gap-3 rounded-lg bg-amber px-7 font-semibold text-coal transition-colors hover:bg-amber-hot"
-            >
-              <FaDiscord className="h-5 w-5" aria-hidden="true" />
-              {tl("addToDiscord")}
-            </Link>
-            <a
-              href="#features"
-              className="inline-flex h-13 items-center justify-center rounded-lg border border-line-strong px-7 font-semibold text-cream transition-colors hover:border-amber/60"
-            >
-              {t("exploreFeatures")}
-            </a>
-          </div>
-
-          {live && <LiveReach stats={live} />}
-
-          {/* Two by two until xl: at lg the half-width column is too narrow for one line. */}
-          <ul
-            className={`rise rise-4 ${live ? "mt-4" : "mt-10"} grid grid-cols-2 gap-y-2 text-sm text-dune sm:flex sm:flex-wrap sm:gap-x-7 lg:grid xl:flex`}
-            role="list"
-            aria-label={t("atAGlance")}
+            <FaDiscord className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" aria-hidden="true" />
+            <span className="h-9 w-px bg-white/60 sm:h-11" aria-hidden="true" />
+            <span className="bill-cta whitespace-nowrap text-[1.625rem] sm:text-[2.375rem]">{t("cta")}</span>
+          </Link>
+          <Link
+            href="/commands"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center text-[17px] font-medium text-ink underline decoration-1 underline-offset-[5px] hover:decoration-2"
           >
-            {FACTS.map((fact) => (
-              <li key={fact.id}>{t.rich(`facts.${fact.id}`, { count: fact.count ?? 0, num, word })}</li>
-            ))}
-          </ul>
+            {t("seeCommands")}
+          </Link>
         </div>
 
-        <figure className="rise rise-5 lg:col-span-6">
-          <NowPlayingMock />
-          <figcaption className="mt-4 max-w-[32rem] text-sm text-dust leading-relaxed text-pretty">
-            {t.rich("caption", {
-              lead: (chunks) => <span className="text-cream">{chunks}</span>,
-              code: (chunks) => <code className="font-mono text-dune">{chunks}</code>,
-            })}
-          </figcaption>
-        </figure>
+        <ol className="mx-auto mt-8 grid gap-4 text-start md:grid-cols-3 md:gap-6 lg:gap-8">
+          {STEPS.map((step, i) => (
+            <li key={step} className="gate-sign relative border-2 border-ink" style={{ "--i": i } as React.CSSProperties}>
+              <span className="gate-rule absolute -inset-x-0.5 -top-0.5 h-2.5 bg-stage-1" aria-hidden="true" />
+              <div className="flex items-center gap-4 px-4 pb-4 pt-6 md:block md:px-6 md:pb-5 md:pt-7">
+                <div className="flex items-center gap-4 md:gap-5">
+                  <span className="bill ink-print shrink-0 text-[64px] leading-[0.8] md:text-[clamp(5rem,7vw,6.75rem)]" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="h-14 w-0.5 shrink-0 bg-ink md:h-24" aria-hidden="true" />
+                  <p className="bill ink-print text-[26px] leading-[0.95] md:text-[clamp(2rem,3.2vw,2.9rem)]">
+                    <span className="sr-only">{t("stepLabel", { n: i + 1 })} </span>
+                    {t(`steps.${step}`)}
+                  </p>
+                </div>
+                <div className="ink-print ms-auto flex flex-col items-center gap-3 md:mt-3 md:gap-3">
+                  <StepIcon step={step} />
+                  <SignArrow className="gate-arrow hidden h-14 w-14 md:block" />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

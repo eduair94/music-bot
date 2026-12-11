@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/analytics/track";
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, LOCALE_INFO, LOCALES, isLocale } from "@/i18n/locales";
 import { usePathname } from "@/i18n/navigation";
 import { localizedPath } from "@/i18n/seo";
@@ -35,6 +36,7 @@ export default function LocaleSwitcher({
   function change(next: string) {
     if (!isLocale(next) || next === locale) return;
     setPending(true);
+    track("language_switch", { from: locale, to: next });
     const secure = window.location.protocol === "https:" ? "; secure" : "";
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax${secure}`;
     window.location.assign(`${localizedPath(next, pathname)}${window.location.search}${window.location.hash}`);

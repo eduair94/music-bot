@@ -12,8 +12,8 @@ export default function Pricing() {
   const feature = (key: string) =>
     t(key as Parameters<typeof t>[0], { count: LANGUAGE_COUNT, spots: FOUNDER_SPOTS });
   return (
-    <section id="pricing" className="py-24 lg:py-32" aria-labelledby="pricing-title">
-      <div className="shell">
+    <section id="pricing" className="section-y" aria-labelledby="pricing-title">
+      <div className="shell-wide">
         <SectionHeader id="pricing-title" title={t("title")} lede={t("lede")} />
 
         {/* On large screens each card is a subgrid of the list's three rows, so

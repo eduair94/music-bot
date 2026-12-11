@@ -4,22 +4,15 @@ import { track } from "@/lib/analytics/track";
 import { ArrowUp, Square, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { Anybody, Public_Sans } from "next/font/google";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MAX_USER_CHARS } from "../../lib/assistant/validate";
 import { MessageList, SignInButton } from "./MessageList";
 import { inLocale } from "./localePath";
-import { SKINS } from "./skin";
+import { SKIN as skin } from "./skin";
 import { isDashboardPath, suggestionsFor } from "./suggestions";
 import { useAssistantChat } from "./useAssistantChat";
 import { createEventTracker, parseStatus, type AssistantStatus } from "./widget";
-
-// The fest skin's faces. The dashboard layout loads them for its own pages, but
-// the floating panel lives in the root layout, outside that wrapper. Not
-// preloaded: a browser fetches them only when a fest panel renders text.
-const publicSans = Public_Sans({ subsets: ["latin"], display: "swap", variable: "--font-public", preload: false });
-const anybody = Anybody({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-anybody", preload: false });
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
@@ -67,8 +60,8 @@ function lockPage(root: HTMLElement | null): () => void {
 
 /**
  * The chat window: header, conversation, composer. One component for both
- * places it appears and both skins: inside `.fest` on dashboard pages, the
- * studio-console look everywhere else.
+ * places it appears (floating, and the /assistant page), printed on the bill
+ * everywhere; its faces come from the root layout's <html> variables.
  */
 export default function AssistantPanel({ mode, open = true, onClose, onUnread, onOffline, onReady }: AssistantPanelProps) {
   const floating = mode === "floating";
@@ -77,8 +70,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   // Without the language prefix: the skin, the suggestions and the page sent as context use site-map paths.
   const pathname = usePathname() ?? "/";
   const router = useRouter();
-  const fest = isDashboardPath(pathname);
-  const skin = SKINS[fest ? "fest" : "studio"];
+  const onDashboard = isDashboardPath(pathname);
   const titleId = useId();
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -212,7 +204,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   const submit = (text: string) => {
     if (chat.streaming || !text.trim()) return;
     chat.send(text);
-    track("assistant_message_sent", { location: fest ? "dashboard" : "site", mode });
+    track("assistant_message_sent", { location: onDashboard ? "dashboard" : "site", mode });
     setDraft("");
   };
 
@@ -253,7 +245,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
       {/* On /assistant the page's own heading and lede already say this. */}
       {floating ? (
         <div>
-          <p className={cx("text-[17px] font-semibold leading-snug", !fest && "font-display tracking-tight")}>{t("emptyTitle")}</p>
+          <p className="text-[17px] font-semibold leading-snug">{t("emptyTitle")}</p>
           <p className={cx("mt-1 max-w-[46ch] text-sm leading-relaxed", skin.muted)}>{t("emptyHint")}</p>
         </div>
       ) : null}
@@ -274,7 +266,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   );
 
   return (
-    <div className={cx("contents", fest && cx("fest", publicSans.variable, anybody.variable))}>
+    <div className="contents fest">
       <div
         ref={rootRef}
         role={floating ? "dialog" : "region"}

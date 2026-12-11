@@ -34,9 +34,9 @@ export default async function AlternativesPage({ params }: Props) {
   const { alternatives, bypassSummary } = localizeAlternatives(asTranslate(t));
 
   return (
-    <div className="pt-18">
-      <section className="pt-16 pb-20 lg:pt-24 lg:pb-24" aria-labelledby="alternatives-title">
-        <div className="shell">
+    <div>
+      <section className="page-intro" aria-labelledby="alternatives-title">
+        <div className="shell-wide">
           <SectionHeader
             as="h1"
             id="alternatives-title"

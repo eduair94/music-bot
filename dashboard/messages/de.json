@@ -2063,7 +2063,9 @@
           "commands": "Befehle",
           "install": "Installieren",
           "support": "Support",
-          "dashboard": "Dashboard"
+          "dashboard": "Dashboard",
+          "compare": "Vergleichen",
+          "login": "Anmelden"
         },
         "patreonNewTab": "Patreon (öffnet in einem neuen Tab)",
         "newTab": "(öffnet sich in einem neuen Tab)",
@@ -2112,7 +2114,7 @@
         }
       },
       "commands": {
-        "title": "Das komplette Befehls-Rack.",
+        "title": "Jeder Befehl im Line-up.",
         "lede": "Jeder Slash-Befehl, auf den Bypass reagiert. Suche nach Name oder stöbere nach Kategorie.",
         "searchLabel": "Befehle durchsuchen",
         "searchPlaceholder": "Befehle suchen…",
@@ -2133,7 +2135,7 @@
         "needsAdmin": "Benötigt die Berechtigung „Server verwalten“ oder die konfigurierte Admin-Rolle.",
         "fullGuide": "Vollständige Anleitung zu {command}",
         "empty": {
-          "signal": "// kein Signal",
+          "signal": "Kein Treffer",
           "title": "Keine Befehle gefunden",
           "body": "In dieser Kategorie passt nichts zu deiner Suche.",
           "reset": "Filter zurücksetzen"
@@ -2152,7 +2154,9 @@
             "title": "Filter kombinieren",
             "body": "Filter lassen sich kombinieren. Probier <code>/effects bassboost</code> zusammen mit <code>/effects 8d</code>."
           }
-        }
+        },
+        "copyCommand": "{command} kopieren",
+        "copied": "{command} kopiert"
       }
     },
     "newTab": "(öffnet sich in einem neuen Tab)",
@@ -2160,7 +2164,7 @@
     "browseCommands": "Befehle durchsuchen",
     "joinSupport": "Dem Support-Server beitreten",
     "footer": {
-      "blurb": "Der Studioqualität-Musikbot für Discord. Leistungsstarke Warteschlangenverwaltung, Audio bis 256kbps und ein vollständiges Web-Dashboard. Für immer kostenlos nutzbar.",
+      "blurb": "Der kostenlose Discord-Musikbot: vier Bots für vier Sprachkanäle, Audio mit bis zu 256 kbps und ein Web-Dashboard. Kostenlos nutzbar, für immer.",
       "poweredBy": "Spotify-Suche und YouTube-Downloads ermöglicht durch <link>{provider}</link>",
       "communityLinks": "Community-Links",
       "discordSupport": "Discord-Support-Server",
@@ -2185,16 +2189,6 @@
       "terms": "Nutzungsbedingungen"
     },
     "hero": {
-      "title": "Sound, der<br></br>den Raum füllt.",
-      "lede": "Bypass ist der Studioqualität-Musikbot für Discord. Audio bis 256kbps, sofortige Warteschlange, Playlists von YouTube und Spotify, kombinierbare Audiofilter – und ein Web-Dashboard, mit dem dein ganzer Server die Musik steuern kann.",
-      "exploreFeatures": "Funktionen entdecken",
-      "atAGlance": "Auf einen Blick",
-      "facts": {
-        "audio": "Audio bis zu <num>256kbps</num>",
-        "commands": "{count, plural, one {<num>#</num> Slash-Befehl} other {<num>#</num> Slash-Befehle}}",
-        "effects": "{count, plural, one {<num>#</num> Audioeffekt} other {<num>#</num> Audioeffekte}}",
-        "free": "<word>Kostenlos</word> hinzufügen"
-      },
       "live": {
         "label": "Live-Zahlen",
         "servers": "{count, plural, one {<num>{value}</num> Server} other {<num>{value}</num> Server}}",
@@ -2209,22 +2203,6 @@
         "liveListeners": "{count, plural, one {<num>{value}</num> Person hört gerade zu} other {<num>{value}</num> Personen hören gerade zu}}",
         "recordChannels": "{count, plural, one {Bis zu <num>{value}</num> Sprachkanal gleichzeitig} other {Bis zu <num>{value}</num> Sprachkanäle gleichzeitig}}",
         "recordListeners": "{count, plural, one {Bis zu <num>{value}</num> Person gleichzeitig} other {Bis zu <num>{value}</num> Personen gleichzeitig}}"
-      },
-      "caption": "<lead>Buttons statt Befehle.</lead> Jeder Song bekommt ein Player-Panel mit Buttons für Pause, Überspringen, Wiederholen, Zufallswiedergabe, Lautstärke und Songtexte; <code>/nowplaying</code> holt es wieder ans Ende des Chats."
-    },
-    "nowPlaying": {
-      "description": "Ein Bypass-Player-Panel in Discord: Midnight City von M83, zweieinhalb Minuten drin, gesendet als Opus mit 256 kbps, mit Buttons für Zurück, Pause, Überspringen, Stopp, Warteschlange, Wiederholen, Zufallswiedergabe, Lautstärke, Autoplay, Songtexte und Speichern.",
-      "channel": "musik",
-      "used": "<user>{name}</user> hat <command>/nowplaying</command> verwendet",
-      "timestamp": "Heute um {time}",
-      "nowPlaying": "▶ Läuft gerade",
-      "meta": "{artist} · <code>{length}</code> · angefragt von <mention>@{user}</mention>",
-      "state": "🔊 Lautstärke 80% · 🎚️ Opus 256 kbps",
-      "upNext": "Als Nächstes: {title} (+{count} weitere)",
-      "poweredBy": "⚡ Angetrieben von <link>{host}</link>",
-      "buttons": {
-        "lyrics": "Songtexte",
-        "save": "Speichern"
       }
     },
     "features": {
@@ -2460,8 +2438,8 @@
       "viaDiscord": "über Discord"
     },
     "pricing": {
-      "title": "Fairer Preis. Volles Signal.",
-      "lede": "Die Grundfunktionen sind für immer kostenlos. Gründer sichern sich die Studio-Funktionen zum niedrigsten Preis, den wir je anbieten werden.",
+      "title": "Kostenloser Eintritt. Für Extras zahlst du.",
+      "lede": "Die Grundfunktionen sind für immer kostenlos. Founder sichern sich die Extras zum niedrigsten Preis, den wir je anbieten werden.",
       "perMonth": "/Monat",
       "opensPatreon": "(öffnet Patreon in einem neuen Tab)",
       "assurances": {
@@ -2787,6 +2765,30 @@
       "errorBody": "Preise und Funktionen ändern sich. Wenn hier etwas falsch oder veraltet ist, poste es mit einem Link auf dem Support-Server, dann korrigieren wir die Seite.",
       "reportCta": "Auf dem Support-Server melden",
       "readMore": "Oder lies <pricing>die Preise von Bypass</pricing> und <status>den Live-Status</status>."
+    },
+    "gate": {
+      "title": "Kostenloser Einstieg. Musik in drei Schritten.",
+      "lede": "Füge Bypass hinzu, tritt einem Sprachkanal bei und tippe /play. Keine Registrierung, keine Karte.",
+      "cta": "Zu Discord hinzufügen – kostenlos",
+      "seeCommands": "Befehle ansehen",
+      "stepLabel": "Schritt {n}:",
+      "steps": {
+        "add": "Bot hinzufügen",
+        "join": "Einem Sprachkanal beitreten",
+        "play": "/play Songname eingeben"
+      }
+    },
+    "stages": {
+      "title": "Vier kostenlose Bots. Einer pro Sprachkanal.",
+      "lede": "Jeder Bot spielt seine eigene Warteschlange in seinem eigenen Sprachkanal. Füge einen hinzu oder alle vier und spiel in vier Räumen gleichzeitig.",
+      "first": "Der beste Einstieg: Slash-Befehle, Player-Buttons, Playlists und Songtexte.",
+      "extra": "Dieselben Funktionen mit eigenem Kanal und eigener Warteschlange, wenn ein Raum nicht reicht.",
+      "add": "{name} hinzufügen",
+      "state": {
+        "online": "Online",
+        "offline": "Gerade offline",
+        "playing": "{count, plural, one {Spielt in # Sprachkanal} other {Spielt in # Sprachkanälen}}"
+      }
     }
   },
   "legal": {
@@ -2873,10 +2875,12 @@
       },
       "cookies": {
         "heading": "8. Website-Analyse und Cookies",
-        "intro": "Die Website (bypassmusicbot.com, einschließlich des Dashboards) nutzt zwei Analysewerkzeuge, um herauszufinden, welche Seiten Leuten helfen, Bypass zu finden und zu nutzen. Der Bot in Discord nutzt sie nicht. Besuche durch den Seitenbetreiber werden markiert und aus den Berichten ausgeschlossen.",
+        "intro": "Die Website (bypassmusicbot.com, einschließlich des Dashboards) nutzt die unten genannten Analysewerkzeuge, um herauszufinden, welche Seiten helfen, Bypass zu finden und zu nutzen. Der Bot in Discord verwendet sie nicht. Besuche des Seitenbetreibers werden markiert und aus den Berichten ausgeschlossen.",
         "ga": "<b>Google Analytics 4:</b> die besuchten Seiten, Klicks auf wichtige Links (Zu Discord hinzufügen, der Support-Server, Patreon, Abstimmungen auf Bot-Listen), dein Gerät und Browser sowie dein ungefährer Standort. Google Analytics 4 speichert keine IP-Adressen. Cookies: <code>_ga</code> und <code>_ga_'<'id></code>, gespeichert bis zu 2 Jahre. Wenn du im Dashboard angemeldet bist, senden wir außerdem einen zufälligen, aus deinem Konto abgeleiteten Code, damit Besuche von deinen Geräten als eine Person zählen; es ist nie deine Discord-ID, dein Name oder deine E-Mail-Adresse. Siehe <link>Datenschutzerklärung von Google</link>.",
         "clarity": "<b>Microsoft Clarity:</b> Sitzungsaufzeichnungen und Heatmaps, wie die Website genutzt wird (Scrollen, Klicks, wohin der Zeiger sich bewegt). In Formularfelder eingegebener Text wird maskiert, ebenso Name und Avatar eines angemeldeten Nutzers. Cookies: <code>_clck</code> (1 Jahr), <code>_clsk</code> (1 Tag) und <code>CLID</code> (1 Jahr, auf der eigenen Domain von Clarity). Siehe die <link>Datenschutzerklärung von Microsoft</link>.",
         "firstTouch": "<b>Erst-Kontakt-Cookie <code>bp_ft</code> (90 Tage):</b> woher du zuerst zu uns gekommen bist (der Kampagnen-Tag oder die Website, die auf uns verlinkt hat, und die erste Seite, die du geöffnet hast), damit ein späterer Klick auf „Zu Discord hinzufügen“ dieser Quelle zugeordnet wird. Es wird nur gesetzt, wenn Analyse erlaubt ist.",
+        "visits": "<b>Besuchszähler (kein Cookie):</b> Wenn du eine Seite verlässt, zählt die Website dies auf unserem eigenen Server: welche Seite es war, ihre Sprache, Smartphone oder Desktop, die Website, die auf uns verlinkt hat, wie lange die Seite sichtbar war und wie weit du gescrollt hast. Nichts identifiziert dich, und nichts wird in deinem Browser gespeichert; die Tagessummen werden nach 120 Tagen gelöscht.",
+        "sentry": "<b>Sentry (Fehlerberichte, kein Cookie):</b> Wenn eine Seite einen Fehler auslöst, werden der Fehler, die Seitenadresse ohne Abfrageparameter sowie dein Browser- und Gerätetyp an Sentry gesendet, damit wir ihn beheben können. IP-Adressen und persönliche Daten werden nicht übermittelt. Siehe <link>Sentrys Datenschutzerklärung</link>.",
         "choice": "<b>Deine Wahl.</b> Besucher aus dem Europäischen Wirtschaftsraum, dem Vereinigten Königreich und der Schweiz werden zuerst gefragt. Bis du zustimmst, läuft Google Analytics im cookielosen Einwilligungsmodus und Clarity setzt keine Cookies. Damit wir wissen, ob wir fragen müssen, lesen wir dein Land über Cloudflare aus und speichern es 30 Tage lang in deinem Browser (<code>bp_geo</code>). Deine Antwort wird ebenfalls in deinem Browser gespeichert (<code>bp_consent</code>). Du kannst sie jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern; wenn du ablehnst, werden die Analyse-Cookies entfernt, die diese Website gesetzt hat."
       },
       "invites": {

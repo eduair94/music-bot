@@ -2063,7 +2063,9 @@
           "commands": "Comandos",
           "install": "Instalar",
           "support": "Suporte",
-          "dashboard": "Painel"
+          "dashboard": "Painel",
+          "compare": "Comparar",
+          "login": "Entrar"
         },
         "patreonNewTab": "Patreon (abre em uma nova aba)",
         "newTab": "(abre em uma nova aba)",
@@ -2112,7 +2114,7 @@
         }
       },
       "commands": {
-        "title": "O rack completo de comandos.",
+        "title": "Todos os comandos do line-up.",
         "lede": "Todos os comandos de barra que o Bypass reconhece. Pesquise pelo nome ou navegue por categoria.",
         "searchLabel": "Pesquisar comandos",
         "searchPlaceholder": "pesquisar comandos…",
@@ -2133,7 +2135,7 @@
         "needsAdmin": "Requer a permissão Gerenciar Servidor ou o cargo de administrador configurado.",
         "fullGuide": "Guia completo de {command}",
         "empty": {
-          "signal": "// sem sinal",
+          "signal": "Nenhum resultado",
           "title": "Nenhum comando encontrado",
           "body": "Nada corresponde a essa busca nesta categoria.",
           "reset": "Redefinir filtros"
@@ -2152,7 +2154,9 @@
             "title": "Combine filtros",
             "body": "Os filtros se combinam. Experimente <code>/effects bassboost</code> com <code>/effects 8d</code>."
           }
-        }
+        },
+        "copyCommand": "Copiar {command}",
+        "copied": "{command} copiado"
       }
     },
     "newTab": "(abre em uma nova aba)",
@@ -2160,7 +2164,7 @@
     "browseCommands": "Ver comandos",
     "joinSupport": "Entre no servidor de suporte",
     "footer": {
-      "blurb": "O bot de música para Discord com qualidade de estúdio. Gerenciamento de fila poderoso, áudio de até 256kbps e um painel web completo. Grátis para usar, para sempre.",
+      "blurb": "O bot de música gratuito para o Discord: quatro bots para quatro canais de voz, áudio de até 256 kbps e um painel web. Gratuito para usar, para sempre.",
       "poweredBy": "Busca no Spotify e downloads do YouTube com tecnologia de <link>{provider}</link>",
       "communityLinks": "Links da comunidade",
       "discordSupport": "Servidor de suporte no Discord",
@@ -2185,16 +2189,6 @@
       "terms": "Termos de Serviço"
     },
     "hero": {
-      "title": "Um som que<br></br>enche o ambiente.",
-      "lede": "O Bypass é o bot de música com qualidade de estúdio para o Discord. Áudio de até 256kbps, fila instantânea, playlists do YouTube e do Spotify, filtros de áudio empilháveis e um painel web que todo o seu servidor pode usar.",
-      "exploreFeatures": "Explorar recursos",
-      "atAGlance": "Resumo rápido",
-      "facts": {
-        "audio": "Áudio de até <num>256kbps</num>",
-        "commands": "{count, plural, one {<num>#</num> comando de barra} other {<num>#</num> comandos de barra}}",
-        "effects": "{count, plural, one {<num>#</num> efeito de áudio} other {<num>#</num> efeitos de áudio}}",
-        "free": "<word>Grátis</word> para adicionar"
-      },
       "live": {
         "label": "Números ao vivo",
         "servers": "{count, plural, one {<num>{value}</num> servidor} other {<num>{value}</num> servidores}}",
@@ -2209,22 +2203,6 @@
         "liveListeners": "{count, plural, one {<num>{value}</num> pessoa ouvindo agora} other {<num>{value}</num> pessoas ouvindo agora}}",
         "recordChannels": "{count, plural, one {Até <num>{value}</num> canal de voz ao mesmo tempo} other {Até <num>{value}</num> canais de voz ao mesmo tempo}}",
         "recordListeners": "{count, plural, one {Até <num>{value}</num> pessoa ouvindo ao mesmo tempo} other {Até <num>{value}</num> pessoas ouvindo ao mesmo tempo}}"
-      },
-      "caption": "<lead>Botões, não comandos.</lead> Cada música ganha um painel de player com botões de pausar, pular, repetir, embaralhar, volume e letra; <code>/nowplaying</code> traz o painel de volta para o fim do chat."
-    },
-    "nowPlaying": {
-      "description": "Um painel de player do Bypass no Discord: Midnight City, do M83, com dois minutos e meio tocados, enviado em Opus a 256 kbps, com botões para anterior, pausar, pular, parar, fila, repetir, embaralhar, volume, reprodução automática, letra e salvar.",
-      "channel": "música",
-      "used": "<user>{name}</user> usou <command>/nowplaying</command>",
-      "timestamp": "Hoje às {time}",
-      "nowPlaying": "▶ Tocando agora",
-      "meta": "{artist} · <code>{length}</code> · pedido por <mention>@{user}</mention>",
-      "state": "🔊 Volume 80% · 🎚️ Opus 256 kbps",
-      "upNext": "A seguir: {title} (+{count} a mais)",
-      "poweredBy": "⚡ Com tecnologia de <link>{host}</link>",
-      "buttons": {
-        "lyrics": "Letras",
-        "save": "Salvar"
       }
     },
     "features": {
@@ -2460,8 +2438,8 @@
       "viaDiscord": "via Discord"
     },
     "pricing": {
-      "title": "Preço justo. Sinal completo.",
-      "lede": "Grátis para sempre no essencial. Os Founders travam os recursos de estúdio pelo menor preço que já oferecemos.",
+      "title": "Entrada grátis. Pague pelos extras.",
+      "lede": "Grátis para sempre para o essencial. Os Founders travam os extras pelo menor preço que já oferecemos.",
       "perMonth": "/mês",
       "opensPatreon": "(abre o Patreon em uma nova aba)",
       "assurances": {
@@ -2787,6 +2765,30 @@
       "errorBody": "Preços e recursos mudam. Se algo aqui estiver errado ou desatualizado, poste no servidor de suporte com um link e corrigiremos a página.",
       "reportCta": "Reporte no servidor de suporte",
       "readMore": "Ou leia <pricing>os preços do Bypass</pricing> e <status>o status ao vivo</status>."
+    },
+    "gate": {
+      "title": "Entrada grátis. Música em três passos.",
+      "lede": "Adicione o Bypass, entre em um canal de voz e digite /play. Sem cadastro, sem cartão.",
+      "cta": "Adicionar ao Discord — grátis",
+      "seeCommands": "Ver os comandos",
+      "stepLabel": "Passo {n}:",
+      "steps": {
+        "add": "Adicione o bot",
+        "join": "Entre em um canal de voz",
+        "play": "Digite /play nome da música"
+      }
+    },
+    "stages": {
+      "title": "Quatro bots grátis. Um por canal de voz.",
+      "lede": "Cada bot toca a própria fila no próprio canal de voz. Adicione um, ou os quatro, e toque em quatro salas ao mesmo tempo.",
+      "first": "O que você deve começar usando: comandos de barra, botões do player, playlists e letras.",
+      "extra": "Os mesmos recursos, com canal e fila próprios, para quando uma sala não for suficiente.",
+      "add": "Adicionar {name}",
+      "state": {
+        "online": "Online",
+        "offline": "Offline no momento",
+        "playing": "{count, plural, one {Tocando em # canal de voz} other {Tocando em # canais de voz}}"
+      }
     }
   },
   "legal": {
@@ -2873,10 +2875,12 @@
       },
       "cookies": {
         "heading": "8. Analytics do site e cookies",
-        "intro": "O site (bypassmusicbot.com, incluindo o painel) usa duas ferramentas de analytics para descobrir quais páginas ajudam as pessoas a encontrar e usar o Bypass. O bot no Discord não as usa. As visitas feitas pelo dono do site são marcadas e excluídas dos relatórios.",
+        "intro": "O site (bypassmusicbot.com, incluindo o painel) usa as ferramentas de análise abaixo para descobrir quais páginas ajudam as pessoas a encontrar e usar o Bypass. O bot no Discord não as utiliza. As visitas do dono do site são marcadas e excluídas dos relatórios.",
         "ga": "<b>Google Analytics 4:</b> as páginas que você visita, cliques em links importantes (Adicionar ao Discord, servidor de suporte, Patreon, votos em listas de bots), seu dispositivo e navegador, e sua localização aproximada. O Google Analytics 4 não armazena endereços IP. Cookies: <code>_ga</code> e <code>_ga_'<'id></code>, mantidos por até 2 anos. Quando você está conectado ao painel, também enviamos um código aleatório derivado da sua conta, para que as visitas dos seus dispositivos sejam contadas como uma única pessoa; ele nunca é seu ID do Discord, nome ou e-mail. Veja a <link>política de privacidade do Google</link>.",
         "clarity": "<b>Microsoft Clarity:</b> gravações de sessões e mapas de calor de como o site é usado (rolagem, cliques, para onde o ponteiro se move). O texto digitado em campos de formulário é mascarado, assim como o nome e o avatar de um usuário conectado. Cookies: <code>_clck</code> (1 ano), <code>_clsk</code> (1 dia) e <code>CLID</code> (1 ano, no domínio próprio do Clarity). Veja a <link>Declaração de Privacidade da Microsoft</link>.",
         "firstTouch": "<b>Cookie de primeiro toque <code>bp_ft</code> (90 dias):</b> de onde você veio pela primeira vez (a tag da campanha ou o site que nos linkou, e a primeira página que você abriu), para que um clique posterior em “Adicionar ao Discord” seja creditado a essa origem. Ele só é definido quando a análise é permitida.",
+        "visits": "<b>Contador de visitas (sem cookie):</b> quando você sai de uma página, o site a registra em nosso próprio servidor: qual página era, o idioma, se foi pelo celular ou computador, o site que enviou você, por quanto tempo a página ficou visível e até onde você rolou. Nada identifica você e nada é armazenado no seu navegador; os totais diários são excluídos após 120 dias.",
+        "sentry": "<b>Sentry (relatórios de erro, sem cookie):</b> quando uma página quebra, o erro, o endereço da página sem a query string e o tipo do seu navegador e dispositivo são enviados ao Sentry para que possamos corrigi-lo. Endereços IP e dados pessoais não são enviados. Veja a <link>política de privacidade do Sentry</link>.",
         "choice": "<b>Sua escolha.</b> Visitantes do Espaço Econômico Europeu, do Reino Unido e da Suíça são perguntados primeiro. Até você aceitar, o Google Analytics roda no modo de consentimento sem cookies e o Clarity não define cookies. Para saber se devemos perguntar, lemos seu país pela Cloudflare e o guardamos no seu navegador por 30 dias (<code>bp_geo</code>). Sua resposta também fica armazenada no navegador (<code>bp_consent</code>). Você pode mudar isso a qualquer momento em “Configurações de cookies” no rodapé; recusar remove os cookies de análise que este site definiu."
       },
       "invites": {

@@ -1,7 +1,7 @@
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
-import BrandMark from "@/components/common/BrandMark";
 import LocaleSwitcher from "@/components/common/LocaleSwitcher";
 import FeedbackTrigger from "@/components/feedback/FeedbackTrigger";
+import { FestMark } from "@/components/fest/FestMark";
 import { Link } from "@/i18n/navigation";
 import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
 import { GITHUB_ISSUES_URL, GITHUB_URL, PATREON_URL, SPOTIFY_PROVIDER_HOST, SPOTIFY_PROVIDER_URL } from "@/lib/site";
@@ -9,9 +9,9 @@ import { Github } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FaDiscord, FaPatreon } from "react-icons/fa";
 
-const linkClass = "inline-block py-2 text-dune hover:text-cream transition-colors rounded-sm";
+const linkClass = "inline-block py-2 text-ink-2 underline-offset-4 decoration-1 hover:text-ink hover:underline transition-colors rounded-sm";
 const iconLinkClass =
-  "w-11 h-11 bg-panel-raised border border-line-strong hover:border-amber/60 hover:text-amber rounded-lg flex items-center justify-center text-dune transition-colors";
+  "w-11 h-11 border border-ink rounded-[4px] flex items-center justify-center text-ink hover:bg-ink hover:text-stock transition-colors";
 
 export default function Footer() {
   const t = useTranslations("landing.footer");
@@ -19,20 +19,18 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-panel border-t border-line">
-      {/* Tick ruler crown */}
-      <div className="ruler-x" aria-hidden="true" />
+    <footer className="border-t-2 border-ink">
 
-      <div className="shell py-16">
+      <div className="shell-wide py-16">
         {/* Link columns start on column 9, the line every section lede starts on. */}
         <div className="grid gap-12 md:grid-cols-12 md:gap-x-8">
           <div className="md:col-span-6 lg:col-span-5">
             <div className="flex items-center gap-3 mb-5">
-              <BrandMark size={38} />
-              <span className="font-display text-xl font-bold tracking-tight">Bypass</span>
+              <FestMark size={32} />
+              <span className="bill text-[34px]">Bypass</span>
             </div>
             <p className="text-dune mb-6 max-w-md leading-relaxed">{t("blurb")}</p>
-            <p className="text-sm text-dust mb-6">
+            <p className="text-sm text-ink-3 mb-6">
               {t.rich("poweredBy", {
                 provider: SPOTIFY_PROVIDER_HOST,
                 link: (chunks) => (
@@ -40,7 +38,7 @@ export default function Footer() {
                     href={SPOTIFY_PROVIDER_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-amber hover:text-amber-hot underline underline-offset-2 transition-colors"
+                    className="font-semibold text-ink underline underline-offset-2"
                   >
                     {chunks}
                     <span className="sr-only"> {tl("newTab")}</span>
@@ -80,7 +78,7 @@ export default function Footer() {
           </div>
 
           <nav aria-labelledby="footer-product" className="md:col-span-3 lg:col-span-2 lg:col-start-9">
-            <h2 id="footer-product" className="console-label mb-4">{t("product")}</h2>
+            <h2 id="footer-product" className="bill mb-3 text-[22px]">{t("product")}</h2>
             <ul className="space-y-1.5 text-sm">
               <li><Link prefetch={false} href="/#features" className={linkClass}>{t("features")}</Link></li>
               <li><Link prefetch={false} href="/commands" className={linkClass}>{t("commands")}</Link></li>
@@ -93,7 +91,7 @@ export default function Footer() {
           </nav>
 
           <nav aria-labelledby="footer-support" className="md:col-span-3 lg:col-span-2 lg:col-start-11">
-            <h2 id="footer-support" className="console-label mb-4">{t("support")}</h2>
+            <h2 id="footer-support" className="bill mb-3 text-[22px]">{t("support")}</h2>
             <ul className="space-y-1.5 text-sm">
               <li><Link href="/support" prefetch={false} className={linkClass}>{t("discordServer")}</Link></li>
               <li><Link href="/status" prefetch={false} className={linkClass}>{t("status")}</Link></li>
@@ -117,8 +115,8 @@ export default function Footer() {
           </nav>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-line flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm text-dust">{t("copyright", { year: String(currentYear) })}</p>
+        <div className="mt-12 pt-8 border-t border-rule flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <p className="text-sm text-ink-3">{t("copyright", { year: String(currentYear) })}</p>
           {/* Wraps under itself on phones: the legal links, then the language picker. */}
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <nav aria-label={t("legal")}>
@@ -129,9 +127,9 @@ export default function Footer() {
               </ul>
             </nav>
             <LocaleSwitcher
-              tone="dark"
-              className="text-dune hover:text-cream transition-colors"
-              selectClassName="h-11 rounded-lg border border-line-strong hover:border-amber/60 text-sm transition-colors"
+              tone="light"
+              className="text-ink"
+              selectClassName="h-11 rounded-[4px] border border-ink hover:bg-ink/[0.06] text-sm font-semibold transition-colors"
             />
           </div>
         </div>

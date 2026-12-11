@@ -61,9 +61,9 @@ export default async function TermsOfServicePage({ params }: Props) {
   const showNotice = locale !== "en";
 
   return (
-    <div className="pt-18">
-      <section className="py-16 lg:py-24">
-        <div className="shell">
+    <div>
+      <section className="section-y">
+        <div className="shell-wide">
           <article className="max-w-3xl legal">
             <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 text-balance">
               {t("title")}

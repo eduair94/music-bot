@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * The feedback dialog (lazy chunk, see FeedbackTrigger). One component for
- * both worlds: `skin="studio"` on the dark landing, `skin="fest"` inside the
- * festival-bill dashboard. Native <dialog> with showModal(): the page behind
+ * The feedback dialog (lazy chunk, see FeedbackTrigger), printed on the bill
+ * on the site and in the dashboard; `skin` ("studio" = public site, "fest" =
+ * dashboard) only picks the analytics source. Native <dialog> with showModal(): the page behind
  * is inert, Esc closes, focus returns to the trigger on close.
  */
 import { track } from "@/lib/analytics/track";
@@ -37,28 +37,7 @@ interface Skin {
   rule: string;
 }
 
-const SKINS: Record<FeedbackSkin, Skin> = {
-  studio: {
-    dialog:
-      "m-auto w-[min(32rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-xl border border-line-strong bg-panel p-0 text-cream font-sans shadow-[0_24px_64px_rgba(0,0,0,0.6)] backdrop:bg-[rgb(12_10_9/0.75)]",
-    title: "font-display text-xl font-semibold tracking-tight text-cream",
-    lede: "mt-1 text-sm leading-relaxed text-dune",
-    label: "console-label block",
-    hint: "mt-1 text-xs text-dust",
-    segment: "mt-2 grid grid-cols-4 gap-1 rounded-lg border border-line bg-coal p-1",
-    segmentOption:
-      "cursor-pointer rounded-md px-2 py-1.5 text-center text-sm text-dune transition-colors hover:text-cream has-[:checked]:bg-panel-raised has-[:checked]:text-cream has-[:checked]:shadow-[inset_0_0_0_1px_var(--line-strong)] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-amber",
-    field:
-      "mt-2 w-full rounded-lg border border-line bg-coal px-3 py-2 text-sm text-cream placeholder:text-dust transition-colors focus:border-line-strong",
-    counter: "font-mono text-[11px] text-dust",
-    error: "text-sm text-clip",
-    primary:
-      "inline-flex h-10 items-center justify-center rounded-lg bg-amber px-4 text-sm font-semibold text-coal transition-colors hover:bg-amber-hot disabled:cursor-not-allowed disabled:opacity-60",
-    secondary: "inline-flex h-10 items-center justify-center rounded-lg px-3 text-sm text-dune transition-colors hover:text-cream",
-    link: "text-amber underline underline-offset-2 hover:text-amber-hot",
-    closeButton: "rounded-md p-1.5 text-dust transition-colors hover:text-cream",
-    rule: "border-line",
-  },
+const SKINS: Record<"fest", Skin> = {
   fest: {
     dialog:
       "m-auto w-[min(32rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-[4px] border-2 border-ink bg-paper p-0 text-ink shadow-[0_24px_60px_-20px_rgb(21_21_21/0.55)] backdrop:bg-[rgb(21_21_21/0.45)]",
@@ -101,7 +80,7 @@ export default function FeedbackDialog({
   onClose: () => void;
 }) {
   const t = useTranslations("feedback");
-  const s = SKINS[skin];
+  const s = SKINS.fest;
   const source = skin === "fest" ? "dashboard" : "site";
   const ref = useRef<HTMLDialogElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -309,7 +288,7 @@ export default function FeedbackDialog({
                   type="checkbox"
                   checked={quoteOk}
                   onChange={(e) => setQuoteOk(e.target.checked)}
-                  className={skin === "fest" ? "h-4 w-4 accent-[#151515]" : "h-4 w-4 accent-[#f8aa2a]"}
+                  className="h-4 w-4 accent-[#151515]"
                 />
                 {t("dialog.quoteLabel")}
               </label>

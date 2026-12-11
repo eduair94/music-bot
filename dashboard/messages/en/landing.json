@@ -9,7 +9,9 @@
         "commands": "Commands",
         "install": "Install",
         "support": "Support",
-        "dashboard": "Dashboard"
+        "dashboard": "Dashboard",
+        "compare": "Compare",
+        "login": "Log in"
       },
       "patreonNewTab": "Patreon (opens in a new tab)",
       "newTab": "(opens in a new tab)",
@@ -58,7 +60,7 @@
       }
     },
     "commands": {
-      "title": "The full command rack.",
+      "title": "Every command on the bill.",
       "lede": "Every slash command Bypass answers to. Search by name or browse by category.",
       "searchLabel": "Search commands",
       "searchPlaceholder": "search commands…",
@@ -79,7 +81,7 @@
       "needsAdmin": "Needs Manage Server permission or the configured admin role.",
       "fullGuide": "Full guide to {command}",
       "empty": {
-        "signal": "// no signal",
+        "signal": "No match",
         "title": "No commands found",
         "body": "Nothing matches that search in this category.",
         "reset": "Reset filters"
@@ -98,7 +100,9 @@
           "title": "Stack filters",
           "body": "Filters combine. Try <code>/effects bassboost</code> with <code>/effects 8d</code>."
         }
-      }
+      },
+      "copyCommand": "Copy {command}",
+      "copied": "{command} copied"
     }
   },
   "newTab": "(opens in a new tab)",
@@ -106,7 +110,7 @@
   "browseCommands": "Browse commands",
   "joinSupport": "Join the support server",
   "footer": {
-    "blurb": "The studio-grade Discord music bot. Powerful queue management, audio up to 256kbps, and a full web dashboard. Free to use, forever.",
+    "blurb": "The free Discord music bot: four bots for four voice channels, audio up to 256 kbps and a web dashboard. Free to use, forever.",
     "poweredBy": "Spotify search & YouTube downloads powered by <link>{provider}</link>",
     "communityLinks": "Community links",
     "discordSupport": "Discord support server",
@@ -131,16 +135,6 @@
     "terms": "Terms of Service"
   },
   "hero": {
-    "title": "Sound that<br></br>fills the room.",
-    "lede": "Bypass is the studio-grade music bot for Discord. Up to 256kbps audio, instant queueing, playlists from YouTube and Spotify, stackable audio filters — and a web dashboard your whole server can drive.",
-    "exploreFeatures": "Explore features",
-    "atAGlance": "At a glance",
-    "facts": {
-      "audio": "Up to <num>256kbps</num> audio",
-      "commands": "{count, plural, one {<num>#</num> slash command} other {<num>#</num> slash commands}}",
-      "effects": "{count, plural, one {<num>#</num> audio effect} other {<num>#</num> audio effects}}",
-      "free": "<word>Free</word> to add"
-    },
     "live": {
       "label": "Live numbers",
       "servers": "{count, plural, one {<num>{value}</num> server} other {<num>{value}</num> servers}}",
@@ -155,22 +149,6 @@
       "liveListeners": "{count, plural, one {<num>{value}</num> person listening now} other {<num>{value}</num> people listening now}}",
       "recordChannels": "{count, plural, one {Up to <num>{value}</num> voice channel at once} other {Up to <num>{value}</num> voice channels at once}}",
       "recordListeners": "{count, plural, one {Up to <num>{value}</num> person listening at once} other {Up to <num>{value}</num> people listening at once}}"
-    },
-    "caption": "<lead>Buttons, not commands.</lead> Every song gets a player panel with pause, skip, loop, shuffle, volume and lyrics buttons; <code>/nowplaying</code> brings it back to the bottom of the chat."
-  },
-  "nowPlaying": {
-    "description": "A Bypass player panel in Discord: Midnight City by M83, two and a half minutes in, sent as Opus at 256 kbps, with buttons for previous, pause, skip, stop, queue, loop, shuffle, volume, autoplay, lyrics and save.",
-    "channel": "music",
-    "used": "<user>{name}</user> used <command>/nowplaying</command>",
-    "timestamp": "Today at {time}",
-    "nowPlaying": "▶ Now playing",
-    "meta": "{artist} · <code>{length}</code> · requested by <mention>@{user}</mention>",
-    "state": "🔊 Volume 80% · 🎚️ Opus 256 kbps",
-    "upNext": "Up next: {title} (+{count} more)",
-    "poweredBy": "⚡ Powered by <link>{host}</link>",
-    "buttons": {
-      "lyrics": "Lyrics",
-      "save": "Save"
     }
   },
   "features": {
@@ -406,8 +384,8 @@
     "viaDiscord": "via Discord"
   },
   "pricing": {
-    "title": "Fair price. Full signal.",
-    "lede": "Free forever for the essentials. Founders lock in studio features at the lowest price we will ever offer.",
+    "title": "Free entry. Pay for the extras.",
+    "lede": "Free forever for the essentials. Founders lock in the extras at the lowest price we will ever offer.",
     "perMonth": "/month",
     "opensPatreon": "(opens Patreon in a new tab)",
     "assurances": {
@@ -733,5 +711,29 @@
     "errorBody": "Prices and features change. If something here is wrong or out of date, post it in the support server with a link and we will fix the page.",
     "reportCta": "Report it in the support server",
     "readMore": "Or read <pricing>Bypass pricing</pricing> and <status>the live status</status>."
+  },
+  "gate": {
+    "title": "Free entry. Music in three steps.",
+    "lede": "Add Bypass, join a voice channel, type /play. No sign-up, no card.",
+    "cta": "Add to Discord — free",
+    "seeCommands": "See the commands",
+    "stepLabel": "Step {n}:",
+    "steps": {
+      "add": "Add the bot",
+      "join": "Join a voice channel",
+      "play": "Type /play song name"
+    }
+  },
+  "stages": {
+    "title": "Four free bots. One per voice channel.",
+    "lede": "Each bot plays its own queue in its own voice channel. Add one, or add all four and play in four rooms at once.",
+    "first": "The one to start with: slash commands, player buttons, playlists and lyrics.",
+    "extra": "Same features, its own channel and queue, for when one room is not enough.",
+    "add": "Add {name}",
+    "state": {
+      "online": "Online",
+      "offline": "Offline right now",
+      "playing": "{count, plural, one {Playing in # voice channel} other {Playing in # voice channels}}"
+    }
   }
 }

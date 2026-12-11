@@ -2063,7 +2063,9 @@
           "commands": "命令",
           "install": "安装",
           "support": "支持",
-          "dashboard": "控制面板"
+          "dashboard": "控制面板",
+          "compare": "对比",
+          "login": "登录"
         },
         "patreonNewTab": "Patreon（在新标签页中打开）",
         "newTab": "（在新标签页中打开）",
@@ -2112,7 +2114,7 @@
         }
       },
       "commands": {
-        "title": "完整的指令机架。",
+        "title": "完整指令一览。",
         "lede": "Bypass 响应的每一条斜杠指令。可按名称搜索，或按类别浏览。",
         "searchLabel": "搜索指令",
         "searchPlaceholder": "搜索指令…",
@@ -2133,7 +2135,7 @@
         "needsAdmin": "需要“管理服务器”权限或已配置的管理员身份组。",
         "fullGuide": "{command} 完整指南",
         "empty": {
-          "signal": "// 无信号",
+          "signal": "没有匹配结果",
           "title": "未找到命令",
           "body": "此分类中没有与该搜索匹配的内容。",
           "reset": "重置筛选"
@@ -2152,7 +2154,9 @@
             "title": "叠加筛选",
             "body": "筛选效果可以叠加。试试 <code>/effects bassboost</code> 搭配 <code>/effects 8d</code>。"
           }
-        }
+        },
+        "copyCommand": "复制 {command}",
+        "copied": "已复制 {command}"
       }
     },
     "newTab": "（在新标签页中打开）",
@@ -2160,7 +2164,7 @@
     "browseCommands": "浏览命令",
     "joinSupport": "加入支持服务器",
     "footer": {
-      "blurb": "录音棚级的 Discord 音乐机器人。强大的队列管理、最高 256kbps 的音频，以及完整的网页控制面板。永久免费使用。",
+      "blurb": "免费的 Discord 音乐机器人：四个机器人对应四个语音频道，音频最高 256 kbps，并提供网页控制面板。永久免费使用。",
       "poweredBy": "Spotify 搜索与 YouTube 下载由 <link>{provider}</link> 提供支持",
       "communityLinks": "社区链接",
       "discordSupport": "Discord 支持服务器",
@@ -2185,16 +2189,6 @@
       "terms": "服务条款"
     },
     "hero": {
-      "title": "声音<br></br>充满整个房间。",
-      "lede": "Bypass 是为 Discord 打造的录音棚级音乐机器人。最高 256kbps 音频、即时排队、支持 YouTube 和 Spotify 歌单、可叠加的音频滤镜，还有整个服务器都能操控的网页控制面板。",
-      "exploreFeatures": "探索功能",
-      "atAGlance": "一览",
-      "facts": {
-        "audio": "最高 <num>256kbps</num> 音频",
-        "commands": "{count, plural, other {<num>#</num> 个斜杠命令}}",
-        "effects": "{count, plural, other {<num>#</num> 种音频效果}}",
-        "free": "<word>免费</word>添加"
-      },
       "live": {
         "label": "实时数据",
         "servers": "{count, plural, other {<num>{value}</num> 个服务器}}",
@@ -2209,22 +2203,6 @@
         "liveListeners": "{count, plural, other {目前有 <num>{value}</num> 人在收听}}",
         "recordChannels": "同时最多 <num>{value}</num> 个语音频道",
         "recordListeners": "同时最多 <num>{value}</num> 人收听"
-      },
-      "caption": "<lead>按钮，而非命令。</lead>每首歌曲都会附带一个播放面板，包含暂停、跳过、循环、随机播放、音量和歌词按钮；<code>/nowplaying</code> 可将面板重新发送到聊天底部。"
-    },
-    "nowPlaying": {
-      "description": "Discord 中的 Bypass 播放面板：M83 的《Midnight City》播放到两分半处，以 256 kbps 的 Opus 格式发送，并带有上一首、暂停、跳过、停止、队列、循环、随机播放、音量、自动播放、歌词和保存按钮。",
-      "channel": "音乐",
-      "used": "<user>{name}</user> 使用了 <command>/nowplaying</command>",
-      "timestamp": "今天 {time}",
-      "nowPlaying": "▶ 正在播放",
-      "meta": "{artist} · <code>{length}</code> · 点播者 <mention>@{user}</mention>",
-      "state": "🔊 音量 80% · 🎚️ Opus 256 kbps",
-      "upNext": "接下来：{title}（另有 {count} 首）",
-      "poweredBy": "⚡ 由 <link>{host}</link> 提供支持",
-      "buttons": {
-        "lyrics": "歌词",
-        "save": "保存"
       }
     },
     "features": {
@@ -2460,8 +2438,8 @@
       "viaDiscord": "来自 Discord"
     },
     "pricing": {
-      "title": "公道的价格，完整的信号。",
-      "lede": "基础功能永久免费。创始人可以以我们有史以来提供的最低价格锁定录音室功能。",
+      "title": "免费入场，额外功能付费解锁。",
+      "lede": "核心功能永久免费。创始会员可以以我们有史以来最低的价格锁定额外功能。",
       "perMonth": "/月",
       "opensPatreon": "（在新标签页中打开 Patreon）",
       "assurances": {
@@ -2787,6 +2765,30 @@
       "errorBody": "价格和功能会发生变化。如果此处有任何错误或过时的内容，请附上链接在支持服务器中留言，我们会更新页面。",
       "reportCta": "在支持服务器中反馈",
       "readMore": "或查看 <pricing>Bypass 定价</pricing> 和 <status>实时状态</status>。"
+    },
+    "gate": {
+      "title": "免费加入，三步即可听歌。",
+      "lede": "添加 Bypass，加入语音频道，输入 /play。无需注册，无需绑定银行卡。",
+      "cta": "添加到 Discord — 免费",
+      "seeCommands": "查看命令",
+      "stepLabel": "第 {n} 步：",
+      "steps": {
+        "add": "添加机器人",
+        "join": "加入语音频道",
+        "play": "输入 /play 歌曲名"
+      }
+    },
+    "stages": {
+      "title": "四个免费机器人，每个语音频道一个。",
+      "lede": "每个机器人在自己的语音频道中播放自己的队列。添加一个即可，也可以四个全部添加，同时在四个房间播放。",
+      "first": "推荐先从这个开始：斜杠命令、播放器按钮、播放列表和歌词。",
+      "extra": "功能相同，拥有独立的频道和队列，适用于一个房间不够用的时候。",
+      "add": "添加 {name}",
+      "state": {
+        "online": "在线",
+        "offline": "当前离线",
+        "playing": "{count, plural, other {正在 # 个语音频道中播放}}"
+      }
     }
   },
   "legal": {
@@ -2873,10 +2875,12 @@
       },
       "cookies": {
         "heading": "8. 网站分析与 Cookie",
-        "intro": "本网站（bypassmusicbot.com，包括控制面板）使用两种分析工具，以了解哪些页面帮助人们发现并使用 Bypass。Discord 中的机器人不使用这些工具。网站所有者的访问会被标记，并从报告中排除。",
+        "intro": "本网站（bypassmusicbot.com，包括控制面板）使用以下分析工具，以了解哪些页面帮助用户找到并使用 Bypass。Discord 中的机器人不使用这些工具。网站所有者的访问会被标记并排除在报告之外。",
         "ga": "<b>Google Analytics 4：</b>你访问的页面、对关键链接的点击（添加到 Discord、支持服务器、Patreon、机器人列表投票）、你的设备和浏览器，以及你的大致位置。Google Analytics 4 不存储 IP 地址。Cookie：<code>_ga</code> 和 <code>_ga_'<'id></code>，最长保留 2 年。当你登录控制面板时，我们还会发送一个由你的账户派生的随机代码，以便你多台设备的访问计为同一人；该代码绝不是你的 Discord ID、名称或邮箱。详见 <link>Google 隐私政策</link>。",
         "clarity": "<b>Microsoft Clarity：</b>网站使用情况的会话回放和热图（滚动、点击、指针移动位置）。在表单字段中输入的文字会被遮蔽，已登录用户的名称和头像也会被遮蔽。Cookie：<code>_clck</code>（1 年）、<code>_clsk</code>（1 天）和 <code>CLID</code>（1 年，位于 Clarity 自己的域名下）。详见 <link>Microsoft 隐私声明</link>。",
         "firstTouch": "<b>首次访问 Cookie <code>bp_ft</code>（90 天）：</b>记录您最初的来源（推广标签或引导您访问本站的网站，以及您首次打开的页面），以便之后点击“添加到 Discord”时可归因于该来源。仅在允许分析时设置。",
+        "visits": "<b>访问计数器（不使用 Cookie）：</b>当您离开某个页面时，网站会在我们自己的服务器上记录：访问的是哪个页面、页面语言、是手机还是电脑、引导您访问的网站、页面的停留时长以及您的滚动深度。这些数据不会识别您的身份，也不会存储在您的浏览器中；每日汇总数据将在 120 天后删除。",
+        "sentry": "<b>Sentry（错误报告，不使用 Cookie）：</b>当页面出现故障时，错误信息、去除查询参数后的页面地址以及您的浏览器和设备类型会被发送至 Sentry，以便我们修复问题。IP 地址和个人信息不会被发送。请参阅 <link>Sentry 的隐私政策</link>。",
         "choice": "<b>您的选择。</b>来自欧洲经济区、英国和瑞士的访客会先被询问。在您接受之前，Google Analytics 以无 Cookie 的同意模式运行，Clarity 不会设置 Cookie。为判断是否需要询问，我们从 Cloudflare 读取您的国家/地区，并在您的浏览器中保存 30 天（<code>bp_geo</code>）。您的选择也会存储在浏览器中（<code>bp_consent</code>）。您可随时通过页脚的“Cookie 设置”更改；拒绝后将删除本站设置的分析 Cookie。"
       },
       "invites": {

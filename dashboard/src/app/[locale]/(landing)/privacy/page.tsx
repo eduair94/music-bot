@@ -17,7 +17,7 @@ import { social } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string }> };
 
 /** Day the policy text below was last changed (UTC). */
-const UPDATED = "2026-11-28";
+const UPDATED = "2026-12-11";
 
 const linkClass = "text-amber underline underline-offset-2 transition-colors hover:text-amber-hot";
 
@@ -84,9 +84,9 @@ export default async function PrivacyPolicyPage({ params }: Props) {
   const googlePrivacy = ext("https://policies.google.com/privacy");
 
   return (
-    <div className="pt-18">
-      <section className="py-16 lg:py-24">
-        <div className="shell">
+    <div>
+      <section className="section-y">
+        <div className="shell-wide">
           <article className="max-w-3xl legal">
             <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-4 text-balance">
               {t("title")}
@@ -195,6 +195,8 @@ export default async function PrivacyPolicyPage({ params }: Props) {
                   })}
                 </li>
                 <li>{t.rich("cookies.firstTouch", { b, code })}</li>
+                <li>{t.rich("cookies.visits", { b })}</li>
+                <li>{t.rich("cookies.sentry", { b, link: ext("https://sentry.io/privacy/") })}</li>
               </ul>
               <p>{t.rich("cookies.choice", { b, code })}</p>
               {ANALYTICS_ENABLED ? (

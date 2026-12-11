@@ -71,16 +71,47 @@
  * Below-the-fold landing sections: the browser skips their style, layout and
  * paint until they near the viewport. On throttled mobile that work was ~1 s
  * of main thread before the first paint. The intrinsic size is a placeholder
- * height (remembered once rendered, via `auto`) so the scrollbar stays sane.
+ * height (remembered once rendered, via `auto`): each wrapper sets `--fold-h`
+ * to its section's real height, so the scrollbar and the footer stay put.
  */
 @utility below-fold {
   content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+  contain-intrinsic-size: auto var(--fold-h, 900px);
 }
 
 @utility shell {
   width: 100%;
   max-width: calc(78rem + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* The gate's width: the bar, the banner and the stages print nearly edge to edge, as the comp does. */
+/*
+ * Vertical rhythm of the public site, on the 8pt grid. Two stacked sections
+ * leave 96px between them on phones and 128px on desktop; the ink rule at the
+ * top of each SectionHeader does the separating, so more air only adds scroll.
+ */
+@utility section-y {
+  padding-block: 3rem;
+  @media (width >= 64rem) {
+    padding-block: 4rem;
+  }
+}
+
+/* First section of an inner page, right under the sticky header. */
+@utility page-intro {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+  @media (width >= 64rem) {
+    padding-top: 3.5rem;
+    padding-bottom: 4rem;
+  }
+}
+
+@utility shell-wide {
+  width: 100%;
+  max-width: calc(92rem + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
 }
@@ -112,7 +143,8 @@
 }
 
 html {
-  color-scheme: dark;
+  /* The site and dashboard are printed stock; /admin and /insights paint their own dark ground. */
+  color-scheme: light;
   /* Anchor targets land below the fixed header; sections bring their own padding */
   scroll-padding-top: var(--header-h);
 }
@@ -128,8 +160,8 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  background: var(--coal);
-  color: var(--cream);
+  background: #f2ede4;
+  color: #151515;
 }
 
 /* Only on body: with html left visible, body's overflow moves to the viewport,
@@ -161,16 +193,16 @@ body {
   left: 0.75rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--amber);
-  color: var(--coal);
+  background: #151515;
+  color: #f2ede4;
   font-weight: 600;
-  border-radius: 0.5rem;
+  border-radius: 4px;
   transform: translateY(-200%);
   transition: transform 0.2s ease;
 }
 .skip-link:focus-visible {
   transform: translateY(0);
-  outline-color: var(--cream);
+  outline-color: #151515;
 }
 
 /* ── Scrollbar — console fader rail ── */
@@ -178,16 +210,16 @@ body {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--panel);
+  background: #e8e1d4;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--line-bright);
+  background: #6b665d;
   border-radius: 0;
-  border-left: 2px solid var(--panel);
-  border-right: 2px solid var(--panel);
+  border-left: 2px solid #e8e1d4;
+  border-right: 2px solid #e8e1d4;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--amber-deep);
+  background: #151515;
 }
 
 /* ── Atmosphere: grain + faint raster ── */
@@ -646,6 +678,209 @@ body:has(.fest) {
 }
 .fest-range:active::-webkit-slider-thumb {
   transform: scale(1.2);
+}
+
+/* ────────────────────────────────────────────────────────────
+   PUBLIC SITE on the bill (.fest.site, the (landing) layout).
+   The marketing pages were written against the studio tokens
+   (coal, panel, cream, amber...). Inside .site those tokens are
+   re-pointed at the printed stock, so every page reads as the
+   same bill as the panel without forking its markup. /admin and
+   /insights keep the studio values: they are not under .site.
+   ──────────────────────────────────────────────────────────── */
+
+.site {
+  --coal: #f2ede4;
+  --panel: #fbf8f2;
+  --panel-raised: #e8e1d4;
+  --line: #cfc6b8;
+  --line-bright: #b9b0a2;
+  /* Control edges need 3:1 on stock (WCAG 1.4.11). */
+  --line-strong: #8a8378;
+  --cream: #151515;
+  --dune: #3d3a35;
+  --dust: #5f5a51;
+  /* The old accent becomes ink: "bg-amber text-coal" prints as an ink button. */
+  --amber: #151515;
+  --amber-hot: #3d3a35;
+  --amber-deep: #3d3a35;
+  /* Live / healthy: stage green darkened to 4.5:1 on stock. */
+  --signal: #17733f;
+  --clip: #d4001f;
+  --background: var(--coal);
+  --foreground: var(--cream);
+  /* Old display + body faces resolve to the bill's faces. */
+  --font-bricolage: var(--font-anybody);
+  --font-instrument: var(--font-public);
+  /* Printed corners: 4px everywhere a card used to be soft. */
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --radius-2xl: 4px;
+  --radius-3xl: 6px;
+  font-feature-settings: normal;
+}
+
+/* Any old display heading prints in the bill's condensed caps. */
+.site .font-display {
+  font-variation-settings: "wdth" 74;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+
+.site .console-panel {
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  box-shadow: none;
+}
+
+/* A label, not an eyebrow: sentence case, no tracking. */
+.site .console-label {
+  font-family: var(--font-public), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  /* 4.5:1 on stock-deep rows too, not just on the stock. */
+  color: var(--dust);
+}
+
+.site .kbd {
+  font-family: var(--font-mono);
+  background: var(--color-paper);
+  border: 1px solid var(--color-ink);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  color: var(--color-ink);
+}
+
+.site .stat-readout {
+  font-family: var(--font-anybody), "Arial Narrow", sans-serif;
+  font-variation-settings: "wdth" 75;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.site .led {
+  box-shadow: none;
+}
+
+.site .raster,
+.site .ruler-x {
+  background-image: none;
+}
+
+.site .legal h2 {
+  font-family: var(--font-anybody), "Arial Narrow", sans-serif;
+  font-variation-settings: "wdth" 74;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.site .legal p,
+.site .legal li {
+  color: var(--color-ink-2);
+}
+
+.site .legal a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* The gate's button label: the bill's face in sentence case. */
+.bill-cta {
+  font-family: var(--font-anybody), "Arial Narrow", sans-serif;
+  font-variation-settings: "wdth" 74;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/*
+ * Screen-print wear: large bill lettering and the signs' pictograms are inked,
+ * not drawn, so a few voids and a faint mottle show (scripts/make-ink-grit.py
+ * builds the 5 KB tile). Display sizes only: on small text the voids would
+ * cost legibility.
+ */
+.site .ink-print {
+  -webkit-mask-image: url("/dash/ink-grit.webp");
+  mask-image: url("/dash/ink-grit.webp");
+  -webkit-mask-size: 256px 256px;
+  mask-size: 256px 256px;
+  -webkit-mask-repeat: repeat;
+  mask-repeat: repeat;
+}
+
+/* The gate's signs light in order once, on load: the stage rule draws across,
+   then the arrow drops. Without motion they are simply printed. */
+@media (prefers-reduced-motion: no-preference) {
+  .gate-sign .gate-rule {
+    transform-origin: left;
+    animation: gate-rule 520ms var(--ease-out) both;
+    animation-delay: calc(180ms + var(--i, 0) * 160ms);
+  }
+  .gate-sign .gate-arrow {
+    animation: gate-arrow 460ms var(--ease-out) both;
+    animation-delay: calc(420ms + var(--i, 0) * 160ms);
+  }
+}
+
+@keyframes gate-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes gate-arrow {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* Tables that become stacked cards on phones: each cell prints its column
+   name from data-label, so nothing scrolls sideways (owner rule). */
+@media (max-width: 47.99rem) {
+  .stack-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td,
+  .stack-table th[scope="row"] {
+    display: block;
+    width: 100%;
+  }
+  .stack-table tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .stack-table td,
+  .stack-table th[scope="row"] {
+    padding: 0.2rem 0;
+    border: 0;
+    text-align: left;
+  }
+  .stack-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-ink-3);
+  }
 }
 
 /* ────────────────────────────────────────────────────────────

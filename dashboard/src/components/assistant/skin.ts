@@ -1,12 +1,8 @@
 /**
- * The widget's two looks, as class strings. Public pages use the landing's
- * studio-console tokens (coal and panel surfaces, amber only on actions and
- * live signals); dashboard pages use the fest bill (paper, ink, NOW red only
- * for refusals), with the panel wrapped in `.fest`. See DESIGN.md and the
- * landing rules in globals.css. Data only.
+ * The widget's look, as class strings: the fest bill (paper, ink, NOW red only
+ * for refusals), on the public site and in the dashboard alike, with the panel
+ * wrapped in `.fest`. See DESIGN.md. Data only.
  */
-
-export type SkinName = "studio" | "fest";
 
 export interface Skin {
   /** Panel surface and text. */
@@ -40,34 +36,6 @@ export interface Skin {
   countdown: string;
 }
 
-const studio: Skin = {
-  frame: "bg-panel text-cream font-sans",
-  floating: "md:rounded-xl md:border md:border-line-bright md:shadow-[0_24px_64px_-24px_rgb(0_0_0/0.85)]",
-  page: "rounded-xl border border-line",
-  header: "border-b border-line",
-  title: "font-display text-[17px] font-semibold tracking-tight",
-  radius: "rounded-lg",
-  iconButton: "rounded-lg text-dune hover:bg-cream/[0.06] hover:text-cream",
-  textButton: "rounded-lg text-[13px] font-medium text-dune hover:bg-cream/[0.06] hover:text-cream disabled:pointer-events-none disabled:opacity-40",
-  muted: "text-dune",
-  faint: "text-dust",
-  link: "text-amber underline underline-offset-2 hover:text-amber-hot",
-  userMessage: "rounded-lg border border-line bg-panel-raised text-cream",
-  answer: "text-cream/90 [&_a]:text-amber [&_a:hover]:text-amber-hot",
-  chip: "rounded-md border border-line-bright bg-coal/50 text-dune",
-  chipRunning: "text-amber",
-  chipOk: "text-signal",
-  chipError: "text-clip",
-  suggestion: "rounded-full border border-line-strong text-cream/90 hover:border-amber/60 hover:text-cream",
-  card: "rounded-lg border border-line-strong bg-panel-raised",
-  primary: "rounded-lg bg-amber font-semibold text-coal hover:bg-amber-hot disabled:bg-panel-raised disabled:text-dust",
-  secondary: "rounded-lg border border-line-strong text-cream hover:border-cream/50 disabled:opacity-50",
-  field: "rounded-lg border border-line-strong bg-coal text-cream caret-amber placeholder:text-dust",
-  composer: "border-t border-line",
-  error: "text-clip",
-  countdown: "font-mono tabular-nums",
-};
-
 const fest: Skin = {
   frame: "bg-paper text-ink font-ui",
   floating: "md:rounded-[4px] md:border-2 md:border-ink md:shadow-[0_18px_44px_-18px_rgb(21_21_21/0.5)]",
@@ -96,4 +64,4 @@ const fest: Skin = {
   countdown: "clock",
 };
 
-export const SKINS: Record<SkinName, Skin> = { studio, fest };
+export const SKIN: Skin = fest;

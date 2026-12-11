@@ -30,25 +30,15 @@ import LocaleSwitcher from "@/components/common/LocaleSwitcher";
 import FeedbackTrigger from "@/components/feedback/FeedbackTrigger";
 import { Link, usePathname } from "@/i18n/navigation";
 import { TourButton } from "@/components/onboarding/tours/TourButton";
+import { FestMark } from "./FestMark";
 import { cx, Menu, MenuItem } from "./ui";
+
+export { FestMark };
 
 export interface SwitcherGuild {
   id: string;
   name: string;
   icon: string | null;
-}
-
-/** Four stage bars: the bill's mark. */
-export function FestMark({ size = 28 }: { size?: number }) {
-  const bars = ["#e8402a", "#2a5bd7", "#f5b700", "#1f9d55"];
-  const h = [0.62, 1, 0.78, 0.5];
-  return (
-    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden>
-      {bars.map((c, i) => (
-        <rect key={c} x={2 + i * 6.5} y={26 - 24 * h[i]} width="5" height={24 * h[i]} fill={c} />
-      ))}
-    </svg>
-  );
 }
 
 function guildIcon(g: SwitcherGuild, size = 64): string | null {

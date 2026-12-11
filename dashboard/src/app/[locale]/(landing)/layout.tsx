@@ -1,5 +1,6 @@
 /**
- * Landing Page Layout — studio-console chassis.
+ * Landing Page Layout: the public site printed on the same bill as the panel
+ * (.fest), with the old studio tokens re-pointed at the stock (.site, globals.css).
  * Tailwind-only marketing pages; globals.css imported in root layout.
  * Header, footer, and the main landmark live here so every page shares them.
  */
@@ -32,7 +33,7 @@ export default async function LandingLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
-      <div className="antialiased noise bg-coal text-cream min-h-screen font-sans">
+      <div className="fest site">
         <a href="#main" className="skip-link">
           {t("skipToContent")}
         </a>

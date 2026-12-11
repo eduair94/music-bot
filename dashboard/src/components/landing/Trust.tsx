@@ -82,8 +82,8 @@ export default function Trust({
   ];
 
   return (
-    <section id="trust" className="py-24 lg:py-32 border-b border-line" aria-labelledby="trust-title">
-      <div className="shell">
+    <section id="trust" className="section-y border-b border-line" aria-labelledby="trust-title">
+      <div className="shell-wide">
         <SectionHeader
           id="trust-title"
           title={t("title")}

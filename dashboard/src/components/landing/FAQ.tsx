@@ -3,6 +3,7 @@
 import { FAQ_IDS } from "@/data/faq";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
+import { track } from "@/lib/analytics/track";
 import { useId, useState } from "react";
 import { FaDiscord } from "react-icons/fa";
 
@@ -12,8 +13,8 @@ export default function FAQ() {
   const baseId = useId();
 
   return (
-    <section id="faq" className="py-24 lg:py-32" aria-labelledby="faq-title">
-      <div className="shell grid gap-x-8 gap-y-12 lg:grid-cols-12">
+    <section id="faq" className="section-y" aria-labelledby="faq-title">
+      <div className="shell-wide grid gap-x-8 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
             <h2
@@ -48,7 +49,10 @@ export default function FAQ() {
                   <button
                     id={buttonId}
                     type="button"
-                    onClick={() => setOpenIndex(open ? null : index)}
+                    onClick={() => {
+                      if (!open) track("faq_open", { question: id });
+                      setOpenIndex(open ? null : index);
+                    }}
                     aria-expanded={open}
                     aria-controls={panelId}
                     className="group flex w-full items-start justify-between gap-6 py-6 text-left text-lg font-medium text-cream"

@@ -67,7 +67,7 @@ function uptime(t: StatusT, startedAt: string | null, now: number): string {
 }
 
 const th = "console-label px-4 py-3 font-normal whitespace-nowrap";
-const td = "px-4 py-3.5 whitespace-nowrap";
+const td = "px-4 py-3.5 md:whitespace-nowrap";
 const num = "font-mono tabular-nums";
 
 export default async function StatusPage({ params }: Props) {
@@ -89,11 +89,11 @@ export default async function StatusPage({ params }: Props) {
   };
 
   return (
-    <div className="pt-18">
+    <div>
       <AutoRefresh seconds={30} />
 
-      <section className="pt-16 pb-20 lg:pt-24 lg:pb-24" aria-labelledby="status-title">
-        <div className="shell">
+      <section className="page-intro" aria-labelledby="status-title">
+        <div className="shell-wide">
           <SectionHeader
             as="h1"
             id="status-title"
@@ -115,8 +115,8 @@ export default async function StatusPage({ params }: Props) {
           />
 
           {stats && (
-            <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
-              <table className="w-full text-left text-sm">
+            <div className="rounded-[4px] border border-ink bg-paper px-4 md:px-0">
+              <table className="stack-table w-full text-left text-sm">
                 <caption className="sr-only">{t("caption")}</caption>
                 <thead className="border-b border-line">
                   <tr>
@@ -133,21 +133,21 @@ export default async function StatusPage({ params }: Props) {
                   {stats.players.map((p) => (
                     <tr key={p.instance}>
                       <th scope="row" className={`${td} font-medium text-cream`}>{p.name}</th>
-                      <td className={td}>
+                      <td className={td} data-label={t("columns.status")}>
                         <span className="inline-flex items-center gap-2.5 text-dune">
                           <span className={LED[p.state]} aria-hidden="true" />
                           {t(`states.${p.state}`)}
                         </span>
                       </td>
-                      <td className={`${td} ${num} text-right text-dune`}>
+                      <td className={`${td} ${num} text-right text-dune`} data-label={t("columns.latency")}>
                         {p.pingMs === null ? "—" : t("latency", { ms: p.pingMs })}
                       </td>
-                      <td className={`${td} ${num} text-right text-dune`}>{compact(p.servers)}</td>
-                      <td className={`${td} ${num} text-right text-dune`}>{p.state === "online" ? p.playing : "—"}</td>
-                      <td className={`${td} ${num} text-right text-dune`}>
+                      <td className={`${td} ${num} text-right text-dune`} data-label={t("columns.servers")}>{compact(p.servers)}</td>
+                      <td className={`${td} ${num} text-right text-dune`} data-label={t("columns.playing")}>{p.state === "online" ? p.playing : "—"}</td>
+                      <td className={`${td} ${num} text-right text-dune`} data-label={t("columns.runningFor")}>
                         {p.state === "offline" ? "—" : uptime(t, p.startedAt, now)}
                       </td>
-                      <td className={`${td} ${num} text-right text-dune`}>{ago(t, p.lastSeenSec)}</td>
+                      <td className={`${td} ${num} text-right text-dune`} data-label={t("columns.lastHeartbeat")}>{ago(t, p.lastSeenSec)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -158,8 +158,8 @@ export default async function StatusPage({ params }: Props) {
       </section>
 
       {stats && (
-        <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="reach-title">
-          <div className="shell">
+        <section className="section-y bg-panel/40 border-y border-line" aria-labelledby="reach-title">
+          <div className="shell-wide">
             <h2 id="reach-title" className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-cream">
               {t("reach.title")}
             </h2>
@@ -221,8 +221,8 @@ export default async function StatusPage({ params }: Props) {
         </section>
       )}
 
-      <section className="py-20 lg:py-24" aria-labelledby="report-title">
-        <div className="shell">
+      <section className="section-y" aria-labelledby="report-title">
+        <div className="shell-wide">
           <h2 id="report-title" className="font-display text-3xl md:text-4xl font-bold tracking-[-0.02em] text-cream">
             {t("reportTitle")}
           </h2>

@@ -9,25 +9,13 @@ import { analyticsUserHash } from "@/lib/analytics/identity";
 import { fetchUserGuilds } from "@/lib/discord";
 import { enhanceGuildsWithBotInfo } from "@/lib/discord-server";
 import type { Metadata } from "next";
-import { Anybody, Public_Sans } from "next/font/google";
 import { redirect } from "@/i18n/navigation";
 import { pickMessages } from "@/i18n/pick";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import "../../dashboard.css";
 
-const anybody = Anybody({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  display: "swap",
-  variable: "--font-anybody",
-});
 
-const publicSans = Public_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-public",
-});
 
 /** Everything the signed-in area's client components read (the dashboard is dynamic, not prerendered). */
 const CLIENT_NAMESPACES = [
@@ -69,7 +57,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <NextIntlClientProvider messages={messages}>
-    <div className={`fest ${anybody.variable} ${publicSans.variable}`}>
+    <div className="fest">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:bg-ink focus:px-3 focus:py-2 focus:text-stock">
         {t("skipToContent")}
       </a>

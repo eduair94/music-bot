@@ -11,18 +11,17 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import localFont from "next/font/local";
+import { anybody, publicSans } from "../fonts/bill";
 import { notFound } from "next/navigation";
 
-// Self-hosted, slimmed copies of Bricolage Grotesque, Instrument Sans and JetBrains Mono
-// (scripts/slim-fonts.py: Latin-1 subset, only the weights and features the site uses).
-// All three use `optional`: the preloaded file is used when it arrives within the block
-// period, otherwise the metric-matched fallback stays for this visit and the real font is
-// cached for the next one. That removes every font-swap layout shift (headline reflow
-// pushing the page, pill rows re-wrapping).
+// The studio-console faces (Bricolage Grotesque, Instrument Sans, JetBrains Mono) now serve
+// only /admin and /insights, so none is preloaded: a page downloads one only when it uses it.
+// The site and dashboard faces live in ../fonts/bill.ts and are preloaded.
 const bricolage = localFont({
   src: "../fonts/bricolage-grotesque.woff2",
   weight: "600 700",
   display: "optional",
+  preload: false,
   variable: "--font-bricolage",
   fallback: ["Georgia", "serif"],
 });
@@ -31,12 +30,11 @@ const instrument = localFont({
   src: "../fonts/instrument-sans.woff2",
   weight: "400 700",
   display: "optional",
+  preload: false,
   variable: "--font-instrument",
   fallback: ["ui-sans-serif", "sans-serif"],
 });
 
-// Mono is only used for small labels: not preloaded, so its file doesn't compete with the CSS
-// and the headline fonts for bandwidth before the first paint.
 const jetbrains = localFont({
   src: "../fonts/jetbrains-mono.woff2",
   weight: "400 700",
@@ -127,7 +125,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html
       lang={locale}
       dir={LOCALE_INFO[locale].dir}
-      className={`${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
+      className={`${anybody.variable} ${publicSans.variable} ${bricolage.variable} ${instrument.variable} ${jetbrains.variable}`}
     >
       <body>
         {locale === routing.defaultLocale ? <script dangerouslySetInnerHTML={{ __html: REDIRECT_SCRIPT }} /> : null}

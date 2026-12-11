@@ -9,7 +9,9 @@ import {
 } from "@/data/commands";
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useId, useMemo, useState } from "react";
+import { track } from "@/lib/analytics/track";
+import { Check, Copy } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 const iconProps = {
   className: "w-5 h-5",
@@ -132,14 +134,23 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
     });
   }, [localized, activeCategory, searchQuery]);
 
+  // One command_search per pause in typing: how long the query was and whether it found anything.
+  const resultCount = filteredCommands.length;
+  useEffect(() => {
+    const q = searchQuery.trim();
+    if (!q) return;
+    const timer = window.setTimeout(() => track("command_search", { length: q.length, results: resultCount }), 900);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery, resultCount]);
+
   const resetFilters = () => {
     setSearchQuery("");
     setActiveCategory("All");
   };
 
   return (
-    <section id="commands" className="py-24 lg:py-32 bg-panel/40 border-y border-line" aria-labelledby="commands-title">
-      <div className="shell">
+    <section id="commands" className="section-y bg-panel/40 border-y border-line" aria-labelledby="commands-title">
+      <div className="shell-wide">
         <SectionHeader
           id="commands-title"
           as={headingLevel}
@@ -276,8 +287,9 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
                               <p className="text-dune text-sm">{cmd.description}</p>
                             </div>
 
-                            <div className="sm:text-right shrink-0">
+                            <div className="flex shrink-0 items-center gap-2 sm:justify-end">
                               <code className="kbd inline-block max-w-full max-sm:whitespace-normal!">{cmd.usage}</code>
+                              <CopyCommand command={cmd.name} />
                             </div>
                           </div>
                           <button
@@ -374,5 +386,40 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * Copies the command name ("/play") to paste into Discord. Sits above the row's
+ * expand toggle (z-10), so a press copies instead of expanding.
+ */
+function CopyCommand({ command }: { command: string }) {
+  const t = useTranslations("landing.client.commands");
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+    } catch {
+      return;
+    }
+    track("command_copy", { command });
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
+  };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="relative z-10 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] border border-ink text-ink transition-colors hover:bg-ink hover:text-stock"
+    >
+      {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+      <span className="sr-only">{t("copyCommand", { command })}</span>
+      <span className="sr-only" aria-live="polite">
+        {copied ? t("copied", { command }) : ""}
+      </span>
+    </button>
   );
 }

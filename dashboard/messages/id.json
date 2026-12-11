@@ -2063,7 +2063,9 @@
           "commands": "Perintah",
           "install": "Pasang",
           "support": "Dukungan",
-          "dashboard": "Dasbor"
+          "dashboard": "Dasbor",
+          "compare": "Bandingkan",
+          "login": "Masuk"
         },
         "patreonNewTab": "Patreon (dibuka di tab baru)",
         "newTab": "(dibuka di tab baru)",
@@ -2112,7 +2114,7 @@
         }
       },
       "commands": {
-        "title": "Daftar perintah lengkap.",
+        "title": "Semua perintah di line-up.",
         "lede": "Setiap slash command yang dikenali Bypass. Cari berdasarkan nama atau telusuri berdasarkan kategori.",
         "searchLabel": "Cari perintah",
         "searchPlaceholder": "cari perintah…",
@@ -2133,7 +2135,7 @@
         "needsAdmin": "Memerlukan izin Kelola Server atau peran admin yang sudah diatur.",
         "fullGuide": "Panduan lengkap {command}",
         "empty": {
-          "signal": "// tidak ada sinyal",
+          "signal": "Tidak ada yang cocok",
           "title": "Perintah tidak ditemukan",
           "body": "Tidak ada yang cocok dengan pencarian itu di kategori ini.",
           "reset": "Atur ulang filter"
@@ -2152,7 +2154,9 @@
             "title": "Gabungkan filter",
             "body": "Filter bisa dikombinasikan. Coba <code>/effects bassboost</code> bersama <code>/effects 8d</code>."
           }
-        }
+        },
+        "copyCommand": "Salin {command}",
+        "copied": "{command} disalin"
       }
     },
     "newTab": "(dibuka di tab baru)",
@@ -2160,7 +2164,7 @@
     "browseCommands": "Jelajahi perintah",
     "joinSupport": "Gabung ke server dukungan",
     "footer": {
-      "blurb": "Bot musik Discord kelas studio. Pengelolaan antrean yang kuat, audio hingga 256kbps, dan dasbor web lengkap. Gratis digunakan, selamanya.",
+      "blurb": "Bot musik Discord gratis: empat bot untuk empat kanal suara, audio hingga 256 kbps, dan dasbor web. Gratis dipakai, selamanya.",
       "poweredBy": "Pencarian Spotify & unduhan YouTube didukung oleh <link>{provider}</link>",
       "communityLinks": "Tautan komunitas",
       "discordSupport": "Server dukungan Discord",
@@ -2185,16 +2189,6 @@
       "terms": "Ketentuan Layanan"
     },
     "hero": {
-      "title": "Suara yang<br></br>memenuhi ruangan.",
-      "lede": "Bypass adalah bot musik kelas studio untuk Discord. Audio hingga 256kbps, antrean instan, playlist dari YouTube dan Spotify, filter audio yang bisa ditumpuk — dan dasbor web yang bisa dikendalikan seluruh server kamu.",
-      "exploreFeatures": "Jelajahi fitur",
-      "atAGlance": "Sekilas",
-      "facts": {
-        "audio": "Audio hingga <num>256kbps</num>",
-        "commands": "{count, plural, other {<num>#</num> slash command}}",
-        "effects": "{count, plural, other {<num>#</num> efek audio}}",
-        "free": "<word>Gratis</word> untuk ditambahkan"
-      },
       "live": {
         "label": "Angka langsung",
         "servers": "{count, plural, other {<num>{value}</num> server}}",
@@ -2209,22 +2203,6 @@
         "liveListeners": "{count, plural, other {<num>{value}</num> orang sedang mendengarkan}}",
         "recordChannels": "{count, plural, other {Hingga <num>{value}</num> kanal suara sekaligus}}",
         "recordListeners": "{count, plural, other {Hingga <num>{value}</num> orang mendengarkan sekaligus}}"
-      },
-      "caption": "<lead>Tombol, bukan perintah.</lead> Setiap lagu mendapat panel pemutar dengan tombol jeda, lewati, ulang, acak, volume, dan lirik; <code>/nowplaying</code> membawanya kembali ke bagian bawah obrolan."
-    },
-    "nowPlaying": {
-      "description": "Panel pemutar Bypass di Discord: Midnight City oleh M83, sudah berjalan dua setengah menit, dikirim sebagai Opus 256 kbps, dengan tombol sebelumnya, jeda, lewati, berhenti, antrean, ulang, acak, volume, putar otomatis, lirik, dan simpan.",
-      "channel": "musik",
-      "used": "<user>{name}</user> menggunakan <command>/nowplaying</command>",
-      "timestamp": "Hari ini pukul {time}",
-      "nowPlaying": "▶ Sedang diputar",
-      "meta": "{artist} · <code>{length}</code> · diminta oleh <mention>@{user}</mention>",
-      "state": "🔊 Volume 80% · 🎚️ Opus 256 kbps",
-      "upNext": "Berikutnya: {title} (+{count} lagi)",
-      "poweredBy": "⚡ Didukung oleh <link>{host}</link>",
-      "buttons": {
-        "lyrics": "Lirik",
-        "save": "Simpan"
       }
     },
     "features": {
@@ -2460,8 +2438,8 @@
       "viaDiscord": "via Discord"
     },
     "pricing": {
-      "title": "Harga yang adil. Sinyal penuh.",
-      "lede": "Gratis selamanya untuk fitur dasar. Founder mengunci fitur studio dengan harga terendah yang pernah kami tawarkan.",
+      "title": "Masuk gratis. Bayar untuk tambahannya.",
+      "lede": "Gratis selamanya untuk fitur utama. Founder mengunci fitur tambahan dengan harga terendah yang pernah kami tawarkan.",
       "perMonth": "/bulan",
       "opensPatreon": "(membuka Patreon di tab baru)",
       "assurances": {
@@ -2787,6 +2765,30 @@
       "errorBody": "Harga dan fitur bisa berubah. Jika ada yang salah atau sudah usang di sini, kirimkan di server dukungan beserta tautannya dan kami akan memperbaiki halamannya.",
       "reportCta": "Laporkan di server dukungan",
       "readMore": "Atau baca <pricing>harga Bypass</pricing> dan <status>status langsung</status>."
+    },
+    "gate": {
+      "title": "Gratis. Musik dalam tiga langkah.",
+      "lede": "Tambahkan Bypass, masuk ke saluran suara, lalu ketik /play. Tanpa daftar, tanpa kartu.",
+      "cta": "Tambahkan ke Discord — gratis",
+      "seeCommands": "Lihat perintahnya",
+      "stepLabel": "Langkah {n}:",
+      "steps": {
+        "add": "Tambahkan bot",
+        "join": "Masuk ke saluran suara",
+        "play": "Ketik /play nama lagu"
+      }
+    },
+    "stages": {
+      "title": "Empat bot gratis. Satu untuk setiap saluran suara.",
+      "lede": "Setiap bot memutar antrean sendiri di saluran suaranya sendiri. Tambahkan satu, atau tambahkan keempatnya dan putar musik di empat ruangan sekaligus.",
+      "first": "Bot pertama yang bisa langsung dipakai: perintah slash, tombol pemutar, daftar putar, dan lirik.",
+      "extra": "Fitur yang sama, dengan saluran dan antrean sendiri, untuk saat satu ruangan tidak cukup.",
+      "add": "Tambahkan {name}",
+      "state": {
+        "online": "Daring",
+        "offline": "Sedang luring",
+        "playing": "{count, plural, other {Memutar di # saluran suara}}"
+      }
     }
   },
   "legal": {
@@ -2873,10 +2875,12 @@
       },
       "cookies": {
         "heading": "8. Analitik Situs Web dan Cookie",
-        "intro": "Situs web (bypassmusicbot.com, termasuk dasbor) menggunakan dua alat analitik untuk mengetahui halaman mana yang membantu orang menemukan dan menggunakan Bypass. Bot di Discord tidak menggunakannya. Kunjungan oleh pemilik situs diberi tanda dan dikecualikan dari laporan.",
+        "intro": "Situs web (bypassmusicbot.com, termasuk dasbor) menggunakan alat analitik di bawah ini untuk mengetahui halaman mana yang membantu orang menemukan dan menggunakan Bypass. Bot di Discord tidak menggunakannya. Kunjungan oleh pemilik situs diberi tanda dan dikecualikan dari laporan.",
         "ga": "<b>Google Analytics 4:</b> halaman yang kamu kunjungi, klik pada tautan utama (Tambahkan ke Discord, server dukungan, Patreon, voting daftar bot), perangkat dan peramban kamu, serta perkiraan lokasimu. Google Analytics 4 tidak menyimpan alamat IP. Cookie: <code>_ga</code> dan <code>_ga_'<'id></code>, disimpan hingga 2 tahun. Saat kamu masuk ke dasbor, kami juga mengirimkan kode acak yang berasal dari akunmu, sehingga kunjungan dari perangkatmu dihitung sebagai satu orang; kode itu tidak pernah berupa ID Discord, nama, atau emailmu. Lihat <link>kebijakan privasi Google</link>.",
         "clarity": "<b>Microsoft Clarity:</b> rekaman ulang sesi dan peta panas tentang cara situs digunakan (menggulir, klik, ke mana kursor bergerak). Teks yang diketik di kolom formulir disamarkan, begitu juga nama dan avatar pengguna yang sudah masuk. Cookie: <code>_clck</code> (1 tahun), <code>_clsk</code> (1 hari), dan <code>CLID</code> (1 tahun, di domain Clarity sendiri). Lihat <link>Pernyataan Privasi Microsoft</link>.",
         "firstTouch": "<b>Cookie first-touch <code>bp_ft</code> (90 hari):</b> sumber pertama kali Anda datang (tag kampanye atau situs web yang menautkan ke kami, dan halaman pertama yang Anda buka), sehingga klik “Tambahkan ke Discord” nanti dikaitkan dengan sumber tersebut. Cookie ini hanya disetel jika analitik diizinkan.",
+        "visits": "<b>Penghitung kunjungan (tanpa cookie):</b> saat Anda meninggalkan halaman, situs menghitungnya di server kami sendiri: halaman apa yang dibuka, bahasanya, apakah dari ponsel atau desktop, situs web yang menautkan Anda, berapa lama halaman terlihat, dan seberapa jauh Anda menggulir. Tidak ada yang mengidentifikasi Anda dan tidak ada yang disimpan di browser Anda; total harian dihapus setelah 120 hari.",
+        "sentry": "<b>Sentry (laporan galat, tanpa cookie):</b> saat halaman rusak, galat, alamat halaman tanpa parameter kuerinya, serta jenis browser dan perangkat Anda dikirim ke Sentry agar kami bisa memperbaikinya. Alamat IP dan data pribadi tidak dikirim. Lihat <link>kebijakan privasi Sentry</link>.",
         "choice": "<b>Pilihan Anda.</b> Pengunjung dari Wilayah Ekonomi Eropa, Inggris Raya, dan Swiss akan ditanya terlebih dahulu. Sampai mereka menerima, Google Analytics berjalan dalam mode persetujuan tanpa cookie dan Clarity tidak menyetel cookie. Untuk mengetahui apakah perlu bertanya, kami membaca negara Anda dari Cloudflare dan menyimpannya di peramban Anda selama 30 hari (<code>bp_geo</code>). Jawaban Anda juga disimpan di peramban Anda (<code>bp_consent</code>). Anda dapat mengubahnya kapan saja melalui “Pengaturan cookie” di footer; menolak akan menghapus cookie analitik yang disetel situs ini."
       },
       "invites": {

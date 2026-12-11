@@ -14,7 +14,7 @@ import { useEffect, useId, useRef } from "react";
 import type { ConsentChoice } from "@/lib/analytics/config";
 
 const buttonClass =
-  "h-11 rounded-md border border-line-strong bg-coal px-4 text-sm font-semibold text-cream transition-colors hover:border-cream";
+  "h-11 rounded-[4px] border border-ink bg-paper px-4 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-stock";
 
 export default function ConsentBanner({
   manual,
@@ -57,14 +57,14 @@ export default function ConsentBanner({
       aria-modal="false"
       aria-labelledby={`${id}-title`}
       aria-describedby={`${id}-body`}
-      className="fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-[75] mx-auto max-w-md rounded-lg border border-line-strong bg-panel-raised p-5 font-sans text-cream shadow-[0_6px_24px_rgb(0_0_0/0.35)] sm:inset-x-auto sm:left-6 sm:mx-0 sm:w-[26rem] focus:outline-none"
+      className="fest fixed inset-x-4 bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] z-[75] mx-auto !min-h-0 max-w-md rounded-[4px] border-2 border-ink !bg-paper !bg-none p-5 text-ink shadow-[0_18px_40px_-22px_rgb(21_21_21/0.6)] sm:inset-x-auto sm:left-6 sm:mx-0 sm:w-[26rem] focus:outline-none"
     >
-      <h2 id={`${id}-title`} className="font-display text-lg font-semibold tracking-tight">
+      <h2 id={`${id}-title`} className="bill text-[26px]">
         {t("title")}
       </h2>
-      <p id={`${id}-body`} className="mt-2 text-sm leading-relaxed text-dune">
+      <p id={`${id}-body`} className="mt-2 text-sm leading-relaxed text-ink-2">
         {t("body")}{" "}
-        <Link href="/privacy#cookies" prefetch={false} className="text-cream underline underline-offset-2 hover:text-amber">
+        <Link href="/privacy#cookies" prefetch={false} className="font-semibold text-ink underline underline-offset-2">
           {t("details")}
         </Link>
       </p>

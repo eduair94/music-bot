@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CommandsPage({ params }: Props) {
   setRequestLocale((await params).locale as Locale);
   return (
-    <div className="pt-18">
+    <div>
       <Commands headingLevel="h1" pages={commandPageSlugs} />
     </div>
   );

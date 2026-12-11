@@ -24,18 +24,12 @@ const loadPanel = () => import("./AssistantPanel");
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
 
 /**
- * The bubble's two looks (the panel's live in skin.ts, which the bubble does not
- * load): a quiet console key on public pages, an ink button on the fest bill.
+ * The bubble's look (the panel's lives in skin.ts, which the bubble does not
+ * load): an ink button on the bill, on the site and in the dashboard.
  */
 const LOOK = {
-  studio: {
-    bubble: "rounded-full border border-line-strong bg-panel-raised text-cream shadow-[0_10px_30px_-10px_rgb(0_0_0/0.75)] hover:border-amber/60",
-    dot: "bg-amber ring-2 ring-panel-raised",
-  },
-  fest: {
-    bubble: "rounded-[4px] bg-ink text-stock shadow-[0_10px_28px_-14px_rgb(21_21_21/0.45)] hover:bg-ink-2",
-    dot: "bg-paper ring-2 ring-ink",
-  },
+  bubble: "rounded-[4px] bg-ink text-stock shadow-[0_10px_28px_-14px_rgb(21_21_21/0.45)] hover:bg-ink-2",
+  dot: "bg-paper ring-2 ring-ink",
 } as const;
 
 // Nothing while the code arrives: the bubble stays up (busy) until the panel reports it is ready.
@@ -55,6 +49,38 @@ function readOffline(): boolean {
   }
 }
 
+/**
+ * On the home page the bubble waits until the visitor has scrolled past the
+ * fleet (#stages): the first viewport belongs to the gate and the four stages,
+ * and a floating button there covered stage 4. Every other page shows it at once.
+ * Once shown it stays, so it never blinks in and out while scrolling.
+ */
+function useClearOfFold(pathname: string): boolean {
+  const onHome = pathname === "/";
+  const [clear, setClear] = useState(!onHome);
+  useEffect(() => {
+    if (!onHome) {
+      setClear(true);
+      return;
+    }
+    const fold = document.getElementById("stages");
+    if (!fold || typeof IntersectionObserver === "undefined") {
+      setClear(true);
+      return;
+    }
+    setClear(false);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry && !entry.isIntersecting && entry.boundingClientRect.bottom <= 0) {
+        setClear(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(fold);
+    return () => observer.disconnect();
+  }, [onHome]);
+  return clear;
+}
+
 /** `openRequest`: AssistantBubble's count of ASSISTANT_OPEN_EVENTs; each new value opens the panel. */
 export default function AssistantDock({ openRequest = 0 }: { openRequest?: number }) {
   const t = useTranslations("assistant");
@@ -68,9 +94,10 @@ export default function AssistantDock({ openRequest = 0 }: { openRequest?: numbe
   const buttonRef = useRef<HTMLButtonElement>(null);
   const refocus = useRef(false);
 
+  const clearOfFold = useClearOfFold(pathname);
   const hidden = isBubbleHidden(pathname);
-  const fest = isDashboardPath(pathname);
-  const look = LOOK[fest ? "fest" : "studio"];
+  const onDashboard = isDashboardPath(pathname);
+  const look = LOOK;
 
   useEffect(() => {
     setOffline(readOffline());
@@ -92,8 +119,8 @@ export default function AssistantDock({ openRequest = 0 }: { openRequest?: numbe
     setLoaded(true);
     setOpen(true);
     setUnread(false);
-    track("assistant_open", { location: fest ? "dashboard" : "site" });
-  }, [fest]);
+    track("assistant_open", { location: onDashboard ? "dashboard" : "site" });
+  }, [onDashboard]);
 
   // Opened from elsewhere (a tour's last step): once per request, including one made before this mounted.
   const handledRequest = useRef(0);
@@ -124,7 +151,7 @@ export default function AssistantDock({ openRequest = 0 }: { openRequest?: numbe
 
   return (
     <>
-      {(!open || !panelReady) && !offline ? (
+      {(!open || !panelReady) && !offline && (clearOfFold || open) ? (
         <button
           ref={buttonRef}
           type="button"

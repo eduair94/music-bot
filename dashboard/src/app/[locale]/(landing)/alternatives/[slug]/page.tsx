@@ -127,15 +127,15 @@ export default async function AlternativePage({ params }: PageProps) {
   };
 
   return (
-    <div className="pt-18">
+    <div>
       <script
         type="application/ld+json"
         // JSON is escaped so a "<" in copy can never close the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
       />
 
-      <section className="pt-12 pb-20 lg:pt-20 lg:pb-24" aria-labelledby="alt-title">
-        <div className="shell">
+      <section className="page-intro" aria-labelledby="alt-title">
+        <div className="shell-wide">
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex flex-wrap items-center gap-x-2 text-sm text-dune" role="list">
               <li>
@@ -176,10 +176,10 @@ export default async function AlternativePage({ params }: PageProps) {
 
       <section
         id="what-happened"
-        className="scroll-mt-24 py-20 lg:py-24 bg-panel/40 border-y border-line"
+        className="scroll-mt-24 section-y bg-panel/40 border-y border-line"
         aria-labelledby="facts-title"
       >
-        <div className="shell grid gap-x-8 gap-y-8 lg:grid-cols-12">
+        <div className="shell-wide grid gap-x-8 gap-y-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="facts-title" className={subheading}>
               {alt.slug === "jockie-music"
@@ -206,8 +206,8 @@ export default async function AlternativePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24" aria-labelledby="needs-title">
-        <div className="shell">
+      <section className="section-y" aria-labelledby="needs-title">
+        <div className="shell-wide">
           <h2 id="needs-title" className={subheading}>
             {t("page.needsTitle")}
           </h2>
@@ -235,7 +235,7 @@ export default async function AlternativePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="otherwise-title">
+      <section className="section-y bg-panel/40 border-y border-line" aria-labelledby="otherwise-title">
         <div className="shell max-w-[46rem]">
           <h2 id="otherwise-title" className={subheading}>
             {t("page.otherwiseTitle")}
@@ -253,7 +253,7 @@ export default async function AlternativePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24" aria-labelledby="faq-title">
+      <section className="section-y" aria-labelledby="faq-title">
         <div className="shell max-w-[46rem]">
           <h2 id="faq-title" className={subheading}>
             {t("page.questions")}
@@ -295,8 +295,8 @@ export default async function AlternativePage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-t border-line" aria-labelledby="more-title">
-        <div className="shell grid gap-x-8 gap-y-10 lg:grid-cols-12">
+      <section className="section-y bg-panel/40 border-t border-line" aria-labelledby="more-title">
+        <div className="shell-wide grid gap-x-8 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 id="more-title" className="font-display text-xl font-semibold text-cream">
               {t("page.others")}

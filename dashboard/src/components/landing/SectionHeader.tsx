@@ -1,5 +1,6 @@
 /**
- * Section header shared by the marketing sections. On large screens the title
+ * Section header shared by the marketing sections: a 2px ink rule, the title in
+ * the bill's condensed caps, the lede beside it. On large screens the title
  * takes the first eight grid columns and the lede the last four, bottom-aligned:
  * the lede starts on column 9, the line where three-up content below begins its
  * third column.
@@ -14,14 +15,11 @@ interface SectionHeaderProps {
 
 export default function SectionHeader({ id, title, lede, as: Heading = "h2" }: SectionHeaderProps) {
   return (
-    <div className="grid gap-x-8 gap-y-5 lg:grid-cols-12 lg:items-end mb-12 lg:mb-16">
-      <Heading
-        id={id}
-        className="lg:col-span-8 font-display font-bold text-cream text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.02] tracking-[-0.03em] text-balance"
-      >
+    <div className="mb-10 grid gap-x-8 gap-y-4 border-t-2 border-ink pt-6 lg:mb-14 lg:grid-cols-12 lg:items-end">
+      <Heading id={id} className="bill ink-print text-balance text-[clamp(2.5rem,5.2vw,4.5rem)] lg:col-span-8">
         {title}
       </Heading>
-      <p className="lg:col-span-4 lg:col-start-9 max-w-[34rem] text-lg text-dune leading-relaxed text-pretty">{lede}</p>
+      <p className="max-w-[34rem] text-lg leading-relaxed text-ink-2 text-pretty lg:col-span-4 lg:col-start-9">{lede}</p>
     </div>
   );
 }

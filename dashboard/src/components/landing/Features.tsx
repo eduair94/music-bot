@@ -69,8 +69,8 @@ const features: Feature[] = [
 export default function Features() {
   const t = useTranslations("landing.features");
   return (
-    <section id="features" className="pt-20 pb-24 lg:pt-24 lg:pb-32" aria-labelledby="features-title">
-      <div className="shell">
+    <section id="features" className="section-y" aria-labelledby="features-title">
+      <div className="shell-wide">
         <SectionHeader
           id="features-title"
           title={t("title")}
@@ -79,11 +79,11 @@ export default function Features() {
 
         {/* Each item is a three-row subgrid (title, description, commands), so the
             rules, descriptions and command lines of a row start on the same lines. */}
-        <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3" role="list">
+        <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2 sm:gap-y-10 lg:grid-cols-3" role="list">
           {features.map((feature) => (
             <li
               key={feature.id}
-              className="row-span-3 grid grid-rows-subgrid gap-y-0 border-t border-line pt-5 sm:pt-6"
+              className="row-span-3 grid grid-rows-subgrid gap-y-0 border-t border-line pt-4 sm:pt-6"
             >
               <h3 className="flex items-baseline gap-3 font-display text-xl font-semibold text-cream">
                 {t(`items.${feature.id}.title`, { count: LANGUAGE_COUNT })}{" "}

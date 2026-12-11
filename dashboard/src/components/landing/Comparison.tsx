@@ -28,10 +28,10 @@ export default function Comparison() {
   return (
     <section
       id="comparison"
-      className="py-24 lg:py-32 bg-panel/40 border-y border-line"
+      className="section-y bg-panel/40 border-y border-line"
       aria-labelledby="comparison-title"
     >
-      <div className="shell">
+      <div className="shell-wide">
         <SectionHeader id="comparison-title" title={t("title")} lede={t("lede")} />
 
         {/* Desktop table */}

@@ -136,14 +136,22 @@ export default function Analytics() {
     };
   }, [pathname, excluded, group]);
 
-  useReportWebVitals((metric) => {
-    if (excluded || !["LCP", "CLS", "INP", "FCP", "TTFB"].includes(metric.name)) return;
+  // useReportWebVitals subscribes again whenever its callback changes and never
+  // unsubscribes, so the callback must keep one identity or every render adds a
+  // listener and each metric is sent once per render.
+  const excludedRef = useRef(excluded);
+  useEffect(() => {
+    excludedRef.current = excluded;
+  }, [excluded]);
+  const reportVital = useCallback((metric: Parameters<Parameters<typeof useReportWebVitals>[0]>[0]) => {
+    if (excludedRef.current || !["LCP", "CLS", "INP", "FCP", "TTFB"].includes(metric.name)) return;
     track("web_vitals", {
       metric: metric.name,
       value: Math.round(metric.name === "CLS" ? metric.value * 1000 : metric.value),
       rating: metric.rating,
     });
-  });
+  }, []);
+  useReportWebVitals(reportVital);
 
   const choose = useCallback((next: ConsentChoice) => {
     saveConsent(next);

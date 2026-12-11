@@ -72,9 +72,9 @@ export default async function InviteAddedPage({
 
   if (cancelled) {
     return (
-      <div className="pt-18">
-        <section className="py-16 lg:py-24" aria-labelledby="added-title">
-          <div className="shell">
+      <div>
+        <section className="section-y" aria-labelledby="added-title">
+          <div className="shell-wide">
             <SectionHeader
               as="h1"
               id="added-title"
@@ -97,9 +97,9 @@ export default async function InviteAddedPage({
   }
 
   return (
-    <div className="pt-18">
-      <section className="py-16 lg:py-24" aria-labelledby="added-title">
-        <div className="shell">
+    <div>
+      <section className="section-y" aria-labelledby="added-title">
+        <div className="shell-wide">
           <SectionHeader
             as="h1"
             id="added-title"

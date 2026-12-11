@@ -118,9 +118,9 @@ export default async function ComparePage({ params }: Props) {
   const sourceWord = t("source");
 
   return (
-    <div className="pt-18">
-      <section className="pt-16 pb-20 lg:pt-24 lg:pb-24" aria-labelledby="compare-title">
-        <div className="shell">
+    <div>
+      <section className="page-intro" aria-labelledby="compare-title">
+        <div className="shell-wide">
           <SectionHeader as="h1" id="compare-title" title={t("title")} lede={t("lede", { date: checkedLong })} />
 
           <div className="grid gap-x-8 gap-y-10 lg:grid-cols-12">
@@ -164,8 +164,8 @@ export default async function ComparePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="table-title">
-        <div className="shell">
+      <section className="section-y bg-panel/40 border-y border-line" aria-labelledby="table-title">
+        <div className="shell-wide">
           <h2 id="table-title" className={subheading}>
             {t("sideBySide")}
           </h2>
@@ -245,8 +245,8 @@ export default async function ComparePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24" aria-labelledby="notes-title">
-        <div className="shell">
+      <section className="section-y" aria-labelledby="notes-title">
+        <div className="shell-wide">
           <h2 id="notes-title" className={subheading}>
             {t("botByBot")}
           </h2>
@@ -267,8 +267,8 @@ export default async function ComparePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="retired-title">
-        <div className="shell">
+      <section className="section-y bg-panel/40 border-y border-line" aria-labelledby="retired-title">
+        <div className="shell-wide">
           <h2 id="retired-title" className={subheading}>
             {t("retiredTitle")}
           </h2>
@@ -287,8 +287,8 @@ export default async function ComparePage({ params }: Props) {
         </div>
       </section>
 
-      <section id="sources" className="scroll-mt-24 py-20 lg:py-24" aria-labelledby="sources-title">
-        <div className="shell">
+      <section id="sources" className="scroll-mt-24 section-y" aria-labelledby="sources-title">
+        <div className="shell-wide">
           <h2 id="sources-title" className={subheading}>
             {t("sourcesTitle")}
           </h2>
@@ -319,8 +319,8 @@ export default async function ComparePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-t border-line" aria-labelledby="method-title">
-        <div className="shell grid gap-x-8 gap-y-10 lg:grid-cols-12">
+      <section className="section-y bg-panel/40 border-t border-line" aria-labelledby="method-title">
+        <div className="shell-wide grid gap-x-8 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 id="method-title" className={subheading}>
               {t("methodTitle")}

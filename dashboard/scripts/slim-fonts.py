@@ -36,13 +36,19 @@ UNICODES = (
 )
 
 FONTS = [
-    # source, output, wght range the site uses, layout features to keep
-    ("bricolage-grotesque-latin.woff2", "bricolage-grotesque.woff2", (600, 700), ["kern", "ccmp", "locl", "pnum", "tnum"]),
-    ("instrument-sans-latin.woff2", "instrument-sans.woff2", (400, 700), ["kern", "ccmp", "locl", "liga", "pnum", "tnum"]),
-    ("jetbrains-mono-latin.woff2", "jetbrains-mono.woff2", (400, 700), ["kern", "ccmp", "locl"]),
+    # source, output, variation axes the site uses (range or pinned value), layout features to keep
+    ("bricolage-grotesque-latin.woff2", "bricolage-grotesque.woff2", {"wght": (600, 700)}, ["kern", "ccmp", "locl", "pnum", "tnum"]),
+    ("instrument-sans-latin.woff2", "instrument-sans.woff2", {"wght": (400, 700)}, ["kern", "ccmp", "locl", "liga", "pnum", "tnum"]),
+    ("jetbrains-mono-latin.woff2", "jetbrains-mono.woff2", {"wght": (400, 700)}, ["kern", "ccmp", "locl"]),
+    # The public site's festival-bill voice (DESIGN.md): Anybody condensed caps for names, titles
+    # and times, Public Sans for everything read. Anybody's width is PINNED at 74: with a wdth
+    # range the advances follow the default instance, so the metric-matched fallback (and, in
+    # Chrome, layout) measured text far wider than it printed and the headline overflowed.
+    ("anybody-latin.woff2", "anybody.woff2", {"wght": (700, 800), "wdth": 74}, ["kern", "ccmp", "locl", "tnum"]),
+    ("public-sans-latin.woff2", "public-sans.woff2", {"wght": (400, 700)}, ["kern", "ccmp", "locl", "liga", "tnum"]),
 ]
 
-for source, output, (lo, hi), features in FONTS:
+for source, output, axes, features in FONTS:
     font = TTFont(os.path.join(SRC, source))
     font.flavor = None
     options = subset.Options()
@@ -55,7 +61,7 @@ for source, output, (lo, hi), features in FONTS:
     subsetter.populate(unicodes=UNICODES)
     subsetter.subset(font)
     # Subset first: instancing a full font trips over glyph names the subsetter later drops.
-    font = instancer.instantiateVariableFont(font, {"wght": (lo, hi)})
+    font = instancer.instantiateVariableFont(font, axes)
     font.flavor = "woff2"
     path = os.path.join(OUT, output)
     font.save(path)

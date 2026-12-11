@@ -105,8 +105,8 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
     // Options shared by several subcommands (every effect's `enabled`) are explained once, under the table.
     const subOptions = [...new Map(doc.subcommands.flatMap((sub) => sub.options).map((o) => [o.name, o])).values()];
     return (
-      <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
-        <table className="w-full text-left text-sm">
+      <div className="rounded-[4px] border border-ink bg-paper px-4 md:px-0">
+        <table className="stack-table w-full text-left text-sm">
           <caption className="sr-only">{t("subcommandsOf", { command: doc.command })}</caption>
           <thead className="border-b border-line">
             <tr>
@@ -117,7 +117,7 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
           <tbody className="divide-y divide-line">
             {doc.subcommands.map((sub) => (
               <tr key={sub.name} className="align-top">
-                <th scope="row" className="px-4 py-3.5 font-normal whitespace-nowrap">
+                <th scope="row" className="px-0 pt-1 font-normal md:whitespace-nowrap md:px-4 md:py-3.5">
                   <span className="text-cream">
                     <CommandText>{`${doc.command} ${sub.name}`}</CommandText>
                   </span>
@@ -128,7 +128,7 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
                     </p>
                   ))}
                 </th>
-                <td className="px-4 py-3.5 text-dune leading-relaxed text-pretty">
+                <td className="px-0 text-dune leading-relaxed text-pretty md:px-4 md:py-3.5">
                   <DocText text={sub.description} />
                   {sub.options
                     .filter((option) => option.choices)
@@ -172,8 +172,8 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
   }
 
   return (
-    <div className="overflow-x-auto rounded-2xl border border-line bg-panel">
-      <table className="w-full text-left text-sm">
+    <div className="rounded-[4px] border border-ink bg-paper px-4 md:px-0">
+      <table className="stack-table w-full text-left text-sm">
         <caption className="sr-only">{t("optionsOf", { command: doc.command })}</caption>
         <thead className="border-b border-line">
           <tr>
@@ -184,11 +184,11 @@ function OptionsTable({ doc }: { doc: CommandDoc }) {
         <tbody className="divide-y divide-line">
           {doc.options.map((option) => (
             <tr key={option.name} className="align-top">
-              <th scope="row" className="px-4 py-3.5 font-normal whitespace-nowrap">
+              <th scope="row" className="px-0 pt-1 font-normal md:whitespace-nowrap md:px-4 md:py-3.5">
                 <code className="font-mono text-cream">{option.name}</code>
                 <OptionMeta option={option} />
               </th>
-              <td className="px-4 py-3.5 text-dune leading-relaxed text-pretty">
+              <td className="px-0 text-dune leading-relaxed text-pretty md:px-4 md:py-3.5">
                 <OptionDetails option={option} />
               </td>
             </tr>
@@ -242,15 +242,15 @@ export default async function CommandPage({ params }: PageProps) {
   };
 
   return (
-    <div className="pt-18">
+    <div>
       <script
         type="application/ld+json"
         // JSON is escaped so a "<" in copy can never close the script tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
       />
 
-      <section className="pt-12 pb-20 lg:pt-20 lg:pb-24" aria-labelledby="command-title">
-        <div className="shell">
+      <section className="page-intro" aria-labelledby="command-title">
+        <div className="shell-wide">
           <nav aria-label="Breadcrumb" className="mb-8">
             <ol className="flex flex-wrap items-center gap-x-2 text-sm text-dune" role="list">
               <li>
@@ -286,7 +286,7 @@ export default async function CommandPage({ params }: PageProps) {
                 ))}
               </div>
 
-              <section className="mt-16" aria-labelledby="options-title">
+              <section className="mt-12" aria-labelledby="options-title">
                 <h2 id="options-title" className={subheading}>
                   {doc.subcommands ? t("subcommands") : t("options")}
                 </h2>
@@ -295,7 +295,7 @@ export default async function CommandPage({ params }: PageProps) {
                 </div>
               </section>
 
-              <section className="mt-16" aria-labelledby="examples-title">
+              <section className="mt-12" aria-labelledby="examples-title">
                 <h2 id="examples-title" className={subheading}>
                   {t("examples")}
                 </h2>
@@ -316,7 +316,7 @@ export default async function CommandPage({ params }: PageProps) {
                 </dl>
               </section>
 
-              <section className="mt-16" aria-labelledby="permissions-title">
+              <section className="mt-12" aria-labelledby="permissions-title">
                 <h2 id="permissions-title" className={subheading}>
                   {t("whoCanUse")}
                 </h2>
@@ -332,7 +332,7 @@ export default async function CommandPage({ params }: PageProps) {
                 </ul>
               </section>
 
-              <section className="mt-16" aria-labelledby="premium-title">
+              <section className="mt-12" aria-labelledby="premium-title">
                 <h2 id="premium-title" className={subheading}>
                   {t("premium")}
                 </h2>
@@ -342,7 +342,7 @@ export default async function CommandPage({ params }: PageProps) {
               </section>
 
               {doc.limits.length > 0 && (
-                <section className="mt-16" aria-labelledby="limits-title">
+                <section className="mt-12" aria-labelledby="limits-title">
                   <h2 id="limits-title" className={subheading}>
                     {t("limits")}
                   </h2>
@@ -357,7 +357,7 @@ export default async function CommandPage({ params }: PageProps) {
               )}
 
               {doc.dashboard && (
-                <section className="mt-16" aria-labelledby="dashboard-title">
+                <section className="mt-12" aria-labelledby="dashboard-title">
                   <h2 id="dashboard-title" className={subheading}>
                     {t("dashboard")}
                   </h2>
@@ -389,8 +389,8 @@ export default async function CommandPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="py-20 lg:py-24 bg-panel/40 border-y border-line" aria-labelledby="related-title">
-        <div className="shell">
+      <section className="section-y bg-panel/40 border-y border-line" aria-labelledby="related-title">
+        <div className="shell-wide">
           <h2 id="related-title" className={subheading}>
             {t("related")}
           </h2>

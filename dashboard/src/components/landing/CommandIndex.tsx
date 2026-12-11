@@ -35,8 +35,8 @@ export default function CommandIndex() {
   // Category names and descriptions: the commands catalog's copy.
   const tc = useTranslations("commandsData.client.categories");
   return (
-    <section id="commands" className="py-24 lg:py-32 bg-panel/40 border-y border-line" aria-labelledby="commands-title">
-      <div className="shell">
+    <section id="commands" className="section-y bg-panel/40 border-y border-line" aria-labelledby="commands-title">
+      <div className="shell-wide">
         <SectionHeader
           id="commands-title"
           title={t("client.commands.title")}
