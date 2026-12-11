@@ -34,7 +34,7 @@ import playSpotify from "../../commands/play_spotify";
 import playNow from "../../commands/playnow";
 import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
 import { dispatchPlay } from "../../services/fleet/dispatcher";
-import { takeRefusal, takeWait } from "../../services/telemetry/events";
+import { takeRefusal, takeRefusalQuery, takeWait } from "../../services/telemetry/events";
 import { memberJoinedVoice } from "../../services/voiceJoin";
 import { JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
 
@@ -417,6 +417,7 @@ describe("/play_spotify", () => {
     expect(replyOf(interaction).content).toContain("zzzz qqqq");
     expect(replyOf(interaction).content).toContain("Spotify link");
     expect(takeRefusal(interaction)).toBe("noResults");
+    expect(takeRefusalQuery(interaction)).toBe("zzzz qqqq");
   });
 
   it("says so when the Spotify lookup itself fails", async () => {
@@ -507,6 +508,8 @@ describe("/play_file", () => {
     const { content } = replyOf(interaction);
     expect(content).toContain("Demo.MP3");
     expect(content).not.toContain("cdn.discordapp.com");
+    // The file's name is kept, never its (signed) address.
+    expect(takeRefusalQuery(interaction)).toBe("Demo.MP3");
   });
 
   it("confirms with the title the member gave, the format and the size", async () => {

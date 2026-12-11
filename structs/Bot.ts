@@ -32,7 +32,7 @@ import { isGuessGameRunning } from "../services/guessGame";
 import { logBuffer } from "../services/logBuffer";
 import { PatreonService } from "../services/patreon";
 import { syncGuildPresence, TelemetryService } from "../services/telemetry";
-import { commandEvent, errorEvent, guildEvent, takeRefusal, takeWait } from "../services/telemetry/events";
+import { commandEvent, errorEvent, guildEvent, takeRefusal, takeRefusalQuery, takeWait } from "../services/telemetry/events";
 import { startVoiceJoinWatch } from "../services/voiceJoin";
 import { startYtDlpUpdates } from "../services/ytdlpUpdater";
 import { featureForCommand, featureForComponent, noteFeatureUse } from "../services/tips/featureUse";
@@ -751,7 +751,8 @@ export class Bot {
           ok: true,
           durationMs: Date.now() - startedAt,
           refused,
-          waitedMs: takeWait(interaction)
+          waitedMs: takeWait(interaction),
+          query: takeRefusalQuery(interaction)
         })
       );
       // A refused command ("nothing is playing") did not show the user the feature.

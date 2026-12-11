@@ -23,6 +23,9 @@ Inputs (paths are given in the first lines of the user message):
   server's only Bypass playing for people in another channel (demand for a
   second bot there), but also the server's channel rules keeping every bot
   out, or the other bots offline or premium-only.
+  `events.noResultsQueries` = what was typed when a search found nothing
+  (last 15): a pattern there (links of one site, a language, age-gated
+  songs, typos) is a search fix to propose; empty before that field shipped.
   `events.joinWaits` is about music asked for from outside a voice
   channel: the bot now waits 3 minutes for the member to join one instead
   of refusing. Each count is a request, not a member. `played` = they

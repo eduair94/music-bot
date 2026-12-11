@@ -9,6 +9,7 @@ import {
   noteWait,
   playedMs,
   takeRefusal,
+  takeRefusalQuery,
   takeWait,
   trackEvent,
   truncate
@@ -84,6 +85,24 @@ describe("events", () => {
     const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, refused: "notInVoice" });
     expect(ev).toMatchObject({ ok: true, refused: "notInVoice" });
     expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1 }).refused).toBeUndefined();
+  });
+
+  // 4 "no results" in 3 servers in a week (12-04..12-10) and nothing said what was asked for.
+  it("keeps what was searched for when a search found nothing, and only then", () => {
+    const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, refused: "noResults", query: "lofi beats" });
+    expect(ev).toMatchObject({ refused: "noResults", query: "lofi beats" });
+    expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, refused: "noResults", query: "x".repeat(300) }).query).toHaveLength(100);
+    expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, query: "lofi beats" }).query).toBeUndefined();
+    expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, refused: "notInVoice", query: "lofi" }).query).toBeUndefined();
+  });
+
+  it("hands a refused search's text to its command event once", () => {
+    const interaction = {};
+    noteRefusal(interaction, "noResults", "lofi beats");
+    expect(takeRefusalQuery(interaction)).toBe("lofi beats");
+    expect(takeRefusalQuery(interaction)).toBeUndefined();
+    noteRefusal(interaction, "notInVoice");
+    expect(takeRefusalQuery(interaction)).toBeUndefined();
   });
 
   it("hands a refusal noted on an interaction to its command event once", () => {

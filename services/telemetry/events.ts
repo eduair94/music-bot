@@ -41,6 +41,8 @@ export function commandEvent(p: {
   refused?: string;
   /** How much of that time went waiting for the member (see noteWait); recorded apart. */
   waitedMs?: number;
+  /** What was searched for; kept only when the search found nothing (`refused: "noResults"`). */
+  query?: string;
   now?: Date;
 }): CommandBotEvent {
   const waitedMs = Math.max(0, Math.round(p.waitedMs ?? 0));
@@ -58,6 +60,8 @@ export function commandEvent(p: {
   if (msg) ev.error = msg;
   const refused = truncate(p.refused, 60);
   if (refused) ev.refused = refused;
+  const query = refused === "noResults" ? truncate(p.query, MAX_QUERY) : undefined;
+  if (query) ev.query = query;
   if (waitedMs > 0) ev.waitedMs = waitedMs;
   return ev;
 }
@@ -67,11 +71,23 @@ export function commandEvent(p: {
  * results"): the command still succeeds, so without this the telemetry
  * shows a working /play when the user got nothing. The command notes the
  * code on its interaction; the router takes it for the command event.
+ * `query` = what was searched for, so a "no results" can be looked into
+ * (commandEvent keeps it for that code only).
  */
 const refusals = new WeakMap<object, string>();
+const refusalQueries = new WeakMap<object, string>();
+const MAX_QUERY = 100;
 
-export function noteRefusal(interaction: object, code: string): void {
+export function noteRefusal(interaction: object, code: string, query?: string): void {
   refusals.set(interaction, code);
+  if (query) refusalQueries.set(interaction, query);
+  else refusalQueries.delete(interaction);
+}
+
+export function takeRefusalQuery(interaction: object): string | undefined {
+  const query = refusalQueries.get(interaction);
+  refusalQueries.delete(interaction);
+  return query;
 }
 
 export function takeRefusal(interaction: object): string | undefined {

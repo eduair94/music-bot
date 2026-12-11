@@ -859,6 +859,8 @@ export interface CommandBotEvent {
   refused?: string;
   /** How long the command waited for its member to join a voice channel; not part of `durationMs`. */
   waitedMs?: number;
+  /** What was searched for, on a "noResults" refusal only (max 100 chars). */
+  query?: string;
 }
 
 export interface TrackBotEvent {
@@ -939,6 +941,7 @@ export interface IBotEventRecord {
   error?: string;
   refused?: string;
   waitedMs?: number;
+  query?: string;
   event?: string;
   title?: string;
   author?: string;

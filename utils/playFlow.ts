@@ -502,7 +502,9 @@ export async function enqueueFor(
       }
     );
   } catch (error) {
-    noteRefusal(interaction, error instanceof PlayRejection || error instanceof PlayError ? error.code : "error");
+    const code = error instanceof PlayRejection || error instanceof PlayError ? error.code : "error";
+    // `named` = what the member typed (a file's name, never its signed address).
+    noteRefusal(interaction, code, code === "noResults" ? named : undefined);
     // Instant refusals are always private and come before the reply is deferred.
     if (!accepted) {
       if (error instanceof PlayRejection) {

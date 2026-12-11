@@ -238,6 +238,11 @@ async function main() {
       { $group: { _id: "$source", n: { $sum: 1 }, guilds: { $addToSet: "$guildId" } } }
     ]).toArray());
     out.events.games = { current: await startsBy(start, end), previous: await startsBy(prevStart, start) };
+    // What people searched for when /play found nothing (recorded since the deploy after 2026-12-10).
+    out.events.noResultsQueries = await ev.find(
+      { kind: "command", refused: "noResults", query: { $type: "string" }, ts: range(start, end) },
+      { projection: { _id: 0, ts: 1, command: 1, query: 1 } }
+    ).sort({ ts: -1 }).limit(15).toArray();
     out.events.joinWaits = joinWaits(await ev.find(
       { kind: "command", waitedMs: { $gt: 0 }, ts: range(start, end) },
       { projection: { _id: 0, ok: 1, refused: 1, waitedMs: 1, guildId: 1 } }
