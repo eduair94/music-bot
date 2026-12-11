@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T06:30:46.587Z",
-  "title": "Design System: Bypass Dashboard",
+  "generatedAt": "2026-12-11T12:44:52.000Z",
+  "title": "Design System: Bypass Dashboard and Site",
   "extensions": {
     "colorMeta": {
       "stock": {
@@ -288,6 +288,51 @@
           "#d5c5eb",
           "#ece3ef"
         ]
+      },
+      "signal": {
+        "role": "neutral",
+        "displayName": "Site Signal Green",
+        "canonical": "#17733f",
+        "tonalRamp": [
+          "#0b3a20",
+          "#105230",
+          "#17733f",
+          "#2f8f57",
+          "#5aab7b",
+          "#8cc7a2",
+          "#bfe0ca",
+          "#e5f3ea"
+        ]
+      },
+      "blurple": {
+        "role": "secondary",
+        "displayName": "Discord Blurple",
+        "canonical": "#5865f2",
+        "tonalRamp": [
+          "#1f2366",
+          "#2e3594",
+          "#4752c4",
+          "#5865f2",
+          "#7c86f5",
+          "#a2a9f8",
+          "#c8ccfb",
+          "#e8eafe"
+        ]
+      },
+      "blurple-deep": {
+        "role": "secondary",
+        "displayName": "Discord Blurple Deep",
+        "canonical": "#4752c4",
+        "tonalRamp": [
+          "#181c52",
+          "#252b7a",
+          "#3540a3",
+          "#4752c4",
+          "#6a73d2",
+          "#9298e0",
+          "#bcc0ee",
+          "#e3e5f8"
+        ]
       }
     },
     "typographyMeta": {
@@ -305,7 +350,7 @@
       },
       "clock": {
         "displayName": "Clock",
-        "purpose": "Times and stat numerals, tabular, wdth 75 (17-34px)."
+        "purpose": "Times and stat numerals, tabular (17-34px; the shipped font is pinned at wdth 74)."
       },
       "body": {
         "displayName": "Body",
@@ -492,6 +537,21 @@
       "description": "Paper toast with a dashed perforation tab.",
       "html": "<div class=\"ds-stub\"><span class=\"ds-stub-tab\"></span><div class=\"ds-stub-body\"><p class=\"ds-stub-title\">Added to Bypass 2</p><p class=\"ds-stub-detail\">One More Time · Daft Punk</p></div></div>",
       "css": ".ds-stub{display:flex;width:320px;overflow:hidden;border:1px solid #151515;border-radius:4px;background:#fbf8f2;box-shadow:0 10px 28px -14px rgb(21 21 21 / .45);animation:ds-stub 380ms cubic-bezier(.16,1,.3,1) both}.ds-stub-tab{width:12px;border-right:1px dashed rgb(21 21 21 / .4)}.ds-stub-body{padding:10px 14px}.ds-stub-title{margin:0;font:600 14px 'Public Sans', ui-sans-serif, system-ui, sans-serif;color:#151515}.ds-stub-detail{margin:2px 0 0;font:400 13px 'Public Sans', ui-sans-serif, system-ui, sans-serif;color:#3d3a35}@keyframes ds-stub{from{transform:translateY(16px) rotate(-1.5deg);opacity:0}to{transform:none;opacity:1}}"
+    },
+    {
+      "name": "Discord Turnstile",
+      "kind": "button",
+      "refersTo": "button-discord",
+      "description": "The public site's one add-to-Discord call to action on the Gate; Discord blurple, bill face in sentence case.",
+      "html": "<a class=\"ds-btn-discord\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"40\" height=\"40\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.5.1 17.9a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.5ZM8 15.2c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.4 8 10.4s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z\"/></svg><span class=\"ds-btn-discord-rule\"></span><span>Add to Discord</span></a>",
+      "css": ".ds-btn-discord{display:inline-flex;align-items:center;justify-content:center;gap:20px;min-height:84px;padding:0 48px;border-radius:6px;background:#5865f2;color:#fff;text-decoration:none;font:800 38px/1 Anybody,'Arial Narrow',sans-serif;font-variation-settings:'wdth' 74;transition:background-color 150ms ease-out}.ds-btn-discord:hover{background:#4752c4}.ds-btn-discord:focus-visible{outline:2px solid #151515;outline-offset:2px}.ds-btn-discord-rule{width:1px;height:44px;background:rgb(255 255 255 / .6)}"
+    },
+    {
+      "name": "Gate Sign",
+      "kind": "custom",
+      "description": "One of the Gate's three numbered steps: 2px ink box, stage-1 rule on top, inked numeral and step in bill caps.",
+      "html": "<div class=\"ds-sign\"><span class=\"ds-sign-rule\"></span><span class=\"ds-sign-n\">1</span><span class=\"ds-sign-bar\"></span><span class=\"ds-sign-t\">Add Bypass</span></div>",
+      "css": ".ds-sign{position:relative;display:flex;align-items:center;gap:20px;max-width:420px;padding:28px 24px 20px;border:2px solid #151515;background:#f2ede4;color:#151515}.ds-sign-rule{position:absolute;left:-2px;right:-2px;top:-2px;height:10px;background:#e8402a}.ds-sign-n,.ds-sign-t{font-family:Anybody,'Arial Narrow',sans-serif;font-variation-settings:'wdth' 74;font-weight:800;text-transform:uppercase;-webkit-mask-image:url('/dash/ink-grit.webp');mask-image:url('/dash/ink-grit.webp');-webkit-mask-size:256px;mask-size:256px}.ds-sign-n{font-size:96px;line-height:.8}.ds-sign-t{font-size:40px;line-height:.95}.ds-sign-bar{width:2px;height:96px;background:#151515}"
     }
   ],
   "narrative": {
@@ -522,9 +582,19 @@
         "section": "typography"
       },
       {
-        "name": "The Wide Variant Rule",
-        "body": "A wider cut (wdth 90) exists for the rare line that needs to read as a banner; the default bill voice is wdth 74.",
+        "name": "The Pinned Width Rule",
+        "body": "The shipped Anybody has no width axis: every bill line prints at wdth 74, and `wdth` values in `font-variation-settings` (the clock's 75, the unused `.bill-wide` at 90) change nothing. A wider banner cut would need the font rebuilt with the axis; until then there is one bill width.",
         "section": "typography"
+      },
+      {
+        "name": "The No Sideways Scroll Rule",
+        "body": "No public page scrolls horizontally on a phone (check 320 and 390px). Rows wrap, grids collapse, tables stack.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tight Rhythm Rule",
+        "body": "Vertical space comes from `section-y` and `page-intro`, not ad-hoc `py-24`/`py-32`; more air only adds scroll.",
+        "section": "layout"
       },
       {
         "name": "The Flat Bill Rule",
@@ -539,7 +609,9 @@
       "**Do** set names, titles and times in Anybody condensed caps, and use tabular numerals for every time and count.",
       "**Do** swap Sun Yellow for Mustard Text (#9a7300) when yellow sits as text or an icon on stock.",
       "**Do** give new raster art a `.json` provenance sidecar and keep it in flat screen-print inks.",
-      "**Do** respect reduced motion: print, stamp and stub motions collapse to 1ms."
+      "**Do** respect reduced motion: print, stamp and stub motions collapse to 1ms.",
+      "**Do** frame every public section in `shell-wide` with `section-y` / `page-intro`, and stack tables with `.stack-table` below 48rem.",
+      "**Do** keep `.ink-print` to display lettering and large pictograms."
     ],
     "donts": [
       "**Don't** use stage colours as generic accents, status colours or decoration.",
@@ -547,7 +619,8 @@
       "**Don't** put shadows on printed elements; shadows belong to menus, tooltips, toasts, drawers and the save bar only, and are never hard offset blocks.",
       "**Don't** add a dark mode or neon glow, or use Discord blurple outside Discord-branded login and add-to-server buttons.",
       "**Don't** set small caps tracked labels above titles; caps micro-labels are for table column headers and verdict words only.",
-      "**Don't** bring the landing's studio-console styling (coal/amber) into `.fest` screens, or this bill vocabulary into the landing, `/admin` or `/insights`."
+      "**Don't** bring the studio-console styling (coal/amber, glowing LEDs, rasters) into `.fest` or `.site` screens, or mix bill pieces into `/admin` or `/insights`; they keep the studio console until they are redrawn whole.",
+      "**Don't** let a public page scroll sideways on a phone, or pad sections beyond `section-y`."
     ]
   }
 }

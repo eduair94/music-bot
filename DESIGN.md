@@ -1,6 +1,6 @@
 ---
-name: Bypass Dashboard
-description: The signed-in server dashboard as a festival bill, with one printed stage per bot instance on a shared clock.
+name: Bypass Dashboard and Site
+description: The signed-in server dashboard and the public site as one festival bill, with one printed stage per bot instance on a shared clock.
 colors:
   stock: "#f2ede4"
   stock-deep: "#e8e1d4"
@@ -21,6 +21,9 @@ colors:
   stage-6: "#0f8a8a"
   stage-7: "#f07d16"
   stage-8: "#7c4ddb"
+  signal: "#17733f"
+  blurple: "#5865f2"
+  blurple-deep: "#4752c4"
 typography:
   display:
     fontFamily: "Anybody, Arial Narrow, sans-serif"
@@ -79,6 +82,8 @@ spacing:
   md: "12px"
   lg: "16px"
   xl: "24px"
+  section: "48px"
+  section-lg: "64px"
 components:
   button-ink:
     backgroundColor: "{colors.ink}"
@@ -117,15 +122,23 @@ components:
     textColor: "#ffffff"
     rounded: "{rounded.tight}"
     padding: "10px 12px"
+  button-discord:
+    backgroundColor: "{colors.blurple}"
+    textColor: "#ffffff"
+    rounded: "6px"
+    padding: "0 48px"
+    height: "84px"
+  button-discord-hover:
+    backgroundColor: "{colors.blurple-deep}"
   stats-strip:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.stock}"
     padding: "10px 24px"
 ---
 
-# Design System: Bypass Dashboard
+# Design System: Bypass Dashboard and Site
 
-Scope: this system covers the signed-in dashboard only (`dashboard/src/app/(dashboard)/**` and `dashboard/src/app/(auth)/login`), scoped in code under the `.fest` wrapper. The public landing `(landing)`, `/admin` and `/insights` keep the older studio-console identity (coal/amber) and are not part of this world. Do not mix the two vocabularies on one screen.
+Scope: this system covers the signed-in dashboard (`dashboard/src/app/[locale]/(dashboard)/**`, `[locale]/(auth)/login`), scoped in code under the `.fest` wrapper, and the public site (`[locale]/(landing)/**` and the 404), which prints on the same bill under `.fest.site` (see Layout > Public Site). `/admin` and `/insights` keep the older studio-console tokens (coal/amber): they are not under `.site`, so those tokens keep their studio values there. Do not mix the two vocabularies on one screen.
 
 ## Overview
 
@@ -177,10 +190,10 @@ Assigned per bot instance in `dashboard/src/lib/dash/stages.ts`, each with an "o
 
 ## Typography
 
-**Display Font:** Anybody, variable width axis, loaded with next/font (with Arial Narrow, sans-serif)
-**Body Font:** Public Sans (with ui-sans-serif, system-ui, sans-serif)
+**Display Font:** Anybody, self-hosted through next/font/local in `dashboard/src/app/fonts/bill.ts` (slimmed by `scripts/slim-fonts.py`: Latin-1, wght 700-800, width pinned at 74), with Arial Narrow, sans-serif
+**Body Font:** Public Sans, same file (wght 400-700), with ui-sans-serif, system-ui, sans-serif. Both use `display: optional`, are preloaded from `[locale]/layout.tsx`, and serve the dashboard and the public site alike (~38 KB together).
 
-**Character:** Condensed heavy grotesque caps that look set for a festival poster, paired with a plain, legible public-sector sans for everything you read or operate. Tabular numerals are on globally inside the dashboard.
+**Character:** Condensed heavy grotesque caps that look set for a festival poster, paired with a plain, legible public-sector sans for everything you read or operate. Tabular numerals are on globally inside the dashboard; the public site resets them to proportional and keeps them on `.clock` numerals.
 
 ### Hierarchy
 - **Display** (800, 56px mobile / 64px desktop, 0.92): page titles such as FLEET and PERMISSIONS. Condensed (wdth 74), caps.
@@ -194,7 +207,7 @@ Assigned per bot instance in `dashboard/src/lib/dash/stages.ts`, each with an "o
 ### Named Rules
 **The Bill Voice Rule.** Anybody caps is reserved for names, titles and times: things that would be printed on the bill. Controls, descriptions and form text stay in Public Sans, sentence case.
 
-**The Wide Variant Rule.** A wider cut (wdth 90) exists for the rare line that needs to read as a banner; the default bill voice is wdth 74.
+**The Pinned Width Rule.** The shipped Anybody has no width axis: every bill line prints at wdth 74, and `wdth` values in `font-variation-settings` (the clock's 75, the unused `.bill-wide` at 90) change nothing. A wider banner cut would need the font rebuilt with the axis; until then there is one bill width.
 
 ## Layout
 
@@ -205,6 +218,23 @@ Pages open with a title row: display-size page title, a one-line status summary 
 The top bar holds the wordmark, server switcher, section tabs, search and user, and is closed by a 2px ink rule. On mobile it splits into a compact bar plus a horizontally scrolling tab row; the timetable collapses to stacked stage sections, each keeping its colour rule, now-playing block and a "Next / queued / ends" line.
 
 Spacing runs on a 4px base: 6-8px between inline elements, 12-16px between related blocks, 24px page gutters on desktop (16px on mobile). Breakpoints are Tailwind defaults (sm 640, md 768, lg 1024, xl 1280).
+
+### Public Site
+The landing layout wraps every public page in `fest site` (`[locale]/(landing)/layout.tsx`; `components/common/NotFoundView.tsx` uses the same pair). `.site` in `dashboard/src/app/globals.css` re-points the studio tokens the marketing pages were written against: coal to stock, panel to paper, panel-raised to stock-deep, line to rule, line-strong to rule-absent (3:1 control edges), cream to ink, dune to ink-2, dust to #5f5a51, amber to ink (so `bg-amber text-coal` prints as an ink button), signal to #17733f (stage green darkened to 4.5:1), clip to NOW red. The old display and body faces resolve to Anybody and Public Sans, radii collapse to 4px (6px at 3xl), old `.font-display` headings print as bill caps, `console-panel` becomes paper with a 1px ink border, `console-label` becomes a sentence-case label, and LEDs and rasters lose their glow and texture.
+
+- **Frame:** the header, every section and the footer sit in `shell-wide` (max 92rem plus the gutter), so all edges align. The header is sticky stock with a 2px ink bottom rule; the wordmark is `FestMark` (four stage bars, `components/fest/FestMark.tsx`) plus "Bypass" in bill caps; the primary action is an ink Add-to-Discord button; on phones the nav opens as a `.fest` side drawer. The footer opens with a 2px ink rule.
+- **Rhythm:** 8pt grid. `section-y` gives 48px per side on phones and 64px from 64rem (96/128px between stacked sections); `page-intro` opens inner pages at 40/48px (56/64px desktop). The 2px ink rule atop each `SectionHeader` does the separating: title in bill caps up to 72px across eight columns, lede in the last four.
+- **Gate (`components/landing/Hero.tsx`):** one printed offer up to 104px, the blurple Discord button as the turnstile (label in `.bill-cta`: bill face, sentence case), then three numbered signs (add, join, /play): 2px ink boxes topped by a stage-1 rule, a large inked numeral, a pictogram and a block arrow. The signs draw in once on load (`gate-rule`, `gate-arrow`, 160ms stagger) and are simply printed under reduced motion.
+- **Stages (`components/landing/Stages.tsx`):** the four free bots as cards with a 10px rule in their stage colour, name in bill caps, live state and a per-bot invite link; cards enter with `print-pull` on a 110ms stagger. An ink strip below carries live reach in clock numerals.
+- **Screen-print wear:** `.ink-print` masks display lettering and the signs' pictograms with `/dash/ink-grit.webp` (a 5 KB tile built by `dashboard/scripts/make-ink-grit.py`). Display sizes only.
+- **Tables:** `.stack-table` reflows to labelled rows below 48rem (each cell prints its `data-label`).
+- **Below the fold:** home sections sit in `below-fold` wrappers with a measured `--fold-h` per breakpoint, so the scrollbar and footer stay put.
+
+**The No Sideways Scroll Rule.** No public page scrolls horizontally on a phone (check 320 and 390px). Rows wrap, grids collapse, tables stack.
+
+**The Tight Rhythm Rule.** Vertical space comes from `section-y` and `page-intro`, not ad-hoc `py-24`/`py-32`; more air only adds scroll.
+
+The site targets WCAG 2.2 AA: 4.5:1 text, 3:1 control edges, 44px touch targets, a skip link, reduced-motion fallbacks. Stage colours on the site mean bots, as everywhere.
 
 ## Elevation & Depth
 
@@ -274,6 +304,8 @@ Raster art lives in `dashboard/public/dash/*.webp`: flat screen-print illustrati
 - **Do** swap Sun Yellow for Mustard Text (#9a7300) when yellow sits as text or an icon on stock.
 - **Do** give new raster art a `.json` provenance sidecar and keep it in flat screen-print inks.
 - **Do** respect reduced motion: print, stamp and stub motions collapse to 1ms.
+- **Do** frame every public section in `shell-wide` with `section-y` / `page-intro`, and stack tables with `.stack-table` below 48rem.
+- **Do** keep `.ink-print` to display lettering and large pictograms.
 
 ### Don't:
 - **Don't** use stage colours as generic accents, status colours or decoration.
@@ -281,4 +313,5 @@ Raster art lives in `dashboard/public/dash/*.webp`: flat screen-print illustrati
 - **Don't** put shadows on printed elements; shadows belong to menus, tooltips, toasts, drawers and the save bar only, and are never hard offset blocks.
 - **Don't** add a dark mode or neon glow, or use Discord blurple outside Discord-branded login and add-to-server buttons.
 - **Don't** set small caps tracked labels above titles; caps micro-labels are for table column headers and verdict words only.
-- **Don't** bring the landing's studio-console styling (coal/amber) into `.fest` screens, or this bill vocabulary into the landing, `/admin` or `/insights`.
+- **Don't** bring the studio-console styling (coal/amber, glowing LEDs, rasters) into `.fest` or `.site` screens, or mix bill pieces into `/admin` or `/insights`; they keep the studio console until they are redrawn whole.
+- **Don't** let a public page scroll sideways on a phone, or pad sections beyond `section-y`.
