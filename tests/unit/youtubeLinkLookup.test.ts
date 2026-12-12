@@ -39,15 +39,22 @@ describe("a YouTube link the extractor cannot describe", () => {
   const empty = { isEmpty: () => true, tracks: [], playlist: null };
   let played: Played | null = null;
 
+  /** The bits of a SearchResult that play() touches after the player answered. */
+  function fakeResult(tracks: unknown[]) {
+    const result = { tracks, setTracks: (next: unknown[]) => ((result.tracks = next), result), setPlaylist: () => result };
+    return result;
+  }
+
   function usePlayer(search = vi.fn(async () => empty)) {
     played = null;
     service.player = {
       extractors: { store: { size: 1 }, get: () => null },
       nodes: { get: () => null },
       search,
-      play: vi.fn(async (_channel: unknown, what: Played | { title: string }) => {
-        played = "tracks" in what ? what : { tracks: [what as Played["tracks"][number]] };
-        return { track: played.tracks[0], queue: { tracks: { size: 0 }, addTrack: () => undefined }, searchResult: { setTracks: () => ({ setPlaylist: () => undefined }) } };
+      play: vi.fn(async (_channel: unknown, what: string | Played | Played["tracks"][number]) => {
+        // A string is a link the player would look up itself (what failed in prod).
+        played = typeof what === "string" ? { tracks: [{ title: "", url: what, author: "", durationMS: 0 }] } : "tracks" in what ? what : { tracks: [what] };
+        return { track: played.tracks[0], queue: { tracks: { size: 0 }, addTrack: () => undefined }, searchResult: fakeResult(played.tracks) };
       })
     };
     return search;
@@ -83,6 +90,16 @@ describe("a YouTube link the extractor cannot describe", () => {
     expect(played!.tracks[0].url).toBe(`https://www.youtube.com/watch?v=${ID}`);
   });
 
+  it("works for the link YouTube's Share button gives for a stream", async () => {
+    usePlayer();
+    findYouTubeVideo.mockResolvedValue({ ...LISTED, durationSec: null });
+
+    await service.play(voice, `https://www.youtube.com/live/${ID}?si=abc`, text, 128, 100);
+
+    expect(findYouTubeVideo).toHaveBeenCalledWith(ID);
+    expect(played!.tracks[0].url).toBe(`https://www.youtube.com/watch?v=${ID}`);
+  });
+
   it("still says nothing was found for a video YouTube does not have", async () => {
     usePlayer();
     findYouTubeVideo.mockResolvedValue(null);
@@ -95,17 +112,19 @@ describe("a YouTube link the extractor cannot describe", () => {
     usePlayer();
 
     await expect(service.play(voice, "https://example.com/song.mp3", text, 128, 100)).rejects.toBeInstanceOf(PlayError);
+    // An 11-character "v" on another site is not a YouTube video either.
+    await expect(service.play(voice, "https://example.com/watch?v=abcdefghijk", text, 128, 100)).rejects.toBeInstanceOf(PlayError);
     expect(findYouTubeVideo).not.toHaveBeenCalled();
   });
 
-  it("covers a typed search whose yt-dlp match the extractor then cannot describe", async () => {
+  it("covers a typed search whose yt-dlp match the extractor then cannot describe, from yt-dlp's own listing", async () => {
     usePlayer();
-    vi.spyOn(service, "listYouTubePlaylist").mockResolvedValue({ title: "search", entries: [{ id: ID, title: "x", duration: 281, uploader: null }] });
-    findYouTubeVideo.mockResolvedValue(LISTED);
+    vi.spyOn(service, "listYouTubePlaylist").mockResolvedValue({ title: "search", entries: [{ id: ID, title: LISTED.title, duration: 281, uploader: "Mark Ronson" }] });
 
     await service.play(voice, "valerie amy winehouse", text, 128, 100);
 
-    expect(played!.tracks[0].url).toBe(`https://www.youtube.com/watch?v=${ID}`);
+    expect(findYouTubeVideo).not.toHaveBeenCalled();
+    expect(played!.tracks[0]).toMatchObject({ url: `https://www.youtube.com/watch?v=${ID}`, title: LISTED.title, durationMS: 281_000 });
   });
 
   it("leaves a link the extractor described alone", async () => {
@@ -128,7 +147,7 @@ describe("a YouTube link the extractor cannot describe", () => {
       ]
     });
 
-    await service.play(voice, "https://www.youtube.com/playlist?list=PL123", text, 128, 100).catch(() => undefined);
+    await service.play(voice, "https://www.youtube.com/playlist?list=PL123", text, 128, 100);
 
     expect(search).not.toHaveBeenCalled();
     expect(played!.tracks[0].url).toBe(`https://www.youtube.com/watch?v=${ID}`);

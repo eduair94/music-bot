@@ -24,6 +24,8 @@ describe("findYouTubeVideo", () => {
 
     expect(await findYouTubeVideo(ID, { search })).toEqual({ id: ID, title: "Valerie (Official Video)", author: "Mark Ronson", durationSec: 281 });
     expect(fetch).not.toHaveBeenCalled();
+    // The id itself is the search, wide enough to list it among its uploads.
+    expect(search).toHaveBeenCalledWith(ID, 5000, 20);
   });
 
   it("asks oEmbed when the search does not list it (a live stream), without a length", async () => {

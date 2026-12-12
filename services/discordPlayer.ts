@@ -1016,22 +1016,26 @@ export class DiscordPlayerService {
    * link, or YouTube has no such public video.
    */
   private async trackForVideoLink(link: string, requestedBy: User | null): Promise<SearchResult | null> {
-    const id = videoIdOf(link);
+    const id = youTubeVideoId(link);
     if (!id || !this.player) return null;
     const video = await findYouTubeVideo(id);
     if (!video) return null;
     console.warn(`[DiscordPlayer] ↪️ YouTube would not describe ${id} to this server; using its listing: ${video.title}`);
-    const extractor = this.getYouTubeExtractor();
     const track = this.buildYouTubeTrack(
       { id, title: video.title, duration: video.durationSec, uploader: video.author },
       requestedBy,
-      extractor
+      this.getYouTubeExtractor()
     );
-    return new SearchResult(this.player, {
-      query: link,
+    return this.searchResultOf(link, track, requestedBy);
+  }
+
+  /** A one-track search result for a YouTube track we built ourselves. */
+  private searchResultOf(query: string, track: Track, requestedBy: User | null): SearchResult {
+    return new SearchResult(this.player!, {
+      query,
       queryType: QueryType.YOUTUBE_VIDEO,
       tracks: [track],
-      extractor,
+      extractor: track.extractor,
       requestedBy: requestedBy ?? undefined,
     } as any);
   }
@@ -1402,25 +1406,26 @@ export class DiscordPlayerService {
     // youtubei.js sometimes cannot parse the search page YouTube serves (the
     // layout varies by request: "Type mismatch, got DecoratedAvatarView"),
     // and the search comes back empty. yt-dlp parses it independently.
-    let videoLink: string | null = isUrl ? query : null;
     if ((!searchResult || searchResult.isEmpty()) && searchEngine === QueryType.YOUTUBE_SEARCH) {
       const found = await this.listYouTubePlaylist(`ytsearch1:${query}`, 1);
-      const id = found?.entries[0]?.id;
-      if (id) {
-        console.warn(`[DiscordPlayer] ↪️ Extractor search was empty, yt-dlp found ${id} for: ${query}`);
-        videoLink = `https://www.youtube.com/watch?v=${id}`;
-        searchResult = await this.player.search(videoLink, {
+      const entry = found?.entries[0];
+      if (entry) {
+        console.warn(`[DiscordPlayer] ↪️ Extractor search was empty, yt-dlp found ${entry.id} for: ${query}`);
+        const link = `https://www.youtube.com/watch?v=${entry.id}`;
+        searchResult = await this.player.search(link, {
           requestedBy: requestedBy ?? undefined,
           searchEngine: QueryType.AUTO,
         });
+        // yt-dlp's listing already names the video: no second lookup.
+        if (searchResult.isEmpty()) searchResult = this.searchResultOf(link, this.buildYouTubeTrack(entry, requestedBy, this.getYouTubeExtractor()), requestedBy);
       }
     }
 
-    // A YouTube video the extractor could not describe (bot check on the
-    // server's IP): build the track from the search listing; it streams
+    // A YouTube video link the extractor could not describe (bot check on
+    // the server's IP): build the track from the search listing; it streams
     // through the yt-dlp chain like any other.
-    if ((!searchResult || searchResult.isEmpty()) && videoLink) {
-      searchResult = (await this.trackForVideoLink(videoLink, requestedBy)) ?? searchResult;
+    if ((!searchResult || searchResult.isEmpty()) && isUrl) {
+      searchResult = (await this.trackForVideoLink(query, requestedBy)) ?? searchResult;
     }
 
     if (!searchResult || searchResult.isEmpty()) {
