@@ -77,14 +77,14 @@ Slash commands only. To test: join a voice channel, run `/play song:never gonna 
 
 ## Status (2026-11-26)
 
-Support invite switched to discord.gg/KwKwtasGZE (lands in #welcome) on top.gg, discordbotlist.com, discord.bots.gg, voidbots.net, discordlist.gg and radarcord.net. Still on the old hjJQKp5zDU (works, lands in #tickets): botlist.me (pending bots can't be edited) and discord.place (Cloudflare blocks automation; edit from the owner's browser).
+Support invite switched to discord.gg/KwKwtasGZE (lands in #welcome) on top.gg, discordbotlist.com, discord.bots.gg, voidbots.net, discordlist.gg and radarcord.net. Still on the old hjJQKp5zDU (works, lands in #tickets): discord.place (Cloudflare blocks automation; edit from the owner's browser).
 
 | Site | State | Wired |
 |---|---|---|
 | top.gg | Listed; copy, tags, 18 languages, support invite and repo updated | v1 token (stats + command sync), signed vote webhook verified (200 signed / 401 forged) |
 | discordbotlist.com | Listed; copy, tags, invite and support updated | API token set (stats + 54 commands synced), vote webhook + secret set |
 | discord.bots.gg | Listed; copy updated | API key set, stats posting (200) |
-| botlist.me | Submitted 2026-11-26, in review queue (~1 day). Owner joined their server (required) | Token after approval |
+| botlist.me | **Approved 2026-12-12** (their staff tested the bot in a "Botlist.me Staff" server that day, 12:01 UTC). Page https://botlist.me/bots/1315125264786653225; 12-12 edit: website `?utm_source=botlistme`, invite `bypassmusicbot.com/invite?ref=botlistme`, support discord.gg/KwKwtasGZE, long-description links on the new domain (checked through api.botlist.me) | Owner: copy "Bot Auth Token" (edit page, first field) to box83 `.env` `BOTLISTME_TOKEN` (stats post already wired); vote webhook needs `BOTLISTME_WEBHOOK_SECRET` set on both sides |
 | voidbots.net | Submitted, pending review. Owner joined their server (required; leaving removes the bot) | Token + webhook after approval |
 | discordlist.gg | Approved, live at https://discordlist.gg/bot/1315125264786653225. Stats: DISCORDLISTGG_TOKEN in prod .env since 2026-11-29 (PUT guilds 200). Invite: the edit form only accepts discord.com links, so since 2026-11-29 it is the raw OAuth URL plus `response_type=code&redirect_uri=https%3A%2F%2Fbypassmusicbot.com%2Finvite%2Fadded&state=discordlistgg` (redirect registered in the Developer Portal; a0c3e4e) | Joins attributed as discordlistgg via the exact guild id |
 | radarcord.net | Submitted, "Not Approved" (pending review). Owner joined their server | Token after approval |
@@ -118,6 +118,7 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | voidbots.net | Page live; 6 clicks, 0 joins in 12-04..12-10 | — |
 | alternativeto.net | Still 404 (free queue) | — |
 | botlist.me, justdiscord.org, thediscordlist.com | No public page (still in review or dropped) | Check with a Discord sign-in |
+| botlist.me (12-12) | **Approved** (api.botlist.me `Approved: true`, Servers 0 until the token is set) | See its row above |
 | radarcord.net | Site answers 502 | Retry |
 | infinitybots.gg | Site gone (LiteSpeed 404) | Not a candidate |
 
