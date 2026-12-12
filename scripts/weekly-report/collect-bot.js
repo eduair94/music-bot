@@ -149,7 +149,9 @@ function joinWaits(events) {
 }
 
 /** Commands whose accepted request should start a song (the AI ones only by default: `play:False` looks the same here). */
-const SILENT_PLAY_COMMANDS = ["play", "playnow", "playnext", "play_spotify", "play_file", "radio", "ai"];
+const SILENT_PLAY_COMMANDS = ["play", "playnow", "playnext", "play_spotify", "play_file", "radio", "ai", "bus:play"];
+/** A `bus:play` this soon after a play command in the same server is that command handed to another bot of the fleet. */
+const HANDOVER_MS = 15_000;
 /** How long an accepted request may take to start its song before it counts as silent. */
 const SILENT_PLAY_MS = 90_000;
 /** A song that started less than this long before a request, with no end since, is still playing. */
@@ -162,7 +164,9 @@ const STILL_PLAYING_MS = 6 * 3_600_000;
  * there (a song queued behind another one is not expected to start).
  * Members see a confirmation and then silence, so they type it again: one
  * server sent 5 such requests in 8 minutes on 2026-12-04, another 4 in 16
- * minutes on 12-08. `commands` are the accepted command events of the week,
+ * minutes on 12-08. Web-panel plays (`bus:play`) count too, except a
+ * hand-over of a /play the same server just sent (that /play is counted).
+ * `commands` are the accepted command events of the week,
  * `tracks` the track events from STILL_PLAYING_MS before it to
  * SILENT_PLAY_MS after it.
  */
@@ -177,8 +181,9 @@ function silentPlays(commands, tracks) {
   const servers = new Set();
   for (const c of commands) {
     if (!SILENT_PLAY_COMMANDS.includes(c.command) || c.refused || c.ok === false) continue;
-    out.accepted++;
     const at = +new Date(c.ts);
+    if (c.command === "bus:play" && commands.some((o) => o !== c && o.command !== "bus:play" && SILENT_PLAY_COMMANDS.includes(o.command) && o.guildId === c.guildId && at - +new Date(o.ts) >= 0 && at - +new Date(o.ts) <= HANDOVER_MS)) continue;
+    out.accepted++;
     const list = byGuild.get(c.guildId) || [];
     const before = list.filter((t) => t.at <= at && t.at >= at - STILL_PLAYING_MS).pop();
     if (before && (before.event === "start" || before.event === "resume")) continue;

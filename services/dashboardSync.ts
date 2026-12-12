@@ -34,15 +34,19 @@ import { clearPlayback, ensurePlaybackIndexes, publishPlayback, startPlaybackRef
 import { GuildSettingsService } from "./guildSettings";
 import { PlayerPanelService } from "./playerPanel";
 import { searchYouTube } from "./youtubeSearch";
+import { TelemetryService } from "./telemetry";
+import { commandEvent } from "./telemetry/events";
 
 /** Outcome of a bus command, already in the requester's (or server's) language. */
-interface BusOutcome {
+export interface BusOutcome {
   ok: boolean;
   message: string;
   /** Structured result written to the command's `data` (search results, play position). */
   data?: unknown;
   /** Queue to republish afterwards. */
   queue?: GuildQueue | null;
+  /** Why a "play" did nothing for the user (the /play refusal codes), for its command event. */
+  refused?: string;
 }
 
 /** `play {source}` → search engine for plain-text queries. */
@@ -61,6 +65,39 @@ function plainText(text: string): string {
 
 /** Channels are named, not mentioned, outside Discord. */
 const channelName: ChannelLabel = (_id, name) => `#${name}`;
+
+/** Command name of a "play" that arrived on the bus (web panel, or a song the primary handed over). */
+export const BUS_PLAY_EVENT = "bus:play";
+
+/**
+ * Command event for a "play" that arrived on the bus. The router records
+ * slash commands; these never pass through it, and the bus documents live
+ * 5 minutes, so a web-panel play that found nothing left no trace (12-12: a
+ * new server's 4 picks in a row, seen only in container logs). Its own
+ * command name keeps it apart from /play: a song the primary hands over is
+ * already counted there as the /play that asked for it.
+ */
+export function busPlayEvent(command: IBotCommand, outcome: BusOutcome, message: string, now = new Date()) {
+  return commandEvent({
+    guildId: command.guildId ?? "",
+    userId: command.userId ?? command.requestedBy?.id ?? "",
+    command: BUS_PLAY_EVENT,
+    ok: outcome.ok || Boolean(outcome.refused),
+    durationMs: now.getTime() - new Date(command.createdAt ?? now).getTime(),
+    error: outcome.ok || outcome.refused ? undefined : message,
+    refused: outcome.ok ? undefined : outcome.refused,
+    query: command.params?.query,
+    now
+  });
+}
+
+function recordBusPlay(command: IBotCommand, outcome: BusOutcome, message: string): void {
+  try {
+    TelemetryService.getInstance().record(busPlayEvent(command, outcome, message));
+  } catch (error) {
+    console.warn("[DashboardSync] ⚠️ Could not record the play event:", (error as Error)?.message ?? error);
+  }
+}
 
 /**
  * DashboardSyncService - Syncs bot state with the dashboard via MongoDB
@@ -415,6 +452,7 @@ export class DashboardSyncService {
 
     if (outcome.ok) console.log(`[DashboardSync] ✅ Command completed: ${cmd} - ${message}`);
     else console.log(`[DashboardSync] ⛔ Command ${cmd} refused in guild ${guildId}: ${message}`);
+    if (cmd === "play") recordBusPlay(command, outcome, message);
 
     const queue = outcome.queue ?? this.playerService?.getQueue(guildId);
     if (queue && !queue.deleted) await this.updatePlaybackState(queue);
@@ -679,16 +717,16 @@ export class DashboardSyncService {
   private async busPlay(command: IBotCommand, guild: Guild): Promise<BusOutcome> {
     const params = command.params ?? {};
     const query = params.query?.trim() ?? "";
-    const fail = (message: string): BusOutcome => ({ ok: false, message });
+    const fail = (message: string, refused?: string): BusOutcome => ({ ok: false, message, refused });
 
     try {
-      if (!query) return fail(i18n.__("dashboardPlay.noQuery"));
+      if (!query) return fail(i18n.__("dashboardPlay.noQuery"), "emptyQuery");
 
       const member = await this.memberOf(command, guild);
-      if (!member) return fail(i18n.__("dashboardPlay.notMember"));
+      if (!member) return fail(i18n.__("dashboardPlay.notMember"), "notMember");
 
       const gate = await playGate(guild.id, member);
-      if (gate) return fail(playRejectionMessage(gate, query, channelName));
+      if (gate) return fail(playRejectionMessage(gate, query, channelName), gate.code);
 
       // A play is for this bot's stage: the channel the request names (the
       // primary's hand-off, or the channel picked for an idle stage in the
@@ -696,14 +734,14 @@ export class DashboardSyncService {
       // Never the requester's channel over its own session: that would put two
       // bots in one channel, or refuse adding songs from another channel.
       const target = await this.dashboardVoiceChannel(guild, member, params.voiceChannelId, false);
-      if (typeof target === "string") return fail(target);
+      if (typeof target === "string") return fail(target, "noVoiceChannel");
 
       // /playnow: replacing what plays is a DJ action.
       const before = this.playerService?.getQueue(guild.id);
       const replacing = Boolean(params.now && before && !before.deleted && before.currentTrack);
       if (replacing) {
         const verdict = await canUse(member, "skip");
-        if (!verdict.ok) return fail(denialMessage(verdict));
+        if (!verdict.ok) return fail(denialMessage(verdict), "permission");
       }
 
       const collection = params.savedCollection;
@@ -738,8 +776,9 @@ export class DashboardSyncService {
       }
       return { ok: true, message: this.describePlay(result), queue: result.queue, data: { position: result.position, added: result.added } };
     } catch (error) {
-      if (error instanceof PlayRejection) return fail(playRejectionMessage(error, query, channelName));
-      if (!(error instanceof PlayError)) console.error("[DashboardSync] ❌ Dashboard play failed:", error);
+      if (error instanceof PlayRejection) return fail(playRejectionMessage(error, query, channelName), error.code);
+      if (error instanceof PlayError) return fail(playErrorMessage(error, query), error.code);
+      console.error("[DashboardSync] ❌ Dashboard play failed:", error);
       return fail(playErrorMessage(error, query));
     }
   }

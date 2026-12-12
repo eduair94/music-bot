@@ -335,6 +335,17 @@ describe("accepted requests that never made a sound, in the weekly report", () =
     expect(week.examples[0].server).toBe("g4");
   });
 
+  it("counts a web-panel play that stayed silent, but not the hand-over of a /play", () => {
+    const week = silentPlays(
+      [cmd(0, "g1", "bus:play"), cmd(10, "g2"), cmd(10.1, "g2", "bus:play")],
+      [track(20, "g2", "start")]
+    );
+
+    // g1 picked a song in the web player and heard nothing; g2's /play went to
+    // another bot of the fleet (one request, counted once as play).
+    expect(week).toMatchObject({ accepted: 2, silent: 2, byCommand: { "bus:play": 1, play: 1 } });
+  });
+
   it("does not count a song queued while another one plays", () => {
     const week = silentPlays([cmd(10, "g1"), cmd(30, "g2")], [track(8, "g1", "start"), track(5, "g2", "start"), track(20, "g2", "finish")]);
 

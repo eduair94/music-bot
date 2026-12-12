@@ -26,6 +26,11 @@ Inputs (paths are given in the first lines of the user message):
   `events.noResultsQueries` = what was typed when a search found nothing
   (last 15): a pattern there (links of one site, a language, age-gated
   songs, typos) is a search fix to propose; empty before that field shipped.
+  `bus:play` rows (in `events.commands`, `events.refused`, these queries and
+  `silentPlays`) are plays from the web player (a search pick, a pasted
+  link) or a /play handed to another bot of the fleet; the bus kept no
+  record of them before 2026-12-12. A `bus:play` + `noResults` pattern is
+  the web player failing, not the member typing badly.
   `events.joinWaits` is about music asked for from outside a voice
   channel: the bot now waits 3 minutes for the member to join one instead
   of refusing. Each count is a request, not a member. `played` = they
