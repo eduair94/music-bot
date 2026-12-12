@@ -28,6 +28,9 @@ export function errorMessage(err: unknown): string | undefined {
   }
 }
 
+/** Refusals whose event keeps `query`: what was searched for, or the extension and type of a refused upload. */
+const QUERY_REFUSALS = new Set(["noResults", "invalidFile"]);
+
 export function commandEvent(p: {
   guildId: string;
   userId: string;
@@ -41,7 +44,7 @@ export function commandEvent(p: {
   refused?: string;
   /** How much of that time went waiting for the member (see noteWait); recorded apart. */
   waitedMs?: number;
-  /** What was searched for; kept only when the search found nothing (`refused: "noResults"`). */
+  /** What was asked for; kept only for a search that found nothing (`noResults`) or a refused upload's type (`invalidFile`). */
   query?: string;
   now?: Date;
 }): CommandBotEvent {
@@ -60,7 +63,7 @@ export function commandEvent(p: {
   if (msg) ev.error = msg;
   const refused = truncate(p.refused, 60);
   if (refused) ev.refused = refused;
-  const query = refused === "noResults" ? truncate(p.query, MAX_QUERY) : undefined;
+  const query = refused && QUERY_REFUSALS.has(refused) ? truncate(p.query, MAX_QUERY) : undefined;
   if (query) ev.query = query;
   if (waitedMs > 0) ev.waitedMs = waitedMs;
   return ev;

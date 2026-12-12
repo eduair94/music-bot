@@ -563,13 +563,31 @@ describe("/play_file", () => {
   });
 
   it("refuses a file that is not audio before anything else, and notes why", async () => {
-    const interaction = slash({ file: { ...FILE, name: "notes.txt" } });
+    const interaction = slash({ file: { ...FILE, name: "notes.txt", contentType: "text/plain; charset=utf-8" } });
 
     await playFile.execute(interaction);
 
     expect(play).not.toHaveBeenCalled();
     expect(interaction.reply).toHaveBeenCalledTimes(1);
     expect(takeRefusal(interaction)).toBe("invalidFile");
+    // What kind of file it was, never its name.
+    expect(takeRefusalQuery(interaction)).toBe(".txt text/plain; charset=utf-8");
+  });
+
+  // 2026-12-11: a new server's first command was /play_file, refused by name;
+  // it never played. FFmpeg plays the sound of a video.
+  it.each([
+    ["clip.MP4", undefined],
+    ["voice memo.mov", "video/quicktime"],
+    ["recording", "audio/ogg"],
+    ["stream.bin", "video/mp4"]
+  ])("plays the sound of %s (%s)", async (name, contentType) => {
+    const interaction = slash({ file: { ...FILE, name, url: `https://cdn.discordapp.com/attachments/1/2/${encodeURIComponent(name)}`, contentType } });
+
+    await playFile.execute(interaction);
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(takeRefusal(interaction)).toBeUndefined();
   });
 
   it("refuses a file over 25 MB, and notes why", async () => {
