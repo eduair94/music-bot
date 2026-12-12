@@ -103,15 +103,31 @@ describe("openYtDlpStream fallbacks", () => {
     expect(await result).toEqual({ data: "audio", error: null });
   });
 
-  it("skips straight to another upload when the video itself is age-restricted", async () => {
+  it("plays an age-restricted video through the data API, without another local run", async () => {
     const { procs, calls, spawn } = setup();
-    const remote = vi.fn(async () => "never");
+    const remote = vi.fn(async () => "https://files.example/aaaaaaaaaaa_best.m4a");
+    const alternate = vi.fn(async () => OTHER);
+    const fetchAudio = vi.fn(async () => Readable.from([Buffer.from("signed-in-audio")]));
+    const out = openYtDlpStream(URL, { ...base, remote, alternate }, spawn, fetchAudio);
+    const result = collect(out);
+    finish(procs[0], 1, AGE);
+    expect(await result).toEqual({ data: "signed-in-audio", error: null });
+    expect(remote).toHaveBeenCalledWith(URL);
+    expect(alternate).not.toHaveBeenCalled();
+    expect(calls).toHaveLength(1);
+  });
+
+  it("goes to another upload when the data API cannot play it either", async () => {
+    const { procs, calls, spawn } = setup();
+    const remote = vi.fn(async (source: string) => {
+      if (source === URL) throw new Error("remote download failed — AGE_RESTRICTED: The YouTube video is age-restricted");
+      return "https://files.example/other.m4a";
+    });
     const alternate = vi.fn(async () => OTHER);
     const out = openYtDlpStream(URL, { ...base, remote, alternate }, spawn);
     const result = collect(out);
     finish(procs[0], 1, AGE);
     await tick();
-    expect(remote).not.toHaveBeenCalled();
     expect(alternate).toHaveBeenCalledWith(URL);
     expect(calls).toHaveLength(2);
     expect(calls[1].at(-1)).toBe(OTHER);

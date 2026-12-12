@@ -94,9 +94,10 @@ export function planAttempts(source: string, opts: Pick<YtDlpStreamOptions, "coo
 }
 
 /**
- * A failure no other way of fetching this video can fix: YouTube refuses
- * the video itself (age gate, removed, private, blocked by its owner). The
- * remaining attempts at the same video are skipped for another upload.
+ * A failure no other local run can fix: YouTube refuses the video itself
+ * (age gate, removed, private, blocked by its owner). The remaining local
+ * yt-dlp runs are skipped; the data API (signed-in accounts) and another
+ * upload still get their turn.
  */
 export function isVideoUnplayable(message: string): boolean {
   return /confirm your age|age[- ]restricted|AGE_RESTRICTED|inappropriate for some users|private video|video unavailable|has been removed|no longer available|account associated with this video has been terminated|copyright claim|members-only|join this channel/i.test(
@@ -190,9 +191,11 @@ export function openYtDlpStream(
       return;
     }
     let to = index + 1;
-    // The video itself cannot be played: no other way of fetching it will do.
+    // This box cannot play the video itself (age gate, removed, private): another
+    // local run won't either. The data API still gets its turn, since its
+    // signed-in accounts pass an age gate; then another upload.
     if (isVideoUnplayable(err.message)) {
-      while (to < attempts.length && attempts[to].kind !== "alternate") to++;
+      while (to < attempts.length && attempts[to].kind === "ytdlp") to++;
     }
     if (to < attempts.length) {
       console.warn(`[DiscordPlayer] ↪️ ${describe(attempts[index])} failed for: ${label} — ${err.message}; trying ${describe(attempts[to])}`);
