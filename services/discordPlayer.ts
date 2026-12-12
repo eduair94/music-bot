@@ -21,6 +21,7 @@ import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
 import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
+import { findYouTubeVideo } from "./youtubeSearch";
 import { errorEvent, playedMs, trackEvent } from "./telemetry/events";
 import type { TrackEventType } from "../shared/types";
 
@@ -1009,6 +1010,32 @@ export class DiscordPlayerService {
     return track;
   }
 
+  /**
+   * A one-track result for a YouTube video link whose lookup came back empty,
+   * from the search listing / oEmbed (findYouTubeVideo). Null = not a video
+   * link, or YouTube has no such public video.
+   */
+  private async trackForVideoLink(link: string, requestedBy: User | null): Promise<SearchResult | null> {
+    const id = videoIdOf(link);
+    if (!id || !this.player) return null;
+    const video = await findYouTubeVideo(id);
+    if (!video) return null;
+    console.warn(`[DiscordPlayer] ↪️ YouTube would not describe ${id} to this server; using its listing: ${video.title}`);
+    const extractor = this.getYouTubeExtractor();
+    const track = this.buildYouTubeTrack(
+      { id, title: video.title, duration: video.durationSec, uploader: video.author },
+      requestedBy,
+      extractor
+    );
+    return new SearchResult(this.player, {
+      query: link,
+      queryType: QueryType.YOUTUBE_VIDEO,
+      tracks: [track],
+      extractor,
+      requestedBy: requestedBy ?? undefined,
+    } as any);
+  }
+
   /** The registered YouTube extractor (used for tracks we build ourselves). */
   public getYouTubeExtractor(): Track["extractor"] {
     return (this.player?.extractors.get(YoutubeiExtractor.identifier) as Track["extractor"]) ?? null;
@@ -1030,11 +1057,10 @@ export class DiscordPlayerService {
     const player = this.player!;
     const [first, ...rest] = expanded.entries;
 
-    const result = await player.play(voiceChannel, `https://www.youtube.com/watch?v=${first.id}`, playOptions);
-
-    // Reuse the extractor discord-player picked for the first track so the
-    // remaining ones stream through our yt-dlp createStream hook too.
-    const extractor = result.track.extractor;
+    // The first song is built from its listing entry like the rest: looking
+    // it up again would fail whenever YouTube bot-checks the server's IP.
+    const extractor = this.getYouTubeExtractor();
+    const result = await player.play(voiceChannel, this.buildYouTubeTrack(first, requestedBy, extractor), playOptions);
 
     const queued = rest.map((entry) => this.buildYouTubeTrack(entry, requestedBy, extractor));
 
@@ -1376,16 +1402,25 @@ export class DiscordPlayerService {
     // youtubei.js sometimes cannot parse the search page YouTube serves (the
     // layout varies by request: "Type mismatch, got DecoratedAvatarView"),
     // and the search comes back empty. yt-dlp parses it independently.
+    let videoLink: string | null = isUrl ? query : null;
     if ((!searchResult || searchResult.isEmpty()) && searchEngine === QueryType.YOUTUBE_SEARCH) {
       const found = await this.listYouTubePlaylist(`ytsearch1:${query}`, 1);
       const id = found?.entries[0]?.id;
       if (id) {
         console.warn(`[DiscordPlayer] ↪️ Extractor search was empty, yt-dlp found ${id} for: ${query}`);
-        searchResult = await this.player.search(`https://www.youtube.com/watch?v=${id}`, {
+        videoLink = `https://www.youtube.com/watch?v=${id}`;
+        searchResult = await this.player.search(videoLink, {
           requestedBy: requestedBy ?? undefined,
           searchEngine: QueryType.AUTO,
         });
       }
+    }
+
+    // A YouTube video the extractor could not describe (bot check on the
+    // server's IP): build the track from the search listing; it streams
+    // through the yt-dlp chain like any other.
+    if ((!searchResult || searchResult.isEmpty()) && videoLink) {
+      searchResult = (await this.trackForVideoLink(videoLink, requestedBy)) ?? searchResult;
     }
 
     if (!searchResult || searchResult.isEmpty()) {

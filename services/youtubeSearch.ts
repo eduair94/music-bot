@@ -141,6 +141,41 @@ export function searchWithYtDlp(query: string, limit = 8): Promise<VideoResult[]
   });
 }
 
+export interface YouTubeVideo {
+  id: string;
+  title: string;
+  author: string | null;
+  durationSec: number | null;
+}
+
+/**
+ * Title, channel and length of one video, for a link the extractor could not
+ * describe. When YouTube bot-checks the server's IP its watch info comes back
+ * "The page needs to be reloaded" with no formats, discord-player-youtubei
+ * throws on it, and every pasted link answered "Nothing found" (prod
+ * 2026-12-12: 4 of 4 links). The search listing still names the video, and
+ * oEmbed (no length) covers what search misses (live streams). The audio
+ * itself comes from the yt-dlp chain, not from here. Null = YouTube has no
+ * such public video.
+ */
+export async function findYouTubeVideo(
+  id: string,
+  { timeoutMs = 5000, search = searchYouTubeWithin }: { timeoutMs?: number; search?: typeof searchYouTubeWithin } = {}
+): Promise<YouTubeVideo | null> {
+  const listed = (await search(id, timeoutMs, 20)).find((v) => v.id === id);
+  if (listed) return { id, title: listed.title, author: listed.author, durationSec: listed.durationSec };
+  try {
+    const url = `https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${id}`)}`;
+    const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
+    if (!response.ok) return null;
+    const body = (await response.json()) as { title?: unknown; author_name?: unknown };
+    if (typeof body.title !== "string" || !body.title) return null;
+    return { id, title: body.title, author: typeof body.author_name === "string" ? body.author_name : null, durationSec: null };
+  } catch {
+    return null;
+  }
+}
+
 /** searchYouTube with a deadline; resolves [] instead of exceeding it. */
 export function searchYouTubeWithin(query: string, ms: number, limit = 8): Promise<VideoResult[]> {
   return Promise.race([
