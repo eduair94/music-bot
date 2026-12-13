@@ -154,3 +154,75 @@ describe("a YouTube link the extractor cannot describe", () => {
     expect(played!.tracks[0].title).toBe(LISTED.title);
   });
 });
+
+// /playlists add, /collections import and the web player's link search look
+// links up without playing them (DiscordPlayerService.search): they need the
+// same listing fallback, or saving a YouTube song answers "Nothing found"
+// while YouTube bot-checks the server (prod 2026-12-13: 3 of 3 watch-info
+// lookups UNPLAYABLE).
+describe("looking a YouTube link up without playing it", () => {
+  const service = DiscordPlayerService.getInstance() as unknown as {
+    player: unknown;
+    search: DiscordPlayerService["search"];
+  };
+  const empty = { isEmpty: () => true, tracks: [], playlist: null };
+
+  function usePlayer(search: (...args: unknown[]) => Promise<unknown> = vi.fn(async () => empty)) {
+    service.player = { extractors: { store: { size: 1 }, get: () => null }, search };
+    return search;
+  }
+
+  afterEach(() => {
+    service.player = null;
+    findYouTubeVideo.mockReset();
+    vi.restoreAllMocks();
+  });
+
+  it("builds the track from the search listing", async () => {
+    usePlayer();
+    findYouTubeVideo.mockResolvedValue(LISTED);
+
+    const result = await service.search(`https://youtu.be/${ID}?si=abc`);
+
+    expect(findYouTubeVideo).toHaveBeenCalledWith(ID);
+    expect(result?.tracks[0]).toMatchObject({ url: `https://www.youtube.com/watch?v=${ID}`, title: LISTED.title, author: "Mark Ronson", durationMS: 281_000 });
+  });
+
+  it("also when the extractor throws instead of answering empty", async () => {
+    usePlayer(vi.fn(async () => {
+      throw new Error("No matching formats found");
+    }));
+    findYouTubeVideo.mockResolvedValue(LISTED);
+
+    const result = await service.search(`https://www.youtube.com/watch?v=${ID}`);
+
+    expect(result?.tracks[0]).toMatchObject({ title: LISTED.title });
+  });
+
+  it("passes who asked and the search engine to the player", async () => {
+    const found = { isEmpty: () => false, tracks: [{ title: "Found" }], playlist: null };
+    const search = usePlayer(vi.fn(async () => found));
+    const user = { id: "u1" } as never;
+
+    const result = await service.search("valerie", { requestedBy: user, searchEngine: "youtubeSearch" as never });
+
+    expect(search).toHaveBeenCalledWith("valerie", { requestedBy: user, searchEngine: "youtubeSearch" });
+    expect(result?.tracks[0]).toMatchObject({ title: "Found" });
+    expect(findYouTubeVideo).not.toHaveBeenCalled();
+  });
+
+  it("does not ask YouTube about typed words or other sites", async () => {
+    usePlayer();
+
+    expect((await service.search("valerie"))?.isEmpty()).toBe(true);
+    expect((await service.search("https://example.com/watch?v=abcdefghijk"))?.isEmpty()).toBe(true);
+    expect(findYouTubeVideo).not.toHaveBeenCalled();
+  });
+
+  it("keeps the empty answer when YouTube has no such video", async () => {
+    usePlayer();
+    findYouTubeVideo.mockResolvedValue(null);
+
+    expect((await service.search(`https://www.youtube.com/watch?v=${ID}`))?.isEmpty()).toBe(true);
+  });
+});

@@ -160,9 +160,10 @@ export async function resolvePlaylist(input: string, requestedBy: User | null, l
   }
 
   // SoundCloud and anything else an extractor understands.
-  const player = playerService.getPlayer();
-  if (!player) throw new ImportError("notReady");
-  const result = await player.search(query, { requestedBy: requestedBy ?? undefined, searchEngine: QueryType.AUTO });
+  if (!playerService.getPlayer()) throw new ImportError("notReady");
+  // A YouTube video link YouTube will not describe to this server comes back
+  // built from its search listing (DiscordPlayerService.search).
+  const result = await playerService.search(query, { requestedBy, searchEngine: QueryType.AUTO });
   if (!result || result.isEmpty()) throw new ImportError("notFound");
 
   const tracks = result.playlist ? result.tracks : result.tracks.slice(0, 1);

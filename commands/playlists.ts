@@ -220,10 +220,10 @@ async function handleAdd(interaction: Cached, owner: string) {
   let track = useQueue(interaction.guildId)?.currentTrack ?? null;
   if (query) {
     await interaction.deferReply();
-    const player = DiscordPlayerService.getInstance().getPlayer();
-    const result = player
-      ? await player.search(query, { requestedBy: interaction.user, searchEngine: isHttpUrl(query) ? QueryType.AUTO : QueryType.YOUTUBE_SEARCH }).catch(() => null)
-      : null;
+    const result = await DiscordPlayerService.getInstance().search(query, {
+      requestedBy: interaction.user,
+      searchEngine: isHttpUrl(query) ? QueryType.AUTO : QueryType.YOUTUBE_SEARCH
+    });
     track = result?.tracks[0] ?? null;
     if (!track) return interaction.editReply({ content: `🔍 ${i18n.__mf("play.errorNoResults", { url: safeText(query, 100) })}`, allowedMentions: NO_PINGS });
   } else if (!track) {

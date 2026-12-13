@@ -880,21 +880,36 @@ export class DiscordPlayerService {
   }
 
   /**
-   * Search for tracks
+   * Look tracks up without playing them (/playlists add, /collections import,
+   * the web player's link search). Like /play, a YouTube video link the
+   * extractor cannot describe (bot check on the server's IP) is built from
+   * its search listing, so saving or listing it works while YouTube refuses
+   * this server its watch info.
    */
-  public async search(query: string): Promise<SearchResult | null> {
+  public async search(
+    query: string,
+    options: { requestedBy?: User | null; searchEngine?: SearchQueryType } = {}
+  ): Promise<SearchResult | null> {
     if (!this.player) {
       console.error("[DiscordPlayer] Player not initialized");
       return null;
     }
 
+    const normalized = normalizeYouTubeQuery(query);
+    const requestedBy = options.requestedBy ?? null;
+    let result: SearchResult | null = null;
     try {
-      const result = await this.player.search(normalizeYouTubeQuery(query));
-      return result;
+      result = await this.player.search(normalized, {
+        requestedBy: requestedBy ?? undefined,
+        ...(options.searchEngine ? { searchEngine: options.searchEngine } : {}),
+      });
     } catch (error) {
       console.error("[DiscordPlayer] Search error:", error);
-      return null;
     }
+    if ((!result || result.isEmpty()) && isHttpUrl(normalized)) {
+      result = (await this.trackForVideoLink(normalized, requestedBy).catch(() => null)) ?? result;
+    }
+    return result;
   }
 
   /**
