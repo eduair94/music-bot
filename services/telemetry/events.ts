@@ -209,6 +209,18 @@ export function errorEvent(p: {
   return ev;
 }
 
+/**
+ * The player panel (now playing card + buttons) could not be posted: what
+ * Discord answered (its error code when it gave one) and the kind of channel
+ * it was meant for, so a channel the bot cannot write in can be told apart
+ * from a Discord outage. Before this only the container log said so.
+ */
+export function panelErrorEvent(p: { error: unknown; channel: string; guildId: string; now?: Date }): ErrorBotEvent {
+  const code = (p.error as { code?: unknown } | null)?.code;
+  const reason = `${errorMessage(p.error) ?? "Unknown error"}${typeof code === "number" || typeof code === "string" ? ` (${code})` : ""}`;
+  return errorEvent({ scope: "player", error: `panel: ${reason} in ${p.channel}`, guildId: p.guildId, now: p.now });
+}
+
 /** A guess-the-song game that began, and where it was started from. */
 export function gameEvent(p: Omit<GameBotEvent, "kind" | "ts" | "game" | "event"> & { now?: Date }): GameBotEvent {
   return {

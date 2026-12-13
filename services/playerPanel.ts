@@ -3,6 +3,7 @@ import {
   ButtonBuilder,
   ButtonInteraction,
   ButtonStyle,
+  ChannelType,
   ContainerBuilder,
   GuildMember,
   Message,
@@ -33,6 +34,8 @@ import { PanelRef, RESUME_MAX_AGE_MS } from "./resume/logic";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
 import { buildQueueView } from "./queueView";
+import { TelemetryService } from "./telemetry";
+import { panelErrorEvent } from "./telemetry/events";
 import { clearVoiceStatus, nowPlayingStatus, setVoiceStatus } from "./voiceStatus";
 
 const DEFAULT_ACCENT = 0xf8aa2a;
@@ -356,7 +359,13 @@ export class PlayerPanelService {
         await old?.delete().catch(() => undefined);
       }
 
-      const sent = await channel.send({ components: [container], flags: V2, allowedMentions: NO_MENTIONS });
+      const sent = await channel.send({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch((error: unknown) => {
+        // Prod 2026-12-12: "Missing Access" right after a first song, with View + Send granted on the
+        // cached channel. Record what Discord said and where, then let the task log it as before.
+        const kind = "type" in channel ? ChannelType[(channel as { type: ChannelType }).type] : undefined;
+        TelemetryService.getInstance().record(panelErrorEvent({ error, channel: kind ?? "unknown", guildId }));
+        throw error;
+      });
       this.panels.set(guildId, { channelId: sent.channelId, messageId: sent.id });
     });
   }
