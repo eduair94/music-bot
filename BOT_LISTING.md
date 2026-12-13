@@ -122,6 +122,17 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | radarcord.net | Site answers 502 | Retry |
 | infinitybots.gg | Site gone (LiteSpeed 404) | Not a candidate |
 
+### Check of 2026-12-13
+
+| Site | Seen | Next |
+|---|---|---|
+| discord.place | **Approved** (api.discord.place `verified: true`, 25 servers, 0 votes). Its invite is the raw discord.com link (joins count as "direct"); the description still links music-bot.checkleaked.com and the old support invite hjJQKp5zDU | Owner, from his own browser (Cloudflare 403s the manage page's scripts in the servidor Chrome): invite `https://bypassmusicbot.com/invite?ref=discordplace`, website `https://bypassmusicbot.com/?utm_source=discordplace`, support discord.gg/KwKwtasGZE; then an API key → `DISCORDPLACE_TOKEN` |
+| discordextremelist.xyz | Bot page 200; the v1/v2 APIs answer 404 for it | Wait for approval |
+| justdiscord.org, thediscordlist.com | Still no public page | Check with a Discord sign-in |
+| radarcord.net | Still 502 | Retry |
+| discords.com (new) | Signed in with Discord (identify) in the servidor Chrome; step 1 of /bots/add answers "We have not found a bot with this ID registered to the Discord API" for 1315125264786653225 (same as before) | Not listable from here; retry in a month |
+| bots.ondiscord.xyz (new) | Signed in with Discord (identify); /me/submit: "Submissions are currently closed, you may only resubmit bots" | Not a candidate while closed |
+
 The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
 on discord.com and the Developer Portal). **The servidor Chrome is signed in to Discord as deadair3729**
 (checked 12-11): use it (`chrome-servidor` MCP, one tab, close it after) for Discord-login lists.
