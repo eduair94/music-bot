@@ -63,7 +63,24 @@ describe("buildInviteClick", () => {
 
   it("omits unknown fields entirely", () => {
     const c = buildInviteClick(req(), "f", NOW);
-    expect(Object.keys(c).sort()).toEqual(["id", "instance", "ref", "ts"]);
+    // siteJs / router are always recorded: false is an answer, a missing field means an older record.
+    expect(Object.keys(c).sort()).toEqual(["id", "instance", "ref", "router", "siteJs", "ts"]);
+  });
+
+  // 2026-12-13: ~25 website-button clicks a day from countries GA4 and Clarity
+  // never see, 0 joins among them. Whether the browser ran the site, and
+  // whether the press came from a loaded page, are kept to tell them apart.
+  it("records whether the browser had run the site and whether a loaded page sent the press", () => {
+    const ft = encodeURIComponent(JSON.stringify({ s: "direct", m: "none", t: NOW - 1000 }));
+    const visitor = buildInviteClick(
+      req({ searchParams: { ref: "site-hero" }, cookies: { bp_ft: ft }, headers: { "user-agent": CHROME, rsc: "1" } }),
+      "v",
+      NOW
+    );
+    expect(visitor).toMatchObject({ ref: "site-hero", placement: "site-hero", siteJs: true, router: true });
+
+    const fetched = buildInviteClick(req({ searchParams: { ref: "site-hero" } }), "p", NOW);
+    expect(fetched).toMatchObject({ siteJs: false, router: false });
   });
 });
 
@@ -159,6 +176,10 @@ describe("inviteHeaders", () => {
     expect(isPersonsClick({ ref: "site-hero" }, headers)).toBe(true);
     expect(countryFrom(headers["cf-ipcountry"])).toBe("UY");
     expect(headers).not.toHaveProperty("cookie");
+  });
+
+  it("keeps the header that marks a client-side navigation", () => {
+    expect(request({ "user-agent": CHROME, rsc: "1" }).rsc).toBe("1");
   });
 
   it("carries what tells a fetched button link and a prefetch from a press", () => {

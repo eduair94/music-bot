@@ -42,6 +42,7 @@ const READ_HEADERS = [
   "sec-purpose",
   "x-purpose",
   "sec-fetch-site",
+  "rsc",
 ] as const;
 
 /** Those headers, from whatever holds the request's (`next/headers` on the server). */
@@ -158,6 +159,9 @@ export function buildInviteClick(req: InviteRequest, id: string, now: number, in
     gaSessionId: parseGaSessionId(gaSessionCookie(req.cookies, req.gaMeasurementId)),
     country: countryFrom(req.headers["cf-ipcountry"]),
     instance,
+    // Signals only, no identifiers: did this browser run the site, was this a press on a loaded page.
+    siteJs: Boolean(req.cookies[FIRST_TOUCH_COOKIE]),
+    router: (req.headers["rsc"] ?? "").trim() === "1",
   };
   // Drop undefined fields so the stored JSON stays small.
   for (const key of Object.keys(click) as (keyof InviteClick)[]) {

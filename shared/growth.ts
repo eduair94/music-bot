@@ -79,6 +79,7 @@ export const REF_LABELS: Record<string, string> = {
   discordlistgg: "discordlist.gg",
   discordplace: "discord.place",
   radarcord: "radarcord.net",
+  discordme: "discord.me",
   "app-directory": "Discord App Directory",
   github: "GitHub",
   discord: "Discord (links shared in chat)",
@@ -166,6 +167,16 @@ export interface InviteClick {
   instance?: number;
   /** Set on OAuth-redirect clicks: the guild Discord says the bot was added to. Matches only that guild. */
   guildId?: string;
+  /**
+   * The browser had run the site's own script on an earlier page: it sent the
+   * first-touch cookie (FIRST_TOUCH_COOKIE). Recorded to tell visitors from
+   * programs that follow the site's buttons without running it (2026-12-13:
+   * ~25 website-button clicks a day from countries GA4 and Clarity never see,
+   * and 0 joins from them).
+   */
+  siteJs?: boolean;
+  /** The press was a client-side navigation of a loaded page (Next's `RSC: 1` request header). */
+  router?: boolean;
 }
 
 export interface Attribution {

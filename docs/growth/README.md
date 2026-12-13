@@ -69,6 +69,7 @@ Already done on 2026-11-28: staff channels `#📮・feedback` and `#📈・growt
    | discordlist.gg | `…/invite?ref=discordlistgg` |
    | discord.place | `…/invite?ref=discordplace` |
    | radarcord.net | `…/invite?ref=radarcord` |
+   | discord.me | `…/invite?ref=discordme` |
    | GitHub README "Add to Discord" | `…/invite?ref=github` |
 
    Without this, joins from bot lists show up as `direct`.
@@ -77,7 +78,7 @@ Already done on 2026-11-28: staff channels `#📮・feedback` and `#📈・growt
 
 - Open the site in a private window → GA4 *Realtime* shows you; Clarity shows a live session within ~2 minutes.
 - Click "Add to Discord" on the hero → GA4 Realtime event `add_bot_click` with `location=hero`. Redis: `LRANGE growth:invite_clicks 0 0` shows the click.
-  Use a browser and press the button: `/invite` logs a click only when the request comes from a browser (it carries `Sec-Fetch-Site`), and a website button (`?ref=site-…`) only when it was pressed on the site. A button's link opened from the address bar, curl or a link checker is not a click, by design: programs that fetch every link of a page used to fill the funnel with them (`isPersonsClick` in `dashboard/src/lib/invite-click.ts`).
+  Use a browser and press the button: `/invite` logs a click only when the request comes from a browser (it carries `Sec-Fetch-Site`), and a website button (`?ref=site-…`) only when it was pressed on the site. A button's link opened from the address bar, curl or a link checker is not a click, by design: programs that fetch every link of a page used to fill the funnel with them (`isPersonsClick` in `dashboard/src/lib/invite-click.ts`). Since 2026-12-13 every click also stores `siteJs` (the browser sent the first-touch cookie, so it had run the site) and `router` (a client-side navigation, `RSC: 1`): website-button clicks still arrive ~25 a day from browsers that GA4 and Clarity never see and that never join. Read them with `scheduled-agents/bypass/scripts/invite-click-signals.js`; if the claimed (converted) clicks all have `siteJs` or `router`, require one of them for `?ref=site-…`.
 - Add the bot to a test server within 30 minutes → `/admin` → Growth shows the join under `site-hero`; GA4 Realtime shows `bot_added`.
 - From a VPN in Germany: the consent banner appears; Reject keeps `_ga`/`_clck` cookies off.
 - `/feedback` in Discord and "Send feedback" on the site → message in `#feedback` and in `/admin` → Feedback.
