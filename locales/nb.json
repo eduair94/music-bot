@@ -136,7 +136,8 @@
     "description": "Spill av en sang eller spilleliste fra YouTube, Spotify, SoundCloud, Apple Music eller Deezer",
     "joinToPlay": "Du er ikke i en talekanal ennå. Bli med i en innen {minutes} minutter, så starter jeg avspillingen.",
     "noResultsWordsHint": "Prøv artisten og sangnavnet sammen, eller lim inn en lenke fra YouTube, Spotify, SoundCloud, Apple Music eller Deezer.",
-    "noResultsLinkHint": "Den lenken kan være privat, fjernet eller fra en side Bypass ikke kan spille av. Lenker fra YouTube, Spotify, SoundCloud, Apple Music og Deezer fungerer, eller skriv inn artisten og sangnavnet."
+    "noResultsLinkHint": "Den lenken kan være privat, fjernet eller fra en side Bypass ikke kan spille av. Lenker fra YouTube, Spotify, SoundCloud, Apple Music og Deezer fungerer, eller skriv inn artisten og sangnavnet.",
+    "cantJoinHint": "For å fikse det: åpne innstillingene for talekanalen → Tillatelser, legg til Bypass (eller rollen dens) og tillat Se kanal, Koble til og Snakk. Eller bli med i en annen talekanal og prøv igjen."
   },
   "playlist": {
     "description": "Spill av en spilleliste fra youtube",

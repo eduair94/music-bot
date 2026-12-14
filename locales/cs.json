@@ -136,7 +136,8 @@
     "description": "Pusť písničku nebo playlist z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer",
     "joinToPlay": "Ještě nejsi v hlasovém kanálu. Připoj se do {minutes} minut a já začnu přehrávat.",
     "noResultsWordsHint": "Zkus zadat jméno interpreta a název písničky dohromady, nebo vlož odkaz z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer.",
-    "noResultsLinkHint": "Tento odkaz může být soukromý, odstraněný, nebo z webu, který Bypass nedokáže přehrát. Odkazy z YouTube, Spotify, SoundCloud, Apple Music a Deezer fungují, nebo napiš jméno interpreta a název písničky."
+    "noResultsLinkHint": "Tento odkaz může být soukromý, odstraněný, nebo z webu, který Bypass nedokáže přehrát. Odkazy z YouTube, Spotify, SoundCloud, Apple Music a Deezer fungují, nebo napiš jméno interpreta a název písničky.",
+    "cantJoinHint": "Jak to opravit: otevři nastavení hlasového kanálu → Oprávnění, přidej Bypass (nebo jeho roli) a povol Zobrazit kanál, Připojit se a Mluvit. Nebo se připoj do jiného hlasového kanálu a zkus to znovu."
   },
   "playlist": {
     "description": "Přehrát playlist z YouTube",

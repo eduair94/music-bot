@@ -96,6 +96,11 @@ describe("events", () => {
     expect(commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, refused: "notInVoice", query: "lofi" }).query).toBeUndefined();
   });
 
+  it("keeps which voice permissions the bot lacked when it could not join", () => {
+    const ev = commandEvent({ guildId: "g", userId: "u", command: "play", ok: true, durationMs: 1, refused: "cantJoin", query: "Connect,Speak" });
+    expect(ev).toMatchObject({ refused: "cantJoin", query: "Connect,Speak" });
+  });
+
   it("hands a refused search's text to its command event once", () => {
     const interaction = {};
     noteRefusal(interaction, "noResults", "lofi beats");

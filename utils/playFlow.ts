@@ -71,7 +71,7 @@ export type PlayRejectCode =
   | "initializing"
   /** The bot is playing for listeners in another channel. detail: channelId, channelName */
   | "botBusy"
-  /** The bot lacks View/Connect/Speak in the target channel. detail: channelId, channelName */
+  /** The bot lacks View/Connect/Speak in the target channel. detail: channelId, channelName, missing (see missingVoicePermissions) */
   | "cantJoin"
   /** The server restricts music to other voice channels. */
   | "channelNotAllowed"
@@ -130,6 +130,27 @@ export function playErrorMessage(error: unknown, query: string): string {
 export function noResultsHint(query: string): string {
   const key = isHttpUrl(query.trim()) ? "play.noResultsLinkHint" : "play.noResultsWordsHint";
   return `-# 💡 ${i18n.__(key)}`;
+}
+
+/** What the bot needs in a voice channel to play there, by the names Discord's channel settings use. */
+const VOICE_PERMISSIONS = [
+  ["View Channel", PermissionFlagsBits.ViewChannel],
+  ["Connect", PermissionFlagsBits.Connect],
+  ["Speak", PermissionFlagsBits.Speak]
+] as const;
+
+/** The voice permissions `perms` lacks (all of them when the bot's permissions there are unknown). */
+export function missingVoicePermissions(perms: { has(flag: bigint): boolean } | null | undefined): string[] {
+  return VOICE_PERMISSIONS.filter(([, flag]) => !perms?.has(flag)).map(([name]) => name);
+}
+
+/**
+ * How a server fixes a `cantJoin`, as a Discord subtext line: most servers
+ * that met it (12-13, 12-14) were new and got their first song only after
+ * finding the fix themselves. For answers in Discord only.
+ */
+export function cantJoinHint(): string {
+  return `-# 💡 ${i18n.__("play.cantJoinHint")}`;
 }
 
 /** Localized message for a refusal from `enqueue` or `playGate`. */
@@ -406,9 +427,9 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
   }
 
   const me = guild.members.me;
-  const perms = me ? voiceChannel.permissionsFor(me) : null;
-  if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak])) {
-    throw new PlayRejection("cantJoin", { channelId: voiceChannel.id, channelName: voiceChannel.name });
+  const missing = missingVoicePermissions(me ? voiceChannel.permissionsFor(me) : null);
+  if (missing.length) {
+    throw new PlayRejection("cantJoin", { channelId: voiceChannel.id, channelName: voiceChannel.name, missing: missing.join(",") });
   }
 
   await hooks.onAccepted?.();
@@ -513,12 +534,15 @@ export async function enqueueFor(
     );
   } catch (error) {
     const code = error instanceof PlayRejection || error instanceof PlayError ? error.code : "error";
-    // `named` = what the member typed (a file's name, never its signed address).
-    noteRefusal(interaction, code, code === "noResults" ? named : undefined);
+    // `named` = what the member typed (a file's name, never its signed address);
+    // for `cantJoin`, which permissions the bot lacked.
+    const noted = code === "noResults" ? named : error instanceof PlayRejection && code === "cantJoin" ? error.detail.missing : undefined;
+    noteRefusal(interaction, code, noted);
     // Instant refusals are always private and come before the reply is deferred.
     if (!accepted) {
       if (error instanceof PlayRejection) {
-        await answer(interaction, { content: playRejectionMessage(error, named) }, true);
+        const fix = code === "cantJoin" ? `\n${cantJoinHint()}` : "";
+        await answer(interaction, { content: playRejectionMessage(error, named) + fix }, true);
         return null;
       }
       throw error;

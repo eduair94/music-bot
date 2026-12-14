@@ -161,6 +161,7 @@
     "searchSuggestion": "Search: {query}",
     "botNotInChannel": "I'm already playing in {channel}. Join it to add songs.",
     "cantJoin": "I can't join {channel}: I need the Connect and Speak permissions there.",
+    "cantJoinHint": "To fix it: open the voice channel's settings → Permissions, add Bypass (or its role) and allow View Channel, Connect and Speak. Or join another voice channel and ask again.",
     "contextName": "Play in voice channel",
     "contextNextName": "Play next",
     "contextNoQuery": "That message has no link, audio file or text I can play."

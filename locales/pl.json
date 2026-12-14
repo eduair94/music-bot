@@ -139,7 +139,8 @@
     "description": "Odtwórz utwór lub playlistę z YouTube, Spotify, SoundCloud, Apple Music lub Deezer",
     "joinToPlay": "Nie jesteś jeszcze na kanale głosowym. Dołącz do któregoś w ciągu {minutes} minut, a zacznę odtwarzać.",
     "noResultsWordsHint": "Spróbuj podać wykonawcę i nazwę utworu razem albo wklej link z YouTube, Spotify, SoundCloud, Apple Music lub Deezer.",
-    "noResultsLinkHint": "Ten link może być prywatny, usunięty albo pochodzić z serwisu, którego Bypass nie potrafi odtworzyć. Działają linki z YouTube, Spotify, SoundCloud, Apple Music i Deezer, a możesz też wpisać wykonawcę i nazwę utworu."
+    "noResultsLinkHint": "Ten link może być prywatny, usunięty albo pochodzić z serwisu, którego Bypass nie potrafi odtworzyć. Działają linki z YouTube, Spotify, SoundCloud, Apple Music i Deezer, a możesz też wpisać wykonawcę i nazwę utworu.",
+    "cantJoinHint": "Aby to naprawić: otwórz ustawienia kanału głosowego → Uprawnienia, dodaj Bypass (lub jego rolę) i zezwól na Wyświetlanie kanału, Łączenie oraz Mówienie. Możesz też dołączyć do innego kanału głosowego i spróbować ponownie."
   },
   "playlist": {
     "description": "Odtwarza listę odtwarzania z youtuba",

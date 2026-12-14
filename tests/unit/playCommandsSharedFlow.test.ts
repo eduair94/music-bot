@@ -224,6 +224,23 @@ describe("/play", () => {
     expect(takeRefusal(interaction)).toBe("noResults");
   });
 
+  // 12-13/12-14: two of the three newest servers were refused `cantJoin` on their
+  // first /play and had to find the fix themselves; the reply now says how.
+  it("says how to let the bot in when it can't join the channel, and notes what it lacked", async () => {
+    const interaction = slash({ song: "bohemian rhapsody" });
+    const granted = new Set([1024n]); // View Channel only
+    interaction.member.voice.channel.permissionsFor = () => ({ has: (flag: bigint) => granted.has(flag) });
+
+    await playCommand.execute(interaction);
+
+    const { content } = replyOf(interaction);
+    expect(play).not.toHaveBeenCalled();
+    expect(content).toContain("I can't join <#vc1>");
+    expect(content).toContain("\n-# 💡 To fix it: open the voice channel's settings → Permissions");
+    expect(takeRefusal(interaction)).toBe("cantJoin");
+    expect(takeRefusalQuery(interaction)).toBe("Connect,Speak");
+  });
+
   it("says what went wrong when the player fails", async () => {
     play.mockRejectedValue(new Error("Video unavailable"));
     const interaction = slash({ song: "bohemian rhapsody" });
