@@ -25,6 +25,7 @@
 
 - Everything above is free.
 - Audio is sent at 128 kbps, and up to 256 kbps with Premium, a vote, or a boost of the support server.
+- A server that adds Bypass for the first time gets 24/7 mode free for its first day.
 - Voting on a bot list unlocks 24/7 mode and the higher audio quality for 12 hours.
 - Founder on Patreon (USD 3/month, limited to 50 spots) keeps 24/7 mode and the higher audio quality permanently.
 

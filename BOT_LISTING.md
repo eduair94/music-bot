@@ -133,6 +133,19 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | discords.com (new) | Signed in with Discord (identify) in the servidor Chrome; step 1 of /bots/add answers "We have not found a bot with this ID registered to the Discord API" for 1315125264786653225 (same as before) | Not listable from here; retry in a month |
 | bots.ondiscord.xyz (new) | Signed in with Discord (identify); /me/submit: "Submissions are currently closed, you may only resubmit bots" | Not a candidate while closed |
 
+### Check of 2026-12-14
+
+| Site | Seen | Next |
+|---|---|---|
+| discordextremelist.xyz | v2 API now answers 200 for the bot (`approved: false`); links on the new domain (`ref=del`) | Wait for approval |
+| discord.place | Still the raw discord.com invite (joins land as "direct") and a music-bot.checkleaked.com link in the description | Owner, as in the 12-13 row |
+| botlist.me | Approved; invite `ref=botlistme` | Owner: `BOTLISTME_TOKEN` |
+| justdiscord.org, thediscordlist.com | Still 404 | Check with a Discord sign-in |
+| radarcord.net | Still 502 | Retry |
+| discordlabs.org (new) | Now a site for its own bots (bots.discordlabs.org redirects there), no public bot list | Not a candidate |
+| discordbotreviews.com / wumpus.store (new) | Review site; bot pages come from its own data, no submission form, reviews must come from users | Not a candidate (never review our own bot) |
+| listcord.gg, bladelist.gg, discord.boats, discordapps.dev, dbots.fun (new) | No answer (dead) | Not candidates |
+
 The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
 on discord.com and the Developer Portal). **The servidor Chrome is signed in to Discord as deadair3729**
 (checked 12-11): use it (`chrome-servidor` MCP, one tab, close it after) for Discord-login lists.
