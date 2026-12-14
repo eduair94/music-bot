@@ -130,6 +130,16 @@ describe("first touch", () => {
     expect(sourceFromVisit(q("utm_source=reddit&utm_medium=social"), "", "bp.test")).toEqual({ s: "reddit", m: "social", c: undefined });
     expect(sourceFromVisit(q(""), "https://www.top.gg/bot/1", "bp.test")).toEqual({ s: "topgg", m: "referral" });
     expect(sourceFromVisit(q(""), "https://gemini.google.com/app", "bp.test").s).toBe("gemini");
+    // AI assistants' link shims and app hosts map to one code each, with a label.
+    for (const [url, code] of [
+      ["https://l.meta.ai/", "meta-ai"],
+      ["https://www.meta.ai/", "meta-ai"],
+      ["https://chat.deepseek.com/", "deepseek"],
+      ["https://grok.com/", "grok"]
+    ]) {
+      expect(sourceFromVisit(q(""), url, "bp.test").s).toBe(code);
+      expect(refLabel(code)).not.toBe(code);
+    }
     expect(sourceFromVisit(q(""), "https://www.google.com.uy/", "bp.test").s).toBe("google");
     expect(sourceFromVisit(q(""), "https://some-blog.example.org/post", "bp.test").s).toBe("some-blog-example-org");
     expect(sourceFromVisit(q(""), "https://bp.test/commands", "bp.test").s).toBe("direct");
