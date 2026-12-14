@@ -136,7 +136,8 @@
     "description": "Reproduce una canción o playlist de YouTube, Spotify, SoundCloud, Apple Music o Deezer",
     "joinToPlay": "Todavía no estás en un canal de voz. Únete a uno en los próximos {minutes} minutos y empezaré a reproducir.",
     "noResultsWordsHint": "Prueba con el nombre del artista y el de la canción juntos, o pega un enlace de YouTube, Spotify, SoundCloud, Apple Music o Deezer.",
-    "noResultsLinkHint": "Ese enlace puede ser privado, haber sido eliminado o ser de un sitio que Bypass no puede reproducir. Los enlaces de YouTube, Spotify, SoundCloud, Apple Music y Deezer funcionan, o escribe el nombre del artista y el de la canción."
+    "noResultsLinkHint": "Ese enlace puede ser privado, haber sido eliminado o ser de un sitio que Bypass no puede reproducir. Los enlaces de YouTube, Spotify, SoundCloud, Apple Music y Deezer funcionan, o escribe el nombre del artista y el de la canción.",
+    "cantJoinHint": "Para solucionarlo: abre los ajustes del canal de voz → Permisos, añade a Bypass (o su rol) y permite Ver canal, Conectar y Hablar. O únete a otro canal de voz y vuelve a intentarlo."
   },
   "playlist": {
     "description": "Reproduce una lista de reproducción de YouTube",

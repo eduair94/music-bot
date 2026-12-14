@@ -136,7 +136,8 @@
     "description": "Увімкни пісню або плейлист з YouTube, Spotify, SoundCloud, Apple Music або Deezer",
     "joinToPlay": "Ти ще не в голосовому каналі. Зайди в будь-який протягом наступних {minutes} хвилин, і я почну відтворення.",
     "noResultsWordsHint": "Спробуй ввести виконавця і назву пісні разом або встав посилання з YouTube, Spotify, SoundCloud, Apple Music чи Deezer.",
-    "noResultsLinkHint": "Можливо, це посилання приватне, видалене або з сайту, який Bypass не може відтворити. Посилання з YouTube, Spotify, SoundCloud, Apple Music і Deezer працюють, або просто введи виконавця і назву пісні."
+    "noResultsLinkHint": "Можливо, це посилання приватне, видалене або з сайту, який Bypass не може відтворити. Посилання з YouTube, Spotify, SoundCloud, Apple Music і Deezer працюють, або просто введи виконавця і назву пісні.",
+    "cantJoinHint": "Щоб виправити: відкрий налаштування голосового каналу → Дозволи, додай Bypass (або його роль) і дозволи Переглядати канал, Підключатися та Говорити. Або зайди в інший голосовий канал і спробуй знову."
   },
   "playlist": {
     "description": "Відтворити плейлист з YouTube",

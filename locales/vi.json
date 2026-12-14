@@ -136,7 +136,8 @@
     "description": "Phát bài hát hoặc playlist từ YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer",
     "joinToPlay": "Bạn chưa vào kênh thoại. Hãy tham gia trong vòng {minutes} phút tới và mình sẽ bắt đầu phát nhạc.",
     "noResultsWordsHint": "Thử nhập tên nghệ sĩ và tên bài hát cùng lúc, hoặc dán liên kết YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer.",
-    "noResultsLinkHint": "Liên kết đó có thể là riêng tư, đã bị xóa hoặc đến từ một trang mà Bypass không thể phát. Liên kết từ YouTube, Spotify, SoundCloud, Apple Music và Deezer đều hoạt động, hoặc bạn có thể nhập tên nghệ sĩ và tên bài hát."
+    "noResultsLinkHint": "Liên kết đó có thể là riêng tư, đã bị xóa hoặc đến từ một trang mà Bypass không thể phát. Liên kết từ YouTube, Spotify, SoundCloud, Apple Music và Deezer đều hoạt động, hoặc bạn có thể nhập tên nghệ sĩ và tên bài hát.",
+    "cantJoinHint": "Cách khắc phục: mở cài đặt kênh thoại → Quyền (Permissions), thêm Bypass (hoặc vai trò của bot) rồi cho phép Xem kênh (View Channel), Kết nối (Connect) và Nói (Speak). Hoặc bạn có thể vào kênh thoại khác và thử lại."
   },
   "playlist": {
     "description": "Phát danh sách phát từ youtube",

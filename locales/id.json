@@ -136,7 +136,8 @@
     "description": "Putar lagu atau playlist dari YouTube, Spotify, SoundCloud, Apple Music, atau Deezer",
     "joinToPlay": "Kamu belum berada di voice channel. Masuk ke salah satu dalam {minutes} menit ke depan dan aku akan mulai memutar musiknya.",
     "noResultsWordsHint": "Coba tulis nama artis dan judul lagunya bersama-sama, atau tempel tautan dari YouTube, Spotify, SoundCloud, Apple Music, atau Deezer.",
-    "noResultsLinkHint": "Tautan itu mungkin privat, sudah dihapus, atau berasal dari situs yang tidak bisa diputar oleh Bypass. Tautan dari YouTube, Spotify, SoundCloud, Apple Music, dan Deezer bisa dipakai, atau ketik nama artis dan judul lagunya."
+    "noResultsLinkHint": "Tautan itu mungkin privat, sudah dihapus, atau berasal dari situs yang tidak bisa diputar oleh Bypass. Tautan dari YouTube, Spotify, SoundCloud, Apple Music, dan Deezer bisa dipakai, atau ketik nama artis dan judul lagunya.",
+    "cantJoinHint": "Untuk memperbaikinya: buka pengaturan voice channel → Permissions, tambahkan Bypass (atau rolenya) dan izinkan View Channel, Connect, dan Speak. Atau gabung ke voice channel lain lalu coba lagi."
   },
   "playlist": {
     "description": "Memutar playlist dari youtube",

@@ -136,7 +136,8 @@
     "description": "Παίξε ένα τραγούδι ή playlist από YouTube, Spotify, SoundCloud, Apple Music ή Deezer",
     "joinToPlay": "Δεν βρίσκεσαι ακόμα σε κανάλι φωνής. Μπες σε ένα μέσα στα επόμενα {minutes} λεπτά και θα ξεκινήσω την αναπαραγωγή.",
     "noResultsWordsHint": "Δοκίμασε το όνομα του καλλιτέχνη και του τραγουδιού μαζί, ή επικόλλησε έναν σύνδεσμο από YouTube, Spotify, SoundCloud, Apple Music ή Deezer.",
-    "noResultsLinkHint": "Αυτός ο σύνδεσμος μπορεί να είναι ιδιωτικός, να έχει αφαιρεθεί ή να προέρχεται από ιστότοπο που το Bypass δεν μπορεί να παίξει. Οι σύνδεσμοι από YouTube, Spotify, SoundCloud, Apple Music και Deezer λειτουργούν, ή γράψε το όνομα του καλλιτέχνη και του τραγουδιού."
+    "noResultsLinkHint": "Αυτός ο σύνδεσμος μπορεί να είναι ιδιωτικός, να έχει αφαιρεθεί ή να προέρχεται από ιστότοπο που το Bypass δεν μπορεί να παίξει. Οι σύνδεσμοι από YouTube, Spotify, SoundCloud, Apple Music και Deezer λειτουργούν, ή γράψε το όνομα του καλλιτέχνη και του τραγουδιού.",
+    "cantJoinHint": "Για να το διορθώσεις: άνοιξε τις ρυθμίσεις του voice channel → Permissions, πρόσθεσε το Bypass (ή τον ρόλο του) και επίτρεψε τα View Channel, Connect και Speak. Ή μπες σε άλλο voice channel και ξαναδοκίμασε."
   },
   "playlist": {
     "description": "Αναπαραγωγή playlist από το youtube",
