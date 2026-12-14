@@ -129,6 +129,11 @@ Read `DATA_JSON`. Then collect, for the last 7 days and the 7 before:
   section 1 allows (SSO with an owner account already signed in, never a
   password), to update a listing the owner already has (section 2).
 
+- **First sessions**: pipe `~/.claude/tools/scheduled-agents/bypass/scripts/new-servers.js`
+  (`-e SINCE_DAYS=7`, read-only, recipe in that folder's NOTES.md) for each new
+  server's first commands and refusals: W50's top finding (`cantJoin` on the
+  first /play) showed only there.
+
 A source that fails is not a reason to stop: write "sin datos: <reason>" for
 it and continue.
 
@@ -157,11 +162,13 @@ the 1-2 proposals with the best evidence that are reversible (revenue/Patreon,
 installs, retention; POLICY section 3):
 - **Listings, bot lists, site copy in external dashboards:** do it yourself
   (POLICY sections 1-2), verify it, record before → after in the report.
-- **Code in this repo:** prod deploys of music-bot are by hand on box83, and
-  `~/.claude/CLAUDE.md` allows production changes only through CI. So work in
-  a worktree off `origin/music`, add a test where the code can be tested, run
-  it, push a branch `weekly/<WEEK>-<slug>` and open a PR (`gh pr create`) with
-  the evidence. Never deploy, restart or touch box83.
+- **Code in this repo:** a push to `music` deploys through CI (since
+  2026-12-11) and the daily task `Bypass-Mejora-Incremental` ships its own
+  increments from `auto/bypass`: check `gh pr list` and its ledger lines
+  (product `bypass`) first so you don't redo its work. This run never pushes
+  `music`: work in a worktree off `origin/music`, add a test, run it, push
+  `weekly/<WEEK>-<slug>`, open a PR with the evidence and name the PR in its
+  backlog line so the daily run can review and ship it. Never touch box83.
 - Log each change in `~/daily-care/revenue-ledger.jsonl` (product
   `music-bot`) and settle due entries from earlier weeks first.
 Put what you did under "Hecho esta semana" in the page and the #growth message.
@@ -199,8 +206,8 @@ Which publishing tool a session has depends on where it runs. With no
 `guide` (topic `pages`), then `get_artifact` with the id at the end of the
 saved link for the current version, and `publish_version` with that `slug`
 and `base_version`. With neither, keep the HTML, write `"published": false`
-in the summary and say so in the #growth message: the 2026-W48 run ended
-that way.
+in the summary and say so in the #growth message. Headless runs W48-W50 had
+neither: one ToolSearch for them is enough, then move on.
 
 ## 4. Notify
 
