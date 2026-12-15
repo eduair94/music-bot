@@ -2455,6 +2455,68 @@
     "imported": "Imported **{count}** songs into your collection **{name}**.",
     "howTo": "Connect accounts on the dashboard, then use /library play to play your own playlists and liked songs."
   },
+  "lastfm": {
+    "description": "Scrobble the songs you hear with Bypass to your Last.fm",
+    "link": {
+      "description": "Link your Last.fm account on the Bypass website"
+    },
+    "unlink": {
+      "description": "Unlink your Last.fm account and stop scrobbling"
+    },
+    "status": {
+      "description": "See which Last.fm account is linked and whether it scrobbles"
+    },
+    "scrobbling": {
+      "description": "Turn scrobbling on or off without unlinking"
+    },
+    "enabledOption": "On to scrobble, off to pause scrobbling",
+    "linkButton": "Link Last.fm",
+    "relinkButton": "Link again",
+    "appsButton": "Last.fm applications",
+    "linkPrompt": "Open the Bypass website to link your Last.fm account. You'll sign in with Discord there, then approve Bypass on Last.fm.",
+    "alreadyLinked": "You're linked to **[{name}]({url})**. To use another Last.fm account, link again and approve that account on Last.fm.",
+    "notLinked": "Your Last.fm account isn't linked. Use {command} to link it.",
+    "unlinked": "Unlinked **{name}**. Bypass deleted its Last.fm session and stopped scrobbling for you. To remove Bypass on Last.fm's side too, open Last.fm's applications page.",
+    "statusOn": "Linked to **[{name}]({url})** · scrobbling **on**",
+    "statusPaused": "Linked to **[{name}]({url})** · scrobbling **paused** (turn it on with {command})",
+    "statusBroken": "Last.fm stopped accepting Bypass for **{name}** (access was removed on Last.fm). Link it again to scrobble.",
+    "rules": "While you're in the voice channel with Bypass and not deafened, the song shows as now playing on Last.fm and is scrobbled once half of it, or 4 minutes, has played. Songs under 30 seconds and live streams are never scrobbled.",
+    "scrobblingOn": "Scrobbling is **on** for **{name}**.",
+    "scrobblingOff": "Scrobbling is **paused** for **{name}**. Your account stays linked; turn it back on any time.",
+    "brokenNotice": "Last.fm stopped accepting Bypass for your account, so your songs aren't being scrobbled. Use /lastfm link to link it again.",
+    "error": "Couldn't reach your Last.fm link right now. Please try again in a moment."
+  },
+  "follow": {
+    "description": "Listen along: Bypass plays what you play on Spotify, in your voice channel",
+    "start": {
+      "description": "Play along with your Spotify in your voice channel"
+    },
+    "stop": {
+      "description": "Stop listening along"
+    },
+    "notInVoice": "Join a voice channel first, then use {command}.",
+    "noSpotify": "I can't see a song on your Spotify. Play something on Spotify and make sure Spotify is connected to Discord with **Display Spotify as your status** on (User Settings → Connections), then try again.",
+    "started": "{bot} is listening along with your Spotify in {channel}. Pause Spotify for 2 minutes, leave the channel or use {stop} to end it.",
+    "startedNotice": "{bot} is listening along with {user}'s Spotify in {channel}. Queuing music with {play} ends it; {stop} stops it.",
+    "already": "{bot} is already listening along with you.",
+    "busy": "Bypass is already listening along with {user} in this server. One listen-along at a time.",
+    "notFollowing": "Nobody is being listened along with in this server.",
+    "notYours": "Only {user} or someone allowed to stop the music can end this listen-along.",
+    "stopped": "Stopped listening along with {user}.",
+    "cancelled": "Listen along stopped before it could start.",
+    "songFailed": "Couldn't play {song}: {reason}",
+    "unavailable": "Listen along isn't available here.",
+    "blocked": "{bot} is in your voice channel and can't see Spotify activity. Disconnect it with {leave}, then try {command} again.",
+    "inviteFree": "Listen along needs {bots} in this server: those bots can see what you play on Spotify. Add one, then try again.",
+    "askAdmin": "Listen along needs {bots} in this server: those bots can see what you play on Spotify. Ask someone with Manage Server to add one.",
+    "noneFree": "Every bot that can listen along is busy in another voice channel. Try again when one is free.",
+    "ended": {
+      "left": "{user} left the voice channel, so listen along stopped.",
+      "idle": "{user}'s Spotify was paused for 2 minutes, so listen along stopped.",
+      "takeover": "{by} queued music, so listen along with {user} stopped.",
+      "refused": "Listen along with {user} stopped: {reason}"
+    }
+  },
   "growth": {
     "nudge": {
       "title": "Thanks for listening, that was {count} songs!",

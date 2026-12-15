@@ -54,6 +54,8 @@ function linesFor(category: CommandCategory): string[] {
   const lines: string[] = [];
   for (const command of commands.values()) {
     if (categoryOf(command) !== category) continue;
+    // Not registered with Discord (e.g. /lastfm, /follow before they are configured): not offered either.
+    if (command.isAvailable && !command.isAvailable()) continue;
     const json = command.data.toJSON() as any;
     const subs = (json.options || []).filter((o: any) => o.type === 1);
     if (subs.length > 0 && subs.length <= 6) {

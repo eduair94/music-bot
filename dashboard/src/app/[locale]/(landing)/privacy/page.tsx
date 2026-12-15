@@ -17,7 +17,7 @@ import { social } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string }> };
 
 /** Day the policy text below was last changed (UTC). */
-const UPDATED = "2026-12-11";
+const UPDATED = "2026-12-15";
 
 const linkClass = "text-amber underline underline-offset-2 transition-colors hover:text-amber-hot";
 
@@ -40,6 +40,7 @@ const THIRD_PARTY_ITEMS = [
   "youtube",
   "youtubeApi",
   "spotify",
+  "lastfm",
   "soundcloud",
   "patreon",
   "lyrics",
@@ -180,6 +181,15 @@ export default async function PrivacyPolicyPage({ params }: Props) {
                   privacy: googlePrivacy,
                 })}
               </p>
+              <p>
+                {t.rich("connected.lastfm", {
+                  b,
+                  code,
+                  lastfm: ext("https://www.last.fm/settings/applications"),
+                  lastfmPolicy: ext("https://www.last.fm/legal/privacy"),
+                })}
+              </p>
+              <p>{t.rich("connected.listenAlong", { b, code })}</p>
             </section>
 
             <section id="cookies" aria-labelledby="p8">

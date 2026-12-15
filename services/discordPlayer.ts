@@ -102,7 +102,26 @@ export interface QueueMetadata {
   resumed?: { track: Track; fromMs: number; paused?: boolean };
   /** The bot is shutting down and this session is saved to come back (services/resume). */
   restarting?: boolean;
+  /**
+   * /follow plays along with this member's own Spotify (services/follow).
+   * While set, autoplay stays off and the queue doesn't leave when a song
+   * ends: the next song comes from Spotify.
+   */
+  follow?: { userId: string };
 }
+
+/** See DiscordPlayerService.onTrackEvent. */
+export type TrackLifecycleListener = (
+  queue: GuildQueue,
+  track: Track,
+  event: TrackEventType,
+  extra: {
+    playedMs?: number;
+    reason?: string;
+    /** A "finish": how long it really played since it started, without pauses (less than the song after a seek forward). */
+    listenedMs?: number;
+  }
+) => void;
 
 /** A song that started and is not over yet (QueueMetadata.openTrack). */
 interface OpenTrack {
@@ -265,6 +284,12 @@ export interface PlayOptions {
   priority?: boolean;
   /** The query is a file this bot wrote to its own disk (generated speech); see `isLocalFileQuery`. */
   localFile?: boolean;
+  /**
+   * The song is already known (listen along reads it from Spotify): it is
+   * matched on YouTube Music when it plays, like a Spotify link, without
+   * looking the query up. Extra fields (artists, album) stay on `track.raw`.
+   */
+  song?: BridgedSong;
 }
 
 /**
@@ -355,6 +380,8 @@ export class DiscordPlayerService {
   private initialized = false;
   /** The stream failure last reported for a queue (see the "error" listener). */
   private readonly reportedFailures = new WeakMap<GuildQueue, string>();
+  /** Who hears of every song's start and end (see onTrackEvent). */
+  private readonly trackListeners = new Set<TrackLifecycleListener>();
 
   private constructor() {}
 
@@ -881,6 +908,18 @@ export class DiscordPlayerService {
     }
   }
 
+  /**
+   * Hear of every song's start and end exactly as telemetry records them:
+   * "start" / "resume" when it starts, then one of "finish", "skip", "stop"
+   * or "error" with the time it played. Guess-the-song previews are never
+   * reported. A listener must not throw; one that does is logged and skipped.
+   * Returns a function that stops listening.
+   */
+  public onTrackEvent(listener: TrackLifecycleListener): () => void {
+    this.trackListeners.add(listener);
+    return () => this.trackListeners.delete(listener);
+  }
+
   /** Shape a track lifecycle event for telemetry (never throws). */
   private recordTrack(
     queue: GuildQueue,
@@ -910,6 +949,13 @@ export class DiscordPlayerService {
         playedMs: extra?.playedMs
       })
     );
+    for (const listener of this.trackListeners) {
+      try {
+        listener(queue, track, event, { playedMs: extra?.playedMs, reason: extra?.reason, listenedMs: extra?.listenedMs });
+      } catch (error) {
+        console.error("[DiscordPlayer] Track listener failed:", error);
+      }
+    }
   }
 
   /**
@@ -1517,7 +1563,7 @@ export class DiscordPlayerService {
     // Listings ask for one entry more than fits: getting it tells that some were left out.
     const room = Math.max(1, playlistLimit);
     // Spotify / Apple Music / Deezer: read real metadata and match on YouTube.
-    const bridged = await bridgeLink(query, room + 1);
+    const bridged = options.song ? { kind: "song" as const, song: options.song, query } : await bridgeLink(query, room + 1);
 
     // Determine if query is a URL, a local audio file (e.g. generated TTS), or a search term
     const isUrl = query.startsWith("http://") || query.startsWith("https://");

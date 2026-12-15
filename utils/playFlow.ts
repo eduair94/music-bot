@@ -447,6 +447,8 @@ export interface EnqueueRequest {
    * throws `PlayRejection("noResults")`, with its own message if it has one.
    */
   resolve?: (query: string) => Promise<string>;
+  /** The song is already known (listen along): see PlayOptions.song. `query` names it in messages. */
+  song?: import("../services/linkBridge").BridgedSong;
 }
 
 export interface EnqueueHooks {
@@ -536,7 +538,8 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     next,
     searchEngine,
     ignoreDurationLimit: longer,
-    priority
+    priority,
+    song: request.song
   });
   if (!result) throw new PlayRejection("noResults");
 

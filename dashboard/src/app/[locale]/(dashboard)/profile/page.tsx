@@ -5,12 +5,11 @@ import { getPlanStatus, hoursLeft, planName, type PlanStatus } from "@/component
 import { SignOutButton } from "@/components/fest/account/SignOutButton";
 import { btn } from "@/components/fest/account/styles";
 import { Link, redirect } from "@/i18n/navigation";
-import { emptyConnections, isConnectErrorCode, listConnections, type ConnectionView } from "@/lib/connections";
+import { emptyConnections, isConnectErrorCode, isConnectionProvider, listConnections, type ConnectionView } from "@/lib/connections";
 import { ArrowRight, Bot, LayoutGrid, LifeBuoy, ListMusic } from "lucide-react";
 import type { Locale } from "@/i18n/locales";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { isLinkProvider } from "../../../../../../shared/linkedAccounts";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -65,14 +64,14 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
-/** The outcome /api/connect/<p>/callback sent back, if any. */
+/** The outcome /api/connect/<p>/callback or /api/lastfm/callback sent back, if any. */
 function connectNotice(params: Awaited<SearchParams>): ConnectNotice | null {
   const connected = first(params.connected);
-  if (isLinkProvider(connected)) return { kind: "connected", provider: connected };
+  if (isConnectionProvider(connected)) return { kind: "connected", provider: connected };
   const error = first(params.connectError);
   if (!error) return null;
   const provider = first(params.provider);
-  return { kind: "error", code: isConnectErrorCode(error) ? error : "failed", provider: isLinkProvider(provider) ? provider : null };
+  return { kind: "error", code: isConnectErrorCode(error) ? error : "failed", provider: isConnectionProvider(provider) ? provider : null };
 }
 
 async function readConnections(discordId: string | null): Promise<ConnectionView[] | null> {

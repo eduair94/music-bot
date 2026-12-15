@@ -22,6 +22,7 @@ import {
   inviteUrl,
   LivePlaybackState,
   missingInstances,
+  presenceInstances,
   RouteCandidate
 } from "../../shared/fleet";
 import { botSiteLink } from "../../shared/growth";
@@ -46,6 +47,9 @@ import { GuildSettingsService } from "../guildSettings";
 import { PremiumGuildService } from "../premiumGuild";
 import { noteRefusal } from "../telemetry/events";
 import { sendToInstance, BusResult } from "./bus";
+import { pickFollowInstance } from "../follow/logic";
+import { readFollowMarker } from "../follow/marker";
+import { mention } from "../../structs/commandRegistry";
 
 /**
  * The primary's side of the fleet: picks which Bypass instance serves a
@@ -414,6 +418,90 @@ export async function handStay247(
     user: { id: interaction.user.id, username: interaction.user.username }
   });
   await reply(interaction, { content: resultLine(instanceName(instance), result, "🌙") }, false);
+}
+
+/**
+ * /follow, typed in the primary. The primary never reads presences (its
+ * intent needs Discord's review), so listen along runs on a fleet instance
+ * with the Presence Intent (PRESENCE_INTENT_INSTANCES) that is in this
+ * server. Start goes to the one `pickFollowInstance` chooses; stop goes to
+ * the one following here (its Redis marker) or, with no marker (Redis down,
+ * marker lost), to every such instance connected in this server. Always
+ * answers, privately.
+ */
+export async function dispatchFollow(interaction: ChatInputCommandInteraction<"cached">, enabled: boolean): Promise<void> {
+  const guild = interaction.guild;
+  const voice = (interaction.member as GuildMember).voice.channel;
+  const presence = presenceInstances();
+  if (!fleetActive() || presence.length === 0) {
+    await privately(interaction, `🎧 ${i18n.__(enabled ? "follow.unavailable" : "follow.notFollowing")}`);
+    return;
+  }
+
+  let targets: number[];
+  if (enabled) {
+    if (!voice) {
+      await privately(interaction, `🎧 ${i18n.__mf("follow.notInVoice", { command: mention("follow", "start") })}`);
+      return;
+    }
+    const snapshot = await fleetSnapshot(guild);
+    const premium = snapshot.some((s) => s.premium) ? await premiumActive(guild.id) : false;
+    const route = pickFollowInstance({ voiceChannelId: voice.id, candidates: snapshot, presence, premiumActive: premium });
+    if (route.kind === "blocked") {
+      await privately(
+        interaction,
+        `🎧 ${i18n.__mf("follow.blocked", { bot: `**${instanceName(route.instance)}**`, leave: mention("leave"), command: mention("follow", "start") })}`
+      );
+      return;
+    }
+    if (route.kind === "none") {
+      const missing = missingInstances(
+        snapshot.filter((s) => presence.includes(s.instance)),
+        premium
+      ).filter((s) => inviteUrl(s.instance, guild.id));
+      const bots = listFormat(missing.map((s) => `**${s.name}**`));
+      const canInvite = interaction.memberPermissions.has(PermissionFlagsBits.ManageGuild);
+      const content = !missing.length
+        ? i18n.__("follow.noneFree")
+        : i18n.__mf(canInvite ? "follow.inviteFree" : "follow.askAdmin", { bots });
+      await privately(interaction, `🎧 ${content}`, missing.length ? [inviteRow(missing, guild.id)] : []);
+      return;
+    }
+    targets = [route.instance];
+  } else {
+    const marker = await readFollowMarker(guild.id);
+    targets = marker
+      ? [marker.instance]
+      : (await fleetSnapshot(guild)).filter((s) => presence.includes(s.instance) && s.online && s.voiceChannelId).map((s) => s.instance);
+    if (targets.length === 0) {
+      await privately(interaction, `🎧 ${i18n.__("follow.notFollowing")}`);
+      return;
+    }
+  }
+
+  await interaction.deferReply({ flags: EPHEMERAL }).catch(console.error);
+  const results = await Promise.all(
+    targets.map(async (instance) => ({
+      instance,
+      result: await safeSend({
+        guildId: guild.id,
+        instance,
+        command: "follow",
+        params: {
+          enabled,
+          voiceChannelId: voice?.id,
+          textChannelId: interaction.channelId ?? undefined,
+          locale: currentLocale()
+        },
+        user: { id: interaction.user.id, username: interaction.user.username },
+        // Starting joins voice and matches the first song.
+        timeoutMs: 25_000
+      })
+    }))
+  );
+  // Stop asked of several: the one that was following answers.
+  const answer = results.find((r) => r.result.status === "completed") ?? results[0];
+  await reply(interaction, { content: resultLine(instanceName(answer.instance), answer.result, "🎧") }, true);
 }
 
 /** No instance can take the channel: say who is busy where, offer the missing bots. */

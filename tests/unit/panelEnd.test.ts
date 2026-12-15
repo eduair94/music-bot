@@ -65,4 +65,12 @@ describe("the panel when the queue runs out", () => {
     expect(end).not.toHaveBeenCalled();
     expect(panel.willPlayOn(emptied())).toBe(false);
   });
+
+  it("stays open while /follow waits for the member's next Spotify song", () => {
+    const queue: any = { guild: { id: "g2" }, metadata: { follow: { userId: "u1" } }, channel: null };
+
+    events.emit("emptyQueue", queue);
+
+    expect(end).not.toHaveBeenCalled();
+  });
 });

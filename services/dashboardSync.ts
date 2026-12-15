@@ -15,7 +15,7 @@ import { canUse, denialMessage } from "../utils/permissions";
 import { formatDuration, truncate } from "../utils/format";
 import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale, toBotLocale } from "../utils/i18n";
-import { INSTANCE, INSTANCE_NAME, isPrimary, stay247Of } from "../utils/instance";
+import { hasPresenceIntent, INSTANCE, INSTANCE_NAME, isPrimary, stay247Of } from "../utils/instance";
 import {
     ChannelLabel,
     enqueue,
@@ -470,6 +470,7 @@ export class DashboardSyncService {
     if (cmd === "play") return this.busPlay(command, guild);
     if (cmd === "search") return this.busSearch(params.query);
     if (cmd === "stay247") return this.busStay247(command, guild);
+    if (cmd === "follow") return this.busFollow(command, guild);
 
     const player = this.playerService?.getPlayer();
     if (!player) return fail(i18n.__("play.initializing"));
@@ -712,6 +713,24 @@ export class DashboardSyncService {
     const queue = this.playerService?.getQueue(guild.id);
     if (queue && !queue.deleted) PlayerPanelService.getInstance().refresh(queue, true);
     return { ok: true, message: i18n.__mf("fleet.dispatch.stay247On", { bot: INSTANCE_NAME, channel: channelName(voice.id, voice.name) }) };
+  }
+
+  /**
+   * /follow typed in the primary, handed to this instance because it can read
+   * presences: start or stop listening along with the member who typed it
+   * (never anyone else: the bus carries no other user to follow).
+   */
+  private async busFollow(command: IBotCommand, guild: Guild): Promise<BusOutcome> {
+    if (!hasPresenceIntent) return { ok: false, message: i18n.__("follow.unavailable") };
+    const member = await this.memberOf(command, guild);
+    if (!member) return { ok: false, message: i18n.__("dashboardPlay.notMember") };
+    const { FollowService } = await import("./follow/service");
+    const service = FollowService.getInstance();
+    const outcome =
+      command.params?.enabled === false
+        ? await service.stop(guild, member)
+        : await service.start({ guild, member, textChannelId: command.params?.textChannelId ?? null, locale: toBotLocale(command.params?.locale) ?? "en" });
+    return { ok: outcome.ok, message: outcome.message, queue: outcome.queue };
   }
 
   /** The member behind a command (dashboard user or forwarded requester), if still in the server. */

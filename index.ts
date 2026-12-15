@@ -1,7 +1,9 @@
-import { Client, GatewayIntentBits } from "discord.js";
+import { Client } from "discord.js";
 import { TelemetryService } from "./services/telemetry";
 import { errorEvent } from "./services/telemetry/events";
 import { Bot } from "./structs/Bot";
+import { clientOptions } from "./utils/gateway";
+import { hasPresenceIntent } from "./utils/instance";
 
 function reportProcessError(error: unknown): void {
   try {
@@ -136,9 +138,7 @@ process.on("message", (msg) => {
 if (process.env.LINKED_BOT_ID) process.on("disconnect", () => void shutdown("manager disconnected"));
 
 export const bot = new Bot(
-  new Client({
-    // Slash commands and buttons arrive as interactions; nothing reads
-    // messages or reactions, so only guild and voice state events are needed.
-    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates]
-  })
+  // Guild and voice state events only; presences too on an instance listed in
+  // PRESENCE_INTENT_INSTANCES (listen along). See utils/gateway.ts.
+  new Client(clientOptions(hasPresenceIntent))
 );

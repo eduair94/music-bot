@@ -22,7 +22,7 @@
         "premiumStatus": "<b>Premium status:</b> information about Patreon subscriptions for premium features",
         "supportJoin": "<b>Support server join:</b> when you sign in to the dashboard, Discord’s “Join servers for you” permission lets us add you to the Bypass support server once; we record that we did so we never add you again after you leave",
         "privateBotTokens": "<b>Private bot tokens:</b> if you link your own bot (Premium), its token is stored encrypted and used only to run that bot; unlinking deletes it",
-        "connectedAccounts": "<b>Connected YouTube and Spotify accounts:</b> only if you choose to connect one; described in section 7",
+        "connectedAccounts": "<b>Connected YouTube, Spotify and Last.fm accounts, and listen along:</b> only if you choose to connect one or to have a bot play along with your Spotify; described in section 7",
         "analytics": "<b>Website analytics, invite attribution and feedback:</b> described in sections 8, 9 and 10",
         "assistant": "<b>Site assistant conversations:</b> described in section 11"
       }
@@ -45,7 +45,7 @@
     },
     "retention": {
       "heading": "5. Data Retention",
-      "body": "We retain your data for as long as necessary to provide our services. Playback history is retained for a limited period (typically 30 days). User-created playlists and settings are retained until you delete them or request data deletion. Connected YouTube and Spotify accounts are kept until you disconnect them (section 7). Records of site assistant answers are deleted after 30 days (section 11). If you remove the bot from your server, server-specific data may be retained for up to 90 days before automatic deletion."
+      "body": "We retain your data for as long as necessary to provide our services. Playback history is retained for a limited period (typically 30 days). User-created playlists and settings are retained until you delete them or request data deletion. Connected YouTube, Spotify and Last.fm accounts are kept until you disconnect them (section 7). Records of site assistant answers are deleted after 30 days (section 11). If you remove the bot from your server, server-specific data may be retained for up to 90 days before automatic deletion."
     },
     "thirdParty": {
       "heading": "6. Third-Party Services",
@@ -55,6 +55,7 @@
         "youtube": "<b>YouTube:</b> music playback and search",
         "youtubeApi": "<b>YouTube API Services (Google):</b> reading your own playlists when you connect your YouTube account (section 7)",
         "spotify": "<b>Spotify:</b> music search and playlist import",
+        "lastfm": "<b>Last.fm:</b> scrobbling the songs you hear, when you link your account (section 7)",
         "soundcloud": "<b>SoundCloud:</b> music playback",
         "patreon": "<b>Patreon:</b> premium subscription management",
         "lyrics": "<b>Lyrics providers:</b> lyrics and song information",
@@ -65,8 +66,8 @@
       "outro": "These services have their own privacy policies, and we encourage you to review them."
     },
     "connected": {
-      "heading": "7. Connected Music Accounts (YouTube and Spotify)",
-      "intro": "Connecting an account is optional. On the dashboard, under Profile → Connections, you can sign in with your YouTube (Google) or Spotify account so the <code>/library</code> command can play or import your own playlists and liked songs. Nothing in this section happens unless you connect an account.",
+      "heading": "7. Connected Accounts (YouTube, Spotify, Last.fm) and Listen Along",
+      "intro": "Connecting an account is optional. On the dashboard, under Profile → Connections, you can sign in with your YouTube (Google) or Spotify account so the <code>/library</code> command can play or import your own playlists and liked songs, or link Last.fm so the songs you hear are scrobbled. Nothing in this section happens unless you connect an account or use <code>/follow</code>.",
       "youtube": "<b>YouTube (Google).</b> We ask Google for one permission, <code>youtube.readonly</code> (“View your YouTube account”). We use it only to:",
       "youtubeItems": {
         "channel": "read your channel’s name, ID and picture, to show which account is connected;",
@@ -78,7 +79,9 @@
       "never": "<b>What we never do.</b> We do not sell this data, use it for advertising, share it with anyone else, or use it to train AI models. Nobody reads it, except when you ask us to for support, or when the law or the security of the service requires it.",
       "disconnect": "<b>Disconnecting.</b> Profile → Connections → Disconnect deletes the stored tokens and account details right away. For YouTube it also revokes Bypass’s access at Google. You can also remove access yourself at <google>Google Account permissions</google> or <spotify>Spotify’s Apps page</spotify>.",
       "googlePolicy": "Bypass’s use and transfer to any other app of information received from Google APIs will adhere to the <policy>Google API Services User Data Policy</policy>, including the Limited Use requirements.",
-      "youtubeTerms": "Bypass uses YouTube API Services. By connecting your YouTube account you also agree to the <terms>YouTube Terms of Service</terms>, and Google handles your data under the <privacy>Google Privacy Policy</privacy>."
+      "youtubeTerms": "Bypass uses YouTube API Services. By connecting your YouTube account you also agree to the <terms>YouTube Terms of Service</terms>, and Google handles your data under the <privacy>Google Privacy Policy</privacy>.",
+      "lastfm": "<b>Last.fm.</b> When you link Last.fm (Profile → Connections, or <code>/lastfm link</code>), Last.fm gives Bypass a session key for your account. We store it with your Discord user ID and your Last.fm username, encrypted with AES-256-GCM, and use it only to send Last.fm the songs you hear with Bypass in a voice channel: the song that is playing (“now playing”) and, once half of it or 4 minutes has played, a scrobble with its artist, title, album when known, length and the time it started. Nothing is sent while scrobbling is paused (<code>/lastfm scrobbling</code>), while you are deafened, or for live streams. If Last.fm stops accepting the key, we mark the link as broken and tell you once by direct message. <code>/lastfm unlink</code> or Disconnect deletes the session key right away; you can also remove Bypass on Last.fm’s <lastfm>Applications page</lastfm>. Last.fm keeps your scrobbles under its own <lastfmPolicy>privacy policy</lastfmPolicy>.",
+      "listenAlong": "<b>Listen along (your Spotify status).</b> <code>/follow start</code> has a Bypass bot read your Discord status to see which song your Spotify is playing, so it can play the same song in your voice channel. It only follows the member who ran the command, never anyone else. While the follow runs it reads the song’s title, artists, album, cover, length and position from your status and nothing else; it stops when you run <code>/follow stop</code>, leave the voice channel or stop listening for two minutes, and it stores none of that status. The songs it plays count in the server’s playback history like any other song. To read statuses, Discord sends that bot the status updates of the server’s members; the bot drops all of them at once, except those of members who are listening to Spotify (kept in memory only and replaced by each new status, so a follow can start with the song already playing) and of the member it follows."
     },
     "cookies": {
       "heading": "8. Website Analytics and Cookies",
