@@ -75,5 +75,16 @@ export const CHANGELOG: ChangelogEntry[] = [
       "Every alert has a 🎧 **Play** button. Press 🔔 **Follow artist** on the player card to follow whoever is playing.",
       "Choose what you hear about per artist: albums, singles & EPs, compilations or features. See it all in `/releases list` and `/releases latest`."
     ]
+  },
+  {
+    version: "3.5.0",
+    date: "2026-12-15",
+    title: "Listen together",
+    items: [
+      "**`/party vote`**: everyone in the voice channel votes which song plays next. Up to 4 songs on the ballot: the next ones in the queue, related songs when the queue is short, and any song you add with `/party vote song:`.",
+      "One vote each, and you can change it. The vote closes 20 seconds before the song ends and the winner plays next.",
+      "**Party mode** (`/party mode enabled:True`): a new vote for every song while 2 or more people listen. Made for listening parties.",
+      "**🗳️ Vote next** on the player card opens a vote in one tap."
+    ]
   }
 ];

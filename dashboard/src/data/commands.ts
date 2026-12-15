@@ -112,6 +112,8 @@ export const commands: Command[] = [
   { id: "skip", name: "/skip", description: "Skip the current song", usage: "/skip", category: "Queue" },
   { id: "jump", name: "/jump", description: "Jump to a position in the queue", usage: "/jump <position>", category: "Queue" },
   { id: "voteskip", name: "/voteskip", description: "Start a vote to skip the current track", usage: "/voteskip", category: "Queue" },
+  { id: "partyVote", name: "/party vote", description: "Let your voice channel vote the next song, or add a song to the vote", usage: "/party vote [song]", category: "Queue", isNew: true },
+  { id: "partyMode", name: "/party mode", description: "Party mode: every song opens a vote on the next one while 2 or more people listen", usage: "/party mode [enabled] [liveseconds]", category: "Queue", isNew: true },
   { id: "previous", name: "/previous", description: "Play the previous track from history", usage: "/previous", category: "Queue" },
   { id: "remove", name: "/remove", description: "Remove one or more songs from the queue by position", usage: "/remove <positions>", category: "Queue" },
   { id: "queuemanageRemoverange", name: "/queuemanage removerange", description: "Remove a range of tracks from the queue", usage: "/queuemanage removerange <start> <end>", category: "Queue" },

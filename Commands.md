@@ -95,6 +95,8 @@ This document tracks all expected commands from the Jockie Music API compared ag
 | [x] | `skip` | Skip current track | Implemented |
 | [x] | `skipto` | Skip to specific track | Implemented (also `jump`) |
 | [x] | `voteskip` | Vote to skip | Implemented |
+| [x] | `party vote` | The voice channel votes the next song: up to 4 on the ballot (next in queue, related songs, nominations with `song:`), one changeable vote per listener, winner moved/added to play next 20 s before the song ends | Implemented (party.ts, services/partyVote.ts) — also the 🗳️ Vote next button on the player card |
+| [x] | `party mode` | Party mode: a vote for every song while 2+ people listen; `liveseconds` sets how long votes on live streams stay open | Implemented (party.ts) — server setting, "settings" rule |
 
 ### Repeat Subcommands
 
