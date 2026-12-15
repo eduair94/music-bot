@@ -68,6 +68,18 @@ describe("bot list stats across restarts", () => {
     expect(posted().some((u) => u.includes("discord.place"))).toBe(false);
   });
 
+  it("waits a long-interval site's whole interval from start when nothing says when it last posted", async () => {
+    const shared = memoryClock();
+    await new BotListService(shared.clock).postStats(client);
+    expect(posted().some((u) => u.includes("discord.place"))).toBe(false);
+    expect(posted().some((u) => u.includes("top.gg"))).toBe(true);
+
+    request.mockClear();
+    const sevenHoursAgo = Date.now() - 7 * 60 * 60 * 1000;
+    await new BotListService(shared.clock, sevenHoursAgo).postStats(client);
+    expect(posted().some((u) => u.includes("discord.place"))).toBe(true);
+  });
+
   it("still posts when the shared clock is unavailable", async () => {
     const broken: PostClock = {
       last: async () => {
@@ -78,6 +90,10 @@ describe("bot list stats across restarts", () => {
       }
     };
     await new BotListService(broken).postStats(client);
+    expect(posted().some((u) => u.includes("top.gg"))).toBe(true);
+    expect(posted().some((u) => u.includes("discord.place"))).toBe(false);
+    request.mockClear();
+    await new BotListService(broken, Date.now() - 7 * 60 * 60 * 1000).postStats(client);
     expect(posted().some((u) => u.includes("discord.place"))).toBe(true);
   });
 });

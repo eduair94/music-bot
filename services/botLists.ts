@@ -56,6 +56,12 @@ export const redisPostClock: PostClock = {
 };
 
 const DEFAULT_MIN_INTERVAL_MS = 5 * 60 * 1000;
+/**
+ * Sites with an interval this long count an unknown last post (no record in
+ * the clock, or the clock down) from the process start: a post they did not
+ * expect costs more than stats a few hours old.
+ */
+const CAUTIOUS_INTERVAL_MS = 60 * 60 * 1000;
 
 const SITES: ListSite[] = [
   {
@@ -133,7 +139,11 @@ export class BotListService {
   private started = false;
   private lastPosted = new Map<string, number>();
 
-  constructor(private readonly clock: PostClock = redisPostClock) {}
+  private readonly startedAt: number;
+
+  constructor(private readonly clock: PostClock = redisPostClock, now = Date.now()) {
+    this.startedAt = now;
+  }
 
   public static getInstance(): BotListService {
     if (!this.instance) this.instance = new BotListService();
@@ -181,7 +191,8 @@ export class BotListService {
         // Most lists rate-limit stats to about one post per few minutes, across restarts too.
         const interval = site.minIntervalMs ?? DEFAULT_MIN_INTERVAL_MS;
         const shared = await this.clock.last(site.name, id).catch(() => 0);
-        const last = Math.max(this.lastPosted.get(site.name) ?? 0, shared);
+        const unknown = shared === 0 && interval >= CAUTIOUS_INTERVAL_MS ? this.startedAt : 0;
+        const last = Math.max(this.lastPosted.get(site.name) ?? 0, shared, unknown);
         if (Date.now() - last < interval) return;
         const token = process.env[site.env]!;
         const req = site.stats(id, servers, shards, users, voice, commandCount);
