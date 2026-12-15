@@ -1,5 +1,7 @@
 import crypto from "crypto";
 import mongoose from "mongoose";
+import { collectionLimit, FOUNDER_MAX_COLLECTIONS, MAX_COLLECTION_TRACKS } from "../../../shared/collectionLimits";
+import { hasMorePlaylists } from "./collection-limit";
 import { Collection, type ICollection, type ICollectionTrack } from "./models/Collection";
 import { connectToDatabase } from "./mongodb";
 
@@ -89,6 +91,19 @@ export async function duplicateNameError(userId: string, name: string, exceptId?
   return existing ? DUPLICATE_NAME : null;
 }
 
+/**
+ * Why the user can't create another collection, or null: the bot's numbers
+ * (shared/collectionLimits.ts), with the same wording as its refusal.
+ */
+async function collectionLimitError(userId: string): Promise<string | null> {
+  await connectToDatabase();
+  const [count, more] = await Promise.all([Collection.countDocuments({ userId }), hasMorePlaylists(userId)]);
+  const limit = collectionLimit(more);
+  if (count < limit) return null;
+  if (limit >= FOUNDER_MAX_COLLECTIONS) return `You've reached the maximum number of collections (${limit}).`;
+  return `You have ${count} collections; without Founder you can keep up to ${limit}. Founders can save up to ${FOUNDER_MAX_COLLECTIONS}.`;
+}
+
 export async function createCollection(
   userId: string,
   input: { name: unknown; description?: unknown; isPublic?: unknown; tracks?: unknown },
@@ -96,6 +111,9 @@ export async function createCollection(
   const nameError = collectionNameError(input.name);
   if (nameError) return fail(400, nameError);
   const name = (input.name as string).trim();
+
+  const full = await collectionLimitError(userId);
+  if (full) return fail(400, full);
 
   const duplicate = await duplicateNameError(userId, name);
   if (duplicate) return fail(400, duplicate);
@@ -106,7 +124,7 @@ export async function createCollection(
     name,
     description,
     isPublic: input.isPublic || false,
-    tracks: (input.tracks || []) as ICollectionTrack[],
+    tracks: (Array.isArray(input.tracks) ? input.tracks : []).slice(0, MAX_COLLECTION_TRACKS) as ICollectionTrack[],
     shareCode: input.isPublic ? crypto.randomBytes(6).toString("hex") : undefined,
   });
   return { ok: true, value: collection };
@@ -149,6 +167,9 @@ export async function addTracks(
   if (!collection) return fail(404, NOT_FOUND);
 
   if (!Array.isArray(tracks) || tracks.length === 0) return fail(400, "No tracks provided");
+  if (collection.tracks.length + tracks.length > MAX_COLLECTION_TRACKS) {
+    return fail(400, `A collection keeps up to ${MAX_COLLECTION_TRACKS.toLocaleString("en-US")} songs; this one has ${collection.tracks.length}.`);
+  }
 
   for (const t of tracks) {
     if (!t?.title || !t.url) return fail(400, "Each track must have a title and url");

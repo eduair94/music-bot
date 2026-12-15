@@ -4,18 +4,22 @@ const premium = vi.hoisted(() => ({ has: vi.fn(async () => false) }));
 const counts = vi.hoisted(() => ({ n: 0 }));
 vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: premium.has }));
 vi.mock("../../services/collection", () => ({
-  MAX_COLLECTIONS_PER_USER: 50,
-  FOUNDER_MAX_COLLECTIONS: 500,
-  MAX_COLLECTION_TRACKS: 1000,
   collectionService: { getCollectionCount: vi.fn(async () => counts.n) }
 }));
 
-import { FOUNDER_MAX_COLLECTIONS } from "../../services/collection";
+import { FOUNDER_MAX_COLLECTIONS, collectionLimit } from "../../shared/collectionLimits";
 import { collectionLimitFor, collectionLimitRefusal } from "../../services/collectionLimits";
 
 beforeEach(() => {
   premium.has.mockResolvedValue(false);
   counts.n = 0;
+});
+
+describe("collectionLimit (shared with the dashboard)", () => {
+  it("is 50, or 500 with the more_playlists perk", () => {
+    expect(collectionLimit(false)).toBe(50);
+    expect(collectionLimit(true)).toBe(500);
+  });
 });
 
 describe("collection limits", () => {
@@ -35,8 +39,7 @@ describe("collection limits", () => {
   it("refuses at the limit with the number, and names the Founder limit to someone without it", async () => {
     counts.n = 50;
     const text = await collectionLimitRefusal("u1", "u1");
-    expect(text).toContain("50");
-    expect(text).toContain("500");
+    expect(text).toBe("You have 50 collections; without Founder you can keep up to 50. Founders can save up to 500.");
   });
 
   it("a Founder at their own limit is not told to become one", async () => {
@@ -53,5 +56,18 @@ describe("collection limits", () => {
     expect(text).toMatch(/server/i);
     premium.has.mockResolvedValue(true);
     expect(await collectionLimitRefusal("guild:1", "dj")).toBeNull();
+  });
+
+  it("says how many a server has when a Founder took it past what others can create", async () => {
+    counts.n = 120;
+    expect(await collectionLimitRefusal("guild:1", "dj")).toBe(
+      "This server has 120 playlists; members without Founder can create up to 50. Founders can save up to 500."
+    );
+  });
+
+  it("names the hard ceiling once a Founder reaches it", async () => {
+    premium.has.mockResolvedValue(true);
+    counts.n = 500;
+    expect(await collectionLimitRefusal("guild:1", "dj")).toBe("This server has reached the maximum number of playlists (500). Delete one first.");
   });
 });

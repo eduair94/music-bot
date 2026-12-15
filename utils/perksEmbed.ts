@@ -1,5 +1,5 @@
 import { EmbedBuilder } from "discord.js";
-import { FOUNDER_MAX_COLLECTIONS, MAX_COLLECTION_TRACKS, MAX_COLLECTIONS_PER_USER } from "../services/collection";
+import { FOUNDER_MAX_COLLECTIONS, MAX_COLLECTION_TRACKS, MAX_COLLECTIONS_PER_USER } from "../shared/collectionLimits";
 import { FOUNDER_PRICE_USD, FOUNDER_SPOTS, PATREON_URL } from "../shared/links";
 import { DEFAULT_MAX_QUEUE_SIZE, FOUNDER_MAX_QUEUE_SIZE } from "../shared/queueLimits";
 import { i18n } from "./i18n";

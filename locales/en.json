@@ -494,6 +494,7 @@
       "nameOption": "Name for the collection",
       "descriptionOption": "Description for the collection",
       "limitReachedMax": "You've reached the maximum number of collections ({max}).",
+      "limitReachedFree": "You have {count} collections; without Founder you can keep up to {max}.",
       "exists": "A collection named **{name}** already exists.",
       "success": "✅ Created collection **{name}**!"
     },
@@ -1338,7 +1339,7 @@
       "freeName": "Free — {price}",
       "freeList": "128kbps audio\nQueue up to {queue} songs\n{playlists} saved playlists, up to {songs} songs each\nAudio effects, lyrics, autoplay and radio\nAI DJ trial: 3 requests a day per server",
       "founderName": "Founder / Beta Tester — {price}/month",
-      "founderList": "256kbps audio\n24/7 mode\nPriority queue: your songs go ahead of non-Founders' waiting songs\nQueue up to {queue} songs (on servers whose limit is {defaultQueue} or more)\nUp to {playlists} saved playlists, up to {songs} songs each\nNo song-length limit\nAI DJ: 50 playlists or radios a day per server, longer AI radio\nFounder role and direct support"
+      "founderList": "256kbps audio\n24/7 mode\nPriority queue: up to 10 of your songs at a time go ahead of other listeners' waiting songs\nQueue up to {queue} songs (on servers whose limit is {defaultQueue} or more)\nUp to {playlists} saved playlists, up to {songs} songs each\nNo song-length limit\nAI DJ: 50 playlists or radios a day per server, longer AI radio\nFounder role and direct support"
     }
   },
   "boost": {
@@ -2372,6 +2373,7 @@
     "needDj": "Only DJs and server admins can change the server playlists.",
     "notFound": "There is no server playlist called **{name}**.",
     "limitReachedMax": "This server has reached the maximum number of playlists ({max}). Delete one first.",
+    "limitReachedFree": "This server has {count} playlists; members without Founder can create up to {max}.",
     "exists": "A server playlist called **{name}** already exists.",
     "created": "Server playlist **{name}** created. Add songs with /playlists add or /playlists save.",
     "saved": "Saved the queue ({count} songs) as server playlist **{name}**.",
