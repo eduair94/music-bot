@@ -23,7 +23,7 @@ vi.mock("../../utils/audioSettings", () => ({
   getPlaybackSettings: vi.fn(async () => ({ quality: { bitrate: 128, qualityBadge: "128 kbps" }, identity: { displayName: "Bypass" } })),
   getQualityBadge: () => "badge"
 }));
-vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false) }));
+vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false), premiumFeaturesOf: vi.fn(async () => new Set()) }));
 
 import podcastCommand from "../../commands/podcast";
 import stationCommand from "../../commands/station";

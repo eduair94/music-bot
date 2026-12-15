@@ -40,6 +40,7 @@
       "theProvider": "penyedia",
       "notice": {
         "connected": "{name} sudah terhubung. Gunakan <cmd>/library</cmd> di server mana pun yang ada Bypass untuk memutar playlist dan lagu yang kamu sukai.",
+        "connectedLastfm": "Last.fm sudah terhubung. Lagu yang kamu dengarkan bersama Bypass di voice channel kini ditampilkan sebagai sedang diputar dan di-scrobble ke profilmu. Kamu bisa menjedanya kapan saja dengan <cmd>/lastfm scrobbling</cmd>.",
         "denied": "Kamu membatalkan di {name}, jadi tidak ada yang terhubung. Hubungkan lagi kapan saja kamu siap.",
         "notAllowlisted": "Aplikasi Spotify Bypass masih dalam mode pengembangan, yang hanya mengizinkan akun yang ditambahkan secara manual oleh pemilik untuk terhubung, dan akunmu belum ada di daftar itu. Minta untuk ditambahkan di <support>server dukungan</support>, lalu hubungkan lagi.",
         "noRefreshToken": "{name} tidak memberi Bypass akses jangka panjang, jadi koneksi tidak akan bertahan lebih dari satu jam. Hapus Bypass di <page>{pageName}</page>, lalu hubungkan lagi.",
@@ -64,12 +65,16 @@
       "notConnected": "Belum terhubung",
       "notConfiguredLong": "Belum disiapkan di dashboard ini",
       "connectedAs": "Terhubung sebagai <b>{name}</b>",
+      "connectedPaused": "Terhubung sebagai <b>{name}</b> · scrobbling dijeda",
+      "lastfmBroken": "Last.fm berhenti menerima Bypass untuk <b>{name}</b>. Hubungkan ulang untuk melanjutkan scrobbling.",
       "since": "sejak {date}",
       "disconnect": "Putuskan",
       "notConfigured": "Belum disiapkan",
       "notConfiguredTitle": "{label} belum disiapkan di dashboard ini",
       "connect": "Terhubung",
+      "reconnect": "Hubungkan ulang",
       "confirm": "Putuskan <b>{name}</b>? Bypass akan menghapus akses yang tersimpan, dan <cmd>/library</cmd> tidak akan berfungsi sampai Anda menghubungkannya lagi.",
+      "confirmLastfm": "Putuskan koneksi <b>{name}</b>? Bypass akan menghapus sesi Last.fm yang tersimpan dan menghentikan scrobbling untukmu. Untuk menghapus Bypass di Last.fm juga, gunakan pengaturan Applications di Last.fm.",
       "keep": "Biarkan tetap tertaut"
     },
     "myBots": {
@@ -250,6 +255,14 @@
         "always": {
           "title": "24/7 di voice channel kamu",
           "body": "Aktifkan dengan /247. Bypass tetap bertahan saat sepi dan kembali setelah restart."
+        },
+        "priorityQueue": {
+          "title": "Antrean prioritas",
+          "body": "Hingga 10 lagumu sekaligus diputar sebelum lagu pendengar lain yang sedang menunggu, sesuai urutan saat kamu menambahkannya; sisa playlist panjang akan masuk di akhir. /playnext tetap langsung ke depan."
+        },
+        "biggerQueue": {
+          "title": "Ruang lebih luas",
+          "body": "Isi antrean hingga 1.000 lagu (di server dengan batas 500 lagu atau lebih) dan simpan hingga 500 playlist, masing-masing 1.000 lagu."
         },
         "fullLength": {
           "title": "Lagu utuh tanpa batas",
@@ -818,6 +831,8 @@
         "playnext": "Putar lagu berikutnya, atau mulai pemutaran jika tidak ada yang sedang diputar",
         "playnow": "Putar lagu sekarang juga, melewati lagu yang sedang diputar",
         "radio": "Mulai stasiun tanpa henti dari satu lagu",
+        "station": "Putar stasiun radio internet secara langsung, dicari berdasarkan nama, negara, atau genre",
+        "podcast": "Putar episode terbaru sebuah podcast atau pilih salah satu, lalu antrekan episode berikutnya",
         "charts": "Putar Spotify Top 50 hari ini (hingga 100) atau Viral 50 dari 72 negara mana pun, atau Global",
         "aiPlaylist": "DJ AI: deskripsikan suasana atau acara, lalu dapatkan playlist yang langsung diputar",
         "aiRadio": "DJ AI: radio tanpa henti yang tetap sesuai dengan deskripsimu",
@@ -829,6 +844,8 @@
         "skip": "Lewati lagu yang sedang diputar",
         "jump": "Loncat ke posisi tertentu dalam antrean",
         "voteskip": "Mulai voting untuk melewati lagu yang sedang diputar",
+        "partyVote": "Biarkan voice channel-mu memilih lagu berikutnya, atau tambahkan lagu ke dalam voting",
+        "partyMode": "Mode pesta: setiap lagu membuka voting untuk lagu berikutnya selama 2 orang atau lebih mendengarkan",
         "previous": "Putar lagu sebelumnya dari riwayat",
         "remove": "Hapus satu atau beberapa lagu dari antrean berdasarkan posisi",
         "queuemanageRemoverange": "Hapus rentang lagu dari antrean",
@@ -905,6 +922,7 @@
         "settingsBlacklist": "Blokir, buka blokir, atau tampilkan daftar pengguna yang dilarang memakai bot",
         "settingsLanguage": "Pilih bahasa bot untuk server ini",
         "settingsEmbedcolor": "Warna aksen khusus untuk embed bot",
+        "settingsWeeklycharts": "Posting Top 50 sebuah negara di channel setiap hari Senin",
         "settingsStats": "Statistik musik untuk server ini",
         "settingsReset": "Kembalikan semua pengaturan ke default",
         "premiumLink": "Hubungkan server ini ke akun Patreon kamu",
@@ -1059,7 +1077,7 @@
         },
         "premium": "Tidak diperlukan. Anggota dengan Premium (tingkat Founder atau boost server dukungan) dapat mengantre lagu yang lebih panjang dari batas durasi lagu server.",
         "limits": {
-          "0": "Ukuran antrean: 100 lagu secara default; admin dapat mengatur 1 hingga 1000 dengan `/settings queue`. Antrean yang penuh akan menolak lagu baru, dan playlist hanya mengisi sisa ruang yang ada.",
+          "0": "Ukuran antrean: 500 lagu secara default; admin dapat mengatur 1 hingga 1000 dengan `/settings queue`, dan Founder dapat mengisi antrean hingga 1000 di server dengan batas 500 lagu atau lebih. Antrean yang penuh menolak lagu baru, dan playlist hanya mengisi ruang yang tersisa.",
           "1": "Durasi lagu: tidak ada batas secara default. Saat admin menetapkan batas di dasbor, lagu yang lebih panjang akan ditolak dan playlist akan melewatkannya.",
           "2": "Duplikat: jika Blokir duplikat diaktifkan (`/settings queue`), satu lagu yang sudah diputar atau sedang menunggu akan ditolak. Playlist tidak diperiksa.",
           "3": "Saluran suara: admin dapat membatasi Bypass hanya ke beberapa saluran suara dengan `/settings voicechannels`.",
@@ -2089,7 +2107,7 @@
           },
           "founder": {
             "question": "Fitur premium apa saja yang saya dapatkan sebagai Founder?",
-            "answer": "Founder mendapatkan mode 24/7 agar bot tetap di saluran, lagu yang diputar sampai selesai meskipun server membatasi durasi lagu, keuntungan di setiap server tempat kamu menggunakan Bypass, serta peran Founder di server dukungan."
+            "answer": "Founder mendapatkan mode 24/7 agar bot tetap di channel, audio 256 kbps, antrean prioritas yang memutar hingga 10 lagu mereka sekaligus sebelum lagu pendengar lain yang menunggu, antrean hingga 1.000 lagu di server dengan batas 500 lagu atau lebih, hingga 500 playlist tersimpan, lagu yang diputar sampai selesai meski server membatasi durasi lagu, keuntungan tersebut di setiap server tempat mereka menggunakan Bypass, dan peran Founder di server dukungan."
           },
           "patreon": {
             "question": "Bagaimana cara kerja integrasi Patreon?",
@@ -2255,7 +2273,8 @@
           "description": "Jumlah putar Spotify, pendengar bulanan artis, BPM, kunci nada, penulis, produser, dan konser berikutnya untuk lagu apa pun."
         },
         "premium": {
-          "title": "Fitur Premium"
+          "title": "Fitur Premium",
+          "description": "Founder di Patreon mendapatkan audio 256 kbps, mode 24/7, antrean prioritas, dan tanpa batas durasi lagu."
         }
       }
     },
@@ -2468,6 +2487,9 @@
             "mode247": "Mode 24/7 — bot tetap di channel",
             "quality": "Kualitas audio maksimum (256kbps)",
             "noLimit": "Tanpa batas durasi lagu",
+            "priorityQueue": "Antrean prioritas — hingga 10 lagumu diputar sebelum lagu pendengar lain yang menunggu",
+            "bigQueue": "Antrekan hingga 1.000 lagu (di server dengan batas 500 lagu atau lebih)",
+            "playlists": "Hingga 500 playlist tersimpan",
             "vote": "Voting fitur baru",
             "role": "Role Founder eksklusif",
             "support": "Channel dukungan langsung"
@@ -2814,7 +2836,7 @@
           "premiumStatus": "<b>Status premium:</b> informasi tentang langganan Patreon untuk fitur premium",
           "supportJoin": "<b>Bergabung ke server dukungan:</b> saat Anda masuk ke dasbor, izin Discord “Bergabung ke server atas namamu” memungkinkan kami menambahkan Anda ke server dukungan Bypass sekali saja; kami mencatat bahwa hal itu sudah dilakukan sehingga Anda tidak akan ditambahkan lagi setelah keluar",
           "privateBotTokens": "<b>Token bot pribadi:</b> jika Anda menautkan bot Anda sendiri (Premium), tokennya disimpan terenkripsi dan hanya digunakan untuk menjalankan bot tersebut; memutus tautan akan menghapusnya",
-          "connectedAccounts": "<b>Akun YouTube dan Spotify yang terhubung:</b> hanya jika kamu memilih untuk menghubungkannya; dijelaskan di bagian 7",
+          "connectedAccounts": "<b>Akun YouTube, Spotify, dan Last.fm yang terhubung, serta fitur listen along:</b> hanya jika kamu memilih untuk menghubungkan akun atau meminta bot mengikuti Spotify-mu; dijelaskan di bagian 7",
           "analytics": "<b>Analitik situs web, atribusi undangan, dan masukan:</b> dijelaskan di bagian 8, 9, dan 10",
           "assistant": "<b>Percakapan asisten situs:</b> dijelaskan di bagian 11"
         }
@@ -2837,7 +2859,7 @@
       },
       "retention": {
         "heading": "5. Retensi Data",
-        "body": "Kami menyimpan datamu selama diperlukan untuk menyediakan layanan kami. Riwayat pemutaran disimpan untuk jangka waktu terbatas (biasanya 30 hari). Playlist dan pengaturan buatanmu disimpan sampai kamu menghapusnya atau meminta penghapusan data. Akun YouTube dan Spotify yang terhubung disimpan sampai kamu memutuskannya (bagian 7). Catatan jawaban asisten situs dihapus setelah 30 hari (bagian 11). Jika kamu mengeluarkan bot dari servermu, data khusus server mungkin disimpan hingga 90 hari sebelum dihapus otomatis."
+        "body": "Kami menyimpan datamu selama diperlukan untuk menyediakan layanan kami. Riwayat pemutaran disimpan untuk jangka waktu terbatas (biasanya 30 hari). Playlist dan pengaturan yang kamu buat disimpan hingga kamu menghapusnya atau meminta penghapusan data. Akun YouTube, Spotify, dan Last.fm yang terhubung disimpan hingga kamu memutuskannya (bagian 7). Catatan jawaban asisten situs dihapus setelah 30 hari (bagian 11). Jika kamu mengeluarkan bot dari servermu, data khusus server dapat disimpan hingga 90 hari sebelum dihapus otomatis."
       },
       "thirdParty": {
         "heading": "6. Layanan Pihak Ketiga",
@@ -2847,6 +2869,7 @@
           "youtube": "<b>YouTube:</b> pemutaran dan pencarian musik",
           "youtubeApi": "<b>YouTube API Services (Google):</b> membaca playlist milikmu saat kamu menghubungkan akun YouTube (bagian 7)",
           "spotify": "<b>Spotify:</b> pencarian musik dan impor playlist",
+          "lastfm": "<b>Last.fm:</b> scrobbling lagu yang kamu dengarkan, saat kamu menautkan akunmu (bagian 7)",
           "soundcloud": "<b>SoundCloud:</b> pemutaran musik",
           "patreon": "<b>Patreon:</b> pengelolaan langganan premium",
           "lyrics": "<b>Penyedia lirik:</b> lirik dan informasi lagu",
@@ -2857,8 +2880,8 @@
         "outro": "Layanan-layanan ini memiliki kebijakan privasi sendiri, dan kami menyarankan Anda untuk meninjaunya."
       },
       "connected": {
-        "heading": "7. Akun Musik Terhubung (YouTube dan Spotify)",
-        "intro": "Menghubungkan akun bersifat opsional. Di dasbor, pada Profil → Koneksi, kamu bisa masuk dengan akun YouTube (Google) atau Spotify agar perintah <code>/library</code> bisa memutar atau mengimpor playlist dan lagu yang kamu sukai. Tidak ada yang terjadi di bagian ini kecuali kamu menghubungkan akun.",
+        "heading": "7. Akun Terhubung (YouTube, Spotify, Last.fm) dan Listen Along",
+        "intro": "Menghubungkan akun bersifat opsional. Di dashboard, pada Profil → Koneksi, kamu dapat masuk dengan akun YouTube (Google) atau Spotify agar perintah <code>/library</code> dapat memutar atau mengimpor playlist dan lagu yang kamu sukai, atau menautkan Last.fm agar lagu yang kamu dengarkan di-scrobble. Tidak ada yang terjadi di bagian ini kecuali kamu menghubungkan akun atau menggunakan <code>/follow</code>.",
         "youtube": "<b>YouTube (Google).</b> Kami meminta satu izin dari Google, <code>youtube.readonly</code> (“Lihat akun YouTube kamu”). Kami hanya menggunakannya untuk:",
         "youtubeItems": {
           "channel": "membaca nama, ID, dan foto kanalmu, untuk menunjukkan akun mana yang terhubung;",
@@ -2870,7 +2893,9 @@
         "never": "<b>Yang tidak pernah kami lakukan.</b> Kami tidak menjual data ini, tidak menggunakannya untuk iklan, tidak membagikannya kepada siapa pun, dan tidak menggunakannya untuk melatih model AI. Tidak ada yang membacanya, kecuali saat kamu memintanya untuk dukungan, atau bila diwajibkan oleh hukum atau demi keamanan layanan.",
         "disconnect": "<b>Memutuskan koneksi.</b> Profil → Koneksi → Putuskan langsung menghapus token dan detail akun yang tersimpan. Untuk YouTube, ini juga mencabut akses Bypass di Google. Kamu juga bisa mencabut akses sendiri di <google>Izin Akun Google</google> atau halaman Aplikasi <spotify>Spotify</spotify>.",
         "googlePolicy": "Penggunaan dan pengalihan informasi yang diterima dari API Google oleh Bypass ke aplikasi lain akan mematuhi <policy>Kebijakan Data Pengguna Layanan API Google</policy>, termasuk persyaratan Penggunaan Terbatas.",
-        "youtubeTerms": "Bypass menggunakan YouTube API Services. Dengan menghubungkan akun YouTube kamu, kamu juga menyetujui <terms>Persyaratan Layanan YouTube</terms>, dan Google menangani datamu sesuai <privacy>Kebijakan Privasi Google</privacy>."
+        "youtubeTerms": "Bypass menggunakan YouTube API Services. Dengan menghubungkan akun YouTube kamu, kamu juga menyetujui <terms>Persyaratan Layanan YouTube</terms>, dan Google menangani datamu sesuai <privacy>Kebijakan Privasi Google</privacy>.",
+        "lastfm": "<b>Last.fm.</b> Saat kamu menautkan Last.fm (Profil → Koneksi, atau <code>/lastfm link</code>), Last.fm memberi Bypass kunci sesi untuk akunmu. Kami menyimpannya bersama ID pengguna Discord dan nama pengguna Last.fm-mu, dienkripsi dengan AES-256-GCM, dan hanya menggunakannya untuk mengirim ke Last.fm lagu yang kamu dengarkan dengan Bypass di voice channel: lagu yang sedang diputar (“now playing”) dan, setelah setengah lagu atau 4 menit terputar, scrobble dengan artis, judul, album jika diketahui, durasi, dan waktu mulai. Tidak ada yang dikirim saat scrobbling dijeda (<code>/lastfm scrobbling</code>), saat kamu di-deafen, atau untuk siaran langsung. Jika Last.fm berhenti menerima kunci tersebut, kami menandai tautan sebagai rusak dan memberitahumu sekali lewat pesan langsung. <code>/lastfm unlink</code> atau Putuskan koneksi langsung menghapus kunci sesi; kamu juga dapat menghapus Bypass di <lastfm>halaman Applications</lastfm> Last.fm. Last.fm menyimpan scrobble-mu sesuai <lastfmPolicy>kebijakan privasinya</lastfmPolicy> sendiri.",
+        "listenAlong": "<b>Listen along (status Spotify-mu).</b> <code>/follow start</code> membuat bot Bypass membaca status Discord-mu untuk melihat lagu apa yang sedang diputar Spotify-mu, sehingga bot dapat memutar lagu yang sama di voice channel-mu. Fitur ini hanya mengikuti anggota yang menjalankan perintah, bukan orang lain. Selama follow berjalan, bot hanya membaca judul lagu, artis, album, sampul, durasi, dan posisi dari statusmu, tidak ada yang lain; fitur ini berhenti saat kamu menjalankan <code>/follow stop</code>, meninggalkan voice channel, atau berhenti mendengarkan selama dua menit, dan tidak menyimpan status tersebut. Lagu yang diputar dihitung dalam riwayat pemutaran server seperti lagu lainnya. Untuk membaca status, Discord mengirim pembaruan status anggota server ke bot tersebut; bot membuang semuanya sekaligus, kecuali status anggota yang sedang mendengarkan Spotify (hanya disimpan di memori dan diganti setiap status baru, sehingga follow dapat dimulai saat lagu sudah diputar) dan status anggota yang diikuti."
       },
       "cookies": {
         "heading": "8. Analitik Situs Web dan Cookie",

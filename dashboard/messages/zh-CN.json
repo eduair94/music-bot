@@ -40,6 +40,7 @@
       "theProvider": "该服务提供方",
       "notice": {
         "connected": "{name} 已连接。在任意添加了 Bypass 的服务器中使用 <cmd>/library</cmd>，即可播放你的歌单和喜欢的歌曲。",
+        "connectedLastfm": "Last.fm 已连接。你在语音频道中用 Bypass 播放的歌曲会显示为正在播放，并同步到你的 Last.fm 个人资料。随时可以用 <cmd>/lastfm scrobbling</cmd> 暂停同步。",
         "denied": "你在 {name} 的授权页面取消了操作，因此没有完成连接。准备好后可以随时重新连接。",
         "notAllowlisted": "Bypass 的 Spotify 应用仍处于开发者模式，Spotify 只允许所有者手动添加的账号进行连接，而你的账号尚未在名单中。请前往 <support>支持服务器</support> 申请加入，然后重新连接。",
         "noRefreshToken": "{name} 未授予 Bypass 长期访问权限，因此连接无法在一小时后继续保持。请前往 <page>{pageName}</page> 移除 Bypass，然后重新连接。",
@@ -64,12 +65,16 @@
       "notConnected": "未连接",
       "notConfiguredLong": "此控制台尚未配置",
       "connectedAs": "已连接为 <b>{name}</b>",
+      "connectedPaused": "已以 <b>{name}</b> 连接 · 同步已暂停",
+      "lastfmBroken": "Last.fm 已不再接受 <b>{name}</b> 的 Bypass 授权。请重新连接以恢复同步。",
       "since": "自 {date} 起",
       "disconnect": "断开连接",
       "notConfigured": "未配置",
       "notConfiguredTitle": "此控制台尚未配置 {label}",
       "connect": "连接",
+      "reconnect": "重新连接",
       "confirm": "断开 <b>{name}</b> 的连接?Bypass 将删除已保存的授权,<cmd>/library</cmd> 将无法使用,直到你重新连接。",
+      "confirmLastfm": "断开 <b>{name}</b> 的连接？Bypass 将删除已保存的 Last.fm 会话，并停止为你同步。如需同时在 Last.fm 上移除 Bypass，请前往 Last.fm 的“应用程序”设置。",
       "keep": "保留"
     },
     "myBots": {
@@ -250,6 +255,14 @@
         "always": {
           "title": "语音频道全天候在线",
           "body": "使用 /247 开启。即使长时间无人点歌，Bypass 也会保持在线，并在重启后自动回到频道。"
+        },
+        "priorityQueue": {
+          "title": "优先队列",
+          "body": "你添加的歌曲最多有 10 首会优先于其他听众正在等待的歌曲播放，按你添加的顺序排列；长歌单的其余部分会排到末尾。/playnext 仍可将歌曲插到最前面。"
+        },
+        "biggerQueue": {
+          "title": "更大的容量",
+          "body": "在上限为 500 首或以上的服务器中，队列可容纳多达 1,000 首歌曲；你最多可保存 500 个歌单，每个歌单最多 1,000 首歌曲。"
         },
         "fullLength": {
           "title": "完整长度的歌曲",
@@ -818,6 +831,8 @@
         "playnext": "将一首歌曲插入下一首播放;若当前没有播放内容则直接开始播放",
         "playnow": "立即播放一首歌曲,跳过当前歌曲",
         "radio": "从一首歌曲开始一个无限电台",
+        "station": "按名称、国家或流派查找并实时播放网络电台",
+        "podcast": "播放播客的最新一集或选择一集，并将其后的剧集加入队列",
         "charts": "播放今日 Spotify 热门 50 首（最多 100 首）或 72 个国家/地区的 Viral 50，或全球榜单",
         "aiPlaylist": "AI DJ：描述心情或场合，即可获得一份立即开始播放的播放列表",
         "aiRadio": "AI DJ：无尽电台，内容始终符合你的描述",
@@ -829,6 +844,8 @@
         "skip": "跳过当前歌曲",
         "jump": "跳转到队列中的某个位置",
         "voteskip": "发起投票以跳过当前歌曲",
+        "partyVote": "让语音频道投票决定下一首歌，或将一首歌加入投票",
+        "partyMode": "派对模式：当有 2 人或以上收听时，每首歌都会开启一次下一首的投票",
         "previous": "从历史记录中播放上一首歌曲",
         "remove": "按位置从队列中移除一首或多首歌曲",
         "queuemanageRemoverange": "从队列中移除一段范围内的歌曲",
@@ -905,6 +922,7 @@
         "settingsBlacklist": "屏蔽、解除屏蔽或列出被禁止使用机器人的用户",
         "settingsLanguage": "为此服务器选择机器人语言",
         "settingsEmbedcolor": "机器人嵌入消息的自定义强调色",
+        "settingsWeeklycharts": "每周一在频道中发布某个国家的 Top 50 榜单",
         "settingsStats": "此服务器的音乐统计数据",
         "settingsReset": "将所有设置重置为默认值",
         "premiumLink": "将此服务器关联到你的 Patreon 账户",
@@ -1059,7 +1077,7 @@
         },
         "premium": "无需付费。拥有 Premium（创始人等级或支持服务器助力）的成员，可以将时长超出服务器歌曲时长限制的歌曲加入队列。",
         "limits": {
-          "0": "队列大小：默认为 100 首歌曲；管理员可使用 `/settings queue` 将其设置为 1 到 1000 首。队列已满时将拒绝新歌曲，播放列表只会填充剩余的空位。",
+          "0": "队列容量：默认为 500 首歌曲；管理员可通过 `/settings queue` 设置为 1 至 1000 首，在上限为 500 首或以上的服务器中，Founder 可将队列填至 1000 首。队列已满时将拒绝新歌曲，歌单只会填入剩余的空位。",
           "1": "歌曲时长：默认不限制。管理员在仪表盘中设置时长上限后，超过上限的歌曲将被拒绝，播放列表也会跳过这些歌曲。",
           "2": "重复歌曲：开启 `/settings queue` 中的“阻止重复”后，正在播放或在等待中的单首歌曲将被拒绝。播放列表不做此检查。",
           "3": "语音频道：管理员可以使用 `/settings voicechannels` 将 Bypass 限制在指定的语音频道中。",
@@ -2089,7 +2107,7 @@
           },
           "founder": {
             "question": "作为 Founder，我能获得哪些高级功能？",
-            "answer": "Founder 可享受 24/7 模式，让机器人持续留在语音频道；即使服务器限制了歌曲时长，歌曲也能完整播放；在其使用 Bypass 的每个服务器中享有相应特权；并可获得支持服务器中的 Founder 身份组。"
+            "answer": "Founder 可享受 24/7 模式，使机器人持续留在频道中；256 kbps 音频；优先队列，其成员的歌曲最多 10 首会优先于其他听众正在等待的歌曲播放；在上限为 500 首或以上的服务器中，队列最多可容纳 1,000 首歌曲；最多 500 个已保存的歌单；即使服务器限制了歌曲时长，歌曲也能播放到结束；在其使用 Bypass 的每个服务器中享有这些权益；并在支持服务器中获得 Founders 身份组。"
           },
           "patreon": {
             "question": "Patreon 集成是如何工作的？",
@@ -2255,7 +2273,8 @@
           "description": "任意歌曲的 Spotify 播放量、艺人月听众数、BPM、调性、词曲作者、制作人以及下一场演出信息。"
         },
         "premium": {
-          "title": "高级功能"
+          "title": "高级功能",
+          "description": "在 Patreon 成为 Founder 可享受 256 kbps 音频、24/7 模式、优先队列，并且没有歌曲时长限制。"
         }
       }
     },
@@ -2468,6 +2487,9 @@
             "mode247": "24/7 模式 — 机器人常驻语音频道",
             "quality": "最高音频质量（256kbps）",
             "noLimit": "无歌曲时长限制",
+            "priorityQueue": "优先队列 — 你的最多 10 首歌曲会优先于其他听众正在等待的歌曲播放",
+            "bigQueue": "队列最多可容纳 1,000 首歌曲（在上限为 500 首或以上的服务器中）",
+            "playlists": "最多 500 个已保存的歌单",
             "vote": "为新功能投票",
             "role": "专属创始人身份组",
             "support": "直达的支持频道"
@@ -2814,7 +2836,7 @@
           "premiumStatus": "<b>高级会员状态：</b>与 Patreon 订阅相关的高级功能信息",
           "supportJoin": "<b>加入支持服务器：</b>当您登录控制面板时，Discord 的“为您加入服务器”权限允许我们将您一次性添加到 Bypass 支持服务器；我们会记录此操作，因此您退出后我们绝不会再次添加您",
           "privateBotTokens": "<b>私有机器人令牌：</b>如果您绑定了自己的机器人（高级会员），其令牌将加密存储，且仅用于运行该机器人；解除绑定即会删除",
-          "connectedAccounts": "<b>已关联的 YouTube 和 Spotify 账户：</b>仅当你选择关联时收集；详见第 7 节",
+          "connectedAccounts": "<b>已连接的 YouTube、Spotify 和 Last.fm 账户，以及一起听：</b>仅当你选择连接账户或让机器人跟随你的 Spotify 播放时；详见第 7 节",
           "analytics": "<b>网站分析、邀请来源归因和反馈：</b>详见第 8、9 和 10 节",
           "assistant": "<b>网站助手对话：</b>详见第 11 节"
         }
@@ -2837,7 +2859,7 @@
       },
       "retention": {
         "heading": "5. 数据保留",
-        "body": "我们会在提供服务所必需的期限内保留你的数据。播放历史记录的保留期有限（通常为 30 天）。用户创建的播放列表和设置将一直保留，直至你将其删除或申请删除数据。已关联的 YouTube 和 Spotify 账户将保留至你取消关联为止（第 7 节）。网站助手回答的记录将在 30 天后删除（第 11 节）。如果你将机器人移出服务器，与该服务器相关的数据可能会保留最多 90 天，之后自动删除。"
+        "body": "我们会在提供服务所必需的期间内保留你的数据。播放历史仅保留有限时间（通常为 30 天）。用户创建的歌单和设置将保留至你删除或请求删除数据为止。已连接的 YouTube、Spotify 和 Last.fm 账户将保留至你断开连接为止（第 7 节）。网站助手的回答记录将在 30 天后删除（第 11 节）。如果你将机器人移出服务器，服务器相关数据可能会在最多 90 天后自动删除。"
       },
       "thirdParty": {
         "heading": "6. 第三方服务",
@@ -2847,6 +2869,7 @@
           "youtube": "<b>YouTube：</b>音乐播放与搜索",
           "youtubeApi": "<b>YouTube API 服务（Google）：</b>在你关联 YouTube 账户时读取你自己的播放列表（第 7 节）",
           "spotify": "<b>Spotify：</b>音乐搜索与播放列表导入",
+          "lastfm": "<b>Last.fm：</b>当你关联账户时，同步你所听的歌曲（第 7 节）",
           "soundcloud": "<b>SoundCloud：</b>音乐播放",
           "patreon": "<b>Patreon：</b>高级订阅管理",
           "lyrics": "<b>歌词提供方：</b>歌词与歌曲信息",
@@ -2857,8 +2880,8 @@
         "outro": "这些服务有各自的隐私政策，我们建议您进行查阅。"
       },
       "connected": {
-        "heading": "7. 已关联的音乐账户（YouTube 和 Spotify）",
-        "intro": "关联账户是可选的。在控制面板的“个人资料 → 连接”中，你可以使用 YouTube（Google）或 Spotify 账户登录，以便 <code>/library</code> 命令播放或导入你自己的播放列表和喜欢的歌曲。除非你关联了账户，本节所述内容均不会发生。",
+        "heading": "7. 已连接的账户（YouTube、Spotify、Last.fm）与一起听",
+        "intro": "连接账户是可选的。在仪表板的“个人资料 → 连接”中，你可以使用 YouTube（Google）或 Spotify 账户登录，以便 <code>/library</code> 命令播放或导入你自己的歌单和喜欢的歌曲；也可以关联 Last.fm，以便同步你所听的歌曲。除非你连接账户或使用 <code>/follow</code>，否则本节所述内容均不会发生。",
         "youtube": "<b>YouTube（Google）。</b>我们向 Google 申请一项权限，即 <code>youtube.readonly</code>（“查看你的 YouTube 账户”）。我们仅将其用于：",
         "youtubeItems": {
           "channel": "读取你频道的名称、ID 和头像，以显示已关联的账户；",
@@ -2870,7 +2893,9 @@
         "never": "<b>我们绝不会做的事。</b>我们不会出售这些数据，不会将其用于广告，不会与任何其他方共享，也不会用于训练 AI 模型。除非你为获得支持而请求我们查看，或法律或服务安全要求，否则无人会查阅这些数据。",
         "disconnect": "<b>取消关联。</b>“个人资料 → 连接 → 断开连接”会立即删除已存储的令牌和账户信息。对于 YouTube，还会在 Google 处撤销 Bypass 的访问权限。你也可以自行前往 <google>Google 账户权限</google> 或 <spotify>Spotify 应用页面</spotify> 移除访问权限。",
         "googlePolicy": "Bypass 对从 Google API 接收的信息的使用，以及向任何其他应用的转移，均将遵守 <policy>Google API 服务用户数据政策</policy>，包括其中的“有限使用”要求。",
-        "youtubeTerms": "Bypass 使用 YouTube API 服务。关联你的 YouTube 账户即表示你同时同意 <terms>YouTube 服务条款</terms>，Google 将依据 <privacy>Google 隐私政策</privacy> 处理你的数据。"
+        "youtubeTerms": "Bypass 使用 YouTube API 服务。关联你的 YouTube 账户即表示你同时同意 <terms>YouTube 服务条款</terms>，Google 将依据 <privacy>Google 隐私政策</privacy> 处理你的数据。",
+        "lastfm": "<b>Last.fm。</b>当你关联 Last.fm（“个人资料 → 连接”，或 <code>/lastfm link</code>）时，Last.fm 会为 Bypass 提供你账户的会话密钥。我们会将其与你的 Discord 用户 ID 及 Last.fm 用户名一并存储，并使用 AES-256-GCM 加密，仅用于在你于语音频道中使用 Bypass 播放歌曲时向 Last.fm 发送相关信息：正在播放的歌曲（“正在播放”），以及在播放了该歌曲的一半或 4 分钟后，发送其艺术家、标题、（已知时）专辑、时长和开始时间的同步记录。在同步暂停（<code>/lastfm scrobbling</code>）期间、你被拒听期间或播放直播时，不会发送任何内容。如果 Last.fm 不再接受该密钥，我们会将该关联标记为失效，并通过私信告知你一次。<code>/lastfm unlink</code> 或断开连接会立即删除会话密钥；你也可以前往 Last.fm 的<lastfm>应用程序页面</lastfm>移除 Bypass。Last.fm 会依照其自身的<lastfmPolicy>隐私政策</lastfmPolicy>保存你的同步记录。",
+        "listenAlong": "<b>一起听（你的 Spotify 状态）。</b><code>/follow start</code> 会让一个 Bypass 机器人读取你的 Discord 状态，以查看你的 Spotify 正在播放哪首歌，从而在你的语音频道中播放同一首歌。它只跟随运行该命令的成员，绝不跟随其他任何人。跟随期间，它仅从你的状态中读取歌曲的标题、艺术家、专辑、封面、时长和播放进度，不读取其他任何内容；当你运行 <code>/follow stop</code>、离开语音频道或停止收听达两分钟时即会停止，且不会存储这些状态信息。它播放的歌曲会和其他歌曲一样计入服务器的播放历史。为了读取状态，Discord 会向该机器人发送服务器成员的状态更新；机器人会立即丢弃全部更新，但以下除外：正在收听 Spotify 的成员的更新（仅保存在内存中，并被每次新状态替换，因此跟随可以在歌曲已经播放时开始），以及被跟随成员的更新。"
       },
       "cookies": {
         "heading": "8. 网站分析与 Cookie",

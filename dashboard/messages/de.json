@@ -40,6 +40,7 @@
       "theProvider": "dem Anbieter",
       "notice": {
         "connected": "{name} ist verbunden. Nutze <cmd>/library</cmd> auf jedem Server mit Bypass, um deine Playlists und gelikten Songs abzuspielen.",
+        "connectedLastfm": "Last.fm ist verbunden. Songs, die du über Bypass in einem Sprachkanal hörst, werden jetzt als „Wird gerade gespielt“ angezeigt und in dein Profil gescrobbelt. Du kannst das jederzeit mit <cmd>/lastfm scrobbling</cmd> pausieren.",
         "denied": "Du hast bei {name} abgebrochen, daher wurde nichts verbunden. Verbinde es erneut, wenn du bereit bist.",
         "notAllowlisted": "Die Spotify-App von Bypass befindet sich noch im Entwicklungsmodus. Dort kann Spotify nur Konten verbinden, die der Eigentümer manuell hinzugefügt hat, und dein Konto steht noch nicht auf dieser Liste. Frag im <support>Support-Server</support> nach, ob du hinzugefügt wirst, und verbinde dann erneut.",
         "noRefreshToken": "{name} hat Bypass keinen dauerhaften Zugriff gewährt, daher würde die Verbindung nach einer Stunde ablaufen. Entferne Bypass auf <page>{pageName}</page> und verbinde dann erneut.",
@@ -64,12 +65,16 @@
       "notConnected": "Nicht verbunden",
       "notConfiguredLong": "Auf diesem Dashboard noch nicht eingerichtet",
       "connectedAs": "Verbunden als <b>{name}</b>",
+      "connectedPaused": "Verbunden als <b>{name}</b> · Scrobbeln pausiert",
+      "lastfmBroken": "Last.fm akzeptiert Bypass für <b>{name}</b> nicht mehr. Verbinde dich erneut, um wieder zu scrobbeln.",
       "since": "seit {date}",
       "disconnect": "Trennen",
       "notConfigured": "Nicht eingerichtet",
       "notConfiguredTitle": "{label} ist auf diesem Dashboard noch nicht eingerichtet",
       "connect": "Verbinden",
+      "reconnect": "Erneut verbinden",
       "confirm": "<b>{name}</b> wirklich trennen? Bypass löscht den gespeicherten Zugriff, und <cmd>/library</cmd> funktioniert erst wieder, wenn du neu verbindest.",
+      "confirmLastfm": "<b>{name}</b> trennen? Bypass löscht die gespeicherte Last.fm-Sitzung und hört auf, für dich zu scrobbeln. Um Bypass auch bei Last.fm zu entfernen, nutze die Einstellungen unter Anwendungen bei Last.fm.",
       "keep": "Behalten"
     },
     "myBots": {
@@ -250,6 +255,14 @@
         "always": {
           "title": "24/7 in deinem Sprachkanal",
           "body": "Aktiviere es mit /247. Bypass bleibt auch in ruhigen Phasen da und kehrt nach einem Neustart zurück."
+        },
+        "priorityQueue": {
+          "title": "Prioritätswarteschlange",
+          "body": "Bis zu 10 deiner Songs gleichzeitig werden vor den wartenden Songs anderer Zuhörer abgespielt, in der Reihenfolge, in der du sie hinzugefügt hast; der Rest einer langen Playlist wird am Ende eingereiht. /playnext springt weiterhin nach vorne."
+        },
+        "biggerQueue": {
+          "title": "Mehr Platz",
+          "body": "Fülle eine Warteschlange auf 1.000 Songs (auf Servern, deren Limit bei 500 oder mehr liegt) und speichere bis zu 500 Playlists mit je 1.000 Songs."
         },
         "fullLength": {
           "title": "Songs in voller Länge",
@@ -818,6 +831,8 @@
         "playnext": "Einen Titel als Nächstes abspielen oder die Wiedergabe starten, falls nichts läuft",
         "playnow": "Einen Titel sofort abspielen und den aktuellen überspringen",
         "radio": "Einen endlosen Sender aus einem Song starten",
+        "station": "Spiele einen Internetradiosender live ab, gefunden nach Name, Land oder Genre",
+        "podcast": "Spiele die neueste Folge eines Podcasts ab oder wähle eine aus und reihe die weiteren Folgen danach ein",
         "charts": "Spielt die heutigen Spotify Top 50 (bis zu 100) oder Viral 50 aus einem von 72 Ländern oder Global",
         "aiPlaylist": "KI-DJ: Beschreib eine Stimmung oder einen Anlass und erhalte eine Playlist, die sofort losspielt",
         "aiRadio": "KI-DJ: endloses Radio, das sich an deine Beschreibung hält",
@@ -829,6 +844,8 @@
         "skip": "Den aktuellen Song überspringen",
         "jump": "Zu einer Position in der Warteschlange springen",
         "voteskip": "Eine Abstimmung zum Überspringen des aktuellen Titels starten",
+        "partyVote": "Lass deinen Sprachkanal über den nächsten Song abstimmen oder füge einen Song zur Abstimmung hinzu",
+        "partyMode": "Partymodus: Jeder Song startet eine Abstimmung über den nächsten, solange 2 oder mehr Personen zuhören",
         "previous": "Den vorherigen Titel aus dem Verlauf abspielen",
         "remove": "Einen oder mehrere Songs anhand ihrer Position aus der Warteschlange entfernen",
         "queuemanageRemoverange": "Einen Bereich von Titeln aus der Warteschlange entfernen",
@@ -905,6 +922,7 @@
         "settingsBlacklist": "Sperre, entsperre oder liste Nutzer auf, die vom Bot ausgeschlossen sind",
         "settingsLanguage": "Wähle die Bot-Sprache für diesen Server",
         "settingsEmbedcolor": "Eigene Akzentfarbe für Bot-Embeds",
+        "settingsWeeklycharts": "Poste jeden Montag die Top 50 eines Landes in einem Kanal",
         "settingsStats": "Musikstatistiken für diesen Server",
         "settingsReset": "Setze alle Einstellungen auf den Standard zurück",
         "premiumLink": "Verknüpfe diesen Server mit deinem Patreon-Konto",
@@ -1059,7 +1077,7 @@
         },
         "premium": "Nicht nötig. Mitglieder mit Premium (die Founder-Stufe oder ein Server-Boost für den Support-Server) können Songs in die Warteschlange setzen, die länger sind als das Längenlimit des Servers.",
         "limits": {
-          "0": "Warteschlangengröße: standardmäßig 100 Songs; Admins können mit `/settings queue` 1 bis 1000 festlegen. Eine volle Warteschlange lehnt neue Songs ab, und eine Playlist füllt nur den verbleibenden Platz.",
+          "0": "Warteschlangengröße: standardmäßig 500 Songs; Admins können mit `/settings queue` 1 bis 1000 festlegen, und Founder können eine Warteschlange auf 1000 füllen, wo das Limit bei 500 oder mehr liegt. Eine volle Warteschlange nimmt keine neuen Songs mehr an, und eine Playlist füllt nur den verbleibenden Platz.",
           "1": "Songlänge: standardmäßig ohne Limit. Setzt ein Admin im Dashboard eines, werden längere Songs abgelehnt und Playlists lassen sie aus.",
           "2": "Duplikate: Ist „Duplikate blockieren“ aktiv (`/settings queue`), wird ein einzelner Song abgelehnt, der bereits läuft oder wartet. Playlists werden nicht geprüft.",
           "3": "Sprachkanäle: Admins können Bypass mit `/settings voicechannels` auf bestimmte Sprachkanäle beschränken.",
@@ -2089,7 +2107,7 @@
           },
           "founder": {
             "question": "Welche Premium-Funktionen bekomme ich als Founder?",
-            "answer": "Founder erhalten den 24/7-Modus, damit der Bot im Kanal bleibt, Songs, die bis zum Ende laufen, auch wenn ein Server die Songlänge begrenzt, die Vorteile auf jedem Server, auf dem du Bypass nutzt, und die Founder-Rolle auf dem Support-Server."
+            "answer": "Founder erhalten den 24/7-Modus, damit der Bot im Kanal bleibt, Audio mit 256 kbps, eine Prioritätswarteschlange, die bis zu 10 ihrer Songs gleichzeitig vor den wartenden Songs anderer Zuhörer abspielt, eine Warteschlange mit bis zu 1.000 Songs auf Servern, deren Limit bei 500 oder mehr liegt, bis zu 500 gespeicherte Playlists, Songs, die bis zum Ende abgespielt werden, selbst wenn ein Server die Songlänge begrenzt, die Vorteile auf jedem Server, auf dem sie Bypass nutzen, und die Founder-Rolle im Support-Server."
           },
           "patreon": {
             "question": "Wie funktioniert die Patreon-Anbindung?",
@@ -2255,7 +2273,8 @@
           "description": "Spotify-Wiedergaben, monatliche Hörer des Künstlers, BPM, Tonart, Texter, Produzenten und das nächste Konzert für jeden Song."
         },
         "premium": {
-          "title": "Premium-Funktionen"
+          "title": "Premium-Funktionen",
+          "description": "Founder auf Patreon erhalten Audio mit 256 kbps, den 24/7-Modus, eine Prioritätswarteschlange und keine Begrenzung der Songlänge."
         }
       }
     },
@@ -2468,6 +2487,9 @@
             "mode247": "24/7-Modus — Bot bleibt im Kanal",
             "quality": "Maximale Audioqualität (256 kbps)",
             "noLimit": "Keine Begrenzung der Songlänge",
+            "priorityQueue": "Prioritätswarteschlange — bis zu 10 deiner Songs werden vor den wartenden Songs anderer Zuhörer abgespielt",
+            "bigQueue": "Warteschlange mit bis zu 1.000 Songs (auf Servern, deren Limit bei 500 oder mehr liegt)",
+            "playlists": "Bis zu 500 gespeicherte Playlists",
             "vote": "Über neue Funktionen abstimmen",
             "role": "Exklusive Gründer-Rolle",
             "support": "Direkter Support-Kanal"
@@ -2814,7 +2836,7 @@
           "premiumStatus": "<b>Premium-Status:</b> Informationen zu Patreon-Abos für Premium-Funktionen",
           "supportJoin": "<b>Beitritt zum Support-Server:</b> Wenn du dich im Dashboard anmeldest, erlaubt uns die Discord-Berechtigung „Servern für dich beitreten“, dich einmalig zum Bypass-Support-Server hinzuzufügen. Wir speichern, dass dies geschehen ist, damit wir dich nach einem Austritt nie erneut hinzufügen",
           "privateBotTokens": "<b>Private Bot-Tokens:</b> Wenn du deinen eigenen Bot (Premium) verknüpfst, wird sein Token verschlüsselt gespeichert und ausschließlich zum Betrieb dieses Bots verwendet. Beim Entfernen der Verknüpfung wird es gelöscht",
-          "connectedAccounts": "<b>Verbundene YouTube- und Spotify-Konten:</b> nur, wenn du eines verbindest; beschrieben in Abschnitt 7",
+          "connectedAccounts": "<b>Verbundene YouTube-, Spotify- und Last.fm-Konten sowie Listen Along:</b> nur wenn du eines verbindest oder einen Bot dein Spotify mitverfolgen lässt; beschrieben in Abschnitt 7",
           "analytics": "<b>Website-Analyse, Einladungszuordnung und Feedback:</b> beschrieben in den Abschnitten 8, 9 und 10",
           "assistant": "<b>Gespräche mit dem Website-Assistenten:</b> beschrieben in Abschnitt 11"
         }
@@ -2837,7 +2859,7 @@
       },
       "retention": {
         "heading": "5. Speicherdauer",
-        "body": "Wir speichern deine Daten so lange, wie es für unsere Dienste nötig ist. Der Wiedergabeverlauf wird für einen begrenzten Zeitraum gespeichert (in der Regel 30 Tage). Von dir erstellte Playlists und Einstellungen bleiben erhalten, bis du sie löschst oder die Löschung deiner Daten beantragst. Verbundene YouTube- und Spotify-Konten bleiben gespeichert, bis du sie trennst (Abschnitt 7). Aufzeichnungen der Antworten des Website-Assistenten werden nach 30 Tagen gelöscht (Abschnitt 11). Wenn du den Bot von deinem Server entfernst, können serverspezifische Daten bis zu 90 Tage vor der automatischen Löschung aufbewahrt werden."
+        "body": "Wir speichern deine Daten so lange, wie es zur Bereitstellung unserer Dienste nötig ist. Der Wiedergabeverlauf wird für einen begrenzten Zeitraum aufbewahrt (in der Regel 30 Tage). Von dir erstellte Playlists und Einstellungen werden aufbewahrt, bis du sie löschst oder die Löschung deiner Daten beantragst. Verbundene YouTube-, Spotify- und Last.fm-Konten bleiben erhalten, bis du sie trennst (Abschnitt 7). Protokolle der Antworten des Website-Assistenten werden nach 30 Tagen gelöscht (Abschnitt 11). Wenn du den Bot von deinem Server entfernst, können serverspezifische Daten bis zu 90 Tage vor der automatischen Löschung aufbewahrt werden."
       },
       "thirdParty": {
         "heading": "6. Drittanbieter-Dienste",
@@ -2847,6 +2869,7 @@
           "youtube": "<b>YouTube:</b> Musikwiedergabe und Suche",
           "youtubeApi": "<b>YouTube API Services (Google):</b> Lesen deiner eigenen Playlists, wenn du dein YouTube-Konto verbindest (Abschnitt 7)",
           "spotify": "<b>Spotify:</b> Musiksuche und Import von Playlists",
+          "lastfm": "<b>Last.fm:</b> Scrobbeln der Songs, die du hörst, wenn du dein Konto verknüpfst (Abschnitt 7)",
           "soundcloud": "<b>SoundCloud:</b> Musikwiedergabe",
           "patreon": "<b>Patreon:</b> Verwaltung der Premium-Abos",
           "lyrics": "<b>Liedtext-Anbieter:</b> Liedtexte und Informationen zu Songs",
@@ -2857,8 +2880,8 @@
         "outro": "Diese Dienste haben eigene Datenschutzrichtlinien, die wir dir zur Durchsicht empfehlen."
       },
       "connected": {
-        "heading": "7. Verbundene Musikkonten (YouTube und Spotify)",
-        "intro": "Ein Konto zu verbinden ist optional. Im Dashboard kannst du unter Profil → Verbindungen dich mit deinem YouTube- (Google) oder Spotify-Konto anmelden, damit der Befehl <code>/library</code> deine eigenen Playlists und gelikten Songs abspielen oder importieren kann. In diesem Abschnitt passiert nichts, solange du kein Konto verbindest.",
+        "heading": "7. Verbundene Konten (YouTube, Spotify, Last.fm) und Listen Along",
+        "intro": "Ein Konto zu verbinden ist optional. Im Dashboard unter Profil → Verbindungen kannst du dich mit deinem YouTube-(Google-)oder Spotify-Konto anmelden, damit der Befehl <code>/library</code> deine eigenen Playlists und gelikten Songs abspielen oder importieren kann, oder Last.fm verknüpfen, damit die Songs, die du hörst, gescrobbelt werden. Nichts in diesem Abschnitt geschieht, solange du kein Konto verbindest oder <code>/follow</code> nicht nutzt.",
         "youtube": "<b>YouTube (Google).</b> Wir fordern bei Google eine einzige Berechtigung an, <code>youtube.readonly</code> („YouTube-Konto ansehen“). Wir nutzen sie nur, um:",
         "youtubeItems": {
           "channel": "den Namen, die ID und das Bild deines Kanals zu lesen, damit angezeigt werden kann, welches Konto verbunden ist;",
@@ -2870,7 +2893,9 @@
         "never": "<b>Was wir nie tun.</b> Wir verkaufen diese Daten nicht, nutzen sie nicht für Werbung, geben sie nicht an Dritte weiter und verwenden sie nicht zum Training von KI-Modellen. Niemand liest sie, außer wenn du uns für den Support darum bittest oder wenn Gesetz oder Sicherheit des Dienstes es erfordern.",
         "disconnect": "<b>Trennen.</b> Profil → Verbindungen → Trennen löscht die gespeicherten Tokens und Kontodaten sofort. Bei YouTube widerruft es außerdem den Zugriff von Bypass bei Google. Du kannst den Zugriff auch selbst entfernen unter <google>Berechtigungen im Google-Konto</google> oder auf <spotify>Spotifys Apps-Seite</spotify>.",
         "googlePolicy": "Die Nutzung und Weitergabe von Informationen, die Bypass von Google-APIs erhält, an andere Apps erfolgt gemäß der <policy>Google API Services User Data Policy</policy>, einschließlich der Anforderungen zur eingeschränkten Nutzung.",
-        "youtubeTerms": "Bypass nutzt YouTube API Services. Indem du dein YouTube-Konto verbindest, stimmst du außerdem den <terms>Nutzungsbedingungen von YouTube</terms> zu, und Google verarbeitet deine Daten gemäß der <privacy>Datenschutzerklärung von Google</privacy>."
+        "youtubeTerms": "Bypass nutzt YouTube API Services. Indem du dein YouTube-Konto verbindest, stimmst du außerdem den <terms>Nutzungsbedingungen von YouTube</terms> zu, und Google verarbeitet deine Daten gemäß der <privacy>Datenschutzerklärung von Google</privacy>.",
+        "lastfm": "<b>Last.fm.</b> Wenn du Last.fm verknüpfst (Profil → Verbindungen oder <code>/lastfm link</code>), stellt Last.fm Bypass einen Sitzungsschlüssel für dein Konto aus. Wir speichern ihn zusammen mit deiner Discord-Nutzer-ID und deinem Last.fm-Benutzernamen, verschlüsselt mit AES-256-GCM, und verwenden ihn nur, um Last.fm die Songs zu senden, die du mit Bypass in einem Sprachkanal hörst: den gerade laufenden Song („Wird gerade gespielt“) und, sobald die Hälfte oder 4 Minuten davon abgespielt wurden, einen Scrobble mit Interpret, Titel, Album (falls bekannt), Länge und Startzeit. Nichts wird gesendet, während das Scrobbeln pausiert ist (<code>/lastfm scrobbling</code>), wenn du taub geschaltet bist oder bei Livestreams. Akzeptiert Last.fm den Schlüssel nicht mehr, markieren wir die Verknüpfung als defekt und informieren dich einmalig per Direktnachricht. <code>/lastfm unlink</code> oder Trennen löscht den Sitzungsschlüssel sofort; du kannst Bypass außerdem auf der <lastfm>Seite „Anwendungen“ bei Last.fm</lastfm> entfernen. Last.fm bewahrt deine Scrobbles gemäß seiner eigenen <lastfmPolicy>Datenschutzerklärung</lastfmPolicy> auf.",
+        "listenAlong": "<b>Listen Along (dein Spotify-Status).</b> Mit <code>/follow start</code> liest ein Bypass-Bot deinen Discord-Status, um zu sehen, welchen Song dein Spotify gerade spielt, damit er denselben Song in deinem Sprachkanal abspielen kann. Es wird nur das Mitglied verfolgt, das den Befehl ausgeführt hat, niemand sonst. Während das Verfolgen läuft, liest der Bot aus deinem Status nur Titel, Interpreten, Album, Cover, Länge und Position des Songs und nichts anderes; es stoppt, wenn du <code>/follow stop</code> ausführst, den Sprachkanal verlässt oder zwei Minuten lang nicht mehr zuhörst, und es speichert keinen dieser Statusdaten. Die Songs, die er abspielt, zählen wie alle anderen Songs im Wiedergabeverlauf des Servers. Um Status zu lesen, sendet Discord die Statusaktualisierungen der Servermitglieder an diesen Bot; der Bot verwirft alle davon sofort, außer denen von Mitgliedern, die Spotify hören (nur im Arbeitsspeicher gehalten und bei jedem neuen Status ersetzt, sodass ein Verfolgen mit bereits laufendem Song starten kann) und dem des verfolgten Mitglieds."
       },
       "cookies": {
         "heading": "8. Website-Analyse und Cookies",

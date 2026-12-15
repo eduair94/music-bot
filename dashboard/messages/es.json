@@ -40,6 +40,7 @@
       "theProvider": "el proveedor",
       "notice": {
         "connected": "{name} está conectado. Usa <cmd>/library</cmd> en cualquier servidor con Bypass para reproducir tus listas y canciones con like.",
+        "connectedLastfm": "Last.fm está conectado. Las canciones que escuchas con Bypass en un canal de voz ahora se muestran como reproduciéndose y se registran en tu perfil. Puedes pausarlo en cualquier momento con <cmd>/lastfm scrobbling</cmd>.",
         "denied": "Cancelaste en {name}, así que no se conectó nada. Vuelve a conectar cuando quieras.",
         "notAllowlisted": "La aplicación de Spotify de Bypass sigue en modo desarrollador, en el que Spotify solo permite conectar cuentas que el propietario haya añadido manualmente, y la tuya todavía no está en esa lista. Pide que te añadan en el <support>servidor de soporte</support> y luego vuelve a conectar.",
         "noRefreshToken": "{name} no le dio a Bypass acceso duradero, así que la conexión no sobreviviría a la hora. Elimina Bypass en <page>{pageName}</page> y luego vuelve a conectar.",
@@ -64,12 +65,16 @@
       "notConnected": "No conectado",
       "notConfiguredLong": "Todavía no configurado en este panel",
       "connectedAs": "Conectado como <b>{name}</b>",
+      "connectedPaused": "Conectado como <b>{name}</b> · registro en pausa",
+      "lastfmBroken": "Last.fm dejó de aceptar Bypass para <b>{name}</b>. Vuelve a conectarlo para seguir registrando canciones.",
       "since": "desde {date}",
       "disconnect": "Desconectar",
       "notConfigured": "No configurado",
       "notConfiguredTitle": "{label} todavía no está configurado en este panel",
       "connect": "Conectar",
+      "reconnect": "Volver a conectar",
       "confirm": "¿Desconectar <b>{name}</b>? Bypass borra el acceso guardado y <cmd>/library</cmd> deja de funcionar hasta que vuelvas a conectar.",
+      "confirmLastfm": "¿Desconectar a <b>{name}</b>? Bypass eliminará la sesión guardada de Last.fm y dejará de registrar tus canciones. Para quitar también Bypass en Last.fm, usa la configuración de Aplicaciones de Last.fm.",
       "keep": "Mantenerlo"
     },
     "myBots": {
@@ -250,6 +255,14 @@
         "always": {
           "title": "24/7 en tu canal de voz",
           "body": "Actívalo con /247. Bypass se queda en los momentos tranquilos y vuelve después de un reinicio."
+        },
+        "priorityQueue": {
+          "title": "Cola prioritaria",
+          "body": "Hasta 10 de tus canciones a la vez se reproducen antes que las canciones en espera de otros oyentes, en el orden en que las añadiste; el resto de una lista larga se añade al final. /playnext sigue saltando al frente."
+        },
+        "biggerQueue": {
+          "title": "Espacio para más",
+          "body": "Llena una cola hasta 1.000 canciones (en servidores cuyo límite es 500 o más) y guarda hasta 500 listas de reproducción, de 1.000 canciones cada una."
         },
         "fullLength": {
           "title": "Canciones completas",
@@ -818,6 +831,8 @@
         "playnext": "Reproduce una canción a continuación, o empieza a reproducir si no hay nada puesto",
         "playnow": "Reproduce una canción de inmediato, saltando la actual",
         "radio": "Inicia una radio infinita a partir de una canción",
+        "station": "Reproduce en directo una emisora de radio por internet, buscada por nombre, país o género",
+        "podcast": "Reproduce el último episodio de un podcast o elige uno, y pon en cola los episodios siguientes",
         "charts": "Reproduce el Top 50 de Spotify de hoy (hasta 100) o el Viral 50 de cualquiera de los 72 países, o el Global",
         "aiPlaylist": "DJ con IA: describe un ambiente u ocasión y obtén una playlist que empieza a sonar",
         "aiRadio": "DJ con IA: radio infinita que se ajusta a tu descripción",
@@ -829,6 +844,8 @@
         "skip": "Salta la canción actual",
         "jump": "Salta a una posición de la cola",
         "voteskip": "Inicia una votación para saltar la canción actual",
+        "partyVote": "Deja que tu canal de voz vote la siguiente canción, o añade una canción a la votación",
+        "partyMode": "Modo fiesta: cada canción abre una votación para la siguiente mientras escuchen 2 o más personas",
         "previous": "Reproduce la canción anterior del historial",
         "remove": "Quita una o más canciones de la cola por posición",
         "queuemanageRemoverange": "Quita un rango de canciones de la cola",
@@ -905,6 +922,7 @@
         "settingsBlacklist": "Bloquea, desbloquea o lista los usuarios que no pueden usar el bot",
         "settingsLanguage": "Elige el idioma del bot para este servidor",
         "settingsEmbedcolor": "Color de acento personalizado para los embeds del bot",
+        "settingsWeeklycharts": "Publica cada lunes el Top 50 de un país en un canal",
         "settingsStats": "Estadísticas musicales de este servidor",
         "settingsReset": "Restablece todos los ajustes a sus valores predeterminados",
         "premiumLink": "Vincula este servidor a tu cuenta de Patreon",
@@ -1059,7 +1077,7 @@
         },
         "premium": "No es necesario. Los miembros con Premium (el nivel Founder o un boost del servidor de soporte) pueden poner en cola canciones más largas que el límite de duración de canciones del servidor.",
         "limits": {
-          "0": "Tamaño de la cola: 100 canciones por defecto; los administradores pueden establecer de 1 a 1000 con `/settings queue`. Una cola llena rechaza nuevas canciones, y una lista de reproducción solo ocupa el espacio que queda.",
+          "0": "Tamaño de la cola: 500 canciones por defecto; los administradores pueden fijar de 1 a 1000 con `/settings queue`, y los Founders pueden llenar una cola hasta 1000 donde el límite sea 500 o más. Una cola llena rechaza nuevas canciones, y una lista de reproducción solo ocupa el espacio que quede.",
           "1": "Duración de las canciones: sin límite por defecto. Cuando un administrador establece uno en el panel, las canciones más largas se rechazan y las listas de reproducción las omiten.",
           "2": "Duplicados: con Bloquear duplicados activado (`/settings queue`), se rechaza una canción que ya está sonando o en espera. Las listas de reproducción no se comprueban.",
           "3": "Canales de voz: los administradores pueden restringir Bypass a algunos canales de voz con `/settings voicechannels`.",
@@ -2089,7 +2107,7 @@
           },
           "founder": {
             "question": "¿Qué funciones premium obtengo como Fundador?",
-            "answer": "Los Fundadores obtienen el modo 24/7 para que el bot se quede en el canal, canciones que se reproducen hasta el final aunque un servidor limite su duración, las ventajas en cada servidor donde uses Bypass y el rol de Fundador en el servidor de soporte."
+            "answer": "Los Founders obtienen el modo 24/7 para que el bot se mantenga en el canal, audio de 256 kbps, una cola prioritaria que reproduce hasta 10 de sus canciones a la vez antes que las canciones en espera de otros oyentes, una cola de hasta 1.000 canciones en servidores cuyo límite es 500 o más, hasta 500 listas de reproducción guardadas, canciones que se reproducen completas aunque un servidor limite la duración, las ventajas en cada servidor donde usen Bypass y el rol de Founder en el servidor de soporte."
           },
           "patreon": {
             "question": "¿Cómo funciona la integración con Patreon?",
@@ -2255,7 +2273,8 @@
           "description": "Reproducciones en Spotify, oyentes mensuales del artista, BPM, tonalidad, autores, productores y el próximo concierto de cualquier canción."
         },
         "premium": {
-          "title": "Funciones premium"
+          "title": "Funciones premium",
+          "description": "Los Founders en Patreon obtienen audio de 256 kbps, modo 24/7, cola prioritaria y sin límite de duración de canciones."
         }
       }
     },
@@ -2468,6 +2487,9 @@
             "mode247": "Modo 24/7 — el bot se mantiene en el canal",
             "quality": "Máxima calidad de audio (256 kbps)",
             "noLimit": "Sin límite de duración de canciones",
+            "priorityQueue": "Cola prioritaria: hasta 10 de tus canciones se reproducen antes que las canciones en espera de otros oyentes",
+            "bigQueue": "Pon en cola hasta 1.000 canciones (en servidores cuyo límite es 500 o más)",
+            "playlists": "Hasta 500 listas de reproducción guardadas",
             "vote": "Vota nuevas funciones",
             "role": "Rol exclusivo de Fundador",
             "support": "Canal de soporte directo"
@@ -2814,7 +2836,7 @@
           "premiumStatus": "<b>Estado Premium:</b> información sobre suscripciones de Patreon para las funciones Premium",
           "supportJoin": "<b>Unión al servidor de soporte:</b> cuando inicias sesión en el panel, el permiso «Unirse a servidores por ti» de Discord nos permite añadirte una sola vez al servidor de soporte de Bypass; registramos que lo hicimos para que nunca te volvamos a añadir después de que salgas",
           "privateBotTokens": "<b>Tokens privados de bot:</b> si vinculas tu propio bot (Premium), su token se guarda cifrado y solo se usa para ejecutar ese bot; al desvincularlo, se elimina",
-          "connectedAccounts": "<b>Cuentas de YouTube y Spotify conectadas:</b> solo si decides conectar una; se describe en la sección 7",
+          "connectedAccounts": "<b>Cuentas conectadas de YouTube, Spotify y Last.fm, y escuchar juntos:</b> solo si eliges conectar una o que un bot reproduzca junto con tu Spotify; se describe en la sección 7",
           "analytics": "<b>Analítica del sitio web, atribución de invitaciones y comentarios:</b> se describen en las secciones 8, 9 y 10",
           "assistant": "<b>Conversaciones con el asistente del sitio:</b> se describen en la sección 11"
         }
@@ -2837,7 +2859,7 @@
       },
       "retention": {
         "heading": "5. Conservación de datos",
-        "body": "Conservamos tus datos durante el tiempo necesario para prestar nuestros servicios. El historial de reproducción se conserva durante un periodo limitado (normalmente 30 días). Las listas de reproducción y los ajustes creados por el usuario se conservan hasta que los elimines o solicites la eliminación de datos. Las cuentas de YouTube y Spotify conectadas se mantienen hasta que las desconectes (sección 7). Los registros de las respuestas del asistente del sitio se eliminan después de 30 días (sección 11). Si eliminas el bot de tu servidor, los datos específicos de ese servidor pueden conservarse hasta 90 días antes de su eliminación automática."
+        "body": "Conservamos tus datos durante el tiempo necesario para prestar nuestros servicios. El historial de reproducción se conserva durante un periodo limitado (normalmente 30 días). Las listas de reproducción y los ajustes creados por el usuario se conservan hasta que los elimines o solicites la eliminación de datos. Las cuentas conectadas de YouTube, Spotify y Last.fm se mantienen hasta que las desconectes (sección 7). Los registros de las respuestas del asistente del sitio se eliminan a los 30 días (sección 11). Si quitas el bot de tu servidor, los datos específicos del servidor pueden conservarse hasta 90 días antes de su eliminación automática."
       },
       "thirdParty": {
         "heading": "6. Servicios de terceros",
@@ -2847,6 +2869,7 @@
           "youtube": "<b>YouTube:</b> reproducción y búsqueda de música",
           "youtubeApi": "<b>Servicios de la API de YouTube (Google):</b> lectura de tus propias listas de reproducción cuando conectas tu cuenta de YouTube (sección 7)",
           "spotify": "<b>Spotify:</b> búsqueda de música e importación de listas de reproducción",
+          "lastfm": "<b>Last.fm:</b> registro de las canciones que escuchas, cuando vinculas tu cuenta (sección 7)",
           "soundcloud": "<b>SoundCloud:</b> reproducción de música",
           "patreon": "<b>Patreon:</b> gestión de suscripciones Premium",
           "lyrics": "<b>Proveedores de letras:</b> letras e información de canciones",
@@ -2857,8 +2880,8 @@
         "outro": "Estos servicios tienen sus propias políticas de privacidad, y te recomendamos revisarlas."
       },
       "connected": {
-        "heading": "7. Cuentas musicales conectadas (YouTube y Spotify)",
-        "intro": "Conectar una cuenta es opcional. En el panel, en Perfil → Conexiones, puedes iniciar sesión con tu cuenta de YouTube (Google) o de Spotify para que el comando <code>/library</code> pueda reproducir o importar tus propias listas de reproducción y canciones con me gusta. Nada de esta sección ocurre si no conectas una cuenta.",
+        "heading": "7. Cuentas conectadas (YouTube, Spotify, Last.fm) y escuchar juntos",
+        "intro": "Conectar una cuenta es opcional. En el panel, en Perfil → Conexiones, puedes iniciar sesión con tu cuenta de YouTube (Google) o Spotify para que el comando <code>/library</code> pueda reproducir o importar tus listas de reproducción y canciones que te gustan, o vincular Last.fm para que se registren las canciones que escuchas. Nada de esta sección ocurre a menos que conectes una cuenta o uses <code>/follow</code>.",
         "youtube": "<b>YouTube (Google).</b> Pedimos a Google un único permiso, <code>youtube.readonly</code> («Ver tu cuenta de YouTube»). Lo usamos solo para:",
         "youtubeItems": {
           "channel": "leer el nombre, el ID y la imagen de tu canal, para mostrar qué cuenta está conectada;",
@@ -2870,7 +2893,9 @@
         "never": "<b>Lo que nunca hacemos.</b> No vendemos estos datos, no los usamos para publicidad, no los compartimos con nadie más ni los usamos para entrenar modelos de IA. Nadie los lee, salvo cuando nos lo pides para soporte o cuando la ley o la seguridad del servicio lo requieren.",
         "disconnect": "<b>Desconectar.</b> Perfil → Conexiones → Desconectar elimina de inmediato los tokens almacenados y los datos de la cuenta. En el caso de YouTube, además revoca el acceso de Bypass en Google. También puedes quitar el acceso tú mismo en <google>Permisos de la Cuenta de Google</google> o en la página de <spotify>Aplicaciones de Spotify</spotify>.",
         "googlePolicy": "El uso y la transferencia por parte de Bypass a cualquier otra aplicación de la información recibida de las API de Google se ajustarán a la <policy>Política de datos de usuario de los Servicios de API de Google</policy>, incluidos los requisitos de uso limitado.",
-        "youtubeTerms": "Bypass utiliza los Servicios de la API de YouTube. Al conectar tu cuenta de YouTube también aceptas las <terms>Condiciones del Servicio de YouTube</terms>, y Google trata tus datos según la <privacy>Política de privacidad de Google</privacy>."
+        "youtubeTerms": "Bypass utiliza los Servicios de la API de YouTube. Al conectar tu cuenta de YouTube también aceptas las <terms>Condiciones del Servicio de YouTube</terms>, y Google trata tus datos según la <privacy>Política de privacidad de Google</privacy>.",
+        "lastfm": "<b>Last.fm.</b> Cuando vinculas Last.fm (Perfil → Conexiones, o <code>/lastfm link</code>), Last.fm le da a Bypass una clave de sesión para tu cuenta. La guardamos junto con tu ID de usuario de Discord y tu nombre de usuario de Last.fm, cifrada con AES-256-GCM, y la usamos solo para enviar a Last.fm las canciones que escuchas con Bypass en un canal de voz: la canción que se reproduce («reproduciéndose ahora») y, una vez reproducida la mitad o 4 minutos, un registro con su artista, título, álbum si se conoce, duración y la hora de inicio. No se envía nada mientras el registro está en pausa (<code>/lastfm scrobbling</code>), mientras estás ensordecido o en transmisiones en directo. Si Last.fm deja de aceptar la clave, marcamos el vínculo como roto y te lo comunicamos una vez por mensaje directo. <code>/lastfm unlink</code> o Desconectar elimina la clave de sesión de inmediato; también puedes quitar Bypass en la <lastfm>página de Aplicaciones de Last.fm</lastfm>. Last.fm conserva tus registros según su propia <lastfmPolicy>política de privacidad</lastfmPolicy>.",
+        "listenAlong": "<b>Escuchar juntos (tu estado de Spotify).</b> <code>/follow start</code> hace que un bot de Bypass lea tu estado de Discord para ver qué canción está reproduciendo tu Spotify, de modo que pueda reproducir la misma canción en tu canal de voz. Solo sigue al miembro que ejecutó el comando, nunca a otra persona. Mientras el seguimiento está activo, lee del estado únicamente el título de la canción, los artistas, el álbum, la portada, la duración y la posición, y nada más; se detiene cuando ejecutas <code>/follow stop</code>, sales del canal de voz o dejas de escuchar durante dos minutos, y no guarda nada de ese estado. Las canciones que reproduce cuentan en el historial de reproducción del servidor como cualquier otra. Para leer los estados, Discord envía a ese bot las actualizaciones de estado de los miembros del servidor; el bot descarta todas a la vez, excepto las de los miembros que escuchan Spotify (que se mantienen solo en memoria y se reemplazan con cada nuevo estado, de modo que un seguimiento puede empezar con la canción ya sonando) y las del miembro seguido."
       },
       "cookies": {
         "heading": "8. Analítica del sitio web y cookies",
