@@ -7,6 +7,7 @@ import {
   SlashCommandBuilder
 } from "discord.js";
 import { collectionService, MAX_COLLECTION_TRACKS } from "../services/collection";
+import { collectionLimitRefusal } from "../services/collectionLimits";
 import { ImportError, PLATFORM_NAMES, resolvePlaylist } from "../services/collectionImport";
 import { loadCollection } from "../services/collectionPlayback";
 import { buildCollectionList, buildCollectionView } from "../services/collectionView";
@@ -231,9 +232,8 @@ async function handleCreate(interaction: CachedChatInput, userId: string) {
   const name = interaction.options.getString("name", true).trim();
   const description = interaction.options.getString("description") || undefined;
 
-  if (!(await collectionService.canCreateCollection(userId))) {
-    return interaction.reply(ephemeral(i18n.__("collections.create.limitReached")));
-  }
+  const full = await collectionLimitRefusal(userId, userId);
+  if (full) return interaction.reply(ephemeral(full));
   if (await collectionService.getByName(userId, name)) {
     return interaction.reply(ephemeral(i18n.__mf("collections.create.exists", { name: nameOf(name) })));
   }
@@ -272,9 +272,8 @@ async function handleSave(interaction: CachedChatInput, userId: string) {
 
   // Check limit for new collections
   const existing = await collectionService.getByName(userId, name);
-  if (!existing && !(await collectionService.canCreateCollection(userId))) {
-    return interaction.reply(ephemeral(i18n.__("collections.create.limitReached")));
-  }
+  const full = existing ? null : await collectionLimitRefusal(userId, userId);
+  if (full) return interaction.reply(ephemeral(full));
 
   try {
     const collection = await collectionService.saveQueue(userId, name, queue.tracks.toArray(), queue.currentTrack || undefined);
@@ -300,9 +299,8 @@ async function handleImport(interaction: CachedChatInput, userId: string) {
   const requestedName = interaction.options.getString("name")?.trim() || null;
 
   if (!isHttpUrl(url)) return interaction.reply(ephemeral(`🔗 ${i18n.__("collections.import.invalidUrl")}`));
-  if (!(await collectionService.canCreateCollection(userId))) {
-    return interaction.reply(ephemeral(i18n.__("collections.create.limitReached")));
-  }
+  const full = await collectionLimitRefusal(userId, userId);
+  if (full) return interaction.reply(ephemeral(full));
   if (requestedName && (await collectionService.getByName(userId, requestedName))) {
     return interaction.reply(ephemeral(i18n.__mf("collections.import.exists", { name: nameOf(requestedName) })));
   }
@@ -390,9 +388,8 @@ async function handleClone(interaction: CachedChatInput, userId: string) {
   const shareCode = interaction.options.getString("share_code", true).trim();
   const name = interaction.options.getString("name", true).trim();
 
-  if (!(await collectionService.canCreateCollection(userId))) {
-    return interaction.reply(ephemeral(i18n.__("collections.create.limitReached")));
-  }
+  const full = await collectionLimitRefusal(userId, userId);
+  if (full) return interaction.reply(ephemeral(full));
   if (await collectionService.getByName(userId, name)) {
     return interaction.reply(ephemeral(i18n.__mf("collections.create.exists", { name: nameOf(name) })));
   }

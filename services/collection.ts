@@ -4,14 +4,26 @@ import { Collection, ICollection, ICollectionTrack } from "../models/Collection"
 import { i18n } from "../utils/i18n";
 
 /**
- * Most tracks one collection keeps. The largest queue a server can configure
- * is 1000 songs, so a bigger collection could never be loaded in one go, and
- * the cap keeps each document far below MongoDB's 16 MB limit.
+ * Most tracks one collection keeps, Founder or not. The largest queue is
+ * 1000 songs (shared/queueLimits.ts), so a bigger collection could never be
+ * loaded in one go, and the cap keeps each document far below MongoDB's
+ * 16 MB limit.
  */
 export const MAX_COLLECTION_TRACKS = 1000;
 
-/** Most collections one user can own. */
+/**
+ * Most collections one user (or server) can have; Founders get more
+ * (services/collectionLimits.ts).
+ */
 export const MAX_COLLECTIONS_PER_USER = 50;
+
+/**
+ * Most collections when the member creating one has the Founder
+ * `more_playlists` perk: ten times MAX_COLLECTIONS_PER_USER. Still a ceiling,
+ * so copy says "up to 500", never "unlimited"; each one keeps up to
+ * MAX_COLLECTION_TRACKS songs either way.
+ */
+export const FOUNDER_MAX_COLLECTIONS = 500;
 
 /** A collection's name and size, without loading its tracks. */
 export interface CollectionSummary {
@@ -308,14 +320,6 @@ export class CollectionService {
    */
   async getCollectionCount(userId: string): Promise<number> {
     return await Collection.countDocuments({ userId });
-  }
-
-  /**
-   * Check if user can create more collections
-   */
-  async canCreateCollection(userId: string, limit = MAX_COLLECTIONS_PER_USER): Promise<boolean> {
-    const count = await this.getCollectionCount(userId);
-    return count < limit;
   }
 }
 
