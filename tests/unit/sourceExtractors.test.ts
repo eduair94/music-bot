@@ -12,6 +12,7 @@ import { onAirOf } from "../../services/stations/onAir";
 import { StationExtractor } from "../../services/stations/extractor";
 import { toStation, type RadioBrowser } from "../../services/stations/radioBrowser";
 import { sourceSearchEngine } from "../../services/sourceQueries";
+import { MIN_METAINT } from "../../services/httpAudioStream";
 
 // The extractors on a real discord-player Player (no Discord login): what a
 // station or podcast query turns into, and which extractor streams it.
@@ -37,6 +38,9 @@ const directoryFetch = vi.fn(async (input: string | URL) => {
   return new Response(FEED);
 });
 
+/** One ICY metadata interval of station audio. */
+const STATION_AUDIO = "a".repeat(MIN_METAINT);
+
 /** Audio for the stream tests: an ICY station that names its song, or a plain file. */
 const audioFetch = vi.fn(async (input: string | URL) => {
   const url = String(input);
@@ -46,14 +50,14 @@ const audioFetch = vi.fn(async (input: string | URL) => {
         const meta = Buffer.alloc(49);
         meta[0] = 3;
         Buffer.from("StreamTitle='Miles Davis - So What';").copy(meta, 1);
-        controller.enqueue(new Uint8Array(Buffer.concat([Buffer.from("aaaa"), meta])));
+        controller.enqueue(new Uint8Array(Buffer.concat([Buffer.from(STATION_AUDIO), meta])));
       } else {
         controller.enqueue(new TextEncoder().encode(`audio of ${url}`));
         controller.close();
       }
     }
   });
-  return new Response(body, { headers: { "content-type": "audio/mpeg", ...(url === STATION.streamUrl ? { "icy-metaint": "4" } : {}) } });
+  return new Response(body, { headers: { "content-type": "audio/mpeg", ...(url === STATION.streamUrl ? { "icy-metaint": String(MIN_METAINT) } : {}) } });
 });
 
 let client: Client;
@@ -126,7 +130,7 @@ describe("station queries on the player", () => {
     const [track] = (await find(`bypass-station:id=${STATION.id}`)).tracks;
     const extractor = player.extractors.get(StationExtractor.identifier)!;
     const first = await extractor.stream(track);
-    expect(await read(first)).toBe("aaaa");
+    expect(await read(first)).toBe(STATION_AUDIO);
     expect(onAirOf(track)).toBe("Miles Davis - So What");
     (first as PassThrough).destroy();
     // A seek or an effect streams the same track again: not another play.
@@ -138,7 +142,7 @@ describe("station queries on the player", () => {
     const bare = new Track(player, { title: "Smooth Jazz Lounge", url: `bypass-station:id=${STATION.id}`, queryType: "bypassStation" as never, raw: {} });
     expect(await streamingExtractor(bare)).toBe(StationExtractor.identifier);
     const stream = await player.extractors.get(StationExtractor.identifier)!.stream(bare);
-    expect(await read(stream)).toBe("aaaa");
+    expect(await read(stream)).toBe(STATION_AUDIO);
     (stream as PassThrough).destroy();
   });
 });

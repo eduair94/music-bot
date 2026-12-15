@@ -30,13 +30,11 @@ export class IcyDemuxer {
     this.untilMeta = metaint;
   }
 
-  push(chunk: Buffer): { audio: Buffer[]; titles: string[] } {
+  /** The chunk's audio, in one piece, and the titles found in it. */
+  push(chunk: Buffer): { audio: Buffer; titles: string[] } {
     const audio: Buffer[] = [];
     const titles: string[] = [];
-    if (!(this.metaint > 0)) {
-      audio.push(chunk);
-      return { audio, titles };
-    }
+    if (!(this.metaint > 0)) return { audio: chunk, titles };
     let at = 0;
     while (at < chunk.length) {
       if (this.untilMeta > 0) {
@@ -64,6 +62,18 @@ export class IcyDemuxer {
         this.untilMeta = this.metaint;
       }
     }
-    return { audio, titles };
+    return { audio: joined(audio), titles };
   }
+}
+
+/** The parts as one buffer (the part itself when there is one). */
+function joined(parts: Buffer[]): Buffer {
+  if (parts.length === 1) return parts[0];
+  const out = Buffer.allocUnsafe(parts.reduce((sum, part) => sum + part.length, 0));
+  let at = 0;
+  for (const part of parts) {
+    out.set(part, at);
+    at += part.length;
+  }
+  return out;
 }

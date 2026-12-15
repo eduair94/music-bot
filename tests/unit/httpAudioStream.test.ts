@@ -1,6 +1,6 @@
 import { PassThrough } from "stream";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { audioContentProblem, openHttpAudioStream, type HttpAudioOptions } from "../../services/httpAudioStream";
+import { audioContentProblem, MIN_METAINT, openHttpAudioStream, type HttpAudioOptions } from "../../services/httpAudioStream";
 
 /** A response body the test writes into by hand. */
 function controlledBody() {
@@ -28,6 +28,19 @@ function collect(stream: PassThrough): Promise<{ data: string; error: Error | nu
 }
 
 const tick = () => new Promise((r) => setTimeout(r, 5));
+
+/** One ICY metadata block naming `title`. */
+function titleBlock(title: string): Buffer {
+  const text = Buffer.from(`StreamTitle='${title}';`);
+  const blocks = Math.ceil(text.length / 16);
+  const block = Buffer.alloc(1 + blocks * 16);
+  block[0] = blocks;
+  text.copy(block, 1);
+  return block;
+}
+
+/** The audio between two metadata blocks. */
+const audio = (letter: string) => Buffer.from(letter.repeat(MIN_METAINT));
 
 function options(overrides: Partial<HttpAudioOptions>): HttpAudioOptions {
   return { live: false, highWaterMark: 1024 * 1024, label: "test", reconnectDelayMs: 1, ...overrides };
@@ -164,20 +177,151 @@ describe("openHttpAudioStream", () => {
   it("passes ICY titles to onTitle and keeps them out of the audio", async () => {
     const body = controlledBody();
     const titles: string[] = [];
-    const fetch = vi.fn(async () => response(body.stream, { "content-type": "audio/mpeg", "icy-metaint": "4" }));
+    const fetch = vi.fn(async () => response(body.stream, { "content-type": "audio/mpeg", "icy-metaint": String(MIN_METAINT) }));
     const out = openHttpAudioStream("https://radio.example/live", options({ live: true, fetch, onTitle: (t) => titles.push(t) }));
     let data = "";
     out.on("data", (c: Buffer) => (data += c.toString()));
     await tick();
-    const meta = Buffer.alloc(33);
-    meta[0] = 2;
-    Buffer.from("StreamTitle='Hi';").copy(meta, 1);
-    body.write(Buffer.concat([Buffer.from("abcd"), meta, Buffer.from("efgh"), Buffer.from([0])]));
+    body.write(Buffer.concat([audio("a"), titleBlock("Hi"), audio("b"), Buffer.from([0])]));
     await tick();
-    expect(data).toBe("abcdefgh");
+    expect(data).toBe(audio("a").toString() + audio("b").toString());
     expect(titles).toEqual(["Hi"]);
     expect(fetch).toHaveBeenCalledWith("https://radio.example/live", expect.objectContaining({ headers: expect.objectContaining({ "Icy-MetaData": "1" }) }));
     out.destroy();
+  });
+
+  it("asks again without metadata when a station would put it every few bytes", async () => {
+    const bodies = [controlledBody(), controlledBody()];
+    const fetch = vi.fn(async () => {
+      const call = fetch.mock.calls.length - 1;
+      return response(bodies[call].stream, { "content-type": "audio/mpeg", ...(call === 0 ? { "icy-metaint": "16" } : {}) });
+    });
+    const out = openHttpAudioStream("https://radio.example/live", options({ live: true, fetch }));
+    let data = "";
+    out.on("data", (c: Buffer) => (data += c.toString()));
+    await tick();
+    await tick();
+    bodies[1].write("plain audio");
+    await tick();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls[1][1].headers).not.toHaveProperty("Icy-MetaData");
+    expect(data).toBe("plain audio");
+    out.destroy();
+  });
+
+  it("hands on a chunk's audio in one write", async () => {
+    const body = controlledBody();
+    const out = openHttpAudioStream(
+      "https://radio.example/live",
+      options({ live: true, fetch: async () => response(body.stream, { "content-type": "audio/mpeg", "icy-metaint": String(MIN_METAINT) }) })
+    );
+    const write = vi.spyOn(out, "write");
+    out.resume();
+    await tick();
+    body.write(Buffer.concat([audio("a"), titleBlock("One"), audio("b"), titleBlock("Two"), audio("c").subarray(0, 10)]));
+    await tick();
+    expect(write).toHaveBeenCalledTimes(1);
+    out.destroy();
+  });
+
+  it("passes on at most one title per interval, the latest one last", async () => {
+    const body = controlledBody();
+    const titles: string[] = [];
+    const out = openHttpAudioStream(
+      "https://radio.example/live",
+      options({
+        live: true,
+        titleIntervalMs: 40,
+        onTitle: (t) => titles.push(t),
+        fetch: async () => response(body.stream, { "content-type": "audio/mpeg", "icy-metaint": String(MIN_METAINT) })
+      })
+    );
+    out.resume();
+    await tick();
+    body.write(Buffer.concat([audio("a"), titleBlock("A"), audio("a"), titleBlock("B"), audio("a"), titleBlock("C"), audio("a")]));
+    await tick();
+    expect(titles).toEqual(["A"]);
+    await new Promise((r) => setTimeout(r, 60));
+    expect(titles).toEqual(["A", "C"]);
+    out.destroy();
+  });
+
+  it("hangs up on a station that sends far faster than it plays", async () => {
+    const body = controlledBody();
+    const out = openHttpAudioStream("https://radio.example/flood", options({ live: true, maxBytesPerSecond: 1000, fetch: async () => response(body.stream) }));
+    const done = collect(out);
+    await tick();
+    for (let i = 0; i < 20; i++) body.write(Buffer.alloc(100_000, 1));
+    const result = await done;
+    expect(result.error?.message).toMatch(/faster than it plays/);
+  });
+
+  // 24/7 with everyone gone: the player is paused, and a station would download all day.
+  it("hangs up a station nobody reads for a while, then calls it again once reading resumes", async () => {
+    const bodies = [controlledBody(), controlledBody()];
+    const signals: AbortSignal[] = [];
+    const fetch = vi.fn(async (_url: string, init: RequestInit) => {
+      signals.push(init.signal!);
+      return response(bodies[fetch.mock.calls.length - 1].stream);
+    });
+    const out = openHttpAudioStream("https://radio.example/live", options({ live: true, highWaterMark: 4, parkAfterMs: 30, fetch }));
+    let error: Error | null = null;
+    out.on("error", (e) => (error = e));
+    await tick();
+    // The station keeps sending while nobody reads, until it is hung up (well within a second).
+    for (let i = 0; i < 100 && !signals[0].aborted; i++) {
+      bodies[0].write("0123456789");
+      await new Promise((r) => setTimeout(r, 5));
+    }
+    expect(signals[0].aborted).toBe(true);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    // Playback resumes: the buffer is read, and the station is called again from its live edge.
+    let data = "";
+    out.on("data", (c: Buffer) => (data += c.toString()));
+    await new Promise((r) => setTimeout(r, 80));
+    expect(fetch).toHaveBeenCalledTimes(2);
+    bodies[1].write("live again");
+    await tick();
+    expect(data.endsWith("live again")).toBe(true);
+    expect(error).toBeNull();
+    out.destroy();
+  });
+
+  it("resumes a broken download where it stopped when the server takes ranges", async () => {
+    const first = controlledBody();
+    const second = controlledBody();
+    const fetch = vi.fn(async (_url: string, init: RequestInit) => {
+      const range = new Headers(init.headers).get("range");
+      if (!range) return response(first.stream, { "content-type": "audio/mpeg", "accept-ranges": "bytes", "content-length": "6" });
+      return response(second.stream, { "content-type": "audio/mpeg", "content-range": "bytes 3-5/6" }, 206);
+    });
+    const out = openHttpAudioStream("https://cdn.example/episode.mp3", options({ fetch }));
+    const done = collect(out);
+    await tick();
+    first.write("abc");
+    first.error(new Error("connection reset"));
+    await tick();
+    await tick();
+    second.write("def");
+    second.end();
+    expect(await done).toEqual({ data: "abcdef", error: null });
+    expect(new Headers(fetch.mock.calls[1][1].headers).get("range")).toBe("bytes=3-");
+  });
+
+  it("fails a broken download when the server answers a resume with the whole file", async () => {
+    const first = controlledBody();
+    const fetch = vi.fn(async (_url: string, init: RequestInit) => {
+      if (!new Headers(init.headers).get("range")) return response(first.stream, { "content-type": "audio/mpeg", "accept-ranges": "bytes" });
+      return response(controlledBody().stream);
+    });
+    const out = openHttpAudioStream("https://cdn.example/episode.mp3", options({ fetch, resumes: 1 }));
+    const done = collect(out);
+    await tick();
+    first.write("abc");
+    first.error(new Error("connection reset"));
+    const result = await done;
+    expect(result.data).toBe("abc");
+    expect(result.error?.message).toMatch(/cannot resume|connection reset/);
   });
 
   it("stops downloading once its reader is gone", async () => {

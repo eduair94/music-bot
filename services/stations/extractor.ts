@@ -19,11 +19,20 @@ export interface StationExtractorOptions {
 
 /** ~30 s of a 128 kbps station. */
 const LIVE_BUFFER_BYTES = 512 * 1024;
+/**
+ * Least bitrate assumed for a station's rate cap. Listed bitrates are often 0
+ * or lower than what is sent; this still lets lossless streams through.
+ */
+const MIN_ASSUMED_KBPS = 512;
+/** A station may send this many times its bitrate (after its connect burst) before it is hung up. */
+const RATE_HEADROOM = 4;
 
 interface StationRaw {
   stationId: string;
   streamUrl?: string;
   homepage?: string;
+  /** kbps as listed (0: unknown). */
+  bitrate?: number;
 }
 
 /**
@@ -78,13 +87,14 @@ export class StationExtractor extends BaseExtractor<StationExtractorOptions> {
       highWaterMark: this.options.highWaterMark ?? LIVE_BUFFER_BYTES,
       label: track.title,
       onTitle: (title) => setOnAir(track, title),
+      maxBytesPerSecond: (RATE_HEADROOM * Math.max(raw.bitrate ?? 0, MIN_ASSUMED_KBPS) * 1000) / 8,
       fetch: this.options.fetch
     }) as unknown as Readable;
   }
 
   private trackFor(station: Station, requestedBy: ExtractorSearchContext["requestedBy"]): Track {
     const author = [station.country, station.tags.slice(0, 2).join(", ")].filter(Boolean).join(" · ") || i18n.__("stations.author");
-    const raw: StationRaw = { stationId: station.id, streamUrl: station.streamUrl, homepage: station.homepage };
+    const raw: StationRaw = { stationId: station.id, streamUrl: station.streamUrl, homepage: station.homepage, bitrate: station.bitrate };
     const track = new Track(this.context.player, {
       title: station.name,
       description: station.homepage,

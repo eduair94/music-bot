@@ -31,7 +31,7 @@ function feed(demuxer: IcyDemuxer, bytes: Buffer, sizes: number[]): { audio: Buf
   while (at < bytes.length) {
     const size = sizes[i++ % sizes.length];
     const out = demuxer.push(bytes.subarray(at, at + size));
-    audio.push(...out.audio);
+    audio.push(out.audio);
     titles.push(...out.titles);
     at += size;
   }
@@ -64,7 +64,7 @@ describe("ICY metadata", () => {
   it("passes everything through as audio without a metadata interval", () => {
     const demuxer = new IcyDemuxer(0);
     const out = demuxer.push(Buffer.from("abc"));
-    expect(Buffer.concat(out.audio).toString()).toBe("abc");
+    expect(out.audio.toString()).toBe("abc");
     expect(out.titles).toEqual([]);
   });
 });
