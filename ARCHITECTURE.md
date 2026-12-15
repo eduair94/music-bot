@@ -98,6 +98,8 @@ All major interfaces are defined in the shared types module and used by both bot
 | `linkedbots` | User-linked bots | Dashboard, Bot | Bot, Dashboard |
 | `patreonusers` | Premium users | Bot (webhooks) | Bot, Dashboard |
 | `premiumguilds` | Premium servers | Bot | Bot |
+| `feedbacks` | Feedback from the site, dashboard, `/feedback` and the one-tap questions (`session` = ended player, `checkin` = day-3 check-in) | Bot, Dashboard | Dashboard, Bot (digest) |
+| `weeklychartsubscriptions` | `/settings weeklycharts`: channel and country per server | Bot | Bot |
 
 ## Data Flow
 

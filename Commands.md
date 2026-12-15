@@ -200,6 +200,8 @@ This document tracks all expected commands from the Jockie Music API compared ag
 | [x] | `playlists create` / `save` / `add` / `remove` / `rename` / `delete` / `import` | Manage server playlists | DJ role or server admin |
 | [x] | `playlists copy` | Copy a server playlist into your collections | Implemented |
 
+When the music ends after 3 or more songs, the ended player card has 💾 **Save as server playlist**: it saves the songs that played (not what was left in the queue) as "Session <date>", with the same DJ rule as `playlists save`.
+
 ### Connected accounts (`/library`)
 
 | Status | Command | Description | Notes |
@@ -263,6 +265,9 @@ Player card: 🔔 **Follow artist** follows the playing song's artist. Alert car
 |--------|---------|-------------|-------|
 | [x] | `settings` | View all settings | Implemented |
 | [x] | `settings reset` | Reset all settings | Implemented (setsettings.ts reset) |
+| [x] | `settings weeklycharts` | Post a country's Top 50 in a channel every Monday | Manage Server + `settings` rule; `channel`, `country` (default: server language), `off`. Post has Play the Top 50, Start a /guess round, Full chart; deletes itself before the next one |
+
+Feedback: when the music ends (queue finished or stopped) after at least 30 s of music, the ended player card asks "How did it sound?" 👍/👎 (once a week per server). Servers that joined 2-4 days ago and played a song get one "Quick question" card in the channel the welcome card uses (👍, 👎, Suggest something), unless they turned off announcements or tips. Answers land with `/feedback`'s in the staff feedback channel and /admin → Feedback.
 
 ### Track Settings
 
