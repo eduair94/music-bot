@@ -60,7 +60,7 @@ describe("openHttpAudioStream", () => {
     body.write("def");
     body.end();
     expect(await done).toEqual({ data: "abcdef", error: null });
-    expect(fetch).toHaveBeenCalledWith("https://cdn.example/episode.mp3", expect.objectContaining({ redirect: "follow" }));
+    expect(fetch).toHaveBeenCalledWith("https://cdn.example/episode.mp3", expect.objectContaining({ signal: expect.any(AbortSignal) }));
   });
 
   it("fails (so the player reports it) when the server refuses", async () => {
@@ -73,6 +73,14 @@ describe("openHttpAudioStream", () => {
     const fetch = vi.fn(async () => response(controlledBody().stream, { "content-type": "text/html" }));
     const result = await collect(openHttpAudioStream("https://radio.example/", options({ fetch })));
     expect(result.error?.message).toMatch(/not audio/);
+  });
+
+  // A station or feed can name (or redirect to) an address inside our network.
+  it("refuses an address on this machine or a private network by default", async () => {
+    for (const url of ["http://127.0.0.1:9/stream", "http://169.254.169.254/latest/meta-data/"]) {
+      const { error } = await collect(openHttpAudioStream(url, options({})));
+      expect(error?.message).toMatch(/private address/);
+    }
   });
 
   it("fails when the source cannot be found", async () => {

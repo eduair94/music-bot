@@ -1,4 +1,5 @@
 import { Readable } from "stream";
+import { safeFetch } from "../utils/safeFetch";
 import { IcyDemuxer } from "./stations/icy";
 import { DownloadBuffer } from "./ytdlpStream";
 
@@ -59,7 +60,8 @@ export function audioContentProblem(contentType: string | null | undefined): str
  * audio as a stream at once. See HttpAudioOptions.
  */
 export function openHttpAudioStream(source: string | (() => Promise<string>), opts: HttpAudioOptions): DownloadBuffer {
-  const fetchImpl = opts.fetch ?? fetch;
+  // Station and episode addresses come from outside: public addresses only (utils/safeFetch.ts).
+  const fetchImpl = opts.fetch ?? safeFetch;
   const headersTimeoutMs = opts.headersTimeoutMs ?? 15_000;
   const idleTimeoutMs = opts.idleTimeoutMs ?? 20_000;
   const maxReconnects = opts.reconnects ?? 3;
@@ -131,7 +133,6 @@ export function openHttpAudioStream(source: string | (() => Promise<string>), op
 
     fetchImpl(url, {
       signal: controller.signal,
-      redirect: "follow",
       headers: { "User-Agent": HTTP_AUDIO_USER_AGENT, Accept: "*/*", ...(opts.live ? { "Icy-MetaData": "1" } : {}) }
     })
       .then((response) => {

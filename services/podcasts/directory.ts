@@ -1,6 +1,7 @@
 import { HTTP_AUDIO_USER_AGENT } from "../httpAudioStream";
 import { truncate } from "../../utils/format";
 import { i18n } from "../../utils/i18n";
+import { safeFetch } from "../../utils/safeFetch";
 import { TtlCache } from "../../utils/ttlCache";
 import { parseFeed, type Feed } from "./feed";
 
@@ -103,7 +104,8 @@ export interface PodcastDirectoryDeps {
 }
 
 export function createPodcastDirectory(deps: PodcastDirectoryDeps = {}): PodcastDirectory {
-  const fetchImpl = deps.fetch ?? fetch;
+  // Feed addresses come from outside: public addresses only (utils/safeFetch.ts).
+  const fetchImpl = deps.fetch ?? safeFetch;
   const maxFeedBytes = deps.maxFeedBytes ?? MAX_FEED_BYTES;
   const searches = new TtlCache<Show[]>(SEARCH_TTL_MS, 500);
   const shows = new TtlCache<Show | null>(SHOW_TTL_MS, 1000);
@@ -151,7 +153,6 @@ export function createPodcastDirectory(deps: PodcastDirectoryDeps = {}): Podcast
       const feed = await feeds.remember(found.id, async () => {
         const response = await fetchImpl(found.feedUrl, {
           headers: { ...headers, Accept: "application/rss+xml, application/xml, text/xml, */*" },
-          redirect: "follow",
           signal: AbortSignal.timeout(Math.max(1000, deadline - Date.now()))
         });
         if (!response.ok) throw new Error(`feed HTTP ${response.status}`);

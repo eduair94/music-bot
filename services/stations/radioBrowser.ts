@@ -1,5 +1,6 @@
 import { HTTP_AUDIO_USER_AGENT } from "../httpAudioStream";
 import { truncate } from "../../utils/format";
+import { safeFetch } from "../../utils/safeFetch";
 import { TtlCache } from "../../utils/ttlCache";
 
 /**
@@ -123,7 +124,7 @@ export interface RadioBrowserDeps {
 }
 
 export function createRadioBrowser(deps: RadioBrowserDeps = {}): RadioBrowser {
-  const fetchImpl = deps.fetch ?? fetch;
+  const fetchImpl = deps.fetch ?? safeFetch;
   const random = deps.random ?? Math.random;
   const serverList = new TtlCache<string[]>(SERVERS_TTL_MS, 1);
   const searches = new TtlCache<Station[]>(SEARCH_TTL_MS, 500);
