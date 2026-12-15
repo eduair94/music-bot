@@ -501,7 +501,7 @@ export const COMMAND_GROUPS: Readonly<Record<string, Group | null>> = Object.fre
   library: null,
   // Last.fm scrobbling: the member's own account.
   lastfm: null,
-  // Listen along plays through the "play" rule; stopping someone else's needs "stop".
+  // Listen along plays through the "play" rule; stopping someone else's needs "stop_leave".
   follow: null,
   // Spotify charts play through the "play" rule; song stats are read-only.
   charts: null,

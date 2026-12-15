@@ -62,7 +62,7 @@ export interface FollowDeps {
   /** Put the server's leave timers back (DiscordPlayerService.applyServerOptions). */
   restoreOptions(queue: GuildQueue): Promise<void>;
   /** null = allowed, else the refusal to show. */
-  allowed(member: GuildMember, group: "skip" | "stop"): Promise<string | null>;
+  allowed(member: GuildMember, group: "skip" | "stop_leave"): Promise<string | null>;
   post(guild: Guild, channelId: string, content: string): Promise<void>;
   readMarker(guildId: string): Promise<FollowMarker | null>;
   writeMarker(guildId: string, marker: FollowMarker): Promise<void>;
@@ -205,7 +205,7 @@ export class FollowService {
     const session = this.sessions.get(guild.id);
     if (!session) return { ok: false, message: i18n.__("follow.notFollowing") };
     if (session.userId !== member.id) {
-      const denied = await this.deps.allowed(member, "stop");
+      const denied = await this.deps.allowed(member, "stop_leave");
       if (denied) return { ok: false, message: i18n.__mf("follow.notYours", { user: `<@${session.userId}>` }) };
     }
     const queue = this.deps.getQueue(guild.id);
