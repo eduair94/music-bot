@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Öncelikli"
+  },
+  "stations": {
+    "description": "Bir internet radyo istasyonu çal",
+    "optionName": "İstasyon adı veya listeden bir tane seç",
+    "optionCountry": "Yalnızca bu ülkeden olan istasyonlar",
+    "optionGenre": "Yalnızca bu türdeki istasyonlar (caz, rock, haber...)",
+    "author": "İnternet radyosu",
+    "onAir": "Yayında: {title}",
+    "noResultsHint": "Başka bir ad dene veya ülke ya da tür belirtmeden ara. Yalnızca bugün çalışan, güvenli (https) yayını olan istasyonlar listelenir.",
+    "searchFor": "\"{text}\" için ara",
+    "filterChoice": "{name} · {count} istasyon",
+    "picked": "seçtiğin istasyon"
+  },
+  "podcasts": {
+    "description": "Bir podcast bölümü çal",
+    "optionShow": "Çalınacak podcast: adına göre ara",
+    "optionEpisode": "Çalınacak bölüm (boş bırakılırsa en son bölüm)",
+    "optionMore": "Ardından gelen bu kadar bölümü de sıraya ekle",
+    "episodeCount": "{count} bölüm",
+    "latest": "Son bölüm",
+    "pickShowFirst": "Önce bir podcast seç",
+    "noResultsHint": "Listeden bir podcast seç veya adını farklı kelimelerle dene.",
+    "picked": "seçtiğin podcast",
+    "unknownLength": "Bu bölümün süresi belirtilmemiş, bu yüzden sunucunun süre sınırına ({max}) göre kontrol edilemiyor. Bir sunucu yöneticisi sınırı artırabilir veya kaldırabilir."
   }
 }

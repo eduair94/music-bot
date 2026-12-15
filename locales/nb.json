@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Prioritet"
+  },
+  "stations": {
+    "description": "Spill en internettradiostasjon",
+    "optionName": "Stasjonsnavn, eller velg fra listen",
+    "optionCountry": "Bare stasjoner fra dette landet",
+    "optionGenre": "Bare stasjoner i denne sjangeren (jazz, rock, nyheter...)",
+    "author": "Internettradio",
+    "onAir": "På lufta: {title}",
+    "noResultsHint": "Prøv et annet navn, eller utelat land eller sjanger. Bare stasjoner med en sikker (https) strøm som fungerer i dag vises.",
+    "searchFor": "Søk etter \"{text}\"",
+    "filterChoice": "{name} · {count} stasjoner",
+    "picked": "stasjonen du valgte"
+  },
+  "podcasts": {
+    "description": "Spill en podcastepisode",
+    "optionShow": "Podcast å spille: søk etter navn",
+    "optionEpisode": "Episode å spille (den nyeste hvis utelatt)",
+    "optionMore": "Legg også i kø så mange av de neste episodene",
+    "episodeCount": "{count} episoder",
+    "latest": "Nyeste episode",
+    "pickShowFirst": "Velg en podcast først",
+    "noResultsHint": "Velg en podcast fra listen, eller prøv navnet med andre ord.",
+    "picked": "podcasten du valgte",
+    "unknownLength": "Denne episoden oppgir ikke lengden, så den kan ikke sjekkes mot tjenerens lengdegrense ({max}). En serveradministrator kan heve eller fjerne grensen."
   }
 }

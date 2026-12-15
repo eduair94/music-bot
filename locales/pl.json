@@ -2842,5 +2842,29 @@
   },
   "priorityQueue": {
     "badge": "Priorytet"
+  },
+  "stations": {
+    "description": "Odtwórz stację radia internetowego",
+    "optionName": "Nazwa stacji lub wybierz z listy",
+    "optionCountry": "Tylko stacje z tego kraju",
+    "optionGenre": "Tylko stacje z tego gatunku (jazz, rock, wiadomości...)",
+    "author": "Radio internetowe",
+    "onAir": "Na antenie: {title}",
+    "noResultsHint": "Spróbuj innej nazwy albo pomiń kraj lub gatunek. Wyświetlane są tylko stacje z bezpiecznym strumieniem (https), który działa obecnie.",
+    "searchFor": "Szukaj \"{text}\"",
+    "filterChoice": "{name} · stacji: {count}",
+    "picked": "wybrana stacja"
+  },
+  "podcasts": {
+    "description": "Odtwórz odcinek podcastu",
+    "optionShow": "Podcast do odtworzenia: szukaj po nazwie",
+    "optionEpisode": "Odcinek do odtworzenia (najnowszy, jeśli pominięty)",
+    "optionMore": "Dodaj do kolejki także tyle kolejnych odcinków",
+    "episodeCount": "Odcinków: {count}",
+    "latest": "Najnowszy odcinek",
+    "pickShowFirst": "Najpierw wybierz podcast",
+    "noResultsHint": "Wybierz podcast z listy lub spróbuj jego nazwy innymi słowami.",
+    "picked": "wybrany podcast",
+    "unknownLength": "Ten odcinek nie podaje swojej długości, więc nie można sprawdzić go względem limitu długości tego serwera ({max}). Zarządca serwera może podnieść lub usunąć limit."
   }
 }

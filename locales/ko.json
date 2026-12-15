@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "우선"
+  },
+  "stations": {
+    "description": "인터넷 라디오 방송을 재생해요",
+    "optionName": "방송국 이름, 또는 목록에서 선택",
+    "optionCountry": "이 나라의 방송국만 표시",
+    "optionGenre": "이 장르의 방송국만 표시 (재즈, 록, 뉴스 등)",
+    "author": "인터넷 라디오",
+    "onAir": "방송 중: {title}",
+    "noResultsHint": "다른 이름으로 검색하거나 국가 또는 장르를 빼 보세요. 지금 정상적으로 작동하는 보안(https) 스트림이 있는 방송국만 표시돼요.",
+    "searchFor": "\"{text}\" 검색",
+    "filterChoice": "{name} · 방송국 {count}개",
+    "picked": "선택한 방송국"
+  },
+  "podcasts": {
+    "description": "팟캐스트 에피소드를 재생해요",
+    "optionShow": "재생할 팟캐스트: 이름으로 검색",
+    "optionEpisode": "재생할 에피소드 (비워 두면 최신 에피소드)",
+    "optionMore": "이어서 대기열에 추가할 다음 에피소드 개수",
+    "episodeCount": "에피소드 {count}개",
+    "latest": "최신 에피소드",
+    "pickShowFirst": "먼저 팟캐스트를 선택하세요",
+    "noResultsHint": "목록에서 팟캐스트를 선택하거나 다른 표현으로 이름을 검색해 보세요.",
+    "picked": "선택한 팟캐스트",
+    "unknownLength": "이 에피소드는 길이 정보가 없어서 서버의 길이 제한({max})과 비교할 수 없어요. 서버 관리자가 제한을 올리거나 없앨 수 있어요."
   }
 }

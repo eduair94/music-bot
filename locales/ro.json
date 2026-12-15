@@ -2836,5 +2836,29 @@
   },
   "priorityQueue": {
     "badge": "Prioritar"
+  },
+  "stations": {
+    "description": "Redă un post de radio pe internet",
+    "optionName": "Numele postului sau alege unul din listă",
+    "optionCountry": "Doar posturi din această țară",
+    "optionGenre": "Doar posturi de acest gen (jazz, rock, știri...)",
+    "author": "Radio pe internet",
+    "onAir": "În emisie: {title}",
+    "noResultsHint": "Încearcă alt nume sau lasă necompletată țara sau genul. Sunt afișate doar posturile cu un flux securizat (https) care funcționează astăzi.",
+    "searchFor": "Caută „{text}”",
+    "filterChoice": "{name} · {count} posturi",
+    "picked": "postul pe care l-ai ales"
+  },
+  "podcasts": {
+    "description": "Redă un episod de podcast",
+    "optionShow": "Podcastul de redat: caută după nume",
+    "optionEpisode": "Episodul de redat (cel mai recent dacă nu e completat)",
+    "optionMore": "Adaugă în coadă și acest număr de episoade următoare",
+    "episodeCount": "{count} episoade",
+    "latest": "Cel mai recent episod",
+    "pickShowFirst": "Alege mai întâi un podcast",
+    "noResultsHint": "Alege un podcast din listă sau încearcă numele lui formulat altfel.",
+    "picked": "podcastul pe care l-ai ales",
+    "unknownLength": "Acest episod nu precizează durata, așa că nu poate fi verificat față de limita de lungime a acestui server ({max}). Un administrator al serverului poate mări sau elimina limita."
   }
 }

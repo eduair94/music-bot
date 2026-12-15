@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Prioritaria"
+  },
+  "stations": {
+    "description": "Reproduce una emisora de radio por internet",
+    "optionName": "Nombre de la emisora, o elige una de la lista",
+    "optionCountry": "Solo emisoras de este país",
+    "optionGenre": "Solo emisoras de este género (jazz, rock, noticias...)",
+    "author": "Radio por internet",
+    "onAir": "En directo: {title}",
+    "noResultsHint": "Prueba con otro nombre, o quita el país o el género. Solo se muestran las emisoras con una transmisión segura (https) que funcione hoy.",
+    "searchFor": "Buscar \"{text}\"",
+    "filterChoice": "{name} · {count} emisoras",
+    "picked": "la emisora que elegiste"
+  },
+  "podcasts": {
+    "description": "Reproduce un episodio de podcast",
+    "optionShow": "Podcast a reproducir: busca por nombre",
+    "optionEpisode": "Episodio a reproducir (el más reciente si se omite)",
+    "optionMore": "Añade también a la cola este número de los siguientes episodios",
+    "episodeCount": "{count} episodios",
+    "latest": "Último episodio",
+    "pickShowFirst": "Elige primero un podcast",
+    "noResultsHint": "Elige un podcast de la lista o prueba con su nombre de otra forma.",
+    "picked": "el podcast que elegiste",
+    "unknownLength": "Este episodio no indica su duración, así que no se puede comprobar con el límite de duración de este servidor ({max}). Un administrador del servidor puede aumentar o quitar el límite."
   }
 }

@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "優先"
+  },
+  "stations": {
+    "description": "播放網路電台",
+    "optionName": "電台名稱，或從清單中選擇",
+    "optionCountry": "只顯示此國家的電台",
+    "optionGenre": "只顯示此類型的電台（爵士、搖滾、新聞…）",
+    "author": "網路電台",
+    "onAir": "正在播出：{title}",
+    "noResultsHint": "試試其他名稱，或省略國家或類型。只會列出目前可用、串流為安全連線（https）的電台。",
+    "searchFor": "搜尋「{text}」",
+    "filterChoice": "{name} · {count} 個電台",
+    "picked": "你選擇的電台"
+  },
+  "podcasts": {
+    "description": "播放 Podcast 單集",
+    "optionShow": "要播放的 Podcast：依名稱搜尋",
+    "optionEpisode": "要播放的單集（省略則為最新一集）",
+    "optionMore": "另外加入接下來這麼多集到佇列",
+    "episodeCount": "{count} 集",
+    "latest": "最新一集",
+    "pickShowFirst": "請先選擇一個 Podcast",
+    "noResultsHint": "請從清單中選擇 Podcast，或換個說法再試試它的名稱。",
+    "picked": "你選擇的 Podcast",
+    "unknownLength": "這一集沒有標示長度，因此無法檢查是否符合此伺服器的長度上限（{max}）。伺服器管理員可以調高或移除此上限。"
   }
 }

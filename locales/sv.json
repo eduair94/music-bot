@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Prioriterad"
+  },
+  "stations": {
+    "description": "Spela en internetradiostation",
+    "optionName": "Stationens namn, eller välj en från listan",
+    "optionCountry": "Endast stationer från detta land",
+    "optionGenre": "Endast stationer i denna genre (jazz, rock, nyheter...)",
+    "author": "Internetradio",
+    "onAir": "Sänds nu: {title}",
+    "noResultsHint": "Prova ett annat namn, eller utelämna land eller genre. Endast stationer med en säker (https) ström som fungerar idag visas.\n",
+    "searchFor": "Sök efter \"{text}\"",
+    "filterChoice": "{name} · {count} stationer",
+    "picked": "stationen du valde"
+  },
+  "podcasts": {
+    "description": "Spela ett podcastavsnitt",
+    "optionShow": "Podcast att spela: sök efter namn",
+    "optionEpisode": "Avsnitt att spela (det senaste om inget anges)",
+    "optionMore": "Köa även så här många av de följande avsnitten",
+    "episodeCount": "{count} avsnitt",
+    "latest": "Senaste avsnittet",
+    "pickShowFirst": "Välj en podcast först",
+    "noResultsHint": "Välj en podcast från listan, eller prova dess namn med andra ord.",
+    "picked": "podcasten du valde",
+    "unknownLength": "Det här avsnittet anger inte hur lång det är, så det kan inte kontrolleras mot denna servers längdgräns ({max}). En serveradministratör kan höja eller ta bort gränsen."
   }
 }

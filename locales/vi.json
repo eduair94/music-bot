@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Ưu tiên"
+  },
+  "stations": {
+    "description": "Phát một đài phát thanh internet",
+    "optionName": "Tên đài, hoặc chọn một đài trong danh sách",
+    "optionCountry": "Chỉ các đài từ quốc gia này",
+    "optionGenre": "Chỉ các đài thuộc thể loại này (jazz, rock, news...)",
+    "author": "Đài phát thanh internet",
+    "onAir": "Đang phát: {title}",
+    "noResultsHint": "Thử tên khác, hoặc bỏ quốc gia hoặc thể loại. Chỉ các đài có luồng an toàn (https) và hoạt động hôm nay mới được liệt kê.",
+    "searchFor": "Tìm \"{text}\"",
+    "filterChoice": "{name} · {count} đài",
+    "picked": "đài bạn đã chọn"
+  },
+  "podcasts": {
+    "description": "Phát một tập podcast",
+    "optionShow": "Podcast muốn phát: tìm theo tên",
+    "optionEpisode": "Tập muốn phát (mặc định là tập mới nhất nếu bỏ trống)",
+    "optionMore": "Thêm vào hàng chờ số tập tiếp theo này",
+    "episodeCount": "{count} tập",
+    "latest": "Tập mới nhất",
+    "pickShowFirst": "Hãy chọn một podcast trước",
+    "noResultsHint": "Chọn một podcast trong danh sách, hoặc thử tên của nó bằng cách diễn đạt khác.",
+    "picked": "podcast bạn đã chọn",
+    "unknownLength": "Tập này không cho biết thời lượng nên không thể kiểm tra với giới hạn độ dài của máy chủ này ({max}). Quản trị viên máy chủ có thể tăng hoặc gỡ bỏ giới hạn."
   }
 }

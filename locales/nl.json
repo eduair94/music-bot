@@ -2782,7 +2782,7 @@
     "mode": {
       "description": "Feestmodus: elk nummer opent een stemming over het volgende",
       "optionEnabled": "Feestmodus aan- of uitzetten",
-      "optionLiveSeconds": "Hoe lang stemmingen open blijven bij livestreams, in seconden (30-600)",
+      "optionLiveSeconds": "Duur van stemmingen bij livestreams, in seconden (30-600)",
       "status": "Feestmodus is {state}. Bij livestreams blijven stemmingen {seconds} s open.",
       "stateOn": "aan",
       "stateOff": "uit",
@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Prioriteit"
+  },
+  "stations": {
+    "description": "Speel een internetradiozender af",
+    "optionName": "Naam van de zender, of kies er een uit de lijst",
+    "optionCountry": "Alleen zenders uit dit land",
+    "optionGenre": "Alleen zenders van dit genre (jazz, rock, nieuws...)",
+    "author": "Internetradio",
+    "onAir": "On air: {title}",
+    "noResultsHint": "Probeer een andere naam, of laat het land of genre weg. Alleen zenders met een beveiligde (https) stream die vandaag werkt worden getoond.",
+    "searchFor": "Zoek naar \"{text}\"",
+    "filterChoice": "{name} · {count} zenders",
+    "picked": "de zender die je hebt gekozen"
+  },
+  "podcasts": {
+    "description": "Speel een podcastaflevering af",
+    "optionShow": "Podcast om af te spelen: zoek op naam",
+    "optionEpisode": "Aflevering om af te spelen (de nieuwste als je niets invult)",
+    "optionMore": "Zet ook zoveel volgende afleveringen in de wachtrij",
+    "episodeCount": "{count} afleveringen",
+    "latest": "Nieuwste aflevering",
+    "pickShowFirst": "Kies eerst een podcast",
+    "noResultsHint": "Kies een podcast uit de lijst, of probeer de naam op een andere manier.",
+    "picked": "de podcast die je hebt gekozen",
+    "unknownLength": "Deze aflevering vermeldt niet hoe lang hij is, dus hij kan niet worden gecontroleerd op de lengtelimiet van deze server ({max}). Een serverbeheerder kan de limiet verhogen of verwijderen."
   }
 }

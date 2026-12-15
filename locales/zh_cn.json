@@ -2834,5 +2834,29 @@
   },
   "priorityQueue": {
     "badge": "优先"
+  },
+  "stations": {
+    "description": "播放网络电台",
+    "optionName": "电台名称，或从列表中选择",
+    "optionCountry": "仅显示该国家的电台",
+    "optionGenre": "仅显示该类型的电台（爵士、摇滚、新闻……）",
+    "author": "网络电台",
+    "onAir": "正在播放：{title}",
+    "noResultsHint": "试试其他名称，或去掉国家或类型条件。仅列出今天可正常使用、采用安全（https）串流的电台。",
+    "searchFor": "搜索“{text}”",
+    "filterChoice": "{name} · {count} 个电台",
+    "picked": "你选择的电台"
+  },
+  "podcasts": {
+    "description": "播放播客单集",
+    "optionShow": "要播放的播客：按名称搜索",
+    "optionEpisode": "要播放的单集（留空则为最新一集）",
+    "optionMore": "同时加入此数量的后续单集到队列",
+    "episodeCount": "{count} 集",
+    "latest": "最新一集",
+    "pickShowFirst": "请先选择一个播客",
+    "noResultsHint": "请从列表中选择播客，或换个说法再试一次其名称。",
+    "picked": "你选择的播客",
+    "unknownLength": "该单集未说明时长，因此无法与本服务器的时长上限（{max}）进行比对。服务器管理员可以提高或取消该上限。"
   }
 }

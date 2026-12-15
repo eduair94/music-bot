@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Whakaraupapa"
+  },
+  "stations": {
+    "description": "Whakatangihia he teihana reo irirangi ipurangi",
+    "optionName": "Ingoa teihana, or kōwhiria tētahi i te rārangi",
+    "optionCountry": "Ko ngā teihana o tēnei whenua anake",
+    "optionGenre": "Ko ngā teihana o tēnei momo anake (jazz, rock, news...)",
+    "author": "Reo irirangi ipurangi",
+    "onAir": "E whakapāho ana: {title}",
+    "noResultsHint": "Whakamātauria tētahi atu ingoa, or waiho kia puta te whenua, te momo rānei. Ko ngā teihana me te hīnga https e mahi ana i tēnei rā anake ka whārangitia.",
+    "searchFor": "Rapua mō \"{text}\"",
+    "filterChoice": "{name} · {count} teihana",
+    "picked": "te teihana i kōwhiria e koe"
+  },
+  "podcasts": {
+    "description": "Whakatangihia he wāhanga pōtcaho",
+    "optionShow": "Pōtcaho hei whakatangi: rapua mā te ingoa",
+    "optionEpisode": "Wāhanga hei whakatangi (te mutunga hou rawa ina waiho kore)",
+    "optionMore": "Me whakarārangi hoki i tēnei maha o ngā wāhanga e whai ake nei",
+    "episodeCount": "{count} wāhanga",
+    "latest": "Wāhanga hou rawa",
+    "pickShowFirst": "Kōwhiria tētahi pōtcaho i mua",
+    "noResultsHint": "Kōwhiria tētahi pōtcaho i te rārangi, or whakamātauria tōna ingoa i ētahi atu kupu.",
+    "picked": "te pōtcaho i kōwhiria e koe",
+    "unknownLength": "Kāore i whakaatuhia e tēnei wāhanga te roa o tōna wā, nō reira kāore e taea te arotake ki te rohe roa o tēnei tūmau ({max}). Ka taea e te kaiwhakahaere tūmau te whakanui, te tango rānei i te rohe."
   }
 }

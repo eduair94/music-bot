@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "優先"
+  },
+  "stations": {
+    "description": "インターネットラジオ局を再生",
+    "optionName": "局名、またはリストから選択",
+    "optionCountry": "この国の局のみ",
+    "optionGenre": "このジャンルの局のみ（jazz、rock、news など）",
+    "author": "インターネットラジオ",
+    "onAir": "放送中: {title}",
+    "noResultsHint": "別の名前で試すか、国やジャンルの指定を外してみてください。今日動作する安全な（https）ストリームを持つ局のみ表示されます。",
+    "searchFor": "「{text}」を検索",
+    "filterChoice": "{name} · {count} 局",
+    "picked": "選んだ局"
+  },
+  "podcasts": {
+    "description": "ポッドキャストのエピソードを再生",
+    "optionShow": "再生するポッドキャスト: 名前で検索",
+    "optionEpisode": "再生するエピソード（省略すると最新）",
+    "optionMore": "続けて追加するエピソード数",
+    "episodeCount": "{count} エピソード",
+    "latest": "最新エピソード",
+    "pickShowFirst": "先にポッドキャストを選んでください",
+    "noResultsHint": "リストからポッドキャストを選ぶか、別の言い方で名前を試してみてください。",
+    "picked": "選んだポッドキャスト",
+    "unknownLength": "このエピソードは長さが記載されていないため、このサーバーの長さ制限（{max}）と照合できません。サーバー管理者が制限を上げるか削除できます。"
   }
 }

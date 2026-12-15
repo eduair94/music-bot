@@ -2717,7 +2717,8 @@
       "idle": "{user}s Spotify war 2 Minuten pausiert, daher wurde das Mithören beendet.",
       "takeover": "{by} hat Musik in die Warteschlange gelegt, daher wurde das Mithören mit {user} beendet.",
       "refused": "Mithören mit {user} beendet: {reason}"
-    }
+    },
+    "startedNotice": "{bot} hört mit {user}s Spotify in {channel} mit. Wenn du Musik in die Warteschlange stellst mit {play}, endet das; mit {stop} wird es beendet."
   },
   "sessionFeedback": {
     "question": "Wie hat es geklungen?",
@@ -2834,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Priorität"
+  },
+  "stations": {
+    "description": "Spiele einen Internet-Radiosender ab",
+    "optionName": "Name des Senders oder aus der Liste auswählen",
+    "optionCountry": "Nur Sender aus diesem Land",
+    "optionGenre": "Nur Sender dieses Genres (Jazz, Rock, Nachrichten...)",
+    "author": "Internet-Radio",
+    "onAir": "Läuft gerade: {title}",
+    "noResultsHint": "Probier einen anderen Namen oder lass Land bzw. Genre weg. Angezeigt werden nur Sender mit einem sicheren (https) Stream, der heute funktioniert.",
+    "searchFor": "Suche nach \"{text}\"",
+    "filterChoice": "{name} · {count} Sender",
+    "picked": "der ausgewählte Sender"
+  },
+  "podcasts": {
+    "description": "Spiele eine Podcast-Folge ab",
+    "optionShow": "Abzuspielender Podcast: nach Name suchen",
+    "optionEpisode": "Abzuspielende Folge (ohne Angabe die neueste)",
+    "optionMore": "Außerdem so viele der folgenden Folgen in die Warteschlange stellen",
+    "episodeCount": "{count} Folgen",
+    "latest": "Neueste Folge",
+    "pickShowFirst": "Wähle zuerst einen Podcast aus",
+    "noResultsHint": "Wähl einen Podcast aus der Liste aus oder versuch seinen Namen mit anderen Worten.",
+    "picked": "der ausgewählte Podcast",
+    "unknownLength": "Diese Folge gibt nicht an, wie lang sie ist, daher kann sie nicht mit dem Längenlimit dieses Servers ({max}) geprüft werden. Ein Server-Manager kann das Limit erhöhen oder entfernen."
   }
 }

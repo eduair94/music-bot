@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Priorita"
+  },
+  "stations": {
+    "description": "Přehrát internetové rádio",
+    "optionName": "Název stanice, nebo vyber ze seznamu",
+    "optionCountry": "Jen stanice z této země",
+    "optionGenre": "Jen stanice tohoto žánru (jazz, rock, zprávy...)",
+    "author": "Internetové rádio",
+    "onAir": "Na vysílání: {title}",
+    "noResultsHint": "Zkus jiný název, nebo vynech zemi či žánr. Vypsány jsou jen stanice se zabezpečeným (https) streamem, který dnes funguje.",
+    "searchFor": "Hledat \"{text}\"",
+    "filterChoice": "{name} · {count} stanic",
+    "picked": "stanice, kterou jsi vybral"
+  },
+  "podcasts": {
+    "description": "Přehrát epizodu podcastu",
+    "optionShow": "Podcast k přehrání: hledej podle názvu",
+    "optionEpisode": "Epizoda k přehrání (když nevyplníš, nejnovější)",
+    "optionMore": "Zařadit do fronty i tolik následujících epizod",
+    "episodeCount": "{count} epizod",
+    "latest": "Nejnovější epizoda",
+    "pickShowFirst": "Nejdřív vyber podcast",
+    "noResultsHint": "Vyber podcast ze seznamu, nebo zkus jeho název napsat jinak.",
+    "picked": "podcast, který jsi vybral",
+    "unknownLength": "Tato epizoda neuvádí svou délku, takže ji nelze ověřit proti limitu délky tohoto serveru ({max}). Správce serveru může limit zvýšit nebo ho odstranit."
   }
 }

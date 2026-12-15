@@ -2717,7 +2717,8 @@
       "idle": "{user} 的 Spotify 已暂停 2 分钟，因此一起听已停止。",
       "takeover": "{by} 点播了音乐，因此与 {user} 的一起听已停止。",
       "refused": "与 {user} 的一起听已停止：{reason}"
-    }
+    },
+    "startedNotice": "{bot} 正在 {channel} 与 {user} 一起收听 Spotify。使用 {play} 添加音乐即可结束；使用 {stop} 可停止。"
   },
   "sessionFeedback": {
     "question": "听起来怎么样？",
@@ -2834,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "优先"
+  },
+  "stations": {
+    "description": "播放网络电台",
+    "optionName": "电台名称，或从列表中选择",
+    "optionCountry": "仅显示该国家/地区的电台",
+    "optionGenre": "仅显示该类型的电台（爵士、摇滚、新闻等）",
+    "author": "网络电台",
+    "onAir": "正在播出：{title}",
+    "noResultsHint": "试试其他名称，或去掉国家/地区或类型筛选。目前仅列出可正常使用的安全（https）音频流电台。",
+    "searchFor": "搜索\"{text}\"",
+    "filterChoice": "{name} · {count} 个电台",
+    "picked": "你选择的电台"
+  },
+  "podcasts": {
+    "description": "播放播客单集",
+    "optionShow": "要播放的播客：按名称搜索",
+    "optionEpisode": "要播放的单集（留空则播放最新一集）",
+    "optionMore": "同时加入之后这么多集",
+    "episodeCount": "{count} 集",
+    "latest": "最新一集",
+    "pickShowFirst": "请先选择一个播客",
+    "noResultsHint": "请从列表中选择播客，或换个说法再搜索它的名称。",
+    "picked": "你选择的播客",
+    "unknownLength": "该单集未提供时长信息，因此无法与本服务器的时长限制（{max}）进行核对。服务器管理员可以提高或取消该限制。"
   }
 }

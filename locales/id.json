@@ -2835,5 +2835,29 @@
   },
   "priorityQueue": {
     "badge": "Prioritas"
+  },
+  "stations": {
+    "description": "Putar stasiun radio internet",
+    "optionName": "Nama stasiun, atau pilih dari daftar",
+    "optionCountry": "Hanya stasiun dari negara ini",
+    "optionGenre": "Hanya stasiun dengan genre ini (jazz, rock, berita...)",
+    "author": "Radio internet",
+    "onAir": "Sedang mengudara: {title}",
+    "noResultsHint": "Coba nama lain, atau hapus negara atau genre. Hanya stasiun dengan stream aman (https) yang berfungsi hari ini yang ditampilkan.",
+    "searchFor": "Cari \"{text}\"",
+    "filterChoice": "{name} · {count} stasiun",
+    "picked": "stasiun yang kamu pilih"
+  },
+  "podcasts": {
+    "description": "Putar episode podcast",
+    "optionShow": "Podcast yang akan diputar: cari berdasarkan nama",
+    "optionEpisode": "Episode yang akan diputar (yang terbaru jika dikosongkan)",
+    "optionMore": "Antrekan juga sejumlah episode berikutnya",
+    "episodeCount": "{count} episode",
+    "latest": "Episode terbaru",
+    "pickShowFirst": "Pilih podcast terlebih dahulu",
+    "noResultsHint": "Pilih podcast dari daftar, atau coba cari dengan kata lain.",
+    "picked": "podcast yang kamu pilih",
+    "unknownLength": "Episode ini tidak mencantumkan durasinya, sehingga tidak bisa diperiksa terhadap batas panjang server ini ({max}). Manajer server dapat menaikkan atau menghapus batas tersebut."
   }
 }
