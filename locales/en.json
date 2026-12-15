@@ -2655,5 +2655,59 @@
     "off": "Turn off tips",
     "offDone": "Tips are off for this server. Turn them back on in {command}.",
     "offNoPermission": "Only members with Manage Server can turn tips off."
+  },
+  "sessionFeedback": {
+    "question": "How did it sound?",
+    "upLabel": "It sounded good",
+    "downLabel": "Something went wrong",
+    "saveButton": "Save as server playlist",
+    "thanksUp": "Thanks! Glad it sounded good.",
+    "already": "You already answered this one. Thanks!",
+    "modalTitle": "What went wrong?",
+    "reasonLabel": "What went wrong?",
+    "reasonPlaceholder": "Pick the closest one",
+    "reasons": {
+      "sound": "Sound quality",
+      "notFound": "Couldn't find my song",
+      "cutOut": "Music cut out or stopped",
+      "feature": "Missing a feature",
+      "other": "Something else"
+    },
+    "textLabel": "What happened?",
+    "textDescription": "Optional: the song, what you expected, anything that helps.",
+    "textPlaceholder": "Write as much as you like.",
+    "playlistName": "Session {date}",
+    "saved": "Saved {count} songs as the server playlist **{name}**. Play it again any time with {command}.",
+    "saveGone": "This session can no longer be saved. While music plays, {command} saves the queue."
+  },
+  "checkin": {
+    "title": "Quick question",
+    "body": "What would you add or change in Bypass?",
+    "hint": "One tap is enough. The people who build Bypass read every answer.",
+    "weeklyHint": "New: a weekly Top 50 post for your server, with {command}.",
+    "suggestButton": "Suggest something",
+    "downModalTitle": "What could be better?",
+    "suggestModalTitle": "Suggest something",
+    "suggestLabel": "What would you add or change?",
+    "suggestPlaceholder": "A feature, a fix, anything.",
+    "thanksUp": "Thanks! Glad Bypass works for you."
+  },
+  "weekly": {
+    "settingsDescription": "Post this week's Top 50 of a country in a channel every Monday",
+    "optionChannel": "Channel for the weekly post",
+    "optionCountry": "Country of the chart (default: the server's language)",
+    "optionOff": "Turn the weekly post off",
+    "title": "This week's Top 50 in {country}",
+    "more": "…and {count} more.",
+    "fullChart": "Full chart with streams and movement: {link}",
+    "footer": "Every Monday. Server managers change it with {command}.",
+    "playButton": "Play the Top 50",
+    "guessButton": "Start a /guess round",
+    "chartButton": "Full chart",
+    "subscribed": "Every Monday, Bypass will post this week's Top 50 in {country} to {channel}.",
+    "status": "Every Monday: this week's Top 50 in {country}, posted to {channel}. Turn it off with {command}.",
+    "notSubscribed": "No weekly post yet. Pick a channel with {command}.",
+    "off": "The weekly Top 50 post is off.",
+    "cantPost": "I can't post in {channel}. Give me View Channel, Send Messages and Embed Links there, then try again."
   }
 }

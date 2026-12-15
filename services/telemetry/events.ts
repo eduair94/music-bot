@@ -2,6 +2,7 @@ import type {
   CommandBotEvent,
   ErrorBotEvent,
   ErrorScope,
+  FeedbackBotEvent,
   GameBotEvent,
   GuildBotEvent,
   GuildEventType,
@@ -234,4 +235,13 @@ export function gameEvent(p: Omit<GameBotEvent, "kind" | "ts" | "game" | "event"
     rounds: p.rounds,
     genre: p.genre
   };
+}
+
+/** A one-tap feedback card was posted ("asked"), or someone answered it ("answered"). */
+export function feedbackEvent(p: Omit<FeedbackBotEvent, "kind" | "ts"> & { now?: Date }): FeedbackBotEvent {
+  const ev: FeedbackBotEvent = { kind: "feedback", ts: p.now ?? new Date(), guildId: p.guildId, source: p.source, event: p.event };
+  if (p.userId) ev.userId = p.userId;
+  if (p.rating) ev.rating = p.rating;
+  if (p.reason) ev.reason = truncate(p.reason, 40);
+  return ev;
 }

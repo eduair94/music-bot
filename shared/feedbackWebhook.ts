@@ -9,7 +9,7 @@
  * `postWebhook` is the generic sender, also used by the bot's weekly growth
  * digest (services/growth/digest.ts).
  */
-import { FEEDBACK_CONTACT_MAX, type FeedbackKind, type FeedbackRecord } from "./growth";
+import { FEEDBACK_CONTACT_MAX, type FeedbackKind, type FeedbackReason, type FeedbackRecord } from "./growth";
 
 export type FeedbackWebhookInput = Omit<FeedbackRecord, "status" | "createdAt"> & { createdAt?: Date };
 
@@ -38,6 +38,15 @@ export function npsBand(score: number): "promoter" | "passive" | "detractor" {
 }
 
 const NPS_COLOR = { promoter: 0x5be49b, passive: 0xf8aa2a, detractor: 0xff5a48 } as const;
+
+/** What a 👎 said went wrong, in the staff channel's language. */
+const REASON_LABEL: Record<FeedbackReason, string> = {
+  sound: "Sound quality",
+  notFound: "Couldn't find the song",
+  cutOut: "Music cut out or stopped",
+  feature: "Missing a feature",
+  other: "Something else"
+};
 
 /** Embed descriptions hold 4096 characters; the message is capped well below that. */
 const MESSAGE_PREVIEW_MAX = 1800;
@@ -75,6 +84,12 @@ export function buildFeedbackWebhookPayload(fb: FeedbackWebhookInput) {
   const where = [fb.country, fb.locale].filter(Boolean).join(" · ");
   if (where) fields.push({ name: "Country · locale", value: code(where, 40), inline: true });
   if (fb.quoteOk) fields.push({ name: "Quote", value: "May be quoted on the site", inline: true });
+  if (fb.rating) fields.push({ name: "Rating", value: fb.rating === "up" ? "👍" : "👎", inline: true });
+  if (fb.reason) fields.push({ name: "Reason", value: REASON_LABEL[fb.reason] ?? code(fb.reason, 40), inline: true });
+  if (fb.track?.title) {
+    const song = fb.track.author ? `${fb.track.title} — ${fb.track.author}` : fb.track.title;
+    fields.push({ name: "Song", value: code(song, 200) });
+  }
 
   return {
     username: "Bypass feedback",

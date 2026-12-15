@@ -379,7 +379,26 @@ export function trackedInviteUrl(siteUrl: string, ref: string): string {
 
 export const FEEDBACK_KINDS = ["idea", "bug", "praise", "other", "nps"] as const;
 export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
-export type FeedbackSource = "site" | "dashboard" | "bot";
+/**
+ * Where a piece of feedback was given: the website, the dashboard, the bot's
+ * /feedback modal, the 👍/👎 on the player card when a session ends
+ * ("session"), or the one-time day-3 check-in card ("checkin").
+ */
+export const FEEDBACK_SOURCES = ["site", "dashboard", "bot", "session", "checkin"] as const;
+export type FeedbackSource = (typeof FEEDBACK_SOURCES)[number];
+/** A one-tap answer: 👍 or 👎. */
+export const FEEDBACK_RATINGS = ["up", "down"] as const;
+export type FeedbackRating = (typeof FEEDBACK_RATINGS)[number];
+/** What went wrong, picked in the 👎 modal. */
+export const FEEDBACK_REASONS = ["sound", "notFound", "cutOut", "feature", "other"] as const;
+export type FeedbackReason = (typeof FEEDBACK_REASONS)[number];
+
+/** The song a session ended on, kept with its 👍/👎. */
+export interface FeedbackTrack {
+  title: string;
+  author?: string;
+  url?: string;
+}
 
 /** Mongo collection `feedbacks` (shared by bot and dashboard). */
 export interface FeedbackRecord {
@@ -407,6 +426,12 @@ export interface FeedbackRecord {
   guildId?: string;
   /** Page path or bot command the feedback came from. */
   context?: string;
+  /** One-tap answers (sources "session" and "checkin"): 👍 or 👎. */
+  rating?: FeedbackRating;
+  /** 👎 answers: what went wrong. */
+  reason?: FeedbackReason;
+  /** Session answers: the last song of the session. */
+  track?: FeedbackTrack;
   locale?: string;
   country?: string;
   status: "new" | "read" | "done";

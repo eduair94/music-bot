@@ -835,7 +835,7 @@ export interface IBotHeartbeat {
   lastError?: { ts: string; scope: string; message: string };
 }
 
-export type BotEventKind = "command" | "track" | "guild" | "error" | "game";
+export type BotEventKind = "command" | "track" | "guild" | "error" | "game" | "feedback";
 /**
  * "finish": the song played to its end. A skipped song gets a "skip" and no "finish".
  * "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice, a restart).
@@ -926,7 +926,24 @@ export interface GameBotEvent {
   genre: string;
 }
 
-export type BotEvent = CommandBotEvent | TrackBotEvent | GuildBotEvent | ErrorBotEvent | GameBotEvent;
+/**
+ * One-tap feedback (services/feedback): "asked" when a card offering it was
+ * posted (the ended player card, the day-3 check-in), "answered" for every
+ * stored answer. The text itself lives in `feedbacks`, not here.
+ */
+export interface FeedbackBotEvent {
+  kind: "feedback";
+  ts: Date;
+  guildId: string;
+  userId?: string;
+  event: "asked" | "answered";
+  source: "session" | "checkin";
+  rating?: "up" | "down";
+  /** 👎 answers: what went wrong (FEEDBACK_REASONS); "suggestion" for a check-in idea. */
+  reason?: string;
+}
+
+export type BotEvent = CommandBotEvent | TrackBotEvent | GuildBotEvent | ErrorBotEvent | GameBotEvent | FeedbackBotEvent;
 
 /** Flat document shape stored in the `botevents` collection (every union field optional). */
 export interface IBotEventRecord {
@@ -959,6 +976,7 @@ export interface IBotEventRecord {
   game?: string;
   rounds?: number;
   genre?: string;
+  rating?: string;
   scope?: string;
   message?: string;
   stack?: string;
