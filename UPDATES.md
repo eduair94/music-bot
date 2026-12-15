@@ -163,6 +163,7 @@
 
 #### **Phase 6: Radio & Podcasts** 📻
 
+- [x] **Internet radio directory** (`/station`, radio-browser.info): stations by name, country or genre; https streams only
 - [ ] **Radio Platforms**
   - [ ] Mixlr (live radio)
   - [ ] RadioFrance
@@ -170,7 +171,7 @@
   - [ ] NPR
 
 - [ ] **Podcast Platforms**
-  - [ ] Apple Podcasts
+  - [x] Apple Podcasts directory (`/podcast`: shows from the iTunes Search API, episodes from each show's RSS feed)
   - [ ] Spotify Podcasts (via bridge)
   - [ ] Generic RSS feeds
 

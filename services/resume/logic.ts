@@ -1,5 +1,6 @@
 import type { RadioSession } from "../radioLogic";
 import { placementOf } from "../../utils/queueOrder";
+import { isSourceQuery } from "../sourceQueries";
 
 /**
  * Resuming sessions across a restart (deploys, crashes of the container):
@@ -118,6 +119,8 @@ const finite = (value: number, fallback: number): number => (Number.isFinite(val
  * expiring attachment links) cannot.
  */
 export function canResume(track: TrackLike): boolean {
+  // A station or podcast episode comes back by its query (its stream address is looked up again).
+  if (isSourceQuery(track.url)) return true;
   if (track.source === "arbitrary") return false;
   return /^(https?:\/\/|ytsearch\d*:)/i.test(track.url || "");
 }

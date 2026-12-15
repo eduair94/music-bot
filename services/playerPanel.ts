@@ -32,6 +32,8 @@ import { takeSession } from "./session/log";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
 import { type EndedSession, maybeShareNudge } from "./growth/nudge";
+import { onAirOf, onOnAirChange } from "./stations/onAir";
+import { isLiveTrack } from "./sourceQueries";
 import { PanelRef, RESUME_MAX_AGE_MS } from "./resume/logic";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
@@ -139,6 +141,12 @@ export function collectionLine(track: Track): string {
   return `-# ${album ? "💿" : "📃"} ${i18n.__mf(album ? "player.fromAlbum" : "player.fromPlaylist", { title: name })}`;
 }
 
+/** "🎶 On air: Artist - Song" for a station that names what it plays; "" otherwise. */
+function onAirLine(track: Track): string {
+  const title = onAirOf(track);
+  return title ? `-# 🎶 ${i18n.__mf("stations.onAir", { title: safeText(title, 90) })}` : "";
+}
+
 export class PlayerPanelService {
   private static instance: PlayerPanelService;
   private panels = new Map<string, PanelRef>();
@@ -207,7 +215,7 @@ export class PlayerPanelService {
     }
 
     const paused = queue.node.isPaused();
-    const isLive = !track.durationMS;
+    const isLive = isLiveTrack(track);
     const title = isHttpUrl(track.url) ? `[${linkLabel(track.title, 90)}](${track.url})` : safeText(track.title, 90);
     const by = isAutoplayTrack(track)
       ? (track.metadata as { aiRadio?: boolean } | null)?.aiRadio
@@ -218,7 +226,7 @@ export class PlayerPanelService {
         : (track.metadata as { partyVote?: boolean } | null)?.partyVote
           ? `🗳️ ${i18n.__("party.panelPick")}`
           : "";
-    const meta = [safeText(track.author, 60), isLive ? `🔴 ${i18n.__("player.live")}` : `\`${formatDuration(track.durationMS)}\``, by]
+    const meta = [safeText(track.author, 60), isLive ? `🔴 ${i18n.__("player.live")}` : track.durationMS ? `\`${formatDuration(track.durationMS)}\`` : "", by]
       .filter(Boolean)
       .join(" · ");
 
@@ -226,6 +234,7 @@ export class PlayerPanelService {
       `-# ${paused ? "⏸" : "▶"} ${paused ? i18n.__("player.paused") : i18n.__("player.nowPlaying")}`,
       `### ${title}`,
       meta,
+      onAirLine(track),
       collectionLine(track)
     ]
       .filter(Boolean)
@@ -246,7 +255,12 @@ export class PlayerPanelService {
     if (!isLive) {
       const stamp = queue.node.getTimestamp();
       const current = stamp?.current.value ?? 0;
-      lines.push(`\`${formatDuration(current)}\` ${progressBar(current, track.durationMS, 18)} \`${formatDuration(track.durationMS)}\``);
+      // An episode whose feed gives no length: the time played, with no bar to fill.
+      lines.push(
+        track.durationMS
+          ? `\`${formatDuration(current)}\` ${progressBar(current, track.durationMS, 18)} \`${formatDuration(track.durationMS)}\``
+          : `\`${formatDuration(current)}\``
+      );
     }
     const state = [`🔊 ${i18n.__mf("player.volume", { volume: queue.node.volume })}`];
     if (queue.repeatMode !== QueueRepeatMode.OFF) state.push(`🔁 ${loopLabel(queue.repeatMode)}`);
@@ -573,6 +587,12 @@ export class PlayerPanelService {
     // because the bot was disconnected or left alone: the summary says which.
     player.events.on("queueDelete", (queue) => void this.end(queue, stopReason(queue) === "stopped" ? "stopped" : "disconnected"));
     player.events.on("disconnect", (queue) => void this.end(queue, "disconnected"));
+    // A station's next song: the panel of the server playing it shows it.
+    onOnAirChange((track) => {
+      for (const queue of player.nodes.cache.values()) {
+        if (queue.currentTrack === track) this.refresh(queue);
+      }
+    });
   }
 
   /**

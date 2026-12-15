@@ -50,6 +50,8 @@
       "playnext": "Play a track next, or start playback if nothing is on",
       "playnow": "Play a track right away, skipping the current one",
       "radio": "Start an endless station from one song",
+      "station": "Play an internet radio station live, found by name, country or genre",
+      "podcast": "Play a podcast's latest episode or pick one, and queue the episodes after it",
       "charts": "Play today’s Spotify Top 50 (up to 100) or Viral 50 of any of 72 countries, or Global",
       "aiPlaylist": "AI DJ: describe a mood or occasion and get a playlist that starts playing",
       "aiRadio": "AI DJ: endless radio that keeps to your description",

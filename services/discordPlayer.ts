@@ -25,6 +25,10 @@ import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream
 import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { findYouTubeVideo } from "./youtubeSearch";
+import { fitsLengthLimit, lengthRefusal, sourceSearchEngine } from "./sourceQueries";
+import { StationExtractor } from "./stations/extractor";
+import { PodcastExtractor } from "./podcasts/extractor";
+import { replayStationsLive } from "./stations/liveReplay";
 import { errorEvent, playedMs, trackEvent } from "./telemetry/events";
 import type { TrackEventType } from "../shared/types";
 
@@ -261,7 +265,7 @@ function abandonDeadReplay(queue: GuildQueue): void {
   if (queue.isTransitioning() && queue.dispatcher?.audioResource?.ended) queue.setTransitioning(false);
 }
 
-export type PlayErrorCode = "noResults" | "tooLong" | "duplicate" | "queueFull";
+export type PlayErrorCode = "noResults" | "tooLong" | "unknownLength" | "duplicate" | "queueFull";
 
 /** A user-facing refusal from the play pipeline (mapped to a localized message). */
 export class PlayError extends Error {
@@ -492,6 +496,16 @@ export class DiscordPlayerService {
       console.error("[DiscordPlayer] ⚠️ AttachmentExtractor registration failed:", error);
     }
 
+    // Internet radio stations and podcast episodes (bypass-station: / bypass-podcast: queries,
+    // services/sourceQueries.ts): plain HTTP audio, no yt-dlp.
+    try {
+      await this.player.extractors.register(StationExtractor, {});
+      await this.player.extractors.register(PodcastExtractor, { highWaterMark: YTDLP_BUFFER_BYTES });
+      console.log("[DiscordPlayer] ✅ Station and podcast extractors registered");
+    } catch (error) {
+      console.error("[DiscordPlayer] ⚠️ Station/podcast extractor registration failed:", error);
+    }
+
     // Log all registered extractors for debugging
     const registeredExtractors = Array.from(this.player.extractors.store.keys());
     console.log(`[DiscordPlayer] 📋 Registered extractors: ${registeredExtractors.length > 0 ? registeredExtractors.join(', ') : 'NONE!'}`);
@@ -555,6 +569,9 @@ export class DiscordPlayerService {
     const debug = process.env.PLAYER_DEBUG
       ? (...args: unknown[]) => console.log("[DiscordPlayer] [DEBUG]", ...args)
       : () => {};
+
+    // A seek or an effect replays a live station from the live edge (services/stations/liveReplay.ts).
+    this.player.events.on("queueCreate", (queue: GuildQueue) => replayStationsLive(queue));
 
     // Track start event
     this.player.events.on("playerStart", async (queue: GuildQueue, track: Track) => {
@@ -1488,14 +1505,14 @@ export class DiscordPlayerService {
 
   /**
    * The server's song rules on what a lookup found: songs over the length
-   * limit go (all of them: PlayError "tooLong"), and a song already playing
+   * limit go (all of them: PlayError "tooLong", or "unknownLength" for episodes whose feed gives none), and a song already playing
    * or queued in `duplicatesIn` is refused (PlayError "duplicate").
    */
   private songRules(tracks: Track[], rules: { maxDurationMs: number; duplicatesIn: GuildQueue | null }): Track[] {
     let allowed = tracks;
     if (rules.maxDurationMs > 0) {
-      allowed = tracks.filter((t) => !t.durationMS || t.durationMS <= rules.maxDurationMs);
-      if (allowed.length === 0) throw new PlayError("tooLong", { max: rules.maxDurationMs });
+      allowed = tracks.filter((t) => fitsLengthLimit(t, rules.maxDurationMs));
+      if (allowed.length === 0) throw new PlayError(lengthRefusal(tracks), { max: rules.maxDurationMs });
     }
     const queue = rules.duplicatesIn;
     if (queue) {
@@ -1640,7 +1657,9 @@ export class DiscordPlayerService {
       return this.playBridgedCollection(voiceChannel, bridged, playOptions, requestedBy, maxDurationMs, room, place);
     }
 
-    const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
+    // A station or episode only ever goes to its own extractor: never searched for on YouTube.
+    const sourceEngine = sourceSearchEngine(query) as SearchQueryType | null;
+    const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : sourceEngine ?? options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
     const searchResult = await this.lookUp(query, bridged?.kind === "song" ? bridged.song : null, searchEngine, requestedBy);
     const playlist = searchResult.playlist ?? null;
     let tracks = this.songRules(playlist ? [...searchResult.tracks] : [searchResult.tracks[0]], {

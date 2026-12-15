@@ -1,6 +1,7 @@
 import { GuildQueue, QueryType, QueueRepeatMode, Track } from "discord-player";
 import { DiscordPlayerService, hasSongOn, PlaylistEntry, QueueMetadata, youTubeVideoId } from "./discordPlayer";
 import { radioSeedId, refillAiRadio } from "./radio";
+import { isPodcastTrack, isStationTrack } from "./sourceQueries";
 
 /**
  * Autoplay: when the queue is about to run out, queue a related song.
@@ -148,6 +149,8 @@ export async function ensureAutoplayNext(queue: GuildQueue): Promise<Track | nul
 
   const seed = queue.currentTrack ?? metadata.currentTrack ?? queue.history.previousTrack;
   if (!seed) return null;
+  // A station or a podcast episode is no song to find related music for.
+  if (isStationTrack(seed) || isPodcastTrack(seed)) return null;
 
   const running = pending.get(queue);
   if (running) return running;

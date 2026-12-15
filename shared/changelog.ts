@@ -79,12 +79,14 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     version: "3.5.0",
     date: "2026-12-15",
-    title: "Listen together",
+    title: "Radio, podcasts and listening together",
     items: [
-      "**`/party vote`**: everyone in the voice channel votes which song plays next. Up to 4 songs on the ballot: the next ones in the queue, related songs when the queue is short, and any song you add with `/party vote song:`.",
-      "One vote each, and you can change it. The vote closes 20 seconds before the song ends and the winner plays next.",
-      "**Party mode** (`/party mode enabled:True`): a new vote for every song while 2 or more people listen. Made for listening parties.",
-      "**🗳️ Vote next** on the player card opens a vote in one tap."
+      "**`/station`** plays internet radio live: type a name, or narrow the list by country and genre. The player card shows the song on air.",
+      "**`/podcast`** finds a show and plays its latest episode, or pick one from the list. Add `more:` to queue the next episodes.",
+      "**`/party vote`**: everyone in the voice channel votes which song plays next. **Party mode** (`/party mode`) opens a vote for every song, and **🗳️ Vote next** on the player card starts one in a tap.",
+      "**Save a session:** when the music ends, 💾 saves what you played as a server playlist.",
+      "**Weekly Top 50:** `/settings weeklycharts` posts this week's chart of a country to a channel every Monday, with Play and /guess buttons.",
+      "Queues now hold **500 songs** by default. Founders get up to 1,000 on servers that keep the default or more, and up to 10 of their songs at a time play before the rest of the queue."
     ]
   }
 ];

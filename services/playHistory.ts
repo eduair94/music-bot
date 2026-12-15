@@ -5,6 +5,7 @@ import { INSTANCE } from "../utils/instance";
 import { isAutoplayTrack } from "./autoplay";
 import { DatabaseService } from "./database";
 import { DiscordPlayerService, isResumedStart } from "./discordPlayer";
+import { isSourceQuery } from "./sourceQueries";
 
 /** Most plays /history reads for one server (or one member in it). */
 export const HISTORY_LIMIT = 100;
@@ -20,9 +21,9 @@ export class HistoryUnavailableError extends Error {
   }
 }
 
-/** Songs worth listing and playing again: links and bridged searches, not local files or TTS. */
-function isReplayable(url: string): boolean {
-  if (url.startsWith("ytsearch")) return true;
+/** Songs worth listing and playing again: links, bridged searches, stations and episodes; not local files or TTS. */
+export function isReplayable(url: string): boolean {
+  if (url.startsWith("ytsearch") || isSourceQuery(url)) return true;
   if (!isHttpUrl(url)) return false;
   const host = new URL(url).hostname;
   return !NON_MUSIC_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));

@@ -60,6 +60,11 @@ describe("canResume", () => {
     expect(canResume(song("x", { url: "https://open.spotify.com/track/abc", source: "spotify" }))).toBe(true);
   });
 
+  it("keeps radio stations and podcast episodes (they are played again by their query)", () => {
+    expect(canResume(song("x", { url: "bypass-station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf", source: "arbitrary" }))).toBe(true);
+    expect(canResume(song("x", { url: "bypass-podcast:show=173001861&episode=0123456789ab", source: "arbitrary" }))).toBe(true);
+  });
+
   it("drops uploaded files, local files and tracks without a link", () => {
     expect(canResume(song("x", { url: "https://cdn.discordapp.com/attachments/1/2/a.mp3", source: "arbitrary" }))).toBe(false);
     expect(canResume(song("x", { url: "/app/temp/tts-123.mp3", source: "arbitrary" }))).toBe(false);

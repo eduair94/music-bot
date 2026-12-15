@@ -1,4 +1,4 @@
-import { QueryType, Track } from "discord-player";
+import { QueryType, SearchQueryType, Track } from "discord-player";
 import {
   ContainerBuilder,
   GuildMember,
@@ -25,6 +25,7 @@ import { hasPremiumFeature } from "../utils/premiumCheck";
 import { markPlacement, planFollowing } from "../utils/queueOrder";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
+import { fitsLengthLimit, isSourceQuery, lengthRefusal, sourceQueryTypeOf } from "./sourceQueries";
 import { noteRefusal } from "./telemetry/events";
 
 /**
@@ -72,7 +73,7 @@ function searchText(track: BusCollectionTrack): string {
  */
 export function streamUrlFor(track: BusCollectionTrack): string {
   const url = (track.url || "").trim();
-  if (isSearchUrl(url) || isDirectlyStreamable(url)) return url;
+  if (isSearchUrl(url) || isDirectlyStreamable(url) || isSourceQuery(url)) return url;
   return `ytsearch1:${searchText(track)} audio`;
 }
 
@@ -91,6 +92,8 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
   if (!player || !extractor) return null;
 
   const url = streamUrlFor(track);
+  // A station or episode streams from its own extractor, which looks its address up again.
+  const sourceType = sourceQueryTypeOf(url);
   const queued = new Track(player, {
     title: track.title,
     description: "",
@@ -100,11 +103,11 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
     duration: formatDuration((track.duration || 0) * 1000),
     views: 0,
     requestedBy,
-    source: /(^|\.)soundcloud\.com$/.test(hostOf(url)) ? "soundcloud" : "youtube",
-    queryType: isSearchUrl(url) ? QueryType.YOUTUBE_SEARCH : QueryType.YOUTUBE_VIDEO,
+    source: sourceType ? "arbitrary" : /(^|\.)soundcloud\.com$/.test(hostOf(url)) ? "soundcloud" : "youtube",
+    queryType: (sourceType as SearchQueryType | null) ?? (isSearchUrl(url) ? QueryType.YOUTUBE_SEARCH : QueryType.YOUTUBE_VIDEO),
     raw: { title: track.title, author: track.author, url: track.url }
   });
-  queued.extractor = extractor;
+  queued.extractor = sourceType ? null : extractor;
   return queued;
 }
 
@@ -224,10 +227,13 @@ export async function loadCollection(
   const settings = await GuildSettingsService.getInstance().getSettings(guildId);
   const longer = await hasPremiumFeature(interaction.user.id, "longer_songs").catch(() => false);
   const maxSeconds = longer ? 0 : settings.maxSongDuration ?? 0;
-  const playable = collection.tracks.filter((t) => !maxSeconds || !t.duration || t.duration <= maxSeconds);
+  const timed = (t: ICollection["tracks"][number]) => ({ url: t.url, durationMS: (t.duration || 0) * 1000 });
+  const playable = collection.tracks.filter((t) => fitsLengthLimit(timed(t), maxSeconds * 1000));
   if (playable.length === 0) {
-    noteRefusal(interaction, "tooLong");
-    return respond(interaction, `⏱️ ${i18n.__mf("play.tooLong", { max: formatDuration(maxSeconds * 1000) })}`);
+    const code = lengthRefusal(collection.tracks.map(timed));
+    noteRefusal(interaction, code);
+    const key = code === "unknownLength" ? "podcasts.unknownLength" : "play.tooLong";
+    return respond(interaction, `⏱️ ${i18n.__mf(key, { max: formatDuration(maxSeconds * 1000) })}`);
   }
 
   // Fleet: when another Bypass instance serves (or should serve) the member's

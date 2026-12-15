@@ -41,6 +41,8 @@ This document tracks all expected commands from the Jockie Music API compared ag
 | [x] | `play` | Play a track | Implemented |
 | [x] | `playrecent` | Play recently played tracks | Implemented |
 | [x] | `radio` | Endless radio: `song`, genre `station` (18), or AI `prompt`; no option = from the current song | Implemented (radio.ts, services/radio.ts) |
+| [x] | `station` | Internet radio station, live: `name` (autocomplete), optional `country` and `genre` | Implemented (station.ts, services/stations/): radio-browser.info, https streams that passed the directory's last check only; panel shows the song on air (ICY) |
+| [x] | `podcast` | Podcast episode: `show` (autocomplete, iTunes directory), `episode` (autocomplete from the feed; latest when left out), `more` (1-10 following episodes) | Implemented (podcast.ts, services/podcasts/): seekable; feeds cached 10 min |
 | [x] | `ai playlist` | AI DJ: playlist from a description, queued, with save buttons | ⭐ Implemented (ai.ts) — 3/day free trial per server, 50/day premium |
 | [x] | `ai radio` | Endless AI radio for a description | ⭐ Implemented (ai.ts) — short sessions on the free trial |
 | [x] | `resume session` | Resume a previous session | |

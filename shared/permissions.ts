@@ -432,6 +432,8 @@ export const COMMAND_GROUPS: Readonly<Record<string, Group | null>> = Object.fre
   playnext: "play",
   playnow: "play",
   radio: "play",
+  station: "play",
+  podcast: "play",
   ai: "play",
   "play in voice channel": "play",
   "play next": "play",
