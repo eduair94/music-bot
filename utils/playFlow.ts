@@ -1,4 +1,4 @@
-import { SearchQueryType } from "discord-player";
+import { GuildQueue, SearchQueryType, Track } from "discord-player";
 import {
   ContainerBuilder,
   Guild,
@@ -18,6 +18,7 @@ import { getPlaybackSettings, getQualityBadge } from "./audioSettings";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "./format";
 import { i18n } from "./i18n";
 import { hasPremiumFeature } from "./premiumCheck";
+import { listenersIn } from "./queue";
 import { isChannelAllowedForInstance } from "../shared/permissions";
 import { canUse, denialMessage, permissionConfigFor } from "./permissions";
 import { noteRefusal, noteWait } from "../services/telemetry/events";
@@ -415,15 +416,13 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
   if (isGuessGameQueue(playerService.getQueue(guild.id))) throw new PlayRejection("gameRunning");
   // Every way of adding songs (slash, context menu, search, history,
   // collections, dashboard) answers to the server's "play" rule.
-  const verdict = await canUse(member, "play");
-  if (!verdict.ok) throw new PlayRejection("noPermission", { message: denialMessage(verdict) });
+  await assertMayPlay(member);
 
   // Already playing for people in another channel: don't hijack it.
   const existing = playerService.getQueue(guild.id);
   const botChannel = guild.members.me?.voice.channel;
   if (botChannel && botChannel.id !== voiceChannel.id && existing && !existing.deleted && existing.currentTrack) {
-    const listeners = botChannel.members.filter((m) => !m.user.bot).size;
-    if (listeners > 0) throw new PlayRejection("botBusy", { channelId: botChannel.id, channelName: botChannel.name });
+    if (listenersIn(botChannel) > 0) throw new PlayRejection("botBusy", { channelId: botChannel.id, channelName: botChannel.name });
   }
 
   const me = guild.members.me;
@@ -434,21 +433,10 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
 
   await hooks.onAccepted?.();
 
-  const settingsService = GuildSettingsService.getInstance();
-  if (!(await settingsService.isVoiceChannelAllowed(guild.id, voiceChannel.id))) {
-    throw new PlayRejection("channelNotAllowed");
-  }
-  // Per-instance channel scope from the permission rules ([] = any channel).
-  const instance = Number(process.env.BOT_INSTANCE) || 1;
-  if (!isChannelAllowedForInstance(await permissionConfigFor(guild.id), instance, voiceChannel.id)) {
-    throw new PlayRejection("channelNotAllowed");
-  }
-
-  const settings = await settingsService.getSettings(guild.id);
+  await assertChannelAllowed(guild.id, voiceChannel.id);
+  const settings = await GuildSettingsService.getInstance().getSettings(guild.id);
   const live = existing && !existing.deleted ? existing : null;
-  if (live && live.tracks.size >= settings.maxQueueSize) {
-    throw new PlayError("queueFull", { max: settings.maxQueueSize });
-  }
+  assertRoom(live, settings.maxQueueSize);
 
   const playable = request.resolve ? await request.resolve(query) : query;
 
@@ -483,6 +471,46 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
   // The badge names what the encoder will send in this channel, not the tier's ceiling.
   const sendKbps = targetKbps(Math.max(quality.bitrate, (result.queue?.metadata as QueueMetadata | undefined)?.audioBitrate ?? 0), voiceChannel.bitrate);
   return { ...result, qualityBadge: quality.bitrate > 128 ? getQualityBadge(sendKbps) : null };
+}
+
+/** The server's "play" rule: every way of adding songs answers to it. Throws a PlayRejection. */
+async function assertMayPlay(member: GuildMember): Promise<void> {
+  const verdict = await canUse(member, "play");
+  if (!verdict.ok) throw new PlayRejection("noPermission", { message: denialMessage(verdict) });
+}
+
+/** The server's music channels, and this instance's channel scope from the permission rules ([] = any). Throws a PlayRejection. */
+async function assertChannelAllowed(guildId: string, voiceChannelId: string): Promise<void> {
+  if (!(await GuildSettingsService.getInstance().isVoiceChannelAllowed(guildId, voiceChannelId))) {
+    throw new PlayRejection("channelNotAllowed");
+  }
+  const instance = Number(process.env.BOT_INSTANCE) || 1;
+  if (!isChannelAllowedForInstance(await permissionConfigFor(guildId), instance, voiceChannelId)) {
+    throw new PlayRejection("channelNotAllowed");
+  }
+}
+
+/** The server's queue size limit. Throws PlayError("queueFull"). */
+function assertRoom(queue: GuildQueue | null, maxQueueSize: number): void {
+  if (queue && queue.tracks.size >= maxQueueSize) throw new PlayError("queueFull", { max: maxQueueSize });
+}
+
+/**
+ * A song for `queue` that is not queued yet (a /party vote nomination: it
+ * joins the queue only if it wins), by the rules a /play in the queue's
+ * channel answers to: the "play" rule, the server's channels and this
+ * instance's scope, the queue size, the song length (with the member's
+ * longer-songs perk) and duplicates. Throws a PlayRejection or a PlayError
+ * (`playRejectionMessage` / `playErrorMessage` word them).
+ */
+export async function findSongFor(member: GuildMember, queue: GuildQueue, query: string): Promise<Track> {
+  await assertMayPlay(member);
+  const channelId = queue.channel?.id;
+  if (!channelId) throw new PlayRejection("notInVoice");
+  await assertChannelAllowed(queue.guild.id, channelId);
+  assertRoom(queue, (await GuildSettingsService.getInstance().getSettings(queue.guild.id)).maxQueueSize);
+  const longer = await hasPremiumFeature(member.id, "longer_songs").catch(() => false);
+  return DiscordPlayerService.getInstance().findSong(queue, query, { requestedBy: member.user, ignoreDurationLimit: longer });
 }
 
 export interface EnqueueReplies {

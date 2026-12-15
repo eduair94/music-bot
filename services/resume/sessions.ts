@@ -7,6 +7,7 @@ import { DatabaseService } from "../database";
 import { DiscordPlayerService, isGuessGameQueue, QueueMetadata } from "../discordPlayer";
 import { enabledFilters } from "../effects";
 import { withTimeout } from "../growth/logic";
+import { listenersIn } from "../../utils/queue";
 import { PlayerPanelService } from "../playerPanel";
 import { buildSnapshot, PanelRef, resumePlan, ResumeSkip, ResumeSnapshot, SavedTrack, SessionState, skipReason } from "./logic";
 
@@ -64,9 +65,6 @@ function liveQueues(): GuildQueue[] {
   return player ? [...player.nodes.cache.values()] : [];
 }
 
-const humansIn = (channel: VoiceBasedChannel | null | undefined): number =>
-  channel?.members.filter((member) => !member.user.bot).size ?? 0;
-
 /** The volume people set. The player's own getter answers 100 while no stream runs (between two songs). */
 function sessionVolume(queue: GuildQueue): number {
   const kept = queue.filters?._lastFiltersCache?.volume;
@@ -89,7 +87,7 @@ function readSession(queue: GuildQueue, botId: string, panel: PanelRef | null): 
     // `true` = the stream's own clock, without the speed of nightcore or vaporwave applied.
     streamMs: current ? (queue.node.getTimestamp(true)?.current.value ?? 0) : 0,
     paused: Boolean(queue.dispatcher?.paused),
-    listeners: humansIn(queue.channel),
+    listeners: listenersIn(queue.channel),
     tracks: queue.tracks.toArray(),
     volume: sessionVolume(queue),
     repeatMode: queue.repeatMode,
@@ -239,7 +237,7 @@ export async function reviveSession(client: Client, snapshot: ResumeSnapshot, de
   const reason = skipReason(snapshot, {
     now: new Date(),
     voice: !voice ? "missing" : allowed ? "ok" : "unjoinable",
-    listeners: humansIn(voice),
+    listeners: listenersIn(voice),
     busy: Boolean(live && isBusy(live)) || Boolean(voice && fleetBotIn(voice, client.user?.id))
   });
   await dropPanel(client, snapshot.panel);

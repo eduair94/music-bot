@@ -3,7 +3,7 @@ import { spawn } from "child_process";
 import { GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
 import { bridgeLink, BridgedSong, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
-import { ChannelType, Client, GuildMember, TextChannel, User, VoiceBasedChannel } from "discord.js";
+import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
 import fs from "fs";
 import { Readable } from "stream";
@@ -11,6 +11,7 @@ import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { isHttpUrl } from "../utils/format";
 import { linkedStats, stay247Of } from "../utils/instance";
+import { listenersIn } from "../utils/queue";
 import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
 import { applyAudioProfile } from "./audioEncoder";
 import { GuildSettingsService } from "./guildSettings";
@@ -141,11 +142,6 @@ export function isGuessGameQueue(queue: GuildQueue | null | undefined): boolean 
  */
 export function hasSongOn(queue: GuildQueue): boolean {
   return Boolean(queue.currentTrack || queue.node.isPlaying());
-}
-
-/** People (not bots) in a voice channel. */
-function listenersIn(channel: VoiceBasedChannel | null | undefined): number {
-  return channel?.members.filter((m) => !m.user.bot).size ?? 0;
 }
 
 /**
@@ -1309,6 +1305,102 @@ export class DiscordPlayerService {
   }
 
   /**
+   * /play's lookup of a song or link: a Spotify / Apple Music / Deezer song
+   * already matched on YouTube (`bridgedSong`), else the player's search,
+   * with yt-dlp when youtubei.js cannot parse a YouTube search page, and a
+   * video link built from its search listing when the extractor cannot
+   * describe it. Throws PlayError("noResults") when nothing is found.
+   */
+  private async lookUp(query: string, bridgedSong: BridgedSong | null, searchEngine: SearchQueryType, requestedBy: User | null): Promise<SearchResult> {
+    const player = this.player!;
+    let searchResult: SearchResult | null =
+      bridgedSong
+        ? new SearchResult(player, {
+            query,
+            queryType: QueryType.AUTO,
+            tracks: [this.buildBridgedTrack(bridgedSong, requestedBy)],
+            extractor: this.getYouTubeExtractor(),
+            requestedBy: requestedBy ?? undefined,
+          } as any)
+        : await player.search(query, {
+            requestedBy: requestedBy ?? undefined,
+            // Local files go to AttachmentExtractor; non-URL queries are YouTube searches
+            searchEngine,
+          });
+
+    // youtubei.js sometimes cannot parse the search page YouTube serves (the
+    // layout varies by request: "Type mismatch, got DecoratedAvatarView"),
+    // and the search comes back empty. yt-dlp parses it independently.
+    if ((!searchResult || searchResult.isEmpty()) && searchEngine === QueryType.YOUTUBE_SEARCH) {
+      const found = await this.listYouTubePlaylist(`ytsearch1:${query}`, 1);
+      const entry = found?.entries[0];
+      if (entry) {
+        console.warn(`[DiscordPlayer] ↪️ Extractor search was empty, yt-dlp found ${entry.id} for: ${query}`);
+        const link = `https://www.youtube.com/watch?v=${entry.id}`;
+        searchResult = await player.search(link, {
+          requestedBy: requestedBy ?? undefined,
+          searchEngine: QueryType.AUTO,
+        });
+        // yt-dlp's listing already names the video: no second lookup.
+        if (searchResult.isEmpty()) searchResult = this.searchResultOf(link, this.buildYouTubeTrack(entry, requestedBy, this.getYouTubeExtractor()), requestedBy);
+      }
+    }
+
+    // A YouTube video link the extractor could not describe (bot check on
+    // the server's IP): build the track from the search listing; it streams
+    // through the yt-dlp chain like any other.
+    if ((!searchResult || searchResult.isEmpty()) && isHttpUrl(query)) {
+      searchResult = (await this.trackForVideoLink(query, requestedBy)) ?? searchResult;
+    }
+
+    if (!searchResult || searchResult.isEmpty()) {
+      throw new PlayError("noResults", { query });
+    }
+    return searchResult;
+  }
+
+  /**
+   * The server's song rules on what a lookup found: songs over the length
+   * limit go (all of them: PlayError "tooLong"), and a song already playing
+   * or queued in `duplicatesIn` is refused (PlayError "duplicate").
+   */
+  private songRules(tracks: Track[], rules: { maxDurationMs: number; duplicatesIn: GuildQueue | null }): Track[] {
+    let allowed = tracks;
+    if (rules.maxDurationMs > 0) {
+      allowed = tracks.filter((t) => !t.durationMS || t.durationMS <= rules.maxDurationMs);
+      if (allowed.length === 0) throw new PlayError("tooLong", { max: rules.maxDurationMs });
+    }
+    const queue = rules.duplicatesIn;
+    if (queue) {
+      const url = allowed[0].url;
+      const already = queue.currentTrack?.url === url || queue.tracks.some((t) => t.url === url);
+      if (already) throw new PlayError("duplicate", { title: allowed[0].title });
+    }
+    return allowed;
+  }
+
+  /**
+   * One song for `queue` that is not queued yet (a /party vote nomination:
+   * it joins the queue only if it wins), looked up as /play would and held
+   * to the same song rules. A playlist or album link stands for its first
+   * song. Throws a PlayError.
+   */
+  public async findSong(queue: GuildQueue, query: string, options: { requestedBy?: User | null; ignoreDurationLimit?: boolean }): Promise<Track> {
+    if (!this.player) throw new PlayError("noResults", { query });
+    const normalized = normalizeYouTubeQuery(query.trim());
+    const bridged = await bridgeLink(normalized, 1);
+    const bridgedSong = bridged?.kind === "song" ? bridged.song : bridged?.kind === "collection" ? bridged.songs[0] ?? null : null;
+    const requestedBy = options.requestedBy ?? null;
+    const result = await this.lookUp(normalized, bridgedSong, isHttpUrl(normalized) ? QueryType.AUTO : QueryType.YOUTUBE_SEARCH, requestedBy);
+    const settings = await this.settingsFor(queue.guild.id);
+    const [track] = this.songRules([result.tracks[0]], {
+      maxDurationMs: options.ignoreDurationLimit ? 0 : (settings?.maxSongDuration ?? 0) * 1000,
+      duplicatesIn: settings?.preventDuplicates ? queue : null,
+    });
+    return track;
+  }
+
+  /**
    * Play a track in a voice channel
    * This is the main method for instant playback
    */
@@ -1403,64 +1495,13 @@ export class DiscordPlayerService {
     }
 
     const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
-    let searchResult: SearchResult | null =
-      bridged?.kind === "song"
-        ? new SearchResult(this.player, {
-            query,
-            queryType: QueryType.AUTO,
-            tracks: [this.buildBridgedTrack(bridged.song, requestedBy)],
-            extractor: this.getYouTubeExtractor(),
-            requestedBy: requestedBy ?? undefined,
-          } as any)
-        : await this.player.search(query, {
-            requestedBy: requestedBy ?? undefined,
-            // Local files go to AttachmentExtractor; non-URL queries are YouTube searches
-            searchEngine,
-          });
-
-    // youtubei.js sometimes cannot parse the search page YouTube serves (the
-    // layout varies by request: "Type mismatch, got DecoratedAvatarView"),
-    // and the search comes back empty. yt-dlp parses it independently.
-    if ((!searchResult || searchResult.isEmpty()) && searchEngine === QueryType.YOUTUBE_SEARCH) {
-      const found = await this.listYouTubePlaylist(`ytsearch1:${query}`, 1);
-      const entry = found?.entries[0];
-      if (entry) {
-        console.warn(`[DiscordPlayer] ↪️ Extractor search was empty, yt-dlp found ${entry.id} for: ${query}`);
-        const link = `https://www.youtube.com/watch?v=${entry.id}`;
-        searchResult = await this.player.search(link, {
-          requestedBy: requestedBy ?? undefined,
-          searchEngine: QueryType.AUTO,
-        });
-        // yt-dlp's listing already names the video: no second lookup.
-        if (searchResult.isEmpty()) searchResult = this.searchResultOf(link, this.buildYouTubeTrack(entry, requestedBy, this.getYouTubeExtractor()), requestedBy);
-      }
-    }
-
-    // A YouTube video link the extractor could not describe (bot check on
-    // the server's IP): build the track from the search listing; it streams
-    // through the yt-dlp chain like any other.
-    if ((!searchResult || searchResult.isEmpty()) && isUrl) {
-      searchResult = (await this.trackForVideoLink(query, requestedBy)) ?? searchResult;
-    }
-
-    if (!searchResult || searchResult.isEmpty()) {
-      throw new PlayError("noResults", { query });
-    }
-
+    const searchResult = await this.lookUp(query, bridged?.kind === "song" ? bridged.song : null, searchEngine, requestedBy);
     const playlist = searchResult.playlist ?? null;
-    let tracks = playlist ? [...searchResult.tracks] : [searchResult.tracks[0]];
-
-    if (maxDurationMs > 0) {
-      const allowed = tracks.filter((t) => !t.durationMS || t.durationMS <= maxDurationMs);
-      if (allowed.length === 0) throw new PlayError("tooLong", { max: maxDurationMs });
-      tracks = allowed;
-    }
-
-    if (!playlist && settings?.preventDuplicates && live) {
-      const url = tracks[0].url;
-      const already = live.currentTrack?.url === url || live.tracks.some((t) => t.url === url);
-      if (already) throw new PlayError("duplicate", { title: tracks[0].title });
-    }
+    let tracks = this.songRules(playlist ? [...searchResult.tracks] : [searchResult.tracks[0]], {
+      maxDurationMs,
+      // A playlist may repeat what is queued; a single song may not, where the server says so.
+      duplicatesIn: !playlist && settings?.preventDuplicates ? live : null,
+    });
 
     tracks = tracks.slice(0, Math.max(1, playlistLimit));
     searchResult.setTracks(tracks);
