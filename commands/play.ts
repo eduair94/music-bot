@@ -14,9 +14,10 @@ const SOURCES: Record<string, (typeof QueryType)[keyof typeof QueryType]> = {
 /**
  * Autocomplete: real YouTube results as you type (title · channel · length),
  * or, with an empty box, what this server played recently. Choice values are
- * plain video URLs, so picking one plays exactly that video.
+ * plain video URLs, so picking one plays exactly that video. Also the song
+ * box of /party vote.
  */
-async function autocomplete(interaction: AutocompleteInteraction) {
+export async function songAutocomplete(interaction: AutocompleteInteraction) {
   const focused = interaction.options.getFocused().trim();
 
   if (!focused) {
@@ -81,7 +82,7 @@ export default {
   cooldown: 2,
   category: "music",
   permissions: [PermissionsBitField.Flags.Connect, PermissionsBitField.Flags.Speak],
-  autocomplete,
+  autocomplete: songAutocomplete,
 
   async execute(interaction: ChatInputCommandInteraction<"cached">) {
     const source = interaction.options.getString("source") ?? "youtube";

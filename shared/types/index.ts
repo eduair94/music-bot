@@ -173,6 +173,10 @@ export interface IGuildSettings {
   voteSkipPercentage: number;
   /** Keep queuing related tracks when the queue runs out */
   autoplay?: boolean;
+  /** Party mode: every song opens a vote on the next one while 2+ people listen (services/partyVote.ts; unset = off). */
+  partyMode?: boolean;
+  /** How long a vote on a live stream stays open, in seconds (30-600; unset = 120). */
+  partyLiveSeconds?: number;
   /** 24/7: stay connected and rejoin after restarts */
   stay247?: IStay247Settings;
   /** Multi-bot fleet (see shared/fleet.ts) */
@@ -364,6 +368,8 @@ export type PlayerCommandType =
   | "playlist"
   // 24/7 for a fleet instance (/247 in a channel another instance serves)
   | "stay247"
+  // /party vote for a fleet instance: open a vote on its next song, or nominate one
+  | "partyvote"
   // Premium/Boost
   | "premium"
   | "claim"
@@ -382,7 +388,7 @@ export type PlayerCommandType =
  */
 export const BUS_COMMANDS = [
   "play", "pause", "resume", "skip", "previous", "stop", "volume", "seek", "shuffle", "loop",
-  "autoplay", "filter", "remove", "move", "skipto", "clear", "join", "leave", "search", "stay247"
+  "autoplay", "filter", "remove", "move", "skipto", "clear", "join", "leave", "search", "stay247", "partyvote"
 ] as const satisfies readonly PlayerCommandType[];
 
 export type BusCommand = (typeof BUS_COMMANDS)[number];

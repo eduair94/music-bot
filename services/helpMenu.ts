@@ -87,6 +87,9 @@ export function buildHelp(
     if (commands.has("guess")) {
       container.addTextDisplayComponents((t) => t.setContent(`-# ${i18n.__mf("guess.helpHint", { command: mention("guess", "start") })}`));
     }
+    if (commands.has("party")) {
+      container.addTextDisplayComponents((t) => t.setContent(`-# ${i18n.__mf("party.helpHint", { command: mention("party", "vote") })}`));
+    }
     if (commands.has("feedback")) {
       container.addTextDisplayComponents((t) => t.setContent(`-# ${i18n.__mf("feedback.helpHint", { command: mention("feedback") })}`));
     }

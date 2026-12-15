@@ -2708,5 +2708,65 @@
     "notSubscribed": "No weekly post yet. Pick a channel with {command}.",
     "off": "The weekly Top 50 post is off.",
     "cantPost": "I can't post in {channel}. Give me View Channel, Send Messages and Embed Links there, then try again."
+  },
+  "party": {
+    "description": "Listen together: your voice channel votes the next song",
+    "vote": {
+      "description": "Open a vote on the next song, or put a song on the open vote",
+      "optionSong": "A song for the ballot: search or link"
+    },
+    "mode": {
+      "description": "Party mode: every song opens a vote on the next one",
+      "optionEnabled": "Turn party mode on or off",
+      "optionLiveSeconds": "How long votes stay open on live streams, in seconds (30-600)",
+      "status": "Party mode is {state}. On live streams, votes stay open {seconds} s.",
+      "stateOn": "on",
+      "stateOff": "off",
+      "on": "Party mode is on: every song opens a vote on the next one while 2 or more people listen. On live streams, votes stay open {seconds} s.",
+      "off": "Party mode is off. Anyone listening can still open a vote with the 🗳️ button or {command}.",
+      "saveFailed": "Could not save party mode right now. Try again in a moment."
+    },
+    "title": "Vote the next song",
+    "openedBy": "Opened by {user}",
+    "partyMode": "Party mode",
+    "source": {
+      "queue": "queued",
+      "related": "suggested",
+      "nominated": "nominated by {user}"
+    },
+    "status": "Votes: {votes} · Listening: {listeners} · Closes {time}",
+    "statusClosed": "Votes: {votes} · Listening: {listeners}",
+    "rules": "Only listeners in {channel} can vote. One vote each: press another song to change it.",
+    "nominateHint": "Want another song? {command} puts it on the ballot.",
+    "resultTitle": "The vote is in",
+    "winnerNext": "{title} plays next",
+    "winnerNow": "{title} is playing now",
+    "noVotes": "Nobody voted: the queue plays on as it was.",
+    "cancelled": {
+      "stopped": "The music stopped, so the vote is cancelled.",
+      "partyOff": "Party mode was turned off, so the vote is cancelled.",
+      "restart": "Bypass is restarting, so the vote is closed.",
+      "songEnded": "The song ended before the vote could open."
+    },
+    "voted": "You voted for {title}.",
+    "changed": "Your vote is now {title}.",
+    "same": "You already voted for {title}.",
+    "over": "This vote is over.",
+    "joinToVote": "Only listeners in {channel} can vote: join it first.",
+    "alreadyOpen": "A vote is already open: {link}",
+    "opening": "A vote is being set up: it will be here in a moment.",
+    "tooLate": "This song is almost over: open a vote on the next one.",
+    "songEnded": "The song ended before the vote could open.",
+    "looping": "This song is on repeat, so no other song comes next. Turn the loop off to vote.",
+    "notEnough": "Not enough songs to vote on. Queue a couple more, or put one on the ballot with {command}.",
+    "ballotFull": "The ballot is full: vote for one of its {max} songs.",
+    "onBallot": "{title} is already on the ballot.",
+    "isPlaying": "{title} is playing now: put another song on the ballot.",
+    "nominated": "{title} is on the ballot, with your vote.",
+    "postFailed": "Could not post the vote. Check that I can send messages in this channel.",
+    "openedIn": "Vote open in {channel}.",
+    "panelButton": "Vote next",
+    "panelPick": "Picked by vote",
+    "helpHint": "🗳️ Listening together? {command} lets your voice channel vote the next song"
   }
 }

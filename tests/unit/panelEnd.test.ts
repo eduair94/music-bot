@@ -1,6 +1,8 @@
 import { EventEmitter } from "events";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("../../services/growth/nudge", () => ({ maybeShareNudge: vi.fn(async () => undefined) }));
+
 import { DiscordPlayerService } from "../../services/discordPlayer";
 import { PlayerPanelService } from "../../services/playerPanel";
 
@@ -39,5 +41,28 @@ describe("the panel's last line when a session goes away", () => {
     events.emit("queueDelete", queue);
 
     expect(end).toHaveBeenCalledWith(queue, "disconnected");
+  });
+});
+
+describe("the panel when the queue runs out", () => {
+  beforeEach(() => end.mockClear());
+  const emptied = (): any => ({ guild: { id: "g1" }, metadata: {}, channel: null });
+
+  it('freezes into the "ended" summary', () => {
+    const queue = emptied();
+
+    events.emit("emptyQueue", queue);
+
+    expect(end).toHaveBeenCalledWith(queue, "ended");
+  });
+
+  it("stays while something will play on (a vote about to start its winner)", () => {
+    const queue = emptied();
+    panel.playOnWhen((q) => q === queue);
+
+    events.emit("emptyQueue", queue);
+
+    expect(end).not.toHaveBeenCalled();
+    expect(panel.willPlayOn(emptied())).toBe(false);
   });
 });

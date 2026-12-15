@@ -89,6 +89,16 @@ export function denialMessage(result: PermissionResult): string {
 }
 
 /**
+ * Votes among the bot's listeners (/voteskip, /party) are how members without
+ * a group's role act together, so only an explicit denial of that group, by
+ * name or by role, keeps a member out of one. Returns the refusal, or null.
+ */
+export async function voteDenial(member: GuildMember, group: Group): Promise<string | null> {
+  const verdict = await canUse(member, group);
+  return !verdict.ok && (verdict.reason === "denied_user" || verdict.reason === "denied_role") ? denialMessage(verdict) : null;
+}
+
+/**
  * Check `group` for the member behind an interaction; on refusal reply
  * privately and return false. Call before deferring a public reply: a public
  * defer cannot become private.

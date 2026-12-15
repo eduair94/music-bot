@@ -7,7 +7,7 @@ import {
 } from "discord.js";
 import { useQueue } from "discord-player";
 import { i18n } from "../utils/i18n";
-import { canUse, denialMessage, permissionConfigFor } from "../utils/permissions";
+import { permissionConfigFor, voteDenial } from "../utils/permissions";
 
 // Track voteskip votes per guild
 const voteSkips = new Map<string, Set<string>>();
@@ -49,10 +49,8 @@ export default {
     if (!voteSkip.enabled) {
       return interaction.reply({ content: `🔒 ${i18n.__("permissions.voteSkipOff")}`, flags: MessageFlags.Ephemeral });
     }
-    const verdict = await canUse(member, "skip");
-    if (!verdict.ok && (verdict.reason === "denied_user" || verdict.reason === "denied_role")) {
-      return interaction.reply({ content: denialMessage(verdict), flags: MessageFlags.Ephemeral });
-    }
+    const denied = await voteDenial(member, "skip");
+    if (denied) return interaction.reply({ content: denied, flags: MessageFlags.Ephemeral });
 
     const listeners = voiceChannel.members.filter(m => !m.user.bot).size;
     const share = Math.min(100, Math.max(1, voteSkip.percentage)) / 100;

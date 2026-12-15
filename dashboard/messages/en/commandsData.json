@@ -61,6 +61,8 @@
       "skip": "Skip the current song",
       "jump": "Jump to a position in the queue",
       "voteskip": "Start a vote to skip the current track",
+      "partyVote": "Let your voice channel vote the next song, or add a song to the vote",
+      "partyMode": "Party mode: every song opens a vote on the next one while 2 or more people listen",
       "previous": "Play the previous track from history",
       "remove": "Remove one or more songs from the queue by position",
       "queuemanageRemoverange": "Remove a range of tracks from the queue",

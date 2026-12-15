@@ -24,6 +24,7 @@ import { isButton, registerComponentHandler } from "../structs/componentRouter";
 import { safeText, truncate } from "../utils/format";
 import { localeForGuild } from "../utils/guildLocale";
 import { BotLocale, i18n, runWithLocale } from "../utils/i18n";
+import { listenersIn } from "../utils/queue";
 import { isCommandDisabled, serverRuleMessage } from "../utils/serverRules";
 import { ensureAutoplayNext } from "./autoplay";
 import { DiscordPlayerService, hasSongOn, QueueMetadata } from "./discordPlayer";
@@ -341,8 +342,7 @@ function schedule(game: Game, task: () => unknown, ms: number): void {
 function humansInVoice(game: Game): number {
   const channelId = game.queue.channel?.id ?? game.voiceChannelId;
   const channel = game.textChannel.guild.channels.cache.get(channelId);
-  if (!channel || !channel.isVoiceBased()) return 0;
-  return channel.members.filter((m) => !m.user.bot).size;
+  return channel?.isVoiceBased() ? listenersIn(channel) : 0;
 }
 
 function canStop(member: GuildMember, game: Game): boolean {

@@ -38,6 +38,7 @@ import { forwardedCommandGate } from "../../utils/permissions";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "../../utils/format";
 import { currentLocale, i18n } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
+import { listenersIn } from "../../utils/queue";
 import { DatabaseService } from "../database";
 import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
 import { EFFECT_FILTERS } from "../effects";
@@ -77,10 +78,6 @@ let active: boolean | null = null;
 export function fleetActive(): boolean {
   if (active === null) active = isPrimary && fleetEnabled();
   return active;
-}
-
-function humans(channel: VoiceBasedChannel | null | undefined): number {
-  return channel ? channel.members.filter((m) => !m.user.bot).size : 0;
 }
 
 // ------------------------------------------------------------- fleet view
@@ -154,7 +151,7 @@ export async function fleetSnapshot(guild: Guild): Promise<InstanceSnapshot[]> {
         inGuild: true,
         voiceChannelId: channel?.id ?? null,
         hasTrack: game || Boolean(live?.currentTrack),
-        listeners: game ? Math.max(1, humans(channel)) : humans(channel),
+        listeners: game ? Math.max(1, listenersIn(channel)) : listenersIn(channel),
         state: null
       });
       continue;
@@ -180,7 +177,7 @@ export async function fleetSnapshot(guild: Guild): Promise<InstanceSnapshot[]> {
       inGuild,
       voiceChannelId,
       hasTrack: Boolean(state?.currentTrack || state?.isPlaying || state?.isPaused),
-      listeners: channel?.isVoiceBased() ? humans(channel) : (state?.listeners ?? 0),
+      listeners: channel?.isVoiceBased() ? listenersIn(channel) : (state?.listeners ?? 0),
       state
     });
   }
@@ -694,7 +691,7 @@ export async function forwardSlash(interaction: ChatInputCommandInteraction<"cac
     isRequester = slots.length > 0 && slots.every((n) => Number.isInteger(n) && n >= 1 && ownsAt(n));
   }
   const channel = member.voice.channel;
-  const aloneWithBot = Boolean(channel && channel.members.filter((m) => !m.user.bot).size === 1);
+  const aloneWithBot = listenersIn(channel) === 1;
   const refusal = await forwardedCommandGate(interaction, { aloneWithBot, isRequester });
   if (refusal) {
     await reply(interaction, { content: refusal }, true);
@@ -716,19 +713,36 @@ export async function forwardSlash(interaction: ChatInputCommandInteraction<"cac
     return true;
   }
 
-  await interaction.deferReply().catch(console.error);
-  const result = await safeSend({
-    guildId: guild.id,
-    instance,
-    command: request.command,
-    params: { ...request.params, locale: currentLocale() },
-    user: { id: interaction.user.id, username: interaction.user.username }
-  });
-  await reply(interaction, { content: resultLine(name, result, "🎛️") }, false);
-
+  const result = await runOnInstance(interaction, instance, request, "🎛️");
   const action = ACTION_LOG[command];
   if (action && result.status === "completed") {
     await logAction(guild, interaction.user, action, `${name}: ${result.message}`);
   }
   return true;
+}
+
+/**
+ * Run a bus command on the instance `instance` for the member behind a slash
+ * command, and answer with its result line (`okEmoji` on success).
+ * `timeoutMs`: how long the work may take there (the bus waits 8 s unless
+ * told); `ephemeral`: the answer is for the member only.
+ */
+export async function runOnInstance(
+  interaction: ChatInputCommandInteraction<"cached">,
+  instance: number,
+  request: { command: BusCommand; params?: BotCommandParams },
+  okEmoji: string,
+  options: { timeoutMs?: number; ephemeral?: boolean } = {}
+): Promise<BusResult> {
+  await interaction.deferReply(options.ephemeral ? { flags: EPHEMERAL } : {}).catch(console.error);
+  const result = await safeSend({
+    guildId: interaction.guildId,
+    instance,
+    command: request.command,
+    params: { ...request.params, locale: currentLocale() },
+    user: { id: interaction.user.id, username: interaction.user.username },
+    timeoutMs: options.timeoutMs
+  });
+  await reply(interaction, { content: resultLine(instanceName(instance), result, okEmoji) }, Boolean(options.ephemeral));
+  return result;
 }
