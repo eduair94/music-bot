@@ -2255,8 +2255,7 @@
           "description": "任意歌曲的 Spotify 播放量、艺人月听众数、BPM、调性、词曲作者、制作人以及下一场演出信息。"
         },
         "premium": {
-          "title": "高级功能",
-          "description": "通过 Patreon 支持解锁更高比特率、自定义身份和专属功能。"
+          "title": "高级功能"
         }
       }
     },

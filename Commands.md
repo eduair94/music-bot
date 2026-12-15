@@ -76,6 +76,8 @@ This document tracks all expected commands from the Jockie Music API compared ag
 
 ## Queue State Commands
 
+*Queue limit: 500 songs per server by default; admins set 1-1,000 with `/settings queue`. Founders can fill a queue to 1,000 songs on servers whose limit is 500 or more (a lower limit an admin chose wins). A song that doesn't fit is refused with how to raise the limit; a playlist that only partly fits says "Added N of M songs". Founders' normal adds join the priority queue: they go ahead of other listeners' waiting songs, in the order they were added (`utils/queueOrder.ts`); `/playnext` and `/playnow` keep their meaning.*
+
 | Status | Command | Description | Notes |
 |--------|---------|-------------|-------|
 | [x] | `reverse` | Reverse the queue | Implemented |
@@ -490,7 +492,9 @@ Player card: 🔔 **Follow artist** follows the playing song's artist. Alert car
 
 ---
 
-## Audio Filters (Premium) ⭐
+## Audio Filters (free for everyone)
+
+*`/effects` is not gated: every listener can use every filter.*
 
 | Status | Command | Description | Notes |
 |--------|---------|-------------|-------|
@@ -593,7 +597,7 @@ These are commands that exist in our bot but may not be in Jockie's API:
 8. ✅ **Settings Commands** - All server, channel, and user settings
 9. ✅ **Permission Commands** - Full permission system
 10. ✅ **Prefix/Mapping Commands** - Server and personal prefixes, mappings
-11. ✅ **Premium Commands** - Boost, unboost, boosts, perks, audio filters
+11. ✅ **Premium Commands** - Boost, unboost, boosts, perks
 12. ✅ **Channel Restrictions** - Text and voice channel management
 13. ✅ **Announcement Settings** - Text, voice, stage announcements
 14. ✅ **Repeat Commands** - Unified repeat with multiple modes

@@ -35,7 +35,7 @@
         },
         "founder": {
           "question": "What premium features do I get as a Founder?",
-          "answer": "Founders get 24/7 mode so the bot stays in the channel, songs that play to the end even when a server caps song length, the perks in every server they use Bypass in, and the Founders role in the support server."
+          "answer": "Founders get 24/7 mode so the bot stays in the channel, 256 kbps audio, a priority queue that plays their songs before other listeners' waiting songs, a queue of up to 1,000 songs, up to 500 saved playlists, songs that play to the end even when a server caps song length, the perks in every server they use Bypass in, and the Founders role in the support server."
         },
         "patreon": {
           "question": "How does the Patreon integration work?",
@@ -202,7 +202,7 @@
       },
       "premium": {
         "title": "Premium Features",
-        "description": "Unlock higher bitrate, custom identity, and exclusive features with Patreon support."
+        "description": "Founders on Patreon get 256 kbps audio, 24/7 mode, a priority queue and no song-length limit."
       }
     }
   },
@@ -415,6 +415,9 @@
           "mode247": "24/7 mode — bot stays in channel",
           "quality": "Maximum audio quality (256kbps)",
           "noLimit": "No song duration limit",
+          "priorityQueue": "Priority queue — your songs play before other listeners' waiting songs",
+          "bigQueue": "Queue up to 1,000 songs",
+          "playlists": "Up to 500 saved playlists",
           "vote": "Vote on new features",
           "role": "Exclusive Founder role",
           "support": "Direct support channel"

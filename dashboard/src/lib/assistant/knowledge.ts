@@ -16,13 +16,17 @@ import { commands } from "../../data/commands";
 import { bots, columns } from "../../data/comparison";
 import { faqs } from "../../data/faq";
 import { PRICING_TIERS, type PricingTier } from "../../data/pricing";
+import { DEFAULT_MAX_QUEUE_SIZE, FOUNDER_MAX_QUEUE_SIZE, MAX_QUEUE_SIZE_SETTING } from "../../../../shared/queueLimits";
+
+const count = (n: number) => n.toLocaleString("en-US");
 
 /** Old copy has said these; the bot does not do them. */
 export const DO_NOT_CLAIM: readonly string[] = [
-  "a priority queue",
   "unlimited playlists",
   "per-user /user settings",
   "320 kbps audio",
+  "exclusive commands",
+  "early access to new features",
 ];
 
 function tier(name: string): PricingTier {
@@ -50,7 +54,11 @@ const FACTS = [
   "Audio quality: free servers stream at 128 kbps; premium, a recent vote or a support-server boost raise it to up to 256 kbps.",
   "Audio filters (/effects) are free for everyone.",
   "AI DJ (/ai): 3 uses a day per server free, 50 a day with premium.",
-  "Premium can also be unlocked by boosting the Bypass support server, or for 12 hours after voting for Bypass.",
+  "Premium can also be unlocked by boosting the Bypass support server; a vote for Bypass gives 24/7 and up to 256 kbps for 12 hours.",
+  `Queue: up to ${count(DEFAULT_MAX_QUEUE_SIZE)} songs per server by default (admins can set 1-${count(MAX_QUEUE_SIZE_SETTING)} with /settings queue); Founders can fill it to ${count(FOUNDER_MAX_QUEUE_SIZE)} songs.`,
+  "Founders' songs play before other listeners' waiting songs (priority queue).",
+  // services/collection.ts: MAX_COLLECTIONS_PER_USER, FOUNDER_MAX_COLLECTIONS, MAX_COLLECTION_TRACKS
+  "Saved playlists: 50 per person or server free, up to 500 for Founders, 1,000 songs each.",
 ].join("\n");
 
 /**

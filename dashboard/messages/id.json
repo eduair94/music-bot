@@ -2255,8 +2255,7 @@
           "description": "Jumlah putar Spotify, pendengar bulanan artis, BPM, kunci nada, penulis, produser, dan konser berikutnya untuk lagu apa pun."
         },
         "premium": {
-          "title": "Fitur Premium",
-          "description": "Buka bitrate lebih tinggi, identitas kustom, dan fitur eksklusif dengan dukungan Patreon."
+          "title": "Fitur Premium"
         }
       }
     },

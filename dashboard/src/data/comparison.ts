@@ -13,7 +13,8 @@
  *    instances), shared/links.ts (Founder price), services/audioEncoder.ts
  *    (128 kbps standard, 256 kbps ceiling for Premium, a vote or a boost), the
  *    README (sources, 24/7). Never 320 kbps, never 256 for free users, no
- *    priority queue, no "unlimited", no server count above the real one.
+ *    "unlimited", no server count above the real one. The priority queue is a
+ *    Founder perk only (utils/queueOrder.ts).
  *  - Re-check every URL when anything here changes, and move `checkedOn` with it.
  *
  * The English text here also feeds the site assistant (lib/assistant/knowledge.ts).

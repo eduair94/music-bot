@@ -3,6 +3,8 @@ import { Command } from "../interfaces/Command";
 import { PatreonService } from "../services/patreon";
 import { i18n } from "../utils/i18n";
 import { buildPerksOverview } from "../utils/perksEmbed";
+import { premiumFeatureName } from "../utils/premiumFeatures";
+import { targetKbps } from "../services/audioEncoder";
 
 const perks: Command = {
     data: new SlashCommandBuilder()
@@ -24,10 +26,9 @@ const perks: Command = {
             const embed = new EmbedBuilder().setTitle(i18n.__("perks.user.title")).setColor(isPremium ? 0xf96854 : 0x95a5a6);
             if (isPremium) {
                 embed.setDescription(i18n.__mf("perks.user.premium", { tier: features.tier || i18n.__("perks.user.premiumTier") }));
-                const featureList = [];
-                featureList.push(i18n.__mf("perks.user.audio", { bitrate }));
-                if (features.features.includes("audio_filters")) featureList.push(i18n.__("perks.user.audioFilters"));
-                if (features.features.includes("stay_24_7")) featureList.push(i18n.__("perks.user.stay247"));
+                // What the encoder really sends for this tier (256 kbps at most), not the stored tier number.
+                const featureList = [i18n.__mf("perks.user.audio", { bitrate: targetKbps(bitrate, null) })];
+                for (const feature of features.features) featureList.push(premiumFeatureName(feature));
                 embed.addFields({ name: i18n.__("perks.user.title"), value: featureList.join("\n") });
             } else {
                 embed.setDescription(i18n.__("perks.user.free"));

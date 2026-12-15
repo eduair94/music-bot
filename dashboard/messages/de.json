@@ -2255,8 +2255,7 @@
           "description": "Spotify-Wiedergaben, monatliche Hörer des Künstlers, BPM, Tonart, Texter, Produzenten und das nächste Konzert für jeden Song."
         },
         "premium": {
-          "title": "Premium-Funktionen",
-          "description": "Schalte höhere Bitrate, eigene Identität und exklusive Funktionen mit einer Patreon-Unterstützung frei."
+          "title": "Premium-Funktionen"
         }
       }
     },

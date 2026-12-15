@@ -6,6 +6,7 @@ import {
 import { Command } from "../interfaces/Command";
 import { PatreonService } from "../services/patreon";
 import { i18n } from "../utils/i18n";
+import { founderPerksText } from "../utils/perksEmbed";
 
 const command: Command = {
   data: new SlashCommandBuilder()
@@ -201,7 +202,7 @@ async function handleInfo(interaction: ChatInputCommandInteraction) {
     .addFields(
       {
         name: `⭐ ${i18n.__("patreon.info.benefits")}`,
-        value: i18n.__("patreon.info.benefitsList"),
+        value: founderPerksText(),
         inline: false,
       },
       {

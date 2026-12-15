@@ -371,7 +371,7 @@ The `GuildSettings` model (`models/GuildSettings.ts`) includes:
 | `blacklistedUsers` | string[] | [] | Users blocked from using the bot |
 | `defaultVolume` | number | 80 | Default playback volume (0-100) |
 | `maxVolume` | number | 100 | Maximum allowed volume |
-| `maxQueueSize` | number | 100 | Maximum songs in queue |
+| `maxQueueSize` | number | 500 | Maximum songs in queue (1-1000; Founders fill to 1000 when it is 500 or more, `shared/queueLimits.ts`) |
 | `leaveOnEmpty` | boolean | true | Leave voice channel when empty |
 | `leaveOnEnd` | boolean | true | Leave after queue ends |
 | `leaveOnEmptyDelay` | number | 60000 | Delay before leaving (ms) |
@@ -560,15 +560,16 @@ The recommended tier structure for launch:
 
 | Tier | Price | Description |
 |------|-------|-------------|
-| Founder / Beta Tester | $3/month | All premium features, exclusive early access |
+| Founder / Beta Tester | $3/month | All premium features |
 
-**Founder Features:**
-- Audio Filters (bass boost, nightcore, etc.)
+**Founder Features** (what `/perks view` lists, `utils/perksEmbed.ts`):
 - 24/7 Mode - Bot stays in voice channel
-- Maximum Audio Quality
-- Priority Queue
-- Unlimited Saved Playlists
+- Maximum Audio Quality (256 kbps, the encoder ceiling)
+- Priority Queue - normal adds go ahead of other listeners' waiting songs (`utils/queueOrder.ts`)
+- Bigger Queue - up to 1,000 songs on servers whose limit is 500 or more
+- More Saved Playlists - up to 500 (free: 50), 1,000 songs each
 - No Song Duration Limit
+- AI DJ - 50 requests a day per server
 - Vote on New Features
 - Exclusive Founder Role
 - Direct Support Channel Access
@@ -580,7 +581,7 @@ import { requirePremiumFeature, hasPremiumFeature } from "../utils/premiumCheck"
 
 // Method 1: Block command if no premium (auto-replies with upgrade message)
 export async function execute(interaction: ChatInputCommandInteraction) {
-  if (!await requirePremiumFeature(interaction, "audio_filters")) {
+  if (!await requirePremiumFeature(interaction, "longer_songs")) {
     return; // Already replied with premium upsell
   }
   // User has premium, continue with command
@@ -597,12 +598,15 @@ if (isPremium) {
 
 | Feature Key | Description |
 |-------------|-------------|
-| `audio_filters` | Audio filters (bass boost, nightcore, etc.) |
 | `stay_24_7` | 24/7 mode - bot stays in channel |
-| `max_quality` | Maximum audio quality |
-| `priority_queue` | Priority in queue |
-| `unlimited_playlists` | Unlimited saved playlists |
+| `max_quality` | Maximum audio quality (256 kbps) |
+| `priority_queue` | Normal adds go ahead of other listeners' waiting songs |
+| `bigger_queue` | Fill a queue to 1,000 songs |
+| `more_playlists` | Up to 500 saved playlists |
 | `longer_songs` | No song duration limit |
+| `ai_dj` | AI DJ: 50 a day per server |
+
+Audio filters (`/effects`) are free for everyone; there is no `audio_filters` feature.
 | `vote_features` | Vote on new features |
 | `founder_role` | Exclusive Founder role |
 | `direct_support` | Direct support channel access |

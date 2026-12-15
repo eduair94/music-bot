@@ -23,11 +23,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 /**
  * Only perks the bot actually enforces (utils/premiumCheck.ts, utils/playFlow.ts,
- * services/boosters.ts). PRODUCT.md: never claim priority queue, unlimited
- * playlists or bitrate as a quality difference.
+ * utils/queueOrder.ts, shared/queueLimits.ts, services/collectionLimits.ts,
+ * services/boosters.ts). PRODUCT.md: never claim unlimited playlists; bitrate stays off this list.
  * Copy: account.premium.perks.<id>.title / .body.
  */
-const PERKS = ["always", "fullLength", "everyServer", "role"] as const;
+const PERKS = ["always", "priorityQueue", "biggerQueue", "fullLength", "everyServer", "role"] as const;
 
 /** Copy: account.premium.steps.<id>. */
 const STEPS = ["join", "connect", "check"] as const;
