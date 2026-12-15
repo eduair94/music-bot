@@ -462,7 +462,6 @@
       "description": "Skapa en ny samling",
       "nameOption": "Namn på samlingen",
       "descriptionOption": "Beskrivning av samlingen",
-      "limitReached": "Du har nått maxantalet samlingar (50).",
       "exists": "En samling med namnet **{name}** finns redan.",
       "success": "✅ Samlingen **{name}** har skapats!"
     },
@@ -833,8 +832,6 @@
     "description": "Rösta på botten på botlistor",
     "title": "🗳️ Rösta på oss!",
     "message": "Dina röster hjälper oss att växa och bli bättre! Rösta på plattformarna nedan:",
-    "rewards": "Belöningar för röster",
-    "rewardsList": "• Premiumfunktioner i 12 timmar\n• Exklusivt röstarmärke\n• Högre ljudkvalitet",
     "footer": "Tack för ditt stöd!",
     "body": "Röster hjälper fler servrar att hitta botten. Varje röst på top.gg låser upp **24/7-läge** och **studiokvalitet** åt dig i 12 timmar.",
     "active": "Dina röstförmåner är aktiva i {time} till.",
@@ -1135,17 +1132,13 @@
       "premium": "Du har **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Ljud: {bitrate}kbps",
-      "audioFilters": "Ljudfilter",
-      "stay247": "24/7-läge",
       "free": "Du har nivån **Gratis**. Skaffa premium på Patreon!"
     },
     "overview": {
       "title": "Premiumförmåner",
       "intro": "Founder är begränsat till {spots} platser och priset är låst.",
       "freeName": "Gratis — {price}",
-      "freePerks": "128kbps-ljud\nKö, spellistor och låttexter\nTesta AI DJ: 3 förfrågningar per dag och server\nAlla kommandon",
-      "founderName": "Founder / Betatestare — {price}/månad",
-      "founderPerks": "256kbps-ljud\nAI DJ: 50 spellistor eller radiostationer per dag och server, längre AI-radio\nLjudfilter\n24/7-läge\nFounder-roll och direkt support"
+      "founderName": "Founder / Betatestare — {price}/månad"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon-förmåner",
       "intro": "Stöd oss på Patreon för att låsa upp exklusiva förmåner!",
       "benefits": "Premiumförmåner",
-      "benefitsList": "• Högre ljudkvalitet\n• Längre spellistor\n• Prioriterad kö\n• Exklusiva kommandon\n• Tidig tillgång till nya funktioner",
       "howToGet": "Så får du Premium",
       "howToGetSteps": "1. Besök vår [Patreon-sida]({patreon})\n2. Välj en nivå som passar dig\n3. Länka ditt Discord under Patreon-inställningar → Anslutningar\n4. Använd `/patreon sync` för att aktivera förmånerna",
       "troubleshooting": "Felsökning",
@@ -1628,11 +1620,9 @@
       "updateError": "Fel vid uppdatering av inställningar: {error}"
     },
     "feature": {
-      "audio_filters": "Ljudfilter",
       "stay_24_7": "24/7-läge",
       "max_quality": "Maximal kvalitet",
       "priority_queue": "Prioriterad kö",
-      "unlimited_playlists": "Obegränsade spellistor",
       "longer_songs": "Ingen längdgräns",
       "vote_features": "Rösta på funktioner",
       "founder_role": "Founder-roll",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Namn på den nya serverspellistan",
     "needDj": "Bara DJ:s och serveradmins kan ändra serverns spellistor.",
     "notFound": "Det finns ingen serverspellista som heter **{name}**.",
-    "limitReached": "Den här servern har nått maxantalet spellistor. Ta bort en först.",
     "exists": "En serverspellista som heter **{name}** finns redan.",
     "created": "Serverspellistan **{name}** skapad. Lägg till låtar med /playlists add eller /playlists save.",
     "saved": "Sparade kön ({count} låtar) som serverspellistan **{name}**.",

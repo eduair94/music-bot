@@ -462,7 +462,6 @@
       "description": "Vytvoří novou kolekci",
       "nameOption": "Název kolekce",
       "descriptionOption": "Popis kolekce",
-      "limitReached": "Dosáhl jsi maximálního počtu kolekcí (50).",
       "exists": "Kolekce s názvem **{name}** už existuje.",
       "success": "✅ Kolekce **{name}** vytvořena!"
     },
@@ -833,8 +832,6 @@
     "description": "Hlasuj pro bota na seznamech botů",
     "title": "🗳️ Hlasuj pro nás!",
     "message": "Tvé hlasy nám pomáhají růst a zlepšovat se! Hlasuj na platformách níže:",
-    "rewards": "Odměny za hlasování",
-    "rewardsList": "• Prémiové funkce na 12 hodin\n• Exkluzivní odznak hlasujícího\n• Vyšší kvalita zvuku",
     "footer": "Díky za podporu!",
     "body": "Hlasování pomáhá dalším serverům bota najít. Každý hlas na top.gg ti na 12 hodin odemkne **režim 24/7** a **studiovou kvalitu**.",
     "active": "Tvoje výhody za hlas jsou aktivní ještě {time}.",
@@ -1135,17 +1132,13 @@
       "premium": "Máš **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Zvuk: {bitrate}kbps",
-      "audioFilters": "Zvukové filtry",
-      "stay247": "Režim 24/7",
       "free": "Máš úroveň **Free**. Získej premium na Patreonu!"
     },
     "overview": {
       "title": "Premium výhody",
       "intro": "Founder je omezen na {spots} míst a cena je zafixovaná.",
       "freeName": "Free — {price}",
-      "freePerks": "Zvuk 128kbps\nFronta, playlisty a texty písní\nZkušební AI DJ: 3 požadavky denně na server\nVšechny příkazy",
-      "founderName": "Founder / Beta tester — {price}/měsíc",
-      "founderPerks": "Zvuk 256kbps\nAI DJ: 50 playlistů nebo rádií denně na server, delší AI rádio\nZvukové filtry\nRežim 24/7\nRole Founder a přímá podpora"
+      "founderName": "Founder / Beta tester — {price}/měsíc"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Výhody Patreon",
       "intro": "Podpoř nás na Patreon a odemkni exkluzivní výhody!",
       "benefits": "Prémiové výhody",
-      "benefitsList": "• Vyšší kvalita zvuku\n• Delší playlisty\n• Prioritní fronta\n• Exkluzivní příkazy\n• Předběžný přístup k novým funkcím",
       "howToGet": "Jak získat Premium",
       "howToGetSteps": "1. Navštiv naši [stránku na Patreon]({patreon})\n2. Vyber si úroveň, která ti vyhovuje\n3. Propoj Discord v Nastavení Patreon → Připojení\n4. Použij `/patreon sync` pro aktivaci výhod",
       "troubleshooting": "Řešení problémů",
@@ -1628,11 +1620,9 @@
       "updateError": "Chyba při aktualizaci nastavení: {error}"
     },
     "feature": {
-      "audio_filters": "Zvukové filtry",
       "stay_24_7": "Režim 24/7",
       "max_quality": "Maximální kvalita",
       "priority_queue": "Prioritní fronta",
-      "unlimited_playlists": "Neomezené playlisty",
       "longer_songs": "Bez limitu délky",
       "vote_features": "Hlasování o funkcích",
       "founder_role": "Role Founder",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Název nového serverového playlistu",
     "needDj": "Serverové playlisty můžou měnit jen DJs a admini serveru.",
     "notFound": "Serverový playlist s názvem **{name}** neexistuje.",
-    "limitReached": "Tento server dosáhl maximálního počtu playlistů. Nejdřív nějaký smaž.",
     "exists": "Serverový playlist s názvem **{name}** už existuje.",
     "created": "Serverový playlist **{name}** vytvořen. Přidej písničky přes /playlists add nebo /playlists save.",
     "saved": "Fronta ({count} písniček) uložena jako serverový playlist **{name}**.",

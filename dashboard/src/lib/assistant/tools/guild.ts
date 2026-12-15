@@ -20,6 +20,7 @@
  */
 
 import type { LivePlaybackState } from "../../../../../shared/fleet";
+import { MAX_QUEUE_SIZE_SETTING } from "../../../../../shared/queueLimits";
 import {
   describeDenial,
   evaluate,
@@ -562,7 +563,7 @@ export const updateSettingsTool: AssistantTool<SettingsInput> = {
   label: "Preparing settings change",
   description:
     "Change server settings. Shows the visitor a Confirm card with each change; nothing changes until they press Confirm. Needs the server-settings permission. " +
-    "Fields: maxVolume (1-100), defaultVolume (0-100, at most maxVolume), maxQueueSize (1-1000), maxSongDuration (seconds, 0 = no limit), " +
+    "Fields: maxVolume (1-100), defaultVolume (0-100, at most maxVolume), maxQueueSize (1-" + MAX_QUEUE_SIZE_SETTING + "), maxSongDuration (seconds, 0 = no limit), " +
     "voteSkipPercentage (1-100), autoLeaveTimeout (30-3600 seconds), autoLeaveEmpty, announceNowPlaying, tips (the Did-you-know clip tips), preventDuplicates, autoplay (true/false), " +
     'language ("auto" or a code like "en", "es", "pt_br"), embedColor ("#RRGGBB"), djRoleId and adminRoleId (role id or null), ' +
     'logChannelId (channel id, "disabled" or null), allowedVoiceChannels, allowedTextChannels and blacklistedUsers (lists of ids), ' +

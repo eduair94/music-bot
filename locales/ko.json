@@ -462,7 +462,6 @@
       "description": "새 컬렉션 만들기",
       "nameOption": "컬렉션 이름",
       "descriptionOption": "컬렉션 설명",
-      "limitReached": "컬렉션 최대 개수(50개)에 도달했어요.",
       "exists": "**{name}**(이)라는 컬렉션이 이미 있어요.",
       "success": "✅ **{name}** 컬렉션을 만들었어요!"
     },
@@ -833,8 +832,6 @@
     "description": "봇 목록 사이트에서 봇에 투표하기",
     "title": "🗳️ 투표해 주세요!",
     "message": "여러분의 투표가 저희의 성장과 발전에 힘이 돼요! 아래 플랫폼에서 투표해 주세요:",
-    "rewards": "투표 보상",
-    "rewardsList": "• 12시간 동안 프리미엄 기능\n• 투표자 전용 배지\n• 더 높은 음질",
     "footer": "응원해 주셔서 감사해요!",
     "body": "투표하면 더 많은 서버가 봇을 찾을 수 있어요. top.gg에 투표할 때마다 12시간 동안 **24/7 모드**와 **스튜디오 음질**이 열려요.",
     "active": "투표 혜택이 {time} 더 유지돼요.",
@@ -1135,17 +1132,13 @@
       "premium": "**{tier}** 이용 중이에요!",
       "premiumTier": "프리미엄",
       "audio": "오디오: {bitrate}kbps",
-      "audioFilters": "오디오 필터",
-      "stay247": "24/7 모드",
       "free": "**무료** 등급이에요. Patreon에서 프리미엄을 받아보세요!"
     },
     "overview": {
       "title": "프리미엄 혜택",
       "intro": "Founder는 {spots}자리 한정이며 가격이 고정돼요.",
       "freeName": "무료 — {price}",
-      "freePerks": "128kbps 오디오\n대기열, 플레이리스트, 가사\nAI DJ 체험: 서버당 하루 3회 요청\n모든 명령어",
-      "founderName": "Founder / 베타 테스터 — 월 {price}",
-      "founderPerks": "256kbps 오디오\nAI DJ: 서버당 하루 플레이리스트 또는 라디오 50개, 더 긴 AI 라디오\n오디오 필터\n24/7 모드\nFounder 역할 및 1:1 지원"
+      "founderName": "Founder / 베타 테스터 — 월 {price}"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon 혜택",
       "intro": "Patreon에서 후원하고 특별한 혜택을 받아 봐!",
       "benefits": "프리미엄 혜택",
-      "benefitsList": "• 더 높은 음질\n• 더 긴 플레이리스트\n• 우선 대기열\n• 전용 명령어\n• 새 기능 미리 사용",
       "howToGet": "프리미엄 받는 방법",
       "howToGetSteps": "1. 우리 [Patreon 페이지]({patreon})를 방문해\n2. 원하는 티어를 골라\n3. Patreon 설정 → 연결에서 Discord를 연결해\n4. `/patreon sync`로 혜택을 활성화해",
       "troubleshooting": "문제 해결",
@@ -1628,11 +1620,9 @@
       "updateError": "설정 업데이트 중 오류: {error}"
     },
     "feature": {
-      "audio_filters": "오디오 필터",
       "stay_24_7": "24/7 모드",
       "max_quality": "최고 음질",
       "priority_queue": "우선 대기열",
-      "unlimited_playlists": "무제한 플레이리스트",
       "longer_songs": "재생 시간 제한 없음",
       "vote_features": "기능 투표",
       "founder_role": "Founder 역할",
@@ -2179,7 +2169,6 @@
     "newNameOption": "새 서버 플레이리스트 이름",
     "needDj": "서버 플레이리스트는 DJ와 서버 관리자만 변경할 수 있어.",
     "notFound": "**{name}**(이)라는 서버 플레이리스트가 없어.",
-    "limitReached": "이 서버는 플레이리스트 최대 개수에 도달했어. 먼저 하나를 삭제해 줘.",
     "exists": "**{name}**(이)라는 서버 플레이리스트가 이미 있어.",
     "created": "서버 플레이리스트 **{name}**을(를) 만들었어. /playlists add 또는 /playlists save로 노래를 추가해 줘.",
     "saved": "대기열({count}곡)을 서버 플레이리스트 **{name}**(으)로 저장했어.",

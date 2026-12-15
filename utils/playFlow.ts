@@ -22,6 +22,8 @@ import { isChannelAllowedForInstance } from "../shared/permissions";
 import { canUse, denialMessage, permissionConfigFor } from "./permissions";
 import { noteRefusal, noteWait } from "../services/telemetry/events";
 import { waitForVoiceJoin } from "../services/voiceJoin";
+import { MAX_QUEUE_SIZE_SETTING, queueCapFor } from "../shared/queueLimits";
+import { isPriorityTrack, QueuePlacement } from "./queueOrder";
 
 const V2 = MessageFlags.IsComponentsV2;
 
@@ -108,7 +110,7 @@ export function playErrorMessage(error: unknown, query: string): string {
       case "duplicate":
         return `🔁 ${i18n.__mf("play.duplicate", { title: safeText(String(error.detail.title), 80) })}`;
       case "queueFull":
-        return `📜 ${i18n.__mf("play.queueFull", { max: error.detail.max })}`;
+        return queueFullMessage(error.detail);
     }
   }
   const message = String((error as Error)?.message || "").toLowerCase();
@@ -120,6 +122,52 @@ export function playErrorMessage(error: unknown, query: string): string {
   if (message.includes("private")) return `🔒 ${i18n.__("play.private")}`;
   if (message.includes("unavailable")) return `🚫 ${i18n.__("play.unavailable")}`;
   return `⚠️ ${i18n.__mf("play.genericError", { error: safeText((error as Error)?.message || "unknown error", 150) })}`;
+}
+
+/** The queue limit for one member's adds, and whether the Founder perk raised it. */
+export interface MemberQueueCap {
+  cap: number;
+  /** The server's own limit. */
+  serverCap: number;
+  biggerQueue: boolean;
+}
+
+/** The queue limit for a member's adds: the server's, raised for Founders (shared/queueLimits). */
+export async function memberQueueCap(memberId: string, serverCap: number): Promise<MemberQueueCap> {
+  const biggerQueue = await hasPremiumFeature(memberId, "bigger_queue").catch(() => false);
+  return { cap: queueCapFor(serverCap, biggerQueue), serverCap, biggerQueue };
+}
+
+/**
+ * "The queue is full" for a member, with what would make room: admins can
+ * raise a limit below the highest one, and Founders get more on a server
+ * that kept the default or above (said only to members it would help).
+ */
+export function queueFullError({ cap, serverCap, biggerQueue }: MemberQueueCap): PlayError {
+  const founderCap = queueCapFor(serverCap, true);
+  return new PlayError("queueFull", {
+    max: cap,
+    settingMax: cap < MAX_QUEUE_SIZE_SETTING ? MAX_QUEUE_SIZE_SETTING : 0,
+    founderMax: !biggerQueue && founderCap > cap ? founderCap : 0
+  });
+}
+
+function queueFullMessage(detail: Record<string, string | number>): string {
+  const parts = [`📜 ${i18n.__mf("play.queueFull", { max: detail.max })}`];
+  if (Number(detail.settingMax) > 0) parts.push(i18n.__mf("play.queueFullRaise", { command: "`/settings queue`", max: detail.settingMax }));
+  if (Number(detail.founderMax) > 0) parts.push(i18n.__mf("play.queueFullFounder", { max: detail.founderMax }));
+  return parts.join(" ");
+}
+
+/**
+ * What a playlist that did not fit in the queue still got: "Added 120 of 300
+ * songs: the queue is full (500 songs)." Null when everything fit.
+ */
+export function queueFullNote(result: Pick<PlayResult, "overflow" | "added">, max: number): string | null {
+  if (!result.overflow) return null;
+  return result.overflow.total !== null
+    ? i18n.__mf("play.queueFullPartial", { added: result.added, total: result.overflow.total, max })
+    : i18n.__mf("play.queueFullPartialRest", { added: result.added, max });
 }
 
 /**
@@ -320,8 +368,10 @@ export async function playsHere(request: PlayRequest): Promise<boolean> {
 }
 
 /** The confirmation shown after a successful /play. */
-export function buildPlayReply(result: PlayResult, query: string, qualityBadge: string | null): ContainerBuilder {
-  const { track, playlist, added, position } = result;
+export function buildPlayReply(result: EnqueueResult, query: string): ContainerBuilder {
+  const { track, playlist, added, position, qualityBadge } = result;
+  // A Founder's song that went ahead of the plain ones says so.
+  const priority = position > 0 && isPriorityTrack(track) ? ` · ⚡ ${i18n.__("priorityQueue.badge")}` : "";
   const container = new ContainerBuilder().setAccentColor(0xf8aa2a);
   const link = (title: string, url: string) => (isHttpUrl(url) ? `[${linkLabel(title, 80)}](${url})` : safeText(title, 80));
 
@@ -329,17 +379,18 @@ export function buildPlayReply(result: PlayResult, query: string, qualityBadge: 
   let body: string;
   if (playlist && added > 1) {
     header = `📋 ${i18n.__("play.playlistTitle")}`;
-    body = `**${link(playlist.title || "Playlist", playlist.url || query)}** · ${i18n.__mf("play.playlistTracks", { count: added })}`;
+    body = `**${link(playlist.title || "Playlist", playlist.url || query)}** · ${i18n.__mf("play.playlistTracks", { count: added })}${priority}`;
   } else if (position === 0) {
     header = `▶️ ${i18n.__("play.nowPlayingTitle")}`;
     body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · \`${formatDuration(track.durationMS)}\``;
   } else {
     header = `➕ ${i18n.__("play.addedTitle")}`;
     const where = position === 1 && result.queue.tracks.at(0)?.id === track.id ? i18n.__("play.positionNext") : i18n.__mf("play.position", { position });
-    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · \`${formatDuration(track.durationMS)}\` · ${where}`;
+    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · \`${formatDuration(track.durationMS)}\` · ${where}${priority}`;
   }
 
-  const text = `-# ${header}\n${body}` + (qualityBadge ? `\n-# ${qualityBadge}` : "");
+  const full = queueFullNote(result, result.queueCap);
+  const text = `-# ${header}\n${body}` + (full ? `\n-# 📜 ${full}` : "") + (qualityBadge ? `\n-# ${qualityBadge}` : "");
   const thumb = playlist?.thumbnail || track.thumbnail;
   // A single song that starts now gets its cover in the player panel; an album or playlist shows its own here.
   if (isHttpUrl(thumb) && (position !== 0 || (playlist && added > 1))) {
@@ -393,6 +444,10 @@ export interface EnqueueHooks {
 export interface EnqueueResult extends PlayResult {
   /** Quality line for the confirmation; null at standard quality. */
   qualityBadge: string | null;
+  /** The queue limit that applied to this add (`memberQueueCap`). */
+  queueCap: number;
+  /** How these songs were placed in the line; songs that follow them (a collection's rest) take the same. */
+  placement: QueuePlacement;
 }
 
 /**
@@ -446,9 +501,8 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
 
   const settings = await settingsService.getSettings(guild.id);
   const live = existing && !existing.deleted ? existing : null;
-  if (live && live.tracks.size >= settings.maxQueueSize) {
-    throw new PlayError("queueFull", { max: settings.maxQueueSize });
-  }
+  const limit = await memberQueueCap(member.id, settings.maxQueueSize);
+  if (live && live.tracks.size >= limit.cap) throw queueFullError(limit);
 
   const playable = request.resolve ? await request.resolve(query) : query;
 
@@ -465,24 +519,31 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     }
   }
 
-  const [{ quality }, longer] = await Promise.all([
+  const [{ quality }, longer, priority] = await Promise.all([
     getPlaybackSettings(member.id, guild.id),
-    hasPremiumFeature(member.id, "longer_songs").catch(() => false)
+    hasPremiumFeature(member.id, "longer_songs").catch(() => false),
+    hasPremiumFeature(member.id, "priority_queue").catch(() => false)
   ]);
-  const playlistLimit = Math.max(1, settings.maxQueueSize - (live?.tracks.size ?? 0));
+  const playlistLimit = Math.max(1, limit.cap - (live?.tracks.size ?? 0));
 
   // play() only uses the text channel as a new queue's panel channel.
   const result = await playerService.play(voiceChannel, playable, request.textChannel as TextChannel, quality.bitrate, playlistLimit, {
     requestedBy: member.user,
     next,
     searchEngine,
-    ignoreDurationLimit: longer
+    ignoreDurationLimit: longer,
+    priority
   });
   if (!result) throw new PlayRejection("noResults");
 
   // The badge names what the encoder will send in this channel, not the tier's ceiling.
   const sendKbps = targetKbps(Math.max(quality.bitrate, (result.queue?.metadata as QueueMetadata | undefined)?.audioBitrate ?? 0), voiceChannel.bitrate);
-  return { ...result, qualityBadge: quality.bitrate > 128 ? getQualityBadge(sendKbps) : null };
+  return {
+    ...result,
+    qualityBadge: quality.bitrate > 128 ? getQualityBadge(sendKbps) : null,
+    queueCap: limit.cap,
+    placement: { priority, playNext: Boolean(next) }
+  };
 }
 
 export interface EnqueueReplies {
@@ -570,7 +631,7 @@ export async function enqueueFor(
  * "Play in voice channel" context menu: `enqueueFor` plus the confirmation.
  * The player panel (services/playerPanel.ts) shows the controls.
  */
-export async function runPlay(request: PlayRequest): Promise<PlayResult | null> {
+export async function runPlay(request: PlayRequest): Promise<EnqueueResult | null> {
   const { interaction, next, searchEngine } = request;
   const ephemeral = Boolean(request.ephemeral);
   const query = request.query.trim();
@@ -581,7 +642,7 @@ export async function runPlay(request: PlayRequest): Promise<PlayResult | null> 
   if (!result) return null;
   await answer(
     interaction,
-    { components: [buildPlayReply(result, query, result.qualityBadge)], flags: V2, allowedMentions: { parse: [] } },
+    { components: [buildPlayReply(result, query)], flags: V2, allowedMentions: { parse: [] } },
     ephemeral
   );
   return result;

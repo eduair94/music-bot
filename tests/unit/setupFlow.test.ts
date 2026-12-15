@@ -37,6 +37,7 @@ import {
 import { buildApply, type QuickSetupInput } from "../../shared/quickSetup";
 import { getComponentHandler } from "../../structs/componentRouter";
 import { BOT_LOCALES, i18n } from "../../utils/i18n";
+import { DEFAULT_MAX_QUEUE_SIZE } from "../../shared/queueLimits";
 
 const GUILD_ID = "100000000000000001";
 const USER_ID = "200000000000000002";
@@ -839,7 +840,7 @@ describe("buildSetupView", () => {
     expect(changes).toContain("setup.change.maxQueueSize");
     expect(changes).not.toContain("setup.change.language");
 
-    const same = defaults({ autoplay: true, preventDuplicates: false, maxQueueSize: 100, maxSongDuration: 0, defaultVolume: 80, permissionConfig: null });
+    const same = defaults({ autoplay: true, preventDuplicates: false, maxQueueSize: DEFAULT_MAX_QUEUE_SIZE, maxSongDuration: 0, defaultVolume: 80, permissionConfig: null });
     const friends = session({ preset: "friends" });
     const rulesOnly = JSON.stringify(json(buildSetupView(friends, ctx({ current: same }))));
     // Friends on top of an open server only adds the rules; the plain settings are unchanged.

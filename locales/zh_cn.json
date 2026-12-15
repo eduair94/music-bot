@@ -462,7 +462,6 @@
       "description": "创建新收藏夹",
       "nameOption": "收藏夹名称",
       "descriptionOption": "收藏夹描述",
-      "limitReached": "你的收藏夹数量已达上限（50 个）。",
       "exists": "名为 **{name}** 的收藏夹已存在。",
       "success": "✅ 已创建收藏夹 **{name}**！"
     },
@@ -833,8 +832,6 @@
     "description": "在机器人列表网站上为机器人投票",
     "title": "🗳️ 为我们投票！",
     "message": "你的投票能帮助我们成长和进步！请在以下平台投票：",
-    "rewards": "投票奖励",
-    "rewardsList": "• 12 小时高级功能\n• 专属投票者徽章\n• 更高音质",
     "footer": "感谢你的支持！",
     "body": "投票能让更多服务器发现这个机器人。每次在 top.gg 投票，都会为你解锁 12 小时的 **24/7 模式** 和 **录音室音质**。",
     "active": "你的投票福利还剩 {time}。",
@@ -1135,17 +1132,13 @@
       "premium": "你拥有 **{tier}**！",
       "premiumTier": "高级版",
       "audio": "音质：{bitrate}kbps",
-      "audioFilters": "音频滤镜",
-      "stay247": "24/7 模式",
       "free": "你当前是 **免费** 等级。去 Patreon 获取高级版吧！"
     },
     "overview": {
       "title": "高级版福利",
       "intro": "Founder 仅限 {spots} 个名额，且价格永久锁定。",
       "freeName": "免费 — {price}",
-      "freePerks": "128kbps 音质\n队列、歌单和歌词\nAI DJ 试用：每个服务器每天 3 次请求\n所有命令",
-      "founderName": "Founder / 内测用户 — {price}/月",
-      "founderPerks": "256kbps 音质\nAI DJ：每个服务器每天 50 个歌单或电台，更长的 AI 电台\n音频滤镜\n24/7 模式\nFounder 身份组和专属支持"
+      "founderName": "Founder / 内测用户 — {price}/月"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon 福利",
       "intro": "在 Patreon 上支持我们，解锁专属福利！",
       "benefits": "高级福利",
-      "benefitsList": "• 更高音质\n• 更长的播放列表\n• 优先队列\n• 专属命令\n• 抢先体验新功能",
       "howToGet": "如何获取高级版",
       "howToGetSteps": "1. 访问我们的 [Patreon 页面]({patreon})\n2. 选择适合你的档位\n3. 在 Patreon 设置 → 关联 中连接你的 Discord\n4. 使用 `/patreon sync` 激活福利",
       "troubleshooting": "故障排除",
@@ -1628,11 +1620,9 @@
       "updateError": "更新设置时出错：{error}"
     },
     "feature": {
-      "audio_filters": "音频滤镜",
       "stay_24_7": "24/7 模式",
       "max_quality": "最高音质",
       "priority_queue": "优先队列",
-      "unlimited_playlists": "无限歌单",
       "longer_songs": "无时长限制",
       "vote_features": "功能投票",
       "founder_role": "Founder 身份组",
@@ -2179,7 +2169,6 @@
     "newNameOption": "新服务器歌单的名称",
     "needDj": "只有 DJ 和服务器管理员可以修改服务器歌单。",
     "notFound": "没有名为 **{name}** 的服务器歌单。",
-    "limitReached": "本服务器的歌单数量已达上限，请先删除一个。",
     "exists": "名为 **{name}** 的服务器歌单已存在。",
     "created": "已创建服务器歌单 **{name}**。用 /playlists add 或 /playlists save 添加歌曲。",
     "saved": "已将队列（{count} 首）保存为服务器歌单 **{name}**。",

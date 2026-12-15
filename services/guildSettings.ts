@@ -1,5 +1,7 @@
+import { BotEvent } from "../models/BotEvent";
 import { GuildSettings, IGuildSettings } from "../models/GuildSettings";
 import { STORED_WITHOUT_KEY } from "../shared/newServerDefaults";
+import { DEFAULT_MAX_QUEUE_SIZE, OLD_DEFAULT_MAX_QUEUE_SIZE } from "../shared/queueLimits";
 import { DatabaseService } from "./database";
 import { publishSettingsChanged, startSettingsInvalidation } from "./settingsBus";
 
@@ -41,7 +43,7 @@ export class GuildSettingsService {
       adminRoleId: null,
       defaultVolume: 80,
       maxVolume: 100,
-      maxQueueSize: 100,
+      maxQueueSize: DEFAULT_MAX_QUEUE_SIZE,
       maxSongDuration: 0,
       announceNowPlaying: true,
       autoLeaveEmpty: true,
@@ -395,6 +397,38 @@ export class GuildSettingsService {
       return res.modifiedCount ?? 0;
     } catch (error) {
       console.error("[GuildSettings] Autoplay migration failed:", error);
+      return 0;
+    }
+  }
+
+  /**
+   * One-time migration: the queue limit default went from 100 to 500
+   * (shared/queueLimits.ts). Documents stored before it hold 100 whether or
+   * not anybody chose it, so they move to the new default unless the server
+   * changed its limit by hand: from the dashboard (guildauditlogs) or with
+   * /settings queue (botevents, kept 90 days). Then every older document gets
+   * the `queueLimitMigrated` mark new ones are stored with, so a 100 set
+   * later is never moved. Returns how many servers moved; nothing changes
+   * when it cannot tell who set a limit.
+   */
+  public async migrateQueueLimit(): Promise<number> {
+    if (!DatabaseService.getInstance().isConnected()) return 0;
+    try {
+      const [fromDashboard, fromSlash] = await Promise.all([
+        GuildSettings.db.collection("guildauditlogs").distinct("guildId", { summary: /maxQueueSize/ }),
+        BotEvent.distinct("guildId", { kind: "command", command: "settings", subcommand: "queue" })
+      ]);
+      const chosen = [...new Set([...fromDashboard, ...fromSlash].map(String))];
+      const untouched = { queueLimitMigrated: { $exists: false } };
+      const moved = await GuildSettings.updateMany(
+        { ...untouched, maxQueueSize: OLD_DEFAULT_MAX_QUEUE_SIZE, guildId: { $nin: chosen } },
+        { $set: { maxQueueSize: DEFAULT_MAX_QUEUE_SIZE, queueLimitMigrated: true } }
+      );
+      await GuildSettings.updateMany(untouched, { $set: { queueLimitMigrated: true } });
+      this.cache.clear();
+      return moved.modifiedCount ?? 0;
+    } catch (error) {
+      console.error("[GuildSettings] Queue limit migration failed:", error);
       return 0;
     }
   }

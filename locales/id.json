@@ -462,7 +462,6 @@
       "description": "Buat koleksi baru",
       "nameOption": "Nama koleksi",
       "descriptionOption": "Deskripsi koleksi",
-      "limitReached": "Kamu sudah mencapai batas maksimal koleksi (50).",
       "exists": "Koleksi bernama **{name}** sudah ada.",
       "success": "✅ Koleksi **{name}** berhasil dibuat!"
     },
@@ -833,8 +832,6 @@
     "description": "Vote bot ini di daftar bot",
     "title": "🗳️ Vote untuk Kami!",
     "message": "Vote kamu membantu kami berkembang! Vote di platform berikut:",
-    "rewards": "Hadiah Vote",
-    "rewardsList": "• Fitur premium selama 12 jam\n• Badge voter eksklusif\n• Kualitas audio lebih tinggi",
     "footer": "Terima kasih atas dukunganmu!",
     "body": "Vote membantu lebih banyak server menemukan bot ini. Setiap vote di top.gg membuka **mode 24/7** dan **kualitas studio** untukmu selama 12 jam.",
     "active": "Keuntungan vote kamu aktif {time} lagi.",
@@ -1135,17 +1132,13 @@
       "premium": "Kamu punya **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Audio: {bitrate}kbps",
-      "audioFilters": "Filter audio",
-      "stay247": "Mode 24/7",
       "free": "Kamu berada di tier **Gratis**. Dapatkan premium di Patreon!"
     },
     "overview": {
       "title": "Keuntungan premium",
       "intro": "Founder terbatas hanya {spots} slot dan harganya terkunci.",
       "freeName": "Gratis — {price}",
-      "freePerks": "Audio 128kbps\nAntrean, playlist, dan lirik\nUji coba AI DJ: 3 permintaan per hari per server\nSemua perintah",
-      "founderName": "Founder / Beta Tester — {price}/bulan",
-      "founderPerks": "Audio 256kbps\nAI DJ: 50 playlist atau radio per hari per server, radio AI lebih panjang\nFilter audio\nMode 24/7\nRole Founder dan dukungan langsung"
+      "founderName": "Founder / Beta Tester — {price}/bulan"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Benefit Patreon",
       "intro": "Dukung kami di Patreon untuk membuka benefit eksklusif!",
       "benefits": "Benefit Premium",
-      "benefitsList": "• Kualitas audio lebih tinggi\n• Playlist lebih panjang\n• Antrean prioritas\n• Perintah eksklusif\n• Akses awal ke fitur baru",
       "howToGet": "Cara Mendapatkan Premium",
       "howToGetSteps": "1. Kunjungi [halaman Patreon]({patreon}) kami\n2. Pilih tier yang cocok untukmu\n3. Hubungkan Discord kamu di Patreon Settings → Connections\n4. Gunakan `/patreon sync` untuk mengaktifkan benefit",
       "troubleshooting": "Pemecahan Masalah",
@@ -1628,11 +1620,9 @@
       "updateError": "Gagal memperbarui pengaturan: {error}"
     },
     "feature": {
-      "audio_filters": "Filter Audio",
       "stay_24_7": "Mode 24/7",
       "max_quality": "Kualitas Maksimal",
       "priority_queue": "Antrean Prioritas",
-      "unlimited_playlists": "Playlist Tanpa Batas",
       "longer_songs": "Tanpa Batas Durasi",
       "vote_features": "Voting Fitur",
       "founder_role": "Role Founder",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Nama untuk playlist server baru",
     "needDj": "Hanya DJ dan admin server yang bisa mengubah playlist server.",
     "notFound": "Tidak ada playlist server bernama **{name}**.",
-    "limitReached": "Server ini sudah mencapai jumlah maksimum playlist. Hapus salah satu dulu.",
     "exists": "Playlist server bernama **{name}** sudah ada.",
     "created": "Playlist server **{name}** dibuat. Tambahkan lagu dengan /playlists add atau /playlists save.",
     "saved": "Antrean ({count} lagu) disimpan sebagai playlist server **{name}**.",

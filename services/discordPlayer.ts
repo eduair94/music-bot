@@ -12,6 +12,7 @@ import { i18n, runWithLocale } from "../utils/i18n";
 import { isHttpUrl } from "../utils/format";
 import { linkedStats, stay247Of } from "../utils/instance";
 import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
+import { clearPlacement, insertIndexFor, markPlacement } from "../utils/queueOrder";
 import { applyAudioProfile } from "./audioEncoder";
 import { GuildSettingsService } from "./guildSettings";
 import { onFirstPlay } from "./growth/acquisition";
@@ -263,6 +264,8 @@ export interface PlayOptions {
   searchEngine?: SearchQueryType;
   /** Skip the per-server max song duration (premium). */
   ignoreDurationLimit?: boolean;
+  /** Queue ahead of the plain songs still waiting (the Founder priority queue, utils/queueOrder). */
+  priority?: boolean;
   /** The query is a file this bot wrote to its own disk (generated speech); see `isLocalFileQuery`. */
   localFile?: boolean;
 }
@@ -285,6 +288,18 @@ export interface PlayResult {
   /** Tracks actually added (playlists may be trimmed by duration/size limits). */
   added: number;
   /** 1-based queue position of the first added track; 0 = playing now. */
+  position: number;
+  /**
+   * Set when a playlist had more songs than the room left in the queue
+   * (`playlistLimit`): `total` is how many it had when the source said so,
+   * null when the listing stopped at the room left.
+   */
+  overflow?: { total: number | null };
+}
+
+/** Songs put into a running queue at their place, and the 1-based position of the first. */
+interface Placed {
+  queue: GuildQueue;
   position: number;
 }
 
@@ -521,6 +536,8 @@ export class DiscordPlayerService {
 
       metadata.currentTrack = track;
       metadata.openTrack = { track, startedAt: Date.now() };
+      // Its place in the line is used up: a looped queue re-adds it as a plain song.
+      clearPlacement(track);
       metadata.endedEarly = undefined;
       this.reportedFailures.delete(queue);
       // A song coming back after a restart was counted when it first started: a "resume", not another play.
@@ -1061,8 +1078,10 @@ export class DiscordPlayerService {
   }
 
   /**
-   * Start the first entry through the normal path, then attach the rest of the
-   * playlist to the queue as tracks that stream via the same yt-dlp hook.
+   * Queue a yt-dlp listing as tracks that stream via the same yt-dlp hook.
+   * `place` puts them into a running queue when they have a place there
+   * (play next, priority); otherwise the first starts through the normal path
+   * and the rest are appended.
    */
   private async playExpandedPlaylist(
     voiceChannel: NonNullable<GuildMember["voice"]["channel"]>,
@@ -1071,25 +1090,34 @@ export class DiscordPlayerService {
     playOptions: Parameters<Player["play"]>[2],
     requestedBy: User | null,
     audioBitrate: number,
-    startTime: number
-  ): Promise<{ track: Track; queue: GuildQueue; searchResult: SearchResult; playlist: Playlist | null }> {
+    startTime: number,
+    place: (tracks: Track[]) => Placed | null
+  ): Promise<{ track: Track; queue: GuildQueue; searchResult: SearchResult; playlist: Playlist | null; placedAt: number | null }> {
     const player = this.player!;
-    const [first, ...rest] = expanded.entries;
+    const [first] = expanded.entries;
 
     // The first song is built from its listing entry like the rest: looking
     // it up again would fail whenever YouTube bot-checks the server's IP.
     const extractor = this.getYouTubeExtractor();
-    const result = await player.play(voiceChannel, this.buildYouTubeTrack(first, requestedBy, extractor), playOptions);
+    const allTracks = expanded.entries.map((entry) => this.buildYouTubeTrack(entry, requestedBy, extractor));
 
-    const queued = rest.map((entry) => this.buildYouTubeTrack(entry, requestedBy, extractor));
+    const placed = place(allTracks);
+    let queue: GuildQueue;
+    let searchResult: SearchResult;
+    if (placed) {
+      queue = placed.queue;
+      searchResult = this.searchResultOf(playlistUrl, allTracks[0], requestedBy);
+    } else {
+      const result = await player.play(voiceChannel, allTracks[0], playOptions);
+      if (allTracks.length > 1) result.queue.addTrack(allTracks.slice(1));
+      queue = result.queue;
+      searchResult = result.searchResult;
+    }
 
-    if (queued.length > 0) result.queue.addTrack(queued);
-
-    const allTracks = [result.track, ...queued];
     const playlist = new Playlist(player, {
       title: expanded.title,
       description: "",
-      thumbnail: result.track.thumbnail,
+      thumbnail: allTracks[0].thumbnail,
       type: "playlist",
       source: "youtube",
       author: { name: first.uploader || "YouTube", url: "" },
@@ -1100,13 +1128,13 @@ export class DiscordPlayerService {
     });
 
     for (const track of allTracks) track.playlist = playlist;
-    result.searchResult.setTracks(allTracks).setPlaylist(playlist);
+    searchResult.setTracks(allTracks).setPlaylist(playlist);
 
     console.log(
       `[DiscordPlayer] ⚡ Loaded playlist in ${Date.now() - startTime}ms via yt-dlp: ${playlist.title} (${allTracks.length} tracks) @ ${audioBitrate}kbps`
     );
 
-    return { track: result.track, queue: result.queue, searchResult: result.searchResult, playlist };
+    return { track: allTracks[0], queue, searchResult, playlist, placedAt: placed?.position ?? null };
   }
 
   /**
@@ -1260,12 +1288,16 @@ export class DiscordPlayerService {
     playOptions: Parameters<Player["play"]>[2],
     requestedBy: User | null,
     maxDurationMs: number,
-    insertInto: GuildQueue | null
-  ): Promise<Omit<PlayResult, "position">> {
+    limit: number,
+    place: (tracks: Track[]) => Placed | null
+  ): Promise<Omit<PlayResult, "position"> & { placedAt: number | null }> {
     const player = this.player!;
+    // The lookup asked for one song more than fits: getting it means some were left out.
+    const overflow = collection.songs.length > limit ? { total: null } : undefined;
     let songs = collection.songs;
     if (maxDurationMs > 0) songs = songs.filter((s) => !s.durationSec || s.durationSec * 1000 <= maxDurationMs);
     if (songs.length === 0) throw new PlayError("tooLong", { max: maxDurationMs });
+    songs = songs.slice(0, Math.max(1, limit));
 
     const tracks = songs.map((song) => this.buildBridgedTrack(song, requestedBy, collection.thumbnail));
     const playlist = new Playlist(player, {
@@ -1290,13 +1322,11 @@ export class DiscordPlayerService {
       requestedBy: requestedBy ?? undefined,
     } as any);
 
-    if (insertInto) {
-      tracks.forEach((track, index) => insertInto.insertTrack(track, index));
-      return { track: tracks[0], queue: insertInto, searchResult, playlist, added: tracks.length };
-    }
+    const placed = place(tracks);
+    if (placed) return { track: tracks[0], queue: placed.queue, searchResult, playlist, added: tracks.length, overflow, placedAt: placed.position };
     const result = await player.play(voiceChannel, searchResult, playOptions);
     console.log(`[DiscordPlayer] ⚡ Bridged collection: ${collection.title} (${tracks.length} songs)`);
-    return { track: result.track, queue: result.queue, searchResult, playlist, added: tracks.length };
+    return { track: result.track, queue: result.queue, searchResult, playlist, added: tracks.length, overflow, placedAt: null };
   }
 
   /** Settings for a guild, or null when the database is unavailable. */
@@ -1317,7 +1347,7 @@ export class DiscordPlayerService {
     query: string,
     textChannel: TextChannel,
     audioBitrate: number = 128, // Default 128kbps for free users
-    playlistLimit: number = 100, // Cap on how many playlist entries to enqueue
+    playlistLimit: number = 100, // Room left in the queue: the most playlist entries to enqueue
     options: PlayOptions = {}
   ): Promise<PlayResult | null> {
     if (!this.player || !voiceChannel) {
@@ -1341,8 +1371,10 @@ export class DiscordPlayerService {
     console.log(`[DiscordPlayer] 🔍 Searching: ${query}`);
     const startTime = Date.now();
 
+    // Listings ask for one entry more than fits: getting it tells that some were left out.
+    const room = Math.max(1, playlistLimit);
     // Spotify / Apple Music / Deezer: read real metadata and match on YouTube.
-    const bridged = await bridgeLink(query, playlistLimit);
+    const bridged = await bridgeLink(query, room + 1);
 
     // Determine if query is a URL, a local audio file (e.g. generated TTS), or a search term
     const isUrl = query.startsWith("http://") || query.startsWith("https://");
@@ -1356,6 +1388,15 @@ export class DiscordPlayerService {
     const existingSize = live ? live.tracks.size : 0;
     const isActive = Boolean(live && hasSongOn(live));
     if (live) this.raiseAudioTier(live, audioBitrate);
+    // Into a running queue at their place (play next, priority: utils/queueOrder), else null.
+    const place = (tracks: Track[]): Placed | null => {
+      markPlacement(tracks, { priority: options.priority, playNext: options.next });
+      if (!live || !isActive) return null;
+      const index = insertIndexFor(live, options);
+      if (index === null) return null;
+      tracks.forEach((track, i) => live.insertTrack(track, index + i));
+      return { queue: live, position: index + 1 };
+    };
 
     const queueMetadata: QueueMetadata = {
       channel: textChannel,
@@ -1373,33 +1414,37 @@ export class DiscordPlayerService {
     // YouTube playlists never reach the extractor: youtubei.js can no longer
     // parse them, so yt-dlp supplies the track list instead.
     if (DiscordPlayerService.isYouTubePlaylistUrl(query)) {
-      const expanded = await this.listYouTubePlaylist(query, playlistLimit);
+      const expanded = await this.listYouTubePlaylist(query, room + 1);
       if (expanded && expanded.entries.length > 0) {
+        const overflow = expanded.entries.length > room ? { total: null } : undefined;
         if (maxDurationMs > 0) {
           expanded.entries = expanded.entries.filter((e) => !e.duration || e.duration * 1000 <= maxDurationMs);
           if (expanded.entries.length === 0) throw new PlayError("tooLong", { max: maxDurationMs });
         }
-        const result = await this.playExpandedPlaylist(
+        expanded.entries = expanded.entries.slice(0, room);
+        const { placedAt, ...result } = await this.playExpandedPlaylist(
           voiceChannel,
           query,
           expanded,
           playOptions,
           requestedBy,
           audioBitrate,
-          startTime
+          startTime,
+          place
         );
         return {
           ...result,
           added: result.searchResult.tracks.length,
-          position: isActive ? existingSize + 1 : 0,
+          position: placedAt ?? (isActive ? existingSize + 1 : 0),
+          overflow,
         };
       }
       console.warn("[DiscordPlayer] ⚠️ yt-dlp found no playlist entries, falling back to the extractor");
     }
 
     if (bridged?.kind === "collection") {
-      const result = await this.playBridgedCollection(voiceChannel, bridged, playOptions, requestedBy, maxDurationMs, options.next && isActive ? live : null);
-      return { ...result, position: options.next && isActive ? 1 : isActive ? existingSize + 1 : 0 };
+      const { placedAt, ...result } = await this.playBridgedCollection(voiceChannel, bridged, playOptions, requestedBy, maxDurationMs, room, place);
+      return { ...result, position: placedAt ?? (isActive ? existingSize + 1 : 0) };
     }
 
     const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
@@ -1462,14 +1507,15 @@ export class DiscordPlayerService {
       if (already) throw new PlayError("duplicate", { title: tracks[0].title });
     }
 
-    tracks = tracks.slice(0, Math.max(1, playlistLimit));
+    const overflow = tracks.length > room ? { total: tracks.length } : undefined;
+    tracks = tracks.slice(0, room);
     searchResult.setTracks(tracks);
 
-    // "Play next": put the tracks at the front of an active queue.
-    if (options.next && isActive && live) {
-      tracks.forEach((track, index) => live.insertTrack(track, index));
-      console.log(`[DiscordPlayer] ⏭️ Queued next (${tracks.length}) in ${Date.now() - startTime}ms`);
-      return { track: tracks[0], queue: live, searchResult, playlist, added: tracks.length, position: 1 };
+    // Play next / priority: into the running queue at their place.
+    const placed = place(tracks);
+    if (placed) {
+      console.log(`[DiscordPlayer] ⏭️ Queued at #${placed.position} (${tracks.length}) in ${Date.now() - startTime}ms`);
+      return { track: tracks[0], queue: placed.queue, searchResult, playlist, added: tracks.length, position: placed.position, overflow };
     }
 
     const result = await this.player.play(voiceChannel, searchResult, playOptions);
@@ -1488,6 +1534,7 @@ export class DiscordPlayerService {
       playlist,
       added: tracks.length,
       position: isActive ? existingSize + 1 : 0,
+      overflow,
     };
   }
 

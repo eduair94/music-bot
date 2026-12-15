@@ -202,7 +202,7 @@ async function playAgain(interaction: StringSelectMenuInteraction<"cached">, pag
 
   if (records.length === 1 && queued.length === 1) {
     const [result] = queued;
-    return privately(interaction, { components: [buildPlayReply(result, result.track.url, result.qualityBadge)], flags: V2 });
+    return privately(interaction, { components: [buildPlayReply(result, result.track.url)], flags: V2 });
   }
   return privately(interaction, { content: truncate(lines.join("\n"), 2000) });
 }

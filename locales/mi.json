@@ -462,7 +462,6 @@
       "description": "Waihangatia he kohinga hou",
       "nameOption": "Ingoa mō te kohinga",
       "descriptionOption": "Whakaahuatanga mō te kohinga",
-      "limitReached": "Kua tae koe ki te tini mōrahi o ngā kohinga (50).",
       "exists": "Kei te tīari kē tētahi kohinga ko **{name}** te ingoa.",
       "success": "✅ Kua waihangatia te kohinga **{name}**!"
     },
@@ -833,8 +832,6 @@
     "description": "Pōti mō te bot i ngā rārangi bot",
     "title": "🗳️ Pōti mō Mātou!",
     "message": "Ka āwhina ō pōti i a mātou kia tipu, kia pai ake! Pōti i ngā pūhara i raro nei:",
-    "rewards": "Ngā Utu Pōti",
-    "rewardsList": "• Ngā āhuatanga Premium mō ngā hāora 12\n• He tohu kaipōti motuhake\n• He kounga oro teitei ake",
     "footer": "Ngā mihi mō tō tautoko!",
     "body": "Mā te pōti ka kitea te bot e ētahi atu tūmau. Ka huakina e ia pōti i top.gg te **aratau 24/7** me te **kounga taupuni** mōu mō ngā hāora 12.",
     "active": "Kei te hohe ō painga pōti mō {time} anō.",
@@ -1135,17 +1132,13 @@
       "premium": "Kei a koe te **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Oro: {bitrate}kbps",
-      "audioFilters": "Tātari oro",
-      "stay247": "Aratau 24/7",
       "free": "Kei te taumata **Kore Utu** koe. Tikina te premium i Patreon!"
     },
     "overview": {
       "title": "Ngā painga premium",
       "intro": "E {spots} noa iho ngā tūranga Founder, ā, kua raka te utu.",
       "freeName": "Kore Utu — {price}",
-      "freePerks": "Ororongo 128kbps\nRārangi tatari, rārangi waiata me ngā kupu waiata\nWhakamātautau AI DJ: 3 tono ia rā mō ia tūmau\nNgā tono katoa",
-      "founderName": "Founder / Kaiwhakamātau Beta — {price}/marama",
-      "founderPerks": "Ororongo 256kbps\nAI DJ: 50 rārangi waiata, reo irirangi rānei ia rā mō ia tūmau, reo irirangi AI roa ake\nNgā tātari ororongo\nAratau 24/7\nTūranga Founder me te tautoko tōtika"
+      "founderName": "Founder / Kaiwhakamātau Beta — {price}/marama"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Ngā Painga Patreon",
       "intro": "Tautokona mātou ki Patreon kia whakatuwheratia ngā painga motuhake!",
       "benefits": "Ngā Painga Premium",
-      "benefitsList": "• He kounga oro teitei ake\n• He rārangi waiata roa ake\n• Rārangi matua\n• Ngā tohutohu motuhake\n• Te uru moata ki ngā āhuatanga hou",
       "howToGet": "Me Pēhea te Whiwhi Premium",
       "howToGetSteps": "1. Toro atu ki tā mātou [whārangi Patreon]({patreon})\n2. Kōwhiria he taumata e tika ana mōu\n3. Honoa tō Discord i Patreon Settings → Connections\n4. Whakamahia te `/patreon sync` hei whakahohe i ngā painga",
       "troubleshooting": "Whakatika Raruraru",
@@ -1628,11 +1620,9 @@
       "updateError": "Hapa i te whakahōu i ngā tautuhinga: {error}"
     },
     "feature": {
-      "audio_filters": "Tātari Oro",
       "stay_24_7": "Aratau 24/7",
       "max_quality": "Kounga Teitei Rawa",
       "priority_queue": "Rārangi Matua",
-      "unlimited_playlists": "Rārangi Waiata Mutunga Kore",
       "longer_songs": "Kāore he Tepe Roanga",
       "vote_features": "Pōti mō ngā Āhuatanga",
       "founder_role": "Tūranga Founder",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Te ingoa mō te rārangi waiata tūmau hou",
     "needDj": "Mā ngā DJ me ngā kaiwhakahaere tūmau anake e whakarerekē ngā rārangi waiata tūmau.",
     "notFound": "Kāore he rārangi waiata tūmau ko **{name}** te ingoa.",
-    "limitReached": "Kua tae tēnei tūmau ki te nui rawa o ngā rārangi waiata. Mukua tētahi i te tuatahi.",
     "exists": "Kua puta kē he rārangi waiata tūmau ko **{name}** te ingoa.",
     "created": "Kua hangaia te rārangi waiata tūmau **{name}**. Tāpirihia he waiata mā /playlists add, mā /playlists save rānei.",
     "saved": "Kua tiakina te rārangi ({count} waiata) hei rārangi waiata tūmau **{name}**.",

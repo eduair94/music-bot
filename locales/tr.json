@@ -462,7 +462,6 @@
       "description": "Yeni bir koleksiyon oluştur",
       "nameOption": "Koleksiyonun adı",
       "descriptionOption": "Koleksiyonun açıklaması",
-      "limitReached": "Maksimum koleksiyon sayısına (50) ulaştın.",
       "exists": "**{name}** adında bir koleksiyon zaten var.",
       "success": "✅ **{name}** koleksiyonu oluşturuldu!"
     },
@@ -833,8 +832,6 @@
     "description": "Bot listelerinde bota oy ver",
     "title": "🗳️ Bize Oy Ver!",
     "message": "Oyların büyümemize ve gelişmemize yardımcı oluyor! Aşağıdaki platformlarda oy ver:",
-    "rewards": "Oy Ödülleri",
-    "rewardsList": "• 12 saat boyunca Premium özellikler\n• Özel oy veren rozeti\n• Daha yüksek ses kalitesi",
     "footer": "Desteğin için teşekkürler!",
     "body": "Oy vermek, botu daha fazla sunucunun bulmasına yardımcı olur. top.gg'de verdiğin her oy, 12 saat boyunca **7/24 modu** ve **stüdyo kalitesini** açar.",
     "active": "Oy avantajların {time} daha aktif.",
@@ -1135,17 +1132,13 @@
       "premium": "**{tier}** sahibisin!",
       "premiumTier": "Premium",
       "audio": "Ses: {bitrate}kbps",
-      "audioFilters": "Ses filtreleri",
-      "stay247": "24/7 modu",
       "free": "**Ücretsiz** paketi kullanıyorsun. Patreon'dan premium al!"
     },
     "overview": {
       "title": "Premium avantajları",
       "intro": "Founder {spots} kişiyle sınırlı ve fiyat sabit kalır.",
       "freeName": "Ücretsiz — {price}",
-      "freePerks": "128kbps ses\nKuyruk, çalma listeleri ve şarkı sözleri\nAI DJ denemesi: sunucu başına günde 3 istek\nTüm komutlar",
-      "founderName": "Founder / Beta Test Kullanıcısı — {price}/ay",
-      "founderPerks": "256kbps ses\nAI DJ: sunucu başına günde 50 çalma listesi veya radyo, daha uzun AI radyo\nSes filtreleri\n7/24 modu\nFounder rolü ve doğrudan destek"
+      "founderName": "Founder / Beta Test Kullanıcısı — {price}/ay"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon Avantajları",
       "intro": "Özel avantajların kilidini açmak için bizi Patreon'da destekle!",
       "benefits": "Premium Avantajlar",
-      "benefitsList": "• Daha yüksek ses kalitesi\n• Daha uzun çalma listeleri\n• Öncelikli sıra\n• Özel komutlar\n• Yeni özelliklere erken erişim",
       "howToGet": "Premium Nasıl Alınır",
       "howToGetSteps": "1. [Patreon sayfamızı]({patreon}) ziyaret et\n2. Sana uygun bir kademe seç\n3. Patreon Ayarları → Bağlantılar kısmından Discord'unu bağla\n4. Avantajları etkinleştirmek için `/patreon sync` komutunu kullan",
       "troubleshooting": "Sorun Giderme",
@@ -1628,11 +1620,9 @@
       "updateError": "Ayarlar güncellenirken hata: {error}"
     },
     "feature": {
-      "audio_filters": "Ses Filtreleri",
       "stay_24_7": "7/24 Modu",
       "max_quality": "Maksimum Kalite",
       "priority_queue": "Öncelikli Sıra",
-      "unlimited_playlists": "Sınırsız Çalma Listesi",
       "longer_songs": "Süre Sınırı Yok",
       "vote_features": "Özelliklere Oy Ver",
       "founder_role": "Founder Rolü",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Yeni sunucu çalma listesinin adı",
     "needDj": "Sunucu çalma listelerini sadece DJ'ler ve sunucu yöneticileri değiştirebilir.",
     "notFound": "**{name}** adında bir sunucu çalma listesi yok.",
-    "limitReached": "Bu sunucu maksimum çalma listesi sayısına ulaştı. Önce birini sil.",
     "exists": "**{name}** adında bir sunucu çalma listesi zaten var.",
     "created": "**{name}** sunucu çalma listesi oluşturuldu. /playlists add veya /playlists save ile şarkı ekle.",
     "saved": "Sıra ({count} şarkı) **{name}** sunucu çalma listesi olarak kaydedildi.",

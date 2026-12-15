@@ -3,6 +3,7 @@ import { ButtonBuilder, ButtonStyle, ContainerBuilder, MessageFlags, SeparatorSp
 import { registerComponentHandler } from "../structs/componentRouter";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
+import { isPriorityTrack } from "../utils/queueOrder";
 import { isAutoplayTrack } from "./autoplay";
 import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
 
@@ -43,7 +44,8 @@ export async function buildQueueView(queue: GuildQueue, page: number): Promise<{
       const n = start + i + 1;
       const label = isHttpUrl(track.url) ? `[${linkLabel(track.title, 60)}](${track.url})` : safeText(track.title, 60);
       const who = isAutoplayTrack(track) ? " · ♾️" : track.requestedBy && !track.requestedBy.bot ? ` · <@${track.requestedBy.id}>` : "";
-      return `\`${String(n).padStart(2, " ")}.\` ${label} · \`${formatDuration(track.durationMS)}\`${who}`;
+      const priority = isPriorityTrack(track) ? " · ⚡" : "";
+      return `\`${String(n).padStart(2, " ")}.\` ${label} · \`${formatDuration(track.durationMS)}\`${priority}${who}`;
     });
     container.addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
   }
@@ -52,6 +54,7 @@ export async function buildQueueView(queue: GuildQueue, page: number): Promise<{
   if (queue.repeatMode === QueueRepeatMode.TRACK) footer.push(`🔂 ${i18n.__("player.loopTrack")}`);
   if (queue.repeatMode === QueueRepeatMode.QUEUE) footer.push(`🔁 ${i18n.__("player.loopQueue")}`);
   if (metadata.autoplay) footer.push(`♾️ ${i18n.__("player.autoplayOn")}`);
+  if (tracks.some(isPriorityTrack)) footer.push(`⚡ ${i18n.__("priorityQueue.badge")}`);
   footer.push(i18n.__mf("queueView.page", { page: current + 1, pages }));
   container.addTextDisplayComponents((t) => t.setContent(`-# ${footer.join(" · ")}`));
 

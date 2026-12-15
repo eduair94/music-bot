@@ -16,6 +16,7 @@ import {
   readSetupSettings,
   undoQuickSetupForGuild
 } from "../../services/quickSetup";
+import { DEFAULT_MAX_QUEUE_SIZE } from "../../shared/queueLimits";
 
 const GUILD_ID = "100000000000000001";
 const USER_ID = "200000000000000002";
@@ -75,7 +76,7 @@ describe("readSetupSettings", () => {
   it("is the defaults for a server with no stored document", async () => {
     const { findOne } = fakeStore({});
     findOne.mockImplementation((() => ({ lean: async () => null })) as any);
-    expect(await readSetupSettings(GUILD_ID)).toMatchObject({ guildId: GUILD_ID, language: "auto", maxQueueSize: 100 });
+    expect(await readSetupSettings(GUILD_ID)).toMatchObject({ guildId: GUILD_ID, language: "auto", maxQueueSize: DEFAULT_MAX_QUEUE_SIZE });
   });
 
   it("is null when the read fails or the database is not connected", async () => {
@@ -120,7 +121,7 @@ describe("applyQuickSetupForGuild", () => {
     expect(set.quickSetup.previous.language).toBe("auto");
     expect(set.quickSetup.previous.autoplay).toBe(false);
     expect(set.quickSetup.previous.defaultVolume).toBe(90);
-    expect(set.quickSetup.previous.maxQueueSize).toBe(100);
+    expect(set.quickSetup.previous.maxQueueSize).toBe(DEFAULT_MAX_QUEUE_SIZE);
   });
 
   it("is ok:false reason db when the write fails, and emits no telemetry", async () => {

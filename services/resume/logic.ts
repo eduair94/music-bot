@@ -1,4 +1,5 @@
 import type { RadioSession } from "../radioLogic";
+import { placementOf } from "../../utils/queueOrder";
 
 /**
  * Resuming sessions across a restart (deploys, crashes of the container):
@@ -44,6 +45,10 @@ export interface SavedTrack {
   autoplay: boolean;
   /** Picked by an AI radio batch. */
   aiRadio: boolean;
+  /** A Founder's priority song still waiting (utils/queueOrder); absent otherwise. */
+  priority?: true;
+  /** Asked to play next and still waiting; absent otherwise. */
+  playNext?: true;
 }
 
 /** Where the player panel message is, so the next process takes it over. */
@@ -119,6 +124,7 @@ export function canResume(track: TrackLike): boolean {
 
 function toSavedTrack(track: TrackLike): SavedTrack {
   const flags = (track.metadata ?? {}) as { autoplay?: boolean; aiRadio?: boolean };
+  const { priority, playNext } = placementOf(track);
   return {
     title: track.title || "Unknown",
     author: track.author || "",
@@ -127,7 +133,9 @@ function toSavedTrack(track: TrackLike): SavedTrack {
     durationSec: Math.max(0, Math.round(finite(track.durationMS, 0) / 1000)),
     requestedById: track.requestedBy?.id ?? null,
     autoplay: Boolean(flags.autoplay),
-    aiRadio: Boolean(flags.aiRadio)
+    aiRadio: Boolean(flags.aiRadio),
+    ...(priority ? { priority: true as const } : {}),
+    ...(playNext ? { playNext: true as const } : {})
   };
 }
 

@@ -7,11 +7,11 @@ import { i18n } from "./i18n";
  * premiumFeatureName() for anything shown to users.
  */
 export const PREMIUM_FEATURES = {
-  audio_filters: "Audio Filters",
   stay_24_7: "24/7 Mode",
   max_quality: "Maximum Quality",
   priority_queue: "Priority Queue",
-  unlimited_playlists: "Unlimited Playlists",
+  bigger_queue: "Bigger Queue",
+  more_playlists: "More Saved Playlists",
   longer_songs: "No Duration Limit",
   ai_dj: "AI DJ",
   vote_features: "Vote on Features",

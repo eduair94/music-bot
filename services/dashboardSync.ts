@@ -23,12 +23,13 @@ import {
     playErrorMessage,
     playGate,
     PlayRejection,
-    playRejectionMessage
+    playRejectionMessage,
+    queueFullNote
 } from "../utils/playFlow";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
-import { COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
+import { collectionFullNote, COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
 import { RadioRequest, startRadio } from "./radio";
-import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError, QueueMetadata } from "./discordPlayer";
+import { DiscordPlayerService, isGuessGameQueue, PlayError, QueueMetadata } from "./discordPlayer";
 import { clearEffects, effectLabel, resolveEffect, setBassBoost, setEffect } from "./effects";
 import { clearPlayback, ensurePlaybackIndexes, publishPlayback, startPlaybackRefresher, toLiveTrack } from "./fleet/playbackState";
 import { GuildSettingsService } from "./guildSettings";
@@ -745,7 +746,6 @@ export class DashboardSyncService {
       }
 
       const collection = params.savedCollection;
-      const wasActive = Boolean(before && !before.deleted && hasSongOn(before));
       const textChannel = await this.panelChannel(guild, params.textChannelId);
       const play = (q: string) =>
         enqueue({
@@ -758,7 +758,7 @@ export class DashboardSyncService {
           searchEngine: params.source ? SEARCH_SOURCES[params.source] : undefined
         });
 
-      if (collection) return await this.busPlayCollection(play, query, collection, member, Boolean(params.next) && wasActive);
+      if (collection) return await this.busPlayCollection(play, query, collection, member);
 
       const result = await play(query);
 
@@ -793,8 +793,7 @@ export class DashboardSyncService {
     play: (query: string) => Promise<EnqueueResult>,
     firstQuery: string,
     collection: NonNullable<BotCommandParams["savedCollection"]>,
-    member: GuildMember,
-    behindFirst: boolean
+    member: GuildMember
   ): Promise<BusOutcome> {
     const tracks = collection.tracks ?? [];
     const candidates = [firstQuery, ...tracks.map(playQueryFor)];
@@ -814,14 +813,14 @@ export class DashboardSyncService {
     }
     if (!result) throw lastError ?? new PlayRejection("noResults");
 
-    const settings = await GuildSettingsService.getInstance().getSettings(member.guild.id);
-    const room = Math.max(0, settings.maxQueueSize - result.queue.tracks.size);
     // candidates[i] is tracks[i - 1]; the songs after the one that played follow it.
-    const added = 1 + queueCollectionRest(result.queue, tracks.slice(index), member.user, behindFirst, room);
+    const { queued, leftOut } = queueCollectionRest(result, tracks.slice(index), member.user);
+    const added = 1 + queued;
     PlayerPanelService.getInstance().refresh(result.queue);
 
     const message = i18n.__mf("dashboardPlay.playlist", { count: added, title: truncate(collection.name || "Collection", 80) });
-    return { ok: true, message, queue: result.queue, data: { position: result.position, added } };
+    const full = collectionFullNote(added, leftOut, result.queueCap);
+    return { ok: true, message: full ? `${message} ${full}` : message, queue: result.queue, data: { position: result.position, added } };
   }
 
   /**
@@ -880,8 +879,14 @@ export class DashboardSyncService {
     return usable(guild.systemChannelId);
   }
 
-  /** "Now playing: …" / "Added to the queue (#3): …" in plain text. */
+  /** "Now playing: …" / "Added to the queue (#3): …" in plain text, and what did not fit. */
   private describePlay(result: EnqueueResult): string {
+    const full = queueFullNote(result, result.queueCap);
+    const described = this.describeAdded(result);
+    return full ? `${described} ${full}` : described;
+  }
+
+  private describeAdded(result: EnqueueResult): string {
     const { track, playlist, added, position } = result;
     if (playlist && added > 1) {
       return i18n.__mf("dashboardPlay.playlist", { count: added, title: truncate(playlist.title || "Playlist", 100) });

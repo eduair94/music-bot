@@ -173,6 +173,8 @@ export interface IGuildSettings {
   voteSkipPercentage: number;
   /** Keep queuing related tracks when the queue runs out */
   autoplay?: boolean;
+  /** Set once maxQueueSize is a choice rather than the old default of 100 (GuildSettingsService.migrateQueueLimit). */
+  queueLimitMigrated?: boolean;
   /** 24/7: stay connected and rejoin after restarts */
   stay247?: IStay247Settings;
   /** Multi-bot fleet (see shared/fleet.ts) */

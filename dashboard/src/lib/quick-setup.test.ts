@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resolveConfig } from "../../../shared/permissions";
 import { UNDO_WINDOW_MS, buildApply } from "../../../shared/quickSetup";
+import { DEFAULT_MAX_QUEUE_SIZE } from "../../../shared/queueLimits";
 
 // The module under test is server-only and talks to Mongo, Redis and Discord:
 // replace each of those, keep the real permission/preset logic.
@@ -346,7 +347,7 @@ describe("readSetupState", () => {
       maxSongDuration: 900,
       autoplay: false,
       preventDuplicates: false,
-      maxQueueSize: 100,
+      maxQueueSize: DEFAULT_MAX_QUEUE_SIZE,
       defaultVolume: 80,
       maxVolume: 100,
       autoLeaveEmpty: true,

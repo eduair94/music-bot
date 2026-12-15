@@ -462,7 +462,6 @@
       "description": "Tạo bộ sưu tập mới",
       "nameOption": "Tên bộ sưu tập",
       "descriptionOption": "Mô tả bộ sưu tập",
-      "limitReached": "Bạn đã đạt số lượng bộ sưu tập tối đa (50).",
       "exists": "Đã có bộ sưu tập tên **{name}**.",
       "success": "✅ Đã tạo bộ sưu tập **{name}**!"
     },
@@ -833,8 +832,6 @@
     "description": "Bình chọn cho bot trên các trang danh sách bot",
     "title": "🗳️ Bình chọn cho bọn mình nhé!",
     "message": "Lượt bình chọn của bạn giúp bọn mình phát triển và cải thiện! Bình chọn trên các nền tảng dưới đây:",
-    "rewards": "Phần thưởng bình chọn",
-    "rewardsList": "• Tính năng Premium trong 12 giờ\n• Huy hiệu người bình chọn độc quyền\n• Chất lượng âm thanh cao hơn",
     "footer": "Cảm ơn bạn đã ủng hộ!",
     "body": "Bình chọn giúp nhiều server biết đến bot hơn. Mỗi lượt bình chọn trên top.gg mở khóa **chế độ 24/7** và **chất lượng studio** cho bạn trong 12 giờ.",
     "active": "Quyền lợi bình chọn của bạn còn hiệu lực thêm {time}.",
@@ -1135,17 +1132,13 @@
       "premium": "Bạn đang có **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Âm thanh: {bitrate}kbps",
-      "audioFilters": "Bộ lọc âm thanh",
-      "stay247": "Chế độ 24/7",
       "free": "Bạn đang dùng gói **Miễn phí**. Nâng cấp premium trên Patreon nhé!"
     },
     "overview": {
       "title": "Đặc quyền Premium",
       "intro": "Founder chỉ giới hạn {spots} suất và giá được giữ cố định.",
       "freeName": "Miễn phí — {price}",
-      "freePerks": "Âm thanh 128kbps\nHàng chờ, playlist và lời bài hát\nDùng thử AI DJ: 3 yêu cầu mỗi ngày cho mỗi server\nMọi lệnh",
-      "founderName": "Founder / Beta Tester — {price}/tháng",
-      "founderPerks": "Âm thanh 256kbps\nAI DJ: 50 playlist hoặc radio mỗi ngày cho mỗi server, radio AI dài hơn\nBộ lọc âm thanh\nChế độ 24/7\nVai trò Founder và hỗ trợ trực tiếp"
+      "founderName": "Founder / Beta Tester — {price}/tháng"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Quyền lợi Patreon",
       "intro": "Ủng hộ tụi mình trên Patreon để mở khóa quyền lợi độc quyền!",
       "benefits": "Quyền lợi Premium",
-      "benefitsList": "• Chất lượng âm thanh cao hơn\n• Danh sách phát dài hơn\n• Hàng chờ ưu tiên\n• Lệnh độc quyền\n• Dùng sớm tính năng mới",
       "howToGet": "Cách nhận Premium",
       "howToGetSteps": "1. Truy cập [trang Patreon]({patreon}) của tụi mình\n2. Chọn gói phù hợp với bạn\n3. Liên kết Discord trong Patreon Settings → Connections\n4. Dùng `/patreon sync` để kích hoạt quyền lợi",
       "troubleshooting": "Khắc phục sự cố",
@@ -1628,11 +1620,9 @@
       "updateError": "Lỗi khi cập nhật cài đặt: {error}"
     },
     "feature": {
-      "audio_filters": "Bộ lọc âm thanh",
       "stay_24_7": "Chế độ 24/7",
       "max_quality": "Chất lượng tối đa",
       "priority_queue": "Hàng chờ ưu tiên",
-      "unlimited_playlists": "Playlist không giới hạn",
       "longer_songs": "Không giới hạn thời lượng",
       "vote_features": "Bình chọn tính năng",
       "founder_role": "Vai trò Founder",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Tên cho playlist server mới",
     "needDj": "Chỉ DJ và admin server mới có thể thay đổi playlist server.",
     "notFound": "Không có playlist server nào tên **{name}**.",
-    "limitReached": "Server này đã đạt số playlist tối đa. Hãy xóa bớt một cái trước.",
     "exists": "Đã có playlist server tên **{name}**.",
     "created": "Đã tạo playlist server **{name}**. Thêm bài bằng /playlists add hoặc /playlists save.",
     "saved": "Đã lưu hàng chờ ({count} bài) thành playlist server **{name}**.",
