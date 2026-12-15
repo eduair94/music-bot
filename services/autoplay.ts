@@ -1,5 +1,5 @@
 import { GuildQueue, QueryType, QueueRepeatMode, Track } from "discord-player";
-import { DiscordPlayerService, hasSongOn, QueueMetadata, youTubeVideoId } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, PlaylistEntry, QueueMetadata, youTubeVideoId } from "./discordPlayer";
 import { radioSeedId, refillAiRadio } from "./radio";
 
 /**
@@ -45,22 +45,16 @@ async function seedId(track: Track): Promise<string | null> {
   }
 }
 
-export async function findRelatedTrack(queue: GuildQueue, seed: Track): Promise<Track | null> {
-  const service = DiscordPlayerService.getInstance();
-  const session = (queue.metadata as QueueMetadata | undefined)?.radio;
-  const currentId = await seedId(seed);
-  const id = radioSeedId(session, currentId);
-  if (session) session.picks++;
-  if (!id) return null;
+/** The seed's YouTube "Mix" (watch?v=ID&list=RDID), listed with yt-dlp. */
+function listMix(id: string) {
+  return DiscordPlayerService.getInstance().listYouTubePlaylist(`https://www.youtube.com/watch?v=${id}&list=RD${id}`, 25);
+}
 
-  const listing = await service.listYouTubePlaylist(`https://www.youtube.com/watch?v=${id}&list=RD${id}`, 25);
-  if (!listing) return null;
-
-  const metadata = (queue.metadata || {}) as QueueMetadata;
-  const seen = metadata.autoplaySeen ?? new Set<string>();
-  metadata.autoplaySeen = seen;
-  seen.add(id);
-
+/**
+ * Mix entries worth offering after `seed`: not used by autoplay yet, not the
+ * song playing, in the history or queued (by id or by title), 1-12 minutes.
+ */
+function freshEntries(queue: GuildQueue, seed: Track, entries: PlaylistEntry[], seen: ReadonlySet<string>): PlaylistEntry[] {
   const recentIds = new Set<string>();
   const recentTitles = new Set<string>();
   for (const t of [seed, queue.currentTrack, ...queue.history.tracks.toArray(), ...queue.tracks.toArray()]) {
@@ -69,25 +63,67 @@ export async function findRelatedTrack(queue: GuildQueue, seed: Track): Promise<
     if (vid) recentIds.add(vid);
     recentTitles.add(normalizeTitle(t.title));
   }
+  const titles = new Set<string>();
+  return entries.filter((entry) => {
+    const title = normalizeTitle(entry.title);
+    // Two uploads of one song in the same mix count once.
+    if (seen.has(entry.id) || recentIds.has(entry.id) || recentTitles.has(title) || titles.has(title)) return false;
+    if (entry.duration && (entry.duration < MIN_SECONDS || entry.duration > MAX_SECONDS)) return false;
+    titles.add(title);
+    return true;
+  });
+}
 
-  const candidate = listing.entries.find(
-    (entry) =>
-      !seen.has(entry.id) &&
-      !recentIds.has(entry.id) &&
-      !recentTitles.has(normalizeTitle(entry.title)) &&
-      (!entry.duration || (entry.duration >= MIN_SECONDS && entry.duration <= MAX_SECONDS))
-  );
+/** A mix entry as a playable track, through the seed's own YouTube extractor when it has one. */
+function trackFor(queue: GuildQueue, seed: Track, entry: PlaylistEntry): Track {
+  const service = DiscordPlayerService.getInstance();
+  const extractor = seed.extractor?.identifier === service.getYouTubeExtractor()?.identifier
+    ? seed.extractor
+    : service.getYouTubeExtractor();
+  return service.buildYouTubeTrack(entry, queue.player.client.user, extractor);
+}
+
+export async function findRelatedTrack(queue: GuildQueue, seed: Track): Promise<Track | null> {
+  const session = (queue.metadata as QueueMetadata | undefined)?.radio;
+  const currentId = await seedId(seed);
+  const id = radioSeedId(session, currentId);
+  if (session) session.picks++;
+  if (!id) return null;
+
+  const listing = await listMix(id);
+  if (!listing) return null;
+
+  const metadata = (queue.metadata || {}) as QueueMetadata;
+  const seen = metadata.autoplaySeen ?? new Set<string>();
+  metadata.autoplaySeen = seen;
+  seen.add(id);
+
+  const [candidate] = freshEntries(queue, seed, listing.entries, seen);
   if (!candidate) return null;
 
   seen.add(candidate.id);
   if (seen.size > 500) seen.clear();
 
-  const extractor = seed.extractor?.identifier === service.getYouTubeExtractor()?.identifier
-    ? seed.extractor
-    : service.getYouTubeExtractor();
-  const track = service.buildYouTubeTrack(candidate, queue.player.client.user, extractor);
+  const track = trackFor(queue, seed, candidate);
   track.setMetadata({ autoplay: true });
   return track;
+}
+
+/**
+ * Up to `count` songs related to `seed` (its YouTube mix), for a choice
+ * rather than for autoplay: the songs are only listed, not queued, and not
+ * marked as used, so autoplay may still play one of them later.
+ */
+export async function findRelatedTracks(queue: GuildQueue, seed: Track, count: number): Promise<Track[]> {
+  if (count <= 0) return [];
+  const id = await seedId(seed);
+  if (!id) return [];
+  const listing = await listMix(id);
+  if (!listing) return [];
+  const seen = ((queue.metadata || {}) as QueueMetadata).autoplaySeen ?? new Set<string>();
+  return freshEntries(queue, seed, listing.entries, seen)
+    .slice(0, count)
+    .map((entry) => trackFor(queue, seed, entry));
 }
 
 export function isAutoplayTrack(track: Track | null | undefined): boolean {

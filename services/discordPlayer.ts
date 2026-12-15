@@ -39,7 +39,7 @@ import type { TrackEventType } from "../shared/types";
 const YTDLP_BUFFER_BYTES = Math.max(1, Number(process.env.YTDLP_BUFFER_MB) || 8) * 1024 * 1024;
 
 /** One entry of a yt-dlp --flat-playlist listing. */
-interface PlaylistEntry {
+export interface PlaylistEntry {
   id: string;
   title: string;
   duration: number | null;

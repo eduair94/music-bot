@@ -1,6 +1,6 @@
 import { QueueRepeatMode } from "discord-player";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ensureAutoplayNext } from "../../services/autoplay";
+import { ensureAutoplayNext, findRelatedTracks } from "../../services/autoplay";
 import { DiscordPlayerService } from "../../services/discordPlayer";
 
 const service = DiscordPlayerService.getInstance();
@@ -149,5 +149,46 @@ describe("ensureAutoplayNext", () => {
     listing.mockResolvedValue(mix as never);
 
     expect((await ensureAutoplayNext(queue))?.title).toBe("Related song");
+  });
+});
+
+describe("findRelatedTracks", () => {
+  beforeEach(() => listing.mockReset());
+
+  const entries = [
+    { id: "aaaaaaaaaaa", title: "Seed song", duration: 200 },
+    { id: "qqqqqqqqqqq", title: "Queued song", duration: 200 },
+    { id: "ccccccccccc", title: "First related", duration: 200 },
+    { id: "ddddddddddd", title: "Way too long", duration: 3600 },
+    { id: "eeeeeeeeeee", title: "Second related", duration: 180 },
+    { id: "fffffffffff", title: "Third related", duration: 240 }
+  ];
+
+  it("lists several fresh related songs, skipping what is playing, queued or out of length", async () => {
+    listing.mockResolvedValue({ entries } as never);
+    const queue = fakeQueue();
+    queue.addTrack({ title: "Queued song", url: "https://www.youtube.com/watch?v=qqqqqqqqqqq" });
+    queue.addTrack.mockClear();
+
+    const found = await findRelatedTracks(queue, seed as never, 2);
+
+    expect(found.map((t) => t.title)).toEqual(["First related", "Second related"]);
+    expect(queue.addTrack).not.toHaveBeenCalled();
+  });
+
+  // A ballot's losers were never played: autoplay may still pick them later.
+  it("does not mark what it lists as used by autoplay", async () => {
+    listing.mockResolvedValue({ entries } as never);
+    const queue = fakeQueue();
+
+    await findRelatedTracks(queue, seed as never, 3);
+
+    expect(queue.metadata.autoplaySeen?.has("ccccccccccc") ?? false).toBe(false);
+  });
+
+  it("finds nothing when the mix cannot be listed", async () => {
+    listing.mockResolvedValue(null as never);
+
+    expect(await findRelatedTracks(fakeQueue(), seed as never, 3)).toEqual([]);
   });
 });
