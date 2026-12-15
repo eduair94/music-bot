@@ -4,7 +4,7 @@
  * keystroke. Concurrent loads of one key share a single request.
  */
 export class TtlCache<V> {
-  private readonly entries = new Map<string, { at: number; value: V }>();
+  private readonly entries = new Map<string, { until: number; value: V }>();
   private readonly loading = new Map<string, Promise<V>>();
 
   constructor(
@@ -17,7 +17,7 @@ export class TtlCache<V> {
   get(key: string): V | undefined {
     const hit = this.entries.get(key);
     if (!hit) return undefined;
-    if (this.now() - hit.at < this.ttlMs) return hit.value;
+    if (this.now() < hit.until) return hit.value;
     this.entries.delete(key);
     return undefined;
   }
@@ -27,21 +27,25 @@ export class TtlCache<V> {
     return this.get(key);
   }
 
-  set(key: string, value: V): void {
+  /** Keep `value` for the cache's time to live, or for `ttlMs` when given. */
+  set(key: string, value: V, ttlMs = this.ttlMs): void {
     this.entries.delete(key);
-    this.entries.set(key, { at: this.now(), value });
+    this.entries.set(key, { until: this.now() + ttlMs, value });
     while (this.entries.size > this.max) this.entries.delete(this.entries.keys().next().value as string);
   }
 
-  /** The fresh value, or `load`'s (kept when it succeeds; a failure is not cached). */
-  remember(key: string, load: () => Promise<V>): Promise<V> {
+  /**
+   * The fresh value, or `load`'s (kept when it succeeds, for `ttlOf(value)`
+   * when given, e.g. a shorter time for "not found"; a failure is not cached).
+   */
+  remember(key: string, load: () => Promise<V>, ttlOf?: (value: V) => number): Promise<V> {
     const hit = this.get(key);
     if (hit !== undefined) return Promise.resolve(hit);
     const running = this.loading.get(key);
     if (running) return running;
     const promise = load()
       .then((value) => {
-        this.set(key, value);
+        this.set(key, value, ttlOf?.(value));
         return value;
       })
       .finally(() => this.loading.delete(key));

@@ -2,6 +2,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { describe, expect, it, vi } from "vitest";
 import { createPodcastDirectory, showChoiceName } from "../../services/podcasts/directory";
+import { TokenBucket } from "../../utils/tokenBucket";
 
 const XML = readFileSync(join(__dirname, "../fixtures/podcasts/feed.xml"), "utf8");
 const SHOW = {
@@ -80,6 +81,40 @@ describe("the podcast directory", () => {
     expect(await directory.episodes("1")).toBeNull();
     const broken = createPodcastDirectory({ fetch: fakeFetch(() => new Response("gone", { status: 410 })) });
     expect(await broken.episodes("173001861")).toBeNull();
+  });
+
+  // Apple asks for about 20 calls a minute: past that the directory answers as if iTunes were down.
+  it("calls iTunes no more often than its budget allows", async () => {
+    const fetch = fakeFetch();
+    const directory = createPodcastDirectory({ fetch, itunesBudget: new TokenBucket(2, 60_000) });
+    expect(await directory.searchShows("one", 5)).toHaveLength(1);
+    expect(await directory.searchShows("two", 5)).toHaveLength(1);
+    expect(await directory.searchShows("three", 5)).toEqual([]);
+    expect(await directory.show("42")).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    // What was found stays cached and costs nothing.
+    expect(await directory.searchShows("one", 5)).toHaveLength(1);
+  });
+
+  it("asks again after a few minutes about a show or words iTunes did not know", async () => {
+    let now = 0;
+    const known = { value: false };
+    const fetch = vi.fn(async (input: string | URL) => {
+      const url = new URL(String(input));
+      const results = known.value ? [SHOW] : [];
+      return json({ resultCount: results.length, results, path: url.pathname });
+    });
+    const directory = createPodcastDirectory({ fetch, now: () => now });
+    expect(await directory.show("173001861")).toBeNull();
+    expect(await directory.searchShows("brand new show", 5)).toEqual([]);
+    known.value = true;
+    now = 4 * 60_000;
+    expect(await directory.show("173001861")).toBeNull();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    now = 6 * 60_000;
+    expect((await directory.show("173001861"))?.id).toBe("173001861");
+    expect(await directory.searchShows("brand new show", 5)).toHaveLength(1);
+    expect(fetch).toHaveBeenCalledTimes(4);
   });
 
   it("names a show for the autocomplete in 100 characters", () => {

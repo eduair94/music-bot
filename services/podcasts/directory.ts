@@ -2,12 +2,15 @@ import { HTTP_AUDIO_USER_AGENT } from "../httpAudioStream";
 import { truncate } from "../../utils/format";
 import { i18n } from "../../utils/i18n";
 import { safeFetch } from "../../utils/safeFetch";
+import { TokenBucket } from "../../utils/tokenBucket";
 import { TtlCache } from "../../utils/ttlCache";
 import { parseFeed, type Feed } from "./feed";
 
 /**
  * Podcasts: shows come from the iTunes Search API (free and keyless; Apple
- * asks for about 20 calls a minute at most, so every answer is cached), and
+ * asks for about 20 calls a minute at most, so every answer is cached and
+ * calls past that budget are not made: the bot has one directory, so the
+ * budget is the whole process's), and
  * their episodes from the show's own RSS feed (cached a few minutes, so the
  * episode autocomplete answers within Discord's 3 seconds while someone
  * types).
@@ -41,6 +44,10 @@ export interface PodcastDirectory {
 
 const SEARCH_TTL_MS = 30 * 60_000;
 const SHOW_TTL_MS = 24 * 60 * 60_000;
+/** A show or words iTunes did not know (yet): asked again after this. */
+const MISS_TTL_MS = 5 * 60_000;
+/** Apple's guidance: about 20 calls a minute. */
+const ITUNES_CALLS_PER_MINUTE = 20;
 const FEED_TTL_MS = 10 * 60_000;
 const TIMEOUT_MS = 8000;
 /** Big feeds hold every episode ever (some over 20 MB); the newest ones come first. */
@@ -101,18 +108,24 @@ async function readCapped(response: Response, max: number): Promise<string> {
 export interface PodcastDirectoryDeps {
   fetch?: typeof fetch;
   maxFeedBytes?: number;
+  /** iTunes calls allowed (default: 20 a minute); a call with no token left fails like iTunes being down. */
+  itunesBudget?: TokenBucket;
+  now?: () => number;
 }
 
 export function createPodcastDirectory(deps: PodcastDirectoryDeps = {}): PodcastDirectory {
   // Feed addresses come from outside: public addresses only (utils/safeFetch.ts).
   const fetchImpl = deps.fetch ?? safeFetch;
   const maxFeedBytes = deps.maxFeedBytes ?? MAX_FEED_BYTES;
-  const searches = new TtlCache<Show[]>(SEARCH_TTL_MS, 500);
-  const shows = new TtlCache<Show | null>(SHOW_TTL_MS, 1000);
-  const feeds = new TtlCache<Feed>(FEED_TTL_MS, 100);
+  const now = deps.now ?? Date.now;
+  const budget = deps.itunesBudget ?? new TokenBucket(ITUNES_CALLS_PER_MINUTE, 60_000, now);
+  const searches = new TtlCache<Show[]>(SEARCH_TTL_MS, 500, now);
+  const shows = new TtlCache<Show | null>(SHOW_TTL_MS, 1000, now);
+  const feeds = new TtlCache<Feed>(FEED_TTL_MS, 100, now);
   const headers = { "User-Agent": HTTP_AUDIO_USER_AGENT };
 
   async function itunes(path: "search" | "lookup", params: Record<string, string>, timeoutMs: number): Promise<Show[]> {
+    if (!budget.take()) throw new Error(`iTunes ${path} skipped: over ${ITUNES_CALLS_PER_MINUTE} calls a minute`);
     const url = new URL(`https://itunes.apple.com/${path}`);
     for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
     const response = await fetchImpl(url.toString(), { headers, signal: AbortSignal.timeout(timeoutMs) });
@@ -125,8 +138,10 @@ export function createPodcastDirectory(deps: PodcastDirectoryDeps = {}): Podcast
     const words = term.replace(/\s+/g, " ").trim();
     if (!words) return [];
     try {
-      return await searches.remember(`${words.toLowerCase()}|${limit}`, () =>
-        itunes("search", { media: "podcast", entity: "podcast", term: words, limit: String(limit) }, timeoutMs)
+      return await searches.remember(
+        `${words.toLowerCase()}|${limit}`,
+        () => itunes("search", { media: "podcast", entity: "podcast", term: words, limit: String(limit) }, timeoutMs),
+        (found) => (found.length ? SEARCH_TTL_MS : MISS_TTL_MS)
       );
     } catch (error) {
       console.warn(`[Podcasts] Search failed: ${(error as Error)?.message ?? error}`);
@@ -138,7 +153,11 @@ export function createPodcastDirectory(deps: PodcastDirectoryDeps = {}): Podcast
     const value = idOrWords.trim();
     if (!ID.test(value)) return (await searchShows(value, 5, timeoutMs))[0] ?? null;
     try {
-      return await shows.remember(value, async () => (await itunes("lookup", { id: value, entity: "podcast" }, timeoutMs))[0] ?? null);
+      return await shows.remember(
+        value,
+        async () => (await itunes("lookup", { id: value, entity: "podcast" }, timeoutMs))[0] ?? null,
+        (found) => (found ? SHOW_TTL_MS : MISS_TTL_MS)
+      );
     } catch (error) {
       console.warn(`[Podcasts] Lookup of ${value} failed: ${(error as Error)?.message ?? error}`);
       return null;

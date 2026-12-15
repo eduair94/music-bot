@@ -9,6 +9,12 @@ import { runPlay } from "../utils/playFlow";
 
 /** Discord drops autocomplete answers after 3 s; a slower lookup goes on and is cached for the next keystroke. */
 const AUTOCOMPLETE_MS = 2300;
+/**
+ * Shows are searched once this many characters are typed: iTunes allows
+ * about 20 calls a minute, and every keystroke of one or two letters would
+ * spend them.
+ */
+const MIN_SEARCH_CHARS = 3;
 /** The `episode:` value for "the latest one" (also what is offered before the feed is read). */
 const LATEST_EPISODE = "latest";
 
@@ -23,16 +29,17 @@ async function autocomplete(interaction: AutocompleteInteraction) {
   if (focused.name === "episode") {
     const show = interaction.options.getString("show")?.trim();
     if (!show) return interaction.respond([{ name: i18n.__("podcasts.pickShowFirst"), value: LATEST_EPISODE }]);
-    const feed = await withTimeout(podcastDirectory.episodes(show), AUTOCOMPLETE_MS, null);
+    const searchable = isShowId(show) || show.length >= MIN_SEARCH_CHARS;
+    const feed = searchable ? await withTimeout(podcastDirectory.episodes(show), AUTOCOMPLETE_MS, null) : null;
     const choices = episodesMatching(feed?.episodes ?? [], typed, 25).map((episode) => ({ name: episodeChoiceName(episode), value: episode.key }));
     // The feed is still loading (or unreadable): the latest episode can still be asked for.
     return interaction.respond(choices.length || typed ? choices : [{ name: `🎙️ ${i18n.__("podcasts.latest")}`, value: LATEST_EPISODE }]);
   }
 
   if (!typed || isShowId(typed)) return interaction.respond([]);
-  const shows = await withTimeout(podcastDirectory.searchShows(typed, 25), AUTOCOMPLETE_MS, []);
+  const shows = typed.length >= MIN_SEARCH_CHARS ? await withTimeout(podcastDirectory.searchShows(typed, 25), AUTOCOMPLETE_MS, []) : [];
   const choices = shows.map((show) => ({ name: showChoiceName(show), value: show.id }));
-  // Nothing back in time: the words themselves, searched again when the command runs.
+  // Too short, or nothing back in time: the words themselves, searched when the command runs.
   return interaction.respond(choices.length ? choices : [{ name: truncate(`🔍 ${typed}`, 100), value: truncate(typed, 100) }]);
 }
 

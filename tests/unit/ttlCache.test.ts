@@ -12,6 +12,20 @@ describe("TtlCache", () => {
     expect(cache.get("a")).toBeUndefined();
   });
 
+  it("keeps a value for its own time when one is given, also through remember", async () => {
+    let now = 0;
+    const cache = new TtlCache<string | null>(1000, 10, () => now);
+    cache.set("short", "x", 100);
+    await cache.remember("miss", async () => null, (value) => (value === null ? 50 : 1000));
+    await cache.remember("hit", async () => "y", (value) => (value === null ? 50 : 1000));
+    now = 60;
+    expect(cache.get("miss")).toBeUndefined();
+    expect(cache.get("short")).toBe("x");
+    now = 100;
+    expect(cache.get("short")).toBeUndefined();
+    expect(cache.get("hit")).toBe("y");
+  });
+
   it("drops the oldest entry past its size", () => {
     const cache = new TtlCache<number>(1000, 2);
     cache.set("a", 1);

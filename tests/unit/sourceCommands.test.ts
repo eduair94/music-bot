@@ -267,6 +267,22 @@ describe("/podcast autocomplete", () => {
     expect(choicesOf(interaction)).toEqual([{ name: "🔍 hardcore history", value: "hardcore history" }]);
   });
 
+  // iTunes allows about 20 calls a minute: one or two letters would spend that on every keystroke.
+  it("searches only once three letters are typed, offering the words until then", async () => {
+    const search = vi.spyOn(podcastDirectory, "searchShows").mockResolvedValue([]);
+    const episodes = vi.spyOn(podcastDirectory, "episodes").mockResolvedValue(null);
+    const short = typing("show", "ha");
+    const shortShow = typing("episode", "", { show: "ha" });
+
+    await podcastCommand.autocomplete(short);
+    await podcastCommand.autocomplete(shortShow);
+
+    expect(search).not.toHaveBeenCalled();
+    expect(episodes).not.toHaveBeenCalled();
+    expect(choicesOf(short)).toEqual([{ name: "🔍 ha", value: "ha" }]);
+    expect(choicesOf(shortShow)).toEqual([{ name: "🎙️ Latest episode", value: "latest" }]);
+  });
+
   it("lists the picked show's episodes matching what is typed", async () => {
     const episodes = vi.spyOn(podcastDirectory, "episodes").mockResolvedValue({
       title: "Hardcore History",
