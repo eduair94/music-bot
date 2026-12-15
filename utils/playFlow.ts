@@ -17,7 +17,7 @@ import { targetKbps } from "../services/audioEncoder";
 import { getPlaybackSettings, getQualityBadge } from "./audioSettings";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "./format";
 import { i18n } from "./i18n";
-import { hasPremiumFeature } from "./premiumCheck";
+import { hasPremiumFeature, premiumFeaturesOf, type PremiumFeature } from "./premiumCheck";
 import { isChannelAllowedForInstance } from "../shared/permissions";
 import { canUse, denialMessage, permissionConfigFor } from "./permissions";
 import { noteRefusal, noteWait } from "../services/telemetry/events";
@@ -132,11 +132,27 @@ export interface MemberQueueCap {
   biggerQueue: boolean;
 }
 
-/** The queue limit for a member's adds: the server's, raised for Founders (shared/queueLimits). */
-export async function memberQueueCap(memberId: string, serverCap: number): Promise<MemberQueueCap> {
-  const biggerQueue = await hasPremiumFeature(memberId, "bigger_queue").catch(() => false);
-  return { cap: queueCapFor(serverCap, biggerQueue), serverCap, biggerQueue };
+/**
+ * The queue limit for a member's adds in a server: the server's, raised for
+ * Founders (shared/queueLimits). Throws the queueFull PlayError when the
+ * running queue `live` has no room left for them. `biggerQueue` is the
+ * member's perk when the caller already read it; else it is looked up.
+ */
+export async function queueRoomFor(
+  memberId: string,
+  guildId: string,
+  live: { tracks: { size: number } } | null,
+  biggerQueue?: boolean
+): Promise<MemberQueueCap> {
+  const serverCap = (await GuildSettingsService.getInstance().getSettings(guildId)).maxQueueSize;
+  const bigger = biggerQueue ?? (await hasPremiumFeature(memberId, "bigger_queue").catch(() => false));
+  const limit = { cap: queueCapFor(serverCap, bigger), serverCap, biggerQueue: bigger };
+  if (live && live.tracks.size >= limit.cap) throw queueFullError(limit);
+  return limit;
 }
+
+/** The perks a /play reads, all in one lookup. */
+const PLAY_PERKS: readonly PremiumFeature[] = ["bigger_queue", "longer_songs", "priority_queue"];
 
 /**
  * "The queue is full" for a member, with what would make room: admins can
@@ -444,7 +460,7 @@ export interface EnqueueHooks {
 export interface EnqueueResult extends PlayResult {
   /** Quality line for the confirmation; null at standard quality. */
   qualityBadge: string | null;
-  /** The queue limit that applied to this add (`memberQueueCap`). */
+  /** The queue limit that applied to this add (`queueRoomFor`). */
   queueCap: number;
   /** How these songs were placed in the line; songs that follow them (a collection's rest) take the same. */
   placement: QueuePlacement;
@@ -499,10 +515,9 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     throw new PlayRejection("channelNotAllowed");
   }
 
-  const settings = await settingsService.getSettings(guild.id);
   const live = existing && !existing.deleted ? existing : null;
-  const limit = await memberQueueCap(member.id, settings.maxQueueSize);
-  if (live && live.tracks.size >= limit.cap) throw queueFullError(limit);
+  const perks = await premiumFeaturesOf(member.id, PLAY_PERKS).catch(() => new Set<PremiumFeature>());
+  const limit = await queueRoomFor(member.id, guild.id, live, perks.has("bigger_queue"));
 
   const playable = request.resolve ? await request.resolve(query) : query;
 
@@ -519,11 +534,9 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     }
   }
 
-  const [{ quality }, longer, priority] = await Promise.all([
-    getPlaybackSettings(member.id, guild.id),
-    hasPremiumFeature(member.id, "longer_songs").catch(() => false),
-    hasPremiumFeature(member.id, "priority_queue").catch(() => false)
-  ]);
+  const { quality } = await getPlaybackSettings(member.id, guild.id);
+  const longer = perks.has("longer_songs");
+  const priority = perks.has("priority_queue");
   const playlistLimit = Math.max(1, limit.cap - (live?.tracks.size ?? 0));
 
   // play() only uses the text channel as a new queue's panel channel.

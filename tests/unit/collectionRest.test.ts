@@ -49,6 +49,22 @@ describe("queueCollectionRest", () => {
     expect(queue.tracks.toArray()[2].metadata).toMatchObject({ priority: true });
   });
 
+  it("lets only 10 of a Founder's songs wait ahead: the collection's first ones, the rest go in at the end", () => {
+    const founder = { id: "f1", username: "f" } as any;
+    const queue = fakeQueue(["first", "old1"]);
+    const first = queue.tracks.toArray()[0];
+    first.metadata = { priority: true };
+    first.requestedBy = founder;
+    const rest = Array.from({ length: 12 }, (_, i) => song(`r${i + 1}`));
+
+    expect(queueCollectionRest(firstOf(queue, "first", { priority: true }), rest, founder)).toEqual({ queued: 12, leftOut: 0 });
+
+    // The first song is one of the 10: nine more go behind it.
+    expect(queue.titles()).toEqual(["first", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "r8", "r9", "old1", "r10", "r11", "r12"]);
+    expect(queue.tracks.toArray()[9].metadata).toMatchObject({ priority: true });
+    expect(queue.tracks.toArray()[11].metadata ?? {}).not.toHaveProperty("priority");
+  });
+
   it("appends the rest when the first song was appended or is playing", () => {
     const queue = fakeQueue(["old1", "first"]);
     queueCollectionRest(firstOf(queue, "first"), [song("a")], user);

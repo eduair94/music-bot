@@ -10,21 +10,28 @@ import { isLinked } from "./instance";
 export { PREMIUM_FEATURES, type PremiumFeature } from "./premiumFeatures";
 
 /**
+ * Which of `features` a member has, from one read of each source: their
+ * Patreon membership, then a recent vote and a support-server boost only for
+ * what is still missing and could come from them.
+ */
+export async function premiumFeaturesOf(userId: string, features: readonly PremiumFeature[]): Promise<Set<PremiumFeature>> {
+  // A private bot is a paid perk of its owner: everyone it plays for gets the Premium features.
+  if (isLinked) return new Set(features);
+  const premiumInfo = await PatreonService.getInstance().getPremiumFeatures(userId);
+  const has = new Set(features.filter((feature) => premiumInfo.features.includes(feature)));
+  const missing = () => features.filter((feature) => !has.has(feature));
+  // A recent vote on a listing site unlocks some perks for 12 hours.
+  if (missing().some(isVotePerk) && (await hasActiveVote(userId))) missing().filter(isVotePerk).forEach((f) => has.add(f));
+  // Boosting the support server unlocks Founder perks while the boost lasts.
+  if (missing().some(isBoosterPerk) && (await isSupportBooster(userId))) missing().filter(isBoosterPerk).forEach((f) => has.add(f));
+  return has;
+}
+
+/**
  * Check if user has a specific premium feature
  */
-export async function hasPremiumFeature(
-  userId: string,
-  feature: PremiumFeature
-): Promise<boolean> {
-  // A private bot is a paid perk of its owner: everyone it plays for gets the Premium features.
-  if (isLinked) return true;
-  const patreonService = PatreonService.getInstance();
-  const premiumInfo = await patreonService.getPremiumFeatures(userId);
-  if (premiumInfo.features.includes(feature)) return true;
-  // A recent vote on a listing site unlocks some perks for 12 hours.
-  if (isVotePerk(feature) && (await hasActiveVote(userId))) return true;
-  // Boosting the support server unlocks Founder perks while the boost lasts.
-  return isBoosterPerk(feature) && (await isSupportBooster(userId));
+export async function hasPremiumFeature(userId: string, feature: PremiumFeature): Promise<boolean> {
+  return (await premiumFeaturesOf(userId, [feature])).has(feature);
 }
 
 /**

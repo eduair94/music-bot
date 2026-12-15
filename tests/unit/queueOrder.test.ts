@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   clearPlacement,
-  insertIndexFor,
   isPriorityTrack,
   markPlacement,
   placementOf,
+  planFollowing,
+  planPlacement,
+  PRIORITY_SONGS_WAITING,
   priorityInsertIndex
 } from "../../utils/queueOrder";
 
@@ -41,19 +43,67 @@ describe("priorityInsertIndex", () => {
   });
 });
 
-describe("insertIndexFor", () => {
-  const queue = (spec: string) => ({ tracks: { toArray: () => line(spec).map((metadata) => ({ metadata })) } });
+describe("planPlacement", () => {
+  /** Waiting songs: "P" priority, "N" play-next, "-" plain; `by` = who added each (default "f", the Founder). */
+  const waiting = (spec: string, by = "f".repeat(spec.length)) =>
+    line(spec).map((metadata, i) => ({ metadata, requestedBy: { id: by[i] === "f" ? "founder" : "other" } }));
 
-  it("play next goes to the front, whatever waits", () => {
-    expect(insertIndexFor(queue("PP-"), { next: true, priority: true })).toBe(0);
+  it("play next goes to the front, whatever waits, and marks every song as play-next only", () => {
+    expect(planPlacement(waiting("PP-"), 3, { next: true, priority: true, requesterId: "founder" })).toEqual({
+      index: 0,
+      marked: 3,
+      placement: { playNext: true }
+    });
   });
 
-  it("a priority add goes behind the priority songs", () => {
-    expect(insertIndexFor(queue("P--"), { priority: true })).toBe(1);
+  it("a priority add goes behind the priority songs at the front", () => {
+    expect(planPlacement(waiting("P--"), 1, { priority: true, requesterId: "founder" })).toEqual({
+      index: 1,
+      marked: 1,
+      placement: { priority: true }
+    });
   });
 
-  it("a plain add has no index: it is appended", () => {
-    expect(insertIndexFor(queue("P--"), {})).toBeNull();
+  it("a plain add has no index and no marks: it is appended", () => {
+    expect(planPlacement(waiting("P--"), 5, { requesterId: "x" })).toEqual({ index: null, marked: 0, placement: {} });
+  });
+
+  it("puts at most 10 of one member's songs ahead at once: the first of a playlist, the rest go in plain", () => {
+    expect(PRIORITY_SONGS_WAITING).toBe(10);
+    expect(planPlacement([], 1000, { priority: true, requesterId: "founder" })).toMatchObject({ index: 0, marked: 10 });
+  });
+
+  it("counts the member's own priority songs still waiting toward the 10", () => {
+    expect(planPlacement(waiting("PPPPPPP---"), 5, { priority: true, requesterId: "founder" })).toMatchObject({ index: 7, marked: 3 });
+  });
+
+  it("does not count other members' priority songs", () => {
+    expect(planPlacement(waiting("PPPPPPPPPP-", "ooooooooooo"), 2, { priority: true, requesterId: "founder" })).toMatchObject({
+      index: 10,
+      marked: 2
+    });
+  });
+
+  it("with 10 of the member's songs already ahead, a new add goes in plain at the end", () => {
+    expect(planPlacement(waiting("PPPPPPPPPP-"), 4, { priority: true, requesterId: "founder" })).toEqual({
+      index: null,
+      marked: 0,
+      placement: {}
+    });
+  });
+});
+
+describe("planFollowing", () => {
+  const mine = (n: number) => Array.from({ length: n }, () => ({ metadata: { priority: true }, requestedBy: { id: "f" } }));
+
+  it("keeps a play-next collection together and plain ones plain", () => {
+    expect(planFollowing([], 40, { playNext: true }, "f")).toEqual({ marked: 40, placement: { playNext: true } });
+    expect(planFollowing([], 40, {}, "f")).toEqual({ marked: 0, placement: {} });
+  });
+
+  it("gives a Founder's collection priority up to the songs left of their 10", () => {
+    expect(planFollowing(mine(1), 40, { priority: true }, "f")).toEqual({ marked: 9, placement: { priority: true } });
+    expect(planFollowing(mine(10), 40, { priority: true }, "f")).toEqual({ marked: 0, placement: {} });
   });
 });
 

@@ -14,17 +14,16 @@ import { i18n } from "../utils/i18n";
 import {
   dispatchAfterWait,
   EnqueueResult,
-  memberQueueCap,
   playErrorMessage,
   PlayRejection,
   playRejectionMessage,
-  queueFullError,
   queueFullNote,
+  queueRoomFor,
   runPlay
 } from "../utils/playFlow";
 import { hasPremiumFeature } from "../utils/premiumCheck";
-import { markPlacement } from "../utils/queueOrder";
-import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "./discordPlayer";
+import { markPlacement, planFollowing } from "../utils/queueOrder";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
 import { noteRefusal } from "./telemetry/events";
 
@@ -113,8 +112,9 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
  * Queue the songs after a collection's first one (`first`, already queued by
  * the play pipeline): right behind it while it waits in the queue (queued
  * next, or ahead as a Founder's priority song), else at the end, with the
- * same place in the line. At most the room left under the member's queue
- * limit. Used by the primary and by a fleet instance the collection was
+ * same place in the line; a Founder's priority stops at 10 songs waiting
+ * (utils/queueOrder planFollowing) and the rest go in at the end. At most the
+ * room left under the member's queue limit. Used by the primary and by a fleet instance the collection was
  * handed to.
  */
 export function queueCollectionRest(
@@ -130,10 +130,15 @@ export function queueCollectionRest(
     .filter((t): t is Track => t !== null);
   const leftOut = Math.max(0, tracks.length - room);
   if (rest.length === 0) return { queued: 0, leftOut };
-  markPlacement(rest, first.placement);
-  const at = queue.tracks.toArray().indexOf(first.track);
-  if (at >= 0) rest.forEach((track, i) => queue.insertTrack(track, at + 1 + i));
-  else queue.addTrack(rest);
+  const waiting = queue.tracks.toArray();
+  const { marked, placement } = planFollowing(waiting, rest.length, first.placement, requestedBy.id);
+  const ahead = rest.slice(0, marked);
+  const behind = rest.slice(marked);
+  markPlacement(ahead, placement);
+  const at = waiting.indexOf(first.track);
+  if (at >= 0) ahead.forEach((track, i) => queue.insertTrack(track, at + 1 + i));
+  else if (ahead.length > 0) queue.addTrack(ahead);
+  if (behind.length > 0) queue.addTrack(behind);
   return { queued: rest.length, leftOut };
 }
 
@@ -191,9 +196,12 @@ async function blockedReason(interaction: RepliableInteraction<"cached">): Promi
   if (!(await settingsService.isVoiceChannelAllowed(guild.id, voiceChannel.id))) {
     return refused("channelNotAllowed", `🚫 ${i18n.__("play.notAllowedChannel")}`);
   }
-  const settings = await settingsService.getSettings(guild.id);
-  const limit = await memberQueueCap(interaction.user.id, settings.maxQueueSize);
-  if (live && live.tracks.size >= limit.cap) return refused("queueFull", playErrorMessage(queueFullError(limit), ""));
+  try {
+    await queueRoomFor(interaction.user.id, guild.id, live);
+  } catch (error) {
+    if (error instanceof PlayError) return refused(error.code, playErrorMessage(error, ""));
+    throw error;
+  }
   return null;
 }
 

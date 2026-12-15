@@ -38,3 +38,11 @@ export function queueCapFor(serverCap: number, biggerQueue: boolean): number {
   if (!biggerQueue || serverCap < DEFAULT_MAX_QUEUE_SIZE) return serverCap;
   return Math.max(serverCap, FOUNDER_MAX_QUEUE_SIZE);
 }
+
+/**
+ * Most of one Founder's songs that wait ahead in the priority queue at once
+ * (utils/queueOrder.ts): enough for a few requests and a playlist's opening,
+ * few enough that one member's 1,000-song playlist can't hold everyone else
+ * back for hours.
+ */
+export const PRIORITY_SONGS_WAITING = 10;

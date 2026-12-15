@@ -25,7 +25,7 @@ vi.mock("../../utils/audioSettings", () => ({
   getPlaybackSettings: vi.fn(async () => ({ quality: { bitrate: 128, qualityBadge: "128 kbps" }, identity: { displayName: "Bypass" } })),
   getQualityBadge: () => "badge"
 }));
-vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false) }));
+vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false), premiumFeaturesOf: vi.fn(async () => new Set()) }));
 vi.mock("../../services/spotify", () => ({ SpotifyService: { getInstance: () => spotify } }));
 
 import playCommand from "../../commands/play";
@@ -37,7 +37,7 @@ import { dispatchPlay } from "../../services/fleet/dispatcher";
 import { takeRefusal, takeRefusalQuery, takeWait } from "../../services/telemetry/events";
 import { memberJoinedVoice } from "../../services/voiceJoin";
 import { JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
-import { hasPremiumFeature } from "../../utils/premiumCheck";
+import { hasPremiumFeature, premiumFeaturesOf } from "../../utils/premiumCheck";
 
 const FILE = { name: "Demo.MP3", url: "https://cdn.discordapp.com/attachments/1/2/Demo.MP3", size: 3 * 1024 * 1024 };
 const PLAYLIST = "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M";
@@ -620,13 +620,21 @@ describe("/play_file", () => {
 });
 
 describe("queue room and the Founder perks", () => {
-  const perks = vi.mocked(hasPremiumFeature);
-  const founder = () => perks.mockImplementation(async (_user, feature) => feature === "priority_queue" || feature === "bigger_queue");
+  const perks = vi.mocked(premiumFeaturesOf);
+  const founder = () => perks.mockImplementation(async (_user, features) => new Set(features.filter((f) => f === "priority_queue" || f === "bigger_queue")));
   const liveQueue = (size: number) =>
     ({ deleted: false, metadata: {}, tracks: { size }, size, channel: null, currentTrack: { id: "now" } }) as never;
   afterEach(() => {
     settings.maxQueueSize = 50;
-    perks.mockImplementation(async () => false);
+    perks.mockImplementation(async () => new Set());
+  });
+
+  it("reads the member's perks once per add", async () => {
+    founder();
+    await playCommand.execute(slash({ song: "bohemian rhapsody" }));
+    expect(perks).toHaveBeenCalledTimes(1);
+    expect(perks.mock.calls[0][1]).toEqual(expect.arrayContaining(["bigger_queue", "longer_songs", "priority_queue"]));
+    expect(hasPremiumFeature).not.toHaveBeenCalled();
   });
 
   it("asks the player to queue a Founder's song ahead of the plain ones", async () => {

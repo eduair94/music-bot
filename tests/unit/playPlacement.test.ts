@@ -1,0 +1,204 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+// Where play() puts songs in a running queue (the Founder priority queue,
+// /playnext), checked against the queue as it is when the songs arrive, not
+// as it was before the search: a lookup can take seconds, and the song
+// playing then may have ended.
+
+const settings = vi.hoisted(() => ({ maxSongDuration: 0 }));
+vi.mock("../../services/guildSettings", () => ({
+  GuildSettingsService: { getInstance: () => ({ getSettings: async () => settings, isVoiceChannelAllowed: async () => true }) }
+}));
+vi.mock("../../services/fleet/dispatcher", () => ({ servedByOtherInstance: async () => null }));
+vi.mock("../../utils/playFlow", () => ({ listenersElsewhere: () => null }));
+const bridge = vi.hoisted(() => ({ link: vi.fn(async () => null as unknown) }));
+vi.mock("../../services/linkBridge", async (original) => ({
+  ...(await original<typeof import("../../services/linkBridge")>()),
+  bridgeLink: (...args: unknown[]) => bridge.link(...args)
+}));
+
+import { DiscordPlayerService, PLAYER_OPTIONS } from "../../services/discordPlayer";
+
+type Song = { title: string; url: string; durationMS: number; metadata: unknown; requestedBy: { id: string } | null; setMetadata(m: unknown): void };
+
+const song = (title: string, by = "founder", seconds = 200): Song => {
+  const t: Song = {
+    title,
+    url: `https://www.youtube.com/watch?v=${title}`,
+    durationMS: seconds * 1000,
+    metadata: null,
+    requestedBy: { id: by },
+    setMetadata: (m) => (t.metadata = m)
+  };
+  return t;
+};
+
+/** A guild queue that records where songs go; `playing` is whether a song is on. */
+function fakeQueue(waiting: Song[], playing = true) {
+  const tracks = [...waiting];
+  const state = { playing };
+  return {
+    state,
+    deleted: false,
+    metadata: { audioBitrate: 999 },
+    get currentTrack() {
+      return state.playing ? song("now", "other") : null;
+    },
+    node: { isPlaying: () => state.playing },
+    tracks: {
+      toArray: () => tracks,
+      get size() {
+        return tracks.length;
+      }
+    },
+    titles: () => tracks.map((t) => t.title),
+    insertTrack: vi.fn((track: Song, index: number) => void tracks.splice(index, 0, track)),
+    addTrack: vi.fn((list: Song | Song[]) => void tracks.push(...(Array.isArray(list) ? list : [list])))
+  };
+}
+
+const service = DiscordPlayerService.getInstance() as unknown as {
+  player: unknown;
+  play: DiscordPlayerService["play"];
+  listYouTubePlaylist: DiscordPlayerService["listYouTubePlaylist"];
+};
+const voice = { id: "vc1", guild: { id: "g1" } } as never;
+const text = { client: { user: { id: "bot" } } } as never;
+const founder = { id: "founder" } as never;
+
+function fakeResult(tracks: Song[], playlist: unknown = null) {
+  const result = {
+    tracks,
+    playlist,
+    isEmpty: () => tracks.length === 0,
+    setTracks: (next: Song[]) => ((result.tracks = next), result),
+    setPlaylist: () => result
+  };
+  return result;
+}
+
+/** A player whose search answers `found` (after `during` ran) and whose play() starts or appends. */
+function usePlayer(queue: ReturnType<typeof fakeQueue> | null, found: ReturnType<typeof fakeResult>, during = () => {}) {
+  const play = vi.fn(async (_channel: unknown, what: { tracks?: Song[] } | Song) => {
+    const tracks = "tracks" in what && what.tracks ? what.tracks : [what as Song];
+    return { track: tracks[0], queue: queue ?? fakeQueue([], true), searchResult: fakeResult(tracks) };
+  });
+  service.player = {
+    extractors: { store: { size: 1 }, get: () => null },
+    nodes: { get: () => queue },
+    search: vi.fn(async () => {
+      during();
+      return found;
+    }),
+    play
+  };
+  return play;
+}
+
+beforeEach(() => {
+  settings.maxSongDuration = 0;
+  bridge.link.mockResolvedValue(null);
+});
+
+afterEach(() => {
+  service.player = null;
+  vi.restoreAllMocks();
+});
+
+describe("placing songs in the running queue", () => {
+  it("starts the song normally when the queue went quiet during the lookup, instead of hiding it in an idle queue", async () => {
+    const queue = fakeQueue([], true);
+    const play = usePlayer(queue, fakeResult([song("s1")]), () => (queue.state.playing = false));
+
+    const result = await service.play(voice, "some song", text, 128, 100, { next: true, requestedBy: founder });
+
+    expect(queue.insertTrack).not.toHaveBeenCalled();
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(result!.position).toBe(0);
+  });
+
+  it("names the end of the line for an append when the queue still plays", async () => {
+    const queue = fakeQueue([song("a", "other"), song("b", "other")]);
+    const play = usePlayer(queue, fakeResult([song("s1", "other")]));
+
+    const result = await service.play(voice, "some song", text, 128, 100, { requestedBy: { id: "other" } as never });
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(result!.position).toBe(3);
+  });
+
+  it("puts only the first 10 of a Founder's playlist ahead; the rest go in at the end like anyone's", async () => {
+    const queue = fakeQueue([song("a", "other"), song("b", "other")]);
+    const list = Array.from({ length: 12 }, (_, i) => song(`s${i + 1}`));
+    const play = usePlayer(queue, fakeResult(list, { title: "Big list" }));
+
+    const result = await service.play(voice, "https://www.youtube.com/watch?v=x&list=RDx", text, 128, 100, { priority: true, requestedBy: founder });
+
+    expect(play).not.toHaveBeenCalled();
+    expect(queue.titles()).toEqual(["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8", "s9", "s10", "a", "b", "s11", "s12"]);
+    expect(list.slice(0, 10).every((t) => (t.metadata as { priority?: boolean })?.priority)).toBe(true);
+    expect(list.slice(10).some((t) => t.metadata)).toBe(false);
+    expect(result!.position).toBe(1);
+  });
+
+  it("queues a Founder's add in the plain line once 10 of their songs already wait ahead", async () => {
+    const mine = Array.from({ length: 10 }, (_, i) => {
+      const t = song(`p${i}`);
+      t.metadata = { priority: true };
+      return t;
+    });
+    const queue = fakeQueue([...mine, song("a", "other")]);
+    const added = song("late");
+    const play = usePlayer(queue, fakeResult([added]));
+
+    const result = await service.play(voice, "some song", text, 128, 100, { priority: true, requestedBy: founder });
+
+    expect(queue.insertTrack).not.toHaveBeenCalled();
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(added.metadata).toBeNull();
+    expect(result!.position).toBe(12);
+  });
+});
+
+describe("a playlist that does not all fit", () => {
+  const entry = (id: string, duration: number) => ({ id, title: id, duration, uploader: "u" });
+
+  it("is not reported as cut short when the extra songs were the ones over the length limit", async () => {
+    settings.maxSongDuration = 300;
+    usePlayer(null, fakeResult([]));
+    vi.spyOn(service, "listYouTubePlaylist").mockResolvedValue({ title: "Mix", entries: [entry("aaaaaaaaaaa", 200), entry("bbbbbbbbbbb", 900), entry("ccccccccccc", 200)] });
+
+    const result = await service.play(voice, "https://www.youtube.com/playlist?list=PL1", text, 128, 2);
+
+    expect(result!.added).toBe(2);
+    expect(result!.overflow).toBeUndefined();
+  });
+
+  it("is reported when playable songs were left out", async () => {
+    usePlayer(null, fakeResult([]));
+    vi.spyOn(service, "listYouTubePlaylist").mockResolvedValue({ title: "Mix", entries: [entry("aaaaaaaaaaa", 200), entry("bbbbbbbbbbb", 200), entry("ccccccccccc", 200)] });
+
+    const result = await service.play(voice, "https://www.youtube.com/playlist?list=PL1", text, 128, 2);
+
+    expect(result!.added).toBe(2);
+    expect(result!.overflow).toEqual({ total: null });
+  });
+
+  it("counts a linked playlist (Spotify, Apple Music, Deezer) after the length filter too", async () => {
+    settings.maxSongDuration = 300;
+    usePlayer(null, fakeResult([]));
+    const tune = (title: string, durationSec: number) => ({ title, artist: "x", durationSec });
+    bridge.link.mockResolvedValue({ kind: "collection", title: "List", thumbnail: null, songs: [tune("a", 200), tune("b", 900), tune("c", 200)] });
+
+    const result = await service.play(voice, "https://open.spotify.com/playlist/1", text, 128, 2);
+
+    expect(result!.added).toBe(2);
+    expect(result!.overflow).toBeUndefined();
+  });
+});
+
+describe("the player's query cache", () => {
+  it("is off: a cached link hands every request the same Track, so one add's marks and requester would show on another's", () => {
+    expect(PLAYER_OPTIONS).toMatchObject({ queryCache: null, skipFFmpeg: false });
+  });
+});
