@@ -22,7 +22,7 @@ export class IcyDemuxer {
   private untilMeta: number;
   /** Text bytes still to read of the block in progress (-1: its length byte is next). */
   private metaLeft = -1;
-  private meta: Buffer[] = [];
+  private meta: Uint8Array[] = [];
   private lastTitle: string | null = null;
 
   /** `metaint`: the server's `icy-metaint` (0 or less: no metadata, all audio). */
@@ -51,7 +51,7 @@ export class IcyDemuxer {
         at += 1;
       } else {
         const take = Math.min(this.metaLeft, chunk.length - at);
-        if (take > 0) this.meta.push(chunk.subarray(at, at + take));
+        if (take > 0) this.meta.push(new Uint8Array(chunk.subarray(at, at + take)));
         this.metaLeft -= take;
         at += take;
       }

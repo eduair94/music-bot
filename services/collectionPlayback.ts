@@ -1,4 +1,4 @@
-import { GuildQueue, QueryType, Track } from "discord-player";
+import { GuildQueue, QueryType, SearchQueryType, Track } from "discord-player";
 import {
   ContainerBuilder,
   GuildMember,
@@ -94,7 +94,7 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
     views: 0,
     requestedBy,
     source: sourceType ? "arbitrary" : /(^|\.)soundcloud\.com$/.test(hostOf(url)) ? "soundcloud" : "youtube",
-    queryType: sourceType ?? (isSearchUrl(url) ? QueryType.YOUTUBE_SEARCH : QueryType.YOUTUBE_VIDEO),
+    queryType: (sourceType as SearchQueryType | null) ?? (isSearchUrl(url) ? QueryType.YOUTUBE_SEARCH : QueryType.YOUTUBE_VIDEO),
     raw: { title: track.title, author: track.author, url: track.url }
   });
   queued.extractor = sourceType ? null : extractor;

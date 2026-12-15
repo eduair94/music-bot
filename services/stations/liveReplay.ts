@@ -16,10 +16,9 @@ export function replayStationsLive(queue: GuildQueue): void {
   const node = queue.node as GuildQueue["node"] & { [WRAPPED]?: true };
   if (node[WRAPPED]) return;
   const play: PlayFn = node.play.bind(node);
-  node.play = ((res?: Track | number, options?: Parameters<PlayFn>[1]) => {
-    const track = res === undefined ? queue.currentTrack : typeof res === "number" ? null : res;
-    const live = Boolean(options?.seek) && isStationTrack(track);
+  node.play = (res?: Track | null, options?: Parameters<PlayFn>[1]) => {
+    const live = Boolean(options?.seek) && isStationTrack(res ?? queue.currentTrack);
     return play(res, live ? { ...options, seek: 0 } : options);
-  }) as PlayFn;
+  };
   node[WRAPPED] = true;
 }
