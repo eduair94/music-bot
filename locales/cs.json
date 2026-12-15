@@ -2652,7 +2652,8 @@
       "lyrics": "Texty mohou sledovat písničku řádek po řádku přímo tady v chatu. Zkuste {command}, když něco hraje.",
       "radio": "Nemáte nápady? Popište náladu a AI rádio bude hudbu neustále přehrávat. Zkuste {command}.",
       "guess": "Proměňte hlasový kanál ve hru: všichni hádají písničku, vyhrává nejrychlejší odpověď. Zkuste {command}.",
-      "panel": "Pauza, přeskakování, opakování, náhodné přehrávání a hlasitost jsou tlačítka na kartě přehrávače, žádné příkazy nejsou potřeba. {command} ji vrátí zpět."
+      "panel": "Pauza, přeskakování, opakování, náhodné přehrávání a hlasitost jsou tlačítka na kartě přehrávače, žádné příkazy nejsou potřeba. {command} ji vrátí zpět.",
+      "party": "Několik lidí vybírá písničky? Místo přeskakování těch ostatních nechte hlasovat hlasovací kanál o tom, co se přehraje dál. Zkuste {command}."
     },
     "off": "Vypnout tipy",
     "offDone": "Tipy jsou na tomto serveru vypnuté. Znovu je zapnete v {command}.",

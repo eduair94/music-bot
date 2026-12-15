@@ -32,6 +32,8 @@ describe("feature mapping", () => {
     expect(featureForCommand("lyrics")).toBe("lyrics");
     expect(featureForCommand("radio")).toBe("radio");
     expect(featureForCommand("guess")).toBe("guess");
+    expect(featureForCommand("party", "vote")).toBe("party");
+    expect(featureForCommand("party", "mode")).toBe("party");
     expect(featureForCommand("play")).toBeNull();
     expect(featureForCommand("help")).toBeNull();
   });
@@ -53,6 +55,8 @@ describe("feature mapping", () => {
     expect(featureForComponent("player:lyrics")).toBe("lyrics");
     expect(featureForComponent("lyrics:stop")).toBe("lyrics");
     expect(featureForComponent("guess:answer:2")).toBe("guess");
+    expect(featureForComponent("party:open")).toBe("party");
+    expect(featureForComponent("party:r1:0")).toBe("party");
     expect(featureForComponent("help:open")).toBeNull();
     expect(featureForComponent("queue:next")).toBeNull();
   });

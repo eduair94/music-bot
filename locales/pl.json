@@ -2659,7 +2659,8 @@
       "lyrics": "Tekst może nadążać za piosenką wiersz po wierszu, prosto tutaj, na czacie. Spróbuj {command}, gdy coś gra.",
       "radio": "Brak pomysłów? Opisz klimat, a radio AI będzie dorzucać muzykę. Spróbuj {command}.",
       "guess": "Zamień kanał głosowy w grę: wszyscy zgadują piosenkę, wygrywa najszybsza odpowiedź. Spróbuj {command}.",
-      "panel": "Pauza, pomijanie, zapętlanie, losowanie i głośność to przyciski na karcie odtwarzacza, bez żadnych komend. {command} przywraca ją."
+      "panel": "Pauza, pomijanie, zapętlanie, losowanie i głośność to przyciski na karcie odtwarzacza, bez żadnych komend. {command} przywraca ją.",
+      "party": "Kilka osób wybiera piosenki? Zamiast przeskakiwać nad cudzymi, pozwól kanałowi głosowym zdecydować, co zagra dalej. Spróbuj {command}."
     },
     "off": "Wyłącz wskazówki",
     "offDone": "Wskazówki są wyłączone na tym serwerze. Włączysz je ponownie w {command}.",

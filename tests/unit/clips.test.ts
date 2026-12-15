@@ -25,6 +25,7 @@ describe("clip registry", () => {
     expect(clipForFeature("panel")).toBe("panel");
     expect(clipForFeature("guess")).toBe("guess");
     expect(clipForFeature("radio")).toBe("radio");
+    expect(clipForFeature("party")).toBeNull();
     expect(CLIPS["first-song"].feature).toBeNull();
   });
 

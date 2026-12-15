@@ -4,11 +4,11 @@ import type { BotEvent } from "../../shared/types";
 import { withTimeout } from "../growth/logic";
 import { TelemetryService } from "../telemetry";
 import { guildEvent } from "../telemetry/events";
-import { TIP_ORDER, tipPendingKey } from "./logic";
+import { TIP_FEATURES, tipPendingKey } from "./logic";
 
 /**
  * When each server last used the features tips teach (Redis hash
- * `features:<guildId>`, field = feature, value = ms; no TTL, four fields).
+ * `features:<guildId>`, field = feature, value = ms; no TTL, one field per feature).
  * Commands and buttons both count. Using a feature a tip just pitched
  * (pending key, set when the tip posts) records `tip_followed`.
  */
@@ -32,7 +32,7 @@ export const featuresKey = (guildId: string) => `features:${guildId}`;
 const defaultRedis = () => getRedis() as unknown as FeatureRedis;
 const defaultRecord = (event: BotEvent) => TelemetryService.getInstance().record(event);
 
-const COMMAND_FEATURE: Record<string, TipFeature> = { lyrics: "lyrics", radio: "radio", guess: "guess" };
+const COMMAND_FEATURE: Record<string, TipFeature> = { lyrics: "lyrics", radio: "radio", guess: "guess", party: "party" };
 
 /** The feature a slash command uses; `/guess stop|leaderboard` and `/ai playlist` use none, `/ai radio` is radio. */
 export function featureForCommand(name: string, subcommand?: string | null): TipFeature | null {
@@ -46,6 +46,7 @@ export function featureForComponent(customId: string): TipFeature | null {
   if (prefix === "lyrics" || (prefix === "player" && action === "lyrics")) return "lyrics";
   if (prefix === "player") return "panel";
   if (prefix === "guess" || prefix === "guessplay") return "guess";
+  if (prefix === "party") return "party";
   return null;
 }
 
@@ -78,7 +79,7 @@ export async function readFeatureUse(
   const redis = deps.redis ?? defaultRedis();
   const raw = await withTimeout(redis.hgetall(featuresKey(guildId)), REDIS_TIMEOUT_MS, {} as Record<string, string>);
   const out: Partial<Record<TipFeature, number>> = {};
-  for (const feature of TIP_ORDER) {
+  for (const feature of TIP_FEATURES) {
     const ms = Number(raw?.[feature]);
     if (raw?.[feature] && Number.isFinite(ms)) out[feature] = ms;
   }

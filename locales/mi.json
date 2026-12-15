@@ -2652,7 +2652,8 @@
       "lyrics": "Ka whai ngā kupu waiata i te waiata, rārangi ki te rārangi, ki konei tonu i te kōrerorero. Ngana ki {command} i te wā e takaro ana tētahi mea.",
       "radio": "Kāore he whakaaro? Whakaahuatia he āhua, ā, ka tuku tonu te reio AI i te waiata. Ngana ki {command}.",
       "guess": "Huria te hongere kōrero ki tētahi tākaro: ka whakaaro katoa ki te waiata, ko te whakautu tere rawa atu te toa. Ngana ki {command}.",
-      "panel": "Ko te whakatārewa, te whakawhiti, te tukuruatia, te whakakōtahi me te oro he pātene kei runga i te kāri kaitākaro, kāore e hiahiatia he whakahau. Ka whakahoki mai {command} ia."
+      "panel": "Ko te whakatārewa, te whakawhiti, te tukuruatia, te whakakōtahi me te oro he pātene kei runga i te kāri kaitākaro, kāore e hiahiatia he whakahau. Ka whakahoki mai {command} ia.",
+      "party": "He maha koutou e kōwhiri waiata ana? Hei kore e peke ngā waiata a tētahi ki tētahi, waiho kia pōti te reo kōrero ki tērā e takaro ana i muri mai. Whakamātauria {command}."
     },
     "off": "Whakakore ngā akoranga",
     "offDone": "Kua whakakorea ngā akoranga mō tēnei kāhui. Whakahokia mai ki {command}.",

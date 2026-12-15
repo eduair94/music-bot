@@ -2652,7 +2652,8 @@
       "lyrics": "Şarkı sözleri şarkıyı satır satır, tam burada sohbette takip edebilir. Bir şey çalarken {command} komutunu dene.",
       "radio": "Fikrin mi yok? Bir hava tarif et, yapay zeka radyosu müziği akıtmaya devam etsin. {command} komutunu dene.",
       "guess": "Ses kanalını bir oyuna çevir: herkes şarkıyı tahmin etsin, en hızlı cevap kazansın. {command} komutunu dene.",
-      "panel": "Duraklat, atla, döngü, karıştır ve ses ayarı oynatıcı kartındaki düğmelerdir, komut gerekmez. {command} onu geri getirir."
+      "panel": "Duraklat, atla, döngü, karıştır ve ses ayarı oynatıcı kartındaki düğmelerdir, komut gerekmez. {command} onu geri getirir.",
+      "party": "Birkaç kişi şarkı seçiyorsunuz? Birbirinizin şarkılarını atlamak yerine, sesli kanalın sıradaki şarkıyı oylamasına izin verin. {command} komutunu deneyin."
     },
     "off": "İpuçlarını kapat",
     "offDone": "Bu sunucu için ipuçları kapatıldı. Tekrar açmak için {command} kullan.",

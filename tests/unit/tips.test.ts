@@ -103,6 +103,22 @@ describe("maybeTip", () => {
     expect(hasSessionPost(t.guildId)).toBe(true);
   });
 
+  it("pitches party votes when two members picked the session's songs", async () => {
+    const t = setup();
+    t.queue.currentTrack = { requestedBy: { id: "u1", bot: false } };
+    t.queue.history = { tracks: { toArray: () => [{ requestedBy: { id: "u2", bot: false } }, { requestedBy: { id: "u1", bot: false } }] } };
+    expect(await maybeTip(t.queue, t.deps)).toBe(true);
+    expect(t.events).toEqual([expect.objectContaining({ event: "tip_shown", feature: "party" })]);
+  });
+
+  it("keeps the usual tip when one member picked every song", async () => {
+    const t = setup();
+    t.queue.currentTrack = { requestedBy: { id: "u1", bot: false } };
+    t.queue.history = { tracks: { toArray: () => [{ requestedBy: { id: "u1", bot: false } }] } };
+    expect(await maybeTip(t.queue, t.deps)).toBe(true);
+    expect(t.events).toEqual([expect.objectContaining({ event: "tip_shown", feature: "lyrics" })]);
+  });
+
   it("does nothing on songs 2 and 4", async () => {
     const t2 = setup({ tracks: 2 });
     expect(await maybeTip(t2.queue, t2.deps)).toBe(false);
@@ -276,7 +292,13 @@ describe("tip card", () => {
   });
 
   it("has copy for every feature", () => {
-    for (const f of ["lyrics", "radio", "guess", "panel"] as const) expect((en.tips.body as any)[f]).toBeTypeOf("string");
+    for (const f of ["lyrics", "radio", "guess", "panel", "party"] as const) expect((en.tips.body as any)[f]).toBeTypeOf("string");
+  });
+
+  it("posts the party tip without a clip", () => {
+    const json = buildTip("party").toJSON() as any;
+    expect(json.components.some((c: any) => c.type === 12)).toBe(false);
+    expect(JSON.stringify(json)).toContain(en.tips.body.party.split("{command}")[0]);
   });
 });
 

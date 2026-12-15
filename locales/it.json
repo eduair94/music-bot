@@ -2652,7 +2652,8 @@
       "lyrics": "I testi possono seguire la canzone riga per riga, proprio qui in chat. Prova {command} mentre qualcosa sta suonando.",
       "radio": "Ti mancano le idee? Descrivi un'atmosfera e la radio IA continua a far suonare musica. Prova {command}.",
       "guess": "Trasforma il canale vocale in un gioco: tutti indovinano la canzone, vince la risposta più veloce. Prova {command}.",
-      "panel": "Pausa, salta, ripeti, mescola e volume sono pulsanti sulla scheda del player, senza bisogno di comandi. {command} la riporta a schermo."
+      "panel": "Pausa, salta, ripeti, mescola e volume sono pulsanti sulla scheda del player, senza bisogno di comandi. {command} la riporta a schermo.",
+      "party": "Siete in diversi a scegliere le canzoni? Invece di saltare quelle degli altri, lasciate che il canale vocale voti su cosa suonare dopo. Provate {command}."
     },
     "off": "Disattiva i suggerimenti",
     "offDone": "I suggerimenti sono disattivati per questo server. Riattivali con {command}.",

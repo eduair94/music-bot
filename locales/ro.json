@@ -2653,7 +2653,8 @@
       "lyrics": "Versurile pot urmări melodia rând cu rând, chiar aici în chat. Încearcă {command} cât timp ascultați ceva.",
       "radio": "Nu ai idei? Descrie o stare și radioul AI aduce muzica în continuare. Încearcă {command}.",
       "guess": "Transformă canalul vocal într-un joc: toată lumea ghicește melodia, câștigă cel mai rapid răspuns. Încearcă {command}.",
-      "panel": "Pauză, skip, loop, shuffle și volum sunt butoane pe cardul playerului, fără comenzi. {command} îl aduce înapoi."
+      "panel": "Pauză, skip, loop, shuffle și volum sunt butoane pe cardul playerului, fără comenzi. {command} îl aduce înapoi.",
+      "party": "Mai mulți alegeți melodii? În loc să vă tot sărim peste melodiile altora, lăsați canalul vocal să voteze ce se redă în continuare. Încercați {command}."
     },
     "off": "Dezactivează sfaturile",
     "offDone": "Sfaturile sunt dezactivate pentru acest server. Le poți reactiva din {command}.",

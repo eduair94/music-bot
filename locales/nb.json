@@ -2652,7 +2652,8 @@
       "lyrics": "Sangtekster kan følge sangen linje for linje, rett her i chatten. Prøv {command} mens noe spiller.",
       "radio": "Tomme for ideer? Beskriv en stemning, så holder AI-radioen musikken i gang. Prøv {command}.",
       "guess": "Gjør talekanalen om til et spill: alle gjetter sangen, og den raskeste svaret vinner. Prøv {command}.",
-      "panel": "Pause, hopp over, gjenta, stokk og volum er knapper på spillerkortet, uten kommandoer. {command} henter det tilbake."
+      "panel": "Pause, hopp over, gjenta, stokk og volum er knapper på spillerkortet, uten kommandoer. {command} henter det tilbake.",
+      "party": "Flere som vil velge låter? I stedet for å hoppe over hverandres, la stemmekanalen stemme over hva som spilles neste. Prøv {command}."
     },
     "off": "Slå av tips",
     "offDone": "Tips er slått av for denne serveren. Slå dem på igjen i {command}.",

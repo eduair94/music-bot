@@ -2652,7 +2652,8 @@
       "lyrics": "As letras podem acompanhar a música linha por linha, bem aqui no chat. Experimente {command} enquanto algo toca.",
       "radio": "Sem ideias? Descreva um clima e o rádio com IA mantém a música vindo. Experimente {command}.",
       "guess": "Transforme o canal de voz em um jogo: todos tentam adivinhar a música, vence quem responder mais rápido. Experimente {command}.",
-      "panel": "Pausar, pular, repetir, embaralhar e volume são botões no card do player, sem precisar de comandos. {command} traz ele de volta."
+      "panel": "Pausar, pular, repetir, embaralhar e volume são botões no card do player, sem precisar de comandos. {command} traz ele de volta.",
+      "party": "Vários de vocês escolhendo músicas? Em vez de pular as músicas uns dos outros, deixe o canal de voz votar no que toca a seguir. Experimente {command}."
     },
     "off": "Desativar dicas",
     "offDone": "As dicas foram desativadas neste servidor. Ative-as novamente em {command}.",

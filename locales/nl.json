@@ -2652,7 +2652,8 @@
       "lyrics": "Songteksten kunnen de muziek regel voor regel volgen, direct hier in de chat. Probeer {command} terwijl er iets speelt.",
       "radio": "Geen ideeën? Beschrijf een sfeer en de AI-radio blijft muziek draaien. Probeer {command}.",
       "guess": "Maak van het spraakkanaal een spel: iedereen raadt het liedje en het snelste antwoord wint. Probeer {command}.",
-      "panel": "Pauzeren, overslaan, herhalen, shuffle en volume zijn knoppen op de spelerkaart, zonder commando's. {command} brengt hem terug."
+      "panel": "Pauzeren, overslaan, herhalen, shuffle en volume zijn knoppen op de spelerkaart, zonder commando's. {command} brengt hem terug.",
+      "party": "Zijn er meerdere mensen die nummers kiezen? In plaats van elkaars nummers over te slaan, laat het spraakkanaal stemmen over wat er hierna speelt. Probeer {command}."
     },
     "off": "Tips uitschakelen",
     "offDone": "Tips staan uit voor deze server. Zet ze weer aan via {command}.",

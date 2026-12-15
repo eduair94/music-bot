@@ -8,6 +8,7 @@ import {
   TIP_SONG,
   TIP_TTL_MS,
   pickTipFeature,
+  sessionCrowd,
   tipCooldownKey,
   tipCountKey,
   tipEligible,
@@ -77,5 +78,31 @@ describe("pickTipFeature", () => {
   it("returns null when every feature is in recent use", () => {
     const recent = NOW - DAY;
     expect(pickTipFeature({ lastUsed: { lyrics: recent, radio: recent, guess: recent, panel: recent }, shown: {}, now: NOW })).toBeNull();
+  });
+});
+
+describe("party tip for a crowd", () => {
+  it("is never picked for one member's session", () => {
+    expect(pickTipFeature({ lastUsed: {}, shown: {}, now: NOW, crowd: false })).toBe("lyrics");
+    const others = { lyrics: NOW, radio: NOW, guess: NOW, panel: NOW };
+    expect(pickTipFeature({ lastUsed: others, shown: {}, now: NOW, crowd: false })).toBeNull();
+    expect(pickTipFeature({ lastUsed: others, shown: {}, now: NOW })).toBeNull();
+  });
+
+  it("comes first when two or more members are picking songs", () => {
+    expect(pickTipFeature({ lastUsed: {}, shown: {}, now: NOW, crowd: true })).toBe("party");
+  });
+
+  it("follows the same freshness and repeat rules as the others", () => {
+    expect(pickTipFeature({ lastUsed: { party: NOW - DAY }, shown: {}, now: NOW, crowd: true })).toBe("lyrics");
+    expect(pickTipFeature({ lastUsed: {}, shown: { party: 2 }, now: NOW, crowd: true })).toBe("lyrics");
+  });
+
+  it("counts distinct human requesters", () => {
+    const user = (id: string, bot = false) => ({ requestedBy: { id, bot } });
+    expect(sessionCrowd([user("a"), user("a"), user("a")])).toBe(false);
+    expect(sessionCrowd([user("a"), user("b")])).toBe(true);
+    expect(sessionCrowd([user("a"), user("bot", true)])).toBe(false);
+    expect(sessionCrowd([user("a"), { requestedBy: null }, null, undefined])).toBe(false);
   });
 });

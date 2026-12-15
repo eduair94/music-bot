@@ -2652,7 +2652,8 @@
       "lyrics": "Lời bài hát có thể chạy theo nhạc từng dòng ngay trong chat này. Thử {command} khi đang có nhạc phát nhé.",
       "radio": "Hết ý tưởng? Mô tả không khí bạn muốn và radio AI sẽ tiếp tục phát nhạc. Thử {command} nhé.",
       "guess": "Biến kênh thoại thành trò chơi: mọi người cùng đoán bài hát, ai trả lời nhanh nhất sẽ thắng. Thử {command} nhé.",
-      "panel": "Tạm dừng, bỏ qua, lặp lại, phát ngẫu nhiên và âm lượng đều là nút trên thẻ trình phát, không cần lệnh. {command} sẽ đưa nó trở lại."
+      "panel": "Tạm dừng, bỏ qua, lặp lại, phát ngẫu nhiên và âm lượng đều là nút trên thẻ trình phát, không cần lệnh. {command} sẽ đưa nó trở lại.",
+      "party": "Nhiều bạn cùng chọn bài hát? Thay vì bỏ qua bài của nhau, hãy để cả kênh thoại bình chọn bài sẽ phát tiếp theo. Thử {command} nhé."
     },
     "off": "Tắt mẹo",
     "offDone": "Đã tắt mẹo cho máy chủ này. Bật lại trong {command}.",

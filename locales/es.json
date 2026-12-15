@@ -2652,7 +2652,8 @@
       "lyrics": "Las letras pueden seguir la canción línea por línea, justo aquí en el chat. Prueba {command} mientras suena algo.",
       "radio": "¿Sin ideas? Describe un estilo y la radio IA seguirá poniendo música. Prueba {command}.",
       "guess": "Convierte el canal de voz en un juego: todos adivinan la canción y gana la respuesta más rápida. Prueba {command}.",
-      "panel": "Pausa, salta, repite, mezcla y volumen son botones en la tarjeta del reproductor, sin necesidad de comandos. {command} la vuelve a mostrar."
+      "panel": "Pausa, salta, repite, mezcla y volumen son botones en la tarjeta del reproductor, sin necesidad de comandos. {command} la vuelve a mostrar.",
+      "party": "¿Varios de ustedes eligiendo canciones? En vez de saltarse las de los demás, dejen que el canal de voz vote qué suena después. Prueba {command}."
     },
     "off": "Desactivar consejos",
     "offDone": "Los consejos están desactivados en este servidor. Vuelve a activarlos con {command}.",

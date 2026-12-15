@@ -2652,7 +2652,8 @@
       "lyrics": "Songtexte können dem Lied Zeile für Zeile folgen, direkt hier im Chat. Probier {command} aus, während etwas läuft.",
       "radio": "Keine Ideen? Beschreib eine Stimmung und das KI-Radio sorgt für passende Musik. Probier {command} aus.",
       "guess": "Mach den Sprachkanal zum Spiel: Alle raten den Song, wer am schnellsten antwortet, gewinnt. Probier {command} aus.",
-      "panel": "Pausieren, überspringen, wiederholen, mischen und Lautstärke sind Buttons auf der Player-Karte, ganz ohne Befehle. {command} holt sie zurück."
+      "panel": "Pausieren, überspringen, wiederholen, mischen und Lautstärke sind Buttons auf der Player-Karte, ganz ohne Befehle. {command} holt sie zurück.",
+      "party": "Mehrere von euch wählen Songs aus? Statt die der anderen zu überspringen, lass den Sprachkanal darüber abstimmen, was als Nächstes läuft. Probier {command} aus."
     },
     "off": "Tipps deaktivieren",
     "offDone": "Tipps sind für diesen Server deaktiviert. Aktiviere sie mit {command} wieder.",

@@ -2652,7 +2652,8 @@
       "lyrics": "Låttexter kan följa låten rad för rad, direkt här i chatten. Prova {command} medan något spelas.",
       "radio": "Tar slut på idéer? Beskriv en stämning så ser AI-radion till att musiken fortsätter. Prova {command}.",
       "guess": "Gör röstkanalen till ett spel: alla gissar låten och snabbast svar vinner. Prova {command}.",
-      "panel": "Pausa, hoppa över, loopa, blanda och volym finns som knappar på spelarkortet, inga kommandon behövs. {command} visar det igen."
+      "panel": "Pausa, hoppa över, loopa, blanda och volym finns som knappar på spelarkortet, inga kommandon behövs. {command} visar det igen.",
+      "party": "Flera som väljer låtar? Istället för att hoppa över varandras, låt röstkanalen rösta om vad som spelas härnäst. Testa {command}."
     },
     "off": "Stäng av tips",
     "offDone": "Tips är avstängda på den här servern. Slå på dem igen i {command}.",

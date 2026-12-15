@@ -26,6 +26,7 @@ import { guildEvent } from "../telemetry/events";
 import { type FeatureRedis, readFeatureUse } from "./featureUse";
 import {
   pickTipFeature,
+  sessionCrowd,
   TIP_COOLDOWN_S,
   TIP_SONG,
   TIP_PENDING_S,
@@ -38,7 +39,8 @@ import {
 
 /**
  * "Did you know?" tips: on the 3rd song of a session, one card with the clip
- * of a feature this server hasn't used in 30 days (rules in ./logic.ts).
+ * of a feature this server hasn't used in 30 days (rules in ./logic.ts);
+ * when two or more members picked the songs, /party votes come first.
  * Fire-and-forget from playerStart; never pings; deletes itself after
  * 10 minutes; "Turn off tips" works for members with Manage Server.
  */
@@ -79,7 +81,8 @@ const TRY: Record<TipFeature, () => string> = {
   lyrics: () => mention("lyrics"),
   radio: () => mention("radio"),
   guess: () => mention("guess", "start"),
-  panel: () => mention("nowplaying")
+  panel: () => mention("nowplaying"),
+  party: () => mention("party", "vote")
 };
 
 export function buildTip(feature: TipFeature, withClip = true): ContainerBuilder {
@@ -88,7 +91,8 @@ export function buildTip(feature: TipFeature, withClip = true): ContainerBuilder
     .addTextDisplayComponents((t) =>
       t.setContent(`### 💡 ${i18n.__("tips.title")}\n${i18n.__mf(`tips.body.${feature}`, { command: TRY[feature]() })}`)
     );
-  if (withClip) addClip(container, clipForFeature(feature));
+  const clip = clipForFeature(feature);
+  if (withClip && clip) addClip(container, clip);
   return container.addActionRowComponents((row) =>
     row.setComponents(new ButtonBuilder().setCustomId("tips:off").setLabel(i18n.__("tips.off")).setStyle(ButtonStyle.Secondary))
   );
@@ -124,7 +128,8 @@ export async function maybeTip(queue: GuildQueue, overrides: Partial<TipDeps> = 
       withTimeout(deps.redis.hgetall(tipCountKey(guild.id)), TIMEOUT_MS, null)
     ]);
     const now = deps.now();
-    const feature = pickTipFeature({ lastUsed, shown: shownCounts(shownRaw), now });
+    const crowd = sessionCrowd([queue.currentTrack, ...(queue.history?.tracks?.toArray() ?? [])]);
+    const feature = pickTipFeature({ lastUsed, shown: shownCounts(shownRaw), now, crowd });
     if (!feature) return false;
 
     const channel = deps.channel(queue);

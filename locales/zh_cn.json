@@ -2652,7 +2652,8 @@
       "lyrics": "歌词可以逐行跟随歌曲显示，就在聊天里。播放时试试 {command}。",
       "radio": "没有想法？描述一种氛围，AI 电台就会持续为你播放音乐。试试 {command}。",
       "guess": "把语音频道变成游戏：大家一起猜歌，回答最快的人获胜。试试 {command}。",
-      "panel": "暂停、跳过、循环、随机播放和音量都是播放器卡片上的按钮，无需输入命令。{command} 可以把它调出来。"
+      "panel": "暂停、跳过、循环、随机播放和音量都是播放器卡片上的按钮，无需输入命令。{command} 可以把它调出来。",
+      "party": "你们几个人都想点歌？与其互相切歌，不如让语音频道投票决定接下来播放什么。试试 {command}。"
     },
     "off": "关闭提示",
     "offDone": "已为此服务器关闭提示。可在 {command} 中重新开启。",
@@ -2717,7 +2718,8 @@
       "idle": "{user} 的 Spotify 已暂停 2 分钟，因此一起听已停止。",
       "takeover": "{by} 点播了音乐，因此与 {user} 的一起听已停止。",
       "refused": "与 {user} 的一起听已停止：{reason}"
-    }
+    },
+    "startedNotice": "{bot} 正在与 {user} 在 {channel} 中一同收听其 Spotify。使用 {play} 点歌会结束收听；{stop} 则会停止收听。"
   },
   "sessionFeedback": {
     "question": "听起来怎么样？",

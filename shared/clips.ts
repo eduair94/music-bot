@@ -7,8 +7,8 @@ import { SITE_URL } from "./links";
  */
 export type ClipId = "first-song" | "panel" | "lyrics" | "guess" | "radio";
 
-/** Features a "did you know" tip can teach, each shown by one clip. */
-export type TipFeature = "lyrics" | "radio" | "guess" | "panel";
+/** Features a "did you know" tip can teach; most are shown by a clip (CLIPS), party has none yet. */
+export type TipFeature = "lyrics" | "radio" | "guess" | "panel" | "party";
 
 export const CLIPS: Record<ClipId, { version: number; feature: TipFeature | null; captionKey: string }> = {
   "first-song": { version: 1, feature: null, captionKey: "featureClips.firstSong" },
@@ -22,8 +22,7 @@ export function clipUrl(id: ClipId): string {
   return `${SITE_URL}/media/clips/${id}.gif?v=${CLIPS[id].version}`;
 }
 
-export function clipForFeature(feature: TipFeature): ClipId {
-  const id = (Object.keys(CLIPS) as ClipId[]).find((c) => CLIPS[c].feature === feature);
-  if (!id) throw new Error(`No clip for feature ${feature}`);
-  return id;
+/** The clip that shows `feature`, or null when it has none (its tip is text only). */
+export function clipForFeature(feature: TipFeature): ClipId | null {
+  return (Object.keys(CLIPS) as ClipId[]).find((c) => CLIPS[c].feature === feature) ?? null;
 }
