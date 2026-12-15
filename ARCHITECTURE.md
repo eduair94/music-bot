@@ -53,6 +53,8 @@ music-bot/
 | `premiumGuild.ts` | Premium guild management |
 | `spotify.ts` | Spotify authentication for track extraction |
 | `telemetry.ts` | Heartbeat to Redis every 20 s; command/track/guild/error events to Mongo `botevents` (TTL 90 d) |
+| `lastfm/` | Last.fm scrobbling: now playing + batched scrobbles for linked listeners in the bot's channel (`/lastfm`, off without `LASTFM_API_*`) |
+| `follow/` | Listen along (`/follow`): plays a member's Spotify presence in their channel; only on instances in `PRESENCE_INTENT_INSTANCES` (gateway options in `utils/gateway.ts`); the primary hands it over the `botcommands` bus (`follow`) and finds the follower through Redis `follow:<guildId>` |
 
 ### Dashboard Services (`dashboard/src/lib/`)
 
@@ -98,6 +100,7 @@ All major interfaces are defined in the shared types module and used by both bot
 | `linkedbots` | User-linked bots | Dashboard, Bot | Bot, Dashboard |
 | `patreonusers` | Premium users | Bot (webhooks) | Bot, Dashboard |
 | `premiumguilds` | Premium servers | Bot | Bot |
+| `linkedaccounts` | Connected Spotify/YouTube/Last.fm accounts, tokens AES-256-GCM (`LINKED_ACCOUNTS_KEY`) | Dashboard, Bot | Bot, Dashboard |
 
 ## Data Flow
 
@@ -214,6 +217,13 @@ PATREON_WEBHOOK_SECRET=...
 
 # Linked Bots
 BOT_ENCRYPTION_KEY=64_character_hex_string
+
+# Last.fm scrobbling (bot + dashboard; also needs LINKED_ACCOUNTS_KEY)
+LASTFM_API_KEY=...
+LASTFM_API_SECRET=...
+
+# Listen along: instances whose Discord app has the Presence Intent on
+PRESENCE_INTENT_INSTANCES=2,3,4
 ```
 
 ## Development

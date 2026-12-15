@@ -60,6 +60,16 @@ describe("ensureAutoplayNext", () => {
     expect(queue.node.play).not.toHaveBeenCalled();
   });
 
+  it("adds nothing while listen along follows a member's Spotify", async () => {
+    listing.mockResolvedValue(mix as never);
+    const queue = fakeQueue();
+    queue.metadata.follow = { userId: "1" };
+
+    expect(await ensureAutoplayNext(queue)).toBeNull();
+    expect(listing).not.toHaveBeenCalled();
+    expect(queue.addTrack).not.toHaveBeenCalled();
+  });
+
   // The next song is looked up when a song starts. Skip that song at once and
   // the queue runs dry while the lookup is still out: whoever asks then must
   // hear what the lookup finds, not "nothing", or the panel says the queue

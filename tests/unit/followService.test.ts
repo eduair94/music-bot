@@ -1,0 +1,278 @@
+import { Collection } from "discord.js";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { isFollowed } from "../../services/follow/registry";
+import { FollowService, type FollowDeps } from "../../services/follow/service";
+import { PlayRejection } from "../../utils/playFlow";
+
+const GUILD = "100000000000000001";
+const VOICE = "200000000000000001";
+const TEXT = "300000000000000001";
+const ALICE = "400000000000000001";
+const BOB = "400000000000000002";
+const T0 = Date.parse("2026-12-15T12:00:00Z");
+
+const spotify = (trackId: string, title: string, startedAt = T0, durationMs = 200_000) => ({
+  type: 2,
+  name: "Spotify",
+  syncId: trackId,
+  details: title,
+  state: "Artist A; Artist B",
+  assets: { largeText: "Album", largeImage: "spotify:ab67616d0000b273aaaaaaaaaaaaaaaaaaaaaaaa" },
+  timestamps: { start: new Date(startedAt), end: new Date(startedAt + durationMs) }
+});
+
+function fakeQueue() {
+  const queue: any = {
+    currentTrack: null as { id: string } | null,
+    metadata: {},
+    options: { leaveOnEnd: true },
+    channel: { members: new Collection<string, { id: string; user: { bot: boolean } }>() },
+    paused: false,
+    node: {
+      playbackTime: 0,
+      isPaused: () => queue.paused,
+      pause: vi.fn(() => (queue.paused = true)),
+      resume: vi.fn(() => (queue.paused = false)),
+      skip: vi.fn(() => true),
+      seek: vi.fn(async () => true)
+    }
+  };
+  return queue;
+}
+
+function setup() {
+  const presences = new Collection<string, { userId: string; activities: unknown[]; guild: unknown }>();
+  const voiceStates = new Collection<string, { channelId: string | null }>();
+  const posts: string[] = [];
+  let queue: any = null;
+  let tracks = 0;
+  const member = (id: string, channelId: string | null = VOICE) => ({
+    id,
+    user: { bot: false },
+    voice: { channel: channelId ? { id: channelId } : null }
+  });
+  const guild: any = {
+    id: GUILD,
+    presences: { cache: presences },
+    voiceStates: { cache: voiceStates },
+    members: { cache: new Collection([[ALICE, member(ALICE)], [BOB, member(BOB)]]), fetch: vi.fn(async () => null) },
+    channels: {
+      cache: new Collection<string, unknown>([
+        [VOICE, { id: VOICE, isVoiceBased: () => true }],
+        [TEXT, { id: TEXT, isSendable: () => true }]
+      ])
+    }
+  };
+  const listening = (userId: string, activity: unknown | null) => {
+    presences.set(userId, { userId, activities: activity ? [activity] : [], guild });
+    voiceStates.set(userId, { channelId: VOICE });
+  };
+
+  const deps: FollowDeps = {
+    enqueue: vi.fn(async () => {
+      const wasPlaying = Boolean(queue?.currentTrack);
+      queue ??= fakeQueue();
+      const track = { id: `t${++tracks}` };
+      if (!wasPlaying) queue.currentTrack = track;
+      return { track, queue, position: wasPlaying ? 1 : 0 };
+    }),
+    getQueue: () => queue,
+    stopMusic: vi.fn(async () => {
+      queue = null;
+    }),
+    restoreOptions: vi.fn(async (q: any) => {
+      q.options.leaveOnEnd = true;
+    }),
+    allowed: vi.fn(async () => null),
+    post: vi.fn(async (_guild, _channel, content: string) => {
+      posts.push(content);
+    }),
+    readMarker: vi.fn(async () => null),
+    writeMarker: vi.fn(async () => undefined),
+    clearMarker: vi.fn(async () => undefined),
+    now: () => Date.now()
+  };
+  const service = new FollowService(deps);
+  const start = (userId = ALICE) =>
+    service.start({ guild, member: guild.members.cache.get(userId), textChannelId: TEXT, locale: "en" });
+  return { service, deps, guild, posts, listening, start, queue: () => queue, setQueue: (q: any) => (queue = q) };
+}
+
+describe("FollowService", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(T0 + 5_000);
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("refuses when the member plays nothing on Spotify", async () => {
+    const t = setup();
+    t.listening(ALICE, null);
+    const outcome = await t.start();
+    expect(outcome.ok).toBe(false);
+    expect(outcome.message).toContain("can't see a song on your Spotify");
+    expect(t.deps.enqueue).not.toHaveBeenCalled();
+    expect(isFollowed(GUILD, ALICE)).toBe(false);
+  });
+
+  it("plays the member's song, keeps the bot in the channel between songs and announces it", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    const outcome = await t.start();
+
+    expect(outcome.ok).toBe(true);
+    expect(outcome.message).toContain("listening along with your Spotify");
+    const request = vi.mocked(t.deps.enqueue).mock.calls[0][0];
+    expect(request).toMatchObject({ query: "Artist A, Artist B - Song A", next: true });
+    expect(request.song).toMatchObject({ title: "Song A", artist: "Artist A, Artist B", artists: ["Artist A", "Artist B"], album: "Album", durationSec: 200 });
+    expect(t.queue().metadata.follow).toEqual({ userId: ALICE });
+    expect(t.queue().options.leaveOnEnd).toBe(false);
+    expect(t.posts[0]).toContain("listening along with <@" + ALICE + ">'s Spotify");
+    expect(t.deps.writeMarker).toHaveBeenCalledWith(GUILD, { instance: 1, userId: ALICE, voiceChannelId: VOICE });
+    expect(isFollowed(GUILD, ALICE)).toBe(true);
+    await t.service.stop(t.guild, t.guild.members.cache.get(ALICE));
+  });
+
+  it("seeks to the member's position when the song starts mid-way, not near the top", async () => {
+    const t = setup();
+    vi.setSystemTime(T0 + 90_000);
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    await t.service.handleStart(GUILD, "t1");
+    expect(t.queue().node.seek).toHaveBeenCalledWith(90_000);
+
+    const near = setup();
+    near.listening(ALICE, spotify("trackA", "Song A", T0 + 85_000));
+    await near.start();
+    await near.service.handleStart(GUILD, "t1");
+    expect(near.queue().node.seek).not.toHaveBeenCalled();
+    await t.service.stop(t.guild, t.guild.members.cache.get(ALICE));
+    await near.service.stop(near.guild, near.guild.members.cache.get(ALICE));
+  });
+
+  it("switches songs with the member, replacing the one playing", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    t.service.handlePresence(GUILD, ALICE, [spotify("trackB", "Song B", T0 + 4_000)]);
+    await vi.waitFor(() => expect(t.deps.enqueue).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(t.queue().node.skip).toHaveBeenCalledTimes(1));
+    expect(vi.mocked(t.deps.enqueue).mock.calls[1][0].query).toBe("Artist A, Artist B - Song B");
+    // Our own songs are not a takeover.
+    expect(t.service.followedIn(GUILD)).toBe(ALICE);
+    await t.service.stop(t.guild, t.guild.members.cache.get(ALICE));
+  });
+
+  it("pauses with Spotify, resumes the same song, and gives up after 2 minutes paused", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    const queue = t.queue();
+
+    t.service.handlePresence(GUILD, ALICE, []);
+    await vi.waitFor(() => expect(queue.node.pause).toHaveBeenCalled());
+    t.service.handlePresence(GUILD, ALICE, [spotify("trackA", "Song A")]);
+    await vi.waitFor(() => expect(queue.node.resume).toHaveBeenCalled());
+    expect(t.deps.enqueue).toHaveBeenCalledTimes(1);
+
+    t.service.handlePresence(GUILD, ALICE, []);
+    await vi.advanceTimersByTimeAsync(119_000);
+    expect(t.service.followedIn(GUILD)).toBe(ALICE);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(t.service.followedIn(GUILD)).toBeNull();
+    expect(t.deps.stopMusic).toHaveBeenCalled();
+    expect(t.posts.at(-1)).toContain("Spotify was paused for 2 minutes");
+    expect(t.deps.clearMarker).toHaveBeenCalledWith(GUILD);
+  });
+
+  it("follows a seek in Spotify", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    t.queue().node.playbackTime = 5_000;
+    t.service.handlePresence(GUILD, ALICE, [spotify("trackA", "Song A", T0 + 5_000 - 120_000)]);
+    await vi.waitFor(() => expect(t.queue().node.seek).toHaveBeenCalledWith(120_000));
+    await t.service.stop(t.guild, t.guild.members.cache.get(ALICE));
+  });
+
+  it("stops when the member leaves the voice channel", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    t.service.handleVoice(GUILD, ALICE, null);
+    await vi.waitFor(() => expect(t.service.followedIn(GUILD)).toBeNull());
+    expect(t.deps.stopMusic).toHaveBeenCalled();
+    expect(t.posts.at(-1)).toContain("left the voice channel");
+    expect(isFollowed(GUILD, ALICE)).toBe(false);
+  });
+
+  it("ends when someone else queues music, keeping their music", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    const queue = t.queue();
+    t.service.handleTrackAdd(GUILD, BOB);
+    await vi.waitFor(() => expect(t.service.followedIn(GUILD)).toBeNull());
+    expect(t.deps.stopMusic).not.toHaveBeenCalled();
+    expect(t.deps.restoreOptions).toHaveBeenCalledWith(queue);
+    expect(queue.metadata.follow).toBeUndefined();
+    expect(t.posts.at(-1)).toContain(`<@${BOB}> queued music, so listen along with <@${ALICE}> stopped`);
+  });
+
+  it("allows one listen-along per server", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    t.listening(BOB, spotify("trackB", "Song B"));
+    await t.start(ALICE);
+    expect((await t.start(ALICE)).message).toContain("already listening along with you");
+    const busy = await t.start(BOB);
+    expect(busy.ok).toBe(false);
+    expect(busy.message).toContain(`listening along with <@${ALICE}>`);
+
+    const other = setup();
+    other.listening(BOB, spotify("trackB", "Song B"));
+    vi.mocked(other.deps.readMarker).mockResolvedValue({ instance: 3, userId: ALICE, voiceChannelId: VOICE });
+    expect((await other.start(BOB)).ok).toBe(false);
+    await t.service.stop(t.guild, t.guild.members.cache.get(ALICE));
+  });
+
+  it("lets only the member, or someone allowed to stop the music, end it", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    vi.mocked(t.deps.allowed).mockResolvedValueOnce("🔒 no");
+    const refused = await t.service.stop(t.guild, t.guild.members.cache.get(BOB));
+    expect(refused).toMatchObject({ ok: false });
+    expect(refused.message).toContain(`Only <@${ALICE}>`);
+
+    const stopped = await t.service.stop(t.guild, t.guild.members.cache.get(ALICE));
+    expect(stopped.ok).toBe(true);
+    expect(stopped.message).toBe(`Stopped listening along with <@${ALICE}>.`);
+    expect(t.deps.stopMusic).toHaveBeenCalled();
+    expect((await t.service.stop(t.guild, t.guild.members.cache.get(ALICE))).message).toContain("Nobody is being listened along with");
+  });
+
+  it("asks for the DJ rule before replacing music other people hear", async () => {
+    const t = setup();
+    const queue = fakeQueue();
+    queue.currentTrack = { id: "theirs" };
+    queue.channel.members.set(BOB, { id: BOB, user: { bot: false } });
+    t.setQueue(queue);
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    vi.mocked(t.deps.allowed).mockResolvedValueOnce("🔒 DJs only");
+    const outcome = await t.start();
+    expect(outcome).toEqual({ ok: false, message: "🔒 DJs only" });
+    expect(t.deps.allowed).toHaveBeenCalledWith(expect.objectContaining({ id: ALICE }), "skip");
+    expect(t.deps.enqueue).not.toHaveBeenCalled();
+  });
+
+  it("ends with the reason when the server refuses a later song", async () => {
+    const t = setup();
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    vi.mocked(t.deps.enqueue).mockRejectedValueOnce(new PlayRejection("channelNotAllowed"));
+    t.service.handlePresence(GUILD, ALICE, [spotify("trackB", "Song B")]);
+    await vi.waitFor(() => expect(t.service.followedIn(GUILD)).toBeNull());
+    expect(t.posts.at(-1)).toContain(`Listen along with <@${ALICE}> stopped:`);
+  });
+});

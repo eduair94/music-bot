@@ -279,6 +279,12 @@ export interface PlayOptions {
   ignoreDurationLimit?: boolean;
   /** The query is a file this bot wrote to its own disk (generated speech); see `isLocalFileQuery`. */
   localFile?: boolean;
+  /**
+   * The song is already known (listen along reads it from Spotify): it is
+   * matched on YouTube Music when it plays, like a Spotify link, without
+   * looking the query up. Extra fields (artists, album) stay on `track.raw`.
+   */
+  song?: BridgedSong;
 }
 
 /**
@@ -1377,7 +1383,7 @@ export class DiscordPlayerService {
     const startTime = Date.now();
 
     // Spotify / Apple Music / Deezer: read real metadata and match on YouTube.
-    const bridged = await bridgeLink(query, playlistLimit);
+    const bridged = options.song ? { kind: "song" as const, song: options.song, query } : await bridgeLink(query, playlistLimit);
 
     // Determine if query is a URL, a local audio file (e.g. generated TTS), or a search term
     const isUrl = query.startsWith("http://") || query.startsWith("https://");

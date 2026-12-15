@@ -78,6 +78,25 @@ export function fleetEnabled(env: Record<string, string | undefined> = process.e
   return configuredInstances(env).some((m) => m.instance > 1);
 }
 
+/**
+ * "2,3,4" → [2, 3, 4]: instances whose Discord application has the Presence
+ * Intent switched on in the Developer Portal (env PRESENCE_INTENT_INSTANCES,
+ * shared by every container). Only those request it from the gateway, and the
+ * primary hands /follow to one of them. Sorted, duplicates and junk dropped.
+ */
+export function parsePresenceInstances(raw: string | undefined | null): number[] {
+  const out = new Set<number>();
+  for (const part of (raw ?? "").split(",")) {
+    const instance = parseInstance(part.trim());
+    if (instance) out.add(instance);
+  }
+  return [...out].sort((a, b) => a - b);
+}
+
+export function presenceInstances(env: Record<string, string | undefined> = process.env): number[] {
+  return parsePresenceInstances(env.PRESENCE_INTENT_INSTANCES);
+}
+
 /** Invite link for an instance (optionally pre-selecting a server); null when its application does not exist. */
 export function inviteUrl(instance: number, guildId?: string, env: Record<string, string | undefined> = process.env): string | null {
   const member = fleetMember(instance, env);
@@ -95,6 +114,8 @@ export const fleetKeys = {
   legacyStatus: "bot:status",
   guilds: (instance: number) => `bot:guilds:${instance}`,
   legacyGuilds: "bot:guilds",
+  /** Who /follow plays along with in a server: { instance, userId, voiceChannelId } (services/follow). */
+  follow: (guildId: string) => `follow:${guildId}`,
   /** Pub/sub channel the dashboard's /stream route listens on. */
   events: (guildId: string) => `bypass:events:${guildId}`
 } as const;

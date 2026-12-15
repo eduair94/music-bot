@@ -247,6 +247,17 @@ Follow Spotify artists and get told when they release new music (DM, browser pus
 
 Player card: 🔔 **Follow artist** follows the playing song's artist. Alert cards: 🎧 Play, Spotify link, Follow (channel) or Mute (DM).
 
+## Social Commands
+
+Both are hidden until configured (see `docs/connected-accounts.md` and `.env.example`).
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `lastfm link` / `unlink` | Link or unlink Last.fm (web auth on the site) | Needs `LASTFM_API_KEY`, `LASTFM_API_SECRET`, `LINKED_ACCOUNTS_KEY` |
+| [x] | `lastfm status` / `scrobbling` | Show the link; pause or resume scrobbling | Scrobbles linked, undeafened listeners: half the song or 4 min, never under 30 s or live |
+| [x] | `follow start` | Listen along: play what you play on Spotify, in your voice channel | Needs an instance in `PRESENCE_INTENT_INSTANCES` in the server; the primary hands it over |
+| [x] | `follow stop` | Stop listening along | Also ends on leaving voice, 2 min with Spotify paused, or anyone queuing music |
+
 ## Game Commands
 
 | Status | Command | Description | Notes |

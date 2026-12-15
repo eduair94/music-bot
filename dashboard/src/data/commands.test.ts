@@ -11,6 +11,8 @@ const LEFT_OUT: Record<string, string> = {
   "/commanddisableall": "an admin switch for other commands, not a feature",
   "/commandenable": "an admin switch for other commands, not a feature",
   "/commandenableall": "an admin switch for other commands, not a feature",
+  "/follow": "hidden until PRESENCE_INTENT_INSTANCES names an instance with the Presence Intent; list it once it is on",
+  "/lastfm": "hidden until LASTFM_API_KEY/LASTFM_API_SECRET are set; list it once scrobbling is live",
   "/library": "needs the Spotify app out of development mode (5 users); listing it is the owner's call",
   "/say": "text-to-speech is off in production (no TTS key), so the command hides itself",
   "/sayconfig": "text-to-speech is off in production (no TTS key), so the command hides itself",

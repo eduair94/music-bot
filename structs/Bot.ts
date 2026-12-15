@@ -51,7 +51,7 @@ import { checkPermissions, PermissionResult } from "../utils/checkPermissions";
 import { config } from "../utils/config";
 import { localeForInteraction } from "../utils/guildLocale";
 import { contextMenuLocalizations, i18n, localizeCommandJson, runWithLocale } from "../utils/i18n";
-import { INSTANCE, INSTANCE_NAME, isLinked, isPrimary, LINKED_ALLOWED_GUILDS, LINKED_BOT_ID, linkedStats } from "../utils/instance";
+import { hasPresenceIntent, INSTANCE, INSTANCE_NAME, isLinked, isPrimary, LINKED_ALLOWED_GUILDS, LINKED_BOT_ID, linkedStats } from "../utils/instance";
 import { MissingPermissionsException } from "../utils/MissingPermissionsException";
 import { commandGate } from "../utils/permissions";
 import { serverRuleMessage } from "../utils/serverRules";
@@ -289,6 +289,12 @@ export class Bot {
       // Last.fm scrobbling for linked listeners (off unless LASTFM_API_KEY/SECRET are set).
       const { startLastfmScrobbling } = await import("../services/lastfm");
       startLastfmScrobbling(this.client);
+
+      // Listen along (/follow): only an instance that asks for presences can follow anyone.
+      if (hasPresenceIntent) {
+        const { FollowService } = await import("../services/follow/service");
+        FollowService.getInstance().attach(this.client);
+      }
 
       const { warmYouTubeSearch } = await import("../services/youtubeSearch");
       warmYouTubeSearch();

@@ -104,8 +104,9 @@ export function isAutoplayTrack(track: Track | null | undefined): boolean {
  */
 export async function ensureAutoplayNext(queue: GuildQueue): Promise<Track | null> {
   const metadata = (queue.metadata || {}) as QueueMetadata;
-  // A guess-the-song game runs dry between rounds on purpose; never fill it.
-  if (!metadata.autoplay || metadata.guessGame || queue.deleted) return null;
+  // A guess-the-song game runs dry between rounds on purpose, and listen
+  // along waits for the member's next Spotify song: never fill them.
+  if (!metadata.autoplay || metadata.guessGame || metadata.follow || queue.deleted) return null;
   if (queue.repeatMode !== QueueRepeatMode.OFF) return null;
   if (queue.tracks.size > 0) return null;
 

@@ -1,4 +1,4 @@
-import { fleetKeys, instanceName, parseInstance } from "../shared/fleet";
+import { fleetKeys, instanceName, parseInstance, presenceInstances } from "../shared/fleet";
 import type { IGuildSettings, IStay247Settings } from "../shared/types";
 
 /**
@@ -45,6 +45,14 @@ export const isPrimary: boolean = INSTANCE === 1;
 
 /** Processes that register and answer slash commands: the primary and private bots. */
 export const ownsSlashCommands: boolean = isPrimary || isLinked;
+
+/**
+ * This instance asks the gateway for member presences (listen along, /follow).
+ * Only instances listed in PRESENCE_INTENT_INSTANCES, whose applications have
+ * the Presence Intent switched on in the Developer Portal: asking without it
+ * makes Discord refuse the login. Never a private bot.
+ */
+export const hasPresenceIntent: boolean = !isLinked && presenceInstances().includes(INSTANCE);
 
 /** "Bypass", "Bypass 2", …; a private bot's own name. */
 export const INSTANCE_NAME: string = isLinked ? process.env.LINKED_BOT_NAME?.trim() || "Private bot" : instanceName(INSTANCE);

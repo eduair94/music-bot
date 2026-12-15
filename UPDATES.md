@@ -427,6 +427,14 @@ const platformPriority = [
   - Song recommendations
   - Social feed of what friends are listening to
 
+- [x] **Last.fm scrobbling** (`/lastfm`), built 2026-12-15, off until `LASTFM_API_KEY`/`LASTFM_API_SECRET` are set
+  - Link on the site (Last.fm web auth), session key encrypted in `linkedaccounts`
+  - Now playing + scrobbles for linked listeners in the bot's channel; pause with `/lastfm scrobbling`
+
+- [x] **Listen along** (`/follow start|stop`), built 2026-12-15, off until `PRESENCE_INTENT_INSTANCES` lists an instance
+  - Plays the member's own Spotify (Discord presence) in their voice channel, keeps up with songs, pauses and seeks
+  - Runs on fleet instances with the Presence Intent; the primary hands it over or offers the invite
+
 - [ ] **Duets/Karaoke** (`/karaoke`)
   - Play instrumental versions
   - Display lyrics in real-time

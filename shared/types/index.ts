@@ -364,6 +364,8 @@ export type PlayerCommandType =
   | "playlist"
   // 24/7 for a fleet instance (/247 in a channel another instance serves)
   | "stay247"
+  // Listen along (/follow), handed to an instance with the Presence Intent
+  | "follow"
   // Premium/Boost
   | "premium"
   | "claim"
@@ -382,7 +384,7 @@ export type PlayerCommandType =
  */
 export const BUS_COMMANDS = [
   "play", "pause", "resume", "skip", "previous", "stop", "volume", "seek", "shuffle", "loop",
-  "autoplay", "filter", "remove", "move", "skipto", "clear", "join", "leave", "search", "stay247"
+  "autoplay", "filter", "remove", "move", "skipto", "clear", "join", "leave", "search", "stay247", "follow"
 ] as const satisfies readonly PlayerCommandType[];
 
 export type BusCommand = (typeof BUS_COMMANDS)[number];
@@ -439,7 +441,7 @@ export interface BotCommandParams {
   voiceChannelId?: string;
   /** Text channel for the player card (fleet dispatch) */
   textChannelId?: string;
-  /** Toggle target for autoplay/filter (missing = toggle) */
+  /** Toggle target for autoplay/filter (missing = toggle); follow: start (true) or stop (false) */
   enabled?: boolean;
   /** Effect name for filter ("nightcore", "8d", "bassboost", "clear", …) */
   name?: string;
