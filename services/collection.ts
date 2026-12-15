@@ -26,16 +26,19 @@ export type NewCollectionTrack = Omit<ICollectionTrack, "addedAt" | "addedBy">;
 
 const OBJECT_ID = /^[a-f\d]{24}$/i;
 
-function fromPlayerTrack(track: Track, userId: string): ICollectionTrack {
+/** What a collection keeps of a player track. */
+export function toCollectionTrack(track: Track): NewCollectionTrack {
   return {
     title: track.title,
     author: track.author,
     url: track.url,
     duration: track.durationMS / 1000,
     thumbnail: track.thumbnail,
-    addedAt: new Date(),
-    addedBy: userId,
   };
+}
+
+function fromPlayerTrack(track: Track, userId: string): ICollectionTrack {
+  return { ...toCollectionTrack(track), addedAt: new Date(), addedBy: userId };
 }
 
 /** A plain copy of a stored track (never spread a Mongoose subdocument). */
@@ -197,9 +200,25 @@ export class CollectionService {
     tracks: Track[],
     currentTrack?: Track
   ): Promise<ICollection> {
-    const allTracks: ICollectionTrack[] = [];
-    if (currentTrack) allTracks.push(fromPlayerTrack(currentTrack, userId));
-    for (const track of tracks) allTracks.push(fromPlayerTrack(track, userId));
+    const all = currentTrack ? [currentTrack, ...tracks] : tracks;
+    return this.saveTracks(userId, name, all.map(toCollectionTrack));
+  }
+
+  /**
+   * Save tracks as the collection `name`, replacing its songs when it
+   * exists. Tracks past MAX_COLLECTION_TRACKS are left out.
+   */
+  async saveTracks(userId: string, name: string, tracks: NewCollectionTrack[]): Promise<ICollection> {
+    const addedAt = new Date();
+    const allTracks: ICollectionTrack[] = tracks.slice(0, MAX_COLLECTION_TRACKS).map(({ title, author, url, duration, thumbnail }) => ({
+      title,
+      author,
+      url,
+      duration,
+      ...(thumbnail ? { thumbnail } : {}),
+      addedAt,
+      addedBy: userId,
+    }));
 
     // Check if collection exists
     const existing = await Collection.findOne({ userId, name });
