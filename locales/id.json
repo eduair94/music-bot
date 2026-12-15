@@ -137,7 +137,11 @@
     "joinToPlay": "Kamu belum berada di voice channel. Masuk ke salah satu dalam {minutes} menit ke depan dan aku akan mulai memutar musiknya.",
     "noResultsWordsHint": "Coba tulis nama artis dan judul lagunya bersama-sama, atau tempel tautan dari YouTube, Spotify, SoundCloud, Apple Music, atau Deezer.",
     "noResultsLinkHint": "Tautan itu mungkin privat, sudah dihapus, atau berasal dari situs yang tidak bisa diputar oleh Bypass. Tautan dari YouTube, Spotify, SoundCloud, Apple Music, dan Deezer bisa dipakai, atau ketik nama artis dan judul lagunya.",
-    "cantJoinHint": "Untuk memperbaikinya: buka pengaturan voice channel → Permissions, tambahkan Bypass (atau rolenya) dan izinkan View Channel, Connect, dan Speak. Atau gabung ke voice channel lain lalu coba lagi."
+    "cantJoinHint": "Untuk memperbaikinya: buka pengaturan voice channel → Permissions, tambahkan Bypass (atau rolenya) dan izinkan View Channel, Connect, dan Speak. Atau gabung ke voice channel lain lalu coba lagi.",
+    "queueFullRaise": "Admin bisa menaikkan batas (hingga {max} lagu) dengan {command}.",
+    "queueFullFounder": "Founder bisa mengisi antrean hingga {max} lagu.",
+    "queueFullPartial": "Menambahkan {added} dari {total} lagu: antrean sudah penuh ({max} lagu).",
+    "queueFullPartialRest": "Menambahkan {added} lagu; sisanya tidak muat: antrean sudah penuh ({max} lagu)."
   },
   "playlist": {
     "description": "Memutar playlist dari youtube",
@@ -463,7 +467,9 @@
       "nameOption": "Nama koleksi",
       "descriptionOption": "Deskripsi koleksi",
       "exists": "Koleksi bernama **{name}** sudah ada.",
-      "success": "✅ Koleksi **{name}** berhasil dibuat!"
+      "success": "✅ Koleksi **{name}** berhasil dibuat!",
+      "limitReachedMax": "Kamu sudah mencapai jumlah koleksi maksimum ({max}).",
+      "limitReachedFree": "Kamu punya {count} koleksi; tanpa Founder kamu bisa menyimpan hingga {max}."
     },
     "delete": {
       "description": "Hapus koleksi",
@@ -558,7 +564,8 @@
       "success": "📥 **{count}** lagu dari {source} berhasil diimpor ke **{name}**.",
       "skipped": "{count} dilewati (melebihi batas {max} lagu per koleksi, atau tidak bisa diputar).",
       "spotifyCap": "Spotify hanya membagikan 100 lagu pertama dari link playlist."
-    }
+    },
+    "limitFounder": "Founder bisa menyimpan hingga {max}."
   },
   "endtime": {
     "description": "Atur posisi akhir lagu saat ini",
@@ -1138,7 +1145,9 @@
       "title": "Keuntungan premium",
       "intro": "Founder terbatas hanya {spots} slot dan harganya terkunci.",
       "freeName": "Gratis — {price}",
-      "founderName": "Founder / Beta Tester — {price}/bulan"
+      "founderName": "Founder / Beta Tester — {price}/bulan",
+      "freeList": "Audio 128kbps\nAntrean hingga {queue} lagu\n{playlists} playlist tersimpan, hingga {songs} lagu per playlist\nEfek audio, lirik, autoplay, dan radio\nUji coba AI DJ: 3 permintaan sehari per server",
+      "founderList": "Audio 256kbps\nMode 24/7\nAntrean prioritas: hingga 10 lagumu sekaligus didahulukan dari lagu pendengar lain yang sedang menunggu\nAntrean hingga {queue} lagu (di server dengan batas {defaultQueue} atau lebih)\nHingga {playlists} playlist tersimpan, hingga {songs} lagu per playlist\nTanpa batas durasi lagu\nAI DJ: 50 playlist atau radio sehari per server, radio AI lebih panjang\nRole Founder dan dukungan langsung"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Voting Fitur",
       "founder_role": "Role Founder",
       "direct_support": "Dukungan Langsung",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Antrean Lebih Besar",
+      "more_playlists": "Lebih Banyak Playlist Tersimpan"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "menyimpan antrean sebagai playlist server {name}",
       "delete": "menghapus playlist server {name}",
       "import": "mengimpor playlist server {name}"
-    }
+    },
+    "limitReachedMax": "Server ini sudah mencapai jumlah playlist maksimum ({max}). Hapus satu dulu.",
+    "limitReachedFree": "Server ini punya {count} playlist; anggota tanpa Founder bisa membuat hingga {max}."
   },
   "library": {
     "description": "Playlist dan lagu yang kamu sukai dari Spotify dan YouTube milikmu",
@@ -2644,5 +2657,183 @@
     "off": "Matikan tips",
     "offDone": "Tips dinonaktifkan untuk server ini. Aktifkan lagi lewat {command}.",
     "offNoPermission": "Hanya anggota dengan izin Kelola Server yang bisa mematikan tips."
+  },
+  "lastfm": {
+    "description": "Scrobble lagu yang kamu dengar lewat Bypass ke Last.fm-mu",
+    "link": {
+      "description": "Tautkan akun Last.fm-mu di situs web Bypass"
+    },
+    "unlink": {
+      "description": "Lepas tautan akun Last.fm-mu dan hentikan scrobble"
+    },
+    "status": {
+      "description": "Lihat akun Last.fm mana yang tertaut dan apakah sedang scrobble"
+    },
+    "scrobbling": {
+      "description": "Aktifkan atau nonaktifkan scrobble tanpa melepas tautan"
+    },
+    "enabledOption": "Aktif untuk scrobble, nonaktif untuk menjeda scrobble",
+    "linkButton": "Tautkan Last.fm",
+    "relinkButton": "Tautkan lagi",
+    "appsButton": "Aplikasi Last.fm",
+    "linkPrompt": "Buka situs web Bypass untuk menautkan akun Last.fm-mu. Kamu akan masuk dengan Discord di sana, lalu menyetujui Bypass di Last.fm.",
+    "alreadyLinked": "Kamu sudah tertaut ke **[{name}]({url})**. Untuk memakai akun Last.fm lain, tautkan lagi dan setujui akun tersebut di Last.fm.",
+    "notLinked": "Akun Last.fm-mu belum tertaut. Gunakan {command} untuk menautkannya.",
+    "unlinked": "Tautan **{name}** dilepas. Bypass menghapus sesi Last.fm-mu dan berhenti melakukan scrobble. Untuk mencabut Bypass juga di sisi Last.fm, buka halaman aplikasi Last.fm.",
+    "statusOn": "Tertaut ke **[{name}]({url})** · scrobble **aktif**",
+    "statusPaused": "Tertaut ke **[{name}]({url})** · scrobble **dijeda** (aktifkan dengan {command})",
+    "statusBroken": "Last.fm berhenti menerima Bypass untuk **{name}** (akses dicabut di Last.fm). Tautkan lagi agar bisa scrobble.",
+    "rules": "Selama kamu berada di voice channel bersama Bypass dan tidak dibisukan (deafen), lagu akan tampil sebagai sedang diputar di Last.fm dan di-scrobble setelah setengah durasinya, atau 4 menit, telah diputar. Lagu di bawah 30 detik dan siaran langsung tidak pernah di-scrobble.",
+    "scrobblingOn": "Scrobble **aktif** untuk **{name}**.",
+    "scrobblingOff": "Scrobble **dijeda** untuk **{name}**. Akunmu tetap tertaut; aktifkan kembali kapan saja.",
+    "brokenNotice": "Last.fm berhenti menerima Bypass untuk akunmu, jadi lagumu tidak di-scrobble. Gunakan /lastfm link untuk menautkannya lagi.",
+    "error": "Tidak dapat menghubungi tautan Last.fm-mu saat ini. Silakan coba lagi sebentar lagi."
+  },
+  "follow": {
+    "description": "Dengarkan bersama: Bypass memutar apa yang kamu putar di Spotify, di voice channel-mu",
+    "start": {
+      "description": "Dengarkan bersama Spotify-mu di voice channel"
+    },
+    "stop": {
+      "description": "Berhenti mendengarkan bersama"
+    },
+    "notInVoice": "Masuk ke voice channel dulu, lalu gunakan {command}.",
+    "noSpotify": "Aku tidak dapat melihat lagu di Spotify-mu. Putar sesuatu di Spotify dan pastikan Spotify terhubung ke Discord dengan **Tampilkan Spotify sebagai status** aktif (Pengaturan Pengguna → Koneksi), lalu coba lagi.",
+    "started": "{bot} sedang mendengarkan bersama Spotify-mu di {channel}. Jeda Spotify selama 2 menit, keluar dari channel, atau gunakan {stop} untuk mengakhirinya.",
+    "startedNotice": "{bot} sedang mendengarkan bersama Spotify milik {user} di {channel}. Memasukkan musik ke antrean dengan {play} mengakhirinya; {stop} menghentikannya.",
+    "already": "{bot} sudah mendengarkan bersamamu.",
+    "busy": "Bypass sudah mendengarkan bersama {user} di server ini. Hanya satu sesi dengarkan bersama dalam satu waktu.",
+    "notFollowing": "Tidak ada yang sedang didengarkan bersama di server ini.",
+    "notYours": "Hanya {user} atau orang yang diizinkan menghentikan musik yang bisa mengakhiri sesi dengarkan bersama ini.",
+    "stopped": "Berhenti mendengarkan bersama {user}.",
+    "cancelled": "Dengarkan bersama dihentikan sebelum sempat dimulai.",
+    "songFailed": "Tidak dapat memutar {song}: {reason}",
+    "unavailable": "Dengarkan bersama tidak tersedia di sini.",
+    "blocked": "{bot} ada di voice channel-mu dan tidak bisa melihat aktivitas Spotify. Keluarkan dengan {leave}, lalu coba {command} lagi.",
+    "inviteFree": "Dengarkan bersama membutuhkan {bots} di server ini: bot tersebut bisa melihat apa yang kamu putar di Spotify. Tambahkan salah satu, lalu coba lagi.",
+    "askAdmin": "Dengarkan bersama membutuhkan {bots} di server ini: bot tersebut bisa melihat apa yang kamu putar di Spotify. Minta seseorang dengan izin Kelola Server untuk menambahkannya.",
+    "noneFree": "Semua bot yang bisa mendengarkan bersama sedang sibuk di voice channel lain. Coba lagi saat ada yang kosong.",
+    "ended": {
+      "left": "{user} keluar dari voice channel, jadi dengarkan bersama dihentikan.",
+      "idle": "Spotify {user} dijeda selama 2 menit, jadi dengarkan bersama dihentikan.",
+      "takeover": "{by} memasukkan musik ke antrean, jadi dengarkan bersama dengan {user} dihentikan.",
+      "refused": "Dengarkan bersama dengan {user} dihentikan: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Bagaimana suaranya?",
+    "saveButton": "Simpan sebagai playlist server",
+    "thanksUp": "Makasih! Senang suaranya bagus.",
+    "already": "Kamu sudah menjawab ini. Makasih!",
+    "modalTitle": "Apa yang salah?",
+    "reasonLabel": "Apa yang salah?",
+    "reasonPlaceholder": "Pilih yang paling mendekati",
+    "reasons": {
+      "sound": "Kualitas suara",
+      "notFound": "Lagu yang kucari tidak ketemu",
+      "cutOut": "Musik terputus atau berhenti",
+      "feature": "Ada fitur yang kurang",
+      "other": "Lainnya"
+    },
+    "textLabel": "Apa yang terjadi?",
+    "textDescription": "Opsional: lagunya, apa yang kamu harapkan, atau apa pun yang membantu.",
+    "textPlaceholder": "Tulis sebanyak yang kamu mau.",
+    "playlistName": "Sesi {date}",
+    "saved": "{count} lagu disimpan sebagai playlist server **{name}**. Putar lagi kapan saja dengan {command}.",
+    "alreadySaved": "Sesi ini sudah disimpan sebagai playlist server **{name}**. Putar dengan {command}.",
+    "saveGone": "Sesi ini tidak bisa disimpan lagi. Saat musik diputar, {command} menyimpan antrean."
+  },
+  "checkin": {
+    "title": "Pertanyaan singkat",
+    "body": "Apa yang ingin kamu tambahkan atau ubah di Bypass?",
+    "hint": "Satu ketukan sudah cukup. Orang-orang yang membangun Bypass membaca setiap jawaban.",
+    "weeklyHint": "Baru: postingan Top 50 mingguan untuk servermu, dengan {command}.",
+    "suggestButton": "Usulkan sesuatu",
+    "downModalTitle": "Apa yang bisa lebih baik?",
+    "suggestModalTitle": "Usulkan sesuatu",
+    "suggestLabel": "Apa yang ingin kamu tambahkan atau ubah?",
+    "suggestPlaceholder": "Sebuah fitur, perbaikan, apa saja.",
+    "thanksUp": "Makasih! Senang Bypass bekerja untukmu."
+  },
+  "weekly": {
+    "settingsDescription": "Posting Top 50 minggu ini dari sebuah negara di channel setiap Senin",
+    "optionChannel": "Channel untuk postingan mingguan",
+    "optionCountry": "Negara chart (default: bahasa server)",
+    "optionOff": "Matikan postingan mingguan",
+    "title": "Top 50 minggu ini di {country}",
+    "more": "…dan {count} lainnya.",
+    "fullChart": "Chart lengkap dengan streams dan pergerakan: {link}",
+    "footer": "Setiap Senin. Pengelola server dapat mengubahnya dengan {command}.",
+    "playButton": "Putar Top 50",
+    "guessButton": "Mulai ronde /guess",
+    "chartButton": "Chart lengkap",
+    "subscribed": "Setiap Senin, Bypass akan memposting Top 50 minggu ini di {country} ke {channel}.",
+    "status": "Setiap Senin: Top 50 minggu ini di {country}, diposting ke {channel}. Matikan dengan {command}.",
+    "notSubscribed": "Belum ada postingan mingguan. Pilih channel dengan {command}.",
+    "off": "Postingan Top 50 mingguan dimatikan.",
+    "cantPost": "Aku tidak bisa memposting di {channel}. Berikan izin View Channel, Send Messages, dan Embed Links di sana, lalu coba lagi."
+  },
+  "party": {
+    "description": "Dengarkan bersama: channel suara kamu memilih lagu berikutnya",
+    "vote": {
+      "description": "Buka voting untuk lagu berikutnya, atau tambahkan lagu ke voting yang sedang berjalan",
+      "optionSong": "Lagu untuk surat suara: cari atau tautan"
+    },
+    "mode": {
+      "description": "Mode pesta: setiap lagu membuka voting untuk lagu berikutnya",
+      "optionEnabled": "Nyalakan atau matikan mode pesta",
+      "optionLiveSeconds": "Berapa lama voting tetap terbuka di live stream, dalam detik (30-600)",
+      "status": "Mode pesta {state}. Di live stream, voting tetap terbuka selama {seconds} dtk.",
+      "stateOn": "aktif",
+      "stateOff": "nonaktif",
+      "on": "Mode pesta aktif: setiap lagu membuka voting untuk lagu berikutnya selama 2 orang atau lebih mendengarkan. Di live stream, voting tetap terbuka selama {seconds} dtk.",
+      "off": "Mode pesta nonaktif. Siapa pun yang mendengarkan tetap bisa membuka voting dengan tombol 🗳️ atau {command}.",
+      "saveFailed": "Tidak bisa menyimpan mode pesta sekarang. Coba lagi sebentar lagi."
+    },
+    "title": "Pilih lagu berikutnya",
+    "openedBy": "Dibuka oleh {user}",
+    "partyMode": "Mode pesta",
+    "source": {
+      "queue": "antrean",
+      "related": "disarankan",
+      "nominated": "diusulkan oleh {user}"
+    },
+    "status": "Suara: {votes} · Pendengar: {listeners} · Ditutup {time}",
+    "statusClosed": "Suara: {votes} · Pendengar: {listeners}",
+    "rules": "Hanya pendengar di {channel} yang bisa memilih. Satu suara per orang: tekan lagu lain untuk mengubahnya.",
+    "nominateHint": "Mau lagu lain? {command} menambahkannya ke surat suara.",
+    "resultTitle": "Hasil voting sudah keluar",
+    "winnerNext": "{title} diputar berikutnya",
+    "winnerNow": "{title} sedang diputar sekarang",
+    "noVotes": "Tidak ada yang memilih: antrean tetap diputar seperti semula.",
+    "cancelled": {
+      "stopped": "Musik dihentikan, jadi voting dibatalkan.",
+      "partyOff": "Mode pesta dimatikan, jadi voting dibatalkan.",
+      "restart": "Bypass sedang restart, jadi voting ditutup.",
+      "songEnded": "Lagu selesai sebelum voting sempat dibuka."
+    },
+    "voted": "Kamu memilih {title}.",
+    "changed": "Pilihanmu sekarang {title}.",
+    "same": "Kamu sudah memilih {title}.",
+    "over": "Voting ini sudah selesai.",
+    "joinToVote": "Hanya pendengar di {channel} yang bisa memilih: gabung dulu.",
+    "alreadyOpen": "Voting sudah terbuka: {link}",
+    "opening": "Voting sedang disiapkan: akan muncul di sini sebentar lagi.",
+    "tooLate": "Lagu ini hampir selesai: buka voting untuk lagu berikutnya.",
+    "songEnded": "Lagu selesai sebelum voting sempat dibuka.",
+    "looping": "Lagu ini diulang, jadi tidak ada lagu lain setelahnya. Matikan loop untuk memilih.",
+    "notEnough": "Lagu tidak cukup untuk dipilih. Tambahkan beberapa lagu lagi ke antrean, atau masukkan satu dengan {command}.",
+    "ballotFull": "Surat suara sudah penuh: pilih salah satu dari {max} lagunya.",
+    "onBallot": "{title} sudah ada di surat suara.",
+    "isPlaying": "{title} sedang diputar sekarang: masukkan lagu lain ke surat suara.",
+    "nominated": "{title} ada di surat suara, dengan suaramu.",
+    "postFailed": "Tidak bisa memposting voting. Pastikan aku bisa mengirim pesan di channel ini.",
+    "openedIn": "Voting dibuka di {channel}.",
+    "panelButton": "Pilih berikutnya",
+    "panelPick": "Dipilih lewat voting",
+    "helpHint": "🗳️ Mau dengarkan bersama? {command} membuat channel suara kamu memilih lagu berikutnya"
+  },
+  "priorityQueue": {
+    "badge": "Prioritas"
   }
 }

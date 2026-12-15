@@ -137,7 +137,11 @@
     "joinToPlay": "Você ainda não está em um canal de voz. Entre em um nos próximos {minutes} minutos e eu começo a tocar.",
     "noResultsWordsHint": "Tente o nome do artista e o da música juntos, ou cole um link do YouTube, Spotify, SoundCloud, Apple Music ou Deezer.",
     "noResultsLinkHint": "Esse link pode estar privado, ter sido removido ou ser de um site que o Bypass não consegue tocar. Links do YouTube, Spotify, SoundCloud, Apple Music e Deezer funcionam, ou digite o nome do artista e o da música.",
-    "cantJoinHint": "Para resolver: abra as configurações do canal de voz → Permissões, adicione o Bypass (ou o cargo dele) e permita Ver Canal, Conectar e Falar. Ou entre em outro canal de voz e peça de novo."
+    "cantJoinHint": "Para resolver: abra as configurações do canal de voz → Permissões, adicione o Bypass (ou o cargo dele) e permita Ver Canal, Conectar e Falar. Ou entre em outro canal de voz e peça de novo.",
+    "queueFullRaise": "Admins podem aumentar o limite (até {max} músicas) com {command}.",
+    "queueFullFounder": "Founders podem deixar a fila com {max} músicas.",
+    "queueFullPartial": "Foram adicionadas {added} de {total} músicas: a fila está cheia ({max} músicas).",
+    "queueFullPartialRest": "Foram adicionadas {added} músicas; o resto não coube: a fila está cheia ({max} músicas)."
   },
   "playlist": {
     "description": "Reproduz uma playlist do youtube",
@@ -463,7 +467,9 @@
       "nameOption": "Nome da coleção",
       "descriptionOption": "Descrição da coleção",
       "exists": "Já existe uma coleção chamada **{name}**.",
-      "success": "✅ Coleção **{name}** criada!"
+      "success": "✅ Coleção **{name}** criada!",
+      "limitReachedMax": "Você atingiu o número máximo de coleções ({max}).",
+      "limitReachedFree": "Você tem {count} coleções; sem Founder, você pode ter até {max}."
     },
     "delete": {
       "description": "Apaga uma coleção",
@@ -558,7 +564,8 @@
       "success": "📥 **{count}** músicas importadas de {source} para **{name}**.",
       "skipped": "{count} puladas (acima do limite de {max} músicas por coleção ou não reproduzíveis).",
       "spotifyCap": "O Spotify só compartilha as primeiras 100 músicas de um link de playlist."
-    }
+    },
+    "limitFounder": "Founders podem salvar até {max}."
   },
   "endtime": {
     "description": "Definir o ponto final da faixa atual",
@@ -1138,7 +1145,9 @@
       "title": "Benefícios premium",
       "intro": "O Founder é limitado a {spots} vagas e o preço fica travado.",
       "freeName": "Grátis — {price}",
-      "founderName": "Founder / Beta Tester — {price}/mês"
+      "founderName": "Founder / Beta Tester — {price}/mês",
+      "freeList": "Áudio de 128kbps\nFila de até {queue} músicas\n{playlists} playlists salvas, com até {songs} músicas cada\nEfeitos de áudio, letras, reprodução automática e rádio\nTeste do DJ com IA: 3 pedidos por dia por servidor",
+      "founderList": "Áudio de 256kbps\nModo 24/7\nFila prioritária: até 10 das suas músicas por vez passam à frente das músicas em espera de outros ouvintes\nFila de até {queue} músicas (em servidores com limite de {defaultQueue} ou mais)\nAté {playlists} playlists salvas, com até {songs} músicas cada\nSem limite de duração das músicas\nDJ com IA: 50 playlists ou rádios por dia por servidor, rádio com IA mais longa\nCargo de Founder e suporte direto"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Vote em recursos",
       "founder_role": "Cargo Founder",
       "direct_support": "Suporte direto",
-      "ai_dj": "DJ de IA"
+      "ai_dj": "DJ de IA",
+      "bigger_queue": "Fila Maior",
+      "more_playlists": "Mais Playlists Salvas"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "salvou a fila como playlist do servidor {name}",
       "delete": "apagou a playlist do servidor {name}",
       "import": "importou a playlist do servidor {name}"
-    }
+    },
+    "limitReachedMax": "Este servidor atingiu o número máximo de playlists ({max}). Exclua uma primeiro.",
+    "limitReachedFree": "Este servidor tem {count} playlists; membros sem Founder podem criar até {max}."
   },
   "library": {
     "description": "Suas próprias playlists e músicas curtidas do Spotify e do YouTube",
@@ -2644,5 +2657,183 @@
     "off": "Desativar dicas",
     "offDone": "As dicas foram desativadas neste servidor. Ative-as novamente em {command}.",
     "offNoPermission": "Só membros com a permissão Gerenciar Servidor podem desativar as dicas."
+  },
+  "lastfm": {
+    "description": "Registre no seu Last.fm as músicas que você ouve com o Bypass",
+    "link": {
+      "description": "Vincule sua conta do Last.fm no site do Bypass"
+    },
+    "unlink": {
+      "description": "Desvincule sua conta do Last.fm e pare de registrar as músicas"
+    },
+    "status": {
+      "description": "Veja qual conta do Last.fm está vinculada e se ela está registrando"
+    },
+    "scrobbling": {
+      "description": "Ative ou desative o registro sem desvincular a conta"
+    },
+    "enabledOption": "Ligado para registrar, desligado para pausar o registro",
+    "linkButton": "Vincular Last.fm",
+    "relinkButton": "Vincular novamente",
+    "appsButton": "Aplicativos do Last.fm",
+    "linkPrompt": "Abra o site do Bypass para vincular sua conta do Last.fm. Você fará login com o Discord por lá e depois aprovará o Bypass no Last.fm.",
+    "alreadyLinked": "Você está vinculado a **[{name}]({url})**. Para usar outra conta do Last.fm, vincule novamente e aprove essa conta no Last.fm.",
+    "notLinked": "Sua conta do Last.fm não está vinculada. Use {command} para vinculá-la.",
+    "unlinked": "**{name}** foi desvinculada. O Bypass apagou a sessão do Last.fm e parou de registrar as músicas para você. Para remover o Bypass também do lado do Last.fm, abra a página de aplicativos do Last.fm.",
+    "statusOn": "Vinculado a **[{name}]({url})** · registro **ligado**",
+    "statusPaused": "Vinculado a **[{name}]({url})** · registro **pausado** (ligue com {command})",
+    "statusBroken": "O Last.fm parou de aceitar o Bypass para **{name}** (o acesso foi removido no Last.fm). Vincule novamente para registrar as músicas.",
+    "rules": "Enquanto você estiver no canal de voz com o Bypass e não estiver com o áudio desativado, a música aparece como tocando agora no Last.fm e é registrada quando metade dela, ou 4 minutos, tiver tocado. Músicas com menos de 30 segundos e transmissões ao vivo nunca são registradas.",
+    "scrobblingOn": "O registro está **ligado** para **{name}**.",
+    "scrobblingOff": "O registro está **pausado** para **{name}**. Sua conta continua vinculada; ligue de novo quando quiser.",
+    "brokenNotice": "O Last.fm parou de aceitar o Bypass para sua conta, então suas músicas não estão sendo registradas. Use /lastfm link para vincular novamente.",
+    "error": "Não foi possível acessar seu vínculo com o Last.fm agora. Tente novamente em instantes."
+  },
+  "follow": {
+    "description": "Ouça junto: o Bypass toca o que você toca no Spotify, no seu canal de voz",
+    "start": {
+      "description": "Ouça junto com seu Spotify no seu canal de voz"
+    },
+    "stop": {
+      "description": "Parar de ouvir junto"
+    },
+    "notInVoice": "Entre em um canal de voz primeiro e depois use {command}.",
+    "noSpotify": "Não consigo ver nenhuma música no seu Spotify. Toque algo no Spotify e confirme que ele está conectado ao Discord com **Exibir Spotify como seu status** ativado (Configurações do Usuário → Conexões), depois tente de novo.",
+    "started": "{bot} está ouvindo junto com seu Spotify em {channel}. Pause o Spotify por 2 minutos, saia do canal ou use {stop} para encerrar.",
+    "startedNotice": "{bot} está ouvindo junto com o Spotify de {user} em {channel}. Colocar música na fila com {play} encerra; {stop} para parar.",
+    "already": "{bot} já está ouvindo junto com você.",
+    "busy": "O Bypass já está ouvindo junto com {user} neste servidor. Uma escuta por vez.",
+    "notFollowing": "Ninguém está sendo acompanhado neste servidor.",
+    "notYours": "Apenas {user} ou alguém autorizado a parar a música pode encerrar esta escuta.",
+    "stopped": "Parou de ouvir junto com {user}.",
+    "cancelled": "A escuta junta foi interrompida antes de começar.",
+    "songFailed": "Não foi possível tocar {song}: {reason}",
+    "unavailable": "A escuta junta não está disponível aqui.",
+    "blocked": "{bot} está no seu canal de voz e não consegue ver a atividade do Spotify. Desconecte-o com {leave} e tente {command} novamente.",
+    "inviteFree": "A escuta junta precisa de {bots} neste servidor: esses bots conseguem ver o que você toca no Spotify. Adicione um e tente de novo.",
+    "askAdmin": "A escuta junta precisa de {bots} neste servidor: esses bots conseguem ver o que você toca no Spotify. Peça a alguém com a permissão Gerenciar Servidor para adicionar um.",
+    "noneFree": "Todos os bots que podem ouvir junto estão ocupados em outro canal de voz. Tente de novo quando um estiver livre.",
+    "ended": {
+      "left": "{user} saiu do canal de voz, então a escuta junta foi encerrada.",
+      "idle": "O Spotify de {user} ficou pausado por 2 minutos, então a escuta junta foi encerrada.",
+      "takeover": "{by} colocou música na fila, então a escuta junta com {user} foi encerrada.",
+      "refused": "A escuta junta com {user} foi encerrada: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Como ficou o som?",
+    "saveButton": "Salvar como playlist do servidor",
+    "thanksUp": "Valeu! Que bom que o som ficou bom.",
+    "already": "Você já respondeu a esta. Obrigado!",
+    "modalTitle": "O que deu errado?",
+    "reasonLabel": "O que deu errado?",
+    "reasonPlaceholder": "Escolha a opção mais próxima",
+    "reasons": {
+      "sound": "Qualidade do som",
+      "notFound": "Não encontrou minha música",
+      "cutOut": "A música cortou ou parou",
+      "feature": "Falta um recurso",
+      "other": "Outra coisa"
+    },
+    "textLabel": "O que aconteceu?",
+    "textDescription": "Opcional: a música, o que você esperava, qualquer coisa que ajude.",
+    "textPlaceholder": "Escreva o quanto quiser.",
+    "playlistName": "Sessão {date}",
+    "saved": "{count} músicas salvas como a playlist do servidor **{name}**. Toque-a novamente quando quiser com {command}.",
+    "alreadySaved": "Esta sessão já está salva como a playlist do servidor **{name}**. Toque-a com {command}.",
+    "saveGone": "Esta sessão não pode mais ser salva. Enquanto a música toca, {command} salva a fila."
+  },
+  "checkin": {
+    "title": "Uma pergunta rápida",
+    "body": "O que você acrescentaria ou mudaria no Bypass?",
+    "hint": "Um toque basta. As pessoas que desenvolvem o Bypass leem todas as respostas.",
+    "weeklyHint": "Novidade: um post semanal com o Top 50 para o seu servidor, com {command}.",
+    "suggestButton": "Sugerir algo",
+    "downModalTitle": "O que poderia ser melhor?",
+    "suggestModalTitle": "Sugerir algo",
+    "suggestLabel": "O que você acrescentaria ou mudaria?",
+    "suggestPlaceholder": "Um recurso, uma correção, qualquer coisa.",
+    "thanksUp": "Valeu! Que bom que o Bypass funciona para você."
+  },
+  "weekly": {
+    "settingsDescription": "Poste o Top 50 da semana de um país em um canal toda segunda-feira",
+    "optionChannel": "Canal para o post semanal",
+    "optionCountry": "País da parada (padrão: o idioma do servidor)",
+    "optionOff": "Desativar o post semanal",
+    "title": "Top 50 desta semana em {country}",
+    "more": "…e mais {count}.",
+    "fullChart": "Ranking completo com streams e movimentação: {link}",
+    "footer": "Toda segunda-feira. Gerentes do servidor podem mudar isso com {command}.",
+    "playButton": "Tocar o Top 50",
+    "guessButton": "Começar uma rodada de /guess",
+    "chartButton": "Ranking completo",
+    "subscribed": "Toda segunda-feira, o Bypass vai postar o Top 50 desta semana em {country} em {channel}.",
+    "status": "Toda segunda-feira: o Top 50 desta semana em {country}, postado em {channel}. Desative com {command}.",
+    "notSubscribed": "Ainda não há postagem semanal. Escolha um canal com {command}.",
+    "off": "A postagem semanal do Top 50 está desativada.",
+    "cantPost": "Não consigo postar em {channel}. Me dê as permissões Ver canal, Enviar mensagens e Incorporar links nele e tente de novo."
+  },
+  "party": {
+    "description": "Ouça junto: seu canal de voz vota na próxima música",
+    "vote": {
+      "description": "Abra uma votação para a próxima música, ou coloque uma música na votação aberta",
+      "optionSong": "Uma música para a cédula: pesquise ou envie um link"
+    },
+    "mode": {
+      "description": "Modo festa: cada música abre uma votação para a próxima",
+      "optionEnabled": "Ativar ou desativar o modo festa",
+      "optionLiveSeconds": "Por quanto tempo as votações ficam abertas em transmissões ao vivo, em segundos (30-600)",
+      "status": "O modo festa está {state}. Em transmissões ao vivo, as votações ficam abertas por {seconds} s.",
+      "stateOn": "ativado",
+      "stateOff": "desativado",
+      "on": "Modo festa ativado: cada música abre uma votação para a próxima enquanto 2 ou mais pessoas estiverem ouvindo. Em transmissões ao vivo, as votações ficam abertas por {seconds} s.",
+      "off": "Modo festa desativado. Quem estiver ouvindo ainda pode abrir uma votação com o botão 🗳️ ou {command}.",
+      "saveFailed": "Não consegui salvar o modo festa agora. Tente de novo em instantes."
+    },
+    "title": "Vote na próxima música",
+    "openedBy": "Aberta por {user}",
+    "partyMode": "Modo festa",
+    "source": {
+      "queue": "na fila",
+      "related": "sugerida",
+      "nominated": "indicada por {user}"
+    },
+    "status": "Votos: {votes} · Ouvintes: {listeners} · Fecha {time}",
+    "statusClosed": "Votos: {votes} · Ouvintes: {listeners}",
+    "rules": "Só quem estiver ouvindo em {channel} pode votar. Um voto cada: clique em outra música para mudar.",
+    "nominateHint": "Quer outra música? {command} coloca ela na cédula.",
+    "resultTitle": "A votação terminou",
+    "winnerNext": "{title} toca em seguida",
+    "winnerNow": "{title} está tocando agora",
+    "noVotes": "Ninguém votou: a fila segue como estava.",
+    "cancelled": {
+      "stopped": "A música parou, então a votação foi cancelada.",
+      "partyOff": "O modo festa foi desativado, então a votação foi cancelada.",
+      "restart": "O Bypass está reiniciando, então a votação foi encerrada.",
+      "songEnded": "A música terminou antes que a votação pudesse abrir."
+    },
+    "voted": "Você votou em {title}.",
+    "changed": "Seu voto agora é em {title}.",
+    "same": "Você já votou em {title}.",
+    "over": "Esta votação já terminou.",
+    "joinToVote": "Só quem estiver ouvindo em {channel} pode votar: entre no canal primeiro.",
+    "alreadyOpen": "Já há uma votação aberta: {link}",
+    "opening": "Uma votação está sendo preparada: ela aparece aqui em instantes.",
+    "tooLate": "Esta música está quase no fim: abra uma votação para a próxima.",
+    "songEnded": "A música terminou antes que a votação pudesse abrir.",
+    "looping": "Esta música está em repetição, então nenhuma outra vem depois. Desative a repetição para votar.",
+    "notEnough": "Não há músicas suficientes para votar. Coloque mais algumas na fila ou inclua uma na cédula com {command}.",
+    "ballotFull": "A cédula está cheia: vote em uma das suas {max} músicas.",
+    "onBallot": "{title} já está na cédula.",
+    "isPlaying": "{title} está tocando agora: coloque outra música na cédula.",
+    "nominated": "{title} está na cédula, com o seu voto.",
+    "postFailed": "Não consegui postar a votação. Verifique se posso enviar mensagens neste canal.",
+    "openedIn": "Votação aberta em {channel}.",
+    "panelButton": "Votar a próxima",
+    "panelPick": "Escolhida por votação",
+    "helpHint": "🗳️ Ouvindo juntos? {command} permite que seu canal de voz vote na próxima música"
+  },
+  "priorityQueue": {
+    "badge": "Prioridade"
   }
 }

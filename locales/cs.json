@@ -137,7 +137,11 @@
     "joinToPlay": "Ještě nejsi v hlasovém kanálu. Připoj se do {minutes} minut a já začnu přehrávat.",
     "noResultsWordsHint": "Zkus zadat jméno interpreta a název písničky dohromady, nebo vlož odkaz z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer.",
     "noResultsLinkHint": "Tento odkaz může být soukromý, odstraněný, nebo z webu, který Bypass nedokáže přehrát. Odkazy z YouTube, Spotify, SoundCloud, Apple Music a Deezer fungují, nebo napiš jméno interpreta a název písničky.",
-    "cantJoinHint": "Jak to opravit: otevři nastavení hlasového kanálu → Oprávnění, přidej Bypass (nebo jeho roli) a povol Zobrazit kanál, Připojit se a Mluvit. Nebo se připoj do jiného hlasového kanálu a zkus to znovu."
+    "cantJoinHint": "Jak to opravit: otevři nastavení hlasového kanálu → Oprávnění, přidej Bypass (nebo jeho roli) a povol Zobrazit kanál, Připojit se a Mluvit. Nebo se připoj do jiného hlasového kanálu a zkus to znovu.",
+    "queueFullRaise": "Správci můžou limit zvýšit (až na {max} songů) pomocí {command}.",
+    "queueFullFounder": "Founder ji může naplnit až na {max} songů.",
+    "queueFullPartial": "Přidáno {added} z {total} songů: fronta je plná ({max} songů).",
+    "queueFullPartialRest": "Přidáno {added} songů; zbytek se nevešel, fronta je plná ({max} songů)."
   },
   "playlist": {
     "description": "Přehrát playlist z YouTube",
@@ -463,7 +467,9 @@
       "nameOption": "Název kolekce",
       "descriptionOption": "Popis kolekce",
       "exists": "Kolekce s názvem **{name}** už existuje.",
-      "success": "✅ Kolekce **{name}** vytvořena!"
+      "success": "✅ Kolekce **{name}** vytvořena!",
+      "limitReachedMax": "Dosáhl(a) jsi maximálního počtu kolekcí ({max}).",
+      "limitReachedFree": "Máš {count} kolekcí; bez Founder můžeš mít až {max}."
     },
     "delete": {
       "description": "Smaže kolekci",
@@ -558,7 +564,8 @@
       "success": "📥 Importováno **{count}** skladeb z {source} do **{name}**.",
       "skipped": "Přeskočeno: {count} (nad limitem {max} skladeb na kolekci nebo nepřehratelné).",
       "spotifyCap": "Spotify z odkazu na playlist sdílí jen prvních 100 skladeb."
-    }
+    },
+    "limitFounder": "Founder může uložit až {max}."
   },
   "endtime": {
     "description": "Nastavit koncovou pozici aktuální skladby",
@@ -1138,7 +1145,9 @@
       "title": "Premium výhody",
       "intro": "Founder je omezen na {spots} míst a cena je zafixovaná.",
       "freeName": "Free — {price}",
-      "founderName": "Founder / Beta tester — {price}/měsíc"
+      "founderName": "Founder / Beta tester — {price}/měsíc",
+      "freeList": "Zvuk 128kbps\nFronta až {queue} songů\n{playlists} uložených playlistů, každý až {songs} songů\nZvukové efekty, texty, automatické přehrávání a rádio\nZkušební AI DJ: 3 žádosti denně na server",
+      "founderList": "Zvuk 256kbps\nRežim 24/7\nPrioritní fronta: až 10 tvých songů naráz předejde čekajícím songům ostatních posluchačů\nFronta až {queue} songů (na serverech, kde je limit {defaultQueue} nebo více)\nAž {playlists} uložených playlistů, každý až {songs} songů\nBez limitu délky songu\nAI DJ: 50 playlistů nebo rádií denně na server, delší AI rádio\nRole Founder a přímá podpora"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Hlasování o funkcích",
       "founder_role": "Role Founder",
       "direct_support": "Přímá podpora",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Větší fronta",
+      "more_playlists": "Více uložených playlistů"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "uložil(a) frontu jako serverový playlist {name}",
       "delete": "smazal(a) serverový playlist {name}",
       "import": "importoval(a) serverový playlist {name}"
-    }
+    },
+    "limitReachedMax": "Tento server dosáhl maximálního počtu playlistů ({max}). Nejdřív jeden smaž.",
+    "limitReachedFree": "Tento server má {count} playlistů; členové bez Founder jich můžou vytvořit až {max}."
   },
   "library": {
     "description": "Tvoje vlastní playlisty a oblíbené skladby ze Spotify a YouTube",
@@ -2644,5 +2657,183 @@
     "off": "Vypnout tipy",
     "offDone": "Tipy jsou na tomto serveru vypnuté. Znovu je zapnete v {command}.",
     "offNoPermission": "Tipy mohou vypnout pouze členové s oprávněním Spravovat server."
+  },
+  "lastfm": {
+    "description": "Zapisuj songy, které posloucháš přes Bypass, do svého Last.fm",
+    "link": {
+      "description": "Propoj svůj účet Last.fm na webu Bypass"
+    },
+    "unlink": {
+      "description": "Odpoj svůj účet Last.fm a přestaň zapisovat přehrávání"
+    },
+    "status": {
+      "description": "Zobraz, který účet Last.fm je propojený a jestli zapisuje přehrávání"
+    },
+    "scrobbling": {
+      "description": "Zapni nebo vypni zapisování přehrávání bez odpojení účtu"
+    },
+    "enabledOption": "Zapnuto = zapisovat, vypnuto = pozastavit zapisování",
+    "linkButton": "Propojit Last.fm",
+    "relinkButton": "Propojit znovu",
+    "appsButton": "Aplikace Last.fm",
+    "linkPrompt": "Otevři web Bypass a propoj svůj účet Last.fm. Tam se přihlásíš přes Discord a pak schválíš Bypass na Last.fm.",
+    "alreadyLinked": "Jsi propojen(a) s **[{name}]({url})**. Chceš-li použít jiný účet Last.fm, propoj ho znovu a schval ten účet na Last.fm.",
+    "notLinked": "Tvůj účet Last.fm není propojený. Propoj ho pomocí {command}.",
+    "unlinked": "Odpojeno: **{name}**. Bypass smazal jeho relaci Last.fm a přestal pro tebe zapisovat přehrávání. Chceš-li Bypass odebrat i na straně Last.fm, otevři stránku aplikací Last.fm.",
+    "statusOn": "Propojeno s **[{name}]({url})** · zapisování **zapnuto**",
+    "statusPaused": "Propojeno s **[{name}]({url})** · zapisování **pozastaveno** (zapni ho pomocí {command})",
+    "statusBroken": "Last.fm přestal přijímat Bypass pro **{name}** (přístup byl na Last.fm odebrán). Propoj ho znovu, aby se přehrávání zapisovala.",
+    "rules": "Dokud jsi v hlasovém kanálu s Bypass a nejsi ztlumen(a), song se na Last.fm zobrazí jako právě hraný a zapíše se, jakmile přehrání dosáhne poloviny délky nebo 4 minut. Songy kratší než 30 sekund a živé streamy se nikdy nezapisují.",
+    "scrobblingOn": "Zapisování je **zapnuto** pro **{name}**.",
+    "scrobblingOff": "Zapisování je **pozastaveno** pro **{name}**. Účet zůstává propojený; kdykoli ho můžeš znovu zapnout.",
+    "brokenNotice": "Last.fm přestal přijímat Bypass pro tvůj účet, takže se tvé songy nezapisují. Propoj ho znovu pomocí /lastfm link.",
+    "error": "Teď se nepodařilo spojit s tvým propojením Last.fm. Zkus to prosím za chvíli znovu."
+  },
+  "follow": {
+    "description": "Poslouchej společně: Bypass přehrává to, co ty na Spotify, ve tvém hlasovém kanálu",
+    "start": {
+      "description": "Poslouchej společně se svým Spotify v hlasovém kanálu"
+    },
+    "stop": {
+      "description": "Ukonči společný poslech"
+    },
+    "notInVoice": "Nejdřív se připoj k hlasovému kanálu a pak použij {command}.",
+    "noSpotify": "Nevidím žádný song na tvém Spotify. Pusť něco na Spotify a ujisti se, že je Spotify propojené s Discord a že máš zapnuté **Zobrazovat Spotify jako stav** (Uživatelská nastavení → Propojené účty), pak to zkus znovu.",
+    "started": "{bot} poslouchá společně s tvým Spotify v {channel}. Pozastav Spotify na 2 minuty, opusť kanál nebo použij {stop} a ukonči to.",
+    "startedNotice": "{bot} poslouchá společně se Spotify uživatele {user} v {channel}. Přidání hudby do fronty pomocí {play} to ukončí; {stop} to zastaví.",
+    "already": "{bot} už s tebou poslouchá společně.",
+    "busy": "Bypass už na tomto serveru poslouchá společně s uživatelem {user}. Najednou jen jeden společný poslech.",
+    "notFollowing": "Na tomto serveru se s nikým neposlouchá společně.",
+    "notYours": "Tento společný poslech může ukončit jen {user} nebo někdo, kdo smí hudbu zastavit.",
+    "stopped": "Společný poslech s uživatelem {user} ukončen.",
+    "cancelled": "Společný poslech byl ukončen, než mohl začít.",
+    "songFailed": "Nepodařilo se přehrát {song}: {reason}",
+    "unavailable": "Společný poslech tady není dostupný.",
+    "blocked": "{bot} je ve tvém hlasovém kanálu a nevidí aktivitu Spotify. Odpoj ho pomocí {leave} a pak zkus {command} znovu.",
+    "inviteFree": "Společný poslech na tomto serveru potřebuje {bots}: tyto boty vidí, co přehráváš na Spotify. Přidej jednoho a zkus to znovu.",
+    "askAdmin": "Společný poslech na tomto serveru potřebuje {bots}: tyto boty vidí, co přehráváš na Spotify. Požádej někoho se oprávněním Spravovat server, aby jednoho přidal.",
+    "noneFree": "Všichni boti, kteří umí společný poslech, jsou zaneprázdněni v jiném hlasovém kanálu. Zkus to znovu, až některý bude volný.",
+    "ended": {
+      "left": "{user} opustil(a) hlasový kanál, takže společný poslech skončil.",
+      "idle": "Spotify uživatele {user} bylo 2 minuty pozastaveno, takže společný poslech skončil.",
+      "takeover": "{by} přidal(a) hudbu do fronty, takže společný poslech s uživatelem {user} skončil.",
+      "refused": "Společný poslech s uživatelem {user} skončil: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Jak to znělo?",
+    "saveButton": "Uložit jako playlist serveru",
+    "thanksUp": "Díky! Rád(a) slyším, že to znělo dobře.",
+    "already": "Na tohle jsi už odpověděl(a). Díky!",
+    "modalTitle": "Co se pokazilo?",
+    "reasonLabel": "Co se pokazilo?",
+    "reasonPlaceholder": "Vyber nejbližší možnost",
+    "reasons": {
+      "sound": "Kvalita zvuku",
+      "notFound": "Nenašel jsem svůj song",
+      "cutOut": "Hudba přestala hrát nebo se přerušila",
+      "feature": "Chybí funkce",
+      "other": "Něco jiného"
+    },
+    "textLabel": "Co se stalo?",
+    "textDescription": "Nepovinné: song, co jsi čekal(a), cokoli, co pomůže.",
+    "textPlaceholder": "Napiš, kolik chceš.",
+    "playlistName": "Relace {date}",
+    "saved": "Uloženo {count} songů jako playlist serveru **{name}**. Kdykoli ho přehraješ pomocí {command}.",
+    "alreadySaved": "Tato relace je už uložena jako playlist serveru **{name}**. Přehraj ho pomocí {command}.",
+    "saveGone": "Tuto relaci už nejde uložit. Zatímco hraje hudba, {command} uloží frontu."
+  },
+  "checkin": {
+    "title": "Rychlá otázka",
+    "body": "Co bys v Bypass přidal(a) nebo změnil(a)?",
+    "hint": "Stačí jedno klepnutí. Lidé, kteří Bypass vyvíjejí, čtou každou odpověď.",
+    "weeklyHint": "Novinka: týdenní příspěvek Top 50 pro tvůj server, pomocí {command}.",
+    "suggestButton": "Navrhnout něco",
+    "downModalTitle": "Co by mohlo být lepší?",
+    "suggestModalTitle": "Navrhnout něco",
+    "suggestLabel": "Co bys přidal(a) nebo změnil(a)?",
+    "suggestPlaceholder": "Funkce, oprava, cokoli.",
+    "thanksUp": "Díky! Rád(a) slyším, že Bypass funguje dobře."
+  },
+  "weekly": {
+    "settingsDescription": "Každé pondělí posílat do kanálu Top 50 tohoto týdne v dané zemi",
+    "optionChannel": "Kanál pro týdenní příspěvek",
+    "optionCountry": "Země žebříčku (výchozí: jazyk serveru)",
+    "optionOff": "Vypnout týdenní příspěvek",
+    "title": "Top 50 tohoto týdne v {country}",
+    "more": "…a dalších {count}.",
+    "fullChart": "Celý žebříček s přehrávkami a pohybem: {link}",
+    "footer": "Každé pondělí. Správci serveru to změní pomocí {command}.",
+    "playButton": "Přehrát Top 50",
+    "guessButton": "Spustit kolo /guess",
+    "chartButton": "Celý žebříček",
+    "subscribed": "Každé pondělí Bypass pošle Top 50 tohoto týdne v {country} do kanálu {channel}.",
+    "status": "Každé pondělí: Top 50 tohoto týdne v {country}, posílané do kanálu {channel}. Vypneš to příkazem {command}.",
+    "notSubscribed": "Týdenní příspěvek zatím není nastaven. Vyber kanál pomocí {command}.",
+    "off": "Týdenní příspěvek Top 50 je vypnutý.",
+    "cantPost": "Nemůžu psát do kanálu {channel}. Dej mi tam oprávnění Zobrazit kanál, Odesílat zprávy a Vkládat odkazy a zkus to znovu."
+  },
+  "party": {
+    "description": "Poslouchejte spolu: váš hlasový kanál hlasuje o další písničce",
+    "vote": {
+      "description": "Otevřít hlasování o další písničce, nebo přidat písničku do otevřeného hlasování",
+      "optionSong": "Písnička do hlasování: hledání nebo odkaz"
+    },
+    "mode": {
+      "description": "Party režim: každá písnička otevře hlasování o další",
+      "optionEnabled": "Zapnout nebo vypnout party režim",
+      "optionLiveSeconds": "Jak dlouho zůstanou hlasování otevřená u živých streamů, v sekundách (30–600)",
+      "status": "Party režim je {state}. U živých streamů zůstanou hlasování otevřená {seconds} s.",
+      "stateOn": "zapnutý",
+      "stateOff": "vypnutý",
+      "on": "Party režim je zapnutý: každá písnička otevře hlasování o další, když poslouchají 2 nebo více lidí. U živých streamů zůstanou hlasování otevřená {seconds} s.",
+      "off": "Party režim je vypnutý. Kdokoli, kdo poslouchá, může hlasování stále otevřít tlačítkem 🗳️ nebo příkazem {command}.",
+      "saveFailed": "Party režim teď nelze uložit. Zkus to za chvilku znovu."
+    },
+    "title": "Hlasuj o další písničce",
+    "openedBy": "Otevřel {user}",
+    "partyMode": "Party režim",
+    "source": {
+      "queue": "ve frontě",
+      "related": "navrženo",
+      "nominated": "navrhl {user}"
+    },
+    "status": "Hlasy: {votes} · Poslouchá: {listeners} · Končí {time}",
+    "statusClosed": "Hlasy: {votes} · Poslouchá: {listeners}",
+    "rules": "Hlasovat mohou jen posluchači v kanálu {channel}. Jeden hlas na osobu: stiskni jinou písničku a hlas se změní.",
+    "nominateHint": "Chceš jinou písničku? {command} ji přidá do hlasování.",
+    "resultTitle": "Hlasování skončilo",
+    "winnerNext": "{title} hraje jako další",
+    "winnerNow": "{title} hraje právě teď",
+    "noVotes": "Nikdo nehlasoval: fronta pokračuje tak, jak byla.",
+    "cancelled": {
+      "stopped": "Hudba se zastavila, hlasování je zrušeno.",
+      "partyOff": "Party režim byl vypnut, hlasování je zrušeno.",
+      "restart": "Bypass se restartuje, hlasování je ukončeno.",
+      "songEnded": "Písnička skončila dřív, než se hlasování stihlo otevřít."
+    },
+    "voted": "Hlasoval jsi pro {title}.",
+    "changed": "Tvůj hlas je nyní pro {title}.",
+    "same": "Pro {title} jsi už hlasoval.",
+    "over": "Tohle hlasování je ukončeno.",
+    "joinToVote": "Hlasovat mohou jen posluchači v kanálu {channel}: nejdřív se k němu připoj.",
+    "alreadyOpen": "Hlasování je už otevřené: {link}",
+    "opening": "Hlasování se připravuje: za chvilku bude tady.",
+    "tooLate": "Tahle písnička je skoro u konce: otevři hlasování o další.",
+    "songEnded": "Písnička skončila dřív, než se hlasování stihlo otevřít.",
+    "looping": "Tahle písnička se opakuje, takže další nenásleduje žádná jiná. Vypni opakování, abys mohl hlasovat.",
+    "notEnough": "Není dost písniček na hlasování. Zařaď jich ještě pár, nebo jednu přidej do hlasování příkazem {command}.",
+    "ballotFull": "Hlasovací lístek je plný: hlasuj pro jednu z jeho {max} písniček.",
+    "onBallot": "{title} už je na hlasovacím lístku.",
+    "isPlaying": "{title} hraje právě teď: přidej do hlasování jinou písničku.",
+    "nominated": "{title} je na hlasovacím lístku, s tvým hlasem.",
+    "postFailed": "Hlasování nešlo odeslat. Zkontroluj, že můžu v tomto kanálu psát zprávy.",
+    "openedIn": "Hlasování otevřeno v kanálu {channel}.",
+    "panelButton": "Hlasovat o další",
+    "panelPick": "Vybráno hlasováním",
+    "helpHint": "🗳️ Posloucháte spolu? {command} nechá váš hlasový kanál hlasovat o další písničce"
+  },
+  "priorityQueue": {
+    "badge": "Priorita"
   }
 }

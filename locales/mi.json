@@ -137,7 +137,11 @@
     "joinToPlay": "Kāore anō koe i tētahi reo-rōnaki. Uru ki tētahi i roto i ngā meneti {minutes} e heke mai nei, ka tīmata au ki te purei.",
     "noResultsWordsHint": "Ngā mea ngātahi te ingoa o te kaiwaiata me te waiata, tērā pea, me te tuku mai rānei i tētahi hono YouTube, Spotify, SoundCloud, Apple Music, Deezer rānei.",
     "noResultsLinkHint": "Akene he tūmataiti, kua tangohia rānei tēnei hono, he pae hoki rānei e kore ai e taea e Bypass te whakatākaro. Ka mahi ngā hono mai i YouTube, Spotify, SoundCloud, Apple Music me Deezer, tērā pea, tuhia mai rānei te ingoa o te kaiwaiata me te waiata.",
-    "cantJoinHint": "Hei whakatika: whakatuwhera i ngā tautuhinga o te hongere reo → Whakaaetanga, tāpiri a Bypass (me tōna tūranga rānei), ka whakaae ki te Tirohia te Hongere, te Hono me te Kōrero. Me te hono rānei ki tētahi atu hongere reo, ka tono anō."
+    "cantJoinHint": "Hei whakatika: whakatuwhera i ngā tautuhinga o te hongere reo → Whakaaetanga, tāpiri a Bypass (me tōna tūranga rānei), ka whakaae ki te Tirohia te Hongere, te Hono me te Kōrero. Me te hono rānei ki tētahi atu hongere reo, ka tono anō.",
+    "queueFullRaise": "Ka taea e ngā kaiwhakahaere te whakanui i te tepu (ki te {max} waiata) mā te {command}.",
+    "queueFullFounder": "Ka taea e ngā Kaihanga te whakakī ki te {max} waiata.",
+    "queueFullPartial": "Kua tāpirihia {added} o {total} waiata: kua ki te rārangi ({max} waiata).",
+    "queueFullPartialRest": "Kua tāpirihia {added} waiata; kāore i uru te toenga: kua ki te rārangi ({max} waiata)."
   },
   "playlist": {
     "description": "Hopa a playlist da youtube",
@@ -463,7 +467,9 @@
       "nameOption": "Ingoa mō te kohinga",
       "descriptionOption": "Whakaahuatanga mō te kohinga",
       "exists": "Kei te tīari kē tētahi kohinga ko **{name}** te ingoa.",
-      "success": "✅ Kua waihangatia te kohinga **{name}**!"
+      "success": "✅ Kua waihangatia te kohinga **{name}**!",
+      "limitReachedMax": "Kua eke koe ki te tatū nui o ngā kohinga ({max}).",
+      "limitReachedFree": "Kei a koe {count} kohinga; me te kore Kaihanga ka taea e koe te pupuri tae atu ki {max}."
     },
     "delete": {
       "description": "Mukua tētahi kohinga",
@@ -558,7 +564,8 @@
       "success": "📥 E **{count}** ngā waiata i kawea mai i {source} ki **{name}**.",
       "skipped": "{count} i peke (kua hipa te tepe {max} waiata ia kohinga, kāore rānei e taea te pūrei).",
       "spotifyCap": "Ko ngā waiata 100 tuatahi anake o tētahi hono rārangi pūrei e tukuna ana e Spotify."
-    }
+    },
+    "limitFounder": "Ka taea e ngā Kaihanga te penapena tae atu ki {max}."
   },
   "endtime": {
     "description": "Tautuhia te tūranga mutunga o te ara o nāianei",
@@ -1138,7 +1145,9 @@
       "title": "Ngā painga premium",
       "intro": "E {spots} noa iho ngā tūranga Founder, ā, kua raka te utu.",
       "freeName": "Kore Utu — {price}",
-      "founderName": "Founder / Kaiwhakamātau Beta — {price}/marama"
+      "founderName": "Founder / Kaiwhakamātau Beta — {price}/marama",
+      "freeList": "Oro 128kbps\nRārangi tae atu ki {queue} waiata\n{playlists} rārangi waiata kua penapenahia, tae atu ki {songs} waiata ia\nPaituhi oro, kupu waiata, autoplay me te reo irirangi\nWhakamātautau AI DJ: 3 tono ia rā ia tūmau\n",
+      "founderList": "Oro 256kbps\nAhuatanga 24/7\nRārangi tōtika: tae atu ki te 10 o ōu waiata ia wā ka neke i mua i ngā waiata e tatari ana a ētahi atu kaiwhai\nRārangi tae atu ki {queue} waiata (i ngā tūmau e {defaultQueue} te tepu, neke atu rānei)\nTae atu ki {playlists} rārangi waiata kua penapenahia, tae atu ki {songs} waiata ia\nKāore he tepu roa o te waiata\nAI DJ: 50 rārangi waiata, reo irirangi rānei ia rā ia tūmau, me te reo irirangi AI roa ake\nTūranga Kaihanga me te tautoko tika"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Pōti mō ngā Āhuatanga",
       "founder_role": "Tūranga Founder",
       "direct_support": "Tautoko Tōtika",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Rārangi Nui Ake",
+      "more_playlists": "He Rārangi Waiata Penapena Atu"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "i tiaki i te rārangi hei rārangi waiata tūmau {name}",
       "delete": "i muku i te rārangi waiata tūmau {name}",
       "import": "i kawemai i te rārangi waiata tūmau {name}"
-    }
+    },
+    "limitReachedMax": "Kua eke tēnei tūmau ki te tatū nui o ngā rārangi waiata ({max}). Mukua tētahi i mua.",
+    "limitReachedFree": "Kei tēnei tūmau {count} rārangi waiata; ko ngā mema kāore he Kaihanga ka taea te hanga tae atu ki {max}."
   },
   "library": {
     "description": "Ō ake rārangi waiata Spotify me YouTube, me ō waiata e paingia ana",
@@ -2644,5 +2657,183 @@
     "off": "Whakakore ngā akoranga",
     "offDone": "Kua whakakorea ngā akoranga mō tēnei kāhui. Whakahokia mai ki {command}.",
     "offNoPermission": "Ko ngā mema whai whakaaetanga Whakahaere Kāhui anake ka taea te whakakore ngā akoranga."
+  },
+  "lastfm": {
+    "description": "Tuhia ngā waiata e whakarongo ana koe ki Bypass ki tāu Last.fm",
+    "link": {
+      "description": "Hono i tāu kaute Last.fm ki te paetukutuku Bypass"
+    },
+    "unlink": {
+      "description": "Wetekina tāu kaute Last.fm me te whakamutu i te tuhi waiata"
+    },
+    "status": {
+      "description": "Kitea ko tēhea kaute Last.fm kua hononga, me te tuhi waiata rānei"
+    },
+    "scrobbling": {
+      "description": "Huri te tuhi waiata ki runga, ki raro rānei me te kore e wetekina"
+    },
+    "enabledOption": "Ki runga hei tuhi, ki raro hei whakatārewa i te tuhi",
+    "linkButton": "Hono Last.fm",
+    "relinkButton": "Hono anō",
+    "appsButton": "Taupānga Last.fm",
+    "linkPrompt": "Whakatuwhera te paetukutuku Bypass hei hono i tāu kaute Last.fm. Ka takiuru koe ki Discord i reira, ka whakaae ki Bypass ki Last.fm.",
+    "alreadyLinked": "Kei te hono koe ki **[{name}]({url})**. Hei whakamahi i tētahi atu kaute Last.fm, hono anō, ka whakaae ki taua kaute ki Last.fm.",
+    "notLinked": "Kāore i hononga tāu kaute Last.fm. Whakamahia te {command} hei hono.",
+    "unlinked": "Kua wetekina **{name}**. Kua mukua e Bypass tana wāhanga Last.fm, kua mutu te tuhi waiata mōu. Hei tango i Bypass i te taha o Last.fm, tūwhera te whārangi taupānga Last.fm.",
+    "statusOn": "Kei te hono ki **[{name}]({url})** · tuhi waiata **ki runga**",
+    "statusPaused": "Kei te hono ki **[{name}]({url})** · tuhi waiata **kua tārewa** (huri ki runga mā te {command})",
+    "statusBroken": "Kua mutu te whakaae a Last.fm ki Bypass mō **{name}** (kua tangohia te urunga i Last.fm). Hono anō hei tuhi waiata.",
+    "rules": "Ina kei te rōpū oro koe me Bypass, kāore e whakahemo ana, ka whakaatu te waiata i Last.fm hei e tākaro ana, ka tuhia ina kua tākaro te haurua, te 4 meneti rānei. Ka kore e tuhia ngā waiata i raro i te 30 hēkona me ngā whakapāho ora.",
+    "scrobblingOn": "Kei **runga** te tuhi waiata mō **{name}**.",
+    "scrobblingOff": "Kua **tārewa** te tuhi waiata mō **{name}**. Kei te hononga tonu tāu kaute; huri ki runga ā tērā wā.",
+    "brokenNotice": "Kua mutu te whakaae a Last.fm ki Bypass mō tāu kaute, nō reira kāore ō waiata e tuhia ana. Whakamahia te /lastfm link hei hono anō.",
+    "error": "Kāore e taea te whakapā ki tāu hononga Last.fm i tēnei wā. Whakamātau anō i muri iti."
+  },
+  "follow": {
+    "description": "Whakarongo tahi: ka tākaro a Bypass i tāu e tākaro ana ki Spotify, i tōu rōpū oro",
+    "start": {
+      "description": "Whakarongo tahi ki tāu Spotify i tōu rōpū oro"
+    },
+    "stop": {
+      "description": "Whakamutu te whakarongo tahi"
+    },
+    "notInVoice": "Tomo ki tētahi rōpū oro i mua, ka whakamahi i te {command}.",
+    "noSpotify": "Kāore e kitea e au tētahi waiata i tōu Spotify. Tākaro i tētahi mea ki Spotify, whakarite kua hono a Spotify ki Discord me **Whakaatu Spotify hei tōku āhuatanga** kua huri ki runga (Ngā Tautuhinga Kaiwhakamahi → Hononga), ka whakamātau anō.",
+    "started": "Kei te whakarongo tahi a {bot} ki tāu Spotify i {channel}. Pākaura i te Spotify mō 2 meneti, wehe i te rōpū, te whakamahi rānei i te {stop} hei whakamutu.",
+    "startedNotice": "Kei te whakarongo tahi a {bot} ki te Spotify a {user} i {channel}. Ka mutu mā te rārangi waiata me te {play}; ka whakamutu te {stop}.",
+    "already": "Kei te whakarongo tahi kē a {bot} ki a koe.",
+    "busy": "Kei te whakarongo tahi kē a Bypass ki a {user} i tēnei tūmau. Kotahi whakarongo tahi i te wā.",
+    "notFollowing": "Kāore he tangata e whakarongo tahi ana i tēnei tūmau.",
+    "notYours": "Ko {user} anake, ko tētahi e whakaaetia ana te whakamutu i te waiata, ka taea te whakamutu i tēnei whakarongo tahi.",
+    "stopped": "Kua mutu te whakarongo tahi ki a {user}.",
+    "cancelled": "Kua mutu te whakarongo tahi i mua i te timatanga.",
+    "songFailed": "Kāore i taea te tākaro i {song}: {reason}",
+    "unavailable": "Kāore e wātea te whakarongo tahi i konei.",
+    "blocked": "Kei tōu rōpū oro a {bot} kāore e kite ana i ngā mahi Spotify. Whakawehea mā te {leave}, ka whakamātau anō i te {command}.",
+    "inviteFree": "Me whai {bots} i tēnei tūmau mō te whakarongo tahi: ka kite aua pōti i tāu e tākaro ana ki Spotify. Tāpirihia tētahi, ka whakamātau anō.",
+    "askAdmin": "Me whai {bots} i tēnei tūmau mō te whakarongo tahi: ka kite aua pōti i tāu e tākaro ana ki Spotify. Tonohia tētahi kaiwhakahaere kia tāpirihia tētahi.",
+    "noneFree": "Kei te mahi kē ngā pōti katoa ka taea te whakarongo tahi i tētahi atu rōpū oro. Whakamātau anō ina wātea tētahi.",
+    "ended": {
+      "left": "Kua wehe atu a {user} i te rōpū oro, nō reira kua mutu te whakarongo tahi.",
+      "idle": "Kua pākaurahia te Spotify a {user} mō 2 meneti, nō reira kua mutu te whakarongo tahi.",
+      "takeover": "Kua rārangitia e {by} he waiata, nō reira kua mutu te whakarongo tahi ki a {user}.",
+      "refused": "Kua mutu te whakarongo tahi ki a {user}: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "He pēhea te oro?",
+    "saveButton": "Penapena hei rārangi waiata tūmau",
+    "thanksUp": "Kia ora! Ka pai te oro.",
+    "already": "Kua whakautu kē koe ki tēnei. Kia ora!",
+    "modalTitle": "He aha te hē?",
+    "reasonLabel": "He aha te hē?",
+    "reasonPlaceholder": "Kōwhiria te tino tata",
+    "reasons": {
+      "sound": "Kounga oro",
+      "notFound": "Kāore i kitea taku waiata",
+      "cutOut": "I motu, i mutu rānei te waiata",
+      "feature": "He āhuatanga kei ngaro",
+      "other": "Tētahi atu mea"
+    },
+    "textLabel": "He aha i pā mai?",
+    "textDescription": "Kōwhiri: te waiata, te mea i tūmanakohia e koe, aha atu e āwhina ana.",
+    "textPlaceholder": "Tuhia he aha te nui e pai ana ki a koe.",
+    "playlistName": "Huihuinga {date}",
+    "saved": "Kua penapenahia {count} waiata hei rārangi waiata tūmau **{name}**. Tākaro anō ināianei mā te {command}.",
+    "alreadySaved": "Kua penapenahia kē tēnei huihuinga hei rārangi waiata tūmau **{name}**. Tākarohia mā te {command}.",
+    "saveGone": "Kāore e taea te penapena i tēnei huihuinga i tēnei wā. Ina tākaro ana te waiata, ka penapena te {command} i te rārangi."
+  },
+  "checkin": {
+    "title": "Pātai iti",
+    "body": "He aha tāu e tāpiri, e whakarerekē ai i Bypass?",
+    "hint": "He pai kotahi pātene. Ka pānui ngā kaihanga o Bypass i ngā whakautu katoa.",
+    "weeklyHint": "Hou: he pānui Top 50 ia wiki mō tōu tūmau, me te {command}.",
+    "suggestButton": "Tūtohu tētahi mea",
+    "downModalTitle": "He aha ka pai ake?",
+    "suggestModalTitle": "Tūtohu tētahi mea",
+    "suggestLabel": "He aha tāu e tāpiri, e whakarerekē ai?",
+    "suggestPlaceholder": "Tētahi āhuatanga, tētahi whakatika, tētahi mea atu.",
+    "thanksUp": "Kia ora! Ka pai kia mahi a Bypass mōu."
+  },
+  "weekly": {
+    "settingsDescription": "Tukuna te Top 50 o tēnei wiki o tētahi whenua ki tētahi kanara ia Mane",
+    "optionChannel": "Kanara mō te pānui wiki",
+    "optionCountry": "Whenua o te tūtohi (taunoa: te reo o te tūmau)",
+    "optionOff": "Whakakore te pānui wiki",
+    "title": "Ngā waiata 50 o tēnei wiki i {country}",
+    "more": "…me {count} atu anō.",
+    "fullChart": "Tātaki katoa me ngā whakarongo me te nekehanga: {link}",
+    "footer": "Ia Mane. Ka whakarerekē ngā kaiwhakahaere o te kāinga mā {command}.",
+    "playButton": "Whakatangihia ngā Top 50",
+    "guessButton": "Tīmata he tākaro /guess",
+    "chartButton": "Tātaki katoa",
+    "subscribed": "Ia Mane, ka tuku a Bypass i ngā Top 50 o tēnei wiki i {country} ki {channel}.",
+    "status": "Ia Mane: ngā Top 50 o tēnei wiki i {country}, kua tukuna ki {channel}. Whakakorea mā {command}.",
+    "notSubscribed": "Kāore anō he tuku wiki. Kōwhiria he kōwaha mā {command}.",
+    "off": "Kua whakakorea te tuku wiki o ngā Top 50.",
+    "cantPost": "Kāore e taea e au te tuku ki {channel}. Homai ki ahau te View Channel, Send Messages me Embed Links i reira, ka ngana anō."
+  },
+  "party": {
+    "description": "Whakarongo tahi: ka pōti tō kōwaha oro mō te waiata e whai ake nei",
+    "vote": {
+      "description": "Whakatuwhera he pōti mō te waiata e whai ake nei, neke rānei he waiata ki te pōti kua tuwhera",
+      "optionSong": "He waiata mō te pōtitanga: rapua, hono rānei"
+    },
+    "mode": {
+      "description": "Mōde pāti: ka whakatuwhera pōti mō te waiata e whai ake nei i ia waiata",
+      "optionEnabled": "Whakahohe, whakakore rānei i te mōde pāti",
+      "optionLiveSeconds": "Te roa o te tuwhera o ngā pōti i ngā whakaahuatanga ora, ki ngā hēkona (30-600)",
+      "status": "Kei te {state} te mōde pāti. I ngā whakaahuatanga ora, ka tuwhera ngā pōti mō {seconds} s.",
+      "stateOn": "kei te whakahohe",
+      "stateOff": "kei te whakakorea",
+      "on": "Kei te whakahohe te mōde pāti: ka whakatuwhera pōti mō te waiata e whai ake nei i ia waiata i te wā e 2 neke atu ngā tangata e whakarongo ana. I ngā whakaahuatanga ora, ka tuwhera ngā pōti mō {seconds} s.",
+      "off": "Kua whakakorea te mōde pāti. Ka taea tonu e te tangata whakarongo te whakatuwhera pōti mā te pātene 🗳️ me {command}.",
+      "saveFailed": "Kāore i taea te tiaki i te mōde pāti i tēnei wā. Whakamātauria anō i muri iti."
+    },
+    "title": "Pōti mō te waiata e whai ake nei",
+    "openedBy": "Nā {user} i whakatuwhera",
+    "partyMode": "Mōde pāti",
+    "source": {
+      "queue": "kua whakarārangitia",
+      "related": "kua tūtohua",
+      "nominated": "nā {user} i tohu"
+    },
+    "status": "Pōti: {votes} · Whakarongo: {listeners} · Ka kati {time}",
+    "statusClosed": "Pōti: {votes} · Whakarongo: {listeners}",
+    "rules": "Ko ngā kaiwhakarongo i {channel} anake ka taea te pōti. Kotahi pōti ia tangata: pāwhiria tētahi atu waiata hei whakarerekē.",
+    "nominateHint": "E hiahia ana koe ki tētahi atu waiata? Ko {command} hei whakauru i a ia ki te pōti.",
+    "resultTitle": "Kua oti te pōti",
+    "winnerNext": "Ka whakatangihia a {title} i muri mai",
+    "winnerNow": "Kei te whakatangihia a {title} i tēnei wā",
+    "noVotes": "Kāore i pōti tangata: ka haere tonu te whārangi waiata pērā i mua.",
+    "cancelled": {
+      "stopped": "Kua mutu te waiata, nō reira kua whakakorea te pōti.",
+      "partyOff": "Kua whakakorea te mōde pāti, nō reira kua whakakorea te pōti.",
+      "restart": "Kei te whakaoho anō a Bypass, nō reira kua kati te pōti.",
+      "songEnded": "Kua mutu te waiata i mua i te whakatuwheratanga o te pōti."
+    },
+    "voted": "Kua pōti koe mō {title}.",
+    "changed": "Kei te {title} tō pōti inaianei.",
+    "same": "Kua pōti kē koe mō {title}.",
+    "over": "Kua oti tēnei pōti.",
+    "joinToVote": "Ko ngā kaiwhakarongo i {channel} anake ka taea te pōti: uru atu tuatahi.",
+    "alreadyOpen": "Kua tuwhera kē tētahi pōti: {link}",
+    "opening": "Kei te whakaritea tētahi pōti: ka tae mai ki konei i roto i tētahi wā poto.",
+    "tooLate": "Kua tata oti tēnei waiata: whakatuwhera pōti mō te waiata e whai ake nei.",
+    "songEnded": "Kua mutu te waiata i mua i te whakatuwheratanga o te pōti.",
+    "looping": "Kei te whakahoki tonu tēnei waiata, nō reira kāore he waiata e whai ake nei. Whakakorea te takahuri kia pōti ai.",
+    "notEnough": "Kāore he waiata nui hei pōti. Whakarārangitia tetahi atu e rua, neke rānei tētahi ki te pōti mā {command}.",
+    "ballotFull": "Kua kī te pōti: pōtia tētahi o ōna waiata {max}.",
+    "onBallot": "Kei te pōti kē a {title}.",
+    "isPlaying": "Kei te whakatangihia a {title} i tēnei wā: whakauru tētahi atu waiata ki te pōti.",
+    "nominated": "Kei te pōti a {title}, me tō pōti.",
+    "postFailed": "Kāore i taea te tuku i te pōti. Tirohia mēnā ka taea e au te tuku karere ki tēnei kōwaha.",
+    "openedIn": "Kua tuwhera te pōti i {channel}.",
+    "panelButton": "Pōti mō te whai ake",
+    "panelPick": "I kowhiria mā te pōti",
+    "helpHint": "🗳️ Whakarongo tahi ana? Ko {command} ka taea ai e tō kōwaha oro te pōti mō te waiata e whai ake nei"
+  },
+  "priorityQueue": {
+    "badge": "Whakaraupapa"
   }
 }

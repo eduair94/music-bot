@@ -137,7 +137,11 @@
     "joinToPlay": "你还没有加入语音频道。请在接下来的 {minutes} 分钟内加入，我就会开始播放。",
     "noResultsWordsHint": "可以试试同时输入歌手和歌名，或者粘贴 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的链接。",
     "noResultsLinkHint": "这个链接可能是私密的、已被删除，或者来自 Bypass 无法播放的网站。来自 YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 的链接都可以用，也可以直接输入歌手和歌名。",
-    "cantJoinHint": "解决方法：打开语音频道的设置 → 权限，添加 Bypass（或其身份组），并允许“查看频道”、“连接”和“说话”。或者加入其他语音频道后再试一次。"
+    "cantJoinHint": "解决方法：打开语音频道的设置 → 权限，添加 Bypass（或其身份组），并允许“查看频道”、“连接”和“说话”。或者加入其他语音频道后再试一次。",
+    "queueFullRaise": "管理员可以用 {command} 把上限提高（最多 {max} 首歌）。",
+    "queueFullFounder": "Founder 可以把队列加到 {max} 首歌。",
+    "queueFullPartial": "已添加 {total} 首中的 {added} 首：队列已满（{max} 首歌）。",
+    "queueFullPartialRest": "已添加 {added} 首歌；其余的放不下：队列已满（{max} 首歌）。"
   },
   "playlist": {
     "description": "播放 YouTube 的播放清单",
@@ -463,7 +467,9 @@
       "nameOption": "收藏名称",
       "descriptionOption": "收藏描述",
       "exists": "名为 **{name}** 的收藏已存在。",
-      "success": "✅ 已创建收藏 **{name}**！"
+      "success": "✅ 已创建收藏 **{name}**！",
+      "limitReachedMax": "你已达到收藏集的上限（{max} 个）。",
+      "limitReachedFree": "你已有 {count} 个收藏集；没有 Founder 的话最多可保留 {max} 个。"
     },
     "delete": {
       "description": "删除收藏",
@@ -558,7 +564,8 @@
       "success": "📥 已从 {source} 导入 **{count}** 首曲目到 **{name}**。",
       "skipped": "已跳过 {count} 首（超出每个收藏集 {max} 首的上限，或无法播放）。",
       "spotifyCap": "Spotify 的歌单链接只提供前 100 首歌。"
-    }
+    },
+    "limitFounder": "Founder 最多可以保存 {max} 个。"
   },
   "endtime": {
     "description": "设置当前曲目的结束位置",
@@ -1138,7 +1145,9 @@
       "title": "高级版福利",
       "intro": "Founder 名额仅限 {spots} 个，价格永久锁定。",
       "freeName": "免费 — {price}",
-      "founderName": "Founder / 测试员 — {price}/月"
+      "founderName": "Founder / 测试员 — {price}/月",
+      "freeList": "128kbps 音频\n队列最多 {queue} 首歌\n{playlists} 个已保存的播放列表，每个最多 {songs} 首歌\n音频特效、歌词、自动播放和电台\nAI DJ 试用：每个服务器每天 3 次请求",
+      "founderList": "256kbps 音频\n24/7 模式\n优先队列：你的歌曲每次最多 10 首会排在其他听众等待的歌曲之前\n队列最多 {queue} 首歌（适用于上限为 {defaultQueue} 首或以上的服务器）\n最多 {playlists} 个已保存的播放列表，每个最多 {songs} 首歌\n没有歌曲时长限制\nAI DJ：每个服务器每天 50 个播放列表或电台，AI 电台时长更长\nFounder 身份组和专属支持"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "投票决定新功能",
       "founder_role": "Founder 身份组",
       "direct_support": "专属支持",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "更大的队列",
+      "more_playlists": "更多已保存的播放列表"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "将队列保存为服务器歌单 {name}",
       "delete": "删除了服务器歌单 {name}",
       "import": "导入了服务器歌单 {name}"
-    }
+    },
+    "limitReachedMax": "此服务器已达到播放列表上限（{max} 个）。请先删除一个。",
+    "limitReachedFree": "此服务器有 {count} 个播放列表；没有 Founder 的成员最多可创建 {max} 个。"
   },
   "library": {
     "description": "你自己的 Spotify 和 YouTube 歌单及喜欢的歌曲",
@@ -2644,5 +2657,182 @@
     "off": "关闭小贴士",
     "offDone": "本服务器已关闭小贴士。如需重新开启，请使用 {command}。",
     "offNoPermission": "只有拥有“管理服务器”权限的成员才能关闭小贴士。"
+  },
+  "lastfm": {
+    "description": "将你在 Bypass 中听的歌曲同步到你的 Last.fm",
+    "link": {
+      "description": "在 Bypass 网站上关联你的 Last.fm 账号"
+    },
+    "unlink": {
+      "description": "解除 Last.fm 账号关联并停止同步"
+    },
+    "status": {
+      "description": "查看已关联的 Last.fm 账号及是否在同步"
+    },
+    "scrobbling": {
+      "description": "开启或关闭同步，无需解除关联"
+    },
+    "enabledOption": "开启以同步，关闭以暂停同步",
+    "linkButton": "关联 Last.fm",
+    "relinkButton": "重新关联",
+    "appsButton": "Last.fm 应用程序",
+    "linkPrompt": "打开 Bypass 网站以关联你的 Last.fm 账号。你将在那里用 Discord 登录，然后在 Last.fm 上批准 Bypass。",
+    "alreadyLinked": "你已关联 **[{name}]({url})**。如要使用其他 Last.fm 账号，请重新关联并在 Last.fm 上批准该账号。",
+    "notLinked": "你的 Last.fm 账号尚未关联。使用 {command} 进行关联。",
+    "unlinked": "已解除 **{name}** 的关联。Bypass 已删除其 Last.fm 会话并停止为你同步。如需在 Last.fm 端也移除 Bypass，请打开 Last.fm 的应用程序页面。",
+    "statusOn": "已关联 **[{name}]({url})** · 同步 **已开启**",
+    "statusPaused": "已关联 **[{name}]({url})** · 同步 **已暂停**（使用 {command} 开启）",
+    "statusBroken": "Last.fm 已停止接受 **{name}** 的 Bypass 访问（Last.fm 上的权限已被移除）。请重新关联以恢复同步。",
+    "rules": "当你与 Bypass 在语音频道中且未被关闭收听时，歌曲会在 Last.fm 上显示为正在播放，并在播放达到一半或 4 分钟后同步。时长不足 30 秒的歌曲和直播流永远不会被同步。",
+    "scrobblingOn": "**{name}** 的同步 **已开启**。",
+    "scrobblingOff": "**{name}** 的同步 **已暂停**。你的账号仍保持关联；随时可以重新开启。",
+    "brokenNotice": "Last.fm 已停止接受你账号的 Bypass 访问，因此你的歌曲未被同步。请使用 /lastfm link 重新关联。",
+    "error": "暂时无法连接到你的 Last.fm 关联。请稍后再试。"
+  },
+  "follow": {
+    "description": "一起听：Bypass 会在你的语音频道中播放你在 Spotify 上播放的内容",
+    "start": {
+      "description": "在语音频道中跟随你的 Spotify 一起播放"
+    },
+    "stop": {
+      "description": "停止一起听"
+    },
+    "notInVoice": "请先加入语音频道，然后使用 {command}。",
+    "noSpotify": "我看不到你的 Spotify 上有歌曲。请在 Spotify 上播放一首歌，并确保 Spotify 已连接到 Discord，且已开启 **将 Spotify 显示为状态**（用户设置 → 连接），然后再试一次。",
+    "started": "{bot} 正在 {channel} 中跟随你的 Spotify 一起听。暂停 Spotify 2 分钟、离开频道或使用 {stop} 即可结束。",
+    "already": "{bot} 已经在和你一起听了。",
+    "busy": "Bypass 已在本服务器中与 {user} 一起听。同一时间只能进行一个一起听。",
+    "notFollowing": "本服务器中没有人正在一起听。",
+    "notYours": "只有 {user} 或被允许停止音乐的人可以结束这次一起听。",
+    "stopped": "已停止与 {user} 一起听。",
+    "cancelled": "一起听在开始前已停止。",
+    "songFailed": "无法播放 {song}：{reason}",
+    "unavailable": "这里无法使用一起听。",
+    "blocked": "{bot} 在你的语音频道中，无法查看 Spotify 活动。请使用 {leave} 将其断开，然后再试一次 {command}。",
+    "inviteFree": "一起听需要本服务器中的 {bots}：这些机器人可以看到你在 Spotify 上播放的内容。请添加一个，然后再试一次。",
+    "askAdmin": "一起听需要本服务器中的 {bots}：这些机器人可以看到你在 Spotify 上播放的内容。请让拥有“管理服务器”权限的人添加一个。",
+    "noneFree": "所有可以一起听的机器人都在其他语音频道中忙碌。有空闲时再试一次。",
+    "ended": {
+      "left": "{user} 离开了语音频道，因此一起听已停止。",
+      "idle": "{user} 的 Spotify 已暂停 2 分钟，因此一起听已停止。",
+      "takeover": "{by} 点播了音乐，因此与 {user} 的一起听已停止。",
+      "refused": "与 {user} 的一起听已停止：{reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "听起来怎么样？",
+    "saveButton": "保存为服务器播放列表",
+    "thanksUp": "谢谢！很高兴听起来不错。",
+    "already": "你已经回复过这次了。谢谢！",
+    "modalTitle": "哪里出了问题？",
+    "reasonLabel": "哪里出了问题？",
+    "reasonPlaceholder": "选择最接近的一项",
+    "reasons": {
+      "sound": "音质",
+      "notFound": "找不到我的歌",
+      "cutOut": "音乐中断或停止",
+      "feature": "缺少某个功能",
+      "other": "其他问题"
+    },
+    "textLabel": "发生了什么？",
+    "textDescription": "可选：歌曲、你的预期，或任何有帮助的信息。",
+    "textPlaceholder": "想写多少就写多少。",
+    "playlistName": "会话 {date}",
+    "saved": "已将 {count} 首歌保存为服务器播放列表 **{name}**。随时可用 {command} 再次播放。",
+    "alreadySaved": "此会话已保存为服务器播放列表 **{name}**。用 {command} 播放它。",
+    "saveGone": "此会话已无法保存。播放音乐时，{command} 可保存队列。"
+  },
+  "checkin": {
+    "title": "简短问题",
+    "body": "你希望在 Bypass 中增加或改进什么？",
+    "hint": "点一下就够了。打造 Bypass 的人会阅读每一条回复。",
+    "weeklyHint": "新功能：使用 {command} 为你的服务器发布每周 Top 50 帖子。",
+    "suggestButton": "提建议",
+    "downModalTitle": "什么可以更好？",
+    "suggestModalTitle": "提建议",
+    "suggestLabel": "你希望增加或改变什么？",
+    "suggestPlaceholder": "一个功能、一个修复，任何内容都可以。",
+    "thanksUp": "谢谢！很高兴 Bypass 对你有用。"
+  },
+  "weekly": {
+    "settingsDescription": "每周一在频道中发布某个国家本周的 Top 50 榜单",
+    "optionChannel": "每周榜单发布的频道",
+    "optionCountry": "榜单所属国家（默认：服务器的语言）",
+    "optionOff": "关闭每周榜单发布",
+    "title": "{country}本周 Top 50",
+    "more": "……还有 {count} 首。",
+    "fullChart": "完整榜单，含播放量和排名变化：{link}",
+    "footer": "每周一发布。服务器管理员可用 {command} 修改。",
+    "playButton": "播放 Top 50",
+    "guessButton": "开始 /guess 猜歌",
+    "chartButton": "完整榜单",
+    "subscribed": "每周一，Bypass 会把{country}本周 Top 50 发布到 {channel}。",
+    "status": "每周一：{country}本周 Top 50 将发布到 {channel}。用 {command} 可关闭。",
+    "notSubscribed": "还没有每周榜单推送。用 {command} 选择一个频道吧。",
+    "off": "每周 Top 50 推送已关闭。",
+    "cantPost": "我无法在 {channel} 发消息。请给我该频道的“查看频道”、“发送消息”和“嵌入链接”权限，然后再试一次。"
+  },
+  "party": {
+    "description": "一起听歌：你的语音频道投票决定下一首",
+    "vote": {
+      "description": "为下一首歌发起投票，或把歌曲加入正在进行的投票",
+      "optionSong": "投票候选歌曲：搜索或链接"
+    },
+    "mode": {
+      "description": "派对模式：每首歌结束后都会发起下一首的投票",
+      "optionEnabled": "开启或关闭派对模式",
+      "optionLiveSeconds": "直播投票保持开放的时间，单位秒（30-600）",
+      "status": "派对模式：{state}。直播时投票将保持开放 {seconds} 秒。",
+      "stateOn": "已开启",
+      "stateOff": "已关闭",
+      "on": "派对模式已开启：当有 2 人或以上在听时，每首歌都会发起下一首的投票。直播时投票将保持开放 {seconds} 秒。",
+      "off": "派对模式已关闭。收听的人仍可点击 🗳️ 按钮或使用 {command} 发起投票。",
+      "saveFailed": "暂时无法保存派对模式设置，请稍后再试。"
+    },
+    "title": "投票决定下一首",
+    "openedBy": "由 {user} 发起",
+    "partyMode": "派对模式",
+    "source": {
+      "queue": "已排队",
+      "related": "推荐",
+      "nominated": "由 {user} 提名"
+    },
+    "status": "票数：{votes} · 收听人数：{listeners} · {time} 截止",
+    "statusClosed": "票数：{votes} · 收听人数：{listeners}",
+    "rules": "只有 {channel} 中的收听者可以投票。每人一票：点击其他歌曲即可更改。",
+    "nominateHint": "想加别的歌？用 {command} 把它加入投票。",
+    "resultTitle": "投票结果出来啦",
+    "winnerNext": "{title} 将作为下一首播放",
+    "winnerNow": "正在播放 {title}",
+    "noVotes": "没有人投票：队列按原样继续播放。",
+    "cancelled": {
+      "stopped": "音乐已停止，投票已取消。",
+      "partyOff": "派对模式已关闭，投票已取消。",
+      "restart": "Bypass 正在重启，投票已关闭。",
+      "songEnded": "投票开始前这首歌已经播完了。"
+    },
+    "voted": "你已为 {title} 投票。",
+    "changed": "你的投票已改为 {title}。",
+    "same": "你已经为 {title} 投过票了。",
+    "over": "本次投票已结束。",
+    "joinToVote": "只有 {channel} 中的收听者可以投票：请先加入该频道。",
+    "alreadyOpen": "投票已经开始：{link}",
+    "opening": "投票正在准备中，马上就会出现在这里。",
+    "tooLate": "这首歌快播完了：请为下一首发起投票。",
+    "songEnded": "投票开始前这首歌已经播完了。",
+    "looping": "这首歌在单曲循环，因此后面不会有其他歌曲。关闭循环后才能投票。",
+    "notEnough": "可投票的歌曲不够。再排几首歌，或用 {command} 把一首加入投票。",
+    "ballotFull": "投票已满：请从其中的 {max} 首歌里选一首投票。",
+    "onBallot": "{title} 已在投票中。",
+    "isPlaying": "正在播放 {title}：请加入其他歌曲到投票中。",
+    "nominated": "{title} 已加入投票，并计入你的一票。",
+    "postFailed": "无法发布投票。请检查我是否有权在此频道发送消息。",
+    "openedIn": "投票已在 {channel} 开始。",
+    "panelButton": "投票点歌",
+    "panelPick": "投票选出",
+    "helpHint": "🗳️ 一起听歌？用 {command} 让你的语音频道投票决定下一首"
+  },
+  "priorityQueue": {
+    "badge": "优先"
   }
 }

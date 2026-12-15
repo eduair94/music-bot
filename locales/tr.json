@@ -137,7 +137,11 @@
     "joinToPlay": "Henüz bir ses kanalında değilsin. Önümüzdeki {minutes} dakika içinde birine katıl, ben de çalmaya başlayayım.",
     "noResultsWordsHint": "Sanatçı adını ve şarkı adını birlikte deneyin ya da bir YouTube, Spotify, SoundCloud, Apple Music veya Deezer bağlantısı yapıştırın.",
     "noResultsLinkHint": "Bu bağlantı özel, kaldırılmış olabilir ya da Bypass'ın oynatamadığı bir siteden geliyor olabilir. YouTube, Spotify, SoundCloud, Apple Music ve Deezer bağlantıları çalışır; ya da sanatçı adını ve şarkı adını yazın.",
-    "cantJoinHint": "Çözmek için: ses kanalının ayarlarını aç → İzinler, Bypass'ı (veya rolünü) ekle ve Kanalı Görüntüle, Bağlan ve Konuş iznlerini ver. Ya da başka bir ses kanalına katıl ve tekrar dene."
+    "cantJoinHint": "Çözmek için: ses kanalının ayarlarını aç → İzinler, Bypass'ı (veya rolünü) ekle ve Kanalı Görüntüle, Bağlan ve Konuş iznlerini ver. Ya da başka bir ses kanalına katıl ve tekrar dene.",
+    "queueFullRaise": "Yöneticiler {command} ile limiti artırabilir (en fazla {max} şarkıya kadar).",
+    "queueFullFounder": "Founder'lar kuyruğu {max} şarkıya kadar doldurabilir.",
+    "queueFullPartial": "{total} şarkıdan {added} tanesi eklendi: kuyruk dolu ({max} şarkı).",
+    "queueFullPartialRest": "{added} şarkı eklendi; geri kalanı sığmadı: kuyruk dolu ({max} şarkı)."
   },
   "playlist": {
     "description": "Youtubeden bir çalma listesi oynat",
@@ -463,7 +467,9 @@
       "nameOption": "Koleksiyonun adı",
       "descriptionOption": "Koleksiyonun açıklaması",
       "exists": "**{name}** adında bir koleksiyon zaten var.",
-      "success": "✅ **{name}** koleksiyonu oluşturuldu!"
+      "success": "✅ **{name}** koleksiyonu oluşturuldu!",
+      "limitReachedMax": "En fazla koleksiyon sayısına ulaştın ({max}).",
+      "limitReachedFree": "{count} koleksiyonun var; Founder olmadan en fazla {max} tane tutabilirsin."
     },
     "delete": {
       "description": "Bir koleksiyonu sil",
@@ -558,7 +564,8 @@
       "success": "📥 {source} kaynağından **{count}** parça **{name}** koleksiyonuna aktarıldı.",
       "skipped": "{count} atlandı (koleksiyon başına {max} parça sınırının üstünde veya çalınamıyor).",
       "spotifyCap": "Spotify, bir çalma listesi bağlantısının yalnızca ilk 100 şarkısını paylaşır."
-    }
+    },
+    "limitFounder": "Founder'lar en fazla {max} koleksiyon kaydedebilir."
   },
   "endtime": {
     "description": "Çalan parçanın bitiş konumunu ayarla",
@@ -1138,7 +1145,9 @@
       "title": "Premium avantajları",
       "intro": "Founder {spots} kişiyle sınırlı ve fiyat sabit kalır.",
       "freeName": "Ücretsiz — {price}",
-      "founderName": "Founder / Beta Test Kullanıcısı — {price}/ay"
+      "founderName": "Founder / Beta Test Kullanıcısı — {price}/ay",
+      "freeList": "128kbps ses\nKuyruğa en fazla {queue} şarkı\n{playlists} kayıtlı playlist, her biri en fazla {songs} şarkı\nSes efektleri, şarkı sözleri, otomatik oynatma ve radyo\nAI DJ denemesi: sunucu başına günde 3 istek",
+      "founderList": "256kbps ses\n7/24 mod\nÖncelikli kuyruk: aynı anda en fazla 10 şarkın, diğer dinleyicilerin bekleyen şarkılarından önce çalar\nKuyruğa en fazla {queue} şarkı (limiti {defaultQueue} veya üzeri olan sunucularda)\nEn fazla {playlists} kayıtlı playlist, her biri en fazla {songs} şarkı\nŞarkı süresi sınırı yok\nAI DJ: sunucu başına günde 50 playlist veya radyo, daha uzun AI radyo\nFounder rolü ve doğrudan destek"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Özelliklere Oy Ver",
       "founder_role": "Founder Rolü",
       "direct_support": "Doğrudan Destek",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Daha Büyük Kuyruk",
+      "more_playlists": "Daha Fazla Kayıtlı Playlist"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "sırayı {name} sunucu çalma listesi olarak kaydetti",
       "delete": "{name} sunucu çalma listesini sildi",
       "import": "{name} sunucu çalma listesini içe aktardı"
-    }
+    },
+    "limitReachedMax": "Bu sunucu en fazla playlist sayısına ulaştı ({max}). Önce birini sil.",
+    "limitReachedFree": "Bu sunucuda {count} playlist var; Founder olmayan üyeler en fazla {max} tane oluşturabilir."
   },
   "library": {
     "description": "Kendi Spotify ve YouTube çalma listelerin ve beğendiğin şarkılar",
@@ -2644,5 +2657,183 @@
     "off": "İpuçlarını kapat",
     "offDone": "Bu sunucu için ipuçları kapatıldı. Tekrar açmak için {command} kullan.",
     "offNoPermission": "İpuçlarını yalnızca Sunucuyu Yönet yetkisine sahip üyeler kapatabilir."
+  },
+  "lastfm": {
+    "description": "Bypass ile dinlediğin şarkıları Last.fm hesabına scrobble et",
+    "link": {
+      "description": "Last.fm hesabını Bypass web sitesinde bağla"
+    },
+    "unlink": {
+      "description": "Last.fm hesabının bağlantısını kaldır ve scrobble'ı durdur"
+    },
+    "status": {
+      "description": "Hangi Last.fm hesabının bağlı olduğunu ve scrobble yapıp yapmadığını gör"
+    },
+    "scrobbling": {
+      "description": "Bağlantıyı kaldırmadan scrobble'ı aç veya kapat"
+    },
+    "enabledOption": "Scrobble yapmak için açık, scrobble'ı duraklatmak için kapalı",
+    "linkButton": "Last.fm'i bağla",
+    "relinkButton": "Yeniden bağla",
+    "appsButton": "Last.fm uygulamaları",
+    "linkPrompt": "Last.fm hesabını bağlamak için Bypass web sitesini aç. Orada Discord ile giriş yapacak, ardından Last.fm'de Bypass'ı onaylayacaksın.",
+    "alreadyLinked": "**[{name}]({url})** hesabına bağlısın. Başka bir Last.fm hesabı kullanmak için yeniden bağla ve Last.fm'de o hesabı onayla.",
+    "notLinked": "Last.fm hesabın bağlı değil. Bağlamak için {command} komutunu kullan.",
+    "unlinked": "**{name}** bağlantısı kaldırıldı. Bypass Last.fm oturumunu sildi ve senin için scrobble yapmayı durdurdu. Last.fm tarafında da Bypass'ı kaldırmak için Last.fm'in uygulamalar sayfasını aç.",
+    "statusOn": "**[{name}]({url})** hesabına bağlı · scrobble **açık**",
+    "statusPaused": "**[{name}]({url})** hesabına bağlı · scrobble **duraklatıldı** (açmak için {command})",
+    "statusBroken": "Last.fm, **{name}** için Bypass'ı kabul etmeyi bıraktı (Last.fm'de erişim kaldırılmış). Scrobble yapmak için yeniden bağla.",
+    "rules": "Bypass ile ses kanalındayken ve sağır değilken, şarkının yarısı veya 4 dakikası çalındığında şarkı Last.fm'de şu an çalıyor olarak görünür ve scrobble edilir. 30 saniyeden kısa şarkılar ve canlı yayınlar asla scrobble edilmez.",
+    "scrobblingOn": "**{name}** için scrobble **açık**.",
+    "scrobblingOff": "**{name}** için scrobble **duraklatıldı**. Hesabın bağlı kalır; istediğin zaman tekrar açabilirsin.",
+    "brokenNotice": "Last.fm hesabın için Bypass'ı kabul etmeyi bıraktı, bu yüzden şarkıların scrobble edilmiyor. Yeniden bağlamak için /lastfm link kullan.",
+    "error": "Şu an Last.fm bağlantına ulaşılamıyor. Lütfen birazdan tekrar dene."
+  },
+  "follow": {
+    "description": "Birlikte dinle: Bypass, Spotify'da çaldığın şarkıyı ses kanalında çalar",
+    "start": {
+      "description": "Ses kanalında Spotify'ınla birlikte çal"
+    },
+    "stop": {
+      "description": "Birlikte dinlemeyi durdur"
+    },
+    "notInVoice": "Önce bir ses kanalına katıl, sonra {command} komutunu kullan.",
+    "noSpotify": "Spotify'ında bir şarkı göremiyorum. Spotify'da bir şey çal ve Spotify'ın Discord'a bağlı olduğundan emin ol; **Spotify'ı durumun olarak göster** seçeneği açık olsun (Kullanıcı Ayarları → Bağlantılar), sonra tekrar dene.",
+    "started": "{bot}, {channel} kanalında Spotify'ınla birlikte dinliyor. Spotify'ı 2 dakika duraklat, kanaldan ayrıl veya bitirmek için {stop} kullan.",
+    "startedNotice": "{bot}, {channel} kanalında {user} kullanıcısının Spotify'ı ile birlikte dinliyor. {play} ile müzik kuyruğa eklenirse sona erer; {stop} ile durur.",
+    "already": "{bot} zaten seninle birlikte dinliyor.",
+    "busy": "Bypass bu sunucuda zaten {user} ile birlikte dinliyor. Aynı anda yalnızca bir birlikte dinleme olabilir.",
+    "notFollowing": "Bu sunucuda kimseyle birlikte dinlenmiyor.",
+    "notYours": "Bu birlikte dinlemeyi yalnızca {user} veya müziği durdurma yetkisi olan biri bitirebilir.",
+    "stopped": "{user} ile birlikte dinleme durduruldu.",
+    "cancelled": "Birlikte dinleme başlamadan durduruldu.",
+    "songFailed": "{song} çalınamadı: {reason}",
+    "unavailable": "Birlikte dinleme burada kullanılamıyor.",
+    "blocked": "{bot} ses kanalında ve Spotify etkinliğini göremiyor. {leave} ile bağlantısını kes, sonra {command} komutunu tekrar dene.",
+    "inviteFree": "Birlikte dinleme için bu sunucuda {bots} gerekiyor: bu botlar Spotify'da çaldığını görebilir. Birini ekle, sonra tekrar dene.",
+    "askAdmin": "Birlikte dinleme için bu sunucuda {bots} gerekiyor: bu botlar Spotify'da çaldığını görebilir. Sunucuyu Yönet yetkisi olan birinden birini eklemesini iste.",
+    "noneFree": "Birlikte dinleyebilen tüm botlar başka bir ses kanalında meşgul. Biri boşalınca tekrar dene.",
+    "ended": {
+      "left": "{user} ses kanalından ayrıldı, bu yüzden birlikte dinleme durdu.",
+      "idle": "{user} kullanıcısının Spotify'ı 2 dakika duraklatıldı, bu yüzden birlikte dinleme durdu.",
+      "takeover": "{by} müzik kuyruğa ekledi, bu yüzden {user} ile birlikte dinleme durdu.",
+      "refused": "{user} ile birlikte dinleme durdu: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Nasıl çaldı?",
+    "saveButton": "Sunucu playlist'i olarak kaydet",
+    "thanksUp": "Teşekkürler! Güzel çaldığına sevindim.",
+    "already": "Bunu zaten yanıtladın. Teşekkürler!",
+    "modalTitle": "Neyi yanlış gitti?",
+    "reasonLabel": "Neyi yanlış gitti?",
+    "reasonPlaceholder": "En yakın olanı seç",
+    "reasons": {
+      "sound": "Ses kalitesi",
+      "notFound": "Şarkımı bulamadı",
+      "cutOut": "Müzik kesildi veya durdu",
+      "feature": "Bir özellik eksik",
+      "other": "Başka bir şey"
+    },
+    "textLabel": "Ne oldu?",
+    "textDescription": "İsteğe bağlı: şarkı, beklediğin şey, yardımcı olacak her şey.",
+    "textPlaceholder": "İstediğin kadar yaz.",
+    "playlistName": "Oturum {date}",
+    "saved": "{count} şarkı **{name}** adlı sunucu playlist'i olarak kaydedildi. İstediğin zaman {command} ile tekrar çalabilirsin.",
+    "alreadySaved": "Bu oturum zaten **{name}** adlı sunucu playlist'i olarak kaydedildi. {command} ile çal.",
+    "saveGone": "Bu oturum artık kaydedilemez. Müzik çalarken {command} kuyruğu kaydeder."
+  },
+  "checkin": {
+    "title": "Kısa bir soru",
+    "body": "Bypass'a ne eklemek veya değiştirmek isterdin?",
+    "hint": "Tek dokunuş yeterli. Bypass'ı geliştiren kişiler her yanıtı okuyor.",
+    "weeklyHint": "Yeni: {command} ile sunucun için haftalık Top 50 gönderisi.",
+    "suggestButton": "Bir öneride bulun",
+    "downModalTitle": "Neler daha iyi olabilir?",
+    "suggestModalTitle": "Bir öneride bulun",
+    "suggestLabel": "Neyi eklemek veya değiştirmek isterdin?",
+    "suggestPlaceholder": "Bir özellik, bir düzeltme, herhangi bir şey.",
+    "thanksUp": "Teşekkürler! Bypass'ın senin için çalıştığına sevindim."
+  },
+  "weekly": {
+    "settingsDescription": "Her pazartesi bir kanalda bir ülkenin bu haftaki Top 50 listesini paylaş",
+    "optionChannel": "Haftalık gönderinin kanalı",
+    "optionCountry": "Listenin ülkesi (varsayılan: sunucunun dili)",
+    "optionOff": "Haftalık gönderiyi kapat",
+    "title": "{country} için bu haftanın Top 50'si",
+    "more": "…ve {count} tane daha.",
+    "fullChart": "Dinlenmeler ve hareketlerle tam liste: {link}",
+    "footer": "Her Pazartesi. Sunucu yöneticileri bunu {command} ile değiştirebilir.",
+    "playButton": "Top 50'yi çal",
+    "guessButton": "/guess turu başlat",
+    "chartButton": "Tam liste",
+    "subscribed": "Her Pazartesi Bypass, {country} için bu haftanın Top 50'sini {channel} kanalına gönderecek.",
+    "status": "Her Pazartesi: {country} için bu haftanın Top 50'si, {channel} kanalına gönderiliyor. Kapatmak için {command} kullan.",
+    "notSubscribed": "Henüz haftalık bir gönderi yok. {command} ile bir kanal seç.",
+    "off": "Haftalık Top 50 gönderisi kapatıldı.",
+    "cantPost": "{channel} kanalına gönderemiyorum. Bana orada Kanalı Görüntüle, Mesaj Gönder ve Bağlantı Yerleştir izinlerini ver, sonra tekrar dene."
+  },
+  "party": {
+    "description": "Birlikte dinleyin: sesli kanalınız bir sonraki şarkıya oy verir",
+    "vote": {
+      "description": "Bir sonraki şarkı için oylama aç ya da açık oylamaya bir şarkı ekle",
+      "optionSong": "Oy pusulası için bir şarkı: ara ya da bağlantı ver"
+    },
+    "mode": {
+      "description": "Parti modu: her şarkı bir sonrakiyi seçmek için oylama açar",
+      "optionEnabled": "Parti modunu aç ya da kapat",
+      "optionLiveSeconds": "canlı yayınlarda oylamaların kaç saniye açık kalacağı (30-600)",
+      "status": "Parti modu {state}. Canlı yayınlarda oylamalar {seconds} sn açık kalır.",
+      "stateOn": "açık",
+      "stateOff": "kapalı",
+      "on": "Parti modu açık: 2 veya daha fazla kişi dinlerken her şarkı bir sonrakini seçmek için oylama açar. Canlı yayınlarda oylamalar {seconds} sn açık kalır.",
+      "off": "Parti modu kapalı. Dinleyen herkes yine 🗳️ düğmesiyle ya da {command} ile oylama açabilir.",
+      "saveFailed": "Parti modu şu anda kaydedilemedi. Birazdan tekrar dene."
+    },
+    "title": "Sonraki şarkıya oy ver",
+    "openedBy": "Açan: {user}",
+    "partyMode": "Parti modu",
+    "source": {
+      "queue": "sırada",
+      "related": "önerilen",
+      "nominated": "{user} tarafından önerildi"
+    },
+    "status": "Oylar: {votes} · Dinleyen: {listeners} · Kapanış {time}",
+    "statusClosed": "Oylar: {votes} · Dinleyen: {listeners}",
+    "rules": "Yalnızca {channel} kanalındaki dinleyiciler oy verebilir. Herkes bir oy hakkına sahip: değiştirmek için başka bir şarkıya bas.",
+    "nominateHint": "Başka bir şarkı mı istiyorsun? {command} onu oy pusulasına ekler.",
+    "resultTitle": "Oylama sonuçlandı",
+    "winnerNext": "{title} sıradaki şarkı olacak",
+    "winnerNow": "{title} şu anda çalıyor",
+    "noVotes": "Kimse oy vermedi: sıra olduğu gibi devam eder.",
+    "cancelled": {
+      "stopped": "Müzik durduruldu, bu yüzden oylama iptal edildi.",
+      "partyOff": "Parti modu kapatıldı, bu yüzden oylama iptal edildi.",
+      "restart": "Bypass yeniden başlatılıyor, bu yüzden oylama kapatıldı.",
+      "songEnded": "Oylama açılamadan şarkı bitti."
+    },
+    "voted": "{title} için oy verdin.",
+    "changed": "Oyun artık {title}.",
+    "same": "Zaten {title} için oy verdin.",
+    "over": "Bu oylama sona erdi.",
+    "joinToVote": "Yalnızca {channel} kanalındaki dinleyiciler oy verebilir: önce kanala katıl.",
+    "alreadyOpen": "Zaten açık bir oylama var: {link}",
+    "opening": "Bir oylama hazırlanıyor: birazdan burada olacak.",
+    "tooLate": "Bu şarkının bitmesine az kaldı: bir sonrakini seçmek için oylama aç.",
+    "songEnded": "Oylama açılamadan şarkı bitti.",
+    "looping": "Bu şarkı tekrar çalıyor, bu yüzden sıradaki başka bir şarkı olmayacak. Oy vermek için döngüyü kapat.",
+    "notEnough": "Oylama için yeterli şarkı yok. Birkaç şarkı daha sıraya ekle ya da {command} ile oy pusulasına bir tane koy.",
+    "ballotFull": "Oy pusulası dolu: {max} şarkıdan birine oy ver.",
+    "onBallot": "{title} zaten oy pusulasında.",
+    "isPlaying": "{title} şu anda çalıyor: oy pusulasına başka bir şarkı ekle.",
+    "nominated": "{title} oy pusulasında, oyun da onda.",
+    "postFailed": "Oylama gönderilemedi. Bu kanalda mesaj gönderebildiğimden emin ol.",
+    "openedIn": "Oylama {channel} kanalında açık.",
+    "panelButton": "Sıradakine oy ver",
+    "panelPick": "Oyla seçildi",
+    "helpHint": "🗳️ Birlikte mi dinliyorsunuz? {command} ile sesli kanalın sonraki şarkıya oy versin"
+  },
+  "priorityQueue": {
+    "badge": "Öncelikli"
   }
 }

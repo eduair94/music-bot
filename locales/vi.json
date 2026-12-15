@@ -137,7 +137,11 @@
     "joinToPlay": "Bạn chưa vào kênh thoại. Hãy tham gia trong vòng {minutes} phút tới và mình sẽ bắt đầu phát nhạc.",
     "noResultsWordsHint": "Thử nhập tên nghệ sĩ và tên bài hát cùng lúc, hoặc dán liên kết YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer.",
     "noResultsLinkHint": "Liên kết đó có thể là riêng tư, đã bị xóa hoặc đến từ một trang mà Bypass không thể phát. Liên kết từ YouTube, Spotify, SoundCloud, Apple Music và Deezer đều hoạt động, hoặc bạn có thể nhập tên nghệ sĩ và tên bài hát.",
-    "cantJoinHint": "Cách khắc phục: mở cài đặt kênh thoại → Quyền (Permissions), thêm Bypass (hoặc vai trò của bot) rồi cho phép Xem kênh (View Channel), Kết nối (Connect) và Nói (Speak). Hoặc bạn có thể vào kênh thoại khác và thử lại."
+    "cantJoinHint": "Cách khắc phục: mở cài đặt kênh thoại → Quyền (Permissions), thêm Bypass (hoặc vai trò của bot) rồi cho phép Xem kênh (View Channel), Kết nối (Connect) và Nói (Speak). Hoặc bạn có thể vào kênh thoại khác và thử lại.",
+    "queueFullRaise": "Quản trị viên có thể nâng giới hạn (tối đa {max} bài) bằng {command}.",
+    "queueFullFounder": "Founder có thể lấp đầy hàng chờ đến {max} bài.",
+    "queueFullPartial": "Đã thêm {added} trên tổng {total} bài: hàng chờ đã đầy ({max} bài).",
+    "queueFullPartialRest": "Đã thêm {added} bài; các bài còn lại không vừa: hàng chờ đã đầy ({max} bài)."
   },
   "playlist": {
     "description": "Phát danh sách phát từ youtube",
@@ -463,7 +467,9 @@
       "nameOption": "Tên bộ sưu tập",
       "descriptionOption": "Mô tả bộ sưu tập",
       "exists": "Đã có bộ sưu tập tên **{name}**.",
-      "success": "✅ Đã tạo bộ sưu tập **{name}**!"
+      "success": "✅ Đã tạo bộ sưu tập **{name}**!",
+      "limitReachedMax": "Bạn đã đạt số lượng bộ sưu tập tối đa ({max}).",
+      "limitReachedFree": "Bạn đang có {count} bộ sưu tập; không có Founder thì bạn chỉ được giữ tối đa {max}."
     },
     "delete": {
       "description": "Xóa một bộ sưu tập",
@@ -558,7 +564,8 @@
       "success": "📥 Đã nhập **{count}** bài từ {source} vào **{name}**.",
       "skipped": "Đã bỏ qua {count} bài (vượt giới hạn {max} bài mỗi bộ sưu tập, hoặc không phát được).",
       "spotifyCap": "Spotify chỉ chia sẻ 100 bài đầu tiên của link playlist."
-    }
+    },
+    "limitFounder": "Founder có thể lưu tối đa {max}."
   },
   "endtime": {
     "description": "Đặt thời điểm kết thúc cho bài hiện tại",
@@ -1138,7 +1145,9 @@
       "title": "Đặc quyền Premium",
       "intro": "Founder chỉ giới hạn {spots} suất và giá được giữ cố định.",
       "freeName": "Miễn phí — {price}",
-      "founderName": "Founder / Beta Tester — {price}/tháng"
+      "founderName": "Founder / Beta Tester — {price}/tháng",
+      "freeList": "Âm thanh 128kbps\nHàng chờ tối đa {queue} bài\n{playlists} danh sách đã lưu, mỗi danh sách tối đa {songs} bài\nHiệu ứng âm thanh, lời bài hát, tự động phát và radio\nDùng thử AI DJ: 3 yêu cầu mỗi ngày cho mỗi máy chủ",
+      "founderList": "Âm thanh 256kbps\nChế độ 24/7\nHàng chờ ưu tiên: tối đa 10 bài của bạn cùng lúc được đưa lên trước các bài đang chờ của người nghe khác\nHàng chờ tối đa {queue} bài (trên các máy chủ có giới hạn từ {defaultQueue} trở lên)\nTối đa {playlists} danh sách đã lưu, mỗi danh sách tối đa {songs} bài\nKhông giới hạn độ dài bài hát\nAI DJ: 50 danh sách hoặc radio mỗi ngày cho mỗi máy chủ, radio AI dài hơn\nVai trò Founder và hỗ trợ trực tiếp"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Bình chọn tính năng",
       "founder_role": "Vai trò Founder",
       "direct_support": "Hỗ trợ trực tiếp",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Hàng chờ lớn hơn",
+      "more_playlists": "Thêm danh sách đã lưu"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "đã lưu hàng chờ thành playlist server {name}",
       "delete": "đã xóa playlist server {name}",
       "import": "đã nhập playlist server {name}"
-    }
+    },
+    "limitReachedMax": "Máy chủ này đã đạt số danh sách tối đa ({max}). Hãy xóa bớt một danh sách trước.",
+    "limitReachedFree": "Máy chủ này có {count} danh sách; thành viên không có Founder chỉ được tạo tối đa {max}."
   },
   "library": {
     "description": "Playlist và bài hát đã thích của riêng bạn trên Spotify và YouTube",
@@ -2644,5 +2657,183 @@
     "off": "Tắt mẹo",
     "offDone": "Đã tắt mẹo cho máy chủ này. Bật lại trong {command}.",
     "offNoPermission": "Chỉ thành viên có quyền Quản lý máy chủ mới tắt được mẹo."
+  },
+  "lastfm": {
+    "description": "Ghi lại (scrobble) các bài bạn nghe qua Bypass vào Last.fm của bạn",
+    "link": {
+      "description": "Liên kết tài khoản Last.fm của bạn trên trang web Bypass"
+    },
+    "unlink": {
+      "description": "Hủy liên kết tài khoản Last.fm và ngừng ghi lại bài hát"
+    },
+    "status": {
+      "description": "Xem tài khoản Last.fm nào đang được liên kết và có đang ghi lại bài hát hay không"
+    },
+    "scrobbling": {
+      "description": "Bật hoặc tắt việc ghi lại bài hát mà không hủy liên kết"
+    },
+    "enabledOption": "Bật để ghi lại, tắt để tạm dừng ghi lại",
+    "linkButton": "Liên kết Last.fm",
+    "relinkButton": "Liên kết lại",
+    "appsButton": "Ứng dụng Last.fm",
+    "linkPrompt": "Mở trang web Bypass để liên kết tài khoản Last.fm của bạn. Bạn sẽ đăng nhập bằng Discord tại đó, sau đó cho phép Bypass trên Last.fm.",
+    "alreadyLinked": "Bạn đã liên kết với **[{name}]({url})**. Để dùng tài khoản Last.fm khác, hãy liên kết lại và cho phép tài khoản đó trên Last.fm.",
+    "notLinked": "Tài khoản Last.fm của bạn chưa được liên kết. Dùng {command} để liên kết.",
+    "unlinked": "Đã hủy liên kết **{name}**. Bypass đã xóa phiên Last.fm của bạn và ngừng ghi lại bài hát cho bạn. Để gỡ Bypass ở phía Last.fm, hãy mở trang ứng dụng của Last.fm.",
+    "statusOn": "Đã liên kết với **[{name}]({url})** · ghi lại **đang bật**",
+    "statusPaused": "Đã liên kết với **[{name}]({url})** · ghi lại **đang tạm dừng** (bật lại bằng {command})",
+    "statusBroken": "Last.fm đã ngừng chấp nhận Bypass cho **{name}** (quyền truy cập đã bị gỡ trên Last.fm). Hãy liên kết lại để ghi lại bài hát.",
+    "rules": "Khi bạn ở trong kênh thoại cùng Bypass và không bị tắt tiếng (deafen), bài hát sẽ hiển thị là đang phát trên Last.fm và được ghi lại khi đã phát được một nửa hoặc 4 phút. Bài dưới 30 giây và luồng trực tiếp sẽ không bao giờ được ghi lại.",
+    "scrobblingOn": "Ghi lại bài hát **đang bật** cho **{name}**.",
+    "scrobblingOff": "Ghi lại bài hát **đang tạm dừng** cho **{name}**. Tài khoản vẫn được liên kết; bạn có thể bật lại bất cứ lúc nào.",
+    "brokenNotice": "Last.fm đã ngừng chấp nhận Bypass cho tài khoản của bạn, nên các bài hát của bạn không được ghi lại. Dùng /lastfm link để liên kết lại.",
+    "error": "Hiện chưa thể kết nối tới liên kết Last.fm của bạn. Vui lòng thử lại sau ít phút."
+  },
+  "follow": {
+    "description": "Nghe cùng: Bypass phát những gì bạn đang nghe trên Spotify, trong kênh thoại của bạn",
+    "start": {
+      "description": "Nghe cùng Spotify của bạn trong kênh thoại"
+    },
+    "stop": {
+      "description": "Dừng nghe cùng"
+    },
+    "notInVoice": "Hãy vào một kênh thoại trước, rồi dùng {command}.",
+    "noSpotify": "Mình không thấy bài hát nào trên Spotify của bạn. Hãy phát một bài trên Spotify và đảm bảo Spotify đã được kết nối với Discord với **Hiển thị Spotify là trạng thái của bạn** được bật (Cài đặt người dùng → Kết nối), rồi thử lại.",
+    "started": "{bot} đang nghe cùng Spotify của bạn trong {channel}. Tạm dừng Spotify trong 2 phút, rời kênh hoặc dùng {stop} để kết thúc.",
+    "startedNotice": "{bot} đang nghe cùng Spotify của {user} trong {channel}. Thêm nhạc vào hàng chờ bằng {play} sẽ kết thúc; {stop} để dừng.",
+    "already": "{bot} đang nghe cùng bạn rồi.",
+    "busy": "Bypass đang nghe cùng {user} trong máy chủ này. Chỉ có thể nghe cùng một người tại một thời điểm.",
+    "notFollowing": "Hiện không có ai đang được nghe cùng trong máy chủ này.",
+    "notYours": "Chỉ {user} hoặc người được phép dừng nhạc mới có thể kết thúc phiên nghe cùng này.",
+    "stopped": "Đã dừng nghe cùng {user}.",
+    "cancelled": "Đã dừng nghe cùng trước khi kịp bắt đầu.",
+    "songFailed": "Không thể phát {song}: {reason}",
+    "unavailable": "Tính năng nghe cùng không khả dụng ở đây.",
+    "blocked": "{bot} đang ở trong kênh thoại của bạn và không thể thấy hoạt động Spotify. Hãy ngắt kết nối bằng {leave}, rồi thử {command} lại.",
+    "inviteFree": "Nghe cùng cần {bots} trong máy chủ này: các bot đó có thể thấy những gì bạn phát trên Spotify. Hãy thêm một bot rồi thử lại.",
+    "askAdmin": "Nghe cùng cần {bots} trong máy chủ này: các bot đó có thể thấy những gì bạn phát trên Spotify. Hãy nhờ ai đó có quyền Quản lý máy chủ thêm một bot.",
+    "noneFree": "Mọi bot có thể nghe cùng đều đang bận ở kênh thoại khác. Hãy thử lại khi có bot rảnh.",
+    "ended": {
+      "left": "{user} đã rời kênh thoại, nên việc nghe cùng đã dừng.",
+      "idle": "Spotify của {user} đã tạm dừng trong 2 phút, nên việc nghe cùng đã dừng.",
+      "takeover": "{by} đã thêm nhạc vào hàng chờ, nên việc nghe cùng với {user} đã dừng.",
+      "refused": "Việc nghe cùng với {user} đã dừng: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Âm thanh thế nào?",
+    "saveButton": "Lưu thành danh sách của máy chủ",
+    "thanksUp": "Cảm ơn bạn! Rất vui vì âm thanh hay.",
+    "already": "Bạn đã trả lời phần này rồi. Cảm ơn bạn!",
+    "modalTitle": "Có gì không ổn?",
+    "reasonLabel": "Có gì không ổn?",
+    "reasonPlaceholder": "Chọn mục gần nhất",
+    "reasons": {
+      "sound": "Chất lượng âm thanh",
+      "notFound": "Không tìm thấy bài của mình",
+      "cutOut": "Nhạc bị ngắt hoặc dừng",
+      "feature": "Thiếu một tính năng",
+      "other": "Điều khác"
+    },
+    "textLabel": "Chuyện gì đã xảy ra?",
+    "textDescription": "Không bắt buộc: bài hát, điều bạn mong đợi, hoặc bất cứ điều gì hữu ích.",
+    "textPlaceholder": "Viết bao nhiêu tùy bạn.",
+    "playlistName": "Phiên {date}",
+    "saved": "Đã lưu {count} bài thành danh sách của máy chủ **{name}**. Phát lại bất cứ lúc nào bằng {command}.",
+    "alreadySaved": "Phiên này đã được lưu thành danh sách của máy chủ **{name}**. Phát bằng {command}.",
+    "saveGone": "Phiên này không còn có thể lưu được nữa. Khi đang phát nhạc, {command} sẽ lưu hàng chờ."
+  },
+  "checkin": {
+    "title": "Một câu hỏi nhanh",
+    "body": "Bạn muốn thêm hoặc thay đổi điều gì ở Bypass?",
+    "hint": "Chỉ cần một lần bấm là đủ. Những người xây dựng Bypass đọc mọi câu trả lời.",
+    "weeklyHint": "Mới: bài đăng Top 50 hằng tuần cho máy chủ của bạn, với {command}.",
+    "suggestButton": "Đề xuất điều gì đó",
+    "downModalTitle": "Điều gì có thể tốt hơn?",
+    "suggestModalTitle": "Đề xuất điều gì đó",
+    "suggestLabel": "Bạn muốn thêm hoặc thay đổi điều gì?",
+    "suggestPlaceholder": "Một tính năng, một lỗi cần sửa, bất cứ điều gì.",
+    "thanksUp": "Cảm ơn bạn! Rất vui vì Bypass hoạt động tốt với bạn."
+  },
+  "weekly": {
+    "settingsDescription": "Đăng Top 50 tuần này của một quốc gia vào một kênh mỗi thứ Hai",
+    "optionChannel": "Kênh để đăng bài hằng tuần",
+    "optionCountry": "Quốc gia của bảng xếp hạng (mặc định: ngôn ngữ của máy chủ)",
+    "optionOff": "Tắt bài đăng hằng tuần",
+    "title": "Top 50 tuần này tại {country}",
+    "more": "…và {count} bài nữa.",
+    "fullChart": "Bảng xếp hạng đầy đủ kèm lượt nghe và biến động: {link}",
+    "footer": "Mỗi thứ Hai. Quản lý máy chủ có thể đổi bằng {command}.",
+    "playButton": "Phát Top 50",
+    "guessButton": "Bắt đầu một vòng /guess",
+    "chartButton": "Bảng xếp hạng đầy đủ",
+    "subscribed": "Mỗi thứ Hai, Bypass sẽ đăng Top 50 tuần này tại {country} vào {channel}.",
+    "status": "Mỗi thứ Hai: Top 50 tuần này tại {country}, được đăng vào {channel}. Tắt bằng {command}.",
+    "notSubscribed": "Chưa có bài đăng hằng tuần nào. Hãy chọn kênh bằng {command}.",
+    "off": "Bài đăng Top 50 hằng tuần đã được tắt.",
+    "cantPost": "Mình không thể đăng vào {channel}. Hãy cấp cho mình quyền Xem kênh, Gửi tin nhắn và Nhúng liên kết ở đó, rồi thử lại."
+  },
+  "party": {
+    "description": "Nghe cùng nhau: kênh thoại của bạn bình chọn bài tiếp theo",
+    "vote": {
+      "description": "Mở bình chọn bài tiếp theo, hoặc đưa một bài vào bình chọn đang mở",
+      "optionSong": "Một bài để đưa vào lá phiếu: tìm kiếm hoặc liên kết"
+    },
+    "mode": {
+      "description": "Chế độ tiệc: mỗi bài sẽ mở một bình chọn cho bài tiếp theo",
+      "optionEnabled": "Bật hoặc tắt chế độ tiệc",
+      "optionLiveSeconds": "Thời gian bình chọn mở trên luồng trực tiếp, tính bằng giây (30-600)",
+      "status": "Chế độ tiệc đang {state}. Trên luồng trực tiếp, bình chọn mở trong {seconds} giây.",
+      "stateOn": "bật",
+      "stateOff": "tắt",
+      "on": "Chế độ tiệc đã bật: mỗi bài sẽ mở một bình chọn cho bài tiếp theo khi có từ 2 người trở lên cùng nghe. Trên luồng trực tiếp, bình chọn mở trong {seconds} giây.",
+      "off": "Chế độ tiệc đã tắt. Ai đang nghe vẫn có thể mở bình chọn bằng nút 🗳️ hoặc {command}.",
+      "saveFailed": "Hiện chưa thể lưu chế độ tiệc. Hãy thử lại sau ít phút."
+    },
+    "title": "Bình chọn bài tiếp theo",
+    "openedBy": "Mở bởi {user}",
+    "partyMode": "Chế độ tiệc",
+    "source": {
+      "queue": "trong hàng chờ",
+      "related": "gợi ý",
+      "nominated": "do {user} đề cử"
+    },
+    "status": "Phiếu: {votes} · Đang nghe: {listeners} · Kết thúc {time}",
+    "statusClosed": "Phiếu: {votes} · Đang nghe: {listeners}",
+    "rules": "Chỉ những người nghe trong {channel} mới được bình chọn. Mỗi người một phiếu: nhấn vào bài khác để đổi.",
+    "nominateHint": "Muốn bài khác? {command} sẽ đưa bài đó vào lá phiếu.",
+    "resultTitle": "Kết quả bình chọn",
+    "winnerNext": "{title} sẽ phát tiếp theo",
+    "winnerNow": "{title} đang phát",
+    "noVotes": "Không ai bình chọn: hàng chờ sẽ tiếp tục như cũ.",
+    "cancelled": {
+      "stopped": "Nhạc đã dừng, nên bình chọn bị hủy.",
+      "partyOff": "Chế độ tiệc đã bị tắt, nên bình chọn bị hủy.",
+      "restart": "Bypass đang khởi động lại, nên bình chọn đã đóng.",
+      "songEnded": "Bài hát đã kết thúc trước khi bình chọn kịp mở."
+    },
+    "voted": "Bạn đã bình chọn {title}.",
+    "changed": "Phiếu của bạn giờ là {title}.",
+    "same": "Bạn đã bình chọn {title} rồi.",
+    "over": "Bình chọn này đã kết thúc.",
+    "joinToVote": "Chỉ những người nghe trong {channel} mới được bình chọn: hãy vào kênh đó trước.",
+    "alreadyOpen": "Một bình chọn đang mở: {link}",
+    "opening": "Bình chọn đang được thiết lập: sẽ xuất hiện ở đây trong giây lát.",
+    "tooLate": "Bài này sắp kết thúc: hãy mở bình chọn cho bài tiếp theo.",
+    "songEnded": "Bài hát đã kết thúc trước khi bình chọn kịp mở.",
+    "looping": "Bài này đang lặp lại, nên không có bài nào khác phát tiếp. Hãy tắt lặp để bình chọn.",
+    "notEnough": "Không đủ bài để bình chọn. Hãy thêm vài bài vào hàng chờ, hoặc đưa một bài vào lá phiếu bằng {command}.",
+    "ballotFull": "Lá phiếu đã đầy: hãy bình chọn một trong {max} bài của nó.",
+    "onBallot": "{title} đã có trên lá phiếu.",
+    "isPlaying": "{title} đang phát: hãy đưa một bài khác vào lá phiếu.",
+    "nominated": "{title} đã có trên lá phiếu, cùng phiếu của bạn.",
+    "postFailed": "Không thể đăng bình chọn. Hãy kiểm tra xem mình có quyền gửi tin nhắn trong kênh này không.",
+    "openedIn": "Bình chọn đã mở trong {channel}.",
+    "panelButton": "Bình chọn bài tiếp",
+    "panelPick": "Được chọn bằng bình chọn",
+    "helpHint": "🗳️ Nghe cùng nhau? {command} để kênh thoại của bạn bình chọn bài tiếp theo"
+  },
+  "priorityQueue": {
+    "badge": "Ưu tiên"
   }
 }

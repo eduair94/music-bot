@@ -137,7 +137,11 @@
     "joinToPlay": "Nu ești încă într-un canal vocal. Intră într-unul în următoarele {minutes} minute și voi începe să redau muzica.",
     "noResultsWordsHint": "Încearcă numele artistului și al piesei împreună sau lipește un link de la YouTube, Spotify, SoundCloud, Apple Music sau Deezer.",
     "noResultsLinkHint": "Linkul ăsta poate fi privat, șters sau de pe un site pe care Bypass nu îl poate reda. Linkurile de la YouTube, Spotify, SoundCloud, Apple Music și Deezer funcționează, sau scrie numele artistului și al piesei.",
-    "cantJoinHint": "Pentru a rezolva: deschide setările canalului vocal → Permisiuni, adaugă Bypass (sau rolul său) și permite Vizualizare canal, Conectare și Vorbire. Sau intră într-un alt canal vocal și încearcă din nou."
+    "cantJoinHint": "Pentru a rezolva: deschide setările canalului vocal → Permisiuni, adaugă Bypass (sau rolul său) și permite Vizualizare canal, Conectare și Vorbire. Sau intră într-un alt canal vocal și încearcă din nou.",
+    "queueFullRaise": "Adminii pot mări limita (până la {max} melodii) cu {command}.",
+    "queueFullFounder": "Fondatorii o pot umple până la {max} melodii.",
+    "queueFullPartial": "Am adăugat {added} din {total} melodii: coada este plină ({max} melodii).",
+    "queueFullPartialRest": "Am adăugat {added} melodii; restul nu a încăput: coada este plină ({max} melodii)."
   },
   "playlist": {
     "description": "Redă o listă de redare de pe YouTube",
@@ -464,7 +468,9 @@
       "nameOption": "Numele colecției",
       "descriptionOption": "Descrierea colecției",
       "exists": "Există deja o colecție numită **{name}**.",
-      "success": "✅ Colecția **{name}** a fost creată!"
+      "success": "✅ Colecția **{name}** a fost creată!",
+      "limitReachedMax": "Ai atins numărul maxim de colecții ({max}).",
+      "limitReachedFree": "Ai {count} colecții; fără Founder poți păstra până la {max}."
     },
     "delete": {
       "description": "Șterge o colecție",
@@ -559,7 +565,8 @@
       "success": "📥 Am importat **{count}** melodii din {source} în **{name}**.",
       "skipped": "{count} omise (peste limita de {max} melodii per colecție sau imposibil de redat).",
       "spotifyCap": "Spotify oferă doar primele 100 de melodii dintr-un link de playlist."
-    }
+    },
+    "limitFounder": "Fondatorii pot salva până la {max}."
   },
   "endtime": {
     "description": "Setează momentul de final al piesei curente",
@@ -1139,7 +1146,9 @@
       "title": "Beneficii premium",
       "intro": "Founder e limitat la {spots} locuri, iar prețul rămâne blocat.",
       "freeName": "Gratuit — {price}",
-      "founderName": "Founder / Beta Tester — {price}/lună"
+      "founderName": "Founder / Beta Tester — {price}/lună",
+      "freeList": "Audio 128kbps\nCoadă de până la {queue} melodii\n{playlists} playlisturi salvate, de până la {songs} melodii fiecare\nEfecte audio, versuri, autoplay și radio\nVersiune de probă AI DJ: 3 cereri pe zi per server",
+      "founderList": "Audio 256kbps\nMod 24/7\nCoadă prioritară: până la 10 dintre melodiile tale odată trec înaintea melodiilor în așteptare ale celorlalți ascultători\nCoadă de până la {queue} melodii (pe serverele cu limită de {defaultQueue} sau mai mult)\nPână la {playlists} playlisturi salvate, de până la {songs} melodii fiecare\nFără limită de durată a melodiilor\nAI DJ: 50 de playlisturi sau radiouri pe zi per server, radio AI mai lung\nRol Founder și suport direct"
     }
   },
   "boost": {
@@ -1628,7 +1637,9 @@
       "vote_features": "Votează funcții noi",
       "founder_role": "Rol Founder",
       "direct_support": "Suport direct",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Coadă mai mare",
+      "more_playlists": "Mai multe playlisturi salvate"
     }
   },
   "queuemanage": {
@@ -2222,7 +2233,9 @@
       "save": "a salvat coada ca playlistul de server {name}",
       "delete": "a șters playlistul de server {name}",
       "import": "a importat playlistul de server {name}"
-    }
+    },
+    "limitReachedMax": "Acest server a atins numărul maxim de playlisturi ({max}). Șterge mai întâi unul.",
+    "limitReachedFree": "Acest server are {count} playlisturi; membrii fără Founder pot crea până la {max}."
   },
   "library": {
     "description": "Playlisturile tale de pe Spotify și YouTube și melodiile apreciate",
@@ -2645,5 +2658,183 @@
     "off": "Dezactivează sfaturile",
     "offDone": "Sfaturile sunt dezactivate pentru acest server. Le poți reactiva din {command}.",
     "offNoPermission": "Doar membrii cu permisiunea Gestionează serverul pot dezactiva sfaturile."
+  },
+  "lastfm": {
+    "description": "Trimite melodiile pe care le asculți cu Bypass către Last.fm-ul tău",
+    "link": {
+      "description": "Conectează-ți contul Last.fm pe site-ul Bypass"
+    },
+    "unlink": {
+      "description": "Deconectează-ți contul Last.fm și oprește trimiterea de scrobble-uri"
+    },
+    "status": {
+      "description": "Vezi ce cont Last.fm este conectat și dacă trimite scrobble-uri"
+    },
+    "scrobbling": {
+      "description": "Pornește sau oprește scrobble-urile fără să deconectezi contul"
+    },
+    "enabledOption": "Pornit ca să trimiți scrobble-uri, oprit ca să le pui pe pauză",
+    "linkButton": "Conectează Last.fm",
+    "relinkButton": "Conectează din nou",
+    "appsButton": "Aplicații Last.fm",
+    "linkPrompt": "Deschide site-ul Bypass ca să îți conectezi contul Last.fm. Te vei autentifica acolo cu Discord, apoi vei aproba Bypass pe Last.fm.",
+    "alreadyLinked": "Ești conectat la **[{name}]({url})**. Ca să folosești alt cont Last.fm, conectează-te din nou și aprobă acel cont pe Last.fm.",
+    "notLinked": "Contul tău Last.fm nu este conectat. Folosește {command} ca să îl conectezi.",
+    "unlinked": "Ai deconectat **{name}**. Bypass și-a șters sesiunea Last.fm și a oprit trimiterea scrobble-urilor pentru tine. Ca să elimini și Bypass de pe Last.fm, deschide pagina de aplicații Last.fm.",
+    "statusOn": "Conectat la **[{name}]({url})** · scrobble-uri **pornite**",
+    "statusPaused": "Conectat la **[{name}]({url})** · scrobble-uri **pe pauză** (pornește-le cu {command})",
+    "statusBroken": "Last.fm a încetat să accepte Bypass pentru **{name}** (accesul a fost eliminat pe Last.fm). Conectează-l din nou ca să trimiți scrobble-uri.",
+    "rules": "Cât timp ești în canalul vocal cu Bypass și nu ești ensurzit, melodia apare ca fiind redată acum pe Last.fm și este trimisă ca scrobble după ce a rulat jumătate din ea sau 4 minute. Melodiile sub 30 de secunde și transmisiunile live nu sunt trimise niciodată ca scrobble.",
+    "scrobblingOn": "Scrobble-urile sunt **pornite** pentru **{name}**.",
+    "scrobblingOff": "Scrobble-urile sunt **pe pauză** pentru **{name}**. Contul rămâne conectat; le poți porni oricând.",
+    "brokenNotice": "Last.fm a încetat să accepte Bypass pentru contul tău, deci melodiile tale nu mai sunt trimise ca scrobble. Folosește /lastfm link ca să îl conectezi din nou.",
+    "error": "Nu am putut contacta acum conexiunea ta Last.fm. Încearcă din nou peste puțin timp."
+  },
+  "follow": {
+    "description": "Ascultă împreună: Bypass redă ce redai tu pe Spotify, în canalul tău vocal",
+    "start": {
+      "description": "Ascultă împreună cu Spotify-ul tău în canalul vocal"
+    },
+    "stop": {
+      "description": "Oprește ascultarea împreună"
+    },
+    "notInVoice": "Intră mai întâi într-un canal vocal, apoi folosește {command}.",
+    "noSpotify": "Nu văd nicio melodie pe Spotify-ul tău. Redă ceva pe Spotify și asigură-te că Spotify este conectat la Discord, cu **Afișează Spotify ca stare** pornit (Setări utilizator → Conexiuni), apoi încearcă din nou.",
+    "started": "{bot} ascultă împreună cu Spotify-ul tău în {channel}. Pune Spotify pe pauză 2 minute, părăsește canalul sau folosește {stop} ca să încheie.",
+    "startedNotice": "{bot} ascultă împreună cu Spotify-ul lui {user} în {channel}. Adăugarea de muzică în coadă cu {play} încheie ascultarea; {stop} o oprește.",
+    "already": "{bot} ascultă deja împreună cu tine.",
+    "busy": "Bypass ascultă deja împreună cu {user} pe acest server. Câte o ascultare împreună pe rând.",
+    "notFollowing": "Nimeni nu este ascultat împreună pe acest server.",
+    "notYours": "Doar {user} sau cineva care are voie să oprească muzica poate încheia această ascultare împreună.",
+    "stopped": "Ai oprit ascultarea împreună cu {user}.",
+    "cancelled": "Ascultarea împreună a fost oprită înainte să înceapă.",
+    "songFailed": "Nu am putut reda {song}: {reason}",
+    "unavailable": "Ascultarea împreună nu este disponibilă aici.",
+    "blocked": "{bot} se află în canalul tău vocal și nu poate vedea activitatea Spotify. Deconecteaz-l cu {leave}, apoi încearcă din nou {command}.",
+    "inviteFree": "Ascultarea împreună are nevoie de {bots} pe acest server: acești boți pot vedea ce redai pe Spotify. Adaugă unul, apoi încearcă din nou.",
+    "askAdmin": "Ascultarea împreună are nevoie de {bots} pe acest server: acești boți pot vedea ce redai pe Spotify. Cere cuiva cu permisiunea Gestionează serverul să adauge unul.",
+    "noneFree": "Toți boții care pot asculta împreună sunt ocupați în alt canal vocal. Încearcă din nou când se eliberează unul.",
+    "ended": {
+      "left": "{user} a părăsit canalul vocal, deci ascultarea împreună s-a oprit.",
+      "idle": "Spotify-ul lui {user} a fost pus pe pauză 2 minute, deci ascultarea împreună s-a oprit.",
+      "takeover": "{by} a adăugat muzică în coadă, deci ascultarea împreună cu {user} s-a oprit.",
+      "refused": "Ascultarea împreună cu {user} s-a oprit: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Cum a sunat?",
+    "saveButton": "Salvează ca playlist al serverului",
+    "thanksUp": "Mulțumim! Ne bucurăm că a sunat bine.",
+    "already": "Ai răspuns deja la aceasta. Mulțumim!",
+    "modalTitle": "Ce n-a mers bine?",
+    "reasonLabel": "Ce n-a mers bine?",
+    "reasonPlaceholder": "Alege cea mai apropiată variantă",
+    "reasons": {
+      "sound": "Calitatea sunetului",
+      "notFound": "Nu mi-a găsit melodia",
+      "cutOut": "Muzica s-a întrerupt sau s-a oprit",
+      "feature": "Lipsește o funcție",
+      "other": "Altceva"
+    },
+    "textLabel": "Ce s-a întâmplat?",
+    "textDescription": "Opțional: melodia, ce te așteptai să se întâmple, orice ajută.",
+    "textPlaceholder": "Scrie cât vrei.",
+    "playlistName": "Sesiune {date}",
+    "saved": "Am salvat {count} melodii ca playlist al serverului **{name}**. Redă-l oricând cu {command}.",
+    "alreadySaved": "Această sesiune este deja salvată ca playlist al serverului **{name}**. Redă-l cu {command}.",
+    "saveGone": "Această sesiune nu mai poate fi salvată. Cât timp rulează muzica, {command} salvează coada."
+  },
+  "checkin": {
+    "title": "Întrebare rapidă",
+    "body": "Ce ai adăuga sau schimba în Bypass?",
+    "hint": "Un singur clic este suficient. Cei care construiesc Bypass citesc fiecare răspuns.",
+    "weeklyHint": "Nou: o postare săptămânală cu Top 50 pentru serverul tău, cu {command}.",
+    "suggestButton": "Sugerează ceva",
+    "downModalTitle": "Ce ar putea fi mai bun?",
+    "suggestModalTitle": "Sugerează ceva",
+    "suggestLabel": "Ce ai adăuga sau schimba?",
+    "suggestPlaceholder": "O funcție, o reparație, orice.",
+    "thanksUp": "Mulțumim! Ne bucurăm că Bypass funcționează pentru tine."
+  },
+  "weekly": {
+    "settingsDescription": "Postează în fiecare luni Top 50 al acestei săptămâni dintr-o țară, într-un canal",
+    "optionChannel": "Canalul pentru postarea săptămânală",
+    "optionCountry": "Țara clasamentului (implicit: limba serverului)",
+    "optionOff": "Dezactivează postarea săptămânală",
+    "title": "Top 50 săptămâna aceasta în {country}",
+    "more": "…și încă {count}.",
+    "fullChart": "Clasamentul complet cu streamuri și mișcări: {link}",
+    "footer": "În fiecare luni. Administratorii serverului îl schimbă cu {command}.",
+    "playButton": "Redă Top 50",
+    "guessButton": "Începe o rundă /guess",
+    "chartButton": "Clasament complet",
+    "subscribed": "În fiecare luni, Bypass va posta Top 50 din această săptămână în {country} pe {channel}.",
+    "status": "În fiecare luni: Top 50 din această săptămână în {country}, postat pe {channel}. Dezactivează-l cu {command}.",
+    "notSubscribed": "Nu există încă o postare săptămânală. Alege un canal cu {command}.",
+    "off": "Postarea săptămânală Top 50 este dezactivată.",
+    "cantPost": "Nu pot posta pe {channel}. Dă-mi permisiunile Vizualizare canal, Trimitere mesaje și Inserare linkuri acolo, apoi încearcă din nou."
+  },
+  "party": {
+    "description": "Ascultați împreună: canalul vocal votează următoarea melodie",
+    "vote": {
+      "description": "Deschide un vot pentru următoarea melodie sau adaugă o melodie la votul deschis",
+      "optionSong": "O melodie pentru buletin: caută sau link"
+    },
+    "mode": {
+      "description": "Mod petrecere: fiecare melodie deschide un vot pentru următoarea",
+      "optionEnabled": "Activează sau dezactivează modul petrecere",
+      "optionLiveSeconds": "Cât timp rămân deschise voturile la streamuri live, în secunde (30-600)",
+      "status": "Modul petrecere este {state}. La streamuri live, voturile rămân deschise {seconds} s.",
+      "stateOn": "activat",
+      "stateOff": "dezactivat",
+      "on": "Modul petrecere este activat: fiecare melodie deschide un vot pentru următoarea cât timp ascultă 2 sau mai mulți oameni. La streamuri live, voturile rămân deschise {seconds} s.",
+      "off": "Modul petrecere este dezactivat. Oricine ascultă poate deschide în continuare un vot cu butonul 🗳️ sau cu {command}.",
+      "saveFailed": "Nu am putut salva modul petrecere acum. Încearcă din nou peste puțin timp."
+    },
+    "title": "Votează următoarea melodie",
+    "openedBy": "Deschis de {user}",
+    "partyMode": "Mod petrecere",
+    "source": {
+      "queue": "din coadă",
+      "related": "sugerată",
+      "nominated": "propusă de {user}"
+    },
+    "status": "Voturi: {votes} · Ascultători: {listeners} · Se închide {time}",
+    "statusClosed": "Voturi: {votes} · Ascultători: {listeners}",
+    "rules": "Doar ascultătorii din {channel} pot vota. Un vot fiecare: apasă pe altă melodie ca să îl schimbi.",
+    "nominateHint": "Vrei altă melodie? {command} o pune pe buletin.",
+    "resultTitle": "Votul s-a încheiat",
+    "winnerNext": "{title} se redă următoarea",
+    "winnerNow": "{title} se redă acum",
+    "noVotes": "Nimeni nu a votat: coada continuă cum era.",
+    "cancelled": {
+      "stopped": "Muzica s-a oprit, așa că votul a fost anulat.",
+      "partyOff": "Modul petrecere a fost dezactivat, așa că votul a fost anulat.",
+      "restart": "Bypass se repornește, așa că votul a fost închis.",
+      "songEnded": "Melodia s-a încheiat înainte ca votul să poată fi deschis."
+    },
+    "voted": "Ai votat pentru {title}.",
+    "changed": "Votul tău este acum pentru {title}.",
+    "same": "Ai votat deja pentru {title}.",
+    "over": "Votul acesta s-a încheiat.",
+    "joinToVote": "Doar ascultătorii din {channel} pot vota: intră mai întâi în canal.",
+    "alreadyOpen": "Un vot este deja deschis: {link}",
+    "opening": "Un vot se pregătește: va apărea aici în câteva clipe.",
+    "tooLate": "Melodia aproape s-a încheiat: deschide un vot pentru următoarea.",
+    "songEnded": "Melodia s-a încheiat înainte ca votul să poată fi deschis.",
+    "looping": "Melodia este pusă pe repetare, deci nicio altă melodie nu urmează. Oprește repetarea ca să votezi.",
+    "notEnough": "Nu sunt suficiente melodii pentru vot. Adaugă încă una sau două în coadă, ori pune una pe buletin cu {command}.",
+    "ballotFull": "Buletinul este plin: votează una dintre cele {max} melodii ale sale.",
+    "onBallot": "{title} este deja pe buletin.",
+    "isPlaying": "{title} se redă acum: pune altă melodie pe buletin.",
+    "nominated": "{title} este pe buletin, cu votul tău.",
+    "postFailed": "Nu am putut posta votul. Verifică dacă pot trimite mesaje în acest canal.",
+    "openedIn": "Vot deschis în {channel}.",
+    "panelButton": "Votează următoarea",
+    "panelPick": "Aleasă prin vot",
+    "helpHint": "🗳️ Ascultați împreună? {command} lasă canalul vocal să voteze următoarea melodie"
+  },
+  "priorityQueue": {
+    "badge": "Prioritar"
   }
 }

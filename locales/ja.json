@@ -137,7 +137,11 @@
     "joinToPlay": "まだボイスチャンネルに参加していません。{minutes}分以内に参加してくれれば、再生を開始します。",
     "noResultsWordsHint": "アーティスト名と曲名を一緒に入力してみるか、YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクを貼り付けてください。",
     "noResultsLinkHint": "そのリンクは非公開か削除されている、または Bypass が再生できないサイトのものかもしれません。YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクは使えます。アーティスト名と曲名を入力することもできます。",
-    "cantJoinHint": "解決方法：ボイスチャンネルの設定 → 権限を開き、Bypass（またはそのロール）を追加して「チャンネルを見る」「接続」「発言」を許可してください。または別のボイスチャンネルに参加して、もう一度お試しください。"
+    "cantJoinHint": "解決方法：ボイスチャンネルの設定 → 権限を開き、Bypass（またはそのロール）を追加して「チャンネルを見る」「接続」「発言」を許可してください。または別のボイスチャンネルに参加して、もう一度お試しください。",
+    "queueFullRaise": "管理者は {command} で上限を引き上げられます（最大 {max} 曲）。",
+    "queueFullFounder": "Founderは {max} 曲までキューに入れられます。",
+    "queueFullPartial": "{total} 曲中 {added} 曲を追加しました。キューがいっぱいです（{max} 曲）。",
+    "queueFullPartialRest": "{added} 曲を追加しました。残りは入りきりませんでした。キューがいっぱいです（{max} 曲）。"
   },
   "playlist": {
     "description": "YouTube プレイリストから再生",
@@ -463,7 +467,9 @@
       "nameOption": "コレクションの名前",
       "descriptionOption": "コレクションの説明",
       "exists": "**{name}** という名前のコレクションはすでにあるよ。",
-      "success": "✅ コレクション **{name}** を作成したよ！"
+      "success": "✅ コレクション **{name}** を作成したよ！",
+      "limitReachedMax": "コレクションの上限（{max}）に達しています。",
+      "limitReachedFree": "現在 {count} 個のコレクションがあります。Founderでない場合は {max} 個まで保存できます。"
     },
     "delete": {
       "description": "コレクションを削除",
@@ -558,7 +564,8 @@
       "success": "📥 {source}から**{count}**曲を**{name}**にインポートしました。",
       "skipped": "{count}曲をスキップしました（コレクションごとの上限{max}曲を超過、または再生不可）。",
       "spotifyCap": "Spotifyのプレイリストリンクでは最初の100曲しか取得できません。"
-    }
+    },
+    "limitFounder": "Founderは {max} 個まで保存できます。"
   },
   "endtime": {
     "description": "再生中の曲の終了位置を設定する",
@@ -1138,7 +1145,9 @@
       "title": "プレミアム特典",
       "intro": "Founder は先着 {spots} 名限定で、価格はずっと固定です。",
       "freeName": "Free — {price}",
-      "founderName": "Founder / ベータテスター — {price}/月"
+      "founderName": "Founder / ベータテスター — {price}/月",
+      "freeList": "128kbpsの音声\nキューは最大 {queue} 曲\n保存したプレイリスト {playlists} 件（各 {songs} 曲まで）\nオーディオエフェクト、歌詞、自動再生、ラジオ\nAI DJ試用版：サーバーごとに1日3回まで",
+      "founderList": "256kbpsの音声\n24時間7日モード\n優先キュー：一度に最大10曲まで、他のリスナーの待機中の曲より先に再生\nキューは最大 {queue} 曲（上限が {defaultQueue} 以上のサーバー）\n保存したプレイリスト最大 {playlists} 件（各 {songs} 曲まで）\n曲の長さの制限なし\nAI DJ：サーバーごとに1日50個のプレイリストまたはラジオ、より長いAIラジオ\nFounderロールと直接サポート"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "新機能への投票",
       "founder_role": "Founderロール",
       "direct_support": "直接サポート",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "より大きいキュー",
+      "more_playlists": "保存できるプレイリストを増やす"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "キューをサーバープレイリスト {name} として保存しました",
       "delete": "サーバープレイリスト {name} を削除しました",
       "import": "サーバープレイリスト {name} をインポートしました"
-    }
+    },
+    "limitReachedMax": "このサーバーはプレイリストの上限（{max}）に達しています。先に1つ削除してください。",
+    "limitReachedFree": "このサーバーには {count} 個のプレイリストがあります。Founderでないメンバーは {max} 個まで作成できます。"
   },
   "library": {
     "description": "あなたのSpotifyとYouTubeのプレイリスト＆お気に入りの曲",
@@ -2644,5 +2657,183 @@
     "off": "ヒントをオフにする",
     "offDone": "このサーバーではヒントをオフにしました。再度オンにするには {command} を使ってください。",
     "offNoPermission": "ヒントをオフにできるのは「サーバーを管理」権限を持つメンバーだけです。"
+  },
+  "lastfm": {
+    "description": "Bypassで聴いている曲をLast.fmにスクロブルします",
+    "link": {
+      "description": "BypassのWebサイトでLast.fmアカウントを連携します"
+    },
+    "unlink": {
+      "description": "Last.fmアカウントの連携を解除し、スクロブルを停止します"
+    },
+    "status": {
+      "description": "連携されているLast.fmアカウントと、スクロブルの状態を確認します"
+    },
+    "scrobbling": {
+      "description": "連携を解除せずにスクロブルをオン／オフします"
+    },
+    "enabledOption": "オンでスクロブル、オフでスクロブルを一時停止",
+    "linkButton": "Last.fmを連携",
+    "relinkButton": "再度連携",
+    "appsButton": "Last.fmのアプリケーション",
+    "linkPrompt": "Last.fmアカウントを連携するには、BypassのWebサイトを開いてください。そこでDiscordでサインインし、Last.fmでBypassを承認します。",
+    "alreadyLinked": "**[{name}]({url})** に連携済みです。別のLast.fmアカウントを使うには、もう一度連携し、そのアカウントをLast.fmで承認してください。",
+    "notLinked": "Last.fmアカウントは連携されていません。{command} で連携できます。",
+    "unlinked": "**{name}** の連携を解除しました。BypassはLast.fmのセッションを削除し、あなたのスクロブルを停止しました。Last.fm側でもBypassを削除するには、Last.fmのアプリケーションページを開いてください。",
+    "statusOn": "**[{name}]({url})** に連携済み · スクロブル **オン**",
+    "statusPaused": "**[{name}]({url})** に連携済み · スクロブル **一時停止中**（{command} でオンにできます）",
+    "statusBroken": "Last.fmが **{name}** のBypassへのアクセスを受け付けなくなりました（Last.fm側でアクセスが削除されています）。スクロブルするには再度連携してください。",
+    "rules": "Bypassのボイスチャンネルにいて、スピーカーミュートされていない間、その曲はLast.fmで再生中と表示され、半分または4分再生されるとスクロブルされます。30秒未満の曲とライブ配信はスクロブルされません。",
+    "scrobblingOn": "**{name}** のスクロブルは **オン** です。",
+    "scrobblingOff": "**{name}** のスクロブルは **一時停止中** です。アカウントの連携は維持されます。いつでもオンに戻せます。",
+    "brokenNotice": "Last.fmがあなたのアカウントに対するBypassのアクセスを受け付けなくなったため、曲がスクロブルされていません。/lastfm link で再度連携してください。",
+    "error": "現在Last.fmの連携に接続できません。しばらくしてからもう一度お試しください。"
+  },
+  "follow": {
+    "description": "一緒に聴く：Spotifyで再生している曲を、ボイスチャンネルでBypassが再生します",
+    "start": {
+      "description": "ボイスチャンネルでSpotifyの再生に合わせて聴きます"
+    },
+    "stop": {
+      "description": "一緒に聴くのを止めます"
+    },
+    "notInVoice": "先にボイスチャンネルに参加してから、{command} を使ってください。",
+    "noSpotify": "あなたのSpotifyで曲が見つかりません。Spotifyで何かを再生し、SpotifyがDiscordに接続され、**Spotifyをステータスとして表示**がオンになっていることを確認してから（ユーザー設定 → 接続）、もう一度お試しください。",
+    "started": "{bot} が {channel} で、あなたのSpotifyに合わせて一緒に聴いています。Spotifyを2分間一時停止するか、チャンネルから退出するか、{stop} を使うと終了します。",
+    "startedNotice": "{bot} が {channel} で、{user} のSpotifyに合わせて一緒に聴いています。{play} で音楽をキューに入れると終了し、{stop} で停止します。",
+    "already": "{bot} はすでにあなたと一緒に聴いています。",
+    "busy": "Bypassはこのサーバーで、すでに {user} と一緒に聴いています。一緒に聴くのは一度に1つだけです。",
+    "notFollowing": "このサーバーでは、誰かと一緒に聴いていません。",
+    "notYours": "{user} または音楽を止める権限を持つ人だけが、この一緒に聴くを終了できます。",
+    "stopped": "{user} と一緒に聴くのを止めました。",
+    "cancelled": "開始する前に、一緒に聴くのが中止されました。",
+    "songFailed": "{song} を再生できませんでした：{reason}",
+    "unavailable": "ここでは一緒に聴く機能は使えません。",
+    "blocked": "{bot} があなたのボイスチャンネルにいるため、Spotifyのアクティビティを見られません。{leave} で切断してから、もう一度 {command} を試してください。",
+    "inviteFree": "このサーバーで一緒に聴くには {bots} が必要です。これらのBotはあなたのSpotifyの再生を見ることができます。1つ追加してから、もう一度お試しください。",
+    "askAdmin": "このサーバーで一緒に聴くには {bots} が必要です。これらのBotはあなたのSpotifyの再生を見ることができます。サーバー管理権限を持つ人に、1つ追加してもらってください。",
+    "noneFree": "一緒に聴けるBotはすべて、別のボイスチャンネルで使用中です。空きができたら、もう一度お試しください。",
+    "ended": {
+      "left": "{user} がボイスチャンネルから退出したため、一緒に聴くのが終了しました。",
+      "idle": "{user} のSpotifyが2分間一時停止されたため、一緒に聴くのが終了しました。",
+      "takeover": "{by} が音楽をキューに入れたため、{user} と一緒に聴くのが終了しました。",
+      "refused": "{user} と一緒に聴くのが停止しました：{reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "音はどうでしたか？",
+    "saveButton": "サーバープレイリストとして保存",
+    "thanksUp": "ありがとうございます！良い音で再生できてよかったです。",
+    "already": "この質問にはすでに回答済みです。ありがとうございます！",
+    "modalTitle": "何がうまくいきませんでしたか？",
+    "reasonLabel": "何がうまくいきませんでしたか？",
+    "reasonPlaceholder": "最も近いものを選んでください",
+    "reasons": {
+      "sound": "音質",
+      "notFound": "曲が見つからなかった",
+      "cutOut": "音楽が途切れた、または止まった",
+      "feature": "機能が足りない",
+      "other": "その他"
+    },
+    "textLabel": "何が起きましたか？",
+    "textDescription": "任意：曲名、期待していたこと、役立つ情報など。",
+    "textPlaceholder": "自由にお書きください。",
+    "playlistName": "セッション {date}",
+    "saved": "{count} 曲をサーバープレイリスト **{name}** として保存しました。{command} でいつでも再生できます。",
+    "alreadySaved": "このセッションはすでにサーバープレイリスト **{name}** として保存されています。{command} で再生できます。",
+    "saveGone": "このセッションはもう保存できません。音楽の再生中であれば、{command} でキューを保存できます。"
+  },
+  "checkin": {
+    "title": "ちょっとした質問",
+    "body": "Bypassに追加してほしいもの、または変えてほしいものは何ですか？",
+    "hint": "1回タップするだけで十分です。Bypassを作っている人たちがすべての回答に目を通します。",
+    "weeklyHint": "新機能：{command} で、サーバー向けの毎週のTop 50投稿ができるようになりました。",
+    "suggestButton": "提案する",
+    "downModalTitle": "どうすればもっと良くなりますか？",
+    "suggestModalTitle": "提案する",
+    "suggestLabel": "追加または変更してほしいものは何ですか？",
+    "suggestPlaceholder": "機能、修正、何でも構いません。",
+    "thanksUp": "ありがとうございます！Bypassがお役に立っていて嬉しいです。"
+  },
+  "weekly": {
+    "settingsDescription": "毎週月曜日に、ある国のTop 50を今週の分としてチャンネルに投稿します",
+    "optionChannel": "毎週の投稿先チャンネル",
+    "optionCountry": "チャートの国（既定値：サーバーの言語）",
+    "optionOff": "毎週の投稿をオフにする",
+    "title": "{country}の今週のTop 50",
+    "more": "…ほか{count}曲。",
+    "fullChart": "ストリーム数と順位変動を含む全チャート: {link}",
+    "footer": "毎週月曜日に投稿します。サーバー管理者は{command}で変更できます。",
+    "playButton": "Top 50を再生",
+    "guessButton": "/guessラウンドを開始",
+    "chartButton": "全チャート",
+    "subscribed": "毎週月曜日に、Bypassが{country}の今週のTop 50を{channel}に投稿します。",
+    "status": "毎週月曜日: {country}の今週のTop 50を{channel}に投稿します。オフにするには{command}を使ってください。",
+    "notSubscribed": "まだ週間投稿はありません。{command}でチャンネルを選んでください。",
+    "off": "週間Top 50の投稿はオフになりました。",
+    "cantPost": "{channel}に投稿できません。そのチャンネルでチャンネルを見る、メッセージを送信、埋め込みリンクの権限を付与してから、もう一度お試しください。"
+  },
+  "party": {
+    "description": "一緒に聴こう: ボイスチャンネルのみんなで次の曲に投票",
+    "vote": {
+      "description": "次の曲の投票を開始するか、開いている投票に曲を追加します",
+      "optionSong": "投票用の曲: 検索またはリンク"
+    },
+    "mode": {
+      "description": "パーティーモード: 曲ごとに次の曲の投票が始まります",
+      "optionEnabled": "パーティーモードのオン/オフを切り替えます",
+      "optionLiveSeconds": "ライブ配信での投票の受付時間（秒、30〜600）",
+      "status": "パーティーモード: {state}。ライブ配信では投票は{seconds}秒間受け付けられます。",
+      "stateOn": "オン",
+      "stateOff": "オフ",
+      "on": "パーティーモードがオンです: 2人以上で聴いている間、曲ごとに次の曲の投票が始まります。ライブ配信では投票は{seconds}秒間受け付けられます。",
+      "off": "パーティーモードはオフです。聴いている人は引き続き🗳️ボタンや{command}で投票を開始できます。",
+      "saveFailed": "現在パーティーモードを保存できませんでした。少ししてからもう一度お試しください。"
+    },
+    "title": "次の曲に投票",
+    "openedBy": "{user}が開始",
+    "partyMode": "パーティーモード",
+    "source": {
+      "queue": "キュー済み",
+      "related": "おすすめ",
+      "nominated": "{user}が推薦"
+    },
+    "status": "投票数: {votes} · 視聴中: {listeners} · 締め切り {time}",
+    "statusClosed": "投票数: {votes} · 視聴中: {listeners}",
+    "rules": "{channel}で聴いている人だけが投票できます。投票は1人1票です。別の曲を押すと変更できます。",
+    "nominateHint": "別の曲も候補に入れたいですか？ {command}で投票用リストに追加できます。",
+    "resultTitle": "投票結果",
+    "winnerNext": "{title}が次に再生されます",
+    "winnerNow": "{title}を再生中です",
+    "noVotes": "投票がなかったため、キューはそのまま再生を続けます。",
+    "cancelled": {
+      "stopped": "音楽が停止したため、投票はキャンセルされました。",
+      "partyOff": "パーティーモードがオフになったため、投票はキャンセルされました。",
+      "restart": "Bypassが再起動するため、投票は終了しました。",
+      "songEnded": "投票が開始される前に曲が終了しました。"
+    },
+    "voted": "{title}に投票しました。",
+    "changed": "投票を{title}に変更しました。",
+    "same": "すでに{title}に投票しています。",
+    "over": "この投票は終了しています。",
+    "joinToVote": "{channel}で聴いている人だけが投票できます。まず参加してください。",
+    "alreadyOpen": "投票はすでに開始されています: {link}",
+    "opening": "投票を準備中です。まもなくここに表示されます。",
+    "tooLate": "この曲はもうすぐ終わります。次の曲の投票を開始してください。",
+    "songEnded": "投票が開始される前に曲が終了しました。",
+    "looping": "この曲はリピート再生中のため、次に別の曲は来ません。投票するにはループをオフにしてください。",
+    "notEnough": "投票できる曲が足りません。さらに数曲をキューに追加するか、{command}で投票用リストに1曲追加してください。",
+    "ballotFull": "投票用リストがいっぱいです: {max}曲のうち1曲に投票してください。",
+    "onBallot": "{title}はすでに投票用リストに入っています。",
+    "isPlaying": "{title}を再生中です: 別の曲を投票用リストに追加してください。",
+    "nominated": "{title}を投票用リストに追加し、あなたの票を入れました。",
+    "postFailed": "投票を投稿できませんでした。このチャンネルでメッセージを送信できるか確認してください。",
+    "openedIn": "{channel}で投票を開始しました。",
+    "panelButton": "次の曲を投票",
+    "panelPick": "投票で選ばれた曲",
+    "helpHint": "🗳️ 一緒に聴く? {command}でボイスチャンネルのみんなが次の曲に投票できます"
+  },
+  "priorityQueue": {
+    "badge": "優先"
   }
 }

@@ -137,7 +137,11 @@
     "joinToPlay": "Je zit nog niet in een spraakkanaal. Join er binnen de komende {minutes} minuten een en ik begin met afspelen.",
     "noResultsWordsHint": "Probeer de artiest en de songnaam samen, of plak een YouTube-, Spotify-, SoundCloud-, Apple Music- of Deezer-link.",
     "noResultsLinkHint": "Die link is mogelijk privé, verwijderd of afkomstig van een site die Bypass niet kan afspelen. Links van YouTube, Spotify, SoundCloud, Apple Music en Deezer werken wel, of typ de artiest en de songnaam.",
-    "cantJoinHint": "Om dit op te lossen: open de instellingen van het spraakkanaal → Machtigingen, voeg Bypass (of zijn rol) toe en sta Kanaal bekijken, Verbinden en Spreken toe. Of join een ander spraakkanaal en vraag het opnieuw."
+    "cantJoinHint": "Om dit op te lossen: open de instellingen van het spraakkanaal → Machtigingen, voeg Bypass (of zijn rol) toe en sta Kanaal bekijken, Verbinden en Spreken toe. Of join een ander spraakkanaal en vraag het opnieuw.",
+    "queueFullRaise": "Admins kunnen de limiet verhogen (tot {max} nummers) met {command}.",
+    "queueFullFounder": "Founders kunnen hem vullen tot {max} nummers.",
+    "queueFullPartial": "{added} van {total} nummers toegevoegd: de wachtrij is vol ({max} nummers).",
+    "queueFullPartialRest": "{added} nummers toegevoegd; de rest paste er niet meer in: de wachtrij is vol ({max} nummers)."
   },
   "playlist": {
     "description": "Speel een playlist af van youtube",
@@ -463,7 +467,9 @@
       "nameOption": "Naam voor de collectie",
       "descriptionOption": "Beschrijving voor de collectie",
       "exists": "Er bestaat al een collectie met de naam **{name}**.",
-      "success": "✅ Collectie **{name}** aangemaakt!"
+      "success": "✅ Collectie **{name}** aangemaakt!",
+      "limitReachedMax": "Je hebt het maximale aantal collecties bereikt ({max}).",
+      "limitReachedFree": "Je hebt {count} collecties; zonder Founder kun je er tot {max} bewaren."
     },
     "delete": {
       "description": "Verwijder een collectie",
@@ -558,7 +564,8 @@
       "success": "📥 **{count}** nummers van {source} geïmporteerd in **{name}**.",
       "skipped": "{count} overgeslagen (boven de limiet van {max} nummers per collectie, of niet afspeelbaar).",
       "spotifyCap": "Spotify deelt alleen de eerste 100 nummers van een afspeellijstlink."
-    }
+    },
+    "limitFounder": "Founders kunnen tot {max} collecties opslaan."
   },
   "endtime": {
     "description": "Stel de eindpositie van het huidige nummer in",
@@ -1138,7 +1145,9 @@
       "title": "Premium-voordelen",
       "intro": "Founder is beperkt tot {spots} plekken en de prijs ligt vast.",
       "freeName": "Gratis — {price}",
-      "founderName": "Founder / Bètatester — {price}/maand"
+      "founderName": "Founder / Bètatester — {price}/maand",
+      "freeList": "128kbps audio\nWachtrij tot {queue} nummers\n{playlists} opgeslagen playlists, tot {songs} nummers per playlist\nAudio-effecten, songteksten, autoplay en radio\nAI DJ-proef: 3 verzoeken per dag per server",
+      "founderList": "256kbps audio\n24/7-modus\nPrioriteitswachtrij: tot 10 van jouw nummers tegelijk gaan voor op de wachtende nummers van andere luisteraars\nWachtrij tot {queue} nummers (op servers waarvan de limiet {defaultQueue} of meer is)\nTot {playlists} opgeslagen playlists, tot {songs} nummers per playlist\nGeen limiet op de lengte van nummers\nAI DJ: 50 playlists of radio's per dag per server, langere AI-radio\nFounder-rol en directe ondersteuning"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Stemmen op functies",
       "founder_role": "Founder-rol",
       "direct_support": "Directe support",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Grotere wachtrij",
+      "more_playlists": "Meer opgeslagen playlists"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "heeft de wachtrij opgeslagen als serverafspeellijst {name}",
       "delete": "heeft de serverafspeellijst {name} verwijderd",
       "import": "heeft de serverafspeellijst {name} geïmporteerd"
-    }
+    },
+    "limitReachedMax": "Deze server heeft het maximale aantal playlists bereikt ({max}). Verwijder eerst er een.",
+    "limitReachedFree": "Deze server heeft {count} playlists; leden zonder Founder kunnen er tot {max} maken."
   },
   "library": {
     "description": "Je eigen Spotify- en YouTube-playlists en gelikete nummers",
@@ -2644,5 +2657,183 @@
     "off": "Tips uitschakelen",
     "offDone": "Tips staan uit voor deze server. Zet ze weer aan via {command}.",
     "offNoPermission": "Alleen leden met de rechten Server beheren kunnen tips uitschakelen."
+  },
+  "lastfm": {
+    "description": "Scrobble de nummers die je hoort met Bypass naar je Last.fm",
+    "link": {
+      "description": "Koppel je Last.fm-account op de Bypass-website"
+    },
+    "unlink": {
+      "description": "Ontkoppel je Last.fm-account en stop met scrobblen"
+    },
+    "status": {
+      "description": "Bekijk welk Last.fm-account gekoppeld is en of het scrobblet"
+    },
+    "scrobbling": {
+      "description": "Zet scrobblen aan of uit zonder te ontkoppelen"
+    },
+    "enabledOption": "Aan om te scrobblen, uit om scrobblen te pauzeren",
+    "linkButton": "Koppel Last.fm",
+    "relinkButton": "Opnieuw koppelen",
+    "appsButton": "Last.fm-applicaties",
+    "linkPrompt": "Open de Bypass-website om je Last.fm-account te koppelen. Daar log je in met Discord en keur je Bypass daarna goed op Last.fm.",
+    "alreadyLinked": "Je bent gekoppeld aan **[{name}]({url})**. Wil je een ander Last.fm-account gebruiken? Koppel dan opnieuw en keur dat account goed op Last.fm.",
+    "notLinked": "Je Last.fm-account is niet gekoppeld. Gebruik {command} om het te koppelen.",
+    "unlinked": "**{name}** ontkoppeld. Bypass heeft de Last.fm-sessie verwijderd en stopt met scrobblen voor jou. Wil je Bypass ook aan de Last.fm-kant verwijderen? Open dan de Last.fm-applicatiepagina.",
+    "statusOn": "Gekoppeld aan **[{name}]({url})** · scrobblen **aan**",
+    "statusPaused": "Gekoppeld aan **[{name}]({url})** · scrobblen **gepauzeerd** (zet het weer aan met {command})",
+    "statusBroken": "Last.fm accepteert Bypass niet meer voor **{name}** (toegang is ingetrokken op Last.fm). Koppel opnieuw om te scrobblen.",
+    "rules": "Zolang je in het spraakkanaal met Bypass zit en niet doof bent, wordt het nummer als 'nu aan het afspelen' op Last.fm getoond en gescrobbled zodra de helft ervan, of 4 minuten, is afgespeeld. Nummers korter dan 30 seconden en livestreams worden nooit gescrobbled.",
+    "scrobblingOn": "Scrobblen is **aan** voor **{name}**.",
+    "scrobblingOff": "Scrobblen is **gepauzeerd** voor **{name}**. Je account blijft gekoppeld; zet het op elk moment weer aan.",
+    "brokenNotice": "Last.fm accepteert Bypass niet meer voor je account, dus je nummers worden niet gescrobbled. Gebruik /lastfm link om opnieuw te koppelen.",
+    "error": "Kon je Last.fm-koppeling nu niet bereiken. Probeer het over een ogenblik opnieuw."
+  },
+  "follow": {
+    "description": "Luister mee: Bypass speelt af wat jij op Spotify speelt, in je spraakkanaal",
+    "start": {
+      "description": "Speel mee met je Spotify in je spraakkanaal"
+    },
+    "stop": {
+      "description": "Stop met meeluisteren"
+    },
+    "notInVoice": "Ga eerst naar een spraakkanaal en gebruik daarna {command}.",
+    "noSpotify": "Ik zie geen nummer op je Spotify. Speel iets af op Spotify en zorg dat Spotify met Discord is verbonden en **Spotify als je status weergeven** aan staat (Gebruikersinstellingen → Verbindingen), probeer het daarna opnieuw.",
+    "started": "{bot} luistert met je Spotify mee in {channel}. Pauzeer Spotify 2 minuten, verlaat het kanaal of gebruik {stop} om te stoppen.",
+    "startedNotice": "{bot} luistert mee met de Spotify van {user} in {channel}. Muziek in de wachtrij zetten met {play} beëindigt het; {stop} stopt het.",
+    "already": "{bot} luistert al met je mee.",
+    "busy": "Bypass luistert al met {user} mee in deze server. Eén meeluistersessie tegelijk.",
+    "notFollowing": "Er wordt op deze server met niemand meegeluisterd.",
+    "notYours": "Alleen {user} of iemand die de muziek mag stoppen kan deze meeluistersessie beëindigen.",
+    "stopped": "Gestopt met meeluisteren met {user}.",
+    "cancelled": "Meeluisteren gestopt voordat het kon beginnen.",
+    "songFailed": "Kon {song} niet afspelen: {reason}",
+    "unavailable": "Meeluisteren is hier niet beschikbaar.",
+    "blocked": "{bot} zit in je spraakkanaal en kan Spotify-activiteit niet zien. Verwijder het met {leave} en probeer daarna {command} opnieuw.",
+    "inviteFree": "Meeluisteren vereist {bots} op deze server: die bots kunnen zien wat je op Spotify speelt. Voeg er een toe en probeer het opnieuw.",
+    "askAdmin": "Meeluisteren vereist {bots} op deze server: die bots kunnen zien wat je op Spotify speelt. Vraag iemand met de rechten Server beheren om er een toe te voegen.",
+    "noneFree": "Elke bot die kan meeluisteren is bezig in een ander spraakkanaal. Probeer het opnieuw wanneer er een vrij is.",
+    "ended": {
+      "left": "{user} heeft het spraakkanaal verlaten, dus meeluisteren is gestopt.",
+      "idle": "De Spotify van {user} stond 2 minuten op pauze, dus meeluisteren is gestopt.",
+      "takeover": "{by} heeft muziek in de wachtrij gezet, dus meeluisteren met {user} is gestopt.",
+      "refused": "Meeluisteren met {user} is gestopt: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Hoe klonk het?",
+    "saveButton": "Opslaan als serverplaylist",
+    "thanksUp": "Bedankt! Fijn dat het goed klonk.",
+    "already": "Je hebt hier al op geantwoord. Bedankt!",
+    "modalTitle": "Wat ging er mis?",
+    "reasonLabel": "Wat ging er mis?",
+    "reasonPlaceholder": "Kies de beste optie",
+    "reasons": {
+      "sound": "Geluidskwaliteit",
+      "notFound": "Mijn nummer niet gevonden",
+      "cutOut": "Muziek viel weg of stopte",
+      "feature": "Een functie ontbreekt",
+      "other": "Iets anders"
+    },
+    "textLabel": "Wat is er gebeurd?",
+    "textDescription": "Optioneel: het nummer, wat je verwachtte, alles wat helpt.",
+    "textPlaceholder": "Schrijf zoveel als je wilt.",
+    "playlistName": "Sessie {date}",
+    "saved": "{count} nummers opgeslagen als de serverplaylist **{name}**. Speel hem op elk moment weer af met {command}.",
+    "alreadySaved": "Deze sessie is al opgeslagen als de serverplaylist **{name}**. Speel hem af met {command}.",
+    "saveGone": "Deze sessie kan niet meer worden opgeslagen. Terwijl er muziek speelt, slaat {command} de wachtrij op."
+  },
+  "checkin": {
+    "title": "Snelle vraag",
+    "body": "Wat zou jij toevoegen of veranderen aan Bypass?",
+    "hint": "Eén tik is genoeg. De mensen die Bypass bouwen lezen elk antwoord.",
+    "weeklyHint": "Nieuw: een wekelijkse Top 50-post voor je server, met {command}.",
+    "suggestButton": "Doe een suggestie",
+    "downModalTitle": "Wat kan er beter?",
+    "suggestModalTitle": "Doe een suggestie",
+    "suggestLabel": "Wat zou je toevoegen of veranderen?",
+    "suggestPlaceholder": "Een functie, een fix, alles.",
+    "thanksUp": "Bedankt! Fijn dat Bypass voor je werkt."
+  },
+  "weekly": {
+    "settingsDescription": "Plaats elke maandag de Top 50 van deze week van een land in een kanaal",
+    "optionChannel": "Kanaal voor de wekelijkse post",
+    "optionCountry": "Land van de hitlijst (standaard: de taal van de server)",
+    "optionOff": "Zet de wekelijkse post uit",
+    "title": "De Top 50 van deze week in {country}",
+    "more": "…en nog {count} meer.",
+    "fullChart": "Volledige lijst met streams en beweging: {link}",
+    "footer": "Elke maandag. Serverbeheerders wijzigen dit met {command}.",
+    "playButton": "Speel de Top 50",
+    "guessButton": "Start een /guess-ronde",
+    "chartButton": "Volledige lijst",
+    "subscribed": "Elke maandag plaatst Bypass de Top 50 van deze week in {country} in {channel}.",
+    "status": "Elke maandag: de Top 50 van deze week in {country}, geplaatst in {channel}. Zet het uit met {command}.",
+    "notSubscribed": "Nog geen wekelijkse post. Kies een kanaal met {command}.",
+    "off": "De wekelijkse Top 50-post staat uit.",
+    "cantPost": "Ik kan niet posten in {channel}. Geef me in dat kanaal Kanaal bekijken, Berichten verzenden en Links insluiten, en probeer het dan opnieuw."
+  },
+  "party": {
+    "description": "Luister samen: je spraakkanaal stemt over het volgende nummer",
+    "vote": {
+      "description": "Open een stemming over het volgende nummer, of zet een nummer op de open stemming",
+      "optionSong": "Een nummer voor het stembiljet: zoek of link"
+    },
+    "mode": {
+      "description": "Feestmodus: elk nummer opent een stemming over het volgende",
+      "optionEnabled": "Feestmodus aan- of uitzetten",
+      "optionLiveSeconds": "Hoe lang stemmingen open blijven bij livestreams, in seconden (30-600)",
+      "status": "Feestmodus is {state}. Bij livestreams blijven stemmingen {seconds} s open.",
+      "stateOn": "aan",
+      "stateOff": "uit",
+      "on": "Feestmodus is aan: elk nummer opent een stemming over het volgende zolang er 2 of meer mensen luisteren. Bij livestreams blijven stemmingen {seconds} s open.",
+      "off": "Feestmodus is uit. Wie luistert kan nog steeds een stemming openen met de 🗳️-knop of {command}.",
+      "saveFailed": "Kan feestmodus nu niet opslaan. Probeer het zo nog eens."
+    },
+    "title": "Stem op het volgende nummer",
+    "openedBy": "Geopend door {user}",
+    "partyMode": "Feestmodus",
+    "source": {
+      "queue": "in de wachtrij",
+      "related": "voorgesteld",
+      "nominated": "voorgedragen door {user}"
+    },
+    "status": "Stemmen: {votes} · Luisteraars: {listeners} · Sluit {time}",
+    "statusClosed": "Stemmen: {votes} · Luisteraars: {listeners}",
+    "rules": "Alleen luisteraars in {channel} kunnen stemmen. Eén stem per persoon: druk op een ander nummer om te wisselen.",
+    "nominateHint": "Wil je een ander nummer? {command} zet het op het stembiljet.",
+    "resultTitle": "De stemming is binnen",
+    "winnerNext": "{title} speelt als volgende",
+    "winnerNow": "{title} speelt nu",
+    "noVotes": "Niemand heeft gestemd: de wachtrij speelt door zoals hij was.",
+    "cancelled": {
+      "stopped": "De muziek is gestopt, dus de stemming is geannuleerd.",
+      "partyOff": "Feestmodus is uitgezet, dus de stemming is geannuleerd.",
+      "restart": "Bypass herstart, dus de stemming is gesloten.",
+      "songEnded": "Het nummer eindigde voordat de stemming kon openen."
+    },
+    "voted": "Je hebt gestemd op {title}.",
+    "changed": "Je stem is nu {title}.",
+    "same": "Je hebt al op {title} gestemd.",
+    "over": "Deze stemming is voorbij.",
+    "joinToVote": "Alleen luisteraars in {channel} kunnen stemmen: ga er eerst bij zitten.",
+    "alreadyOpen": "Er is al een stemming open: {link}",
+    "opening": "Er wordt een stemming voorbereid: die verschijnt zo hier.",
+    "tooLate": "Dit nummer is bijna afgelopen: open een stemming over het volgende.",
+    "songEnded": "Het nummer eindigde voordat de stemming kon openen.",
+    "looping": "Dit nummer staat op herhalen, dus er komt geen ander nummer. Zet de herhaling uit om te stemmen.",
+    "notEnough": "Niet genoeg nummers om over te stemmen. Zet er nog een paar in de wachtrij, of zet er één op het stembiljet met {command}.",
+    "ballotFull": "Het stembiljet is vol: stem op een van de {max} nummers erop.",
+    "onBallot": "{title} staat al op het stembiljet.",
+    "isPlaying": "{title} speelt nu: zet een ander nummer op het stembiljet.",
+    "nominated": "{title} staat op het stembiljet, met jouw stem.",
+    "postFailed": "Kan de stemming niet plaatsen. Controleer of ik berichten kan sturen in dit kanaal.",
+    "openedIn": "Stemming open in {channel}.",
+    "panelButton": "Stem voor de volgende",
+    "panelPick": "Gekozen via stemming",
+    "helpHint": "🗳️ Samen luisteren? Met {command} stemt je spraakkanaal over het volgende nummer"
+  },
+  "priorityQueue": {
+    "badge": "Prioriteit"
   }
 }

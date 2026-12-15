@@ -137,7 +137,11 @@
     "joinToPlay": "Tu n'es pas encore dans un salon vocal. Rejoins-en un dans les {minutes} prochaines minutes et je commencerai la lecture.",
     "noResultsWordsHint": "Essaie avec le nom de l'artiste et celui de la chanson ensemble, ou colle un lien YouTube, Spotify, SoundCloud, Apple Music ou Deezer.",
     "noResultsLinkHint": "Ce lien est peut-être privé, supprimé ou provient d'un site que Bypass ne peut pas lire. Les liens YouTube, Spotify, SoundCloud, Apple Music et Deezer fonctionnent, ou tape le nom de l'artiste et celui de la chanson.",
-    "cantJoinHint": "Pour régler ça : ouvre les paramètres du salon vocal → Permissions, ajoute Bypass (ou son rôle) et autorise Voir le salon, Se connecter et Parler. Ou rejoins un autre salon vocal et relance la commande."
+    "cantJoinHint": "Pour régler ça : ouvre les paramètres du salon vocal → Permissions, ajoute Bypass (ou son rôle) et autorise Voir le salon, Se connecter et Parler. Ou rejoins un autre salon vocal et relance la commande.",
+    "queueFullRaise": "Les admins peuvent augmenter la limite (jusqu'à {max} titres) avec {command}.",
+    "queueFullFounder": "Les Founders peuvent la remplir jusqu'à {max} titres.",
+    "queueFullPartial": "{added} titres sur {total} ajoutés : la file est pleine ({max} titres).",
+    "queueFullPartialRest": "{added} titres ajoutés ; le reste n'a pas pu rentrer : la file est pleine ({max} titres)."
   },
   "playlist": {
     "description": "Joue une liste de lecture depuis YouTube",
@@ -465,7 +469,9 @@
       "nameOption": "Nom de la collection",
       "descriptionOption": "Description de la collection",
       "exists": "Une collection nommée **{name}** existe déjà.",
-      "success": "✅ Collection **{name}** créée !"
+      "success": "✅ Collection **{name}** créée !",
+      "limitReachedMax": "Tu as atteint le nombre maximum de collections ({max}).",
+      "limitReachedFree": "Tu as {count} collections ; sans Founder, tu peux en garder jusqu'à {max}."
     },
     "delete": {
       "description": "Supprimer une collection",
@@ -560,7 +566,8 @@
       "success": "📥 **{count}** morceaux importés depuis {source} dans **{name}**.",
       "skipped": "{count} ignoré(s) (limite de {max} morceaux par collection dépassée, ou non lisible).",
       "spotifyCap": "Spotify ne partage que les 100 premiers morceaux d'un lien de playlist."
-    }
+    },
+    "limitFounder": "Les Founders peuvent en sauvegarder jusqu'à {max}."
   },
   "endtime": {
     "description": "Définir la position de fin du titre en cours",
@@ -1140,7 +1147,9 @@
       "title": "Avantages premium",
       "intro": "Founder est limité à {spots} places et le prix est garanti à vie.",
       "freeName": "Gratuit — {price}",
-      "founderName": "Founder / Bêta-testeur — {price}/mois"
+      "founderName": "Founder / Bêta-testeur — {price}/mois",
+      "freeList": "Audio 128 kbps\nFile d'attente jusqu'à {queue} titres\n{playlists} playlists sauvegardées, jusqu'à {songs} titres chacune\nEffets audio, paroles, lecture automatique et radio\nEssai du DJ IA : 3 demandes par jour et par serveur",
+      "founderList": "Audio 256 kbps\nMode 24/7\nFile prioritaire : jusqu'à 10 de tes titres à la fois passent avant les titres en attente des autres auditeurs\nFile d'attente jusqu'à {queue} titres (sur les serveurs dont la limite est de {defaultQueue} ou plus)\nJusqu'à {playlists} playlists sauvegardées, jusqu'à {songs} titres chacune\nAucune limite de durée de titre\nDJ IA : 50 playlists ou radios par jour et par serveur, radio IA plus longue\nRôle Founder et support direct"
     }
   },
   "boost": {
@@ -1629,7 +1638,9 @@
       "vote_features": "Vote sur les fonctionnalités",
       "founder_role": "Rôle Founder",
       "direct_support": "Support direct",
-      "ai_dj": "DJ IA"
+      "ai_dj": "DJ IA",
+      "bigger_queue": "File d'attente plus grande",
+      "more_playlists": "Plus de playlists sauvegardées"
     }
   },
   "queuemanage": {
@@ -2223,7 +2234,9 @@
       "save": "a enregistré la file comme playlist du serveur {name}",
       "delete": "a supprimé la playlist du serveur {name}",
       "import": "a importé la playlist du serveur {name}"
-    }
+    },
+    "limitReachedMax": "Ce serveur a atteint le nombre maximum de playlists ({max}). Supprimes-en une d'abord.",
+    "limitReachedFree": "Ce serveur a {count} playlists ; les membres sans Founder peuvent en créer jusqu'à {max}."
   },
   "library": {
     "description": "Tes propres playlists Spotify et YouTube et tes titres likés",
@@ -2646,5 +2659,183 @@
     "off": "Désactiver les astuces",
     "offDone": "Les astuces sont désactivées pour ce serveur. Réactive-les avec {command}.",
     "offNoPermission": "Seuls les membres disposant de la permission Gérer le serveur peuvent désactiver les astuces."
+  },
+  "lastfm": {
+    "description": "Scrobble les titres que tu écoutes avec Bypass sur ton Last.fm",
+    "link": {
+      "description": "Lie ton compte Last.fm sur le site de Bypass"
+    },
+    "unlink": {
+      "description": "Délie ton compte Last.fm et arrête le scrobbling"
+    },
+    "status": {
+      "description": "Voir quel compte Last.fm est lié et s'il scrobble"
+    },
+    "scrobbling": {
+      "description": "Activer ou désactiver le scrobbling sans délier le compte"
+    },
+    "enabledOption": "Activé pour scrobbler, désactivé pour mettre le scrobbling en pause",
+    "linkButton": "Lier Last.fm",
+    "relinkButton": "Relier",
+    "appsButton": "Applications Last.fm",
+    "linkPrompt": "Ouvre le site de Bypass pour lier ton compte Last.fm. Tu te connecteras avec Discord, puis tu autoriseras Bypass sur Last.fm.",
+    "alreadyLinked": "Tu es lié à **[{name}]({url})**. Pour utiliser un autre compte Last.fm, relie-le et autorise ce compte sur Last.fm.",
+    "notLinked": "Ton compte Last.fm n'est pas lié. Utilise {command} pour le lier.",
+    "unlinked": "**{name}** délié. Bypass a supprimé sa session Last.fm et arrêté le scrobbling pour toi. Pour retirer aussi Bypass côté Last.fm, ouvre la page des applications Last.fm.",
+    "statusOn": "Lié à **[{name}]({url})** · scrobbling **activé**",
+    "statusPaused": "Lié à **[{name}]({url})** · scrobbling **en pause** (réactive-le avec {command})",
+    "statusBroken": "Last.fm n'accepte plus Bypass pour **{name}** (l'accès a été retiré sur Last.fm). Relie-le pour scrobbler à nouveau.",
+    "rules": "Pendant que tu es dans le salon vocal avec Bypass et que tu n'es pas en sourdine, le titre apparaît comme en cours sur Last.fm et est scrobblé dès que la moitié, ou 4 minutes, a été jouée. Les titres de moins de 30 secondes et les flux en direct ne sont jamais scrobblés.",
+    "scrobblingOn": "Le scrobbling est **activé** pour **{name}**.",
+    "scrobblingOff": "Le scrobbling est **en pause** pour **{name}**. Ton compte reste lié ; réactive-le quand tu veux.",
+    "brokenNotice": "Last.fm n'accepte plus Bypass pour ton compte, donc tes titres ne sont pas scrobblés. Utilise /lastfm link pour le relier.",
+    "error": "Impossible de joindre ton lien Last.fm pour le moment. Réessaie dans un instant."
+  },
+  "follow": {
+    "description": "Écoute avec moi : Bypass joue ce que tu écoutes sur Spotify, dans ton salon vocal",
+    "start": {
+      "description": "Écouter ton Spotify avec Bypass dans ton salon vocal"
+    },
+    "stop": {
+      "description": "Arrêter l'écoute commune"
+    },
+    "notInVoice": "Rejoins d'abord un salon vocal, puis utilise {command}.",
+    "noSpotify": "Je ne vois aucun titre sur ton Spotify. Lance un titre sur Spotify et vérifie que Spotify est connecté à Discord avec **Afficher Spotify comme statut** activé (Paramètres utilisateur → Connexions), puis réessaie.",
+    "started": "{bot} écoute avec toi ton Spotify dans {channel}. Mets Spotify en pause pendant 2 minutes, quitte le salon ou utilise {stop} pour arrêter.",
+    "startedNotice": "{bot} écoute le Spotify de {user} dans {channel}. Ajouter de la musique avec {play} met fin à l'écoute ; {stop} l'arrête.",
+    "already": "{bot} écoute déjà avec toi.",
+    "busy": "Bypass écoute déjà avec {user} sur ce serveur. Une écoute commune à la fois.",
+    "notFollowing": "Personne n'est en écoute commune sur ce serveur.",
+    "notYours": "Seul {user} ou quelqu'un autorisé à arrêter la musique peut mettre fin à cette écoute commune.",
+    "stopped": "Écoute commune avec {user} arrêtée.",
+    "cancelled": "Écoute commune arrêtée avant son démarrage.",
+    "songFailed": "Impossible de jouer {song} : {reason}",
+    "unavailable": "L'écoute commune n'est pas disponible ici.",
+    "blocked": "{bot} est dans ton salon vocal et ne peut pas voir l'activité Spotify. Déconnecte-le avec {leave}, puis réessaie {command}.",
+    "inviteFree": "L'écoute commune nécessite {bots} sur ce serveur : ces bots peuvent voir ce que tu écoutes sur Spotify. Ajoutes-en un, puis réessaie.",
+    "askAdmin": "L'écoute commune nécessite {bots} sur ce serveur : ces bots peuvent voir ce que tu écoutes sur Spotify. Demande à quelqu'un qui peut gérer le serveur d'en ajouter un.",
+    "noneFree": "Tous les bots capables d'écouter avec toi sont occupés dans un autre salon vocal. Réessaie quand l'un d'eux sera libre.",
+    "ended": {
+      "left": "{user} a quitté le salon vocal, l'écoute commune s'est arrêtée.",
+      "idle": "Le Spotify de {user} a été en pause pendant 2 minutes, l'écoute commune s'est arrêtée.",
+      "takeover": "{by} a ajouté de la musique, l'écoute commune avec {user} s'est arrêtée.",
+      "refused": "Écoute commune avec {user} arrêtée : {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Comment ça sonnait ?",
+    "saveButton": "Sauvegarder en playlist du serveur",
+    "thanksUp": "Merci ! Content que ça ait bien sonné.",
+    "already": "Tu as déjà répondu à celle-ci. Merci !",
+    "modalTitle": "Qu'est-ce qui n'a pas marché ?",
+    "reasonLabel": "Qu'est-ce qui n'a pas marché ?",
+    "reasonPlaceholder": "Choisis le plus proche",
+    "reasons": {
+      "sound": "Qualité sonore",
+      "notFound": "Je n'ai pas trouvé mon titre",
+      "cutOut": "La musique a coupé ou s'est arrêtée",
+      "feature": "Une fonctionnalité manque",
+      "other": "Autre chose"
+    },
+    "textLabel": "Que s'est-il passé ?",
+    "textDescription": "Facultatif : le titre, ce que tu attendais, tout ce qui peut aider.",
+    "textPlaceholder": "Écris autant que tu veux.",
+    "playlistName": "Session {date}",
+    "saved": "{count} titres sauvegardés comme playlist du serveur **{name}**. Relance-la à tout moment avec {command}.",
+    "alreadySaved": "Cette session est déjà sauvegardée comme playlist du serveur **{name}**. Lance-la avec {command}.",
+    "saveGone": "Cette session ne peut plus être sauvegardée. Pendant la lecture, {command} sauvegarde la file."
+  },
+  "checkin": {
+    "title": "Petite question",
+    "body": "Qu'est-ce que tu ajouterais ou changerais dans Bypass ?",
+    "hint": "Un clic suffit. Les personnes qui font Bypass lisent chaque réponse.",
+    "weeklyHint": "Nouveau : un Top 50 hebdomadaire pour ton serveur, avec {command}.",
+    "suggestButton": "Proposer quelque chose",
+    "downModalTitle": "Qu'est-ce qui pourrait être mieux ?",
+    "suggestModalTitle": "Proposer quelque chose",
+    "suggestLabel": "Qu'est-ce que tu ajouterais ou changerais ?",
+    "suggestPlaceholder": "Une fonctionnalité, un correctif, n'importe quoi.",
+    "thanksUp": "Merci ! Content que Bypass te convienne."
+  },
+  "weekly": {
+    "settingsDescription": "Publier chaque lundi le Top 50 de la semaine d'un pays dans un salon",
+    "optionChannel": "Salon pour la publication hebdomadaire",
+    "optionCountry": "Pays du classement (par défaut : la langue du serveur)",
+    "optionOff": "Désactiver la publication hebdomadaire",
+    "title": "Le Top 50 de la semaine en {country}",
+    "more": "…et {count} de plus.",
+    "fullChart": "Classement complet avec les écoutes et les variations : {link}",
+    "footer": "Chaque lundi. Les gestionnaires du serveur peuvent le modifier avec {command}.",
+    "playButton": "Lancer le Top 50",
+    "guessButton": "Lancer une manche /guess",
+    "chartButton": "Classement complet",
+    "subscribed": "Chaque lundi, Bypass publiera le Top 50 de la semaine en {country} dans {channel}.",
+    "status": "Chaque lundi : le Top 50 de la semaine en {country}, publié dans {channel}. Désactive-le avec {command}.",
+    "notSubscribed": "Pas encore de publication hebdomadaire. Choisis un salon avec {command}.",
+    "off": "La publication hebdomadaire du Top 50 est désactivée.",
+    "cantPost": "Je ne peux pas publier dans {channel}. Donne-moi les permissions Voir le salon, Envoyer des messages et Intégrer des liens dedans, puis réessaie."
+  },
+  "party": {
+    "description": "Écoutez ensemble : votre salon vocal vote pour la prochaine chanson",
+    "vote": {
+      "description": "Ouvrir un vote sur la prochaine chanson, ou ajouter une chanson au vote en cours",
+      "optionSong": "Une chanson pour le bulletin : recherche ou lien"
+    },
+    "mode": {
+      "description": "Mode fête : chaque chanson ouvre un vote sur la suivante",
+      "optionEnabled": "Activer ou désactiver le mode fête",
+      "optionLiveSeconds": "Durée des votes sur les flux en direct, en secondes (30-600)",
+      "status": "Le mode fête est {state}. Sur les flux en direct, les votes restent ouverts {seconds} s.",
+      "stateOn": "activé",
+      "stateOff": "désactivé",
+      "on": "Le mode fête est activé : chaque chanson ouvre un vote sur la suivante tant que 2 personnes ou plus écoutent. Sur les flux en direct, les votes restent ouverts {seconds} s.",
+      "off": "Le mode fête est désactivé. Toute personne à l'écoute peut toujours ouvrir un vote avec le bouton 🗳️ ou {command}.",
+      "saveFailed": "Impossible d'enregistrer le mode fête pour le moment. Réessaie dans un instant."
+    },
+    "title": "Votez la prochaine chanson",
+    "openedBy": "Ouvert par {user}",
+    "partyMode": "Mode fête",
+    "source": {
+      "queue": "en file d'attente",
+      "related": "suggérée",
+      "nominated": "proposée par {user}"
+    },
+    "status": "Votes : {votes} · À l'écoute : {listeners} · Se ferme {time}",
+    "statusClosed": "Votes : {votes} · À l'écoute : {listeners}",
+    "rules": "Seules les personnes présentes dans {channel} peuvent voter. Un vote par personne : appuie sur une autre chanson pour changer.",
+    "nominateHint": "Tu veux une autre chanson ? {command} l'ajoute au bulletin.",
+    "resultTitle": "Le vote est terminé",
+    "winnerNext": "{title} joue ensuite",
+    "winnerNow": "{title} joue maintenant",
+    "noVotes": "Personne n'a voté : la file d'attente continue comme prévu.",
+    "cancelled": {
+      "stopped": "La musique s'est arrêtée, le vote est annulé.",
+      "partyOff": "Le mode fête a été désactivé, le vote est annulé.",
+      "restart": "Bypass redémarre, le vote est fermé.",
+      "songEnded": "La chanson s'est terminée avant l'ouverture du vote."
+    },
+    "voted": "Tu as voté pour {title}.",
+    "changed": "Ton vote est maintenant pour {title}.",
+    "same": "Tu as déjà voté pour {title}.",
+    "over": "Ce vote est terminé.",
+    "joinToVote": "Seules les personnes présentes dans {channel} peuvent voter : rejoins-le d'abord.",
+    "alreadyOpen": "Un vote est déjà ouvert : {link}",
+    "opening": "Un vote est en préparation : il apparaîtra ici dans un instant.",
+    "tooLate": "Cette chanson est presque terminée : ouvre un vote sur la suivante.",
+    "songEnded": "La chanson s'est terminée avant l'ouverture du vote.",
+    "looping": "Cette chanson est en boucle, donc aucune autre ne suit. Désactive la boucle pour voter.",
+    "notEnough": "Pas assez de chansons pour voter. Ajoute-en quelques-unes à la file, ou propose-en une avec {command}.",
+    "ballotFull": "Le bulletin est complet : vote pour l'une de ses {max} chansons.",
+    "onBallot": "{title} est déjà sur le bulletin.",
+    "isPlaying": "{title} joue maintenant : propose une autre chanson pour le bulletin.",
+    "nominated": "{title} est sur le bulletin, avec ton vote.",
+    "postFailed": "Impossible de publier le vote. Vérifie que je peux envoyer des messages dans ce salon.",
+    "openedIn": "Vote ouvert dans {channel}.",
+    "panelButton": "Voter pour la suivante",
+    "panelPick": "Choisi par vote",
+    "helpHint": "🗳️ Vous écoutez ensemble ? {command} permet à votre salon vocal de voter pour la prochaine chanson"
+  },
+  "priorityQueue": {
+    "badge": "Prioritaire"
   }
 }

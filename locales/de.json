@@ -137,7 +137,11 @@
     "joinToPlay": "Du bist noch nicht in einem Sprachkanal. Tritt innerhalb der nächsten {minutes} Minuten einem bei, dann starte ich die Wiedergabe.",
     "noResultsWordsHint": "Versuch es mit dem Künstler und dem Songtitel zusammen, oder füg einen Link von YouTube, Spotify, SoundCloud, Apple Music oder Deezer ein.",
     "noResultsLinkHint": "Dieser Link ist vielleicht privat, wurde entfernt oder stammt von einer Seite, die Bypass nicht abspielen kann. Links von YouTube, Spotify, SoundCloud, Apple Music und Deezer funktionieren, oder gib einfach den Künstler und den Songtitel ein.",
-    "cantJoinHint": "So behebst du es: Öffne die Einstellungen des Sprachkanals → Berechtigungen, füge Bypass (oder dessen Rolle) hinzu und erlaube Kanal anzeigen, Verbinden und Sprechen. Oder tritt einem anderen Sprachkanal bei und versuche es erneut."
+    "cantJoinHint": "So behebst du es: Öffne die Einstellungen des Sprachkanals → Berechtigungen, füge Bypass (oder dessen Rolle) hinzu und erlaube Kanal anzeigen, Verbinden und Sprechen. Oder tritt einem anderen Sprachkanal bei und versuche es erneut.",
+    "queueFullRaise": "Admins können das Limit (bis zu {max} Songs) mit {command} erhöhen.",
+    "queueFullFounder": "Founder können die Warteschlange auf {max} Songs auffüllen.",
+    "queueFullPartial": "{added} von {total} Songs hinzugefügt: Die Warteschlange ist voll ({max} Songs).",
+    "queueFullPartialRest": "{added} Songs hinzugefügt; der Rest hat nicht mehr reingepasst: Die Warteschlange ist voll ({max} Songs)."
   },
   "playlist": {
     "description": "Spielt eine Playlist von Youtube ab",
@@ -463,7 +467,9 @@
       "nameOption": "Name der Sammlung",
       "descriptionOption": "Beschreibung der Sammlung",
       "exists": "Eine Sammlung namens **{name}** existiert bereits.",
-      "success": "✅ Sammlung **{name}** erstellt!"
+      "success": "✅ Sammlung **{name}** erstellt!",
+      "limitReachedMax": "Du hast die maximale Anzahl an Sammlungen ({max}) erreicht.",
+      "limitReachedFree": "Du hast {count} Sammlungen; ohne Founder kannst du bis zu {max} behalten."
     },
     "delete": {
       "description": "Sammlung löschen",
@@ -558,7 +564,8 @@
       "success": "📥 **{count}** Tracks von {source} in **{name}** importiert.",
       "skipped": "{count} übersprungen (über dem Limit von {max} Tracks pro Sammlung oder nicht abspielbar).",
       "spotifyCap": "Spotify gibt über einen Playlist-Link nur die ersten 100 Songs frei."
-    }
+    },
+    "limitFounder": "Founder können bis zu {max} speichern."
   },
   "endtime": {
     "description": "Lege die Endposition des aktuellen Tracks fest",
@@ -1138,7 +1145,9 @@
       "title": "Premium-Vorteile",
       "intro": "Founder ist auf {spots} Plätze begrenzt und der Preis bleibt fest.",
       "freeName": "Free — {price}",
-      "founderName": "Founder / Beta-Tester — {price}/Monat"
+      "founderName": "Founder / Beta-Tester — {price}/Monat",
+      "freeList": "128kbps Audio\nWarteschlange mit bis zu {queue} Songs\n{playlists} gespeicherte Playlists, bis zu {songs} Songs pro Playlist\nAudioeffekte, Songtexte, Autoplay und Radio\nKI-DJ-Test: 3 Anfragen pro Tag und Server",
+      "founderList": "256kbps Audio\n24/7-Modus\nPriority-Warteschlange: Bis zu 10 deiner Songs gleichzeitig kommen vor den wartenden Songs anderer Hörer\nWarteschlange mit bis zu {queue} Songs (auf Servern mit einem Limit von {defaultQueue} oder mehr)\nBis zu {playlists} gespeicherte Playlists, bis zu {songs} Songs pro Playlist\nKein Limit für die Songlänge\nKI-DJ: 50 Playlists oder Radios pro Tag und Server, längeres KI-Radio\nFounder-Rolle und direkter Support"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Über Funktionen abstimmen",
       "founder_role": "Founder-Rolle",
       "direct_support": "Direkter Support",
-      "ai_dj": "KI-DJ"
+      "ai_dj": "KI-DJ",
+      "bigger_queue": "Größere Warteschlange",
+      "more_playlists": "Mehr gespeicherte Playlists"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "hat die Warteschlange als Server-Playlist {name} gespeichert",
       "delete": "hat die Server-Playlist {name} gelöscht",
       "import": "hat die Server-Playlist {name} importiert"
-    }
+    },
+    "limitReachedMax": "Dieser Server hat die maximale Anzahl an Playlists ({max}) erreicht. Lösche zuerst eine.",
+    "limitReachedFree": "Dieser Server hat {count} Playlists; Mitglieder ohne Founder können bis zu {max} erstellen."
   },
   "library": {
     "description": "Deine eigenen Spotify- und YouTube-Playlists und Lieblingssongs",
@@ -2644,5 +2657,182 @@
     "off": "Tipps deaktivieren",
     "offDone": "Tipps sind für diesen Server deaktiviert. Aktiviere sie mit {command} wieder.",
     "offNoPermission": "Nur Mitglieder mit der Berechtigung Server verwalten können Tipps deaktivieren."
+  },
+  "lastfm": {
+    "description": "Scrobble die Songs, die du mit Bypass hörst, auf dein Last.fm",
+    "link": {
+      "description": "Verknüpfe deinen Last.fm-Account auf der Bypass-Website"
+    },
+    "unlink": {
+      "description": "Trenne deinen Last.fm-Account und beende das Scrobbling"
+    },
+    "status": {
+      "description": "Siehe, welcher Last.fm-Account verknüpft ist und ob er scrobbelt"
+    },
+    "scrobbling": {
+      "description": "Schalte das Scrobbling an oder aus, ohne die Verknüpfung zu trennen"
+    },
+    "enabledOption": "An zum Scrobbeln, aus zum Pausieren des Scrobblings",
+    "linkButton": "Last.fm verknüpfen",
+    "relinkButton": "Erneut verknüpfen",
+    "appsButton": "Last.fm-Anwendungen",
+    "linkPrompt": "Öffne die Bypass-Website, um deinen Last.fm-Account zu verknüpfen. Dort meldest du dich mit Discord an und bestätigst danach Bypass auf Last.fm.",
+    "alreadyLinked": "Du bist mit **[{name}]({url})** verknüpft. Um einen anderen Last.fm-Account zu nutzen, verknüpfe erneut und bestätige diesen Account auf Last.fm.",
+    "notLinked": "Dein Last.fm-Account ist nicht verknüpft. Nutze {command}, um ihn zu verknüpfen.",
+    "unlinked": "**{name}** wurde getrennt. Bypass hat die Last.fm-Sitzung gelöscht und das Scrobbling für dich beendet. Um Bypass auch auf Last.fm-Seite zu entfernen, öffne die Anwendungsseite von Last.fm.",
+    "statusOn": "Verknüpft mit **[{name}]({url})** · Scrobbling **an**",
+    "statusPaused": "Verknüpft mit **[{name}]({url})** · Scrobbling **pausiert** (einschalten mit {command})",
+    "statusBroken": "Last.fm akzeptiert Bypass für **{name}** nicht mehr (Zugriff wurde auf Last.fm entzogen). Verknüpfe es erneut, um zu scrobbeln.",
+    "rules": "Solange du im Sprachkanal mit Bypass bist und nicht taub geschaltet bist, wird der Song auf Last.fm als „läuft gerade“ angezeigt und gescrobbelt, sobald die Hälfte oder 4 Minuten gespielt wurden. Songs unter 30 Sekunden und Live-Streams werden nie gescrobbelt.",
+    "scrobblingOn": "Scrobbling ist für **{name}** **an**.",
+    "scrobblingOff": "Scrobbling ist für **{name}** **pausiert**. Dein Account bleibt verknüpft; du kannst es jederzeit wieder einschalten.",
+    "brokenNotice": "Last.fm akzeptiert Bypass für deinen Account nicht mehr, deshalb werden deine Songs nicht gescrobbelt. Nutze /lastfm link, um ihn erneut zu verknüpfen.",
+    "error": "Deine Last.fm-Verknüpfung ist gerade nicht erreichbar. Bitte versuche es gleich noch einmal."
+  },
+  "follow": {
+    "description": "Hör mit: Bypass spielt, was du auf Spotify hörst, in deinem Sprachkanal",
+    "start": {
+      "description": "Hör in deinem Sprachkanal mit deinem Spotify mit"
+    },
+    "stop": {
+      "description": "Mithören beenden"
+    },
+    "notInVoice": "Tritt zuerst einem Sprachkanal bei und nutze dann {command}.",
+    "noSpotify": "Ich sehe keinen Song auf deinem Spotify. Spiele etwas auf Spotify ab und stelle sicher, dass Spotify mit Discord verbunden ist und **Spotify als Status anzeigen** aktiviert ist (Benutzereinstellungen → Verbindungen). Versuche es dann erneut.",
+    "started": "{bot} hört in {channel} mit deinem Spotify mit. Pausiere Spotify für 2 Minuten, verlasse den Kanal oder nutze {stop}, um es zu beenden.",
+    "already": "{bot} hört bereits mit dir mit.",
+    "busy": "Bypass hört auf diesem Server bereits mit {user} mit. Immer nur ein Mithören gleichzeitig.",
+    "notFollowing": "Auf diesem Server wird gerade niemand mitgehört.",
+    "notYours": "Nur {user} oder jemand, der die Musik stoppen darf, kann dieses Mithören beenden.",
+    "stopped": "Mithören mit {user} beendet.",
+    "cancelled": "Mithören wurde beendet, bevor es starten konnte.",
+    "songFailed": "{song} konnte nicht abgespielt werden: {reason}",
+    "unavailable": "Mithören ist hier nicht verfügbar.",
+    "blocked": "{bot} ist in deinem Sprachkanal und kann Spotify-Aktivitäten nicht sehen. Trenne es mit {leave} und versuche dann {command} erneut.",
+    "inviteFree": "Mithören benötigt {bots} auf diesem Server: Diese Bots können sehen, was du auf Spotify hörst. Füge einen hinzu und versuche es dann erneut.",
+    "askAdmin": "Mithören benötigt {bots} auf diesem Server: Diese Bots können sehen, was du auf Spotify hörst. Bitte jemanden mit der Berechtigung Server verwalten, einen hinzuzufügen.",
+    "noneFree": "Alle Bots, die mithören können, sind gerade in einem anderen Sprachkanal beschäftigt. Versuche es erneut, wenn einer frei ist.",
+    "ended": {
+      "left": "{user} hat den Sprachkanal verlassen, daher wurde das Mithören beendet.",
+      "idle": "{user}s Spotify war 2 Minuten pausiert, daher wurde das Mithören beendet.",
+      "takeover": "{by} hat Musik in die Warteschlange gelegt, daher wurde das Mithören mit {user} beendet.",
+      "refused": "Mithören mit {user} beendet: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Wie hat es geklungen?",
+    "saveButton": "Als Server-Playlist speichern",
+    "thanksUp": "Danke! Schön, dass es gut geklungen hat.",
+    "already": "Du hast hierauf schon geantwortet. Danke!",
+    "modalTitle": "Was ist schiefgelaufen?",
+    "reasonLabel": "Was ist schiefgelaufen?",
+    "reasonPlaceholder": "Wähle das Passendste aus",
+    "reasons": {
+      "sound": "Klangqualität",
+      "notFound": "Mein Song wurde nicht gefunden",
+      "cutOut": "Musik ist abgebrochen oder gestoppt",
+      "feature": "Eine Funktion fehlt",
+      "other": "Etwas anderes"
+    },
+    "textLabel": "Was ist passiert?",
+    "textDescription": "Optional: der Song, was du erwartet hast, alles, was hilft.",
+    "textPlaceholder": "Schreib so viel, wie du möchtest.",
+    "playlistName": "Sitzung {date}",
+    "saved": "{count} Songs als Server-Playlist **{name}** gespeichert. Spiele sie jederzeit mit {command} erneut ab.",
+    "alreadySaved": "Diese Sitzung ist bereits als Server-Playlist **{name}** gespeichert. Spiele sie mit {command} ab.",
+    "saveGone": "Diese Sitzung kann nicht mehr gespeichert werden. Während Musik läuft, speichert {command} die Warteschlange."
+  },
+  "checkin": {
+    "title": "Kurze Frage",
+    "body": "Was würdest du bei Bypass hinzufügen oder ändern?",
+    "hint": "Ein Tippen reicht. Die Leute, die Bypass entwickeln, lesen jede Antwort.",
+    "weeklyHint": "Neu: ein wöchentlicher Top-50-Beitrag für deinen Server, mit {command}.",
+    "suggestButton": "Etwas vorschlagen",
+    "downModalTitle": "Was könnte besser sein?",
+    "suggestModalTitle": "Etwas vorschlagen",
+    "suggestLabel": "Was würdest du hinzufügen oder ändern?",
+    "suggestPlaceholder": "Eine Funktion, ein Fix, alles Mögliche.",
+    "thanksUp": "Danke! Schön, dass Bypass für dich funktioniert."
+  },
+  "weekly": {
+    "settingsDescription": "Poste jeden Montag die Top 50 der Woche eines Landes in einen Kanal",
+    "optionChannel": "Kanal für den wöchentlichen Beitrag",
+    "optionCountry": "Land der Charts (Standard: die Sprache des Servers)",
+    "optionOff": "Den wöchentlichen Beitrag ausschalten",
+    "title": "Die Top 50 dieser Woche in {country}",
+    "more": "…und {count} weitere.",
+    "fullChart": "Komplette Charts mit Streams und Bewegung: {link}",
+    "footer": "Jeden Montag. Server-Admins ändern das mit {command}.",
+    "playButton": "Die Top 50 abspielen",
+    "guessButton": "Eine /guess-Runde starten",
+    "chartButton": "Komplette Charts",
+    "subscribed": "Jeden Montag postet Bypass die Top 50 dieser Woche in {country} in {channel}.",
+    "status": "Jeden Montag: die Top 50 dieser Woche in {country}, gepostet in {channel}. Ausschalten mit {command}.",
+    "notSubscribed": "Noch kein wöchentlicher Beitrag. Wähle einen Kanal mit {command}.",
+    "off": "Der wöchentliche Top-50-Beitrag ist aus.",
+    "cantPost": "Ich kann nicht in {channel} posten. Gib mir dort Kanal anzeigen, Nachrichten senden und Links einbetten, und versuch es dann erneut."
+  },
+  "party": {
+    "description": "Gemeinsam hören: Dein Sprachkanal stimmt über den nächsten Song ab",
+    "vote": {
+      "description": "Eine Abstimmung über den nächsten Song starten oder einen Song auf die laufende Abstimmung setzen",
+      "optionSong": "Ein Song für den Stimmzettel: suchen oder Link"
+    },
+    "mode": {
+      "description": "Party-Modus: Jeder Song startet eine Abstimmung über den nächsten",
+      "optionEnabled": "Party-Modus ein- oder ausschalten",
+      "optionLiveSeconds": "Wie lange Abstimmungen bei Livestreams offen bleiben, in Sekunden (30-600)",
+      "status": "Der Party-Modus ist {state}. Bei Livestreams bleiben Abstimmungen {seconds} s offen.",
+      "stateOn": "an",
+      "stateOff": "aus",
+      "on": "Der Party-Modus ist an: Jeder Song startet eine Abstimmung über den nächsten, solange 2 oder mehr Leute zuhören. Bei Livestreams bleiben Abstimmungen {seconds} s offen.",
+      "off": "Der Party-Modus ist aus. Wer zuhört, kann trotzdem mit dem 🗳️-Button oder {command} eine Abstimmung starten.",
+      "saveFailed": "Der Party-Modus konnte gerade nicht gespeichert werden. Versuch es gleich noch einmal."
+    },
+    "title": "Stimm über den nächsten Song ab",
+    "openedBy": "Gestartet von {user}",
+    "partyMode": "Party-Modus",
+    "source": {
+      "queue": "in der Warteschlange",
+      "related": "vorgeschlagen",
+      "nominated": "vorgeschlagen von {user}"
+    },
+    "status": "Stimmen: {votes} · Zuhörer: {listeners} · Schließt {time}",
+    "statusClosed": "Stimmen: {votes} · Zuhörer: {listeners}",
+    "rules": "Nur Zuhörer in {channel} können abstimmen. Eine Stimme pro Person: Drück auf einen anderen Song, um deine Stimme zu ändern.",
+    "nominateHint": "Willst du einen anderen Song? {command} setzt ihn auf den Stimmzettel.",
+    "resultTitle": "Die Abstimmung ist entschieden",
+    "winnerNext": "{title} wird als Nächstes gespielt",
+    "winnerNow": "{title} läuft jetzt",
+    "noVotes": "Niemand hat abgestimmt: Die Warteschlange läuft wie vorher weiter.",
+    "cancelled": {
+      "stopped": "Die Musik wurde gestoppt, daher wurde die Abstimmung abgebrochen.",
+      "partyOff": "Der Party-Modus wurde ausgeschaltet, daher wurde die Abstimmung abgebrochen.",
+      "restart": "Bypass startet neu, daher wurde die Abstimmung geschlossen.",
+      "songEnded": "Der Song ist zu Ende, bevor die Abstimmung starten konnte."
+    },
+    "voted": "Du hast für {title} gestimmt.",
+    "changed": "Deine Stimme gilt jetzt {title}.",
+    "same": "Du hast bereits für {title} gestimmt.",
+    "over": "Diese Abstimmung ist beendet.",
+    "joinToVote": "Nur Zuhörer in {channel} können abstimmen: Tritt dem Kanal zuerst bei.",
+    "alreadyOpen": "Eine Abstimmung läuft bereits: {link}",
+    "opening": "Eine Abstimmung wird vorbereitet: Sie erscheint gleich hier.",
+    "tooLate": "Dieser Song ist fast vorbei: Starte eine Abstimmung über den nächsten.",
+    "songEnded": "Der Song ist zu Ende, bevor die Abstimmung starten konnte.",
+    "looping": "Dieser Song läuft auf Wiederholung, daher kommt kein anderer Song als Nächstes. Schalte die Schleife aus, um abzustimmen.",
+    "notEnough": "Nicht genug Songs für eine Abstimmung. Reih noch ein paar in die Warteschlange oder setz einen mit {command} auf den Stimmzettel.",
+    "ballotFull": "Der Stimmzettel ist voll: Stimm für einen seiner {max} Songs.",
+    "onBallot": "{title} steht bereits auf dem Stimmzettel.",
+    "isPlaying": "{title} läuft gerade: Setz einen anderen Song auf den Stimmzettel.",
+    "nominated": "{title} steht auf dem Stimmzettel, mit deiner Stimme.",
+    "postFailed": "Die Abstimmung konnte nicht gepostet werden. Prüf, ob ich in diesem Kanal Nachrichten senden kann.",
+    "openedIn": "Abstimmung läuft in {channel}.",
+    "panelButton": "Nächsten abstimmen",
+    "panelPick": "Per Abstimmung gewählt",
+    "helpHint": "🗳️ Gemeinsam hören? Mit {command} stimmt dein Sprachkanal über den nächsten Song ab"
+  },
+  "priorityQueue": {
+    "badge": "Priorität"
   }
 }

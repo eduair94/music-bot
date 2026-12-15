@@ -137,7 +137,11 @@
     "joinToPlay": "Du er ikke i en talekanal ennå. Bli med i en innen {minutes} minutter, så starter jeg avspillingen.",
     "noResultsWordsHint": "Prøv artisten og sangnavnet sammen, eller lim inn en lenke fra YouTube, Spotify, SoundCloud, Apple Music eller Deezer.",
     "noResultsLinkHint": "Den lenken kan være privat, fjernet eller fra en side Bypass ikke kan spille av. Lenker fra YouTube, Spotify, SoundCloud, Apple Music og Deezer fungerer, eller skriv inn artisten og sangnavnet.",
-    "cantJoinHint": "For å fikse det: åpne innstillingene for talekanalen → Tillatelser, legg til Bypass (eller rollen dens) og tillat Se kanal, Koble til og Snakk. Eller bli med i en annen talekanal og prøv igjen."
+    "cantJoinHint": "For å fikse det: åpne innstillingene for talekanalen → Tillatelser, legg til Bypass (eller rollen dens) og tillat Se kanal, Koble til og Snakk. Eller bli med i en annen talekanal og prøv igjen.",
+    "queueFullRaise": "Admins kan øke grensen (opptil {max} sanger) med {command}.",
+    "queueFullFounder": "Founders kan fylle køen til {max} sanger.",
+    "queueFullPartial": "La til {added} av {total} sanger: køen er full ({max} sanger).",
+    "queueFullPartialRest": "La til {added} sanger; resten fikk ikke plass: køen er full ({max} sanger)."
   },
   "playlist": {
     "description": "Spill av en spilleliste fra youtube",
@@ -463,7 +467,9 @@
       "nameOption": "Navn på samlingen",
       "descriptionOption": "Beskrivelse av samlingen",
       "exists": "Det finnes allerede en samling som heter **{name}**.",
-      "success": "✅ Samlingen **{name}** er laget!"
+      "success": "✅ Samlingen **{name}** er laget!",
+      "limitReachedMax": "Du har nådd maksimalt antall samlinger ({max}).",
+      "limitReachedFree": "Du har {count} samlinger; uten Founder kan du beholde opptil {max}."
     },
     "delete": {
       "description": "Slett en samling",
@@ -558,7 +564,8 @@
       "success": "📥 Importerte **{count}** spor fra {source} til **{name}**.",
       "skipped": "{count} hoppet over (over grensen på {max} spor per samling, eller ikke spillbare).",
       "spotifyCap": "Spotify deler bare de første 100 sangene fra en spillelistelenke."
-    }
+    },
+    "limitFounder": "Founders kan lagre opptil {max}."
   },
   "endtime": {
     "description": "Angi sluttposisjonen for sporet som spilles",
@@ -1138,7 +1145,9 @@
       "title": "Premium-fordeler",
       "intro": "Founder er begrenset til {spots} plasser, og prisen er låst.",
       "freeName": "Gratis — {price}",
-      "founderName": "Founder / Betatester — {price}/måned"
+      "founderName": "Founder / Betatester — {price}/måned",
+      "freeList": "128 kbps lyd\nKø på opptil {queue} sanger\n{playlists} lagrede spillelister, opptil {songs} sanger hver\nLydeffekter, sangtekster, autoplay og radio\nPrøveversjon av AI DJ: 3 forespørsler per dag per server",
+      "founderList": "256 kbps lyd\n24/7-modus\nPrioritert kø: opptil 10 av sangene dine om gangen går foran andre lyttere sine ventende sanger\nKø på opptil {queue} sanger (på servere der grensen er {defaultQueue} eller mer)\nOpptil {playlists} lagrede spillelister, opptil {songs} sanger hver\nIngen grense for sanglengde\nAI DJ: 50 spillelister eller radioer per dag per server, lengre AI-radio\nFounder-rolle og direkte støtte"
     }
   },
   "boost": {
@@ -1627,7 +1636,9 @@
       "vote_features": "Stem på funksjoner",
       "founder_role": "Founder-rolle",
       "direct_support": "Direkte støtte",
-      "ai_dj": "AI DJ"
+      "ai_dj": "AI DJ",
+      "bigger_queue": "Større kø",
+      "more_playlists": "Flere lagrede spillelister"
     }
   },
   "queuemanage": {
@@ -2221,7 +2232,9 @@
       "save": "lagret køen som serverspillelisten {name}",
       "delete": "slettet serverspillelisten {name}",
       "import": "importerte serverspillelisten {name}"
-    }
+    },
+    "limitReachedMax": "Denne serveren har nådd maksimalt antall spillelister ({max}). Slett en først.",
+    "limitReachedFree": "Denne serveren har {count} spillelister; medlemmer uten Founder kan lage opptil {max}."
   },
   "library": {
     "description": "Dine egne Spotify- og YouTube-spillelister og likte sanger",
@@ -2644,5 +2657,183 @@
     "off": "Slå av tips",
     "offDone": "Tips er slått av for denne serveren. Slå dem på igjen i {command}.",
     "offNoPermission": "Bare medlemmer med tillatelsen Administrer server kan slå av tips."
+  },
+  "lastfm": {
+    "description": "Scrobble sangene du hører med Bypass til Last.fm",
+    "link": {
+      "description": "Koble til Last.fm-kontoen din på Bypass-nettsiden"
+    },
+    "unlink": {
+      "description": "Koble fra Last.fm-kontoen din og slutt å scrobble"
+    },
+    "status": {
+      "description": "Se hvilken Last.fm-konto som er koblet til, og om den scrobbler"
+    },
+    "scrobbling": {
+      "description": "Slå scrobbling av eller på uten å koble fra"
+    },
+    "enabledOption": "På for å scrobble, av for å pause scrobbling",
+    "linkButton": "Koble til Last.fm",
+    "relinkButton": "Koble til igjen",
+    "appsButton": "Last.fm-applikasjoner",
+    "linkPrompt": "Åpne Bypass-nettsiden for å koble til Last.fm-kontoen din. Du logger inn med Discord der, og godkjenner deretter Bypass på Last.fm.",
+    "alreadyLinked": "Du er koblet til **[{name}]({url})**. For å bruke en annen Last.fm-konto, koble til på nytt og godkjenn den kontoen på Last.fm.",
+    "notLinked": "Last.fm-kontoen din er ikke koblet til. Bruk {command} for å koble til.",
+    "unlinked": "Koblet fra **{name}**. Bypass slettet Last.fm-økten din og sluttet å scrobble for deg. For å fjerne Bypass også hos Last.fm, åpne Last.fms applikasjonsside.",
+    "statusOn": "Koblet til **[{name}]({url})** · scrobbling **på**",
+    "statusPaused": "Koblet til **[{name}]({url})** · scrobbling **pauset** (slå på med {command})",
+    "statusBroken": "Last.fm har sluttet å godta Bypass for **{name}** (tilgangen ble fjernet på Last.fm). Koble til igjen for å scrobble.",
+    "rules": "Mens du er i talekanalen med Bypass og ikke er døvstum, vises sangen som «spilles nå» på Last.fm, og scrobbles når halvparten, eller 4 minutter, er spilt. Sanger under 30 sekunder og direktesendinger scrobbles aldri.",
+    "scrobblingOn": "Scrobbling er **på** for **{name}**.",
+    "scrobblingOff": "Scrobbling er **pauset** for **{name}**. Kontoen forblir koblet til; slå den på igjen når som helst.",
+    "brokenNotice": "Last.fm har sluttet å godta Bypass for kontoen din, så sangene dine scrobbles ikke. Bruk /lastfm link for å koble til igjen.",
+    "error": "Kunne ikke nå Last.fm-koblingen din akkurat nå. Prøv igjen om litt."
+  },
+  "follow": {
+    "description": "Lytt med: Bypass spiller det du spiller på Spotify, i talekanalen din",
+    "start": {
+      "description": "Lytt med på Spotify i talekanalen din"
+    },
+    "stop": {
+      "description": "Slutt å lytte med"
+    },
+    "notInVoice": "Bli med i en talekanal først, og bruk deretter {command}.",
+    "noSpotify": "Jeg kan ikke se en sang på Spotify-kontoen din. Spill av noe på Spotify og sjekk at Spotify er koblet til Discord med **Vis Spotify som status** påslått (Brukerinnstillinger → Tilkoblinger), prøv deretter igjen.",
+    "started": "{bot} lytter med på Spotify-en din i {channel}. Pause Spotify i 2 minutter, forlat kanalen eller bruk {stop} for å avslutte.",
+    "startedNotice": "{bot} lytter med på {user}s Spotify i {channel}. Å legge til musikk med {play} avslutter det; {stop} stopper det.",
+    "already": "{bot} lytter allerede med sammen med deg.",
+    "busy": "Bypass lytter allerede med {user} på denne serveren. Bare ett medlytt om gangen.",
+    "notFollowing": "Ingen blir lyttet med på denne serveren.",
+    "notYours": "Bare {user} eller noen som har lov til å stoppe musikken kan avslutte dette medlyttet.",
+    "stopped": "Sluttet å lytte med {user}.",
+    "cancelled": "Medlytt ble stoppet før det kunne starte.",
+    "songFailed": "Kunne ikke spille {song}: {reason}",
+    "unavailable": "Medlytt er ikke tilgjengelig her.",
+    "blocked": "{bot} er i talekanalen din og kan ikke se Spotify-aktivitet. Koble den fra med {leave}, og prøv deretter {command} igjen.",
+    "inviteFree": "Medlytt krever {bots} på denne serveren: disse botene kan se hva du spiller på Spotify. Legg til én, og prøv igjen.",
+    "askAdmin": "Medlytt krever {bots} på denne serveren: disse botene kan se hva du spiller på Spotify. Be noen med tillatelsen Administrer server om å legge til én.",
+    "noneFree": "Alle botene som kan lytte med er opptatt i en annen talekanal. Prøv igjen når en er ledig.",
+    "ended": {
+      "left": "{user} forlot talekanalen, så medlyttet ble stoppet.",
+      "idle": "{user}s Spotify var pauset i 2 minutter, så medlyttet ble stoppet.",
+      "takeover": "{by} la til musikk, så medlyttet med {user} ble stoppet.",
+      "refused": "Medlyttet med {user} ble stoppet: {reason}"
+    }
+  },
+  "sessionFeedback": {
+    "question": "Hvordan hørtes det ut?",
+    "saveButton": "Lagre som serverspilleliste",
+    "thanksUp": "Takk! Godt å høre at det hørtes bra ut.",
+    "already": "Du har allerede svart på denne. Takk!",
+    "modalTitle": "Hva gikk galt?",
+    "reasonLabel": "Hva gikk galt?",
+    "reasonPlaceholder": "Velg det som passer best",
+    "reasons": {
+      "sound": "Lydkvalitet",
+      "notFound": "Fant ikke sangen min",
+      "cutOut": "Musikken kuttet ut eller stoppet",
+      "feature": "Mangler en funksjon",
+      "other": "Noe annet"
+    },
+    "textLabel": "Hva skjedde?",
+    "textDescription": "Valgfritt: sangen, hva du forventet, alt som kan hjelpe.",
+    "textPlaceholder": "Skriv så mye du vil.",
+    "playlistName": "Økt {date}",
+    "saved": "Lagret {count} sanger som serverspillelisten **{name}**. Spill den igjen når som helst med {command}.",
+    "alreadySaved": "Denne økten er allerede lagret som serverspillelisten **{name}**. Spill den med {command}.",
+    "saveGone": "Denne økten kan ikke lagres lenger. Mens musikk spilles, lagrer {command} køen."
+  },
+  "checkin": {
+    "title": "Kort spørsmål",
+    "body": "Hva ville du legge til eller endret i Bypass?",
+    "hint": "Ett trykk er nok. De som lager Bypass leser hvert svar.",
+    "weeklyHint": "Nytt: et ukentlig Topp 50-innlegg for serveren din, med {command}.",
+    "suggestButton": "Foreslå noe",
+    "downModalTitle": "Hva kunne vært bedre?",
+    "suggestModalTitle": "Foreslå noe",
+    "suggestLabel": "Hva ville du legge til eller endret?",
+    "suggestPlaceholder": "En funksjon, en feilretting, hva som helst.",
+    "thanksUp": "Takk! Godt å høre at Bypass fungerer for deg."
+  },
+  "weekly": {
+    "settingsDescription": "Post ukens Topp 50 for et land i en kanal hver mandag",
+    "optionChannel": "Kanal for det ukentlige innlegget",
+    "optionCountry": "Land for listen (standard: serverens språk)",
+    "optionOff": "Slå av det ukentlige innlegget",
+    "title": "Ukens Topp 50 i {country}",
+    "more": "…og {count} til.",
+    "fullChart": "Full liste med avspillinger og endringer: {link}",
+    "footer": "Hver mandag. Serveradministratorer endrer dette med {command}.",
+    "playButton": "Spill Topp 50",
+    "guessButton": "Start en /guess-runde",
+    "chartButton": "Full liste",
+    "subscribed": "Hver mandag vil Bypass legge ut ukens Topp 50 i {country} i {channel}.",
+    "status": "Hver mandag: ukens Topp 50 i {country}, lagt ut i {channel}. Slå det av med {command}.",
+    "notSubscribed": "Ingen ukentlig utlegging ennå. Velg en kanal med {command}.",
+    "off": "Den ukentlige Topp 50-utleggingen er av.",
+    "cantPost": "Jeg kan ikke legge ut i {channel}. Gi meg tilgang til Se kanal, Send meldinger og Lenkeinnbygging der, og prøv igjen."
+  },
+  "party": {
+    "description": "Lytt sammen: talekanalen din stemmer på neste sang",
+    "vote": {
+      "description": "Åpne en avstemning om neste sang, eller legg en sang til en åpen avstemning",
+      "optionSong": "En sang til stemmeseddelen: søk eller lenke"
+    },
+    "mode": {
+      "description": "Festmodus: hver sang åpner en avstemning om den neste",
+      "optionEnabled": "Slå festmodus av eller på",
+      "optionLiveSeconds": "Hvor lenge avstemninger er åpne på direktestrømmer, i sekunder (30–600)",
+      "status": "Festmodus er {state}. På direktestrømmer er avstemninger åpne i {seconds} s.",
+      "stateOn": "på",
+      "stateOff": "av",
+      "on": "Festmodus er på: hver sang åpner en avstemning om den neste når 2 eller flere lytter. På direktestrømmer er avstemninger åpne i {seconds} s.",
+      "off": "Festmodus er av. Alle som lytter kan fortsatt åpne en avstemning med 🗳️-knappen eller {command}.",
+      "saveFailed": "Kunne ikke lagre festmodus akkurat nå. Prøv igjen om et øyeblikk."
+    },
+    "title": "Stem på neste sang",
+    "openedBy": "Åpnet av {user}",
+    "partyMode": "Festmodus",
+    "source": {
+      "queue": "i køen",
+      "related": "foreslått",
+      "nominated": "foreslått av {user}"
+    },
+    "status": "Stemmer: {votes} · Lytter: {listeners} · Stenger {time}",
+    "statusClosed": "Stemmer: {votes} · Lytter: {listeners}",
+    "rules": "Bare lyttere i {channel} kan stemme. Én stemme hver: trykk på en annen sang for å endre den.",
+    "nominateHint": "Vil du ha en annen sang? {command} legger den på stemmeseddelen.",
+    "resultTitle": "Avstemningen er ferdig",
+    "winnerNext": "{title} spilles neste",
+    "winnerNow": "{title} spilles nå",
+    "noVotes": "Ingen stemte: køen spilles videre som før.",
+    "cancelled": {
+      "stopped": "Musikken stoppet, så avstemningen er avlyst.",
+      "partyOff": "Festmodus ble slått av, så avstemningen er avlyst.",
+      "restart": "Bypass starter på nytt, så avstemningen er avsluttet.",
+      "songEnded": "Sangen ble ferdig før avstemningen kunne åpne."
+    },
+    "voted": "Du stemte på {title}.",
+    "changed": "Stemmen din er nå {title}.",
+    "same": "Du har allerede stemt på {title}.",
+    "over": "Denne avstemningen er over.",
+    "joinToVote": "Bare lyttere i {channel} kan stemme: bli med der først.",
+    "alreadyOpen": "En avstemning er allerede åpen: {link}",
+    "opening": "En avstemning blir satt opp: den dukker opp her om et øyeblikk.",
+    "tooLate": "Denne sangen er nesten ferdig: åpne en avstemning om den neste.",
+    "songEnded": "Sangen ble ferdig før avstemningen kunne åpne.",
+    "looping": "Denne sangen går på repeat, så ingen annen sang kommer neste. Slå av repeat for å stemme.",
+    "notEnough": "Ikke nok sanger å stemme på. Legg noen flere i køen, eller legg en på stemmeseddelen med {command}.",
+    "ballotFull": "Stemmeseddelen er full: stem på en av dens {max} sanger.",
+    "onBallot": "{title} står allerede på stemmeseddelen.",
+    "isPlaying": "{title} spilles nå: legg en annen sang på stemmeseddelen.",
+    "nominated": "{title} står på stemmeseddelen, med din stemme.",
+    "postFailed": "Kunne ikke legge ut avstemningen. Sjekk at jeg kan sende meldinger i denne kanalen.",
+    "openedIn": "Avstemning åpnet i {channel}.",
+    "panelButton": "Stem neste",
+    "panelPick": "Valgt ved avstemning",
+    "helpHint": "🗳️ Lytter dere sammen? {command} lar talekanalen din stemme på neste sang"
+  },
+  "priorityQueue": {
+    "badge": "Prioritet"
   }
 }
