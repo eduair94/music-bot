@@ -843,7 +843,8 @@ export type BotEventKind = "command" | "track" | "guild" | "error" | "game";
  */
 export type TrackEventType = "start" | "resume" | "finish" | "skip" | "error" | "stop";
 export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed";
-export type ErrorScope = "command" | "player" | "process";
+/** "lastfm": a scrobble or now-playing call Last.fm refused (services/lastfm). */
+export type ErrorScope = "command" | "player" | "process" | "lastfm";
 
 export interface CommandBotEvent {
   kind: "command";

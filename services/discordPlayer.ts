@@ -99,7 +99,21 @@ export interface QueueMetadata {
   resumed?: { track: Track; fromMs: number; paused?: boolean };
   /** The bot is shutting down and this session is saved to come back (services/resume). */
   restarting?: boolean;
+  /**
+   * /follow plays along with this member's own Spotify (services/follow).
+   * While set, autoplay stays off and the queue doesn't leave when a song
+   * ends: the next song comes from Spotify.
+   */
+  follow?: { userId: string };
 }
+
+/** See DiscordPlayerService.onTrackEvent. */
+export type TrackLifecycleListener = (
+  queue: GuildQueue,
+  track: Track,
+  event: TrackEventType,
+  extra: { playedMs?: number; reason?: string }
+) => void;
 
 /** A song that started and is not over yet (QueueMetadata.openTrack). */
 interface OpenTrack {
@@ -327,6 +341,8 @@ export class DiscordPlayerService {
   private initialized = false;
   /** The stream failure last reported for a queue (see the "error" listener). */
   private readonly reportedFailures = new WeakMap<GuildQueue, string>();
+  /** Who hears of every song's start and end (see onTrackEvent). */
+  private readonly trackListeners = new Set<TrackLifecycleListener>();
 
   private constructor() {}
 
@@ -823,6 +839,18 @@ export class DiscordPlayerService {
     }
   }
 
+  /**
+   * Hear of every song's start and end exactly as telemetry records them:
+   * "start" / "resume" when it starts, then one of "finish", "skip", "stop"
+   * or "error" with the time it played. Guess-the-song previews are never
+   * reported. A listener must not throw; one that does is logged and skipped.
+   * Returns a function that stops listening.
+   */
+  public onTrackEvent(listener: TrackLifecycleListener): () => void {
+    this.trackListeners.add(listener);
+    return () => this.trackListeners.delete(listener);
+  }
+
   /** Shape a track lifecycle event for telemetry (never throws). */
   private recordTrack(
     queue: GuildQueue,
@@ -847,6 +875,13 @@ export class DiscordPlayerService {
         playedMs: extra?.playedMs
       })
     );
+    for (const listener of this.trackListeners) {
+      try {
+        listener(queue, track, event, { playedMs: extra?.playedMs, reason: extra?.reason });
+      } catch (error) {
+        console.error("[DiscordPlayer] Track listener failed:", error);
+      }
+    }
   }
 
   /**

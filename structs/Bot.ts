@@ -286,6 +286,10 @@ export class Bot {
       const { PlayerPanelService } = await import("../services/playerPanel");
       PlayerPanelService.getInstance().attach();
 
+      // Last.fm scrobbling for linked listeners (off unless LASTFM_API_KEY/SECRET are set).
+      const { startLastfmScrobbling } = await import("../services/lastfm");
+      startLastfmScrobbling(this.client);
+
       const { warmYouTubeSearch } = await import("../services/youtubeSearch");
       warmYouTubeSearch();
 
