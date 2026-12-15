@@ -9,7 +9,7 @@
  * `postWebhook` is the generic sender, also used by the bot's weekly growth
  * digest (services/growth/digest.ts).
  */
-import { FEEDBACK_CONTACT_MAX, type FeedbackKind, type FeedbackRecord } from "./growth";
+import { FEEDBACK_CONTACT_MAX, FEEDBACK_REASON_LABELS, type FeedbackKind, type FeedbackRecord } from "./growth";
 
 export type FeedbackWebhookInput = Omit<FeedbackRecord, "status" | "createdAt"> & { createdAt?: Date };
 
@@ -75,6 +75,12 @@ export function buildFeedbackWebhookPayload(fb: FeedbackWebhookInput) {
   const where = [fb.country, fb.locale].filter(Boolean).join(" · ");
   if (where) fields.push({ name: "Country · locale", value: code(where, 40), inline: true });
   if (fb.quoteOk) fields.push({ name: "Quote", value: "May be quoted on the site", inline: true });
+  if (fb.rating) fields.push({ name: "Rating", value: fb.rating === "up" ? "👍" : "👎", inline: true });
+  if (fb.reason) fields.push({ name: "Reason", value: FEEDBACK_REASON_LABELS[fb.reason] ?? code(fb.reason, 40), inline: true });
+  if (fb.track?.title) {
+    const song = fb.track.author ? `${fb.track.title} — ${fb.track.author}` : fb.track.title;
+    fields.push({ name: "Song", value: code(song, 200) });
+  }
 
   return {
     username: "Bypass feedback",

@@ -198,6 +198,7 @@ export const commands: Command[] = [
   { id: "settingsBlacklist", name: "/settings blacklist", description: "Block, unblock, or list users barred from the bot", usage: "/settings blacklist [add] [remove]", category: "Settings", adminOnly: true },
   { id: "settingsLanguage", name: "/settings language", description: "Pick the bot language for this server", usage: "/settings language", category: "Settings", adminOnly: true },
   { id: "settingsEmbedcolor", name: "/settings embedcolor", description: "Custom accent color for bot embeds", usage: "/settings embedcolor <hex>", category: "Settings", adminOnly: true },
+  { id: "settingsWeeklycharts", name: "/settings weeklycharts", description: "Post a country's Top 50 in a channel every Monday", usage: "/settings weeklycharts [channel] [country] [off]", category: "Settings", adminOnly: true },
   { id: "settingsStats", name: "/settings stats", description: "Music statistics for this server", usage: "/settings stats", category: "Settings", adminOnly: true },
   { id: "settingsReset", name: "/settings reset", description: "Reset every setting to default", usage: "/settings reset", category: "Settings", adminOnly: true },
 

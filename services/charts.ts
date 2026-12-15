@@ -158,6 +158,40 @@ export function searchMarkets(text: string, locale?: string | null, limit = 25):
   return scored.slice(0, limit).map((s) => s.m);
 }
 
+/** The market a typed country names (code, or English/local name), or null. */
+export function resolveMarket(typed: string, locale?: string | null): ChartMarket | null {
+  const text = typed.trim();
+  if (!text) return null;
+  return marketByCode(text) ?? searchMarkets(text, locale, 1)[0] ?? null;
+}
+
+/** The market a server or member most likely wants: their Discord language's, else Global. */
+export function defaultMarket(...locales: (string | null | undefined)[]): ChartMarket {
+  for (const locale of locales) {
+    const market = marketForLocale(locale);
+    if (market) return market;
+  }
+  return BY_CODE.get("global")!;
+}
+
+/**
+ * Country suggestions for a `country` option: with an empty box, the
+ * member's own market (from their Discord language), the server's, and
+ * Global first; otherwise markets whose code or name (English or theirs)
+ * matches what they typed.
+ */
+export function countryChoices(typed: string, locale?: string | null, guildLocale?: string | null): { name: string; value: string }[] {
+  const focused = typed.trim();
+  let markets = searchMarkets(focused, locale);
+  if (!focused) {
+    const first = [marketForLocale(locale), marketForLocale(guildLocale), marketByCode("global")].filter(
+      (m, i, all): m is ChartMarket => Boolean(m) && all.indexOf(m) === i
+    );
+    markets = [...first, ...CHART_MARKETS.filter((m) => !first.includes(m))];
+  }
+  return markets.slice(0, 25).map((m) => ({ name: `${flagOf(m.code)} ${marketName(m, locale)}`.slice(0, 100), value: m.code }));
+}
+
 export function clampChartSize(kind: ChartKind, size?: number | null): number {
   const max = kind === "viral" ? VIRAL_SIZE : MAX_CHART_SIZE;
   return Math.min(max, Math.max(1, Math.round(size ?? (kind === "viral" ? VIRAL_SIZE : DEFAULT_CHART_SIZE))));

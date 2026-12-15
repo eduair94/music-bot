@@ -18,7 +18,8 @@ import { addClip, sendWithClipFallback } from "../clipMedia";
 import { scheduleDelete } from "../expiringPosts";
 import type { QueueMetadata } from "../discordPlayer";
 import { withTimeout } from "../growth/logic";
-import { claimSessionPost, hasSessionPost, releaseSessionPost, sessionTrackCount, writableChannel } from "../growth/nudge";
+import { claimSessionPost, hasSessionPost, releaseSessionPost, writableChannel } from "../growth/nudge";
+import { sessionSongCount } from "../session/log";
 import { GuildSettingsService } from "../guildSettings";
 import { TelemetryService } from "../telemetry";
 import { guildEvent } from "../telemetry/events";
@@ -103,12 +104,12 @@ function shownCounts(raw: Record<string, string> | null): Partial<Record<TipFeat
   return out;
 }
 
-/** playerStart, after countSessionTrack. Returns whether a tip was posted. Never throws. */
+/** playerStart, after the session log noted the song. Returns whether a tip was posted. Never throws. */
 export async function maybeTip(queue: GuildQueue, overrides: Partial<TipDeps> = {}): Promise<boolean> {
   const guild = queue.guild;
   try {
     const metadata = (queue.metadata || {}) as QueueMetadata;
-    const session = { sessionTrack: sessionTrackCount(guild.id), guessGame: Boolean(metadata.guessGame), sessionPosted: hasSessionPost(guild.id) };
+    const session = { sessionTrack: sessionSongCount(guild.id), guessGame: Boolean(metadata.guessGame), sessionPosted: hasSessionPost(guild.id) };
     // Session rules first: most songs are not the 3rd, and those never touch Redis or Mongo.
     if (!tipEligible({ ...session, announceNowPlaying: true, tipsSetting: undefined })) return false;
 
@@ -129,7 +130,7 @@ export async function maybeTip(queue: GuildQueue, overrides: Partial<TipDeps> = 
     const channel = deps.channel(queue);
     if (!channel) return false;
     // The awaits above leave room for /stop, a disconnect or the queue running out: that session is over.
-    if (queue.deleted || sessionTrackCount(guild.id) !== TIP_SONG) return false;
+    if (queue.deleted || sessionSongCount(guild.id) !== TIP_SONG) return false;
 
     // Spend the server's 3-day slot (shared by every Bypass instance) only once we know we can post.
     const cooldownKey = tipCooldownKey(guild.id);

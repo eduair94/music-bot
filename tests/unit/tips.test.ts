@@ -12,13 +12,12 @@ import en from "../../locales/en.json";
 import { NUDGE_MIN_TRACKS } from "../../services/growth/logic";
 import {
   claimSessionPost,
-  countSessionTrack,
   endSession,
   hasSessionPost,
   maybeShareNudge,
-  sessionTrackCount,
   writableChannel
 } from "../../services/growth/nudge";
+import { noteSessionStart, takeSession } from "../../services/session/log";
 import { buildTip, handleTipsComponent, maybeTip, type TipDeps } from "../../services/tips/tips";
 import { clipUrl } from "../../shared/clips";
 import type { BotEvent } from "../../shared/types";
@@ -64,6 +63,11 @@ function fakeRedis() {
 }
 
 let seq = 0;
+
+/** One more song started in the server's session (the session log counts them for the tips). */
+function playSong(guildId: string) {
+  noteSessionStart(guildId, { title: `Song ${++seq}`, author: "Artist", url: `https://youtu.be/${seq}`, durationMS: 200_000 });
+}
 function setup(opts: { settings?: Record<string, unknown>; channel?: boolean; guessGame?: boolean; tracks?: number } = {}) {
   const guildId = `g${++seq}`;
   const queue = { guild: { id: guildId, name: "Test", memberCount: 9 }, metadata: { guessGame: opts.guessGame ?? false } } as any;
@@ -79,7 +83,7 @@ function setup(opts: { settings?: Record<string, unknown>; channel?: boolean; gu
     record: (e) => events.push(e),
     locale: async () => "en"
   };
-  for (let i = 0; i < (opts.tracks ?? 3); i++) countSessionTrack(guildId);
+  for (let i = 0; i < (opts.tracks ?? 3); i++) playSong(guildId);
   return { guildId, queue, sent, channel, events, redis, deps };
 }
 
@@ -152,7 +156,9 @@ describe("maybeTip", () => {
     const t = setup();
     const settings = t.deps.settings!;
     t.deps.settings = async (id) => {
-      endSession(id); // /stop or a disconnect lands while settings load
+      // /stop or a disconnect lands while settings load: the panel takes the session.
+      takeSession(id);
+      endSession(id);
       return settings(id);
     };
     expect(await maybeTip(t.queue, t.deps)).toBe(false);
@@ -189,15 +195,6 @@ describe("one extra post per session", () => {
     endSession(id);
   });
 
-  it("counts the session's songs", () => {
-    const id = `s${++seq}`;
-    countSessionTrack(id);
-    countSessionTrack(id);
-    expect(sessionTrackCount(id)).toBe(2);
-    endSession(id);
-    expect(sessionTrackCount(id)).toBe(0);
-  });
-
   it("a tip blocks a second tip in the same session", async () => {
     const t = setup();
     await maybeTip(t.queue, t.deps);
@@ -214,20 +211,36 @@ describe("tip and share nudge", () => {
     return { queue, channel };
   }
 
+  const text = (payload: any) => JSON.stringify(payload.components[0].toJSON());
+
   it("the share nudge posts after a long session without a tip", async () => {
     const id = `n${++seq}`;
     const { queue, channel } = nudgeQueue(id);
-    for (let i = 0; i < NUDGE_MIN_TRACKS; i++) countSessionTrack(id);
-    await maybeShareNudge(queue);
+    await maybeShareNudge(queue, { tracksPlayed: NUDGE_MIN_TRACKS, asked: false });
     expect(channel.send).toHaveBeenCalledTimes(1);
+    expect(text(channel.send.mock.calls[0][0])).toContain("/feedback");
+  });
+
+  it("does not ask for feedback again when the ended card just asked how it sounded", async () => {
+    const id = `n${++seq}`;
+    const { queue, channel } = nudgeQueue(id);
+    await maybeShareNudge(queue, { tracksPlayed: NUDGE_MIN_TRACKS, asked: true });
+    expect(channel.send).toHaveBeenCalledTimes(1);
+    expect(text(channel.send.mock.calls[0][0])).not.toContain("/feedback");
+  });
+
+  it("stays quiet after a short session", async () => {
+    const id = `n${++seq}`;
+    const { queue, channel } = nudgeQueue(id);
+    await maybeShareNudge(queue, { tracksPlayed: NUDGE_MIN_TRACKS - 1, asked: false });
+    expect(channel.send).not.toHaveBeenCalled();
   });
 
   it("after a tip, the share nudge posts nothing that session", async () => {
     const t = setup();
     expect(await maybeTip(t.queue, t.deps)).toBe(true);
     const { queue, channel } = nudgeQueue(t.guildId);
-    for (let i = 3; i < NUDGE_MIN_TRACKS; i++) countSessionTrack(t.guildId);
-    await maybeShareNudge(queue);
+    await maybeShareNudge(queue, { tracksPlayed: NUDGE_MIN_TRACKS, asked: false });
     expect(channel.send).not.toHaveBeenCalled();
     // The session ended with the nudge's turn: the next one starts clean.
     expect(hasSessionPost(t.guildId)).toBe(false);

@@ -1,5 +1,5 @@
 /** Response shapes of /api/admin/feedback, shared by the route and the owner console panel. */
-import type { FeedbackKind, FeedbackRecord, FeedbackSource } from "../../../../shared/growth";
+import type { FeedbackKind, FeedbackRating, FeedbackReason, FeedbackRecord, FeedbackSource, FeedbackTrack } from "../../../../shared/growth";
 
 export type FeedbackStatus = FeedbackRecord["status"];
 export const FEEDBACK_STATUSES: readonly FeedbackStatus[] = ["new", "read", "done"];
@@ -13,6 +13,10 @@ export interface AdminFeedbackItem {
   source: FeedbackSource;
   message: string;
   score?: number;
+  /** One-tap answers (ended player, day-3 check-in): 👍/👎, why a 👎, the last song of the session. */
+  rating?: FeedbackRating;
+  reason?: FeedbackReason;
+  track?: FeedbackTrack;
   contact?: string;
   quoteOk?: boolean;
   /** Shown on the landing page (owner-controlled). */

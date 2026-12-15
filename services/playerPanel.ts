@@ -27,9 +27,11 @@ import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
+import { addSessionActions, prepareSessionOffer, recordSessionAsk, releaseSessionOffer, type SessionOffer } from "./sessionEnd";
+import { takeSession } from "./session/log";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
-import { maybeShareNudge } from "./growth/nudge";
+import { type EndedSession, maybeShareNudge } from "./growth/nudge";
 import { PanelRef, RESUME_MAX_AGE_MS } from "./resume/logic";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
@@ -42,8 +44,11 @@ const DEFAULT_ACCENT = 0xf8aa2a;
 const V2 = MessageFlags.IsComponentsV2;
 const NO_MENTIONS = { parse: [] as never[] };
 const FROZEN_PANEL_TTL_MS = 3 * 60 * 1000;
-/** A finished panel offering a guess-the-song game stays longer: people are still in voice. */
-export const FROZEN_PANEL_WITH_GAME_TTL_MS = 10 * 60 * 1000;
+/**
+ * A finished panel with something to press (a guess-the-song game, the 👍/👎
+ * question, Save as server playlist) stays longer: people are still in voice.
+ */
+export const FROZEN_PANEL_WITH_BUTTONS_TTL_MS = 10 * 60 * 1000;
 /** "Restarting" stays until the session is back (services/resume replaces it) or clearly isn't coming. */
 const RESTARTING_PANEL_TTL_MS = RESUME_MAX_AGE_MS;
 const SETTINGS_TIMEOUT_MS = 1_500;
@@ -62,12 +67,16 @@ export function endedSummary(autoplayOn: boolean): string {
 }
 
 /**
- * The panel once the queue ran out: its summary line and what to do next.
- * `keepPlaying`: ♾️ turns autoplay on and carries on from the last song
- * (PlayerPanelService.keepPlaying). `game`: 🎮 starts guess the song
- * (services/guessGame.ts).
+ * The panel once the music ended (the queue ran out, or it was stopped): its
+ * summary line and what to do next. `keepPlaying`: ♾️ turns autoplay on and
+ * carries on from the last song (PlayerPanelService.keepPlaying). `game`: 🎮
+ * starts guess the song (services/guessGame.ts). `session`: "How did it
+ * sound?" 👍/👎 and/or Save as server playlist (services/sessionEnd.ts).
  */
-export function buildEndedPanel(text: string, offer: { keepPlaying?: boolean; game?: boolean } = {}): ContainerBuilder {
+export function buildEndedPanel(
+  text: string,
+  offer: { keepPlaying?: boolean; game?: boolean; session?: SessionOffer | null } = {}
+): ContainerBuilder {
   const container = summaryContainer(text);
   const buttons: ButtonBuilder[] = [];
   if (offer.keepPlaying) {
@@ -81,6 +90,7 @@ export function buildEndedPanel(text: string, offer: { keepPlaying?: boolean; ga
     );
   }
   if (buttons.length) container.addActionRowComponents((row) => row.setComponents(buttons));
+  if (offer.session) addSessionActions(container, offer.session);
   return container;
 }
 
@@ -439,9 +449,15 @@ export class PlayerPanelService {
   /**
    * Playback ended: freeze the panel into a one-line summary. "restarting" is
    * the bot shutting down with the session saved to come back (services/resume).
+   * Resolves, once the card is up, with what the session played and whether
+   * the card asked how it sounded (the share nudge goes by both).
    */
-  public end(queue: GuildQueue, reason: "ended" | "stopped" | "disconnected" | "restarting"): Promise<unknown> {
+  public async end(queue: GuildQueue, reason: "ended" | "stopped" | "disconnected" | "restarting"): Promise<EndedSession> {
     const guildId = queue.guild.id;
+    // The session is over whatever the card says; taken now (before any await),
+    // before the next song can start a new one. The song still playing (a 24/7
+    // stop) counts for the time it really played.
+    const session = takeSession(guildId, DiscordPlayerService.getInstance().openTrackPlayedMs(queue));
     // A guess game never set a status; don't touch the channel's.
     if (!isGuessGameQueue(queue)) {
       void clearVoiceStatus(queue.player.client, queue.channel?.id ?? queue.connection?.joinConfig.channelId);
@@ -450,28 +466,42 @@ export class PlayerPanelService {
     if (timer) clearTimeout(timer);
     this.refreshTimers.delete(guildId);
 
-    return this.enqueue(guildId, async () => {
+    const asked = await this.enqueue(guildId, async () => {
       const message = await this.fetchPanel(queue);
       this.panels.delete(guildId);
-      if (!message) return;
+      if (!message) return false;
       const locale = await localeForGuild(queue.guild);
       // Queue ran out with people still around: offer a game, unless the server turned /guess off.
       const offerGame =
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
       // With autoplay off the music stopped for lack of songs: one tap keeps it going.
       const autoplayOn = Boolean(((queue.metadata || {}) as QueueMetadata).autoplay);
+      // The music ended or someone stopped it: "how did it sound?" and "save as server playlist".
+      const sessionOffer = reason === "ended" || reason === "stopped" ? await prepareSessionOffer(guildId, session) : null;
       const container = runWithLocale(locale, () => {
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
-        if (reason === "stopped") return this.finalContainer(`⏹️ ${i18n.__("player.stopped")}`);
+        if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { session: sessionOffer });
         if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
-        return buildEndedPanel(endedSummary(autoplayOn), { keepPlaying: !autoplayOn, game: offerGame });
+        return buildEndedPanel(endedSummary(autoplayOn), { keepPlaying: !autoplayOn, game: offerGame, session: sessionOffer });
       });
       const edited = await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
+      if (sessionOffer) {
+        if (!edited) void releaseSessionOffer(guildId, sessionOffer);
+        else if (sessionOffer.ask) recordSessionAsk(guildId);
+      }
       // The summary is only useful for a moment; don't let finished sessions pile up in the channel.
-      const ttl = reason === "restarting" ? RESTARTING_PANEL_TTL_MS : offerGame ? FROZEN_PANEL_WITH_GAME_TTL_MS : FROZEN_PANEL_TTL_MS;
+      const withButtons = offerGame || Boolean(sessionOffer);
+      const ttl = reason === "restarting" ? RESTARTING_PANEL_TTL_MS : withButtons ? FROZEN_PANEL_WITH_BUTTONS_TTL_MS : FROZEN_PANEL_TTL_MS;
       // Kept in Redis too: a restart before the timer fires must not leave the summary behind.
       if (edited) void scheduleDelete(edited, ttl);
+      return Boolean(edited && sessionOffer?.ask);
     });
+    return { tracksPlayed: session?.tracks.length ?? 0, asked: asked === true };
+  }
+
+  /** The queue ran out: freeze the card, then maybe the share nudge (which knows whether the card asked). */
+  private finish(queue: GuildQueue): void {
+    void this.end(queue, "ended").then((ended) => maybeShareNudge(queue, ended));
   }
 
   /** Wire the panel to player events. Call once after the player exists. */
@@ -496,15 +526,12 @@ export class PlayerPanelService {
       if (metadata.autoplay) {
         // The prefetch missed (lookup failed or the song was skipped early): try once more.
         void ensureAutoplayNext(queue).then((added) => {
-          if (added) return;
-          void this.end(queue, "ended");
-          void maybeShareNudge(queue);
+          if (!added) this.finish(queue);
         });
         return;
       }
-      void this.end(queue, "ended");
-      // A good session ran its course: thanks + vote / add-to-server card (rate limited inside).
-      void maybeShareNudge(queue);
+      // A good session ran its course: the ended card, then thanks + vote / add-to-server (rate limited inside).
+      this.finish(queue);
     });
     // The player reports every deleted queue here first, also one it deleted
     // because the bot was disconnected or left alone: the summary says which.

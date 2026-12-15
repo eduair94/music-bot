@@ -1,7 +1,8 @@
 /**
  * Pure growth rules for the bot (no I/O): attribution candidates, activation
- * buckets, referral reward limits, share-nudge, activation-nudge and return-nudge eligibility. Unit tested in
- * tests/unit/growthBot.test.ts, growthActivation.test.ts and growthReturnNudge.test.ts.
+ * buckets, referral reward limits, share-nudge, activation-nudge, return-nudge and day-3 check-in
+ * eligibility. Unit tested in tests/unit/growthBot.test.ts, growthActivation.test.ts,
+ * growthReturnNudge.test.ts and growthCheckin.test.ts.
  */
 import { type InviteClick, pickAttribution, REDIRECT_ATTRIBUTION_WAIT_MS } from "../../shared/growth";
 
@@ -199,4 +200,52 @@ export function returnNudgeEligible(
   const firstSessionEnd = firstPlay + FIRST_SESSION_MS;
   if (row.joinedAt && new Date(row.joinedAt).getTime() > firstSessionEnd) return false;
   return !lastActivityAt || new Date(lastActivityAt).getTime() <= firstSessionEnd;
+}
+
+// ── Day-3 check-in ──────────────────────────────────────────────────────────
+
+/** A server that played gets the "what would you add or change?" card this long after joining… */
+export const CHECKIN_MIN_AGE_MS = 48 * 3_600_000;
+/** …and no later than this. */
+export const CHECKIN_MAX_AGE_MS = 96 * 3_600_000;
+/** Never this soon after an activation or return nudge in the same server. */
+export const CHECKIN_NUDGE_GAP_MS = 24 * 3_600_000;
+
+/** The check-in card deletes itself after a week: answers after that would be about old news. */
+export const CHECKIN_POST_TTL_MS = 7 * 86_400_000;
+
+/**
+ * Two one-tap 👍/👎 questions (the ended player card's and the day-3
+ * check-in) never land in a server on the same day.
+ */
+export const FEEDBACK_ASK_GAP_S = 86_400;
+/** The ended card's "How did it sound?" slot: once per server a week (services/sessionEnd.ts). */
+export const SESSION_ASK_COOLDOWN_S = 7 * 86_400;
+export const sessionAskKey = (guildId: string) => `feedback:session:ask:${guildId}`;
+/** Set for FEEDBACK_ASK_GAP_S when the check-in posts: the ended card does not ask meanwhile. */
+export const checkinRecentKey = (guildId: string) => `feedback:checkin:recent:${guildId}`;
+
+/** Whether the ended card asked within FEEDBACK_ASK_GAP_S, from what is left of its slot (Redis TTL; -2 = none). */
+export function sessionAskedRecently(slotTtlS: number): boolean {
+  return slotTtlS > SESSION_ASK_COOLDOWN_S - FEEDBACK_ASK_GAP_S;
+}
+
+/** Join-date range the hourly sweep looks at. */
+export function checkinWindow(now: number): { joinedAfter: Date; joinedBefore: Date } {
+  return { joinedAfter: new Date(now - CHECKIN_MAX_AGE_MS), joinedBefore: new Date(now - CHECKIN_MIN_AGE_MS) };
+}
+
+/**
+ * One card per server, ever: joined inside the window, played at least once,
+ * still here, tracked, not asked yet, and no other one-time card in the last
+ * CHECKIN_NUDGE_GAP_MS (the next hourly sweep tries again).
+ */
+export function checkinEligible(
+  row: { joinedAt?: Date; firstPlayAt?: Date; leftAt?: Date; backfilled?: boolean; checkinAt?: Date; activationNudgeAt?: Date; returnNudgeAt?: Date },
+  now: number
+): boolean {
+  if (!row.joinedAt || !row.firstPlayAt || row.leftAt || row.backfilled || row.checkinAt) return false;
+  const age = now - new Date(row.joinedAt).getTime();
+  if (!Number.isFinite(age) || age < CHECKIN_MIN_AGE_MS || age > CHECKIN_MAX_AGE_MS) return false;
+  return [row.activationNudgeAt, row.returnNudgeAt].every((at) => !at || now - new Date(at).getTime() >= CHECKIN_NUDGE_GAP_MS);
 }

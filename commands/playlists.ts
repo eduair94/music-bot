@@ -1,4 +1,4 @@
-import { QueryType, useQueue } from "discord-player";
+import { QueryType, Track, useQueue } from "discord-player";
 import {
   AutocompleteInteraction,
   ChatInputCommandInteraction,
@@ -7,13 +7,13 @@ import {
   MessageFlags,
   SlashCommandBuilder
 } from "discord.js";
-import { collectionService, MAX_COLLECTION_TRACKS } from "../services/collection";
+import { collectionService, MAX_COLLECTION_TRACKS, toCollectionTrack } from "../services/collection";
 import { ImportError, resolvePlaylist } from "../services/collectionImport";
 import { loadCollection } from "../services/collectionPlayback";
 import { buildCollectionList, buildCollectionView } from "../services/collectionView";
 import { DatabaseService } from "../services/database";
 import { DiscordPlayerService } from "../services/discordPlayer";
-import { canManageServerPlaylists, serverOwnerKey } from "../services/serverPlaylists";
+import { canManageServerPlaylists, saveServerPlaylist, serverOwnerKey } from "../services/serverPlaylists";
 import { logAction } from "../utils/actionLog";
 import { isHttpUrl, safeText, truncate } from "../utils/format";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
@@ -201,12 +201,11 @@ async function handleSave(interaction: Cached, owner: string) {
   const name = interaction.options.getString("name", true).trim();
   const queue = useQueue(interaction.guildId);
   if (!queue || (!queue.currentTrack && queue.tracks.size === 0)) return interaction.reply(ephemeral(i18n.__("collections.save.noQueue")));
-  const existing = await collectionService.getByName(owner, name);
-  if (!existing && !(await collectionService.canCreateCollection(owner))) return interaction.reply(ephemeral(i18n.__("playlists.limitReached")));
-  const saved = await collectionService.saveQueue(owner, name, queue.tracks.toArray().slice(0, MAX_COLLECTION_TRACKS - 1), queue.currentTrack || undefined);
-  await logAction(interaction.guild, interaction.user, "playlists", () => i18n.__mf("playlists.log.save", { name: name }));
+  const tracks = [queue.currentTrack, ...queue.tracks.toArray()].filter((t): t is Track => Boolean(t)).map(toCollectionTrack);
+  const saved = await saveServerPlaylist(interaction.guild, interaction.user, name, tracks);
+  if (!saved.ok) return interaction.reply(ephemeral(i18n.__("playlists.limitReached")));
   return interaction.reply({
-    content: `💾 ${i18n.__mf("playlists.saved", { name: nameOf(name), count: saved.tracks.length })}`,
+    content: `💾 ${i18n.__mf("playlists.saved", { name: nameOf(name), count: saved.count })}`,
     allowedMentions: NO_PINGS
   });
 }

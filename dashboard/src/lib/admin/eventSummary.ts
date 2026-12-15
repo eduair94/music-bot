@@ -30,8 +30,24 @@ const GAME_SOURCES: Record<string, string> = {
   command: "/guess start",
   panel: "the player panel",
   again: "Play again",
-  stop: "Stop the music and start the game"
+  stop: "Stop the music and start the game",
+  weekly: "the weekly Top 50 post"
 };
+
+/** Where a one-tap feedback question was asked (the bot's FeedbackBotEvent source). */
+const FEEDBACK_SOURCES: Record<string, string> = {
+  session: "the ended player",
+  checkin: "the day-3 check-in"
+};
+
+/** "Feedback asked on the ended player", "Feedback 👎 (sound) on the day-3 check-in", "Suggestion on …". */
+function feedbackLabel(e: IBotEventRecord): string {
+  const where = FEEDBACK_SOURCES[e.source ?? ""] ?? (e.source || "?");
+  if (e.event === "asked") return `Feedback asked on ${where}`;
+  if (e.reason === "suggestion") return `Suggestion on ${where}`;
+  const rating = e.rating === "up" ? "👍" : e.rating === "down" ? "👎" : "?";
+  return `Feedback ${rating}${e.reason ? ` (${e.reason})` : ""} on ${where}`;
+}
 
 /** What happened to the server: join/leave, quick setup, tips. */
 function guildLabel(e: IBotEventRecord): string {
@@ -79,6 +95,8 @@ export function summarize(e: IBotEventRecord): GuildEventRow {
         ok: true,
         summary: `Guess the song started from ${GAME_SOURCES[e.source ?? ""] ?? (e.source || "?")} · ${e.rounds ?? "?"} rounds of ${e.genre || "?"}`
       };
+    case "feedback":
+      return { ts, kind: `feedback:${e.event}`, summary: feedbackLabel(e) };
     default:
       return { ts, kind: `error:${e.scope}`, ok: false, summary: e.message || "Error" };
   }

@@ -108,6 +108,32 @@ function gameStarts(rows) {
   return out;
 }
 
+/**
+ * One-tap feedback (kind "feedback" botevents) per place it was asked:
+ * `session` = the ended player card, `checkin` = the day-3 check-in. `rows`
+ * is one per (source, event, rating, reason) with its count. A suggestion is
+ * an answer with reason "suggestion" and no rating. `answerRate` = answers per
+ * ask (a check-in can get several answers, one per member).
+ */
+function feedbackAnswers(rows) {
+  const out = {};
+  for (const row of rows) {
+    const { source, event, rating, reason } = row._id;
+    const place = (out[source || "unknown"] ??= { asked: 0, answered: 0, up: 0, down: 0, suggestions: 0, reasons: {}, answerRate: null });
+    if (event === "asked") {
+      place.asked += row.n;
+      continue;
+    }
+    place.answered += row.n;
+    if (rating === "up") place.up += row.n;
+    else if (rating === "down") place.down += row.n;
+    if (reason === "suggestion") place.suggestions += row.n;
+    else if (reason) place.reasons[reason] = (place.reasons[reason] || 0) + row.n;
+  }
+  for (const place of Object.values(out)) place.answerRate = place.asked ? Math.round((place.answered / place.asked) * 100) / 100 : null;
+  return out;
+}
+
 /** How long the bot waits for a member to join (JOIN_WAIT_MS in utils/playFlow.ts; a test keeps them equal). */
 const JOIN_WAIT_MS = 3 * 60_000;
 
@@ -289,6 +315,11 @@ async function main() {
       { $group: { _id: "$source", n: { $sum: 1 }, guilds: { $addToSet: "$guildId" } } }
     ]).toArray());
     out.events.games = { current: await startsBy(start, end), previous: await startsBy(prevStart, start) };
+    // One-tap feedback asked on the ended player and the day-3 check-in (the answers themselves are in "feedbacks").
+    out.events.feedback = feedbackAnswers(await ev.aggregate([
+      { $match: { kind: "feedback", ts: range(start, end) } },
+      { $group: { _id: { source: "$source", event: "$event", rating: "$rating", reason: "$reason" }, n: { $sum: 1 } } }
+    ]).toArray());
     // What people searched for when /play found nothing (recorded since the deploy after 2026-12-10).
     out.events.noResultsQueries = await ev.find(
       { kind: "command", refused: "noResults", query: { $type: "string" }, ts: range(start, end) },
@@ -381,4 +412,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS };
+module.exports = { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS };

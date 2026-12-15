@@ -19,6 +19,7 @@ Join a voice channel and type `/play`. Results appear while you type.
 - **Effects:** bass boost (3 levels), nightcore, vaporwave, 8D, karaoke and more.
 - **Lyrics** for the current song or any song; installable to your own account so it works in DMs.
 - **28 languages:** every member sees the bot in their Discord language, or a server picks one with `/language`.
+- **Weekly Top 50:** `/settings weeklycharts` posts a country's Top 50 every Monday, with buttons to play it or start a `/guess` round.
 - **Server settings:** DJ role, allowed channels, volume limits, queue size, max song length, duplicate blocking, auto-leave timer — also editable from the web dashboard.
 
 ## Architecture

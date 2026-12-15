@@ -1,37 +1,12 @@
 import { AutocompleteInteraction, ChatInputCommandInteraction, MessageFlags, PermissionsBitField, SlashCommandBuilder } from "discord.js";
-import {
-  CHART_MARKETS,
-  ChartKind,
-  chartUrl,
-  DEFAULT_CHART_SIZE,
-  flagOf,
-  MAX_CHART_SIZE,
-  marketByCode,
-  marketForLocale,
-  marketName,
-  searchMarkets
-} from "../services/charts";
+import { ChartKind, chartUrl, countryChoices, DEFAULT_CHART_SIZE, defaultMarket, MAX_CHART_SIZE, resolveMarket } from "../services/charts";
 import { truncate } from "../utils/format";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import { runPlay } from "../utils/playFlow";
 
-/**
- * Country suggestions: with an empty box, the member's own market (from their
- * Discord language) and Global first; otherwise markets whose code or name
- * (English or theirs) matches what they typed.
- */
+/** Country suggestions (services/charts.ts countryChoices). */
 async function autocomplete(interaction: AutocompleteInteraction) {
-  const focused = interaction.options.getFocused().trim();
-  const locale = interaction.locale;
-  let markets = searchMarkets(focused, locale);
-  if (!focused) {
-    const mine = marketForLocale(locale) ?? marketForLocale(interaction.guildLocale);
-    const first = [mine, marketByCode("global")].filter((m, i, all) => m && all.indexOf(m) === i);
-    markets = [...first, ...CHART_MARKETS.filter((m) => !first.includes(m))].filter(Boolean) as typeof markets;
-  }
-  return interaction.respond(
-    markets.slice(0, 25).map((m) => ({ name: truncate(`${flagOf(m.code)} ${marketName(m, locale)}`, 100), value: m.code }))
-  );
+  return interaction.respond(countryChoices(interaction.options.getFocused(), interaction.locale, interaction.guildLocale));
 }
 
 /**
@@ -74,9 +49,7 @@ export default {
 
   async execute(interaction: ChatInputCommandInteraction<"cached">) {
     const typed = interaction.options.getString("country")?.trim();
-    const market = typed
-      ? marketByCode(typed) ?? searchMarkets(typed, interaction.locale, 1)[0] ?? null
-      : marketForLocale(interaction.locale) ?? marketForLocale(interaction.guildLocale) ?? marketByCode("global");
+    const market = typed ? resolveMarket(typed, interaction.locale) : defaultMarket(interaction.locale, interaction.guildLocale);
     if (!market) {
       return interaction.reply({ content: `🌍 ${i18n.__mf("charts.unknownCountry", { country: truncate(typed ?? "", 60) })}`, flags: MessageFlags.Ephemeral });
     }
