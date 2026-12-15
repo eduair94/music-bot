@@ -10,7 +10,7 @@ import {
 import type { Readable } from "stream";
 import { formatDuration } from "../../utils/format";
 import { openHttpAudioStream } from "../httpAudioStream";
-import { isPodcastTrack, parsePodcastQuery, PODCAST_PROTOCOL, PODCAST_QUERY_TYPE, podcastQuery } from "../sourceQueries";
+import { isPodcastTrack, parsePodcastQuery, PODCAST_EXTRACTOR_ID, PODCAST_QUERY_TYPE, podcastQuery } from "../sourceQueries";
 import { findEpisode, followingEpisodes, type Episode } from "./feed";
 import { podcastDirectory, type PodcastDirectory, type Show } from "./directory";
 
@@ -38,14 +38,10 @@ interface EpisodeRaw {
  * playlist). Episodes are ordinary tracks with a length: seek works.
  */
 export class PodcastExtractor extends BaseExtractor<PodcastExtractorOptions> {
-  public static identifier = "com.bypass.podcasts" as const;
+  public static identifier = PODCAST_EXTRACTOR_ID;
 
   private get directory(): PodcastDirectory {
     return this.options.directory ?? podcastDirectory;
-  }
-
-  public async activate(): Promise<void> {
-    this.protocols = [PODCAST_PROTOCOL];
   }
 
   public async validate(query: string, type?: SearchQueryType | null): Promise<boolean> {

@@ -11,9 +11,10 @@ import { PodcastExtractor } from "../../services/podcasts/extractor";
 import { onAirOf } from "../../services/stations/onAir";
 import { StationExtractor } from "../../services/stations/extractor";
 import { toStation, type RadioBrowser } from "../../services/stations/radioBrowser";
+import { sourceSearchEngine } from "../../services/sourceQueries";
 
 // The extractors on a real discord-player Player (no Discord login): what a
-// "station:" / "podcast:" query turns into, and which extractor streams it.
+// station or podcast query turns into, and which extractor streams it.
 
 const STATION = toStation(search[0])!;
 const FEED = readFileSync(join(__dirname, "../fixtures/podcasts/feed.xml"), "utf8");
@@ -72,6 +73,11 @@ afterAll(async () => {
   await client.destroy();
 });
 
+/** A search as the player service makes it (services/discordPlayer.ts `play`): a source query goes to its own extractor. */
+function find(query: string) {
+  return player.search(query, { searchEngine: sourceSearchEngine(query) as never });
+}
+
 /** The extractor discord-player would stream `track` with: the first that validates its url and query type. */
 async function streamingExtractor(track: Track): Promise<string | null> {
   const found = await player.extractors.run(async (ext) => ext.validate(track.url, track.queryType));
@@ -89,27 +95,35 @@ function read(stream: unknown): Promise<string> {
 }
 
 describe("station queries on the player", () => {
+  // discord-player sends a query starting "<word>:" to the extractor claiming that word:
+  // none may claim words a song can start with ("station: wanna get away").
+  it("claim no discord-player protocol", () => {
+    for (const word of ["station", "podcast", "bypass"]) {
+      expect(player.extractors.store.find((e) => e.protocols.includes(word))).toBeUndefined();
+    }
+  });
+
   it("become one live track for the station", async () => {
-    const result = await player.search(`station:id=${STATION.id}`);
+    const result = await find(`bypass-station:id=${STATION.id}`);
     expect(result.tracks).toHaveLength(1);
     const [track] = result.tracks;
-    expect(track).toMatchObject({ title: "Smooth Jazz Lounge", author: "Brazil · jazz, smooth jazz", url: `station:id=${STATION.id}`, thumbnail: STATION.favicon });
+    expect(track).toMatchObject({ title: "Smooth Jazz Lounge", author: "Brazil · jazz, smooth jazz", url: `bypass-station:id=${STATION.id}`, thumbnail: STATION.favicon });
     expect(track.durationMS).toBe(0);
     expect(await streamingExtractor(track)).toBe(StationExtractor.identifier);
   });
 
   it("search the directory for words and filters", async () => {
-    const result = await player.search("station:name=smooth&country=BR&tag=jazz");
+    const result = await find("bypass-station:name=smooth&country=BR&tag=jazz");
     expect(result.tracks[0]?.title).toBe("Smooth Jazz Lounge");
     expect(stations.search).toHaveBeenCalledWith({ name: "smooth", country: "BR", tag: "jazz" }, 1);
   });
 
   it("find nothing for an unknown station (the pipeline then says so)", async () => {
-    expect((await player.search("station:id=00000000-0000-0000-0000-000000000000")).isEmpty()).toBe(true);
+    expect((await find("bypass-station:id=00000000-0000-0000-0000-000000000000")).isEmpty()).toBe(true);
   });
 
   it("stream the station, report the play once and pass on the song on air", async () => {
-    const [track] = (await player.search(`station:id=${STATION.id}`)).tracks;
+    const [track] = (await find(`bypass-station:id=${STATION.id}`)).tracks;
     const extractor = player.extractors.get(StationExtractor.identifier)!;
     const first = await extractor.stream(track);
     expect(await read(first)).toBe("aaaa");
@@ -121,7 +135,7 @@ describe("station queries on the player", () => {
   });
 
   it("stream a station known only by its query (back after a restart)", async () => {
-    const bare = new Track(player, { title: "Smooth Jazz Lounge", url: `station:id=${STATION.id}`, queryType: "bypassStation" as never, raw: {} });
+    const bare = new Track(player, { title: "Smooth Jazz Lounge", url: `bypass-station:id=${STATION.id}`, queryType: "bypassStation" as never, raw: {} });
     expect(await streamingExtractor(bare)).toBe(StationExtractor.identifier);
     const stream = await player.extractors.get(StationExtractor.identifier)!.stream(bare);
     expect(await read(stream)).toBe("aaaa");
@@ -131,29 +145,29 @@ describe("station queries on the player", () => {
 
 describe("podcast queries on the player", () => {
   it("play the latest episode of a show as a seekable track", async () => {
-    const result = await player.search("podcast:show=173001861");
+    const result = await find("bypass-podcast:show=173001861");
     expect(result.playlist).toBeNull();
     const [track] = result.tracks;
     expect(track.title).toBe("Bonus: Q&A with Dan & friends");
     expect(track.author).toBe("Hardcore History");
     expect(track.durationMS).toBe(3725 * 1000);
-    expect(track.url).toMatch(/^podcast:show=173001861&episode=[0-9a-f]{12}$/);
+    expect(track.url).toMatch(/^bypass-podcast:show=173001861&episode=[0-9a-f]{12}$/);
     expect(await streamingExtractor(track)).toBe(PodcastExtractor.identifier);
     expect(await read(await player.extractors.get(PodcastExtractor.identifier)!.stream(track))).toBe("audio of https://cdn.example.com/bonus.mp3?x=1&y=2");
   });
 
   it("find an episode by the words of its title, with the next ones as a playlist", async () => {
-    const result = await player.search("podcast:show=173001861&episode=subjugation%20III&more=3");
+    const result = await find("bypass-podcast:show=173001861&episode=subjugation%20III&more=3");
     expect(result.playlist?.title).toBe("Hardcore History");
     expect(result.tracks.map((t) => t.title)).toEqual(["Show 73 - Mania for Subjugation III", "Show 74 - Mania for Subjugation IV", "Bonus: Q&A with Dan & friends"]);
   });
 
   it("find nothing for an episode the feed does not have", async () => {
-    expect((await player.search("podcast:show=173001861&episode=no%20such%20episode")).isEmpty()).toBe(true);
+    expect((await find("bypass-podcast:show=173001861&episode=no%20such%20episode")).isEmpty()).toBe(true);
   });
 
   it("stream an episode known only by its query", async () => {
-    const latest = (await player.search("podcast:show=173001861")).tracks[0];
+    const latest = (await find("bypass-podcast:show=173001861")).tracks[0];
     const bare = new Track(player, { title: latest.title, url: latest.url, queryType: "bypassPodcast" as never, raw: {} });
     const stream = await player.extractors.get(PodcastExtractor.identifier)!.stream(bare);
     expect(await read(stream)).toBe("audio of https://cdn.example.com/bonus.mp3?x=1&y=2");

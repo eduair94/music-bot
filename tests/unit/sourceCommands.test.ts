@@ -82,7 +82,7 @@ const replyOf = (interaction: any) => (interaction.editReply.mock.calls.at(-1) ?
 
 /** What the player answers for a station that starts now. */
 const stationStarted = () => ({
-  track: { id: "t", title: "Smooth Jazz Lounge", author: "United States · jazz", url: `station:id=${UUID}`, duration: "0:00", durationMS: 0, thumbnail: null },
+  track: { id: "t", title: "Smooth Jazz Lounge", author: "United States · jazz", url: `bypass-station:id=${UUID}`, duration: "0:00", durationMS: 0, thumbnail: null },
   queue: { size: 0, tracks: { size: 0, at: () => undefined }, metadata: { audioBitrate: 128 } },
   searchResult: { tracks: [{}] },
   playlist: null,
@@ -120,19 +120,19 @@ afterEach(() => {
 
 describe("/station", () => {
   it("plays the station picked from the list", async () => {
-    await stationCommand.execute(slash({ name: `station:id=${UUID}` }));
+    await stationCommand.execute(slash({ name: `bypass-station:id=${UUID}` }));
 
-    expect(play.mock.calls[0][1]).toBe(`station:id=${UUID}`);
+    expect(play.mock.calls[0][1]).toBe(`bypass-station:id=${UUID}`);
   });
 
   it("plays the most listened station for typed words, within the country and genre", async () => {
     await stationCommand.execute(slash({ name: "jazz fm", country: "UY", genre: "jazz" }));
 
-    expect(play.mock.calls[0][1]).toBe("station:name=jazz+fm&country=UY&tag=jazz");
+    expect(play.mock.calls[0][1]).toBe("bypass-station:name=jazz+fm&country=UY&tag=jazz");
   });
 
   it("confirms a station as live, not as a song of 0:00", async () => {
-    const interaction = slash({ name: `station:id=${UUID}` });
+    const interaction = slash({ name: `bypass-station:id=${UUID}` });
 
     await stationCommand.execute(interaction);
 
@@ -156,7 +156,7 @@ describe("/station", () => {
 
   it("names a picked station that is gone by its pick, not by its query", async () => {
     play.mockRejectedValue(new PlayError("noResults"));
-    const interaction = slash({ name: `station:id=${UUID}` });
+    const interaction = slash({ name: `bypass-station:id=${UUID}` });
 
     await stationCommand.execute(interaction);
 
@@ -175,7 +175,7 @@ describe("/station autocomplete", () => {
     expect(search).toHaveBeenCalledWith({ name: "jazz", country: "UY", tag: "jazz" }, 24);
     expect(choicesOf(interaction)).toEqual([
       { name: '🔍 Search for "jazz"', value: "jazz" },
-      { name: "📻 Jazz Uruguay · Uruguay · jazz · 128 kbps", value: `station:id=${UUID}` }
+      { name: "📻 Jazz Uruguay · Uruguay · jazz · 128 kbps", value: `bypass-station:id=${UUID}` }
     ]);
   });
 
@@ -186,7 +186,7 @@ describe("/station autocomplete", () => {
     await stationCommand.autocomplete(interaction);
 
     expect(search).toHaveBeenCalledWith({ name: undefined, country: undefined, tag: undefined }, 24);
-    expect(choicesOf(interaction).map((c) => c.value)).toEqual([`station:id=${UUID}`]);
+    expect(choicesOf(interaction).map((c) => c.value)).toEqual([`bypass-station:id=${UUID}`]);
   });
 
   it("answers in time when the directory is slow, with the typed words", async () => {
@@ -219,19 +219,19 @@ describe("/podcast", () => {
   it("plays the latest episode of the show picked", async () => {
     await podcastCommand.execute(slash({ show: "173001861" }));
 
-    expect(play.mock.calls[0][1]).toBe("podcast:show=173001861");
+    expect(play.mock.calls[0][1]).toBe("bypass-podcast:show=173001861");
   });
 
   it("plays the episode picked and queues the ones after it", async () => {
     await podcastCommand.execute(slash({ show: "173001861", episode: "0123456789ab", more: 2 }));
 
-    expect(play.mock.calls[0][1]).toBe("podcast:show=173001861&episode=0123456789ab&more=2");
+    expect(play.mock.calls[0][1]).toBe("bypass-podcast:show=173001861&episode=0123456789ab&more=2");
   });
 
   it("takes the offered \"latest episode\" as no episode", async () => {
     await podcastCommand.execute(slash({ show: "173001861", episode: "latest" }));
 
-    expect(play.mock.calls[0][1]).toBe("podcast:show=173001861");
+    expect(play.mock.calls[0][1]).toBe("bypass-podcast:show=173001861");
   });
 
   it("names what was not found in the member's words and says what to try", async () => {

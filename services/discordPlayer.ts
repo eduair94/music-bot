@@ -22,7 +22,7 @@ import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream
 import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { findYouTubeVideo } from "./youtubeSearch";
-import { sourceProtocolOf, STATION_PROTOCOL } from "./sourceQueries";
+import { sourceSearchEngine } from "./sourceQueries";
 import { StationExtractor } from "./stations/extractor";
 import { PodcastExtractor } from "./podcasts/extractor";
 import { replayStationsLive } from "./stations/liveReplay";
@@ -443,7 +443,7 @@ export class DiscordPlayerService {
       console.error("[DiscordPlayer] ⚠️ AttachmentExtractor registration failed:", error);
     }
 
-    // Internet radio stations and podcast episodes ("station:" / "podcast:" queries,
+    // Internet radio stations and podcast episodes (bypass-station: / bypass-podcast: queries,
     // services/sourceQueries.ts): plain HTTP audio, no yt-dlp.
     try {
       await this.player.extractors.register(StationExtractor, {});
@@ -1420,10 +1420,7 @@ export class DiscordPlayerService {
     }
 
     // A station or episode only ever goes to its own extractor: never searched for on YouTube.
-    const source = sourceProtocolOf(query);
-    const sourceEngine = source
-      ? (`ext:${source === STATION_PROTOCOL ? StationExtractor.identifier : PodcastExtractor.identifier}` as SearchQueryType)
-      : null;
+    const sourceEngine = sourceSearchEngine(query) as SearchQueryType | null;
     const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : sourceEngine ?? options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
     let searchResult: SearchResult | null =
       bridged?.kind === "song"

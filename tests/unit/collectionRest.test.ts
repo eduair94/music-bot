@@ -58,8 +58,8 @@ describe("collection track queries", () => {
   });
 
   it("plays a saved station or podcast episode as itself, not a YouTube search for its name", () => {
-    const station = { title: "Smooth Jazz Lounge", author: "jazz", url: "station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf" };
-    const episode = { title: "Show 74", author: "Hardcore History", url: "podcast:show=173001861&episode=0123456789ab", duration: 14_480 };
+    const station = { title: "Smooth Jazz Lounge", author: "jazz", url: "bypass-station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf" };
+    const episode = { title: "Show 74", author: "Hardcore History", url: "bypass-podcast:show=173001861&episode=0123456789ab", duration: 14_480 };
 
     expect(playQueryFor(station)).toBe(station.url);
     expect(playQueryFor(episode)).toBe(episode.url);

@@ -3,20 +3,23 @@
  *
  * A station or an episode is asked for like any song: a string handed to the
  * play pipeline (utils/playFlow.ts), which a fleet instance, the history, a
- * saved collection or a resumed session can hand back later. discord-player
- * sends a query that starts with "station:" or "podcast:" straight to the
- * extractor registered for that protocol (services/stations/extractor.ts,
- * services/podcasts/extractor.ts), so nothing else searches for it.
+ * saved collection or a resumed session can hand back later. The player
+ * service sends such a query to its own extractor (services/stations/
+ * extractor.ts, services/podcasts/extractor.ts), so nothing else searches for it.
  *
- *   station:id=<radio-browser station uuid>
- *   station:name=<words>[&country=<code or name>][&tag=<genre>]
- *   podcast:show=<iTunes collection id or words>[&episode=<key or words>][&more=<n>]
+ *   bypass-station:id=<radio-browser station uuid>
+ *   bypass-station:name=<words>[&country=<code or name>][&tag=<genre>]
+ *   bypass-podcast:show=<iTunes collection id or words>[&episode=<key or words>][&more=<n>]
+ *
+ * The prefixes are no discord-player protocols (it routes `^\w+:` queries to
+ * the extractor that claims the word, so "station: wanna get away" typed into
+ * /play would never reach YouTube) and no song text starts with them.
  *
  * Pure: no player, no network.
  */
 
-export const STATION_PROTOCOL = "station";
-export const PODCAST_PROTOCOL = "podcast";
+export const STATION_PROTOCOL = "bypass-station";
+export const PODCAST_PROTOCOL = "bypass-podcast";
 
 /**
  * The discord-player query types of the tracks those extractors build. No
@@ -26,6 +29,10 @@ export const PODCAST_PROTOCOL = "podcast";
  */
 export const STATION_QUERY_TYPE = "bypassStation";
 export const PODCAST_QUERY_TYPE = "bypassPodcast";
+
+/** The extractors that play them (services/stations/extractor.ts, services/podcasts/extractor.ts). */
+export const STATION_EXTRACTOR_ID = "com.bypass.stations";
+export const PODCAST_EXTRACTOR_ID = "com.bypass.podcasts";
 
 /** Most episodes one request may queue after the one asked for (`/podcast more:`). */
 export const MAX_MORE_EPISODES = 10;
@@ -80,7 +87,7 @@ export function stationQuery(query: StationQuery): string {
   return encode(STATION_PROTOCOL, { name: clean(query.name), country: clean(query.country), tag: clean(query.tag) });
 }
 
-/** What a station query asks for, or null when it names nothing. Takes it with or without "station:". */
+/** What a station query asks for, or null when it names nothing. Takes it with or without its prefix. */
 export function parseStationQuery(text: string): StationQuery | null {
   const params = new URLSearchParams(body(text, STATION_PROTOCOL));
   const id = clean(params.get("id"));
@@ -95,7 +102,7 @@ export function podcastQuery(query: PodcastQuery): string {
   return encode(PODCAST_PROTOCOL, { show: clean(query.show), episode: clean(query.episode), more: more || undefined });
 }
 
-/** What a podcast query asks for, or null without a show. Takes it with or without "podcast:". */
+/** What a podcast query asks for, or null without a show. Takes it with or without its prefix. */
 export function parsePodcastQuery(text: string): PodcastQuery | null {
   const params = new URLSearchParams(body(text, PODCAST_PROTOCOL));
   const show = clean(params.get("show"));
@@ -104,19 +111,27 @@ export function parsePodcastQuery(text: string): PodcastQuery | null {
   return { show, episode: clean(params.get("episode")), ...(more ? { more } : {}) };
 }
 
-const STATION_QUERY = /^station:(id|name|country|tag)=/i;
-const PODCAST_QUERY = /^podcast:show=/i;
+const STATION_QUERY = new RegExp(`^${STATION_PROTOCOL}:(id|name|country|tag)=`, "i");
+const PODCAST_QUERY = new RegExp(`^${PODCAST_PROTOCOL}:show=`, "i");
 
 /**
  * Which kind of source `text` asks for, if it is a station or podcast query
- * as built above. Words that only start like one ("Station: Wanna Get Away")
- * are a song search.
+ * as built above.
  */
 export function sourceProtocolOf(text: string | null | undefined): typeof STATION_PROTOCOL | typeof PODCAST_PROTOCOL | null {
   const trimmed = (text ?? "").trim();
   if (STATION_QUERY.test(trimmed)) return STATION_PROTOCOL;
   if (PODCAST_QUERY.test(trimmed)) return PODCAST_PROTOCOL;
   return null;
+}
+
+/**
+ * The discord-player search engine for a station or podcast query: its own
+ * extractor and nothing else. Null for anything else.
+ */
+export function sourceSearchEngine(text: string | null | undefined): `ext:${string}` | null {
+  const protocol = sourceProtocolOf(text);
+  return protocol === STATION_PROTOCOL ? `ext:${STATION_EXTRACTOR_ID}` : protocol === PODCAST_PROTOCOL ? `ext:${PODCAST_EXTRACTOR_ID}` : null;
 }
 
 /** The query type of the track a station or podcast query plays (what streams it), or null for anything else. */

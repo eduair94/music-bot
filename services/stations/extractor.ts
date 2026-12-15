@@ -2,7 +2,7 @@ import { BaseExtractor, type ExtractorInfo, type ExtractorSearchContext, type Ex
 import type { Readable } from "stream";
 import { i18n } from "../../utils/i18n";
 import { openHttpAudioStream } from "../httpAudioStream";
-import { isStationTrack, parseStationQuery, STATION_PROTOCOL, STATION_QUERY_TYPE, stationQuery } from "../sourceQueries";
+import { isStationTrack, parseStationQuery, STATION_EXTRACTOR_ID, STATION_QUERY_TYPE, stationQuery } from "../sourceQueries";
 import { setOnAir } from "./onAir";
 import { radioBrowser, type RadioBrowser, type Station } from "./radioBrowser";
 
@@ -28,22 +28,18 @@ interface StationRaw {
 
 /**
  * Internet radio stations from radio-browser.info as live tracks (no length,
- * nothing to seek to) for the one play pipeline. A "station:" query (see
- * services/sourceQueries.ts) comes here straight from discord-player; the
+ * nothing to seek to) for the one play pipeline. A station query (see
+ * services/sourceQueries.ts) is sent here by the player service; the
  * track's stream is a live HTTP stream (services/httpAudioStream.ts).
  */
 export class StationExtractor extends BaseExtractor<StationExtractorOptions> {
-  public static identifier = "com.bypass.stations" as const;
+  public static identifier = STATION_EXTRACTOR_ID;
 
   /** Tracks whose play was already reported to the directory (a seek or an effect restarts the stream). */
   private readonly clicked = new WeakSet<Track>();
 
   private get directory(): RadioBrowser {
     return this.options.directory ?? radioBrowser;
-  }
-
-  public async activate(): Promise<void> {
-    this.protocols = [STATION_PROTOCOL];
   }
 
   public async validate(query: string, type?: SearchQueryType | null): Promise<boolean> {

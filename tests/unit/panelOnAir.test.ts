@@ -9,7 +9,7 @@ import { setOnAir } from "../../services/stations/onAir";
 const station = {
   title: "Smooth Jazz Lounge",
   author: "The United States Of America · jazz",
-  url: "station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf",
+  url: "bypass-station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf",
   thumbnail: "",
   durationMS: 0,
   requestedBy: null,

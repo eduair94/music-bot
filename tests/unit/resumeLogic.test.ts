@@ -61,8 +61,8 @@ describe("canResume", () => {
   });
 
   it("keeps radio stations and podcast episodes (they are played again by their query)", () => {
-    expect(canResume(song("x", { url: "station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf", source: "arbitrary" }))).toBe(true);
-    expect(canResume(song("x", { url: "podcast:show=173001861&episode=0123456789ab", source: "arbitrary" }))).toBe(true);
+    expect(canResume(song("x", { url: "bypass-station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf", source: "arbitrary" }))).toBe(true);
+    expect(canResume(song("x", { url: "bypass-podcast:show=173001861&episode=0123456789ab", source: "arbitrary" }))).toBe(true);
   });
 
   it("drops uploaded files, local files and tracks without a link", () => {

@@ -141,7 +141,7 @@ describe("ensureAutoplayNext", () => {
     const search = vi.fn(async () => ({ tracks: [{ url: "https://www.youtube.com/watch?v=ccccccccccc" }] }));
     const player = vi.spyOn(service, "getPlayer").mockReturnValue({ search } as never);
 
-    for (const url of ["station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf", "podcast:show=173001861&episode=abcdef012345"]) {
+    for (const url of ["bypass-station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf", "bypass-podcast:show=173001861&episode=abcdef012345"]) {
       const queue = fakeQueue({ current: { title: "Smooth Jazz Lounge", author: "", url } });
       expect(await ensureAutoplayNext(queue)).toBeNull();
       expect(queue.addTrack).not.toHaveBeenCalled();

@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import { replayStationsLive } from "../../services/stations/liveReplay";
 
-const station = { title: "Smooth Jazz Lounge", url: "station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf" };
-const episode = { title: "Show 74", url: "podcast:show=173001861&episode=abcdef012345" };
+const station = { title: "Smooth Jazz Lounge", url: "bypass-station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf" };
+const episode = { title: "Show 74", url: "bypass-podcast:show=173001861&episode=abcdef012345" };
 
 function fakeQueue(current: unknown): any {
   const play = vi.fn(async () => undefined);
