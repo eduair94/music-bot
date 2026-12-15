@@ -112,7 +112,12 @@ export type TrackLifecycleListener = (
   queue: GuildQueue,
   track: Track,
   event: TrackEventType,
-  extra: { playedMs?: number; reason?: string }
+  extra: {
+    playedMs?: number;
+    reason?: string;
+    /** A "finish": how long it really played since it started, without pauses (less than the song after a seek forward). */
+    listenedMs?: number;
+  }
 ) => void;
 
 /** A song that started and is not over yet (QueueMetadata.openTrack). */
@@ -588,9 +593,11 @@ export class DiscordPlayerService {
       // The part before a restart was counted when the restart stopped it.
       const resumedFromMs = isResumedStart(queue, track) ? (metadata?.resumed?.fromMs ?? 0) : 0;
       const played = Math.max(0, track.durationMS - resumedFromMs);
+      const open = metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
+      const listenedMs = open ? playedSoFar(open) : undefined;
       this.closeTrack(queue);
       // A "finish" stands for the whole song unless it says how much played.
-      this.recordTrack(queue, track, "finish", resumedFromMs ? { playedMs: played } : undefined);
+      this.recordTrack(queue, track, "finish", resumedFromMs ? { playedMs: played, listenedMs } : { listenedMs });
       if (queue.guild?.id && played > 0) {
         void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(played / 1000));
       }
@@ -862,7 +869,7 @@ export class DiscordPlayerService {
     queue: GuildQueue,
     track: Track | undefined,
     event: TrackEventType,
-    extra?: { reason?: string; error?: unknown; playedMs?: number }
+    extra?: { reason?: string; error?: unknown; playedMs?: number; listenedMs?: number }
   ): void {
     const guildId = queue.guild?.id;
     if (!guildId || !track) return;
@@ -883,7 +890,7 @@ export class DiscordPlayerService {
     );
     for (const listener of this.trackListeners) {
       try {
-        listener(queue, track, event, { playedMs: extra?.playedMs, reason: extra?.reason });
+        listener(queue, track, event, { playedMs: extra?.playedMs, reason: extra?.reason, listenedMs: extra?.listenedMs });
       } catch (error) {
         console.error("[DiscordPlayer] Track listener failed:", error);
       }

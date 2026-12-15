@@ -23,8 +23,8 @@ export interface ScrobblerDeps {
   sessions(userIds: string[]): Promise<Map<string, string>>;
   nowPlaying(sessionKey: string, track: LastfmTrack): Promise<unknown>;
   scrobble(sessionKey: string, entries: ScrobbleEntry[]): Promise<{ accepted: number; ignored: number }>;
-  /** Last.fm refused the user's session key (error 9). */
-  onSessionInvalid(userId: string): Promise<void>;
+  /** Last.fm refused this session key of the user's (error 9); it may have been replaced since. */
+  onSessionInvalid(userId: string, sessionKey: string): Promise<void>;
   /** A failure worth an error event: `what` = "sessions" | "nowPlaying" | "scrobble". */
   onError(error: unknown, what: string): void;
   now(): number;
@@ -42,6 +42,8 @@ export interface TrackStart {
   chosenByUser?: boolean;
   /** The song is coming back after a restart, this far in. */
   alreadyPlayedMs?: number;
+  /** The player's track id, so a late end of another song can't close this one. */
+  trackId?: string;
 }
 
 export interface TrackEnd {
@@ -49,9 +51,12 @@ export interface TrackEnd {
   playedMs: number;
   /** Who is still listening; null when that can't be known (the bot was pulled out of voice): those at the start count. */
   listeners: ReadonlySet<string> | null;
+  /** The player's track id of the song that ended. */
+  trackId?: string;
 }
 
 interface OpenSong {
+  trackId?: string;
   track: LastfmTrack | null;
   live: boolean;
   durationMs: number;
@@ -79,6 +84,7 @@ export class Scrobbler {
     const already = Math.max(0, start.alreadyPlayedMs ?? 0);
     const listeners = new Set([...start.listeners].filter((id) => id !== start.exclude));
     const song: OpenSong = {
+      trackId: start.trackId,
       track: scrobbleSong(start.song),
       live: isLiveSong(start.song),
       durationMs: start.song.durationMs,
@@ -94,7 +100,7 @@ export class Scrobbler {
     const track = song.track;
     await Promise.all(
       [...sessions].map(([userId, sessionKey]) =>
-        this.deps.nowPlaying(sessionKey, track).catch((error) => this.failed(userId, error, "nowPlaying"))
+        this.deps.nowPlaying(sessionKey, track).catch((error) => this.failed(userId, sessionKey, error, "nowPlaying"))
       )
     );
   }
@@ -102,6 +108,7 @@ export class Scrobbler {
   public async trackEnded(key: string, end: TrackEnd): Promise<void> {
     const song = this.open.get(key);
     if (!song) return;
+    if (song.trackId && end.trackId && song.trackId !== end.trackId) return;
     this.open.delete(key);
     if (!song.track) return;
     const played = song.alreadyPlayedMs + Math.max(0, end.playedMs);
@@ -169,13 +176,13 @@ export class Scrobbler {
         this.schedule(userId, retry, this.deps.retryDelayMs);
         return;
       }
-      await this.failed(userId, error, "scrobble");
+      await this.failed(userId, pending.sessionKey, error, "scrobble");
     }
   }
 
-  private async failed(userId: string, error: unknown, what: string): Promise<void> {
+  private async failed(userId: string, sessionKey: string, error: unknown, what: string): Promise<void> {
     if (error instanceof LastfmError && error.sessionInvalid) {
-      await this.deps.onSessionInvalid(userId).catch((e) => this.deps.onError(e, "sessions"));
+      await this.deps.onSessionInvalid(userId, sessionKey).catch((e) => this.deps.onError(e, "sessions"));
       return;
     }
     // A missed "now playing" is gone in a few minutes anyway: only a refusal is worth reporting.

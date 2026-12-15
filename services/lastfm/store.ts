@@ -76,8 +76,25 @@ export async function unlinkLastfm(userId: string): Promise<boolean> {
   return result.deletedCount > 0;
 }
 
-/** Last.fm refused the session key. True only the first time, so the user is told once. */
-export async function markLastfmBroken(userId: string, now = new Date()): Promise<boolean> {
-  const result = await LastfmAccount.updateOne({ ...mine(userId), brokenAt: null }, { $set: { brokenAt: now } }).exec();
+/**
+ * Last.fm refused `sessionKey`. Marks the link broken only while that is
+ * still the stored key (a retry can carry a key the user has replaced by
+ * linking again since). True only the first time, so the user is told once.
+ */
+export async function markLastfmBroken(userId: string, sessionKey: string, now = new Date()): Promise<boolean> {
+  const doc = await LastfmAccount.findOne({ ...mine(userId), brokenAt: null }, { accessToken: 1 }).lean().exec();
+  if (!doc || !sameKey(doc.accessToken, sessionKey)) return false;
+  const result = await LastfmAccount.updateOne(
+    { ...mine(userId), brokenAt: null, accessToken: doc.accessToken },
+    { $set: { brokenAt: now } }
+  ).exec();
   return result.modifiedCount > 0;
+}
+
+function sameKey(sealed: string, sessionKey: string): boolean {
+  try {
+    return decryptToken(sealed) === sessionKey;
+  } catch {
+    return false;
+  }
 }

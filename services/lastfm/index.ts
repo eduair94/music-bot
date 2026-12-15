@@ -47,8 +47,8 @@ export function startLastfmScrobbling(client: Client): boolean {
     sessions: scrobblingSessions,
     nowPlaying: (sessionKey, track) => updateNowPlaying(config, sessionKey, track),
     scrobble: (sessionKey, entries) => scrobble(config, sessionKey, entries),
-    onSessionInvalid: async (userId) => {
-      if (await markLastfmBroken(userId)) await tellBroken(client, userId, lastGuild.get(userId) ?? null);
+    onSessionInvalid: async (userId, sessionKey) => {
+      if (await markLastfmBroken(userId, sessionKey)) await tellBroken(client, userId, lastGuild.get(userId) ?? null);
     },
     onError: (error, what) => {
       console.warn(`[Last.fm] ${what} failed:`, (error as Error)?.message ?? error);
@@ -83,7 +83,8 @@ export function startLastfmScrobbling(client: Client): boolean {
         listeners,
         exclude: metadata.follow?.userId,
         chosenByUser: !isAutoplayTrack(track),
-        alreadyPlayedMs: event === "resume" ? metadata.resumed?.fromMs : undefined
+        alreadyPlayedMs: event === "resume" ? metadata.resumed?.fromMs : undefined,
+        trackId: track.id
       });
       return;
     }
@@ -94,8 +95,9 @@ export function startLastfmScrobbling(client: Client): boolean {
       return;
     }
     const channel = channelOf(queue);
-    const playedMs = event === "finish" ? (extra.playedMs ?? track.durationMS) : (extra.playedMs ?? 0);
-    void scrobbler.trackEnded(guild.id, { playedMs, listeners: channel ? listenersIn(channel) : null });
+    // What was really heard: a song seeked forward (/seek, listen along joining mid-song) "finishes" early.
+    const playedMs = extra.listenedMs ?? extra.playedMs ?? (event === "finish" ? track.durationMS : 0);
+    void scrobbler.trackEnded(guild.id, { playedMs, listeners: channel ? listenersIn(channel) : null, trackId: track.id });
   });
 
   console.log("[Last.fm] ✅ Scrobbling for linked listeners");

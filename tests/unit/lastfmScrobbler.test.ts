@@ -7,7 +7,7 @@ const START = Date.UTC(2026, 11, 15, 12, 0, 0);
 function setup(overrides: Partial<ScrobblerDeps> = {}) {
   const nowPlaying: Array<{ sk: string; track: LastfmTrack }> = [];
   const scrobbles: Array<{ sk: string; entries: ScrobbleEntry[] }> = [];
-  const invalid: string[] = [];
+  const invalid: Array<[string, string]> = [];
   const errors: Array<{ error: unknown; what: string }> = [];
   const deps: ScrobblerDeps = {
     sessions: async (ids) => new Map(ids.filter((id) => id !== "unlinked").map((id) => [id, `sk-${id}`])),
@@ -18,8 +18,8 @@ function setup(overrides: Partial<ScrobblerDeps> = {}) {
       scrobbles.push({ sk, entries: [...entries] });
       return { accepted: entries.length, ignored: 0 };
     },
-    onSessionInvalid: async (userId) => {
-      invalid.push(userId);
+    onSessionInvalid: async (userId, sessionKey) => {
+      invalid.push([userId, sessionKey]);
     },
     onError: (error, what) => errors.push({ error, what }),
     now: () => Date.now(),
@@ -157,8 +157,25 @@ describe("Scrobbler", () => {
     await scrobbler.trackStarted("g1", { song: SONG, listeners: new Set(["a"]) });
     await scrobbler.trackEnded("g1", { playedMs: 320_000, listeners: new Set(["a"]) });
     await vi.advanceTimersByTimeAsync(60_000);
-    expect(invalid).toEqual(["a", "a"]);
+    // With the key Last.fm refused, so a key linked since is not marked broken.
+    expect(invalid).toEqual([
+      ["a", "sk-a"],
+      ["a", "sk-a"]
+    ]);
     expect(errors).toEqual([]);
+  });
+
+  it("ignores the end of a song other than the open one", async () => {
+    const { scrobbler, scrobbles } = setup();
+    await scrobbler.trackStarted("g1", { song: SONG, listeners: new Set(["a"]), trackId: "t2" });
+    await scrobbler.trackEnded("g1", { playedMs: 320_000, listeners: new Set(["a"]), trackId: "t1" });
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(scrobbles).toEqual([]);
+
+    vi.setSystemTime(START + 200_000);
+    await scrobbler.trackEnded("g1", { playedMs: 200_000, listeners: new Set(["a"]), trackId: "t2" });
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(scrobbles).toHaveLength(1);
   });
 
   it("does nothing for a song it never saw start, or when nobody is linked", async () => {
