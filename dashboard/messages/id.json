@@ -1146,6 +1146,66 @@
           "3": "Cooldown: 5 detik per anggota."
         }
       },
+      "station": {
+        "title": "Perintah /station: putar stasiun radio internet langsung di Discord",
+        "description": "Putar stasiun radio internet langsung di kanal suara Discord kamu dengan /station: cari ribuan stasiun berdasarkan nama, negara, atau genre.",
+        "summary": "Putar stasiun radio internet langsung, ditemukan berdasarkan nama, negara, atau genre.",
+        "intro": {
+          "0": "`/station` memutar stasiun radio internet secara langsung di kanal suaramu. Stasiunnya berasal dari radio-browser.info, direktori komunitas gratis dengan stasiun dari hampir setiap negara. Mulai ketik nama lalu pilih stasiun dari daftar: yang paling banyak didengarkan muncul lebih dulu, lengkap dengan negara, genre, dan bitrate-nya. Atau tekan Enter pada kata yang kamu ketik, dan Bypass akan memutar stasiun paling populer yang cocok dengannya.",
+          "1": "Atur `country` atau `genre` untuk mempersempit daftar, misalnya stasiun jazz dari Prancis. Saat stasiun sedang diputar, kartu pemutar menampilkan lagu yang sedang tayang menurut stasiun tersebut dan diperbarui saat berganti. Stasiun bersifat langsung: tidak punya durasi dan terus diputar sampai kamu melewati atau menghentikannya. Saat kamu melakukan seek atau mengubah efek, stasiun akan dilanjutkan pada momen langsung, bukan diputar ulang."
+        },
+        "options": {
+          "name": "Stasiun yang akan diputar. Pilih dari daftar, atau ketik kata untuk mencari.",
+          "country": "Hanya stasiun dari negara ini. Daftar menampilkan jumlah stasiun di setiap negara.",
+          "genre": "Hanya stasiun dengan genre ini, seperti jazz, rock, atau news. Daftar menampilkan jumlah stasiun di setiap genre."
+        },
+        "examples": {
+          "0": "Memutar stasiun paling banyak didengarkan yang namanya cocok, atau persis stasiun yang kamu pilih dari daftar.",
+          "1": "Mencari nama tersebut hanya di antara stasiun jazz Prancis, lalu memutar hasil yang paling banyak didengarkan.",
+          "2": "Memutar stasiun secara langsung. Jika sudah ada lagu yang diputar, stasiun menunggu di antrean seperti lagu lainnya."
+        },
+        "permissions": {
+          "0": "Mengikuti aturan \"Tambah lagu\" server (semua anggota secara default), seperti `/play`.",
+          "1": "Kamu harus berada di kanal suara, dan Bypass memerlukan izin Lihat Kanal, Terhubung, dan Bicara di sana."
+        },
+        "premium": "Gratis untuk setiap server. Tidak perlu vote atau Premium.",
+        "limits": {
+          "0": "Hanya stasiun yang lolos pemeriksaan terakhir direktori dan streaming melalui https yang ditawarkan. Stasiun yang hanya streaming sebagai playlist (HLS) tidak disertakan.",
+          "1": "Batas durasi lagu server tidak berlaku: stasiun langsung tidak punya durasi.",
+          "2": "Tidak berfungsi saat permainan tebak lagu sedang berjalan di server.",
+          "3": "Jeda: 3 detik per anggota."
+        }
+      },
+      "podcast": {
+        "title": "Perintah /podcast: putar episode podcast di Discord",
+        "description": "Putar podcast di kanal suara Discord kamu dengan /podcast: episode terbaru atau episode yang kamu pilih, plus hingga 10 episode setelahnya.",
+        "summary": "Putar episode terbaru podcast atau yang kamu pilih, dan antrekan episode setelahnya.",
+        "intro": {
+          "0": "`/podcast` memutar episode podcast di kanal suaramu. Ketik minimal tiga huruf dari nama sebuah acara dan pilih dari daftar; acara berasal dari direktori Apple Podcasts, dan episodenya dari feed acara itu sendiri. Biarkan `episode` kosong untuk episode terbaru, atau pilih satu dari daftarnya, yang menampilkan tanggal dan durasi setiap episode serta mempersempit saat kamu mengetik kata dari judulnya.",
+          "1": "Atur `more` untuk mengantrekan episode yang mengikutinya: setelah episode lama, episode yang dirilis sesudahnya secara berurutan sehingga sebuah seri berlanjut; setelah yang terbaru, episode yang sebelumnya, dari yang terbaru. Episode adalah trek biasa di antrean, jadi kamu bisa melakukan seek, lewati, ulangi, dan simpan seperti lagu."
+        },
+        "options": {
+          "show": "Podcast-nya. Pilih dari daftar, atau ketik namanya untuk mencarinya.",
+          "episode": "Episode yang akan diputar. Pilih dari daftar atau ketik kata dari judulnya; jika dikosongkan, akan diputar yang terbaru.",
+          "more": "Berapa banyak episode berikutnya yang diantrekan setelahnya, dari 1 sampai 10."
+        },
+        "examples": {
+          "0": "Memutar episode terbaru acara tersebut.",
+          "1": "Memutar episode terbaru yang judulnya memuat kata tersebut.",
+          "2": "Memutar episode terbaru dan mengantrekan tiga episode sebelumnya, dari yang terbaru."
+        },
+        "permissions": {
+          "0": "Mengikuti aturan \"Tambah lagu\" server (semua anggota secara default), seperti `/play`.",
+          "1": "Kamu harus berada di kanal suara, dan Bypass memerlukan izin Lihat Kanal, Terhubung, dan Bicara di sana."
+        },
+        "premium": "Gratis untuk setiap server. Tidak perlu vote atau Premium.",
+        "limits": {
+          "0": "Dengan `more`, episode dihitung sebagai playlist: batas ukuran antrean server berlaku dan hanya sisa ruang yang terisi.",
+          "1": "Batas durasi lagu server berlaku untuk episode. Jika server memilikinya, episode yang feed-nya tidak mencantumkan durasi akan ditolak, dan balasan akan menjelaskan alasannya.",
+          "2": "Tidak berfungsi saat permainan tebak lagu sedang berjalan di server.",
+          "3": "Jeda: 3 detik per anggota."
+        }
+      },
       "lyrics": {
         "title": "Perintah /lyrics: lirik lagu di Discord, tersinkron secara langsung",
         "description": "Gunakan /lyrics untuk menampilkan lirik lagu yang sedang diputar Bypass, atau lagu apa pun berdasarkan nama. Lagu yang tersinkron mendapat tampilan langsung yang mengikuti baris demi baris.",

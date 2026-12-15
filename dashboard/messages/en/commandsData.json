@@ -365,6 +365,66 @@
         "3": "Cooldown: 5 seconds per member."
       }
     },
+    "station": {
+      "title": "/station command: play live internet radio stations in Discord",
+      "description": "Play a live internet radio station in your Discord voice channel with /station: search thousands of stations by name, country or genre.",
+      "summary": "Play a live internet radio station, found by name, country or genre.",
+      "intro": {
+        "0": "`/station` plays an internet radio station live in your voice channel. The stations come from radio-browser.info, a free community directory with stations from almost every country. Start typing a name and pick a station from the list: the most listened ones come first, each with its country, genre and bitrate. Or press Enter on the words you typed and Bypass plays the most listened station that matches them.",
+        "1": "Set `country` or `genre` to narrow the list, for example jazz stations from France. While a station plays, the player card shows the song the station says is on air and updates when it changes. A station is live: it has no length and plays until you skip or stop it, and a seek or an effect change picks it up at the live moment instead of replaying."
+      },
+      "options": {
+        "name": "The station to play. Pick one from the list, or type words to search for.",
+        "country": "Only stations from this country. The list shows how many stations each country has.",
+        "genre": "Only stations of this genre, such as jazz, rock or news. The list shows how many stations each genre has."
+      },
+      "examples": {
+        "0": "Plays the most listened station whose name matches, or exactly the one you picked from the list.",
+        "1": "Looks for that name among French jazz stations only, and plays the most listened match.",
+        "2": "Plays the station live. If a song is already playing, the station waits in the queue like any song."
+      },
+      "permissions": {
+        "0": "It follows the server’s \"Add songs\" rule (everyone by default), like `/play`.",
+        "1": "You need to be in a voice channel, and Bypass needs the View Channel, Connect and Speak permissions there."
+      },
+      "premium": "Free for every server. No vote or Premium needed.",
+      "limits": {
+        "0": "Only stations that passed the directory’s last check and stream over https are offered. Stations that only stream as a playlist (HLS) are left out.",
+        "1": "The server’s song length limit does not apply: a live station has no length.",
+        "2": "It does not work while a guess-the-song game is running in the server.",
+        "3": "Cooldown: 3 seconds per member."
+      }
+    },
+    "podcast": {
+      "title": "/podcast command: play podcast episodes in Discord",
+      "description": "Play a podcast in your Discord voice channel with /podcast: the latest episode or any one you pick, plus up to 10 episodes after it.",
+      "summary": "Play a podcast’s latest episode or one you pick, and queue the ones after it.",
+      "intro": {
+        "0": "`/podcast` plays podcast episodes in your voice channel. Type at least three letters of a show’s name and pick it from the list; shows come from the Apple Podcasts directory, and the episodes from the show’s own feed. Leave `episode` empty for the latest episode, or pick one from its list, which shows each episode’s date and length and narrows as you type words from its title.",
+        "1": "Set `more` to queue the episodes that follow it: after an older episode, the ones released after it, in order, so a series goes on; after the latest, the ones before it, newest first. Episodes are ordinary tracks in the queue, so you can seek, skip, loop and save them like songs."
+      },
+      "options": {
+        "show": "The podcast. Pick it from the list, or type its name to search for it.",
+        "episode": "The episode to play. Pick one from the list or type words from its title; the latest when left empty.",
+        "more": "How many of the following episodes to queue after it, from 1 to 10."
+      },
+      "examples": {
+        "0": "Plays the show’s latest episode.",
+        "1": "Plays the newest episode whose title holds that word.",
+        "2": "Plays the latest episode and queues the three before it, newest first."
+      },
+      "permissions": {
+        "0": "It follows the server’s \"Add songs\" rule (everyone by default), like `/play`.",
+        "1": "You need to be in a voice channel, and Bypass needs the View Channel, Connect and Speak permissions there."
+      },
+      "premium": "Free for every server. No vote or Premium needed.",
+      "limits": {
+        "0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
+        "1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
+        "2": "It does not work while a guess-the-song game is running in the server.",
+        "3": "Cooldown: 3 seconds per member."
+      }
+    },
     "lyrics": {
       "title": "/lyrics command: song lyrics in Discord, synced live",
       "description": "Use /lyrics to show the lyrics of the song Bypass is playing, or of any song by name. Synced songs get a live view that follows along line by line.",

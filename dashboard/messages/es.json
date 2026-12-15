@@ -1146,6 +1146,66 @@
           "3": "Tiempo de espera: 5 segundos por miembro."
         }
       },
+      "station": {
+        "title": "Comando /station: reproduce emisoras de radio en vivo por internet en Discord",
+        "description": "Reproduce una emisora de radio en vivo por internet en tu canal de voz de Discord con /station: busca miles de emisoras por nombre, país o género.",
+        "summary": "Reproduce una emisora de radio en vivo por internet, encontrada por nombre, país o género.",
+        "intro": {
+          "0": "`/station` reproduce en vivo una emisora de radio por internet en tu canal de voz. Las emisoras provienen de radio-browser.info, un directorio gratuito y colaborativo con emisoras de casi todos los países. Empieza a escribir un nombre y elige una emisora de la lista: las más escuchadas aparecen primero, cada una con su país, género y tasa de bits. O pulsa Intro sobre las palabras que escribiste y Bypass reproducirá la emisora más escuchada que coincida con ellas.",
+          "1": "Usa `country` o `genre` para acotar la lista, por ejemplo emisoras de jazz de Francia. Mientras una emisora suena, la tarjeta del reproductor muestra la canción que la emisora indica que está al aire y se actualiza cuando cambia. Una emisora es en directo: no tiene duración y sigue sonando hasta que la saltes o la detengas; al adelantar o cambiar un efecto, retoma el momento en vivo en lugar de reproducirse desde el principio."
+        },
+        "options": {
+          "name": "La emisora a reproducir. Elige una de la lista o escribe palabras para buscarla.",
+          "country": "Solo emisoras de este país. La lista muestra cuántas emisoras tiene cada país.",
+          "genre": "Solo emisoras de este género, como jazz, rock o noticias. La lista muestra cuántas emisoras tiene cada género."
+        },
+        "examples": {
+          "0": "Reproduce la emisora más escuchada cuyo nombre coincida, o exactamente la que elegiste de la lista.",
+          "1": "Busca ese nombre solo entre las emisoras de jazz de Francia y reproduce la coincidencia más escuchada.",
+          "2": "Reproduce la emisora en vivo. Si ya hay una canción sonando, la emisora espera en la cola como cualquier canción."
+        },
+        "permissions": {
+          "0": "Sigue la regla \"Añadir canciones\" del servidor (para todos por defecto), igual que `/play`.",
+          "1": "Debes estar en un canal de voz, y Bypass necesita los permisos Ver canal, Conectar y Hablar en ese canal."
+        },
+        "premium": "Gratis para todos los servidores. No se necesita voto ni Premium.",
+        "limits": {
+          "0": "Solo se ofrecen emisoras que superaron la última comprobación del directorio y que transmiten por https. Las emisoras que solo transmiten como lista de reproducción (HLS) quedan excluidas.",
+          "1": "El límite de duración de canciones del servidor no se aplica: una emisora en vivo no tiene duración.",
+          "2": "No funciona mientras haya un juego de adivinar la canción en curso en el servidor.",
+          "3": "Enfriamiento: 3 segundos por miembro."
+        }
+      },
+      "podcast": {
+        "title": "Comando /podcast: reproduce episodios de podcast en Discord",
+        "description": "Reproduce un podcast en tu canal de voz de Discord con /podcast: el episodio más reciente o el que elijas, más hasta 10 episodios después de él.",
+        "summary": "Reproduce el episodio más reciente de un podcast o el que elijas, y pone en cola los siguientes.",
+        "intro": {
+          "0": "`/podcast` reproduce episodios de podcast en tu canal de voz. Escribe al menos tres letras del nombre de un programa y elígelo de la lista; los programas provienen del directorio de Apple Podcasts y los episodios, del feed propio del programa. Deja `episode` vacío para el episodio más reciente, o elige uno de su lista, que muestra la fecha y la duración de cada episodio y se reduce a medida que escribes palabras de su título.",
+          "1": "Usa `more` para poner en cola los episodios que siguen: tras un episodio antiguo, los publicados después de él, en orden, para seguir una serie; tras el más reciente, los anteriores, del más nuevo al más antiguo. Los episodios son pistas normales en la cola, así que puedes adelantarlos, saltarlos, repetirlos y guardarlos como canciones."
+        },
+        "options": {
+          "show": "El podcast. Elígelo de la lista o escribe su nombre para buscarlo.",
+          "episode": "El episodio a reproducir. Elige uno de la lista o escribe palabras de su título; si lo dejas vacío, se reproduce el más reciente.",
+          "more": "Cuántos episodios siguientes poner en cola después de él, de 1 a 10."
+        },
+        "examples": {
+          "0": "Reproduce el episodio más reciente del programa.",
+          "1": "Reproduce el episodio más nuevo cuyo título contenga esa palabra.",
+          "2": "Reproduce el episodio más reciente y pone en cola los tres anteriores, del más nuevo al más antiguo."
+        },
+        "permissions": {
+          "0": "Sigue la regla \"Añadir canciones\" del servidor (para todos por defecto), igual que `/play`.",
+          "1": "Debes estar en un canal de voz, y Bypass necesita los permisos Ver canal, Conectar y Hablar en ese canal."
+        },
+        "premium": "Gratis para todos los servidores. No se necesita voto ni Premium.",
+        "limits": {
+          "0": "Con `more`, los episodios cuentan como una lista de reproducción: se aplica el límite de tamaño de cola del servidor y solo se llena el espacio disponible.",
+          "1": "El límite de duración de canciones del servidor se aplica a los episodios. Cuando un servidor lo tiene, se rechaza un episodio cuyo feed no indica su duración, y la respuesta explica el motivo.",
+          "2": "No funciona mientras haya un juego de adivinar la canción en curso en el servidor.",
+          "3": "Enfriamiento: 3 segundos por miembro."
+        }
+      },
       "lyrics": {
         "title": "Comando /lyrics: letras de canciones en Discord, sincronizadas en directo",
         "description": "Usa /lyrics para mostrar la letra de la canción que Bypass está reproduciendo, o de cualquier canción por nombre. Las canciones sincronizadas tienen una vista en directo que sigue la letra línea a línea.",

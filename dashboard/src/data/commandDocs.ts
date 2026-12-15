@@ -159,7 +159,31 @@ const shapes: DocShape[] = [
       "/radio station:Lo-fi",
       "/radio prompt:rainy night jazz",
     ],
-    related: ["ai", "autoplay", "play", "queue", "skip"],
+    related: ["ai", "autoplay", "station", "play", "queue", "skip"],
+  },
+  {
+    slug: "station",
+    command: "/station",
+    usage: "/station name:<station> [country:<country>] [genre:<genre>]",
+    options: [
+      { name: "name", type: "text", required: true, autocomplete: true },
+      { name: "country", type: "text", required: false, autocomplete: true },
+      { name: "genre", type: "text", required: false, autocomplete: true },
+    ],
+    examples: ["/station name:BBC Radio 1", "/station name:FIP country:France genre:jazz", "/station name:Lofi Girl"],
+    related: ["radio", "play", "247", "queue"],
+  },
+  {
+    slug: "podcast",
+    command: "/podcast",
+    usage: "/podcast show:<podcast> [episode:<episode>] [more:<1-10>]",
+    options: [
+      { name: "show", type: "text", required: true, autocomplete: true },
+      { name: "episode", type: "text", required: false, autocomplete: true },
+      { name: "more", type: "whole number", required: false },
+    ],
+    examples: ["/podcast show:The Daily", "/podcast show:The Daily episode:election", "/podcast show:Hardcore History more:3"],
+    related: ["play", "queue", "seek", "skip"],
   },
   {
     slug: "lyrics",

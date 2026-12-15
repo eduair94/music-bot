@@ -21,7 +21,7 @@ const words = (text: string) => text.replace(/`/g, "").split(/\s+/).filter(Boole
 describe("commandDocs", () => {
   it("has a sensible number of pages", () => {
     expect(commandDocs.length).toBeGreaterThanOrEqual(12);
-    expect(commandDocs.length).toBeLessThanOrEqual(20);
+    expect(commandDocs.length).toBeLessThanOrEqual(24);
   });
 
   it("uses unique, URL-safe slugs", () => {

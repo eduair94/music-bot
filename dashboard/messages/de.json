@@ -1146,6 +1146,66 @@
           "3": "Abklingzeit: 5 Sekunden pro Mitglied."
         }
       },
+      "station": {
+        "title": "/station-Befehl: Live-Internetradiosender in Discord abspielen",
+        "description": "Spiele mit /station einen Live-Internetradiosender in deinem Discord-Sprachkanal ab: Suche tausende Sender nach Name, Land oder Genre.",
+        "summary": "Spielt einen Live-Internetradiosender ab, gefunden über Name, Land oder Genre.",
+        "intro": {
+          "0": "`/station` spielt einen Internetradiosender live in deinem Sprachkanal ab. Die Sender stammen von radio-browser.info, einem kostenlosen Community-Verzeichnis mit Sendern aus fast jedem Land. Tippe einen Namen und wähle einen Sender aus der Liste: Die meistgehörten stehen oben, jeweils mit Land, Genre und Bitrate. Oder drücke Enter auf den eingetippten Begriff, dann spielt Bypass den meistgehörten passenden Sender ab.",
+          "1": "Setze `country` oder `genre`, um die Liste einzugrenzen, zum Beispiel Jazz-Sender aus Frankreich. Während ein Sender läuft, zeigt die Player-Karte den Titel, der laut Sender gerade läuft, und aktualisiert sich bei jedem Wechsel. Ein Sender läuft live: Er hat keine Länge und spielt, bis du ihn überspringst oder stoppst. Spulen oder ein Effektwechsel springt zum aktuellen Live-Moment statt neu zu starten."
+        },
+        "options": {
+          "name": "Der abzuspielende Sender. Wähle einen aus der Liste oder tippe Begriffe zum Suchen.",
+          "country": "Nur Sender aus diesem Land. Die Liste zeigt, wie viele Sender jedes Land hat.",
+          "genre": "Nur Sender dieses Genres, zum Beispiel Jazz, Rock oder Nachrichten. Die Liste zeigt, wie viele Sender jedes Genre hat."
+        },
+        "examples": {
+          "0": "Spielt den meistgehörten Sender, dessen Name passt, oder genau den, den du aus der Liste gewählt hast.",
+          "1": "Sucht diesen Namen nur unter französischen Jazz-Sendern und spielt den meistgehörten Treffer ab.",
+          "2": "Spielt den Sender live ab. Läuft bereits ein Song, wartet der Sender wie jeder andere Song in der Warteschlange."
+        },
+        "permissions": {
+          "0": "Es gilt die Regel „Songs hinzufügen“ des Servers (standardmäßig für alle), wie bei `/play`.",
+          "1": "Du musst in einem Sprachkanal sein, und Bypass braucht dort die Berechtigungen Kanal anzeigen, Verbinden und Sprechen."
+        },
+        "premium": "Für jeden Server kostenlos. Kein Voting und kein Premium nötig.",
+        "limits": {
+          "0": "Angeboten werden nur Sender, die die letzte Prüfung des Verzeichnisses bestanden haben und über https streamen. Sender, die nur als Playlist (HLS) streamen, werden ausgelassen.",
+          "1": "Das Songlängen-Limit des Servers gilt nicht: Ein Live-Sender hat keine Länge.",
+          "2": "Es funktioniert nicht, während auf dem Server ein Ratespiel mit Songs läuft.",
+          "3": "Abklingzeit: 3 Sekunden pro Mitglied."
+        }
+      },
+      "podcast": {
+        "title": "/podcast-Befehl: Podcast-Folgen in Discord abspielen",
+        "description": "Spiele mit /podcast einen Podcast in deinem Discord-Sprachkanal ab: die neueste Folge oder eine beliebige, die du auswählst, dazu bis zu 10 Folgen danach.",
+        "summary": "Spielt die neueste Folge eines Podcasts oder eine ausgewählte ab und stellt die folgenden in die Warteschlange.",
+        "intro": {
+          "0": "`/podcast` spielt Podcast-Folgen in deinem Sprachkanal ab. Tippe mindestens drei Buchstaben des Namens einer Sendung und wähle sie aus der Liste; Sendungen stammen aus dem Apple-Podcasts-Verzeichnis, die Folgen aus dem eigenen Feed der Sendung. Lass `episode` leer für die neueste Folge oder wähle eine aus ihrer Liste, die Datum und Länge jeder Folge zeigt und sich verengt, wenn du Wörter aus dem Titel tippst.",
+          "1": "Setze `more`, um die Folgen danach in die Warteschlange zu stellen: nach einer älteren Folge die später veröffentlichten, in Reihenfolge, damit eine Serie weiterläuft; nach der neuesten die davor liegenden, neueste zuerst. Folgen sind normale Titel in der Warteschlange, du kannst sie also spulen, überspringen, wiederholen und wie Songs speichern."
+        },
+        "options": {
+          "show": "Der Podcast. Wähle ihn aus der Liste oder tippe seinen Namen zum Suchen.",
+          "episode": "Die abzuspielende Folge. Wähle eine aus der Liste oder tippe Wörter aus dem Titel; ohne Eingabe wird die neueste gespielt.",
+          "more": "Wie viele der folgenden Folgen danach in die Warteschlange kommen, von 1 bis 10."
+        },
+        "examples": {
+          "0": "Spielt die neueste Folge der Sendung ab.",
+          "1": "Spielt die neueste Folge ab, deren Titel dieses Wort enthält.",
+          "2": "Spielt die neueste Folge ab und stellt die drei davor liegenden in die Warteschlange, neueste zuerst."
+        },
+        "permissions": {
+          "0": "Es gilt die Regel „Songs hinzufügen“ des Servers (standardmäßig für alle), wie bei `/play`.",
+          "1": "Du musst in einem Sprachkanal sein, und Bypass braucht dort die Berechtigungen Kanal anzeigen, Verbinden und Sprechen."
+        },
+        "premium": "Für jeden Server kostenlos. Kein Voting und kein Premium nötig.",
+        "limits": {
+          "0": "Mit `more` gelten die Folgen als Playlist: Das Warteschlangen-Limit des Servers gilt, und nur der verbleibende Platz wird gefüllt.",
+          "1": "Das Songlängen-Limit des Servers gilt für Folgen. Hat ein Server eines, wird eine Folge abgelehnt, wenn ihr Feed keine Länge angibt, und die Antwort nennt den Grund.",
+          "2": "Es funktioniert nicht, während auf dem Server ein Ratespiel mit Songs läuft.",
+          "3": "Abklingzeit: 3 Sekunden pro Mitglied."
+        }
+      },
       "lyrics": {
         "title": "/lyrics-Befehl: Songtexte in Discord, live synchronisiert",
         "description": "Mit /lyrics zeigst du den Songtext des Songs, den Bypass gerade spielt, oder eines beliebigen Songs nach Namen. Synchronisierte Songs erhalten eine Live-Ansicht, die Zeile für Zeile mitläuft.",

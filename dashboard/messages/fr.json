@@ -1146,6 +1146,66 @@
           "3": "Délai d’attente : 5 secondes par membre."
         }
       },
+      "station": {
+        "title": "Commande /station : écouter des radios en direct sur Discord",
+        "description": "Écoute une radio en direct dans ton salon vocal Discord avec /station : cherche parmi des milliers de stations par nom, pays ou genre.",
+        "summary": "Écoute une radio en direct, trouvée par nom, pays ou genre.",
+        "intro": {
+          "0": "`/station` diffuse une radio en direct dans ton salon vocal. Les stations viennent de radio-browser.info, un annuaire communautaire gratuit qui couvre presque tous les pays. Commence à taper un nom et choisis une station dans la liste : les plus écoutées apparaissent en premier, avec leur pays, leur genre et leur débit. Ou appuie sur Entrée avec les mots que tu as tapés, et Bypass joue la station la plus écoutée qui correspond.",
+          "1": "Renseigne `country` ou `genre` pour affiner la liste, par exemple les stations de jazz de France. Pendant qu'une station joue, la carte du lecteur affiche le morceau que la station indique à l'antenne, et se met à jour quand il change. Une station est en direct : elle n'a pas de durée et joue jusqu'à ce que tu la passes ou l'arrêtes. Un déplacement ou un changement d'effet la reprend au moment en direct, sans la rejouer depuis le début."
+        },
+        "options": {
+          "name": "La station à jouer. Choisis-en une dans la liste, ou tape des mots pour chercher.",
+          "country": "Seulement les stations de ce pays. La liste indique le nombre de stations de chaque pays.",
+          "genre": "Seulement les stations de ce genre, comme jazz, rock ou info. La liste indique le nombre de stations de chaque genre."
+        },
+        "examples": {
+          "0": "Joue la station la plus écoutée dont le nom correspond, ou exactement celle que tu as choisie dans la liste.",
+          "1": "Cherche ce nom parmi les seules stations de jazz françaises, et joue la correspondance la plus écoutée.",
+          "2": "Joue la station en direct. Si un morceau est déjà en cours, la station attend dans la file comme n'importe quel morceau."
+        },
+        "permissions": {
+          "0": "Elle suit la règle « Ajouter des morceaux » du serveur (tout le monde par défaut), comme `/play`.",
+          "1": "Tu dois être dans un salon vocal, et Bypass a besoin des permissions Voir le salon, Se connecter et Parler dans ce salon."
+        },
+        "premium": "Gratuit pour tous les serveurs. Aucun vote ni Premium requis.",
+        "limits": {
+          "0": "Seules les stations ayant passé le dernier contrôle de l'annuaire et diffusant en https sont proposées. Les stations qui ne diffusent qu'en liste de lecture (HLS) sont exclues.",
+          "1": "La limite de durée des morceaux du serveur ne s'applique pas : une station en direct n'a pas de durée.",
+          "2": "Elle ne fonctionne pas pendant qu'un jeu de devinette de chanson est en cours sur le serveur.",
+          "3": "Délai d'attente : 3 secondes par membre."
+        }
+      },
+      "podcast": {
+        "title": "Commande /podcast : écouter des épisodes de podcast sur Discord",
+        "description": "Écoute un podcast dans ton salon vocal Discord avec /podcast : le dernier épisode ou celui que tu choisis, plus jusqu'à 10 épisodes à la suite.",
+        "summary": "Écoute le dernier épisode d'un podcast ou celui que tu choisis, et mets en file les suivants.",
+        "intro": {
+          "0": "`/podcast` joue des épisodes de podcast dans ton salon vocal. Tape au moins trois lettres du nom d'une émission et choisis-la dans la liste ; les émissions viennent de l'annuaire Apple Podcasts, et les épisodes du flux de l'émission. Laisse `episode` vide pour le dernier épisode, ou choisis-en un dans sa liste, qui affiche la date et la durée de chaque épisode et se restreint quand tu tapes des mots de son titre.",
+          "1": "Renseigne `more` pour mettre en file les épisodes qui suivent : après un épisode ancien, ceux sortis après lui, dans l'ordre, pour suivre une série ; après le dernier, ceux qui le précèdent, du plus récent au plus ancien. Les épisodes sont des pistes ordinaires dans la file, tu peux donc les déplacer, passer, boucler et sauvegarder comme des morceaux."
+        },
+        "options": {
+          "show": "Le podcast. Choisis-le dans la liste, ou tape son nom pour le chercher.",
+          "episode": "L'épisode à jouer. Choisis-en un dans la liste ou tape des mots de son titre ; le dernier si le champ est vide.",
+          "more": "Combien d'épisodes suivants mettre en file après lui, de 1 à 10."
+        },
+        "examples": {
+          "0": "Joue le dernier épisode de l'émission.",
+          "1": "Joue l'épisode le plus récent dont le titre contient ce mot.",
+          "2": "Joue le dernier épisode et met en file les trois qui le précèdent, du plus récent au plus ancien."
+        },
+        "permissions": {
+          "0": "Elle suit la règle « Ajouter des morceaux » du serveur (tout le monde par défaut), comme `/play`.",
+          "1": "Tu dois être dans un salon vocal, et Bypass a besoin des permissions Voir le salon, Se connecter et Parler dans ce salon."
+        },
+        "premium": "Gratuit pour tous les serveurs. Aucun vote ni Premium requis.",
+        "limits": {
+          "0": "Avec `more`, les épisodes comptent comme une liste de lecture : la limite de taille de file du serveur s'applique et seul l'espace restant est rempli.",
+          "1": "La limite de durée des morceaux du serveur s'applique aux épisodes. Lorsqu'un serveur en a une, un épisode dont le flux ne donne pas la durée est refusé, et la réponse indique pourquoi.",
+          "2": "Elle ne fonctionne pas pendant qu'un jeu de devinette de chanson est en cours sur le serveur.",
+          "3": "Délai d'attente : 3 secondes par membre."
+        }
+      },
       "lyrics": {
         "title": "Commande /lyrics : paroles de chansons dans Discord, synchronisées en direct",
         "description": "Utilise /lyrics pour afficher les paroles du morceau que Bypass joue, ou de n’importe quel morceau par son nom. Les morceaux synchronisés ont une vue en direct qui suit ligne par ligne.",

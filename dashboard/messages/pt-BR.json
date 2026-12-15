@@ -1146,6 +1146,66 @@
           "3": "Cooldown: 5 segundos por membro."
         }
       },
+      "station": {
+        "title": "Comando /station: toque rádios ao vivo no Discord",
+        "description": "Toque uma rádio da internet ao vivo no seu canal de voz do Discord com /station: pesquise milhares de estações pelo nome, país ou gênero.",
+        "summary": "Toque uma rádio da internet ao vivo, encontrada pelo nome, país ou gênero.",
+        "intro": {
+          "0": "`/station` toca uma rádio da internet ao vivo no seu canal de voz. As estações vêm do radio-browser.info, um diretório comunitário gratuito com estações de quase todos os países. Comece a digitar um nome e escolha uma estação da lista: as mais ouvidas aparecem primeiro, cada uma com país, gênero e bitrate. Ou pressione Enter com as palavras que digitou, e o Bypass toca a estação mais ouvida que corresponda a elas.",
+          "1": "Defina `country` ou `genre` para filtrar a lista, por exemplo rádios de jazz da França. Enquanto uma estação toca, o cartão do player mostra a música que a estação diz estar no ar e é atualizado quando ela muda. A estação é ao vivo: não tem duração e toca até você pular ou parar. Ao avançar ou mudar um efeito, ela retoma no momento ao vivo em vez de começar de novo."
+        },
+        "options": {
+          "name": "A estação a tocar. Escolha uma da lista ou digite palavras para pesquisar.",
+          "country": "Somente estações deste país. A lista mostra quantas estações cada país tem.",
+          "genre": "Somente estações deste gênero, como jazz, rock ou notícias. A lista mostra quantas estações cada gênero tem."
+        },
+        "examples": {
+          "0": "Toca a estação mais ouvida cujo nome corresponde, ou exatamente a que você escolheu na lista.",
+          "1": "Procura esse nome apenas entre as rádios de jazz francesas e toca a correspondência mais ouvida.",
+          "2": "Toca a estação ao vivo. Se já houver uma música tocando, a estação espera na fila como qualquer música."
+        },
+        "permissions": {
+          "0": "Segue a regra \"Adicionar músicas\" do servidor (todos por padrão), como o `/play`.",
+          "1": "Você precisa estar em um canal de voz, e o Bypass precisa das permissões Ver canal, Conectar e Falar nele."
+        },
+        "premium": "Gratuito para todos os servidores. Não é necessário voto nem Premium.",
+        "limits": {
+          "0": "Só são oferecidas estações que passaram na última verificação do diretório e transmitem por https. Estações que transmitem apenas como playlist (HLS) ficam de fora.",
+          "1": "O limite de duração de músicas do servidor não se aplica: uma estação ao vivo não tem duração.",
+          "2": "Não funciona enquanto um jogo de adivinhar a música estiver em andamento no servidor.",
+          "3": "Cooldown: 3 segundos por membro."
+        }
+      },
+      "podcast": {
+        "title": "Comando /podcast: toque episódios de podcast no Discord",
+        "description": "Toque um podcast no seu canal de voz do Discord com /podcast: o episódio mais recente ou qualquer um que você escolher, além de até 10 episódios depois dele.",
+        "summary": "Toque o episódio mais recente de um podcast ou um que você escolher, e coloque na fila os seguintes.",
+        "intro": {
+          "0": "`/podcast` toca episódios de podcast no seu canal de voz. Digite pelo menos três letras do nome de um programa e escolha-o da lista; os programas vêm do diretório do Apple Podcasts, e os episódios do feed do próprio programa. Deixe `episode` vazio para o episódio mais recente, ou escolha um da lista, que mostra a data e a duração de cada episódio e se restringe conforme você digita palavras do título.",
+          "1": "Defina `more` para colocar na fila os episódios que vêm depois dele: após um episódio antigo, os lançados depois dele, em ordem, para que uma série continue; após o mais recente, os anteriores, do mais novo para o mais antigo. Os episódios são faixas comuns na fila, então você pode avançar, pular, repetir e salvá-los como músicas."
+        },
+        "options": {
+          "show": "O podcast. Escolha-o na lista ou digite o nome para pesquisar.",
+          "episode": "O episódio a tocar. Escolha um da lista ou digite palavras do título; se deixar vazio, toca o mais recente.",
+          "more": "Quantos episódios seguintes colocar na fila depois dele, de 1 a 10."
+        },
+        "examples": {
+          "0": "Toca o episódio mais recente do programa.",
+          "1": "Toca o episódio mais novo cujo título contém essa palavra.",
+          "2": "Toca o episódio mais recente e coloca na fila os três anteriores a ele, do mais novo para o mais antigo."
+        },
+        "permissions": {
+          "0": "Segue a regra \"Adicionar músicas\" do servidor (todos por padrão), como o `/play`.",
+          "1": "Você precisa estar em um canal de voz, e o Bypass precisa das permissões Ver canal, Conectar e Falar nele."
+        },
+        "premium": "Gratuito para todos os servidores. Não é necessário voto nem Premium.",
+        "limits": {
+          "0": "Com `more`, os episódios contam como uma playlist: vale o limite de tamanho da fila do servidor e apenas o espaço restante é preenchido.",
+          "1": "O limite de duração de músicas do servidor se aplica aos episódios. Quando o servidor tem esse limite, um episódio cujo feed não informa a duração é recusado, e a resposta explica o motivo.",
+          "2": "Não funciona enquanto um jogo de adivinhar a música estiver em andamento no servidor.",
+          "3": "Cooldown: 3 segundos por membro."
+        }
+      },
       "lyrics": {
         "title": "Comando /lyrics: letras de músicas no Discord, sincronizadas ao vivo",
         "description": "Use /lyrics para mostrar a letra da música que o Bypass está tocando, ou de qualquer música pelo nome. Músicas com letra sincronizada ganham uma visualização ao vivo que acompanha linha por linha.",
