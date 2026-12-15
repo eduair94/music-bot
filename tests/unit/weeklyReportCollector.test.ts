@@ -9,7 +9,7 @@ vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn() }));
 
 // The collector is a plain script the runner pipes into the prod container;
 // required here, it only hands over its pure parts.
-const { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
   returningServers: (
     rows: { _id: string; plays: { t: Date | string; a?: boolean }[] }[],
     start: Date,
@@ -21,6 +21,9 @@ const { returningServers, refusedCommands, gameStarts, joinWaits, JOIN_WAIT_MS, 
   gameStarts: (
     rows: { _id: string | null; n: number; guilds: string[] }[]
   ) => { total: number; servers: number; bySource: Record<string, number> };
+  feedbackAnswers: (
+    rows: { _id: { source?: string; event: string; rating?: string; reason?: string }; n: number }[]
+  ) => Record<string, { asked: number; answered: number; up: number; down: number; suggestions: number; reasons: Record<string, number>; answerRate: number | null }>;
   joinWaits: (
     events: { ok: boolean; refused?: string; waitedMs: number; guildId: string }[]
   ) => { played: number; joinedNotPlayed: number; timedOut: number; askedAgain: number; servers: number; avgJoinS: number | null };
@@ -361,5 +364,24 @@ describe("accepted requests that never made a sound, in the weekly report", () =
     );
 
     expect(week).toEqual({ accepted: 0, silent: 0, servers: 0, byCommand: {}, examples: [] });
+  });
+});
+
+describe("feedbackAnswers", () => {
+  it("counts asks, thumbs, reasons and suggestions per place", () => {
+    const report = feedbackAnswers([
+      { _id: { source: "session", event: "asked" }, n: 10 },
+      { _id: { source: "session", event: "answered", rating: "up" }, n: 3 },
+      { _id: { source: "session", event: "answered", rating: "down", reason: "sound" }, n: 1 },
+      { _id: { source: "checkin", event: "asked" }, n: 2 },
+      { _id: { source: "checkin", event: "answered", reason: "suggestion" }, n: 3 }
+    ]);
+    expect(report.session).toEqual({ asked: 10, answered: 4, up: 3, down: 1, suggestions: 0, reasons: { sound: 1 }, answerRate: 0.4 });
+    expect(report.checkin).toEqual({ asked: 2, answered: 3, up: 0, down: 0, suggestions: 3, reasons: {}, answerRate: 1.5 });
+  });
+
+  it("has no rate without asks", () => {
+    expect(feedbackAnswers([{ _id: { source: "session", event: "answered", rating: "up" }, n: 1 }]).session.answerRate).toBeNull();
+    expect(feedbackAnswers([])).toEqual({});
   });
 });

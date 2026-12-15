@@ -11,7 +11,7 @@ import {
 import { npsBandOf } from "@/lib/feedback/nps";
 import { captionParts, cleanQuoteText, DEFAULT_ATTRIBUTION, QUOTE_MAX, TESTIMONIALS_MAX, toTestimonial } from "@/lib/testimonials-shape";
 import { useId, useState } from "react";
-import { FEEDBACK_KINDS, type FeedbackKind } from "../../../../shared/growth";
+import { FEEDBACK_KINDS, FEEDBACK_REASON_LABELS, type FeedbackKind } from "../../../../shared/growth";
 import { Button, Chip, Label, Loader, Panel, Unavailable, type Tone } from "./ui";
 import { usePolling } from "./usePolling";
 
@@ -163,6 +163,7 @@ function Item({ item, busy, onChange }: { item: AdminFeedbackItem; busy: boolean
     item.context ? `${item.source} ${item.context}` : item.source,
     item.userId ? `${item.userName ? `${item.userName} ` : ""}${item.userId}` : null,
     item.guildId ? `guild ${item.guildId}` : null,
+    item.track ? `last song ${item.track.title}${item.track.author ? ` — ${item.track.author}` : ""}` : null,
     item.country,
     item.locale,
   ].filter(Boolean);
@@ -173,6 +174,12 @@ function Item({ item, busy, onChange }: { item: AdminFeedbackItem; busy: boolean
         <Chip tone={kind.tone}>{kind.label}</Chip>
         {typeof item.score === "number" && (
           <Chip tone={BAND_TONE[npsBandOf(item.score)]}>{item.score}/10</Chip>
+        )}
+        {item.rating && (
+          <Chip tone={item.rating === "up" ? "signal" : "clip"}>
+            {item.rating === "up" ? "👍" : "👎"}
+            {item.reason ? ` ${FEEDBACK_REASON_LABELS[item.reason] ?? item.reason}` : ""}
+          </Chip>
         )}
         <Chip tone={STATUS_TONE[item.status]}>{item.status}</Chip>
         {item.quoteOk && <Chip tone="signal" title="The author allowed quoting this on the site">quotable</Chip>}

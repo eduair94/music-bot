@@ -104,3 +104,33 @@ describe("summarize: game starts", () => {
     expect(from(undefined)).toBe("Guess the song started from ? · 7 rounds of 80s");
   });
 });
+
+describe("summarize: one-tap feedback", () => {
+  it("says where the question was asked", () => {
+    expect(summarize({ kind: "feedback", ts, event: "asked", source: "session" } as any)).toMatchObject({
+      kind: "feedback:asked",
+      summary: "Feedback asked on the ended player"
+    });
+    expect(summarize({ kind: "feedback", ts, event: "asked", source: "checkin" } as any).summary).toBe("Feedback asked on the day-3 check-in");
+  });
+
+  it("shows the answer: thumbs, the reason behind a thumbs down, or a suggestion", () => {
+    expect(summarize({ kind: "feedback", ts, event: "answered", source: "session", rating: "up" } as any).summary).toBe(
+      "Feedback 👍 on the ended player"
+    );
+    expect(summarize({ kind: "feedback", ts, event: "answered", source: "session", rating: "down", reason: "sound" } as any).summary).toBe(
+      "Feedback 👎 (sound) on the ended player"
+    );
+    expect(summarize({ kind: "feedback", ts, event: "answered", source: "checkin", reason: "suggestion" } as any).summary).toBe(
+      "Suggestion on the day-3 check-in"
+    );
+  });
+});
+
+describe("summarize: games", () => {
+  it("names the weekly Top 50 post as a game source", () => {
+    expect(summarize({ kind: "game", ts, source: "weekly", rounds: 10, genre: "top" } as any).summary).toBe(
+      "Guess the song started from the weekly Top 50 post · 10 rounds of top"
+    );
+  });
+});

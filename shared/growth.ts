@@ -392,6 +392,14 @@ export type FeedbackRating = (typeof FEEDBACK_RATINGS)[number];
 /** What went wrong, picked in the 👎 modal. */
 export const FEEDBACK_REASONS = ["sound", "notFound", "cutOut", "feature", "other"] as const;
 export type FeedbackReason = (typeof FEEDBACK_REASONS)[number];
+/** What a 👎 said went wrong, in the staff's language (staff channel, owner console). */
+export const FEEDBACK_REASON_LABELS: Record<FeedbackReason, string> = {
+  sound: "Sound quality",
+  notFound: "Couldn't find the song",
+  cutOut: "Music cut out or stopped",
+  feature: "Missing a feature",
+  other: "Something else"
+};
 
 /** The song a session ended on, kept with its 👍/👎. */
 export interface FeedbackTrack {

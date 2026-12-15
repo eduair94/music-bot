@@ -2658,8 +2658,6 @@
   },
   "sessionFeedback": {
     "question": "How did it sound?",
-    "upLabel": "It sounded good",
-    "downLabel": "Something went wrong",
     "saveButton": "Save as server playlist",
     "thanksUp": "Thanks! Glad it sounded good.",
     "already": "You already answered this one. Thanks!",

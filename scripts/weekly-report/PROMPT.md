@@ -58,8 +58,15 @@ Inputs (paths are given in the first lines of the user message):
   songs never resolved): worth a look in the logs at those times. An
   `/ai playlist play:False` looks the same and is a false positive.
   `events.games` counts guess-the-song starts by where they came from
-  (`command` = /guess start; `panel`, `again` and `stop` are buttons, which
-  `events.commands` does not count) and the servers that played.
+  (`command` = /guess start; `panel`, `again`, `stop` and `weekly` (the
+  weekly Top 50 post) are buttons, which `events.commands` does not count)
+  and the servers that played.
+  `events.feedback` counts the one-tap questions by place: `session` = "How
+  did it sound?" on the ended player (at most once a week per server),
+  `checkin` = the day-3 check-in in new servers. `asked`, `answered`, 👍
+  `up` / 👎 `down`, why a 👎 (`reasons`: sound, notFound, cutOut, feature,
+  other) and `suggestions`. The answers' text is in the digest's
+  `latestFeedback` (sources `session` and `checkin`).
   Invite clicks (`digest.current.clicks`, `channels`, `placements`) are
   requests to `/invite`, not people. Any request with a browser's user
   agent was counted, so programs that fetch every link of a page counted
