@@ -20,7 +20,7 @@ import { isLinked } from "../utils/instance";
 import { serverRuleMessage } from "../utils/serverRules";
 import { DatabaseService } from "./database";
 import { answerQuickFeedback, buildReasonModal, readReasonModal } from "./feedback/quick";
-import { withTimeout } from "./growth/logic";
+import { checkinRecentKey, SESSION_ASK_COOLDOWN_S, sessionAskKey, withTimeout } from "./growth/logic";
 import type { SessionSummary, SessionTrack } from "./session/log";
 import { canManageServerPlaylists, freeServerPlaylistName, saveServerPlaylist } from "./serverPlaylists";
 import { TelemetryService } from "./telemetry";
@@ -32,8 +32,9 @@ import { feedbackEvent } from "./telemetry/events";
  *
  * - "How did it sound?" 👍 / 👎: at most once per server every 7 days across
  *   every Bypass instance (Redis NX key), only after a song played 30 s or
- *   more, never on a private (linked) bot. 👎 opens the what-went-wrong modal.
- *   Answers go to `feedbacks` (services/feedback/quick.ts).
+ *   more, never on a private (linked) bot, nor on the day the server got its
+ *   day-3 check-in. 👎 opens the what-went-wrong modal. Answers go to
+ *   `feedbacks` (services/feedback/quick.ts).
  * - 💾 Save as server playlist: when 3+ songs played; saves the songs that
  *   played (the session's history, not what is left in the queue) under an
  *   automatic name, by the rules of /playlists save.
@@ -43,15 +44,16 @@ import { feedbackEvent } from "./telemetry/events";
  */
 
 export const SESSION_ASK_MIN_LISTEN_MS = 30_000;
-export const SESSION_ASK_COOLDOWN_S = 7 * 86_400;
+export { SESSION_ASK_COOLDOWN_S, sessionAskKey };
 export const SESSION_SAVE_MIN_TRACKS = 3;
 const RECORD_TTL_S = 86_400;
 const REDIS_TIMEOUT_MS = 1200;
 const EPHEMERAL = MessageFlags.Ephemeral;
 const NO_PINGS = { parse: [] as [] };
 
-export const sessionAskKey = (guildId: string) => `feedback:session:ask:${guildId}`;
 const recordKey = (id: string) => `session:ended:${id}`;
+/** Holds the name the session was saved under, so a second tap does not save a copy. */
+const savedKey = (id: string) => `session:saved:${id}`;
 
 export interface SessionOffer {
   /** Names the stored session in the buttons' custom ids. */
@@ -91,12 +93,20 @@ export async function prepareSessionOffer(guildId: string, session: SessionSumma
   if (!session || (!wanted.ask && !wanted.save)) return null;
   const id = randomBytes(6).toString("base64url");
   const redis = getRedis();
-  const ask = wanted.ask && (await redisCall(() => redis.set(sessionAskKey(guildId), id, "EX", SESSION_ASK_COOLDOWN_S, "NX"), null)) === "OK";
+  const ask = wanted.ask && (await claimAsk(guildId, id));
+  if (!ask && !wanted.save) return null;
   const stored: StoredSession = { guildId, endedAt: Date.now(), tracks: session.tracks, last: session.last };
   const kept = (await redisCall(() => redis.set(recordKey(id), JSON.stringify(stored), "EX", RECORD_TTL_S), null)) === "OK";
   // Without the stored songs there is nothing to save; a 👍/👎 still works (without the song).
   const save = wanted.save && kept;
   return ask || save ? { id, ask, save } : null;
+}
+
+/** Takes the server's weekly ask, unless the day-3 check-in asked today. */
+async function claimAsk(guildId: string, id: string): Promise<boolean> {
+  const redis = getRedis();
+  if (await redisCall(() => redis.exists(checkinRecentKey(guildId)), 0)) return false;
+  return (await redisCall(() => redis.set(sessionAskKey(guildId), id, "EX", SESSION_ASK_COOLDOWN_S, "NX"), null)) === "OK";
 }
 
 /** The card offering it could not be shown: free the server's weekly ask for the next session. */
@@ -163,9 +173,16 @@ function sessionDate(endedAt: number, locale: string): string {
  * 💾 Save as server playlist: the songs the session played, under "Session
  * <date>" (a free name, never over an existing playlist). Same rules as
  * /playlists save: the server's rules for /playlists, then DJs and admins.
+ * Answered privately at once (the checks and the save take several round
+ * trips); a session is saved once, and a second tap names that playlist.
  */
 async function saveSession(interaction: ButtonInteraction<"cached">, id: string): Promise<unknown> {
-  const say = (content: string) => interaction.reply({ content, flags: EPHEMERAL, allowedMentions: NO_PINGS });
+  const deferred = await interaction.deferReply({ flags: EPHEMERAL }).then(
+    () => true,
+    () => false
+  );
+  if (!deferred) return;
+  const say = (content: string) => interaction.editReply({ content, allowedMentions: NO_PINGS }).catch(() => undefined);
   const refused = await serverRuleMessage(interaction, "playlists");
   if (refused) return say(refused);
   if (!DatabaseService.getInstance().isReady()) return say(`⚠️ ${i18n.__("collections.error")}`);
@@ -180,8 +197,20 @@ async function saveSession(interaction: ButtonInteraction<"cached">, id: string)
     const locale = await localeForGuild(interaction.guild);
     const base = runWithLocale(locale, () => i18n.__mf("sessionFeedback.playlistName", { date: sessionDate(session.endedAt, locale) }));
     const name = await freeServerPlaylistName(interaction.guildId, base);
-    const saved = await saveServerPlaylist(interaction.guild, interaction.user, name, session.tracks);
-    if (!saved.ok) return say(i18n.__("playlists.limitReached"));
+    // Claimed before saving: two taps at once save one playlist. Redis down: save anyway.
+    const claimed = await redisCall(() => getRedis().set(savedKey(id), name, "EX", RECORD_TTL_S, "NX"), "OK");
+    if (claimed !== "OK") {
+      const earlier = (await redisCall(() => getRedis().get(savedKey(id)), null)) || name;
+      return say(`💾 ${i18n.__mf("sessionFeedback.alreadySaved", { name: safeText(earlier, 100), command: mention("playlists", "play") })}`);
+    }
+    const saved = await saveServerPlaylist(interaction.guild, interaction.user, name, session.tracks).catch((error) => {
+      void forgetSave(id);
+      throw error;
+    });
+    if (!saved.ok) {
+      void forgetSave(id);
+      return say(i18n.__("playlists.limitReached"));
+    }
     return say(
       `💾 ${i18n.__mf("sessionFeedback.saved", { count: saved.count, name: safeText(saved.name, 100), command: mention("playlists", "play") })}`
     );
@@ -190,6 +219,9 @@ async function saveSession(interaction: ButtonInteraction<"cached">, id: string)
     return say(`⚠️ ${i18n.__("collections.error")}`);
   }
 }
+
+/** The save did not happen: the session may be saved again. */
+const forgetSave = (id: string) => redisCall(() => getRedis().del(savedKey(id)), 0);
 
 registerComponentHandler("session", async (interaction, args) => {
   if (!interaction.inCachedGuild()) return;

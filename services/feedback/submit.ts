@@ -24,10 +24,15 @@ async function store(record: FeedbackRecord): Promise<boolean> {
   }
 }
 
-/** Saves and forwards one piece of feedback. Mongo down still forwards; both down leaves it in the logs. Never throws. */
-export async function submitFeedback(record: FeedbackRecord): Promise<void> {
-  const [stored, forwarded] = await Promise.all([store(record), forwardFeedback(record)]);
-  if (!stored && !forwarded) console.warn("[feedback] not stored or forwarded:", JSON.stringify(record));
+/**
+ * Saves and forwards one piece of feedback. Mongo down still forwards; both
+ * down leaves it in the logs. `forward: false` only stores it (a one-tap 👍:
+ * counted, not worth a staff ping). Never throws.
+ */
+export async function submitFeedback(record: FeedbackRecord, options: { forward?: boolean } = {}): Promise<void> {
+  const forward = options.forward !== false;
+  const [stored, forwarded] = await Promise.all([store(record), forward ? forwardFeedback(record) : Promise.resolve(false)]);
+  if (!stored && (!forward || !forwarded)) console.warn("[feedback] not stored or forwarded:", JSON.stringify(record));
 }
 
 /** "Thanks, we got it" with a link to the support server, for written feedback. */

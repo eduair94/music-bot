@@ -2676,6 +2676,7 @@
     "textPlaceholder": "Write as much as you like.",
     "playlistName": "Session {date}",
     "saved": "Saved {count} songs as the server playlist **{name}**. Play it again any time with {command}.",
+    "alreadySaved": "This session is already saved as the server playlist **{name}**. Play it with {command}.",
     "saveGone": "This session can no longer be saved. While music plays, {command} saves the queue."
   },
   "checkin": {

@@ -6,7 +6,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // one-time cards use. Never within 24 h of an activation or return nudge,
 // never where the server turned extra posts off.
 
-const { submitted, keys } = vi.hoisted(() => ({ submitted: [] as any[], keys: new Map<string, string>() }));
+const { submitted, keys, ttls, scheduled } = vi.hoisted(() => ({
+  submitted: [] as any[],
+  keys: new Map<string, string>(),
+  /** Seconds left on a key (redis TTL; -2 = no such key). */
+  ttls: new Map<string, number>(),
+  scheduled: [] as { message: unknown; ttlMs: number }[]
+}));
 
 vi.mock("../../utils/instance", async (original) => ({ ...(await original<object>()), isPrimary: true }));
 vi.mock("../../shared/gaMeasurement", async (original) => ({ ...(await original<object>()), sendGaEvents: vi.fn(async () => undefined) }));
@@ -15,9 +21,15 @@ vi.mock("../../shared/services/redis", () => ({
     set: async (key: string, value: string, ...args: unknown[]) => {
       if (args.includes("NX") && keys.has(key)) return null;
       keys.set(key, value);
+      const ex = args.indexOf("EX");
+      if (ex >= 0) ttls.set(key, Number(args[ex + 1]));
       return "OK";
-    }
+    },
+    ttl: async (key: string) => ttls.get(key) ?? -2
   })
+}));
+vi.mock("../../services/expiringPosts", () => ({
+  scheduleDelete: async (message: unknown, ttlMs: number) => void scheduled.push({ message, ttlMs })
 }));
 vi.mock("../../services/feedback/submit", async (original) => ({
   ...(await original<object>()),
@@ -34,8 +46,14 @@ import {
   CHECKIN_MAX_AGE_MS,
   CHECKIN_MIN_AGE_MS,
   CHECKIN_NUDGE_GAP_MS,
+  CHECKIN_POST_TTL_MS,
   checkinEligible,
-  checkinWindow
+  checkinRecentKey,
+  checkinWindow,
+  FEEDBACK_ASK_GAP_S,
+  SESSION_ASK_COOLDOWN_S,
+  sessionAskedRecently,
+  sessionAskKey
 } from "../../services/growth/logic";
 import { TelemetryService } from "../../services/telemetry";
 import { sendGaEvents } from "../../shared/gaMeasurement";
@@ -52,6 +70,8 @@ const joinedHoursAgo = (hours: number, extra: Record<string, unknown> = {}) => (
 beforeEach(() => {
   submitted.length = 0;
   keys.clear();
+  ttls.clear();
+  scheduled.length = 0;
   vi.spyOn(TelemetryService.getInstance(), "record").mockImplementation(() => undefined);
 });
 afterEach(() => vi.restoreAllMocks());
@@ -77,6 +97,13 @@ describe("day-3 check-in: who gets it", () => {
     expect(checkinEligible(joinedHoursAgo(60, { checkinAt: new Date(NOW - 10 * HOUR) }), NOW)).toBe(false);
     expect(checkinEligible(joinedHoursAgo(60, { leftAt: new Date(NOW - HOUR) }), NOW)).toBe(false);
     expect(checkinEligible(joinedHoursAgo(60, { backfilled: true }), NOW)).toBe(false);
+  });
+
+  it("knows from the ended card's weekly slot whether it asked within the last day", () => {
+    expect(FEEDBACK_ASK_GAP_S).toBe(86_400);
+    expect(sessionAskedRecently(SESSION_ASK_COOLDOWN_S - 60)).toBe(true);
+    expect(sessionAskedRecently(SESSION_ASK_COOLDOWN_S - FEEDBACK_ASK_GAP_S - 60)).toBe(false);
+    expect(sessionAskedRecently(-2)).toBe(false);
   });
 
   it("waits a day after an activation or return nudge", () => {
@@ -147,6 +174,17 @@ describe("sweepCheckins", () => {
     expect(TelemetryService.getInstance().record).toHaveBeenCalledWith(
       expect.objectContaining({ kind: "feedback", event: "asked", source: "checkin", guildId: "g1" })
     );
+    // The card goes away after a week, and the ended card does not ask the same day.
+    expect(CHECKIN_POST_TTL_MS).toBe(7 * 86_400_000);
+    expect(scheduled).toEqual([{ message: await channel.send.mock.results[0].value, ttlMs: CHECKIN_POST_TTL_MS }]);
+    expect(ttls.get(checkinRecentKey("g1"))).toBe(FEEDBACK_ASK_GAP_S);
+  });
+
+  it("waits when the ended card asked how it sounded less than a day ago", async () => {
+    ttls.set(sessionAskKey("g4"), SESSION_ASK_COOLDOWN_S - 3_600);
+    const { claim, client } = setup([{ guildId: "g4", ref: "direct", ...joinedHoursAgo(60) }]);
+    expect(await sweepCheckins(client, NOW)).toBe(0);
+    expect(claim).not.toHaveBeenCalled();
   });
 
   it("respects servers that turned the now-playing card or tips off", async () => {
@@ -189,6 +227,15 @@ describe("answering the check-in", () => {
     await run();
     expect(submitted[0]).toMatchObject({ source: "checkin", rating: "up", kind: "praise", guildId: "g9", context: "day-3 check-in" });
     expect(JSON.stringify(interaction.reply.mock.calls[0][0])).toContain(en.checkin.thanksUp);
+  });
+
+  it("takes one rating per member: a 👎 after a 👍 is not a second answer", async () => {
+    await press("checkin:up").run();
+    const fields = { getStringSelectValues: () => ["sound"], getTextInputValue: () => "" };
+    const down = press("checkin:reason", { modal: true, fields });
+    await down.run();
+    expect(submitted).toHaveLength(1);
+    expect(down.interaction.reply.mock.calls[0][0].content).toContain(en.sessionFeedback.already);
   });
 
   it("👎 and Suggest something open their modals; the answers are stored", async () => {

@@ -31,7 +31,7 @@ import { addSessionActions, prepareSessionOffer, recordSessionAsk, releaseSessio
 import { takeSession } from "./session/log";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
-import { maybeShareNudge } from "./growth/nudge";
+import { type EndedSession, maybeShareNudge } from "./growth/nudge";
 import { PanelRef, RESUME_MAX_AGE_MS } from "./resume/logic";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
@@ -449,11 +449,15 @@ export class PlayerPanelService {
   /**
    * Playback ended: freeze the panel into a one-line summary. "restarting" is
    * the bot shutting down with the session saved to come back (services/resume).
+   * Resolves, once the card is up, with what the session played and whether
+   * the card asked how it sounded (the share nudge goes by both).
    */
-  public end(queue: GuildQueue, reason: "ended" | "stopped" | "disconnected" | "restarting"): Promise<unknown> {
+  public async end(queue: GuildQueue, reason: "ended" | "stopped" | "disconnected" | "restarting"): Promise<EndedSession> {
     const guildId = queue.guild.id;
-    // The session is over whatever the card says; taken now, before the next song can start a new one.
-    const session = takeSession(guildId);
+    // The session is over whatever the card says; taken now (before any await),
+    // before the next song can start a new one. The song still playing (a 24/7
+    // stop) counts for the time it really played.
+    const session = takeSession(guildId, DiscordPlayerService.getInstance().openTrackPlayedMs(queue));
     // A guess game never set a status; don't touch the channel's.
     if (!isGuessGameQueue(queue)) {
       void clearVoiceStatus(queue.player.client, queue.channel?.id ?? queue.connection?.joinConfig.channelId);
@@ -462,10 +466,10 @@ export class PlayerPanelService {
     if (timer) clearTimeout(timer);
     this.refreshTimers.delete(guildId);
 
-    return this.enqueue(guildId, async () => {
+    const asked = await this.enqueue(guildId, async () => {
       const message = await this.fetchPanel(queue);
       this.panels.delete(guildId);
-      if (!message) return;
+      if (!message) return false;
       const locale = await localeForGuild(queue.guild);
       // Queue ran out with people still around: offer a game, unless the server turned /guess off.
       const offerGame =
@@ -490,7 +494,14 @@ export class PlayerPanelService {
       const ttl = reason === "restarting" ? RESTARTING_PANEL_TTL_MS : withButtons ? FROZEN_PANEL_WITH_BUTTONS_TTL_MS : FROZEN_PANEL_TTL_MS;
       // Kept in Redis too: a restart before the timer fires must not leave the summary behind.
       if (edited) void scheduleDelete(edited, ttl);
+      return Boolean(edited && sessionOffer?.ask);
     });
+    return { tracksPlayed: session?.tracks.length ?? 0, asked: asked === true };
+  }
+
+  /** The queue ran out: freeze the card, then maybe the share nudge (which knows whether the card asked). */
+  private finish(queue: GuildQueue): void {
+    void this.end(queue, "ended").then((ended) => maybeShareNudge(queue, ended));
   }
 
   /** Wire the panel to player events. Call once after the player exists. */
@@ -515,15 +526,12 @@ export class PlayerPanelService {
       if (metadata.autoplay) {
         // The prefetch missed (lookup failed or the song was skipped early): try once more.
         void ensureAutoplayNext(queue).then((added) => {
-          if (added) return;
-          void this.end(queue, "ended");
-          void maybeShareNudge(queue);
+          if (!added) this.finish(queue);
         });
         return;
       }
-      void this.end(queue, "ended");
-      // A good session ran its course: thanks + vote / add-to-server card (rate limited inside).
-      void maybeShareNudge(queue);
+      // A good session ran its course: the ended card, then thanks + vote / add-to-server (rate limited inside).
+      this.finish(queue);
     });
     // The player reports every deleted queue here first, also one it deleted
     // because the bot was disconnected or left alone: the summary says which.

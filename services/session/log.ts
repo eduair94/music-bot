@@ -1,9 +1,13 @@
 /**
  * What a server's music session played, in this process: the songs that
- * started (for "Save as server playlist") and the longest any of them was
- * listened to (the 👍/👎 ask needs one real listen). Fed by the player's
- * track events (services/discordPlayer.ts); taken, and so cleared, by the
- * player panel when the session ends (services/playerPanel.ts `end`).
+ * started (for "Save as server playlist", the share nudge and the tips) and
+ * the longest any of them was listened to (the 👍/👎 ask needs one real
+ * listen). Fed by the player's track events (services/discordPlayer.ts);
+ * taken, and so cleared, by the player panel when the session ends
+ * (services/playerPanel.ts `end`). The one count of songs per session.
+ *
+ * Listening time is only what the player measured (pauses taken out): a
+ * song whose end was never reported counts nothing.
  *
  * A guess-the-song game never reaches it: its previews report no starts.
  */
@@ -31,11 +35,14 @@ export interface SessionSummary {
 
 interface Live {
   tracks: SessionTrack[];
+  /** Keys of the songs in `tracks` (trimmed with it). */
   seen: Set<string>;
+  /** Songs that started, repeats included. */
+  started: number;
   longestMs: number;
   last: SessionTrack | null;
-  /** The song that started and has not reported its end, with when it started. */
-  open: { startedAt: number; durationMs: number } | null;
+  /** The song that started and has not reported its end: its length, to cap what it is credited. */
+  open: { durationMs: number } | null;
 }
 
 const sessions = new Map<string, Live>();
@@ -49,14 +56,16 @@ export interface StartedTrack {
   thumbnail?: string;
 }
 
+const songKey = (track: { url: string; title: string; author: string }) => track.url || `${track.title}\u0000${track.author}`;
+
 /** playerStart: a song started in this server's session. */
-export function noteSessionStart(guildId: string, track: StartedTrack, now = Date.now()): void {
+export function noteSessionStart(guildId: string, track: StartedTrack): void {
   let live = sessions.get(guildId);
   if (!live) {
-    live = { tracks: [], seen: new Set(), longestMs: 0, last: null, open: null };
+    live = { tracks: [], seen: new Set(), started: 0, longestMs: 0, last: null, open: null };
     sessions.set(guildId, live);
   }
-  closeOpen(live, now);
+  live.started += 1;
   const entry: SessionTrack = {
     title: track.title,
     author: track.author,
@@ -65,12 +74,17 @@ export function noteSessionStart(guildId: string, track: StartedTrack, now = Dat
     ...(track.thumbnail ? { thumbnail: track.thumbnail } : {})
   };
   live.last = entry;
-  live.open = { startedAt: now, durationMs: Math.max(0, track.durationMS || 0) };
-  const key = track.url || `${track.title}\u0000${track.author}`;
+  live.open = { durationMs: Math.max(0, track.durationMS || 0) };
+  const key = songKey(entry);
   if (live.seen.has(key)) return;
   live.seen.add(key);
   live.tracks.push(entry);
-  if (live.tracks.length > SESSION_MAX_TRACKS) live.tracks.shift();
+  if (live.tracks.length > SESSION_MAX_TRACKS) live.seen.delete(songKey(live.tracks.shift()!));
+}
+
+/** Songs started so far in this server's session, repeats included (0 when none is going). */
+export function sessionSongCount(guildId: string): number {
+  return sessions.get(guildId)?.started ?? 0;
 }
 
 /**
@@ -85,21 +99,20 @@ export function noteSessionListen(guildId: string, playedMs: number): void {
   if (Number.isFinite(playedMs) && playedMs > live.longestMs) live.longestMs = playedMs;
 }
 
-/** The open song counts for the time since it started (capped at its length; pauses are not taken out). */
-function closeOpen(live: Live, now: number): void {
-  if (!live.open) return;
-  const elapsed = Math.max(0, now - live.open.startedAt);
-  const played = live.open.durationMs > 0 ? Math.min(elapsed, live.open.durationMs) : elapsed;
-  if (played > live.longestMs) live.longestMs = played;
-  live.open = null;
-}
-
-/** The session is over: its summary (null when nothing played), and the next song starts a new one. */
-export function takeSession(guildId: string, now = Date.now()): SessionSummary | null {
+/**
+ * The session is over: its summary (null when nothing played), and the next
+ * song starts a new one. `openPlayedMs`: how long the song still playing
+ * has played, as the player measured it (pauses out); capped at its length.
+ */
+export function takeSession(guildId: string, openPlayedMs?: number): SessionSummary | null {
   const live = sessions.get(guildId);
   if (!live) return null;
   sessions.delete(guildId);
-  closeOpen(live, now);
+  if (live.open && openPlayedMs !== undefined && Number.isFinite(openPlayedMs)) {
+    const { durationMs } = live.open;
+    const played = Math.max(0, durationMs > 0 ? Math.min(openPlayedMs, durationMs) : openPlayedMs);
+    if (played > live.longestMs) live.longestMs = played;
+  }
   if (!live.tracks.length) return null;
   return { tracks: live.tracks, longestMs: live.longestMs, last: live.last };
 }

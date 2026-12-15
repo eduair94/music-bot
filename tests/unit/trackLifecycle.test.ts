@@ -9,7 +9,6 @@ vi.mock("../../services/growth/acquisition", async (original) => ({
 }));
 vi.mock("../../services/growth/nudge", async (original) => ({
   ...(await original<typeof import("../../services/growth/nudge")>()),
-  countSessionTrack: vi.fn(),
   endSession: vi.fn()
 }));
 vi.mock("../../services/tips/tips", async (original) => ({
@@ -964,13 +963,19 @@ describe("play history across a restart", () => {
 });
 
 describe("what the session log hears from the player (ended card: feedback ask, save as playlist)", () => {
-  it("keeps every song that started and the longest time one played", () => {
+  beforeEach(() => {
     takeSession("g1");
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("keeps every song that started and the longest time one played", () => {
     const first = song();
     const second = { ...song(), title: "Second", url: "https://www.youtube.com/watch?v=bbbbbbbbbbb" };
     const queue = fakeQueue();
 
     events.emit("playerStart", queue, first);
+    vi.advanceTimersByTime(240_000);
     events.emit("playerFinish", queue, first);
     events.emit("playerStart", queue, second);
 
@@ -978,6 +983,26 @@ describe("what the session log hears from the player (ended card: feedback ask, 
     expect(session.tracks.map((t) => t.title)).toEqual(["Song", "Second"]);
     expect(session.last?.title).toBe("Second");
     expect(session.longestMs).toBe(240_000);
+  });
+
+  it("does not take a song that finished early (a stream that died) for a full listen", () => {
+    const queue = fakeQueue();
+    const died = song();
+    events.emit("playerStart", queue, died);
+    vi.advanceTimersByTime(20_000);
+    events.emit("playerFinish", queue, died);
+    expect(takeSession("g1")?.longestMs).toBe(20_000);
+  });
+
+  it("counts the song still playing for the time it played, pauses out", () => {
+    const queue = fakeQueue();
+    events.emit("playerStart", queue, song());
+    vi.advanceTimersByTime(25_000);
+    events.emit("playerPause", queue);
+    vi.advanceTimersByTime(600_000);
+    events.emit("playerResume", queue);
+    vi.advanceTimersByTime(10_000);
+    expect(takeSession("g1", service.openTrackPlayedMs(queue))?.longestMs).toBe(35_000);
   });
 
   it("hears nothing of a guess-the-song game", () => {

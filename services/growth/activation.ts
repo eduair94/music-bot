@@ -10,8 +10,10 @@ import { safeText } from "../../utils/format";
 import { localeForGuild } from "../../utils/guildLocale";
 import { i18n, runWithLocale } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
+import { getRedis } from "../../shared/services/redis";
 import { addClip, sendWithClipFallback } from "../clipMedia";
 import { DatabaseService } from "../database";
+import { scheduleDelete } from "../expiringPosts";
 import { GuildSettingsService } from "../guildSettings";
 import { TelemetryService } from "../telemetry";
 import { feedbackEvent } from "../telemetry/events";
@@ -20,10 +22,16 @@ import { buildCheckinCard } from "./checkin";
 import {
   activationNudgeEligible,
   activationNudgeWindow,
+  CHECKIN_POST_TTL_MS,
   checkinEligible,
+  checkinRecentKey,
   checkinWindow,
+  FEEDBACK_ASK_GAP_S,
   returnNudgeEligible,
-  returnNudgeWindow
+  returnNudgeWindow,
+  sessionAskedRecently,
+  sessionAskKey,
+  withTimeout
 } from "./logic";
 
 /**
@@ -41,8 +49,10 @@ import {
  * - Day-3 check-in: added Bypass 48-96 h ago and played at least once: "what
  *   would you add or change?" with 👍 / 👎 / Suggest something
  *   (services/growth/checkin.ts). Claim `checkinAt`; runs after the return
- *   nudges and waits 24 h after either nudge; skipped where the server turned
- *   the now-playing card or tips off. Answers: `feedbacks` source "checkin".
+ *   nudges and waits 24 h after either nudge and after the ended player's
+ *   "How did it sound?"; skipped where the server turned the now-playing card
+ *   or tips off. Deletes itself after a week. Answers: `feedbacks` source
+ *   "checkin".
  */
 
 const SWEEP_MS = 60 * 60 * 1000;
@@ -101,6 +111,8 @@ interface OneTimeCard {
   build: (withClip: boolean) => ContainerBuilder;
   gaEvent: string;
   label: string;
+  /** Delete the card after this long (none: it stays). */
+  ttlMs?: number;
 }
 
 /** Claim the card for this server, then post it. True when this process posted it. */
@@ -115,7 +127,8 @@ async function postOnce(guild: Guild, row: IGuildAcquisition, card: OneTimeCard,
   if (claim.modifiedCount !== 1) return false;
   try {
     const locale = await localeForGuild(guild);
-    await sendWithClipFallback(channel, (withClip) => runWithLocale(locale, () => card.build(withClip)));
+    const sent = await sendWithClipFallback(channel, (withClip) => runWithLocale(locale, () => card.build(withClip)));
+    if (card.ttlMs) void scheduleDelete(sent, card.ttlMs);
     console.log(`[Growth] ${card.label} posted in ${guild.name} (${guild.id}) #${channel.name}`);
     await sendGaEvents({ clientId: pseudoClientId(`guild.${guild.id}`) }, [{ name: card.gaEvent, params: { source: row.ref } }]);
     return true;
@@ -210,6 +223,14 @@ export async function sweepReturnNudges(client: Client, now = Date.now()): Promi
 }
 
 /** Servers that said no to extra bot posts: the now-playing card or tips turned off. */
+const REDIS_TIMEOUT_MS = 2000;
+
+/** The ended player card asked "How did it sound?" here within the last day (Redis down: assume not). */
+async function sessionAskedToday(guildId: string): Promise<boolean> {
+  const ttl = await withTimeout(Promise.resolve().then(() => getRedis().ttl(sessionAskKey(guildId))), REDIS_TIMEOUT_MS, -2);
+  return sessionAskedRecently(ttl);
+}
+
 async function quietServer(guildId: string): Promise<boolean> {
   const settings = await GuildSettingsService.getInstance()
     .getSettings(guildId)
@@ -234,15 +255,22 @@ export async function sweepCheckins(client: Client, now = Date.now()): Promise<n
     if (sent >= MAX_PER_SWEEP) break;
     if (!checkinEligible(row, now)) continue;
     const guild = client.guilds.cache.get(row.guildId);
-    if (!guild || (await quietServer(row.guildId))) continue;
+    // Never two 👍/👎 questions the same day: the next hourly sweep tries again.
+    if (!guild || (await quietServer(row.guildId)) || (await sessionAskedToday(row.guildId))) continue;
     const posted = await postOnce(guild, row, {
       claimField: "checkinAt",
       build: () => buildCheckinCard(),
       gaEvent: "checkin_card",
-      label: "Day-3 check-in"
+      label: "Day-3 check-in",
+      ttlMs: CHECKIN_POST_TTL_MS
     }, now);
     if (!posted) continue;
     sent++;
+    void withTimeout(
+      Promise.resolve().then(() => getRedis().set(checkinRecentKey(row.guildId), "1", "EX", FEEDBACK_ASK_GAP_S)),
+      REDIS_TIMEOUT_MS,
+      null
+    );
     TelemetryService.getInstance().record(feedbackEvent({ guildId: row.guildId, source: "checkin", event: "asked" }));
   }
   return sent;

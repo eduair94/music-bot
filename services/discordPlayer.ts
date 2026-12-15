@@ -15,7 +15,7 @@ import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
 import { applyAudioProfile } from "./audioEncoder";
 import { GuildSettingsService } from "./guildSettings";
 import { onFirstPlay } from "./growth/acquisition";
-import { countSessionTrack, endSession } from "./growth/nudge";
+import { endSession } from "./growth/nudge";
 import { noteSessionListen, noteSessionStart } from "./session/log";
 import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
@@ -541,10 +541,9 @@ export class DiscordPlayerService {
       if (isPausedForEmptyChannel(queue)) {
         queue.node.setPaused(true);
       }
-      // Growth: a server's first song marks it activated (GA, referral reward); songs per session feed the share nudge and tips.
+      // Growth: a server's first song marks it activated (GA, referral reward); the session log's song count feeds the tips.
       if (queue.guild) {
         void onFirstPlay(queue.guild);
-        countSessionTrack(queue.guild.id);
         void maybeTip(queue);
       }
 
@@ -569,9 +568,12 @@ export class DiscordPlayerService {
       // The part before a restart was counted when the restart stopped it.
       const resumedFromMs = isResumedStart(queue, track) ? (metadata?.resumed?.fromMs ?? 0) : 0;
       const played = Math.max(0, track.durationMS - resumedFromMs);
+      // What really played: a stream that died early also reports a finish.
+      const open = metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
+      const listenedMs = open ? Math.min(played, playedSoFar(open)) : undefined;
       this.closeTrack(queue);
       // A "finish" stands for the whole song unless it says how much played.
-      this.recordTrack(queue, track, "finish", resumedFromMs ? { playedMs: played } : undefined);
+      this.recordTrack(queue, track, "finish", { ...(resumedFromMs ? { playedMs: played } : {}), listenedMs });
       if (queue.guild?.id && played > 0) {
         void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(played / 1000));
       }
@@ -750,6 +752,12 @@ export class DiscordPlayerService {
     metadata.resumed = undefined;
   }
 
+  /** How long the song still playing has played, pauses out (undefined: none is). For the session log. */
+  public openTrackPlayedMs(queue: GuildQueue): number | undefined {
+    const open = (queue.metadata as QueueMetadata | null | undefined)?.openTrack;
+    return open ? playedSoFar(open) : undefined;
+  }
+
   /**
    * The queue went away mid-song: record a "stop" with how long it played and
    * count that time, which playerFinish never will. Once per song. A session
@@ -831,14 +839,15 @@ export class DiscordPlayerService {
     queue: GuildQueue,
     track: Track | undefined,
     event: TrackEventType,
-    extra?: { reason?: string; error?: unknown; playedMs?: number }
+    extra?: { reason?: string; error?: unknown; playedMs?: number; listenedMs?: number }
   ): void {
     const guildId = queue.guild?.id;
     if (!guildId || !track) return;
-    // Every end of a song passes here: the session log keeps its longest listen.
-    // (A song that never started reports no time: it leaves the playing one alone.)
-    const played = event === "start" || event === "resume" ? undefined : extra?.playedMs ?? (event === "finish" ? track.durationMS : undefined);
-    if (played !== undefined) noteSessionListen(guildId, played);
+    // Every end of a song passes here: the session log keeps its longest listen,
+    // as measured (a finish says it by `listenedMs`). A song that never
+    // started reports no time: it leaves the playing one alone.
+    const listened = event === "start" || event === "resume" ? undefined : event === "finish" ? extra?.listenedMs : extra?.playedMs;
+    if (listened !== undefined) noteSessionListen(guildId, listened);
     TelemetryService.getInstance().record(
       trackEvent({
         guildId,

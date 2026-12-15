@@ -14,6 +14,7 @@ const { redis, keys, submitted, saveServerPlaylist, canManage, ruleRefusal } = v
       return "OK";
     },
     get: async (key: string) => keys.get(key) ?? null,
+    exists: async (key: string) => (keys.has(key) ? 1 : 0),
     del: async (key: string) => (keys.delete(key) ? 1 : 0)
   };
   return {
@@ -29,7 +30,8 @@ const { redis, keys, submitted, saveServerPlaylist, canManage, ruleRefusal } = v
 vi.mock("../../shared/services/redis", () => ({ getRedis: () => redis }));
 vi.mock("../../services/feedback/submit", async (original) => ({
   ...(await original<object>()),
-  submitFeedback: async (record: unknown) => void submitted.push(record)
+  // `forwarded`: whether it went to the staff channel too.
+  submitFeedback: async (record: object, options?: { forward?: boolean }) => void submitted.push({ ...record, forwarded: options?.forward !== false })
 }));
 vi.mock("../../services/serverPlaylists", async (original) => ({
   ...(await original<object>()),
@@ -49,8 +51,10 @@ import {
   noteSessionListen,
   noteSessionStart,
   SESSION_MAX_TRACKS,
+  sessionSongCount,
   takeSession
 } from "../../services/session/log";
+import { checkinRecentKey } from "../../services/growth/logic";
 import {
   prepareSessionOffer,
   releaseSessionOffer,
@@ -71,11 +75,9 @@ const song = (n: number, durationMS = 200_000) => ({
 });
 
 function playSession(guildId: string, songs: number[], listenMs = 60_000) {
-  let t = 1_000_000;
   for (const n of songs) {
-    noteSessionStart(guildId, song(n), t);
+    noteSessionStart(guildId, song(n));
     noteSessionListen(guildId, listenMs);
-    t += listenMs;
   }
 }
 
@@ -98,9 +100,9 @@ describe("session log", () => {
   });
 
   it("remembers the longest listen and is cleared once taken", () => {
-    noteSessionStart("g2", song(1), 0);
+    noteSessionStart("g2", song(1));
     noteSessionListen("g2", 12_000);
-    noteSessionStart("g2", song(2), 20_000);
+    noteSessionStart("g2", song(2));
     noteSessionListen("g2", 45_000);
     expect(takeSession("g2")?.longestMs).toBe(45_000);
     expect(takeSession("g2")).toBeNull();
@@ -109,11 +111,26 @@ describe("session log", () => {
     expect(takeSession("g2")).toBeNull();
   });
 
-  it("counts the song still playing when the session is taken (capped at its length)", () => {
-    noteSessionStart("g3", song(1, 40_000), 0);
+  it("counts the song still playing for the time the player measured (pauses out, capped at its length)", () => {
+    noteSessionStart("g3", song(1, 40_000));
     expect(takeSession("g3", 35_000)?.longestMs).toBe(35_000);
-    noteSessionStart("g3", song(1, 40_000), 0);
+    noteSessionStart("g3", song(1, 40_000));
     expect(takeSession("g3", 90_000)?.longestMs).toBe(40_000);
+  });
+
+  it("never credits time nobody measured: a song with no end report counts nothing", () => {
+    noteSessionStart("g3b", song(1));
+    noteSessionStart("g3b", song(2));
+    expect(takeSession("g3b")?.longestMs).toBe(0);
+  });
+
+  it("counts the songs that started for the tips, repeats included", () => {
+    noteSessionStart("g3c", song(1));
+    noteSessionStart("g3c", song(1));
+    noteSessionStart("g3c", song(2));
+    expect(sessionSongCount("g3c")).toBe(3);
+    takeSession("g3c");
+    expect(sessionSongCount("g3c")).toBe(0);
   });
 
   it("keeps only the latest songs of a very long session", () => {
@@ -121,6 +138,13 @@ describe("session log", () => {
     const session = takeSession("g4")!;
     expect(session.tracks).toHaveLength(SESSION_MAX_TRACKS);
     expect(session.tracks[0].title).toBe("Song 5");
+  });
+
+  it("forgets songs that fell off the list, so a 24/7 session can save them again", () => {
+    playSession("g4b", [...Array.from({ length: SESSION_MAX_TRACKS + 1 }, (_, i) => i), 0]);
+    const session = takeSession("g4b")!;
+    expect(session.tracks).toHaveLength(SESSION_MAX_TRACKS);
+    expect(session.tracks.at(-1)?.title).toBe("Song 0");
   });
 });
 
@@ -174,6 +198,21 @@ describe("prepareSessionOffer", () => {
     playSession("g7", [1, 2], 5_000);
     expect(await prepareSessionOffer("g7", takeSession("g7"), false)).toBeNull();
     expect(keys.size).toBe(0);
+  });
+
+  it("keeps no session in Redis when this week's ask is used and there is nothing to save", async () => {
+    keys.set(sessionAskKey("g7b"), "earlier");
+    playSession("g7b", [1]);
+    expect(await prepareSessionOffer("g7b", takeSession("g7b"), false)).toBeNull();
+    expect([...keys.keys()]).toEqual([sessionAskKey("g7b")]);
+  });
+
+  it("does not ask on the day the server got its day-3 check-in", async () => {
+    keys.set(checkinRecentKey("g7c"), "1");
+    playSession("g7c", [1, 2, 3]);
+    const offer = await prepareSessionOffer("g7c", takeSession("g7c"), false);
+    expect(offer).toMatchObject({ ask: false, save: true });
+    expect(keys.has(sessionAskKey("g7c"))).toBe(false);
   });
 });
 
@@ -256,6 +295,19 @@ describe("answering on the ended card", () => {
     await again.run();
     expect(submitted).toHaveLength(1);
     expect(again.interaction.reply.mock.calls[0][0].content).toContain(en.sessionFeedback.already);
+
+    // Nor is a 👎 after the 👍: one answer per member per card.
+    const fields = { getStringSelectValues: () => ["sound"], getTextInputValue: () => "" };
+    const down = press(`session:reason:${offer.id}`, { modal: true, fields });
+    await down.run();
+    expect(submitted).toHaveLength(1);
+    expect(down.interaction.reply.mock.calls[0][0].content).toContain(en.sessionFeedback.already);
+  });
+
+  it("keeps a 👍 for the counts without sending it to the staff channel as unread", async () => {
+    const offer = await endedSession([1]);
+    await press(`session:up:${offer.id}`).run();
+    expect(submitted[0]).toMatchObject({ rating: "up", status: "read", forwarded: false });
   });
 
   it("👎 opens the what-went-wrong modal; its answer is stored with the reason and text", async () => {
@@ -277,7 +329,9 @@ describe("answering on the ended card", () => {
       rating: "down",
       reason: "cutOut",
       message: "it stopped after a minute",
-      track: { title: "Song 1" }
+      track: { title: "Song 1" },
+      status: "new",
+      forwarded: true
     });
   });
 
@@ -290,11 +344,28 @@ describe("answering on the ended card", () => {
     const [, , name, tracks] = saveServerPlaylist.fn.mock.calls[0];
     expect(name).toMatch(/^Session [A-Z][a-z]{2} \d{1,2}$/);
     expect(tracks.map((t: any) => t.title)).toEqual(["Song 1", "Song 2", "Song 3"]);
-    const reply = interaction.reply.mock.calls[0][0];
-    expect(reply.flags & 64).toBe(64);
+    // Answered privately at once: saving takes several database round trips.
+    expect(interaction.deferReply.mock.calls[0][0].flags & 64).toBe(64);
+    const reply = interaction.editReply.mock.calls[0][0];
     expect(reply.content).toContain(name);
     expect(reply.content).toContain("3");
     expect(reply.content).toMatch(/playlists play/);
+
+    // A second tap does not save a "(2)" copy: it names the playlist already saved.
+    const again = press(`session:save:${offer.id}`);
+    await again.run();
+    expect(saveServerPlaylist.fn).toHaveBeenCalledTimes(1);
+    expect(again.interaction.editReply.mock.calls[0][0].content).toContain(name);
+    expect(again.interaction.editReply.mock.calls[0][0].content).toMatch(/already saved/);
+  });
+
+  it("lets the session be saved again when the save failed", async () => {
+    const offer = await endedSession([1, 2, 3]);
+    saveServerPlaylist.fn = vi.fn(async () => ({ ok: false, reason: "limit" }));
+    await press(`session:save:${offer.id}`).run();
+    saveServerPlaylist.fn = vi.fn(async (_g: unknown, _u: unknown, name: string, tracks: unknown[]) => ({ ok: true, name, count: tracks.length }));
+    await press(`session:save:${offer.id}`).run();
+    expect(saveServerPlaylist.fn).toHaveBeenCalledTimes(1);
   });
 
   it("refuses members who may not change the server playlists, like /playlists save", async () => {
@@ -304,14 +375,14 @@ describe("answering on the ended card", () => {
     const { interaction, run } = press(`session:save:${offer.id}`);
     await run();
     expect(saveServerPlaylist.fn).not.toHaveBeenCalled();
-    expect(interaction.reply.mock.calls[0][0].content).toContain(en.playlists.needDj);
+    expect(interaction.editReply.mock.calls[0][0].content).toContain(en.playlists.needDj);
 
     canManage.value = true;
     ruleRefusal.value = "🚫 /playlists is disabled";
     const ruled = press(`session:save:${offer.id}`);
     await ruled.run();
     expect(saveServerPlaylist.fn).not.toHaveBeenCalled();
-    expect(ruled.interaction.reply.mock.calls[0][0].content).toBe("🚫 /playlists is disabled");
+    expect(ruled.interaction.editReply.mock.calls[0][0].content).toBe("🚫 /playlists is disabled");
   });
 
   it("says so when the session is gone", async () => {
@@ -319,6 +390,6 @@ describe("answering on the ended card", () => {
     const { interaction, run } = press("session:save:missing");
     await run();
     expect(saveServerPlaylist.fn).not.toHaveBeenCalled();
-    expect(interaction.reply.mock.calls[0][0].content).toMatch(/can no longer be saved/);
+    expect(interaction.editReply.mock.calls[0][0].content).toMatch(/can no longer be saved/);
   });
 });

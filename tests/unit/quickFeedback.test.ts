@@ -62,7 +62,8 @@ describe("quickFeedbackRecord", () => {
 
   it("stores a 👍 with an empty message and a check-in suggestion as text", () => {
     const up = quickFeedbackRecord({ source: "checkin", answer: { rating: "up" }, user, guildId: "1", now: NOW });
-    expect(up).toMatchObject({ kind: "praise", source: "checkin", rating: "up", message: "", context: "day-3 check-in" });
+    // Counted, not waiting in the owner's unread list.
+    expect(up).toMatchObject({ kind: "praise", source: "checkin", rating: "up", message: "", context: "day-3 check-in", status: "read" });
     expect(up.reason).toBeUndefined();
     expect(up.track).toBeUndefined();
 
@@ -70,6 +71,7 @@ describe("quickFeedbackRecord", () => {
     expect(idea.kind).toBe("idea");
     expect(idea.rating).toBeUndefined();
     expect(idea.message).toHaveLength(2000);
+    expect(idea.status).toBe("new");
   });
 
   it("trims a long song title so the document stays small", () => {

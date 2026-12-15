@@ -17,23 +17,12 @@ import { NUDGE_COOLDOWN_S, NUDGE_TTL_MS, nudgeEligible, nudgeKey, withTimeout } 
  * of its queue, post one compact "thanks, vote / add me elsewhere / tell us"
  * card in the player's channel. At most once per server every 14 days across
  * all Bypass instances (Redis NX key); never from private bots; never pings;
- * deletes itself after 10 minutes.
+ * deletes itself after 10 minutes. The songs are counted by the session log
+ * (services/session/log.ts), whose summary the ended player card hands over.
  */
 
-/** Songs started in the current session, per server (this process only). */
-const sessionTracks = new Map<string, number>();
 /** Servers whose session already got its one extra bot post (a tip or this nudge). */
 const sessionPosts = new Set<string>();
-
-/** playerStart: one more song in this server's session. */
-export function countSessionTrack(guildId: string): void {
-  sessionTracks.set(guildId, (sessionTracks.get(guildId) ?? 0) + 1);
-}
-
-/** Songs started so far in this server's session. */
-export function sessionTrackCount(guildId: string): number {
-  return sessionTracks.get(guildId) ?? 0;
-}
 
 /** Whether this session already got its extra post. */
 export function hasSessionPost(guildId: string): boolean {
@@ -52,9 +41,8 @@ export function releaseSessionPost(guildId: string): void {
   sessionPosts.delete(guildId);
 }
 
-/** The session ended without reaching the end of the queue (stop, disconnect). */
+/** The session ended without reaching the end of the queue (stop, disconnect): the next one may post again. */
 export function endSession(guildId: string): void {
-  sessionTracks.delete(guildId);
   sessionPosts.delete(guildId);
 }
 
@@ -63,11 +51,12 @@ function voteListed(): boolean {
   return Boolean(process.env.TOPGG_TOKEN || process.env.TOPGG_VOTE_URL);
 }
 
-export function buildShareNudge(tracksPlayed: number): ContainerBuilder {
+/** `askFeedback`: end with "tell us with /feedback" (left out when the ended card just asked how it sounded). */
+export function buildShareNudge(tracksPlayed: number, askFeedback = true): ContainerBuilder {
   const text = [
     `### 🎶 ${i18n.__mf("growth.nudge.title", { count: tracksPlayed })}`,
     i18n.__("growth.nudge.body"),
-    `-# ${i18n.__mf("growth.nudge.feedback", { command: mention("feedback") })}`
+    ...(askFeedback ? [`-# ${i18n.__mf("growth.nudge.feedback", { command: mention("feedback") })}`] : [])
   ].join("\n");
   const buttons: ButtonBuilder[] = [];
   if (voteListed()) {
@@ -102,11 +91,18 @@ export function writableChannel(queue: GuildQueue, extra: bigint[] = []): TextBa
   return perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, ...extra]) ? channel : null;
 }
 
-/** emptyQueue (the queue really ran out): maybe post the share nudge, then start a new session count. */
-export async function maybeShareNudge(queue: GuildQueue): Promise<void> {
+/** How the session the nudge follows ended (services/playerPanel.ts `end`). */
+export interface EndedSession {
+  /** Songs it played, each once. */
+  tracksPlayed: number;
+  /** The ended card asked "How did it sound?": the nudge does not ask for feedback too. */
+  asked: boolean;
+}
+
+/** emptyQueue (the queue really ran out), once the ended card is up: maybe post the share nudge. */
+export async function maybeShareNudge(queue: GuildQueue, ended: EndedSession): Promise<void> {
   const guildId = queue.guild.id;
-  const tracksPlayed = sessionTracks.get(guildId) ?? 0;
-  sessionTracks.delete(guildId);
+  const { tracksPlayed } = ended;
   // The queue ran out: this session ends here, whatever the nudge does.
   const tipped = sessionPosts.delete(guildId);
   try {
@@ -126,7 +122,7 @@ export async function maybeShareNudge(queue: GuildQueue): Promise<void> {
     if (slot !== "OK") return;
 
     const locale = await localeForGuild(queue.guild);
-    const container = runWithLocale(locale, () => buildShareNudge(tracksPlayed));
+    const container = runWithLocale(locale, () => buildShareNudge(tracksPlayed, !ended.asked));
     const sent = await (channel as any).send({
       components: [container],
       flags: MessageFlags.IsComponentsV2,

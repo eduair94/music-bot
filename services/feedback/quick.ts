@@ -65,6 +65,8 @@ function storedTrack(track: FeedbackTrack): FeedbackTrack {
   return out;
 }
 
+const isThumbsUp = (answer: QuickAnswer) => "rating" in answer && answer.rating === "up";
+
 /** The `feedbacks` document for one answer. Pure. */
 export function quickFeedbackRecord(p: {
   source: QuickSource;
@@ -83,7 +85,8 @@ export function quickFeedbackRecord(p: {
     message: text.trim().slice(0, FEEDBACK_MESSAGE_MAX),
     userId: p.user.id,
     userName: p.user.username,
-    status: "new",
+    // A 👍 is counted, not read: it does not wait in the owner's unread list.
+    status: isThumbsUp(answer) ? "read" : "new",
     createdAt: p.now ?? new Date()
   };
   if ("rating" in answer) record.rating = answer.rating;
@@ -161,11 +164,12 @@ export function readSuggestion(interaction: ModalSubmitInteraction): { suggestio
 }
 
 /**
- * Takes this member's answer slot for the card (`scope`) and kind of answer.
- * False when they already gave it; true also when Redis can't say (an extra
- * answer is better than a lost one).
+ * Takes this member's answer slot for the card (`scope`): one rating (👍 or
+ * 👎, not both) and, on the check-in, one suggestion. False when they already
+ * gave it; true also when Redis can't say (an extra answer is better than a
+ * lost one).
  */
-async function claimAnswer(scope: string, userId: string, action: string): Promise<boolean> {
+async function claimAnswer(scope: string, userId: string, action: "rating" | "suggestion"): Promise<boolean> {
   const claimed = await withTimeout<"OK" | null | "unavailable">(
     Promise.resolve().then(() => getRedis().set(`feedback:answered:${scope}:${userId}:${action}`, "1", "EX", ANSWER_TTL_S, "NX")),
     REDIS_TIMEOUT_MS,
@@ -194,7 +198,7 @@ export async function answerQuickFeedback(
   }
 ): Promise<void> {
   const { answer } = p;
-  const action = "rating" in answer ? answer.rating : "suggestion";
+  const action = "rating" in answer ? "rating" : "suggestion";
   const warn = (error: unknown) => console.warn("[feedback] could not reply:", (error as Error)?.message ?? error);
   const [claimed, track] = await Promise.all([claimAnswer(p.scope, interaction.user.id, action), Promise.resolve(p.track ?? null).catch(() => null)]);
   if (!claimed) {
@@ -220,7 +224,9 @@ export async function answerQuickFeedback(
       })
     );
   }
+  // Only what someone has to read goes to the staff channel: a 👎 or a suggestion.
   await submitFeedback(
-    quickFeedbackRecord({ source: p.source, answer, user: interaction.user, guildId, locale: interaction.locale, track })
+    quickFeedbackRecord({ source: p.source, answer, user: interaction.user, guildId, locale: interaction.locale, track }),
+    { forward: !isThumbsUp(answer) }
   );
 }

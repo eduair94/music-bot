@@ -211,6 +211,25 @@ export const CHECKIN_MAX_AGE_MS = 96 * 3_600_000;
 /** Never this soon after an activation or return nudge in the same server. */
 export const CHECKIN_NUDGE_GAP_MS = 24 * 3_600_000;
 
+/** The check-in card deletes itself after a week: answers after that would be about old news. */
+export const CHECKIN_POST_TTL_MS = 7 * 86_400_000;
+
+/**
+ * Two one-tap 👍/👎 questions (the ended player card's and the day-3
+ * check-in) never land in a server on the same day.
+ */
+export const FEEDBACK_ASK_GAP_S = 86_400;
+/** The ended card's "How did it sound?" slot: once per server a week (services/sessionEnd.ts). */
+export const SESSION_ASK_COOLDOWN_S = 7 * 86_400;
+export const sessionAskKey = (guildId: string) => `feedback:session:ask:${guildId}`;
+/** Set for FEEDBACK_ASK_GAP_S when the check-in posts: the ended card does not ask meanwhile. */
+export const checkinRecentKey = (guildId: string) => `feedback:checkin:recent:${guildId}`;
+
+/** Whether the ended card asked within FEEDBACK_ASK_GAP_S, from what is left of its slot (Redis TTL; -2 = none). */
+export function sessionAskedRecently(slotTtlS: number): boolean {
+  return slotTtlS > SESSION_ASK_COOLDOWN_S - FEEDBACK_ASK_GAP_S;
+}
+
 /** Join-date range the hourly sweep looks at. */
 export function checkinWindow(now: number): { joinedAfter: Date; joinedBefore: Date } {
   return { joinedAfter: new Date(now - CHECKIN_MAX_AGE_MS), joinedBefore: new Date(now - CHECKIN_MIN_AGE_MS) };
