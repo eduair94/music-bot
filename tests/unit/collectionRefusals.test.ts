@@ -23,7 +23,7 @@ vi.mock("../../services/guildSettings", () => ({
     })
   }
 }));
-vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false) }));
+vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false), premiumFeaturesOf: vi.fn(async () => new Set()) }));
 
 import { loadCollection } from "../../services/collectionPlayback";
 import { takeRefusal } from "../../services/telemetry/events";

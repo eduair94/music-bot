@@ -2,16 +2,10 @@ import { Track } from "discord-player";
 import { nanoid } from "nanoid";
 import { Collection, ICollection, ICollectionTrack } from "../models/Collection";
 import { i18n } from "../utils/i18n";
+import { MAX_COLLECTION_TRACKS } from "../shared/collectionLimits";
 
-/**
- * Most tracks one collection keeps. The largest queue a server can configure
- * is 1000 songs, so a bigger collection could never be loaded in one go, and
- * the cap keeps each document far below MongoDB's 16 MB limit.
- */
-export const MAX_COLLECTION_TRACKS = 1000;
-
-/** Most collections one user can own. */
-export const MAX_COLLECTIONS_PER_USER = 50;
+// The limits live in shared/ so the dashboard refuses at the same numbers.
+export { FOUNDER_MAX_COLLECTIONS, MAX_COLLECTION_TRACKS, MAX_COLLECTIONS_PER_USER } from "../shared/collectionLimits";
 
 /** A collection's name and size, without loading its tracks. */
 export interface CollectionSummary {
@@ -327,14 +321,6 @@ export class CollectionService {
    */
   async getCollectionCount(userId: string): Promise<number> {
     return await Collection.countDocuments({ userId });
-  }
-
-  /**
-   * Check if user can create more collections
-   */
-  async canCreateCollection(userId: string, limit = MAX_COLLECTIONS_PER_USER): Promise<boolean> {
-    const count = await this.getCollectionCount(userId);
-    return count < limit;
   }
 }
 

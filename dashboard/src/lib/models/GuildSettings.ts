@@ -1,5 +1,6 @@
 import { Schema, model, models } from "mongoose";
 import { NEW_SERVER_AUTOPLAY } from "../../../../shared/newServerDefaults";
+import { DEFAULT_MAX_QUEUE_SIZE, MAX_QUEUE_SIZE_SETTING } from "../../../../shared/queueLimits";
 import type { IGuildSettings } from "../../../../shared/types";
 
 /**
@@ -29,7 +30,7 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     // Playback Settings
     defaultVolume: { type: Number, default: 80, min: 0, max: 100 },
     maxVolume: { type: Number, default: 100, min: 0, max: 100 },
-    maxQueueSize: { type: Number, default: 100, min: 1, max: 1000 },
+    maxQueueSize: { type: Number, default: DEFAULT_MAX_QUEUE_SIZE, min: 1, max: MAX_QUEUE_SIZE_SETTING },
     maxSongDuration: { type: Number, default: 0, min: 0 },
 
     // Behavior Settings
@@ -40,6 +41,8 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     preventDuplicates: { type: Boolean, default: false },
     voteSkipPercentage: { type: Number, default: 50, min: 0, max: 100 },
     autoplay: { type: Boolean, default: NEW_SERVER_AUTOPLAY },
+    // See the bot's schema: a document stored with this mark holds a chosen queue limit.
+    queueLimitMigrated: { type: Boolean, default: true },
     stay247: {
       enabled: { type: Boolean, default: false },
       voiceChannelId: { type: String, default: null },

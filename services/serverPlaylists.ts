@@ -3,6 +3,7 @@ import { logAction } from "../utils/actionLog";
 import { i18n } from "../utils/i18n";
 import { isServerAdmin, permissionConfigFor } from "../utils/permissions";
 import { collectionService, type NewCollectionTrack } from "./collection";
+import { collectionLimitRefusal } from "./collectionLimits";
 import { GuildSettingsService } from "./guildSettings";
 
 /**
@@ -40,18 +41,19 @@ export async function canManageServerPlaylists(member: GuildMember): Promise<boo
   return config.djRoles.some((roleId) => member.roles.cache.has(roleId));
 }
 
-export type ServerPlaylistSave = { ok: true; name: string; count: number } | { ok: false; reason: "limit" };
+export type ServerPlaylistSave = { ok: true; name: string; count: number } | { ok: false; reason: "limit"; message: string };
 
 /**
  * Save `tracks` as the server playlist `name` (replacing its songs when it
  * exists) and note it in the server's action log. Refuses a new playlist
- * past the server's limit. The caller checks who may (canManageServerPlaylists).
+ * past the limit for this member (collectionLimitRefusal words why). The caller checks who may (canManageServerPlaylists).
  * Used by /playlists save and the ended player card's "Save as server playlist".
  */
 export async function saveServerPlaylist(guild: Guild, user: User, name: string, tracks: NewCollectionTrack[]): Promise<ServerPlaylistSave> {
   const owner = serverOwnerKey(guild.id);
   const existing = await collectionService.getByName(owner, name);
-  if (!existing && !(await collectionService.canCreateCollection(owner))) return { ok: false, reason: "limit" };
+  const full = existing ? null : await collectionLimitRefusal(owner, user.id);
+  if (full) return { ok: false, reason: "limit", message: full };
   const saved = await collectionService.saveTracks(owner, name, tracks);
   await logAction(guild, user, "playlists", () => i18n.__mf("playlists.log.save", { name }));
   return { ok: true, name, count: saved.tracks.length };

@@ -462,7 +462,6 @@
       "description": "Δημιούργησε νέα συλλογή",
       "nameOption": "Όνομα της συλλογής",
       "descriptionOption": "Περιγραφή της συλλογής",
-      "limitReached": "Έφτασες το μέγιστο όριο συλλογών (50).",
       "exists": "Υπάρχει ήδη συλλογή με το όνομα **{name}**.",
       "success": "✅ Η συλλογή **{name}** δημιουργήθηκε!"
     },
@@ -833,8 +832,6 @@
     "description": "Ψήφισε το bot σε λίστες bot",
     "title": "🗳️ Ψήφισέ μας!",
     "message": "Οι ψήφοι σου μας βοηθούν να μεγαλώσουμε και να βελτιωθούμε! Ψήφισε στις παρακάτω πλατφόρμες:",
-    "rewards": "Ανταμοιβές ψήφου",
-    "rewardsList": "• Premium λειτουργίες για 12 ώρες\n• Αποκλειστικό σήμα ψηφοφόρου\n• Υψηλότερη ποιότητα ήχου",
     "footer": "Ευχαριστούμε για την υποστήριξη!",
     "body": "Η ψήφος βοηθά περισσότερους servers να βρουν το bot. Κάθε ψήφος στο top.gg σου ξεκλειδώνει τη **λειτουργία 24/7** και την **ποιότητα studio** για 12 ώρες.",
     "active": "Τα προνόμια ψήφου σου είναι ενεργά για ακόμα {time}.",
@@ -1135,17 +1132,13 @@
       "premium": "Έχεις **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Ήχος: {bitrate}kbps",
-      "audioFilters": "Φίλτρα ήχου",
-      "stay247": "Λειτουργία 24/7",
       "free": "Είσαι στο **Δωρεάν** πακέτο. Πάρε premium στο Patreon!"
     },
     "overview": {
       "title": "Προνόμια Premium",
       "intro": "Το Founder περιορίζεται σε {spots} θέσεις και η τιμή κλειδώνει.",
       "freeName": "Δωρεάν — {price}",
-      "freePerks": "Ήχος 128kbps\nΟυρά, playlists και στίχοι\nΔοκιμή AI DJ: 3 αιτήματα την ημέρα ανά server\nΌλες οι εντολές",
-      "founderName": "Founder / Beta Tester — {price}/μήνα",
-      "founderPerks": "Ήχος 256kbps\nAI DJ: 50 playlists ή ραδιόφωνα την ημέρα ανά server, μεγαλύτερο AI ραδιόφωνο\nΦίλτρα ήχου\nΛειτουργία 24/7\nΡόλος Founder και άμεση υποστήριξη"
+      "founderName": "Founder / Beta Tester — {price}/μήνα"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Προνόμια Patreon",
       "intro": "Στήριξέ μας στο Patreon για να ξεκλειδώσεις αποκλειστικά προνόμια!",
       "benefits": "Premium προνόμια",
-      "benefitsList": "• Ήχος υψηλότερης ποιότητας\n• Μεγαλύτερες playlists\n• Ουρά προτεραιότητας\n• Αποκλειστικές εντολές\n• Πρώιμη πρόσβαση σε νέες λειτουργίες",
       "howToGet": "Πώς να πάρεις Premium",
       "howToGetSteps": "1. Επισκέψου τη [σελίδα μας στο Patreon]({patreon})\n2. Διάλεξε το tier που σου ταιριάζει\n3. Σύνδεσε το Discord σου από Ρυθμίσεις Patreon → Συνδέσεις\n4. Χρησιμοποίησε το `/patreon sync` για να ενεργοποιήσεις τα προνόμια",
       "troubleshooting": "Αντιμετώπιση προβλημάτων",
@@ -1628,11 +1620,9 @@
       "updateError": "Σφάλμα κατά την ενημέρωση των ρυθμίσεων: {error}"
     },
     "feature": {
-      "audio_filters": "Φίλτρα ήχου",
       "stay_24_7": "Λειτουργία 24/7",
       "max_quality": "Μέγιστη ποιότητα",
       "priority_queue": "Ουρά προτεραιότητας",
-      "unlimited_playlists": "Απεριόριστες playlists",
       "longer_songs": "Χωρίς όριο διάρκειας",
       "vote_features": "Ψήφισε για λειτουργίες",
       "founder_role": "Ρόλος Founder",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Όνομα για τη νέα playlist του server",
     "needDj": "Μόνο οι DJ και οι διαχειριστές του server μπορούν να αλλάξουν τις playlist του server.",
     "notFound": "Δεν υπάρχει playlist του server με όνομα **{name}**.",
-    "limitReached": "Αυτός ο server έφτασε τον μέγιστο αριθμό playlist. Διάγραψε πρώτα μία.",
     "exists": "Υπάρχει ήδη playlist του server με όνομα **{name}**.",
     "created": "Η playlist του server **{name}** δημιουργήθηκε. Πρόσθεσε τραγούδια με /playlists add ή /playlists save.",
     "saved": "Η ουρά ({count} τραγούδια) αποθηκεύτηκε ως playlist του server **{name}**.",

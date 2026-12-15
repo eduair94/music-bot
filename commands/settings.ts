@@ -8,6 +8,7 @@ import {
 } from "discord.js";
 import { countryChoices } from "../services/charts";
 import { GuildSettingsService } from "../services/guildSettings";
+import { MAX_QUEUE_SIZE_SETTING } from "../shared/queueLimits";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import {
   handleAdminRole,
@@ -58,7 +59,7 @@ export default {
     .addSubcommand((sub) =>
       described(sub.setName("queue"), "settings.queue.description")
         .addIntegerOption((opt) =>
-          described(opt.setName("maxsize"), "settings.queue.optionMaxSize").setMinValue(1).setMaxValue(1000)
+          described(opt.setName("maxsize"), "settings.queue.optionMaxSize").setMinValue(1).setMaxValue(MAX_QUEUE_SIZE_SETTING)
         )
         .addBooleanOption((opt) => described(opt.setName("preventduplicates"), "settings.queue.optionPreventDuplicates"))
     )

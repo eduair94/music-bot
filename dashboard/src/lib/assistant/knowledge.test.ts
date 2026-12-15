@@ -13,7 +13,7 @@ describe("knowledgeText", () => {
     expect(k).toContain("3 uses a day per server free, 50 a day with premium");
     expect(k).not.toMatch(/320/);
     expect(k).not.toMatch(/enterprise|\bpro\b tier/i);
-    expect(k).not.toMatch(/priority queue|unlimited playlists/i);
+    expect(k).not.toMatch(/unlimited playlists|exclusive commands|early access/i);
     for (const f of faqs) expect(k).toContain(f.question);
     expect(k).toContain(`$${FOUNDER_PRICE_USD}`);
     expect(k).toContain(String(FOUNDER_SPOTS));
@@ -28,8 +28,17 @@ describe("knowledgeText", () => {
     );
     expect(k).toContain("AI DJ (/ai): 3 uses a day per server free, 50 a day with premium.");
     expect(k).toContain(
-      "Premium can also be unlocked by boosting the Bypass support server, or for 12 hours after voting for Bypass."
+      "Premium can also be unlocked by boosting the Bypass support server; a vote for Bypass gives 24/7 and up to 256 kbps for 12 hours."
     );
+  });
+
+  it("states the queue limits and the Founder queue perks the bot enforces", () => {
+    const k = knowledgeText();
+    expect(k).toContain(
+      "Queue: up to 500 songs per server by default (admins can set 1-1,000 with /settings queue); Founders can fill it to 1,000 songs on servers whose limit is 500 or more."
+    );
+    expect(k).toContain("Up to 10 of a Founder's songs at a time play before other listeners' waiting songs (priority queue); the rest of a long playlist goes in at the end.");
+    expect(k).toContain("Saved playlists: 50 per person or server free, up to 500 for Founders, 1,000 songs each.");
   });
 
   it("says audio filters are free and never sells them as a Founder perk", () => {
@@ -93,7 +102,13 @@ describe("knowledgeText", () => {
   });
 
   it("exports the do-not-claim list", () => {
-    expect(DO_NOT_CLAIM).toEqual(["a priority queue", "unlimited playlists", "per-user /user settings", "320 kbps audio"]);
+    expect(DO_NOT_CLAIM).toEqual([
+      "unlimited playlists",
+      "per-user /user settings",
+      "320 kbps audio",
+      "exclusive commands",
+      "early access to new features",
+    ]);
   });
 });
 

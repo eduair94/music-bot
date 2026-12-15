@@ -209,7 +209,7 @@ async function saveSession(interaction: ButtonInteraction<"cached">, id: string)
     });
     if (!saved.ok) {
       void forgetSave(id);
-      return say(i18n.__("playlists.limitReached"));
+      return say(saved.message);
     }
     return say(
       `💾 ${i18n.__mf("sessionFeedback.saved", { count: saved.count, name: safeText(saved.name, 100), command: mention("playlists", "play") })}`

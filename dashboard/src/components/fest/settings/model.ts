@@ -5,6 +5,7 @@
  * document (models/GuildSettings.ts).
  */
 import { PRESET_IDS, PRESET_SETTINGS, type PresetId } from "../../../../../shared/quickSetup";
+import { MAX_QUEUE_SIZE_SETTING } from "../../../../../shared/queueLimits";
 
 export type Doc = Record<string, unknown>;
 
@@ -258,7 +259,7 @@ export function validate(id: SectionId, get: (k: string) => unknown): Record<str
   if (id === "playback") {
     intIn("defaultVolume", 0, 100, "defaultVolume");
     intIn("maxVolume", 0, 100, "maxVolume");
-    intIn("maxQueueSize", 1, 1000, "queueSize");
+    intIn("maxQueueSize", 1, MAX_QUEUE_SIZE_SETTING, "queueSize");
     intIn("voteSkipPercentage", 1, 100, "voteSkip");
     const minutes = num(get("maxSongDuration"), NaN) / 60;
     if (!Number.isFinite(minutes)) e.maxSongDuration = { key: "minutesNumber" };

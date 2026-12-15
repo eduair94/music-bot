@@ -116,7 +116,7 @@ async function playRelease(interaction: ButtonInteraction, releaseId: string): P
       textChannel: (interaction.channel ?? interaction.guild.systemChannel) as TextChannel | null,
       query: url
     });
-    return interaction.editReply({ components: [buildPlayReply(result, url, result.qualityBadge)], flags: V2, allowedMentions: NO_PINGS } as any);
+    return interaction.editReply({ components: [buildPlayReply(result, url)], flags: V2, allowedMentions: NO_PINGS } as any);
   } catch (error) {
     const content = error instanceof PlayRejection ? playRejectionMessage(error, url) : playErrorMessage(error, url);
     return interaction.editReply({ content, allowedMentions: NO_PINGS });

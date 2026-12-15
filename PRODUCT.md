@@ -33,7 +33,8 @@ Jockie Music's edge is several bots per server (four free) with permissions set 
 - Premium: Patreon "Founder" tier (USD 3, 50 spots), vote perks (12 h of 24/7 + max quality), support-server booster perks.
 - Multi-bot (decided 2026-11-27): four free bots per server, more for Premium servers. The extra Discord applications do not exist yet and need the owner's Developer Portal session.
 - Undecided: exact number of Premium instances; per-instance Premium pricing.
-- Never claim: priority queue, "unlimited playlists", or scale beyond the real number (about 23 servers in Nov 2026; the old "10k servers" copy is false).
+- Never claim: "unlimited playlists" (Founders save up to 500, 1,000 songs each), exclusive commands, early access, or scale beyond the real number (about 23 servers in Nov 2026; the old "10k servers" copy is false).
+- The priority queue is real but Founder-only (`utils/queueOrder.ts`): never list it as a free feature.
 - Bitrate is real since 2026-11-27 (`services/audioEncoder.ts`): the Opus encoder sends 128 kbps standard and 256 kbps with Premium, a vote or a support-server boost, in any voice channel (before that every server got ~99 kbps whatever the tier said). 256 is the measured ceiling: Discord passes a bot's stream regardless of the channel's bitrate setting, but at 320 kbps 5-10% of packets were lost (scripts/probeVoiceBitrate.cjs). So say "up to 256 kbps", tied to Premium/vote/boost; never promise 320 kbps, and never promise 256 to free users. YouTube's source is Opus ~130-160 kbps: the higher rate removes re-encoding loss, it does not add detail the source lacks.
 
 ## Brand Commitments

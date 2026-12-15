@@ -144,6 +144,17 @@ describe("buildSnapshot", () => {
     ]);
   });
 
+  it("remembers which waiting songs were a Founder's priority songs or asked to play next", () => {
+    const snap = snapshot({
+      tracks: [song("bbbbbbbbbbb", { metadata: { priority: true } }), song("ccccccccccc", { metadata: { playNext: true } }), song("ddddddddddd")]
+    });
+    expect(snap.tracks.map((t) => [t.priority, t.playNext])).toEqual([
+      [true, undefined],
+      [undefined, true],
+      [undefined, undefined]
+    ]);
+  });
+
   it("caps a huge queue", () => {
     const many = Array.from({ length: RESUME_MAX_TRACKS + 50 }, (_, i) => song(String(i).padStart(11, "0")));
     expect(snapshot({ tracks: many }).tracks).toHaveLength(RESUME_MAX_TRACKS);

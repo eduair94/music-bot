@@ -15,6 +15,7 @@ import { aiAccess, consumeQuota, genBucket, refundQuota } from "../services/ai/a
 import { ClaudeCallError, claudeCredits } from "../services/ai/claudeCredits";
 import { AiPlaylist, generatePlaylist, MAX_AI_TRACKS, MAX_PROMPT_LENGTH, MIN_AI_TRACKS, songLine } from "../services/ai/playlistGenerator";
 import { collectionService } from "../services/collection";
+import { collectionLimitRefusal } from "../services/collectionLimits";
 import { loadCollection } from "../services/collectionPlayback";
 import { DatabaseService } from "../services/database";
 import { noteRefusal } from "../services/telemetry/events";
@@ -146,9 +147,8 @@ registerComponentHandler("ai", async (interaction, args) => {
       return interaction.editReply({ content: `🔒 ${i18n.__("playlists.needDj")}` });
     }
     const owner = toServer ? serverOwnerKey(interaction.guildId) : interaction.user.id;
-    if (!(await collectionService.canCreateCollection(owner))) {
-      return interaction.editReply({ content: i18n.__(toServer ? "playlists.limitReached" : "collections.create.limitReached") });
-    }
+    const full = await collectionLimitRefusal(owner, interaction.user.id);
+    if (full) return interaction.editReply({ content: full });
     const name = await freeName(owner, entry.playlist.title);
     try {
       await collectionService.createFromTracks(owner, name, aiCollectionTracks(entry.playlist, interaction.user.id));

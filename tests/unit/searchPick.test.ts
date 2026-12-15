@@ -13,7 +13,7 @@ vi.mock("../../structs/componentRouter", () => ({
 }));
 vi.mock("../../services/fleet/dispatcher", () => ({ dispatchPlay: vi.fn(async () => false) }));
 vi.mock("../../services/guildSettings", () => ({ GuildSettingsService: { getInstance: () => ({}) } }));
-vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false) }));
+vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false), premiumFeaturesOf: vi.fn(async () => new Set()) }));
 vi.mock("../../services/youtubeSearch", async (original) => ({
   ...(await original<object>()),
   searchYouTube: vi.fn(async () => [

@@ -14,6 +14,7 @@ import { FieldRow, Select, Switch, TextInput, cx } from "../ui";
 import { ChannelOptions, ChannelSet, ChipList, FieldError, ListAdder, NumberField, PercentField } from "./controls";
 import type { ChannelOption } from "./controls";
 import type { StageChannelScope } from "./stageChannels";
+import { MAX_QUEUE_SIZE_SETTING } from "../../../../../shared/queueLimits";
 import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, stageColourKey, stay247Of, type Doc } from "./model";
 
 export interface SectionProps {
@@ -114,7 +115,7 @@ export function PlaybackFields({ get, set, errors, readOnly, recommended }: Sect
           id="maxQueueSize"
           value={num(get("maxQueueSize"), Number.NaN)}
           min={1}
-          max={1000}
+          max={MAX_QUEUE_SIZE_SETTING}
           suffix={t("queueLimit.suffix")}
           onChange={(v) => set("maxQueueSize", v)}
           disabled={readOnly}

@@ -462,7 +462,6 @@
       "description": "Maak een nieuwe collectie",
       "nameOption": "Naam voor de collectie",
       "descriptionOption": "Beschrijving voor de collectie",
-      "limitReached": "Je hebt het maximale aantal collecties (50) bereikt.",
       "exists": "Er bestaat al een collectie met de naam **{name}**.",
       "success": "✅ Collectie **{name}** aangemaakt!"
     },
@@ -833,8 +832,6 @@
     "description": "Stem op de bot op botlijsten",
     "title": "🗳️ Stem op ons!",
     "message": "Met je stemmen help je ons groeien en verbeteren! Stem op de platforms hieronder:",
-    "rewards": "Stembeloningen",
-    "rewardsList": "• Premiumfuncties voor 12 uur\n• Exclusieve stemmersbadge\n• Hogere geluidskwaliteit",
     "footer": "Bedankt voor je steun!",
     "body": "Door te stemmen vinden meer servers de bot. Elke stem op top.gg ontgrendelt **24/7-modus** en **studiokwaliteit** voor je, 12 uur lang.",
     "active": "Je stemvoordelen zijn nog {time} actief.",
@@ -1135,17 +1132,13 @@
       "premium": "Je hebt **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Audio: {bitrate}kbps",
-      "audioFilters": "Audiofilters",
-      "stay247": "24/7-modus",
       "free": "Je zit op het **Gratis** niveau. Haal premium via Patreon!"
     },
     "overview": {
       "title": "Premium-voordelen",
       "intro": "Founder is beperkt tot {spots} plekken en de prijs ligt vast.",
       "freeName": "Gratis — {price}",
-      "freePerks": "128kbps audio\nWachtrij, playlists en songteksten\nAI DJ-proefversie: 3 verzoeken per dag per server\nAlle commando's",
-      "founderName": "Founder / Bètatester — {price}/maand",
-      "founderPerks": "256kbps audio\nAI DJ: 50 playlists of radio's per dag per server, langere AI-radio\nAudiofilters\n24/7-modus\nFounder-rol en directe support"
+      "founderName": "Founder / Bètatester — {price}/maand"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon-voordelen",
       "intro": "Steun ons op Patreon en ontgrendel exclusieve voordelen!",
       "benefits": "Premiumvoordelen",
-      "benefitsList": "• Hogere audiokwaliteit\n• Langere playlists\n• Voorrang in de wachtrij\n• Exclusieve commando's\n• Vroege toegang tot nieuwe functies",
       "howToGet": "Zo krijg je Premium",
       "howToGetSteps": "1. Bezoek onze [Patreon-pagina]({patreon})\n2. Kies een tier die bij je past\n3. Koppel je Discord via Patreon-instellingen → Connecties\n4. Gebruik `/patreon sync` om je voordelen te activeren",
       "troubleshooting": "Probleemoplossing",
@@ -1628,11 +1620,9 @@
       "updateError": "Fout bij bijwerken van instellingen: {error}"
     },
     "feature": {
-      "audio_filters": "Audiofilters",
       "stay_24_7": "24/7-modus",
       "max_quality": "Maximale kwaliteit",
       "priority_queue": "Voorrangswachtrij",
-      "unlimited_playlists": "Onbeperkte playlists",
       "longer_songs": "Geen duurlimiet",
       "vote_features": "Stemmen op functies",
       "founder_role": "Founder-rol",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Naam voor de nieuwe serverafspeellijst",
     "needDj": "Alleen DJ's en serverbeheerders kunnen de serverafspeellijsten wijzigen.",
     "notFound": "Er is geen serverafspeellijst met de naam **{name}**.",
-    "limitReached": "Deze server heeft het maximale aantal afspeellijsten bereikt. Verwijder er eerst een.",
     "exists": "Er bestaat al een serverafspeellijst met de naam **{name}**.",
     "created": "Serverafspeellijst **{name}** aangemaakt. Voeg nummers toe met /playlists add of /playlists save.",
     "saved": "Wachtrij ({count} nummers) opgeslagen als serverafspeellijst **{name}**.",

@@ -17,7 +17,7 @@ Everything needed to list **Bypass Hi-Fi Music Bot** on bot directories. Every c
 | Privacy policy | https://bypassmusicbot.com/privacy |
 | Terms | https://bypassmusicbot.com/terms |
 | Source | https://github.com/eduair94/music-bot |
-| Premium | Optional. Founder on Patreon ($3/month). Voting unlocks 24/7 and studio quality for 12 h. |
+| Premium | Optional. Founder on Patreon ($3/month): 24/7, studio quality, priority queue (10 songs at a time), 1,000-song queue, 500 saved playlists, no song-length limit. Voting unlocks 24/7 and studio quality for 12 h. |
 | Permissions | 10 permissions, no Administrator or moderation. View/Send/Send in Threads/Embed/Read History in text; Connect/Speak/Voice Activity/Request to Speak in voice; Set Voice Channel Status. Each one explained at /install#permissions. |
 | Tags | Music, Radio, Spotify, YouTube, Lyrics, 24/7, Playlists, Multilingual |
 | Languages | 28: English, Spanish, Portuguese (BR), French, German, Italian, Dutch, Polish, Russian, Ukrainian, Turkish, Arabic, Persian, Japanese, Korean, Chinese (Simplified, Singapore, Traditional), Thai, Vietnamese, Indonesian, Czech, Bulgarian, Greek, Romanian, Swedish, Norwegian, Māori |
@@ -54,15 +54,15 @@ Every song gets a live player card with buttons: previous, pause, skip, stop, lo
 - **24/7 mode** keeps the bot in your channel and brings it back after restarts
 
 ## Everything else
-- **Queue**: /queue with pages, /move, /remove, /shuffle, /jump, /clear, /playnext, /playnow, vote-skip
+- **Queue** of up to 500 songs: /queue with pages, /move, /remove, /shuffle, /jump, /clear, /playnext, /playnow, vote-skip
 - **Effects**: bass boost (3 levels), nightcore, vaporwave, 8D, karaoke, and more
 - **Lyrics** for what's playing or any song (also works in DMs if you install the app to your account)
-- **Saved playlists** with /collections
+- **Saved playlists** with /collections (50 per person, up to 1,000 songs each)
 - **Server settings**: DJ role, allowed channels, volume limits, max queue size, max song length, duplicate blocking, auto-leave timer
 - **28 languages**: each member sees the bot in their Discord language, or set one for the server with /language
 
 ## Free, with optional perks
-Everything above is free. Voting unlocks 24/7 mode and studio quality for 12 hours. Founder supporters ($3/month on Patreon) keep them permanently.
+Everything above is free. Voting unlocks 24/7 mode and studio quality for 12 hours. Founder supporters ($3/month on Patreon) keep them permanently, and also get a priority queue (up to 10 of their songs at a time play before other listeners' waiting songs), a 1,000-song queue, up to 500 saved playlists and no song-length limit.
 
 Support: https://discord.gg/KwKwtasGZE · Website: https://bypassmusicbot.com
 ```

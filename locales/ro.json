@@ -463,7 +463,6 @@
       "description": "Creează o colecție nouă",
       "nameOption": "Numele colecției",
       "descriptionOption": "Descrierea colecției",
-      "limitReached": "Ai atins numărul maxim de colecții (50).",
       "exists": "Există deja o colecție numită **{name}**.",
       "success": "✅ Colecția **{name}** a fost creată!"
     },
@@ -834,8 +833,6 @@
     "description": "Votează botul pe listele de boți",
     "title": "🗳️ Votează pentru noi!",
     "message": "Voturile tale ne ajută să creștem și să ne îmbunătățim! Votează pe platformele de mai jos:",
-    "rewards": "Recompense pentru vot",
-    "rewardsList": "• Funcții premium timp de 12 ore\n• Insignă exclusivă de votant\n• Calitate audio mai bună",
     "footer": "Mulțumim pentru sprijin!",
     "body": "Votul ajută mai multe servere să descopere botul. Fiecare vot pe top.gg îți deblochează **modul 24/7** și **calitatea de studio** timp de 12 ore.",
     "active": "Beneficiile votului tău mai sunt active încă {time}.",
@@ -1136,17 +1133,13 @@
       "premium": "Ai **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Audio: {bitrate}kbps",
-      "audioFilters": "Filtre audio",
-      "stay247": "Mod 24/7",
       "free": "Ești pe nivelul **Gratuit**. Ia premium pe Patreon!"
     },
     "overview": {
       "title": "Beneficii premium",
       "intro": "Founder e limitat la {spots} locuri, iar prețul rămâne blocat.",
       "freeName": "Gratuit — {price}",
-      "freePerks": "Audio 128kbps\nCoadă, playlisturi și versuri\nAI DJ de probă: 3 cereri pe zi per server\nToate comenzile",
-      "founderName": "Founder / Beta Tester — {price}/lună",
-      "founderPerks": "Audio 256kbps\nAI DJ: 50 de playlisturi sau radiouri pe zi per server, radio AI mai lung\nFiltre audio\nModul 24/7\nRolul Founder și suport direct"
+      "founderName": "Founder / Beta Tester — {price}/lună"
     }
   },
   "boost": {
@@ -1521,7 +1514,6 @@
       "title": "Beneficii Patreon",
       "intro": "Susține-ne pe Patreon ca să deblochezi beneficii exclusive!",
       "benefits": "Beneficii Premium",
-      "benefitsList": "• Audio de calitate superioară\n• Playlisturi mai lungi\n• Coadă prioritară\n• Comenzi exclusive\n• Acces timpuriu la funcții noi",
       "howToGet": "Cum obții Premium",
       "howToGetSteps": "1. Vizitează [pagina noastră de Patreon]({patreon})\n2. Alege un nivel care ți se potrivește\n3. Conectează-ți Discord-ul în Patreon Settings → Connections\n4. Folosește `/patreon sync` pentru a activa beneficiile",
       "troubleshooting": "Depanare",
@@ -1629,11 +1621,9 @@
       "updateError": "Eroare la actualizarea setărilor: {error}"
     },
     "feature": {
-      "audio_filters": "Filtre audio",
       "stay_24_7": "Mod 24/7",
       "max_quality": "Calitate maximă",
       "priority_queue": "Coadă prioritară",
-      "unlimited_playlists": "Playlisturi nelimitate",
       "longer_songs": "Fără limită de durată",
       "vote_features": "Votează funcții noi",
       "founder_role": "Rol Founder",
@@ -2180,7 +2170,6 @@
     "newNameOption": "Numele noului playlist de server",
     "needDj": "Doar DJ-ii și adminii serverului pot modifica playlisturile serverului.",
     "notFound": "Nu există niciun playlist de server numit **{name}**.",
-    "limitReached": "Serverul a atins numărul maxim de playlisturi. Șterge mai întâi unul.",
     "exists": "Există deja un playlist de server numit **{name}**.",
     "created": "Playlistul de server **{name}** a fost creat. Adaugă melodii cu /playlists add sau /playlists save.",
     "saved": "Coada ({count} melodii) a fost salvată ca playlist de server **{name}**.",

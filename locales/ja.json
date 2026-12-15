@@ -462,7 +462,6 @@
       "description": "新しいコレクションを作成",
       "nameOption": "コレクションの名前",
       "descriptionOption": "コレクションの説明",
-      "limitReached": "コレクションの上限（50個）に達したよ。",
       "exists": "**{name}** という名前のコレクションはすでにあるよ。",
       "success": "✅ コレクション **{name}** を作成したよ！"
     },
@@ -833,8 +832,6 @@
     "description": "Botリストでこのボットに投票",
     "title": "🗳️ 投票してね!",
     "message": "投票はボットの成長と改善の力になるよ!下のサイトで投票してね:",
-    "rewards": "投票特典",
-    "rewardsList": "• 12時間プレミアム機能\n• 限定の投票者バッジ\n• より高い音質",
     "footer": "応援ありがとう!",
     "body": "投票するとより多くのサーバーがボットを見つけやすくなるよ。top.ggで投票するたびに、**24/7モード**と**スタジオ品質**が12時間使えるよ。",
     "active": "投票特典はあと {time} 有効だよ。",
@@ -1135,17 +1132,13 @@
       "premium": "**{tier}** を利用中です！",
       "premiumTier": "プレミアム",
       "audio": "音質：{bitrate}kbps",
-      "audioFilters": "オーディオフィルター",
-      "stay247": "24時間モード",
       "free": "現在は **Free** プランです。Patreon でプレミアムを手に入れよう！"
     },
     "overview": {
       "title": "プレミアム特典",
       "intro": "Founder は先着 {spots} 名限定で、価格はずっと固定です。",
       "freeName": "Free — {price}",
-      "freePerks": "128kbpsの音質\nキュー、プレイリスト、歌詞\nAI DJお試し：サーバーごとに1日3回まで\nすべてのコマンド",
-      "founderName": "Founder / ベータテスター — {price}/月",
-      "founderPerks": "256kbpsの音質\nAI DJ：サーバーごとに1日50回までプレイリストやラジオを作成、AIラジオがもっと長く\nオーディオフィルター\n24時間モード\nFounderロールと直接サポート"
+      "founderName": "Founder / ベータテスター — {price}/月"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon特典",
       "intro": "Patreonで支援して限定特典をゲットしよう！",
       "benefits": "プレミアム特典",
-      "benefitsList": "• より高音質なオーディオ\n• より長いプレイリスト\n• 優先キュー\n• 限定コマンド\n• 新機能への先行アクセス",
       "howToGet": "プレミアムの入手方法",
       "howToGetSteps": "1. [Patreonページ]({patreon})にアクセス\n2. 好きなプランを選択\n3. Patreonの設定 → 連携 でDiscordを接続\n4. `/patreon sync` で特典を有効化",
       "troubleshooting": "トラブルシューティング",
@@ -1628,11 +1620,9 @@
       "updateError": "設定の更新中にエラー: {error}"
     },
     "feature": {
-      "audio_filters": "オーディオフィルター",
       "stay_24_7": "24時間モード",
       "max_quality": "最高音質",
       "priority_queue": "優先キュー",
-      "unlimited_playlists": "プレイリスト無制限",
       "longer_songs": "再生時間の制限なし",
       "vote_features": "新機能への投票",
       "founder_role": "Founderロール",
@@ -2179,7 +2169,6 @@
     "newNameOption": "新しいサーバープレイリストの名前",
     "needDj": "サーバープレイリストを変更できるのはDJとサーバー管理者だけです。",
     "notFound": "**{name}** というサーバープレイリストはありません。",
-    "limitReached": "このサーバーはプレイリストの上限に達しています。先に1つ削除してね。",
     "exists": "**{name}** というサーバープレイリストはすでにあります。",
     "created": "サーバープレイリスト **{name}** を作成したよ。/playlists add か /playlists save で曲を追加してね。",
     "saved": "キュー（{count}曲）をサーバープレイリスト **{name}** として保存したよ。",

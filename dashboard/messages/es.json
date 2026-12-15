@@ -2255,8 +2255,7 @@
           "description": "Reproducciones en Spotify, oyentes mensuales del artista, BPM, tonalidad, autores, productores y el próximo concierto de cualquier canción."
         },
         "premium": {
-          "title": "Funciones premium",
-          "description": "Desbloquea mayor tasa de bits, identidad personalizada y funciones exclusivas con el apoyo en Patreon."
+          "title": "Funciones premium"
         }
       }
     },

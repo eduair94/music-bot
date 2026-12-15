@@ -462,7 +462,6 @@
       "description": "Neue Sammlung erstellen",
       "nameOption": "Name der Sammlung",
       "descriptionOption": "Beschreibung der Sammlung",
-      "limitReached": "Du hast die maximale Anzahl an Sammlungen (50) erreicht.",
       "exists": "Eine Sammlung namens **{name}** existiert bereits.",
       "success": "✅ Sammlung **{name}** erstellt!"
     },
@@ -833,8 +832,6 @@
     "description": "Stimme auf Bot-Listen für den Bot ab",
     "title": "🗳️ Stimm für uns ab!",
     "message": "Deine Stimmen helfen uns zu wachsen und besser zu werden! Stimme auf den Plattformen unten ab:",
-    "rewards": "Belohnungen fürs Abstimmen",
-    "rewardsList": "• Premium-Funktionen für 12 Stunden\n• Exklusives Voter-Abzeichen\n• Höhere Audioqualität",
     "footer": "Danke für deine Unterstützung!",
     "body": "Durch Abstimmen finden mehr Server den Bot. Jede Stimme auf top.gg schaltet für dich **24/7-Modus** und **Studioqualität** für 12 Stunden frei.",
     "active": "Deine Vote-Vorteile sind noch {time} aktiv.",
@@ -1135,17 +1132,13 @@
       "premium": "Du hast **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Audio: {bitrate}kbps",
-      "audioFilters": "Audiofilter",
-      "stay247": "24/7-Modus",
       "free": "Du bist auf der **Free**-Stufe. Hol dir Premium auf Patreon!"
     },
     "overview": {
       "title": "Premium-Vorteile",
       "intro": "Founder ist auf {spots} Plätze begrenzt und der Preis bleibt fest.",
       "freeName": "Free — {price}",
-      "freePerks": "128kbps Audio\nWarteschlange, Playlists und Songtexte\nAI-DJ-Testversion: 3 Anfragen pro Tag pro Server\nAlle Befehle",
-      "founderName": "Founder / Beta-Tester — {price}/Monat",
-      "founderPerks": "256kbps Audio\nAI DJ: 50 Playlists oder Radios pro Tag pro Server, längeres AI-Radio\nAudiofilter\n24/7-Modus\nFounder-Rolle und direkter Support"
+      "founderName": "Founder / Beta-Tester — {price}/Monat"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon-Vorteile",
       "intro": "Unterstütze uns auf Patreon und schalte exklusive Vorteile frei!",
       "benefits": "Premium-Vorteile",
-      "benefitsList": "• Höhere Audioqualität\n• Längere Playlists\n• Bevorzugte Warteschlange\n• Exklusive Befehle\n• Frühzeitiger Zugang zu neuen Funktionen",
       "howToGet": "So bekommst du Premium",
       "howToGetSteps": "1. Besuche unsere [Patreon-Seite]({patreon})\n2. Wähle eine Stufe, die zu dir passt\n3. Verknüpfe dein Discord in den Patreon-Einstellungen → Verbindungen\n4. Nutze `/patreon sync`, um die Vorteile zu aktivieren",
       "troubleshooting": "Fehlerbehebung",
@@ -1628,11 +1620,9 @@
       "updateError": "Fehler beim Aktualisieren der Einstellungen: {error}"
     },
     "feature": {
-      "audio_filters": "Audiofilter",
       "stay_24_7": "24/7-Modus",
       "max_quality": "Maximale Qualität",
       "priority_queue": "Prioritäts-Warteschlange",
-      "unlimited_playlists": "Unbegrenzte Playlists",
       "longer_songs": "Keine Längenbegrenzung",
       "vote_features": "Über Funktionen abstimmen",
       "founder_role": "Founder-Rolle",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Name für die neue Server-Playlist",
     "needDj": "Nur DJs und Server-Admins können die Server-Playlists ändern.",
     "notFound": "Es gibt keine Server-Playlist namens **{name}**.",
-    "limitReached": "Dieser Server hat die maximale Anzahl an Playlists erreicht. Lösch zuerst eine.",
     "exists": "Eine Server-Playlist namens **{name}** existiert bereits.",
     "created": "Server-Playlist **{name}** erstellt. Füge Songs mit /playlists add oder /playlists save hinzu.",
     "saved": "Warteschlange ({count} Songs) als Server-Playlist **{name}** gespeichert.",

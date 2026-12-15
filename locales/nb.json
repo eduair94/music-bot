@@ -462,7 +462,6 @@
       "description": "Lag en ny samling",
       "nameOption": "Navn på samlingen",
       "descriptionOption": "Beskrivelse av samlingen",
-      "limitReached": "Du har nådd maks antall samlinger (50).",
       "exists": "Det finnes allerede en samling som heter **{name}**.",
       "success": "✅ Samlingen **{name}** er laget!"
     },
@@ -833,8 +832,6 @@
     "description": "Stem på boten på botlister",
     "title": "🗳️ Stem på oss!",
     "message": "Stemmene dine hjelper oss å vokse og bli bedre! Stem på plattformene under:",
-    "rewards": "Belønninger for stemming",
-    "rewardsList": "• Premium-funksjoner i 12 timer\n• Eksklusivt stemmemerke\n• Høyere lydkvalitet",
     "footer": "Takk for støtten!",
     "body": "Stemmer hjelper flere servere å finne boten. Hver stemme på top.gg låser opp **24/7-modus** og **studiokvalitet** for deg i 12 timer.",
     "active": "Stemmefordelene dine er aktive i {time} til.",
@@ -1135,17 +1132,13 @@
       "premium": "Du har **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Lyd: {bitrate}kbps",
-      "audioFilters": "Lydfiltre",
-      "stay247": "24/7-modus",
       "free": "Du er på **Gratis**-nivået. Skaff deg premium på Patreon!"
     },
     "overview": {
       "title": "Premium-fordeler",
       "intro": "Founder er begrenset til {spots} plasser, og prisen er låst.",
       "freeName": "Gratis — {price}",
-      "freePerks": "128kbps-lyd\nKø, spillelister og sangtekster\nAI DJ-prøve: 3 forespørsler om dagen per server\nAlle kommandoer",
-      "founderName": "Founder / Betatester — {price}/måned",
-      "founderPerks": "256kbps-lyd\nAI DJ: 50 spillelister eller radioer om dagen per server, lengre AI-radio\nLydfiltre\n24/7-modus\nFounder-rolle og direkte support"
+      "founderName": "Founder / Betatester — {price}/måned"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon-fordeler",
       "intro": "Støtt oss på Patreon for å låse opp eksklusive fordeler!",
       "benefits": "Premium-fordeler",
-      "benefitsList": "• Høyere lydkvalitet\n• Lengre spillelister\n• Prioritert kø\n• Eksklusive kommandoer\n• Tidlig tilgang til nye funksjoner",
       "howToGet": "Slik får du Premium",
       "howToGetSteps": "1. Besøk [Patreon-siden]({patreon}) vår\n2. Velg et nivå som passer deg\n3. Koble til Discord under Patreon Settings → Connections\n4. Bruk `/patreon sync` for å aktivere fordelene",
       "troubleshooting": "Feilsøking",
@@ -1628,11 +1620,9 @@
       "updateError": "Feil ved oppdatering av innstillinger: {error}"
     },
     "feature": {
-      "audio_filters": "Lydfiltre",
       "stay_24_7": "24/7-modus",
       "max_quality": "Maksimal kvalitet",
       "priority_queue": "Prioritert kø",
-      "unlimited_playlists": "Ubegrensede spillelister",
       "longer_songs": "Ingen lengdegrense",
       "vote_features": "Stem på funksjoner",
       "founder_role": "Founder-rolle",
@@ -2179,7 +2169,6 @@
     "newNameOption": "Navn på den nye serverspillelisten",
     "needDj": "Bare DJ-er og serveradministratorer kan endre serverspillelistene.",
     "notFound": "Det finnes ingen serverspilleliste som heter **{name}**.",
-    "limitReached": "Denne serveren har nådd maks antall spillelister. Slett en først.",
     "exists": "En serverspilleliste som heter **{name}** finnes allerede.",
     "created": "Serverspillelisten **{name}** er opprettet. Legg til sanger med /playlists add eller /playlists save.",
     "saved": "Lagret køen ({count} sanger) som serverspillelisten **{name}**.",

@@ -16,6 +16,7 @@ import {
   type QuickSetupInput,
   type SettingsLike
 } from "../../shared/quickSetup";
+import { DEFAULT_MAX_QUEUE_SIZE } from "../../shared/queueLimits";
 
 const ROLE = "111111111111111111";
 const OLD_ROLE = "222222222222222222";
@@ -53,14 +54,14 @@ describe("preset definitions", () => {
     expect(PRESET_SETTINGS.friends).toEqual({
       autoplay: true,
       preventDuplicates: false,
-      maxQueueSize: 100,
+      maxQueueSize: DEFAULT_MAX_QUEUE_SIZE,
       maxSongDuration: 0,
       defaultVolume: 80,
       autoLeaveEmpty: true,
       autoLeaveTimeout: 300
     });
     expect(PRESET_SETTINGS.community).toMatchObject({ autoplay: false, preventDuplicates: true, maxQueueSize: 200, maxSongDuration: 600, defaultVolume: 70 });
-    expect(PRESET_SETTINGS.djs).toMatchObject({ autoplay: false, preventDuplicates: true, maxQueueSize: 100, maxSongDuration: 0, defaultVolume: 70 });
+    expect(PRESET_SETTINGS.djs).toMatchObject({ autoplay: false, preventDuplicates: true, maxQueueSize: DEFAULT_MAX_QUEUE_SIZE, maxSongDuration: 0, defaultVolume: 70 });
   });
 
   it("every preset yields a configuration that passes the strict validator", () => {

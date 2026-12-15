@@ -21,8 +21,10 @@ describe("premium upsell", () => {
     expect(row.components[0].url).toBe("https://www.patreon.com/c/u36360623");
   });
 
-  it("works for every gated feature", () => {
-    const playlists = JSON.stringify(premiumUpsell("unlimited_playlists").embeds.map((e) => e.toJSON()));
-    expect(playlists).toContain("Unlimited Playlists");
+  it("works for every gated feature, named as the code backs it", () => {
+    const playlists = JSON.stringify(premiumUpsell("more_playlists").embeds.map((e) => e.toJSON()));
+    expect(playlists).toContain("More Saved Playlists");
+    expect(playlists).not.toMatch(/unlimited/i);
+    expect(JSON.stringify(premiumUpsell("priority_queue").embeds.map((e) => e.toJSON()))).toContain("Priority Queue");
   });
 });

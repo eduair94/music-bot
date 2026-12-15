@@ -462,7 +462,6 @@
       "description": "建立新的收藏",
       "nameOption": "收藏的名稱",
       "descriptionOption": "收藏的說明",
-      "limitReached": "你的收藏數量已達上限（50 個）。",
       "exists": "已經有名為 **{name}** 的收藏了。",
       "success": "✅ 已建立收藏 **{name}**！"
     },
@@ -833,8 +832,6 @@
     "description": "在機器人列表網站上為機器人投票",
     "title": "🗳️ 幫我們投票！",
     "message": "你的投票能幫助我們成長與進步！請在下方平台投票：",
-    "rewards": "投票獎勵",
-    "rewardsList": "• 12 小時進階功能\n• 專屬投票者徽章\n• 更高的音質",
     "footer": "感謝你的支持！",
     "body": "投票能讓更多伺服器發現這個機器人。每次在 top.gg 投票，就能為你解鎖 12 小時的 **24/7 模式**和**錄音室音質**。",
     "active": "你的投票獎勵還有 {time} 有效。",
@@ -1135,17 +1132,13 @@
       "premium": "你擁有 **{tier}**！",
       "premiumTier": "Premium",
       "audio": "音質：{bitrate}kbps",
-      "audioFilters": "音訊濾鏡",
-      "stay247": "24/7 模式",
       "free": "你目前是**免費**方案。到 Patreon 取得 Premium 吧！"
     },
     "overview": {
       "title": "Premium 福利",
       "intro": "Founder 名額限 {spots} 位，價格永久鎖定。",
       "freeName": "免費 — {price}",
-      "freePerks": "128kbps 音質\n佇列、播放清單和歌詞\nAI DJ 試用：每個伺服器每天 3 次請求\n所有指令",
-      "founderName": "Founder／Beta 測試者 — {price}/月",
-      "founderPerks": "256kbps 音質\nAI DJ：每個伺服器每天 50 個播放清單或電台，AI 電台更長\n音效濾鏡\n24/7 模式\nFounder 身分組和專屬支援"
+      "founderName": "Founder／Beta 測試者 — {price}/月"
     }
   },
   "boost": {
@@ -1520,7 +1513,6 @@
       "title": "Patreon 福利",
       "intro": "在 Patreon 支持我們，解鎖專屬福利！",
       "benefits": "Premium 福利",
-      "benefitsList": "• 更高音質\n• 更長的播放清單\n• 優先佇列\n• 專屬指令\n• 搶先體驗新功能",
       "howToGet": "如何取得 Premium",
       "howToGetSteps": "1. 前往我們的 [Patreon 頁面]({patreon})\n2. 選擇適合你的方案\n3. 在 Patreon「設定 → 連結」中連結你的 Discord\n4. 使用 `/patreon sync` 啟用福利",
       "troubleshooting": "疑難排解",
@@ -1628,11 +1620,9 @@
       "updateError": "更新設定時發生錯誤：{error}"
     },
     "feature": {
-      "audio_filters": "音效濾鏡",
       "stay_24_7": "24/7 模式",
       "max_quality": "最高音質",
       "priority_queue": "優先佇列",
-      "unlimited_playlists": "無限播放清單",
       "longer_songs": "無長度限制",
       "vote_features": "投票決定新功能",
       "founder_role": "Founder 身分組",
@@ -2179,7 +2169,6 @@
     "newNameOption": "新伺服器播放清單的名稱",
     "needDj": "只有 DJ 和伺服器管理員可以修改伺服器播放清單。",
     "notFound": "找不到名為 **{name}** 的伺服器播放清單。",
-    "limitReached": "這個伺服器的播放清單數量已達上限，請先刪除一個。",
     "exists": "已經有名為 **{name}** 的伺服器播放清單了。",
     "created": "已建立伺服器播放清單 **{name}**。用 /playlists add 或 /playlists save 加入歌曲。",
     "saved": "已將佇列（{count} 首歌）儲存為伺服器播放清單 **{name}**。",

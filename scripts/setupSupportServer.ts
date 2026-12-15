@@ -651,7 +651,7 @@ async function main() {
         [
           "## 💎 Boost perks",
           "Boosting this server helps us grow and unlocks, for as long as your boost lasts:",
-          "• **Founder perks in Bypass, in every server you use it:** 24/7 mode, studio quality (320 kbps), no song-length limit and audio filters",
+          "• **Founder perks in Bypass, in every server you use it:** 24/7 mode, studio quality (256 kbps), priority queue, a 1,000-song queue, up to 500 saved playlists, no song-length limit and the AI DJ",
           `• **Priority tickets** in ${ch(ID.tickets)}`,
           `• The ${boosterMention} role, shown separately in the member list`,
           "• The private 💎 booster lounge",
@@ -709,7 +709,7 @@ async function main() {
           "Press 🎤 on the player, or `/lyrics` (also works in DMs if you install Bypass to your account).",
           "",
           "**Premium**",
-          "Founder is $3/month on Patreon: 24/7, studio quality and no song-length limit. Link your Discord in Patreon, then run `/premium link`. Boosting this server gives the same perks while the boost lasts.",
+          "Founder is $3/month on Patreon: 24/7, studio quality, priority queue and no song-length limit. Link your Discord in Patreon, then run `/premium link`. Boosting this server gives the same perks while the boost lasts.",
           "",
           `-# Still stuck? Open a post in ${ch(ID.help)} with what you ran, your server ID and the time it happened.`
         ].join("\n")

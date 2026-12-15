@@ -25,7 +25,7 @@ vi.mock("../../utils/audioSettings", () => ({
   getPlaybackSettings: vi.fn(async () => ({ quality: { bitrate: 128, qualityBadge: "128 kbps" }, identity: { displayName: "Bypass" } })),
   getQualityBadge: () => "badge"
 }));
-vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false) }));
+vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false), premiumFeaturesOf: vi.fn(async () => new Set()) }));
 vi.mock("../../services/spotify", () => ({ SpotifyService: { getInstance: () => spotify } }));
 
 import playCommand from "../../commands/play";
@@ -37,6 +37,7 @@ import { dispatchPlay } from "../../services/fleet/dispatcher";
 import { takeRefusal, takeRefusalQuery, takeWait } from "../../services/telemetry/events";
 import { memberJoinedVoice } from "../../services/voiceJoin";
 import { JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
+import { hasPremiumFeature, premiumFeaturesOf } from "../../utils/premiumCheck";
 
 const FILE = { name: "Demo.MP3", url: "https://cdn.discordapp.com/attachments/1/2/Demo.MP3", size: 3 * 1024 * 1024 };
 const PLAYLIST = "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M";
@@ -615,5 +616,100 @@ describe("/play_file", () => {
     expect(play).not.toHaveBeenCalled();
     expect(replyOf(interaction).content).toContain("30.00");
     expect(takeRefusal(interaction)).toBe("fileTooLarge");
+  });
+});
+
+describe("queue room and the Founder perks", () => {
+  const perks = vi.mocked(premiumFeaturesOf);
+  const founder = () => perks.mockImplementation(async (_user, features) => new Set(features.filter((f) => f === "priority_queue" || f === "bigger_queue")));
+  const liveQueue = (size: number) =>
+    ({ deleted: false, metadata: {}, tracks: { size }, size, channel: null, currentTrack: { id: "now" } }) as never;
+  afterEach(() => {
+    settings.maxQueueSize = 50;
+    perks.mockImplementation(async () => new Set());
+  });
+
+  it("reads the member's perks once per add", async () => {
+    founder();
+    await playCommand.execute(slash({ song: "bohemian rhapsody" }));
+    expect(perks).toHaveBeenCalledTimes(1);
+    expect(perks.mock.calls[0][1]).toEqual(expect.arrayContaining(["bigger_queue", "longer_songs", "priority_queue"]));
+    expect(hasPremiumFeature).not.toHaveBeenCalled();
+  });
+
+  it("asks the player to queue a Founder's song ahead of the plain ones", async () => {
+    founder();
+    await playCommand.execute(slash({ song: "bohemian rhapsody" }));
+    expect(play.mock.calls[0][5]).toMatchObject({ priority: true });
+  });
+
+  it("queues a member's song in the plain line without the perk", async () => {
+    await playCommand.execute(slash({ song: "bohemian rhapsody" }));
+    expect(play.mock.calls[0][5]).toMatchObject({ priority: false });
+  });
+
+  it("tells a member at a full queue how to make room: the admins' setting and the Founder limit", async () => {
+    settings.maxQueueSize = 500;
+    getQueue.mockReturnValue(liveQueue(500));
+    const interaction = slash({ song: "bohemian rhapsody" });
+
+    await playCommand.execute(interaction);
+
+    expect(play).not.toHaveBeenCalled();
+    const text = replyOf(interaction).content;
+    expect(text).toContain("The queue is full (500 songs).");
+    expect(text).toContain("`/settings queue`");
+    expect(text).toContain("up to 1000 songs");
+    expect(text).toContain("Founders can fill it to 1000 songs.");
+    expect(takeRefusal(interaction)).toBe("queueFull");
+  });
+
+  it("does not offer Founder room where admins set a short queue, nor a raise at the highest limit", async () => {
+    getQueue.mockReturnValue(liveQueue(50));
+    const short = slash({ song: "x" });
+    await playCommand.execute(short);
+    expect(replyOf(short).content).not.toContain("Founders");
+
+    settings.maxQueueSize = 1000;
+    getQueue.mockReturnValue(liveQueue(1000));
+    const highest = slash({ song: "x" });
+    await playCommand.execute(highest);
+    expect(replyOf(highest).content).not.toContain("/settings queue");
+  });
+
+  it("lets a Founder add past the server's default limit, up to the Founder one", async () => {
+    founder();
+    settings.maxQueueSize = 500;
+    getQueue.mockReturnValue(liveQueue(500));
+
+    await playCommand.execute(slash({ song: "bohemian rhapsody" }));
+
+    expect(play).toHaveBeenCalledTimes(1);
+    // The room left under 1000 is what a playlist may fill.
+    expect(play.mock.calls[0][4]).toBe(500);
+  });
+
+  it("says how much of a playlist fit when the queue filled up", async () => {
+    play.mockResolvedValue({
+      ...started(),
+      playlist: { title: "Big list", url: "https://youtube.com/playlist?list=x", thumbnail: null },
+      added: 3,
+      position: 48,
+      overflow: { total: 10 }
+    } as never);
+    const interaction = slash({ song: "https://youtube.com/playlist?list=x" });
+
+    await playCommand.execute(interaction);
+
+    expect(JSON.stringify(replyOf(interaction).components[0].toJSON())).toContain("Added 3 of 10 songs: the queue is full (50 songs).");
+  });
+
+  it("says the rest did not fit when the source did not say how many songs it had", async () => {
+    play.mockResolvedValue({ ...started(), playlist: { title: "Mix", url: "https://x", thumbnail: null }, added: 5, position: 2, overflow: { total: null } } as never);
+    const interaction = slash({ song: "https://open.spotify.com/playlist/1" });
+
+    await playCommand.execute(interaction);
+
+    expect(JSON.stringify(replyOf(interaction).components[0].toJSON())).toContain("Added 5 songs; the rest didn't fit: the queue is full (50 songs).");
   });
 });

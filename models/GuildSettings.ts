@@ -1,5 +1,6 @@
 import { Document, Schema, model } from "mongoose";
 import { NEW_SERVER_AUTOPLAY } from "../shared/newServerDefaults";
+import { DEFAULT_MAX_QUEUE_SIZE, MAX_QUEUE_SIZE_SETTING } from "../shared/queueLimits";
 import type { IGuildSettings as IGuildSettingsBase } from "../shared/types";
 
 /**
@@ -56,11 +57,11 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
       min: 0, 
       max: 100 
     },
-    maxQueueSize: { 
-      type: Number, 
-      default: 100, 
-      min: 1, 
-      max: 1000 
+    maxQueueSize: {
+      type: Number,
+      default: DEFAULT_MAX_QUEUE_SIZE,
+      min: 1,
+      max: MAX_QUEUE_SIZE_SETTING
     },
     maxSongDuration: { 
       type: Number, 
@@ -111,6 +112,14 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     autoplay: {
       type: Boolean,
       default: NEW_SERVER_AUTOPLAY
+    },
+    // Stored with every document since the queue limit default became 500
+    // (and on older ones once GuildSettingsService.migrateQueueLimit looked at
+    // them): from then on the document's maxQueueSize is a choice, never the
+    // old default.
+    queueLimitMigrated: {
+      type: Boolean,
+      default: true
     },
     stay247: {
       enabled: { type: Boolean, default: false },

@@ -562,25 +562,27 @@ export class PatreonService {
       };
     }
 
-    // Founder / Beta Tester tier features
+    // Founder / Beta Tester tier features. Audio filters are not here: /effects is free for everyone.
     const founderFeatures = [
-      "audio_filters",        // Audio filters (bass boost, nightcore, etc.)
       "stay_24_7",           // 24/7 mode - bot stays in channel
       "max_quality",         // Maximum audio quality
-      "priority_queue",      // Priority in queue
-      "unlimited_playlists", // Unlimited saved playlists
+      "priority_queue",      // Songs queue ahead of non-priority ones (utils/queueOrder)
+      "bigger_queue",        // Queue up to FOUNDER_MAX_QUEUE_SIZE songs (shared/queueLimits)
+      "more_playlists",      // More saved playlists (services/collection)
       "longer_songs",        // No song duration limit
       "ai_dj",               // AI playlists and AI radio (higher daily limit)
       "vote_features",       // Vote on new features
       "founder_role",        // Exclusive Founder role
       "direct_support",      // Direct support channel access
     ];
+    // Any other paid tier (none is sold today) gets the playback perks.
+    const otherPaidFeatures = ["stay_24_7", "max_quality", "priority_queue", "bigger_queue", "more_playlists"];
 
     return {
       isPremium: patron.isPremium,
       isFounder: patron.isFounder,
       tier: patron.tierTitle || null,
-      features: patron.isFounder ? founderFeatures : founderFeatures.slice(0, 5),
+      features: patron.isFounder ? founderFeatures : otherPaidFeatures,
     };
   }
 

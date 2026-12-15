@@ -29,6 +29,7 @@ import {
   type LegacySettingsLike,
   type PermissionConfig
 } from "./permissions";
+import { DEFAULT_MAX_QUEUE_SIZE, OLD_DEFAULT_MAX_QUEUE_SIZE } from "./queueLimits";
 
 // ---------------------------------------------------------------- types
 
@@ -83,7 +84,7 @@ export const PRESET_SETTINGS: Record<PresetId, PresetSettings> = {
   friends: {
     autoplay: true,
     preventDuplicates: false,
-    maxQueueSize: 100,
+    maxQueueSize: DEFAULT_MAX_QUEUE_SIZE,
     maxSongDuration: 0,
     defaultVolume: 80,
     autoLeaveEmpty: true,
@@ -101,7 +102,7 @@ export const PRESET_SETTINGS: Record<PresetId, PresetSettings> = {
   djs: {
     autoplay: false,
     preventDuplicates: true,
-    maxQueueSize: 100,
+    maxQueueSize: DEFAULT_MAX_QUEUE_SIZE,
     maxSongDuration: 0,
     defaultVolume: 70,
     autoLeaveEmpty: true,
@@ -117,7 +118,7 @@ export const PRESET_SETTINGS: Record<PresetId, PresetSettings> = {
  */
 const MODEL_DEFAULTS: Omit<PresetSettings, "autoplay"> = {
   preventDuplicates: false,
-  maxQueueSize: 100,
+  maxQueueSize: DEFAULT_MAX_QUEUE_SIZE,
   maxSongDuration: 0,
   defaultVolume: 80,
   autoLeaveEmpty: true,
@@ -256,7 +257,9 @@ export function isSetUp(current: SettingsLike): boolean {
   }
   return (Object.keys(MODEL_DEFAULTS) as (keyof typeof MODEL_DEFAULTS)[]).some((key) => {
     const value = current[key];
-    return value !== undefined && value !== null && value !== MODEL_DEFAULTS[key];
+    if (value === undefined || value === null || value === MODEL_DEFAULTS[key]) return false;
+    // A document stored before the default moved holds the old one until the bot migrates it.
+    return !(key === "maxQueueSize" && value === OLD_DEFAULT_MAX_QUEUE_SIZE);
   });
 }
 

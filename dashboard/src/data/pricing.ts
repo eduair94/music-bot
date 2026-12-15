@@ -14,6 +14,8 @@
  */
 
 import { FOUNDER_PRICE_USD, FOUNDER_SPOTS } from "../../../shared/links";
+import { FOUNDER_MAX_COLLECTIONS } from "../../../shared/collectionLimits";
+import { DEFAULT_MAX_QUEUE_SIZE, FOUNDER_MAX_QUEUE_SIZE, PRIORITY_SONGS_WAITING } from "../../../shared/queueLimits";
 import { LANGUAGE_COUNT, PATREON_URL } from "../lib/site";
 
 export type PricingTierId = "free" | "founder" | "studio";
@@ -48,6 +50,9 @@ const FEATURES = {
     mode247: "24/7 mode — bot stays in channel",
     quality: "Maximum audio quality (256kbps)",
     noLimit: "No song duration limit",
+    priorityQueue: `Priority queue — up to ${PRIORITY_SONGS_WAITING} of your songs play before other listeners' waiting songs`,
+    bigQueue: `Queue up to ${FOUNDER_MAX_QUEUE_SIZE.toLocaleString("en-US")} songs (on servers whose limit is ${DEFAULT_MAX_QUEUE_SIZE} or more)`,
+    playlists: `Up to ${FOUNDER_MAX_COLLECTIONS} saved playlists`,
     vote: "Vote on new features",
     role: "Exclusive Founder role",
     support: "Direct support channel",

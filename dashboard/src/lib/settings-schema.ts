@@ -1,4 +1,5 @@
 import { isSnowflake } from "../../../shared/permissions";
+import { MAX_QUEUE_SIZE_SETTING } from "../../../shared/queueLimits";
 
 /**
  * Validation for settings writes from the dashboard (PATCH /settings and the
@@ -69,7 +70,7 @@ export const SETTINGS_FIELDS: Readonly<Record<string, Validator>> = Object.freez
   adminRoleId: nullableId,
   defaultVolume: int(0, 100),
   maxVolume: int(1, 100),
-  maxQueueSize: int(1, 1000),
+  maxQueueSize: int(1, MAX_QUEUE_SIZE_SETTING),
   maxSongDuration: int(0, 86400),
   announceNowPlaying: bool,
   tips: bool,

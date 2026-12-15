@@ -10,6 +10,7 @@ import {
 } from "discord.js";
 import type { ICollection } from "../models/Collection";
 import { collectionService, MAX_COLLECTION_TRACKS } from "../services/collection";
+import { collectionLimitRefusal } from "../services/collectionLimits";
 import { loadCollection } from "../services/collectionPlayback";
 import { buildCollectionView } from "../services/collectionView";
 import { DatabaseService } from "../services/database";
@@ -153,7 +154,8 @@ export default {
 
     if (sub === "import") {
       const userId = interaction.user.id;
-      if (!(await collectionService.canCreateCollection(userId))) return interaction.editReply({ content: i18n.__("collections.create.limitReached") });
+      const full = await collectionLimitRefusal(userId, userId);
+      if (full) return interaction.editReply({ content: full });
       const name = truncate(interaction.options.getString("name")?.trim() || label, 100);
       if (await collectionService.getByName(userId, name)) {
         return interaction.editReply({ content: i18n.__mf("collections.import.exists", { name: safeText(name, 100) }), allowedMentions: NO_PINGS });

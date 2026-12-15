@@ -8,6 +8,7 @@ import {
   SlashCommandBuilder
 } from "discord.js";
 import { collectionService, MAX_COLLECTION_TRACKS, toCollectionTrack } from "../services/collection";
+import { collectionLimitRefusal } from "../services/collectionLimits";
 import { ImportError, resolvePlaylist } from "../services/collectionImport";
 import { loadCollection } from "../services/collectionPlayback";
 import { buildCollectionList, buildCollectionView } from "../services/collectionView";
@@ -188,7 +189,8 @@ async function handlePlay(interaction: Cached, owner: string) {
 
 async function handleCreate(interaction: Cached, owner: string) {
   const name = interaction.options.getString("name", true).trim();
-  if (!(await collectionService.canCreateCollection(owner))) return interaction.reply(ephemeral(i18n.__("playlists.limitReached")));
+  const full = await collectionLimitRefusal(owner, interaction.user.id);
+  if (full) return interaction.reply(ephemeral(full));
   if (await collectionService.getByName(owner, name)) {
     return interaction.reply(ephemeral(i18n.__mf("playlists.exists", { name: nameOf(name) })));
   }
@@ -203,7 +205,7 @@ async function handleSave(interaction: Cached, owner: string) {
   if (!queue || (!queue.currentTrack && queue.tracks.size === 0)) return interaction.reply(ephemeral(i18n.__("collections.save.noQueue")));
   const tracks = [queue.currentTrack, ...queue.tracks.toArray()].filter((t): t is Track => Boolean(t)).map(toCollectionTrack);
   const saved = await saveServerPlaylist(interaction.guild, interaction.user, name, tracks);
-  if (!saved.ok) return interaction.reply(ephemeral(i18n.__("playlists.limitReached")));
+  if (!saved.ok) return interaction.reply(ephemeral(saved.message));
   return interaction.reply({
     content: `💾 ${i18n.__mf("playlists.saved", { name: nameOf(name), count: saved.count })}`,
     allowedMentions: NO_PINGS
@@ -270,7 +272,8 @@ async function handleImport(interaction: Cached, owner: string) {
   const url = interaction.options.getString("url", true).trim();
   const requested = interaction.options.getString("name")?.trim() || null;
   if (!isHttpUrl(url)) return interaction.reply(ephemeral(`🔗 ${i18n.__("collections.import.invalidUrl")}`));
-  if (!(await collectionService.canCreateCollection(owner))) return interaction.reply(ephemeral(i18n.__("playlists.limitReached")));
+  const full = await collectionLimitRefusal(owner, interaction.user.id);
+  if (full) return interaction.reply(ephemeral(full));
   if (requested && (await collectionService.getByName(owner, requested))) {
     return interaction.reply(ephemeral(i18n.__mf("playlists.exists", { name: nameOf(requested) })));
   }
@@ -303,7 +306,8 @@ async function handleCopy(interaction: Cached, owner: string) {
   if (!playlist) return;
   const target = (interaction.options.getString("as")?.trim() || playlist.name).slice(0, 100);
   const userId = interaction.user.id;
-  if (!(await collectionService.canCreateCollection(userId))) return interaction.reply(ephemeral(i18n.__("collections.create.limitReached")));
+  const full = await collectionLimitRefusal(userId, userId);
+  if (full) return interaction.reply(ephemeral(full));
   if (await collectionService.getByName(userId, target)) {
     return interaction.reply(ephemeral(i18n.__mf("collections.create.exists", { name: nameOf(target) })));
   }

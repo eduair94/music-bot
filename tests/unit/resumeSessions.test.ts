@@ -354,6 +354,16 @@ describe("reviveSession", () => {
     expect(w.bot.rest.delete).toHaveBeenCalledTimes(1);
   });
 
+  it("puts a Founder's waiting priority song back with its place in the line", async () => {
+    const w = world();
+    const priority = { ...savedTrack("bbbbbbbbbbb"), priority: true as const };
+
+    expect(await reviveSession(w.bot, snapshot({ tracks: [priority] }), w.deps)).toBe("resumed");
+
+    const [restored] = w.queue.addTrack.mock.calls[0][0];
+    expect(restored.setMetadata).toHaveBeenCalledWith({ priority: true });
+  });
+
   it("leaves the pause to the moment the song starts, when there is audio to pause", async () => {
     const w = world();
 

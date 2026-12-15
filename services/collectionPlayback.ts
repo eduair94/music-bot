@@ -1,4 +1,4 @@
-import { GuildQueue, QueryType, Track } from "discord-player";
+import { QueryType, Track } from "discord-player";
 import {
   ContainerBuilder,
   GuildMember,
@@ -11,9 +11,19 @@ import type { ICollection } from "../models/Collection";
 import type { BusCollectionTrack } from "../shared/types";
 import { formatDuration, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
-import { dispatchAfterWait, PlayRejection, playRejectionMessage, runPlay } from "../utils/playFlow";
+import {
+  dispatchAfterWait,
+  EnqueueResult,
+  playErrorMessage,
+  PlayRejection,
+  playRejectionMessage,
+  queueFullNote,
+  queueRoomFor,
+  runPlay
+} from "../utils/playFlow";
 import { hasPremiumFeature } from "../utils/premiumCheck";
-import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "./discordPlayer";
+import { markPlacement, planFollowing } from "../utils/queueOrder";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
 import { noteRefusal } from "./telemetry/events";
 
@@ -99,27 +109,42 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
 }
 
 /**
- * Queue the songs after a collection's first one (already queued by the play
- * pipeline): right behind it when it was queued next into a running session,
- * else at the end. At most `room` songs. Returns how many were queued. Used
- * by the primary and by a fleet instance the collection was handed to.
+ * Queue the songs after a collection's first one (`first`, already queued by
+ * the play pipeline): right behind it while it waits in the queue (queued
+ * next, or ahead as a Founder's priority song), else at the end, with the
+ * same place in the line; a Founder's priority stops at 10 songs waiting
+ * (utils/queueOrder planFollowing) and the rest go in at the end. At most the
+ * room left under the member's queue limit. Used by the primary and by a fleet instance the collection was
+ * handed to.
  */
 export function queueCollectionRest(
-  queue: GuildQueue,
+  first: Pick<EnqueueResult, "queue" | "track" | "placement" | "queueCap">,
   tracks: BusCollectionTrack[],
-  requestedBy: User,
-  behindFirst: boolean,
-  room: number
-): number {
+  requestedBy: User
+): { queued: number; leftOut: number } {
+  const { queue } = first;
+  const room = Math.max(0, first.queueCap - queue.tracks.size);
   const rest = tracks
-    .slice(0, Math.max(0, room))
+    .slice(0, room)
     .map((t) => toQueueTrack(t, requestedBy))
     .filter((t): t is Track => t !== null);
-  if (rest.length === 0) return 0;
-  // The play pipeline put the first song at the front; the rest follow it in order.
-  if (behindFirst) rest.forEach((track, i) => queue.insertTrack(track, i + 1));
-  else queue.addTrack(rest);
-  return rest.length;
+  const leftOut = Math.max(0, tracks.length - room);
+  if (rest.length === 0) return { queued: 0, leftOut };
+  const waiting = queue.tracks.toArray();
+  const { marked, placement } = planFollowing(waiting, rest.length, first.placement, requestedBy.id);
+  const ahead = rest.slice(0, marked);
+  const behind = rest.slice(marked);
+  markPlacement(ahead, placement);
+  const at = waiting.indexOf(first.track);
+  if (at >= 0) ahead.forEach((track, i) => queue.insertTrack(track, at + 1 + i));
+  else if (ahead.length > 0) queue.addTrack(ahead);
+  if (behind.length > 0) queue.addTrack(behind);
+  return { queued: rest.length, leftOut };
+}
+
+/** The confirmation's line for a collection that did not all fit, or null. */
+export function collectionFullNote(added: number, leftOut: number, queueCap: number): string | null {
+  return leftOut > 0 ? queueFullNote({ added, overflow: { total: added + leftOut } }, queueCap) : null;
 }
 
 /** Songs to try before giving up on a collection whose first songs won't play. */
@@ -171,9 +196,11 @@ async function blockedReason(interaction: RepliableInteraction<"cached">): Promi
   if (!(await settingsService.isVoiceChannelAllowed(guild.id, voiceChannel.id))) {
     return refused("channelNotAllowed", `🚫 ${i18n.__("play.notAllowedChannel")}`);
   }
-  const settings = await settingsService.getSettings(guild.id);
-  if (live && live.tracks.size >= settings.maxQueueSize) {
-    return refused("queueFull", `📜 ${i18n.__mf("play.queueFull", { max: settings.maxQueueSize })}`);
+  try {
+    await queueRoomFor(interaction.user.id, guild.id, live);
+  } catch (error) {
+    if (error instanceof PlayError) return refused(error.code, playErrorMessage(error, ""));
+    throw error;
   }
   return null;
 }
@@ -241,12 +268,13 @@ export async function loadCollection(
   }
   if (!result) return;
 
-  const queue = result.queue;
-  const room = Math.max(0, settings.maxQueueSize - queue.tracks.size);
-  const added = 1 + queueCollectionRest(queue, playable.slice(index + 1), interaction.user, mode === "next" && wasActive, room);
-  const skipped = collection.tracks.length - added;
+  const { queued, leftOut } = queueCollectionRest(result, playable.slice(index + 1), interaction.user);
+  const added = 1 + queued;
+  const skipped = collection.tracks.length - added - leftOut;
   const lines = [i18n.__mf("collections.load.success", { name: safeText(collection.name, 80), count: added })];
   if (mode === "next" && wasActive) lines.push(`-# ${i18n.__("collections.load.queuedNext")}`);
+  const full = collectionFullNote(added, leftOut, result.queueCap);
+  if (full) lines.push(`-# 📜 ${full}`);
   if (skipped > 0) lines.push(`-# ${i18n.__mf("collections.load.skipped", { count: skipped })}`);
 
   const container = new ContainerBuilder().setAccentColor(ACCENT).addTextDisplayComponents((t) => t.setContent(lines.join("\n")));

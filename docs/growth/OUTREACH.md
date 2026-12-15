@@ -5,7 +5,7 @@ Ready-to-post copy for the channels (short-video scripts: [SHORTS.md](SHORTS.md)
 Before posting anywhere:
 
 - Read the community's self-promotion rules. Many Discord subreddits only allow bots in a weekly thread or not at all; a removed post costs more than it brings.
-- Keep every number current. The server count must match `/status` on the day you post (25 servers in Nov 2026). Never write "10k servers", "unlimited playlists", "priority queue" or "320 kbps" (PRODUCT.md, *Never claim*).
+- Keep every number current. The server count must match `/status` on the day you post (25 servers in Nov 2026). Never write "10k servers", "unlimited playlists", "320 kbps", or "priority queue" as anything but a Founder perk (PRODUCT.md, *Never claim*).
 - Post from your own account, answer every comment in the first few hours, and copy useful comments into `/feedback` so they land in `#feedback`.
 
 ## Reddit: "I built" post

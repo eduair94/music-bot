@@ -148,6 +148,10 @@
     "positionNext": "Plays next",
     "notAllowedChannel": "I'm not allowed to play in this voice channel.",
     "queueFull": "The queue is full ({max} songs).",
+    "queueFullRaise": "Admins can raise the limit (up to {max} songs) with {command}.",
+    "queueFullFounder": "Founders can fill it to {max} songs.",
+    "queueFullPartial": "Added {added} of {total} songs: the queue is full ({max} songs).",
+    "queueFullPartialRest": "Added {added} songs; the rest didn't fit: the queue is full ({max} songs).",
     "tooLong": "That song is longer than this server's limit ({max}).",
     "duplicate": "**{title}** is already in the queue.",
     "noResults": "Nothing found for {query}.",
@@ -489,7 +493,8 @@
       "description": "Create a new collection",
       "nameOption": "Name for the collection",
       "descriptionOption": "Description for the collection",
-      "limitReached": "You've reached the maximum number of collections (50).",
+      "limitReachedMax": "You've reached the maximum number of collections ({max}).",
+      "limitReachedFree": "You have {count} collections; without Founder you can keep up to {max}.",
       "exists": "A collection named **{name}** already exists.",
       "success": "✅ Created collection **{name}**!"
     },
@@ -586,7 +591,8 @@
       "success": "📥 Imported **{count}** tracks from {source} into **{name}**.",
       "skipped": "{count} skipped (over the {max}-track limit per collection, or not playable).",
       "spotifyCap": "Spotify only shares the first 100 songs of a playlist link."
-    }
+    },
+    "limitFounder": "Founders can save up to {max}."
   },
   "endtime": {
     "description": "Set the end position of the current track",
@@ -860,8 +866,6 @@
     "description": "Vote for the bot on bot lists",
     "title": "🗳️ Vote for Us!",
     "message": "Your votes help us grow and improve! Vote on the platforms below:",
-    "rewards": "Voting Rewards",
-    "rewardsList": "• Premium features for 12 hours\n• Exclusive voter badge\n• Higher audio quality",
     "footer": "Thank you for your support!",
     "body": "Voting helps more servers find the bot. Each vote on top.gg unlocks **24/7 mode** and **studio quality** for you for 12 hours.",
     "active": "Your vote perks are active for {time} more.",
@@ -1327,17 +1331,15 @@
       "premium": "You have **{tier}**!",
       "premiumTier": "Premium",
       "audio": "Audio: {bitrate}kbps",
-      "audioFilters": "Audio filters",
-      "stay247": "24/7 mode",
       "free": "You are on the **Free** tier. Get premium on Patreon!"
     },
     "overview": {
       "title": "Premium perks",
       "intro": "Founder is limited to {spots} spots and the price is locked in.",
       "freeName": "Free — {price}",
-      "freePerks": "128kbps audio\nQueue, playlists and lyrics\nAI DJ trial: 3 requests a day per server\nEvery command",
+      "freeList": "128kbps audio\nQueue up to {queue} songs\n{playlists} saved playlists, up to {songs} songs each\nAudio effects, lyrics, autoplay and radio\nAI DJ trial: 3 requests a day per server",
       "founderName": "Founder / Beta Tester — {price}/month",
-      "founderPerks": "256kbps audio\nAI DJ: 50 playlists or radios a day per server, longer AI radio\nAudio filters\n24/7 mode\nFounder role and direct support"
+      "founderList": "256kbps audio\n24/7 mode\nPriority queue: up to 10 of your songs at a time go ahead of other listeners' waiting songs\nQueue up to {queue} songs (on servers whose limit is {defaultQueue} or more)\nUp to {playlists} saved playlists, up to {songs} songs each\nNo song-length limit\nAI DJ: 50 playlists or radios a day per server, longer AI radio\nFounder role and direct support"
     }
   },
   "boost": {
@@ -1712,7 +1714,6 @@
       "title": "Patreon Benefits",
       "intro": "Support us on Patreon to unlock exclusive benefits!",
       "benefits": "Premium Benefits",
-      "benefitsList": "• Higher quality audio\n• Longer playlists\n• Priority queue\n• Exclusive commands\n• Early access to new features",
       "howToGet": "How to Get Premium",
       "howToGetSteps": "1. Visit our [Patreon page]({patreon})\n2. Choose a tier that suits you\n3. Link your Discord in Patreon Settings → Connections\n4. Use `/patreon sync` to activate benefits",
       "troubleshooting": "Troubleshooting",
@@ -1820,11 +1821,11 @@
       "updateError": "Error updating settings: {error}"
     },
     "feature": {
-      "audio_filters": "Audio Filters",
       "stay_24_7": "24/7 Mode",
       "max_quality": "Maximum Quality",
       "priority_queue": "Priority Queue",
-      "unlimited_playlists": "Unlimited Playlists",
+      "bigger_queue": "Bigger Queue",
+      "more_playlists": "More Saved Playlists",
       "longer_songs": "No Duration Limit",
       "vote_features": "Vote on Features",
       "founder_role": "Founder Role",
@@ -2371,7 +2372,8 @@
     "newNameOption": "Name for the new server playlist",
     "needDj": "Only DJs and server admins can change the server playlists.",
     "notFound": "There is no server playlist called **{name}**.",
-    "limitReached": "This server has reached the maximum number of playlists. Delete one first.",
+    "limitReachedMax": "This server has reached the maximum number of playlists ({max}). Delete one first.",
+    "limitReachedFree": "This server has {count} playlists; members without Founder can create up to {max}.",
     "exists": "A server playlist called **{name}** already exists.",
     "created": "Server playlist **{name}** created. Add songs with /playlists add or /playlists save.",
     "saved": "Saved the queue ({count} songs) as server playlist **{name}**.",
@@ -2768,5 +2770,8 @@
     "panelButton": "Vote next",
     "panelPick": "Picked by vote",
     "helpHint": "🗳️ Listening together? {command} lets your voice channel vote the next song"
+  },
+  "priorityQueue": {
+    "badge": "Priority"
   }
 }

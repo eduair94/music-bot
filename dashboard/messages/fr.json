@@ -2255,8 +2255,7 @@
           "description": "Lectures Spotify, auditeurs mensuels de l’artiste, BPM, tonalité, auteurs, producteurs et prochain concert pour n’importe quel morceau."
         },
         "premium": {
-          "title": "Fonctionnalités Premium",
-          "description": "Débloque un débit plus élevé, une identité personnalisée et des fonctionnalités exclusives grâce au soutien sur Patreon."
+          "title": "Fonctionnalités Premium"
         }
       }
     },

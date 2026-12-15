@@ -10,6 +10,7 @@ import { withTimeout } from "../growth/logic";
 import { listenersIn } from "../../utils/queue";
 import { PlayerPanelService } from "../playerPanel";
 import { buildSnapshot, PanelRef, resumePlan, ResumeSkip, ResumeSnapshot, SavedTrack, SessionState, skipReason } from "./logic";
+import { markPlacement } from "../../utils/queueOrder";
 
 /**
  * Sessions survive a restart. At shutdown every live queue is saved (song,
@@ -253,6 +254,7 @@ export async function reviveSession(client: Client, snapshot: ResumeSnapshot, de
       requestedBy
     );
     if (track && saved.autoplay) track.setMetadata(saved.aiRadio ? { autoplay: true, aiRadio: true } : { autoplay: true });
+    if (track) markPlacement([track], saved);
     return track;
   };
   const first = toTrack(plan.first);

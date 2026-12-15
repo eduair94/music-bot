@@ -250,6 +250,14 @@
         "title": "24/7 in your voice channel",
         "body": "Turn it on with /247. Bypass stays through the quiet stretches and comes back after a restart."
       },
+      "priorityQueue": {
+        "title": "Priority queue",
+        "body": "Up to 10 of your songs at a time play before other listeners' waiting songs, in the order you added them; the rest of a long playlist goes in at the end. /playnext still jumps to the front."
+      },
+      "biggerQueue": {
+        "title": "Room for more",
+        "body": "Fill a queue to 1,000 songs (on servers whose limit is 500 or more) and save up to 500 playlists, 1,000 songs each."
+      },
       "fullLength": {
         "title": "Full-length songs",
         "body": "When a server caps song length, the songs you queue still play to the end."

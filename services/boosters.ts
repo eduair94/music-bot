@@ -12,11 +12,11 @@ export const SUPPORT_GUILD_ID = process.env.SUPPORT_GUILD_ID || "145819926856440
 
 /** What a support-server booster gets. Same as Founder, minus the Patreon-only role. */
 export const BOOSTER_PERK_FEATURES = [
-  "audio_filters",
   "stay_24_7",
   "max_quality",
   "priority_queue",
-  "unlimited_playlists",
+  "bigger_queue",
+  "more_playlists",
   "longer_songs",
   "ai_dj",
   "direct_support"
