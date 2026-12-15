@@ -20,7 +20,10 @@ vi.mock("../../utils/permissions", () => ({
   isRequesterOf: () => false
 }));
 vi.mock("../../shared/permissions", async (original) => ({ ...(await original<object>()), isChannelAllowedForInstance: () => rules.instanceAllowed }));
-vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => rules.longer) }));
+vi.mock("../../utils/premiumCheck", () => ({
+  hasPremiumFeature: vi.fn(async () => rules.longer),
+  premiumFeaturesOf: vi.fn(async () => new Set(rules.longer ? ["longer_songs"] : []))
+}));
 vi.mock("../../services/linkBridge", async (original) => ({
   ...(await original<typeof import("../../services/linkBridge")>()),
   bridgeLink: async () => null
