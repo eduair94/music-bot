@@ -492,6 +492,22 @@ export class PlayerPanelService {
     });
   }
 
+  private readonly playOnChecks: Array<(queue: GuildQueue) => boolean> = [];
+
+  /**
+   * Something that plays on after the queue runs out (a vote about to start
+   * its winner): while `check` says so, the panel stays as it is rather than
+   * turning into the "queue ended" summary.
+   */
+  public playOnWhen(check: (queue: GuildQueue) => boolean): void {
+    this.playOnChecks.push(check);
+  }
+
+  /** Whether something will play on in a queue that just ran out. */
+  public willPlayOn(queue: GuildQueue): boolean {
+    return this.playOnChecks.some((check) => check(queue));
+  }
+
   /** Wire the panel to player events. Call once after the player exists. */
   public attach(): void {
     const player = DiscordPlayerService.getInstance().getPlayer();
@@ -509,7 +525,7 @@ export class PlayerPanelService {
     player.events.on("audioTrackRemove", (queue) => this.refresh(queue));
     player.events.on("emptyQueue", (queue) => {
       // Between guess-the-song rounds the queue runs dry on purpose.
-      if (isGuessGameQueue(queue)) return;
+      if (isGuessGameQueue(queue) || this.willPlayOn(queue)) return;
       const metadata = (queue.metadata || {}) as QueueMetadata;
       if (metadata.autoplay) {
         // The prefetch missed (lookup failed or the song was skipped early): try once more.

@@ -786,8 +786,28 @@ export class DiscordPlayerService {
     this.recordStopped(queue, "stopped");
     if (metadata && current) metadata.endedEarly = current;
     queue.setRepeatMode(QueueRepeatMode.OFF);
+    // Told first: the player reports the emptied queue as "ran out" (emptyQueue), not as stopped.
+    for (const listener of this.musicStopListeners) {
+      try {
+        listener(queue);
+      } catch (error) {
+        console.error("[DiscordPlayer] Stop listener failed:", error);
+      }
+    }
     queue.node.stop();
     endDroppedSong(queue, current);
+  }
+
+  private readonly musicStopListeners = new Set<(queue: GuildQueue) => void>();
+
+  /**
+   * Hear of every `stopMusic` (Stop on a 24/7 server, a game taking the
+   * player) before the queue is emptied: the player then reports the queue
+   * as having run out, which is not the same thing to anything that would
+   * carry on playing after the last song.
+   */
+  public onMusicStop(listener: (queue: GuildQueue) => void): void {
+    this.musicStopListeners.add(listener);
   }
 
   /**

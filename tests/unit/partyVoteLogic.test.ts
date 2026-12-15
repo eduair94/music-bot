@@ -108,7 +108,7 @@ describe("pickWinner", () => {
 });
 
 describe("partyShouldOpen", () => {
-  const on = { enabled: true, listeners: 2, guessGame: false, resumed: false, roundOpen: false };
+  const on = { enabled: true, listeners: 2, guessGame: false, resumed: false, roundOpen: false, looping: false };
 
   it("opens a vote for each song while two or more people listen", () => {
     expect(partyShouldOpen(on)).toBe(true);
@@ -120,5 +120,9 @@ describe("partyShouldOpen", () => {
     expect(partyShouldOpen({ ...on, guessGame: true })).toBe(false);
     expect(partyShouldOpen({ ...on, resumed: true })).toBe(false);
     expect(partyShouldOpen({ ...on, roundOpen: true })).toBe(false);
+  });
+
+  it("stays quiet while the song loops: there is no next song to vote on", () => {
+    expect(partyShouldOpen({ ...on, looping: true })).toBe(false);
   });
 });

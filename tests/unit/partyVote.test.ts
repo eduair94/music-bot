@@ -1,3 +1,4 @@
+import { Collection } from "discord.js";
 import { EventEmitter } from "events";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -9,14 +10,18 @@ vi.mock("../../utils/permissions", async (original) => ({
   voteDenial: vi.fn(async () => null)
 }));
 vi.mock("../../services/expiringPosts", () => ({ scheduleDelete: vi.fn(async () => undefined) }));
+vi.mock("../../utils/playFlow", async (original) => ({
+  ...(await original<typeof import("../../utils/playFlow")>()),
+  findSongFor: vi.fn()
+}));
 vi.mock("../../services/autoplay", async (original) => ({
   ...(await original<typeof import("../../services/autoplay")>()),
   findRelatedTracks: vi.fn(async () => []),
   ensureAutoplayNext: vi.fn(async () => null)
 }));
 
-import { findRelatedTracks } from "../../services/autoplay";
-import { DiscordPlayerService } from "../../services/discordPlayer";
+import { ensureAutoplayNext, findRelatedTracks } from "../../services/autoplay";
+import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
 import { scheduleDelete } from "../../services/expiringPosts";
 import { GuildSettingsService } from "../../services/guildSettings";
 import {
@@ -32,6 +37,7 @@ import { CLOSE_BEFORE_END_MS } from "../../services/partyVoteLogic";
 import { PlayerPanelService } from "../../services/playerPanel";
 import { getComponentHandler } from "../../structs/componentRouter";
 import { voteDenial } from "../../utils/permissions";
+import { findSongFor } from "../../utils/playFlow";
 
 // ------------------------------------------------------------------ fakes
 
@@ -91,11 +97,15 @@ function fakeQueue({ current = song("Playing"), queued = [song("Next A"), song("
   const list = [...queued];
   const queue: any = {
     guild: { id: "g1", name: "Server" },
-    channel: { id: "voice-1", members: new Map(listeners.map((id) => [id, { id, user: { id, bot: false } }])) },
+    channel: { id: "voice-1", members: new Collection(listeners.map((id) => [id, { id, user: { id, bot: false } }])) },
     metadata: { channel: textChannel },
     deleted: false,
     currentTrack: current,
     paused: false,
+    repeatMode: 0,
+    setRepeatMode: vi.fn((mode: number) => {
+      queue.repeatMode = mode;
+    }),
     position: positionMs,
     tracks: {
       toArray: () => list,
@@ -108,8 +118,15 @@ function fakeQueue({ current = song("Playing"), queued = [song("Next A"), song("
       getTimestamp: () => ({ current: { value: queue.position } }),
       isPaused: () => queue.paused,
       isPlaying: () => Boolean(queue.currentTrack),
+      isIdle: () => !queue.currentTrack,
       play: vi.fn(async () => {
         queue.currentTrack = list.shift() ?? null;
+      }),
+      // As the player does: the queue empties and reports itself empty.
+      stop: vi.fn(() => {
+        list.length = 0;
+        queue.currentTrack = null;
+        events.emit("emptyQueue", queue);
       })
     },
     moveTrack: vi.fn((from: number, to: number) => {
@@ -202,6 +219,8 @@ beforeEach(() => {
   for (const key of Object.keys(settings)) delete settings[key];
   posted.length = 0;
   vi.mocked(findRelatedTracks).mockReset().mockResolvedValue([]);
+  vi.mocked(ensureAutoplayNext).mockReset().mockResolvedValue(null);
+  vi.mocked(findSongFor).mockReset();
   vi.mocked(voteDenial).mockReset().mockResolvedValue(null);
   vi.mocked(scheduleDelete).mockClear();
   channelFor.mockResolvedValue(textChannel as never);
@@ -280,6 +299,101 @@ describe("opening a vote", () => {
     settings.partyLiveSeconds = 45;
     const { round: shorter } = await open(fakeQueue({ current: song("Radio", 0) }));
     expect(shorter.closesAt - Date.now()).toBe(45_000);
+  });
+
+  it("closes 20 s before the end of the song as it is when the ballot goes up, not when it was asked for", async () => {
+    const queue = fakeQueue({ queued: [song("Only next")] });
+    // The related-songs lookup takes 5 s, while the song plays on.
+    vi.mocked(findRelatedTracks).mockImplementation(
+      () =>
+        new Promise((resolve) =>
+          setTimeout(() => {
+            queue.position += 5_000;
+            resolve([song("Related 1")]);
+          }, 5_000)
+        )
+    );
+    const asking = voteFromInteraction(command(), queue, null, "command");
+    await vi.advanceTimersByTimeAsync(5_000);
+    await asking;
+
+    const round = openRound("g1")!;
+    expect(round.closesAt - Date.now()).toBe(queue.currentTrack.durationMS - queue.position - CLOSE_BEFORE_END_MS);
+  });
+
+  it("says so when the song ended while the ballot was put together", async () => {
+    const queue = fakeQueue();
+    vi.mocked(findSongFor).mockImplementation(async () => {
+      queue.currentTrack = null;
+      return song("Wanted");
+    });
+    const interaction = command();
+
+    await voteFromInteraction(interaction, queue, "wanted", "command");
+
+    expect(openRound("g1")).toBeNull();
+    expect(interaction.followUp).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("song ended"), flags: 64 }));
+  });
+
+  it("does not open on the next song when the one it was asked on was skipped meanwhile", async () => {
+    const queue = fakeQueue();
+    const next = song("Skipped to");
+    vi.mocked(findSongFor).mockImplementation(async () => {
+      queue.currentTrack = next;
+      return song("Wanted");
+    });
+    const interaction = command();
+
+    await voteFromInteraction(interaction, queue, "wanted", "command");
+
+    expect(openRound("g1")).toBeNull();
+    expect(interaction.followUp).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("song ended") }));
+  });
+
+  it("lets one of two members asking at once open the vote, and tells the other it is on its way", async () => {
+    const queue = fakeQueue();
+    const first = command(member("u1"));
+    const second = command(member("u2"));
+
+    await Promise.all([voteFromInteraction(first, queue, null, "command"), voteFromInteraction(second, queue, null, "command")]);
+
+    expect(openRound("g1")).not.toBeNull();
+    expect(second.reply).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("being set up") }));
+  });
+
+  it("refuses while the song is on repeat: there is no next song", async () => {
+    const queue = fakeQueue();
+    queue.repeatMode = 1; // QueueRepeatMode.TRACK
+    const interaction = command();
+
+    await voteFromInteraction(interaction, queue, null, "command");
+
+    expect(openRound("g1")).toBeNull();
+    expect(interaction.reply).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("repeat"), flags: 64 }));
+  });
+
+  it("counts the song autoplay lines up for an empty queue as queued, not as a related song to add again", async () => {
+    const queue = fakeQueue({ queued: [] });
+    const lined = song("Autoplay pick");
+    vi.mocked(ensureAutoplayNext).mockImplementation(async () => {
+      queue.list.push(lined);
+      return lined;
+    });
+    vi.mocked(findRelatedTracks).mockResolvedValue([song("Related 1"), song("Related 2")]);
+
+    const { round } = await open(queue);
+
+    expect(round.candidates[0]).toMatchObject({ track: lined, source: "queue" });
+    expect(findRelatedTracks).toHaveBeenCalledWith(queue, queue.currentTrack, 3);
+  });
+
+  it("labels a song with no title by its number only", async () => {
+    const queue = fakeQueue({ queued: [song("", 200_000, { author: "" }), song("Next B")] });
+    const { interaction } = await open(queue);
+
+    const row = lastPayload(interaction.card).components[0].toJSON().components.find((c: any) => c.type === 1);
+    expect(row.components[0].label).toBeUndefined();
+    expect(row.components[0].emoji).toBeDefined();
   });
 
   it("points to the vote already open instead of opening a second one", async () => {
@@ -454,6 +568,60 @@ describe("closing", () => {
     expect(queue.node.play).toHaveBeenCalled();
   });
 
+  it("plays a winning related song that is already queued from where it is, not a second time", async () => {
+    const related = song("Related 1");
+    vi.mocked(findRelatedTracks).mockResolvedValue([related, song("Related 2")]);
+    const queue = fakeQueue({ queued: [song("Only next")] });
+    const { round } = await open(queue);
+    await press(round, 1);
+    // Autoplay, or someone's /play, queued the same video meanwhile (another Track object).
+    queue.list.push({ ...related, id: "copy" });
+
+    queue.position += closeIn(queue);
+    await vi.advanceTimersByTimeAsync(180_000);
+
+    expect(queue.insertTrack).not.toHaveBeenCalled();
+    expect(queue.moveTrack).toHaveBeenCalledWith(1, 0);
+  });
+
+  it("does not add a winner that is the song playing now", async () => {
+    const queue = fakeQueue({ queued: [song("Only next")] });
+    vi.mocked(findRelatedTracks).mockResolvedValue([{ ...queue.currentTrack, id: "same-video" }, song("Related 2")]);
+    const { round } = await open(queue);
+
+    expect(round.candidates.map((c: any) => c.track.id)).not.toContain("same-video");
+  });
+
+  it("a Stop that keeps the bot in voice (24/7) cancels the vote and starts nothing", async () => {
+    const related = song("Related 1");
+    vi.mocked(findRelatedTracks).mockResolvedValue([related, song("Related 2")]);
+    const queue = fakeQueue({ queued: [song("Only next")] });
+    const { interaction, round } = await open(queue);
+    await press(round, 1);
+
+    DiscordPlayerService.getInstance().stopMusic(queue);
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(openRound("g1")).toBeNull();
+    expect(queue.insertTrack).not.toHaveBeenCalled();
+    expect(queue.node.play).not.toHaveBeenCalled();
+    expect(textOf(lastPayload(interaction.card))).toContain("The music stopped");
+  });
+
+  it("holds the panel's ended card when the vote is about to start its winner", async () => {
+    const extra = song("Related 1");
+    vi.mocked(findRelatedTracks).mockResolvedValue([extra]);
+    const queue = fakeQueue({ queued: [song("Only next")] });
+    const { round } = await open(queue);
+    expect(panel.willPlayOn(queue)).toBe(false);
+
+    await press(round, 1);
+    queue.list.length = 0;
+    queue.currentTrack = null;
+
+    expect(panel.willPlayOn(queue)).toBe(true);
+  });
+
   it("cancels when the music stops or the bot leaves", async () => {
     const queue = fakeQueue();
     const { interaction } = await open(queue);
@@ -481,13 +649,11 @@ describe("closing", () => {
 });
 
 describe("nominations", () => {
-  const search = vi.spyOn(DiscordPlayerService.getInstance(), "search");
-
   it("puts a searched song on the open ballot, with the nominator's vote", async () => {
     const queue = fakeQueue();
     const { interaction: opener, round } = await open(queue);
     const wanted = song("Wanted");
-    search.mockResolvedValueOnce({ tracks: [wanted] } as never);
+    vi.mocked(findSongFor).mockResolvedValueOnce(wanted);
     const nominator = command(member("u2"));
 
     await voteFromInteraction(nominator, queue, "wanted song", "command");
@@ -498,6 +664,31 @@ describe("nominations", () => {
     expect(round.votes.get("u2")).toBe(3);
     expect(textOf(lastPayload(opener.card))).toContain("Wanted");
     expect(nominator.editReply).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("on the ballot") }));
+  });
+
+  it("holds a nomination to the rules of /play (here: the queue is full)", async () => {
+    const queue = fakeQueue();
+    await open(queue);
+    vi.mocked(findSongFor).mockRejectedValueOnce(new PlayError("queueFull", { max: 5 }));
+    const nominator = command(member("u2"));
+
+    await voteFromInteraction(nominator, queue, "wanted song", "command");
+
+    expect(findSongFor).toHaveBeenCalledWith(nominator.member, queue, "wanted song");
+    expect(openRound("g1")!.candidates).toHaveLength(3);
+    expect(nominator.editReply).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringMatching(/full/i) }));
+  });
+
+  it("refuses the song that is playing now", async () => {
+    const queue = fakeQueue();
+    await open(queue);
+    vi.mocked(findSongFor).mockResolvedValueOnce({ ...queue.currentTrack, id: "other-object" });
+    const nominator = command(member("u2"));
+
+    await voteFromInteraction(nominator, queue, "this one", "command");
+
+    expect(openRound("g1")!.candidates).toHaveLength(3);
+    expect(nominator.editReply).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("playing now") }));
   });
 
   it("refuses a fifth song", async () => {
@@ -538,6 +729,17 @@ describe("party mode", () => {
     const crowd = fakeQueue();
     events.emit("playerStart", crowd, crowd.currentTrack);
     await vi.advanceTimersByTimeAsync(0);
+    expect(openRound("g1")).toBeNull();
+  });
+
+  it("stays quiet while the song loops", async () => {
+    settings.partyMode = true;
+    const queue = fakeQueue();
+    queue.repeatMode = 1;
+
+    events.emit("playerStart", queue, queue.currentTrack);
+    await vi.advanceTimersByTimeAsync(0);
+
     expect(openRound("g1")).toBeNull();
   });
 

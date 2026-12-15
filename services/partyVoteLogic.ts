@@ -85,7 +85,14 @@ export function pickWinner(counts: number[], available: boolean[]): number | nul
   return best;
 }
 
-/** Whether party mode opens a round for the song that just started. */
-export function partyShouldOpen(state: { enabled: boolean; listeners: number; guessGame: boolean; resumed: boolean; roundOpen: boolean }): boolean {
-  return state.enabled && !state.guessGame && !state.resumed && !state.roundOpen && state.listeners >= PARTY_MIN_LISTENERS;
+/** Whether party mode opens a round for the song that just started. A looping song has no next song to vote on. */
+export function partyShouldOpen(state: {
+  enabled: boolean;
+  listeners: number;
+  guessGame: boolean;
+  resumed: boolean;
+  roundOpen: boolean;
+  looping: boolean;
+}): boolean {
+  return state.enabled && !state.guessGame && !state.resumed && !state.roundOpen && !state.looping && state.listeners >= PARTY_MIN_LISTENERS;
 }

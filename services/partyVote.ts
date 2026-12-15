@@ -1,5 +1,5 @@
 import { randomBytes } from "crypto";
-import { GuildQueue, QueryType, Track } from "discord-player";
+import { GuildQueue, QueueRepeatMode, Track } from "discord-player";
 import {
   ButtonBuilder,
   ButtonInteraction,
@@ -16,11 +16,12 @@ import { isButton, registerComponentHandler } from "../structs/componentRouter";
 import { formatDuration, isHttpUrl, linkLabel, safeText, truncate } from "../utils/format";
 import { localeForGuild } from "../utils/guildLocale";
 import { BotLocale, i18n, runWithLocale } from "../utils/i18n";
-import { canUse, denialMessage, voteDenial } from "../utils/permissions";
-import { playErrorMessage } from "../utils/playFlow";
+import { voteDenial } from "../utils/permissions";
+import { findSongFor, playErrorMessage, PlayRejection, playRejectionMessage } from "../utils/playFlow";
+import { listenersIn } from "../utils/queue";
 import { serverRuleMessage } from "../utils/serverRules";
 import { ensureAutoplayNext, findRelatedTracks } from "./autoplay";
-import { DiscordPlayerService, hasSongOn, isGuessGameQueue, isResumedStart, PlayError } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue, isResumedStart } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
 import { withTimeout } from "./growth/logic";
 import { GuildSettingsService } from "./guildSettings";
@@ -73,7 +74,7 @@ const BAR_WIDTH = 8;
 
 export type RoundSource = "command" | "panel" | "party" | "fleet";
 type CandidateSource = "queue" | "related" | "nominated";
-type CancelReason = "stopped" | "partyOff" | "restart";
+type CancelReason = "stopped" | "partyOff" | "restart" | "songEnded";
 
 interface Candidate {
   track: Track;
@@ -113,14 +114,13 @@ export function openRound(guildId: string): Round | null {
 
 // ---------------------------------------------------------------- render
 
-function humans(queue: GuildQueue): GuildMember[] {
-  const channel = queue.channel;
-  return channel ? [...channel.members.values()].filter((m) => !m.user.bot) : [];
-}
-
+/** Whether a member is still in the queue's voice channel (people only). */
 function isListening(queue: GuildQueue): (userId: string) => boolean {
-  const ids = new Set(humans(queue).map((m) => m.id));
-  return (userId) => ids.has(userId);
+  const members = queue.channel?.members;
+  return (userId) => {
+    const member = members?.get(userId);
+    return Boolean(member && !member.user.bot);
+  };
 }
 
 /** `▰▰▰▱▱▱▱▱`: the candidate's share of the votes. */
@@ -149,17 +149,19 @@ function candidateLines(round: Round, counts: number[], winner: number | null = 
 }
 
 function ballotButtons(round: Round): ButtonBuilder[] {
-  return round.candidates.map((candidate, i) =>
-    new ButtonBuilder()
+  return round.candidates.map((candidate, i) => {
+    const button = new ButtonBuilder()
       .setCustomId(`party:${round.id}:${i}`)
       .setEmoji(NUMBER_EMOJI[i] ?? "🎵")
-      .setLabel(truncate(displayName(candidate.track), 80))
-      .setStyle(ButtonStyle.Secondary)
-  );
+      .setStyle(ButtonStyle.Secondary);
+    // Discord refuses an empty label: a song with no name goes by its number.
+    const name = displayName(candidate.track);
+    return name ? button.setLabel(truncate(name, 80)) : button;
+  });
 }
 
 function displayName(track: Track): string {
-  return track.author ? `${track.title} — ${track.author}` : track.title;
+  return [track.title?.trim(), track.author?.trim()].filter(Boolean).join(" — ");
 }
 
 /** The open ballot, in the server's language. */
@@ -178,7 +180,7 @@ export function renderOpen(round: Round): ContainerBuilder {
       .addTextDisplayComponents((t) =>
         t.setContent(
           [
-            `-# ${i18n.__mf("party.status", { votes: voted, listeners: humans(round.queue).length, time: `<t:${Math.ceil(round.closesAt / 1000)}:R>` })}`,
+            `-# ${i18n.__mf("party.status", { votes: voted, listeners: listenersIn(round.queue.channel), time: `<t:${Math.ceil(round.closesAt / 1000)}:R>` })}`,
             `-# ${i18n.__mf("party.rules", { channel: channelId ? `<#${channelId}>` : "🔊" })}${room}`
           ].join("\n")
         )
@@ -204,7 +206,7 @@ export function renderResult(round: Round, outcome: Outcome, counts: number[]): 
       .addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small))
       .addTextDisplayComponents((t) =>
         t.setContent(
-          [...candidateLines(round, counts, winner), `-# ${i18n.__mf("party.statusClosed", { votes: voted, listeners: humans(round.queue).length })}`].join("\n")
+          [...candidateLines(round, counts, winner), `-# ${i18n.__mf("party.statusClosed", { votes: voted, listeners: listenersIn(round.queue.channel) })}`].join("\n")
         )
       );
   });
@@ -238,18 +240,18 @@ function sameSong(a: Track, b: Track): boolean {
  * playing when the queue is short, then the nominee (if any). Never throws.
  */
 export async function gatherCandidates(queue: GuildQueue, nominee: Candidate | null): Promise<Candidate[]> {
-  const queued: Candidate[] = queue.tracks
-    .toArray()
-    .slice(0, FILLED_CANDIDATES)
-    .map((track) => ({ track, source: "queue" as const }));
+  const queuedTracks = queue.tracks.toArray();
+  const queued: Candidate[] = queuedTracks.slice(0, FILLED_CANDIDATES).map((track) => ({ track, source: "queue" as const }));
   const missing = FILLED_CANDIDATES - queued.length;
   let related: Candidate[] = [];
   const seed = queue.currentTrack;
   if (missing > 0 && seed) {
     // One spare in case the nominee is among them.
     const found = await withTimeout(findRelatedTracks(queue, seed, missing + 1), RELATED_TIMEOUT_MS, [] as Track[]);
+    // Never a song that plays now or is queued already: a win would play it twice.
+    const taken = [seed, ...queuedTracks, ...(nominee ? [nominee.track] : [])];
     related = found
-      .filter((track) => !nominee || !sameSong(track, nominee.track))
+      .filter((track) => !taken.some((other) => sameSong(track, other)))
       .slice(0, missing)
       .map((track) => ({ track, source: "related" as const }));
   }
@@ -264,17 +266,15 @@ export async function gatherCandidates(queue: GuildQueue, nominee: Candidate | n
  * Resolves with the candidate, or the refusal to tell them.
  */
 async function resolveNominee(queue: GuildQueue, member: GuildMember, query: string): Promise<Candidate | string> {
-  const verdict = await canUse(member, "play");
-  if (!verdict.ok) return denialMessage(verdict);
-  const isUrl = /^https?:\/\//i.test(query);
-  const result = await DiscordPlayerService.getInstance()
-    .search(query, { requestedBy: member.user, searchEngine: isUrl ? QueryType.AUTO : QueryType.YOUTUBE_SEARCH })
-    .catch(() => null);
-  const track = result?.tracks[0];
-  if (!track) return playErrorMessage(new PlayError("noResults"), query);
-  const settings = await withTimeout(GuildSettingsService.getInstance().getSettings(queue.guild.id), SETTINGS_TIMEOUT_MS, null);
-  const maxMs = (settings?.maxSongDuration ?? 0) * 1000;
-  if (maxMs > 0 && track.durationMS > maxMs) return playErrorMessage(new PlayError("tooLong", { max: maxMs }), query);
+  let track: Track;
+  try {
+    track = await findSongFor(member, queue, query);
+  } catch (error) {
+    return error instanceof PlayRejection ? playRejectionMessage(error, query) : playErrorMessage(error, query);
+  }
+  if (queue.currentTrack && sameSong(track, queue.currentTrack)) {
+    return `🎶 ${i18n.__mf("party.isPlaying", { title: `**${safeText(track.title, 80)}**` })}`;
+  }
   return { track, source: "nominated", nominatedBy: member.id };
 }
 
@@ -284,18 +284,29 @@ function positionMs(queue: GuildQueue): number {
   return queue.node.getTimestamp()?.current.value ?? 0;
 }
 
-/** The server's live-stream vote time (unset: the default). */
-async function liveSecondsFor(guildId: string): Promise<number> {
-  const settings = await withTimeout(GuildSettingsService.getInstance().getSettings(guildId), SETTINGS_TIMEOUT_MS, null);
-  return clampLiveSeconds(settings?.partyLiveSeconds);
+/** The server's settings, or null when the database is slow or down: a vote never waits on them. */
+function settingsOf(guildId: string) {
+  return withTimeout(GuildSettingsService.getInstance().getSettings(guildId), SETTINGS_TIMEOUT_MS, null);
 }
 
-/** How long a round opened now on the queue's song would stay open; null when too late. */
-async function lengthNow(queue: GuildQueue): Promise<number | null> {
+/** The server's live-stream vote time (unset: the default). */
+async function liveSecondsFor(guildId: string): Promise<number> {
+  return clampLiveSeconds((await settingsOf(guildId))?.partyLiveSeconds);
+}
+
+/** How long a round opened now on the queue's song would stay open; null when too late (or nothing plays). */
+function lengthNow(queue: GuildQueue, liveSeconds: number): number | null {
   const track = queue.currentTrack;
   if (!track) return null;
-  return roundLengthMs({ durationMs: track.durationMS, positionMs: positionMs(queue), liveSeconds: await liveSecondsFor(queue.guild.id) });
+  return roundLengthMs({ durationMs: track.durationMS, positionMs: positionMs(queue), liveSeconds });
 }
+
+/** The song autoplay lines up for an empty queue, so the ballot counts it as queued (shared lookup, never waited on for long). */
+function autoplayLinedUp(queue: GuildQueue): Promise<unknown> {
+  return withTimeout(ensureAutoplayNext(queue), RELATED_TIMEOUT_MS, null);
+}
+
+const isLooping = (queue: GuildQueue) => queue.repeatMode === QueueRepeatMode.TRACK;
 
 function arm(round: Round, ms: number): void {
   if (round.timer) clearTimeout(round.timer);
@@ -313,32 +324,47 @@ function forget(round: Round): void {
 
 type Poster = (card: { components: ContainerBuilder[]; flags: number; allowedMentions: typeof NO_MENTIONS }) => Promise<Message | null>;
 
+/** Why a ballot did not go up: the song it was for ended, it is about to, or the card could not be posted. */
+type StartFailure = "songEnded" | "tooLate" | "postFailed";
+
+const START_FAILURE: Record<StartFailure, () => string> = {
+  songEnded: () => `⏹️ ${i18n.__("party.songEnded")}`,
+  tooLate: () => `⏱️ ${i18n.__("party.tooLate")}`,
+  postFailed: () => `⚠️ ${i18n.__("party.postFailed")}`
+};
+
 /**
- * Put the ballot up and start the clock. `post` sends the card (an answer
- * to the command or button, or a message in the queue's channel) and
- * resolves with it; without a card there is no round.
+ * Put the ballot up and start the clock, for the song `songId` (the one
+ * playing when the vote was asked for). The close is set from where that
+ * song is now, after the lookups. `post` sends the card (an answer to the
+ * command or button, or a message in the queue's channel) and resolves with
+ * it; without a card there is no round. Callers hold `opening` for the guild.
  */
 async function startRound(
   queue: GuildQueue,
+  songId: string,
   candidates: Candidate[],
-  opts: { openedBy: string | null; source: RoundSource; lengthMs: number; firstVote?: { userId: string; candidate: number } },
+  opts: { openedBy: string | null; source: RoundSource; liveSeconds: number; firstVote?: { userId: string; candidate: number } },
   post: Poster
-): Promise<Round | null> {
-  const track = queue.currentTrack;
-  if (!track || queue.deleted) return null;
+): Promise<Round | StartFailure> {
+  const locale = await localeForGuild(queue.guild);
+  const playing = () => !queue.deleted && queue.currentTrack?.id === songId;
+  if (!playing()) return "songEnded";
+  const lengthMs = lengthNow(queue, opts.liveSeconds);
+  if (lengthMs === null) return "tooLate";
   const now = Date.now();
   const round: Round = {
     id: randomBytes(4).toString("hex"),
     guildId: queue.guild.id,
     queue,
-    songId: track.id,
+    songId,
     candidates,
     votes: new Map(),
     openedBy: opts.openedBy,
     source: opts.source,
-    locale: await localeForGuild(queue.guild),
-    closesAt: now + opts.lengthMs,
-    hardDeadline: now + opts.lengthMs + MAX_EXTENSION_MS,
+    locale,
+    closesAt: now + lengthMs,
+    hardDeadline: now + lengthMs + MAX_EXTENSION_MS,
     message: null,
     timer: null,
     over: false
@@ -349,20 +375,19 @@ async function startRound(
     console.warn(`[PartyVote] Could not post the ballot in ${round.guildId}:`, (error as Error)?.message ?? error);
     return null;
   });
-  if (!round.message) return null;
-  // Something else took the server meanwhile (another round, the song ended): this card is void.
-  if (rounds.has(round.guildId) || queue.deleted || queue.currentTrack?.id !== track.id) {
+  if (!round.message) return "postFailed";
+  // The song ended while the card went up: this card is void.
+  if (!playing()) {
     round.over = true;
-    await editCard(round, renderCancelled(round, "stopped"));
-    void scheduleDelete(round.message, RESULT_TTL_MS);
-    return null;
+    await cancelCard(round, "songEnded");
+    return "songEnded";
   }
   rounds.set(round.guildId, round);
   byId.set(round.id, round);
-  arm(round, opts.lengthMs);
+  arm(round, round.closesAt - Date.now());
   // Should the bot die before the round closes, the card still goes (services/expiringPosts).
-  void scheduleDelete(round.message, round.hardDeadline - now + RESULT_TTL_MS);
-  console.log(`[PartyVote] Round ${round.id} in ${round.guildId} (${opts.source}): ${candidates.length} songs, closes in ${Math.round(opts.lengthMs / 1000)} s`);
+  void scheduleDelete(round.message, round.hardDeadline - Date.now() + RESULT_TTL_MS);
+  console.log(`[PartyVote] Round ${round.id} in ${round.guildId} (${opts.source}): ${candidates.length} songs, closes in ${Math.round(lengthMs / 1000)} s`);
   return round;
 }
 
@@ -394,25 +419,43 @@ async function onTimer(round: Round): Promise<void> {
  * winner itself. `queueEnded`: nothing was left, so a winner from outside
  * the queue starts now.
  */
+/**
+ * Who wins as things stand: the most votes of people still listening, among
+ * songs still to be had (a queued song someone removed is out). Songs match
+ * by link too: the same video may be another Track object (queued again by
+ * autoplay or a /play).
+ */
+function standing(round: Round): { counts: number[]; winner: number | null; queuedAt: (track: Track) => number; playingNow: (track: Track) => boolean } {
+  const queue = round.queue;
+  const queued = queue.tracks.toArray();
+  const current = queue.currentTrack;
+  const queuedAt = (track: Track) => queued.findIndex((other) => sameSong(other, track));
+  const playingNow = (track: Track) => Boolean(current && sameSong(current, track));
+  const available = round.candidates.map((c) => c.source !== "queue" || queuedAt(c.track) >= 0 || playingNow(c.track));
+  const counts = tally(round.votes, round.candidates.length, isListening(queue));
+  return { counts, winner: pickWinner(counts, available), queuedAt, playingNow };
+}
+
+/** A queue that just ran out with this round open will play its winner: the panel holds its "ended" card. */
+function winnerWillStart(queue: GuildQueue): boolean {
+  const round = rounds.get(queue.guild.id);
+  return Boolean(round && !round.over && round.queue === queue && !queue.deleted && standing(round).winner !== null);
+}
+
 async function finish(round: Round, how: "closed" | "songChanged" | "queueEnded"): Promise<void> {
   if (round.over) return;
   forget(round);
   const queue = round.queue;
   if (queue.deleted) return cancelCard(round, "stopped");
 
-  const queued = queue.tracks.toArray();
-  const current = queue.currentTrack;
-  const available = round.candidates.map((c) => c.source !== "queue" || queued.some((t) => t.id === c.track.id) || current?.id === c.track.id);
-  const counts = tally(round.votes, round.candidates.length, isListening(queue));
-  const winner = pickWinner(counts, available);
-
+  const { counts, winner, queuedAt, playingNow } = standing(round);
   let outcome: Outcome = { kind: "none" };
   if (winner !== null) {
     const track = round.candidates[winner].track;
-    if (current?.id === track.id) {
+    if (playingNow(track)) {
       outcome = { kind: "now", winner };
     } else {
-      const at = queued.findIndex((t) => t.id === track.id);
+      const at = queuedAt(track);
       if (at > 0) queue.moveTrack(at, 0);
       else if (at < 0) {
         // A related song has no requester to name: the panel says the room picked it.
@@ -420,15 +463,23 @@ async function finish(round: Round, how: "closed" | "songChanged" | "queueEnded"
         queue.insertTrack(track, 0);
       }
       outcome = { kind: "next", winner };
-      if (how === "queueEnded" && !hasSongOn(queue)) {
-        await queue.node.play().catch((error) => console.warn("[PartyVote] Could not start the winner:", (error as Error)?.message ?? error));
-      }
+      if (how === "queueEnded" && !hasSongOn(queue)) await startWinner(queue);
     }
     PlayerPanelService.getInstance().refresh(queue);
   }
   console.log(`[PartyVote] Round ${round.id} in ${round.guildId} closed (${how}): ${outcome.kind}${winner !== null ? ` #${winner + 1}` : ""}, votes ${counts.join("/")}`);
   const edited = await editCard(round, renderResult(round, outcome, counts));
   if (edited) void scheduleDelete(edited, RESULT_TTL_MS);
+}
+
+/** The queue ran out and the winner is next: start it. Should it not start, the panel says the queue ended after all. */
+async function startWinner(queue: GuildQueue): Promise<void> {
+  try {
+    await queue.node.play();
+  } catch (error) {
+    console.warn("[PartyVote] Could not start the winner:", (error as Error)?.message ?? error);
+    void PlayerPanelService.getInstance().end(queue, "ended");
+  }
 }
 
 async function cancelCard(round: Round, reason: CancelReason): Promise<void> {
@@ -492,8 +543,11 @@ export async function requestVote(
   transport: VoteTransport,
   source: Exclude<RoundSource, "party">
 ): Promise<VoteAnswer> {
-  if (!queue || queue.deleted || !queue.currentTrack) return refuse(`❌ ${i18n.__("player.nothingPlaying")}`);
+  // The song the vote is about: read now, as everything below waits on something.
+  const song = queue?.currentTrack;
+  if (!queue || queue.deleted || !song) return refuse(`❌ ${i18n.__("player.nothingPlaying")}`);
   if (isGuessGameQueue(queue)) return refuse(`🎮 ${i18n.__("player.guessRunning")}`);
+  if (isLooping(queue)) return refuse(`🔂 ${i18n.__("party.looping")}`);
   const refusal = await voterRefusal(queue, member);
   if (refusal) return refuse(refusal);
 
@@ -503,12 +557,15 @@ export async function requestVote(
     if (!query) return refuse(`🗳️ ${i18n.__mf("party.alreadyOpen", { link: open.message?.url ?? "" })}`);
     return nominate(open, member, query, transport);
   }
+  // Claimed before the next wait: two members asking at once get one round.
   if (opening.has(guildId)) return refuse(`🗳️ ${i18n.__("party.opening")}`);
-  const lengthMs = await lengthNow(queue);
-  if (lengthMs === null) return refuse(`⏱️ ${i18n.__("party.tooLate")}`);
-
   opening.add(guildId);
   try {
+    const stillOn = () => !queue.deleted && queue.currentTrack?.id === song.id;
+    const liveSeconds = await liveSecondsFor(guildId);
+    if (!stillOn()) return refuse(START_FAILURE.songEnded());
+    if (lengthNow(queue, liveSeconds) === null) return refuse(START_FAILURE.tooLate());
+
     await transport.acknowledge(true);
     let nominee: Candidate | null = null;
     if (query) {
@@ -516,18 +573,20 @@ export async function requestVote(
       if (typeof found === "string") return refuse(found);
       nominee = found;
     }
-    const songId = queue.currentTrack.id;
+    if (!stillOn()) return refuse(START_FAILURE.songEnded());
+    await autoplayLinedUp(queue);
     const candidates = await gatherCandidates(queue, nominee);
-    if (queue.deleted || queue.currentTrack?.id !== songId) return refuse(`❌ ${i18n.__("player.nothingPlaying")}`);
+    if (!stillOn()) return refuse(START_FAILURE.songEnded());
     if (candidates.length < MIN_CANDIDATES) return refuse(`🗳️ ${i18n.__mf("party.notEnough", { command: mention("party", "vote") })}`);
     const nomineeAt = nominee ? candidates.indexOf(nominee) : -1;
-    const round = await startRound(
+    const started = await startRound(
       queue,
+      song.id,
       candidates,
-      { openedBy: member.id, source, lengthMs, firstVote: nomineeAt >= 0 ? { userId: member.id, candidate: nomineeAt } : undefined },
+      { openedBy: member.id, source, liveSeconds, firstVote: nomineeAt >= 0 ? { userId: member.id, candidate: nomineeAt } : undefined },
       transport.post
     );
-    return round ? { round } : refuse(`⚠️ ${i18n.__("party.postFailed")}`);
+    return typeof started === "string" ? refuse(START_FAILURE[started]()) : { round: started };
   } finally {
     opening.delete(guildId);
   }
@@ -611,30 +670,30 @@ async function onSongStart(queue: GuildQueue, track: Track): Promise<void> {
 
 async function maybeOpenPartyRound(queue: GuildQueue, track: Track): Promise<void> {
   const guildId = queue.guild.id;
-  const settings = await withTimeout(GuildSettingsService.getInstance().getSettings(guildId), SETTINGS_TIMEOUT_MS, null);
-  const open = () =>
-    partyShouldOpen({
-      enabled: settings?.partyMode === true,
-      listeners: humans(queue).length,
-      guessGame: isGuessGameQueue(queue),
-      resumed: isResumedStart(queue, track),
-      roundOpen: rounds.has(guildId) || opening.has(guildId)
-    });
-  if (!open()) return;
+  const settings = await settingsOf(guildId);
+  const open = partyShouldOpen({
+    enabled: settings?.partyMode === true,
+    listeners: listenersIn(queue.channel),
+    guessGame: isGuessGameQueue(queue),
+    resumed: isResumedStart(queue, track),
+    roundOpen: rounds.has(guildId) || opening.has(guildId),
+    looping: isLooping(queue)
+  });
+  if (!open) return;
 
   opening.add(guildId);
   try {
     // The ballot goes under the song's panel, and counts the song autoplay is lining up.
     await PlayerPanelService.getInstance().idle(guildId);
-    await ensureAutoplayNext(queue);
+    await autoplayLinedUp(queue);
     if (queue.deleted || queue.currentTrack?.id !== track.id) return;
-    const lengthMs = await lengthNow(queue);
-    if (lengthMs === null) return;
     const candidates = await gatherCandidates(queue, null);
-    if (candidates.length < MIN_CANDIDATES || queue.deleted || queue.currentTrack?.id !== track.id) return;
+    if (candidates.length < MIN_CANDIDATES) return;
     const channel = await PlayerPanelService.getInstance().channelFor(queue);
     if (!channel || !("send" in channel)) return;
-    await startRound(queue, candidates, { openedBy: null, source: "party", lengthMs }, (card) => channel.send(card as any));
+    // startRound checks the song still plays, and sets the close from where it is now.
+    const liveSeconds = clampLiveSeconds(settings?.partyLiveSeconds);
+    await startRound(queue, track.id, candidates, { openedBy: null, source: "party", liveSeconds }, (card) => channel.send(card as any));
   } finally {
     opening.delete(guildId);
   }
@@ -651,6 +710,12 @@ export function attachPartyVotes(): void {
   const quietly = (task: Promise<unknown>) => void task.catch((error) => console.error("[PartyVote] Player event failed:", error));
 
   player.events.on("playerStart", (queue, track) => quietly(onSongStart(queue, track)));
+  // Stop on a 24/7 server empties the queue and the player reports it as run out: the vote must not start its winner then.
+  DiscordPlayerService.getInstance().onMusicStop((queue) => {
+    const round = rounds.get(queue.guild.id);
+    if (round?.queue === queue) quietly(cancel(round, "stopped"));
+  });
+  PlayerPanelService.getInstance().playOnWhen(winnerWillStart);
   player.events.on("emptyQueue", (queue) => {
     const round = rounds.get(queue.guild.id);
     if (round?.queue === queue) quietly(finish(round, "queueEnded"));

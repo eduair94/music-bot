@@ -1,14 +1,17 @@
 import { ChatInputCommandInteraction, MessageFlags, SlashCommandBuilder } from "discord.js";
-import { mention } from "../structs/commandRegistry";
-import { songAutocomplete } from "./play";
-import { settingsVerdict } from "./settings/permissions";
-import { runOnInstance, servingInstance } from "../services/fleet/dispatcher";
 import { DiscordPlayerService } from "../services/discordPlayer";
+import { runOnInstance, servingInstance } from "../services/fleet/dispatcher";
 import { GuildSettingsService } from "../services/guildSettings";
 import { endPartyRound, voteFromInteraction } from "../services/partyVote";
 import { clampLiveSeconds, LIVE_SECONDS_MAX, LIVE_SECONDS_MIN } from "../services/partyVoteLogic";
+import { mention } from "../structs/commandRegistry";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import { denialMessage } from "../utils/permissions";
+import { songAutocomplete } from "./play";
+import { settingsVerdict } from "./settings/permissions";
+
+/** A forwarded /party vote: as long as a forwarded /play may take (services/fleet/dispatcher.ts). */
+const PARTY_VOTE_TIMEOUT_MS = 25_000;
 
 /**
  * Listen together (services/partyVote.ts). `/vote` is the top.gg vote, so
@@ -62,7 +65,14 @@ export default {
     const song = interaction.options.getString("song")?.trim() || null;
     // Another Bypass instance plays in the member's channel: the round is that instance's.
     const instance = await servingInstance(interaction);
-    if (instance) return runOnInstance(interaction, instance, { command: "partyvote", params: song ? { query: song } : {} }, "🗳️");
+    // The ballot is public in the session's channel; what comes back here (where it is, or why not) is the member's.
+    // Settings, a search and the related-songs lookup can take longer than the bus's usual 8 s.
+    if (instance) {
+      return runOnInstance(interaction, instance, { command: "partyvote", params: song ? { query: song } : {} }, "🗳️", {
+        timeoutMs: PARTY_VOTE_TIMEOUT_MS,
+        ephemeral: true
+      });
+    }
     const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
     return voteFromInteraction(interaction, queue, song, "command");
   }

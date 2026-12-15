@@ -2692,7 +2692,8 @@
     "cancelled": {
       "stopped": "The music stopped, so the vote is cancelled.",
       "partyOff": "Party mode was turned off, so the vote is cancelled.",
-      "restart": "Bypass is restarting, so the vote is closed."
+      "restart": "Bypass is restarting, so the vote is closed.",
+      "songEnded": "The song ended before the vote could open."
     },
     "voted": "You voted for {title}.",
     "changed": "Your vote is now {title}.",
@@ -2702,9 +2703,12 @@
     "alreadyOpen": "A vote is already open: {link}",
     "opening": "A vote is being set up: it will be here in a moment.",
     "tooLate": "This song is almost over: open a vote on the next one.",
+    "songEnded": "The song ended before the vote could open.",
+    "looping": "This song is on repeat, so no other song comes next. Turn the loop off to vote.",
     "notEnough": "Not enough songs to vote on. Queue a couple more, or put one on the ballot with {command}.",
     "ballotFull": "The ballot is full: vote for one of its {max} songs.",
     "onBallot": "{title} is already on the ballot.",
+    "isPlaying": "{title} is playing now: put another song on the ballot.",
     "nominated": "{title} is on the ballot, with your vote.",
     "postFailed": "Could not post the vote. Check that I can send messages in this channel.",
     "openedIn": "Vote open in {channel}.",
