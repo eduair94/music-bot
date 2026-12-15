@@ -285,6 +285,9 @@ export class Bot {
 
       const { PlayerPanelService } = await import("../services/playerPanel");
       PlayerPanelService.getInstance().attach();
+      // After the panel: a party-mode ballot is posted below the song's panel.
+      const { attachPartyVotes } = await import("../services/partyVote");
+      attachPartyVotes();
 
       const { warmYouTubeSearch } = await import("../services/youtubeSearch");
       warmYouTubeSearch();

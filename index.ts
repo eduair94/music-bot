@@ -85,6 +85,14 @@ async function shutdown(signal: string, { resume = true }: { resume?: boolean } 
     // best effort
   }
 
+  // Open "vote the next song" ballots say they closed, while the connection is still up.
+  try {
+    const { closeAllRounds } = await import("./services/partyVote");
+    await Promise.race([closeAllRounds(), new Promise((resolve) => setTimeout(resolve, 2000).unref())]);
+  } catch {
+    // best effort
+  }
+
   try {
     const { DiscordPlayerService } = await import("./services/discordPlayer");
     const player = DiscordPlayerService.getInstance().getPlayer();

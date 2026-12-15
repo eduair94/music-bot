@@ -147,6 +147,17 @@ export class PlayerPanelService {
     });
   }
 
+  /**
+   * Resolves once the panel work queued so far for the server is done: a
+   * post made after it (a party-mode ballot) lands below the song's panel.
+   */
+  public idle(guildId: string): Promise<void> {
+    return (this.chains.get(guildId) ?? Promise.resolve()).then(
+      () => undefined,
+      () => undefined
+    );
+  }
+
   /** Serialize panel work per guild so rapid skips never produce two panels. */
   private enqueue<T>(guildId: string, task: () => Promise<T>): Promise<T | undefined> {
     const previous = this.chains.get(guildId) ?? Promise.resolve();
@@ -194,7 +205,9 @@ export class PlayerPanelService {
         : i18n.__("player.autoplayPick")
       : track.requestedBy && !track.requestedBy.bot
         ? i18n.__mf("player.requestedBy", { user: `<@${track.requestedBy.id}>` })
-        : "";
+        : (track.metadata as { partyVote?: boolean } | null)?.partyVote
+          ? `🗳️ ${i18n.__("party.panelPick")}`
+          : "";
     const meta = [safeText(track.author, 60), isLive ? `🔴 ${i18n.__("player.live")}` : `\`${formatDuration(track.durationMS)}\``, by]
       .filter(Boolean)
       .join(" · ");
@@ -283,6 +296,10 @@ export class PlayerPanelService {
       // Follows the playing song's artist for the clicker (commands/releases.ts).
       new ButtonBuilder().setCustomId("releases:followtrack").setEmoji("🔔").setLabel(i18n.__("player.followButton")).setStyle(ButtonStyle.Secondary)
     ];
+    // Listening together (services/partyVote.ts): the room votes the next song. The row had room for it.
+    if (commands.has("party")) {
+      extras.push(new ButtonBuilder().setCustomId("party:open").setEmoji("🗳️").setLabel(i18n.__("party.panelButton")).setStyle(ButtonStyle.Secondary));
+    }
     // Everyone in the voice channel sees this panel: the cheapest way for a listener to take Bypass home.
     // Private (linked) bots belong to their owner, so they never advertise Bypass.
     if (!isLinked) {
@@ -305,7 +322,8 @@ export class PlayerPanelService {
 
   // ------------------------------------------------------------ lifecycle
 
-  private async channelFor(queue: GuildQueue): Promise<TextBasedChannel | null> {
+  /** The session's text channel, when the bot may post there (the panel, party mode's ballots). */
+  public async channelFor(queue: GuildQueue): Promise<TextBasedChannel | null> {
     const channel = ((queue.metadata || {}) as QueueMetadata).channel as TextBasedChannel | undefined;
     if (!channel || !("send" in channel)) return null;
     const me = queue.guild.members.me;

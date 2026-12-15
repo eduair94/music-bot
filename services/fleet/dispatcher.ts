@@ -716,19 +716,32 @@ export async function forwardSlash(interaction: ChatInputCommandInteraction<"cac
     return true;
   }
 
-  await interaction.deferReply().catch(console.error);
-  const result = await safeSend({
-    guildId: guild.id,
-    instance,
-    command: request.command,
-    params: { ...request.params, locale: currentLocale() },
-    user: { id: interaction.user.id, username: interaction.user.username }
-  });
-  await reply(interaction, { content: resultLine(name, result, "🎛️") }, false);
-
+  const result = await runOnInstance(interaction, instance, request, "🎛️");
   const action = ACTION_LOG[command];
   if (action && result.status === "completed") {
     await logAction(guild, interaction.user, action, `${name}: ${result.message}`);
   }
   return true;
+}
+
+/**
+ * Run a bus command on the instance `instance` for the member behind a slash
+ * command, and answer with its result line (`okEmoji` on success).
+ */
+export async function runOnInstance(
+  interaction: ChatInputCommandInteraction<"cached">,
+  instance: number,
+  request: { command: BusCommand; params?: BotCommandParams },
+  okEmoji: string
+): Promise<BusResult> {
+  await interaction.deferReply().catch(console.error);
+  const result = await safeSend({
+    guildId: interaction.guildId,
+    instance,
+    command: request.command,
+    params: { ...request.params, locale: currentLocale() },
+    user: { id: interaction.user.id, username: interaction.user.username }
+  });
+  await reply(interaction, { content: resultLine(instanceName(instance), result, okEmoji) }, false);
+  return result;
 }

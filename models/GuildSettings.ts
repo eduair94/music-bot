@@ -73,6 +73,16 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
       type: Boolean, 
       default: true 
     },
+    // Party mode: a vote on the next song for every song (services/partyVote.ts)
+    partyMode: {
+      type: Boolean,
+      default: false
+    },
+    partyLiveSeconds: {
+      type: Number,
+      min: 30,
+      max: 600
+    },
     // "Did you know?" tips on the 3rd song (services/tips)
     tips: {
       type: Boolean,

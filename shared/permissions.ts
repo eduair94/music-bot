@@ -503,6 +503,9 @@ export const COMMAND_GROUPS: Readonly<Record<string, Group | null>> = Object.fre
   charts: null,
   songinfo: null,
   guess: null,
+  // Votes on the next song: listeners in the bot's channel, unless denied "queue" by name or role;
+  // a nomination answers to the "play" rule, party mode to the "settings" rule (services/partyVote.ts).
+  party: null,
   say: null,
   sayconfig: null,
   "247": null,

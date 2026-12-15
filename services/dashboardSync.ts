@@ -603,6 +603,15 @@ export class DashboardSyncService {
         queue.tracks.clear();
         return ok(i18n.__("fleet.bus.cleared"), queue);
 
+      case "partyvote": {
+        // /party vote typed in the primary for this instance's channel (services/partyVote.ts).
+        const member = await this.memberOf(command, guild);
+        if (!member) return fail(i18n.__("dashboardPlay.notMember"));
+        const { voteFromBus } = await import("./partyVote");
+        const answer = await voteFromBus(queue, member, params.query?.trim() || null);
+        return answer.ok ? ok(answer.message, queue) : fail(answer.message);
+      }
+
       case "seek": {
         const track = queue.currentTrack;
         if (!track) return fail(i18n.__("fleet.bus.nothingPlaying"));
