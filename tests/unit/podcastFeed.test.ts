@@ -79,6 +79,48 @@ describe("parseFeed", () => {
   });
 });
 
+// A feed is read on the event loop that plays every server's audio: a broken or
+// hostile one must cost milliseconds, never seconds (the review measured 12 s
+// for 480 KB of unclosed <item>s with the old regular expressions).
+describe("parseFeed on broken or hostile feeds", () => {
+  const HEAD = '<?xml version="1.0"?><rss><channel><title>Show</title>';
+  const ITEM = (n: number) =>
+    `<item><title>Ep ${n}</title><guid>g${n}</guid><enclosure url="https://x.example/${n}.mp3" type="audio/mpeg"/></item>`;
+  const timed = (xml: string) => {
+    const started = performance.now();
+    const feed = parseFeed(xml);
+    return { feed, ms: performance.now() - started };
+  };
+
+  it.each([
+    ["4 MB of items that never close", HEAD + "<item><title>x".repeat(300_000)],
+    ["tags that never close", HEAD + "<item><title>" + "<".repeat(200_000) + "</title></item>"],
+    ["an image and titles that never close", '<rss><channel><image><title>' + "<title>".repeat(200_000)],
+    ["attributes that never end", HEAD + "<item>" + '<enclosure url="'.repeat(100_000) + "</item>"],
+    ["entities that never end", HEAD + "<item><title>" + "&amp".repeat(200_000) + "</title></item>"]
+  ])("reads %s in well under a second", (_name, xml) => {
+    const { ms } = timed(xml);
+    expect(ms).toBeLessThan(100);
+  });
+
+  it("skips an item too big to be an episode and reads the ones after it", () => {
+    const huge = `<item><title>${"x".repeat(200_000)}</title><enclosure url="https://x.example/big.mp3" type="audio/mpeg"/></item>`;
+    const { feed } = timed(HEAD + ITEM(1) + huge + ITEM(2) + "</channel></rss>");
+    expect(feed.episodes.map((e) => e.title)).toEqual(["Ep 1", "Ep 2"]);
+  });
+
+  it("keeps the items read before a feed is cut off", () => {
+    const { feed } = timed(HEAD + ITEM(1) + ITEM(2) + "<item><title>Ep 3</title><enclosure url=");
+    expect(feed.episodes.map((e) => e.title)).toEqual(["Ep 1", "Ep 2"]);
+  });
+
+  it("stops after a bounded number of items", () => {
+    const { feed, ms } = timed(HEAD + "<item></item>".repeat(200_000) + ITEM(1));
+    expect(feed.episodes).toEqual([]);
+    expect(ms).toBeLessThan(100);
+  });
+});
+
 describe("choosing episodes", () => {
   const ep = (n: number): Episode => ({ key: `k${n}`, title: `Episode ${n}`, audioUrl: `https://x/${n}.mp3`, published: new Date(2026, 0, n), durationMs: 0, image: "" });
   // Newest first, as parseFeed returns them.
