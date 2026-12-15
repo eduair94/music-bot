@@ -146,6 +146,16 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | discordbotreviews.com / wumpus.store (new) | Review site; bot pages come from its own data, no submission form, reviews must come from users | Not a candidate (never review our own bot) |
 | listcord.gg, bladelist.gg, discord.boats, discordapps.dev, dbots.fun (new) | No answer (dead) | Not candidates |
 
+### Check of 2026-12-15
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| Discord App Directory | Summary and description listed none of the 3.5.0 features | Summary names live radio stations and podcasts; description gains /station, /podcast, /party and "24/7 free on your first day" (Default description, served in every locale; checked through the public directory API) | Keep in step with live features |
+| radarcord.net | Site back (200); API `verified: true` (approved), `guilds: 0`; invite was the raw discord.com link, website the old domain | Signed in with Discord (servidor Chrome): invite = discord.com OAuth with `state=radarcord`, website `?utm_source=radarcord`, description adds /station, /podcast, /party; checked on the public page and API. Its category list saves as `[null]` whatever is picked | Owner: API token → box83 `.env` `RADARCORD_TOKEN` (stats call already wired) |
+| voidbots.net | Website and invite still on music-bot.checkleaked.com | Invite → `https://bypassmusicbot.com/invite?ref=voidbots`, website `?utm_source=voidbots&utm_medium=botlist` (checked: /invite redirect and page link). The long-description edit did not persist (its editor ignores a scripted value) | Description by hand when next there |
+| botlist.me, discord.place | Approved and wired (API: 43 servers on discord.place) | — | — |
+
+
 The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
 on discord.com and the Developer Portal). **The servidor Chrome is signed in to Discord as deadair3729**
 (checked 12-11): use it (`chrome-servidor` MCP, one tab, close it after) for Discord-login lists.
