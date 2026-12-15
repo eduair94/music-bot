@@ -1,0 +1,51 @@
+/**
+ * A small in-memory cache with a time to live and a size cap (oldest out
+ * first), for answers of public APIs that autocomplete asks for on every
+ * keystroke. Concurrent loads of one key share a single request.
+ */
+export class TtlCache<V> {
+  private readonly entries = new Map<string, { at: number; value: V }>();
+  private readonly loading = new Map<string, Promise<V>>();
+
+  constructor(
+    private readonly ttlMs: number,
+    private readonly max = 500,
+    private readonly now: () => number = Date.now
+  ) {}
+
+  /** The value while it is fresh. */
+  get(key: string): V | undefined {
+    const hit = this.entries.get(key);
+    if (!hit) return undefined;
+    if (this.now() - hit.at < this.ttlMs) return hit.value;
+    this.entries.delete(key);
+    return undefined;
+  }
+
+  /** Same as `get`; reads better where a caller only looks without loading. */
+  peek(key: string): V | undefined {
+    return this.get(key);
+  }
+
+  set(key: string, value: V): void {
+    this.entries.delete(key);
+    this.entries.set(key, { at: this.now(), value });
+    while (this.entries.size > this.max) this.entries.delete(this.entries.keys().next().value as string);
+  }
+
+  /** The fresh value, or `load`'s (kept when it succeeds; a failure is not cached). */
+  remember(key: string, load: () => Promise<V>): Promise<V> {
+    const hit = this.get(key);
+    if (hit !== undefined) return Promise.resolve(hit);
+    const running = this.loading.get(key);
+    if (running) return running;
+    const promise = load()
+      .then((value) => {
+        this.set(key, value);
+        return value;
+      })
+      .finally(() => this.loading.delete(key));
+    this.loading.set(key, promise);
+    return promise;
+  }
+}

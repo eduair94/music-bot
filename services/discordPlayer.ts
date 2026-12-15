@@ -22,6 +22,10 @@ import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream
 import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { findYouTubeVideo } from "./youtubeSearch";
+import { sourceProtocolOf, STATION_PROTOCOL } from "./sourceQueries";
+import { StationExtractor } from "./stations/extractor";
+import { PodcastExtractor } from "./podcasts/extractor";
+import { replayStationsLive } from "./stations/liveReplay";
 import { errorEvent, playedMs, trackEvent } from "./telemetry/events";
 import type { TrackEventType } from "../shared/types";
 
@@ -439,6 +443,16 @@ export class DiscordPlayerService {
       console.error("[DiscordPlayer] ⚠️ AttachmentExtractor registration failed:", error);
     }
 
+    // Internet radio stations and podcast episodes ("station:" / "podcast:" queries,
+    // services/sourceQueries.ts): plain HTTP audio, no yt-dlp.
+    try {
+      await this.player.extractors.register(StationExtractor, {});
+      await this.player.extractors.register(PodcastExtractor, { highWaterMark: YTDLP_BUFFER_BYTES });
+      console.log("[DiscordPlayer] ✅ Station and podcast extractors registered");
+    } catch (error) {
+      console.error("[DiscordPlayer] ⚠️ Station/podcast extractor registration failed:", error);
+    }
+
     // Log all registered extractors for debugging
     const registeredExtractors = Array.from(this.player.extractors.store.keys());
     console.log(`[DiscordPlayer] 📋 Registered extractors: ${registeredExtractors.length > 0 ? registeredExtractors.join(', ') : 'NONE!'}`);
@@ -502,6 +516,9 @@ export class DiscordPlayerService {
     const debug = process.env.PLAYER_DEBUG
       ? (...args: unknown[]) => console.log("[DiscordPlayer] [DEBUG]", ...args)
       : () => {};
+
+    // A seek or an effect replays a live station from the live edge (services/stations/liveReplay.ts).
+    this.player.events.on("queueCreate", (queue: GuildQueue) => replayStationsLive(queue));
 
     // Track start event
     this.player.events.on("playerStart", async (queue: GuildQueue, track: Track) => {
@@ -1402,7 +1419,12 @@ export class DiscordPlayerService {
       return { ...result, position: options.next && isActive ? 1 : isActive ? existingSize + 1 : 0 };
     }
 
-    const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
+    // A station or episode only ever goes to its own extractor: never searched for on YouTube.
+    const source = sourceProtocolOf(query);
+    const sourceEngine = source
+      ? (`ext:${source === STATION_PROTOCOL ? StationExtractor.identifier : PodcastExtractor.identifier}` as SearchQueryType)
+      : null;
+    const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : sourceEngine ?? options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
     let searchResult: SearchResult | null =
       bridged?.kind === "song"
         ? new SearchResult(this.player, {

@@ -135,6 +135,21 @@ describe("ensureAutoplayNext", () => {
     expect(old.addTrack).not.toHaveBeenCalled();
   });
 
+  it("adds no YouTube song after a radio station or a podcast episode", async () => {
+    listing.mockResolvedValue(mix as never);
+    // A search by title would find a video to seed a mix from.
+    const search = vi.fn(async () => ({ tracks: [{ url: "https://www.youtube.com/watch?v=ccccccccccc" }] }));
+    const player = vi.spyOn(service, "getPlayer").mockReturnValue({ search } as never);
+
+    for (const url of ["station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf", "podcast:show=173001861&episode=abcdef012345"]) {
+      const queue = fakeQueue({ current: { title: "Smooth Jazz Lounge", author: "", url } });
+      expect(await ensureAutoplayNext(queue)).toBeNull();
+      expect(queue.addTrack).not.toHaveBeenCalled();
+    }
+    expect(listing).not.toHaveBeenCalled();
+    player.mockRestore();
+  });
+
   it("finds nothing when the mix has no new song", async () => {
     listing.mockResolvedValue({ entries: [] } as never);
 

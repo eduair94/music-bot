@@ -112,9 +112,10 @@ type SpawnFn = typeof nodeSpawn;
  * and never destroys it: once FFmpeg is gone (skip, stop, seek, a filter
  * change) the download would go on into a buffer nobody reads, and for a song
  * bigger than the buffer yt-dlp would stay blocked on it until the bot
- * restarts. Losing its reader ends the download.
+ * restarts. Losing its reader ends the download. Radio stations and podcast
+ * episodes (services/httpAudioStream.ts) go through the same buffer.
  */
-class DownloadBuffer extends PassThrough {
+export class DownloadBuffer extends PassThrough {
   private reader: (NodeJS.WritableStream & { destroy?(error?: Error): unknown }) | null = null;
 
   pipe<T extends NodeJS.WritableStream>(destination: T, options?: { end?: boolean }): T {
