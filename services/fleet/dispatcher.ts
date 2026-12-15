@@ -724,21 +724,25 @@ export async function forwardSlash(interaction: ChatInputCommandInteraction<"cac
 /**
  * Run a bus command on the instance `instance` for the member behind a slash
  * command, and answer with its result line (`okEmoji` on success).
+ * `timeoutMs`: how long the work may take there (the bus waits 8 s unless
+ * told); `ephemeral`: the answer is for the member only.
  */
 export async function runOnInstance(
   interaction: ChatInputCommandInteraction<"cached">,
   instance: number,
   request: { command: BusCommand; params?: BotCommandParams },
-  okEmoji: string
+  okEmoji: string,
+  options: { timeoutMs?: number; ephemeral?: boolean } = {}
 ): Promise<BusResult> {
-  await interaction.deferReply().catch(console.error);
+  await interaction.deferReply(options.ephemeral ? { flags: EPHEMERAL } : {}).catch(console.error);
   const result = await safeSend({
     guildId: interaction.guildId,
     instance,
     command: request.command,
     params: { ...request.params, locale: currentLocale() },
-    user: { id: interaction.user.id, username: interaction.user.username }
+    user: { id: interaction.user.id, username: interaction.user.username },
+    timeoutMs: options.timeoutMs
   });
-  await reply(interaction, { content: resultLine(instanceName(instance), result, okEmoji) }, false);
+  await reply(interaction, { content: resultLine(instanceName(instance), result, okEmoji) }, Boolean(options.ephemeral));
   return result;
 }
