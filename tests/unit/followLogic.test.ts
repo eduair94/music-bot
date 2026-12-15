@@ -10,7 +10,7 @@ import {
   spotifyNow,
   type FollowCandidate
 } from "../../services/follow/logic";
-import { parsePresenceInstances, presenceInstances } from "../../shared/fleet";
+import { parsePresenceInstances, presenceInstances, presenceListsPrimary } from "../../shared/fleet";
 
 const START = new Date("2026-12-15T12:00:00Z");
 const spotify = (over: Record<string, unknown> = {}) => ({
@@ -120,7 +120,12 @@ describe("presence instances", () => {
     expect(parsePresenceInstances("2, 3,4")).toEqual([2, 3, 4]);
     expect(parsePresenceInstances("4,2,2,9,x,")).toEqual([2, 4]);
     expect(parsePresenceInstances(undefined)).toEqual([]);
-    expect(presenceInstances({ PRESENCE_INTENT_INSTANCES: "1,2" })).toEqual([1, 2]);
+  });
+
+  it("never lists the primary: its intent needs Discord's review, and asking without it fails the login", () => {
+    expect(presenceInstances({ PRESENCE_INTENT_INSTANCES: "1,2" })).toEqual([2]);
+    expect(presenceListsPrimary("1, 2")).toBe(true);
+    expect(presenceListsPrimary("2,3,4")).toBe(false);
   });
 });
 
@@ -160,10 +165,6 @@ describe("pickFollowInstance", () => {
 
   it("skips offline ones, ones not in the server, and channels they may not serve", () => {
     expect(pick([c(2, { online: false }), c(3, { inGuild: false }), c(4, { allowedChannels: [OTHER] })])).toEqual({ kind: "none" });
-  });
-
-  it("uses the primary when the primary itself has presence", () => {
-    expect(pick([c(1), c(2)], [1, 2])).toEqual({ kind: "instance", instance: 1 });
   });
 
   it("Premium instances only for Premium servers", () => {

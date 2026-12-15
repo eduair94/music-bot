@@ -493,6 +493,8 @@ export class PlayerPanelService {
       // Between guess-the-song rounds the queue runs dry on purpose.
       if (isGuessGameQueue(queue)) return;
       const metadata = (queue.metadata || {}) as QueueMetadata;
+      // Listen along (/follow) waits for the member's next Spotify song; its own end closes the panel.
+      if (metadata.follow) return;
       if (metadata.autoplay) {
         // The prefetch missed (lookup failed or the song was skipped early): try once more.
         void ensureAutoplayNext(queue).then((added) => {

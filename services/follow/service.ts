@@ -10,7 +10,7 @@ import { safeText } from "../../utils/format";
 import { DiscordPlayerService, type QueueMetadata } from "../discordPlayer";
 import { PlayerPanelService } from "../playerPanel";
 import { driftSeekMs, FOLLOW_IDLE_MS, followSong, seekTargetMs, spotifyNow, type ActivityLike, type SpotifyNow } from "./logic";
-import { clearFollowMarker, readFollowMarker, writeFollowMarker, type FollowMarker } from "./marker";
+import { claimFollowMarker, readFollowMarker, refreshFollowMarker, releaseFollowMarker, type FollowMarker } from "./marker";
 import { markFollowed, unmarkFollowed } from "./registry";
 
 /**
@@ -35,6 +35,10 @@ export interface FollowOutcome {
 }
 
 interface Session {
+  /** Unique per start: names the Redis marker and the songs this session queues. */
+  id: string;
+  /** Set once it ended: work still running for it (an enqueue) must undo itself. */
+  ended: boolean;
   guild: Guild;
   userId: string;
   voiceChannelId: string;
@@ -46,8 +50,6 @@ interface Session {
   trackId: string | null;
   queuedTrackId: string | null;
   pausedByUs: boolean;
-  /** Our own enqueue is running: track adds now are ours, not a takeover. */
-  adding: number;
   idle: ReturnType<typeof setTimeout> | null;
   syncing: boolean;
   dirty: boolean;
@@ -65,8 +67,10 @@ export interface FollowDeps {
   allowed(member: GuildMember, group: "skip" | "stop_leave"): Promise<string | null>;
   post(guild: Guild, channelId: string, content: string): Promise<void>;
   readMarker(guildId: string): Promise<FollowMarker | null>;
-  writeMarker(guildId: string, marker: FollowMarker): Promise<void>;
-  clearMarker(guildId: string): Promise<void>;
+  /** Atomically take the server's marker; false when another session holds it. */
+  claimMarker(guildId: string, marker: FollowMarker): Promise<boolean>;
+  refreshMarker(guildId: string, marker: FollowMarker): Promise<void>;
+  releaseMarker(guildId: string, marker: FollowMarker): Promise<void>;
   now(): number;
 }
 
@@ -89,13 +93,23 @@ const realDeps: FollowDeps = {
     if (channel?.isSendable()) await channel.send({ content, allowedMentions: NO_PINGS }).catch(() => undefined);
   },
   readMarker: readFollowMarker,
-  writeMarker: writeFollowMarker,
-  clearMarker: (guildId) => clearFollowMarker(guildId, INSTANCE),
+  claimMarker: claimFollowMarker,
+  refreshMarker: refreshFollowMarker,
+  releaseMarker: releaseFollowMarker,
   now: () => Date.now()
 };
 
 /** Markers are refreshed this often while a session lives (MARKER_TTL_S is longer). */
 const MARKER_REFRESH_MS = 60_000;
+
+/** The session ended while one of its steps was running; that step undid its part. */
+class FollowCancelled extends Error {}
+
+/** What the player keeps of a queued track that tells this session's songs apart. */
+type TrackLike = { raw?: unknown; requestedBy?: { id: string } | null };
+const tokenOf = (track: TrackLike) => (track.raw as { followToken?: unknown } | undefined)?.followToken;
+
+let sessionSeq = 0;
 
 export class FollowService {
   private static instance: FollowService | null = null;
@@ -119,8 +133,8 @@ export class FollowService {
     client.on("voiceStateUpdate", (_old, state) => this.onVoice(state));
     const player = DiscordPlayerService.getInstance().getPlayer();
     if (!player) return;
-    player.events.on("audioTrackAdd", (queue, track) => this.handleTrackAdd(queue.guild.id, track.requestedBy?.id ?? null));
-    player.events.on("audioTracksAdd", (queue, tracks) => this.handleTrackAdd(queue.guild.id, tracks[0]?.requestedBy?.id ?? null));
+    player.events.on("audioTrackAdd", (queue, track) => this.handleTrackAdd(queue.guild.id, [track]));
+    player.events.on("audioTracksAdd", (queue, tracks) => this.handleTrackAdd(queue.guild.id, tracks));
     player.events.on("playerStart", (queue, track) => void this.handleStart(queue.guild.id, track.id));
     player.events.on("queueDelete", (queue) => void this.handleQueueGone(queue.guild.id));
     player.events.on("disconnect", (queue) => void this.handleQueueGone(queue.guild.id));
@@ -153,6 +167,8 @@ export class FollowService {
     }
 
     const session: Session = {
+      id: `${INSTANCE}:${process.pid}:${Date.now().toString(36)}:${++sessionSeq}`,
+      ended: false,
       guild,
       userId: member.id,
       voiceChannelId: voice.id,
@@ -162,25 +178,32 @@ export class FollowService {
       trackId: null,
       queuedTrackId: null,
       pausedByUs: false,
-      adding: 0,
       idle: null,
-      syncing: false,
+      syncing: true,
       dirty: false
     };
     this.sessions.set(guild.id, session);
     markFollowed(guild.id, member.id);
+    const cancelled = () => fail(i18n.__("follow.cancelled"));
 
     try {
-      session.syncing = true;
+      // Two instances asked at once: only one gets the server.
+      if (!(await this.deps.claimMarker(guild.id, this.markerOf(session)))) {
+        const holder = await this.deps.readMarker(guild.id);
+        this.forget(session);
+        return fail(i18n.__mf("follow.busy", { user: `<@${holder?.userId ?? member.id}>` }));
+      }
+      if (!this.live(session)) return cancelled();
       await this.playSong(session, now);
     } catch (error) {
+      if (error instanceof FollowCancelled) return cancelled();
       this.forget(session);
       return fail(errorText(error, now));
     } finally {
       session.syncing = false;
     }
+    if (!this.live(session)) return cancelled();
 
-    await this.deps.writeMarker(guild.id, this.markerOf(session));
     this.keepMarkersFresh();
     const channel = `<#${voice.id}>`;
     if (session.textChannelId) {
@@ -248,10 +271,18 @@ export class FollowService {
     if (session?.userId === userId && channelId !== session.voiceChannelId) void this.end(session, "left");
   }
 
-  public handleTrackAdd(guildId: string, requesterId: string | null): void {
+  /** Songs added to the queue: any that this session did not queue itself is a takeover. */
+  public handleTrackAdd(guildId: string, tracks: readonly TrackLike[]): void {
     const session = this.sessions.get(guildId);
-    if (!session || session.adding > 0) return;
-    void this.end(session, "takeover", requesterId);
+    if (!session) return;
+    const other = tracks.find((track) => !this.isOwn(session, track));
+    if (!other) return;
+    void this.end(session, "takeover", other.requestedBy?.id ?? null);
+  }
+
+  private isOwn(session: Session, track: TrackLike): boolean {
+    const token = tokenOf(track);
+    return typeof token === "string" && token.startsWith(`${session.id}#`);
   }
 
   public async handleStart(guildId: string, trackId: string): Promise<void> {
@@ -281,8 +312,9 @@ export class FollowService {
       do {
         session.dirty = false;
         await this.apply(session);
-      } while (session.dirty && this.sessions.get(session.guild.id) === session);
+      } while (session.dirty && this.live(session));
     } catch (error) {
+      if (error instanceof FollowCancelled || !this.live(session)) return;
       const latest = session.latest;
       const reason = runWithLocale(session.locale, () => errorText(error, latest));
       if (error instanceof PlayRejection) await this.end(session, "refused", null, reason);
@@ -293,7 +325,7 @@ export class FollowService {
   }
 
   private async apply(session: Session): Promise<void> {
-    if (this.sessions.get(session.guild.id) !== session) return;
+    if (!this.live(session)) return;
     const queue = this.deps.getQueue(session.guild.id);
     const now = session.latest;
 
@@ -318,34 +350,39 @@ export class FollowService {
     await this.playSong(session, now);
   }
 
-  /** Queue the member's song first and start it now (replacing what plays). */
+  /**
+   * Queue the member's song first and start it now (replacing what plays).
+   * The session can end while the song is being queued (/follow stop, the
+   * member leaves, someone queues music): then the song is taken back out and
+   * FollowCancelled is thrown, so nothing is left playing for a dead session.
+   */
   private async playSong(session: Session, now: SpotifyNow): Promise<void> {
     const guild = session.guild;
     const member = guild.members.cache.get(session.userId) ?? (await guild.members.fetch(session.userId).catch(() => null));
-    const voice = guild.channels.cache.get(session.voiceChannelId);
+    if (!this.live(session)) throw new FollowCancelled();
     if (!member) throw new PlayRejection("notInVoice");
+    const voice = guild.channels.cache.get(session.voiceChannelId);
     const textRaw = session.textChannelId ? guild.channels.cache.get(session.textChannelId) : null;
 
-    const song = followSong(now);
-    session.adding++;
-    let result: Awaited<ReturnType<FollowDeps["enqueue"]>>;
-    try {
-      result = await this.deps.enqueue({
-        guild,
-        member,
-        voiceChannel: voice?.isVoiceBased() ? voice : null,
-        textChannel: textRaw?.isSendable() ? (textRaw as EnqueueRequest["textChannel"]) : null,
-        query: `${song.artist} - ${song.title}`,
-        next: true,
-        song
-      });
-    } finally {
-      session.adding--;
+    // The token rides on track.raw: the add event of this song is not a takeover.
+    const song = { ...followSong(now), followToken: `${session.id}#${now.trackId}#${++sessionSeq}` };
+    const result = await this.deps.enqueue({
+      guild,
+      member,
+      voiceChannel: voice?.isVoiceBased() ? voice : null,
+      textChannel: textRaw?.isSendable() ? (textRaw as EnqueueRequest["textChannel"]) : null,
+      query: `${song.artist} - ${song.title}`,
+      next: true,
+      song
+    });
+    const queue = result.queue;
+    if (!this.live(session)) {
+      await this.takeBack(queue, result.track);
+      throw new FollowCancelled();
     }
 
     session.trackId = now.trackId;
     session.queuedTrackId = result.track.id;
-    const queue = result.queue;
     const metadata = (queue.metadata || {}) as QueueMetadata;
     metadata.follow = { userId: session.userId };
     queue.metadata = metadata;
@@ -359,6 +396,19 @@ export class FollowService {
     session.pausedByUs = false;
   }
 
+  /** Undo a song queued for a session that ended meanwhile. */
+  private async takeBack(queue: GuildQueue, track: Pick<Track, "id">): Promise<void> {
+    if (queue.deleted) return;
+    if (queue.currentTrack?.id === track.id) {
+      // Someone else's music is waiting (a takeover): let it play. Else nothing should.
+      if (queue.tracks.size > 0) queue.node.skip();
+      else await this.deps.stopMusic(queue);
+      return;
+    }
+    const queued = queue.tracks.toArray().find((t) => t.id === track.id);
+    if (queued) queue.removeTrack(queued);
+  }
+
   // ------------------------------------------------------------ endings
 
   private async end(session: Session, reason: FollowEnd, byId: string | null = null, detail = ""): Promise<void> {
@@ -370,7 +420,10 @@ export class FollowService {
       delete metadata.follow;
       // The member is gone, done or idle: their music stops with the follow.
       // A takeover keeps the new music; the leave timers come back.
-      if (reason === "stop" || reason === "left" || reason === "idle" || reason === "refused") await this.deps.stopMusic(queue);
+      const stops = reason === "stop" || reason === "left" || reason === "idle" || reason === "refused";
+      // Nothing left to play (the bot was moved between two songs): nothing would end the session.
+      const idle = !queue.currentTrack && queue.tracks.size === 0;
+      if (stops || idle) await this.deps.stopMusic(queue);
       else await this.deps.restoreOptions(queue);
     }
 
@@ -381,12 +434,18 @@ export class FollowService {
     else if (reason === "refused") await this.notify(session, "follow.ended.refused", { user, reason: detail });
   }
 
+  private live(session: Session): boolean {
+    return !session.ended && this.sessions.get(session.guild.id) === session;
+  }
+
   /** Drop the session's state (no messages, no music changes). */
   private forget(session: Session): void {
+    if (session.ended) return;
+    session.ended = true;
     this.clearIdle(session);
-    this.sessions.delete(session.guild.id);
+    if (this.sessions.get(session.guild.id) === session) this.sessions.delete(session.guild.id);
     unmarkFollowed(session.guild.id, session.userId);
-    void this.deps.clearMarker(session.guild.id);
+    void this.deps.releaseMarker(session.guild.id, this.markerOf(session));
     const cached = session.guild.presences?.cache.get(session.userId);
     if (cached && !presenceWorthKeeping(cached)) session.guild.presences.cache.delete(session.userId);
     if (this.sessions.size === 0 && this.refresher) {
@@ -409,13 +468,19 @@ export class FollowService {
   }
 
   private markerOf(session: Session): FollowMarker {
-    return { instance: INSTANCE, userId: session.userId, voiceChannelId: session.voiceChannelId };
+    return { instance: INSTANCE, userId: session.userId, voiceChannelId: session.voiceChannelId, session: session.id };
   }
 
+  /** Extend each live session's marker (only while it still holds it); stops with the last session. */
   private keepMarkersFresh(): void {
     if (this.refresher) return;
     this.refresher = setInterval(() => {
-      for (const session of this.sessions.values()) void this.deps.writeMarker(session.guild.id, this.markerOf(session));
+      if (this.sessions.size === 0) {
+        if (this.refresher) clearInterval(this.refresher);
+        this.refresher = null;
+        return;
+      }
+      for (const session of this.sessions.values()) void this.deps.refreshMarker(session.guild.id, this.markerOf(session));
     }, MARKER_REFRESH_MS);
     this.refresher.unref?.();
   }

@@ -1,31 +1,28 @@
-import { ChatInputCommandInteraction, GuildMember, MessageFlags, SlashCommandBuilder } from "discord.js";
+import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
 import { dispatchFollow } from "../services/fleet/dispatcher";
 import { configuredInstances, presenceInstances } from "../shared/fleet";
-import { mention } from "../structs/commandRegistry";
-import { currentLocale, descriptionLocalizations, i18n } from "../utils/i18n";
-import { hasPresenceIntent, isPrimary } from "../utils/instance";
+import { descriptionLocalizations, i18n } from "../utils/i18n";
+import { isPrimary } from "../utils/instance";
 
 /**
  * /follow — listen along: Bypass plays what the member who typed it plays on
  * Spotify, in their voice channel (services/follow). Reading Spotify needs
- * the Presence Intent, which only the instances in PRESENCE_INTENT_INSTANCES
- * ask for. A primary without it hands the follow to one of them in this
- * server (services/fleet/dispatcher `dispatchFollow`), or offers to add one.
+ * the Presence Intent, which only the fleet instances in
+ * PRESENCE_INTENT_INSTANCES ask for (never the primary: its intent needs
+ * Discord's review). The primary, which owns the slash commands, hands the
+ * follow to one of them in this server (services/fleet/dispatcher
+ * `dispatchFollow`), or offers to add one.
  *
  * Named "follow" rather than "listenalong": short, and the verb people use
  * for "do what I do"; one command with start/stop keeps the global command
  * list (Discord allows 100) from growing by two.
  */
 
-const EPHEMERAL = MessageFlags.Ephemeral;
-const NO_PINGS = { parse: [] as [] };
-
-/** Shown where it can work: this instance reads presences, or the primary can hand it to one that does. */
+/** Shown on the primary once a fleet instance that reads presences is configured. */
 export function followAvailable(): boolean {
-  if (hasPresenceIntent) return true;
   if (!isPrimary) return false;
   const configured = new Set(configuredInstances().map((m) => m.instance));
-  return presenceInstances().some((instance) => instance > 1 && configured.has(instance));
+  return presenceInstances().some((instance) => configured.has(instance));
 }
 
 function described<T extends { setDescription(text: string): T; setDescriptionLocalizations(map: Record<string, string> | null): T }>(
@@ -48,25 +45,6 @@ export default {
 
   async execute(interaction: ChatInputCommandInteraction) {
     if (!interaction.inCachedGuild()) return;
-    const start = interaction.options.getSubcommand() === "start";
-    const member = interaction.member as GuildMember;
-    const privately = (content: string) =>
-      interaction.deferred || interaction.replied
-        ? interaction.editReply({ content, allowedMentions: NO_PINGS })
-        : interaction.reply({ content, flags: EPHEMERAL, allowedMentions: NO_PINGS });
-
-    if (start && !member.voice.channel) {
-      return privately(`🎧 ${i18n.__mf("follow.notInVoice", { command: mention("follow", "start") })}`);
-    }
-    if (await dispatchFollow(interaction, start)) return;
-    if (!hasPresenceIntent) return privately(`🎧 ${i18n.__(start ? "follow.unavailable" : "follow.notFollowing")}`);
-
-    await interaction.deferReply({ flags: EPHEMERAL });
-    const { FollowService } = await import("../services/follow/service");
-    const service = FollowService.getInstance();
-    const outcome = start
-      ? await service.start({ guild: interaction.guild, member, textChannelId: interaction.channelId, locale: currentLocale() })
-      : await service.stop(interaction.guild, member);
-    return privately(`${outcome.ok ? "🎧" : "⚠️"} ${outcome.message}`);
+    await dispatchFollow(interaction, interaction.options.getSubcommand() === "start");
   }
 };

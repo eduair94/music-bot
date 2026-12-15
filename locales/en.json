@@ -2501,6 +2501,7 @@
     "notFollowing": "Nobody is being listened along with in this server.",
     "notYours": "Only {user} or someone allowed to stop the music can end this listen-along.",
     "stopped": "Stopped listening along with {user}.",
+    "cancelled": "Listen along stopped before it could start.",
     "songFailed": "Couldn't play {song}: {reason}",
     "unavailable": "Listen along isn't available here.",
     "blocked": "{bot} is in your voice channel and can't see Spotify activity. Disconnect it with {leave}, then try {command} again.",

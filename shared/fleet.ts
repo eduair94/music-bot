@@ -79,18 +79,27 @@ export function fleetEnabled(env: Record<string, string | undefined> = process.e
 }
 
 /**
- * "2,3,4" → [2, 3, 4]: instances whose Discord application has the Presence
- * Intent switched on in the Developer Portal (env PRESENCE_INTENT_INSTANCES,
- * shared by every container). Only those request it from the gateway, and the
- * primary hands /follow to one of them. Sorted, duplicates and junk dropped.
+ * "2,3,4" → [2, 3, 4]: fleet instances whose Discord application has the
+ * Presence Intent switched on in the Developer Portal (env
+ * PRESENCE_INTENT_INSTANCES, shared by every container). Only those request
+ * it from the gateway, and the primary hands /follow to one of them. Sorted,
+ * duplicates and junk dropped. Never the primary (1): its application is in
+ * 100+ servers, so the intent needs Discord's review, and a bot that asks
+ * for an intent it wasn't granted can't log in. Enabling it there, once
+ * approved, is a deliberate code change.
  */
 export function parsePresenceInstances(raw: string | undefined | null): number[] {
   const out = new Set<number>();
   for (const part of (raw ?? "").split(",")) {
     const instance = parseInstance(part.trim());
-    if (instance) out.add(instance);
+    if (instance && instance > 1) out.add(instance);
   }
   return [...out].sort((a, b) => a - b);
+}
+
+/** The list names the primary, which parsePresenceInstances ignores (worth a warning). */
+export function presenceListsPrimary(raw: string | undefined | null): boolean {
+  return (raw ?? "").split(",").some((part) => parseInstance(part.trim()) === 1);
 }
 
 export function presenceInstances(env: Record<string, string | undefined> = process.env): number[] {

@@ -11,10 +11,10 @@ vi.hoisted(() => {
 });
 
 const bus = vi.hoisted(() => ({ sendToInstance: vi.fn() }));
-const marker = vi.hoisted(() => ({ readFollowMarker: vi.fn(), writeFollowMarker: vi.fn(), clearFollowMarker: vi.fn() }));
+const marker = vi.hoisted(() => ({ readFollowMarker: vi.fn() }));
 vi.mock("../../services/fleet/bus", () => bus);
 vi.mock("../../services/follow/marker", () => marker);
-vi.mock("../../utils/instance", async (original) => ({ ...(await original<object>()), isPrimary: true, INSTANCE: 1 }));
+vi.mock("../../utils/instance", async (original) => ({ ...(await original<object>()), isPrimary: true }));
 vi.mock("../../shared/services/redis", async (original) => ({ ...(await original<object>()), isRedisAvailable: async () => false }));
 vi.mock("../../services/database", () => ({ DatabaseService: { getInstance: () => ({ isConnected: () => false }) } }));
 vi.mock("../../services/discordPlayer", () => ({
@@ -72,7 +72,7 @@ beforeEach(() => {
 describe("/follow on a primary without the Presence Intent", () => {
   it("offers to add Bypass 2 when no bot that reads Spotify is in the server", async () => {
     const i = interaction();
-    expect(await dispatchFollow(i as any, true)).toBe(true);
+    await dispatchFollow(i as any, true);
     const { content, buttons } = sent(i);
     expect(content).toContain("Listen along needs **Bypass 2** in this server");
     expect(buttons[0].url).toContain(`client_id=${BYPASS2}`);
@@ -88,7 +88,7 @@ describe("/follow on a primary without the Presence Intent", () => {
   it("hands the follow to Bypass 2 with the member who typed it", async () => {
     bus.sendToInstance.mockResolvedValue({ status: "completed", message: "Bypass 2 is listening along with your Spotify" });
     const i = interaction({ bypass2In: "900000000000000009" });
-    expect(await dispatchFollow(i as any, true)).toBe(true);
+    await dispatchFollow(i as any, true);
     expect(bus.sendToInstance).toHaveBeenCalledWith(
       expect.objectContaining({
         instance: 2,
@@ -102,7 +102,7 @@ describe("/follow on a primary without the Presence Intent", () => {
 
   it("won't put a second bot in a channel the primary is playing in", async () => {
     const i = interaction({ primaryIn: VOICE, bypass2In: "900000000000000009" });
-    expect(await dispatchFollow(i as any, true)).toBe(true);
+    await dispatchFollow(i as any, true);
     expect(sent(i).content).toContain("**Bypass** is in your voice channel and can't see Spotify activity");
     expect(bus.sendToInstance).not.toHaveBeenCalled();
   });
@@ -111,12 +111,24 @@ describe("/follow on a primary without the Presence Intent", () => {
     marker.readFollowMarker.mockResolvedValue({ instance: 2, userId: "400000000000000001", voiceChannelId: VOICE });
     bus.sendToInstance.mockResolvedValue({ status: "completed", message: "Stopped" });
     const i = interaction();
-    expect(await dispatchFollow(i as any, false)).toBe(true);
+    await dispatchFollow(i as any, false);
     expect(bus.sendToInstance).toHaveBeenCalledWith(expect.objectContaining({ instance: 2, command: "follow", params: expect.objectContaining({ enabled: false }) }));
   });
 
-  it("leaves stop to this process when nobody is followed elsewhere", async () => {
+  it("without a marker, sends stop to every bot that reads Spotify and is in voice here", async () => {
     marker.readFollowMarker.mockResolvedValue(null);
-    expect(await dispatchFollow(interaction() as any, false)).toBe(false);
+    bus.sendToInstance.mockResolvedValue({ status: "completed", message: "Stopped listening along with you." });
+    const i = interaction({ bypass2In: "900000000000000009" });
+    await dispatchFollow(i as any, false);
+    expect(bus.sendToInstance).toHaveBeenCalledWith(expect.objectContaining({ instance: 2, params: expect.objectContaining({ enabled: false }) }));
+    expect(i.editReply.mock.calls[0][0].content).toContain("Stopped listening along");
+  });
+
+  it("says nobody is followed when no such bot is in voice", async () => {
+    marker.readFollowMarker.mockResolvedValue(null);
+    const i = interaction();
+    await dispatchFollow(i as any, false);
+    expect(bus.sendToInstance).not.toHaveBeenCalled();
+    expect(sent(i).content).toContain("Nobody is being listened along with");
   });
 });
