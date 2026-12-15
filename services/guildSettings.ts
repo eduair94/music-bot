@@ -420,12 +420,18 @@ export class GuildSettingsService {
       ]);
       const chosen = [...new Set([...fromDashboard, ...fromSlash].map(String))];
       const untouched = { queueLimitMigrated: { $exists: false } };
-      const moved = await GuildSettings.updateMany(
-        { ...untouched, maxQueueSize: OLD_DEFAULT_MAX_QUEUE_SIZE, guildId: { $nin: chosen } },
-        { $set: { maxQueueSize: DEFAULT_MAX_QUEUE_SIZE, queueLimitMigrated: true } }
-      );
+      const toMove = { ...untouched, maxQueueSize: OLD_DEFAULT_MAX_QUEUE_SIZE, guildId: { $nin: chosen } };
+      const guildIds = (await GuildSettings.distinct("guildId", toMove)).map(String);
+      const moved = guildIds.length
+        ? await GuildSettings.updateMany(
+            { ...toMove, guildId: { $in: guildIds } },
+            { $set: { maxQueueSize: DEFAULT_MAX_QUEUE_SIZE, queueLimitMigrated: true } }
+          )
+        : { modifiedCount: 0 };
       await GuildSettings.updateMany(untouched, { $set: { queueLimitMigrated: true } });
       this.cache.clear();
+      // Fleet instances and private bots cache settings for 5 minutes: tell them, as a dashboard change does.
+      for (const guildId of guildIds) publishSettingsChanged(guildId, ["maxQueueSize"]);
       return moved.modifiedCount ?? 0;
     } catch (error) {
       console.error("[GuildSettings] Queue limit migration failed:", error);
