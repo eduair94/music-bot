@@ -156,3 +156,30 @@ export function isStationTrack(track: TrackLike): boolean {
 export function isPodcastTrack(track: TrackLike): boolean {
   return (track?.url ?? "").toLowerCase().startsWith(`${PODCAST_PROTOCOL}:`);
 }
+
+type TimedTrack = { url?: string | null; durationMS?: number | null } | null | undefined;
+
+/**
+ * Audio with no end (a station, a live stream): a track with no length,
+ * unless it is a podcast episode whose feed just did not give one (that is a
+ * file of unknown length, not live).
+ */
+export function isLiveTrack(track: TimedTrack): boolean {
+  return !track?.durationMS && !isPodcastTrack(track);
+}
+
+/**
+ * Whether a track fits a server's song length limit (`maxMs`, 0: none). Live
+ * audio does (it is not a song); an episode of unknown length does not, as it
+ * could run for hours.
+ */
+export function fitsLengthLimit(track: TimedTrack, maxMs: number): boolean {
+  if (!maxMs) return true;
+  if (!track?.durationMS) return isLiveTrack(track);
+  return track.durationMS <= maxMs;
+}
+
+/** Why none of `tracks` fit a length limit: episodes of unknown length are not "too long", their length is unknown. */
+export function lengthRefusal(tracks: TimedTrack[]): "tooLong" | "unknownLength" {
+  return tracks.length > 0 && tracks.every((track) => !track?.durationMS && !isLiveTrack(track)) ? "unknownLength" : "tooLong";
+}

@@ -36,6 +36,7 @@ import type { BotCommandParams, BusCollectionTrack, BusCommand } from "../../sha
 import { ActionType, logAction } from "../../utils/actionLog";
 import { forwardedCommandGate } from "../../utils/permissions";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "../../utils/format";
+import { isLiveTrack } from "../sourceQueries";
 import { currentLocale, i18n } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
 import { DatabaseService } from "../database";
@@ -649,7 +650,11 @@ function describe(interaction: ChatInputCommandInteraction<"cached">, name: stri
     lines.push(i18n.__("player.nothingPlaying"));
   } else {
     const title = isHttpUrl(track.url) ? `[${linkLabel(track.title, 80)}](${track.url})` : safeText(track.title, 80);
-    const time = track.durationMs ? `\`${formatDuration(positionOf(state))} / ${formatDuration(track.durationMs)}\`` : `🔴 ${i18n.__("player.live")}`;
+    const time = track.durationMs
+      ? `\`${formatDuration(positionOf(state))} / ${formatDuration(track.durationMs)}\``
+      : isLiveTrack({ url: track.url, durationMS: 0 })
+        ? `🔴 ${i18n.__("player.live")}`
+        : `\`${formatDuration(positionOf(state))}\``;
     lines.push(`${state.isPaused ? "⏸" : "▶"} ${title} · ${safeText(track.author, 50)} · ${time}`);
   }
 

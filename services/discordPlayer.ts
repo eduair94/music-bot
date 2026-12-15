@@ -22,7 +22,7 @@ import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream
 import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { findYouTubeVideo } from "./youtubeSearch";
-import { sourceSearchEngine } from "./sourceQueries";
+import { fitsLengthLimit, lengthRefusal, sourceSearchEngine } from "./sourceQueries";
 import { StationExtractor } from "./stations/extractor";
 import { PodcastExtractor } from "./podcasts/extractor";
 import { replayStationsLive } from "./stations/liveReplay";
@@ -248,7 +248,7 @@ function abandonDeadReplay(queue: GuildQueue): void {
   if (queue.isTransitioning() && queue.dispatcher?.audioResource?.ended) queue.setTransitioning(false);
 }
 
-export type PlayErrorCode = "noResults" | "tooLong" | "duplicate" | "queueFull";
+export type PlayErrorCode = "noResults" | "tooLong" | "unknownLength" | "duplicate" | "queueFull";
 
 /** A user-facing refusal from the play pipeline (mapped to a localized message). */
 export class PlayError extends Error {
@@ -1470,8 +1470,8 @@ export class DiscordPlayerService {
     let tracks = playlist ? [...searchResult.tracks] : [searchResult.tracks[0]];
 
     if (maxDurationMs > 0) {
-      const allowed = tracks.filter((t) => !t.durationMS || t.durationMS <= maxDurationMs);
-      if (allowed.length === 0) throw new PlayError("tooLong", { max: maxDurationMs });
+      const allowed = tracks.filter((t) => fitsLengthLimit(t, maxDurationMs));
+      if (allowed.length === 0) throw new PlayError(lengthRefusal(tracks), { max: maxDurationMs });
       tracks = allowed;
     }
 

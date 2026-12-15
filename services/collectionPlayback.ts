@@ -15,7 +15,7 @@ import { dispatchAfterWait, PlayRejection, playRejectionMessage, runPlay } from 
 import { hasPremiumFeature } from "../utils/premiumCheck";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
-import { isSourceQuery, sourceQueryTypeOf } from "./sourceQueries";
+import { fitsLengthLimit, isSourceQuery, lengthRefusal, sourceQueryTypeOf } from "./sourceQueries";
 import { noteRefusal } from "./telemetry/events";
 
 /**
@@ -200,10 +200,13 @@ export async function loadCollection(
   const settings = await GuildSettingsService.getInstance().getSettings(guildId);
   const longer = await hasPremiumFeature(interaction.user.id, "longer_songs").catch(() => false);
   const maxSeconds = longer ? 0 : settings.maxSongDuration ?? 0;
-  const playable = collection.tracks.filter((t) => !maxSeconds || !t.duration || t.duration <= maxSeconds);
+  const timed = (t: ICollection["tracks"][number]) => ({ url: t.url, durationMS: (t.duration || 0) * 1000 });
+  const playable = collection.tracks.filter((t) => fitsLengthLimit(timed(t), maxSeconds * 1000));
   if (playable.length === 0) {
-    noteRefusal(interaction, "tooLong");
-    return respond(interaction, `⏱️ ${i18n.__mf("play.tooLong", { max: formatDuration(maxSeconds * 1000) })}`);
+    const code = lengthRefusal(collection.tracks.map(timed));
+    noteRefusal(interaction, code);
+    const key = code === "unknownLength" ? "podcasts.unknownLength" : "play.tooLong";
+    return respond(interaction, `⏱️ ${i18n.__mf(key, { max: formatDuration(maxSeconds * 1000) })}`);
   }
 
   // Fleet: when another Bypass instance serves (or should serve) the member's

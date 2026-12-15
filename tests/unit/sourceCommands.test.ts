@@ -234,6 +234,33 @@ describe("/podcast", () => {
     expect(play.mock.calls[0][1]).toBe("bypass-podcast:show=173001861");
   });
 
+  it("confirms an episode whose feed gives no length without calling it live", async () => {
+    const started = stationStarted();
+    started.track = { ...started.track, title: "Show 74", author: "Hardcore History", url: "bypass-podcast:show=173001861" };
+    play.mockResolvedValue(started as never);
+    const interaction = slash({ show: "173001861" });
+
+    await podcastCommand.execute(interaction);
+
+    const text = JSON.stringify(replyOf(interaction).components[0].toJSON());
+    expect(text).toContain("Show 74");
+    expect(text).not.toContain("LIVE");
+    expect(text).not.toContain("0:00");
+  });
+
+  // An episode of unknown length could run for hours: a server with a length limit refuses it, and says why.
+  it("explains why an episode of unknown length is refused on a server with a length limit", async () => {
+    play.mockRejectedValue(new PlayError("unknownLength", { max: 600_000 }));
+    const interaction = slash({ show: "173001861" });
+
+    await podcastCommand.execute(interaction);
+
+    expect(replyOf(interaction).content).toBe(
+      "⏱️ This episode doesn't say how long it is, so it can't be checked against this server's length limit (10:00). A server manager can raise or remove the limit."
+    );
+    expect(takeRefusal(interaction)).toBe("unknownLength");
+  });
+
   it("names what was not found in the member's words and says what to try", async () => {
     play.mockRejectedValue(new PlayError("noResults"));
     const picked = slash({ show: "173001861" });

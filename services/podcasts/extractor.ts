@@ -108,7 +108,8 @@ export class PodcastExtractor extends BaseExtractor<PodcastExtractorOptions> {
       author: show.title,
       url: podcastQuery({ show: show.id, episode: episode.key }),
       thumbnail: episode.image || showImage || show.artwork,
-      // No length in the feed: the panel shows it as live and seek is refused.
+      // No length in the feed: the panel shows the time played (not "live"), seek is refused,
+      // and a server with a song length limit refuses it (services/sourceQueries.ts fitsLengthLimit).
       duration: episode.durationMs ? formatDuration(episode.durationMs) : "0:00",
       views: 0,
       requestedBy: requestedBy ?? undefined,

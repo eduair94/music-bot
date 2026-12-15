@@ -16,6 +16,7 @@ import { GuildSettingsService } from "../services/guildSettings";
 import { targetKbps } from "../services/audioEncoder";
 import { getPlaybackSettings, getQualityBadge } from "./audioSettings";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "./format";
+import { isLiveTrack } from "../services/sourceQueries";
 import { i18n } from "./i18n";
 import { hasPremiumFeature } from "./premiumCheck";
 import { isChannelAllowedForInstance } from "../shared/permissions";
@@ -109,6 +110,8 @@ export function playErrorMessage(error: unknown, query: string): string {
         return `🔍 ${i18n.__mf("play.noResults", { query: `\`${safeText(query, 80)}\`` })}`;
       case "tooLong":
         return `⏱️ ${i18n.__mf("play.tooLong", { max: formatDuration(Number(error.detail.max)) })}`;
+      case "unknownLength":
+        return `⏱️ ${i18n.__mf("podcasts.unknownLength", { max: formatDuration(Number(error.detail.max)) })}`;
       case "duplicate":
         return `🔁 ${i18n.__mf("play.duplicate", { title: safeText(String(error.detail.title), 80) })}`;
       case "queueFull":
@@ -328,8 +331,9 @@ export function buildPlayReply(result: PlayResult, query: string, qualityBadge: 
   const { track, playlist, added, position } = result;
   const container = new ContainerBuilder().setAccentColor(0xf8aa2a);
   const link = (title: string, url: string) => (isHttpUrl(url) ? `[${linkLabel(title, 80)}](${url})` : safeText(title, 80));
-  // A station or a live stream has no length.
-  const length = track.durationMS ? `\`${formatDuration(track.durationMS)}\`` : `🔴 ${i18n.__("player.live")}`;
+  // A station or a live stream has no length; an episode whose feed gives none shows nothing.
+  const length = track.durationMS ? `\`${formatDuration(track.durationMS)}\`` : isLiveTrack(track) ? `🔴 ${i18n.__("player.live")}` : "";
+  const line = (...parts: string[]) => parts.filter(Boolean).join(" · ");
 
   let header: string;
   let body: string;
@@ -338,11 +342,11 @@ export function buildPlayReply(result: PlayResult, query: string, qualityBadge: 
     body = `**${link(playlist.title || "Playlist", playlist.url || query)}** · ${i18n.__mf("play.playlistTracks", { count: added })}`;
   } else if (position === 0) {
     header = `▶️ ${i18n.__("play.nowPlayingTitle")}`;
-    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · ${length}`;
+    body = line(`**${link(track.title, track.url)}**`, safeText(track.author, 50), length);
   } else {
     header = `➕ ${i18n.__("play.addedTitle")}`;
     const where = position === 1 && result.queue.tracks.at(0)?.id === track.id ? i18n.__("play.positionNext") : i18n.__mf("play.position", { position });
-    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · ${length} · ${where}`;
+    body = line(`**${link(track.title, track.url)}**`, safeText(track.author, 50), length, where);
   }
 
   const text = `-# ${header}\n${body}` + (qualityBadge ? `\n-# ${qualityBadge}` : "");

@@ -79,3 +79,17 @@ describe("a station's song on the player panel", () => {
     expect(refresh).not.toHaveBeenCalled();
   });
 });
+
+describe("an episode of unknown length on the player panel", () => {
+  it("is not shown as live, and shows the time played without a bar", () => {
+    const episode = { ...station, title: "Show 74", author: "Hardcore History", url: "bypass-podcast:show=1&episode=aaaaaaaaaaaa" };
+    const queue = stationQueue("g6", episode);
+    queue.node.getTimestamp = () => ({ current: { value: 65_000 } });
+
+    const text = panelText(queue);
+
+    expect(text).not.toContain("LIVE");
+    expect(text).not.toContain("0:00");
+    expect(text).toContain("1:05");
+  });
+});

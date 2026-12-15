@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  fitsLengthLimit,
+  isLiveTrack,
+  lengthRefusal,
   isPodcastTrack,
   isSourceQuery,
   isStationTrack,
@@ -84,5 +87,34 @@ describe("source detection", () => {
     expect(isStationTrack({ url: "https://radio.example/stream" })).toBe(false);
     expect(isPodcastTrack({ url: "bypass-podcast:show=1&episode=a" })).toBe(true);
     expect(isPodcastTrack(null)).toBe(false);
+  });
+});
+
+describe("length of a source's tracks", () => {
+  const episode = (durationMS: number) => ({ url: "bypass-podcast:show=1&episode=a", durationMS });
+  const station = { url: `bypass-station:id=${UUID}`, durationMS: 0 };
+  const song = (durationMS: number) => ({ url: "https://www.youtube.com/watch?v=abc", durationMS });
+
+  it("calls a station or a song with no length live, never an episode whose feed gave none", () => {
+    expect(isLiveTrack(station)).toBe(true);
+    expect(isLiveTrack(song(0))).toBe(true);
+    expect(isLiveTrack(episode(0))).toBe(false);
+    expect(isLiveTrack(song(1000))).toBe(false);
+  });
+
+  // An episode of unknown length could be hours long: a server that limits length cannot let it through unchecked.
+  it("lets through a server's length limit what fits, live audio, and no episode of unknown length", () => {
+    expect(fitsLengthLimit(song(60_000), 120_000)).toBe(true);
+    expect(fitsLengthLimit(song(180_000), 120_000)).toBe(false);
+    expect(fitsLengthLimit(station, 120_000)).toBe(true);
+    expect(fitsLengthLimit(episode(60_000), 120_000)).toBe(true);
+    expect(fitsLengthLimit(episode(0), 120_000)).toBe(false);
+    expect(fitsLengthLimit(episode(0), 0)).toBe(true);
+  });
+
+  it("says a refusal is about an unknown length only when every track refused is such an episode", () => {
+    expect(lengthRefusal([episode(0), episode(0)])).toBe("unknownLength");
+    expect(lengthRefusal([episode(0), song(180_000)])).toBe("tooLong");
+    expect(lengthRefusal([])).toBe("tooLong");
   });
 });

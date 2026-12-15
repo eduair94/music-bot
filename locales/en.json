@@ -2677,6 +2677,7 @@
     "latest": "Latest episode",
     "pickShowFirst": "Pick a podcast first",
     "noResultsHint": "Pick a podcast from the list, or try its name in other words.",
-    "picked": "the podcast you picked"
+    "picked": "the podcast you picked",
+    "unknownLength": "This episode doesn't say how long it is, so it can't be checked against this server's length limit ({max}). A server manager can raise or remove the limit."
   }
 }
