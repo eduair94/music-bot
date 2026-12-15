@@ -964,14 +964,15 @@ export async function showLeaderboard(interaction: ChatInputCommandInteraction<"
 // ------------------------------------------------- start-a-game buttons
 
 /**
- * `guessplay:panel` (finished player panel), `guessplay:again:<genre>:<rounds>`
- * (final scores card) and `guessplay:stop:<genre>:<rounds>` (a start refused
- * because music was playing). They carry no game id, so they keep working
- * after a restart. Unknown genres fall back to top hits; rounds are clamped.
+ * `guessplay:panel` (finished player panel), `guessplay:weekly` (the weekly
+ * Top 50 post), `guessplay:again:<genre>:<rounds>` (final scores card) and
+ * `guessplay:stop:<genre>:<rounds>` (a start refused because music was
+ * playing). They carry no game id, so they keep working after a restart.
+ * Unknown genres fall back to top hits; rounds are clamped.
  */
 export function parsePlayCustomId(args: string[]): { source: Exclude<GameSource, "command">; genre: GenreKey; rounds: number } | null {
   const [action, genreArg, roundsArg] = args;
-  if (action === "panel") return { source: "panel", genre: "top", rounds: DEFAULT_ROUNDS };
+  if (action === "panel" || action === "weekly") return { source: action, genre: "top", rounds: DEFAULT_ROUNDS };
   if (action !== "again" && action !== "stop") return null;
   const parsed = Number.parseInt(roundsArg ?? "", 10);
   const rounds = Number.isFinite(parsed) ? Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, parsed)) : DEFAULT_ROUNDS;

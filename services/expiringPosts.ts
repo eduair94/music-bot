@@ -2,15 +2,16 @@ import { getRedis } from "../shared/services/redis";
 import { withTimeout } from "./growth/logic";
 
 /**
- * Posts the bot deletes after a while (tips, share nudge). The timer alone
- * dies with the process, so each post is also kept in a Redis sorted set
+ * Posts the bot deletes after a while (tips, share nudge, ended player cards,
+ * the weekly Top 50). The timer alone dies with the process, so each post is
+ * also kept in a Redis sorted set
  * (`expiring:<botUserId>`, member `<channelId>:<messageId>`, score = due ms);
  * on ready each bot sweeps its own set: overdue posts go now, the rest when due.
  */
 
 const REDIS_TIMEOUT_MS = 2000;
-/** Entries live minutes; the key expiry only cleans up after a bot that never comes back. */
-const KEY_TTL_S = 86400;
+/** Entries live minutes to a week (weekly chart posts); the key expiry only cleans up after a bot that never comes back. */
+const KEY_TTL_S = 8 * 86400;
 
 export interface ExpiringRedis {
   zadd(key: string, score: number, member: string): Promise<unknown>;

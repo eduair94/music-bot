@@ -412,6 +412,12 @@ export class Bot {
       .then(({ startGrowthDigest }) => startGrowthDigest())
       .catch((error) => console.error("⚠️ Growth digest failed to start:", error));
 
+    // Opt-in weekly Top 50 posts (/settings weeklycharts): hourly check, Mondays from 16:00 UTC,
+    // once per server and ISO week through a Redis lock (primary only; never throws)
+    void import("../services/weeklyCharts")
+      .then(({ startWeeklyCharts }) => startWeeklyCharts(this.client))
+      .catch((error) => console.error("⚠️ Weekly charts failed to start:", error));
+
     // One "ready when you are" card for servers that joined 24-72 h ago and never played (primary only; never throws)
     void import("../services/growth/activation")
       .then(({ startActivationNudges }) => startActivationNudges(this.client))

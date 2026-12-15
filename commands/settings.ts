@@ -1,9 +1,12 @@
 import {
+  AutocompleteInteraction,
+  ChannelType,
   ChatInputCommandInteraction,
   MessageFlags,
   PermissionsBitField,
   SlashCommandBuilder,
 } from "discord.js";
+import { countryChoices } from "../services/charts";
 import { GuildSettingsService } from "../services/guildSettings";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import {
@@ -21,6 +24,7 @@ import {
   handleView,
   handleVoiceChannels,
   handleVolume,
+  handleWeeklyCharts,
   SettingsHandlerContext,
   settingsVerdict,
 } from "./settings/index";
@@ -82,9 +86,24 @@ export default {
       )
     )
     .addSubcommand((sub) => described(sub.setName("reset"), "settings.reset.description"))
-    .addSubcommand((sub) => described(sub.setName("stats"), "settings.stats.description")),
+    .addSubcommand((sub) => described(sub.setName("stats"), "settings.stats.description"))
+    .addSubcommand((sub) =>
+      described(sub.setName("weeklycharts"), "weekly.settingsDescription")
+        .addChannelOption((opt) =>
+          described(opt.setName("channel"), "weekly.optionChannel").addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
+        )
+        .addStringOption((opt) => described(opt.setName("country"), "weekly.optionCountry").setAutocomplete(true).setMaxLength(60))
+        .addBooleanOption((opt) => described(opt.setName("off"), "weekly.optionOff"))
+    ),
 
   cooldown: 3,
+
+  /** /settings weeklycharts country: the chart markets, like /charts. */
+  async autocomplete(interaction: AutocompleteInteraction) {
+    const focused = interaction.options.getFocused(true);
+    if (focused.name !== "country") return interaction.respond([]);
+    return interaction.respond(countryChoices(String(focused.value ?? ""), interaction.locale, interaction.guildLocale));
+  },
 
   async execute(interaction: ChatInputCommandInteraction) {
     if (!interaction.inCachedGuild()) return;
@@ -124,6 +143,7 @@ export default {
       embedcolor: handleEmbedColor,
       reset: handleReset,
       stats: handleStats,
+      weeklycharts: handleWeeklyCharts,
     };
 
     const handler = handlers[subcommand];
