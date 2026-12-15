@@ -60,6 +60,8 @@ export const commands: Command[] = [
   { id: "playnext", name: "/playnext", description: "Play a track next, or start playback if nothing is on", usage: "/playnext <song or URL>", category: "Music" },
   { id: "playnow", name: "/playnow", description: "Play a track right away, skipping the current one", usage: "/playnow <song or URL>", category: "Music" },
   { id: "radio", name: "/radio", description: "Start an endless station from one song", usage: "/radio <song>", category: "Music", isNew: true },
+  { id: "station", name: "/station", description: "Play an internet radio station live, found by name, country or genre", usage: "/station <name> [country] [genre]", category: "Music", isNew: true },
+  { id: "podcast", name: "/podcast", description: "Play a podcast's latest episode or pick one, and queue the episodes after it", usage: "/podcast <show> [episode] [more]", category: "Music", isNew: true },
   { id: "charts", name: "/charts", description: "Play today’s Spotify Top 50 (up to 100) or Viral 50 of any of 72 countries, or Global", usage: "/charts [country] [chart] [songs]", category: "Music", isNew: true },
   { id: "aiPlaylist", name: "/ai playlist", description: "AI DJ: describe a mood or occasion and get a playlist that starts playing", usage: "/ai playlist <prompt> [count] [play] [next]", category: "Music", isNew: true },
   { id: "aiRadio", name: "/ai radio", description: "AI DJ: endless radio that keeps to your description", usage: "/ai radio <prompt>", category: "Music", isNew: true },

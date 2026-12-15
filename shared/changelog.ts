@@ -75,5 +75,15 @@ export const CHANGELOG: ChangelogEntry[] = [
       "Every alert has a 🎧 **Play** button. Press 🔔 **Follow artist** on the player card to follow whoever is playing.",
       "Choose what you hear about per artist: albums, singles & EPs, compilations or features. See it all in `/releases list` and `/releases latest`."
     ]
+  },
+  {
+    version: "3.5.0",
+    date: "2026-12-15",
+    title: "Radio stations and podcasts",
+    items: [
+      "**`/station`** plays internet radio live: type a name, or narrow the list by country and genre. The player card shows the song the station has on air.",
+      "**`/podcast`** finds a show by name and plays its latest episode, or pick one from the list. Add `more:` to queue the episodes after it. Episodes can be seeked like songs.",
+      "Stations and episodes work with 24/7 mode, `/history` and saved collections."
+    ]
   }
 ];
