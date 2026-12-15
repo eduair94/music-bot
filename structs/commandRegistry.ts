@@ -33,6 +33,8 @@ const CATEGORY_BY_NAME: Record<string, CommandCategory> = {
   play_spotify: "music",
   search: "music",
   radio: "music",
+  station: "music",
+  podcast: "music",
   ai: "music",
   pause: "music",
   resume: "music",

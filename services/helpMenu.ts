@@ -15,7 +15,7 @@ import { categoryOf, commandId, commands, mention } from "../structs/commandRegi
 import { registerComponentHandler } from "../structs/componentRouter";
 import { addClip, withClipFallback } from "./clipMedia";
 import { truncate } from "../utils/format";
-import { currentLocale, i18n, ownTranslation } from "../utils/i18n";
+import { commandTextKey, currentLocale, i18n, ownTranslation } from "../utils/i18n";
 import { isPrimary } from "../utils/instance";
 
 const ORDER: CommandCategory[] = ["music", "queue", "effects", "playlists", "info", "settings", "premium", "other"];
@@ -45,7 +45,9 @@ const CATEGORY_CLIP: Partial<Record<CommandCategory, ClipId>> = {
  * the in-memory catalog, which can replace a string parent with an object.
  */
 function describe(name: string, fallback: string): string {
-  const key = `${name}.description`;
+  // A command whose strings live under another namespace (/station: "stations.*") is found by its English text.
+  const own = `${name}.description`;
+  const key = ownTranslation("en", own) ? own : commandTextKey(name.split(".")[0], fallback) ?? own;
   return ownTranslation(currentLocale(), key) ?? ownTranslation("en", key) ?? fallback;
 }
 

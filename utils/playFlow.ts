@@ -55,6 +55,10 @@ export interface PlayRequest {
   followUp?: boolean;
   /** Set when fleet routing handed the request to another instance and it played there. */
   outcome?: { handedOff: boolean };
+  /** What to call the request in a refusal, when the query is no words of the member's (`EnqueueReplies.label`). */
+  label?: string;
+  /** What to try when nothing was found, in place of the search advice (`EnqueueReplies.hint`). */
+  hint?: string;
 }
 
 /**
@@ -324,6 +328,8 @@ export function buildPlayReply(result: PlayResult, query: string, qualityBadge: 
   const { track, playlist, added, position } = result;
   const container = new ContainerBuilder().setAccentColor(0xf8aa2a);
   const link = (title: string, url: string) => (isHttpUrl(url) ? `[${linkLabel(title, 80)}](${url})` : safeText(title, 80));
+  // A station or a live stream has no length.
+  const length = track.durationMS ? `\`${formatDuration(track.durationMS)}\`` : `🔴 ${i18n.__("player.live")}`;
 
   let header: string;
   let body: string;
@@ -332,11 +338,11 @@ export function buildPlayReply(result: PlayResult, query: string, qualityBadge: 
     body = `**${link(playlist.title || "Playlist", playlist.url || query)}** · ${i18n.__mf("play.playlistTracks", { count: added })}`;
   } else if (position === 0) {
     header = `▶️ ${i18n.__("play.nowPlayingTitle")}`;
-    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · \`${formatDuration(track.durationMS)}\``;
+    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · ${length}`;
   } else {
     header = `➕ ${i18n.__("play.addedTitle")}`;
     const where = position === 1 && result.queue.tracks.at(0)?.id === track.id ? i18n.__("play.positionNext") : i18n.__mf("play.position", { position });
-    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · \`${formatDuration(track.durationMS)}\` · ${where}`;
+    body = `**${link(track.title, track.url)}** · ${safeText(track.author, 50)} · ${length} · ${where}`;
   }
 
   const text = `-# ${header}\n${body}` + (qualityBadge ? `\n-# ${qualityBadge}` : "");
@@ -492,6 +498,8 @@ export interface EnqueueReplies {
   label?: string;
   /** How to word a failure the player gave no code for; `playErrorMessage` when left out. */
   failureMessage?: (error: unknown) => string;
+  /** What to try when nothing was found (a Discord subtext line), in place of `noResultsHint`. */
+  hint?: string;
 }
 
 /**
@@ -547,11 +555,12 @@ export async function enqueueFor(
       }
       throw error;
     }
-    // A search that found nothing says what to try next, unless the command named the
-    // request itself (a file) or the lookup already gave its own words for it.
+    // A search that found nothing says what to try next: the command's own advice, else the
+    // search advice unless the command named the request itself (a file) or the lookup
+    // already gave its own words for it.
     const hint =
-      code === "noResults" && replies.label === undefined && !(error instanceof PlayRejection && error.detail.message)
-        ? `\n${noResultsHint(query)}`
+      code === "noResults" && !(error instanceof PlayRejection && error.detail.message) && (replies.hint || replies.label === undefined)
+        ? `\n${replies.hint ?? noResultsHint(query)}`
         : "";
     if (error instanceof PlayRejection) {
       await answer(interaction, { content: playRejectionMessage(error, named) + hint }, ephemeral);
@@ -577,7 +586,7 @@ export async function runPlay(request: PlayRequest): Promise<PlayResult | null> 
 
   if (!(await playsHere(request))) return null;
 
-  const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral });
+  const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral, label: request.label, hint: request.hint });
   if (!result) return null;
   await answer(
     interaction,

@@ -11,7 +11,7 @@ vi.mock("../../utils/playFlow", () => ({ runPlay: vi.fn(), PlayRejection: class 
 vi.mock("../../services/guildSettings", () => ({ GuildSettingsService: { getInstance: () => ({}) } }));
 vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn() }));
 
-import { playQueryFor, queueCollectionRest, streamUrlFor } from "../../services/collectionPlayback";
+import { playQueryFor, queueCollectionRest, streamUrlFor, toQueueTrack } from "../../services/collectionPlayback";
 
 /** A queue that records where tracks go: [first, ...existing]. */
 function fakeQueue(existing: string[]) {
@@ -55,5 +55,15 @@ describe("collection track queries", () => {
     const spotify = { title: "Song", author: "Band", url: "https://open.spotify.com/track/1" };
     expect(streamUrlFor(spotify)).toBe("ytsearch1:Band - Song audio");
     expect(playQueryFor(spotify)).toBe("Band - Song");
+  });
+
+  it("plays a saved station or podcast episode as itself, not a YouTube search for its name", () => {
+    const station = { title: "Smooth Jazz Lounge", author: "jazz", url: "station:id=ef07dbb2-1176-4b09-bb87-9e841300c3cf" };
+    const episode = { title: "Show 74", author: "Hardcore History", url: "podcast:show=173001861&episode=0123456789ab", duration: 14_480 };
+
+    expect(playQueryFor(station)).toBe(station.url);
+    expect(playQueryFor(episode)).toBe(episode.url);
+    expect(toQueueTrack(station, user)).toMatchObject({ url: station.url, queryType: "bypassStation", source: "arbitrary", extractor: null });
+    expect(toQueueTrack(episode, user)).toMatchObject({ url: episode.url, queryType: "bypassPodcast", source: "arbitrary" });
   });
 });

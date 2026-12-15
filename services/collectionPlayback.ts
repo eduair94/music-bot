@@ -15,6 +15,7 @@ import { dispatchAfterWait, PlayRejection, playRejectionMessage, runPlay } from 
 import { hasPremiumFeature } from "../utils/premiumCheck";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
+import { isSourceQuery, sourceQueryTypeOf } from "./sourceQueries";
 import { noteRefusal } from "./telemetry/events";
 
 /**
@@ -62,7 +63,7 @@ function searchText(track: BusCollectionTrack): string {
  */
 export function streamUrlFor(track: BusCollectionTrack): string {
   const url = (track.url || "").trim();
-  if (isSearchUrl(url) || isDirectlyStreamable(url)) return url;
+  if (isSearchUrl(url) || isDirectlyStreamable(url) || isSourceQuery(url)) return url;
   return `ytsearch1:${searchText(track)} audio`;
 }
 
@@ -81,6 +82,8 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
   if (!player || !extractor) return null;
 
   const url = streamUrlFor(track);
+  // A station or episode streams from its own extractor, which looks its address up again.
+  const sourceType = sourceQueryTypeOf(url);
   const queued = new Track(player, {
     title: track.title,
     description: "",
@@ -90,11 +93,11 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
     duration: formatDuration((track.duration || 0) * 1000),
     views: 0,
     requestedBy,
-    source: /(^|\.)soundcloud\.com$/.test(hostOf(url)) ? "soundcloud" : "youtube",
-    queryType: isSearchUrl(url) ? QueryType.YOUTUBE_SEARCH : QueryType.YOUTUBE_VIDEO,
+    source: sourceType ? "arbitrary" : /(^|\.)soundcloud\.com$/.test(hostOf(url)) ? "soundcloud" : "youtube",
+    queryType: sourceType ?? (isSearchUrl(url) ? QueryType.YOUTUBE_SEARCH : QueryType.YOUTUBE_VIDEO),
     raw: { title: track.title, author: track.author, url: track.url }
   });
-  queued.extractor = extractor;
+  queued.extractor = sourceType ? null : extractor;
   return queued;
 }
 

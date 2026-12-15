@@ -74,6 +74,11 @@ export function episodeKey(identity: string): string {
   return createHash("sha1").update(identity).digest("hex").slice(0, 12);
 }
 
+/** An episode's key (what the /podcast autocomplete gives), not words to find in titles. */
+export function isEpisodeKey(value: string | null | undefined): boolean {
+  return /^[0-9a-f]{12}$/.test((value ?? "").trim());
+}
+
 /** The audio of an item: an audio enclosure, or one with no type whose address names an audio file. */
 function audioOf(item: string): string {
   const url = attribute(item, "enclosure", "url");
@@ -126,6 +131,12 @@ export function findEpisode(episodes: Episode[], wanted: string | undefined): nu
   if (byKey >= 0) return byKey;
   const target = words(wanted);
   return episodes.findIndex((e) => words(e.title).includes(target));
+}
+
+/** The episodes whose title holds `typed` (all of them for nothing typed), newest first, at most `limit`. */
+export function episodesMatching(episodes: Episode[], typed: string, limit: number): Episode[] {
+  const target = words(typed);
+  return (target ? episodes.filter((e) => words(e.title).includes(target)) : episodes).slice(0, limit);
 }
 
 /**

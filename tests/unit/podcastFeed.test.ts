@@ -1,7 +1,17 @@
 import { readFileSync } from "fs";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
-import { episodeChoiceName, episodeKey, findEpisode, followingEpisodes, parseDuration, parseFeed, type Episode } from "../../services/podcasts/feed";
+import {
+  episodeChoiceName,
+  episodeKey,
+  episodesMatching,
+  findEpisode,
+  followingEpisodes,
+  isEpisodeKey,
+  parseDuration,
+  parseFeed,
+  type Episode
+} from "../../services/podcasts/feed";
 
 const XML = readFileSync(join(__dirname, "../fixtures/podcasts/feed.xml"), "utf8");
 
@@ -91,6 +101,18 @@ describe("choosing episodes", () => {
     expect(findEpisode(episodes, undefined)).toBe(0);
     expect(findEpisode(episodes, "nothing like it")).toBe(-1);
     expect(findEpisode([], undefined)).toBe(-1);
+  });
+
+  it("lists the episodes whose title holds what was typed, newest first", () => {
+    expect(episodesMatching(episodes, "", 2).map((e) => e.title)).toEqual(["Episode 5", "Episode 4"]);
+    expect(episodesMatching(episodes, " EPISODE  3", 5).map((e) => e.title)).toEqual(["Episode 3"]);
+    expect(episodesMatching(episodes, "bonus", 5)).toEqual([]);
+  });
+
+  it("tells an episode key from words", () => {
+    expect(isEpisodeKey(episodeKey("guid-1"))).toBe(true);
+    expect(isEpisodeKey("episode 3")).toBe(false);
+    expect(isEpisodeKey(undefined)).toBe(false);
   });
 
   it("names an episode with its date and length in 100 characters", () => {

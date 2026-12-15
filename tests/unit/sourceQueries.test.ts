@@ -76,6 +76,9 @@ describe("source detection", () => {
     expect(isSourceQuery(" Podcast:show=1")).toBe(true);
     expect(isSourceQuery("https://www.youtube.com/watch?v=abc")).toBe(false);
     expect(isSourceQuery("stationary bike song")).toBe(false);
+    // A song typed into /play that happens to start like one still searches YouTube.
+    expect(isSourceQuery("Station: Wanna Get Away")).toBe(false);
+    expect(isSourceQuery("podcast: joe rogan")).toBe(false);
     expect(isStationTrack({ url: `station:id=${UUID}` })).toBe(true);
     expect(isStationTrack({ url: "https://radio.example/stream" })).toBe(false);
     expect(isPodcastTrack({ url: "podcast:show=1&episode=a" })).toBe(true);

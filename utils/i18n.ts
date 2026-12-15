@@ -271,13 +271,21 @@ function keysForEnglish(text: string): string[] {
   return englishIndex.get(text) ?? [];
 }
 
-/** Localizations for a builder string that was written with i18n.__ at load time. */
-function localizationsForText(text: string | undefined, command: string): Record<string, string> | undefined {
+/**
+ * The catalog key of a builder string that was written with i18n.__ at load
+ * time (English), preferring the command's own namespace; undefined when no
+ * key holds that text.
+ */
+export function commandTextKey(command: string, text: string | undefined): string | undefined {
   if (!text) return undefined;
   const keys = keysForEnglish(text);
-  if (!keys.length) return undefined;
-  const key = keys.find((k) => k.startsWith(`${command}.`)) ?? keys[0];
-  return descriptionLocalizations(key);
+  return keys.find((k) => k.startsWith(`${command}.`)) ?? keys[0];
+}
+
+/** Localizations for a builder string that was written with i18n.__ at load time. */
+function localizationsForText(text: string | undefined, command: string): Record<string, string> | undefined {
+  const key = commandTextKey(command, text);
+  return key ? descriptionLocalizations(key) : undefined;
 }
 
 /**

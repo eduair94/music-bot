@@ -2655,5 +2655,28 @@
     "off": "Turn off tips",
     "offDone": "Tips are off for this server. Turn them back on in {command}.",
     "offNoPermission": "Only members with Manage Server can turn tips off."
+  },
+  "stations": {
+    "description": "Play an internet radio station",
+    "optionName": "Station name, or pick one from the list",
+    "optionCountry": "Only stations from this country",
+    "optionGenre": "Only stations of this genre (jazz, rock, news...)",
+    "author": "Internet radio",
+    "onAir": "On air: {title}",
+    "noResultsHint": "Try another name, or leave out the country or genre. Only stations with a secure (https) stream that works today are listed.",
+    "searchFor": "Search for \"{text}\"",
+    "filterChoice": "{name} · {count} stations",
+    "picked": "the station you picked"
+  },
+  "podcasts": {
+    "description": "Play a podcast episode",
+    "optionShow": "Podcast to play: search by name",
+    "optionEpisode": "Episode to play (the latest when left out)",
+    "optionMore": "Also queue this many of the following episodes",
+    "episodeCount": "{count} episodes",
+    "latest": "Latest episode",
+    "pickShowFirst": "Pick a podcast first",
+    "noResultsHint": "Pick a podcast from the list, or try its name in other words.",
+    "picked": "the podcast you picked"
   }
 }

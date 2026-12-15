@@ -46,6 +46,11 @@ const TIMEOUT_MS = 8000;
 const MAX_FEED_BYTES = 4 * 1024 * 1024;
 
 const ID = /^\d{1,15}$/;
+
+/** An iTunes collection id (what the /podcast autocomplete gives), not words to search for. */
+export function isShowId(value: string | null | undefined): boolean {
+  return ID.test((value ?? "").trim());
+}
 const https = (url: unknown): string => (typeof url === "string" && /^https:\/\/\S+$/i.test(url) ? url : "");
 
 function toShow(raw: unknown): Show | null {

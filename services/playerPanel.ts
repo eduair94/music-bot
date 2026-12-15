@@ -30,6 +30,7 @@ import { scheduleDelete } from "./expiringPosts";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
 import { maybeShareNudge } from "./growth/nudge";
+import { onAirOf, onOnAirChange } from "./stations/onAir";
 import { PanelRef, RESUME_MAX_AGE_MS } from "./resume/logic";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
@@ -129,6 +130,12 @@ export function collectionLine(track: Track): string {
   return `-# ${album ? "💿" : "📃"} ${i18n.__mf(album ? "player.fromAlbum" : "player.fromPlaylist", { title: name })}`;
 }
 
+/** "🎶 On air: Artist - Song" for a station that names what it plays; "" otherwise. */
+function onAirLine(track: Track): string {
+  const title = onAirOf(track);
+  return title ? `-# 🎶 ${i18n.__mf("stations.onAir", { title: safeText(title, 90) })}` : "";
+}
+
 export class PlayerPanelService {
   private static instance: PlayerPanelService;
   private panels = new Map<string, PanelRef>();
@@ -203,6 +210,7 @@ export class PlayerPanelService {
       `-# ${paused ? "⏸" : "▶"} ${paused ? i18n.__("player.paused") : i18n.__("player.nowPlaying")}`,
       `### ${title}`,
       meta,
+      onAirLine(track),
       collectionLine(track)
     ]
       .filter(Boolean)
@@ -510,6 +518,12 @@ export class PlayerPanelService {
     // because the bot was disconnected or left alone: the summary says which.
     player.events.on("queueDelete", (queue) => void this.end(queue, stopReason(queue) === "stopped" ? "stopped" : "disconnected"));
     player.events.on("disconnect", (queue) => void this.end(queue, "disconnected"));
+    // A station's next song: the panel of the server playing it shows it.
+    onOnAirChange((track) => {
+      for (const queue of player.nodes.cache.values()) {
+        if (queue.currentTrack === track) this.refresh(queue);
+      }
+    });
   }
 
   /**

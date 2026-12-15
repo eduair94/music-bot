@@ -69,13 +69,13 @@ function encode(protocol: string, fields: Record<string, string | number | undef
   return `${protocol}:${params.toString()}`;
 }
 
-export function isStationId(value: string | null | undefined): boolean {
+export function isRadioBrowserId(value: string | null | undefined): boolean {
   return UUID.test((value ?? "").trim());
 }
 
 /** The play query for a station (an id wins over a search). */
 export function stationQuery(query: StationQuery): string {
-  const id = clean(query.id) ?? (isStationId(query.name) ? clean(query.name) : undefined);
+  const id = clean(query.id) ?? (isRadioBrowserId(query.name) ? clean(query.name) : undefined);
   if (id) return encode(STATION_PROTOCOL, { id: id.toLowerCase() });
   return encode(STATION_PROTOCOL, { name: clean(query.name), country: clean(query.country), tag: clean(query.tag) });
 }
@@ -84,7 +84,7 @@ export function stationQuery(query: StationQuery): string {
 export function parseStationQuery(text: string): StationQuery | null {
   const params = new URLSearchParams(body(text, STATION_PROTOCOL));
   const id = clean(params.get("id"));
-  if (id) return isStationId(id) ? { id: id.toLowerCase() } : null;
+  if (id) return isRadioBrowserId(id) ? { id: id.toLowerCase() } : null;
   const query: StationQuery = { name: clean(params.get("name")), country: clean(params.get("country")), tag: clean(params.get("tag")) };
   return query.name || query.country || query.tag ? query : null;
 }
@@ -104,12 +104,25 @@ export function parsePodcastQuery(text: string): PodcastQuery | null {
   return { show, episode: clean(params.get("episode")), ...(more ? { more } : {}) };
 }
 
-/** Which kind of source `text` asks for, if it is a station or podcast query. */
+const STATION_QUERY = /^station:(id|name|country|tag)=/i;
+const PODCAST_QUERY = /^podcast:show=/i;
+
+/**
+ * Which kind of source `text` asks for, if it is a station or podcast query
+ * as built above. Words that only start like one ("Station: Wanna Get Away")
+ * are a song search.
+ */
 export function sourceProtocolOf(text: string | null | undefined): typeof STATION_PROTOCOL | typeof PODCAST_PROTOCOL | null {
-  const lower = (text ?? "").trim().toLowerCase();
-  if (lower.startsWith(`${STATION_PROTOCOL}:`)) return STATION_PROTOCOL;
-  if (lower.startsWith(`${PODCAST_PROTOCOL}:`)) return PODCAST_PROTOCOL;
+  const trimmed = (text ?? "").trim();
+  if (STATION_QUERY.test(trimmed)) return STATION_PROTOCOL;
+  if (PODCAST_QUERY.test(trimmed)) return PODCAST_PROTOCOL;
   return null;
+}
+
+/** The query type of the track a station or podcast query plays (what streams it), or null for anything else. */
+export function sourceQueryTypeOf(text: string | null | undefined): typeof STATION_QUERY_TYPE | typeof PODCAST_QUERY_TYPE | null {
+  const protocol = sourceProtocolOf(text);
+  return protocol === STATION_PROTOCOL ? STATION_QUERY_TYPE : protocol === PODCAST_PROTOCOL ? PODCAST_QUERY_TYPE : null;
 }
 
 /** Whether `text` is a station or podcast query (a member may type one into /play too). */
