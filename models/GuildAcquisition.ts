@@ -41,6 +41,8 @@ export interface IGuildAcquisition {
   activationNudgeAt?: Date;
   /** The "come back" card was posted (services/growth/activation.ts); compare with later plays to judge it. */
   returnNudgeAt?: Date;
+  /** The day-3 "what would you add or change?" card was posted (services/growth/checkin.ts); answers are in `feedbacks`. */
+  checkinAt?: Date;
 }
 
 const guildAcquisitionSchema = new Schema<IGuildAcquisition>(
@@ -64,7 +66,8 @@ const guildAcquisitionSchema = new Schema<IGuildAcquisition>(
     backfilled: Boolean,
     referralRewardedAt: Date,
     activationNudgeAt: Date,
-    returnNudgeAt: Date
+    returnNudgeAt: Date,
+    checkinAt: Date
   },
   { collection: "guildacquisitions", versionKey: false, minimize: true }
 );

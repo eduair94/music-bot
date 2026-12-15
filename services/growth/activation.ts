@@ -12,8 +12,19 @@ import { i18n, runWithLocale } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
 import { addClip, sendWithClipFallback } from "../clipMedia";
 import { DatabaseService } from "../database";
+import { GuildSettingsService } from "../guildSettings";
+import { TelemetryService } from "../telemetry";
+import { feedbackEvent } from "../telemetry/events";
 import { pickChannel } from "../welcome";
-import { activationNudgeEligible, activationNudgeWindow, returnNudgeEligible, returnNudgeWindow } from "./logic";
+import { buildCheckinCard } from "./checkin";
+import {
+  activationNudgeEligible,
+  activationNudgeWindow,
+  checkinEligible,
+  checkinWindow,
+  returnNudgeEligible,
+  returnNudgeWindow
+} from "./logic";
 
 /**
  * Two one-time cards for new servers, in the channel the welcome card picks.
@@ -27,6 +38,11 @@ import { activationNudgeEligible, activationNudgeWindow, returnNudgeEligible, re
  *   (no song, command or game): "back for another round?" with the last song
  *   played there, /play, /radio and /guess. Claim `returnNudgeAt`; whether it
  *   works: plays after it.
+ * - Day-3 check-in: added Bypass 48-96 h ago and played at least once: "what
+ *   would you add or change?" with 👍 / 👎 / Suggest something
+ *   (services/growth/checkin.ts). Claim `checkinAt`; runs after the return
+ *   nudges and waits 24 h after either nudge; skipped where the server turned
+ *   the now-playing card or tips off. Answers: `feedbacks` source "checkin".
  */
 
 const SWEEP_MS = 60 * 60 * 1000;
@@ -79,7 +95,7 @@ export function buildReturnNudge(song: string | null, withClip = true): Containe
 
 interface OneTimeCard {
   /** Acquisition field that marks the card as posted; claimed before posting. */
-  claimField: "activationNudgeAt" | "returnNudgeAt";
+  claimField: "activationNudgeAt" | "returnNudgeAt" | "checkinAt";
   /** Extra condition the claim re-checks, so a change since the read stops the post. */
   claimAlso?: Record<string, unknown>;
   build: (withClip: boolean) => ContainerBuilder;
@@ -193,15 +209,58 @@ export async function sweepReturnNudges(client: Client, now = Date.now()): Promi
   return sent;
 }
 
+/** Servers that said no to extra bot posts: the now-playing card or tips turned off. */
+async function quietServer(guildId: string): Promise<boolean> {
+  const settings = await GuildSettingsService.getInstance()
+    .getSettings(guildId)
+    .catch(() => null);
+  return !settings || settings.announceNowPlaying === false || settings.tips === false;
+}
+
+/** One pass: ask every eligible server what it would add or change. Returns how many got the card. */
+export async function sweepCheckins(client: Client, now = Date.now()): Promise<number> {
+  if (!isPrimary || !DatabaseService.getInstance().isConnected()) return 0;
+  const { joinedAfter, joinedBefore } = checkinWindow(now);
+  const rows = await GuildAcquisition.find({
+    joinedAt: { $gte: joinedAfter, $lte: joinedBefore },
+    firstPlayAt: { $exists: true },
+    leftAt: { $exists: false },
+    checkinAt: { $exists: false },
+    backfilled: { $ne: true }
+  }).lean<IGuildAcquisition[]>();
+
+  let sent = 0;
+  for (const row of rows) {
+    if (sent >= MAX_PER_SWEEP) break;
+    if (!checkinEligible(row, now)) continue;
+    const guild = client.guilds.cache.get(row.guildId);
+    if (!guild || (await quietServer(row.guildId))) continue;
+    const posted = await postOnce(guild, row, {
+      claimField: "checkinAt",
+      build: () => buildCheckinCard(),
+      gaEvent: "checkin_card",
+      label: "Day-3 check-in"
+    }, now);
+    if (!posted) continue;
+    sent++;
+    TelemetryService.getInstance().record(feedbackEvent({ guildId: row.guildId, source: "checkin", event: "asked" }));
+  }
+  return sent;
+}
+
 /** Primary ready: first sweep after 5 minutes, then hourly. Never throws. */
 export function startActivationNudges(client: Client): void {
   if (!isPrimary || started) return;
   started = true;
   const tick = () => {
     void sweepActivationNudges(client).catch((error) => console.warn("[Growth] Activation sweep failed:", (error as Error)?.message ?? error));
-    void sweepReturnNudges(client).catch((error) => console.warn("[Growth] Return sweep failed:", (error as Error)?.message ?? error));
+    // The check-in reads the return nudges this sweep just posted, so it never lands on the same day.
+    void sweepReturnNudges(client)
+      .catch((error) => console.warn("[Growth] Return sweep failed:", (error as Error)?.message ?? error))
+      .then(() => sweepCheckins(client))
+      .catch((error) => console.warn("[Growth] Check-in sweep failed:", (error as Error)?.message ?? error));
   };
   setTimeout(tick, FIRST_SWEEP_MS).unref();
   setInterval(tick, SWEEP_MS).unref();
-  console.log("[Growth] Activation nudges on: hourly, servers quiet 24-72 h after joining or 48-96 h after one session");
+  console.log("[Growth] Activation nudges on: hourly, servers quiet 24-72 h after joining or 48-96 h after one session; day-3 check-ins");
 }

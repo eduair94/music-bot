@@ -1,7 +1,8 @@
 /**
  * Pure growth rules for the bot (no I/O): attribution candidates, activation
- * buckets, referral reward limits, share-nudge, activation-nudge and return-nudge eligibility. Unit tested in
- * tests/unit/growthBot.test.ts, growthActivation.test.ts and growthReturnNudge.test.ts.
+ * buckets, referral reward limits, share-nudge, activation-nudge, return-nudge and day-3 check-in
+ * eligibility. Unit tested in tests/unit/growthBot.test.ts, growthActivation.test.ts,
+ * growthReturnNudge.test.ts and growthCheckin.test.ts.
  */
 import { type InviteClick, pickAttribution, REDIRECT_ATTRIBUTION_WAIT_MS } from "../../shared/growth";
 
@@ -199,4 +200,33 @@ export function returnNudgeEligible(
   const firstSessionEnd = firstPlay + FIRST_SESSION_MS;
   if (row.joinedAt && new Date(row.joinedAt).getTime() > firstSessionEnd) return false;
   return !lastActivityAt || new Date(lastActivityAt).getTime() <= firstSessionEnd;
+}
+
+// ── Day-3 check-in ──────────────────────────────────────────────────────────
+
+/** A server that played gets the "what would you add or change?" card this long after joining… */
+export const CHECKIN_MIN_AGE_MS = 48 * 3_600_000;
+/** …and no later than this. */
+export const CHECKIN_MAX_AGE_MS = 96 * 3_600_000;
+/** Never this soon after an activation or return nudge in the same server. */
+export const CHECKIN_NUDGE_GAP_MS = 24 * 3_600_000;
+
+/** Join-date range the hourly sweep looks at. */
+export function checkinWindow(now: number): { joinedAfter: Date; joinedBefore: Date } {
+  return { joinedAfter: new Date(now - CHECKIN_MAX_AGE_MS), joinedBefore: new Date(now - CHECKIN_MIN_AGE_MS) };
+}
+
+/**
+ * One card per server, ever: joined inside the window, played at least once,
+ * still here, tracked, not asked yet, and no other one-time card in the last
+ * CHECKIN_NUDGE_GAP_MS (the next hourly sweep tries again).
+ */
+export function checkinEligible(
+  row: { joinedAt?: Date; firstPlayAt?: Date; leftAt?: Date; backfilled?: boolean; checkinAt?: Date; activationNudgeAt?: Date; returnNudgeAt?: Date },
+  now: number
+): boolean {
+  if (!row.joinedAt || !row.firstPlayAt || row.leftAt || row.backfilled || row.checkinAt) return false;
+  const age = now - new Date(row.joinedAt).getTime();
+  if (!Number.isFinite(age) || age < CHECKIN_MIN_AGE_MS || age > CHECKIN_MAX_AGE_MS) return false;
+  return [row.activationNudgeAt, row.returnNudgeAt].every((at) => !at || now - new Date(at).getTime() >= CHECKIN_NUDGE_GAP_MS);
 }
