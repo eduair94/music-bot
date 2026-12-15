@@ -43,7 +43,7 @@ const CONTEXT: Record<QuickSource, string> = { session: "session end", checkin: 
 const TEXT_MIN = 3;
 /** One answer of each kind per member and card; repeated taps are not new answers. */
 const ANSWER_TTL_S = 7 * 86_400;
-const REDIS_TIMEOUT_MS = 2000;
+const REDIS_TIMEOUT_MS = 1200;
 
 /** How an answer is filed among /feedback's kinds, so the console and digest count it. */
 export function quickFeedbackKind(answer: QuickAnswer): FeedbackKind {
@@ -184,12 +184,20 @@ const EPHEMERAL = MessageFlags.Ephemeral;
  */
 export async function answerQuickFeedback(
   interaction: ButtonInteraction | ModalSubmitInteraction,
-  p: { source: QuickSource; answer: QuickAnswer; scope: string; track?: FeedbackTrack | null; thanks?: string }
+  p: {
+    source: QuickSource;
+    answer: QuickAnswer;
+    scope: string;
+    /** The song it is about; may still be loading (read alongside the answer slot, within the 3 s). */
+    track?: FeedbackTrack | null | Promise<FeedbackTrack | null>;
+    thanks?: string;
+  }
 ): Promise<void> {
   const { answer } = p;
   const action = "rating" in answer ? answer.rating : "suggestion";
   const warn = (error: unknown) => console.warn("[feedback] could not reply:", (error as Error)?.message ?? error);
-  if (!(await claimAnswer(p.scope, interaction.user.id, action))) {
+  const [claimed, track] = await Promise.all([claimAnswer(p.scope, interaction.user.id, action), Promise.resolve(p.track ?? null).catch(() => null)]);
+  if (!claimed) {
     await interaction.reply({ content: `✅ ${i18n.__("sessionFeedback.already")}`, flags: EPHEMERAL }).catch(warn);
     return;
   }
@@ -213,6 +221,6 @@ export async function answerQuickFeedback(
     );
   }
   await submitFeedback(
-    quickFeedbackRecord({ source: p.source, answer, user: interaction.user, guildId, locale: interaction.locale, track: p.track })
+    quickFeedbackRecord({ source: p.source, answer, user: interaction.user, guildId, locale: interaction.locale, track })
   );
 }

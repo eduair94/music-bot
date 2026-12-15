@@ -21,6 +21,7 @@ import { PlayHistory } from "../../models/PlayHistory";
 import { DiscordPlayerService } from "../../services/discordPlayer";
 import { GuildSettingsService } from "../../services/guildSettings";
 import { PlayHistoryService } from "../../services/playHistory";
+import { takeSession } from "../../services/session/log";
 import { TelemetryService } from "../../services/telemetry";
 
 const events = new EventEmitter();
@@ -959,5 +960,29 @@ describe("play history across a restart", () => {
     // A different song is a new entry.
     await history.record(queue, { ...song(), url: "https://www.youtube.com/watch?v=bbbbbbbbbbb" });
     expect(create).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("what the session log hears from the player (ended card: feedback ask, save as playlist)", () => {
+  it("keeps every song that started and the longest time one played", () => {
+    takeSession("g1");
+    const first = song();
+    const second = { ...song(), title: "Second", url: "https://www.youtube.com/watch?v=bbbbbbbbbbb" };
+    const queue = fakeQueue();
+
+    events.emit("playerStart", queue, first);
+    events.emit("playerFinish", queue, first);
+    events.emit("playerStart", queue, second);
+
+    const session = takeSession("g1")!;
+    expect(session.tracks.map((t) => t.title)).toEqual(["Song", "Second"]);
+    expect(session.last?.title).toBe("Second");
+    expect(session.longestMs).toBe(240_000);
+  });
+
+  it("hears nothing of a guess-the-song game", () => {
+    takeSession("g1");
+    events.emit("playerStart", fakeQueue({ guessGame: true }), song());
+    expect(takeSession("g1")).toBeNull();
   });
 });

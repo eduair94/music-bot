@@ -27,6 +27,8 @@ import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
+import { addSessionActions, prepareSessionOffer, recordSessionAsk, releaseSessionOffer, type SessionOffer } from "./sessionEnd";
+import { takeSession } from "./session/log";
 import { GuildSettingsService } from "./guildSettings";
 import { withTimeout } from "./growth/logic";
 import { maybeShareNudge } from "./growth/nudge";
@@ -42,8 +44,11 @@ const DEFAULT_ACCENT = 0xf8aa2a;
 const V2 = MessageFlags.IsComponentsV2;
 const NO_MENTIONS = { parse: [] as never[] };
 const FROZEN_PANEL_TTL_MS = 3 * 60 * 1000;
-/** A finished panel offering a guess-the-song game stays longer: people are still in voice. */
-export const FROZEN_PANEL_WITH_GAME_TTL_MS = 10 * 60 * 1000;
+/**
+ * A finished panel with something to press (a guess-the-song game, the 👍/👎
+ * question, Save as server playlist) stays longer: people are still in voice.
+ */
+export const FROZEN_PANEL_WITH_BUTTONS_TTL_MS = 10 * 60 * 1000;
 /** "Restarting" stays until the session is back (services/resume replaces it) or clearly isn't coming. */
 const RESTARTING_PANEL_TTL_MS = RESUME_MAX_AGE_MS;
 const SETTINGS_TIMEOUT_MS = 1_500;
@@ -62,12 +67,16 @@ export function endedSummary(autoplayOn: boolean): string {
 }
 
 /**
- * The panel once the queue ran out: its summary line and what to do next.
- * `keepPlaying`: ♾️ turns autoplay on and carries on from the last song
- * (PlayerPanelService.keepPlaying). `game`: 🎮 starts guess the song
- * (services/guessGame.ts).
+ * The panel once the music ended (the queue ran out, or it was stopped): its
+ * summary line and what to do next. `keepPlaying`: ♾️ turns autoplay on and
+ * carries on from the last song (PlayerPanelService.keepPlaying). `game`: 🎮
+ * starts guess the song (services/guessGame.ts). `session`: "How did it
+ * sound?" 👍/👎 and/or Save as server playlist (services/sessionEnd.ts).
  */
-export function buildEndedPanel(text: string, offer: { keepPlaying?: boolean; game?: boolean } = {}): ContainerBuilder {
+export function buildEndedPanel(
+  text: string,
+  offer: { keepPlaying?: boolean; game?: boolean; session?: SessionOffer | null } = {}
+): ContainerBuilder {
   const container = summaryContainer(text);
   const buttons: ButtonBuilder[] = [];
   if (offer.keepPlaying) {
@@ -81,6 +90,7 @@ export function buildEndedPanel(text: string, offer: { keepPlaying?: boolean; ga
     );
   }
   if (buttons.length) container.addActionRowComponents((row) => row.setComponents(buttons));
+  if (offer.session) addSessionActions(container, offer.session);
   return container;
 }
 
@@ -442,6 +452,8 @@ export class PlayerPanelService {
    */
   public end(queue: GuildQueue, reason: "ended" | "stopped" | "disconnected" | "restarting"): Promise<unknown> {
     const guildId = queue.guild.id;
+    // The session is over whatever the card says; taken now, before the next song can start a new one.
+    const session = takeSession(guildId);
     // A guess game never set a status; don't touch the channel's.
     if (!isGuessGameQueue(queue)) {
       void clearVoiceStatus(queue.player.client, queue.channel?.id ?? queue.connection?.joinConfig.channelId);
@@ -460,15 +472,22 @@ export class PlayerPanelService {
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
       // With autoplay off the music stopped for lack of songs: one tap keeps it going.
       const autoplayOn = Boolean(((queue.metadata || {}) as QueueMetadata).autoplay);
+      // The music ended or someone stopped it: "how did it sound?" and "save as server playlist".
+      const sessionOffer = reason === "ended" || reason === "stopped" ? await prepareSessionOffer(guildId, session) : null;
       const container = runWithLocale(locale, () => {
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
-        if (reason === "stopped") return this.finalContainer(`⏹️ ${i18n.__("player.stopped")}`);
+        if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { session: sessionOffer });
         if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
-        return buildEndedPanel(endedSummary(autoplayOn), { keepPlaying: !autoplayOn, game: offerGame });
+        return buildEndedPanel(endedSummary(autoplayOn), { keepPlaying: !autoplayOn, game: offerGame, session: sessionOffer });
       });
       const edited = await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
+      if (sessionOffer) {
+        if (!edited) void releaseSessionOffer(guildId, sessionOffer);
+        else if (sessionOffer.ask) recordSessionAsk(guildId);
+      }
       // The summary is only useful for a moment; don't let finished sessions pile up in the channel.
-      const ttl = reason === "restarting" ? RESTARTING_PANEL_TTL_MS : offerGame ? FROZEN_PANEL_WITH_GAME_TTL_MS : FROZEN_PANEL_TTL_MS;
+      const withButtons = offerGame || Boolean(sessionOffer);
+      const ttl = reason === "restarting" ? RESTARTING_PANEL_TTL_MS : withButtons ? FROZEN_PANEL_WITH_BUTTONS_TTL_MS : FROZEN_PANEL_TTL_MS;
       // Kept in Redis too: a restart before the timer fires must not leave the summary behind.
       if (edited) void scheduleDelete(edited, ttl);
     });

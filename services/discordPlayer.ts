@@ -16,6 +16,7 @@ import { applyAudioProfile } from "./audioEncoder";
 import { GuildSettingsService } from "./guildSettings";
 import { onFirstPlay } from "./growth/acquisition";
 import { countSessionTrack, endSession } from "./growth/nudge";
+import { noteSessionListen, noteSessionStart } from "./session/log";
 import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
@@ -526,6 +527,8 @@ export class DiscordPlayerService {
       // A song coming back after a restart was counted when it first started: a "resume", not another play.
       const resumed = isResumedStart(queue, track);
       this.recordTrack(queue, track, resumed ? "resume" : "start");
+      // What the session played, for the ended card (feedback ask, save as server playlist).
+      if (queue.guild?.id) noteSessionStart(queue.guild.id, track);
       if (!resumed) {
         if (queue.guild?.id) void GuildSettingsService.getInstance().incrementSongPlayed(queue.guild.id);
         linkedStats.songsPlayed++;
@@ -832,6 +835,10 @@ export class DiscordPlayerService {
   ): void {
     const guildId = queue.guild?.id;
     if (!guildId || !track) return;
+    // Every end of a song passes here: the session log keeps its longest listen.
+    // (A song that never started reports no time: it leaves the playing one alone.)
+    const played = event === "start" || event === "resume" ? undefined : extra?.playedMs ?? (event === "finish" ? track.durationMS : undefined);
+    if (played !== undefined) noteSessionListen(guildId, played);
     TelemetryService.getInstance().record(
       trackEvent({
         guildId,
