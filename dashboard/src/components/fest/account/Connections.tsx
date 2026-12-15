@@ -1,16 +1,17 @@
 "use client";
 
 /**
- * Connected music accounts on the profile page: one ruled row per provider
- * (Spotify, YouTube). Connect is a plain link into the OAuth flow
- * (/api/connect/<p>); Disconnect asks once, calls DELETE, then refreshes the
+ * Connected accounts on the profile page: one ruled row per provider
+ * (Spotify, YouTube, and Last.fm once it is configured). Connect is a plain
+ * link into the provider's flow (row.path: /api/connect/<p>, /api/lastfm);
+ * Disconnect asks once, sends DELETE to the same path, then refreshes the
  * server-rendered rows. The callback lands back here with ?connected=<p> or
  * ?connectError=<code>&provider=<p>, shown once as a notice above the rows.
  */
 import { AlertTriangle, ArrowUpRight, Check, Unlink } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { FaSpotify, FaYoutube } from "react-icons/fa";
+import { FaLastfm, FaSpotify, FaYoutube } from "react-icons/fa";
 import { useRouter } from "@/i18n/navigation";
 import type { ConnectErrorCode, ConnectionView } from "@/lib/connections";
 import { SUPPORT_INVITE_URL } from "../../../../../shared/links";
@@ -22,9 +23,9 @@ export type ConnectNotice =
   | { kind: "connected"; provider: string }
   | { kind: "error"; code: ConnectErrorCode; provider: string | null };
 
-const GLYPH: Record<string, typeof FaSpotify> = { spotify: FaSpotify, youtube: FaYoutube };
+const GLYPH: Record<string, typeof FaSpotify> = { spotify: FaSpotify, youtube: FaYoutube, lastfm: FaLastfm };
 
-const LABEL: Record<string, string> = { spotify: "Spotify", youtube: "YouTube" };
+const LABEL: Record<string, string> = { spotify: "Spotify", youtube: "YouTube", lastfm: "Last.fm" };
 
 /** Where a user removes Bypass from the provider's side, to force a fresh consent. Names: account.connections.appPages.<p>. */
 const APP_PERMISSIONS: Record<string, { href: string; name: "spotify" | "youtube" }> = {
@@ -44,7 +45,7 @@ function NoticeText({ notice }: { notice: ConnectNotice }) {
   const t = useTranslations("account.connections");
   const name = notice.provider ? (LABEL[notice.provider] ?? t("theProvider")) : t("theProvider");
   if (notice.kind === "connected") {
-    return <>{t.rich("notice.connected", { name, cmd })}</>;
+    return <>{t.rich(notice.provider === "lastfm" ? "notice.connectedLastfm" : "notice.connected", { name, cmd })}</>;
   }
   switch (notice.code) {
     case "denied":
@@ -111,7 +112,7 @@ export function Connections({
     }
     setPending(row.provider);
     try {
-      const res = await fetch(`/api/connect/${row.provider}`, { method: "DELETE" });
+      const res = await fetch(row.path, { method: "DELETE" });
       if (!res.ok) {
         const body = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error || t("disconnectFailedStatus", { status: res.status }));
@@ -129,7 +130,7 @@ export function Connections({
   };
 
   const rows = connections?.map((row) =>
-    removed.includes(row.provider) ? { provider: row.provider, label: row.label, available: row.available, connected: false } : row,
+    removed.includes(row.provider) ? { provider: row.provider, label: row.label, available: row.available, path: row.path, connected: false } : row,
   );
 
   return (
@@ -256,9 +257,11 @@ function ConnectionRow({
                 !row.connected && (row.available ? "border-ink-3" : "border-[#8a8378]"),
               )}
             />
-            {row.connected ? (
+            {row.connected && row.broken ? (
+              <span className="min-w-0">{t.rich("lastfmBroken", { name: row.displayName ?? "", b: strong })}</span>
+            ) : row.connected ? (
               <span className="min-w-0 truncate">
-                {t.rich("connectedAs", { name: row.displayName ?? "", b: strong })}
+                {t.rich(row.paused ? "connectedPaused" : "connectedAs", { name: row.displayName ?? "", b: strong })}
                 {row.connectedAt ? (
                   <span className="text-ink-3">
                     {" · "}
@@ -276,6 +279,12 @@ function ConnectionRow({
         </div>
 
         <div className="flex items-center gap-2">
+          {row.connected && row.broken && !demo ? (
+            // A full navigation into the provider's flow, never a client-side route.
+            <a href={row.path} className={btn("ink", "sm")}>
+              {t("reconnect")} <ArrowUpRight size={14} aria-hidden />
+            </a>
+          ) : null}
           {row.connected ? (
             <Button size="sm" variant="outline" disabled={busy || confirming} onClick={onAskDisconnect}>
               <Unlink size={14} aria-hidden /> {t("disconnect")}
@@ -289,8 +298,8 @@ function ConnectionRow({
               {t("connect")} <ArrowUpRight size={14} aria-hidden />
             </Button>
           ) : (
-            // A full navigation into the OAuth flow, never a client-side route.
-            <a href={`/api/connect/${row.provider}`} className={btn("ink", "sm")}>
+            // A full navigation into the provider's flow, never a client-side route.
+            <a href={row.path} className={btn("ink", "sm")}>
               {t("connect")} <ArrowUpRight size={14} aria-hidden />
             </a>
           )}
@@ -300,7 +309,7 @@ function ConnectionRow({
       {confirming ? (
         <div className="mx-2 mb-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[4px] border border-now bg-paper px-3.5 py-2.5">
           <p className="min-w-0 flex-1 text-[14px]">
-            {t.rich("confirm", {
+            {t.rich(row.provider === "lastfm" ? "confirmLastfm" : "confirm", {
               name: row.displayName ?? row.label,
               b: (chunks) => <strong>{chunks}</strong>,
               cmd,

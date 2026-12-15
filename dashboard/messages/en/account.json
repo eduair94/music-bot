@@ -39,6 +39,7 @@
     "theProvider": "the provider",
     "notice": {
       "connected": "{name} is connected. Use <cmd>/library</cmd> in any server with Bypass to play your playlists and liked songs.",
+      "connectedLastfm": "Last.fm is connected. Songs you hear with Bypass in a voice channel now show as now playing and scrobble to your profile. Pause it any time with <cmd>/lastfm scrobbling</cmd>.",
       "denied": "You cancelled on {name}, so nothing was connected. Connect again whenever you’re ready.",
       "notAllowlisted": "Bypass’s Spotify app is still in development mode, where Spotify only lets accounts the owner has added by hand connect, and yours isn’t on that list yet. Ask in the <support>support server</support> to be added, then connect again.",
       "noRefreshToken": "{name} didn’t give Bypass lasting access, so the connection wouldn’t survive the hour. Remove Bypass on <page>{pageName}</page>, then connect again.",
@@ -63,12 +64,16 @@
     "notConnected": "Not connected",
     "notConfiguredLong": "Not configured on this dashboard yet",
     "connectedAs": "Connected as <b>{name}</b>",
+    "connectedPaused": "Connected as <b>{name}</b> · scrobbling paused",
+    "lastfmBroken": "Last.fm stopped accepting Bypass for <b>{name}</b>. Reconnect to scrobble again.",
     "since": "since {date}",
     "disconnect": "Disconnect",
     "notConfigured": "Not configured",
     "notConfiguredTitle": "{label} isn’t set up on this dashboard yet",
     "connect": "Connect",
+    "reconnect": "Reconnect",
     "confirm": "Disconnect <b>{name}</b>? Bypass deletes the stored access, and <cmd>/library</cmd> stops working until you connect again.",
+    "confirmLastfm": "Disconnect <b>{name}</b>? Bypass deletes the stored Last.fm session and stops scrobbling for you. To remove Bypass on Last.fm too, use Last.fm’s Applications settings.",
     "keep": "Keep it"
   },
   "myBots": {

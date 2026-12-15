@@ -163,3 +163,59 @@ only sent back to that same origin. To test the flow on your machine:
 
 The state cookie is `Secure`. Chrome and Firefox accept it on loopback over
 plain http; Safari doesn't.
+
+## Last.fm
+
+Users link Last.fm with `/lastfm link` in Discord or **Connect** on the
+Last.fm row of `/profile#connections` (the row only appears once Last.fm is
+configured). The bot then scrobbles the songs they hear with any Bypass
+instance (fleet and private bots included).
+
+### How it works
+
+- Last.fm web auth (<https://www.last.fm/api/webauth>), not OAuth:
+  - `GET /api/lastfm` (signed in) signs the same CSRF state as above (provider
+    `lastfm`), keeps it in a 10-minute httpOnly cookie on `/api/lastfm`, and
+    redirects to `https://www.last.fm/api/auth/?api_key=…&cb=<site>/api/lastfm/callback?state=…`.
+  - Last.fm sends the browser back with `&token=…` appended. The callback
+    (`dashboard/src/lib/lastfm-link.ts`) checks the state, calls
+    `auth.getSession` (signed with the shared secret) and stores the session key.
+  - `DELETE /api/lastfm` or `/lastfm unlink` deletes it. Last.fm has no revoke
+    API; users can remove Bypass at <https://www.last.fm/settings/applications>.
+- Storage: the same `linkedaccounts` collection, one document with
+  `provider: "lastfm"`, `providerUserId`/`displayName` = Last.fm username,
+  `accessToken` = the session key encrypted with `LINKED_ACCOUNTS_KEY`,
+  `scrobbling` (on/off, `/lastfm scrobbling`) and `brokenAt`. Session keys
+  never expire; when Last.fm answers error 9 (the user removed Bypass there)
+  the bot sets `brokenAt`, DMs the user once, and the profile row says
+  **Reconnect**. Linking again clears it.
+- Scrobbling rules (`services/lastfm/`): "now playing" when a song starts, for
+  linked listeners in the bot's voice channel who are not deafened; a scrobble
+  when the song ends, for those who were there at its start and still are, once
+  half of it or 4 minutes played. Songs under 30 s and live streams never
+  scrobble. Autoplay and radio picks are sent with `chosenByUser=0`. A member
+  Bypass is playing along with (`/follow`) is left out: Spotify scrobbles their
+  own listening. Each listener's scrobbles go out together (up to 50 per
+  request); Last.fm 5xx/timeouts are retried once after a minute, 4xx answers
+  are dropped with a `botevents` error (`scope: "lastfm"`, at most one a minute
+  per call type).
+- Code: `shared/lastfm.ts` (constants, browser-safe), `shared/lastfmServer.ts`
+  (signature and API calls, server only, 8 s timeouts).
+
+### Owner setup
+
+1. Sign in to Last.fm with the account that should own the API key and open
+   <https://www.last.fm/api/account/create>:
+   - **Contact email**: the support inbox.
+   - **Application name**: `Bypass` (users see it on the consent page and in
+     their Applications settings).
+   - **Application description**: `Discord music bot: scrobbles the songs you hear with Bypass in voice channels.`
+   - **Callback URL**: `https://bypassmusicbot.com/api/lastfm/callback`
+   - **Application homepage**: `https://bypassmusicbot.com`
+2. Copy the **API key** and the **Shared secret** into both `.env` files as
+   `LASTFM_API_KEY` and `LASTFM_API_SECRET` (`LINKED_ACCOUNTS_KEY` must
+   already be set there), and restart the bot containers and the dashboard.
+3. Check: `/lastfm status` appears in Discord after the commands re-register;
+   `/lastfm link` → sign in → approve on Last.fm → back on the profile page with
+   "Last.fm is connected"; play a song for 2+ minutes in voice and look at the
+   Last.fm profile (now playing, then the scrobble).
