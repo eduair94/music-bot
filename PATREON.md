@@ -4,7 +4,7 @@ El objetivo aquí es validar el bot y cubrir los gastos básicos (luz de la PC y
  * Tier Único: "Fundador / Beta Tester" - $1.50 o $2.00 USD/mes (se vende a $3 USD/mes, ver shared/links.ts).
  * Beneficios (los que el código cumple hoy, ver /perks view y utils/perksEmbed.ts):
    * 24/7 en el canal, audio a 256 kbps (el tope real del encoder), sin límite de duración por canción.
-   * Cola prioritaria: sus canciones pasan delante de las que esperan de otros oyentes (utils/queueOrder.ts).
+   * Cola prioritaria: hasta 10 de sus canciones a la vez pasan delante de las que esperan de otros oyentes; el resto de una playlist larga entra al final (utils/queueOrder.ts).
    * Cola de hasta 1.000 canciones (en servidores con límite de 500 o más) y hasta 500 playlists guardadas de 1.000 canciones cada una.
    * AI DJ: 50 pedidos por día por servidor.
    * Los filtros de audio (/effects) son gratis para todos: no venderlos como beneficio.

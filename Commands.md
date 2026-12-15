@@ -76,7 +76,7 @@ This document tracks all expected commands from the Jockie Music API compared ag
 
 ## Queue State Commands
 
-*Queue limit: 500 songs per server by default; admins set 1-1,000 with `/settings queue`. Founders can fill a queue to 1,000 songs on servers whose limit is 500 or more (a lower limit an admin chose wins). A song that doesn't fit is refused with how to raise the limit; a playlist that only partly fits says "Added N of M songs". Founders' normal adds join the priority queue: they go ahead of other listeners' waiting songs, in the order they were added (`utils/queueOrder.ts`); `/playnext` and `/playnow` keep their meaning.*
+*Queue limit: 500 songs per server by default; admins set 1-1,000 with `/settings queue`. Founders can fill a queue to 1,000 songs on servers whose limit is 500 or more (a lower limit an admin chose wins). A song that doesn't fit is refused with how to raise the limit; a playlist that only partly fits says "Added N of M songs". Founders' normal adds join the priority queue: up to 10 of a Founder's songs at a time go ahead of other listeners' waiting songs, in the order they were added, and the rest of a longer playlist goes in at the end (`utils/queueOrder.ts`); `/playnext` and `/playnow` keep their meaning.*
 
 | Status | Command | Description | Notes |
 |--------|---------|-------------|-------|

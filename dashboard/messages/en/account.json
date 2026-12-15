@@ -252,7 +252,7 @@
       },
       "priorityQueue": {
         "title": "Priority queue",
-        "body": "Songs you add play before other listeners' waiting songs, in the order you added them. /playnext still jumps to the front."
+        "body": "Up to 10 of your songs at a time play before other listeners' waiting songs, in the order you added them; the rest of a long playlist goes in at the end. /playnext still jumps to the front."
       },
       "biggerQueue": {
         "title": "Room for more",

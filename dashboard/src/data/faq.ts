@@ -34,7 +34,7 @@ export const faqs: FAQItem[] = [
     id: "founder",
     question: "What premium features do I get as a Founder?",
     answer:
-      "Founders get 24/7 mode so the bot stays in the channel, 256 kbps audio, a priority queue that plays their songs before other listeners' waiting songs, a queue of up to 1,000 songs, up to 500 saved playlists, songs that play to the end even when a server caps song length, the perks in every server they use Bypass in, and the Founders role in the support server.",
+      "Founders get 24/7 mode so the bot stays in the channel, 256 kbps audio, a priority queue that plays up to 10 of their songs at a time before other listeners' waiting songs, a queue of up to 1,000 songs on servers whose limit is 500 or more, up to 500 saved playlists, songs that play to the end even when a server caps song length, the perks in every server they use Bypass in, and the Founders role in the support server.",
   },
   {
     id: "patreon",

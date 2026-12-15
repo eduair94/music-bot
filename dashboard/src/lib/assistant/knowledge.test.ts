@@ -35,9 +35,9 @@ describe("knowledgeText", () => {
   it("states the queue limits and the Founder queue perks the bot enforces", () => {
     const k = knowledgeText();
     expect(k).toContain(
-      "Queue: up to 500 songs per server by default (admins can set 1-1,000 with /settings queue); Founders can fill it to 1,000 songs."
+      "Queue: up to 500 songs per server by default (admins can set 1-1,000 with /settings queue); Founders can fill it to 1,000 songs on servers whose limit is 500 or more."
     );
-    expect(k).toContain("Founders' songs play before other listeners' waiting songs (priority queue).");
+    expect(k).toContain("Up to 10 of a Founder's songs at a time play before other listeners' waiting songs (priority queue); the rest of a long playlist goes in at the end.");
     expect(k).toContain("Saved playlists: 50 per person or server free, up to 500 for Founders, 1,000 songs each.");
   });
 

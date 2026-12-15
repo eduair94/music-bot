@@ -291,7 +291,7 @@
       },
       "premium": "Not needed. Members with Premium (the Founder tier or a support-server boost) can queue songs longer than the server’s song length limit.",
       "limits": {
-        "0": "Queue size: 100 songs by default; admins can set 1 to 1000 with `/settings queue`. A full queue refuses new songs, and a playlist only fills the space that is left.",
+        "0": "Queue size: 500 songs by default; admins can set 1 to 1000 with `/settings queue`, and Founders can fill a queue to 1000 where the limit is 500 or more. A full queue refuses new songs, and a playlist only fills the space that is left.",
         "1": "Song length: no limit by default. When an admin sets one on the dashboard, longer songs are refused and playlists leave them out.",
         "2": "Duplicates: with Block duplicates on (`/settings queue`), a single song that is already playing or waiting is refused. Playlists are not checked.",
         "3": "Voice channels: admins can keep Bypass to some voice channels with `/settings voicechannels`.",

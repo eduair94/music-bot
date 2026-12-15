@@ -565,7 +565,7 @@ The recommended tier structure for launch:
 **Founder Features** (what `/perks view` lists, `utils/perksEmbed.ts`):
 - 24/7 Mode - Bot stays in voice channel
 - Maximum Audio Quality (256 kbps, the encoder ceiling)
-- Priority Queue - normal adds go ahead of other listeners' waiting songs (`utils/queueOrder.ts`)
+- Priority Queue - up to 10 of their songs at a time go ahead of other listeners' waiting songs; the rest of a longer playlist goes in at the end (`utils/queueOrder.ts`)
 - Bigger Queue - up to 1,000 songs on servers whose limit is 500 or more
 - More Saved Playlists - up to 500 (free: 50), 1,000 songs each
 - No Song Duration Limit
