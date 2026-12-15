@@ -7,6 +7,7 @@ import {
   MessageFlags
 } from "discord.js";
 import { GuildSettingsService } from "../../services/guildSettings";
+import { clearWeeklyCharts } from "../../services/weeklyCharts";
 import { i18n } from "../../utils/i18n";
 import { SettingsHandlerContext } from "./types";
 
@@ -33,6 +34,8 @@ export async function handleReset({ interaction }: SettingsHandlerContext) {
 export async function onResetComponent(interaction: MessageComponentInteraction<"cached">, action: string | undefined) {
   if (action === "confirm") {
     await GuildSettingsService.getInstance().resetSettings(interaction.guildId);
+    // The weekly Top 50 post is a setting too (/settings weeklycharts).
+    await clearWeeklyCharts(interaction.guildId).catch(() => false);
     return interaction.update({ content: i18n.__("settings.reset.done"), components: [] });
   }
   return interaction.update({ content: i18n.__("settings.reset.cancelled"), components: [] });

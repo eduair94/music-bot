@@ -35,9 +35,18 @@ import { errorEvent } from "./telemetry/events";
  * <country>" there: the top 10 listed, ▶️ Play the Top 50 (the /charts play
  * path), 🎮 Start a /guess round (unless /guess is off there) and the full
  * chart. One post per server per ISO week (`SET charts:weekly:<week>:<guild>
- * NX`, like the growth digest); later that week if the primary was down at
- * the slot. Each post deletes itself before the next one (expiringPosts).
- * A channel it cannot post in records an error event and waits for next week.
+ * NX`, like the growth digest, taken right before sending); later that week
+ * if the primary was down at the slot. Each post deletes itself before the
+ * next one (expiringPosts).
+ *
+ * - The first post is the first Monday slot after subscribing: set up on a
+ *   Sunday, it waits for Monday instead of posting twice in two days.
+ * - Discord or the chart API having a bad hour (5xx, timeouts): tried again
+ *   at the next hourly check.
+ * - No access to the channel (missing permissions, Missing Access): an error
+ *   event, nothing more that week; after WEEKLY_CHARTS_GIVE_UP_WEEKS such
+ *   weeks in a row the subscription is removed.
+ * - The channel was deleted: the subscription is removed.
  */
 
 export const WEEKLY_CHARTS_WEEKDAY_UTC = 1;
@@ -45,7 +54,13 @@ export const WEEKLY_CHARTS_HOUR_UTC = 16;
 export const WEEKLY_CHARTS_SIZE = 50;
 /** Songs listed on the card; the Play button queues all WEEKLY_CHARTS_SIZE. */
 export const WEEKLY_CHARTS_LISTED = 10;
+/** Weeks in a row without access to the channel before the subscription is removed. */
+export const WEEKLY_CHARTS_GIVE_UP_WEEKS = 2;
 const CHECK_MS = 3_600_000;
+/** Discord: Unknown Channel. */
+const UNKNOWN_CHANNEL = 10003;
+/** Discord: Missing Access, Missing Permissions. */
+const NO_ACCESS = new Set([50001, 50013]);
 const LOCK_TTL_S = 8 * 86_400;
 /** The post is gone a few hours before the next Monday's. */
 const POST_TTL_MS = 7 * 86_400_000 - 6 * 3_600_000;
@@ -66,10 +81,14 @@ export function getWeeklyCharts(guildId: string): Promise<IWeeklyChartSubscripti
   return WeeklyChartSubscription.findOne({ guildId }).lean<IWeeklyChartSubscription>();
 }
 
-export async function setWeeklyCharts(guildId: string, p: { channelId: string; country: string; userId: string }): Promise<void> {
+export async function setWeeklyCharts(
+  guildId: string,
+  p: { channelId: string; country: string; userId: string },
+  now: Date = new Date()
+): Promise<void> {
   await WeeklyChartSubscription.updateOne(
     { guildId },
-    { $set: { channelId: p.channelId, country: p.country, createdBy: p.userId, updatedAt: new Date() } },
+    { $set: { channelId: p.channelId, country: p.country, createdBy: p.userId, updatedAt: now, failedWeeks: 0 }, $setOnInsert: { since: now } },
     { upsert: true }
   );
 }
@@ -142,44 +161,78 @@ function recordFailure(guildId: string, error: unknown): void {
   TelemetryService.getInstance().record(errorEvent({ scope: "process", error: `weekly charts: ${message}`, guildId }));
 }
 
+const redisCall = <T>(call: () => Promise<T>, fallback: T) => withTimeout(Promise.resolve().then(call), REDIS_TIMEOUT_MS, fallback);
+
+/** The channel is gone for good: the subscription goes with it. */
+async function dropSubscription(sub: IWeeklyChartSubscription, why: string): Promise<void> {
+  recordFailure(sub.guildId, new Error(`${why}; subscription removed`));
+  await clearWeeklyCharts(sub.guildId).catch(() => false);
+}
+
+/**
+ * The post could not go out this week for lack of access: the week stays
+ * done (no hourly retries), and after WEEKLY_CHARTS_GIVE_UP_WEEKS such weeks
+ * in a row the subscription is removed.
+ */
+async function failWeek(sub: IWeeklyChartSubscription, lockKey: string, error: unknown): Promise<void> {
+  await redisCall(() => getRedis().set(lockKey, "1", "EX", LOCK_TTL_S, "NX"), null);
+  const failedWeeks = (sub.failedWeeks ?? 0) + 1;
+  if (failedWeeks >= WEEKLY_CHARTS_GIVE_UP_WEEKS) return dropSubscription(sub, `${(error as Error)?.message ?? error}, ${failedWeeks} weeks in a row`);
+  recordFailure(sub.guildId, error);
+  await WeeklyChartSubscription.updateOne({ guildId: sub.guildId }, { $set: { failedWeeks } }).catch(() => undefined);
+}
+
 /** Posts one server's card. True when it went out. Never throws. */
 async function postOne(
   client: Client,
   sub: IWeeklyChartSubscription,
-  week: string,
+  now: Date,
   chartFor: (market: ChartMarket) => Promise<BridgeResult | null>
 ): Promise<boolean> {
-  const redis = getRedis();
-  const lockKey = weeklyChartsLockKey(week, sub.guildId);
-  const lock = await withTimeout(Promise.resolve().then(() => redis.set(lockKey, "1", "EX", LOCK_TTL_S, "NX")), REDIS_TIMEOUT_MS, null);
-  // Taken: posted already this week (or Redis is down: better no post than two).
-  if (lock !== "OK") return false;
+  const lockKey = weeklyChartsLockKey(isoWeekKey(now), sub.guildId);
+  // Done this week already (or Redis is down: better no post than two).
+  if ((await redisCall(() => getRedis().exists(lockKey), 1)) !== 0) return false;
+  // Subscribed after this week's post time: the first post is next Monday.
+  if (sub.since && new Date(sub.since).getTime() > weeklySlot(now, WEEKLY_CHARTS_WEEKDAY_UTC, WEEKLY_CHARTS_HOUR_UTC).getTime()) return false;
 
   const guild = client.guilds.cache.get(sub.guildId);
   // The primary left the server: nothing to post; the subscription stays for if it comes back.
   if (!guild) return false;
-  const market = marketByCode(sub.country) ?? marketByCode("global")!;
-  const chart = await chartFor(market).catch(() => null);
-  if (!chart) {
-    // The chart API had a bad hour: try again at the next check.
-    await withTimeout(Promise.resolve().then(() => redis.del(lockKey)), REDIS_TIMEOUT_MS, 0);
-    return false;
-  }
   const channel = guild.channels.cache.get(sub.channelId);
-  if (!channel || !channel.isTextBased() || !("send" in channel)) {
-    recordFailure(sub.guildId, new Error(`channel ${sub.channelId} is gone`));
+  if (!channel) {
+    await dropSubscription(sub, `channel ${sub.channelId} was deleted`);
     return false;
   }
-  if (!canPostWeekly(channel, guild)) {
-    recordFailure(sub.guildId, new Error(`missing View Channel, Send Messages or Embed Links in ${sub.channelId}`));
+  if (!channel.isTextBased() || !("send" in channel) || !canPostWeekly(channel, guild)) {
+    await failWeek(sub, lockKey, new Error(`missing View Channel, Send Messages or Embed Links in ${sub.channelId}`));
     return false;
   }
+  const market = marketByCode(sub.country) ?? marketByCode("global")!;
+  // The chart API had a bad hour: try again at the next check.
+  const chart = await chartFor(market).catch(() => null);
+  if (!chart) return false;
+
   try {
     const locale = await localeForGuild(guild);
     const guess = !(await isCommandDisabled(sub.guildId, "guess"));
     const card = runWithLocale(locale, () => buildWeeklyChartsCard(chart, market, { locale, guess }));
-    const sent = await channel.send({ components: [card], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: [] } });
-    void scheduleDelete(sent, POST_TTL_MS);
+    // Taken right before sending: two primaries (deploy overlap) never both post.
+    if ((await redisCall(() => getRedis().set(lockKey, "1", "EX", LOCK_TTL_S, "NX"), null)) !== "OK") return false;
+    try {
+      const sent = await channel.send({ components: [card], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: [] } });
+      void scheduleDelete(sent, POST_TTL_MS);
+    } catch (error) {
+      const code = (error as { code?: unknown } | null)?.code;
+      if (code === UNKNOWN_CHANNEL) await dropSubscription(sub, `channel ${sub.channelId} was deleted`);
+      else if (typeof code === "number" && NO_ACCESS.has(code)) await failWeek(sub, lockKey, error);
+      else {
+        // Discord had a bad moment (5xx, rate limit, network): the next hourly check tries again.
+        recordFailure(sub.guildId, error);
+        await redisCall(() => getRedis().del(lockKey), 0);
+      }
+      return false;
+    }
+    if (sub.failedWeeks) await WeeklyChartSubscription.updateOne({ guildId: sub.guildId }, { $set: { failedWeeks: 0 } }).catch(() => undefined);
     console.log(`[WeeklyCharts] Top ${WEEKLY_CHARTS_SIZE} ${market.code} posted in ${guild.name} (${guild.id})`);
     return true;
   } catch (error) {
@@ -194,7 +247,6 @@ export async function runWeeklyCharts(client: Client, now: Date = new Date()): P
   try {
     const subs = await WeeklyChartSubscription.find({}).lean<IWeeklyChartSubscription[]>();
     if (!subs.length) return 0;
-    const week = isoWeekKey(now);
     // Each country's chart is fetched once per check, however many servers follow it.
     const charts = new Map<string, Promise<BridgeResult | null>>();
     const chartFor = (market: ChartMarket) => {
@@ -202,7 +254,7 @@ export async function runWeeklyCharts(client: Client, now: Date = new Date()): P
       return charts.get(market.code)!;
     };
     let posted = 0;
-    for (const sub of subs) if (await postOne(client, sub, week, chartFor)) posted++;
+    for (const sub of subs) if (await postOne(client, sub, now, chartFor)) posted++;
     return posted;
   } catch (error) {
     console.warn("[WeeklyCharts] Check failed:", (error as Error)?.message ?? error);
