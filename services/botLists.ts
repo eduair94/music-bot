@@ -1,5 +1,7 @@
 import axios from "axios";
 import { Client, Routes } from "discord.js";
+import { getRedis } from "../shared/services/redis";
+import { withTimeout } from "./growth/logic";
 
 /**
  * Posts the server count (and, where supported, the command list) to bot
@@ -24,6 +26,36 @@ interface ListSite {
   auth?(token: string): string;
   commands?(id: string, commands: unknown[]): { method: "post" | "put" | "patch"; url: string; data: unknown };
 }
+
+/**
+ * When each site last got stats from a bot, kept outside the process: a
+ * deploy restarts the bot and the first post goes out a minute after login,
+ * so an in-memory clock posted again on every deploy. discord.place answers
+ * 429 to a post within 6 h and revokes the key after repeated early posts.
+ */
+export interface PostClock {
+  /** Epoch ms of the last post (0 when unknown). */
+  last(site: string, botId: string): Promise<number>;
+  /** Note a post; the record may expire after `ttlMs` (the site's interval). */
+  mark(site: string, botId: string, at: number, ttlMs: number): Promise<void>;
+}
+
+const CLOCK_TIMEOUT_MS = 2000;
+const clockKey = (site: string, botId: string) => `botlists:posted:${site}:${botId}`;
+
+/** The shared Redis clock; a slow or missing Redis reads as "unknown" (the process's own clock still applies). */
+export const redisPostClock: PostClock = {
+  async last(site, botId) {
+    const raw = await withTimeout(getRedis().get(clockKey(site, botId)), CLOCK_TIMEOUT_MS, null);
+    const at = Number(raw);
+    return raw && Number.isFinite(at) ? at : 0;
+  },
+  async mark(site, botId, at, ttlMs) {
+    await withTimeout(getRedis().set(clockKey(site, botId), String(at), "PX", ttlMs), CLOCK_TIMEOUT_MS, null);
+  }
+};
+
+const DEFAULT_MIN_INTERVAL_MS = 5 * 60 * 1000;
 
 const SITES: ListSite[] = [
   {
@@ -101,6 +133,8 @@ export class BotListService {
   private started = false;
   private lastPosted = new Map<string, number>();
 
+  constructor(private readonly clock: PostClock = redisPostClock) {}
+
   public static getInstance(): BotListService {
     if (!this.instance) this.instance = new BotListService();
     return this.instance;
@@ -144,14 +178,18 @@ export class BotListService {
     const commandCount = client.application?.commands.cache.size || 0;
     await Promise.all(
       SITES.filter((s) => process.env[s.env]).map(async (site) => {
-        // Most lists rate-limit stats to about one post per few minutes.
-        const last = this.lastPosted.get(site.name) ?? 0;
-        if (Date.now() - last < (site.minIntervalMs ?? 5 * 60 * 1000)) return;
+        // Most lists rate-limit stats to about one post per few minutes, across restarts too.
+        const interval = site.minIntervalMs ?? DEFAULT_MIN_INTERVAL_MS;
+        const shared = await this.clock.last(site.name, id).catch(() => 0);
+        const last = Math.max(this.lastPosted.get(site.name) ?? 0, shared);
+        if (Date.now() - last < interval) return;
         const token = process.env[site.env]!;
         const req = site.stats(id, servers, shards, users, voice, commandCount);
         try {
           // Count the attempt too: a failing site must not be hammered.
-          this.lastPosted.set(site.name, Date.now());
+          const now = Date.now();
+          this.lastPosted.set(site.name, now);
+          await this.clock.mark(site.name, id, now, interval).catch(() => undefined);
           const res = await axios.request({
             method: req.method,
             url: req.url,
