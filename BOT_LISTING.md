@@ -155,6 +155,14 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | voidbots.net | Website and invite still on music-bot.checkleaked.com | Invite → `https://bypassmusicbot.com/invite?ref=voidbots`, website `?utm_source=voidbots&utm_medium=botlist` (checked: /invite redirect and page link). The long-description edit did not persist (its editor ignores a scripted value) | Description by hand when next there |
 | botlist.me, discord.place | Approved and wired (API: 43 servers on discord.place) | — | — |
 
+### Check of 2026-12-16
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| Discord App Directory | Listener levels (live 12-16, 871c36a) missing; 47 servers | Description gains "Listener levels: everyone listening earns XP; **/user profile** shows your listening card" (portal, servidor Chrome; public API es-ES showed it at once, en-US cached) | Swap a media capture for a real /user profile card |
+| bypassmusicbot.com catalogue + llms.txt | /user left out as "settings not applied" | /user profile + /user leaderboard listed in 10 locales, llms.txt names the levels (370bdbb); /user poster stays out until posters are on | — |
+| DEL, SaaSHub, radarcord, discordforge, justdiscord, thediscordlist | 200, 200, API 200, 308, 404, 404 | — | No new lists: 0 joins from lists in 5 weeks |
+
 
 The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
 on discord.com and the Developer Portal). **The servidor Chrome is signed in to Discord as deadair3729**
