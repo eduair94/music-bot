@@ -112,9 +112,11 @@ const listenerPosterSchema = new Schema<IListenerPoster>(
     image: { type: Buffer, required: true },
     mime: { type: String, default: "image/jpeg" },
     genre: { type: String, default: "mixed" },
-    level: { type: Number, default: 0 }
+    level: { type: Number, default: 0 },
+    // Plain field, not a timestamp: a re-made poster sets it again.
+    createdAt: { type: Date, default: Date.now }
   },
-  { timestamps: { createdAt: true, updatedAt: false }, collection: "listenerposters", versionKey: false }
+  { timestamps: false, collection: "listenerposters", versionKey: false }
 );
 
 export const ListenerPoster: Model<IListenerPoster> =

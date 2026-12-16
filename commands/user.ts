@@ -109,14 +109,20 @@ async function makeOwnPoster(interaction: ChatInputCommandInteraction) {
   await interaction.reply({ content: `🎨 ${i18n.__("levels.poster.working")}` });
   const genreMap = await genresFor(profile?.artists ?? []).catch(() => new Map());
   const genres = genreMinutes(profile?.artists ?? [], (key) => genreMap.get(key)).map((g) => g.genre);
-  const made = await makePoster(user.id, genres);
-  if (!made.ok) return interaction.editReply({ content: `🎨 ${refusalText(made.reason)}` });
-  const card = await buildListenerCard(user, displayNameOf(interaction, user));
-  return interaction.editReply({
-    content: `🎨 ${i18n.__mf("levels.poster.done", { tier: i18n.__(`levels.tier.${card.tier.id}`) })}`,
-    files: [new AttachmentBuilder(card.png, { name: CARD_FILE })],
-    allowedMentions: { parse: [] }
-  });
+  // The public "working" reply must always end in a result, never stay up.
+  try {
+    const made = await makePoster(user.id, genres);
+    if (!made.ok) return await interaction.editReply({ content: `🎨 ${refusalText(made.reason)}` });
+    const card = await buildListenerCard(user, displayNameOf(interaction, user));
+    return await interaction.editReply({
+      content: `🎨 ${i18n.__mf("levels.poster.done", { tier: i18n.__(`levels.tier.${card.tier.id}`) })}`,
+      files: [new AttachmentBuilder(card.png, { name: CARD_FILE })],
+      allowedMentions: { parse: [] }
+    });
+  } catch (error) {
+    console.warn(`[Levels] /user poster failed for ${user.id}:`, (error as Error)?.message ?? error);
+    return interaction.editReply({ content: `🎨 ${refusalText("failed")}` }).catch(() => undefined);
+  }
 }
 
 async function showLeaderboard(interaction: ChatInputCommandInteraction) {

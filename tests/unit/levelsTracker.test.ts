@@ -3,38 +3,52 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const h = vi.hoisted(() => {
   /** Redis SET NX across "bots": a key set once refuses the next caller. */
   const taken = new Set<string>();
+  const strings = new Map<string, string>();
   const redis = {
     pipeline: () => {
-      const ops: string[] = [];
+      const ops: Array<() => unknown> = [];
       const p = {
         set: (key: string) => {
-          ops.push(key);
+          ops.push(() => {
+            if (taken.has(key)) return null;
+            taken.add(key);
+            return "OK";
+          });
           return p;
         },
-        exec: async () =>
-          ops.map((key) => {
-            if (taken.has(key)) return [null, null];
-            taken.add(key);
-            return [null, "OK"];
-          })
+        getset: (key: string, value: string) => {
+          ops.push(() => {
+            const old = strings.get(key) ?? null;
+            strings.set(key, value);
+            return old;
+          });
+          return p;
+        },
+        expire: () => {
+          ops.push(() => 1);
+          return p;
+        },
+        exec: async () => ops.map((op) => [null, op()])
       };
       return p;
     }
   };
   return {
     taken,
+    strings,
     redis,
     queues: [] as any[],
     writes: [] as Array<{ userId: string; guildId: string | null; stats: any }>,
     award: { gained: 1, streakBonus: 0, levelBefore: 1, levelAfter: 1 } as any,
-    announce: vi.fn(async () => true)
+    announce: vi.fn(async () => true),
+    on: vi.fn()
   };
 });
 
 vi.mock("../../shared/services/redis", () => ({ getRedis: () => h.redis }));
 vi.mock("../../services/database", () => ({ DatabaseService: { getInstance: () => ({ isReady: () => true }) } }));
 vi.mock("../../services/discordPlayer", () => ({
-  DiscordPlayerService: { getInstance: () => ({ getPlayer: () => ({ nodes: { cache: new Map(h.queues.map((q, i) => [String(i), q])) }, events: { on: vi.fn() } }) }) },
+  DiscordPlayerService: { getInstance: () => ({ getPlayer: () => ({ nodes: { cache: new Map(h.queues.map((q, i) => [String(i), q])) }, events: { on: h.on } }) }) },
   isGuessGameQueue: (q: any) => Boolean(q?.metadata?.guessGame)
 }));
 vi.mock("../../services/autoplay", () => ({ isAutoplayTrack: (t: any) => Boolean(t?.metadata?.autoplay) }));
@@ -75,6 +89,7 @@ const NOW = Date.UTC(2026, 11, 16, 12, 0, 0);
 
 beforeEach(() => {
   h.taken.clear();
+  h.strings.clear();
   h.queues.length = 0;
   h.writes.length = 0;
   h.award = { gained: 1, streakBonus: 0, levelBefore: 1, levelAfter: 1 };
@@ -131,5 +146,40 @@ describe("LevelTracker.sample", () => {
       { userId: "a", name: "name-a", from: 1, to: 2 },
       { userId: "b", name: "name-b", from: 1, to: 2 }
     ]);
+  });
+});
+
+describe("songs heard across bots", () => {
+  it("counts a song once even when a different bot wins the next minute", async () => {
+    const q = queue("g1", [member("a")], { id: "t1" });
+    h.queues.push(q);
+    await tracker().sample(NOW);
+    await tracker().sample(NOW + 60_000);
+    expect(h.writes.map((w) => w.stats.songs)).toEqual([1, 0]);
+  });
+});
+
+describe("request XP", () => {
+  async function startSong(t: LevelTracker, q: any, track: any) {
+    await (t as any).onSongStart(q, track);
+  }
+
+  it("pays a requested song once, not on every loop", async () => {
+    const t = tracker();
+    const q = queue("g1", [member("a")]);
+    const track = { id: "t1", url: "u", author: "Muse", title: "x", requestedBy: { id: "a", bot: false, username: "a" } };
+    await startSong(t, q, track);
+    await startSong(t, q, track);
+    expect(h.writes).toHaveLength(1);
+    await startSong(t, q, { ...track, id: "t2" });
+    expect(h.writes).toHaveLength(2);
+  });
+
+  it("pays nothing for autoplay picks or bots", async () => {
+    const t = tracker();
+    const q = queue("g1", [member("a")]);
+    await startSong(t, q, { id: "t1", metadata: { autoplay: true }, requestedBy: { id: "a", bot: false } });
+    await startSong(t, q, { id: "t2", requestedBy: { id: "b", bot: true } });
+    expect(h.writes).toEqual([]);
   });
 });

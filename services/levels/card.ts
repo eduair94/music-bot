@@ -314,5 +314,6 @@ export async function renderCard(input: CardInput): Promise<Buffer> {
     }
     ctx.restore();
   }
-  return canvas.toBuffer("image/png");
+  // Async encode: the sync one holds the thread every server's audio is sent from.
+  return canvas.encode("png");
 }

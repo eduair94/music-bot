@@ -17,6 +17,8 @@ import { writeProfile } from "./store";
  */
 
 const MINUTE_KEY_TTL_S = 180;
+/** How long the last song heard is remembered (a short break keeps the same song from counting twice). */
+const TRACK_KEY_TTL_S = 15 * 60;
 /** A member in the channel counts only if they can hear it. */
 function listeners(channel: VoiceBasedChannel | null | undefined) {
   if (!channel) return [];
@@ -39,8 +41,8 @@ export class LevelTracker {
   private client: Client | null = null;
   private timer: NodeJS.Timeout | null = null;
   private startTimer: NodeJS.Timeout | null = null;
-  /** The song each person heard at the last sample, to count songs heard. */
-  private lastTrack = new Map<string, string>();
+  /** The last song start that paid request XP per server, so a looped song pays once. */
+  private lastStart = new Map<string, string>();
 
   public static getInstance(): LevelTracker {
     if (!this.instance) this.instance = new LevelTracker();
@@ -78,6 +80,21 @@ export class LevelTracker {
     return new Set(userIds.filter((_, i) => results[i]?.[1] === "OK"));
   }
 
+  /**
+   * Which claimed people hear a different song than at their last paid minute.
+   * Kept in Redis, so it stays right when the bot that wins the minute changes.
+   */
+  private async newSongs(heard: Array<{ id: string; key: string }>): Promise<Set<string>> {
+    if (heard.length === 0) return new Set();
+    const p = getRedis().pipeline();
+    for (const { id, key } of heard) {
+      p.getset(`levels:track:${id}`, key);
+      p.expire(`levels:track:${id}`, TRACK_KEY_TTL_S);
+    }
+    const results = (await p.exec()) ?? [];
+    return new Set(heard.filter((h, i) => results[i * 2]?.[1] !== h.key).map((h) => h.id));
+  }
+
   public async sample(now = Date.now()): Promise<void> {
     if (!this.client?.isReady() || !DatabaseService.getInstance().isReady()) return;
     const player = DiscordPlayerService.getInstance().getPlayer();
@@ -95,16 +112,21 @@ export class LevelTracker {
         now
       );
 
+      const songOf = (queue: GuildQueue) => (isGuessGameQueue(queue) ? null : queue.currentTrack);
+      const fresh = await this.newSongs(
+        sessions.flatMap(({ queue, members }) => {
+          const key = trackKey(songOf(queue));
+          return key ? members.filter((m) => claimed.has(m.id)).map((m) => ({ id: m.id, key })) : [];
+        })
+      );
+
       for (const { queue, members } of sessions) {
-        const guess = isGuessGameQueue(queue);
-        const track = guess ? null : queue.currentTrack;
-        const key = trackKey(track);
+        const track = songOf(queue);
         const artist = track ? leadArtist(track.author) : null;
         const ups: LevelUp[] = [];
         for (const member of members) {
           if (!claimed.has(member.id)) continue;
-          const newSong = Boolean(key) && this.lastTrack.get(member.id) !== key;
-          if (key) this.lastTrack.set(member.id, key);
+          const newSong = fresh.has(member.id);
           const award = await writeProfile({
             userId: member.id,
             username: member.user.username,
@@ -121,9 +143,6 @@ export class LevelTracker {
           void announceLevelUps(queue, ups);
         }
       }
-      // Forget people who left, so the map stays small.
-      const present = new Set(sessions.flatMap((s) => s.members.map((m) => m.id)));
-      for (const id of this.lastTrack.keys()) if (!present.has(id)) this.lastTrack.delete(id);
     } catch (error) {
       warn("sample", error);
     }
@@ -134,6 +153,10 @@ export class LevelTracker {
       const requester = track.requestedBy;
       // Autoplay and radio picks keep a requester but nobody asked for them.
       if (!requester || requester.bot || isAutoplayTrack(track) || isGuessGameQueue(queue) || !DatabaseService.getInstance().isReady()) return;
+      // Loop mode starts the same song again and again: it pays once.
+      const key = trackKey(track) ?? "";
+      if (this.lastStart.get(queue.guild.id) === key) return;
+      this.lastStart.set(queue.guild.id, key);
       const day = utcDay(Date.now());
       const award = await writeProfile({
         userId: requester.id,

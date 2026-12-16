@@ -42,7 +42,9 @@ export function posterBlock(state: PosterState, now = Date.now()): { reason: Pos
   return readyAt.getTime() > now ? { reason: "cooldown", readyAt } : null;
 }
 
-const inFlight = new Set<string>();
+/** Fleet-wide: two bots must not print one person's poster twice. */
+const LOCK_TTL_S = 240;
+const lockKey = (userId: string) => `levels:poster:lock:${userId}`;
 
 /** One image from the Images API (exported for scripts/levels/previewCard.ts). */
 export async function callOpenAi(prompt: string): Promise<Buffer> {
@@ -91,8 +93,7 @@ async function spendMonthlySlot(): Promise<boolean> {
  * this checks it again against the stored profile.
  */
 export async function makePoster(userId: string, genres: GenrePanel[]): Promise<{ ok: true; image: Buffer } | { ok: false; reason: PosterRefusal }> {
-  if (inFlight.has(userId)) return { ok: false, reason: "busy" };
-  inFlight.add(userId);
+  if ((await getRedis().set(lockKey(userId), "1", "EX", LOCK_TTL_S, "NX")) !== "OK") return { ok: false, reason: "busy" };
   try {
     const profile = await ListenerProfile.findOne({ userId }).lean().exec();
     const state = { xp: profile?.xp ?? 0, posterAt: profile?.posterAt ?? null, posterLevel: profile?.posterLevel ?? 0 };
@@ -121,7 +122,7 @@ export async function makePoster(userId: string, genres: GenrePanel[]): Promise<
     console.log(`[Levels] Poster made for ${userId} (level ${level}, ${genres.join("+") || "mixed"})`);
     return { ok: true, image };
   } finally {
-    inFlight.delete(userId);
+    await getRedis().del(lockKey(userId)).catch(() => undefined);
   }
 }
 
