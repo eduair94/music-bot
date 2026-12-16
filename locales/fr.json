@@ -1755,7 +1755,8 @@
       "language": "Langue",
       "embedColor": "Couleur de l'embed",
       "footer": "Utilise /settings <option> pour modifier les paramètres",
-      "tips": "Astuces"
+      "tips": "Astuces",
+      "levelUps": "Niveaux"
     },
     "djrole": {
       "description": "Définir le rôle DJ pour contrôler la musique",
@@ -1803,7 +1804,9 @@
       "autoLeaveSet": "Départ auto si vide : {value}",
       "timeoutSet": "Délai avant départ réglé sur {value} secondes",
       "optionTips": "Afficher les astuces « Le saviez-vous ? » avec un court extrait",
-      "tipsSet": "Astuces : {value}"
+      "tipsSet": "Astuces : {value}",
+      "optionLevelUps": "Publier les passages de niveau dans le salon musical",
+      "levelUpsSet": "Annonces de niveau : {value}"
     },
     "voicechannels": {
       "description": "Définir les salons vocaux autorisés",
@@ -1908,11 +1911,17 @@
     }
   },
   "user": {
-    "description": "Profil et préférences utilisateur",
     "profile": {
-      "description": "Voir le profil d'un utilisateur",
       "optionTarget": "Utilisateur à afficher",
-      "free": "Gratuit"
+      "free": "Gratuit",
+      "description": "Afficher une carte d'écoute : niveau, top artistes et statistiques"
+    },
+    "description": "Ta carte d'écoute, ton niveau et les plus gros auditeurs du serveur",
+    "poster": {
+      "description": "Crée ton affiche d'écoute personnelle (dès le niveau 10)"
+    },
+    "leaderboard": {
+      "description": "Les plus gros auditeurs de ce serveur"
     }
   },
   "actionLog": {
@@ -2862,5 +2871,76 @@
     "noResultsHint": "Choisis un podcast dans la liste, ou essaie son nom avec d'autres mots.",
     "picked": "le podcast que tu as choisi",
     "unknownLength": "Cet épisode n'indique pas sa durée, il ne peut donc pas être vérifié par rapport à la limite de durée de ce serveur ({max}). Un administrateur du serveur peut augmenter ou supprimer cette limite."
+  },
+  "levels": {
+    "unavailable": "Les cartes d'écoute sont indisponibles pour le moment. Réessaie dans une minute.",
+    "tier": {
+      "ticket": "Détenteur de billet",
+      "frontrow": "Premier rang",
+      "backstage": "Backstage",
+      "sidestage": "Côté scène",
+      "mainstage": "Grande scène",
+      "headliner": "Tête d'affiche"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Électronique",
+      "latin": "Latino",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz & soul",
+      "classical": "Classique",
+      "asiapop": "K-pop & J-pop",
+      "country": "Country & folk"
+    },
+    "card": {
+      "presents": "Bypass présente",
+      "level": "Niveau {level}",
+      "progress": "{into} / {needed} XP · {left} XP pour le niveau {next}",
+      "maxLevel": "Niveau maximum atteint",
+      "lineup": "Programmation",
+      "lineupEmpty": "Écoute avec Bypass dans un salon vocal et tes artistes préférés figureront ici en tête d'affiche.",
+      "hours": "Heures",
+      "songs": "Titres",
+      "streak": "Série de jours",
+      "topGenre": "Genre favori"
+    },
+    "profile": {
+      "bot": "Les bots n'ont pas de cartes d'écoute.",
+      "serverRank": "#{rank} sur ce serveur",
+      "globalRank": "#{rank} au classement général",
+      "keepStreak": "Écoute aujourd'hui pour garder ta série de {days} jours.",
+      "posterAt": "Ton affiche personnelle se débloque au niveau {level}.",
+      "posterReady": "Ton affiche personnelle est prête : {command}",
+      "howToEarn": "Tu gagnes de l'XP pour chaque minute d'écoute avec Bypass dans un salon vocal, plus un bonus pour chaque jour consécutif."
+    },
+    "poster": {
+      "working": "Impression de ton affiche à partir de la musique que tu écoutes… cela prend environ une minute.",
+      "done": "Ta nouvelle affiche {tier} est sur ta carte.",
+      "level": "Ton affiche personnelle se débloque au niveau {level}. Continue d'écouter !",
+      "cooldown": "Tu pourras créer une nouvelle affiche {when}, ou dès que tu atteindras le palier suivant.",
+      "cap": "Les affiches de ce mois-ci sont toutes imprimées. Un nouveau lot arrivera le mois prochain.",
+      "busy": "Ton affiche est déjà en cours d'impression.",
+      "disabled": "Les affiches personnelles ne sont pas encore disponibles.",
+      "failed": "L'affiche n'a pas pu être imprimée cette fois. Réessaie plus tard."
+    },
+    "up": {
+      "level": "{who} a atteint le **niveau {level}**.",
+      "tier": "{who} a atteint le **niveau {level}** et est maintenant **{tier}** : nouveau tampon sur sa carte.",
+      "poster": "{who} a atteint le **niveau {level}** (**{tier}**) et débloqué une affiche personnelle : {command}",
+      "footer": "Voir ta carte d'écoute : {command}",
+      "off": "Désactiver les passages de niveau",
+      "offNoPermission": "Seuls les membres disposant de la permission Gérer le serveur peuvent désactiver les annonces de niveau.",
+      "offDone": "Les annonces de niveau sont désactivées pour ce serveur. Réactive-les avec {command}."
+    },
+    "leaderboard": {
+      "title": "Plus gros auditeurs de {server}",
+      "row": "Niveau {level} · {tier} · {hours} h",
+      "empty": "Personne n'a encore d'XP d'écoute sur ce serveur. Lance un titre avec /play et écoute dans un salon vocal.",
+      "footer": "L'XP provient des minutes d'écoute dans un salon vocal avec Bypass."
+    }
   }
 }

@@ -169,10 +169,18 @@ This document tracks all expected commands from the Jockie Music API compared ag
 
 ---
 
-## Profile Commands
+## Profile Commands (listener levels)
+
+XP for every minute listened in a voice channel where a Bypass bot plays (deafened members and bots earn none), capped at 240 a day, +3 per requested song (60 a day), and a streak bonus on the first listen of each day. Design: `docs/superpowers/specs/2026-12-16-listener-levels-design.md`.
 
 | Status | Command | Description | Notes |
 |--------|---------|-------------|-------|
+| [x] | `user profile [target]` | Listening card image: level, tier stamp, XP bar, top artists as a festival lineup, hours, songs, day streak, top genre | Genre panel from an AI-made pack (`assets/profile`); artists sorted into genres by Claude Haiku, cached in `artistgenres`. Server and global rank, streak reminder and premium tier under the card |
+| [x] | `user poster` | Personal AI poster on the card, from level 10 | OpenAI Images; off until `OPENAI_API_KEY` is set. One per 14 days or per new tier; `LEVELS_POSTER_MONTHLY_CAP` (default 60) |
+| [x] | `user leaderboard` | This server's top 10 listeners by XP | `listenerguildxp` |
+| [x] | `settings behavior levelups:` | Level-up posts in the music channel on/off | Posts are deleted after 2 minutes; the post's button turns them off too (Manage Server) |
+
+--------|---------|-------------|-------|
 | [x] | `profile` | View profile | Implemented |
 | [x] | `profile set server visibility` | Set server visibility | Implemented (profilesettings.ts) |
 | [x] | `profile set avatar background` | Set avatar background | Implemented (profilesettings.ts) |

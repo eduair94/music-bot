@@ -1753,7 +1753,8 @@
       "language": "Bahasa",
       "embedColor": "Warna Embed",
       "footer": "Gunakan /settings <option> untuk mengubah pengaturan",
-      "tips": "Tips"
+      "tips": "Tips",
+      "levelUps": "Level-up"
     },
     "djrole": {
       "description": "Atur role DJ untuk kontrol musik",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Keluar otomatis saat kosong: {value}",
       "timeoutSet": "Batas waktu keluar diatur ke {value} detik",
       "optionTips": "Tampilkan tips \"Tahukah kamu?\" dengan klip singkat",
-      "tipsSet": "Tips: {value}"
+      "tipsSet": "Tips: {value}",
+      "optionLevelUps": "Kirim level-up di channel musik",
+      "levelUpsSet": "Postingan level-up: {value}"
     },
     "voicechannels": {
       "description": "Atur voice channel yang diizinkan",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Profil dan preferensi pengguna",
     "profile": {
-      "description": "Lihat profil pengguna",
       "optionTarget": "Pengguna yang ingin dilihat",
-      "free": "Gratis"
+      "free": "Gratis",
+      "description": "Tampilkan kartu dengar: level, artis teratas, dan statistik"
+    },
+    "description": "Kartu dengarmu, level, dan pendengar teratas di server ini",
+    "poster": {
+      "description": "Buat poster kartu dengar pribadimu (mulai level 10)"
+    },
+    "leaderboard": {
+      "description": "Pendengar teratas di server ini"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Pilih podcast dari daftar, atau coba cari dengan kata lain.",
     "picked": "podcast yang kamu pilih",
     "unknownLength": "Episode ini tidak mencantumkan durasinya, sehingga tidak bisa diperiksa terhadap batas panjang server ini ({max}). Manajer server dapat menaikkan atau menghapus batas tersebut."
+  },
+  "levels": {
+    "unavailable": "Kartu dengar sedang tidak tersedia. Coba lagi dalam satu menit.",
+    "tier": {
+      "ticket": "Pemegang Tiket",
+      "frontrow": "Barisan Depan",
+      "backstage": "Belakang Panggung",
+      "sidestage": "Sisi Panggung",
+      "mainstage": "Panggung Utama",
+      "headliner": "Bintang Utama"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Elektronik",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz & soul",
+      "classical": "Klasik",
+      "asiapop": "K-pop & J-pop",
+      "country": "Country & folk"
+    },
+    "card": {
+      "presents": "Bypass mempersembahkan",
+      "level": "Level {level}",
+      "progress": "{into} / {needed} XP · {left} XP lagi ke level {next}",
+      "maxLevel": "Level tertinggi tercapai",
+      "lineup": "Susunan",
+      "lineupEmpty": "Dengarkan bersama Bypass di channel suara, dan artis teratasmu akan tampil di sini.",
+      "hours": "Jam",
+      "songs": "Lagu",
+      "streak": "Rentetan hari",
+      "topGenre": "Genre teratas"
+    },
+    "profile": {
+      "bot": "Bot tidak memiliki kartu dengar.",
+      "serverRank": "#{rank} di server ini",
+      "globalRank": "#{rank} secara keseluruhan",
+      "keepStreak": "Dengarkan hari ini untuk mempertahankan rentetan {days} harimu.",
+      "posterAt": "Poster pribadimu terbuka di level {level}.",
+      "posterReady": "Poster pribadimu sudah siap: {command}",
+      "howToEarn": "Kamu mendapat XP untuk setiap menit mendengarkan bersama Bypass di channel suara, ditambah bonus untuk setiap hari berturut-turut."
+    },
+    "poster": {
+      "working": "Sedang mencetak poster dari musik yang kamu dengarkan… ini butuh sekitar satu menit.",
+      "done": "Poster {tier} barumu sudah ada di kartumu.",
+      "level": "Poster pribadimu terbuka di level {level}. Terus dengarkan!",
+      "cooldown": "Kamu bisa membuat poster baru {when}, atau begitu kamu mencapai tingkat berikutnya.",
+      "cap": "Poster bulan ini sudah semua tercetak. Gelombang baru datang bulan depan.",
+      "busy": "Postermu sedang dicetak.",
+      "disabled": "Poster pribadi belum tersedia.",
+      "failed": "Poster tidak bisa dicetak kali ini. Coba lagi nanti."
+    },
+    "up": {
+      "level": "{who} mencapai **level {level}**.",
+      "tier": "{who} mencapai **level {level}** dan sekarang menjadi **{tier}**: stempel baru di kartunya.",
+      "poster": "{who} mencapai **level {level}** (**{tier}**) dan membuka poster pribadi: {command}",
+      "footer": "Lihat kartu dengarmu: {command}",
+      "off": "Matikan level-up",
+      "offNoPermission": "Hanya anggota dengan izin Kelola Server yang dapat mematikan postingan level-up.",
+      "offDone": "Postingan level-up dimatikan untuk server ini. Nyalakan lagi dengan {command}."
+    },
+    "leaderboard": {
+      "title": "Pendengar teratas di {server}",
+      "row": "Level {level} · {tier} · {hours} jam",
+      "empty": "Belum ada yang mendapat XP mendengarkan di server ini. Mulai lagu dengan /play dan dengarkan di channel suara.",
+      "footer": "XP didapat dari menit mendengarkan di channel suara bersama Bypass."
+    }
   }
 }

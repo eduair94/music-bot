@@ -40,7 +40,9 @@ COPY update-ytdlp.sh /usr/local/bin/update-ytdlp
 
 RUN chmod +x /usr/local/bin/update-ytdlp && \
     apt-get update && \
-    apt-get install -y --no-install-recommends ffmpeg python3 python3-pip curl ca-certificates && \
+    # Noto fonts: the listening card (services/levels/card.ts) prints names in any script.
+    apt-get install -y --no-install-recommends ffmpeg python3 python3-pip curl ca-certificates \
+      fonts-noto-core fonts-noto-cjk fonts-noto-color-emoji && \
     # yt-dlp nightly, for the latest YouTube fixes
     update-ytdlp && \
     apt-get purge -y curl && apt-get autoremove -y && \
@@ -54,6 +56,8 @@ COPY --from=build /app/dist ./dist
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/package*.json ./
 COPY --from=build /app/locales ./locales
+# Listening-card art, stamps and fonts (services/levels/card.ts).
+COPY assets/profile ./assets/profile
 
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh

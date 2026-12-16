@@ -1753,7 +1753,8 @@
       "language": "언어",
       "embedColor": "임베드 색상",
       "footer": "/settings <option>으로 설정을 변경할 수 있어요",
-      "tips": "팁"
+      "tips": "팁",
+      "levelUps": "레벨 업"
     },
     "djrole": {
       "description": "음악 조작용 DJ 역할 설정",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "빈 채널 자동 나가기: {value}",
       "timeoutSet": "나가기 대기 시간이 {value}초로 설정됐어요",
       "optionTips": "짧은 클립과 함께 \"알고 계셨나요?\" 팁 보기",
-      "tipsSet": "팁: {value}"
+      "tipsSet": "팁: {value}",
+      "optionLevelUps": "음악 채널에 레벨 업 알림 보내기",
+      "levelUpsSet": "레벨 업 알림: {value}"
     },
     "voicechannels": {
       "description": "허용할 음성 채널 설정",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "사용자 프로필 및 환경설정",
     "profile": {
-      "description": "사용자 프로필 보기",
       "optionTarget": "볼 사용자",
-      "free": "무료"
+      "free": "무료",
+      "description": "리스닝 카드 보기: 레벨, 최애 아티스트, 통계"
+    },
+    "description": "나의 리스닝 카드, 레벨, 그리고 서버의 최고 청취자",
+    "poster": {
+      "description": "나만의 리스닝 카드 포스터 만들기 (레벨 10부터)"
+    },
+    "leaderboard": {
+      "description": "이 서버의 최고 청취자"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "목록에서 팟캐스트를 선택하거나 다른 표현으로 이름을 검색해 보세요.",
     "picked": "선택한 팟캐스트",
     "unknownLength": "이 에피소드는 길이 정보가 없어서 서버의 길이 제한({max})과 비교할 수 없어요. 서버 관리자가 제한을 올리거나 없앨 수 있어요."
+  },
+  "levels": {
+    "unavailable": "지금은 리스닝 카드를 사용할 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "tier": {
+      "ticket": "티켓 소지자",
+      "frontrow": "앞자리",
+      "backstage": "백스테이지",
+      "sidestage": "사이드 스테이지",
+      "mainstage": "메인 스테이지",
+      "headliner": "헤드라이너"
+    },
+    "genre": {
+      "pop": "팝",
+      "hiphop": "힙합",
+      "rock": "록",
+      "electronic": "일렉트로닉",
+      "latin": "라틴",
+      "rnb": "R&B",
+      "metal": "메탈",
+      "indie": "인디",
+      "jazz": "재즈 & 소울",
+      "classical": "클래식",
+      "asiapop": "K-pop & J-pop",
+      "country": "컨트리 & 포크"
+    },
+    "card": {
+      "presents": "Bypass 제공",
+      "level": "레벨 {level}",
+      "progress": "{into} / {needed} XP · 레벨 {next}까지 {left} XP",
+      "maxLevel": "최고 레벨 달성",
+      "lineup": "라인업",
+      "lineupEmpty": "음성 채널에서 Bypass로 음악을 들으면 최애 아티스트가 여기 헤드라이너로 나와요.",
+      "hours": "시간",
+      "songs": "곡",
+      "streak": "연속 일수",
+      "topGenre": "최애 장르"
+    },
+    "profile": {
+      "bot": "봇은 리스닝 카드가 없어요.",
+      "serverRank": "이 서버에서 #{rank}위",
+      "globalRank": "전체 #{rank}위",
+      "keepStreak": "오늘 들어서 {days}일 연속 기록을 이어가세요.",
+      "posterAt": "나만의 포스터는 레벨 {level}에서 열려요.",
+      "posterReady": "나만의 포스터가 준비됐어요: {command}",
+      "howToEarn": "음성 채널에서 Bypass로 듣는 매 분마다 XP를 얻고, 연속으로 들을수록 보너스를 받아요."
+    },
+    "poster": {
+      "working": "들으신 음악으로 포스터를 인쇄하고 있어요… 약 1분 정도 걸려요.",
+      "done": "새 {tier} 포스터가 리스닝 카드에 추가됐어요.",
+      "level": "나만의 포스터는 레벨 {level}에서 열려요. 계속 들어주세요!",
+      "cooldown": "{when}에 새 포스터를 만들 수 있어요. 다음 티어에 도달하면 바로 만들 수도 있어요.",
+      "cap": "이번 달 포스터는 모두 인쇄됐어요. 다음 달에 새 배치가 나와요.",
+      "busy": "포스터를 이미 인쇄하고 있어요.",
+      "disabled": "나만의 포스터는 아직 이용할 수 없어요.",
+      "failed": "이번에는 포스터를 인쇄하지 못했어요. 나중에 다시 시도해 주세요."
+    },
+    "up": {
+      "level": "{who}님이 **레벨 {level}**에 도달했어요.",
+      "tier": "{who}님이 **레벨 {level}**에 도달해 이제 **{tier}**이(가) 되었어요: 카드에 새 스탬프가 추가됐어요.",
+      "poster": "{who}님이 **레벨 {level}** (**{tier}**)에 도달해 나만의 포스터를 열었어요: {command}",
+      "footer": "내 리스닝 카드 보기: {command}",
+      "off": "레벨 업 알림 끄기",
+      "offNoPermission": "서버 관리 권한이 있는 멤버만 레벨 업 알림을 끌 수 있어요.",
+      "offDone": "이 서버의 레벨 업 알림을 껐어요. 다시 켜려면 {command}을(를) 사용하세요."
+    },
+    "leaderboard": {
+      "title": "{server}의 최고 청취자",
+      "row": "레벨 {level} · {tier} · {hours}시간",
+      "empty": "아직 이 서버에서 청취 XP를 얻은 사람이 없어요. /play로 곡을 재생하고 음성 채널에서 들어보세요.",
+      "footer": "XP는 Bypass로 음성 채널에서 들은 시간(분)에서 얻어요."
+    }
   }
 }

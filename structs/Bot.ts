@@ -291,6 +291,10 @@ export class Bot {
       const { attachPartyVotes } = await import("../services/partyVote");
       attachPartyVotes();
 
+      // Listener levels: XP for every minute listened (private bots too: same people).
+      const { LevelTracker } = await import("../services/levels/tracker");
+      LevelTracker.getInstance().start(this.client);
+
       // Last.fm scrobbling for linked listeners (off unless LASTFM_API_KEY/SECRET are set).
       const { startLastfmScrobbling } = await import("../services/lastfm");
       startLastfmScrobbling(this.client);

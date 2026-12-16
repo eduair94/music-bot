@@ -1753,7 +1753,8 @@
       "language": "語言",
       "embedColor": "嵌入顏色",
       "footer": "使用 /settings <option> 來變更設定",
-      "tips": "小提示"
+      "tips": "小提示",
+      "levelUps": "等級提升"
     },
     "djrole": {
       "description": "設定控制音樂的 DJ 身分組",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "沒人時自動離開：{value}",
       "timeoutSet": "離開等待時間已設為 {value} 秒",
       "optionTips": "播放時顯示「你知道嗎？」小提示與簡短片段",
-      "tipsSet": "小提示：{value}"
+      "tipsSet": "小提示：{value}",
+      "optionLevelUps": "在音樂頻道發布等級提升通知",
+      "levelUpsSet": "等級提升通知：{value}"
     },
     "voicechannels": {
       "description": "設定允許的語音頻道",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "使用者個人檔案與偏好設定",
     "profile": {
-      "description": "查看使用者個人檔案",
       "optionTarget": "要查看的使用者",
-      "free": "免費"
+      "free": "免費",
+      "description": "顯示聆聽卡：等級、熱門藝人與統計數據"
+    },
+    "description": "你的聆聽卡、等級，以及伺服器的頂尖聽眾",
+    "poster": {
+      "description": "製作你的個人聆聽卡海報（需達到 10 級）"
+    },
+    "leaderboard": {
+      "description": "這個伺服器的頂尖聽眾"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "請從清單中選擇 Podcast，或換個說法再試試它的名稱。",
     "picked": "你選擇的 Podcast",
     "unknownLength": "這一集沒有標示長度，因此無法檢查是否符合此伺服器的長度上限（{max}）。伺服器管理員可以調高或移除此上限。"
+  },
+  "levels": {
+    "unavailable": "聆聽卡目前無法使用，請稍等一分鐘後再試。",
+    "tier": {
+      "ticket": "入場券持有者",
+      "frontrow": "前排",
+      "backstage": "後台",
+      "sidestage": "側台",
+      "mainstage": "主舞台",
+      "headliner": "壓軸主角"
+    },
+    "genre": {
+      "pop": "流行",
+      "hiphop": "嘻哈",
+      "rock": "搖滾",
+      "electronic": "電子",
+      "latin": "拉丁",
+      "rnb": "R&B",
+      "metal": "金屬",
+      "indie": "獨立音樂",
+      "jazz": "爵士與靈魂樂",
+      "classical": "古典",
+      "asiapop": "K-pop 與 J-pop",
+      "country": "鄉村與民謠"
+    },
+    "card": {
+      "presents": "Bypass 呈現",
+      "level": "等級 {level}",
+      "progress": "{into} / {needed} XP · 再 {left} XP 即可升到 {next} 級",
+      "maxLevel": "已達最高等級",
+      "lineup": "陣容",
+      "lineupEmpty": "在語音頻道中使用 Bypass 聆聽，你最常聽的藝人就會在這裡壓軸登場。",
+      "hours": "時數",
+      "songs": "歌曲",
+      "streak": "連續天數",
+      "topGenre": "最愛類型"
+    },
+    "profile": {
+      "bot": "機器人沒有聆聽卡。",
+      "serverRank": "本伺服器第 #{rank} 名",
+      "globalRank": "總排名第 #{rank} 名",
+      "keepStreak": "今天聽歌就能維持你的 {days} 天連續紀錄。",
+      "posterAt": "達到 {level} 級即可解鎖你的個人海報。",
+      "posterReady": "你的個人海報已準備好：{command}",
+      "howToEarn": "你每在語音頻道中使用 Bypass 聆聽一分鐘就能獲得 XP，連續每天聽歌還有額外獎勵。"
+    },
+    "poster": {
+      "working": "正在根據你聽的音樂印製海報……大約需要一分鐘。",
+      "done": "你全新的 {tier} 海報已加入你的聆聽卡。",
+      "level": "達到 {level} 級即可解鎖你的個人海報，繼續聽歌吧！",
+      "cooldown": "你可以在 {when} 製作新海報，或在達到下一個階級時立即製作。",
+      "cap": "本月的海報額度已全數印製完畢，下個月會有新的一批。",
+      "busy": "你的海報正在印製中。",
+      "disabled": "個人海報目前尚未開放。",
+      "failed": "這次無法印製海報，請稍後再試。"
+    },
+    "up": {
+      "level": "{who} 達到了 **{level} 級**。",
+      "tier": "{who} 達到了 **{level} 級**，現在是 **{tier}**：聆聽卡上多了一個新印記！",
+      "poster": "{who} 達到了 **{level} 級**（**{tier}**），並解鎖了個人海報：{command}",
+      "footer": "查看你的聆聽卡：{command}",
+      "off": "關閉等級提升通知",
+      "offNoPermission": "只有擁有「管理伺服器」權限的成員可以關閉等級提升通知。",
+      "offDone": "本伺服器已關閉等級提升通知。如要重新開啟，請使用 {command}。"
+    },
+    "leaderboard": {
+      "title": "{server} 的頂尖聽眾",
+      "row": "{level} 級 · {tier} · {hours} 小時",
+      "empty": "這個伺服器還沒有人累積聆聽 XP。請用 /play 播放歌曲，並在語音頻道中聆聽吧！",
+      "footer": "XP 來自你在語音頻道中使用 Bypass 聆聽的時間。"
+    }
   }
 }

@@ -100,8 +100,9 @@ export async function handleBehavior({ interaction, guildId, settings, settingsS
   const autoLeave = interaction.options.getBoolean("autoleave");
   const leaveTimeout = interaction.options.getInteger("leavetimeout");
   const tips = interaction.options.getBoolean("tips");
+  const levelUps = interaction.options.getBoolean("levelups");
 
-  if (announcements === null && autoLeave === null && leaveTimeout === null && tips === null) {
+  if (announcements === null && autoLeave === null && leaveTimeout === null && tips === null && levelUps === null) {
     return interaction.reply({
       content: [
         `**${i18n.__("settings.behavior.currentTitle")}:**`,
@@ -109,13 +110,14 @@ export async function handleBehavior({ interaction, guildId, settings, settingsS
         `${label("autoLeave")}: ${onOff(settings.autoLeaveEmpty)}`,
         `${label("leaveTimeout")}: ${settings.autoLeaveTimeout}s`,
         // Unset means on (servers from before the setting existed).
-        `${label("tips")}: ${onOff(settings.tips !== false)}`
+        `${label("tips")}: ${onOff(settings.tips !== false)}`,
+        `${label("levelUps")}: ${onOff(settings.levelUps !== false)}`
       ].join("\n"),
       flags: MessageFlags.Ephemeral,
     });
   }
 
-  const updates: { announceNowPlaying?: boolean; autoLeaveEmpty?: boolean; autoLeaveTimeout?: number; tips?: boolean } = {};
+  const updates: { announceNowPlaying?: boolean; autoLeaveEmpty?: boolean; autoLeaveTimeout?: number; tips?: boolean; levelUps?: boolean } = {};
   const messages: string[] = [];
 
   if (announcements !== null) {
@@ -133,6 +135,10 @@ export async function handleBehavior({ interaction, guildId, settings, settingsS
   if (tips !== null) {
     updates.tips = tips;
     messages.push(i18n.__mf("settings.behavior.tipsSet", { value: enabledDisabled(tips) }));
+  }
+  if (levelUps !== null) {
+    updates.levelUps = levelUps;
+    messages.push(i18n.__mf("settings.behavior.levelUpsSet", { value: enabledDisabled(levelUps) }));
   }
 
   await settingsService.updateSettings(guildId, updates);

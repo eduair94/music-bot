@@ -1753,7 +1753,8 @@
       "language": "Språk",
       "embedColor": "Embed-farge",
       "footer": "Bruk /settings <option> for å endre innstillinger",
-      "tips": "Tips"
+      "tips": "Tips",
+      "levelUps": "Nivåoppgraderinger"
     },
     "djrole": {
       "description": "Velg DJ-rollen for musikkstyring",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Forlat automatisk når tom: {value}",
       "timeoutSet": "Tidsavbrudd for å forlate er satt til {value} sekunder",
       "optionTips": "Vis \"Visste du?\"-tips med et kort klipp",
-      "tipsSet": "Tips: {value}"
+      "tipsSet": "Tips: {value}",
+      "optionLevelUps": "Send nivåoppgraderinger i musikkanalen",
+      "levelUpsSet": "Nivåoppgraderingsmeldinger: {value}"
     },
     "voicechannels": {
       "description": "Angi tillatte talekanaler",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Brukerprofil og preferanser",
     "profile": {
-      "description": "Vis brukerprofil",
       "optionTarget": "Brukeren du vil se",
-      "free": "Gratis"
+      "free": "Gratis",
+      "description": "Vis et lytterkort: nivå, toppartister og statistikk"
+    },
+    "description": "Lytterkortet ditt, nivået ditt og serverens beste lyttere",
+    "poster": {
+      "description": "Lag ditt personlige lytterkort-plakat (fra nivå 10)"
+    },
+    "leaderboard": {
+      "description": "Beste lyttere på denne serveren"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Velg en podcast fra listen, eller prøv navnet med andre ord.",
     "picked": "podcasten du valgte",
     "unknownLength": "Denne episoden oppgir ikke lengden, så den kan ikke sjekkes mot tjenerens lengdegrense ({max}). En serveradministrator kan heve eller fjerne grensen."
+  },
+  "levels": {
+    "unavailable": "Lytterkort er ikke tilgjengelige akkurat nå. Prøv igjen om et minutt.",
+    "tier": {
+      "ticket": "Billettholder",
+      "frontrow": "Fremste rad",
+      "backstage": "Backstage",
+      "sidestage": "Sidescene",
+      "mainstage": "Hovedscene",
+      "headliner": "Hovedartist"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Elektronisk",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz og soul",
+      "classical": "Klassisk",
+      "asiapop": "K-pop og J-pop",
+      "country": "Country og folk"
+    },
+    "card": {
+      "presents": "Bypass presenterer",
+      "level": "Nivå {level}",
+      "progress": "{into} / {needed} XP · {left} XP til nivå {next}",
+      "maxLevel": "Høyeste nivå nådd",
+      "lineup": "Line-up",
+      "lineupEmpty": "Lytt med Bypass i en talekanal, så havner toppartistene dine her.",
+      "hours": "Timer",
+      "songs": "Låter",
+      "streak": "Dagers streak",
+      "topGenre": "Toppsjanger"
+    },
+    "profile": {
+      "bot": "Boter har ikke lytterkort.",
+      "serverRank": "#{rank} på denne serveren",
+      "globalRank": "#{rank} totalt",
+      "keepStreak": "Lytt i dag for å beholde {days}-dagers streaken din.",
+      "posterAt": "Din personlige plakat låses opp på nivå {level}.",
+      "posterReady": "Din personlige plakat er klar: {command}",
+      "howToEarn": "Du får XP for hvert minutt du lytter med Bypass i en talekanal, pluss en bonus for hver dag på rad."
+    },
+    "poster": {
+      "working": "Skriver ut plakaten din fra musikken du lytter til… dette tar omtrent ett minutt.",
+      "done": "Din nye {tier}-plakat er på lytterkortet ditt.",
+      "level": "Din personlige plakat låses opp på nivå {level}. Fortsett å lytte!",
+      "cooldown": "Du kan lage en ny plakat {when}, eller så snart du når neste nivå.",
+      "cap": "Månedens plakater er alle skrevet ut. En ny omgang kommer neste måned.",
+      "busy": "Plakaten din skrives allerede ut.",
+      "disabled": "Personlige plakater er ikke tilgjengelige ennå.",
+      "failed": "Plakaten kunne ikke skrives ut denne gangen. Prøv igjen senere."
+    },
+    "up": {
+      "level": "{who} nådde **nivå {level}**.",
+      "tier": "{who} nådde **nivå {level}** og er nå **{tier}**: nytt merke på lytterkortet.",
+      "poster": "{who} nådde **nivå {level}** (**{tier}**) og låste opp en personlig plakat: {command}",
+      "footer": "Se lytterkortet ditt: {command}",
+      "off": "Slå av nivåoppgraderinger",
+      "offNoPermission": "Bare medlemmer med tillatelsen Administrer server kan slå av nivåoppgraderingsmeldinger.",
+      "offDone": "Nivåoppgraderingsmeldinger er av på denne serveren. Slå dem på igjen med {command}."
+    },
+    "leaderboard": {
+      "title": "Beste lyttere i {server}",
+      "row": "Nivå {level} · {tier} · {hours} t",
+      "empty": "Ingen har lytter-XP på denne serveren ennå. Start en låt med /play og lytt i en talekanal.",
+      "footer": "XP får du for minutter du lytter i en talekanal med Bypass."
+    }
   }
 }

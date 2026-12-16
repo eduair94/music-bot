@@ -68,6 +68,7 @@ export default {
         .addBooleanOption((opt) => described(opt.setName("announcements"), "settings.behavior.optionAnnouncements"))
         .addBooleanOption((opt) => described(opt.setName("autoleave"), "settings.behavior.optionAutoLeave"))
         .addBooleanOption((opt) => described(opt.setName("tips"), "settings.behavior.optionTips"))
+        .addBooleanOption((opt) => described(opt.setName("levelups"), "settings.behavior.optionLevelUps"))
         .addIntegerOption((opt) =>
           described(opt.setName("leavetimeout"), "settings.behavior.optionLeaveTimeout").setMinValue(30).setMaxValue(3600)
         )

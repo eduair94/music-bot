@@ -1753,7 +1753,8 @@
       "language": "Dil",
       "embedColor": "Embed Rengi",
       "footer": "Ayarları değiştirmek için /settings <seçenek> kullan",
-      "tips": "İpuçları"
+      "tips": "İpuçları",
+      "levelUps": "Seviye atlamaları"
     },
     "djrole": {
       "description": "Müzik kontrolü için DJ rolünü ayarla",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Boşken otomatik ayrıl: {value}",
       "timeoutSet": "Ayrılma süresi {value} saniye olarak ayarlandı",
       "optionTips": "Kısa bir klipli \"Biliyor muydun?\" ipuçlarını göster",
-      "tipsSet": "İpuçları: {value}"
+      "tipsSet": "İpuçları: {value}",
+      "optionLevelUps": "Seviye atlamalarını müzik kanalında paylaş",
+      "levelUpsSet": "Seviye atlama paylaşımları: {value}"
     },
     "voicechannels": {
       "description": "İzin verilen ses kanallarını ayarla",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Kullanıcı profili ve tercihleri",
     "profile": {
-      "description": "Kullanıcı profilini görüntüle",
       "optionTarget": "Görüntülenecek kullanıcı",
-      "free": "Ücretsiz"
+      "free": "Ücretsiz",
+      "description": "Dinleme kartını göster: seviye, en çok dinlenen sanatçılar ve istatistikler"
+    },
+    "description": "Dinleme kartın, seviyen ve sunucunun en çok dinleyenleri",
+    "poster": {
+      "description": "Kişisel dinleme kartı posterini oluştur (10. seviyeden itibaren)"
+    },
+    "leaderboard": {
+      "description": "Bu sunucunun en çok dinleyenleri"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Listeden bir podcast seç veya adını farklı kelimelerle dene.",
     "picked": "seçtiğin podcast",
     "unknownLength": "Bu bölümün süresi belirtilmemiş, bu yüzden sunucunun süre sınırına ({max}) göre kontrol edilemiyor. Bir sunucu yöneticisi sınırı artırabilir veya kaldırabilir."
+  },
+  "levels": {
+    "unavailable": "Dinleme kartları şu anda kullanılamıyor. Bir dakika sonra tekrar dene.",
+    "tier": {
+      "ticket": "Bilet Sahibi",
+      "frontrow": "Ön Sıra",
+      "backstage": "Kulis",
+      "sidestage": "Yan Sahne",
+      "mainstage": "Ana Sahne",
+      "headliner": "Başrol"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Elektronik",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Caz ve soul",
+      "classical": "Klasik",
+      "asiapop": "K-pop ve J-pop",
+      "country": "Country ve folk"
+    },
+    "card": {
+      "presents": "Bypass sunar",
+      "level": "Seviye {level}",
+      "progress": "{into} / {needed} XP · {next}. seviyeye {left} XP kaldı",
+      "maxLevel": "En üst seviyeye ulaşıldı",
+      "lineup": "Kadro",
+      "lineupEmpty": "Bir ses kanalında Bypass ile dinle, en çok dinlediğin sanatçılar burada başrolde olsun.",
+      "hours": "Saat",
+      "songs": "Şarkı",
+      "streak": "Günlük seri",
+      "topGenre": "En çok dinlenen tür"
+    },
+    "profile": {
+      "bot": "Botların dinleme kartı yok.",
+      "serverRank": "Bu sunucuda #{rank}",
+      "globalRank": "Genelde #{rank}",
+      "keepStreak": "{days} günlük serini sürdürmek için bugün dinle.",
+      "posterAt": "Kişisel posterin {level}. seviyede açılır.",
+      "posterReady": "Kişisel posterin hazır: {command}",
+      "howToEarn": "Bir ses kanalında Bypass ile dinlediğin her dakika için XP kazanırsın; ayrıca üst üste her gün için bonus alırsın."
+    },
+    "poster": {
+      "working": "Posterin, dinlediğin müziklerden hazırlanıyor… Bu yaklaşık bir dakika sürer.",
+      "done": "Yeni {tier} posterin dinleme kartında.",
+      "level": "Kişisel posterin {level}. seviyede açılır. Dinlemeye devam et!",
+      "cooldown": "Yeni bir posteri {when} oluşturabilirsin ya da bir sonraki seviyeye ulaştığında.",
+      "cap": "Bu ayki posterlerin hepsi basıldı. Yeni parti gelecek ay gelir.",
+      "busy": "Posterin zaten basılıyor.",
+      "disabled": "Kişisel posterler henüz kullanılamıyor.",
+      "failed": "Poster bu sefer basılamadı. Daha sonra tekrar dene."
+    },
+    "up": {
+      "level": "{who} **{level}. seviyeye** ulaştı.",
+      "tier": "{who} **{level}. seviyeye** ulaştı ve artık **{tier}**: kartında yeni bir damga var.",
+      "poster": "{who} **{level}. seviyeye** ulaştı (**{tier}**) ve kişisel bir poster açtı: {command}",
+      "footer": "Dinleme kartını gör: {command}",
+      "off": "Seviye atlamalarını kapat",
+      "offNoPermission": "Seviye atlama paylaşımlarını yalnızca Sunucuyu Yönet iznine sahip üyeler kapatabilir.",
+      "offDone": "Bu sunucu için seviye atlama paylaşımları kapatıldı. Tekrar açmak için {command} kullan."
+    },
+    "leaderboard": {
+      "title": "{server} sunucusunun en çok dinleyenleri",
+      "row": "Seviye {level} · {tier} · {hours} sa",
+      "empty": "Bu sunucuda henüz dinleme XP'si olan yok. /play ile bir şarkı başlat ve bir ses kanalında dinle.",
+      "footer": "XP, Bypass ile bir ses kanalında dinlenen dakikalardan kazanılır."
+    }
   }
 }

@@ -163,6 +163,8 @@ export interface IGuildSettings {
   announceNowPlaying: boolean;
   /** "Did you know?" tips with a feature clip on the 3rd song (unset = on). */
   tips?: boolean;
+  /** Level-up posts in the music channel (services/levels; unset = on). */
+  levelUps?: boolean;
   /** Leave when voice channel is empty */
   autoLeaveEmpty: boolean;
   /** Seconds before leaving empty channel */

@@ -1,0 +1,135 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const h = vi.hoisted(() => {
+  /** Redis SET NX across "bots": a key set once refuses the next caller. */
+  const taken = new Set<string>();
+  const redis = {
+    pipeline: () => {
+      const ops: string[] = [];
+      const p = {
+        set: (key: string) => {
+          ops.push(key);
+          return p;
+        },
+        exec: async () =>
+          ops.map((key) => {
+            if (taken.has(key)) return [null, null];
+            taken.add(key);
+            return [null, "OK"];
+          })
+      };
+      return p;
+    }
+  };
+  return {
+    taken,
+    redis,
+    queues: [] as any[],
+    writes: [] as Array<{ userId: string; guildId: string | null; stats: any }>,
+    award: { gained: 1, streakBonus: 0, levelBefore: 1, levelAfter: 1 } as any,
+    announce: vi.fn(async () => true)
+  };
+});
+
+vi.mock("../../shared/services/redis", () => ({ getRedis: () => h.redis }));
+vi.mock("../../services/database", () => ({ DatabaseService: { getInstance: () => ({ isReady: () => true }) } }));
+vi.mock("../../services/discordPlayer", () => ({
+  DiscordPlayerService: { getInstance: () => ({ getPlayer: () => ({ nodes: { cache: new Map(h.queues.map((q, i) => [String(i), q])) }, events: { on: vi.fn() } }) }) },
+  isGuessGameQueue: (q: any) => Boolean(q?.metadata?.guessGame)
+}));
+vi.mock("../../services/autoplay", () => ({ isAutoplayTrack: (t: any) => Boolean(t?.metadata?.autoplay) }));
+vi.mock("../../services/levels/announce", () => ({ announceLevelUps: h.announce }));
+vi.mock("../../services/levels/store", () => ({
+  writeProfile: async (w: any) => {
+    const { stats } = w.update({ xp: 0, day: w.day, listenXpToday: 0, requestXpToday: 0, streak: 0, bestStreak: 0, lastListenDay: null, minutes: 0, songs: 0, requests: 0, artists: [] });
+    h.writes.push({ userId: w.userId, guildId: w.guildId, stats });
+    return h.award;
+  }
+}));
+
+import { LevelTracker } from "../../services/levels/tracker";
+
+function member(id: string, opts: { bot?: boolean; selfDeaf?: boolean; serverDeaf?: boolean } = {}) {
+  return { id, displayName: `name-${id}`, user: { bot: Boolean(opts.bot), username: `user-${id}` }, voice: { selfDeaf: Boolean(opts.selfDeaf), serverDeaf: Boolean(opts.serverDeaf) } };
+}
+
+function queue(guildId: string, members: any[], opts: { playing?: boolean; guess?: boolean; author?: string; id?: string } = {}) {
+  return {
+    deleted: false,
+    connection: {},
+    guild: { id: guildId },
+    metadata: { guessGame: Boolean(opts.guess) },
+    node: { isPlaying: () => opts.playing !== false },
+    channel: { members: new Map(members.map((m) => [m.id, m])) },
+    currentTrack: { id: opts.id ?? "t1", url: "u", title: "Song", author: opts.author ?? "Muse - Topic" }
+  };
+}
+
+function tracker(): LevelTracker {
+  const t = new (LevelTracker as any)() as LevelTracker;
+  (t as any).client = { isReady: () => true };
+  return t;
+}
+
+const NOW = Date.UTC(2026, 11, 16, 12, 0, 0);
+
+beforeEach(() => {
+  h.taken.clear();
+  h.queues.length = 0;
+  h.writes.length = 0;
+  h.award = { gained: 1, streakBonus: 0, levelBefore: 1, levelAfter: 1 };
+  h.announce.mockClear();
+});
+
+describe("LevelTracker.sample", () => {
+  it("pays every listener who can hear it, never bots or deafened members", async () => {
+    h.queues.push(queue("g1", [member("a"), member("b", { selfDeaf: true }), member("c", { serverDeaf: true }), member("bot", { bot: true }), member("d")]));
+    await tracker().sample(NOW);
+    expect(h.writes.map((w) => w.userId).sort()).toEqual(["a", "d"]);
+    expect(h.writes[0].stats.artists).toEqual([{ key: "muse", name: "Muse", minutes: 1 }]);
+    expect(h.writes[0].guildId).toBe("g1");
+  });
+
+  it("skips paused or stopped players", async () => {
+    h.queues.push(queue("g1", [member("a")], { playing: false }));
+    await tracker().sample(NOW);
+    expect(h.writes).toEqual([]);
+  });
+
+  it("pays a minute once when two bots sample the same person", async () => {
+    h.queues.push(queue("g1", [member("a")]));
+    await tracker().sample(NOW);
+    await tracker().sample(NOW + 5_000);
+    expect(h.writes).toHaveLength(1);
+    await tracker().sample(NOW + 60_000);
+    expect(h.writes).toHaveLength(2);
+  });
+
+  it("gives guess-game minutes XP but no artist or song", async () => {
+    h.queues.push(queue("g1", [member("a")], { guess: true }));
+    await tracker().sample(NOW);
+    expect(h.writes[0].stats).toMatchObject({ minutes: 1, songs: 0, artists: [] });
+  });
+
+  it("counts a song once per person, then again when it changes", async () => {
+    const t = tracker();
+    const q = queue("g1", [member("a")], { id: "t1" });
+    h.queues.push(q);
+    await t.sample(NOW);
+    await t.sample(NOW + 60_000);
+    q.currentTrack.id = "t2";
+    await t.sample(NOW + 120_000);
+    expect(h.writes.map((w) => w.stats.songs)).toEqual([1, 0, 1]);
+  });
+
+  it("announces level-ups per server", async () => {
+    h.award = { gained: 11, streakBonus: 10, levelBefore: 1, levelAfter: 2 };
+    h.queues.push(queue("g1", [member("a"), member("b")]));
+    await tracker().sample(NOW);
+    expect(h.announce).toHaveBeenCalledTimes(1);
+    expect((h.announce.mock.calls[0] as any)[1]).toEqual([
+      { userId: "a", name: "name-a", from: 1, to: 2 },
+      { userId: "b", name: "name-b", from: 1, to: 2 }
+    ]);
+  });
+});

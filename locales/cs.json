@@ -1753,7 +1753,8 @@
       "language": "Jazyk",
       "embedColor": "Barva embedu",
       "footer": "Pro změnu nastavení použij /settings <možnost>",
-      "tips": "Tipy"
+      "tips": "Tipy",
+      "levelUps": "Úrovně"
     },
     "djrole": {
       "description": "Nastavit roli DJ pro ovládání hudby",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Automatický odchod z prázdného kanálu: {value}",
       "timeoutSet": "Čas do odchodu nastaven na {value} sekund",
       "optionTips": "Zobrazovat tipy \"Věděli jste?\" s krátkým klipem",
-      "tipsSet": "Tipy: {value}"
+      "tipsSet": "Tipy: {value}",
+      "optionLevelUps": "Posílat zprávy o úrovních do hudebního kanálu",
+      "levelUpsSet": "Zprávy o úrovních: {value}"
     },
     "voicechannels": {
       "description": "Nastav povolené hlasové kanály",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Uživatelský profil a předvolby",
     "profile": {
-      "description": "Zobrazí profil uživatele",
       "optionTarget": "Uživatel, jehož profil chceš zobrazit",
-      "free": "Zdarma"
+      "free": "Zdarma",
+      "description": "Zobrazit poslechovou kartu: úroveň, nejposlouchanější umělci a statistiky"
+    },
+    "description": "Tvoje poslechová karta, úroveň a nejposlouchanější lidé na serveru",
+    "poster": {
+      "description": "Vytvoř si svůj osobní poslechový plakát (od úrovně 10)"
+    },
+    "leaderboard": {
+      "description": "Nejposlouchanější lidé na tomto serveru"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Vyber podcast ze seznamu, nebo zkus jeho název napsat jinak.",
     "picked": "podcast, který jsi vybral",
     "unknownLength": "Tato epizoda neuvádí svou délku, takže ji nelze ověřit proti limitu délky tohoto serveru ({max}). Správce serveru může limit zvýšit nebo ho odstranit."
+  },
+  "levels": {
+    "unavailable": "Poslechové karty teď nejsou dostupné. Zkus to za chvilku znovu.",
+    "tier": {
+      "ticket": "Držitel lístku",
+      "frontrow": "První řada",
+      "backstage": "Zákulisí",
+      "sidestage": "Boční pódium",
+      "mainstage": "Hlavní pódium",
+      "headliner": "Headliner"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Elektronika",
+      "latin": "Latinskoamerická",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz a soul",
+      "classical": "Klasická",
+      "asiapop": "K-pop a J-pop",
+      "country": "Country a folk"
+    },
+    "card": {
+      "presents": "Bypass představuje",
+      "level": "Úroveň {level}",
+      "progress": "{into} / {needed} XP · {left} XP do úrovně {next}",
+      "maxLevel": "Dosažena nejvyšší úroveň",
+      "lineup": "Line-up",
+      "lineupEmpty": "Poslouchej s Bypassem v hlasovém kanálu a tvoji nejoblíbenější umělci se tady objeví jako headlineři.",
+      "hours": "Hodiny",
+      "songs": "Skladby",
+      "streak": "Série dní",
+      "topGenre": "Nejoblíbenější žánr"
+    },
+    "profile": {
+      "bot": "Boti nemají poslechové karty.",
+      "serverRank": "#{rank} na tomto serveru",
+      "globalRank": "#{rank} celkově",
+      "keepStreak": "Poslechni si dnes, ať udržíš svou {days}denní sérii.",
+      "posterAt": "Tvůj osobní plakát se odemkne na úrovni {level}.",
+      "posterReady": "Tvůj osobní plakát je připravený: {command}",
+      "howToEarn": "XP získáváš za každou minutu, kterou posloucháš s Bypassem v hlasovém kanálu, plus bonus za každý den v řadě."
+    },
+    "poster": {
+      "working": "Tisknu tvůj plakát podle hudby, kterou posloucháš… to zabere asi minutu.",
+      "done": "Tvůj nový plakát ({tier}) je na tvé kartě.",
+      "level": "Tvůj osobní plakát se odemkne na úrovni {level}. Poslouchej dál!",
+      "cooldown": "Nový plakát si můžeš vytvořit {when}, nebo jakmile dosáhneš další úrovně.",
+      "cap": "Plakáty na tento měsíc jsou už vytištěné. Nová várka přijde příští měsíc.",
+      "busy": "Tvůj plakát se už tiskne.",
+      "disabled": "Osobní plakáty zatím nejsou dostupné.",
+      "failed": "Plakát se tentokrát nepodařilo vytisknout. Zkus to později."
+    },
+    "up": {
+      "level": "{who} dosáhl **úrovně {level}**.",
+      "tier": "{who} dosáhl **úrovně {level}** a je teď **{tier}**: na jeho kartě je nové razítko.",
+      "poster": "{who} dosáhl **úrovně {level}** (**{tier}**) a odemkl si osobní plakát: {command}",
+      "footer": "Podívej se na svou poslechovou kartu: {command}",
+      "off": "Vypnout zprávy o úrovních",
+      "offNoPermission": "Zprávy o úrovních mohou vypnout jen členové s oprávněním Spravovat server.",
+      "offDone": "Zprávy o úrovních jsou na tomto serveru vypnuté. Znovu je zapneš příkazem {command}."
+    },
+    "leaderboard": {
+      "title": "Nejposlouchanější lidé na serveru {server}",
+      "row": "Úroveň {level} · {tier} · {hours} h",
+      "empty": "Na tomto serveru zatím nikdo nemá XP za poslech. Pusť písničku příkazem /play a poslouchej v hlasovém kanálu.",
+      "footer": "XP se získávají za minuty poslechu v hlasovém kanálu s Bypassem."
+    }
   }
 }

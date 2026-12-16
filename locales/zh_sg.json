@@ -1753,7 +1753,8 @@
       "language": "语言",
       "embedColor": "嵌入颜色",
       "footer": "使用 /settings <option> 更改设置",
-      "tips": "小贴士"
+      "tips": "小贴士",
+      "levelUps": "升级通知"
     },
     "djrole": {
       "description": "设置控制音乐的 DJ 身份组",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "无人时自动离开：{value}",
       "timeoutSet": "离开等待时间已设为 {value} 秒",
       "optionTips": "显示“你知道吗？”小贴士和短片段",
-      "tipsSet": "小贴士：{value}"
+      "tipsSet": "小贴士：{value}",
+      "optionLevelUps": "在音乐频道发布升级消息",
+      "levelUpsSet": "升级消息：{value}"
     },
     "voicechannels": {
       "description": "设置允许的语音频道",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "用户资料与偏好设置",
     "profile": {
-      "description": "查看用户资料",
       "optionTarget": "要查看的用户",
-      "free": "免费"
+      "free": "免费",
+      "description": "显示听歌卡片：等级、热门艺人和统计数据"
+    },
+    "description": "你的听歌卡片、等级，以及服务器的顶尖听众",
+    "poster": {
+      "description": "制作你的个人听歌卡片海报（10 级起可用）"
+    },
+    "leaderboard": {
+      "description": "本服务器的顶尖听众"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "请从列表中选择播客，或换个说法再搜索它的名称。",
     "picked": "你选择的播客",
     "unknownLength": "该单集未提供时长信息，因此无法与本服务器的时长限制（{max}）进行核对。服务器管理员可以提高或取消该限制。"
+  },
+  "levels": {
+    "unavailable": "听歌卡片暂时无法使用，请稍后再试。",
+    "tier": {
+      "ticket": "门票持有者",
+      "frontrow": "前排",
+      "backstage": "后台",
+      "sidestage": "侧台",
+      "mainstage": "主舞台",
+      "headliner": "压轴歌手"
+    },
+    "genre": {
+      "pop": "流行",
+      "hiphop": "嘻哈",
+      "rock": "摇滚",
+      "electronic": "电子",
+      "latin": "拉丁",
+      "rnb": "R&B",
+      "metal": "金属",
+      "indie": "独立",
+      "jazz": "爵士与灵魂乐",
+      "classical": "古典",
+      "asiapop": "K-pop 与 J-pop",
+      "country": "乡村与民谣"
+    },
+    "card": {
+      "presents": "Bypass 呈现",
+      "level": "等级 {level}",
+      "progress": "{into} / {needed} XP · 距离等级 {next} 还需 {left} XP",
+      "maxLevel": "已达最高等级",
+      "lineup": "阵容",
+      "lineupEmpty": "在语音频道中使用 Bypass 听歌，你最常听的艺人就会出现在这里。",
+      "hours": "时长",
+      "songs": "歌曲",
+      "streak": "连续天数",
+      "topGenre": "最爱风格"
+    },
+    "profile": {
+      "bot": "机器人没有听歌卡片。",
+      "serverRank": "本服务器第 {rank} 名",
+      "globalRank": "全球总排名第 {rank} 名",
+      "keepStreak": "今天听一首歌，保持你的 {days} 天连续记录。",
+      "posterAt": "达到 {level} 级后解锁你的个人海报。",
+      "posterReady": "你的个人海报已准备好：{command}",
+      "howToEarn": "在语音频道中使用 Bypass 听歌，每分钟都能获得 XP，连续每天听歌还有额外奖励。"
+    },
+    "poster": {
+      "working": "正在根据你听的音乐生成海报……大约需要一分钟。",
+      "done": "你的全新 {tier} 海报已添加到你的卡片上。",
+      "level": "达到 {level} 级后解锁你的个人海报，继续听歌吧！",
+      "cooldown": "你可以在 {when} 制作新海报，或在达到下一个等级时制作。",
+      "cap": "本月的海报名额已用完，下个月会开放新一批。",
+      "busy": "你的海报正在生成中。",
+      "disabled": "个人海报暂时还不可用。",
+      "failed": "这次海报生成失败了，请稍后再试。"
+    },
+    "up": {
+      "level": "{who} 达到了 **{level} 级**。",
+      "tier": "{who} 达到了 **{level} 级**，现在是 **{tier}**：卡片上新增了印章。",
+      "poster": "{who} 达到了 **{level} 级**（**{tier}**），并解锁了个人海报：{command}",
+      "footer": "查看你的听歌卡片：{command}",
+      "off": "关闭升级通知",
+      "offNoPermission": "只有拥有“管理服务器”权限的成员才能关闭升级消息。",
+      "offDone": "本服务器的升级消息已关闭。如需重新开启，请使用 {command}。"
+    },
+    "leaderboard": {
+      "title": "{server} 的顶尖听众",
+      "row": "{level} 级 · {tier} · {hours} 小时",
+      "empty": "本服务器还没有人获得听歌 XP。使用 /play 播放一首歌，然后在语音频道中收听吧。",
+      "footer": "XP 来自在语音频道中使用 Bypass 收听的时长。"
+    }
   }
 }

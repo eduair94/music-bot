@@ -1753,7 +1753,8 @@
       "language": "Ngôn ngữ",
       "embedColor": "Màu embed",
       "footer": "Dùng /settings <option> để thay đổi cài đặt",
-      "tips": "Mẹo"
+      "tips": "Mẹo",
+      "levelUps": "Cấp độ"
     },
     "djrole": {
       "description": "Đặt vai trò DJ để điều khiển nhạc",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Tự rời khi kênh trống: {value}",
       "timeoutSet": "Đã đặt thời gian chờ rời kênh thành {value} giây",
       "optionTips": "Hiện mẹo \"Bạn có biết?\" kèm đoạn clip ngắn",
-      "tipsSet": "Mẹo: {value}"
+      "tipsSet": "Mẹo: {value}",
+      "optionLevelUps": "Đăng thông báo lên cấp trong kênh nhạc",
+      "levelUpsSet": "Thông báo lên cấp: {value}"
     },
     "voicechannels": {
       "description": "Đặt các kênh thoại được phép",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Hồ sơ và tùy chọn người dùng",
     "profile": {
-      "description": "Xem hồ sơ người dùng",
       "optionTarget": "Người dùng muốn xem",
-      "free": "Miễn phí"
+      "free": "Miễn phí",
+      "description": "Hiển thị thẻ nghe nhạc: cấp độ, nghệ sĩ yêu thích và thống kê"
+    },
+    "description": "Thẻ nghe nhạc, cấp độ và những người nghe nhiều nhất của máy chủ",
+    "poster": {
+      "description": "Tạo poster thẻ nghe nhạc cá nhân của bạn (từ cấp 10)"
+    },
+    "leaderboard": {
+      "description": "Những người nghe nhiều nhất của máy chủ này"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Chọn một podcast trong danh sách, hoặc thử tên của nó bằng cách diễn đạt khác.",
     "picked": "podcast bạn đã chọn",
     "unknownLength": "Tập này không cho biết thời lượng nên không thể kiểm tra với giới hạn độ dài của máy chủ này ({max}). Quản trị viên máy chủ có thể tăng hoặc gỡ bỏ giới hạn."
+  },
+  "levels": {
+    "unavailable": "Thẻ nghe nhạc hiện không khả dụng. Thử lại sau một phút nhé.",
+    "tier": {
+      "ticket": "Có vé",
+      "frontrow": "Hàng đầu",
+      "backstage": "Hậu trường",
+      "sidestage": "Sân khấu phụ",
+      "mainstage": "Sân khấu chính",
+      "headliner": "Nghệ sĩ chính"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Điện tử",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz & soul",
+      "classical": "Cổ điển",
+      "asiapop": "K-pop & J-pop",
+      "country": "Country & dân ca"
+    },
+    "card": {
+      "presents": "Bypass trình bày",
+      "level": "Cấp {level}",
+      "progress": "{into} / {needed} XP · còn {left} XP để lên cấp {next}",
+      "maxLevel": "Đã đạt cấp cao nhất",
+      "lineup": "Danh sách biểu diễn",
+      "lineupEmpty": "Nghe nhạc cùng Bypass trong kênh thoại và các nghệ sĩ yêu thích của bạn sẽ xuất hiện ở đây.",
+      "hours": "Giờ",
+      "songs": "Bài hát",
+      "streak": "Chuỗi ngày",
+      "topGenre": "Thể loại hàng đầu"
+    },
+    "profile": {
+      "bot": "Bot không có thẻ nghe nhạc.",
+      "serverRank": "#{rank} trong máy chủ này",
+      "globalRank": "#{rank} toàn cầu",
+      "keepStreak": "Nghe hôm nay để giữ chuỗi {days} ngày của bạn.",
+      "posterAt": "Poster cá nhân của bạn mở khóa ở cấp {level}.",
+      "posterReady": "Poster cá nhân của bạn đã sẵn sàng: {command}",
+      "howToEarn": "Bạn nhận XP cho mỗi phút nghe nhạc cùng Bypass trong kênh thoại, cộng thêm thưởng cho mỗi ngày liên tiếp."
+    },
+    "poster": {
+      "working": "Đang in poster của bạn từ những bài bạn nghe… việc này mất khoảng một phút.",
+      "done": "Poster {tier} mới của bạn đã có trên thẻ.",
+      "level": "Poster cá nhân của bạn mở khóa ở cấp {level}. Cứ tiếp tục nghe nhé!",
+      "cooldown": "Bạn có thể tạo poster mới {when}, hoặc ngay khi đạt cấp tiếp theo.",
+      "cap": "Poster của tháng này đã được in hết. Đợt mới sẽ có vào tháng sau.",
+      "busy": "Poster của bạn đang được in.",
+      "disabled": "Poster cá nhân hiện chưa khả dụng.",
+      "failed": "Không thể in poster lần này. Thử lại sau nhé."
+    },
+    "up": {
+      "level": "{who} đã đạt **cấp {level}**.",
+      "tier": "{who} đã đạt **cấp {level}** và hiện là **{tier}**: có huy hiệu mới trên thẻ.",
+      "poster": "{who} đã đạt **cấp {level}** (**{tier}**) và mở khóa poster cá nhân: {command}",
+      "footer": "Xem thẻ nghe nhạc của bạn: {command}",
+      "off": "Tắt thông báo lên cấp",
+      "offNoPermission": "Chỉ thành viên có quyền Quản lý máy chủ mới có thể tắt thông báo lên cấp.",
+      "offDone": "Đã tắt thông báo lên cấp cho máy chủ này. Bật lại bằng {command}."
+    },
+    "leaderboard": {
+      "title": "Những người nghe nhiều nhất trong {server}",
+      "row": "Cấp {level} · {tier} · {hours} giờ",
+      "empty": "Chưa có ai có XP nghe nhạc trong máy chủ này. Hãy bắt đầu một bài bằng /play và nghe trong kênh thoại nhé.",
+      "footer": "XP được tính theo số phút nghe trong kênh thoại cùng Bypass."
+    }
   }
 }

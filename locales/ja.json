@@ -1753,7 +1753,8 @@
       "language": "言語",
       "embedColor": "埋め込みの色",
       "footer": "/settings <option> で設定を変更できます",
-      "tips": "ヒント"
+      "tips": "ヒント",
+      "levelUps": "レベルアップ"
     },
     "djrole": {
       "description": "音楽操作用のDJロールを設定する",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "無人時の自動退出：{value}",
       "timeoutSet": "退出までの時間を{value}秒に設定しました",
       "optionTips": "短い動画付きで「知ってた？」のヒントを表示",
-      "tipsSet": "ヒント: {value}"
+      "tipsSet": "ヒント: {value}",
+      "optionLevelUps": "音楽チャンネルにレベルアップを投稿",
+      "levelUpsSet": "レベルアップ投稿: {value}"
     },
     "voicechannels": {
       "description": "許可するボイスチャンネルを設定",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "ユーザープロフィールと設定",
     "profile": {
-      "description": "ユーザープロフィールを表示",
       "optionTarget": "表示するユーザー",
-      "free": "無料"
+      "free": "無料",
+      "description": "リスニングカードを表示: レベル、トップアーティスト、統計"
+    },
+    "description": "あなたのリスニングカード、レベル、サーバーのトップリスナーを表示",
+    "poster": {
+      "description": "個人のリスニングカードポスターを作成 (レベル10から)"
+    },
+    "leaderboard": {
+      "description": "このサーバーのトップリスナー"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "リストからポッドキャストを選ぶか、別の言い方で名前を試してみてください。",
     "picked": "選んだポッドキャスト",
     "unknownLength": "このエピソードは長さが記載されていないため、このサーバーの長さ制限（{max}）と照合できません。サーバー管理者が制限を上げるか削除できます。"
+  },
+  "levels": {
+    "unavailable": "リスニングカードは現在利用できません。少ししてからもう一度お試しください。",
+    "tier": {
+      "ticket": "チケット保有者",
+      "frontrow": "最前列",
+      "backstage": "バックステージ",
+      "sidestage": "サイドステージ",
+      "mainstage": "メインステージ",
+      "headliner": "ヘッドライナー"
+    },
+    "genre": {
+      "pop": "ポップ",
+      "hiphop": "ヒップホップ",
+      "rock": "ロック",
+      "electronic": "エレクトロニック",
+      "latin": "ラテン",
+      "rnb": "R&B",
+      "metal": "メタル",
+      "indie": "インディー",
+      "jazz": "ジャズ & ソウル",
+      "classical": "クラシック",
+      "asiapop": "K-POP & J-POP",
+      "country": "カントリー & フォーク"
+    },
+    "card": {
+      "presents": "Bypass presents",
+      "level": "レベル {level}",
+      "progress": "{into} / {needed} XP · レベル {next} まであと {left} XP",
+      "maxLevel": "最高レベルに到達",
+      "lineup": "ラインナップ",
+      "lineupEmpty": "ボイスチャンネルでBypassを使って聴くと、ここにトップアーティストが表示されます。",
+      "hours": "時間",
+      "songs": "曲数",
+      "streak": "連続日数",
+      "topGenre": "トップジャンル"
+    },
+    "profile": {
+      "bot": "Botはリスニングカードを持てません。",
+      "serverRank": "このサーバーで #{rank}",
+      "globalRank": "総合 #{rank}",
+      "keepStreak": "今日聴いて、{days}日連続の記録を続けよう。",
+      "posterAt": "個人ポスターはレベル {level} で解放されます。",
+      "posterReady": "個人ポスターの準備ができました: {command}",
+      "howToEarn": "ボイスチャンネルでBypassを使って聴いた分だけXPを獲得でき、連続日数ごとにボーナスも付きます。"
+    },
+    "poster": {
+      "working": "聴いている音楽からポスターを作成中です… 約1分かかります。",
+      "done": "新しい {tier} ポスターがカードに追加されました。",
+      "level": "個人ポスターはレベル {level} で解放されます。聴き続けましょう！",
+      "cooldown": "新しいポスターは {when} に作成できます。次のティアに到達した時点でも作成可能です。",
+      "cap": "今月のポスターは上限に達しました。新しい分は来月に用意されます。",
+      "busy": "あなたのポスターはすでに作成中です。",
+      "disabled": "個人ポスターはまだ利用できません。",
+      "failed": "今回はポスターを作成できませんでした。後でもう一度お試しください。"
+    },
+    "up": {
+      "level": "{who} が **レベル {level}** に到達しました。",
+      "tier": "{who} が **レベル {level}** に到達し、**{tier}** になりました: カードに新しいスタンプが付きました。",
+      "poster": "{who} が **レベル {level}** (**{tier}**) に到達し、個人ポスターが解放されました: {command}",
+      "footer": "リスニングカードを見る: {command}",
+      "off": "レベルアップ通知をオフにする",
+      "offNoPermission": "レベルアップ投稿をオフにできるのは「サーバー管理」権限を持つメンバーだけです。",
+      "offDone": "このサーバーのレベルアップ投稿をオフにしました。再度オンにするには {command} を使ってください。"
+    },
+    "leaderboard": {
+      "title": "{server} のトップリスナー",
+      "row": "レベル {level} · {tier} · {hours} 時間",
+      "empty": "このサーバーでまだリスニングXPを獲得した人はいません。/play で曲を再生し、ボイスチャンネルで聴いてみましょう。",
+      "footer": "XPは、Bypassを使ってボイスチャンネルで聴いた分数から獲得できます。"
+    }
   }
 }

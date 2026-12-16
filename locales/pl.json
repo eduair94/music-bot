@@ -1760,7 +1760,8 @@
       "language": "Język",
       "embedColor": "Kolor embeda",
       "footer": "Użyj /settings <opcja>, aby zmienić ustawienia",
-      "tips": "Wskazówki"
+      "tips": "Wskazówki",
+      "levelUps": "Poziomy"
     },
     "djrole": {
       "description": "Ustaw rolę DJ do sterowania muzyką",
@@ -1808,7 +1809,9 @@
       "autoLeaveSet": "Automatyczne wyjście z pustego kanału: {value}",
       "timeoutSet": "Czas do wyjścia ustawiony na {value} s",
       "optionTips": "Pokazuj wskazówki \"Czy wiesz, że?\" z krótkim klipem",
-      "tipsSet": "Wskazówki: {value}"
+      "tipsSet": "Wskazówki: {value}",
+      "optionLevelUps": "Wysyłaj informacje o awansie na poziom na kanale muzycznym",
+      "levelUpsSet": "Wpisy o awansach na poziom: {value}"
     },
     "voicechannels": {
       "description": "Ustaw dozwolone kanały głosowe",
@@ -1913,11 +1916,17 @@
     }
   },
   "user": {
-    "description": "Profil użytkownika i preferencje",
     "profile": {
-      "description": "Zobacz profil użytkownika",
       "optionTarget": "Użytkownik do wyświetlenia",
-      "free": "Darmowy"
+      "free": "Darmowy",
+      "description": "Pokaż kartę słuchacza: poziom, najpopularniejszych wykonawców i statystyki"
+    },
+    "description": "Twoja karta słuchacza, poziom i najaktywniejsi słuchacze na serwerze",
+    "poster": {
+      "description": "Stwórz swój osobisty plakat z kartą słuchacza (od poziomu 10)"
+    },
+    "leaderboard": {
+      "description": "Najaktywniejsi słuchacze na tym serwerze"
     }
   },
   "actionLog": {
@@ -2867,5 +2876,76 @@
     "noResultsHint": "Wybierz podcast z listy lub spróbuj jego nazwy innymi słowami.",
     "picked": "wybrany podcast",
     "unknownLength": "Ten odcinek nie podaje swojej długości, więc nie można sprawdzić go względem limitu długości tego serwera ({max}). Zarządca serwera może podnieść lub usunąć limit."
+  },
+  "levels": {
+    "unavailable": "Karty słuchacza są teraz niedostępne. Spróbuj ponownie za minutę.",
+    "tier": {
+      "ticket": "Posiadacz biletu",
+      "frontrow": "Pierwszy rząd",
+      "backstage": "Zaplecze",
+      "sidestage": "Boczna scena",
+      "mainstage": "Główna scena",
+      "headliner": "Gwiazda wieczoru"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Elektronika",
+      "latin": "Latino",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz i soul",
+      "classical": "Klasyka",
+      "asiapop": "K-pop i J-pop",
+      "country": "Country i folk"
+    },
+    "card": {
+      "presents": "Bypass przedstawia",
+      "level": "Poziom {level}",
+      "progress": "{into} / {needed} XP · {left} XP do poziomu {next}",
+      "maxLevel": "Osiągnięto najwyższy poziom",
+      "lineup": "Line-up",
+      "lineupEmpty": "Słuchaj z Bypassem na kanale głosowym, a Twoi najpopularniejsi wykonawcy zagrają tutaj główną rolę.",
+      "hours": "Godziny",
+      "songs": "Utwory",
+      "streak": "Seria dni",
+      "topGenre": "Ulubiony gatunek"
+    },
+    "profile": {
+      "bot": "Boty nie mają kart słuchacza.",
+      "serverRank": "#{rank} na tym serwerze",
+      "globalRank": "#{rank} ogólnie",
+      "keepStreak": "Posłuchaj dziś, aby utrzymać serię {days} dni.",
+      "posterAt": "Twój osobisty plakat odblokuje się na poziomie {level}.",
+      "posterReady": "Twój osobisty plakat jest gotowy: {command}",
+      "howToEarn": "Zdobywasz XP za każdą minutę słuchania z Bypassem na kanale głosowym, plus bonus za każdy kolejny dzień."
+    },
+    "poster": {
+      "working": "Drukuję Twój plakat na podstawie muzyki, której słuchasz… to potrwa około minuty.",
+      "done": "Twój nowy plakat ({tier}) jest na Twojej karcie.",
+      "level": "Twój osobisty plakat odblokuje się na poziomie {level}. Słuchaj dalej!",
+      "cooldown": "Nowy plakat możesz zrobić {when} lub gdy osiągniesz kolejny poziom.",
+      "cap": "Tegomiesięczne plakaty zostały już wydrukowane. Nowa partia pojawi się w przyszłym miesiącu.",
+      "busy": "Twój plakat jest już drukowany.",
+      "disabled": "Osobiste plakaty nie są jeszcze dostępne.",
+      "failed": "Tym razem nie udało się wydrukować plakatu. Spróbuj ponownie później."
+    },
+    "up": {
+      "level": "{who} osiągnął **poziom {level}**.",
+      "tier": "{who} osiągnął **poziom {level}** i jest teraz **{tier}**: nowa pieczątka na karcie.",
+      "poster": "{who} osiągnął **poziom {level}** (**{tier}**) i odblokował osobisty plakat: {command}",
+      "footer": "Zobacz swoją kartę słuchacza: {command}",
+      "off": "Wyłącz informacje o awansach",
+      "offNoPermission": "Tylko członkowie z uprawnieniem Zarządzanie serwerem mogą wyłączyć wpisy o awansach.",
+      "offDone": "Wpisy o awansach są wyłączone na tym serwerze. Włącz je ponownie poleceniem {command}."
+    },
+    "leaderboard": {
+      "title": "Najaktywniejsi słuchacze na {server}",
+      "row": "Poziom {level} · {tier} · {hours} h",
+      "empty": "Nikt na tym serwerze nie zdobył jeszcze XP za słuchanie. Odpal utwór przez /play i słuchaj na kanale głosowym.",
+      "footer": "XP zdobywa się za minuty słuchania na kanale głosowym z Bypassem."
+    }
   }
 }

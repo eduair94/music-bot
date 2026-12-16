@@ -1754,7 +1754,8 @@
       "language": "Limbă",
       "embedColor": "Culoare embed",
       "footer": "Folosește /settings <opțiune> ca să schimbi setările",
-      "tips": "Sfaturi"
+      "tips": "Sfaturi",
+      "levelUps": "Nivele"
     },
     "djrole": {
       "description": "Setează rolul de DJ pentru controlul muzicii",
@@ -1802,7 +1803,9 @@
       "autoLeaveSet": "Ieșire automată când e gol: {value}",
       "timeoutSet": "Timpul de ieșire a fost setat la {value} secunde",
       "optionTips": "Afișează sfaturi \"Știai că?\" cu un scurt clip",
-      "tipsSet": "Sfaturi: {value}"
+      "tipsSet": "Sfaturi: {value}",
+      "optionLevelUps": "Postează nivelurile în canalul de muzică",
+      "levelUpsSet": "Postări de nivel: {value}"
     },
     "voicechannels": {
       "description": "Setează canalele vocale permise",
@@ -1907,11 +1910,17 @@
     }
   },
   "user": {
-    "description": "Profilul și preferințele tale",
     "profile": {
-      "description": "Vezi profilul utilizatorului",
       "optionTarget": "Utilizatorul de vizualizat",
-      "free": "Gratuit"
+      "free": "Gratuit",
+      "description": "Afișează un card de ascultare: nivel, artiști preferați și statistici"
+    },
+    "description": "Cardul tău de ascultare, nivelul și cei mai activi ascultători ai serverului",
+    "poster": {
+      "description": "Creează-ți posterul personal de ascultare (de la nivelul 10)"
+    },
+    "leaderboard": {
+      "description": "Cei mai activi ascultători ai acestui server"
     }
   },
   "actionLog": {
@@ -2861,5 +2870,76 @@
     "noResultsHint": "Alege un podcast din listă sau încearcă numele lui formulat altfel.",
     "picked": "podcastul pe care l-ai ales",
     "unknownLength": "Acest episod nu precizează durata, așa că nu poate fi verificat față de limita de lungime a acestui server ({max}). Un administrator al serverului poate mări sau elimina limita."
+  },
+  "levels": {
+    "unavailable": "Cardurile de ascultare nu sunt disponibile momentan. Încearcă din nou peste un minut.",
+    "tier": {
+      "ticket": "Deținător de bilet",
+      "frontrow": "Primul rând",
+      "backstage": "Backstage",
+      "sidestage": "Scena laterală",
+      "mainstage": "Scena principală",
+      "headliner": "Headliner"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Electronic",
+      "latin": "Latino",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz și soul",
+      "classical": "Clasic",
+      "asiapop": "K-pop și J-pop",
+      "country": "Country și folk"
+    },
+    "card": {
+      "presents": "Bypass prezintă",
+      "level": "Nivel {level}",
+      "progress": "{into} / {needed} XP · mai ai {left} XP până la nivelul {next}",
+      "maxLevel": "Nivel maxim atins",
+      "lineup": "Program",
+      "lineupEmpty": "Ascultă cu Bypass într-un canal vocal și artiștii tăi preferați vor apărea aici.",
+      "hours": "Ore",
+      "songs": "Melodii",
+      "streak": "Serie de zile",
+      "topGenre": "Gen preferat"
+    },
+    "profile": {
+      "bot": "Boții nu au carduri de ascultare.",
+      "serverRank": "#{rank} pe acest server",
+      "globalRank": "#{rank} în total",
+      "keepStreak": "Ascultă azi ca să îți menții seria de {days} zile.",
+      "posterAt": "Posterul tău personal se deblochează la nivelul {level}.",
+      "posterReady": "Posterul tău personal este gata: {command}",
+      "howToEarn": "Câștigi XP pentru fiecare minut în care asculți cu Bypass într-un canal vocal, plus un bonus pentru fiecare zi consecutivă."
+    },
+    "poster": {
+      "working": "Se tipărește posterul tău din muzica pe care o asculți… durează aproximativ un minut.",
+      "done": "Noul tău poster {tier} a fost adăugat pe card.",
+      "level": "Posterul tău personal se deblochează la nivelul {level}. Continuă să asculți!",
+      "cooldown": "Poți crea un poster nou {when}, sau imediat ce ajungi la următorul nivel.",
+      "cap": "Posterele acestei luni au fost deja tipărite. Un lot nou vine luna viitoare.",
+      "busy": "Posterul tău se tipărește deja.",
+      "disabled": "Posterele personale nu sunt disponibile încă.",
+      "failed": "Posterul nu a putut fi tipărit de data aceasta. Încearcă din nou mai târziu."
+    },
+    "up": {
+      "level": "{who} a ajuns la **nivelul {level}**.",
+      "tier": "{who} a ajuns la **nivelul {level}** și este acum **{tier}**: ștampilă nouă pe card.",
+      "poster": "{who} a ajuns la **nivelul {level}** (**{tier}**) și a deblocat un poster personal: {command}",
+      "footer": "Vezi cardul tău de ascultare: {command}",
+      "off": "Dezactivează nivelurile",
+      "offNoPermission": "Doar membrii cu permisiunea Gestionează serverul pot dezactiva postările de nivel.",
+      "offDone": "Postările de nivel sunt dezactivate pe acest server. Reactivează-le cu {command}."
+    },
+    "leaderboard": {
+      "title": "Cei mai activi ascultători din {server}",
+      "row": "Nivel {level} · {tier} · {hours} h",
+      "empty": "Nimeni de pe acest server nu are încă XP de ascultare. Pornește o melodie cu /play și ascultă într-un canal vocal.",
+      "footer": "XP-ul se obține din minutele ascultate într-un canal vocal cu Bypass."
+    }
   }
 }

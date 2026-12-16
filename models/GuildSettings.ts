@@ -89,6 +89,11 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
       type: Boolean,
       default: true
     },
+    // Level-up posts in the music channel (services/levels/announce.ts)
+    levelUps: {
+      type: Boolean,
+      default: true
+    },
     autoLeaveEmpty: { 
       type: Boolean, 
       default: true 

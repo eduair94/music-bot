@@ -1753,7 +1753,8 @@
       "language": "Taal",
       "embedColor": "Embedkleur",
       "footer": "Gebruik /settings <optie> om instellingen te wijzigen",
-      "tips": "Tips"
+      "tips": "Tips",
+      "levelUps": "Level-ups"
     },
     "djrole": {
       "description": "Stel de DJ-rol in voor muziekbediening",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Automatisch verlaten als leeg: {value}",
       "timeoutSet": "Verlaattijd ingesteld op {value} seconden",
       "optionTips": "Toon \"Wist je dat?\"-tips met een kort fragment",
-      "tipsSet": "Tips: {value}"
+      "tipsSet": "Tips: {value}",
+      "optionLevelUps": "Level-ups plaatsen in het muziekkanaal",
+      "levelUpsSet": "Level-up-berichten: {value}"
     },
     "voicechannels": {
       "description": "Toegestane spraakkanalen instellen",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Gebruikersprofiel en voorkeuren",
     "profile": {
-      "description": "Bekijk gebruikersprofiel",
       "optionTarget": "Gebruiker om te bekijken",
-      "free": "Gratis"
+      "free": "Gratis",
+      "description": "Toon een luisterkaart: level, top-artiesten en statistieken"
+    },
+    "description": "Je luisterkaart, level en de beste luisteraars van de server",
+    "poster": {
+      "description": "Maak je persoonlijke luisterkaart-poster (vanaf level 10)"
+    },
+    "leaderboard": {
+      "description": "De beste luisteraars van deze server"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Kies een podcast uit de lijst, of probeer de naam op een andere manier.",
     "picked": "de podcast die je hebt gekozen",
     "unknownLength": "Deze aflevering vermeldt niet hoe lang hij is, dus hij kan niet worden gecontroleerd op de lengtelimiet van deze server ({max}). Een serverbeheerder kan de limiet verhogen of verwijderen."
+  },
+  "levels": {
+    "unavailable": "Luisterkaarten zijn op dit moment niet beschikbaar. Probeer het over een minuutje opnieuw.",
+    "tier": {
+      "ticket": "Tickethouder",
+      "frontrow": "Eerste rij",
+      "backstage": "Backstage",
+      "sidestage": "Zijpodium",
+      "mainstage": "Hoofdpodium",
+      "headliner": "Headliner"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hiphop",
+      "rock": "Rock",
+      "electronic": "Elektronisch",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz & soul",
+      "classical": "Klassiek",
+      "asiapop": "K-pop & J-pop",
+      "country": "Country & folk"
+    },
+    "card": {
+      "presents": "Bypass presenteert",
+      "level": "Level {level}",
+      "progress": "{into} / {needed} XP · {left} XP tot level {next}",
+      "maxLevel": "Hoogste level bereikt",
+      "lineup": "Line-up",
+      "lineupEmpty": "Luister met Bypass in een spraakkanaal en je top-artiesten staan hier als headliners.",
+      "hours": "Uren",
+      "songs": "Nummers",
+      "streak": "Dagen op rij",
+      "topGenre": "Topgenre"
+    },
+    "profile": {
+      "bot": "Bots hebben geen luisterkaarten.",
+      "serverRank": "#{rank} in deze server",
+      "globalRank": "#{rank} totaal",
+      "keepStreak": "Luister vandaag om je reeks van {days} dagen vol te houden.",
+      "posterAt": "Je persoonlijke poster wordt vrijgespeeld bij level {level}.",
+      "posterReady": "Je persoonlijke poster is klaar: {command}",
+      "howToEarn": "Je verdient XP voor elke minuut die je luistert met Bypass in een spraakkanaal, plus een bonus voor elke dag op rij."
+    },
+    "poster": {
+      "working": "Je poster wordt gemaakt op basis van de muziek die je luistert… dit duurt ongeveer een minuut.",
+      "done": "Je nieuwe {tier}-poster staat op je kaart.",
+      "level": "Je persoonlijke poster wordt vrijgespeeld bij level {level}. Blijf luisteren!",
+      "cooldown": "Je kunt een nieuwe poster maken {when}, of zodra je het volgende niveau bereikt.",
+      "cap": "De posters van deze maand zijn allemaal gedrukt. Volgende maand komt er een nieuwe reeks.",
+      "busy": "Je poster wordt al gedrukt.",
+      "disabled": "Persoonlijke posters zijn nog niet beschikbaar.",
+      "failed": "De poster kon deze keer niet worden gedrukt. Probeer het later opnieuw."
+    },
+    "up": {
+      "level": "{who} heeft **level {level}** bereikt.",
+      "tier": "{who} heeft **level {level}** bereikt en is nu **{tier}**: nieuwe stempel op de kaart.",
+      "poster": "{who} heeft **level {level}** bereikt (**{tier}**) en een persoonlijke poster vrijgespeeld: {command}",
+      "footer": "Bekijk je luisterkaart: {command}",
+      "off": "Level-ups uitzetten",
+      "offNoPermission": "Alleen leden met de rechten Server beheren kunnen level-up-berichten uitzetten.",
+      "offDone": "Level-up-berichten zijn uitgezet voor deze server. Zet ze weer aan met {command}."
+    },
+    "leaderboard": {
+      "title": "Beste luisteraars in {server}",
+      "row": "Level {level} · {tier} · {hours} u",
+      "empty": "Nog niemand op deze server heeft luister-XP. Start een nummer met /play en luister in een spraakkanaal.",
+      "footer": "XP komt van minuten die je in een spraakkanaal luistert met Bypass."
+    }
   }
 }

@@ -1753,7 +1753,8 @@
       "language": "Idioma",
       "embedColor": "Color del embed",
       "footer": "Usa /settings <opción> para cambiar los ajustes",
-      "tips": "Consejos"
+      "tips": "Consejos",
+      "levelUps": "Subidas de nivel"
     },
     "djrole": {
       "description": "Configura el rol de DJ para controlar la música",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Salir automáticamente si está vacío: {value}",
       "timeoutSet": "Tiempo de salida establecido en {value} segundos",
       "optionTips": "Mostrar consejos \"¿Sabías que?\" con un breve clip",
-      "tipsSet": "Consejos: {value}"
+      "tipsSet": "Consejos: {value}",
+      "optionLevelUps": "Publicar subidas de nivel en el canal de música",
+      "levelUpsSet": "Publicaciones de subidas de nivel: {value}"
     },
     "voicechannels": {
       "description": "Configura los canales de voz permitidos",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Perfil y preferencias de usuario",
     "profile": {
-      "description": "Ver perfil de usuario",
       "optionTarget": "Usuario a ver",
-      "free": "Gratis"
+      "free": "Gratis",
+      "description": "Muestra una tarjeta de escucha: nivel, artistas top y estadísticas"
+    },
+    "description": "Tu tarjeta de escucha, nivel y los oyentes más activos del servidor",
+    "poster": {
+      "description": "Crea tu póster personal de escucha (desde el nivel 10)"
+    },
+    "leaderboard": {
+      "description": "Los oyentes más activos de este servidor"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Elige un podcast de la lista o prueba con su nombre de otra forma.",
     "picked": "el podcast que elegiste",
     "unknownLength": "Este episodio no indica su duración, así que no se puede comprobar con el límite de duración de este servidor ({max}). Un administrador del servidor puede aumentar o quitar el límite."
+  },
+  "levels": {
+    "unavailable": "Las tarjetas de escucha no están disponibles en este momento. Inténtalo de nuevo en un minuto.",
+    "tier": {
+      "ticket": "Con entrada",
+      "frontrow": "Primera fila",
+      "backstage": "Backstage",
+      "sidestage": "Escenario lateral",
+      "mainstage": "Escenario principal",
+      "headliner": "Cabeza de cartel"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Electrónica",
+      "latin": "Latino",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz y soul",
+      "classical": "Clásica",
+      "asiapop": "K-pop y J-pop",
+      "country": "Country y folk"
+    },
+    "card": {
+      "presents": "Bypass presenta",
+      "level": "Nivel {level}",
+      "progress": "{into} / {needed} XP · {left} XP para el nivel {next}",
+      "maxLevel": "Nivel máximo alcanzado",
+      "lineup": "Cartel",
+      "lineupEmpty": "Escucha con Bypass en un canal de voz y tus artistas top encabezarán el cartel aquí.",
+      "hours": "Horas",
+      "songs": "Canciones",
+      "streak": "Racha de días",
+      "topGenre": "Género top"
+    },
+    "profile": {
+      "bot": "Los bots no tienen tarjetas de escucha.",
+      "serverRank": "#{rank} en este servidor",
+      "globalRank": "#{rank} en general",
+      "keepStreak": "Escucha hoy para mantener tu racha de {days} días.",
+      "posterAt": "Tu póster personal se desbloquea en el nivel {level}.",
+      "posterReady": "Tu póster personal está listo: {command}",
+      "howToEarn": "Ganas XP por cada minuto que escuchas con Bypass en un canal de voz, más un bonus por cada día seguido."
+    },
+    "poster": {
+      "working": "Imprimiendo tu póster con la música que escuchas… esto tarda cerca de un minuto.",
+      "done": "Tu nuevo póster de {tier} ya está en tu tarjeta.",
+      "level": "Tu póster personal se desbloquea en el nivel {level}. ¡Sigue escuchando!",
+      "cooldown": "Puedes crear un nuevo póster {when}, o en cuanto alcances el siguiente nivel.",
+      "cap": "Los pósters de este mes ya están impresos. Un nuevo lote llega el próximo mes.",
+      "busy": "Tu póster ya se está imprimiendo.",
+      "disabled": "Los pósters personales todavía no están disponibles.",
+      "failed": "No se pudo imprimir el póster esta vez. Inténtalo más tarde."
+    },
+    "up": {
+      "level": "{who} alcanzó el **nivel {level}**.",
+      "tier": "{who} alcanzó el **nivel {level}** y ahora es **{tier}**: nuevo sello en su tarjeta.",
+      "poster": "{who} alcanzó el **nivel {level}** (**{tier}**) y desbloqueó un póster personal: {command}",
+      "footer": "Mira tu tarjeta de escucha: {command}",
+      "off": "Desactivar subidas de nivel",
+      "offNoPermission": "Solo los miembros con el permiso Gestionar servidor pueden desactivar las publicaciones de subidas de nivel.",
+      "offDone": "Las publicaciones de subidas de nivel están desactivadas en este servidor. Vuelve a activarlas con {command}."
+    },
+    "leaderboard": {
+      "title": "Oyentes más activos en {server}",
+      "row": "Nivel {level} · {tier} · {hours} h",
+      "empty": "Todavía nadie tiene XP de escucha en este servidor. Pon una canción con /play y escucha en un canal de voz.",
+      "footer": "El XP se obtiene por los minutos escuchados en un canal de voz con Bypass."
+    }
   }
 }

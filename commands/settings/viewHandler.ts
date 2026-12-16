@@ -62,6 +62,7 @@ export async function handleView({ interaction, settings }: SettingsHandlerConte
           line("autoLeave", onOff(settings.autoLeaveEmpty)),
           line("leaveTimeout", settings.autoLeaveTimeout + "s"),
           line("tips", onOff(settings.tips !== false)),
+          line("levelUps", onOff(settings.levelUps !== false)),
           `**${i18n.__("party.partyMode")}:** ${onOff(settings.partyMode === true)}`,
         ].join("\n"),
         inline: true,

@@ -1753,7 +1753,8 @@
       "language": "Språk",
       "embedColor": "Embed-färg",
       "footer": "Använd /settings <option> för att ändra inställningar",
-      "tips": "Tips"
+      "tips": "Tips",
+      "levelUps": "Nivåuppgångar"
     },
     "djrole": {
       "description": "Ange DJ-rollen för musikstyrning",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Lämna automatiskt när tom: {value}",
       "timeoutSet": "Tidsgräns för att lämna är nu {value} sekunder",
       "optionTips": "Visa \"Visste du?\"-tips med ett kort klipp",
-      "tipsSet": "Tips: {value}"
+      "tipsSet": "Tips: {value}",
+      "optionLevelUps": "Skicka nivåuppgångar i musikkanalen",
+      "levelUpsSet": "Inlägg om nivåuppgångar: {value}"
     },
     "voicechannels": {
       "description": "Ställ in tillåtna röstkanaler",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Användarprofil och inställningar",
     "profile": {
-      "description": "Visa användarprofil",
       "optionTarget": "Användare att visa",
-      "free": "Gratis"
+      "free": "Gratis",
+      "description": "Visa ett lyssningskort: nivå, topartister och statistik"
+    },
+    "description": "Ditt lyssningskort, din nivå och serverns mest lyssnande",
+    "poster": {
+      "description": "Skapa din personliga lyssningskortsaffisch (från nivå 10)"
+    },
+    "leaderboard": {
+      "description": "Den här serverns mest lyssnande"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Välj en podcast från listan, eller prova dess namn med andra ord.",
     "picked": "podcasten du valde",
     "unknownLength": "Det här avsnittet anger inte hur lång det är, så det kan inte kontrolleras mot denna servers längdgräns ({max}). En serveradministratör kan höja eller ta bort gränsen."
+  },
+  "levels": {
+    "unavailable": "Lyssningskorten är inte tillgängliga just nu. Försök igen om en minut.",
+    "tier": {
+      "ticket": "Biljettinnehavare",
+      "frontrow": "Främsta raden",
+      "backstage": "Bakom scenen",
+      "sidestage": "Sidoscen",
+      "mainstage": "Huvudscen",
+      "headliner": "Huvudnummer"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hiphop",
+      "rock": "Rock",
+      "electronic": "Elektronisk",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz & soul",
+      "classical": "Klassiskt",
+      "asiapop": "K-pop & J-pop",
+      "country": "Country & folk"
+    },
+    "card": {
+      "presents": "Bypass presenterar",
+      "level": "Nivå {level}",
+      "progress": "{into} / {needed} XP · {left} XP till nivå {next}",
+      "maxLevel": "Högsta nivån uppnådd",
+      "lineup": "Lineup",
+      "lineupEmpty": "Lyssna med Bypass i en röstkanal så visas dina topartister här.",
+      "hours": "Timmar",
+      "songs": "Låtar",
+      "streak": "Dagar i rad",
+      "topGenre": "Topgenre"
+    },
+    "profile": {
+      "bot": "Bottar har inga lyssningskort.",
+      "serverRank": "#{rank} på den här servern",
+      "globalRank": "#{rank} totalt",
+      "keepStreak": "Lyssna idag för att behålla din {days}-dagarsserie.",
+      "posterAt": "Din personliga affisch låses upp på nivå {level}.",
+      "posterReady": "Din personliga affisch är klar: {command}",
+      "howToEarn": "Du får XP för varje minut du lyssnar med Bypass i en röstkanal, plus en bonus för varje dag i rad."
+    },
+    "poster": {
+      "working": "Skriver ut din affisch utifrån musiken du lyssnar på… det tar ungefär en minut.",
+      "done": "Din nya {tier}-affisch finns på ditt kort.",
+      "level": "Din personliga affisch låses upp på nivå {level}. Fortsätt lyssna!",
+      "cooldown": "Du kan skapa en ny affisch {when}, eller så snart du når nästa nivå.",
+      "cap": "Månadens affischer är slut. Nästa omgång kommer nästa månad.",
+      "busy": "Din affisch skrivs redan ut.",
+      "disabled": "Personliga affischer är inte tillgängliga än.",
+      "failed": "Affischen kunde inte skrivas ut den här gången. Försök igen senare."
+    },
+    "up": {
+      "level": "{who} nådde **nivå {level}**.",
+      "tier": "{who} nådde **nivå {level}** och är nu **{tier}**: ny stämpel på kortet.",
+      "poster": "{who} nådde **nivå {level}** (**{tier}**) och låste upp en personlig affisch: {command}",
+      "footer": "Se ditt lyssningskort: {command}",
+      "off": "Stäng av nivåuppgångar",
+      "offNoPermission": "Endast medlemmar med behörigheten Hantera servern kan stänga av inlägg om nivåuppgångar.",
+      "offDone": "Inlägg om nivåuppgångar är avstängda för den här servern. Slå på dem igen med {command}."
+    },
+    "leaderboard": {
+      "title": "Mest lyssnande i {server}",
+      "row": "Nivå {level} · {tier} · {hours} tim",
+      "empty": "Ingen har lyssnings-XP på den här servern än. Starta en låt med /play och lyssna i en röstkanal.",
+      "footer": "XP kommer från minuter som lyssnats i en röstkanal med Bypass."
+    }
   }
 }

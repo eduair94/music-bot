@@ -69,7 +69,7 @@ log "running $BASE, deploying $NOW"
 CHANGED="$(git diff --name-only "$BASE" "$NOW" || true)"
 
 # Image inputs, from Dockerfile and Dockerfile.dashboard (plus compose, which both use).
-BOT_INPUTS='^(package(-lock)?\.json|tsconfig\.json|index\.ts|Dockerfile|docker-compose\.yml|docker-entrypoint\.sh|update-ytdlp\.sh|(commands|contextMenus|interfaces|locales|models|services|shared|structs|utils)/)'
+BOT_INPUTS='^(package(-lock)?\.json|tsconfig\.json|index\.ts|Dockerfile|docker-compose\.yml|docker-entrypoint\.sh|update-ytdlp\.sh|assets/profile/|(commands|contextMenus|interfaces|locales|models|services|shared|structs|utils)/)'
 DASH_INPUTS='^(dashboard/|shared/|Dockerfile\.dashboard|docker-compose\.yml)'
 
 SERVICES=()

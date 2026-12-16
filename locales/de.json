@@ -1753,7 +1753,8 @@
       "language": "Sprache",
       "embedColor": "Embed-Farbe",
       "footer": "Nutze /settings <option>, um Einstellungen zu ändern",
-      "tips": "Tipps"
+      "tips": "Tipps",
+      "levelUps": "Level-Ups"
     },
     "djrole": {
       "description": "DJ-Rolle für die Musiksteuerung festlegen",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Automatisch verlassen, wenn leer: {value}",
       "timeoutSet": "Timeout zum Verlassen auf {value} Sekunden gesetzt",
       "optionTips": "\"Wusstest du schon?\"-Tipps mit einem kurzen Clip anzeigen",
-      "tipsSet": "Tipps: {value}"
+      "tipsSet": "Tipps: {value}",
+      "optionLevelUps": "Level-Ups im Musikkanal posten",
+      "levelUpsSet": "Level-Up-Posts: {value}"
     },
     "voicechannels": {
       "description": "Erlaubte Sprachkanäle festlegen",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Benutzerprofil und Einstellungen",
     "profile": {
-      "description": "Nutzerprofil anzeigen",
       "optionTarget": "Nutzer, den du ansehen willst",
-      "free": "Kostenlos"
+      "free": "Kostenlos",
+      "description": "Zeige eine Hörerkarte: Level, Top-Künstler und Statistiken"
+    },
+    "description": "Deine Hörerkarte, dein Level und die besten Hörer des Servers",
+    "poster": {
+      "description": "Erstelle dein persönliches Hörerkarten-Poster (ab Level 10)"
+    },
+    "leaderboard": {
+      "description": "Die besten Hörer dieses Servers"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Wähl einen Podcast aus der Liste aus oder versuch seinen Namen mit anderen Worten.",
     "picked": "der ausgewählte Podcast",
     "unknownLength": "Diese Folge gibt nicht an, wie lang sie ist, daher kann sie nicht mit dem Längenlimit dieses Servers ({max}) geprüft werden. Ein Server-Manager kann das Limit erhöhen oder entfernen."
+  },
+  "levels": {
+    "unavailable": "Hörerkarten sind gerade nicht verfügbar. Versuch es in einer Minute noch einmal.",
+    "tier": {
+      "ticket": "Ticketinhaber",
+      "frontrow": "Erste Reihe",
+      "backstage": "Backstage",
+      "sidestage": "Seitenbühne",
+      "mainstage": "Hauptbühne",
+      "headliner": "Headliner"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-Hop",
+      "rock": "Rock",
+      "electronic": "Electronic",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz & Soul",
+      "classical": "Klassik",
+      "asiapop": "K-Pop & J-Pop",
+      "country": "Country & Folk"
+    },
+    "card": {
+      "presents": "Bypass präsentiert",
+      "level": "Level {level}",
+      "progress": "{into} / {needed} XP · noch {left} XP bis Level {next}",
+      "maxLevel": "Höchstes Level erreicht",
+      "lineup": "Lineup",
+      "lineupEmpty": "Hör mit Bypass in einem Sprachkanal und deine Top-Künstler stehen hier ganz oben.",
+      "hours": "Stunden",
+      "songs": "Songs",
+      "streak": "Tage in Folge",
+      "topGenre": "Top-Genre"
+    },
+    "profile": {
+      "bot": "Bots haben keine Hörerkarten.",
+      "serverRank": "#{rank} auf diesem Server",
+      "globalRank": "#{rank} insgesamt",
+      "keepStreak": "Hör heute rein, um deine {days}-Tage-Serie zu halten.",
+      "posterAt": "Dein persönliches Poster wird ab Level {level} freigeschaltet.",
+      "posterReady": "Dein persönliches Poster ist bereit: {command}",
+      "howToEarn": "Du sammelst XP für jede Minute, die du mit Bypass in einem Sprachkanal hörst, plus einen Bonus für jeden Tag in Folge."
+    },
+    "poster": {
+      "working": "Dein Poster wird aus der Musik gedruckt, die du hörst… das dauert etwa eine Minute.",
+      "done": "Dein neues Poster ({tier}) ist jetzt auf deiner Karte.",
+      "level": "Dein persönliches Poster wird ab Level {level} freigeschaltet. Hör weiter zu!",
+      "cooldown": "Du kannst ein neues Poster {when} erstellen oder sobald du die nächste Stufe erreichst.",
+      "cap": "Die Poster für diesen Monat sind alle gedruckt. Die nächste Runde kommt nächsten Monat.",
+      "busy": "Dein Poster wird bereits gedruckt.",
+      "disabled": "Persönliche Poster sind noch nicht verfügbar.",
+      "failed": "Das Poster konnte diesmal nicht gedruckt werden. Versuch es später noch einmal."
+    },
+    "up": {
+      "level": "{who} hat **Level {level}** erreicht.",
+      "tier": "{who} hat **Level {level}** erreicht und ist jetzt **{tier}**: neuer Stempel auf der Karte.",
+      "poster": "{who} hat **Level {level}** (**{tier}**) erreicht und ein persönliches Poster freigeschaltet: {command}",
+      "footer": "Sieh dir deine Hörerkarte an: {command}",
+      "off": "Level-Ups ausschalten",
+      "offNoPermission": "Nur Mitglieder mit der Berechtigung Server verwalten können Level-Up-Posts ausschalten.",
+      "offDone": "Level-Up-Posts sind für diesen Server ausgeschaltet. Schalte sie mit {command} wieder ein."
+    },
+    "leaderboard": {
+      "title": "Die besten Hörer in {server}",
+      "row": "Level {level} · {tier} · {hours} h",
+      "empty": "Auf diesem Server hat noch niemand Hör-XP gesammelt. Starte einen Song mit /play und hör in einem Sprachkanal zu.",
+      "footer": "XP gibt es für Minuten, die in einem Sprachkanal mit Bypass gehört werden."
+    }
   }
 }

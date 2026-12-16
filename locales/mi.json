@@ -1753,7 +1753,8 @@
       "language": "Reo",
       "embedColor": "Tae Tāmau",
       "footer": "Whakamahia te /settings <option> hei huri i ngā tautuhinga",
-      "tips": "Ngā Akoranga"
+      "tips": "Ngā Akoranga",
+      "levelUps": "Ngā taumata"
     },
     "djrole": {
       "description": "Tautuhia te tūranga DJ mō te whakahaere puoro",
@@ -1801,7 +1802,9 @@
       "autoLeaveSet": "Wehe aunoa ina kau: {value}",
       "timeoutSet": "Kua tautuhia te wā wehe ki ngā hēkona {value}",
       "optionTips": "Whakaatu ngā akoranga \"Kua mōhio koe?\" me tētahi kiriata poto",
-      "tipsSet": "Ngā akoranga: {value}"
+      "tipsSet": "Ngā akoranga: {value}",
+      "optionLevelUps": "Tuku whakamārama taumata ki te hongere waiata",
+      "levelUpsSet": "Whakamārama taumata: {value}"
     },
     "voicechannels": {
       "description": "Tautuhia ngā hongere reo e whakaaetia ana",
@@ -1906,11 +1909,17 @@
     }
   },
   "user": {
-    "description": "Kōtaha kaiwhakamahi me ngā manakohanga",
     "profile": {
-      "description": "Tirohia te kōtaha o te kaiwhakamahi",
       "optionTarget": "Te kaiwhakamahi hei tirotiro",
-      "free": "Utukore"
+      "free": "Utukore",
+      "description": "Whakaatu i tētahi kāri whakarongo: taumata, ngā kaiwaiata tino pai me ngā tatauranga"
+    },
+    "description": "Tō kāri whakarongo, tō taumata me ngā kaiwhakarongo tino pai o te kāinga",
+    "poster": {
+      "description": "Hangaia tō pēpa whakarongo whaiaro (mai i te taumata 10)"
+    },
+    "leaderboard": {
+      "description": "Ngā kaiwhakarongo tino pai o tēnei kāinga"
     }
   },
   "actionLog": {
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Kōwhiria tētahi pōtcaho i te rārangi, or whakamātauria tōna ingoa i ētahi atu kupu.",
     "picked": "te pōtcaho i kōwhiria e koe",
     "unknownLength": "Kāore i whakaatuhia e tēnei wāhanga te roa o tōna wā, nō reira kāore e taea te arotake ki te rohe roa o tēnei tūmau ({max}). Ka taea e te kaiwhakahaere tūmau te whakanui, te tango rānei i te rohe."
+  },
+  "levels": {
+    "unavailable": "Kāore e wātea ana ngā kāri whakarongo i tēnei wā. Whakamātauria anō i roto i te meneti kotahi.",
+    "tier": {
+      "ticket": "Kaipupuri Tiki",
+      "frontrow": "Rārangi Tuatahi",
+      "backstage": "Muri Atamai",
+      "sidestage": "Taha Atamai",
+      "mainstage": "Atamai Matua",
+      "headliner": "Tino Kaiwaiata"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Hiko",
+      "latin": "Latina",
+      "rnb": "R&B",
+      "metal": "Metara",
+      "indie": "Indie",
+      "jazz": "Jazz me te wairua",
+      "classical": "Kākano",
+      "asiapop": "K-pop me J-pop",
+      "country": "Whenua me te iwi"
+    },
+    "card": {
+      "presents": "Bypass e whakaatu ana",
+      "level": "Taumata {level}",
+      "progress": "{into} / {needed} XP · {left} XP ki te taumata {next}",
+      "maxLevel": "Kua eke ki te taumata teitei",
+      "lineup": "Rārangi kaiwaiata",
+      "lineupEmpty": "Whakarongo ki a Bypass i tētahi rūma kōrero, ā, ka whakaatu ngā kaiwaiata tino pai i konei.",
+      "hours": "Hāora",
+      "songs": "Waiata",
+      "streak": "Rarangi rā",
+      "topGenre": "Momo tino pai"
+    },
+    "profile": {
+      "bot": "Kāore he kāri whakarongo ā ngā pෙpe.",
+      "serverRank": "#{rank} i tēnei kāinga",
+      "globalRank": "#{rank} katoa",
+      "keepStreak": "Whakarongo i tēnei rā kia mau tonu tō rarangi {days}-rā.",
+      "posterAt": "Ka wātea tō pēpa whaiaro i te taumata {level}.",
+      "posterReady": "Kua rite tō pēpa whaiaro: {command}",
+      "howToEarn": "Ka whiwhi XP koe mō ia meneti e whakarongo ana koe ki a Bypass i tētahi rūma kōrero, me tētahi utu pīkau mō ia rā e whai ana."
+    },
+    "poster": {
+      "working": "Kei te tā i tō pēpa mai i ngā waiata e whakarongo ana koe… tata ki te meneti kotahi tēnei.",
+      "done": "Kua eke tō pēpa {tier} hou ki tō kāri.",
+      "level": "Ka wātea tō pēpa whaiaro i te taumata {level}. Haere tonu te whakarongo!",
+      "cooldown": "Ka taea e koe te hanga pēpa hou {when}, i te wā anake e eke ana koe ki te taumata e whai ake nei.",
+      "cap": "Kua tāia katoatia ngā pēpa o tēnei marama. Ka tae mai te rōpū hou i te marama e whai ake nei.",
+      "busy": "Kei te tāia kē tō pēpa.",
+      "disabled": "Kāore anō ngā pēpa whaiaro i te wātea.",
+      "failed": "Kāore i taea te tā i te pēpa i tēnei wā. Whakamātauria anō ā muri ake nei."
+    },
+    "up": {
+      "level": "Kua eke a {who} ki te **taumata {level}**.",
+      "tier": "Kua eke a {who} ki te **taumata {level}** ā, kua **{tier}** ia: he tāpui hou kei tana kāri.",
+      "poster": "Kua eke a {who} ki te **taumata {level}** (**{tier}**) ā, kua wetekia tana pēpa whaiaro: {command}",
+      "footer": "Tirohia tō kāri whakarongo: {command}",
+      "off": "Whakakorea ngā whakamārama taumata",
+      "offNoPermission": "Ko ngā mema me te whakahaere i te kāinga anake ka taea te whakakore i ngā whakamārama taumata.",
+      "offDone": "Kua whakakorea ngā whakamārama taumata mō tēnei kāinga. Whakahokia mai mā {command}."
+    },
+    "leaderboard": {
+      "title": "Ngā kaiwhakarongo tino pai i {server}",
+      "row": "Taumata {level} · {tier} · {hours} h",
+      "empty": "Kāore anō tētahi kua whiwhi XP whakarongo i tēnei kāinga. Tīmata he waiata mā /play, ā, whakarongo i tētahi rūma kōrero.",
+      "footer": "Ka puta te XP mai i ngā meneti whakarongo i tētahi rūma kōrero me Bypass."
+    }
   }
 }

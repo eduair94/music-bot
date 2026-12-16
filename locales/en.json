@@ -1945,7 +1945,8 @@
       "language": "Language",
       "embedColor": "Embed Color",
       "footer": "Use /settings <option> to change settings",
-      "tips": "Tips"
+      "tips": "Tips",
+      "levelUps": "Level-ups"
     },
     "djrole": {
       "description": "Set the DJ role for music control",
@@ -1993,7 +1994,9 @@
       "autoLeaveSet": "Auto leave when empty: {value}",
       "timeoutSet": "Leave timeout set to {value} seconds",
       "optionTips": "Show \"Did you know?\" tips with a short clip",
-      "tipsSet": "Tips: {value}"
+      "tipsSet": "Tips: {value}",
+      "optionLevelUps": "Post level-ups in the music channel",
+      "levelUpsSet": "Level-up posts: {value}"
     },
     "voicechannels": {
       "description": "Set allowed voice channels",
@@ -2098,11 +2101,17 @@
     }
   },
   "user": {
-    "description": "User profile and preferences",
+    "description": "Your listening card, level and the server's top listeners",
     "profile": {
-      "description": "View user profile",
+      "description": "Show a listening card: level, top artists and stats",
       "optionTarget": "User to view",
       "free": "Free"
+    },
+    "poster": {
+      "description": "Make your personal listening-card poster (from level 10)"
+    },
+    "leaderboard": {
+      "description": "This server's top listeners"
     }
   },
   "actionLog": {
@@ -2715,7 +2724,7 @@
       "radio": "Out of ideas? Describe a vibe and the AI radio keeps the music coming. Try {command}.",
       "guess": "Turn the voice channel into a game: everyone guesses the song, fastest answer wins. Try {command}.",
       "panel": "Pause, skip, loop, shuffle and volume are buttons on the player card, no commands needed. {command} brings it back.",
-    "party": "Several of you picking songs? Instead of skipping each other's, let the voice channel vote on what plays next. Try {command}."
+      "party": "Several of you picking songs? Instead of skipping each other's, let the voice channel vote on what plays next. Try {command}."
     },
     "off": "Turn off tips",
     "offDone": "Tips are off for this server. Turn them back on in {command}.",
@@ -2860,5 +2869,76 @@
     "noResultsHint": "Pick a podcast from the list, or try its name in other words.",
     "picked": "the podcast you picked",
     "unknownLength": "This episode doesn't say how long it is, so it can't be checked against this server's length limit ({max}). A server manager can raise or remove the limit."
+  },
+  "levels": {
+    "unavailable": "Listening cards are unavailable right now. Try again in a minute.",
+    "tier": {
+      "ticket": "Ticket Holder",
+      "frontrow": "Front Row",
+      "backstage": "Backstage",
+      "sidestage": "Side Stage",
+      "mainstage": "Main Stage",
+      "headliner": "Headliner"
+    },
+    "genre": {
+      "pop": "Pop",
+      "hiphop": "Hip-hop",
+      "rock": "Rock",
+      "electronic": "Electronic",
+      "latin": "Latin",
+      "rnb": "R&B",
+      "metal": "Metal",
+      "indie": "Indie",
+      "jazz": "Jazz & soul",
+      "classical": "Classical",
+      "asiapop": "K-pop & J-pop",
+      "country": "Country & folk"
+    },
+    "card": {
+      "presents": "Bypass presents",
+      "level": "Level {level}",
+      "progress": "{into} / {needed} XP · {left} XP to level {next}",
+      "maxLevel": "Top level reached",
+      "lineup": "Lineup",
+      "lineupEmpty": "Listen with Bypass in a voice channel and your top artists will headline here.",
+      "hours": "Hours",
+      "songs": "Songs",
+      "streak": "Day streak",
+      "topGenre": "Top genre"
+    },
+    "profile": {
+      "bot": "Bots don't have listening cards.",
+      "serverRank": "#{rank} in this server",
+      "globalRank": "#{rank} overall",
+      "keepStreak": "Listen today to keep your {days}-day streak.",
+      "posterAt": "Your personal poster unlocks at level {level}.",
+      "posterReady": "Your personal poster is ready: {command}",
+      "howToEarn": "You earn XP for every minute you listen with Bypass in a voice channel, plus a bonus for each day in a row."
+    },
+    "poster": {
+      "working": "Printing your poster from the music you listen to… this takes about a minute.",
+      "done": "Your new {tier} poster is on your card.",
+      "level": "Your personal poster unlocks at level {level}. Keep listening!",
+      "cooldown": "You can make a new poster {when}, or as soon as you reach the next tier.",
+      "cap": "This month's posters are all printed. A new batch comes next month.",
+      "busy": "Your poster is already printing.",
+      "disabled": "Personal posters aren't available yet.",
+      "failed": "The poster couldn't be printed this time. Try again later."
+    },
+    "up": {
+      "level": "{who} reached **level {level}**.",
+      "tier": "{who} reached **level {level}** and is now **{tier}**: new stamp on their card.",
+      "poster": "{who} reached **level {level}** (**{tier}**) and unlocked a personal poster: {command}",
+      "footer": "See your listening card: {command}",
+      "off": "Turn off level-ups",
+      "offNoPermission": "Only members with Manage Server can turn off level-up posts.",
+      "offDone": "Level-up posts are off for this server. Turn them back on with {command}."
+    },
+    "leaderboard": {
+      "title": "Top listeners in {server}",
+      "row": "Level {level} · {tier} · {hours} h",
+      "empty": "Nobody has listening XP in this server yet. Start a song with /play and listen in a voice channel.",
+      "footer": "XP comes from minutes listened in a voice channel with Bypass."
+    }
   }
 }
