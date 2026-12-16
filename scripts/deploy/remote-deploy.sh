@@ -88,6 +88,30 @@ df -h / | tail -1 | awk '{ print "[deploy] disk / " $5 " used, " $4 " free" }'
 # Build first: if it fails, the old containers keep serving.
 export COMPOSE_BAKE=false
 docker compose --profile fleet build "${SERVICES[@]}"
+
+# Recreating a bot cuts the music it is playing. The session comes back, but on
+# 2026-12-15 an 83-member server lost its voice channel 10 s after the resume
+# and removed the bot minutes later. So wait, at most QUIET_WAIT_MIN minutes
+# (under the 20-minute lock a second deploy waits on), for a moment when no
+# server has played in the last QUIET_MIN minutes; then go ahead regardless.
+QUIET_MIN="${QUIET_MIN:-10}"
+QUIET_WAIT_MIN="${QUIET_WAIT_MIN:-15}"
+if [[ " ${SERVICES[*]} " == *" bot "* ]]; then
+  for i in $(seq 0 "$QUIET_WAIT_MIN"); do
+    playing="$(docker exec -i -e QUIET_MIN="$QUIET_MIN" -w /app music-bot node - <scripts/deploy/playing-guilds.js 2>/dev/null | tail -1 || true)"
+    if [[ "$playing" == 0 || ! "$playing" =~ ^[0-9]+$ ]]; then
+      log "no server played in the last ${QUIET_MIN} min (${playing:-no answer}); recreating the bots"
+      break
+    fi
+    if [[ $i == "$QUIET_WAIT_MIN" ]]; then
+      log "$playing server(s) still playing after ${QUIET_WAIT_MIN} min; recreating the bots anyway (sessions resume)"
+      break
+    fi
+    log "$playing server(s) played in the last ${QUIET_MIN} min; waiting a minute before recreating the bots"
+    sleep 60
+  done
+fi
+
 docker compose --profile fleet up -d --no-build "${SERVICES[@]}"
 
 healthy=1
