@@ -892,6 +892,8 @@
         "songinfo": "Jumlah putar Spotify, pendengar bulanan, BPM, kunci, penulis, produser, dan konser terdekat untuk lagu mana pun",
         "statsHistory": "Lagu yang baru saja diputar",
         "history": "Lagu yang baru-baru ini diputar di server ini, bisa juga hanya permintaan dari satu anggota",
+        "userProfile": "Kartu dengarmu: level, artis favorit, jam mendengarkan, lagu, dan rekor hari beruntun",
+        "userLeaderboard": "Pendengar terbaik di server ini berdasarkan level",
         "grab": "Kirim info lagu yang sedang diputar ke DM kamu",
         "vote": "Vote untuk bot dan buka 24/7 serta kualitas studio selama 12 jam",
         "statsBot": "Statistik dan performa bot",

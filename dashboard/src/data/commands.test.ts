@@ -16,7 +16,7 @@ const LEFT_OUT: Record<string, string> = {
   "/library": "needs the Spotify app out of development mode (5 users); listing it is the owner's call",
   "/say": "text-to-speech is off in production (no TTS key), so the command hides itself",
   "/sayconfig": "text-to-speech is off in production (no TTS key), so the command hides itself",
-  "/user": "its settings are not applied: \"per-user /user settings\" is in the assistant's DO_NOT_CLAIM",
+  "/user poster": "AI posters are off until an image key is set in production; list it once they are on",
 };
 
 /**
@@ -47,7 +47,7 @@ describe("commands catalogue", () => {
     const missing = registeredCommands().flatMap(({ name, subcommands }) => {
       if (name in LEFT_OUT) return [];
       if (subcommands.length === 0) return listed.has(name) ? [] : [name];
-      return subcommands.map((sub) => `${name} ${sub}`).filter((full) => !listed.has(full));
+      return subcommands.map((sub) => `${name} ${sub}`).filter((full) => !listed.has(full) && !(full in LEFT_OUT));
     });
     expect(missing).toEqual([]);
   });
@@ -55,7 +55,8 @@ describe("commands catalogue", () => {
   it("lists only commands the bot registers, and leaves out only ones it has", () => {
     const registered = new Set(registeredCommands().map((c) => c.name));
     expect(commands.map((c) => c.name.split(" ")[0]).filter((name) => !registered.has(name))).toEqual([]);
-    expect(Object.keys(LEFT_OUT).filter((name) => !registered.has(name))).toEqual([]);
+    const registeredFull = new Set(registeredCommands().flatMap(({ name, subcommands }) => [name, ...subcommands.map((sub) => `${name} ${sub}`)]));
+    expect(Object.keys(LEFT_OUT).filter((name) => !registeredFull.has(name))).toEqual([]);
   });
 
   it("has a unique id and name per command", () => {

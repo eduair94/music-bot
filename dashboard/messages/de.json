@@ -892,6 +892,8 @@
         "songinfo": "Spotify-Aufrufe, monatliche Hörer, BPM, Tonart, Texter, Produzenten und nächstes Konzert für jeden Song",
         "statsHistory": "Zuletzt gespielte Tracks",
         "history": "In diesem Server zuletzt gespielte Songs, optional nur die Wünsche eines einzelnen Mitglieds",
+        "userProfile": "Deine Hörkarte: Level, Top-Künstler, Stunden, Songs und Tages-Streak",
+        "userLeaderboard": "Die besten Hörer dieses Servers nach Level",
         "grab": "Sende die Infos zum aktuellen Track in deine DMs",
         "vote": "Stimme für den Bot ab und schalte 24/7 und Studioqualität für 12 Stunden frei",
         "statsBot": "Bot-Statistiken und Leistung",

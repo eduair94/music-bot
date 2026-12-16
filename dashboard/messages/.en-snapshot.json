@@ -2945,7 +2945,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "pt-BR": {
     "account.signOut": "Sign out",
@@ -5893,7 +5895,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "fr": {
     "account.signOut": "Sign out",
@@ -8841,7 +8845,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "de": {
     "account.signOut": "Sign out",
@@ -11789,7 +11795,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "ru": {
     "account.signOut": "Sign out",
@@ -14737,7 +14745,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "zh-CN": {
     "account.signOut": "Sign out",
@@ -17685,7 +17695,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "ja": {
     "account.signOut": "Sign out",
@@ -20633,7 +20645,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "ar": {
     "account.signOut": "Sign out",
@@ -23581,7 +23595,9 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   },
   "id": {
     "account.signOut": "Sign out",
@@ -26529,6 +26545,8 @@
     "commandsData.docs.podcast.limits.0": "With `more`, the episodes count as a playlist: the server’s queue size limit applies and only the space left is filled.",
     "commandsData.docs.podcast.limits.1": "The server’s song length limit applies to episodes. When a server has one, an episode whose feed does not give its length is refused, and the reply says why.",
     "commandsData.docs.podcast.limits.2": "It does not work while a guess-the-song game is running in the server.",
-    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member."
+    "commandsData.docs.podcast.limits.3": "Cooldown: 3 seconds per member.",
+    "commandsData.client.commands.userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+    "commandsData.client.commands.userLeaderboard": "This server’s top listeners by level"
   }
 }

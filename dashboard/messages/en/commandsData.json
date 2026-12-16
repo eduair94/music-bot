@@ -111,6 +111,8 @@
       "songinfo": "Spotify plays, monthly listeners, BPM, key, writers, producers and next concert for any song",
       "statsHistory": "Recently played tracks",
       "history": "Songs played in this server lately, optionally only one member’s requests",
+      "userProfile": "Your listening card: level, top artists, hours, songs and day streak",
+      "userLeaderboard": "This server’s top listeners by level",
       "grab": "Send the current track info to your DMs",
       "vote": "Vote for the bot and unlock 24/7 and studio quality for 12 hours",
       "statsBot": "Bot statistics and performance",

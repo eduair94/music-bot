@@ -168,6 +168,8 @@ export const commands: Command[] = [
   { id: "songinfo", name: "/songinfo", description: "Spotify plays, monthly listeners, BPM, key, writers, producers and next concert for any song", usage: "/songinfo [song]", category: "Info", isNew: true },
   { id: "statsHistory", name: "/stats history", description: "Recently played tracks", usage: "/stats history", category: "Info" },
   { id: "history", name: "/history", description: "Songs played in this server lately, optionally only one member’s requests", usage: "/history [user]", category: "Info", isNew: true },
+  { id: "userProfile", name: "/user profile", description: "Your listening card: level, top artists, hours, songs and day streak", usage: "/user profile [target]", category: "Info", isNew: true },
+  { id: "userLeaderboard", name: "/user leaderboard", description: "This server’s top listeners by level", usage: "/user leaderboard", category: "Info", isNew: true },
   { id: "grab", name: "/grab", description: "Send the current track info to your DMs", usage: "/grab", category: "Info" },
   { id: "vote", name: "/vote", description: "Vote for the bot and unlock 24/7 and studio quality for 12 hours", usage: "/vote", category: "Premium", isNew: true },
   { id: "statsBot", name: "/stats bot", description: "Bot statistics and performance", usage: "/stats bot", category: "Info" },

@@ -892,6 +892,8 @@
         "songinfo": "Écoutes Spotify, auditeurs mensuels, BPM, tonalité, auteurs, producteurs et prochain concert pour n’importe quel titre",
         "statsHistory": "Morceaux joués récemment",
         "history": "Titres joués récemment sur ce serveur, avec option pour ne voir que les demandes d’un membre",
+        "userProfile": "Ta carte d'auditeur : niveau, artistes préférés, heures, morceaux et série de jours",
+        "userLeaderboard": "Les auditeurs les plus actifs du serveur, classés par niveau",
         "grab": "Envoie les infos du morceau en cours en MP",
         "vote": "Vote pour le bot et débloque le 24/7 et la qualité studio pendant 12 heures",
         "statsBot": "Statistiques et performances du bot",

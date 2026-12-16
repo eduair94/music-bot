@@ -892,6 +892,8 @@
         "songinfo": "Reproducciones en Spotify, oyentes mensuales, BPM, tonalidad, autores, productores y próximo concierto de cualquier canción",
         "statsHistory": "Pistas reproducidas recientemente",
         "history": "Canciones reproducidas recientemente en este servidor, opcionalmente solo las pedidas por un miembro",
+        "userProfile": "Tu tarjeta de escucha: nivel, artistas favoritos, horas, canciones y racha de días",
+        "userLeaderboard": "Los oyentes con más nivel de este servidor",
         "grab": "Envía la información de la pista actual a tus MD",
         "vote": "Vota por el bot y desbloquea 24/7 y calidad de estudio durante 12 horas",
         "statsBot": "Estadísticas y rendimiento del bot",

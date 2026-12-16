@@ -18,6 +18,7 @@
 - Queue tools: `/queue`, `/move`, `/remove`, `/shuffle`, `/jump`, `/clear`, `/playnext`, `/playnow`, vote-skip.
 - Effects: bass boost (3 levels), nightcore, vaporwave, 8D, karaoke and more.
 - Synced lyrics for the current song or any song, `/history`, saved playlists with `/collections`, and a guess-the-song game.
+- Listener levels: everyone listening in the voice channel earns XP each minute and for the songs they request. `/user profile` shows a listening card (level, top artists, hours, songs, day streak) and `/user leaderboard` ranks the server's top listeners.
 - AI DJ: `/ai playlist <description>` builds a playlist from a mood or occasion and `/ai radio <description>` keeps an endless station on that theme. A few free requests a day.
 - Up to four Bypass bots per server for free (Bypass, Bypass 2, 3 and 4), so different voice channels can play different music at the same time.
 - Server settings: DJ role, allowed channels, volume limits, max queue size, max song length, duplicate blocking, auto-leave timer.
