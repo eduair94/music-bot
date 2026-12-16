@@ -49,7 +49,15 @@ function feedbackLabel(e: IBotEventRecord): string {
   return `Feedback ${rating}${e.reason ? ` (${e.reason})` : ""} on ${where}`;
 }
 
-/** What happened to the server: join/leave, quick setup, tips. */
+/** Why the bot left its voice channel without a command (services/voiceLoss in the bot). */
+const VOICE_LOSS: Record<string, string> = {
+  member: "a member disconnected it",
+  channelDeleted: "the channel was deleted",
+  connectionLost: "the voice connection failed",
+  removed: "removed from the server"
+};
+
+/** What happened to the server: join/leave, quick setup, tips, a lost voice channel. */
 function guildLabel(e: IBotEventRecord): string {
   switch (e.event) {
     case "tip_shown":
@@ -59,6 +67,8 @@ function guildLabel(e: IBotEventRecord): string {
       return `Quick setup applied${e.preset ? ` (${e.preset})` : ""}`;
     case "setup_undone":
       return `Quick setup undone${e.preset ? ` (${e.preset})` : ""}`;
+    case "voice_lost":
+      return `Lost its voice channel: ${VOICE_LOSS[e.reason ?? ""] ?? (e.reason || "?")}`;
     default:
       return `${e.event === "join" ? "Bot joined" : "Bot left"} (${e.memberCount ?? "?"} members)`;
   }

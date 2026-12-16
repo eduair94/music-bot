@@ -22,6 +22,19 @@ describe("summarize", () => {
   });
 });
 
+describe("summarize: lost voice channel", () => {
+  it("says why the bot left its voice channel", () => {
+    expect(summarize({ kind: "guild", ts, event: "voice_lost", reason: "member" } as any)).toMatchObject({
+      kind: "guild:voice_lost",
+      summary: "Lost its voice channel: a member disconnected it"
+    });
+    expect(summarize({ kind: "guild", ts, event: "voice_lost", reason: "connectionLost" } as any).summary).toBe(
+      "Lost its voice channel: the voice connection failed"
+    );
+    expect(summarize({ kind: "guild", ts, event: "voice_lost" } as any).summary).toBe("Lost its voice channel: ?");
+  });
+});
+
 describe("summarize: stopped songs", () => {
   const stop = (reason?: string) =>
     summarize({ kind: "track", ts, event: "stop", title: "Song", source: "youtube", playedMs: 95_000, reason } as any).summary;

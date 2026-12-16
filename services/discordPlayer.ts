@@ -32,7 +32,8 @@ import { SiteExtractor } from "./sites/extractor";
 import { classifySiteUrl, SITE_LABELS } from "./sites/sites";
 import { WebAudioExtractor } from "./webAudio/extractor";
 import { replayStationsLive } from "./stations/liveReplay";
-import { errorEvent, playedMs, trackEvent } from "./telemetry/events";
+import { errorEvent, guildEvent, playedMs, trackEvent } from "./telemetry/events";
+import { judgeVoiceLoss, watchVoiceConnection } from "./voiceLoss";
 import type { TrackEventType } from "../shared/types";
 
 /**
@@ -778,12 +779,15 @@ export class DiscordPlayerService {
     // Connection events
     this.player.events.on("connection", (queue: GuildQueue) => {
       console.log("[DiscordPlayer] 🔊 Connected to voice channel");
+      if (queue.guild) watchVoiceConnection(queue.guild.id, queue.connection);
     });
 
     this.player.events.on("disconnect", (queue: GuildQueue) => {
       console.log("[DiscordPlayer] 🔇 Disconnected from voice channel");
+      const restarting = (queue.metadata as QueueMetadata | null | undefined)?.restarting;
       this.recordStopped(queue, "disconnect");
       if (queue.guild) endSession(queue.guild.id);
+      if (queue.guild && !restarting) this.recordVoiceLost(queue);
     });
 
     // Queue deleted event
@@ -880,6 +884,28 @@ export class DiscordPlayerService {
     const played = playedSoFar(open);
     this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
     this.creditPlayed(queue, played);
+  }
+
+  /**
+   * The bot lost its voice channel without a command: record why (a member
+   * disconnected it, the channel went, the connection broke, the bot was
+   * removed) as a `voice_lost` event, once the server has had a moment to
+   * report a removal (services/voiceLoss).
+   */
+  private recordVoiceLost(queue: GuildQueue): void {
+    const guild = queue.guild;
+    const channelId = queue.channel?.id;
+    judgeVoiceLoss(
+      guild.id,
+      {
+        inGuild: () => guild.client.guilds.cache.has(guild.id),
+        channelExists: () => !channelId || guild.channels.cache.has(channelId)
+      },
+      (reason) =>
+        TelemetryService.getInstance().record(
+          guildEvent({ guildId: guild.id, event: "voice_lost", name: guild.name, memberCount: guild.memberCount, reason })
+        )
+    );
   }
 
   /**

@@ -7,7 +7,8 @@ import type {
   GuildBotEvent,
   GuildEventType,
   TrackBotEvent,
-  TrackEventType
+  TrackEventType,
+  VoiceLossCause
 } from "../../shared/types";
 
 export const MAX_STACK = 2000;
@@ -173,6 +174,8 @@ export function guildEvent(p: {
   feature?: string;
   /** `tip_followed` only: when the tip it answers was shown. */
   shownAt?: Date;
+  /** `voice_lost` only: why the bot left its voice channel (services/voiceLoss). */
+  reason?: VoiceLossCause;
   now?: Date;
 }): GuildBotEvent {
   const ev: GuildBotEvent = {
@@ -186,6 +189,7 @@ export function guildEvent(p: {
   if (p.preset) ev.preset = p.preset;
   if (p.feature) ev.feature = p.feature;
   if (p.shownAt) ev.shownAt = p.shownAt;
+  if (p.reason) ev.reason = p.reason;
   return ev;
 }
 

@@ -882,7 +882,9 @@ export type BotEventKind = "command" | "track" | "guild" | "error" | "game" | "f
  * "resume": the song a restart cut is back (services/resume): the same play going on, not a new "start".
  */
 export type TrackEventType = "start" | "resume" | "finish" | "skip" | "error" | "stop";
-export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed";
+export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed" | "voice_lost";
+/** Why the bot left its voice channel without being told to (services/voiceLoss): a `voice_lost` event's `reason`. */
+export type VoiceLossCause = "member" | "channelDeleted" | "connectionLost" | "removed";
 /** "lastfm": a scrobble or now-playing call Last.fm refused (services/lastfm). */
 export type ErrorScope = "command" | "player" | "process" | "lastfm" | "listenbrainz";
 
@@ -938,6 +940,8 @@ export interface GuildBotEvent {
   feature?: string;
   /** `tip_followed` only: when the tip was shown, so follow-through is counted per week of tips. */
   shownAt?: Date;
+  /** `voice_lost` only: why the bot left its voice channel (a member disconnected it, the channel went, the connection failed, the bot was removed). */
+  reason?: VoiceLossCause;
 }
 
 export interface ErrorBotEvent {

@@ -346,7 +346,7 @@ async function main() {
     ]).toArray();
     out.events.guildChanges = await ev.find(
       { kind: "guild", ts: range(start, end) },
-      { projection: { _id: 0, ts: 1, event: 1, name: 1, memberCount: 1 } }
+      { projection: { _id: 0, ts: 1, event: 1, name: 1, memberCount: 1, reason: 1 } }
     ).sort({ ts: -1 }).limit(30).toArray();
     // How songs ended: played through, skipped, failed, or cut by the session
     // ending ("stop": someone stopped it, everyone left, the bot was
