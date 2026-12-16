@@ -1,26 +1,30 @@
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import { ListenerPoster, ListenerProfile } from "../../models/ListenerProfile";
+import { generateImage, type ImageQuality, imagesConfigured } from "../ai/images";
 import { getRedis } from "../../shared/services/redis";
 import { personalPosterPrompt, TIER_ART } from "./art";
 import { type GenrePanel, levelForXp, POSTER_LEVEL, tierForLevel } from "./logic";
 
 /**
  * Personal poster (level POSTER_LEVEL and up): a one-off artwork from the
- * person's genres, made with the OpenAI Images API. Off unless
- * OPENAI_API_KEY is set. One per person per cooldown, or sooner when they
+ * person's genres, made by services/ai/images (Venice, then OpenAI). Off
+ * unless VENICE_API_KEY or OPENAI_API_KEY is set. One per person per cooldown, or sooner when they
  * reach a new tier; the fleet makes at most LEVELS_POSTER_MONTHLY_CAP a month.
  */
 
 const COOLDOWN_DAYS = 14;
-const MODEL = () => (process.env.LEVELS_POSTER_MODEL || "gpt-image-2.6-sunburst").trim();
-const QUALITY = () => (process.env.LEVELS_POSTER_QUALITY || "medium").trim();
+const QUALITY = (): ImageQuality => {
+  const q = process.env.LEVELS_POSTER_QUALITY?.trim();
+  return q === "low" || q === "high" ? q : "medium";
+};
 const MONTHLY_CAP = () => {
   const n = Number(process.env.LEVELS_POSTER_MONTHLY_CAP);
   return Number.isFinite(n) && n >= 0 ? n : 60;
 };
-const API_TIMEOUT_MS = 180_000;
+/** Per provider; both fit inside the fleet lock below. */
+const API_TIMEOUT_MS = 150_000;
 
-export const posterEnabled = (): boolean => Boolean(process.env.OPENAI_API_KEY?.trim());
+export const posterEnabled = (): boolean => imagesConfigured();
 
 export type PosterRefusal = "disabled" | "level" | "cooldown" | "cap" | "busy" | "failed";
 
@@ -43,27 +47,21 @@ export function posterBlock(state: PosterState, now = Date.now()): { reason: Pos
 }
 
 /** Fleet-wide: two bots must not print one person's poster twice. */
-const LOCK_TTL_S = 240;
+const LOCK_TTL_S = 360;
 const lockKey = (userId: string) => `levels:poster:lock:${userId}`;
 
-/** One image from the Images API (exported for scripts/levels/previewCard.ts). */
-export async function callOpenAi(prompt: string): Promise<Buffer> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
-  try {
-    const res = await fetch("https://api.openai.com/v1/images/generations", {
-      method: "POST",
-      headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY?.trim()}`, "content-type": "application/json" },
-      body: JSON.stringify({ model: MODEL(), prompt, size: "1024x1536", quality: QUALITY(), n: 1, output_format: "jpeg" }),
-      signal: controller.signal
-    });
-    const body = (await res.json().catch(() => null)) as { data?: Array<{ b64_json?: string }>; error?: { message?: string } } | null;
-    const b64 = body?.data?.[0]?.b64_json;
-    if (!res.ok || !b64) throw new Error(`OpenAI ${res.status}: ${body?.error?.message ?? "no image"}`);
-    return Buffer.from(b64, "base64");
-  } finally {
-    clearTimeout(timer);
-  }
+/** One poster-sized image (exported for scripts/levels/previewCard.ts). */
+export async function callImageApi(prompt: string): Promise<Buffer> {
+  const { image, provider, model } = await generateImage({
+    prompt,
+    width: 1024,
+    height: 1536,
+    quality: QUALITY(),
+    format: "jpeg",
+    timeoutMs: API_TIMEOUT_MS
+  });
+  console.log(`[Levels] Poster image from ${provider} (${model})`);
+  return image;
 }
 
 /** Card-panel size JPEG (600x900), so a poster is ~150 KB in Mongo instead of ~1 MB. */
@@ -106,7 +104,7 @@ export async function makePoster(userId: string, genres: GenrePanel[]): Promise<
     const prompt = personalPosterPrompt(genres, tier.id, TIER_ART[tier.id].ink);
     let image: Buffer;
     try {
-      image = await shrink(await callOpenAi(prompt));
+      image = await shrink(await callImageApi(prompt));
     } catch (error) {
       console.warn(`[Levels] Poster for ${userId} failed:`, (error as Error)?.message ?? error);
       // Nothing was made: give the month's slot back.

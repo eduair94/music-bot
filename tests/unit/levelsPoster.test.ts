@@ -9,11 +9,17 @@ const level = (n: number) => totalXpForLevel(n);
 
 afterEach(() => {
   delete process.env.OPENAI_API_KEY;
+  delete process.env.VENICE_API_KEY;
 });
 
 describe("posterBlock", () => {
-  it("is off without an OpenAI key", () => {
+  it("is off without an image key", () => {
     expect(posterBlock({ xp: level(30), posterAt: null, posterLevel: 0 }, NOW)?.reason).toBe("disabled");
+  });
+
+  it("is on with only a Venice key", () => {
+    process.env.VENICE_API_KEY = "vk-test";
+    expect(posterBlock({ xp: level(30), posterAt: null, posterLevel: 0 }, NOW)).toBeNull();
   });
 
   it("waits for the unlock level", () => {

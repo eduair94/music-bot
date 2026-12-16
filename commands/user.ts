@@ -61,7 +61,7 @@ async function showProfile(interaction: ChatInputCommandInteraction) {
     if (card.streak > 0 && !card.listenedToday) {
       facts.push(`🔥 ${i18n.__mf("levels.profile.keepStreak", { days: card.streak })}`);
     }
-    // No poster promises while the feature is off (no OpenAI key).
+    // No poster promises while the feature is off (no image key).
     if (posterEnabled()) {
       if (card.progress.level < POSTER_LEVEL) {
         facts.push(`🎨 ${i18n.__mf("levels.profile.posterAt", { level: POSTER_LEVEL })}`);

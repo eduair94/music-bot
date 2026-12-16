@@ -1,7 +1,7 @@
 /**
  * Renders sample listening cards to ./tmp-cards (or the folder given) so the
  * layout can be checked without Discord: npx ts-node scripts/levels/previewCard.ts [dir]
- * With --poster (and OPENAI_API_KEY set) the first sample also gets a real
+ * With --poster (and VENICE_API_KEY or OPENAI_API_KEY set) the first sample also gets a real
  * personal poster, made through the same call /user poster uses (~$0.07).
  */
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { renderCard } from "../../services/levels/card";
 import { levelProgress, tierForLevel, totalXpForLevel, type GenrePanel } from "../../services/levels/logic";
 import { personalPosterPrompt, TIER_ART } from "../../services/levels/art";
-import { callOpenAi, shrink } from "../../services/levels/poster";
+import { callImageApi, shrink } from "../../services/levels/poster";
 
 const out = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "tmp-cards";
 mkdirSync(out, { recursive: true });
@@ -25,7 +25,7 @@ const samples: Array<{ file: string; name: string; xp: number; panel: GenrePanel
   let poster: Buffer | null = null;
   if (process.argv.includes("--poster")) {
     const tier = tierForLevel(levelProgress(samples[0].xp).level);
-    poster = await shrink(await callOpenAi(personalPosterPrompt(["rock", "indie", "electronic"], tier.id, TIER_ART[tier.id].ink)));
+    poster = await shrink(await callImageApi(personalPosterPrompt(["rock", "indie", "electronic"], tier.id, TIER_ART[tier.id].ink)));
     writeFileSync(join(out, "poster.jpg"), new Uint8Array(poster));
   }
   for (const s of samples) {

@@ -176,7 +176,7 @@ XP for every minute listened in a voice channel where a Bypass bot plays (deafen
 | Status | Command | Description | Notes |
 |--------|---------|-------------|-------|
 | [x] | `user profile [target]` | Listening card image: level, tier stamp, XP bar, top artists as a festival lineup, hours, songs, day streak, top genre | Genre panel from an AI-made pack (`assets/profile`); artists sorted into genres by Claude Haiku, cached in `artistgenres`. Server and global rank, streak reminder and premium tier under the card |
-| [x] | `user poster` | Personal AI poster on the card, from level 10 | OpenAI Images; off until `OPENAI_API_KEY` is set. One per 14 days or per new tier; `LEVELS_POSTER_MONTHLY_CAP` (default 60) |
+| [x] | `user poster` | Personal AI poster on the card, from level 10 | Venice image API, OpenAI as fallback (`services/ai/images.ts`); off until `VENICE_API_KEY` or `OPENAI_API_KEY` is set. One per 14 days or per new tier; `LEVELS_POSTER_MONTHLY_CAP` (default 60) |
 | [x] | `user leaderboard` | This server's top 10 listeners by XP | `listenerguildxp` |
 | [x] | `settings behavior levelups:` | Level-up posts in the music channel on/off | Posts are deleted after 2 minutes; the post's button turns them off too (Manage Server) |
 
