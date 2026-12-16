@@ -30,8 +30,15 @@ describe("level-up lines", () => {
   });
 
   it("says the poster unlock at level 10, even when a jump skips past it", () => {
+    process.env.OPENAI_API_KEY = "sk-test";
     expect(levelUpLine({ userId: "1", name: "a", from: 9, to: 10 })).toMatch(/^🎨 .*Backstage.*poster/);
     expect(levelUpLine({ userId: "1", name: "a", from: 8, to: 11 })).toMatch(/^🎨/);
+    delete process.env.OPENAI_API_KEY;
+  });
+
+  it("says the Backstage tier instead while posters are off", () => {
+    delete process.env.OPENAI_API_KEY;
+    expect(levelUpLine({ userId: "1", name: "a", from: 9, to: 10 })).toMatch(/^🎟️ .*Backstage/);
   });
 
   it("never pings and carries the off button", () => {

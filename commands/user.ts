@@ -7,7 +7,7 @@ import {
   type User
 } from "discord.js";
 import { PatreonService } from "../services/patreon";
-import { makePoster, posterBlock, type PosterRefusal } from "../services/levels/poster";
+import { makePoster, posterBlock, posterEnabled, type PosterRefusal } from "../services/levels/poster";
 import { genresFor } from "../services/levels/genres";
 import { globalRank, guildLeaderboard, guildRank, readProfile } from "../services/levels/store";
 import { buildListenerCard, formatHours, formatNumber } from "../services/levels/view";
@@ -61,10 +61,13 @@ async function showProfile(interaction: ChatInputCommandInteraction) {
     if (card.streak > 0 && !card.listenedToday) {
       facts.push(`🔥 ${i18n.__mf("levels.profile.keepStreak", { days: card.streak })}`);
     }
-    if (card.progress.level < POSTER_LEVEL) {
-      facts.push(`🎨 ${i18n.__mf("levels.profile.posterAt", { level: POSTER_LEVEL })}`);
-    } else if (!posterBlock({ xp, posterAt: card.profile?.posterAt ?? null, posterLevel: card.profile?.posterLevel ?? 0 })) {
-      facts.push(`🎨 ${i18n.__mf("levels.profile.posterReady", { command: mention("user", "poster") })}`);
+    // No poster promises while the feature is off (no OpenAI key).
+    if (posterEnabled()) {
+      if (card.progress.level < POSTER_LEVEL) {
+        facts.push(`🎨 ${i18n.__mf("levels.profile.posterAt", { level: POSTER_LEVEL })}`);
+      } else if (!posterBlock({ xp, posterAt: card.profile?.posterAt ?? null, posterLevel: card.profile?.posterLevel ?? 0 })) {
+        facts.push(`🎨 ${i18n.__mf("levels.profile.posterReady", { command: mention("user", "poster") })}`);
+      }
     }
     if (xp === 0) facts.push(i18n.__("levels.profile.howToEarn"));
   }

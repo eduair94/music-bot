@@ -11,6 +11,7 @@ import { withTimeout } from "../growth/logic";
 import { writableChannel } from "../growth/nudge";
 import { GuildSettingsService } from "../guildSettings";
 import { POSTER_LEVEL, tierForLevel } from "./logic";
+import { posterEnabled } from "./poster";
 
 /**
  * Level-ups are said once, briefly, in the music channel: one post per server
@@ -34,7 +35,7 @@ export function levelUpLine(up: LevelUp): string {
   const who = `<@${up.userId}>`;
   const tier = tierForLevel(up.to);
   const tierName = i18n.__(`levels.tier.${tier.id}`);
-  if (up.from < POSTER_LEVEL && up.to >= POSTER_LEVEL) {
+  if (posterEnabled() && up.from < POSTER_LEVEL && up.to >= POSTER_LEVEL) {
     return `🎨 ${i18n.__mf("levels.up.poster", { who, level: up.to, tier: tierName, command: mention("user", "poster") })}`;
   }
   if (tierForLevel(up.from).id !== tier.id) {
