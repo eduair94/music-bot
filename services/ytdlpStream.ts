@@ -1,4 +1,7 @@
 import { spawn as nodeSpawn, type ChildProcess } from "child_process";
+import { mkdtempSync, rmSync } from "fs";
+import { tmpdir } from "os";
+import { join, resolve } from "path";
 import { PassThrough, Readable } from "stream";
 import { YTDLP_NETWORK_ARGS } from "./ytdlpJson";
 
@@ -63,7 +66,8 @@ export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: st
     ...YTDLP_NETWORK_ARGS,
     ...(playerClient ? ["--extractor-args", `youtube:player_client=${playerClient}`] : []),
     "--output", "-",
-    ...(cookies ? ["--cookies", "./cookies.txt"] : []),
+    // Absolute: each run's working directory is a temp directory of its own (runYtDlp).
+    ...(cookies ? ["--cookies", resolve("cookies.txt")] : []),
     url,
   ];
 }
@@ -221,7 +225,24 @@ export function openYtDlpStream(
   };
 
   const runYtDlp = (index: number, args: string[]): void => {
-    const proc = spawn("yt-dlp", args, { stdio: ["ignore", "pipe", "pipe"] });
+    // Fragmented formats (HLS: Twitch, Vimeo, some YouTube) are written to "--Frag<n>" files in
+    // yt-dlp's working directory while it pipes them out, and left there when it is killed (a skip).
+    // A directory of its own per run keeps concurrent downloads apart and goes when the run ends.
+    const workDir = mkdtempSync(join(tmpdir(), "bypass-ytdlp-"));
+    const removeWorkDir = (): void => {
+      try {
+        rmSync(workDir, { recursive: true, force: true, maxRetries: 3 });
+      } catch (err) {
+        console.warn(`[DiscordPlayer] Could not remove ${workDir}: ${(err as Error).message}`);
+      }
+    };
+    let proc: ChildProcess;
+    try {
+      proc = spawn("yt-dlp", args, { stdio: ["ignore", "pipe", "pipe"], cwd: workDir });
+    } catch (err) {
+      removeWorkDir();
+      throw err;
+    }
     stop = () => proc.kill();
     let stderr = "";
     let failed = false;
@@ -244,9 +265,13 @@ export function openYtDlpStream(
       stderr += msg + "\n";
       if (msg.includes("ERROR")) console.error(`[DiscordPlayer] ⚠️ yt-dlp stderr: ${msg}`);
     });
-    proc.on("error", (err) => fail(err));
+    proc.on("error", (err) => {
+      removeWorkDir();
+      fail(err);
+    });
     // `close` fires after stdout has been fully read, so every byte is already in the buffer.
     proc.on("close", (code) => {
+      removeWorkDir();
       if (failed || closed) return;
       if (code === 0 && gotBytes) {
         buffered.end();

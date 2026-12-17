@@ -28,10 +28,19 @@ const describeLink = vi.fn(async (url: string): Promise<unknown> => {
   throw new Error("ERROR: Unsupported URL");
 });
 
-/** A fake yt-dlp process per run: the test writes its audio. */
+/** A fake yt-dlp process per run: the test writes its audio; killed, it closes like a real one. */
 const procs: (EventEmitter & { stdout: PassThrough; stderr: PassThrough; kill: () => void; killed: boolean })[] = [];
 const spawn = vi.fn(() => {
-  const proc = Object.assign(new EventEmitter(), { stdout: new PassThrough(), stderr: new PassThrough(), killed: false, kill: () => (proc.killed = true) });
+  const proc = Object.assign(new EventEmitter(), {
+    stdout: new PassThrough(),
+    stderr: new PassThrough(),
+    killed: false,
+    kill: () => {
+      if (proc.killed) return;
+      proc.killed = true;
+      setImmediate(() => proc.emit("close", null));
+    }
+  });
   procs.push(proc);
   return proc;
 });
