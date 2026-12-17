@@ -35,7 +35,7 @@ import {
 } from "../../shared/services/redis";
 import type { BotCommandParams, BusCollectionTrack, BusCommand } from "../../shared/types";
 import { ActionType, logAction } from "../../utils/actionLog";
-import { forwardedCommandGate } from "../../utils/permissions";
+import { djVerdict, forwardedCommandGate } from "../../utils/permissions";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "../../utils/format";
 import { isLiveTrack } from "../sourceQueries";
 import { currentLocale, i18n } from "../../utils/i18n";
@@ -622,6 +622,8 @@ async function toBusRequest(interaction: ChatInputCommandInteraction<"cached">, 
   const options = interaction.options;
   switch (name) {
     case "skip":
+      return options.getBoolean("force") ? { command: "skip", params: { force: true } } : { command: "skip" };
+
     case "pause":
     case "resume":
     case "stop":
@@ -785,7 +787,13 @@ export async function forwardSlash(interaction: ChatInputCommandInteraction<"cac
   }
   const channel = member.voice.channel;
   const aloneWithBot = listenersIn(channel) === 1;
-  const refusal = await forwardedCommandGate(interaction, { aloneWithBot, isRequester });
+  // /skip force answers to the DJ rule, as in commands/skip.ts, not the skip rule.
+  const forced = command === "skip" && interaction.options.getBoolean("force") === true;
+  const refusal = forced
+    ? (await djVerdict(interaction, "skip")).ok
+      ? null
+      : `🔒 ${i18n.__("skip.forceNeedsDj")}`
+    : await forwardedCommandGate(interaction, { aloneWithBot, isRequester });
   if (refusal) {
     await reply(interaction, { content: refusal }, true);
     return true;

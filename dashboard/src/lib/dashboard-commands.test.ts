@@ -16,6 +16,10 @@ describe("checkCommandParams: queue positions", () => {
     expect(checkCommandParams("remove", { positions: [2, 5, 2] }, 100)).toEqual({ ok: true, params: { positions: [1, 4] } });
   });
 
+  it("drops force: only the primary sets it, after the DJ rule (forwarded /skip force)", () => {
+    expect(checkCommandParams("skip", { force: true }, 100)).toEqual({ ok: true, params: {} });
+  });
+
   it("refuses positions that are not integers of at least 1", () => {
     for (const position of [0, -1, 1.5, "2", null]) {
       expect(checkCommandParams("remove", { position }, 100).ok).toBe(false);

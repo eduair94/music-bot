@@ -506,8 +506,11 @@ export class DashboardSyncService {
       case "skip": {
         const current = queue.currentTrack;
         if (!current && size === 0) return fail(i18n.__("fleet.bus.nothingPlaying"));
+        const unlooped = params.force === true && queue.repeatMode === QueueRepeatMode.TRACK;
+        if (unlooped) queue.setRepeatMode(QueueRepeatMode.OFF);
         queue.node.skip();
-        return ok(i18n.__mf("fleet.bus.skipped", { title: truncate(current?.title ?? "", 100) }), queue);
+        const skipped = i18n.__mf("fleet.bus.skipped", { title: truncate(current?.title ?? "", 100) });
+        return ok(unlooped ? `${skipped} ${i18n.__("skip.loopOff")}` : skipped, queue);
       }
 
       case "previous":

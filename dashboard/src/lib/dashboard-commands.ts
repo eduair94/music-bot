@@ -47,6 +47,8 @@ export function checkCommandParams(command: string, raw: unknown, maxVolume: num
   if ("voiceChannelId" in params && !isSnowflake(params.voiceChannelId)) return fail("voiceChannelId must be a channel id");
   // Only remove takes a list; it is validated below.
   if (command !== "remove") delete params.positions;
+  // force is the primary's forwarded /skip force, judged there by the DJ rule.
+  delete params.force;
 
   switch (command) {
     case "play":

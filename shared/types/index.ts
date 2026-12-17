@@ -486,6 +486,11 @@ export interface BotCommandParams {
   next?: boolean;
   /** play: skip the current song once queued next (/playnow) */
   now?: boolean;
+  /**
+   * skip: /skip force forwarded by the primary, which already applied the DJ
+   * rule. A song on loop is moved on from (its loop is turned off).
+   */
+  force?: boolean;
   /** play: turn autoplay on afterwards (/radio) */
   autoplay?: boolean;
   /**
