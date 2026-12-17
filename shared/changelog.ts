@@ -88,5 +88,23 @@ export const CHANGELOG: ChangelogEntry[] = [
       "**Weekly Top 50:** `/settings weeklycharts` posts this week's chart of a country to a channel every Monday, with Play and /guess buttons.",
       "Queues now hold **500 songs** by default. Founders get up to 1,000 on servers that keep the default or more, and up to 10 of their songs at a time play before the rest of the queue."
     ]
+  },
+  {
+    version: "4.0.0",
+    date: "2026-12-17",
+    title: "Bypass, all in one",
+    items: [
+      "**More to play:** paste Tidal, Bandcamp, Vimeo, Twitch (live channels, videos and clips) or Mixcloud links in `/play`. An artist link from Spotify, Apple Music, Deezer or Tidal queues their top 10 songs.",
+      "**Direct links** to audio files (mp3, flac, wav, ogg, m4a…), Icecast and SHOUTcast streams and M3U or PLS radios play too. `/station` with no name picks a random station, and the new `state:` filter narrows it down.",
+      "**`/dj`**: turn on DJ-only mode and give or take DJ from members and roles. DJs can `/skip force`; for everyone else, a refused skip (`/skip` or ⏭) now casts a vote.",
+      "**Crossfade** with `/settings crossfade` and a **pinned player** channel with `/settings player`, both also on the dashboard. Scrobble to ListenBrainz with `/lastfm listenbrainz`.",
+      "**Moderation:** `/ban`, `/kick`, `/timeout` and `/warn` with numbered cases, a mod log, warnings that add up to a timeout or kick, and a raid lockdown (`/mod`).",
+      "**Economy:** `/daily`, `/fish`, `/hunt`, `/mine`, `/craft`, `/quests`, `/blackjack`, `/duel`, `/rob`, a `/roles` shop and `/eco` for your profile, the market, seasons and your vault. Coins have no cash value and are never sold.",
+      "**Community:** `/rank` cards from listening in your server, `/leaderboard` with server stats, and `/match` to compare music taste with a friend.",
+      "**Server tools:** private `/ticket`s, `/giveaway`s with a fair draw, a `/starboard`, `/invites` counts and Join to create voice rooms (`/room`).",
+      "**`/game`** opens a Discord Activity in your channel: music quiz, Higher or Lower and Finish the lyric.",
+      "**AI characters:** `/talk` to one, make your own with `/character`, and get a song idea with `/imagine song`.",
+      "Every module is optional: admins turn each one off with `/settings modules` or on the dashboard."
+    ]
   }
 ];
