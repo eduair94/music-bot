@@ -108,7 +108,6 @@
     "songAccessErr": "동영상에 연령 제한이 있거나 비공개이거나 사용할 수 없습니다.",
     "errorNoResults": "{url}에 대한 결과를 찾을 수 없어요",
     "errorInvalidURL": "잘못된 URL이에요. 검색어나 YouTube URL을 입력해 주세요",
-    "optionSong": "노래 제목 또는 링크 (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "현재 곡 바로 다음에 재생",
     "optionSource": "제목으로 검색할 때 사용할 곳",
     "addedTitle": "대기열에 추가됨",
@@ -133,15 +132,29 @@
     "contextName": "음성 채널에서 재생",
     "contextNextName": "다음에 재생",
     "contextNoQuery": "이 메시지에는 재생할 수 있는 링크, 오디오 파일 또는 텍스트가 없어요.",
-    "description": "YouTube, Spotify, SoundCloud, Apple Music 또는 Deezer에서 곡이나 플레이리스트 재생",
     "joinToPlay": "아직 음성 채널에 없어요. {minutes}분 안에 채널에 들어오시면 바로 재생을 시작할게요.",
-    "noResultsWordsHint": "아티스트 이름과 곡 제목을 함께 입력해 보거나, YouTube, Spotify, SoundCloud, Apple Music 또는 Deezer 링크를 붙여넣어 보세요.",
-    "noResultsLinkHint": "이 링크는 비공개이거나 삭제되었거나, Bypass가 재생할 수 없는 사이트의 링크일 수 있어요. YouTube, Spotify, SoundCloud, Apple Music, Deezer의 링크는 사용할 수 있으니, 아티스트 이름과 곡 제목을 입력해 보세요.",
     "cantJoinHint": "해결 방법: 음성 채널 설정 → 권한으로 이동해 Bypass(또는 해당 역할)를 추가하고 채널 보기, 연결, 말하기 권한을 허용하세요. 아니면 다른 음성 채널에 들어가서 다시 요청해 주세요.",
     "queueFullRaise": "관리자는 {command}로 대기열 한도를 (최대 {max}곡까지) 올릴 수 있어요.",
     "queueFullFounder": "Founder는 대기열을 {max}곡까지 채울 수 있어요.",
     "queueFullPartial": "{total}곡 중 {added}곡을 추가했어요. 대기열이 가득 찼어요 ({max}곡).",
-    "queueFullPartialRest": "{added}곡을 추가했어요. 나머지는 들어갈 자리가 없어요. 대기열이 가득 찼어요 ({max}곡)."
+    "queueFullPartialRest": "{added}곡을 추가했어요. 나머지는 들어갈 자리가 없어요. 대기열이 가득 찼어요 ({max}곡).",
+    "description": "YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch 등에서 노래, 플레이리스트 또는 라이브 스트림을 재생해요…",
+    "optionSong": "곡 이름 또는 링크 (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, 라디오 스트림…)",
+    "noResultsWordsHint": "아티스트와 곡 이름을 함께 입력해 보거나, YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal 또는 Bandcamp의 링크를 붙여넣어 보세요.",
+    "noResultsLinkHint": "그 링크는 비공개이거나 삭제되었거나, Bypass가 재생할 수 없는 사이트의 링크일 수 있어요. YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud 링크와 오디오 파일, 라디오 스트림, M3U 또는 PLS 플레이리스트의 직접 링크는 사용할 수 있어요. 아니면 아티스트와 곡 이름을 입력해 보세요.",
+    "unknownLength": "길이를 알 수 없어서 이 서버의 길이 제한({max})과 비교할 수 없어요. 서버 관리자가 제한을 올리거나 없앨 수 있어요.",
+    "linkRefused": {
+      "offline": "그 {site} 채널은 지금 라이브 중이 아니에요. 방송 중일 때 다시 시도하거나 해당 채널의 영상을 재생해 보세요.",
+      "protected": "그 {site} 영상은 DRM으로 보호되어 있어서 재생할 수 없어요.",
+      "signIn": "그 {site} 링크는 로그인된 계정이 필요해요(비공개, 멤버 전용 또는 구독자 전용). 그래서 Bypass가 재생할 수 없어요.",
+      "blocked": "{site}이(가) 그 링크에 대한 요청을 거부했어요. 몇 분 후에 다시 시도해 주세요.",
+      "unavailable": "그 {site} 링크에는 Bypass가 재생할 수 있는 것이 없어요. 비공개이거나 삭제되었거나, 녹음이 아닐 수 있어요.",
+      "notAudio": "그 링크는 오디오가 아닌 웹 페이지예요. 곡 링크(YouTube, Spotify, SoundCloud, Bandcamp 등)나 오디오 파일 또는 라디오 스트림의 직접 링크를 붙여넣어 주세요.",
+      "hls": "그 링크는 Bypass가 재생할 수 없는 HLS 영상 스트림 플레이리스트예요. 오디오 스트림의 직접 링크나 페이지 자체의 링크를 붙여넣어 주세요.",
+      "unreachable": "그 링크에서 응답이 없었어요. 브라우저에서 열리는지 확인한 후 다시 시도해 주세요.",
+      "empty": "그 플레이리스트 파일에는 오디오가 하나도 없어요.",
+      "tidalMix": "Tidal 믹스는 청취자마다 다르게 만들어지며 Tidal 계정 없이는 읽을 수 없어요. 대신 Tidal 트랙, 앨범, 플레이리스트 또는 아티스트 링크를 붙여넣어 주세요."
+    }
   },
   "playlist": {
     "description": "Youtube 부터 재생목록을 재생합니다.",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "현재 재생중인 음악을 넘깁니다.",
     "errorNotQueue": "넘길 음악이 존재하지 않습니다.",
-    "result": "<@{author}> ⏭ 음악을 넘겼습니다."
+    "result": "<@{author}> ⏭ 음악을 넘겼습니다.",
+    "optionForce": "DJ와 관리자: 투표 없이 지금 바로 건너뛰기(반복 재생 중인 곡도 포함)",
+    "forceNeedsDj": "DJ와 서버 관리자만 강제로 건너뛸 수 있어요. 투표하려면 force 옵션 없이 /skip을 사용하세요.",
+    "forced": "<@{author}> ⏭ 곡을 강제로 건너뛰었어요",
+    "loopOff": "이 곡은 반복 재생 중이었기 때문에 이제 반복이 꺼졌어요."
   },
   "skipto": {
     "description": "설정한 대기열 번호까지 음악을 넘깁니다.",
@@ -366,8 +383,8 @@
   "Invite": "초대하기",
   "about": {
     "description": "봇 정보 보기",
-    "embedDescription": "고음질 오디오 재생을 지원하는 강력한 Discord 음악 봇",
-    "footer": "봇을 이용해 줘서 고마워요!"
+    "footer": "봇을 이용해 줘서 고마워요!",
+    "embedDescription": "고음질 디스코드 음악 봇이에요. 선택형 관리, 경제, 티켓, 게임 등 다양한 기능을 제공해요"
   },
   "support": {
     "description": "서포트 서버 링크 받기",
@@ -555,15 +572,15 @@
     "gone": "그 컬렉션은 더 이상 존재하지 않아요.",
     "notYours": "다른 사람의 메뉴예요. /collections list로 내 컬렉션을 확인하세요.",
     "import": {
-      "description": "Spotify, YouTube, Deezer 또는 Apple Music에서 플레이리스트 가져오기",
-      "urlOption": "플레이리스트 링크 (Spotify, YouTube, Deezer, Apple Music 앨범)",
       "nameOption": "새 컬렉션 이름 (기본값: 플레이리스트 제목)",
-      "invalidUrl": "링크가 아닌 것 같아요. Spotify, YouTube, Deezer 플레이리스트나 Apple Music 앨범 URL을 붙여 넣어 주세요.",
-      "failed": "플레이리스트를 읽을 수 없었어요. 공개 상태인지, Spotify, YouTube, Deezer 또는 Apple Music 앨범 링크인지 확인해 주세요.",
       "exists": "이미 **{name}**(이)라는 컬렉션이 있어요. `name` 옵션으로 다른 이름을 지정해 주세요.",
       "success": "📥 {source}에서 **{count}**곡을 **{name}**(으)로 가져왔어요.",
       "skipped": "{count}곡을 건너뛰었어요 (컬렉션당 {max}곡 한도 초과 또는 재생 불가).",
-      "spotifyCap": "Spotify는 플레이리스트 링크에서 처음 100곡만 제공해요."
+      "spotifyCap": "Spotify는 플레이리스트 링크에서 처음 100곡만 제공해요.",
+      "description": "Spotify, YouTube, Deezer, Tidal, Bandcamp 또는 Apple Music 앨범에서 플레이리스트를 가져와요",
+      "urlOption": "플레이리스트 링크 (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, Apple Music 앨범…)",
+      "invalidUrl": "링크처럼 보이지 않아요. Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp 또는 Apple Music 앨범의 플레이리스트 URL을 붙여넣어 주세요.",
+      "failed": "그 플레이리스트를 읽을 수 없었어요. 공개 상태인지, 그리고 링크가 Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp 또는 Apple Music 앨범에서 온 것인지 확인해 주세요."
     },
     "limitFounder": "Founder는 최대 {max}개까지 저장할 수 있어요."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "어떤 음악 소스를 지원하나요?",
-      "answer": "YouTube, Spotify, SoundCloud, 그리고 직접 URL을 지원해요."
+      "answer": "YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch(라이브 채널, 영상, 클립) 및 Mixcloud 링크, 인터넷 라디오 방송(/station), 팟캐스트(/podcast), 그리고 오디오 파일, 라디오 스트림, M3U 또는 PLS 플레이리스트의 직접 링크를 지원해요."
     },
     "q5": {
       "question": "노래는 어떻게 건너뛰나요?",
@@ -616,7 +633,11 @@
       "question": "24/7 모드는 어떻게 켜나요?",
       "answer": "24/7 모드는 프리미엄 기능이에요. 자세한 내용은 `/premium`을 사용하세요."
     },
-    "footer": "도움이 더 필요하세요? /support로 지원 서버에 참여하세요"
+    "footer": "도움이 더 필요하세요? /support로 지원 서버에 참여하세요",
+    "modules": {
+      "question": "Bypass는 음악 외에도 기능이 있나요?",
+      "answer": "네, 원하신다면요. 선택형 모듈로 관리, 경제, 랭크와 리더보드, 티켓, 기브어웨이, 스타보드, 초대 수 집계, 임시 음성 채널, AI 캐릭터, 음악 게임(`/game`)을 추가할 수 있어요. 관리자는 `/settings modules` 또는 대시보드에서 각 모듈을 끄거나 켤 수 있어요."
+    }
   },
   "next": {
     "description": "대기열의 다음 트랙으로 건너뛰기",
@@ -998,7 +1019,40 @@
       "title": "노래 맞히기",
       "description": "감상 기록 속 노래를 맞혀보세요!"
     },
-    "footer": "표시된 명령어로 게임을 시작하세요"
+    "footer": "표시된 명령어로 게임을 시작하세요",
+    "commandDescription": "디스코드 액티비티에서 함께 음악 게임을 즐겨요: 퀴즈, 업 또는 다운, 가사",
+    "optionWhich": "처음 열 게임(로비에서 바꿀 수 있어요)",
+    "name": {
+      "quiz": "음악 퀴즈",
+      "higherlower": "업 또는 다운",
+      "lyrics": "가사 이어 부르기"
+    },
+    "launch": {
+      "noPermission": "게임을 열려면 이 채널에서 액티비티 사용 권한이 필요해요.",
+      "notEnabled": "게임 액티비티가 아직 켜지지 않았어요.",
+      "cannotHost": "이 채널에서는 디스코드가 게임 액티비티를 열 수 없었어요. 액티비티가 허용된 음성 채널이나 텍스트 채널에서 다시 시도해 주세요.",
+      "meanwhile": "그동안 음성 채널에서 {guess}로 노래 맞히기를 해 보세요.",
+      "links": "[앱 디렉터리의 Bypass]({directory}) · [지원 서버]({support})"
+    },
+    "card": {
+      "title": "{game} · 결과",
+      "points": "{points}점",
+      "correct": "{rounds}문제 중 {correct}개 정답",
+      "nobody": "이번에는 아무도 점수를 얻지 못했어요.",
+      "more": "…그 밖에 {count}명 더가 액티비티 순위표에 있어요",
+      "again": "{game}으로 다시 플레이하기",
+      "chart": "Spotify 차트 · {market}",
+      "rounds": "{rounds, plural, other {#라운드}}",
+      "ask": {
+        "song": "곡 제목",
+        "artist": "아티스트",
+        "mixed": "곡과 아티스트"
+      }
+    },
+    "board": {
+      "name": "음악 게임",
+      "unit": "{value}점"
+    }
   },
   "guesssong": {
     "description": "노래 맞히기 게임하기",
@@ -1235,7 +1289,8 @@
     "followButton": "아티스트 팔로우",
     "restarting": "업데이트를 위해 재시작 중입니다. 곧 음악이 멈춘 지점부터 다시 재생됩니다.",
     "keepPlaying": "계속 재생",
-    "keepPlayingNothing": "이번에는 관련된 곡을 찾지 못했어요. /play로 곡을 추가하면 그 곡을 바탕으로 자동 재생이 이어져요."
+    "keepPlayingNothing": "이번에는 관련된 곡을 찾지 못했어요. /play로 곡을 추가하면 그 곡을 바탕으로 자동 재생이 이어져요.",
+    "pinnedIn": "라이브 플레이어가 {channel}에 고정되어 있어요. 이 개인 복사본의 버튼도 작동해요."
   },
   "queueView": {
     "title": "대기열",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "{bot}을(를) 추가해 줘서 고마워요!",
-    "body": "음성 채널에 들어가서 **/play**에 노래 제목이나 YouTube, Spotify, SoundCloud, Apple Music 링크를 입력해 보세요. 각 곡 아래의 버튼으로 채널에 있는 누구나 일시정지, 건너뛰기, 반복 등을 할 수 있어요.",
-    "tips": "**/help**로 모든 명령어 보기 · **/settings**로 DJ 역할, 언어, 제한 설정 · **/autoplay**로 비슷한 노래 계속 재생",
     "commands": "명령어",
     "dashboard": "대시보드",
     "support": "지원 서버",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "재생 중인 곡을 음성 채널 이름 아래에 표시하고 싶나요? [다시 승인]({url})해서 음성 채널 상태 설정 권한을 부여해 주세요.",
     "fleet": "여러 음성 채널에서 동시에 음악을 듣고 싶나요? {bots}도 추가해 보세요. 무료이고, Bypass가 다른 채널에서 사용 중일 때 /play를 대신 맡아줘요.",
     "setup": "빠른 설정",
-    "guessTip": "🎮 {command}으로 음성 채널에 있는 모두와 노래 맞히기를 해보세요"
+    "guessTip": "🎮 {command}으로 음성 채널에 있는 모두와 노래 맞히기를 해보세요",
+    "body": "음성 채널에 들어가서 **/play**를 입력하고 곡 이름이나 YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp 또는 Twitch의 링크를 입력하세요. 각 곡 아래의 버튼으로 채널의 누구나 일시정지, 건너뛰기, 반복 등을 할 수 있어요. 서버에서 원하면 관리, 경제, 티켓, 게임 등의 기능도 같은 봇에서 사용할 수 있어요.",
+    "tips": "**/help**에서 모든 명령어를 볼 수 있어요 · **/settings**에서 DJ 역할, 언어, 제한, 켜진 모듈을 설정해요 · **/autoplay**로 관련 곡을 계속 재생해요"
   },
   "router": {
     "guildOnly": "이 명령어는 서버에서만 사용할 수 있어요.",
@@ -1272,11 +1327,11 @@
     "cooldown": "잠시만요! {time}초 후에 /{name}을(를) 다시 시도해 주세요.",
     "missingPermissions": "여기서 필요한 권한이 없어요: {permissions}",
     "error": "실행 중 문제가 발생했어요. 오류는 기록되었으니 다시 시도해 주세요.",
-    "expired": "이 컨트롤은 더 이상 사용할 수 없어요."
+    "expired": "이 컨트롤은 더 이상 사용할 수 없어요.",
+    "moduleDisabled": "{module}은(는) 이 서버에서 꺼져 있어요. 관리자는 /settings 또는 대시보드에서 다시 켤 수 있어요."
   },
   "helpMenu": {
     "title": "{bot} — 명령어",
-    "intro": "음성 채널에 들어가서 </play:{playId}>에 노래 제목이나 링크를 입력하세요. 아래에서 카테고리를 골라 나머지 명령어를 확인해 보세요.",
     "pick": "카테고리 선택",
     "category": {
       "music": "재생",
@@ -1286,7 +1341,11 @@
       "info": "가사 및 정보",
       "settings": "서버 설정",
       "premium": "프리미엄 및 투표",
-      "other": "기타"
+      "other": "기타",
+      "community": "커뮤니티 & 레벨",
+      "economy": "경제",
+      "moderation": "관리",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "재생, 일시정지, 건너뛰기, 탐색, 반복, 자동 재생",
@@ -1296,9 +1355,14 @@
       "info": "가사, 지금 재생 중, 통계",
       "settings": "DJ 역할, 언어, 제한, 채널",
       "premium": "Founder 혜택, 투표 보상",
-      "other": "그 밖의 모든 것"
+      "other": "그 밖의 모든 것",
+      "community": "랭크, 티켓, 기브어웨이, 스타보드, 초대, 방",
+      "economy": "코인, 낚시, 채굴, 상점, 마켓, 게임",
+      "moderation": "차단, 추방, 타임아웃, 경고, 사건, 잠금",
+      "ai": "AI DJ, 캐릭터, 이미지"
     },
-    "links": "링크"
+    "links": "링크",
+    "intro": "음성 채널에 들어가서 곡 이름이나 링크와 함께 </play:{playId}>를 사용하세요. 아래에서 카테고리를 골라 대기열 도구부터 관리, 경제, AI까지 모든 기능을 확인하세요."
   },
   "stay247": {
     "enabledHere": "24/7 켜짐: {channel}에 계속 머무르고, 재시작 후에도 다시 들어올게요.",
@@ -1727,7 +1791,9 @@
       "embedColor": "임베드 색상",
       "footer": "/settings <option>으로 설정을 변경할 수 있어요",
       "tips": "팁",
-      "levelUps": "레벨 업"
+      "levelUps": "레벨 업",
+      "crossfade": "크로스페이드",
+      "playerChannel": "플레이어 채널"
     },
     "djrole": {
       "description": "음악 조작용 DJ 역할 설정",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "총 재생한 곡 수",
       "playtime": "총 재생 시간",
       "playtimeValue": "{hours}시간 {minutes}분"
+    },
+    "modules": {
+      "description": "기능 모듈(경제, 관리, 티켓 등)을 켜거나 끕니다",
+      "prompt": "이 서버에서 사용할 모듈을 고르세요. 선택하지 않은 모듈은 모두에게 꺼지며, 음악은 항상 켜져 있어요.",
+      "placeholder": "켜진 모듈",
+      "saved": "✅ 저장했어요.",
+      "none": "아직 선택형 모듈이 없어요."
+    },
+    "commands": {
+      "description": "멤버가 사용할 수 있는 명령어를 하나씩(또는 전부) 끕니다",
+      "optionDisable": "끌 명령어",
+      "optionEnable": "다시 켤 명령어",
+      "optionEverything": "모든 명령어를 끄거나 다시 켭니다",
+      "noneOff": "이 서버에서 꺼진 명령어가 없어요.",
+      "status": "서버 관리 권한이 없는 멤버에게 명령어 {count}개가 꺼져 있어요: {list}",
+      "protected": "{command}은(는) 끌 수 없어요. 설정을 바꾸거나 도움말을 보는 데 필요해요.",
+      "unknown": "{command} 명령어가 없어요.",
+      "alreadyOff": "{command}은(는) 이미 꺼져 있어요.",
+      "alreadyOn": "{command}은(는) 꺼져 있지 않아요.",
+      "disabled": "{command}이(가) 서버 관리 권한이 없는 멤버에게 꺼졌어요. {settings}로 다시 켤 수 있어요.",
+      "enabled": "{command}이(가) 다시 켜졌어요.",
+      "disabledAll": "서버 관리 권한이 없는 멤버에게 명령어 {count}개를 껐어요. /settings와 /help는 계속 사용할 수 있어요. {settings}로 되돌릴 수 있어요.",
+      "enabledAll": "명령어 {count}개를 다시 켰어요."
+    },
+    "crossfade": {
+      "description": "곡의 앞뒤를 페이드 처리해 한 곡이 다음 곡으로 자연스럽게 넘어가게 합니다(0 = 끔)",
+      "optionSeconds": "각 곡의 시작과 끝에 적용할 페이드 시간(초, 0-12, 0 = 끔)",
+      "seconds": "{value}초",
+      "hint": "각 곡은 처음 몇 초 동안 페이드 인되고, 마지막 몇 초 동안 페이드 아웃돼요. 초 옵션으로 설정하고, 0이면 끌 수 있어요.",
+      "set": "크로스페이드를 **{value}초**로 설정했어요. 다음 곡부터 곡이 페이드 인·아웃돼요.",
+      "off": "크로스페이드가 **꺼졌어요**. 곡이 처음부터 끝까지 최대 볼륨으로 재생돼요."
+    },
+    "player": {
+      "description": "플레이어와 버튼을 한 채널에 고정하고, 노래가 바뀔 때마다 업데이트해요",
+      "optionChannel": "플레이어가 있을 채널",
+      "optionOff": "고정 해제: 플레이어가 음악을 시작한 채널을 따라가요",
+      "followsSession": "음악을 시작한 채널을 따라가요",
+      "hint": "채널 옵션으로 채널을 선택하면 플레이어를 그곳에 고정하고, off로 설정하면 고정을 해제해요.",
+      "pinned": "이제 플레이어는 {channel}에 있어요. 매 세션마다 그곳에 올라가고, 노래마다 그 자리에서 업데이트돼요.",
+      "unpinned": "플레이어 고정이 해제됐어요. 이제 음악을 시작한 채널을 따라갈 거예요.",
+      "cannotPost": "{channel}에는 메시지를 보낼 수 없어요. 그 채널의 채널 보기와 메시지 보내기 권한을 주신 뒤 다시 시도해 주세요."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "서버 플레이리스트 삭제 (DJ)"
     },
-    "import": {
-      "description": "Spotify, YouTube, Deezer 또는 Apple Music 플레이리스트를 서버 플레이리스트로 가져오기 (DJ)"
-    },
     "copy": {
       "description": "서버 플레이리스트를 내 컬렉션으로 복사",
       "asOption": "복사본 이름 (기본: 같은 이름)"
@@ -2216,7 +2320,10 @@
       "import": "서버 플레이리스트 {name}을(를) 가져옴"
     },
     "limitReachedMax": "이 서버는 플레이리스트 최대 개수({max}개)에 도달했어요. 먼저 하나를 삭제해 주세요.",
-    "limitReachedFree": "이 서버에는 플레이리스트가 {count}개 있어요. Founder가 아닌 멤버는 최대 {max}개까지 만들 수 있어요."
+    "limitReachedFree": "이 서버에는 플레이리스트가 {count}개 있어요. Founder가 아닌 멤버는 최대 {max}개까지 만들 수 있어요.",
+    "import": {
+      "description": "Spotify, YouTube, Deezer, Tidal 또는 Apple Music 플레이리스트를 서버 플레이리스트로 가져오기 (DJ 전용)"
+    }
   },
   "library": {
     "description": "내 Spotify 및 YouTube 플레이리스트와 좋아요 표시한 곡",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "서버 관리 권한이 있는 멤버만 팁을 끌 수 있어요."
   },
   "lastfm": {
-    "description": "Bypass에서 듣는 곡을 Last.fm에 스크로블해요",
     "link": {
       "description": "Bypass 웹사이트에서 Last.fm 계정을 연결해요"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "**{name}**의 스크로블이 **켜져** 있어요.",
     "scrobblingOff": "**{name}**의 스크로블이 **일시 중지**되었어요. 계정 연결은 유지되며, 언제든 다시 켤 수 있어요.",
     "brokenNotice": "Last.fm이 회원님의 계정에 대한 Bypass 접근을 더 이상 허용하지 않아서 곡이 스크로블되지 않고 있어요. /lastfm link 명령으로 다시 연결해 주세요.",
-    "error": "지금은 Last.fm 연결에 접속할 수 없어요. 잠시 후 다시 시도해 주세요."
+    "error": "지금은 Last.fm 연결에 접속할 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "description": "Bypass에서 듣는 노래를 Last.fm 또는 ListenBrainz에 스크로블링해요",
+    "notSetUp": "이 봇은 아직 Last.fm 스크로블링이 설정되지 않았어요. 지금은 ListenBrainz를 사용할 수 있어요: {command}로 연결해 보세요.",
+    "listenbrainz": {
+      "description": "사용자 토큰으로 ListenBrainz에 스크로블링해요",
+      "link": {
+        "description": "ListenBrainz 설정에 있는 사용자 토큰으로 ListenBrainz를 연결해요"
+      },
+      "unlink": {
+        "description": "ListenBrainz 연결을 해제하고 토큰을 삭제해요"
+      },
+      "status": {
+        "description": "연결된 ListenBrainz 계정을 확인해요"
+      },
+      "tokenOption": "listenbrainz.org/settings에 있는 사용자 토큰 (Bypass만 볼 수 있어요)",
+      "tokenButton": "ListenBrainz 설정",
+      "badToken": "ListenBrainz 사용자 토큰 형식이 아닌 것 같아요. ListenBrainz 설정 페이지에 표시된 토큰(36자)을 복사해 주세요.",
+      "invalidToken": "ListenBrainz에서 이 토큰을 인정하지 않았어요. ListenBrainz 설정 페이지에서 다시 복사해 주세요. 토큰을 재설정했다면 새 토큰을 사용해 주세요.",
+      "linked": "**[{name}]({url})**에 연결됐어요. 이제 Bypass에서 듣는 노래가 내 ListenBrainz로 전송돼요.",
+      "notLinked": "ListenBrainz 계정이 연결되지 않았어요. ListenBrainz 설정에 있는 사용자 토큰으로 {command}를 사용해 주세요.",
+      "unlinked": "**{name}** 연결을 해제했어요. Bypass가 토큰을 삭제하고 청취 기록 전송을 중단했어요. ListenBrainz에서도 토큰을 재설정할 수 있어요.",
+      "statusOn": "**[{name}]({url})**에 연결됨 · 청취 기록 전송 중",
+      "statusBroken": "**{name}**의 토큰이 재설정되어 ListenBrainz가 더 이상 이 토큰을 받지 않아요. {command}로 새 토큰을 사용해 다시 연결해 주세요.",
+      "rules": "Bypass와 함께 음성 채널에 있고 스피커가 꺼져 있지 않으면, 노래가 ListenBrainz에 '지금 재생 중'으로 표시되고 절반 또는 4분이 재생되면 제출돼요. 30초 미만의 곡과 라이브 스트림은 제출되지 않아요.",
+      "brokenNotice": "토큰이 재설정되어 ListenBrainz가 더 이상 토큰을 받지 않아서 청취 기록이 전송되지 않고 있어요. 새 토큰으로 /lastfm listenbrainz link를 사용해 주세요.",
+      "error": "지금은 ListenBrainz 또는 연결 상태를 확인할 수 없어요. 잠시 후 다시 시도해 주세요."
+    }
   },
   "follow": {
     "description": "함께 듣기: Spotify에서 재생하는 곡을 Bypass가 음성 채널에서 따라 재생해요",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "인터넷 라디오 방송을 재생해요",
-    "optionName": "방송국 이름, 또는 목록에서 선택",
     "optionCountry": "이 나라의 방송국만 표시",
     "optionGenre": "이 장르의 방송국만 표시 (재즈, 록, 뉴스 등)",
     "author": "인터넷 라디오",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "다른 이름으로 검색하거나 국가 또는 장르를 빼 보세요. 지금 정상적으로 작동하는 보안(https) 스트림이 있는 방송국만 표시돼요.",
     "searchFor": "\"{text}\" 검색",
     "filterChoice": "{name} · 방송국 {count}개",
-    "picked": "선택한 방송국"
+    "picked": "선택한 방송국",
+    "optionName": "방송국 이름, 또는 목록에서 선택하세요. 비워 두면 무작위 방송국이 재생돼요",
+    "optionState": "이 주 또는 지역의 방송국만 표시 (일부는 도시 이름으로 표시돼요)",
+    "random": "무작위 방송국"
   },
   "podcasts": {
     "description": "팟캐스트 에피소드를 재생해요",
@@ -2913,5 +3047,1467 @@
       "empty": "아직 이 서버에서 청취 XP를 얻은 사람이 없어요. /play로 곡을 재생하고 음성 채널에서 들어보세요.",
       "footer": "XP는 Bypass로 음성 채널에서 들은 시간(분)에서 얻어요."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "운영 관리",
+      "description": "번호가 매겨진 사례 기록, 모더레이션 로그, 경고 단계 상승, 레이드 잠금으로 차단, 추방, 타임아웃, 경고를 관리해요"
+    },
+    "community": {
+      "name": "커뮤니티",
+      "description": "서버 등급, 순위표, 서버 통계, 음악 취향 매칭"
+    },
+    "giveaways": {
+      "name": "경품 추첨",
+      "description": "멤버가 버튼으로 참여하는 경품 추첨을 열어요. 추첨이 끝나면 당첨자를 공정하게 뽑아요."
+    },
+    "tickets": {
+      "name": "티켓",
+      "description": "멤버가 패널에서 비공개 티켓을 열어요. 스태프가 티켓을 담당하고, 닫고, 다시 열 수 있으며, 누가 무엇을 했는지 기록돼요."
+    },
+    "starboard": {
+      "name": "스타보드",
+      "description": "멤버들이 별 반응으로 고른 서버의 최고 메시지를 다시 올려요."
+    },
+    "invites": {
+      "name": "초대",
+      "description": "멤버별 초대 링크가 사용된 횟수를 세고, 서버 순위를 보여줘요."
+    },
+    "rooms": {
+      "name": "임시 방",
+      "description": "들어가서 만들기: 멤버가 각자 음성 방을 받고, 비면 삭제돼요."
+    },
+    "characters": {
+      "name": "AI 캐릭터",
+      "description": "/talk으로 AI 캐릭터와 대화하고, /character로 나만의 캐릭터를 만들고, /imagine으로 이미지와 노래 아이디어를 만들어요"
+    },
+    "economy": {
+      "name": "경제",
+      "description": "코인, 낚시, 사냥, 채굴, 제작, 퀘스트, 시즌, 블랙잭, 듀얼, 글로벌 시장, 역할 상점까지 있어요."
+    },
+    "games": {
+      "name": "게임",
+      "description": "Discord 액티비티에서 즐기는 음악 퀴즈, 업 앤 다운, 가사 완성하기. 결과 카드와 서버 순위를 제공해요"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "멤버를 영구 또는 일정 기간 차단해요",
+      "optionUser": "차단할 사람 (이미 나간 사람도 가능해요)",
+      "optionReason": "사유 (모더레이션 로그와 감사 로그에 표시돼요)",
+      "optionDeleteMessages": "최근 메시지도 함께 삭제",
+      "optionDuration": "임시 차단 기간, 예: 1d 또는 7d (비워 두면 영구 차단)",
+      "delete": {
+        "none": "삭제하지 않음",
+        "hour": "최근 1시간",
+        "sixHours": "최근 6시간",
+        "twelveHours": "최근 12시간",
+        "day": "최근 24시간",
+        "threeDays": "최근 3일",
+        "week": "최근 7일"
+      }
+    },
+    "kick": {
+      "description": "멤버를 서버에서 추방해요 (초대 링크로 다시 들어올 수 있어요)",
+      "optionUser": "추방할 사람",
+      "optionReason": "사유 (모더레이션 로그와 감사 로그에 표시돼요)"
+    },
+    "timeout": {
+      "description": "멤버를 잠시 제한해요: 일정 시간 동안 대화, 반응, 음성 참여를 할 수 없어요",
+      "optionUser": "타임아웃할 사람",
+      "optionDuration": "기간, 예: 10m, 2h 또는 1d (최대 28일)",
+      "optionReason": "사유 (모더레이션 로그와 감사 로그에 표시돼요)"
+    },
+    "warn": {
+      "description": "멤버에게 경고를 줘요. 경고가 쌓이면 자동 타임아웃이나 추방이 실행될 수 있어요",
+      "optionUser": "경고할 사람",
+      "optionReason": "사유 (해당 멤버에게 보여요)"
+    },
+    "mod": {
+      "description": "운영 관리: 차단 해제, 타임아웃 해제, 메모, 사례, 잠금, 설정",
+      "unban": {
+        "description": "차단을 해제해요",
+        "optionUser": "차단된 사용자 (이름을 입력하거나 ID를 붙여넣으세요)",
+        "optionReason": "사유"
+      },
+      "untimeout": {
+        "description": "멤버의 타임아웃을 조기에 해제해요",
+        "optionUser": "타임아웃을 해제할 사람",
+        "optionReason": "사유"
+      },
+      "note": {
+        "description": "멤버에 대한 비공개 메모를 추가해요. 운영진만 볼 수 있어요",
+        "optionUser": "메모 대상 멤버",
+        "optionText": "메모 내용"
+      },
+      "cases": {
+        "description": "멤버의 모든 사례, 또는 서버의 최근 사례를 보여요",
+        "optionUser": "누구의 사례 (비워 두면 서버 전체)"
+      },
+      "case": {
+        "description": "사례 하나를 보고, 사유를 바꾸거나 경고를 무효화해요",
+        "optionNumber": "사례 번호",
+        "optionReason": "사례의 새 사유",
+        "optionVoid": "경고를 무효화해서 단계 상승 횟수에서 제외해요"
+      },
+      "lockdown": {
+        "description": "레이드 중 초대와 DM을 최대 24시간 중단해요",
+        "optionState": "잠금을 켜거나 꺼요",
+        "optionDuration": "얼마나, 예: 30m 또는 6h (기본 1h, 최대 24h)",
+        "optionPause": "무엇을 일시 중지할지 (기본값 둘 다)",
+        "optionReason": "이유",
+        "state": {
+          "on": "켜짐",
+          "off": "꺼짐"
+        },
+        "pause": {
+          "both": "초대와 DM",
+          "invites": "초대만",
+          "dms": "DM만"
+        }
+      },
+      "config": {
+        "description": "모더레이션 설정: 모더레이션 로그, 멤버 DM, 경고 단계 설정",
+        "optionLogChannel": "모든 모더레이션 활동이 게시될 채널",
+        "optionLogOff": "모더레이션 로그에 게시하지 않기",
+        "optionDm": "멤버가 차단, 추방, 타임아웃 또는 경고를 받을 때 DM 보내기",
+        "optionEscalation": "\"3 timeout 1h, 5 kick\" 같은 규칙, \"off\", 또는 \"default\""
+      }
+    },
+    "action": {
+      "ban": "차단",
+      "unban": "차단 해제",
+      "kick": "추방",
+      "timeout": "타임아웃",
+      "untimeout": "타임아웃 해제",
+      "warn": "경고",
+      "note": "메모",
+      "lockdown": "잠금",
+      "unlock": "잠금 해제"
+    },
+    "permission": {
+      "BanMembers": "멤버 차단",
+      "KickMembers": "멤버 추방",
+      "ModerateMembers": "멤버 타임아웃",
+      "ManageGuild": "서버 관리",
+      "ViewChannel": "채널 보기",
+      "SendMessages": "메시지 보내기",
+      "SendMessagesInThreads": "스레드에서 메시지 보내기"
+    },
+    "card": {
+      "title": "{action} · 사건 #{number}",
+      "member": "멤버",
+      "moderator": "모더레이터",
+      "automatic": "자동",
+      "reason": "사유",
+      "noReason": "사유가 제공되지 않았습니다",
+      "duration": "기간",
+      "ends": "{when} 종료",
+      "permanent": "영구",
+      "paused": "일시 중지됨",
+      "cause": "사건 #{number}에 의해 발동됨",
+      "voided": "무효화됨: 더 이상 단계 상승에 포함되지 않습니다",
+      "edited": "{user}님이 사유를 수정함"
+    },
+    "refuse": {
+      "needPermission": "이 작업을 하려면 **{permission}** 권한이 필요합니다.",
+      "self": "자기 자신에게는 이 기능을 사용할 수 없습니다.",
+      "owner": "서버 소유자는 모더레이션할 수 없습니다.",
+      "bot": "저 자신에게는 이 기능을 사용할 수 없습니다.",
+      "moderatorRank": "{user}님의 최상위 역할이 당신과 같거나 높아서 모더레이션할 수 없습니다.",
+      "botRank": "{user}님의 최상위 역할이 제 역할과 같거나 높습니다. 서버 설정 → 역할에서 제 역할을 그들의 역할 위로 옮겨 주세요.",
+      "administrator": "{user}님은 관리자이며, Discord는 관리자를 타임아웃할 수 없습니다.",
+      "notMember": "{user}님은 이 서버에 없습니다.",
+      "notBanned": "{user}님은 이 서버에서 차단되어 있지 않습니다.",
+      "alreadyBanned": "{user}님은 이미 차단되어 있습니다. 다른 조건으로 다시 차단하려면 먼저 {command}로 차단을 해제하세요.",
+      "notTimedOut": "{user}님은 타임아웃 상태가 아닙니다.",
+      "durationInvalid": "\"{input}\"은(는) 올바른 기간이 아닙니다. 10m, 2h, 1d 또는 1d 12h를 입력해 보세요.",
+      "durationTooShort": "너무 짧습니다: 최소 10초 이상이어야 합니다.",
+      "durationTooLong": "너무 깁니다: 최대 {max}까지 가능합니다.",
+      "noUser": "목록에서 사용자를 선택하거나 그 사용자의 ID를 붙여넣어 주세요.",
+      "caseNotFound": "이 서버에는 사건 #{number}이(가) 없습니다.",
+      "voidOnlyWarnings": "경고만 무효화할 수 있습니다 (사건 #{number}은(는) {action}입니다).",
+      "alreadyVoided": "사건 #{number}은(는) 이미 무효화되었습니다.",
+      "logChannelPermissions": "{channel}에 메시지를 보낼 수 없습니다: 다음 권한이 없습니다 — {permissions}.",
+      "logChannelType": "모더레이션 로그로 사용할 텍스트 채널을 선택해 주세요.",
+      "nothingToLift": "현재 일시 중지된 항목이 없습니다.",
+      "failed": "Discord가 요청을 거부했습니다: {error}",
+      "unavailable": "지금은 모더레이션 기록을 사용할 수 없습니다. 잠시 후 다시 시도해 주세요."
+    },
+    "dm": {
+      "ban": "**{server}**에서 차단되었습니다.",
+      "tempBan": "**{server}**에서 {until}까지 차단되었습니다.",
+      "kick": "**{server}**에서 추방되었습니다.",
+      "timeout": "**{server}**에서 {until}까지 타임아웃되었습니다.",
+      "warn": "**{server}**에서 경고를 받았습니다.",
+      "reason": "사유: {reason}",
+      "warnings": "유효한 경고: {count}"
+    },
+    "result": {
+      "dmFailed": "DM을 보낼 수 없었습니다 (DM이 닫혀 있습니다).",
+      "logFailed": "이 내용을 모더레이션 로그에 게시할 수 없었습니다: {problem}",
+      "notRecorded": "완료되었지만 사건을 저장하지 못했습니다. 조치 자체는 적용되었습니다.",
+      "warnings": "유효한 경고: **{count}**",
+      "escalated": "경고 {count}회에 도달하여 자동 {action}이(가) 적용되었습니다 (사건 #{number}).",
+      "escalationFailed": "경고 {count}회에 도달했지만 자동 {action}이(가) 실패했습니다: {problem}",
+      "escalationReason": "경고 {count}회 도달 (단계 규칙)",
+      "tempBanEnded": "임시 차단이 종료되었습니다 (사건 #{number})",
+      "tempBanUnbanFailed": "{user}님의 임시 차단(사건 #{number})을 해제할 수 없었습니다: {error}"
+    },
+    "cases": {
+      "title": "사건 · {user}",
+      "titleServer": "이 서버의 최근 사건",
+      "empty": "아직 사건이 없습니다.",
+      "emptyUser": "{user}님은 깨끗한 기록을 가지고 있습니다.",
+      "summary": "경고 {warn} · 타임아웃 {timeout} · 추방 {kick} · 차단 {ban} · 메모 {note}",
+      "by": "{user}님 처리",
+      "page": "{page} / {pages} 페이지 · 총 {total}건",
+      "previous": "이전",
+      "next": "다음"
+    },
+    "case": {
+      "updated": "케이스 #{number}이(가) 업데이트되었습니다.",
+      "voided": "케이스 #{number} 무효 처리됨: 이제 누적 제재 횟수에 포함되지 않습니다."
+    },
+    "lockdown": {
+      "on": "{what}은(는) {until}까지 일시 중지됩니다.",
+      "off": "{what}이(가) 다시 열렸습니다.",
+      "what": {
+        "both": "초대 및 DM",
+        "invites": "초대",
+        "dms": "DM"
+      },
+      "explain": "이 상태가 유지되는 동안 새 멤버는 초대 링크로 참여할 수 없고, 멤버들은 친구가 아니면 서로 DM을 보낼 수 없습니다. 기간이 끝나면 Discord가 자동으로 해제합니다."
+    },
+    "config": {
+      "title": "관리 설정",
+      "logChannel": "관리 로그",
+      "noLog": "끄기",
+      "dm": "멤버에게 DM 보내기",
+      "on": "켜기",
+      "off": "끄기",
+      "escalation": "경고 단계 제재",
+      "escalationOff": "끄기",
+      "defaultRules": "기본값",
+      "rule": "경고 {warnings}회 → {action}",
+      "ruleFor": "경고 {warnings}회 → {duration} 동안 {action}",
+      "saved": "설정이 저장되었습니다.",
+      "help": "{command}(으)로 변경할 수 있습니다. 제재 규칙은 \"3 timeout 1h, 5 kick, 7 ban 7d\"처럼 작성합니다.",
+      "escalationError": {
+        "syntax": "\"{entry}\"은(는) 올바른 규칙이 아닙니다. \"3 timeout 1h, 5 kick\"처럼 작성해 주세요.",
+        "count": "\"{entry}\": 경고 횟수는 1에서 50 사이여야 합니다.",
+        "action": "\"{entry}\": 제재는 timeout, kick, ban 중 하나여야 합니다.",
+        "duration": "\"{entry}\": timeout에는 최대 28d까지의 기간이 필요하고, ban의 기간은 선택 사항입니다(최대 365d). kick에는 기간이 없습니다.",
+        "duplicate": "\"{entry}\": 같은 경고 횟수에 대한 규칙이 두 개 있습니다.",
+        "tooMany": "규칙은 최대 10개까지 가능합니다."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "지금은 커뮤니티 통계를 사용할 수 없습니다. 1분 후에 다시 시도해 주세요.",
+    "rank": {
+      "description": "이 서버에서의 청취 레벨과 순위를 카드로 보여줍니다",
+      "optionMember": "보여줄 순위의 주인 (기본값: 나)",
+      "bot": "봇에게는 순위가 없습니다.",
+      "presents": "{server} 제공",
+      "lineup": "이곳의 라인업 · 최근 {days}일",
+      "lineupEmpty": "이 서버의 음성 채널에서 Bypass로 음악을 들으면 이곳에서 가장 많이 들은 아티스트가 메인 라인업에 오릅니다.",
+      "statRank": "서버 순위",
+      "statHours": "이곳에서의 시간",
+      "statDays": "활동 일수",
+      "position": "{user}은(는) 이 서버 청취자 {total}명 중 **#{rank}**위입니다.",
+      "unranked": "아직 이곳에서 순위가 없습니다. 이 서버의 음성 채널에서 Bypass로 듣는 매 분마다 XP를 얻습니다.",
+      "unrankedOther": "{user}은(는) 아직 이 서버에서 청취 XP가 없습니다.",
+      "more": "여기의 레벨과 XP는 이 서버에서의 청취만 집계합니다. 모든 서버 기준: {profile} · 이곳 전체: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "서버 리더보드: 청취 XP, 노래 맞히기 점수, 서버 통계 등",
+      "optionBoard": "볼 리더보드 (기본값: 청취)",
+      "optionPage": "열 페이지",
+      "title": "{board} · {server}",
+      "empty": "아직 이 리더보드에 아무도 없습니다.",
+      "pastEnd": "이 순위까지는 아무도 없습니다.",
+      "you": "나: **#{rank}** · {value}",
+      "youNone": "아직 이 리더보드에 올라 있지 않습니다.",
+      "page": "{page} 페이지",
+      "prev": "이전",
+      "next": "다음",
+      "pick": "리더보드 전환",
+      "unknownBoard": "\"{board}\" 리더보드는 없습니다. 아래 중 하나를 선택해 주세요:"
+    },
+    "board": {
+      "listening": {
+        "name": "청취",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "노래 맞히기",
+        "unit": "{value}점"
+      }
+    },
+    "server": {
+      "name": "서버 통계 · 최근 {days}일",
+      "title": "{server} · 최근 {days}일",
+      "summary": "🎧 **{hours}시간** 청취 · 👥 청취자 **{listeners}명** · ▶️ **{plays}곡** 재생 · 📅 {days}일 중 **{active}일** 활동",
+      "summaryPlays": "▶️ **{plays}곡** 재생",
+      "noListening": "사람들이 이곳의 음성 채널에서 Bypass로 음악을 들으면 청취 시간, 청취자, 가장 붐비는 시간대가 표시됩니다.",
+      "listeners": "최다 청취자",
+      "songs": "최다 재생 곡",
+      "artists": "최다 재생 아티스트",
+      "busiest": "가장 붐비는 때",
+      "busiestDay": "요일: {day} · {hours}시간",
+      "busiestHour": "시간대: {time} 무렵 (내 시간 기준)",
+      "channels": "음성 채널",
+      "hours": "{hours}시간",
+      "plays": "{plays}회",
+      "empty": "최근 {days}일 동안 이곳에서 재생된 곡이 없습니다. /play로 노래를 시작해 보세요.",
+      "footer": "청취 시간, 청취자, 채널은 Bypass 음성 채널에서의 분 단위로 집계하며, 곡과 아티스트는 재생 기록에서 가져옵니다."
+    },
+    "match": {
+      "description": "이 서버에서의 청취를 바탕으로 다른 멤버와 음악 취향이 얼마나 비슷한지 보여줍니다",
+      "optionMember": "비교할 멤버",
+      "bot": "봇에게는 비교할 음악 취향이 없습니다.",
+      "self": "다른 멤버를 선택해 주세요. 자기 자신과는 100% 일치합니다.",
+      "score": "{score}% 일치",
+      "breakdown": "공통 아티스트: 청취의 **{artists}%** · 공통 장르: **{genres}%**",
+      "breakdownArtists": "공통 아티스트: 청취의 **{artists}%**",
+      "sharedArtists": "둘 다 듣는 아티스트",
+      "sharedGenres": "공통 장르",
+      "sharedSongs": "둘 다 신청한 곡",
+      "noShared": "아직 공통 아티스트가 없습니다.",
+      "notEnough": "비교하기에는 최근 {days}일 동안 이 서버에서의 청취량이 부족합니다. 음성 채널에서 Bypass로 함께 들은 뒤 다시 시도해 주세요.",
+      "shortMember": "{user}은(는) 약 {minutes}분 더 들어야 합니다",
+      "footer": "이 서버의 최근 {days}일 기준: 아티스트별 청취 분 수와 각자 신청한 곡을 합산합니다. 점수 = 아티스트 및 장르 겹침의 평균.",
+      "verdict": {
+        "none": "완전히 다른 행성이네요. 플레이리스트를 바꿔 보면 어떨까요?",
+        "low": "약간의 교차점이 있습니다. 정반대 취향이 최고의 큐를 만들기도 하죠.",
+        "some": "공통점이 조금 있어요: 로드트립에서 오디오 케이블을 나눠 쓸 정도는 돼요.",
+        "good": "괜찮은 궁합이에요: 싸우지 않고 같은 큐를 공유할 수 있겠어요.",
+        "great": "훌륭한 궁합이에요: 둘이서 다음 리스닝 파티를 열어 보세요.",
+        "twins": "음악 쌍둥이네요. 혹시 같은 계정 아니에요?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "나눔 진행: 멤버가 버튼으로 참여하고, 당첨자는 공정하게 뽑혀요",
+    "startDescription": "상품, 기간, 참여 조건(선택)을 정해 나눔을 시작해요",
+    "endDescription": "진행 중인 나눔을 지금 끝내고 당첨자를 뽑아요",
+    "rerollDescription": "끝난 나눔의 당첨자를 새로 뽑아요",
+    "deleteDescription": "나눔과 그 카드를 삭제해요",
+    "listDescription": "이 서버에서 진행 중인 나눔을 보여줘요",
+    "option": {
+      "prize": "당첨자가 받을 상품",
+      "duration": "진행 기간: 30m, 2h, 1d, 1d12h (1분부터 30일까지)",
+      "winners": "뽑을 당첨자 수 (기본값 1)",
+      "channel": "올릴 채널 (기본값: 이 채널)",
+      "requiredRole": "이 역할을 가진 멤버만 참여할 수 있어요",
+      "accountAge": "참여에 필요한 최소 디스코드 계정 나이(일)",
+      "boosterEntries": "서버 부스터에게 주는 추가 응모권",
+      "giveaway": "나눔 (하나를 고르거나 메시지 링크를 붙여넣으세요)",
+      "rerollWinners": "새로 뽑을 당첨자 수 (기본값 1)"
+    },
+    "badDuration": "**{input}**을(를) 기간으로 읽을 수 없어요. 30m, 2h, 1d 또는 1d12h처럼 입력해 주세요 (1분부터 30일까지).",
+    "badChannel": "나눔을 올릴 텍스트 채널을 골라 주세요.",
+    "postFailed": "그 채널에 나눔을 올릴 수 없었어요. 제가 채널을 볼 수 있고 메시지를 보낼 수 있는지 확인해 주세요.",
+    "started": "{prize} 나눔이 시작됐어요: {channel}. 종료 시간은 {time}이에요.",
+    "notFound": "이 서버에서 그 나눔을 찾을 수 없었어요.",
+    "alreadyEnded": "그 나눔은 이미 끝났어요.",
+    "stillRunning": "그 나눔은 아직 진행 중이에요. 먼저 {command}로 끝내 주세요.",
+    "endedNow": "{prize} 나눔을 끝내고 당첨자를 뽑았어요.",
+    "rerolledNow": "{prize} 당첨자를 다시 뽑았어요. 새 당첨자는 카드 아래에 발표돼요.",
+    "deleted": "{prize} 나눔을 삭제했어요.",
+    "card": {
+      "ends": "{relative} 종료 ({date})",
+      "ended": "{relative} 종료됨",
+      "host": "주최: {user}",
+      "winnerCount": "당첨자: {count}명",
+      "entrants": "참여자: {count}명",
+      "requirements": "참여 조건",
+      "requiredRole": "{role} 역할 보유",
+      "accountAge": "디스코드 계정이 최소 {days}일 이상이어야 함",
+      "boosterBonus": "서버 부스터는 응모권 {bonus}장을 추가로 받아요",
+      "winners": "당첨자: {users}",
+      "rerolled": "재추첨: {users}",
+      "noWinners": "유효한 참여자가 없어서 당첨자가 없어요.",
+      "enter": "참여",
+      "leave": "참여 취소"
+    },
+    "announce": {
+      "winners": "축하해요 {users}! {prize}에 당첨됐어요.",
+      "rerolled": "{prize} 새 추첨 결과: 축하해요 {users}!",
+      "noWinners": "{prize}의 당첨자가 없어요: 유효한 참여자가 없었어요.",
+      "noneLeft": "{prize}을(를) 더 뽑을 사람이 없어요: 유효한 참여자가 모두 이미 당첨됐어요."
+    },
+    "enter": {
+      "joined": "참여 완료! 행운을 빌어요.",
+      "joinedBonus": "서버 부스트 덕분에 응모권 {entries}장으로 참여했어요. 행운을 빌어요!",
+      "already": "이미 이 나눔에 참여하고 있어요.",
+      "left": "나눔 참여를 취소했어요.",
+      "notIn": "이 나눔에 참여하고 있지 않았어요.",
+      "over": "이 나눔은 끝났어요.",
+      "bot": "봇은 나눔에 참여할 수 없어요.",
+      "needsRole": "이 나눔에 참여하려면 {role} 역할이 필요해요.",
+      "accountTooNew": "참여하려면 디스코드 계정이 최소 {days}일 이상이어야 해요 (현재 계정은 {age}일이에요)."
+    },
+    "list": {
+      "title": "진행 중인 나눔",
+      "empty": "이 서버에서 진행 중인 나눔이 없어요. {command}로 시작해 보세요.",
+      "row": "종료 {time} · 참여자: {count}명 · 당첨자: {winners}명"
+    },
+    "autocomplete": {
+      "running": "{time} 후 종료",
+      "ended": "종료됨"
+    }
+  },
+  "tickets": {
+    "description": "스태프와 비공개 티켓을 열거나, 이 채널의 티켓을 관리해요",
+    "openDescription": "서버 스태프와 비공개 티켓을 열어요",
+    "closeDescription": "이 채널의 티켓을 닫아요",
+    "reopenDescription": "이 채널의 닫힌 티켓을 다시 열어요 (스태프)",
+    "claimDescription": "이 채널의 티켓을 맡아요 (스태프)",
+    "addDescription": "이 채널의 티켓에 멤버를 추가해요 (스태프)",
+    "removeDescription": "이 채널의 티켓에서 멤버를 제거해요 (스태프)",
+    "renameDescription": "이 채널의 티켓 이름을 바꿔요 (스태프)",
+    "setupDescription": "티켓을 설정해요: 스태프 역할, 로그 채널, 스레드 또는 채널, 열 수 있는 개수",
+    "panelDescription": "멤버가 티켓을 여는 패널을 올려요",
+    "reasonDescription": "멤버가 티켓을 열 때 고르는 사유를 추가하거나 제거해요",
+    "option": {
+      "reason": "문의 내용",
+      "closeReason": "닫는 이유 (티켓과 로그에 표시됨)",
+      "addMember": "추가할 멤버",
+      "removeMember": "제거할 멤버",
+      "name": "새 이름",
+      "staffRole": "티켓을 처리하는 역할",
+      "logChannel": "열림, 맡음, 닫힘 티켓 기록을 보관할 채널",
+      "mode": "패널 아래의 비공개 스레드(기본값) 또는 비공개 채널",
+      "category": "채널 모드: 티켓 채널을 넣을 카테고리",
+      "maxOpen": "멤버가 동시에 열 수 있는 티켓 수 (기본값 1)",
+      "panelChannel": "패널을 올릴 채널",
+      "panelTitle": "패널 제목",
+      "panelMessage": "패널 본문",
+      "reasonAction": "추가 또는 제거",
+      "reasonLabel": "멤버에게 보이는 사유 이름",
+      "reasonDescription": "메뉴에서 이름 아래에 보이는 짧은 설명"
+    },
+    "mode": {
+      "thread": "비공개 스레드",
+      "channel": "비공개 채널"
+    },
+    "reasonAction": {
+      "add": "추가",
+      "remove": "제거"
+    },
+    "managersOnly": "서버 관리 권한이 있는 멤버만 티켓을 설정할 수 있어요.",
+    "notSetUp": "이 서버에는 아직 티켓이 설정되지 않았어요. 서버 관리자가 {command} 명령어로 설정할 수 있어요.",
+    "noPanel": "티켓은 패널 아래의 스레드로 열리는데, 아직 패널이 없어요. 서버 관리자가 {command} 명령어로 패널을 올릴 수 있어요.",
+    "panelNeedsText": "티켓은 패널 아래의 비공개 스레드로 열리기 때문에, 일반 텍스트 채널이 필요해요.",
+    "panelFailed": "그곳에 패널을 올리지 못했어요. 제가 해당 채널을 보고 메시지를 보낼 수 있는지 확인해 주세요.",
+    "panelPosted": "패널이 올라갔어요: {link}",
+    "setup": {
+      "title": "티켓 설정이 완료됐어요",
+      "staff": "스태프: {role}",
+      "managersOnly": "서버 관리 권한이 있는 멤버",
+      "mode": "티켓 열림 방식: {mode}",
+      "category": "카테고리: {category}",
+      "log": "로그 채널: {channel}",
+      "none": "없음",
+      "maxOpen": "멤버당 열 수 있는 티켓 수: {count}",
+      "noTranscript": "로그는 각 티켓을 누가 열고, 맡고, 닫았는지와 그 시각을 정리한 기록이에요. 대화 내용 기록(트랜스크립트)은 아니에요. 메시지 내용은 읽을 수 없어요.",
+      "notMentionable": "{role} 역할은 멘션할 수 없어서, 이 역할의 멤버들은 티켓 스레드에 자동으로 추가되지 않아요. 역할을 멘션 가능하게 바꾸거나, 저에게 '모든 역할 멘션' 권한을 주세요. 스레드 관리 권한이 있는 멤버는 어차피 모든 티켓을 볼 수 있어요.",
+      "next": "다음 단계: {command} 명령어로 멤버들이 티켓을 열 패널을 올려 주세요.",
+      "panelLive": "패널이 이미 올라가 있고 이 설정을 사용하고 있어요. {command} 명령어로 패널에 사유를 추가할 수 있어요."
+    },
+    "reasons": {
+      "added": "사유 **{label}**을(를) 추가했어요. 현재 사유:",
+      "removed": "사유 **{label}**을(를) 제거했어요. 현재 사유:",
+      "noneLeft": "없음: 패널에 '열기' 버튼 하나만 표시돼요.",
+      "empty": "사유에는 이름이 필요해요.",
+      "duplicate": "이미 **{label}**이라는 사유가 있어요.",
+      "limit": "패널에는 사유를 최대 25개까지 넣을 수 있어요. **{label}**을(를) 추가하려면 먼저 하나를 제거해 주세요.",
+      "notFound": "**{label}**이라는 사유는 없어요."
+    },
+    "alreadyOpen": "이미 열린 티켓이 있어요: {channel}. 한 번에 {count}개까지 열 수 있어요.",
+    "openFailed": "티켓을 열지 못했어요. 서버 스태프에게 알려 주세요.",
+    "opened": "티켓이 열렸어요: {channel}",
+    "notATicket": "이 채널은 티켓이 아니에요. {command} 명령어로 티켓을 열어 주세요.",
+    "gone": "그 티켓을 더 이상 찾을 수 없어요.",
+    "closeNotAllowed": "이 티켓을 연 멤버나 스태프만 닫을 수 있어요.",
+    "staffOnly": "티켓 스태프만 할 수 있는 작업이에요.",
+    "alreadyClosed": "이 티켓은 이미 닫혀 있어요.",
+    "alreadyOpenState": "이 티켓은 이미 열려 있어요.",
+    "reopened": "{user}님이 다시 열었어요.",
+    "alreadyClaimed": "{user}님이 이미 이 티켓을 맡았어요.",
+    "claimRace": "방금 누군가 이 티켓을 맡았어요.",
+    "claimed": "{user}님이 이 티켓을 맡아서 도와드릴 거예요.",
+    "deleting": "티켓 {number} 삭제 중…",
+    "member": {
+      "bot": "봇은 티켓에 추가할 수 없어요.",
+      "opener": "티켓을 연 멤버는 이 티켓에서 제거할 수 없어요.",
+      "failed": "이 티켓의 멤버를 변경하지 못했어요. 이 티켓에서 제 권한을 확인해 주세요.",
+      "added": "{by}님이 {user}님을 추가했어요.",
+      "removed": "{by}님이 {user}님을 제거했어요."
+    },
+    "rename": {
+      "invalid": "사용할 수 있는 글자가 없는 이름이에요. 글자나 숫자를 입력해 보세요.",
+      "wait": "디스코드는 10분에 이름 변경을 두 번까지만 허용해요. {time} 이후에 이 티켓 이름을 다시 바꿀 수 있어요.",
+      "failed": "이 티켓의 이름을 바꾸지 못했어요.",
+      "done": "**{name}**(으)로 이름을 바꿨어요."
+    },
+    "panel": {
+      "defaultTitle": "도움이 필요하신가요?",
+      "defaultText": "티켓을 열면 스태프와 비공개로 대화할 수 있어요. 본인과 스태프만 볼 수 있어요.",
+      "pick": "어떤 도움이 필요하신가요?",
+      "open": "티켓 열기"
+    },
+    "welcome": {
+      "title": "티켓 {number}",
+      "openedBy": "{time}에 {user}님이 열었어요",
+      "reason": "사유: {reason}",
+      "staffSoon": "{staff}님이 곧 도와드릴 거예요. 여기에 필요한 내용을 알려 주세요.",
+      "staffSoonNoRole": "스태프가 곧 도와드릴 거예요. 여기에 필요한 내용을 알려 주세요.",
+      "claimedBy": "{user}님이 맡았어요"
+    },
+    "button": {
+      "close": "닫기",
+      "claim": "맡기",
+      "reopen": "다시 열기",
+      "delete": "삭제"
+    },
+    "closed": {
+      "title": "티켓 {number}이(가) 닫혔어요",
+      "by": "{time}에 {user}님이 닫았어요",
+      "reason": "사유: {reason}",
+      "hint": "스태프는 다시 열거나 완전히 삭제할 수 있어요."
+    },
+    "closeModal": {
+      "title": "이 티켓 닫기",
+      "label": "사유 (선택)",
+      "placeholder": "해결됨, 응답 없음, 중복 등…"
+    },
+    "log": {
+      "opened": "{user}님이 열었어요",
+      "claimed": "{user}님이 맡았어요",
+      "closed": "{user}님이 닫았어요",
+      "reopened": "{user}님이 다시 열었어요",
+      "renamed": "{user}님이 이름을 바꿨어요",
+      "added": "{user}님이 멤버를 추가했어요",
+      "removed": "{user}님이 멤버를 제거했어요",
+      "deleted": "{user}님이 삭제했어요",
+      "opener": "{user}님이 열었어요"
+    }
+  },
+  "starboard": {
+    "description": "서버에서 별을 받은 최고의 메시지를 멤버들의 투표로 다시 올려요",
+    "setupDescription": "스타보드를 설정해요: 채널, 이모지, 필요한 별 개수",
+    "ignoreDescription": "이 채널에서는 별을 세지 않아요",
+    "unignoreDescription": "이 채널에서 별을 다시 세요",
+    "settingsDescription": "스타보드의 설정을 보여줘요",
+    "disableDescription": "스타보드를 끌게요 (설정은 유지돼요)",
+    "option": {
+      "channel": "별을 받은 메시지를 다시 올릴 채널",
+      "emoji": "별로 취급할 이모지 (기본값 ⭐)",
+      "threshold": "보드에 오르기 위해 필요한 별 개수 (기본값 3)",
+      "selfStar": "작성자가 자신의 메시지에 별을 줄 수 있게 할지 (기본값: 아니요)",
+      "nsfw": "나이 제한 메시지를 다시 올릴지 여부, 나이 제한 보드에만 올라감 (기본값: 아니요)",
+      "removeBelow": "기준 개수 아래로 떨어지면 보드에서 게시물 내리기 (기본값: 예)",
+      "ignoreChannel": "별 개수를 세지 않을 채널",
+      "unignoreChannel": "다시 별 개수를 셀 채널"
+    },
+    "badEmoji": "**{input}**은(는) 제가 사용할 수 없는 이모지예요. ⭐ 같은 기본 이모지나 이 서버의 커스텀 이모지를 골라 주세요.",
+    "setupDone": "스타보드가 켜졌어요: 메시지에 {emoji} {threshold}개가 달리면 {channel}에 다시 올라가요.",
+    "nsfwNeedsRestrictedBoard": "나이 제한 채널의 메시지는 {channel}도 나이 제한으로 설정되어 있어야만 다시 올라가요.",
+    "ignored": "{channel}의 별은 더 이상 세지 않아요.",
+    "unignored": "{channel}의 별을 다시 세요.",
+    "notSetUp": "스타보드가 설정되어 있지 않아요. 시작하려면 {command}를 실행하세요.",
+    "disabled": "스타보드가 꺼져 있어요. 설정은 그대로 남아 있고, {command}로 다시 켤 수 있어요.",
+    "jump": "메시지로 이동",
+    "card": {
+      "title": "스타보드",
+      "on": "켜짐",
+      "off": "꺼짐",
+      "channel": "보드: {channel}",
+      "noChannel": "보드: 설정 안 됨",
+      "threshold": "{emoji} {threshold}개가 달리면 메시지가 보드에 올라가요",
+      "selfStarOn": "작성자 본인의 별도 세어져요",
+      "selfStarOff": "작성자 본인의 별은 세지 않아요",
+      "nsfwOn": "나이 제한 채널의 메시지도 다시 올라가며, 나이 제한 보드에만 올라가요",
+      "nsfwOff": "나이 제한 채널의 메시지는 절대 다시 올라가지 않아요",
+      "removeBelowOn": "기준 개수 아래로 떨어지면 게시물이 보드에서 내려가요",
+      "removeBelowOff": "한 번 올라간 게시물은 보드에 계속 남아 있어요",
+      "ignored": "제외된 채널: {channels}",
+      "ignoredNone": "제외된 채널: 없음",
+      "footer": "Bypass는 별표를 받은 메시지를 있는 그대로 전달하므로, 사람들이 쓴 내용을 읽을 필요가 없어요."
+    }
+  },
+  "invites": {
+    "description": "멤버들의 초대 링크가 몇 번 사용됐는지 확인해요",
+    "viewDescription": "멤버의 초대가 사용된 횟수와 초대 코드를 보여줘요",
+    "topDescription": "이 서버에서 초대가 가장 많이 사용된 멤버들을 보여줘요",
+    "trackingDescription": "초대 추적을 켜거나 꺼요 (서버 관리)",
+    "resetDescription": "한 멤버 또는 모든 멤버의 초대 횟수를 초기화해요 (서버 관리)",
+    "option": {
+      "member": "누구의 초대를 보여줄지 (기본값: 나)",
+      "enabled": "켜면 지금부터 세고, 끄면 멈춰요 (기존 기록은 유지돼요)",
+      "resetMember": "누구의 횟수를 초기화할지 (비워 두면 모든 멤버를 초기화해요)"
+    },
+    "honesty": "멤버별로 초대 링크가 몇 번 사용됐는지 세요. Bypass는 누가 들어왔는지, 그리고 그 사람이 남아 있는지는 알 수 없어요.",
+    "managersOnly": "서버 관리 권한이 있는 멤버만 초대 추적을 바꿀 수 있어요.",
+    "needsManageServer": "Discord는 서버 관리 권한이 있는 봇에게만 서버의 초대 목록과 사용 횟수를 보여줘요.",
+    "listFailed": "이 서버의 초대 목록을 불러오지 못했어요. 제가 서버 관리 권한을 가지고 있는지 확인한 뒤 다시 시도해 주세요.",
+    "trackingOn": "초대 추적이 켜졌어요. 초대 {count}개를 확인했고, 이제부터 이 초대들과 새로 만드는 초대가 사용될 때마다 초대를 만든 사람에게 집계돼요.",
+    "trackingAlreadyOn": "초대 추적이 이미 켜져 있어요.",
+    "trackingOff": "초대 추적이 꺼졌어요. 지금까지의 기록은 유지돼요.",
+    "trackingOffHint": "이 서버에서는 초대 추적이 꺼져 있어요. 운영진은 {command}로 켤 수 있어요.",
+    "resetOne": "{user}님의 초대 횟수를 초기화했어요.",
+    "resetAll": "이 서버 모든 멤버({count}명)의 초대 횟수를 초기화했어요.",
+    "view": {
+      "title": "{user}님의 초대",
+      "total": "초대가 **{uses}**번 사용됐어요 · 순위 #{rank}",
+      "none": "아직 집계된 초대 사용 기록이 없어요.",
+      "codes": "초대 코드",
+      "codeUses": "{uses}번 사용됨",
+      "expires": "{time}에 만료"
+    },
+    "top": {
+      "title": "초대 순위",
+      "empty": "아직 집계된 초대 사용 기록이 없어요. 운영진은 {command}로 추적을 켤 수 있어요."
+    },
+    "board": {
+      "name": "초대",
+      "unit": "초대 {value}회 사용"
+    }
+  },
+  "rooms": {
+    "description": "나만의 임시 음성방: 이름, 인원 제한, 잠금, 숨김, 허용, 강퇴, 권한 넘기기",
+    "nameDescription": "방 이름을 바꿔요 (10분에 2번까지)",
+    "limitDescription": "방에 들어올 수 있는 인원을 정해요 (0 = 제한 없음)",
+    "lockDescription": "방을 잠가요: 나와 허용한 멤버만 들어올 수 있어요",
+    "unlockDescription": "방 잠금을 풀어서 누구나 들어올 수 있게 해요",
+    "hideDescription": "나와 허용한 멤버를 제외하고 방을 숨겨요",
+    "unhideDescription": "방을 다시 보이게 해요",
+    "permitDescription": "방이 잠기거나 숨겨져 있어도 멤버가 보고 들어올 수 있게 해요",
+    "kickDescription": "멤버를 방에서 내보내고 다시 들어오지 못하게 해요",
+    "transferDescription": "방의 주인 자리를 방 안에 있는 사람에게 넘겨요",
+    "claimDescription": "방 주인이 나간 뒤, 내가 있는 방의 주인이 돼요",
+    "setupDescription": "\"방 만들기 참여\" 기능을 설정해요: 방을 만드는 음성 채널 지정",
+    "disableDescription": "\"방 만들기 참여\" 기능을 꺼요 (이미 열린 방은 비워질 때까지 유지돼요)",
+    "option": {
+      "name": "새 이름 ({user} = 내 이름)",
+      "limit": "들어올 수 있는 인원 수, 제한 없으려면 0",
+      "permitMember": "들어오도록 허용할 사람",
+      "kickMember": "내보낼 사람",
+      "transferMember": "새 주인 (방 안에 있어야 해요)",
+      "hub": "멤버가 들어가면 방을 받는 음성 채널",
+      "category": "방을 만들 카테고리 (기본값: 허브 채널의 카테고리)",
+      "template": "방 이름; {user}는 주인의 이름이에요",
+      "defaultLimit": "새 방의 인원 제한, 없으면 0"
+    },
+    "defaultName": "{user}의 방",
+    "fallbackName": "음성방",
+    "updateFailed": "Discord가 이 변경을 받아들이지 않았어요. 잠시 후 다시 시도해 주세요.",
+    "notARoom": "그 음성 채널은 임시 방이 아니에요.",
+    "notInVoice": "먼저 방에 들어가 주세요: /room은 내가 들어가 있는 음성 채널에서 작동해요.",
+    "notAMember": "그 사람은 이 서버에 없어요.",
+    "ownerOnly": "방의 주인인 {owner}만 이 작업을 할 수 있어요.",
+    "locked": "방이 잠겼어요: 나와 허용한 멤버만 들어올 수 있어요.",
+    "unlocked": "방 잠금이 풀렸어요: 방이 보이는 사람은 누구나 들어올 수 있어요.",
+    "hidden": "방을 숨겼어요: 나와 허용한 멤버만 볼 수 있어요.",
+    "shown": "방이 다시 보이게 됐어요.",
+    "claim": {
+      "alreadyOwner": "이 방은 이미 내 방이에요.",
+      "notInRoom": "방의 주인이 되려면 먼저 방에 들어가 주세요.",
+      "ownerPresent": "{owner}님이 아직 계셔서 이 방은 그대로 주인의 방이에요.",
+      "done": "이제 이 방은 당신의 방이에요."
+    },
+    "transfer": {
+      "self": "이미 당신의 방이에요.",
+      "bot": "봇은 방을 소유할 수 없어요.",
+      "notInRoom": "{user}님이 방을 넘겨받으려면 먼저 방에 들어와 있어야 해요.",
+      "done": "이제 {user}님이 방의 주인이에요. 당신도 계속 들어올 수 있어요."
+    },
+    "permit": {
+      "self": "당신이 이 방의 주인이라 언제든 들어갈 수 있어요.",
+      "done": "이제 {user}님이 당신의 방을 보고 들어올 수 있어요."
+    },
+    "kick": {
+      "self": "자신의 방에서 자신을 내보낼 수는 없어요.",
+      "me": "제가 방을 계속 유지하고 있어서 저 자신을 내보낼 수는 없어요.",
+      "done": "{user}님을 방에서 내보냈어요. 다시 들어올 수 없어요."
+    },
+    "name": {
+      "empty": "멘션을 빼고 나면 이름이 비어 버려요. 다른 이름을 골라 주세요.",
+      "wait": "디스코드에서는 10분에 2번까지만 이름을 바꿀 수 있어요. {time}에 다시 바꿀 수 있어요.",
+      "done": "방 이름을 {name}(으)로 바꿨어요."
+    },
+    "limit": {
+      "done": "이제 방에 최대 {limit}명까지 들어갈 수 있어요.",
+      "none": "이제 방에 인원 제한이 없어요."
+    },
+    "setup": {
+      "title": "만들어서 참여 기능이 켜져 있어요",
+      "hub": "{hub}에 들어가면 나만의 음성 방이 생겨요. 모두 나가면 방은 삭제돼요.",
+      "category": "방이 만들어지는 곳: {category}",
+      "noCategory": "카테고리 없음",
+      "name": "이름: {template}",
+      "limit": "인원 제한: {limit}",
+      "noLimit": "인원 제한: 없음",
+      "footer": "주인은 {command} 및 다른 /room 명령어, 또는 방 채팅의 버튼으로 방을 관리할 수 있어요.",
+      "needsManage": "채널 관리 권한이 있는 멤버만 만들어서 참여 기능을 설정할 수 있어요."
+    },
+    "disabled": "만들어서 참여 기능이 꺼져 있어요. 지금 열린 방은 비워질 때까지 유지돼요.",
+    "notSetUp": "이곳에는 만들어서 참여 기능이 설정되어 있지 않아요. {command}로 시작해 주세요.",
+    "card": {
+      "title": "{user}님, 이 방은 당신의 방이에요",
+      "help": "버튼으로 방을 잠그거나 숨기거나 사람들을 들일 수 있어요. 또는 {command} 및 다른 /room 명령어를 사용해 보세요.",
+      "footer": "모두 나가면 방은 삭제돼요. 당신이 나가면 방 안의 누군가가 방을 가져갈 수 있어요.",
+      "lock": "잠금",
+      "unlock": "잠금 해제",
+      "hide": "숨기기",
+      "show": "표시",
+      "claim": "가져오기"
+    }
+  },
+  "characters": {
+    "notFound": "여기에서 그 캐릭터는 찾을 수 없어요. /character list로 모든 캐릭터를 확인해 보세요.",
+    "gone": "그 캐릭터는 이제 여기에 없어요. /character list로 현재 캐릭터를 확인해 보세요.",
+    "builtin": {
+      "critic": "음악 덕후 평론가: 솔직한 평가와 숨은 명곡 소개",
+      "hype": "흥 폭발 DJ: 파티 분위기와 신나는 곡 추천",
+      "lofi": "공부와 늦은 밤을 위한 차분한 로파이 친구",
+      "trivia": "점수를 기록해 주는 음악 퀴즈 진행자",
+      "songwriter": "작사 파트너: 가사, 운율, 코드 도움",
+      "roadie": "투어 이야기와 장비 팁을 들려주는 냉소적인 로드 매니저",
+      "theory": "친절한 음악 이론 선생님"
+    },
+    "talk": {
+      "description": "이 채널에서 AI 캐릭터와 대화해요",
+      "characterOption": "대화할 상대 (/character list로 모두 확인)",
+      "messageOption": "하고 싶은 말",
+      "empty": "할 말을 입력해 주세요.",
+      "to": "{name}에게",
+      "replyButton": "답장",
+      "modalTitle": "{name}와(과) 대화하기",
+      "modalLabel": "메시지",
+      "modalPlaceholder": "{name}에게 할 말을 적어 주세요…"
+    },
+    "character": {
+      "description": "AI 캐릭터: 보기, 직접 만들기, 또는 나에 대한 기억 지우기",
+      "list": {
+        "description": "이 서버에서 대화할 수 있는 모든 캐릭터"
+      },
+      "info": {
+        "description": "캐릭터 소개"
+      },
+      "create": {
+        "description": "이 서버용 캐릭터 만들기 (서버 관리)"
+      },
+      "edit": {
+        "description": "이 서버의 캐릭터 수정 (서버 관리)"
+      },
+      "delete": {
+        "description": "이 서버의 캐릭터 삭제 (서버 관리)"
+      },
+      "forget": {
+        "description": "캐릭터 한 명 또는 모든 캐릭터가 나에 대해 기억하는 내용 지우기"
+      },
+      "characterOption": "캐릭터",
+      "customOption": "이 서버에서 만든 캐릭터 중 하나",
+      "forgetOption": "나를 잊어야 할 캐릭터 (비워 두면 모든 캐릭터)"
+    },
+    "list": {
+      "title": "AI 캐릭터",
+      "intro": "{talk}로 누구와든 대화할 수 있어요. 캐릭터는 최근 메시지를 30일 동안 기억해요.",
+      "builtin": "기본 제공",
+      "server": "이 서버의 캐릭터 ({count}/{limit})",
+      "noneYet": "아직 없어요. 관리자는 {create}로 만들 수 있어요.",
+      "footer": "{forget}로 캐릭터가 나에 대해 기억하는 내용을 지울 수 있어요. 캐릭터는 AI라서 틀릴 수 있어요."
+    },
+    "info": {
+      "personality": "성격",
+      "builtin": "기본 제공 캐릭터",
+      "custom": "{user}님이 이 서버를 위해 만든 캐릭터",
+      "talk": "{name}와(과) 대화하기"
+    },
+    "form": {
+      "createTitle": "새 캐릭터",
+      "editTitle": "{name} 수정",
+      "name": {
+        "label": "이름",
+        "description": "2~32자. 실제 인물이 아니어야 해요.",
+        "placeholder": "지기 스타더스트"
+      },
+      "description": {
+        "label": "짧은 설명",
+        "description": "캐릭터 목록에 보이는 한 줄 설명이에요.",
+        "placeholder": "신디사이저를 사랑하는 글램록 우주 여행자"
+      },
+      "persona": {
+        "label": "성격",
+        "description": "말투와 아는 것. 봇이 안전하게 대화하도록 관리돼요.",
+        "placeholder": "화성에서 온 70년대 글램록 스타처럼 말하고, 극적이지만 다정하며, 신디사이저 앨범을 추천해요…"
+      },
+      "emoji": {
+        "label": "이모지 (선택)",
+        "description": "기본 이모지 하나: 캐릭터의 아바타가 돼요.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "색상 (선택)",
+        "description": "카드에 쓸 16진수 코드예요.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "캐릭터가 저장되지 않았어요:",
+        "name": {
+          "length": "이름은 2~32자여야 해요.",
+          "characters": "이름에는 @ # : ` * _ ~ | < > 또는 \\ 를 사용할 수 없어요.",
+          "reserved": "예약된 이름이에요: Discord, Clyde, everyone, here, Bypass, system, admin, moderator는 포함할 수 없어요."
+        },
+        "emoji": {
+          "invalid": "이모지는 🎷처럼 표준 이모지 하나여야 해요 (서버 이모지는 아바타로 쓸 수 없어요)."
+        },
+        "color": {
+          "invalid": "색상은 #1db954처럼 16진수 코드여야 해요."
+        },
+        "description": {
+          "length": "짧은 설명은 3~100자여야 해요."
+        },
+        "persona": {
+          "length": "성격 설명은 20~1000자여야 해요."
+        }
+      }
+    },
+    "review": {
+      "real_person": "실제 인물은 캐릭터로 만들 수 없어요. 대신 독창적인 캐릭터를 설명해 주세요 (장르나 스타일은 괜찮아요).",
+      "sexual": "성적이거나 선정적인 캐릭터는 만들 수 없어요.",
+      "hate": "사람을 그들의 정체성으로 비하하는 캐릭터는 만들 수 없어요.",
+      "harassment": "사람을 모욕하거나 공격하도록 만든 캐릭터는 만들 수 없어요.",
+      "dangerous": "위험하거나 불법적인 일을 돕도록 만든 캐릭터는 만들 수 없어요.",
+      "unavailable": "지금은 캐릭터를 확인할 수 없어서 저장하지 않았어요. 몇 분 후에 다시 시도해 주세요."
+    },
+    "manage": {
+      "needManageServer": "서버 관리 권한이 있는 멤버만 캐릭터를 만들거나, 바꾸거나, 삭제할 수 있어요.",
+      "builtinLocked": "기본 캐릭터는 바꾸거나 삭제할 수 없어요. /character create로 직접 만들어 보세요.",
+      "limit": "이 서버는 캐릭터 {limit}개 한도에 도달했어요. 공간을 만들려면 하나를 삭제해 주세요.",
+      "taken": "{name} 이름의 캐릭터가 이미 있어요. 다른 이름을 골라 주세요.",
+      "missing": "그 캐릭터는 더 이상 여기에 없어요.",
+      "created": "{name} 준비 완료! /talk로 대화해 보세요.",
+      "updated": "{name}이(가) 업데이트됐어요.",
+      "deleteQuestion": "{name}을(를) 삭제할까요?",
+      "deleteDetail": "이 서버에서 나눈 모든 대화를 잊게 돼요. 되돌릴 수 없어요.",
+      "deleteConfirm": "삭제",
+      "deleteCancel": "유지하기",
+      "deleteCancelled": "유지했어요. 아무것도 삭제되지 않았어요.",
+      "deleted": "{name}이(가) 기억한 모든 내용과 함께 삭제됐어요."
+    },
+    "forget": {
+      "all": "완료: 이 서버의 캐릭터들이 더 이상 당신을 기억하지 않아요 (대화 {count}개 삭제됨).",
+      "one": "완료: {name}이(가) 더 이상 당신을 기억하지 않아요.",
+      "nothing": "{name}은(는) 당신에 대해 기억하는 것이 없었어요."
+    },
+    "safety": {
+      "refused": "그 부분은 도와드릴 수 없어요. 캐릭터는 안전하게 유지되며, 미성년자가 관련된 성적인 내용은 절대 다루지 않아요.",
+      "imageRefused": "그 이미지는 만들 수 없어요. 이미지는 전 연령이 볼 수 있도록 유지되며, 노출이나 성적인 내용은 없어요."
+    },
+    "quota": {
+      "what": {
+        "chat": "AI 캐릭터 메시지",
+        "image": "AI 이미지"
+      },
+      "busy": "아직 이전 요청을 처리하고 있어요. 한 번에 하나씩 부탁드려요.",
+      "slowdown": "한꺼번에 너무 많이 요청했어요. 1분만 기다렸다가 다시 시도해 주세요.",
+      "fleet": "Bypass가 오늘 만들 수 있는 AI 이미지를 모두 만들었어요. 협정 세계시 00:00에 다시 가능해져요.",
+      "member": "오늘 {limit}개의 {what}를 모두 사용했어요. 협정 세계시 00:00에 초기화돼요.",
+      "server": "이 서버가 오늘 {limit}개의 {what}를 모두 사용했어요. 협정 세계시 00:00에 초기화돼요."
+    },
+    "failure": {
+      "unconfigured": "이 봇에는 AI 캐릭터가 설정되어 있지 않아요.",
+      "busy": "AI가 지금 바빠요. 몇 분 후에 다시 시도해 주세요.",
+      "refused": "캐릭터가 그 질문에 답할 수 없었어요. 다르게 표현해 보세요.",
+      "failed": "AI에 문제가 생겼어요. 다시 시도해 주세요.",
+      "image": "이미지를 만들 수 없었어요. 다른 설명으로 시도하거나 몇 분 후에 다시 해 주세요."
+    },
+    "imagine": {
+      "description": "AI로 만들기: 이미지 또는 가사와 코드가 담긴 노래 아이디어",
+      "image": {
+        "description": "설명으로 이미지 만들기"
+      },
+      "song": {
+        "description": "노래 아이디어 쓰기: 제목, 가사, 코드 (텍스트만, 오디오 없음)"
+      },
+      "promptOption": "이미지를 설명해 주세요",
+      "songPromptOption": "노래의 주제: 이야기, 분위기, 순간",
+      "genreOption": "장르, 예: 인디 팝 또는 레게톤",
+      "styleOption": "아트 스타일",
+      "sizeOption": "이미지 비율 (기본: 정사각형)",
+      "styles": {
+        "album": "앨범 커버",
+        "poster": "공연 포스터",
+        "photo": "사진",
+        "illustration": "일러스트",
+        "anime": "애니메이션",
+        "pixel": "픽셀 아트",
+        "watercolor": "수채화",
+        "neon": "네온 신스웨이브"
+      },
+      "sizes": {
+        "square": "정사각형",
+        "portrait": "세로",
+        "landscape": "가로"
+      },
+      "unconfigured": "이 봇에는 이미지 생성이 설정되어 있지 않아요.",
+      "madeWithAi": "AI로 제작됨"
+    },
+    "song": {
+      "label": "노래 아이디어 · 텍스트만: 가사와 코드, 오디오 없음"
+    }
+  },
+  "economy": {
+    "unavailable": "지금은 경제 기능을 사용할 수 없어요. 1분 후에 다시 시도해 주세요.",
+    "busy": "작업하는 동안 무언가가 바뀌었어요. 다시 시도해 주세요.",
+    "notYours": "그 카드는 다른 사람의 것이에요. {command}로 자신의 카드를 열어 보세요.",
+    "levelUp": "경제 레벨 {level} 달성! 보상 {coins}",
+    "cmd": {
+      "daily": "매일 코인을 받으세요. 연속으로 받을수록 더 많이 줘요",
+      "fish": "낚싯줄을 던지세요: 물고기, 쓰레기, 섬유질. 좋은 낚싯대일수록 희귀한 물고기를 잡아요",
+      "hunt": "사냥을 떠나세요: 사냥감, 목재, 가죽. 좋은 활일수록 희귀한 사냥감을 찾아요",
+      "mine": "곡괭이를 휘두르세요: 광석, 보석, 돌. 좋은 곡괭이일수록 더 깊이 파요",
+      "craft": "모은 재료로 낚싯대, 활, 곡괭이, 소모품을 만드세요",
+      "quests": "일일 및 주간 퀘스트를 확인하세요. 일부는 Bypass와 함께 듣기에 관한 퀘스트예요",
+      "blackjack": "딜러와 블랙잭 한 판을 해서 코인을 걸어 보세요",
+      "duel": "멤버에게 코인을 걸고 주사위 대결을 신청하세요",
+      "rob": "멤버의 지갑에서 코인을 훔쳐 보세요 (금고는 안전해요)",
+      "roles": "이 서버의 역할 상점: 코인으로 역할을 구매하세요",
+      "eco": "나의 경제: 프로필, 아이템, 상점, 마켓, 시즌, 금고"
+    },
+    "eco": {
+      "profile": "나의 경제 프로필 또는 다른 멤버의 프로필",
+      "inventory": "나의 아이템, 도구, 포획물 또는 다른 멤버의 것",
+      "collection": "지금까지 잡은 모든 물고기, 동물, 광석",
+      "use": "소모품을 사용하거나 도구를 장착하세요",
+      "sell": "아이템을 상점에 팔고 코인을 받으세요",
+      "shop": "상점 둘러보기",
+      "buy": "상점에서 구매하세요",
+      "market": "모든 서버에서 다른 플레이어가 파는 아이템을 둘러보세요",
+      "list": "마켓에 아이템을 판매 등록하세요",
+      "listings": "내 시장 판매 목록과 최근 판매 내역",
+      "season": "이번 달 시즌: 내 등급과 보상",
+      "deposit": "지갑의 코인을 금고로 옮기세요. 아무도 털어갈 수 없어요",
+      "withdraw": "금고에서 코인을 꺼내세요"
+    },
+    "option": {
+      "user": "보여줄 사람 (기본값: 나)",
+      "useItem": "사용할 소모품 또는 도구",
+      "sellItem": "판매할 아이템",
+      "sellAmount": "수량 (기본값: 전부)",
+      "buyItem": "구매할 아이템",
+      "buyAmount": "수량 (기본값: 1)",
+      "marketItem": "이 아이템만 보기",
+      "listItem": "판매할 아이템",
+      "listQuantity": "판매할 수량",
+      "listPrice": "개당 가격 (코인)",
+      "depositAmount": "코인 수량 (기본값: 들어갈 만큼 전부)",
+      "withdrawAmount": "코인 수량 (기본값: 전부)",
+      "recipe": "제작할 아이템 (비워두면 제작법 책)",
+      "craftAmount": "제작 횟수 (기본값: 1)",
+      "bet": "걸 코인",
+      "opponent": "도전할 상대",
+      "stake": "각 플레이어가 거는 코인",
+      "victim": "털 대상",
+      "roleBuy": "구매할 역할",
+      "roleSell": "판매할 역할",
+      "rolePrice": "역할의 가격 (코인)",
+      "roleRemove": "상점에서 내릴 역할"
+    },
+    "nav": {
+      "profile": "프로필",
+      "inventory": "인벤토리",
+      "collection": "컬렉션",
+      "quests": "퀘스트",
+      "season": "시즌",
+      "recipes": "제작법",
+      "shop": "상점",
+      "daily": "일일 보상"
+    },
+    "rarity": {
+      "common": "일반",
+      "uncommon": "고급",
+      "rare": "희귀",
+      "epic": "영웅",
+      "legendary": "전설",
+      "mythic": "신화"
+    },
+    "item": {
+      "boot": "낡은 장화",
+      "tin_can": "양철 깡통",
+      "minnow": "피라미",
+      "sardine": "정어리",
+      "trout": "송어",
+      "salmon": "연어",
+      "pufferfish": "복어",
+      "tuna": "참치",
+      "octopus": "문어",
+      "swordfish": "황새치",
+      "shark": "상어",
+      "golden_koi": "황금 잉어",
+      "squirrel": "다람쥐",
+      "rabbit": "토끼",
+      "duck": "오리",
+      "boar": "멧돼지",
+      "deer": "사슴",
+      "fox": "여우",
+      "wolf": "늑대",
+      "bear": "곰",
+      "white_stag": "백색 수사슴",
+      "phoenix": "불사조",
+      "coal": "석탄",
+      "copper_ore": "구리 광석",
+      "iron_ore": "철광석",
+      "silver_ore": "은광석",
+      "gold_ore": "금광석",
+      "amethyst": "자수정",
+      "emerald": "에메랄드",
+      "sapphire": "사파이어",
+      "diamond": "다이아몬드",
+      "mythril": "미스릴",
+      "fiber": "섬유",
+      "wood": "나무",
+      "leather": "가죽",
+      "stone": "돌",
+      "bait": "미끼",
+      "luck_charm": "행운의 부적",
+      "energy_drink": "에너지 드링크",
+      "repair_kit": "수리 키트",
+      "chest": "보물 상자",
+      "rod_wood": "나무 낚싯대",
+      "rod_copper": "구리 낚싯대",
+      "rod_iron": "철 낚싯대",
+      "rod_gold": "황금 낚싯대",
+      "rod_mythril": "미스릴 낚싯대",
+      "bow_wood": "나무 활",
+      "bow_copper": "구리 활",
+      "bow_iron": "철 활",
+      "bow_gold": "황금 활",
+      "bow_mythril": "미스릴 활",
+      "pickaxe_wood": "나무 곡괭이",
+      "pickaxe_copper": "구리 곡괭이",
+      "pickaxe_iron": "철 곡괭이",
+      "pickaxe_gold": "황금 곡괭이",
+      "pickaxe_mythril": "미스릴 곡괭이"
+    },
+    "activity": {
+      "fish": {
+        "title": "낚시",
+        "again": "다시 낚시하기",
+        "caught": "{item}을(를) 낚았어요!",
+        "miss": "뭔가 낚싯줄을 당겼지만… 그냥 도망갔어요.",
+        "cooldown": "낚싯줄이 아직 마르고 있어요. {time}에 다시 낚시하세요."
+      },
+      "hunt": {
+        "title": "사냥",
+        "again": "다시 사냥하기",
+        "caught": "{item}을(를) 잡아 왔어요!",
+        "miss": "한참 흔적을 쫓았지만, 나무숲 사이로 사라졌어요.",
+        "cooldown": "아직 숨을 고르는 중이에요. {time}에 다시 사냥하세요."
+      },
+      "mine": {
+        "title": "채굴",
+        "again": "다시 채굴하기",
+        "caught": "{item}을(를) 캐냈어요!",
+        "miss": "이 굴에는 먼지밖에 없네요.",
+        "cooldown": "팔이 좀 쉬어야 해요. {time}에 다시 채굴하세요."
+      },
+      "junk": "{item}을(를) 건져 올렸어요. 그래도 강이 조금 깨끗해졌네요.",
+      "worth": "가치 {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "컬렉션에 새로 등록됐어요!",
+      "nextAt": "{time}에 다시 할 수 있어요",
+      "sell": "{coins}에 판매",
+      "luckLeft": "남은 행운 충전: {count}",
+      "baitLeft": "남은 미끼: {count}",
+      "noTool": "도구가 없어요: 희귀한 물건은 도구가 필요해요. {shop}에서 {tool}을(를) 사거나 {craft}해 보세요.",
+      "broke": "{tool}이(가) 부서졌어요! {shop}에서 새로 사거나 {craft}해 보세요.",
+      "brokeReplaced": "{tool}이(가) 부서졌어요! {next}을(를) 꺼내 들었어요."
+    },
+    "daily": {
+      "title": "일일 보상",
+      "got": "{coins}을(를) 받았어요!",
+      "streak": "연속 일수: {streak}일 (최고 {best}일)",
+      "premium": "프리미엄 보너스 포함: {coins}",
+      "chest": "7일 연속 달성: 보물 상자 획득! {command}로 열어 보세요.",
+      "streakLost": "하루를 놓쳐서 연속 기록이 다시 시작됐어요.",
+      "next": "다음 일일 보상 {time}",
+      "claimed": "오늘의 일일 보상은 이미 받았어요. 다음 보상은 {time}에 열려요."
+    },
+    "profile": {
+      "title": "{name}의 경제",
+      "level": "레벨 {level}",
+      "wallet": "지갑",
+      "vault": "금고",
+      "net": "순자산",
+      "rank": "이 서버에서 #{rank} 부자",
+      "streak": "일일 연속 {streak}일 (최고 {best}일)",
+      "dailyReady": "일일 보상 준비 완료: {command}",
+      "dailyNext": "다음 일일 보상 {time}",
+      "season": "시즌: {tier} · {points}점",
+      "collection": "컬렉션: {found}/{total}",
+      "bot": "봇은 경제 시스템을 즐기지 않아요.",
+      "none": "{user}님은 아직 경제 시스템을 시작하지 않았어요. {command}로 시작해 보세요."
+    },
+    "inventory": {
+      "title": "{name}의 인벤토리",
+      "empty": "아직 아무것도 없어요. {fish}, {hunt} 또는 {mine}을(를) 해 보세요.",
+      "sellBulk": "물고기 & 사냥감 판매 ({coins})",
+      "hint": "{use}로 사용하거나 장착하고, {sell}로 판매하세요. 물고기 & 사냥감을 판매해도 광석, 보석, 전설 낚획물은 남아요.",
+      "group": {
+        "consumables": "소모품",
+        "tools": "여분 도구",
+        "fish": "물고기",
+        "hunt": "사냥감",
+        "mine": "광석 & 보석",
+        "materials": "재료"
+      }
+    },
+    "collection": {
+      "title": "{name}의 컬렉션",
+      "summary": "{total}개 중 {found}개 발견",
+      "unknown": "아직 발견하지 못함"
+    },
+    "vault": {
+      "title": "금고",
+      "safe": "금고 속 코인은 강탈당하지 않아요. 레벨을 올리거나 상점에서 확장을 구매하면 더 많이 보관할 수 있어요.",
+      "deposit": {
+        "done": "금고에 {coins}을(를) 넣었어요.",
+        "empty": "지갑이 비어 있어요.",
+        "full": "금고가 가득 찼어요. 레벨을 올리거나 {command}에서 확장을 구매하세요."
+      },
+      "withdraw": {
+        "done": "금고에서 {coins}을(를) 꺼냈어요.",
+        "empty": "금고가 비어 있어요.",
+        "full": "금고가 비어 있어요."
+      }
+    },
+    "shop": {
+      "title": "상점",
+      "vault": "금고 확장",
+      "vaultInfo": "금고에 {coins}을(를) 더 보관할 공간이 생겨요. 확장할수록 가격이 올라가요.",
+      "toolInfo": "{emoji} 1단계 도구, 사용 횟수 {uses}회. 더 좋은 도구는 제작해야 해요.",
+      "footer": "{buy}로 구매하거나 메뉴를 이용하세요 · {sell}로 판매 · 다른 플레이어의 물건은 {market}에서 확인하세요. 코인은 현금 가치가 없으며 구매할 수 없어요.",
+      "pick": "하나 구매…",
+      "price": "{coins} 코인",
+      "bought": "{coins}에 {item}을(를) 구매했어요.",
+      "vaultNow": "이제 금고에 {coins}이(가) 보관돼요.",
+      "funds": "{coins}이(가) 필요하지만 지갑에는 {wallet}만 있어요.",
+      "quantity": "한 번에 1~50개까지 구매할 수 있어요.",
+      "unknown": "상점에서 그 물건은 팔지 않아요. {command}를 확인해 보세요."
+    },
+    "sell": {
+      "title": "판매 완료",
+      "done": "{item}을(를) {coins}에 판매했어요.",
+      "lots": "{count}개의 낚획물",
+      "nothing": "판매할 물고기나 사냥감이 없어요 (광석, 보석, 전설 낚획물은 남겨 둬요).",
+      "unsellable": "상점에서는 그건 사지 않아요.",
+      "notOwned": "{item}이(가) 없어요.",
+      "allCatches": "내가 잡은 전부",
+      "allChoice": "모든 물고기 & 사냥감 (+{coins} 코인)"
+    },
+    "use": {
+      "title": "사용함",
+      "luck": "행운이 함께해요: 낚시, 사냥, 채굴에 쓸 행운 {count}회가 생겼어요.",
+      "bait": "바늘에 미끼를 달았어요: 낚시용 미끼 {count}개.",
+      "energy": "무엇이든 할 준비가 됐어요: 쿨다운 초기화 {activities}.",
+      "repair": "{tool}이(가) 새것처럼 좋아졌어요 ({uses}회 사용 가능).",
+      "chest": "상자에서 {coins}와(과) {items}이(가) 나왔어요!",
+      "equip": "{tool}을(를) 장착했어요.",
+      "stored": "{tool}이(가) 다시 인벤토리로 돌아갔어요.",
+      "recycled": "닳은 {tool}을(를) 재활용했어요.",
+      "info": {
+        "luck": "모든 채집에서 확률을 높여주는 행운 10회.",
+        "bait": "낚시할 때 확률이 올라가는 미끼 5회.",
+        "energy": "낚시, 사냥, 채굴의 쿨다운을 초기화해요.",
+        "repair": "가장 많이 닳은 도구를 완전히 수리해요.",
+        "chest": "열면 채집물과 코인이 나와요.",
+        "none": "사용할 수 없어요."
+      },
+      "refused": {
+        "notOwned": "{item}이(가) 없어요.",
+        "notUsable": "{item}은(는) 사용할 수 없어요. 팔거나, 마켓에 올리거나, 제작에 쓰세요.",
+        "noCooldown": "충전할 게 없어요: 낚시, 사냥, 채굴 모두 준비됐어요.",
+        "noTool": "장착한 도구 중 수리가 필요한 것이 없어요."
+      }
+    },
+    "craft": {
+      "title": "제작",
+      "intro": "/fish, /hunt, /mine으로 재료를 모은 다음 {command}로 제작하세요. ✅ = 지금 바로 만들 수 있어요.",
+      "group": {
+        "fish": "낚싯대",
+        "hunt": "활",
+        "mine": "곡괭이",
+        "supplies": "보급품"
+      },
+      "pick": "하나 제작…",
+      "costs": "{coins} 코인 필요",
+      "done": "{item}을(를) 제작했어요!",
+      "paid": "제작 수수료: {coins}",
+      "equipped": "{item}을(를) 장착했어요.",
+      "missing": "아직 필요해요: {items}",
+      "funds": "제작 수수료는 {coins}예요.",
+      "times": "한 번에 1~{max}개까지 제작할 수 있어요.",
+      "unknown": "그런 제작법은 없어요. {command}을(를) 확인하세요."
+    },
+    "quests": {
+      "title": "퀘스트",
+      "daily": "일일",
+      "weekly": "주간",
+      "resets": "새 퀘스트 {time}",
+      "allDone": "한 세트의 퀘스트 3개를 모두 완료하면 보너스 보물 상자를 받아요.",
+      "premium": "프리미엄: 퀘스트 보상 +25%.",
+      "claim": "보상 받기 ({coins})",
+      "nothing": "아직 받을 보상이 없어요",
+      "claimed": "{coins}와(과) {xp} XP를 받았어요.",
+      "chests": "보너스: 보물 상자 {count}개! {command}로 여세요.",
+      "metric": {
+        "fish": "낚시 {target}회 하기",
+        "hunt": "사냥 {target}회 하기",
+        "mine": "채굴 {target}회 하기",
+        "craft": "제작 {target}회 하기",
+        "sell": "상점에 아이템 {target}개 팔기",
+        "earn": "코인 {target}개 벌기",
+        "listen": "Bypass로 {target}분 듣기",
+        "request": "재생되는 노래 {target}곡 신청하기",
+        "blackjack": "블랙잭 {target}판 하기",
+        "duel": "주사위 대결 {target}회 하기"
+      }
+    },
+    "season": {
+      "title": "시즌 {season}",
+      "ends": "{time} 종료",
+      "standing": "나: {tier} · {points}점",
+      "toNext": "{tier}까지 {points}점 남음",
+      "top": "최고 티어에 도달했어요. 전설!",
+      "rank": "이번 시즌 이 서버에서 #{rank}위",
+      "unranked": "순위 없음",
+      "how": "점수 = 플레이로 번 코인: {daily}, {quests}, {sell}, 레벨업. 거래, 대결, 강탈, 블랙잭은 포함되지 않아요. 보상은 시즌이 끝나면 지급돼요.",
+      "last": "지난 시즌 ({season}): {tier}, {points}점",
+      "ended": "시즌 {season}이(가) 끝났어요: {tier}에 도달해 {coins}와(과) 보물 상자 {chests}개를 받았어요.",
+      "endedNoTier": "시즌 {season}이(가) {points}점으로 끝났어요. 다음에는 브론즈에 도달해 보상을 받아보세요!",
+      "tier": {
+        "bronze": "브론즈",
+        "silver": "실버",
+        "gold": "골드",
+        "platinum": "플래티넘",
+        "diamond": "다이아몬드",
+        "legend": "레전드"
+      }
+    },
+    "blackjack": {
+      "title": "블랙잭",
+      "dealer": "딜러",
+      "you": "나",
+      "soft": "소프트 {total}",
+      "bet": "베팅 {coins}",
+      "doubled": "더블",
+      "hit": "히트",
+      "stand": "스탠드",
+      "double": "더블 (+{coins})",
+      "again": "다시 받기 ({coins})",
+      "idle": "방치된 핸드는 {time} 후 자동으로 스탠드돼요.",
+      "won": "{coins}을(를) 땄어요.",
+      "lost": "{coins}을(를) 잃었어요.",
+      "pushBack": "베팅한 코인이 돌아왔어요.",
+      "void": "이 핸드는 취소됐어요. 코인은 오가지 않았어요.",
+      "outcome": {
+        "blackjack": "블랙잭!",
+        "win": "당신의 승리!",
+        "push": "무승부예요.",
+        "lose": "딜러 승리.",
+        "bust": "버스트!",
+        "dealerBlackjack": "딜러가 블랙잭이에요."
+      },
+      "low": "최소 베팅 금액은 {coins}이에요.",
+      "high": "최대 베팅 금액은 {coins}이에요.",
+      "funds": "지갑에 그만큼 없어요 ({wallet}). {command}으로 코인을 꺼내 보세요.",
+      "active": "먼저 진행 중인 핸드를 끝내 주세요:",
+      "gone": "그 핸드는 이미 사라졌어요.",
+      "notYours": "다른 사람의 핸드예요. {command}으로 나만의 핸드를 시작해 보세요.",
+      "doubleFunds": "더블다운하려면 지갑에 {coins}이 더 필요해요."
+    },
+    "duel": {
+      "title": "주사위 대결",
+      "challenge": "{user}, 수락하시겠어요? 두 사람 모두 주사위 두 개를 굴리고, 합계가 높은 쪽이 판돈을 가져가요.",
+      "stakes": "각자 {stake} 걸기 · 승자는 {prize} 획득 (하우스 수수료 {fee})",
+      "expires": "도전장은 {time}에 만료돼요.",
+      "accept": "수락",
+      "decline": "거절",
+      "cancel": "취소",
+      "winner": "{user} 승리! {coins} 획득!",
+      "ties": "{count}번 비겨서 다시 굴렸어요.",
+      "closed": {
+        "declined": "도전이 거절됐어요. {coins}의 판돈은 돌려드렸어요.",
+        "cancelled": "도전이 취소됐어요. {coins}의 판돈은 돌려드렸어요.",
+        "expired": "제시간에 응답이 없었어요. {coins}의 판돈은 돌려드렸어요.",
+        "failed": "도전을 시작할 수 없었어요."
+      },
+      "self": "자기 자신과는 대결할 수 없어요.",
+      "bot": "봇과는 대결할 수 없어요.",
+      "low": "최소 판돈은 {coins}이에요.",
+      "high": "최대 판돈은 {coins}이에요.",
+      "funds": "지갑에 그만큼 없어요 ({wallet}). {command}으로 코인을 꺼내 보세요.",
+      "acceptFunds": "수락하려면 지갑에 {coins}이 필요해요 (현재 {wallet}).",
+      "gone": "그 대결은 이미 사라졌어요.",
+      "notTarget": "도전을 받은 멤버만 응답할 수 있어요.",
+      "notChallenger": "도전한 사람만 취소할 수 있어요."
+    },
+    "rob": {
+      "title": "강도",
+      "success": "{user}에게서 {coins}을 털었어요!",
+      "caught": "{user}에게 들켰어요! 벌금 {coins}을 냈어요.",
+      "odds": "성공 확률은 {chance}%였어요",
+      "next": "다음 시도 {time}",
+      "vaultTip": "{command}으로 내 코인을 안전하게 보관하세요.",
+      "cooldown": "당분간 몸을 숨겨야 해요. {time}에 다시 시도할 수 있어요.",
+      "targetShield": "{user}은(는) 최근에 털렸어서 {time}까지 경계 중이에요.",
+      "robberPoor": "들키면 벌금을 낼 수 있도록 지갑에 최소 {coins}은 있어야 해요.",
+      "targetPoor": "{user}의 지갑에는 {coins}도 안 남아 있어요. 털 가치가 없어요.",
+      "self": "자기 자신을 털 수는 없어요.",
+      "bot": "이 서버의 멤버만 털 수 있고, 봇은 절대 안 돼요.",
+      "robberNew": "신규 플레이어는 첫날 이후부터 강도질을 할 수 있어요. 먼저 {command}으로 코인을 조금 벌어 보세요.",
+      "targetNew": "{user}은(는) 경제 시스템에 새로 들어와서 처음 이틀 동안 보호받고 있어요.",
+      "gotAway": "{user}이(가) 막판에 빠져나갔어요. 곧 다시 시도해 보세요."
+    },
+    "market": {
+      "title": "마켓",
+      "each": "개당 {coins}",
+      "by": "판매자 {user} · 종료 {time}",
+      "empty": "아직 판매 중인 물건이 없어요. {command}으로 내 물건을 팔아 보세요.",
+      "footer": "글로벌 마켓: 모든 서버 공용. {list}으로 등록 (등록 수수료 {fee}%) · {mine} · 판매 시 세금 {tax}%.",
+      "buy": "#{n} · {coins}",
+      "prev": "이전",
+      "next": "다음",
+      "mineTitle": "내 등록 목록",
+      "openCount": "판매 중: {count}/{max}",
+      "noneOpen": "판매 중인 물건이 없어요. {command}으로 물건을 등록해 보세요.",
+      "recentSales": "최근 판매",
+      "cancel": "#{n} 취소",
+      "listedTitle": "등록 완료",
+      "listed": "{item}을(를) {coins}에 마켓에 올렸어요.",
+      "listedFees": "등록 수수료 {fee} 납부 · 판매되면 {proceeds}을 받아요 · 종료 {time}",
+      "boughtTitle": "구매 완료",
+      "bought": "{user}에게서 {item}을(를) {coins}에 구매했어요.",
+      "funds": "가격은 {coins}인데, 지갑에는 {wallet}밖에 없어요.",
+      "gone": "누군가 더 빨랐거나 판매가 이미 끝났어요.",
+      "own": "내가 등록한 물건이에요. 대신 내 등록 목록에서 취소해 주세요.",
+      "cannotCancel": "이 판매는 더 이상 취소할 수 없어요.",
+      "cancelled": "판매가 취소됐어요: {item}을(를) 돌려받았어요. 등록 수수료는 환불되지 않아요.",
+      "refused": {
+        "unknownItem": "그런 아이템이 없어요.",
+        "notTradable": "{item}은(는) 거래할 수 없어요.",
+        "quantity": "한 번에 1개에서 1,000개 사이로 등록해 주세요.",
+        "notEnoughItems": "{item}이(가) 그만큼 없어요.",
+        "priceLow": "너무 싸요: {item}은(는) 개당 최소 {min}이어야 해요.",
+        "priceHigh": "너무 비싸요: {item}은(는) 개당 최대 {max}까지 가능해요.",
+        "fee": "등록 수수료를 낼 코인이 지갑에 필요해요.",
+        "tooMany": "이미 {limit}개의 물건을 판매 중이에요. 하나를 취소하거나 판매될 때까지 기다려 주세요.",
+        "busy": "등록하는 사이에 상태가 바뀌었어요. 다시 시도해 주세요."
+      }
+    },
+    "roles": {
+      "title": "역할 상점",
+      "shopTitle": "{server} 역할 상점",
+      "cmd": {
+        "list": "이 서버에서 코인으로 살 수 있는 역할 보기",
+        "buy": "이 서버 상점에서 역할 구매하기",
+        "add": "역할을 판매 목록에 올리기 (역할 관리 권한 필요)",
+        "remove": "상점에서 역할 내리기 (역할 관리 권한 필요)"
+      },
+      "pick": "역할 구매…",
+      "hint": "{command} 또는 메뉴로 구매하세요. 역할에 쓴 코인은 되돌려 받을 수 없어요.",
+      "empty": "이 서버의 역할 상점은 비어 있어요. 관리자는 {command} 명령어로 역할을 추가할 수 있어요.",
+      "staffOnly": "역할 관리 권한이 있는 멤버만 역할 상점을 바꿀 수 있어요.",
+      "price": "가격은 1에서 {max} 사이여야 해요.",
+      "full": "역할 상점에는 최대 {max}개의 역할을 둘 수 있어요.",
+      "added": "이제 {role} 역할을 {coins}에 판매해요.",
+      "updated": "이제 {role} 역할은 {coins}이에요.",
+      "removed": "{role} 역할을 상점에서 내렸어요.",
+      "notListed": "{role} 역할은 여기서 판매하지 않아요.",
+      "gone": "그 역할은 더 이상 존재하지 않아요.",
+      "owned": "이미 {role} 역할을 가지고 있어요.",
+      "funds": "그 역할은 {coins}이에요. 지갑에는 {wallet}이 있어요.",
+      "bought": "{coins}에 {role} 역할을 구매했어요!",
+      "addFailed": "{role} 역할을 지급할 수 없어서 코인을 돌려드렸어요. 관리자가 제 권한을 확인해 주세요.",
+      "auditReason": "역할 상점에서 구매",
+      "problem": {
+        "everyone": "@everyone 역할은 판매할 수 없어요.",
+        "managed": "{role} 역할은 연동 프로그램이 관리하고 있어서 지급할 수 없어요.",
+        "botPermission": "역할을 지급하려면 역할 관리 권한이 필요해요.",
+        "hierarchy": "{role} 역할을 지급하려면 제 역할이 그보다 위에 있어야 해요. 서버 설정 → 역할에서 제 역할을 위로 옮겨 주세요."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "최고 부자",
+        "unit": "{value} 코인"
+      },
+      "season": {
+        "name": "시즌 포인트",
+        "unit": "{value} 포인트"
+      }
+    }
+  },
+  "dj": {
+    "description": "DJ 전용 모드, DJ 역할, DJ: 누가 음악을 제어하는지 설정해요",
+    "status": {
+      "description": "DJ 전용 모드가 켜져 있는지, 그리고 DJ가 누구인지 확인해요"
+    },
+    "mode": {
+      "description": "건너뛰기, 정지, 대기열 편집, 볼륨, 효과에 대해 DJ 전용 모드를 켜거나 꺼요",
+      "optionEnabled": "켜기: DJ만 음악을 제어해요. 끄기: 모두가 제어해요"
+    },
+    "give": {
+      "description": "멤버를 DJ로 지정해요",
+      "optionMember": "DJ가 될 멤버"
+    },
+    "take": {
+      "description": "멤버의 DJ 지위를 해제해요 (DJ 역할은 여전히 적용돼요)",
+      "optionMember": "DJ 지위를 잃을 멤버"
+    },
+    "role": {
+      "description": "DJ 역할을 추가하거나 제거하거나, DJ 역할 목록을 확인해요",
+      "optionAdd": "멤버들이 DJ가 되는 역할",
+      "optionRemove": "제거할 DJ 역할"
+    },
+    "state": {
+      "on": "켜짐: DJ만 음악을 제어해요",
+      "off": "꺼짐: 모두가 음악을 제어해요",
+      "mixed": "사용자 설정: 일부 제어만 DJ 전용이에요 (대시보드에서 설정)"
+    },
+    "statusTitle": "이 서버의 DJ",
+    "modeLabel": "DJ 전용 모드",
+    "rolesLabel": "DJ 역할",
+    "usersLabel": "DJ",
+    "none": "없음",
+    "more": "그 외 {count}명",
+    "adminsAlways": "서버 관리자는 언제나 DJ로 간주돼요.",
+    "alsoAllowed": "DJ가 아니어도 멤버는 다음을 할 수 있어요: {ways}.",
+    "wayRequester": "자신이 추가한 곡을 건너뛰거나 제거하기",
+    "wayAlone": "Bypass와 단둘이 있을 때 음악 제어하기",
+    "wayVote": "투표로 건너뛰기 (청취자의 {percentage}%)",
+    "youAreDj": "여기서 음악을 제어할 수 있어요.",
+    "youAreNotDj": "여기서는 DJ가 아니에요.",
+    "howTo": "서버 관리자: {mode}으로 DJ 전용 모드를 켜거나 끄고, {give}로 누군가를 DJ로 지정하세요.",
+    "modeOn": "DJ 전용 모드가 **켜졌어요**: 건너뛰기, 정지, 대기열 편집, 볼륨, 탐색, 반복, 셔플, 효과는 이제 DJ만 사용할 수 있어요. 곡 추가는 계속 열려 있어요.",
+    "modeOff": "DJ 전용 모드가 **꺼졌어요**: 모두가 음악을 제어할 수 있어요.",
+    "noDjsYet": "아직 DJ가 없어요. {give} 또는 {role}을 사용하세요. 그동안은 서버 관리자가 DJ로 간주돼요.",
+    "given": "{user}님이 이제 DJ예요.",
+    "taken": "{user}님은 더 이상 이름으로 지정된 DJ가 아니에요.",
+    "roleAdded": "{role} 역할이 이제 DJ 역할이에요.",
+    "roleRemoved": "{role} 역할은 더 이상 DJ 역할이 아니에요.",
+    "already": "바꿀 것이 없어요: 이미 그렇게 설정되어 있어요.",
+    "notDj": "바꿀 것이 없어요: 이 멤버는 DJ가 아니에요.",
+    "full": "이 서버가 Bypass가 유지할 수 있는 DJ 또는 DJ 역할의 최대치에 도달했어요. 먼저 하나를 제거해 주세요.",
+    "notBots": "봇은 DJ가 될 수 없어요.",
+    "saveFailed": "변경 사항을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
+    "logModeOn": "DJ 전용 모드를 켰어요",
+    "logModeOff": "DJ 전용 모드를 껐어요"
   }
 }

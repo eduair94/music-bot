@@ -108,7 +108,6 @@
     "songAccessErr": "El video tiene restricción de edad, es privado o no está disponible",
     "errorNoResults": "No se encontraron resultados para {url}",
     "errorInvalidURL": "URL no válida, prueba con una búsqueda o una URL de YouTube",
-    "optionSong": "Nombre o enlace de la canción (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Reprodúcela justo después de la canción actual",
     "optionSource": "Dónde buscar cuando escribes un nombre",
     "addedTitle": "Añadida a la cola",
@@ -133,15 +132,29 @@
     "contextName": "Reproducir en canal de voz",
     "contextNextName": "Reproducir a continuación",
     "contextNoQuery": "Ese mensaje no tiene ningún enlace, archivo de audio ni texto que pueda reproducir.",
-    "description": "Reproduce una canción o playlist de YouTube, Spotify, SoundCloud, Apple Music o Deezer",
     "joinToPlay": "Todavía no estás en un canal de voz. Únete a uno en los próximos {minutes} minutos y empezaré a reproducir.",
-    "noResultsWordsHint": "Prueba con el nombre del artista y el de la canción juntos, o pega un enlace de YouTube, Spotify, SoundCloud, Apple Music o Deezer.",
-    "noResultsLinkHint": "Ese enlace puede ser privado, haber sido eliminado o ser de un sitio que Bypass no puede reproducir. Los enlaces de YouTube, Spotify, SoundCloud, Apple Music y Deezer funcionan, o escribe el nombre del artista y el de la canción.",
     "cantJoinHint": "Para solucionarlo: abre los ajustes del canal de voz → Permisos, añade a Bypass (o su rol) y permite Ver canal, Conectar y Hablar. O únete a otro canal de voz y vuelve a intentarlo.",
     "queueFullRaise": "Los admins pueden subir el límite (hasta {max} canciones) con {command}.",
     "queueFullFounder": "Los Founders pueden llenarla hasta {max} canciones.",
     "queueFullPartial": "Añadidas {added} de {total} canciones: la cola está llena ({max} canciones).",
-    "queueFullPartialRest": "Añadidas {added} canciones; el resto no cabía: la cola está llena ({max} canciones)."
+    "queueFullPartialRest": "Añadidas {added} canciones; el resto no cabía: la cola está llena ({max} canciones).",
+    "description": "Reproduce una canción, lista de reproducción o transmisión en vivo de YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Nombre de la canción o enlace (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, transmisión de radio…)",
+    "noResultsWordsHint": "Prueba con el nombre del artista y de la canción juntos, o pega un enlace de YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal o Bandcamp.",
+    "noResultsLinkHint": "Ese enlace puede ser privado, estar eliminado o ser de un sitio que Bypass no puede reproducir. Los enlaces de YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch y Mixcloud funcionan, al igual que los enlaces directos a archivos de audio, transmisiones de radio y listas M3U o PLS. O escribe el nombre del artista y de la canción.",
+    "unknownLength": "No indica cuánto dura, así que no se puede comprobar con el límite de duración de este servidor ({max}). Un administrador del servidor puede subir o quitar el límite.",
+    "linkRefused": {
+      "offline": "El canal de {site} no está en directo ahora mismo. Vuelve a intentarlo cuando esté transmitiendo, o reproduce uno de sus videos.",
+      "protected": "Ese video de {site} está protegido con DRM, así que no se puede reproducir.",
+      "signIn": "Ese enlace de {site} requiere una cuenta con sesión iniciada (privado, solo para miembros o para suscriptores), así que Bypass no puede reproducirlo.",
+      "blocked": "{site} rechazó la solicitud de ese enlace. Vuelve a intentarlo en unos minutos.",
+      "unavailable": "Ese enlace de {site} no tiene nada que Bypass pueda reproducir: puede ser privado, estar eliminado o no ser una grabación.",
+      "notAudio": "Ese enlace es una página web, no audio. Pega un enlace de una canción (YouTube, Spotify, SoundCloud, Bandcamp…) o un enlace directo a un archivo de audio o a una transmisión de radio.",
+      "hls": "Ese enlace es una lista de transmisión de video HLS, que Bypass no puede reproducir. Pega un enlace directo a la transmisión de audio o el enlace propio de la página.",
+      "unreachable": "Ese enlace no respondió. Comprueba que se abra en un navegador y vuelve a intentarlo.",
+      "empty": "Ese archivo de lista de reproducción no incluye ningún audio.",
+      "tidalMix": "Los mixes de Tidal se crean para cada oyente y no se pueden leer sin una cuenta de Tidal. Pega en su lugar un enlace de una canción, álbum, lista de reproducción o artista de Tidal."
+    }
   },
   "playlist": {
     "description": "Reproduce una lista de reproducción de YouTube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Salta a la siguiente música en la cola de reproducción",
     "errorNotQueue": "No se está reproduciendo nada que pueda saltar para ti.",
-    "result": "<@{author}> ⏭ Saltó la música"
+    "result": "<@{author}> ⏭ Saltó la música",
+    "optionForce": "DJs y administradores: saltar ahora sin votación, incluso una canción en bucle",
+    "forceNeedsDj": "Solo los DJs y los administradores del servidor pueden forzar un salto. Usa /skip sin force para votar.",
+    "forced": "<@{author}> ⏭ saltó la canción a la fuerza",
+    "loopOff": "La canción estaba en bucle, así que el bucle se desactivó."
   },
   "say": {
     "description": "Convierte texto a voz y lo reproduce en el canal de voz",
@@ -437,8 +454,8 @@
   "Invite": "Invitar",
   "about": {
     "description": "Muestra información sobre el bot",
-    "embedDescription": "Un potente bot de música para Discord con reproducción de audio de alta calidad",
-    "footer": "¡Gracias por usar el bot!"
+    "footer": "¡Gracias por usar el bot!",
+    "embedDescription": "Un bot de música de alta fidelidad para Discord, con moderación, economía, tickets, juegos y más opcionales"
   },
   "support": {
     "description": "Obtén el enlace del servidor de soporte",
@@ -626,15 +643,15 @@
     "gone": "Esa colección ya no existe.",
     "notYours": "Este menú es de otra persona. Usa /collections list para ver las tuyas.",
     "import": {
-      "description": "Importa una playlist de Spotify, YouTube, Deezer o Apple Music",
-      "urlOption": "Enlace de la playlist (Spotify, YouTube, Deezer, álbum de Apple Music)",
       "nameOption": "Nombre de la nueva colección (por defecto: el título de la playlist)",
-      "invalidUrl": "Eso no parece un enlace. Pega la URL de una playlist de Spotify, YouTube, Deezer o de un álbum de Apple Music.",
-      "failed": "No pude leer esa playlist. Asegúrate de que sea pública y de que el enlace sea de Spotify, YouTube, Deezer o de un álbum de Apple Music.",
       "exists": "Ya tienes una colección llamada **{name}**. Elige otro nombre con la opción `name`.",
       "success": "📥 Se importaron **{count}** canciones de {source} a **{name}**.",
       "skipped": "{count} omitidas (por encima del límite de {max} canciones por colección o no reproducibles).",
-      "spotifyCap": "Spotify solo comparte las primeras 100 canciones de un enlace de playlist."
+      "spotifyCap": "Spotify solo comparte las primeras 100 canciones de un enlace de playlist.",
+      "description": "Importa una lista de reproducción de Spotify, YouTube, Deezer, Tidal, Bandcamp o un álbum de Apple Music",
+      "urlOption": "Enlace de la lista de reproducción (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, álbum de Apple Music…)",
+      "invalidUrl": "Eso no parece un enlace. Pega la URL de una lista de reproducción de Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp o un álbum de Apple Music.",
+      "failed": "No pude leer esa lista de reproducción. Asegúrate de que sea pública y de que el enlace sea de Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp o un álbum de Apple Music."
     },
     "limitFounder": "Los Founders pueden guardar hasta {max}."
   },
@@ -677,7 +694,7 @@
     },
     "q4": {
       "question": "¿Qué fuentes de música son compatibles?",
-      "answer": "Son compatibles YouTube, Spotify, SoundCloud y URLs directas."
+      "answer": "Enlaces de YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (canales en vivo, videos y clips) y Mixcloud, emisoras de radio por internet (/station), podcasts (/podcast), y enlaces directos a archivos de audio, transmisiones de radio y listas M3U o PLS."
     },
     "q5": {
       "question": "¿Cómo salto una canción?",
@@ -687,7 +704,11 @@
       "question": "¿Cómo activo el modo 24/7?",
       "answer": "El modo 24/7 es una función premium. Usa `/premium` para más información."
     },
-    "footer": "¿Necesitas más ayuda? Únete a nuestro servidor de soporte con /support"
+    "footer": "¿Necesitas más ayuda? Únete a nuestro servidor de soporte con /support",
+    "modules": {
+      "question": "¿Bypass hace más que música?",
+      "answer": "Sí, si lo quieres. Los módulos opcionales añaden moderación, una economía, rangos y clasificaciones, tickets, sorteos, un starboard, conteos de invitaciones, salas de voz temporales, personajes de IA y juegos musicales (`/game`). Los administradores pueden desactivar cada uno con `/settings modules` o en el panel."
+    }
   },
   "next": {
     "description": "Salta a la siguiente canción de la cola",
@@ -1003,7 +1024,40 @@
       "title": "Adivina la canción",
       "description": "¡Intenta adivinar canciones de tu historial de reproducción!"
     },
-    "footer": "Usa el comando indicado para empezar una partida"
+    "footer": "Usa el comando indicado para empezar una partida",
+    "commandDescription": "Juega juegos musicales en equipo en una Actividad de Discord: trivia, Mayor o Menor, letras",
+    "optionWhich": "El juego con el que abrir (puedes cambiar en el lobby)",
+    "name": {
+      "quiz": "Trivia musical",
+      "higherlower": "Mayor o Menor",
+      "lyrics": "Completa la letra"
+    },
+    "launch": {
+      "noPermission": "Necesitas el permiso Usar actividades en este canal para abrir los juegos.",
+      "notEnabled": "La Actividad de juegos todavía no está activada.",
+      "cannotHost": "Discord no pudo abrir la Actividad de juegos en este canal. Prueba con un canal de voz o de texto donde se permitan las Actividades.",
+      "meanwhile": "Mientras tanto, juega a adivinar la canción en voz con {guess}.",
+      "links": "[Bypass en el Directorio de Apps]({directory}) · [Servidor de soporte]({support})"
+    },
+    "card": {
+      "title": "{game} · resultados",
+      "points": "{points} pts",
+      "correct": "{correct}/{rounds} aciertos",
+      "nobody": "Nadie anotó esta vez.",
+      "more": "…y {count} más en la clasificación de la Actividad",
+      "again": "Juega de nuevo con {game}",
+      "chart": "Lista de Spotify · {market}",
+      "rounds": "{rounds, plural, one {# ronda} other {# rondas}}",
+      "ask": {
+        "song": "Títulos de canciones",
+        "artist": "Artistas",
+        "mixed": "Canciones y artistas"
+      }
+    },
+    "board": {
+      "name": "Juegos musicales",
+      "unit": "{value} pts"
+    }
   },
   "guesssong": {
     "description": "Juega a Adivina la canción",
@@ -1235,7 +1289,8 @@
     "followButton": "Seguir artista",
     "restarting": "Reiniciando para una actualización. La música continuará desde donde se quedó en un momento.",
     "keepPlaying": "Seguir reproduciendo",
-    "keepPlayingNothing": "No encontré una canción relacionada esta vez. Agrega una con /play y la reproducción automática continuará desde ahí."
+    "keepPlayingNothing": "No encontré una canción relacionada esta vez. Agrega una con /play y la reproducción automática continuará desde ahí.",
+    "pinnedIn": "El reproductor en vivo está fijado en {channel}. Los botones de esta copia privada también funcionan."
   },
   "queueView": {
     "title": "Cola",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "¡Gracias por añadir a {bot}!",
-    "body": "Únete a un canal de voz y escribe **/play** con el nombre de una canción o un enlace de YouTube, Spotify, SoundCloud o Apple Music. Los botones debajo de cada canción permiten a cualquiera en el canal pausar, saltar, repetir y más.",
-    "tips": "**/help** muestra todos los comandos · **/settings** configura un rol de DJ, el idioma y los límites · **/autoplay** sigue poniendo canciones relacionadas",
     "commands": "Comandos",
     "dashboard": "Panel",
     "support": "Servidor de soporte",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "¿Quieres que la canción que suena aparezca bajo el nombre del canal de voz? [Vuelve a autorizarme]({url}) para conceder el permiso Establecer estado del canal de voz.",
     "fleet": "¿Quieres música en más de un canal de voz a la vez? Añade también {bots}. Son gratis y se encargan de /play cuando Bypass está ocupado en otro canal.",
     "setup": "Configuración rápida",
-    "guessTip": "🎮 {command} reproduce adivina la canción con todos en tu canal de voz"
+    "guessTip": "🎮 {command} reproduce adivina la canción con todos en tu canal de voz",
+    "body": "Únete a un canal de voz y escribe **/play** con el nombre de una canción o un enlace de YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp o Twitch. Los botones debajo de cada canción permiten a cualquiera del canal pausar, saltar, poner en bucle y más. Moderación, economía, tickets, juegos y más llegan en el mismo bot, si tu servidor los quiere.",
+    "tips": "**/help** muestra todos los comandos · **/settings** define un rol de DJ, idioma, límites y qué módulos están activos · **/autoplay** mantiene canciones relacionadas en reproducción"
   },
   "router": {
     "guildOnly": "Este comando solo funciona en un servidor.",
@@ -1272,11 +1327,11 @@
     "cooldown": "¡Más despacio! Vuelve a probar /{name} en {time}s.",
     "missingPermissions": "Me faltan permisos aquí: {permissions}",
     "error": "Algo salió mal al ejecutar eso. Ya quedó registrado; inténtalo de nuevo.",
-    "expired": "Estos controles ya no están activos."
+    "expired": "Estos controles ya no están activos.",
+    "moduleDisabled": "{module} está desactivado en este servidor. Un administrador puede volver a activarlo en /settings o en el panel."
   },
   "helpMenu": {
     "title": "{bot} — comandos",
-    "intro": "Únete a un canal de voz y usa </play:{playId}> con el nombre de una canción o un enlace. Elige una categoría abajo para ver todo lo demás.",
     "pick": "Elige una categoría",
     "category": {
       "music": "Reproducción",
@@ -1286,7 +1341,11 @@
       "info": "Letras e info",
       "settings": "Ajustes del servidor",
       "premium": "Premium y votos",
-      "other": "Otros"
+      "other": "Otros",
+      "community": "Comunidad y niveles",
+      "economy": "Economía",
+      "moderation": "Moderación",
+      "ai": "IA"
     },
     "categoryDesc": {
       "music": "Reproducir, pausar, saltar, avanzar, repetir, autoplay",
@@ -1296,9 +1355,14 @@
       "info": "Letras, lo que suena ahora, estadísticas",
       "settings": "Rol de DJ, idioma, límites, canales",
       "premium": "Ventajas de Founder, recompensas por votar",
-      "other": "Todo lo demás"
+      "other": "Todo lo demás",
+      "community": "Rangos, tickets, sorteos, starboard, invitaciones, salas",
+      "economy": "Monedas, pesca, minería, tienda, mercado, juegos",
+      "moderation": "Ban, expulsión, timeout, advertencias, casos, cierre",
+      "ai": "DJ con IA, personajes e imágenes"
     },
-    "links": "Enlaces"
+    "links": "Enlaces",
+    "intro": "Únete a un canal de voz y usa </play:{playId}> con el nombre o enlace de una canción. Elige una categoría abajo para todo lo demás, desde herramientas de la cola hasta moderación, la economía y la IA."
   },
   "stay247": {
     "enabledHere": "24/7 activado: me quedaré en {channel} y volveré a entrar tras los reinicios.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Color del embed",
       "footer": "Usa /settings <opción> para cambiar los ajustes",
       "tips": "Consejos",
-      "levelUps": "Subidas de nivel"
+      "levelUps": "Subidas de nivel",
+      "crossfade": "Fundido cruzado",
+      "playerChannel": "Canal del reproductor"
     },
     "djrole": {
       "description": "Configura el rol de DJ para controlar la música",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Canciones reproducidas",
       "playtime": "Tiempo total de reproducción",
       "playtimeValue": "{hours}h {minutes}m"
+    },
+    "modules": {
+      "description": "Activa o desactiva los módulos (economía, moderación, tickets…)",
+      "prompt": "Elige los módulos que usa este servidor. Los no seleccionados se desactivan para todos; la música siempre permanece activa.",
+      "placeholder": "Módulos activos",
+      "saved": "✅ Guardado.",
+      "none": "Todavía no hay módulos opcionales."
+    },
+    "commands": {
+      "description": "Desactiva comandos individuales para los miembros (o todos)",
+      "optionDisable": "Comando que desactivar",
+      "optionEnable": "Comando que volver a activar",
+      "optionEverything": "Desactiva o vuelve a activar todos los comandos",
+      "noneOff": "Ningún comando está desactivado en este servidor.",
+      "status": "{count} comandos están desactivados para miembros sin Gestionar servidor: {list}",
+      "protected": "{command} no se puede desactivar: es necesario para cambiar la configuración u obtener ayuda.",
+      "unknown": "No existe el comando {command}.",
+      "alreadyOff": "{command} ya está desactivado.",
+      "alreadyOn": "{command} no está desactivado.",
+      "disabled": "{command} ahora está desactivado para miembros sin Gestionar servidor. Vuelve a activarlo con {settings}.",
+      "enabled": "{command} está activado de nuevo.",
+      "disabledAll": "Se desactivaron {count} comandos para miembros sin Gestionar servidor. /settings y /help siguen activos. Deshazlo con {settings}.",
+      "enabledAll": "Se volvieron a activar {count} comandos."
+    },
+    "crossfade": {
+      "description": "Haz que las canciones se desvanezcan al entrar y salir para que una se funda con la siguiente (0 = desactivado)",
+      "optionSeconds": "Segundos de desvanecimiento al inicio y al final de cada canción (0-12, 0 = desactivado)",
+      "seconds": "{value} s",
+      "hint": "Cada canción aparece gradualmente en sus primeros segundos y se desvanece en los últimos. Configúralo con la opción de segundos; 0 lo desactiva.",
+      "set": "Fundido cruzado configurado en **{value} s**: a partir de la siguiente canción, las canciones se desvanecen al entrar y salir.",
+      "off": "El fundido cruzado está **desactivado**: las canciones empiezan y terminan a volumen completo."
+    },
+    "player": {
+      "description": "Fija el reproductor con sus botones en un canal, actualizado con cada canción",
+      "optionChannel": "El canal donde vive el reproductor",
+      "optionOff": "Desfijar: el reproductor sigue el canal desde el que se inició la música",
+      "followsSession": "sigue el canal desde el que se inició la música",
+      "hint": "Elige un canal con la opción channel para fijar el reproductor allí, o usa off para desfijarlo.",
+      "pinned": "El reproductor ahora vive en {channel}: se publica allí en cada sesión y se actualiza en su sitio con cada canción.",
+      "unpinned": "El reproductor está desfijado: sigue el canal desde el que se inició la música.",
+      "cannotPost": "No puedo publicar en {channel}. Dame los permisos Ver canal y Enviar mensajes allí y vuelve a intentarlo."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Elimina una playlist del servidor (DJs)"
     },
-    "import": {
-      "description": "Importa una playlist de Spotify, YouTube, Deezer o Apple Music como playlist del servidor (DJs)"
-    },
     "copy": {
       "description": "Copia una playlist del servidor a tus colecciones",
       "asOption": "Nombre de tu copia (por defecto: el mismo nombre)"
@@ -2216,7 +2320,10 @@
       "import": "importó la playlist del servidor {name}"
     },
     "limitReachedMax": "Este servidor ha alcanzado el número máximo de playlists ({max}). Borra una primero.",
-    "limitReachedFree": "Este servidor tiene {count} playlists; los miembros sin Founder pueden crear hasta {max}."
+    "limitReachedFree": "Este servidor tiene {count} playlists; los miembros sin Founder pueden crear hasta {max}.",
+    "import": {
+      "description": "Importa una playlist de Spotify, YouTube, Deezer, Tidal o Apple Music como playlist del servidor (DJs)"
+    }
   },
   "library": {
     "description": "Tus propias playlists y canciones favoritas de Spotify y YouTube",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "Solo los miembros con el permiso Gestionar servidor pueden desactivar los consejos."
   },
   "lastfm": {
-    "description": "Registra en tu Last.fm las canciones que escuchas con Bypass",
     "link": {
       "description": "Vincula tu cuenta de Last.fm en la web de Bypass"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "El registro está **activado** para **{name}**.",
     "scrobblingOff": "El registro está **pausado** para **{name}**. Tu cuenta sigue vinculada; puedes reactivarlo en cualquier momento.",
     "brokenNotice": "Last.fm dejó de aceptar Bypass para tu cuenta, así que tus canciones no se están registrando. Usa /lastfm link para volver a vincularla.",
-    "error": "No se pudo contactar con tu vinculación de Last.fm en este momento. Inténtalo de nuevo en unos instantes."
+    "error": "No se pudo contactar con tu vinculación de Last.fm en este momento. Inténtalo de nuevo en unos instantes.",
+    "description": "Registra las canciones que escuchas con Bypass en Last.fm o ListenBrainz",
+    "notSetUp": "El registro en Last.fm todavía no está configurado en este bot. ListenBrainz ya funciona: vincúlalo con {command}.",
+    "listenbrainz": {
+      "description": "Registra en ListenBrainz con tu token de usuario",
+      "link": {
+        "description": "Vincula ListenBrainz con el token de usuario de tus ajustes de ListenBrainz"
+      },
+      "unlink": {
+        "description": "Desvincula ListenBrainz y olvida tu token"
+      },
+      "status": {
+        "description": "Consulta qué cuenta de ListenBrainz está vinculada"
+      },
+      "tokenOption": "Tu token de usuario de listenbrainz.org/settings (solo Bypass lo ve)",
+      "tokenButton": "Ajustes de ListenBrainz",
+      "badToken": "Eso no parece un token de usuario de ListenBrainz. Copia el token que aparece en tu página de ajustes de ListenBrainz (36 caracteres).",
+      "invalidToken": "ListenBrainz no aceptó ese token. Cópialo de nuevo desde tu página de ajustes de ListenBrainz; si lo restableciste, usa el nuevo.",
+      "linked": "Vinculado a **[{name}]({url})**. Las canciones que escuchas con Bypass ahora van a tu ListenBrainz.",
+      "notLinked": "Tu cuenta de ListenBrainz no está vinculada. Usa {command} con el token de usuario de tus ajustes de ListenBrainz.",
+      "unlinked": "Desvinculado **{name}**. Bypass eliminó tu token y dejó de enviar tus escuchas. También puedes restablecer el token en ListenBrainz.",
+      "statusOn": "Vinculado a **[{name}]({url})** · enviando tus escuchas",
+      "statusBroken": "ListenBrainz dejó de aceptar el token de **{name}** (se restableció). Vincúlalo de nuevo con {command} y el nuevo token.",
+      "rules": "Mientras estés en el canal de voz con Bypass y no estés ensordecido, la canción aparece como reproduciéndose ahora en ListenBrainz y se envía cuando se ha reproducido la mitad o 4 minutos. Las canciones de menos de 30 segundos y los directos nunca se envían.",
+      "brokenNotice": "ListenBrainz dejó de aceptar tu token (se restableció), así que tus escuchas no se están enviando. Usa /lastfm listenbrainz link con tu nuevo token.",
+      "error": "No se pudo contactar con ListenBrainz o con tu vínculo en este momento. Inténtalo de nuevo en un momento."
+    }
   },
   "follow": {
     "description": "Escucha junto a otros: Bypass reproduce lo que tú reproduces en Spotify, en tu canal de voz",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Reproduce una emisora de radio por internet",
-    "optionName": "Nombre de la emisora, o elige una de la lista",
     "optionCountry": "Solo emisoras de este país",
     "optionGenre": "Solo emisoras de este género (jazz, rock, noticias...)",
     "author": "Radio por internet",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Prueba con otro nombre, o quita el país o el género. Solo se muestran las emisoras con una transmisión segura (https) que funcione hoy.",
     "searchFor": "Buscar \"{text}\"",
     "filterChoice": "{name} · {count} emisoras",
-    "picked": "la emisora que elegiste"
+    "picked": "la emisora que elegiste",
+    "optionName": "Nombre de la emisora, o elige una de la lista. Déjalo vacío para una emisora aleatoria",
+    "optionState": "Solo emisoras de este estado o región (algunas indican su ciudad)",
+    "random": "una emisora aleatoria"
   },
   "podcasts": {
     "description": "Reproduce un episodio de podcast",
@@ -2913,5 +3047,1467 @@
       "empty": "Todavía nadie tiene XP de escucha en este servidor. Pon una canción con /play y escucha en un canal de voz.",
       "footer": "El XP se obtiene por los minutos escuchados en un canal de voz con Bypass."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Moderación",
+      "description": "Banea, expulsa, silencia temporalmente y advierte con casos numerados, un registro de moderación, escalado de advertencias y bloqueo ante raids"
+    },
+    "community": {
+      "name": "Comunidad",
+      "description": "Rangos del servidor, clasificaciones, estadísticas del servidor y coincidencia de gustos musicales"
+    },
+    "giveaways": {
+      "name": "Sorteos",
+      "description": "Organiza sorteos en los que los miembros participan con un botón; los ganadores se eligen de forma justa al terminar."
+    },
+    "tickets": {
+      "name": "Tickets",
+      "description": "Los miembros abren tickets privados desde un panel; el staff los reclama, cierra y reabre, con un registro de quién hizo qué."
+    },
+    "starboard": {
+      "name": "Destacados",
+      "description": "Republica los mejores mensajes del servidor, elegidos por los miembros con una reacción de estrella."
+    },
+    "invites": {
+      "name": "Invitaciones",
+      "description": "Cuenta cuántas veces se han usado los enlaces de invitación de cada miembro, con una clasificación del servidor."
+    },
+    "rooms": {
+      "name": "Salas temporales",
+      "description": "Únete para crear: los miembros obtienen su propia sala de voz, que se elimina cuando se vacía."
+    },
+    "characters": {
+      "name": "Personajes de IA",
+      "description": "Habla con personajes de IA con /talk, crea los tuyos con /character y genera imágenes e ideas de canciones con /imagine"
+    },
+    "economy": {
+      "name": "Economía",
+      "description": "Monedas, pesca, caza, minería, artesanía, misiones, temporadas, blackjack, duelos, un mercado global y una tienda de roles."
+    },
+    "games": {
+      "name": "Juegos",
+      "description": "Trivia musical, Mayor o menor y Termina la letra en una Actividad de Discord, con tarjetas de resultados y una clasificación del servidor"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Banea a un miembro, para siempre o por un tiempo",
+      "optionUser": "A quién banear (también funciona con personas que ya se fueron)",
+      "optionReason": "Por qué (se muestra en el registro de moderación y en el registro de auditoría)",
+      "optionDeleteMessages": "Borrar también sus mensajes recientes",
+      "optionDuration": "Ban temporal, p. ej. 1d o 7d (déjalo vacío para banear para siempre)",
+      "delete": {
+        "none": "No borrar ninguno",
+        "hour": "Última hora",
+        "sixHours": "Últimas 6 horas",
+        "twelveHours": "Últimas 12 horas",
+        "day": "Últimas 24 horas",
+        "threeDays": "Últimos 3 días",
+        "week": "Últimos 7 días"
+      }
+    },
+    "kick": {
+      "description": "Expulsa a un miembro del servidor (puede volver a entrar con una invitación)",
+      "optionUser": "A quién expulsar",
+      "optionReason": "Por qué (se muestra en el registro de moderación y en el registro de auditoría)"
+    },
+    "timeout": {
+      "description": "Silencia temporalmente a un miembro: no puede hablar, reaccionar ni entrar a canales de voz durante un tiempo",
+      "optionUser": "A quién silenciar temporalmente",
+      "optionDuration": "Cuánto tiempo, p. ej. 10m, 2h o 1d (hasta 28 días)",
+      "optionReason": "Por qué (se muestra en el registro de moderación y en el registro de auditoría)"
+    },
+    "warn": {
+      "description": "Advierte a un miembro; las advertencias se acumulan y pueden activar un silencio o una expulsión automática",
+      "optionUser": "A quién advertir",
+      "optionReason": "Por qué (el miembro lo ve)"
+    },
+    "mod": {
+      "description": "Moderación: desbanear, quitar silencios temporales, notas, casos, bloqueo y ajustes",
+      "unban": {
+        "description": "Levanta un ban",
+        "optionUser": "El usuario baneado (escribe un nombre o pega su ID)",
+        "optionReason": "Por qué"
+      },
+      "untimeout": {
+        "description": "Termina antes de tiempo el silencio temporal de un miembro",
+        "optionUser": "A quién liberar",
+        "optionReason": "Por qué"
+      },
+      "note": {
+        "description": "Añade una nota privada sobre un miembro, solo la ven los moderadores",
+        "optionUser": "El miembro al que se refiere la nota",
+        "optionText": "La nota"
+      },
+      "cases": {
+        "description": "Cada caso de un miembro, o los casos más recientes del servidor",
+        "optionUser": "De quién son los casos (déjalo vacío para todo el servidor)"
+      },
+      "case": {
+        "description": "Muestra un caso, cambia su motivo o anula una advertencia",
+        "optionNumber": "El número del caso",
+        "optionReason": "Un nuevo motivo para el caso",
+        "optionVoid": "Anula la advertencia para que deje de contar hacia el escalado"
+      },
+      "lockdown": {
+        "description": "Pausa las invitaciones y los MD durante un raid, hasta 24 horas",
+        "optionState": "Activa o desactiva el bloqueo",
+        "optionDuration": "Cuánto tiempo, p. ej. 30m o 6h (por defecto 1h, máximo 24h)",
+        "optionPause": "Qué pausar (por defecto ambos)",
+        "optionReason": "Motivo",
+        "state": {
+          "on": "Activado",
+          "off": "Desactivado"
+        },
+        "pause": {
+          "both": "Invitaciones y MD",
+          "invites": "Solo invitaciones",
+          "dms": "Solo MD"
+        }
+      },
+      "config": {
+        "description": "Ajustes de moderación: registro de moderación, MD a miembros, escalado de advertencias",
+        "optionLogChannel": "Canal donde se publica cada acción de moderación",
+        "optionLogOff": "Dejar de publicar en el registro de moderación",
+        "optionDm": "Enviar MD a los miembros cuando sean baneados, expulsados, silenciados o advertidos",
+        "optionEscalation": "Reglas como \"3 timeout 1h, 5 kick\", o \"off\", o \"default\""
+      }
+    },
+    "action": {
+      "ban": "Ban",
+      "unban": "Desban",
+      "kick": "Expulsión",
+      "timeout": "Silenciado",
+      "untimeout": "Silencio retirado",
+      "warn": "Advertencia",
+      "note": "Nota",
+      "lockdown": "Bloqueo",
+      "unlock": "Bloqueo levantado"
+    },
+    "permission": {
+      "BanMembers": "Banear miembros",
+      "KickMembers": "Expulsar miembros",
+      "ModerateMembers": "Silenciar miembros",
+      "ManageGuild": "Gestionar servidor",
+      "ViewChannel": "Ver canal",
+      "SendMessages": "Enviar mensajes",
+      "SendMessagesInThreads": "Enviar mensajes en hilos"
+    },
+    "card": {
+      "title": "{action} · Caso #{number}",
+      "member": "Miembro",
+      "moderator": "Moderador",
+      "automatic": "automático",
+      "reason": "Motivo",
+      "noReason": "Sin motivo indicado",
+      "duration": "Duración",
+      "ends": "termina {when}",
+      "permanent": "Permanente",
+      "paused": "Pausado",
+      "cause": "Activado por el caso #{number}",
+      "voided": "Anulado: ya no cuenta para el escalado",
+      "edited": "Motivo editado por {user}"
+    },
+    "refuse": {
+      "needPermission": "Necesitas el permiso **{permission}** para esto.",
+      "self": "No puedes usar esto contigo mismo.",
+      "owner": "No se puede moderar al propietario del servidor.",
+      "bot": "No puedo usar esto conmigo mismo.",
+      "moderatorRank": "El rol más alto de {user} está al mismo nivel o por encima del tuyo, así que no puedes moderarlo.",
+      "botRank": "El rol más alto de {user} está al mismo nivel o por encima del mío. Mueve mi rol por encima del suyo en Ajustes del servidor → Roles.",
+      "administrator": "{user} es administrador, y Discord nunca silencia a los administradores.",
+      "notMember": "{user} no está en este servidor.",
+      "notBanned": "{user} no está baneado aquí.",
+      "alreadyBanned": "{user} ya está baneado. Desbanéalo primero con {command} para volver a banearlo con otros términos.",
+      "notTimedOut": "{user} no está silenciado.",
+      "durationInvalid": "\"{input}\" no es una duración. Prueba con 10m, 2h, 1d o 1d 12h.",
+      "durationTooShort": "Es demasiado corto: mínimo 10 segundos.",
+      "durationTooLong": "Es demasiado largo: máximo {max}.",
+      "noUser": "Elige un usuario de la lista o pega su ID.",
+      "caseNotFound": "No hay ningún caso #{number} en este servidor.",
+      "voidOnlyWarnings": "Solo se pueden anular advertencias (el caso #{number} es un {action}).",
+      "alreadyVoided": "El caso #{number} ya está anulado.",
+      "logChannelPermissions": "No puedo publicar en {channel}: me faltan los permisos {permissions}.",
+      "logChannelType": "Elige un canal de texto para el registro de moderación.",
+      "nothingToLift": "No hay nada pausado en este momento.",
+      "failed": "Discord lo rechazó: {error}",
+      "unavailable": "Los registros de moderación no están disponibles ahora mismo. Inténtalo de nuevo en un minuto."
+    },
+    "dm": {
+      "ban": "Has sido baneado de **{server}**.",
+      "tempBan": "Has sido baneado de **{server}** hasta {until}.",
+      "kick": "Has sido expulsado de **{server}**.",
+      "timeout": "Has sido silenciado en **{server}** hasta {until}.",
+      "warn": "Has recibido una advertencia en **{server}**.",
+      "reason": "Motivo: {reason}",
+      "warnings": "Advertencias activas: {count}"
+    },
+    "result": {
+      "dmFailed": "No pude enviarles un MD (tienen los MD cerrados).",
+      "logFailed": "No pude publicar esto en el registro de moderación: {problem}",
+      "notRecorded": "Hecho, pero no se pudo guardar el caso. La acción en sí sí se realizó.",
+      "warnings": "Advertencias activas: **{count}**",
+      "escalated": "Se alcanzaron {count} advertencias: se aplicó automáticamente {action} (caso #{number}).",
+      "escalationFailed": "Se alcanzaron {count} advertencias, pero el {action} automático falló: {problem}",
+      "escalationReason": "Se alcanzaron {count} advertencias (regla de escalado)",
+      "tempBanEnded": "El ban temporal terminó (caso #{number})",
+      "tempBanUnbanFailed": "No pude levantar el ban temporal de {user} (caso #{number}): {error}"
+    },
+    "cases": {
+      "title": "Casos · {user}",
+      "titleServer": "Últimos casos en este servidor",
+      "empty": "Aún no hay casos.",
+      "emptyUser": "{user} tiene un historial limpio.",
+      "summary": "Advertencias {warn} · Silenciados {timeout} · Expulsiones {kick} · Baneos {ban} · Notas {note}",
+      "by": "por {user}",
+      "page": "Página {page} de {pages} · {total} casos",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "case": {
+      "updated": "Caso #{number} actualizado.",
+      "voided": "Caso #{number} anulado: ya no cuenta para la escalada de sanciones."
+    },
+    "lockdown": {
+      "on": "{what} pausados hasta {until}.",
+      "off": "{what} vuelven a estar abiertos.",
+      "what": {
+        "both": "Invitaciones y MD",
+        "invites": "Invitaciones",
+        "dms": "MD"
+      },
+      "explain": "Mientras esto esté activo, los nuevos miembros no pueden unirse con una invitación y los miembros no pueden enviarse MD sin ser amigos. Discord lo quitará solo al final."
+    },
+    "config": {
+      "title": "Ajustes de moderación",
+      "logChannel": "Registro de moderación",
+      "noLog": "Desactivado",
+      "dm": "Enviar MD a los miembros",
+      "on": "Activado",
+      "off": "Desactivado",
+      "escalation": "Escalada de advertencias",
+      "escalationOff": "Desactivada",
+      "defaultRules": "por defecto",
+      "rule": "{warnings} advertencias → {action}",
+      "ruleFor": "{warnings} advertencias → {action} durante {duration}",
+      "saved": "Ajustes guardados.",
+      "help": "Cámbialos con {command}. Las reglas de escalada tienen este formato: \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" no es una regla. Escribe reglas como \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": el número de advertencias debe estar entre 1 y 50.",
+        "action": "\"{entry}\": la acción debe ser timeout, kick o ban.",
+        "duration": "\"{entry}\": un timeout necesita una duración de hasta 28d, la de un ban es opcional (hasta 365d) y un kick no lleva duración.",
+        "duplicate": "\"{entry}\": hay dos reglas para el mismo número de advertencias.",
+        "tooMany": "Como máximo 10 reglas."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Las estadísticas de la comunidad no están disponibles ahora mismo. Inténtalo de nuevo en un minuto.",
+    "rank": {
+      "description": "Tu nivel de escucha y tu puesto en este servidor, en una tarjeta",
+      "optionMember": "De quién mostrar el rango (por defecto: tú)",
+      "bot": "Los bots no tienen rango.",
+      "presents": "{server} presenta",
+      "lineup": "Cartel aquí · últimos {days} días",
+      "lineupEmpty": "Escucha con Bypass en un canal de voz de aquí y tus artistas más escuchados en este servidor encabezarán el cartel.",
+      "statRank": "Rango en el servidor",
+      "statHours": "Horas aquí",
+      "statDays": "Días activo",
+      "position": "{user} está en el puesto **#{rank}** de {total} oyentes de este servidor.",
+      "unranked": "Todavía no estás en el ranking: ganas XP por cada minuto que escuchas con Bypass en un canal de voz de este servidor.",
+      "unrankedOther": "{user} todavía no tiene XP de escucha en este servidor.",
+      "more": "El nivel y el XP de aquí solo cuentan lo escuchado en este servidor. En todos los servidores: {profile} · Todos aquí: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Clasificaciones del servidor: XP de escucha, puntos de adivina la canción, estadísticas del servidor y más",
+      "optionBoard": "Qué clasificación (por defecto: escucha)",
+      "optionPage": "Página a abrir",
+      "title": "{board} · {server}",
+      "empty": "Todavía no hay nadie en esta clasificación.",
+      "pastEnd": "No hay nadie tan abajo en la clasificación.",
+      "you": "Tú: **#{rank}** · {value}",
+      "youNone": "Todavía no estás en esta clasificación.",
+      "page": "Página {page}",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "pick": "Cambiar clasificación",
+      "unknownBoard": "No existe la clasificación \"{board}\". Elige una de estas:"
+    },
+    "board": {
+      "listening": {
+        "name": "Escucha",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Adivina la canción",
+        "unit": "{value} pts"
+      }
+    },
+    "server": {
+      "name": "Estadísticas del servidor · últimos {days} días",
+      "title": "{server} · últimos {days} días",
+      "summary": "🎧 **{hours} h** escuchadas · 👥 **{listeners}** oyentes · ▶️ **{plays}** canciones reproducidas · 📅 activo **{active}** de {days} días",
+      "summaryPlays": "▶️ **{plays}** canciones reproducidas",
+      "noListening": "Las horas, los oyentes y las horas punta aparecen cuando la gente escucha con Bypass en un canal de voz de aquí.",
+      "listeners": "Oyentes principales",
+      "songs": "Canciones principales",
+      "artists": "Artistas principales",
+      "busiest": "Más activo",
+      "busiestDay": "Día: {day} · {hours} h",
+      "busiestHour": "Hora: alrededor de las {time} (tu hora)",
+      "channels": "Canales de voz",
+      "hours": "{hours} h",
+      "plays": "{plays}×",
+      "empty": "No se ha reproducido nada aquí en los últimos {days} días. Pon una canción con /play.",
+      "footer": "Las horas, los oyentes y los canales cuentan los minutos en un canal de voz con Bypass; las canciones y los artistas salen del historial de reproducción."
+    },
+    "match": {
+      "description": "Lo parecidos que son tus gustos musicales a los de otro miembro, según lo escuchado en este servidor",
+      "optionMember": "Con quién comparar",
+      "bot": "Los bots no tienen gustos musicales para comparar.",
+      "self": "Elige a otra persona: contigo mismo coincidirías al 100%.",
+      "score": "{score}% de coincidencia",
+      "breakdown": "Artistas en común: **{artists}%** de lo que escuchas · Géneros en común: **{genres}%**",
+      "breakdownArtists": "Artistas en común: **{artists}%** de lo que escuchas",
+      "sharedArtists": "Artistas que escucháis los dos",
+      "sharedGenres": "Géneros que compartís",
+      "sharedSongs": "Canciones que pedisteis los dos",
+      "noShared": "Todavía no hay ningún artista en común.",
+      "notEnough": "Todavía no hay suficiente escucha en este servidor en los últimos {days} días para comparar. Escuchad juntos con Bypass en un canal de voz e inténtalo de nuevo.",
+      "shortMember": "A {user} le faltan unos {minutes} minutos más",
+      "footer": "De los últimos {days} días en este servidor: minutos escuchados por artista más las canciones que pidió cada uno. Puntuación = media del solapamiento de artistas y géneros.",
+      "verdict": {
+        "none": "Planetas distintos. Intercambia una playlist y mira qué pasa.",
+        "low": "Algunos cruces. Los opuestos hacen las mejores colas.",
+        "some": "Algo en común: suficiente para compartir el aux en un viaje por carretera.",
+        "good": "Buena combinación: podrían compartir una cola sin pelear.",
+        "great": "Gran combinación: ustedes dos deberían organizar la próxima fiesta de escucha.",
+        "twins": "Almas gemelas musicales. ¿Seguro que no son la misma cuenta?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Organiza sorteos: los miembros participan con un botón y los ganadores se eligen de forma justa",
+    "startDescription": "Inicia un sorteo con un premio, una duración y reglas de participación opcionales",
+    "endDescription": "Termina ahora un sorteo en curso y elige a sus ganadores",
+    "rerollDescription": "Elige nuevos ganadores para un sorteo terminado",
+    "deleteDescription": "Elimina un sorteo y su tarjeta",
+    "listDescription": "Muestra los sorteos en curso en este servidor",
+    "option": {
+      "prize": "Lo que ganan los ganadores",
+      "duration": "Cuánto dura: 30m, 2h, 1d, 1d12h (de 1 minuto a 30 días)",
+      "winners": "Cuántos ganadores elegir (por defecto 1)",
+      "channel": "Dónde publicarlo (por defecto: este canal)",
+      "requiredRole": "Solo los miembros con este rol pueden participar",
+      "accountAge": "Antigüedad mínima de la cuenta de Discord para participar, en días",
+      "boosterEntries": "Participaciones extra para los boosters del servidor",
+      "giveaway": "El sorteo (elige uno o pega el enlace de su mensaje)",
+      "rerollWinners": "Cuántos nuevos ganadores elegir (por defecto 1)"
+    },
+    "badDuration": "No pude entender **{input}** como duración. Prueba con 30m, 2h, 1d o 1d12h (de 1 minuto a 30 días).",
+    "badChannel": "Elige un canal de texto para el sorteo.",
+    "postFailed": "No pude publicar el sorteo allí. Revisa que pueda ver el canal y enviar mensajes en él.",
+    "started": "El sorteo de {prize} ya está activo: {channel}. Termina {time}.",
+    "notFound": "No encontré ese sorteo en este servidor.",
+    "alreadyEnded": "Ese sorteo ya terminó.",
+    "stillRunning": "Ese sorteo sigue en curso. Termínalo primero con {command}.",
+    "endedNow": "Terminé el sorteo de {prize} y elegí a sus ganadores.",
+    "rerolledNow": "Volví a sortear {prize}. Los nuevos ganadores se anuncian debajo de la tarjeta.",
+    "deleted": "Eliminé el sorteo de {prize}.",
+    "card": {
+      "ends": "Termina {relative} ({date})",
+      "ended": "Terminó {relative}",
+      "host": "Organizado por {user}",
+      "winnerCount": "Ganadores: {count}",
+      "entrants": "Participantes: {count}",
+      "requirements": "Para participar",
+      "requiredRole": "Tener el rol {role}",
+      "accountAge": "Cuenta de Discord de al menos {days} días",
+      "boosterBonus": "Los boosters del servidor reciben {bonus} participaciones extra",
+      "winners": "Ganadores: {users}",
+      "rerolled": "Nuevo sorteo: {users}",
+      "noWinners": "No hubo participantes válidos, así que no hay ganador.",
+      "enter": "Participar",
+      "leave": "Salir"
+    },
+    "announce": {
+      "winners": "¡Felicidades {users}! Ganaste {prize}.",
+      "rerolled": "Nuevo sorteo de {prize}: ¡felicidades {users}!",
+      "noWinners": "Nadie pudo ganar {prize}: no hubo participantes válidos.",
+      "noneLeft": "No queda nadie para sortear {prize}: todos los participantes válidos ya ganaron."
+    },
+    "enter": {
+      "joined": "¡Ya estás dentro. Mucha suerte!",
+      "joinedBonus": "Ya estás dentro con {entries} participaciones, gracias al boost de tu servidor. ¡Mucha suerte!",
+      "already": "Ya estás participando en este sorteo.",
+      "left": "Saliste del sorteo.",
+      "notIn": "No estabas participando en este sorteo.",
+      "over": "Este sorteo ya terminó.",
+      "bot": "Los bots no pueden participar en sorteos.",
+      "needsRole": "Necesitas el rol {role} para participar en este sorteo.",
+      "accountTooNew": "Tu cuenta de Discord debe tener al menos {days} días para participar (la tuya tiene {age} días)."
+    },
+    "list": {
+      "title": "Sorteos en curso",
+      "empty": "No hay sorteos en curso en este servidor. Inicia uno con {command}.",
+      "row": "Termina {time} · Participantes: {count} · Ganadores: {winners}"
+    },
+    "autocomplete": {
+      "running": "termina en {time}",
+      "ended": "terminado"
+    }
+  },
+  "tickets": {
+    "description": "Abre un ticket privado con el staff, o gestiona el ticket de este canal",
+    "openDescription": "Abre un ticket privado con el staff del servidor",
+    "closeDescription": "Cierra el ticket de este canal",
+    "reopenDescription": "Reabre el ticket cerrado de este canal (staff)",
+    "claimDescription": "Toma el control del ticket de este canal (staff)",
+    "addDescription": "Añade un miembro al ticket de este canal (staff)",
+    "removeDescription": "Quita un miembro del ticket de este canal (staff)",
+    "renameDescription": "Cambia el nombre del ticket de este canal (staff)",
+    "setupDescription": "Configura los tickets: rol del staff, canal de registro, hilos o canales, límite de apertura",
+    "panelDescription": "Publica el panel desde el que los miembros abren tickets",
+    "reasonDescription": "Añade o quita un motivo que los miembros eligen al abrir un ticket",
+    "option": {
+      "reason": "De qué trata",
+      "closeReason": "Por qué se cierra (se muestra en el ticket y en el registro)",
+      "addMember": "A quién añadir",
+      "removeMember": "A quién quitar",
+      "name": "El nuevo nombre",
+      "staffRole": "El rol que atiende los tickets",
+      "logChannel": "Dónde guardar un registro de los tickets abiertos, reclamados y cerrados",
+      "mode": "Hilos privados bajo el panel (por defecto) o canales privados",
+      "category": "Modo canal: la categoría donde van los canales de ticket",
+      "maxOpen": "Tickets abiertos que un miembro puede tener a la vez (por defecto 1)",
+      "panelChannel": "Dónde publicar el panel",
+      "panelTitle": "El título del panel",
+      "panelMessage": "El texto del panel",
+      "reasonAction": "Añadir o quitar",
+      "reasonLabel": "El nombre del motivo, tal como lo ven los miembros",
+      "reasonDescription": "Una línea corta debajo en el menú"
+    },
+    "mode": {
+      "thread": "Hilos privados",
+      "channel": "Canales privados"
+    },
+    "reasonAction": {
+      "add": "Añadir",
+      "remove": "Quitar"
+    },
+    "managersOnly": "Solo los miembros con el permiso Gestionar servidor pueden configurar los tickets.",
+    "notSetUp": "Los tickets aún no están configurados en este servidor. Un gestor del servidor puede configurarlos con {command}.",
+    "noPanel": "Los tickets se abren como hilos bajo el panel, y todavía no hay ningún panel. Un gestor del servidor puede publicar uno con {command}.",
+    "panelNeedsText": "Los tickets se abren como hilos privados bajo el panel, así que necesita un canal de texto normal.",
+    "panelFailed": "No pude publicar el panel ahí. Comprueba que puedo ver el canal y enviar mensajes en él.",
+    "panelPosted": "El panel ya está publicado: {link}",
+    "setup": {
+      "title": "Los tickets están configurados",
+      "staff": "Staff: {role}",
+      "managersOnly": "miembros con Gestionar servidor",
+      "mode": "Los tickets se abren como: {mode}",
+      "category": "Categoría: {category}",
+      "log": "Canal de registro: {channel}",
+      "none": "ninguno",
+      "maxOpen": "Tickets abiertos por miembro: {count}",
+      "noTranscript": "El registro es un historial estructurado de quién abrió, reclamó y cerró cada ticket y cuándo. No es una transcripción: no puedo leer el contenido de los mensajes.",
+      "notMentionable": "{role} no se puede mencionar, así que sus miembros no serán añadidos a los hilos de tickets. Hazlo mencionable o dame el permiso Mencionar todos los roles. De todos modos, los miembros con Gestionar hilos ven todos los tickets.",
+      "next": "Siguiente paso: publica el panel desde el que los miembros abrirán tickets con {command}.",
+      "panelLive": "Tu panel ya está publicado y usa estos ajustes. Añade motivos con {command}."
+    },
+    "reasons": {
+      "added": "Se añadió el motivo **{label}**. Motivos actuales:",
+      "removed": "Se quitó el motivo **{label}**. Motivos actuales:",
+      "noneLeft": "Ninguno: el panel muestra un único botón Abrir.",
+      "empty": "Un motivo necesita un nombre.",
+      "duplicate": "Ya existe un motivo llamado **{label}**.",
+      "limit": "Un panel admite hasta 25 motivos. Quita uno antes de añadir **{label}**.",
+      "notFound": "No existe ningún motivo llamado **{label}**."
+    },
+    "alreadyOpen": "Ya tienes un ticket abierto: {channel}. Puedes tener {count} abiertos a la vez.",
+    "openFailed": "No pude abrir tu ticket. Por favor, avisa al staff del servidor.",
+    "opened": "Tu ticket está abierto: {channel}",
+    "notATicket": "Este canal no es un ticket. Abre uno con {command}.",
+    "gone": "Ya no encuentro ese ticket.",
+    "closeNotAllowed": "Solo el miembro que abrió este ticket o el staff pueden cerrarlo.",
+    "staffOnly": "Solo el staff de tickets puede hacer eso.",
+    "alreadyClosed": "Este ticket ya está cerrado.",
+    "alreadyOpenState": "Este ticket ya está abierto.",
+    "reopened": "Reabierto por {user}.",
+    "alreadyClaimed": "{user} ya reclamó este ticket.",
+    "claimRace": "Alguien reclamó este ticket hace un momento.",
+    "claimed": "{user} reclamó este ticket y te ayudará.",
+    "deleting": "Eliminando el ticket {number}…",
+    "member": {
+      "bot": "No se pueden añadir bots a los tickets.",
+      "opener": "El miembro que abrió el ticket no se puede quitar de él.",
+      "failed": "No pude cambiar quién está en este ticket. Revisa mis permisos en él.",
+      "added": "{by} añadió a {user}.",
+      "removed": "{by} quitó a {user}."
+    },
+    "rename": {
+      "invalid": "Ese nombre no tiene nada que pueda usar. Prueba con letras o números.",
+      "wait": "Discord permite dos cambios de nombre cada 10 minutos. Puedes volver a renombrar este ticket {time}.",
+      "failed": "No pude renombrar este ticket.",
+      "done": "Renombrado a **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "¿Necesitas ayuda?",
+      "defaultText": "Abre un ticket para hablar en privado con el staff. Solo tú y el staff lo verán.",
+      "pick": "¿En qué necesitas ayuda?",
+      "open": "Abrir un ticket"
+    },
+    "welcome": {
+      "title": "Ticket {number}",
+      "openedBy": "Abierto por {user} el {time}",
+      "reason": "Motivo: {reason}",
+      "staffSoon": "{staff} te atenderá pronto. Cuéntanos aquí lo que necesitas.",
+      "staffSoonNoRole": "El staff te atenderá pronto. Cuéntanos aquí lo que necesitas.",
+      "claimedBy": "Reclamado por {user}"
+    },
+    "button": {
+      "close": "Cerrar",
+      "claim": "Reclamar",
+      "reopen": "Reabrir",
+      "delete": "Eliminar"
+    },
+    "closed": {
+      "title": "Ticket {number} cerrado",
+      "by": "Cerrado por {user} {time}",
+      "reason": "Motivo: {reason}",
+      "hint": "El staff puede reabrirlo o eliminarlo para siempre."
+    },
+    "closeModal": {
+      "title": "Cerrar este ticket",
+      "label": "Motivo (opcional)",
+      "placeholder": "Resuelto, sin respuesta, duplicado…"
+    },
+    "log": {
+      "opened": "abierto por {user}",
+      "claimed": "reclamado por {user}",
+      "closed": "cerrado por {user}",
+      "reopened": "reabierto por {user}",
+      "renamed": "renombrado por {user}",
+      "added": "miembro añadido por {user}",
+      "removed": "miembro quitado por {user}",
+      "deleted": "eliminado por {user}",
+      "opener": "Abierto por {user}"
+    }
+  },
+  "starboard": {
+    "description": "Republica los mejores mensajes del servidor, elegidos por los miembros con una estrella",
+    "setupDescription": "Configura el starboard: su canal, emoji y cuántas estrellas necesita",
+    "ignoreDescription": "Dejar de contar estrellas en un canal",
+    "unignoreDescription": "Volver a contar estrellas en un canal",
+    "settingsDescription": "Muestra la configuración del starboard",
+    "disableDescription": "Desactiva el starboard (sus ajustes se conservan)",
+    "option": {
+      "channel": "El canal donde se republican los mensajes con estrella",
+      "emoji": "El emoji que cuenta como estrella (por defecto ⭐)",
+      "threshold": "Estrellas necesarias para aparecer en el board (por defecto 3)",
+      "selfStar": "Permitir que los autores den estrella a sus propios mensajes (por defecto: no)",
+      "nsfw": "Repostear mensajes con restricción de edad, solo en un tablero con restricción de edad (predeterminado: no)",
+      "removeBelow": "Quitar las publicaciones del tablero cuando bajen del umbral (predeterminado: sí)",
+      "ignoreChannel": "El canal cuyas estrellas dejan de contar",
+      "unignoreChannel": "El canal cuyas estrellas vuelven a contar"
+    },
+    "badEmoji": "**{input}** no es un emoji que pueda usar. Elige un emoji estándar como ⭐, o uno de los emojis personalizados de este servidor.",
+    "setupDone": "El starboard está activado: {threshold} {emoji} en un mensaje lo repostea en {channel}.",
+    "nsfwNeedsRestrictedBoard": "Los mensajes de canales con restricción de edad solo se repostearán cuando {channel} también tenga restricción de edad.",
+    "ignored": "Las estrellas en {channel} ya no cuentan.",
+    "unignored": "Las estrellas en {channel} vuelven a contar.",
+    "notSetUp": "El starboard no está configurado. Ejecuta {command} para empezar.",
+    "disabled": "El starboard está desactivado. Su configuración se conserva: {command} lo vuelve a activar.",
+    "jump": "Ir al mensaje",
+    "card": {
+      "title": "Starboard",
+      "on": "Activado",
+      "off": "Desactivado",
+      "channel": "Tablero: {channel}",
+      "noChannel": "Tablero: no configurado",
+      "threshold": "{threshold} {emoji} envían un mensaje al tablero",
+      "selfStarOn": "Las estrellas de los propios autores cuentan",
+      "selfStarOff": "Las estrellas de los propios autores no cuentan",
+      "nsfwOn": "Los mensajes de canales con restricción de edad se repostean, solo en un tablero con restricción de edad",
+      "nsfwOff": "Los mensajes de canales con restricción de edad nunca se repostean",
+      "removeBelowOn": "Las publicaciones salen del tablero cuando bajan del umbral",
+      "removeBelowOff": "Las publicaciones se quedan en el tablero una vez que llegan",
+      "ignored": "Canales ignorados: {channels}",
+      "ignoredNone": "Canales ignorados: ninguno",
+      "footer": "Bypass reenvía el mensaje con estrella tal cual, así que nunca necesita leer lo que escriben las personas."
+    }
+  },
+  "invites": {
+    "description": "Mira cuántas veces se han usado los enlaces de invitación de los miembros",
+    "viewDescription": "Cuántas veces se usaron las invitaciones de un miembro, y sus códigos de invitación",
+    "topDescription": "Los miembros cuyas invitaciones más se han usado en este servidor",
+    "trackingDescription": "Activa o desactiva el seguimiento de invitaciones (Gestionar servidor)",
+    "resetDescription": "Reinicia el recuento de invitaciones de un miembro o de todos (Gestionar servidor)",
+    "option": {
+      "member": "De quién mostrar las invitaciones (predeterminado: tú)",
+      "enabled": "Activado para empezar a contar desde ahora, desactivado para dejar de hacerlo (los recuentos se conservan)",
+      "resetMember": "De quién reiniciar el recuento (déjalo vacío para reiniciar el de todos)"
+    },
+    "honesty": "Cuenta cuántas veces se han usado los enlaces de invitación de cada miembro. Bypass no puede ver quién se unió ni si se quedó.",
+    "managersOnly": "Solo los miembros con Gestionar servidor pueden cambiar el seguimiento de invitaciones.",
+    "needsManageServer": "Discord solo permite que los bots con Gestionar servidor vean las invitaciones de un servidor y cuántas veces se usaron.",
+    "listFailed": "No pude listar las invitaciones de este servidor. Comprueba que tengo el permiso Gestionar servidor e inténtalo de nuevo.",
+    "trackingOn": "El seguimiento de invitaciones está activado. Vi {count} invitaciones; desde ahora, cada nuevo uso de ellas, y de las nuevas, cuenta para quien creó la invitación.",
+    "trackingAlreadyOn": "El seguimiento de invitaciones ya está activado.",
+    "trackingOff": "El seguimiento de invitaciones está desactivado. Los recuentos hasta ahora se conservan.",
+    "trackingOffHint": "El seguimiento de invitaciones está desactivado en este servidor. El staff puede activarlo con {command}.",
+    "resetOne": "Se reinició el recuento de invitaciones de {user}.",
+    "resetAll": "Se reinició el recuento de invitaciones de todos en este servidor ({count} miembros).",
+    "view": {
+      "title": "Invitaciones de {user}",
+      "total": "Sus invitaciones se han usado **{uses}** veces · puesto #{rank}",
+      "none": "Todavía no hay usos de invitaciones contados.",
+      "codes": "Sus códigos de invitación",
+      "codeUses": "usado {uses}",
+      "expires": "caduca {time}"
+    },
+    "top": {
+      "title": "Principales invitadores",
+      "empty": "Todavía no hay usos de invitaciones contados. El staff puede activar el seguimiento con {command}."
+    },
+    "board": {
+      "name": "Invitaciones",
+      "unit": "{value} usos de invitaciones"
+    }
+  },
+  "rooms": {
+    "description": "Tu sala de voz temporal: nombre, límite, bloqueo, ocultar, permitir, expulsar, transferir",
+    "nameDescription": "Cambia el nombre de tu sala (2 cambios cada 10 minutos)",
+    "limitDescription": "Define cuántas personas caben en tu sala (0 = sin límite)",
+    "lockDescription": "Bloquea tu sala: solo tú y los miembros que permitas pueden entrar",
+    "unlockDescription": "Desbloquea tu sala para que cualquiera pueda entrar",
+    "hideDescription": "Oculta tu sala a todos excepto a ti y a los miembros que permitas",
+    "unhideDescription": "Vuelve a mostrar tu sala",
+    "permitDescription": "Deja que un miembro vea y entre en tu sala, incluso si está bloqueada u oculta",
+    "kickDescription": "Saca a un miembro de tu sala y evita que vuelva a entrar",
+    "transferDescription": "Cede tu sala a alguien que esté en ella",
+    "claimDescription": "Toma el control de la sala en la que estás cuando su dueño se ha ido",
+    "setupDescription": "Configura Unirse para crear: el canal de voz que crea salas",
+    "disableDescription": "Desactiva Unirse para crear (las salas abiertas se mantienen hasta que se vacíen)",
+    "option": {
+      "name": "El nuevo nombre ({user} = tu nombre)",
+      "limit": "Cuántas personas caben, 0 para sin límite",
+      "permitMember": "Quién puede entrar",
+      "kickMember": "A quién expulsar",
+      "transferMember": "El nuevo dueño (debe estar en la sala)",
+      "hub": "El canal de voz al que se unen los miembros para obtener una sala",
+      "category": "Dónde van las salas (predeterminado: la categoría del hub)",
+      "template": "Nombre de la sala; {user} es el nombre del dueño",
+      "defaultLimit": "Límite de usuarios de las salas nuevas, 0 para ninguno"
+    },
+    "defaultName": "Sala de {user}",
+    "fallbackName": "Sala de voz",
+    "updateFailed": "Discord no aceptó ese cambio. Inténtalo de nuevo en un momento.",
+    "notARoom": "Ese canal de voz no es una sala temporal.",
+    "notInVoice": "Únete primero a tu sala: /room funciona en el canal de voz en el que estás.",
+    "notAMember": "Esa persona no está en este servidor.",
+    "ownerOnly": "Solo el dueño de la sala, {owner}, puede hacer eso.",
+    "locked": "Sala bloqueada: solo tú y los miembros que permitiste pueden entrar.",
+    "unlocked": "Sala desbloqueada: cualquiera que pueda verla puede entrar.",
+    "hidden": "Sala oculta: solo tú y los miembros que permitiste pueden verla.",
+    "shown": "Sala visible de nuevo.",
+    "claim": {
+      "alreadyOwner": "Esta sala ya es tuya.",
+      "notInRoom": "Únete a la sala para reclamarla.",
+      "ownerPresent": "{owner} sigue aquí, así que la sala sigue siendo suya.",
+      "done": "Ahora la sala es tuya."
+    },
+    "transfer": {
+      "self": "La sala ya es tuya.",
+      "bot": "Un bot no puede ser dueño de una sala.",
+      "notInRoom": "{user} tiene que estar en la sala para tomarla.",
+      "done": "{user} es ahora el dueño de la sala. Aun así puedes unirte a ella."
+    },
+    "permit": {
+      "self": "Eres el dueño de esta sala; siempre puedes unirte.",
+      "done": "{user} ya puede ver tu sala y unirse a ella."
+    },
+    "kick": {
+      "self": "No puedes expulsarte de tu propia sala.",
+      "me": "Yo mantengo la sala funcionando, así que no puedo expulsarme a mí mismo.",
+      "done": "{user} ha sido expulsado de tu sala y no puede volver a unirse."
+    },
+    "name": {
+      "empty": "Ese nombre queda vacío al quitar las menciones. Elige otro.",
+      "wait": "Discord permite 2 cambios de nombre cada 10 minutos. Puedes volver a cambiar el nombre de la sala {time}.",
+      "done": "Sala renombrada a {name}."
+    },
+    "limit": {
+      "done": "Ahora caben hasta {limit} personas en la sala.",
+      "none": "La sala no tiene ahora límite de usuarios."
+    },
+    "setup": {
+      "title": "Unirse para crear está activado",
+      "hub": "Únete a {hub} para obtener tu propia sala de voz. Se elimina cuando todos se van.",
+      "category": "Las salas se crean en: {category}",
+      "noCategory": "sin categoría",
+      "name": "Nombre: {template}",
+      "limit": "Límite de usuarios: {limit}",
+      "noLimit": "Límite de usuarios: ninguno",
+      "footer": "Los dueños gestionan su sala con {command} y los demás comandos /room, o con los botones de su chat.",
+      "needsManage": "Solo los miembros con el permiso Gestionar canales pueden configurar Unirse para crear."
+    },
+    "disabled": "Unirse para crear está desactivado. Las salas abiertas ahora se mantienen hasta que se vacíen.",
+    "notSetUp": "Unirse para crear no está configurado aquí. Empieza con {command}.",
+    "card": {
+      "title": "{user}, esta sala es tuya",
+      "help": "Bloquéala, ocúltala o deja entrar a la gente con los botones, o usa {command} y los demás comandos /room.",
+      "footer": "Se elimina cuando todos se van. Si te vas, alguien que esté dentro puede reclamarla.",
+      "lock": "Bloquear",
+      "unlock": "Desbloquear",
+      "hide": "Ocultar",
+      "show": "Mostrar",
+      "claim": "Reclamar"
+    }
+  },
+  "characters": {
+    "notFound": "No conozco a ese personaje aquí. Míralos todos con /character list.",
+    "gone": "Ese personaje ya no está aquí. Mira quién está con /character list.",
+    "builtin": {
+      "critic": "Crítico melómano: veredictos sinceros y joyas escondidas",
+      "hype": "DJ animador: energía de fiesta y canciones para la cola",
+      "lofi": "Compañero lo-fi relajado para estudiar y las noches largas",
+      "trivia": "Presentador de trivia musical que lleva tu puntuación",
+      "songwriter": "Compañero de composición: letras, rimas y acordes",
+      "roadie": "Técnico sarcástico con anécdotas de gira y consejos de equipo",
+      "theory": "Profesor amable de teoría musical"
+    },
+    "talk": {
+      "description": "Habla con un personaje de IA en este canal",
+      "characterOption": "Con quién hablar (míralos todos con /character list)",
+      "messageOption": "Lo que quieres decir",
+      "empty": "Escribe algo que decir.",
+      "to": "a {name}",
+      "replyButton": "Responder",
+      "modalTitle": "Habla con {name}",
+      "modalLabel": "Tu mensaje",
+      "modalPlaceholder": "Dile algo a {name}…"
+    },
+    "character": {
+      "description": "Personajes de IA: míralos, crea los tuyos o borra lo que recuerdan de ti",
+      "list": {
+        "description": "Todos los personajes con los que puedes hablar en este servidor"
+      },
+      "info": {
+        "description": "Quién es un personaje"
+      },
+      "create": {
+        "description": "Crea un personaje para este servidor (Gestionar servidor)"
+      },
+      "edit": {
+        "description": "Cambia uno de los personajes de este servidor (Gestionar servidor)"
+      },
+      "delete": {
+        "description": "Elimina uno de los personajes de este servidor (Gestionar servidor)"
+      },
+      "forget": {
+        "description": "Borra lo que uno, o todos, los personajes recuerdan de ti"
+      },
+      "characterOption": "El personaje",
+      "customOption": "Uno de los personajes propios de este servidor",
+      "forgetOption": "El personaje que debe olvidarte (déjalo vacío para todos)"
+    },
+    "list": {
+      "title": "Personajes de IA",
+      "intro": "Habla con cualquiera de ellos con {talk}. Recuerdan tus últimos mensajes durante 30 días.",
+      "builtin": "Integrados",
+      "server": "Personajes de este servidor ({count} de {limit})",
+      "noneYet": "Todavía no hay ninguno. Los administradores pueden crear uno con {create}.",
+      "footer": "Borra lo que recuerdan de ti con {forget}. Los personajes son de IA y pueden equivocarse."
+    },
+    "info": {
+      "personality": "Personalidad",
+      "builtin": "Personaje integrado",
+      "custom": "Creado para este servidor por {user}",
+      "talk": "Habla con {name}"
+    },
+    "form": {
+      "createTitle": "Nuevo personaje",
+      "editTitle": "Editar {name}",
+      "name": {
+        "label": "Nombre",
+        "description": "De 2 a 32 caracteres. No debe ser una persona real.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Descripción corta",
+        "description": "Una línea que se muestra en la lista de personajes.",
+        "placeholder": "Viajero espacial del glam-rock al que le encantan los sintetizadores"
+      },
+      "persona": {
+        "label": "Personalidad",
+        "description": "Cómo habla y qué sabe. El bot lo mantiene apto para el trabajo.",
+        "placeholder": "Habla como una estrella del glam-rock de los 70 venida de Marte, dramático y amable, recomienda álbumes de sintetizadores…"
+      },
+      "emoji": {
+        "label": "Emoji (opcional)",
+        "description": "Un emoji estándar: su avatar.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Color (opcional)",
+        "description": "Un código hexadecimal para sus tarjetas.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "El personaje no se guardó:",
+        "name": {
+          "length": "El nombre necesita entre 2 y 32 caracteres.",
+          "characters": "El nombre no puede usar @ # : ` * _ ~ | < > ni \\.",
+          "reserved": "Ese nombre está reservado: no puede contener Discord, Clyde, everyone, here, Bypass, system, admin ni moderator."
+        },
+        "emoji": {
+          "invalid": "El emoji debe ser un solo emoji estándar, como 🎷 (los emojis del servidor no pueden ser avatares)."
+        },
+        "color": {
+          "invalid": "El color debe ser un código hexadecimal, como #1db954."
+        },
+        "description": {
+          "length": "La descripción corta necesita entre 3 y 100 caracteres."
+        },
+        "persona": {
+          "length": "La personalidad necesita entre 20 y 1000 caracteres."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Los personajes no pueden ser personas reales. Describe un personaje original en su lugar (un género o un estilo está bien).",
+      "sexual": "Los personajes no pueden ser sexuales ni eróticos.",
+      "hate": "Los personajes no pueden menospreciar a las personas por quienes son.",
+      "harassment": "No se puede hacer que los personajes insulten o acosen a personas.",
+      "dangerous": "No se puede hacer que los personajes ayuden con cosas peligrosas o ilegales.",
+      "unavailable": "No se pudo revisar el personaje en este momento, así que no se guardó. Inténtalo de nuevo en unos minutos."
+    },
+    "manage": {
+      "needManageServer": "Solo los miembros con el permiso Gestionar servidor pueden crear, cambiar o eliminar personajes.",
+      "builtinLocked": "Los personajes integrados no se pueden cambiar ni eliminar. Crea el tuyo con /character create.",
+      "limit": "Este servidor alcanzó su límite de {limit} personajes. Elimina uno para hacer espacio.",
+      "taken": "Ya existe un personaje llamado {name}. Elige otro nombre.",
+      "missing": "Ese personaje ya no está aquí.",
+      "created": "{name} está listo. Habla con él con /talk.",
+      "updated": "{name} se actualizó.",
+      "deleteQuestion": "¿Eliminar a {name}?",
+      "deleteDetail": "Olvidará todas las conversaciones que tuvo en este servidor. Esto no se puede deshacer.",
+      "deleteConfirm": "Eliminar",
+      "deleteCancel": "Conservarlo",
+      "deleteCancelled": "Conservado. No se eliminó nada.",
+      "deleted": "{name} fue eliminado, junto con todo lo que recordaba."
+    },
+    "forget": {
+      "all": "Listo: los personajes de este servidor ya no te recuerdan ({count} conversaciones borradas).",
+      "one": "Listo: {name} ya no te recuerda.",
+      "nothing": "{name} no recordaba nada sobre ti."
+    },
+    "safety": {
+      "refused": "No puedo ayudarte con eso. Los personajes se mantienen aptos para todo público, y nunca nada sexual que involucre a menores.",
+      "imageRefused": "No puedo crear esa imagen. Las imágenes se mantienen aptas para todo público: sin desnudos ni contenido sexual."
+    },
+    "quota": {
+      "what": {
+        "chat": "mensajes de personajes IA",
+        "image": "imágenes IA"
+      },
+      "busy": "Todavía estoy trabajando en tu última solicitud. Una a la vez, por favor.",
+      "slowdown": "Son muchas a la vez. Espera un minuto y vuelve a intentarlo.",
+      "fleet": "Bypass ya creó hoy todas las imágenes IA que puede. Se renuevan a las 00:00 UTC.",
+      "member": "Usaste tus {limit} {what} de hoy. Se renuevan a las 00:00 UTC.",
+      "server": "Este servidor usó sus {limit} {what} de hoy. Se renuevan a las 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "Los personajes IA no están configurados en este bot.",
+      "busy": "La IA está ocupada en este momento. Inténtalo de nuevo en unos minutos.",
+      "refused": "El personaje no pudo responder eso. Intenta decirlo de otra forma.",
+      "failed": "Algo salió mal con la IA. Inténtalo de nuevo.",
+      "image": "No se pudo crear la imagen. Prueba con otra descripción o inténtalo de nuevo en unos minutos."
+    },
+    "imagine": {
+      "description": "Crea con IA: una imagen o una idea de canción con letra y acordes",
+      "image": {
+        "description": "Crea una imagen a partir de una descripción"
+      },
+      "song": {
+        "description": "Escribe una idea de canción: título, letra y acordes (texto, sin audio)"
+      },
+      "promptOption": "Describe la imagen",
+      "songPromptOption": "De qué trata la canción: una historia, un ambiente, un momento",
+      "genreOption": "Género, como indie pop o reggaetón",
+      "styleOption": "Estilo artístico",
+      "sizeOption": "Forma de la imagen (por defecto: cuadrada)",
+      "styles": {
+        "album": "Portada de álbum",
+        "poster": "Cartel de concierto",
+        "photo": "Foto",
+        "illustration": "Ilustración",
+        "anime": "Anime",
+        "pixel": "Pixel art",
+        "watercolor": "Acuarela",
+        "neon": "Neón synthwave"
+      },
+      "sizes": {
+        "square": "Cuadrada",
+        "portrait": "Vertical",
+        "landscape": "Horizontal"
+      },
+      "unconfigured": "La generación de imágenes no está configurada en este bot.",
+      "madeWithAi": "Creado con IA"
+    },
+    "song": {
+      "label": "Idea de canción · solo texto: letra y acordes, sin audio"
+    }
+  },
+  "economy": {
+    "unavailable": "La economía no está disponible en este momento. Inténtalo de nuevo en un minuto.",
+    "busy": "Algo cambió mientras trabajaba en eso. Inténtalo de nuevo.",
+    "notYours": "Esa tarjeta pertenece a otra persona. Abre la tuya con {command}.",
+    "levelUp": "¡Nivel de economía {level}! Recompensa: {coins}.",
+    "cmd": {
+      "daily": "Reclama tus monedas diarias; cada día seguido paga más",
+      "fish": "Lanza el anzuelo: peces, basura y fibra; las mejores cañas atrapan peces más raros",
+      "hunt": "Ve de caza: carne, madera y cuero; los mejores arcos encuentran presas más raras",
+      "mine": "Golpea con el pico: minerales, gemas y piedra; los mejores picos cavan más profundo",
+      "craft": "Fabrica cañas, arcos, picos y suministros con lo que recolectas",
+      "quests": "Tus misiones diarias y semanales, algunas sobre escuchar con Bypass",
+      "blackjack": "Juega una mano de blackjack contra el crupier por monedas",
+      "duel": "Reta a un miembro a un duelo de dados por monedas",
+      "rob": "Intenta robar monedas de la billetera de un miembro (las bóvedas están a salvo)",
+      "roles": "La tienda de roles de este servidor: compra roles con monedas",
+      "eco": "Tu economía: perfil, objetos, tienda, mercado, temporada y bóveda"
+    },
+    "eco": {
+      "profile": "Tu perfil de economía, o el de otro miembro",
+      "inventory": "Tus objetos, herramientas y capturas, o los de otro miembro",
+      "collection": "Cada pez, animal y mineral que has capturado",
+      "use": "Usa un consumible o equipa una herramienta",
+      "sell": "Vende objetos a la tienda por monedas",
+      "shop": "Explora la tienda",
+      "buy": "Compra en la tienda",
+      "market": "Explora los objetos que otros jugadores venden, en todos los servidores",
+      "list": "Pon objetos a la venta en el mercado",
+      "listings": "Tus anuncios del mercado y ventas recientes",
+      "season": "La temporada de este mes: tu nivel y sus recompensas",
+      "deposit": "Mueve monedas de tu cartera a tu bóveda, donde nadie puede robarlas",
+      "withdraw": "Saca monedas de tu bóveda"
+    },
+    "option": {
+      "user": "De quién mostrar (por defecto: el tuyo)",
+      "useItem": "El consumible o herramienta",
+      "sellItem": "El objeto a vender",
+      "sellAmount": "Cuántos (por defecto: todos)",
+      "buyItem": "Qué comprar",
+      "buyAmount": "Cuántos (por defecto: 1)",
+      "marketItem": "Mostrar solo este objeto",
+      "listItem": "El objeto a vender",
+      "listQuantity": "Cuántos vender",
+      "listPrice": "Precio de cada uno, en monedas",
+      "depositAmount": "Cuántas monedas (por defecto: las que quepan)",
+      "withdrawAmount": "Cuántas monedas (por defecto: todas)",
+      "recipe": "Qué fabricar (déjalo vacío para el libro de recetas)",
+      "craftAmount": "Cuántas veces (por defecto: 1)",
+      "bet": "Monedas a apostar",
+      "opponent": "A quién desafiar",
+      "stake": "Monedas que pone cada jugador",
+      "victim": "A quién robar",
+      "roleBuy": "El rol a comprar",
+      "roleSell": "El rol a vender",
+      "rolePrice": "Su precio en monedas",
+      "roleRemove": "El rol a quitar de la tienda"
+    },
+    "nav": {
+      "profile": "Perfil",
+      "inventory": "Inventario",
+      "collection": "Colección",
+      "quests": "Misiones",
+      "season": "Temporada",
+      "recipes": "Recetas",
+      "shop": "Tienda",
+      "daily": "Diario"
+    },
+    "rarity": {
+      "common": "Común",
+      "uncommon": "Poco común",
+      "rare": "Raro",
+      "epic": "Épico",
+      "legendary": "Legendario",
+      "mythic": "Mítico"
+    },
+    "item": {
+      "boot": "Bota vieja",
+      "tin_can": "Lata",
+      "minnow": "Pez pequeño",
+      "sardine": "Sardina",
+      "trout": "Trucha",
+      "salmon": "Salmón",
+      "pufferfish": "Pez globo",
+      "tuna": "Atún",
+      "octopus": "Pulpo",
+      "swordfish": "Pez espada",
+      "shark": "Tiburón",
+      "golden_koi": "Carpa dorada",
+      "squirrel": "Ardilla",
+      "rabbit": "Conejo",
+      "duck": "Pato",
+      "boar": "Jabalí",
+      "deer": "Ciervo",
+      "fox": "Zorro",
+      "wolf": "Lobo",
+      "bear": "Oso",
+      "white_stag": "Ciervo blanco",
+      "phoenix": "Fénix",
+      "coal": "Carbón",
+      "copper_ore": "Mineral de cobre",
+      "iron_ore": "Mineral de hierro",
+      "silver_ore": "Mineral de plata",
+      "gold_ore": "Mineral de oro",
+      "amethyst": "Amatista",
+      "emerald": "Esmeralda",
+      "sapphire": "Zafiro",
+      "diamond": "Diamante",
+      "mythril": "Mithril",
+      "fiber": "Fibra",
+      "wood": "Madera",
+      "leather": "Cuero",
+      "stone": "Piedra",
+      "bait": "Cebo",
+      "luck_charm": "Amuleto de la suerte",
+      "energy_drink": "Bebida energética",
+      "repair_kit": "Kit de reparación",
+      "chest": "Cofre del tesoro",
+      "rod_wood": "Caña de madera",
+      "rod_copper": "Caña de cobre",
+      "rod_iron": "Caña de hierro",
+      "rod_gold": "Caña dorada",
+      "rod_mythril": "Caña de mithril",
+      "bow_wood": "Arco de madera",
+      "bow_copper": "Arco de cobre",
+      "bow_iron": "Arco de hierro",
+      "bow_gold": "Arco dorado",
+      "bow_mythril": "Arco de mithril",
+      "pickaxe_wood": "Pico de madera",
+      "pickaxe_copper": "Pico de cobre",
+      "pickaxe_iron": "Pico de hierro",
+      "pickaxe_gold": "Pico de oro",
+      "pickaxe_mythril": "Pico de mithril"
+    },
+    "activity": {
+      "fish": {
+        "title": "Pesca",
+        "again": "Pescar de nuevo",
+        "caught": "¡Sacaste {item}!",
+        "miss": "Algo tiró del sedal… y se escapó.",
+        "cooldown": "Tu sedal aún se está secando. Pesca de nuevo {time}."
+      },
+      "hunt": {
+        "title": "Caza",
+        "again": "Cazar de nuevo",
+        "caught": "¡Trajiste {item}!",
+        "miss": "Seguiste una pista un buen rato, pero se metió entre los árboles.",
+        "cooldown": "Todavía estás recuperando el aliento. Caza de nuevo {time}."
+      },
+      "mine": {
+        "title": "Minería",
+        "again": "Minar de nuevo",
+        "caught": "¡Excavaste {item}!",
+        "miss": "Solo polvo en este túnel.",
+        "cooldown": "Tus brazos necesitan descansar. Mina de nuevo {time}."
+      },
+      "junk": "Sacaste {item}. Al menos el río está más limpio.",
+      "worth": "vale {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "¡Nuevo en tu colección!",
+      "nextAt": "Listo de nuevo {time}",
+      "sell": "Vender por {coins}",
+      "luckLeft": "Cargas de suerte restantes: {count}",
+      "baitLeft": "Cebo restante: {count}",
+      "noTool": "Sin herramienta: los hallazgos raros necesitan una. Compra un {tool} en {shop} o fabrica el tuyo con {craft}.",
+      "broke": "¡Se rompió tu {tool}! Consigue uno nuevo en {shop} o con {craft}.",
+      "brokeReplaced": "¡Se rompió tu {tool}! Sacaste tu {next}."
+    },
+    "daily": {
+      "title": "Recompensa diaria",
+      "got": "¡Recibiste {coins}!",
+      "streak": "Racha de días: {streak} (mejor {best})",
+      "premium": "Bonus premium incluido: {coins}",
+      "chest": "¡Siete días seguidos: un cofre del tesoro! Ábrelo con {command}.",
+      "streakLost": "Te saltaste un día, así que tu racha volvió a empezar.",
+      "next": "Próxima diaria {time}",
+      "claimed": "Ya reclamaste la diaria de hoy. La siguiente se abre {time}."
+    },
+    "profile": {
+      "title": "Economía de {name}",
+      "level": "Nivel {level}",
+      "wallet": "Cartera",
+      "vault": "Bóveda",
+      "net": "Patrimonio neto",
+      "rank": "#{rank} más rico de este servidor",
+      "streak": "Racha diaria {streak} (mejor {best})",
+      "dailyReady": "diaria lista: {command}",
+      "dailyNext": "próxima diaria {time}",
+      "season": "Temporada: {tier} · {points} puntos",
+      "collection": "Colección: {found}/{total}",
+      "bot": "Los bots no juegan con la economía.",
+      "none": "{user} todavía no ha jugado con la economía. Empieza con {command}."
+    },
+    "inventory": {
+      "title": "Inventario de {name}",
+      "empty": "Aquí no hay nada todavía. Prueba {fish}, {hunt} o {mine}.",
+      "sellBulk": "Vender pesca y caza ({coins})",
+      "hint": "Usa o equipa con {use} · vende con {sell}. Vender pesca y caza conserva minerales, gemas y capturas legendarias.",
+      "group": {
+        "consumables": "Consumibles",
+        "tools": "Herramientas de repuesto",
+        "fish": "Pescado",
+        "hunt": "Caza",
+        "mine": "Minerales y gemas",
+        "materials": "Materiales"
+      }
+    },
+    "collection": {
+      "title": "Colección de {name}",
+      "summary": "{found} de {total} encontrados",
+      "unknown": "Aún no encontrado"
+    },
+    "vault": {
+      "title": "Bóveda",
+      "safe": "Las monedas en la bóveda no se pueden robar. Sube de nivel o compra una ampliación en la tienda para tener más espacio.",
+      "deposit": {
+        "done": "Guardaste {coins} en tu bóveda.",
+        "empty": "Tu cartera está vacía.",
+        "full": "Tu bóveda está llena. Sube de nivel o compra una ampliación en {command}."
+      },
+      "withdraw": {
+        "done": "Sacaste {coins} de tu bóveda.",
+        "empty": "Tu bóveda está vacía.",
+        "full": "Tu bóveda está vacía."
+      }
+    },
+    "shop": {
+      "title": "Tienda",
+      "vault": "Ampliación de bóveda",
+      "vaultInfo": "Espacio para {coins} monedas más en tu bóveda. Cada una cuesta más.",
+      "toolInfo": "{emoji} Herramienta de nivel 1, {uses} usos. Las mejores se fabrican.",
+      "footer": "Compra con {buy} o con el menú · vende con {sell} · objetos de otros jugadores en {market}. Las monedas no tienen valor real y no se pueden comprar.",
+      "pick": "Compra uno…",
+      "price": "{coins} monedas",
+      "bought": "Compraste {item} por {coins}.",
+      "vaultNow": "Tu bóveda ahora tiene {coins}.",
+      "funds": "Cuesta {coins}; tienes {wallet} en tu cartera.",
+      "quantity": "Puedes comprar de 1 a 50 a la vez.",
+      "unknown": "La tienda no vende eso. Consulta {command}."
+    },
+    "sell": {
+      "title": "Vendido",
+      "done": "Vendiste {item} por {coins}.",
+      "lots": "{count} capturas",
+      "nothing": "No hay pescado ni caza para vender (los minerales, gemas y capturas legendarias se conservan).",
+      "unsellable": "La tienda no compra eso.",
+      "notOwned": "No tienes ningún {item}.",
+      "allCatches": "Todo lo que pescaste",
+      "allChoice": "Todo el pescado y la caza (+{coins} monedas)"
+    },
+    "use": {
+      "title": "Usado",
+      "luck": "La suerte está de tu lado: {count} cargas de suerte para pescar, cazar y minar.",
+      "bait": "Cebo en el anzuelo: {count} cebo(s) para pescar.",
+      "energy": "Te sientes listo para todo: se borraron los tiempos de espera de {activities}.",
+      "repair": "Tu {tool} está como nuevo ({uses} usos).",
+      "chest": "¡El cofre contenía {coins} y {items}!",
+      "equip": "Equipaste tu {tool}.",
+      "stored": "Tu {tool} volvió a tu inventario.",
+      "recycled": "Tu {tool} desgastado fue reciclado.",
+      "info": {
+        "luck": "10 cargas de mejores probabilidades en cualquier recolección.",
+        "bait": "5 lanzamientos con mejores probabilidades al pescar.",
+        "energy": "Borra los tiempos de espera de pesca, caza y minería.",
+        "repair": "Restaura tu herramienta más desgastada al máximo.",
+        "chest": "Se abre y revela capturas y monedas.",
+        "none": "No se puede usar."
+      },
+      "refused": {
+        "notOwned": "No tienes ningún {item}.",
+        "notUsable": "{item} no se puede usar. Véndelo, ponlo en el mercado o úsalo para fabricar.",
+        "noCooldown": "Nada que recargar: pesca, caza y minería ya están listas.",
+        "noTool": "Ninguna de tus herramientas equipadas necesita reparación."
+      }
+    },
+    "craft": {
+      "title": "Fabricación",
+      "intro": "Recolecta materiales con /fish, /hunt y /mine, y luego fabrica con {command}. ✅ = puedes fabricarlo ahora.",
+      "group": {
+        "fish": "Cañas",
+        "hunt": "Arcos",
+        "mine": "Picos",
+        "supplies": "Suministros"
+      },
+      "pick": "Fabrica uno…",
+      "costs": "Cuesta {coins} monedas",
+      "done": "¡Fabricaste {item}!",
+      "paid": "Tarifa de fabricación: {coins}",
+      "equipped": "Tu {item} ahora está equipado.",
+      "missing": "Todavía necesitas: {items}",
+      "funds": "La tarifa de fabricación es de {coins}.",
+      "times": "Puedes fabricar de 1 a {max} a la vez.",
+      "unknown": "No hay receta para eso. Consulta {command}."
+    },
+    "quests": {
+      "title": "Misiones",
+      "daily": "Diarias",
+      "weekly": "Semanales",
+      "resets": "nuevas misiones {time}",
+      "allDone": "Completa las tres de un grupo para obtener cofres de tesoro extra.",
+      "premium": "Premium: recompensas de misiones +25%.",
+      "claim": "Reclamar recompensas ({coins})",
+      "nothing": "Nada que reclamar todavía",
+      "claimed": "Reclamaste {coins} y {xp} XP.",
+      "chests": "Bonificación: ¡{count} cofre(s) del tesoro! Ábrelo con {command}.",
+      "metric": {
+        "fish": "Pesca {target} veces",
+        "hunt": "Caza {target} veces",
+        "mine": "Mina {target} veces",
+        "craft": "Fabrica {target} veces",
+        "sell": "Vende {target} objetos a la tienda",
+        "earn": "Gana {target} monedas",
+        "listen": "Escucha con Bypass durante {target} minutos",
+        "request": "Pide {target} canciones que se reproduzcan",
+        "blackjack": "Juega {target} manos de blackjack",
+        "duel": "Gana {target} duelos de dados"
+      }
+    },
+    "season": {
+      "title": "Temporada {season}",
+      "ends": "Termina {time}",
+      "standing": "Tú: {tier} · {points} puntos",
+      "toNext": "{points} puntos para {tier}",
+      "top": "¡Nivel máximo alcanzado. Leyenda!",
+      "rank": "#{rank} en este servidor esta temporada",
+      "unranked": "Sin clasificar",
+      "how": "Puntos = monedas ganadas jugando: {daily}, {quests}, {sell} y subidas de nivel. Intercambios, duelos, robos y blackjack no cuentan. Las recompensas llegan al terminar la temporada.",
+      "last": "Temporada anterior ({season}): {tier}, {points} puntos",
+      "ended": "La temporada {season} terminó: alcanzaste {tier} y obtuviste {coins} y {chests} cofre(s) del tesoro.",
+      "endedNoTier": "La temporada {season} terminó con {points} puntos. ¡Alcanza Bronce la próxima vez para obtener una recompensa!",
+      "tier": {
+        "bronze": "Bronce",
+        "silver": "Plata",
+        "gold": "Oro",
+        "platinum": "Platino",
+        "diamond": "Diamante",
+        "legend": "Leyenda"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Crupier",
+      "you": "Tú",
+      "soft": "blanda {total}",
+      "bet": "Apuesta {coins}",
+      "doubled": "doblada",
+      "hit": "Pedir",
+      "stand": "Plantarse",
+      "double": "Doblar (+{coins})",
+      "again": "Repartir de nuevo ({coins})",
+      "idle": "Una mano inactiva se planta sola {time}.",
+      "won": "Ganas {coins}.",
+      "lost": "Pierdes {coins}.",
+      "pushBack": "Tu apuesta te es devuelta.",
+      "void": "Esta mano fue cancelada; no se movieron monedas.",
+      "outcome": {
+        "blackjack": "¡Blackjack!",
+        "win": "¡Ganaste!",
+        "push": "Empate.",
+        "lose": "Gana el crupier.",
+        "bust": "¡Te pasaste!",
+        "dealerBlackjack": "El crupier tiene blackjack."
+      },
+      "low": "La apuesta mínima es {coins}.",
+      "high": "La apuesta máxima es {coins}.",
+      "funds": "No tienes tanto en tu cartera ({wallet}). Saca monedas con {command}.",
+      "active": "Termina primero tu mano abierta:",
+      "gone": "Esa mano ya no existe.",
+      "notYours": "Esa mano es de otra persona. Reparte la tuya con {command}.",
+      "doubleFunds": "Para doblar necesitas {coins} más en tu cartera."
+    },
+    "duel": {
+      "title": "Duelo de dados",
+      "challenge": "{user}, ¿aceptas? Ambos lanzan dos dados; el total más alto se lleva el bote.",
+      "stakes": "Apuesta {stake} cada uno · el ganador recibe {prize} (comisión de la casa {fee})",
+      "expires": "El desafío expira {time}.",
+      "accept": "Aceptar",
+      "decline": "Rechazar",
+      "cancel": "Cancelar",
+      "winner": "¡{user} gana {coins}!",
+      "ties": "{count} empate(s), se vuelve a lanzar.",
+      "closed": {
+        "declined": "Desafío rechazado. La apuesta de {coins} fue devuelta.",
+        "cancelled": "Desafío cancelado. La apuesta de {coins} fue devuelta.",
+        "expired": "Nadie respondió a tiempo. La apuesta de {coins} fue devuelta.",
+        "failed": "No se pudo iniciar el desafío."
+      },
+      "self": "No puedes duelear contigo mismo.",
+      "bot": "Los bots no duelean.",
+      "low": "La apuesta mínima es {coins}.",
+      "high": "La apuesta máxima es {coins}.",
+      "funds": "No tienes tanto en tu cartera ({wallet}). Saca monedas con {command}.",
+      "acceptFunds": "Necesitas {coins} en tu cartera para aceptar (tienes {wallet}).",
+      "gone": "Ese duelo ya no existe.",
+      "notTarget": "Solo el miembro desafiado puede responder.",
+      "notChallenger": "Solo quien desafió puede cancelar."
+    },
+    "rob": {
+      "title": "Robo",
+      "success": "¡Le robaste {coins} a {user}!",
+      "caught": "¡{user} te atrapó! Pagaste una multa de {coins}.",
+      "odds": "Tu probabilidad era del {chance}%",
+      "next": "próximo intento {time}",
+      "vaultTip": "Mantén a salvo tus monedas con {command}.",
+      "cooldown": "Estás escondido. Vuelve a robar {time}.",
+      "targetShield": "A {user} le robaron hace poco y está alerta hasta {time}.",
+      "robberPoor": "Necesitas al menos {coins} en tu cartera para cubrir una multa si te atrapan.",
+      "targetPoor": "{user} tiene menos de {coins} en su cartera. No vale la pena.",
+      "self": "No puedes robarte a ti mismo.",
+      "bot": "Solo puedes robar a miembros de este servidor, nunca a bots.",
+      "robberNew": "Los jugadores nuevos pueden robar a partir de su primer día. Gana algunas monedas con {command} primero.",
+      "targetNew": "{user} es nuevo en la economía y está protegido durante sus primeros dos días.",
+      "gotAway": "{user} se escapó en el último segundo. Inténtalo de nuevo pronto."
+    },
+    "market": {
+      "title": "Mercado",
+      "each": "{coins} cada uno",
+      "by": "por {user} · termina {time}",
+      "empty": "Todavía no hay nada a la venta aquí. Vende lo tuyo con {command}.",
+      "footer": "Mercado global: todos los servidores. Publica con {list} (comisión de {fee}%) · {mine} · impuesto de {tax}% en las ventas.",
+      "buy": "#{n} · {coins}",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "mineTitle": "Tus publicaciones",
+      "openCount": "En venta: {count}/{max}",
+      "noneOpen": "No tienes nada en venta. Publica artículos con {command}.",
+      "recentSales": "Ventas recientes",
+      "cancel": "Cancelar #{n}",
+      "listedTitle": "Publicado",
+      "listed": "{item} está en el mercado por {coins}.",
+      "listedFees": "Comisión pagada: {fee} · recibirás {proceeds} cuando se venda · termina {time}",
+      "boughtTitle": "Comprado",
+      "bought": "Compraste {item} por {coins} a {user}.",
+      "funds": "Eso cuesta {coins}; tienes {wallet} en tu cartera.",
+      "gone": "Alguien fue más rápido, o la publicación terminó.",
+      "own": "Esa es tu propia publicación. Cancélala en tus publicaciones.",
+      "cannotCancel": "Esa publicación ya no se puede cancelar.",
+      "cancelled": "Publicación cancelada: tu {item} volvió. La comisión de publicación no se reembolsa.",
+      "refused": {
+        "unknownItem": "Eso no es un artículo.",
+        "notTradable": "{item} no se puede intercambiar.",
+        "quantity": "Publica entre 1 y 1.000 a la vez.",
+        "notEnoughItems": "No tienes tantos {item}.",
+        "priceLow": "Es demasiado barato: {item} se vende por al menos {min} cada uno.",
+        "priceHigh": "Es demasiado caro: {item} se vende por como máximo {max} cada uno.",
+        "fee": "Necesitas monedas en tu cartera para la comisión de publicación.",
+        "tooMany": "Ya tienes {limit} publicaciones en venta. Cancela una o espera a que se venda.",
+        "busy": "Algo cambió mientras publicabas. Inténtalo de nuevo."
+      }
+    },
+    "roles": {
+      "title": "Tienda de roles",
+      "shopTitle": "Tienda de roles de {server}",
+      "cmd": {
+        "list": "Ver los roles que este servidor vende por monedas",
+        "buy": "Comprar un rol de la tienda de este servidor",
+        "add": "Poner un rol a la venta (Gestionar roles)",
+        "remove": "Quitar un rol de la tienda (Gestionar roles)"
+      },
+      "pick": "Comprar un rol…",
+      "hint": "Compra con {command} o con el menú. Las monedas gastadas en roles se pierden para siempre.",
+      "empty": "La tienda de roles de este servidor está vacía. Los admins pueden añadir roles con {command}.",
+      "staffOnly": "Solo los miembros con el permiso Gestionar roles pueden cambiar la tienda de roles.",
+      "price": "El precio debe estar entre 1 y {max}.",
+      "full": "La tienda de roles admite hasta {max} roles.",
+      "added": "{role} ya está a la venta por {coins}.",
+      "updated": "{role} ahora cuesta {coins}.",
+      "removed": "{role} ya no está en la tienda.",
+      "notListed": "{role} no está a la venta aquí.",
+      "gone": "Ese rol ya no existe.",
+      "owned": "Ya tienes {role}.",
+      "funds": "Ese rol cuesta {coins}; tienes {wallet} en tu cartera.",
+      "bought": "¡Compraste {role} por {coins}!",
+      "addFailed": "No pude darte {role}, así que tus monedas te fueron devueltas. Un admin debería revisar mis permisos.",
+      "auditReason": "Comprado en la tienda de roles",
+      "problem": {
+        "everyone": "@everyone no se puede vender.",
+        "managed": "{role} está gestionado por una integración y no se puede asignar.",
+        "botPermission": "Necesito el permiso Gestionar roles para dar roles.",
+        "hierarchy": "Mi rol más alto debe estar por encima de {role} para poder asignarlo. Sube mi rol en Ajustes del servidor → Roles."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Más ricos",
+        "unit": "{value} monedas"
+      },
+      "season": {
+        "name": "Puntos de temporada",
+        "unit": "{value} puntos"
+      }
+    }
+  },
+  "dj": {
+    "description": "Modo solo DJ, roles de DJ y DJs: quién controla la música",
+    "status": {
+      "description": "Mira si el modo solo DJ está activado y quiénes son los DJs"
+    },
+    "mode": {
+      "description": "Activa o desactiva el modo solo DJ para saltar, detener, editar la cola, el volumen y los efectos",
+      "optionEnabled": "Activado: solo los DJs controlan la música. Desactivado: todos la controlan"
+    },
+    "give": {
+      "description": "Hacer DJ a un miembro",
+      "optionMember": "El miembro que será DJ"
+    },
+    "take": {
+      "description": "Quitar a un miembro como DJ (sus roles de DJ siguen contando)",
+      "optionMember": "El miembro que dejará de ser DJ"
+    },
+    "role": {
+      "description": "Añade o quita un rol de DJ, o lista los roles de DJ",
+      "optionAdd": "Un rol cuyos miembros serán DJs",
+      "optionRemove": "Un rol de DJ que quitar"
+    },
+    "state": {
+      "on": "activado: solo los DJs controlan la música",
+      "off": "desactivado: todos controlan la música",
+      "mixed": "personalizado: algunos controles son solo para DJs (configurado en el panel)"
+    },
+    "statusTitle": "DJs de este servidor",
+    "modeLabel": "Modo solo DJ",
+    "rolesLabel": "Roles de DJ",
+    "usersLabel": "DJs",
+    "none": "ninguno",
+    "more": "y {count} más",
+    "adminsAlways": "Los admins del servidor siempre cuentan como DJs.",
+    "alsoAllowed": "Sin ser DJ, los miembros también pueden: {ways}.",
+    "wayRequester": "saltar o quitar las canciones que añadieron",
+    "wayAlone": "controlar la música cuando están solos con Bypass",
+    "wayVote": "votar para saltar ({percentage}% de los oyentes)",
+    "youAreDj": "Puedes controlar la música aquí.",
+    "youAreNotDj": "Aquí no eres DJ.",
+    "howTo": "Admins del servidor: {mode} activa o desactiva el modo solo DJ, {give} hace DJ a alguien.",
+    "modeOn": "El modo solo DJ está **activado**: saltar, detener, editar la cola, el volumen, buscar posición, repetir, aleatorio y efectos ahora requieren un DJ. Añadir canciones sigue abierto.",
+    "modeOff": "El modo solo DJ está **desactivado**: todos pueden controlar la música.",
+    "noDjsYet": "Todavía no hay DJs. Usa {give} o {role}; mientras tanto, los admins del servidor cuentan como DJs.",
+    "given": "{user} ahora es DJ.",
+    "taken": "{user} ya no es DJ por nombre.",
+    "roleAdded": "{role} ahora es un rol de DJ.",
+    "roleRemoved": "{role} ya no es un rol de DJ.",
+    "already": "Nada que cambiar: ya está así.",
+    "notDj": "Nada que cambiar: no es DJ.",
+    "full": "Este servidor ha alcanzado el máximo de DJs o roles de DJ que Bypass puede guardar. Quita uno primero.",
+    "notBots": "Los bots no pueden ser DJs.",
+    "saveFailed": "No se pudo guardar el cambio. Inténtalo de nuevo en un momento.",
+    "logModeOn": "activó el modo solo DJ",
+    "logModeOff": "desactivó el modo solo DJ"
   }
 }

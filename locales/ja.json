@@ -108,7 +108,6 @@
     "songAccessErr": "動画は年齢制限あり、非公開、または利用できません",
     "errorNoResults": "{url} の結果が見つかりませんでした",
     "errorInvalidURL": "無効なURLです。検索するか、YouTubeのURLを試してね",
-    "optionSong": "曲名またはリンク（YouTube、Spotify、SoundCloud、Apple Music…）",
     "optionNext": "今の曲の直後に再生する",
     "optionSource": "曲名で検索するときの検索先",
     "addedTitle": "キューに追加しました",
@@ -133,15 +132,29 @@
     "contextName": "ボイスチャンネルで再生",
     "contextNextName": "次に再生",
     "contextNoQuery": "そのメッセージには再生できるリンク、音声ファイル、テキストがありません。",
-    "description": "YouTube、Spotify、SoundCloud、Apple Music、Deezerから曲やプレイリストを再生",
     "joinToPlay": "まだボイスチャンネルに参加していません。{minutes}分以内に参加してくれれば、再生を開始します。",
-    "noResultsWordsHint": "アーティスト名と曲名を一緒に入力してみるか、YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクを貼り付けてください。",
-    "noResultsLinkHint": "そのリンクは非公開か削除されている、または Bypass が再生できないサイトのものかもしれません。YouTube、Spotify、SoundCloud、Apple Music、Deezer のリンクは使えます。アーティスト名と曲名を入力することもできます。",
     "cantJoinHint": "解決方法：ボイスチャンネルの設定 → 権限を開き、Bypass（またはそのロール）を追加して「チャンネルを見る」「接続」「発言」を許可してください。または別のボイスチャンネルに参加して、もう一度お試しください。",
     "queueFullRaise": "管理者は {command} で上限を引き上げられます（最大 {max} 曲）。",
     "queueFullFounder": "Founderは {max} 曲までキューに入れられます。",
     "queueFullPartial": "{total} 曲中 {added} 曲を追加しました。キューがいっぱいです（{max} 曲）。",
-    "queueFullPartialRest": "{added} 曲を追加しました。残りは入りきりませんでした。キューがいっぱいです（{max} 曲）。"
+    "queueFullPartialRest": "{added} 曲を追加しました。残りは入りきりませんでした。キューがいっぱいです（{max} 曲）。",
+    "description": "YouTube、Spotify、SoundCloud、Tidal、Bandcamp、Twitchなどから曲、プレイリスト、ライブ配信を再生",
+    "optionSong": "曲名またはリンク（YouTube、Spotify、SoundCloud、Tidal、Bandcamp、Twitch、ラジオ配信など）",
+    "noResultsWordsHint": "アーティスト名と曲名を一緒に入力するか、YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcampのリンクを貼り付けてみてください。",
+    "noResultsLinkHint": "そのリンクは非公開、削除済み、またはBypassが再生できないサイトのものかもしれません。YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloudのリンクや、音声ファイル、ラジオ配信、M3UやPLSのプレイリストへの直接リンクは使えます。またはアーティスト名と曲名を入力してください。",
+    "unknownLength": "再生時間が分からないため、このサーバーの長さの上限（{max}）と照合できません。サーバー管理者が上限を変更または削除できます。",
+    "linkRefused": {
+      "offline": "その{site}チャンネルは現在ライブ配信していません。配信中にもう一度試すか、そのチャンネルの動画を再生してください。",
+      "protected": "その{site}動画はDRMで保護されているため、再生できません。",
+      "signIn": "その{site}リンクはサインインしたアカウントが必要（非公開、メンバー限定、またはサブスクライバー限定）なため、Bypassでは再生できません。",
+      "blocked": "{site}がそのリンクへのリクエストを拒否しました。数分後にもう一度試してください。",
+      "unavailable": "その{site}リンクにはBypassで再生できるものがありません。非公開、削除済み、または録音ではない可能性があります。",
+      "notAudio": "そのリンクはウェブページで、音声ではありません。曲のリンク（YouTube、Spotify、SoundCloud、Bandcampなど）、または音声ファイルやラジオ配信への直接リンクを貼り付けてください。",
+      "hls": "そのリンクはBypassで再生できないHLS動画ストリームのプレイリストです。音声ストリームへの直接リンク、またはページ自体のリンクを貼り付けてください。",
+      "unreachable": "そのリンクから応答がありませんでした。ブラウザで開けるか確認して、もう一度試してください。",
+      "empty": "そのプレイリストファイルには音声が含まれていません。",
+      "tidalMix": "Tidalのミックスはリスナーごとに作られるため、Tidalアカウントなしでは読み取れません。代わりにTidalのトラック、アルバム、プレイリスト、アーティストのリンクを貼り付けてください。"
+    }
   },
   "playlist": {
     "description": "YouTube プレイリストから再生",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "再生中の曲をスキップ",
     "errorNotQueue": "スキップする曲がありません。",
-    "result": "<@{author}> が ⏭ スキップしました"
+    "result": "<@{author}> が ⏭ スキップしました",
+    "optionForce": "DJと管理者：投票なしで今すぐスキップ（ループ中の曲も含む）",
+    "forceNeedsDj": "強制スキップができるのはDJとサーバー管理者だけです。投票するには force なしで /skip を使ってください。",
+    "forced": "<@{author}> ⏭ 曲を強制スキップしました",
+    "loopOff": "この曲はループ再生中だったため、ループはオフになりました。"
   },
   "skipto": {
     "description": "指定した番号の曲をスキップ",
@@ -366,8 +383,8 @@
   "Invite": "招待",
   "about": {
     "description": "Botの情報を表示",
-    "embedDescription": "高音質再生に対応した高機能なDiscord音楽Bot",
-    "footer": "ご利用ありがとう！"
+    "footer": "ご利用ありがとう！",
+    "embedDescription": "高音質のDiscord音楽Botです。任意でモデレーション、エコノミー、チケット、ゲームなどの機能も利用できます"
   },
   "support": {
     "description": "サポートサーバーのリンクを表示",
@@ -555,15 +572,15 @@
     "gone": "そのコレクションはもう存在しません。",
     "notYours": "このメニューは他の人のものだよ。/collections list で自分のコレクションを見てね。",
     "import": {
-      "description": "Spotify、YouTube、Deezer、Apple Musicからプレイリストをインポート",
-      "urlOption": "プレイリストのリンク（Spotify、YouTube、Deezer、Apple Musicのアルバム）",
       "nameOption": "新しいコレクションの名前（デフォルト: プレイリストのタイトル）",
-      "invalidUrl": "リンクではないようです。Spotify、YouTube、DeezerのプレイリストURLかApple MusicのアルバムURLを貼ってね。",
-      "failed": "そのプレイリストを読み込めませんでした。公開されていて、Spotify、YouTube、DeezerまたはApple Musicのアルバムのリンクか確認してね。",
       "exists": "**{name}**という名前のコレクションはすでにあります。`name`オプションで別の名前を選んでね。",
       "success": "📥 {source}から**{count}**曲を**{name}**にインポートしました。",
       "skipped": "{count}曲をスキップしました（コレクションごとの上限{max}曲を超過、または再生不可）。",
-      "spotifyCap": "Spotifyのプレイリストリンクでは最初の100曲しか取得できません。"
+      "spotifyCap": "Spotifyのプレイリストリンクでは最初の100曲しか取得できません。",
+      "description": "Spotify、YouTube、Deezer、Tidal、Bandcamp、またはApple Musicのアルバムからプレイリストをインポート",
+      "urlOption": "プレイリストのリンク（Spotify、YouTube、Deezer、Tidal、Bandcamp、SoundCloud、Apple Musicのアルバムなど）",
+      "invalidUrl": "リンクではないようです。Spotify、YouTube、Deezer、Tidal、SoundCloud、Bandcamp、またはApple MusicのアルバムのプレイリストのURLを貼り付けてください。",
+      "failed": "そのプレイリストを読み取れませんでした。公開されていること、そしてリンクがSpotify、YouTube、Deezer、Tidal、SoundCloud、Bandcamp、またはApple Musicのアルバムのものであることを確認してください。"
     },
     "limitFounder": "Founderは {max} 個まで保存できます。"
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "対応している音楽ソースは？",
-      "answer": "YouTube、Spotify、SoundCloud、そして直接URLに対応しています。"
+      "answer": "YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch（ライブチャンネル、動画、クリップ）、Mixcloudのリンク、インターネットラジオ局（/station）、ポッドキャスト（/podcast）、そして音声ファイル、ラジオ配信、M3UやPLSのプレイリストへの直接リンク。"
     },
     "q5": {
       "question": "曲をスキップするには？",
@@ -616,7 +633,11 @@
       "question": "24/7モードを有効にするには？",
       "answer": "24/7モードはプレミアム機能です。詳しくは `/premium` を使ってね。"
     },
-    "footer": "もっとヘルプが必要？ /support でサポートサーバーに参加してね"
+    "footer": "もっとヘルプが必要？ /support でサポートサーバーに参加してね",
+    "modules": {
+      "question": "Bypassは音楽以外のこともできますか？",
+      "answer": "はい、必要であれば可能です。任意のモジュールで、モデレーション、エコノミー、ランクとリーダーボード、チケット、ギveaway、スターボード、招待数の集計、一時的なボイスルーム、AIキャラクター、音楽ゲーム（`/game`）を追加できます。管理者は `/settings modules` またはダッシュボードで各モジュールのオン・オフを切り替えられます。"
+    }
   },
   "next": {
     "description": "キューの次の曲にスキップする",
@@ -998,7 +1019,40 @@
       "title": "曲当てクイズ",
       "description": "再生履歴から曲を当ててみよう！"
     },
-    "footer": "表示されたコマンドでゲームを開始しよう"
+    "footer": "表示されたコマンドでゲームを開始しよう",
+    "commandDescription": "Discord アクティビティで音楽ゲームを一緒に遊ぶ：クイズ、Higher or Lower、歌詞",
+    "optionWhich": "最初に開くゲーム（ロビーで切り替え可能）",
+    "name": {
+      "quiz": "音楽クイズ",
+      "higherlower": "Higher or Lower",
+      "lyrics": "歌詞の続きを当てる"
+    },
+    "launch": {
+      "noPermission": "ゲームを開くには、このチャンネルで「アクティビティを使用」の権限が必要です。",
+      "notEnabled": "ゲームのアクティビティはまだオンになっていません。",
+      "cannotHost": "Discordがこのチャンネルでゲームのアクティビティを開けませんでした。アクティビティが許可されているボイスチャンネルかテキストチャンネルで試してください。",
+      "meanwhile": "その間、ボイスチャンネルで {guess} を使って曲当てをしよう。",
+      "links": "[App DirectoryのBypass]({directory}) · [サポートサーバー]({support})"
+    },
+    "card": {
+      "title": "{game} · 結果",
+      "points": "{points} pts",
+      "correct": "正解 {correct}/{rounds}",
+      "nobody": "今回は得点した人がいませんでした。",
+      "more": "…ほか {count} 人がアクティビティのランキングにいます",
+      "again": "{game}をもう一度プレイ",
+      "chart": "Spotifyチャート · {market}",
+      "rounds": "{rounds, plural, one {# ラウンド} other {# ラウンド}}",
+      "ask": {
+        "song": "曲名",
+        "artist": "アーティスト",
+        "mixed": "曲名とアーティスト"
+      }
+    },
+    "board": {
+      "name": "音楽ゲーム",
+      "unit": "{value} pts"
+    }
   },
   "guesssong": {
     "description": "曲当てクイズで遊ぶ",
@@ -1235,7 +1289,8 @@
     "followButton": "アーティストをフォロー",
     "restarting": "アップデートのため再起動中です。まもなく中断したところから再生が再開されます。",
     "keepPlaying": "再生を続ける",
-    "keepPlayingNothing": "今回は関連する曲が見つかりませんでした。/play で曲を追加すると、そこから自動再生が続きます。"
+    "keepPlayingNothing": "今回は関連する曲が見つかりませんでした。/play で曲を追加すると、そこから自動再生が続きます。",
+    "pinnedIn": "ライブプレイヤーは {channel} にピン留めされています。この非公開コピーのボタンも使えます。"
   },
   "queueView": {
     "title": "キュー",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "{bot}を追加してくれてありがとう！",
-    "body": "ボイスチャンネルに参加して、**/play** に曲名か YouTube、Spotify、SoundCloud、Apple Music のリンクを入力してね。各曲の下にあるボタンで、チャンネルの誰でも一時停止、スキップ、ループなどができます。",
-    "tips": "**/help** で全コマンドを表示 · **/settings** でDJロール、言語、制限を設定 · **/autoplay** で関連曲を流し続けます",
     "commands": "コマンド",
     "dashboard": "ダッシュボード",
     "support": "サポートサーバー",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "再生中の曲をボイスチャンネル名の下に表示したい？[再認証]({url})して「ボイスチャンネルステータスの設定」権限を付与してね。",
     "fleet": "複数のボイスチャンネルで同時に音楽を流したい？{bots}も追加しよう。無料で使えて、Bypassが別のチャンネルで使用中のときは/playを代わりに担当してくれるよ。",
     "setup": "クイックセットアップ",
-    "guessTip": "🎮 {command} でボイスチャンネルのみんなと曲当てゲームができるよ"
+    "guessTip": "🎮 {command} でボイスチャンネルのみんなと曲当てゲームができるよ",
+    "body": "ボイスチャンネルに参加して、曲名またはYouTube、Spotify、SoundCloud、Apple Music、Tidal、Bandcamp、Twitchのリンクと一緒に **/play** と入力してください。各曲の下のボタンで、チャンネルの誰でも一時停止、スキップ、ループなどができます。サーバーが希望すれば、モデレーション、エコノミー、チケット、ゲームなども同じBotで利用できます。",
+    "tips": "**/help** で全コマンドを表示 · **/settings** でDJロール、言語、上限、オンにするモジュールを設定 · **/autoplay** で関連する曲を流し続けます"
   },
   "router": {
     "guildOnly": "このコマンドはサーバー内でのみ使えます。",
@@ -1272,11 +1327,11 @@
     "cooldown": "ちょっと待って！{time}秒後にもう一度 /{name} を試してね。",
     "missingPermissions": "ここでの権限が不足しています：{permissions}",
     "error": "実行中に問題が発生しました。ログに記録したので、もう一度試してね。",
-    "expired": "この操作パネルは有効期限が切れています。"
+    "expired": "この操作パネルは有効期限が切れています。",
+    "moduleDisabled": "{module} はこのサーバーではオフになっています。管理者は /settings またはダッシュボードでオンに戻せます。"
   },
   "helpMenu": {
     "title": "{bot} — コマンド一覧",
-    "intro": "ボイスチャンネルに参加して、</play:{playId}> に曲名かリンクを入力してね。その他のコマンドは下のカテゴリーから選んでください。",
     "pick": "カテゴリーを選択",
     "category": {
       "music": "再生",
@@ -1286,7 +1341,11 @@
       "info": "歌詞＆情報",
       "settings": "サーバー設定",
       "premium": "プレミアム＆投票",
-      "other": "その他"
+      "other": "その他",
+      "community": "コミュニティ＆レベル",
+      "economy": "エコノミー",
+      "moderation": "モデレーション",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "再生、一時停止、スキップ、シーク、ループ、自動再生",
@@ -1296,9 +1355,14 @@
       "info": "歌詞、再生中の曲、統計",
       "settings": "DJロール、言語、制限、チャンネル",
       "premium": "Founder特典、投票報酬",
-      "other": "その他すべて"
+      "other": "その他すべて",
+      "community": "ランク、チケット、ギveaway、スターボード、招待、ルーム",
+      "economy": "コイン、釣り、採掘、ショップ、マーケット、ゲーム",
+      "moderation": "BAN、キック、タイムアウト、警告、ケース、ロックダウン",
+      "ai": "AI DJ、キャラクター、画像"
     },
-    "links": "リンク"
+    "links": "リンク",
+    "intro": "ボイスチャンネルに参加し、曲名またはリンクと一緒に </play:{playId}> を使ってください。下のカテゴリから、キューの操作からモデレーション、エコノミー、AIまでのすべてを選べます。"
   },
   "stay247": {
     "enabledHere": "24/7 オン：{channel} に常駐し、再起動後も再接続します。",
@@ -1727,7 +1791,9 @@
       "embedColor": "埋め込みの色",
       "footer": "/settings <option> で設定を変更できます",
       "tips": "ヒント",
-      "levelUps": "レベルアップ"
+      "levelUps": "レベルアップ",
+      "crossfade": "クロスフェード",
+      "playerChannel": "プレイヤーのチャンネル"
     },
     "djrole": {
       "description": "音楽操作用のDJロールを設定する",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "総再生曲数",
       "playtime": "総再生時間",
       "playtimeValue": "{hours}時間{minutes}分"
+    },
+    "modules": {
+      "description": "機能モジュール（エコノミー、モデレーション、チケットなど）のオン・オフを切り替えます",
+      "prompt": "このサーバーで使うモジュールを選んでください。選択されていないものは全員に対してオフになります。音楽は常にオンのままです。",
+      "placeholder": "オンのモジュール",
+      "saved": "✅ 保存しました。",
+      "none": "任意のモジュールはまだありません。"
+    },
+    "commands": {
+      "description": "メンバー向けに個別のコマンド（または全て）をオフにします",
+      "optionDisable": "オフにするコマンド",
+      "optionEnable": "オンに戻すコマンド",
+      "optionEverything": "全コマンドをオフまたはオンに戻す",
+      "noneOff": "このサーバーではオフになっているコマンドはありません。",
+      "status": "サーバー管理権限のないメンバーに対して {count} 個のコマンドがオフになっています：{list}",
+      "protected": "{command} はオフにできません。設定の変更やヘルプの表示に必要です。",
+      "unknown": "コマンド {command} は存在しません。",
+      "alreadyOff": "{command} はすでにオフになっています。",
+      "alreadyOn": "{command} はオフになっていません。",
+      "disabled": "{command} はサーバー管理権限のないメンバーに対してオフになりました。{settings} でオンに戻せます。",
+      "enabled": "{command} がオンに戻りました。",
+      "disabledAll": "サーバー管理権限のないメンバーに対して {count} 個のコマンドをオフにしました。/settings と /help はオンのままです。{settings} で元に戻せます。",
+      "enabledAll": "{count} 個のコマンドをオンに戻しました。"
+    },
+    "crossfade": {
+      "description": "曲の出だしと終わりをフェードさせ、次の曲へなめらかにつなぎます（0 = オフ）",
+      "optionSeconds": "各曲の始まりと終わりのフェード秒数（0〜12、0 = オフ）",
+      "seconds": "{value} 秒",
+      "hint": "各曲は最初の数秒でフェードインし、最後の数秒でフェードアウトします。秒数オプションで設定し、0にするとオフになります。",
+      "set": "クロスフェードを **{value} 秒** に設定しました：次の曲から、曲がフェードイン・フェードアウトします。",
+      "off": "クロスフェードは **オフ** です：曲は最大音量で始まり、終わります。"
+    },
+    "player": {
+      "description": "プレイヤーとそのボタンを1つのチャンネルに固定し、曲ごとに更新します",
+      "optionChannel": "プレイヤーを置くチャンネル",
+      "optionOff": "固定を解除：プレイヤーは音楽を再生し始めたチャンネルに従います",
+      "followsSession": "音楽を再生し始めたチャンネルに従います",
+      "hint": "channelオプションでチャンネルを選ぶとプレイヤーをそこに固定できます。offを使うと固定を解除できます。",
+      "pinned": "プレイヤーは {channel} に固定されました。セッションごとにそこへ投稿され、曲が変わるたびにその場で更新されます。",
+      "unpinned": "プレイヤーの固定を解除しました。音楽を再生し始めたチャンネルに従います。",
+      "cannotPost": "{channel} に投稿できません。そのチャンネルで「チャンネルを見る」と「メッセージを送信」の権限をください。その後もう一度お試しください。"
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "サーバープレイリストを削除（DJ）"
     },
-    "import": {
-      "description": "Spotify、YouTube、Deezer、Apple Musicのプレイリストをサーバープレイリストとしてインポート（DJ）"
-    },
     "copy": {
       "description": "サーバープレイリストを自分のコレクションにコピー",
       "asOption": "コピーの名前（デフォルト：同じ名前）"
@@ -2216,7 +2320,10 @@
       "import": "サーバープレイリスト {name} をインポートしました"
     },
     "limitReachedMax": "このサーバーはプレイリストの上限（{max}）に達しています。先に1つ削除してください。",
-    "limitReachedFree": "このサーバーには {count} 個のプレイリストがあります。Founderでないメンバーは {max} 個まで作成できます。"
+    "limitReachedFree": "このサーバーには {count} 個のプレイリストがあります。Founderでないメンバーは {max} 個まで作成できます。",
+    "import": {
+      "description": "Spotify、YouTube、Deezer、Tidal、Apple Musicのプレイリストをサーバープレイリストとしてインポートします（DJ専用）"
+    }
   },
   "library": {
     "description": "あなたのSpotifyとYouTubeのプレイリスト＆お気に入りの曲",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "ヒントをオフにできるのは「サーバーを管理」権限を持つメンバーだけです。"
   },
   "lastfm": {
-    "description": "Bypassで聴いている曲をLast.fmにスクロブルします",
     "link": {
       "description": "BypassのWebサイトでLast.fmアカウントを連携します"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "**{name}** のスクロブルは **オン** です。",
     "scrobblingOff": "**{name}** のスクロブルは **一時停止中** です。アカウントの連携は維持されます。いつでもオンに戻せます。",
     "brokenNotice": "Last.fmがあなたのアカウントに対するBypassのアクセスを受け付けなくなったため、曲がスクロブルされていません。/lastfm link で再度連携してください。",
-    "error": "現在Last.fmの連携に接続できません。しばらくしてからもう一度お試しください。"
+    "error": "現在Last.fmの連携に接続できません。しばらくしてからもう一度お試しください。",
+    "description": "Bypassで聴いた曲をLast.fmまたはListenBrainzにスクロブルします",
+    "notSetUp": "このボットではまだLast.fmのスクロブルが設定されていません。ListenBrainzは今すぐ使えます。{command} で連携してください。",
+    "listenbrainz": {
+      "description": "ユーザートークンを使ってListenBrainzにスクロブルします",
+      "link": {
+        "description": "ListenBrainzの設定にあるユーザートークンでListenBrainzを連携します"
+      },
+      "unlink": {
+        "description": "ListenBrainzの連携を解除し、トークンを削除します"
+      },
+      "status": {
+        "description": "連携されているListenBrainzアカウントを確認します"
+      },
+      "tokenOption": "listenbrainz.org/settings にあるユーザートークン（Bypassだけが見ます）",
+      "tokenButton": "ListenBrainzの設定",
+      "badToken": "ListenBrainzのユーザートークンではないようです。ListenBrainzの設定ページに表示されたトークン（36文字）をコピーしてください。",
+      "invalidToken": "ListenBrainzがそのトークンを受け付けませんでした。ListenBrainzの設定ページからもう一度コピーしてください。リセットしている場合は、新しいトークンを使ってください。",
+      "linked": "**[{name}]({url})** に連携しました。Bypassで聴いた曲がこれからあなたのListenBrainzに送られます。",
+      "notLinked": "ListenBrainzアカウントは連携されていません。ListenBrainzの設定にあるユーザートークンを使って {command} を実行してください。",
+      "unlinked": "**{name}** の連携を解除しました。Bypassはトークンを削除し、再生履歴の送信を停止しました。ListenBrainzでもトークンをリセットできます。",
+      "statusOn": "**[{name}]({url})** に連携中 · 再生履歴を送信しています",
+      "statusBroken": "ListenBrainzが **{name}** のトークンを受け付けなくなりました（リセットされた可能性があります）。{command} で新しいトークンを使って再度連携してください。",
+      "rules": "Bypassと同じボイスチャンネルにいて、スピーカーミュートされていない間、その曲はListenBrainzで再生中として表示され、半分または4分再生されると送信されます。30秒未満の曲とライブ配信は送信されません。",
+      "brokenNotice": "ListenBrainzがあなたのトークンを受け付けなくなった（リセットされた）ため、再生履歴が送信されていません。新しいトークンで /lastfm listenbrainz link を使ってください。",
+      "error": "現在ListenBrainzまたはあなたの連携に接続できません。しばらくしてからもう一度お試しください。"
+    }
   },
   "follow": {
     "description": "一緒に聴く：Spotifyで再生している曲を、ボイスチャンネルでBypassが再生します",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "インターネットラジオ局を再生",
-    "optionName": "局名、またはリストから選択",
     "optionCountry": "この国の局のみ",
     "optionGenre": "このジャンルの局のみ（jazz、rock、news など）",
     "author": "インターネットラジオ",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "別の名前で試すか、国やジャンルの指定を外してみてください。今日動作する安全な（https）ストリームを持つ局のみ表示されます。",
     "searchFor": "「{text}」を検索",
     "filterChoice": "{name} · {count} 局",
-    "picked": "選んだ局"
+    "picked": "選んだ局",
+    "optionName": "ラジオ局名、またはリストから選択。空欄にするとランダムな局を再生します",
+    "optionState": "この州または地域の局のみ（都市名を載せている局もあります）",
+    "random": "ランダムな局"
   },
   "podcasts": {
     "description": "ポッドキャストのエピソードを再生",
@@ -2913,5 +3047,1467 @@
       "empty": "このサーバーでまだリスニングXPを獲得した人はいません。/play で曲を再生し、ボイスチャンネルで聴いてみましょう。",
       "footer": "XPは、Bypassを使ってボイスチャンネルで聴いた分数から獲得できます。"
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "モデレーション",
+      "description": "番号付きケース、モデレーションログ、警告のエスカレーション、レイドロックダウンを使ったBAN、キック、タイムアウト、警告"
+    },
+    "community": {
+      "name": "コミュニティ",
+      "description": "サーバーランク、リーダーボード、サーバー統計、音楽の好みのマッチング"
+    },
+    "giveaways": {
+      "name": "プレゼント企画",
+      "description": "メンバーがボタンで参加するプレゼント企画を開催します。終了時に公正に当選者を抽選します。"
+    },
+    "tickets": {
+      "name": "チケット",
+      "description": "メンバーはパネルからプライベートチケットを開きます。スタッフは誰が何をしたかの記録を残しながら、チケットの担当・クローズ・再オープンを行います。"
+    },
+    "starboard": {
+      "name": "スターボード",
+      "description": "メンバーがスターリアクションで選んだ、サーバーのベストメッセージを再投稿します。"
+    },
+    "invites": {
+      "name": "招待",
+      "description": "各メンバーの招待リンクが使われた回数を集計し、サーバーでのランキングを表示します。"
+    },
+    "rooms": {
+      "name": "一時ルーム",
+      "description": "参加して作成：メンバーは自分専用のボイスルームを持て、空になると削除されます。"
+    },
+    "characters": {
+      "name": "AIキャラクター",
+      "description": "/talk でAIキャラクターと話し、/character で自分のキャラクターを作成し、/imagine で画像や曲のアイデアを生成します"
+    },
+    "economy": {
+      "name": "エコノミー",
+      "description": "コイン、釣り、狩り、採掘、クラフト、クエスト、シーズン、ブラックジャック、決闘、グローバル市場、ロールショップ。"
+    },
+    "games": {
+      "name": "ゲーム",
+      "description": "Discord Activityでの音楽クイズ、ハイ・アンド・ロー、歌詞の続きを当てるゲーム。結果カードとサーバーランキング付き"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "メンバーを永久または一定期間BANします",
+      "optionUser": "BANする相手（既に退出した人にも使えます）",
+      "optionReason": "理由（モデレーションログと監査ログに表示されます）",
+      "optionDeleteMessages": "直近のメッセージも削除します",
+      "optionDuration": "期間付きBAN（例：1d、7d）。空欄にすると永久BANになります",
+      "delete": {
+        "none": "削除しない",
+        "hour": "直近1時間",
+        "sixHours": "直近6時間",
+        "twelveHours": "直近12時間",
+        "day": "直近24時間",
+        "threeDays": "直近3日間",
+        "week": "直近7日間"
+      }
+    },
+    "kick": {
+      "description": "メンバーをサーバーからキックします（招待があれば再参加できます）",
+      "optionUser": "キックする相手",
+      "optionReason": "理由（モデレーションログと監査ログに表示されます）"
+    },
+    "timeout": {
+      "description": "メンバーを一定時間タイムアウトします：その間は発言、リアクション、ボイスチャンネルへの参加ができません",
+      "optionUser": "タイムアウトする相手",
+      "optionDuration": "期間（例：10m、2h、1d。最大28日）",
+      "optionReason": "理由（モデレーションログと監査ログに表示されます）"
+    },
+    "warn": {
+      "description": "メンバーに警告します。警告は積み重なり、自動タイムアウトやキックのきっかけになることがあります",
+      "optionUser": "警告する相手",
+      "optionReason": "理由（本人に表示されます）"
+    },
+    "mod": {
+      "description": "モデレーション：BAN解除、タイムアウト解除、メモ、ケース、ロックダウン、設定",
+      "unban": {
+        "description": "BANを解除します",
+        "optionUser": "BANされたユーザー（名前を入力するかIDを貼り付けてください）",
+        "optionReason": "理由"
+      },
+      "untimeout": {
+        "description": "メンバーのタイムアウトを早めに終了します",
+        "optionUser": "タイムアウトを解除する相手",
+        "optionReason": "理由"
+      },
+      "note": {
+        "description": "メンバーについての非公開メモを追加します。モデレーターだけが見られます",
+        "optionUser": "メモの対象メンバー",
+        "optionText": "メモの内容"
+      },
+      "cases": {
+        "description": "メンバーのすべてのケース、またはサーバー内の最新のケースを表示します",
+        "optionUser": "対象メンバー（空欄でサーバー全体）"
+      },
+      "case": {
+        "description": "1件のケースを表示し、理由を変更するか警告を無効にします",
+        "optionNumber": "ケース番号",
+        "optionReason": "ケースの新しい理由",
+        "optionVoid": "警告を無効にし、エスカレーションの対象から外します"
+      },
+      "lockdown": {
+        "description": "レイド中に招待とDMを最大24時間一時停止します",
+        "optionState": "ロックダウンをオンまたはオフにします",
+        "optionDuration": "期間（例: 30m, 6h）。既定は1時間、最大24時間",
+        "optionPause": "停止する対象（既定は両方）",
+        "optionReason": "理由",
+        "state": {
+          "on": "オン",
+          "off": "オフ"
+        },
+        "pause": {
+          "both": "招待とDM",
+          "invites": "招待のみ",
+          "dms": "DMのみ"
+        }
+      },
+      "config": {
+        "description": "モデレーション設定：モデログ、メンバーへのDM、警告の段階的処置",
+        "optionLogChannel": "すべてのモデレーション操作を投稿するチャンネル",
+        "optionLogOff": "モデログへの投稿を停止",
+        "optionDm": "BAN・キック・タイムアウト・警告時にメンバーへDMを送信",
+        "optionEscalation": "「3 timeout 1h, 5 kick」のようなルール、「off」、または「default」"
+      }
+    },
+    "action": {
+      "ban": "BAN",
+      "unban": "BAN解除",
+      "kick": "キック",
+      "timeout": "タイムアウト",
+      "untimeout": "タイムアウト解除",
+      "warn": "警告",
+      "note": "メモ",
+      "lockdown": "ロックダウン",
+      "unlock": "ロックダウン解除"
+    },
+    "permission": {
+      "BanMembers": "メンバーをBAN",
+      "KickMembers": "メンバーをキック",
+      "ModerateMembers": "メンバーをタイムアウト",
+      "ManageGuild": "サーバーを管理",
+      "ViewChannel": "チャンネルを見る",
+      "SendMessages": "メッセージを送信",
+      "SendMessagesInThreads": "スレッドでメッセージを送信"
+    },
+    "card": {
+      "title": "{action} · ケース #{number}",
+      "member": "メンバー",
+      "moderator": "モデレーター",
+      "automatic": "自動",
+      "reason": "理由",
+      "noReason": "理由は指定されていません",
+      "duration": "期間",
+      "ends": "{when}に終了",
+      "permanent": "無期限",
+      "paused": "停止中",
+      "cause": "ケース #{number} により発動",
+      "voided": "無効化済み：段階的処置の集計には含まれません",
+      "edited": "{user}が理由を編集しました"
+    },
+    "refuse": {
+      "needPermission": "これを行うには **{permission}** 権限が必要です。",
+      "self": "自分自身には使用できません。",
+      "owner": "サーバーオーナーはモデレーションできません。",
+      "bot": "自分自身には使用できません。",
+      "moderatorRank": "{user}の最上位ロールがあなたと同等以上のため、モデレーションできません。",
+      "administrator": "{user}は管理者のため、Discordでタイムアウトできません。",
+      "notMember": "{user}はこのサーバーにいません。",
+      "notBanned": "{user}はこのサーバーでBANされていません。",
+      "alreadyBanned": "{user}はすでにBANされています。別の条件でBANし直すには、先に{command}でBANを解除してください。",
+      "notTimedOut": "{user}はタイムアウトされていません。",
+      "durationInvalid": "「{input}」は有効な期間ではありません。10m、2h、1d、1d 12h などを試してください。",
+      "durationTooShort": "短すぎます：最低10秒必要です。",
+      "durationTooLong": "長すぎます：最大{max}までです。",
+      "noUser": "一覧からユーザーを選ぶか、そのIDを貼り付けてください。",
+      "caseNotFound": "このサーバーにケース #{number} はありません。",
+      "voidOnlyWarnings": "無効化できるのは警告のみです（ケース #{number} は{action}です）。",
+      "alreadyVoided": "ケース #{number} はすでに無効化されています。",
+      "logChannelPermissions": "{channel}に投稿できません。次の権限が不足しています：{permissions}",
+      "logChannelType": "モデログ用にテキストチャンネルを選んでください。",
+      "nothingToLift": "現在停止中のものはありません。",
+      "failed": "Discordが拒否しました：{error}",
+      "unavailable": "現在モデレーション記録を利用できません。1分ほど待ってから再度お試しください。",
+      "botRank": "{user}さんの最上位ロールは私と同等かそれ以上です。サーバー設定 → ロールで、私のロールを相手のロールより上に移動してください。"
+    },
+    "dm": {
+      "ban": "**{server}**からBANされました。",
+      "tempBan": "**{server}**から{until}までBANされました。",
+      "kick": "**{server}**からキックされました。",
+      "timeout": "**{server}**で{until}までタイムアウトされました。",
+      "warn": "**{server}**で警告を受けました。",
+      "reason": "理由：{reason}",
+      "warnings": "有効な警告：{count}件"
+    },
+    "result": {
+      "dmFailed": "DMを送信できませんでした（相手のDMが閉じられています）。",
+      "logFailed": "この내용をモデログに投稿できませんでした：{problem}",
+      "notRecorded": "完了しましたが、ケースを保存できませんでした。操作自体は実行されています。",
+      "warnings": "有効な警告：**{count}**件",
+      "escalated": "警告が{count}件に達したため、自動の{action}を適用しました（ケース #{number}）。",
+      "escalationFailed": "警告が{count}件に達しましたが、自動の{action}に失敗しました：{problem}",
+      "escalationReason": "警告が{count}件に達しました（段階的処置ルール）",
+      "tempBanEnded": "期間限定のBANが終了しました（ケース #{number}）",
+      "tempBanUnbanFailed": "{user}の期間限定BANを解除できませんでした（ケース #{number}）：{error}"
+    },
+    "cases": {
+      "title": "ケース · {user}",
+      "titleServer": "このサーバーの最新ケース",
+      "empty": "まだケースはありません。",
+      "emptyUser": "{user}の記録はクリーンです。",
+      "summary": "警告 {warn} · タイムアウト {timeout} · キック {kick} · BAN {ban} · メモ {note}",
+      "by": "実行者：{user}",
+      "page": "{page}/{pages}ページ · 全{total}件",
+      "previous": "前へ",
+      "next": "次へ"
+    },
+    "case": {
+      "updated": "ケース #{number} を更新しました。",
+      "voided": "ケース #{number} を無効にしました：エスカレーションの対象外になります。"
+    },
+    "lockdown": {
+      "on": "{what}は{until}まで一時停止中です。",
+      "off": "{what}が再び利用できるようになりました。",
+      "what": {
+        "both": "招待とDM",
+        "invites": "招待",
+        "dms": "DM"
+      },
+      "explain": "この間、新しいメンバーは招待から参加できず、メンバー同士も友達でない限りDMを送れません。期間が終わると、Discordが自動で解除します。"
+    },
+    "config": {
+      "title": "モデレーション設定",
+      "logChannel": "モデログ",
+      "noLog": "オフ",
+      "dm": "メンバーにDMを送信",
+      "on": "オン",
+      "off": "オフ",
+      "escalation": "警告のエスカレーション",
+      "escalationOff": "オフ",
+      "defaultRules": "デフォルト",
+      "rule": "警告{warnings}回 → {action}",
+      "ruleFor": "警告{warnings}回 → {duration}の{action}",
+      "saved": "設定を保存しました。",
+      "help": "{command}で変更できます。エスカレーションのルールは「3 timeout 1h, 5 kick, 7 ban 7d」の形式で書きます。",
+      "escalationError": {
+        "syntax": "「{entry}」はルールとして認識できません。「3 timeout 1h, 5 kick」の形式で書いてください。",
+        "count": "「{entry}」：警告の回数は1〜50の間で指定してください。",
+        "action": "「{entry}」：処置はtimeout、kick、banのいずれかにしてください。",
+        "duration": "「{entry}」：timeoutは28dまでの期間が必要です。banの期間は任意（365dまで）、kickには期間を指定できません。",
+        "duplicate": "「{entry}」：同じ警告回数に対するルールが2つあります。",
+        "tooMany": "ルールは最大10個までです。"
+      }
+    }
+  },
+  "community": {
+    "unavailable": "現在コミュニティの統計を表示できません。1分ほど待ってから再度お試しください。",
+    "rank": {
+      "description": "このサーバーでのリスニングレベルと順位をカードで表示します",
+      "optionMember": "表示するメンバーのランク（初期値：自分）",
+      "bot": "ボットにはランクがありません。",
+      "presents": "{server}のランキング",
+      "lineup": "ここでのラインナップ · 直近{days}日",
+      "lineupEmpty": "このサーバーのボイスチャンネルでBypassを使って聴くと、ここであなたのトップアーティストがヘッドライナーになります。",
+      "statRank": "サーバーランク",
+      "statHours": "ここでの再生時間",
+      "statDays": "アクティブな日数",
+      "position": "{user}はこのサーバーのリスナー{total}人中 **#{rank}** 位です。",
+      "unranked": "まだこのサーバーではランク付けされていません。このサーバーのボイスチャンネルでBypassを使って聴くたびにXPが貯まります。",
+      "unrankedOther": "{user}はまだこのサーバーでリスニングXPがありません。",
+      "more": "ここでのレベルとXPは、このサーバーでのリスニングのみを対象とします。すべてのサーバー：{profile} · ここの全員：{leaderboard}"
+    },
+    "leaderboard": {
+      "description": "サーバーのリーダーボード：リスニングXP、曲当てゲームのポイント、サーバー統計など",
+      "optionBoard": "表示するリーダーボード（初期値：リスニング）",
+      "optionPage": "開くページ",
+      "title": "{board} · {server}",
+      "empty": "まだこのリーダーボードに参加者がいません。",
+      "pastEnd": "このリーダーボードにはこの順位の人はいません。",
+      "you": "あなた：**#{rank}** · {value}",
+      "youNone": "まだこのリーダーボードに参加していません。",
+      "page": "{page}ページ",
+      "prev": "前へ",
+      "next": "次へ",
+      "pick": "リーダーボードを切り替え",
+      "unknownBoard": "「{board}」というリーダーボードはありません。以下から選んでください："
+    },
+    "board": {
+      "listening": {
+        "name": "リスニング",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "曲当て",
+        "unit": "{value} pts"
+      }
+    },
+    "server": {
+      "name": "サーバー統計 · 直近{days}日",
+      "title": "{server} · 直近{days}日",
+      "summary": "🎧 **{hours}時間**再生 · 👥 リスナー **{listeners}**人 · ▶️ 再生された曲 **{plays}**曲 · 📅 {days}日中 **{active}**日がアクティブ",
+      "summaryPlays": "▶️ 再生された曲 **{plays}**曲",
+      "noListening": "ボイスチャンネルでBypassを使って聴く人が現れると、再生時間、リスナー数、混雑する時間帯が表示されます。",
+      "listeners": "トップリスナー",
+      "songs": "トップソング",
+      "artists": "トップアーティスト",
+      "busiest": "最も混雑",
+      "busiestDay": "曜日：{day} · {hours}時間",
+      "busiestHour": "時間帯：{time}頃（あなたの時間）",
+      "channels": "ボイスチャンネル",
+      "hours": "{hours}時間",
+      "plays": "{plays}回",
+      "empty": "直近{days}日間ここでは再生されていません。/playで曲を再生してみてください。",
+      "footer": "再生時間、リスナー、チャンネルはBypassを使ったボイスチャンネルでの滞在分数で集計し、曲とアーティストは再生履歴から算出しています。"
+    },
+    "match": {
+      "description": "このサーバーでのリスニングから見た、他のメンバーとの音楽の好みの近さ",
+      "optionMember": "比較する相手",
+      "bot": "ボットには比較できる音楽の好みがありません。",
+      "self": "別の相手を選んでください：自分とは100%一致してしまいます。",
+      "score": "一致度 {score}%",
+      "breakdown": "共通のアーティスト：リスニングの**{artists}%** · 共通のジャンル：**{genres}%**",
+      "breakdownArtists": "共通のアーティスト：リスニングの**{artists}%**",
+      "sharedArtists": "二人がよく聴くアーティスト",
+      "sharedGenres": "二人に共通のジャンル",
+      "sharedSongs": "二人がリクエストした曲",
+      "noShared": "まだ共通のアーティストがいません。",
+      "notEnough": "比較するには、直近{days}日間このサーバーでのリスニングがまだ足りません。ボイスチャンネルでBypassを使って一緒に聴いてから、もう一度お試しください。",
+      "shortMember": "{user}はあと約{minutes}分必要です",
+      "footer": "このサーバーの直近{days}日間のデータに基づきます：アーティストごとの再生分数と、それぞれがリクエストした曲。一致度はアーティストとジャンルの重なりの平均です。",
+      "verdict": {
+        "none": "まるで別の惑星。プレイリストを交換して、何が起きるか試してみて。",
+        "low": "少しだけ重なる部分あり。正反対だからこそ、いいキューが作れるかも。",
+        "some": "共通点は少しあり：ロードトリップで音楽をシェアするには十分です。",
+        "good": "なかなかの相性：キューを奪い合わずに共有できそうです。",
+        "great": "ばっちりの相性：次のリスニングパーティーはお二人で開催すべきです。",
+        "twins": "音楽の双子ですね。実は同じアカウントじゃないですか？"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "プレゼント企画を開催：メンバーはボタンで参加でき、当選者は公平に抽選されます",
+    "startDescription": "賞品、期間、任意の参加条件を指定してプレゼント企画を開始します",
+    "endDescription": "開催中のプレゼント企画を今すぐ終了し、当選者を抽選します",
+    "rerollDescription": "終了したプレゼント企画の当選者を再抽選します",
+    "deleteDescription": "プレゼント企画とそのカードを削除します",
+    "listDescription": "このサーバーで開催中のプレゼント企画を表示します",
+    "option": {
+      "prize": "当選者がもらえるもの",
+      "duration": "開催期間：30m、2h、1d、1d12h（1分〜30日）",
+      "winners": "抽選する当選者の人数（デフォルトは1人）",
+      "channel": "投稿先（デフォルト：このチャンネル）",
+      "requiredRole": "このロールを持つメンバーだけが参加できます",
+      "accountAge": "参加に必要な Discord アカウントの最低年齢（日数）",
+      "boosterEntries": "サーバーブースターに与える追加の参加権",
+      "giveaway": "プレゼント企画（選択するか、そのメッセージのリンクを貼り付け）",
+      "rerollWinners": "再抽選する新しい当選者の人数（デフォルトは1人）"
+    },
+    "badDuration": "**{input}** を期間として読み取れませんでした。30m、2h、1d、1d12h のように入力してください（1分〜30日）。",
+    "badChannel": "プレゼント企画を投稿するテキストチャンネルを選んでください。",
+    "postFailed": "そのチャンネルに投稿できませんでした。チャンネルを見られて、メッセージを送れるか確認してください。",
+    "started": "{prize} のプレゼント企画を開始しました：{channel}。終了は {time} です。",
+    "notFound": "このサーバーでそのプレゼント企画が見つかりませんでした。",
+    "alreadyEnded": "そのプレゼント企画はすでに終了しています。",
+    "stillRunning": "そのプレゼント企画はまだ開催中です。先に {command} で終了してください。",
+    "endedNow": "{prize} のプレゼント企画を終了し、当選者を抽選しました。",
+    "rerolledNow": "{prize} の再抽選を行いました。新しい当選者はカードの下で発表されます。",
+    "deleted": "{prize} のプレゼント企画を削除しました。",
+    "card": {
+      "ends": "{relative} に終了（{date}）",
+      "ended": "{relative} に終了",
+      "host": "主催：{user}",
+      "winnerCount": "当選者数：{count}",
+      "entrants": "参加者：{count}",
+      "requirements": "参加条件",
+      "requiredRole": "{role} ロールを持っていること",
+      "accountAge": "Discord アカウントの作成から {days} 日以上経過していること",
+      "boosterBonus": "サーバーブースターは参加権が {bonus} 追加されます",
+      "winners": "当選者：{users}",
+      "rerolled": "再抽選：{users}",
+      "noWinners": "有効な参加者がいないため、当選者はいません。",
+      "enter": "参加する",
+      "leave": "参加をやめる"
+    },
+    "announce": {
+      "winners": "おめでとうございます {users}！ {prize} が当たりました。",
+      "rerolled": "{prize} の新しい抽選結果：おめでとうございます {users}！",
+      "noWinners": "{prize} の当選者はいませんでした。有効な参加者がいなかったためです。",
+      "noneLeft": "{prize} を抽選できる人が残っていません。有効な参加者全員がすでに当選しています。"
+    },
+    "enter": {
+      "joined": "参加しました。頑張ってください！",
+      "joinedBonus": "サーバーブーストのおかげで {entries} 口で参加しました。頑張ってください！",
+      "already": "すでにこのプレゼント企画に参加しています。",
+      "left": "プレゼント企画の参加をやめました。",
+      "notIn": "このプレゼント企画には参加していませんでした。",
+      "over": "このプレゼント企画は終了しています。",
+      "bot": "ボットはプレゼント企画に参加できません。",
+      "needsRole": "このプレゼント企画に参加するには {role} ロールが必要です。",
+      "accountTooNew": "参加するには Discord アカウントが {days} 日以上経過している必要があります（あなたのアカウントは {age} 日です）。"
+    },
+    "list": {
+      "title": "開催中のプレゼント企画",
+      "empty": "このサーバーで開催中のプレゼント企画はありません。{command} で開始できます。",
+      "row": "終了 {time} · 参加者：{count} · 当選者：{winners}"
+    },
+    "autocomplete": {
+      "running": "あと {time} で終了",
+      "ended": "終了済み"
+    }
+  },
+  "tickets": {
+    "description": "スタッフとの非公開チケットを開く、またはこのチャンネルのチケットを管理します",
+    "openDescription": "サーバーのスタッフとの非公開チケットを開きます",
+    "closeDescription": "このチャンネルのチケットを閉じます",
+    "reopenDescription": "このチャンネルで閉じたチケットを再度開きます（スタッフ）",
+    "claimDescription": "このチャンネルのチケットの担当になります（スタッフ）",
+    "addDescription": "このチャンネルのチケットにメンバーを追加します（スタッフ）",
+    "removeDescription": "このチャンネルのチケットからメンバーを削除します（スタッフ）",
+    "renameDescription": "このチャンネルのチケットの名前を変更します（スタッフ）",
+    "setupDescription": "チケットを設定：スタッフロール、ログチャンネル、スレッドかチャンネルか、同時オープン数の上限",
+    "panelDescription": "メンバーがチケットを開くためのパネルを投稿します",
+    "reasonDescription": "チケットを開く際にメンバーが選ぶ理由を追加または削除します",
+    "option": {
+      "reason": "内容",
+      "closeReason": "閉じる理由（チケットとログに表示されます）",
+      "addMember": "追加するメンバー",
+      "removeMember": "削除するメンバー",
+      "name": "新しい名前",
+      "staffRole": "チケットを担当するロール",
+      "logChannel": "チケットの開始・担当・終了の記録を残すチャンネル",
+      "mode": "パネル配下の非公開スレッド（デフォルト）または非公開チャンネル",
+      "category": "チャンネルモード：チケットチャンネルを作成するカテゴリー",
+      "maxOpen": "メンバーが同時に持てるオープンチケットの数（デフォルトは1）",
+      "panelChannel": "パネルを投稿するチャンネル",
+      "panelTitle": "パネルのタイトル",
+      "panelMessage": "パネルの本文",
+      "reasonAction": "追加または削除",
+      "reasonLabel": "理由の名前（メンバーに表示されるもの）",
+      "reasonDescription": "メニューで名前の下に表示される短い説明"
+    },
+    "mode": {
+      "thread": "非公開スレッド",
+      "channel": "非公開チャンネル"
+    },
+    "reasonAction": {
+      "add": "追加",
+      "remove": "削除"
+    },
+    "managersOnly": "チケットの設定ができるのは、サーバー管理権限を持つメンバーだけです。",
+    "notSetUp": "このサーバーではまだチケットが設定されていません。サーバー管理者が {command} で設定できます。",
+    "noPanel": "チケットはパネルの下のスレッドとして開きますが、まだパネルがありません。サーバー管理者が {command} で投稿できます。",
+    "panelNeedsText": "チケットはパネルの下のプライベートスレッドとして開くため、通常のテキストチャンネルが必要です。",
+    "panelFailed": "そこにパネルを投稿できませんでした。そのチャンネルが見えて、メッセージを送信できるか確認してください。",
+    "panelPosted": "パネルを設置しました: {link}",
+    "setup": {
+      "title": "チケットの設定が完了しました",
+      "staff": "スタッフ: {role}",
+      "managersOnly": "サーバー管理権限を持つメンバー",
+      "mode": "チケットの開き方: {mode}",
+      "category": "カテゴリ: {category}",
+      "log": "ログチャンネル: {channel}",
+      "none": "なし",
+      "maxOpen": "メンバーごとの同時オープン数: {count}",
+      "noTranscript": "ログは、誰がいつチケットを開き、担当し、閉じたかを記録した構造化データです。会話の全文ではありません。メッセージの内容は読み取れません。",
+      "notMentionable": "{role} にはメンションできないため、そのメンバーはチケットのスレッドに自動では追加されません。ロールをメンション可能にするか、「すべてのロールにメンション」権限を付与してください。ただし、スレッド管理権限を持つメンバーには、どのチケットも表示されます。",
+      "next": "次に、メンバーがチケットを開くためのパネルを {command} で投稿してください。",
+      "panelLive": "パネルはすでに設置されており、これらの設定を使っています。{command} で理由を追加できます。"
+    },
+    "reasons": {
+      "added": "理由 **{label}** を追加しました。現在の理由:",
+      "removed": "理由 **{label}** を削除しました。現在の理由:",
+      "noneLeft": "なし: パネルには「開く」ボタンが1つだけ表示されます。",
+      "empty": "理由には名前が必要です。",
+      "duplicate": "**{label}** という名前の理由はすでにあります。",
+      "limit": "パネルに設定できる理由は最大25個です。**{label}** を追加する前に、1つ削除してください。",
+      "notFound": "**{label}** という名前の理由はありません。"
+    },
+    "alreadyOpen": "すでにオープン中のチケットがあります: {channel}。同時に開けるのは {count} 件までです。",
+    "openFailed": "チケットを開けませんでした。サーバーのスタッフに連絡してください。",
+    "opened": "チケットを開きました: {channel}",
+    "notATicket": "このチャンネルはチケットではありません。{command} で開いてください。",
+    "gone": "そのチケットはもう見つかりません。",
+    "closeNotAllowed": "このチケットを閉じられるのは、開いたメンバーとスタッフだけです。",
+    "staffOnly": "その操作はチケットのスタッフだけができます。",
+    "alreadyClosed": "このチケットはすでに閉じられています。",
+    "alreadyOpenState": "このチケットはすでに開いています。",
+    "reopened": "{user} が再オープンしました。",
+    "alreadyClaimed": "{user} がすでにこのチケットを担当しています。",
+    "claimRace": "ついさっき、誰かがこのチケットを担当しました。",
+    "claimed": "{user} がこのチケットを担当し、対応します。",
+    "deleting": "チケット {number} を削除しています…",
+    "member": {
+      "bot": "ボットはチケットに追加できません。",
+      "opener": "チケットを開いたメンバーは削除できません。",
+      "failed": "このチケットのメンバーを変更できませんでした。このチケットでの私の権限を確認してください。",
+      "added": "{by} が {user} を追加しました。",
+      "removed": "{by} が {user} を削除しました。"
+    },
+    "rename": {
+      "invalid": "その名前では使える文字がありません。英数字などを入力してください。",
+      "wait": "Discordでは10分間に2回まで名前を変更できます。{time} 以降に再度この チケットの名前を変更できます。",
+      "failed": "このチケットの名前を変更できませんでした。",
+      "done": "**{name}** に名前を変更しました。"
+    },
+    "panel": {
+      "defaultTitle": "お困りですか?",
+      "defaultText": "チケットを開くと、スタッフと非公開でやり取りできます。見られるのはあなたとスタッフだけです。",
+      "pick": "どのようなことでお困りですか?",
+      "open": "チケットを開く"
+    },
+    "welcome": {
+      "title": "チケット {number}",
+      "openedBy": "{user} が {time} に開きました",
+      "reason": "理由: {reason}",
+      "staffSoon": "{staff} がまもなく対応します。ここにご用件をお書きください。",
+      "staffSoonNoRole": "スタッフがまもなく対応します。ここにご用件をお書きください。",
+      "claimedBy": "担当: {user}"
+    },
+    "button": {
+      "close": "閉じる",
+      "claim": "担当する",
+      "reopen": "再オープン",
+      "delete": "削除"
+    },
+    "closed": {
+      "title": "チケット {number} を閉じました",
+      "by": "{user} が {time} に閉じました",
+      "reason": "理由: {reason}",
+      "hint": "スタッフは再オープンするか、完全に削除できます。"
+    },
+    "closeModal": {
+      "title": "このチケットを閉じる",
+      "label": "理由（任意）",
+      "placeholder": "解決した、返信なし、重複…"
+    },
+    "log": {
+      "opened": "{user} が開きました",
+      "claimed": "{user} が担当しました",
+      "closed": "{user} が閉じました",
+      "reopened": "{user} が再オープンしました",
+      "renamed": "{user} が名前を変更しました",
+      "added": "{user} がメンバーを追加しました",
+      "removed": "{user} がメンバーを削除しました",
+      "deleted": "{user} が削除しました",
+      "opener": "{user} が開きました"
+    }
+  },
+  "starboard": {
+    "description": "メンバーがスターを付けたサーバーのベストメッセージを再投稿します",
+    "setupDescription": "スターボードを設定します: チャンネル、絵文字、必要なスターの数",
+    "ignoreDescription": "チャンネルでのスターのカウントを停止します",
+    "unignoreDescription": "チャンネルでのスターのカウントを再開します",
+    "settingsDescription": "スターボードの設定を表示します",
+    "disableDescription": "スターボードをオフにします（設定は保持されます）",
+    "option": {
+      "channel": "スターの付いたメッセージを再投稿するチャンネル",
+      "emoji": "スターとしてカウントする絵文字（既定は ⭐）",
+      "threshold": "ボードに掲載されるために必要なスターの数（既定は3）",
+      "selfStar": "投稿者が自分のメッセージにスターを付けることを許可（既定: いいえ）",
+      "nsfw": "年齢制限のあるメッセージを転載するか。年齢制限のあるボードにのみ転載されます（既定: いいえ）",
+      "removeBelow": "しきい値を下回ったら投稿をボードから削除する（既定: はい）",
+      "ignoreChannel": "スターをカウントしないチャンネル",
+      "unignoreChannel": "スターを再びカウントするチャンネル"
+    },
+    "badEmoji": "**{input}** は使用できる絵文字ではありません。⭐ のような標準の絵文字か、このサーバーのカスタム絵文字を選んでください。",
+    "setupDone": "スターボードが有効になりました。メッセージに {threshold} {emoji} が付くと、{channel} に転載されます。",
+    "nsfwNeedsRestrictedBoard": "年齢制限のあるチャンネルのメッセージは、{channel} も年齢制限されてから転載されます。",
+    "ignored": "{channel} のスターはカウントされなくなりました。",
+    "unignored": "{channel} のスターは再びカウントされます。",
+    "notSetUp": "スターボードはまだ設定されていません。{command} を実行して開始してください。",
+    "disabled": "スターボードはオフです。設定は保存されています。{command} でオンに戻せます。",
+    "jump": "メッセージへ移動",
+    "card": {
+      "title": "スターボード",
+      "on": "オン",
+      "off": "オフ",
+      "channel": "ボード: {channel}",
+      "noChannel": "ボード: 未設定",
+      "threshold": "{threshold} {emoji} でメッセージがボードに掲載されます",
+      "selfStarOn": "投稿者自身のスターもカウントされます",
+      "selfStarOff": "投稿者自身のスターはカウントされません",
+      "nsfwOn": "年齢制限のあるチャンネルのメッセージは、年齢制限のあるボードにのみ転載されます",
+      "nsfwOff": "年齢制限のあるチャンネルのメッセージは転載されません",
+      "removeBelowOn": "しきい値を下回ると投稿はボードから削除されます",
+      "removeBelowOff": "一度掲載された投稿はボードに残ります",
+      "ignored": "除外チャンネル: {channels}",
+      "ignoredNone": "除外チャンネル: なし",
+      "footer": "Bypass はスターの付いたメッセージをそのまま転載するため、投稿内容を読み取る必要はありません。"
+    }
+  },
+  "invites": {
+    "description": "メンバーの招待リンクが使われた回数を確認します",
+    "viewDescription": "メンバーの招待が使われた回数と招待コードを表示します",
+    "topDescription": "このサーバーで最も多く招待が使われたメンバーを表示します",
+    "trackingDescription": "招待の追跡をオンまたはオフにします（サーバー管理権限が必要）",
+    "resetDescription": "一人または全員の招待カウントをリセットします（サーバー管理権限が必要）",
+    "option": {
+      "member": "招待を表示するメンバー（既定: あなた）",
+      "enabled": "オンで現在からカウント開始、オフで停止（カウントは保持されます）",
+      "resetMember": "カウントをリセットするメンバー（空欄で全員をリセット）"
+    },
+    "honesty": "各メンバーの招待リンクが使われた回数を数えます。Bypass は誰が参加したか、またその人が残ったかどうかは分かりません。",
+    "managersOnly": "招待の追跡を変更できるのは、サーバー管理権限を持つメンバーだけです。",
+    "needsManageServer": "Discord では、サーバー管理権限を持つボットだけがサーバーの招待と使用回数を確認できます。",
+    "listFailed": "このサーバーの招待を一覧できませんでした。Bot にサーバー管理権限があるか確認して、もう一度お試しください。",
+    "trackingOn": "招待の追跡をオンにしました。{count} 件の招待を確認しました。今後はこれらや新しい招待が使われるたびに、作成者のカウントに加算されます。",
+    "trackingAlreadyOn": "招待の追跡はすでにオンです。",
+    "trackingOff": "招待の追跡をオフにしました。これまでのカウントは保持されます。",
+    "trackingOffHint": "このサーバーでは招待の追跡がオフです。スタッフは {command} でオンにできます。",
+    "resetOne": "{user} の招待カウントをリセットしました。",
+    "resetAll": "このサーバーの全員（{count} 人）の招待カウントをリセットしました。",
+    "view": {
+      "title": "{user} の招待",
+      "total": "招待が使われた回数: **{uses}** 回 · 順位 #{rank}",
+      "none": "まだ招待の使用回数はカウントされていません。",
+      "codes": "招待コード",
+      "codeUses": "{uses} 回使用",
+      "expires": "{time} に期限切れ"
+    },
+    "top": {
+      "title": "招待数ランキング",
+      "empty": "まだ招待の使用回数はカウントされていません。スタッフは {command} で追跡をオンにできます。"
+    },
+    "board": {
+      "name": "招待",
+      "unit": "{value} 回の招待使用"
+    }
+  },
+  "rooms": {
+    "description": "一時ボイスルーム: 名前、人数制限、ロック、非表示、許可、キック、譲渡",
+    "nameDescription": "ルームの名前を変更します（10 分間に 2 回まで）",
+    "limitDescription": "ルームに入れる人数を設定します（0 = 無制限）",
+    "lockDescription": "ルームをロックします。あなたと許可したメンバーだけが参加できます",
+    "unlockDescription": "ルームのロックを解除し、誰でも参加できるようにします",
+    "hideDescription": "あなたと許可したメンバー以外からルームを非表示にします",
+    "unhideDescription": "ルームを再び表示します",
+    "permitDescription": "ロックや非表示中でも、メンバーがルームを見て参加できるようにします",
+    "kickDescription": "メンバーをルームから退出させ、再入室を防ぎます",
+    "transferDescription": "ルームの所有権をルーム内の誰かに譲ります",
+    "claimDescription": "所有者が退出したルームを引き継ぎます",
+    "setupDescription": "「作成に参加」を設定します: ルームを作成するボイスチャンネル",
+    "disableDescription": "「作成に参加」をオフにします（既存のルームは無人になるまで残ります）",
+    "option": {
+      "name": "新しい名前（{user} = あなたの名前）",
+      "limit": "入室できる人数。0 で無制限",
+      "permitMember": "参加を許可するメンバー",
+      "kickMember": "退出させるメンバー",
+      "transferMember": "新しい所有者（ルーム内にいる必要があります）",
+      "hub": "メンバーがルームを作成するために参加するボイスチャンネル",
+      "category": "ルームを作成するカテゴリ（既定: ハブのカテゴリ）",
+      "template": "ルーム名。{user} は所有者の名前",
+      "defaultLimit": "新しいルームの人数制限。0 で無制限"
+    },
+    "defaultName": "{user} のルーム",
+    "fallbackName": "ボイスルーム",
+    "updateFailed": "Discord がその変更を受け付けませんでした。少し待ってから、もう一度お試しください。",
+    "notARoom": "そのボイスチャンネルは一時ルームではありません。",
+    "notInVoice": "先にルームに参加してください: /room はあなたが参加しているボイスチャンネルで使えます。",
+    "notAMember": "その人はこのサーバーにいません。",
+    "ownerOnly": "その操作はルームの所有者 {owner} だけができます。",
+    "locked": "ルームをロックしました。あなたと許可したメンバーだけが参加できます。",
+    "unlocked": "ルームのロックを解除しました。見ることができる人は誰でも参加できます。",
+    "hidden": "ルームを非表示にしました。あなたと許可したメンバーだけが見られます。",
+    "shown": "ルームを再び表示しました。",
+    "claim": {
+      "alreadyOwner": "このルームはすでにあなたのものです。",
+      "notInRoom": "ルームを引き継ぐには、まずそのルームに参加してください。",
+      "ownerPresent": "{owner}さんがまだいるので、このルームはそのままです。",
+      "done": "このルームはあなたのものになりました。"
+    },
+    "transfer": {
+      "self": "このルームはすでにあなたのものです。",
+      "bot": "ボットはルームを所有できません。",
+      "notInRoom": "{user}さんがルームを引き継ぐには、ルームにいる必要があります。",
+      "done": "{user}さんがこのルームのオーナーになりました。あなたも引き続き参加できます。"
+    },
+    "permit": {
+      "self": "このルームのオーナーはあなたなので、いつでも参加できます。",
+      "done": "{user}さんがあなたのルームを見て参加できるようになりました。"
+    },
+    "kick": {
+      "self": "自分のルームから自分をキックすることはできません。",
+      "me": "私はルームを動かし続けているので、自分をキックすることはできません。",
+      "done": "{user}さんをあなたのルームからキックしました。もう再参加できません。"
+    },
+    "name": {
+      "empty": "メンションを除くと、その名前は空になってしまいます。別の名前を選んでください。",
+      "wait": "Discordでは10分間に2回まで名前を変更できます。{time}にもう一度ルームの名前を変更できます。",
+      "done": "ルームの名前を{name}に変更しました。"
+    },
+    "limit": {
+      "done": "ルームには最大{limit}人まで入れるようになりました。",
+      "none": "ルームの人数制限はなくなりました。"
+    },
+    "setup": {
+      "title": "参加してルームを作成は有効です",
+      "hub": "{hub}に参加すると、自分専用のボイスルームが作成されます。全員が退出すると削除されます。",
+      "category": "ルームの作成先: {category}",
+      "noCategory": "カテゴリなし",
+      "name": "名前: {template}",
+      "limit": "人数制限: {limit}",
+      "noLimit": "人数制限: なし",
+      "footer": "オーナーは{command}や他の/roomコマンド、またはルームのチャットにあるボタンでルームを管理できます。",
+      "needsManage": "「参加してルームを作成」を設定できるのは、チャンネル管理権限を持つメンバーだけです。"
+    },
+    "disabled": "「参加してルームを作成」は無効です。作成済みのルームは空になるまで残ります。",
+    "notSetUp": "このサーバーでは「参加してルームを作成」が設定されていません。{command}から始めてください。",
+    "card": {
+      "title": "{user}さん、このルームはあなたのものです",
+      "help": "ボタンでルームをロック、非表示、参加の許可ができます。または{command}や他の/roomコマンドを使えます。",
+      "footer": "全員が退出すると削除されます。オーナーが退出した場合、中にいる誰かがルームを引き継げます。",
+      "lock": "ロック",
+      "unlock": "ロック解除",
+      "hide": "非表示",
+      "show": "表示",
+      "claim": "引き継ぐ"
+    }
+  },
+  "characters": {
+    "notFound": "そのキャラクターはここにはいません。/character listですべて確認できます。",
+    "gone": "そのキャラクターはもういません。/character listで現在のキャラクターを確認できます。",
+    "builtin": {
+      "critic": "音楽マニアの批評家: 率直な評価とマニアックな名曲紹介",
+      "hype": "ハイプDJ: パーティーの盛り上げと再生キューに入れたくなる曲",
+      "lofi": "勉強や夜更かしのためのchill lo-fiコンパニオン",
+      "trivia": "スコアを記録する音楽クイズの司会者",
+      "songwriter": "作詞のパートナー: 歌詞、韻、コード進行",
+      "roadie": "ツアーの裏話と機材のコツを語る皮肉屋のローディー",
+      "theory": "親しみやすい音楽理論の先生"
+    },
+    "talk": {
+      "description": "このチャンネルでAIキャラクターと話す",
+      "characterOption": "話す相手（/character listですべて確認）",
+      "messageOption": "伝えたいこと",
+      "empty": "何か伝えたい内容を入力してください。",
+      "to": "{name}へ",
+      "replyButton": "返信",
+      "modalTitle": "{name}と話す",
+      "modalLabel": "あなたのメッセージ",
+      "modalPlaceholder": "{name}に話しかけてみよう…"
+    },
+    "character": {
+      "description": "AIキャラクター: 一覧の確認、作成、またはキャラクターが覚えているあなたの情報の消去",
+      "list": {
+        "description": "このサーバーで話せるすべてのキャラクター"
+      },
+      "info": {
+        "description": "キャラクターの紹介"
+      },
+      "create": {
+        "description": "このサーバー用のキャラクターを作成（サーバー管理権限）"
+      },
+      "edit": {
+        "description": "このサーバーのキャラクターを編集（サーバー管理権限）"
+      },
+      "delete": {
+        "description": "このサーバーのキャラクターを削除（サーバー管理権限）"
+      },
+      "forget": {
+        "description": "1体またはすべてのキャラクターが覚えているあなたの情報を消去"
+      },
+      "characterOption": "キャラクター",
+      "customOption": "このサーバー独自のキャラクターの1体",
+      "forgetOption": "あなたを忘れさせるキャラクター（空欄ですべて対象）"
+    },
+    "list": {
+      "title": "AIキャラクター",
+      "intro": "{talk}でどのキャラクターとも話せます。直近のメッセージは30日間覚えています。",
+      "builtin": "標準搭載",
+      "server": "このサーバーのキャラクター（{count}/{limit}）",
+      "noneYet": "まだありません。管理者は{create}で作成できます。",
+      "footer": "{forget}でキャラクターが覚えているあなたの情報を消去できます。キャラクターはAIなので、間違うこともあります。"
+    },
+    "info": {
+      "personality": "性格",
+      "builtin": "標準搭載のキャラクター",
+      "custom": "{user}さんがこのサーバー用に作成",
+      "talk": "{name}と話す"
+    },
+    "form": {
+      "createTitle": "新しいキャラクター",
+      "editTitle": "{name}を編集",
+      "name": {
+        "label": "名前",
+        "description": "2〜32文字。実在の人物は不可。",
+        "placeholder": "ジギー・スターライト"
+      },
+      "description": {
+        "label": "短い説明",
+        "description": "キャラクター一覧に表示される1行の説明。",
+        "placeholder": "シンセが大好きな、グラムロック系の宇宙旅行者"
+      },
+      "persona": {
+        "label": "性格",
+        "description": "話し方と知っていること。ボットによって安全な内容に保たれます。",
+        "placeholder": "火星出身の70年代グラムロックスターのように話す。劇的でやさしく、シンセのアルバムをすすめる…"
+      },
+      "emoji": {
+        "label": "絵文字（任意）",
+        "description": "標準の絵文字1つ。そのアバターになります。",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "色（任意）",
+        "description": "カードに使う16進数のカラーコード。",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "キャラクターを保存できませんでした:",
+        "name": {
+          "length": "名前は2〜32文字にしてください。",
+          "characters": "名前に @ # : ` * _ ~ | < > \\ は使えません。",
+          "reserved": "その名前は予約されています。Discord、Clyde、everyone、here、Bypass、system、admin、moderator は含められません。"
+        },
+        "emoji": {
+          "invalid": "絵文字は標準の絵文字を1つだけ指定してください(例: 🎷)。サーバー絵文字はアバターには使えません。"
+        },
+        "color": {
+          "invalid": "色は #1db954 のような16進数コードで指定してください。"
+        },
+        "description": {
+          "length": "短い説明は3〜100文字にしてください。"
+        },
+        "persona": {
+          "length": "性格の設定は20〜1000文字にしてください。"
+        }
+      }
+    },
+    "review": {
+      "real_person": "実在の人物をキャラクターにすることはできません。オリジナルのキャラクターを説明してください(ジャンルやスタイルの指定は問題ありません)。",
+      "sexual": "性的・官能的なキャラクターは作れません。",
+      "hate": "キャラクターに、人をその属性を理由におとしめさせることはできません。",
+      "harassment": "キャラクターに人を侮辱させたり、標的にさせたりすることはできません。",
+      "dangerous": "キャラクターに危険・違法な行為の手助けをさせることはできません。",
+      "unavailable": "今はキャラクターを確認できなかったため、保存されませんでした。数分後にもう一度お試しください。"
+    },
+    "manage": {
+      "needManageServer": "キャラクターの作成・変更・削除は、「サーバー管理」権限を持つメンバーのみ可能です。",
+      "builtinLocked": "組み込みのキャラクターは変更・削除できません。/character create で自分のキャラクターを作成してください。",
+      "limit": "このサーバーはキャラクターの上限({limit}体)に達しています。空きを作るには1体削除してください。",
+      "taken": "「{name}」という名前のキャラクターは既にあります。別の名前を選んでください。",
+      "missing": "そのキャラクターはもうここにいません。",
+      "created": "{name} の準備ができました。/talk で話しかけてみましょう。",
+      "updated": "{name} を更新しました。",
+      "deleteQuestion": "{name} を削除しますか?",
+      "deleteDetail": "このサーバーでの会話はすべて忘れられます。この操作は取り消せません。",
+      "deleteConfirm": "削除",
+      "deleteCancel": "残す",
+      "deleteCancelled": "残しました。何も削除されていません。",
+      "deleted": "{name} を、覚えていた内容ごと削除しました。"
+    },
+    "forget": {
+      "all": "完了: このサーバーのキャラクターはあなたのことを忘れました({count}件の会話を消去)。",
+      "one": "完了: {name} はあなたのことを忘れました。",
+      "nothing": "{name} はあなたについて何も覚えていませんでした。"
+    },
+    "safety": {
+      "refused": "それにはお答えできません。キャラクターは健全な内容を保ち、未成年が関わる性的な内容は一切扱いません。",
+      "imageRefused": "その画像は作成できません。画像は健全な内容に限られ、ヌードや性的な内容は含められません。"
+    },
+    "quota": {
+      "what": {
+        "chat": "AIキャラクターのメッセージ",
+        "image": "AI画像"
+      },
+      "busy": "前のリクエストをまだ処理中です。一度に1つずつお願いします。",
+      "slowdown": "一度にたくさん送られています。1分ほど待ってから再度お試しください。",
+      "fleet": "Bypass は本日作成できるAI画像の上限に達しました。00:00 UTC にリセットされます。",
+      "member": "本日の{limit}件の{what}を使い切りました。00:00 UTC にリセットされます。",
+      "server": "このサーバーは本日の{limit}件の{what}を使い切りました。00:00 UTC にリセットされます。"
+    },
+    "failure": {
+      "unconfigured": "このボットではAIキャラクターの設定がされていません。",
+      "busy": "AIが今混み合っています。数分後にもう一度お試しください。",
+      "refused": "キャラクターはその質問に答えられませんでした。言い方を変えてみてください。",
+      "failed": "AIで問題が発生しました。もう一度お試しください。",
+      "image": "画像を作成できませんでした。別の説明を試すか、数分後にもう一度お試しください。"
+    },
+    "imagine": {
+      "description": "AIで作成: 画像、または歌詞とコードの入った曲のアイデア",
+      "image": {
+        "description": "説明文から画像を作成"
+      },
+      "song": {
+        "description": "曲のアイデアを作成: タイトル、歌詞、コード(テキストのみ、音声なし)"
+      },
+      "promptOption": "画像を説明",
+      "songPromptOption": "曲のテーマ: ストーリー、雰囲気、ある瞬間など",
+      "genreOption": "ジャンル(例: インディーポップ、レゲトン)",
+      "styleOption": "アートスタイル",
+      "sizeOption": "画像の形(初期値: 正方形)",
+      "styles": {
+        "album": "アルバムカバー",
+        "poster": "ライブポスター",
+        "photo": "写真",
+        "illustration": "イラスト",
+        "anime": "アニメ",
+        "pixel": "ピクセルアート",
+        "watercolor": "水彩画",
+        "neon": "ネオンシンセウェーブ"
+      },
+      "sizes": {
+        "square": "正方形",
+        "portrait": "縦長",
+        "landscape": "横長"
+      },
+      "unconfigured": "このボットでは画像生成の設定がされていません。",
+      "madeWithAi": "AIで作成"
+    },
+    "song": {
+      "label": "曲のアイデア · テキストのみ: 歌詞とコード、音声なし"
+    }
+  },
+  "economy": {
+    "unavailable": "現在エコノミー機能を利用できません。1分ほど待ってから再度お試しください。",
+    "busy": "処理中に状態が変わりました。もう一度お試しください。",
+    "notYours": "そのカードは別のユーザーのものです。自分のカードは {command} で開けます。",
+    "levelUp": "エコノミーレベル {level} に到達!報酬 {coins}。",
+    "cmd": {
+      "daily": "デイリーコインを受け取る。連続日数が増えるほど報酬も増えます",
+      "fish": "釣り糸を垂らす: 魚、ゴミ、繊維を釣り上げます。良い竿ほどレアな魚が釣れます",
+      "hunt": "狩りに出かける: 獲物、木材、革を入手。良い弓ほどレアな獲物を狩れます",
+      "mine": "ツルハシを振るう: 鉱石、宝石、石材を採掘。良いツルハシほど深く掘れます",
+      "craft": "集めた素材で竿、弓、ツルハシ、消耗品を作成します",
+      "quests": "デイリーとウィークリーのクエスト。Bypass での視聴に関するものもあります",
+      "blackjack": "ディーラーを相手にブラックジャックをプレイしてコインを獲得",
+      "duel": "メンバーにサイコロ対決を挑んでコインを賭ける",
+      "rob": "メンバーの財布からコインを盗もうとします(金庫は安全です)",
+      "roles": "このサーバーのロールショップ: コインでロールを購入",
+      "eco": "あなたのエコノミー: プロフィール、アイテム、ショップ、マーケット、シーズン、金庫"
+    },
+    "eco": {
+      "profile": "あなたのエコノミープロフィール、または他のメンバーのもの",
+      "inventory": "あなたのアイテム、道具、獲物、または他のメンバーのもの",
+      "collection": "これまでに釣り上げた・狩った・採掘したすべての魚、動物、鉱石",
+      "use": "消耗品を使う、または道具を装備する",
+      "sell": "アイテムをショップに売ってコインを獲得",
+      "shop": "ショップを見る",
+      "buy": "ショップで購入",
+      "market": "他のプレイヤーが出品しているアイテムを見る(全サーバー共通)",
+      "list": "マーケットにアイテムを出品する",
+      "listings": "あなたの市場出品と最近の売上",
+      "season": "今月のシーズン：あなたのティアと報酬",
+      "deposit": "ウォレットのコインを金庫に移します。金庫のコインは誰にも奪われません",
+      "withdraw": "金庫からコインを引き出します"
+    },
+    "option": {
+      "user": "表示するユーザー（デフォルト：あなた）",
+      "useItem": "消耗品またはツール",
+      "sellItem": "売るアイテム",
+      "sellAmount": "数量（デフォルト：すべて）",
+      "buyItem": "買うアイテム",
+      "buyAmount": "数量（デフォルト：1）",
+      "marketItem": "このアイテムだけを表示",
+      "listItem": "売るアイテム",
+      "listQuantity": "売る数量",
+      "listPrice": "1つあたりの価格（コイン）",
+      "depositAmount": "コインの数（デフォルト：入るだけ）",
+      "withdrawAmount": "コインの数（デフォルト：すべて）",
+      "recipe": "作るもの（空欄でレシピ本を表示）",
+      "craftAmount": "作る回数（デフォルト：1）",
+      "bet": "賭けるコイン",
+      "opponent": "勝負を挑む相手",
+      "stake": "各プレイヤーが出すコイン",
+      "victim": "奪う相手",
+      "roleBuy": "買うロール",
+      "roleSell": "売るロール",
+      "rolePrice": "そのロールの価格（コイン）",
+      "roleRemove": "ショップから外すロール"
+    },
+    "nav": {
+      "profile": "プロフィール",
+      "inventory": "インベントリ",
+      "collection": "コレクション",
+      "quests": "クエスト",
+      "season": "シーズン",
+      "recipes": "レシピ",
+      "shop": "ショップ",
+      "daily": "デイリー"
+    },
+    "rarity": {
+      "common": "コモン",
+      "uncommon": "アンコモン",
+      "rare": "レア",
+      "epic": "エピック",
+      "legendary": "レジェンダリー",
+      "mythic": "ミシック"
+    },
+    "item": {
+      "boot": "古いブーツ",
+      "tin_can": "ブリキ缶",
+      "minnow": "ワカサギ",
+      "sardine": "イワシ",
+      "trout": "マス",
+      "salmon": "サーモン",
+      "pufferfish": "フグ",
+      "tuna": "マグロ",
+      "octopus": "タコ",
+      "swordfish": "カジキ",
+      "shark": "サメ",
+      "golden_koi": "金色の鯉",
+      "squirrel": "リス",
+      "rabbit": "ウサギ",
+      "duck": "カモ",
+      "boar": "イノシシ",
+      "deer": "シカ",
+      "fox": "キツネ",
+      "wolf": "オオカミ",
+      "bear": "クマ",
+      "white_stag": "白い雄鹿",
+      "phoenix": "フェニックス",
+      "coal": "石炭",
+      "copper_ore": "銅鉱石",
+      "iron_ore": "鉄鉱石",
+      "silver_ore": "銀鉱石",
+      "gold_ore": "金鉱石",
+      "amethyst": "アメジスト",
+      "emerald": "エメラルド",
+      "sapphire": "サファイア",
+      "diamond": "ダイヤモンド",
+      "mythril": "ミスリル",
+      "fiber": "繊維",
+      "wood": "木材",
+      "leather": "革",
+      "stone": "石材",
+      "bait": "餌",
+      "luck_charm": "幸運のお守り",
+      "energy_drink": "エナジードリンク",
+      "repair_kit": "修理キット",
+      "chest": "宝箱",
+      "rod_wood": "木の釣り竿",
+      "rod_copper": "銅の釣り竿",
+      "rod_iron": "鉄の釣り竿",
+      "rod_gold": "金の釣り竿",
+      "rod_mythril": "ミスリルの釣り竿",
+      "bow_wood": "木の弓",
+      "bow_copper": "銅の弓",
+      "bow_iron": "鉄の弓",
+      "bow_gold": "金の弓",
+      "bow_mythril": "ミスリルの弓",
+      "pickaxe_wood": "木のツルハシ",
+      "pickaxe_copper": "銅のツルハシ",
+      "pickaxe_iron": "鉄のツルハシ",
+      "pickaxe_gold": "金のツルハシ",
+      "pickaxe_mythril": "ミスリルのツルハシ"
+    },
+    "activity": {
+      "fish": {
+        "title": "釣り",
+        "again": "もう一度釣る",
+        "caught": "{item}を釣り上げた！",
+        "miss": "何かが糸を引いたけど…逃げられてしまった。",
+        "cooldown": "糸がまだ乾いていないよ。{time}にまた釣ろう。"
+      },
+      "hunt": {
+        "title": "狩り",
+        "again": "もう一度狩る",
+        "caught": "{item}を持ち帰った！",
+        "miss": "しばらく追跡したけど、何かが木々の中へ消えていった。",
+        "cooldown": "まだ息が整っていないよ。{time}にまた狩ろう。"
+      },
+      "mine": {
+        "title": "採掘",
+        "again": "もう一度掘る",
+        "caught": "{item}を掘り出した！",
+        "miss": "このトンネルには埃しかないね。",
+        "cooldown": "腕を休ませよう。{time}にまた掘ろう。"
+      },
+      "junk": "{item}を釣り上げた。少しは川がきれいになったかな。",
+      "worth": "価値 {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "コレクションに新しく追加！",
+      "nextAt": "{time}に再び挑戦可能",
+      "sell": "{coins}で売る",
+      "luckLeft": "幸運の残り回数: {count}",
+      "baitLeft": "エサの残り: {count}",
+      "noTool": "道具がないとレアな発見はできないよ。{shop}で{tool}を買うか、{craft}で自分で作ろう。",
+      "broke": "{tool}が壊れた！{shop}または{craft}で新しいものを手に入れよう。",
+      "brokeReplaced": "{tool}が壊れた！予備の{next}を取り出した。"
+    },
+    "daily": {
+      "title": "デイリー報酬",
+      "got": "{coins}を受け取った！",
+      "streak": "連続日数: {streak}日（最高 {best}日）",
+      "premium": "プレミアムボーナス込み: {coins}",
+      "chest": "7日連続達成でお宝箱をゲット！{command}で開けよう。",
+      "streakLost": "1日受け取り忘れたので、連続記録がリセットされたよ。",
+      "next": "次のデイリーは{time}",
+      "claimed": "今日のデイリーはもう受け取り済みだよ。次回は{time}に開放されるよ。"
+    },
+    "profile": {
+      "title": "{name}の経済",
+      "level": "レベル {level}",
+      "wallet": "財布",
+      "vault": "金庫",
+      "net": "純資産",
+      "rank": "このサーバーの長者番付 #{rank}位",
+      "streak": "デイリー連続 {streak}日（最高 {best}日）",
+      "dailyReady": "デイリー受け取り可能: {command}",
+      "dailyNext": "次のデイリー {time}",
+      "season": "シーズン: {tier} · {points}ポイント",
+      "collection": "コレクション: {found}/{total}",
+      "bot": "Botは経済システムで遊べないよ。",
+      "none": "{user}はまだ経済システムで遊んでいないよ。{command}から始めてみよう。"
+    },
+    "inventory": {
+      "title": "{name}のインベントリ",
+      "empty": "まだ何もないよ。{fish}、{hunt}、{mine}を試してみよう。",
+      "sellBulk": "魚と獲物をまとめて売る ({coins})",
+      "hint": "{use}で使用・装備、{sell}で売却。魚と獲物をまとめて売ると、鉱石・宝石・伝説の獲物は残るよ。",
+      "group": {
+        "consumables": "消耗品",
+        "tools": "予備の道具",
+        "fish": "魚",
+        "hunt": "獲物",
+        "mine": "鉱石・宝石",
+        "materials": "素材"
+      }
+    },
+    "collection": {
+      "title": "{name}のコレクション",
+      "summary": "{total}種中{found}種発見",
+      "unknown": "まだ見つけていない"
+    },
+    "vault": {
+      "title": "金庫",
+      "safe": "金庫のコインは盗まれないよ。レベルを上げるか、ショップで拡張して容量を増やそう。",
+      "deposit": {
+        "done": "{coins}を金庫に預けた。",
+        "empty": "財布が空だよ。",
+        "full": "金庫がいっぱいだよ。レベルを上げるか、{command}で拡張しよう。"
+      },
+      "withdraw": {
+        "done": "金庫から{coins}を引き出した。",
+        "empty": "金庫が空だよ。",
+        "full": "金庫が空だよ。"
+      }
+    },
+    "shop": {
+      "title": "ショップ",
+      "vault": "金庫の拡張",
+      "vaultInfo": "金庫にあと{coins}コインぶんの空きができるよ。拡張するほど値段が上がるよ。",
+      "toolInfo": "{emoji} ティア1の道具、使用回数{uses}回。より良い道具は作成できるよ。",
+      "footer": "{buy}またはメニューで購入 · {sell}で売却 · プレイヤーの出品は{market}で。コインに現金価値はなく、購入もできないよ。",
+      "pick": "購入するアイテムを選ぶ…",
+      "price": "{coins}コイン",
+      "bought": "{item}を{coins}で購入したよ。",
+      "vaultNow": "金庫の容量は{coins}になったよ。",
+      "funds": "{coins}かかるけど、財布には{wallet}しかないよ。",
+      "quantity": "一度に購入できるのは1～50個までだよ。",
+      "unknown": "ショップではその商品は扱っていないよ。{command}を見てね。"
+    },
+    "sell": {
+      "title": "売却完了",
+      "done": "{item}を{coins}で売却したよ。",
+      "nothing": "売れる魚や獲物がないよ（鉱石・宝石・伝説の獲物は残るよ）。",
+      "unsellable": "ショップではそれは買い取れません。",
+      "notOwned": "{item} を持っていません。",
+      "allCatches": "釣った・狩った・採ったもの全部",
+      "allChoice": "魚と獲物すべて (+{coins} コイン)",
+      "lots": "{count}匹"
+    },
+    "use": {
+      "title": "使用しました",
+      "luck": "幸運があなたの味方！釣り・狩り・採掘で使える幸運 {count} 回分を獲得しました。",
+      "bait": "針にエサをつけました：釣り用のエサ {count} 個。",
+      "energy": "準備万端です！ {activities} のクールダウンがリセットされました。",
+      "repair": "{tool} は新品同様になりました（残り {uses} 回使用可能）。",
+      "chest": "宝箱の中から {coins} と {items} が出てきました！",
+      "equip": "{tool} を装備しました。",
+      "stored": "{tool} をインベントリに戻しました。",
+      "recycled": "すり減った {tool} をリサイクルしました。",
+      "info": {
+        "luck": "どの採集でも成功率が上がる幸運 10 回分。",
+        "bait": "釣りの成功率が上がるエサ 5 回分。",
+        "energy": "釣り・狩り・採掘のクールダウンをリセットします。",
+        "repair": "最もすり減った道具を完全に修理します。",
+        "chest": "開けると獲物とコインが出てきます。",
+        "none": "使用できません。"
+      },
+      "refused": {
+        "notOwned": "{item} を持っていません。",
+        "notUsable": "{item} は使用できません。売却するか、マーケットに出すか、クラフトに使ってください。",
+        "noCooldown": "回復するものがありません：釣り・狩り・採掘はすべて準備完了です。",
+        "noTool": "装備中の道具に修理が必要なものはありません。"
+      }
+    },
+    "craft": {
+      "title": "クラフト",
+      "intro": "/fish・/hunt・/mine で素材を集めて、{command} でクラフトしましょう。✅ は今すぐ作れるものです。",
+      "group": {
+        "fish": "釣り竿",
+        "hunt": "弓",
+        "mine": "ツルハシ",
+        "supplies": "消耗品"
+      },
+      "pick": "1つ作る…",
+      "costs": "費用 {coins} コイン",
+      "done": "{item} を作りました！",
+      "paid": "クラフト料：{coins}",
+      "equipped": "{item} を装備しました。",
+      "missing": "まだ必要な素材：{items}",
+      "funds": "クラフト料は {coins} です。",
+      "times": "一度に 1〜{max} 個作れます。",
+      "unknown": "そのレシピはありません。{command} を確認してください。"
+    },
+    "quests": {
+      "title": "クエスト",
+      "daily": "デイリー",
+      "weekly": "ウィークリー",
+      "resets": "新しいクエストは {time}",
+      "allDone": "1セットの3つすべてを達成するとボーナスの宝箱がもらえます。",
+      "premium": "プレミアム：クエスト報酬 +25%。",
+      "claim": "報酬を受け取る（{coins}）",
+      "nothing": "まだ受け取れる報酬はありません",
+      "claimed": "{coins} と {xp} XP を受け取りました。",
+      "chests": "ボーナス：宝箱 {count} 個！ {command} で開けられます。",
+      "metric": {
+        "fish": "{target} 回釣りをする",
+        "hunt": "{target} 回狩りをする",
+        "mine": "{target} 回採掘をする",
+        "craft": "{target} 回クラフトをする",
+        "sell": "ショップに {target} 個のアイテムを売る",
+        "earn": "{target} コインを稼ぐ",
+        "listen": "Bypass で {target} 分間聴く",
+        "request": "再生される曲を {target} 曲リクエストする",
+        "blackjack": "ブラックジャックを {target} 回プレイする",
+        "duel": "サイコロ決闘を {target} 回行う"
+      }
+    },
+    "season": {
+      "title": "シーズン {season}",
+      "ends": "終了：{time}",
+      "standing": "あなた：{tier} · {points} ポイント",
+      "toNext": "{tier} まであと {points} ポイント",
+      "top": "最上位ティアに到達！レジェンドです！",
+      "rank": "今シーズンのこのサーバーで #{rank}",
+      "unranked": "ランク外",
+      "how": "ポイント = プレイで稼いだコイン：{daily}、{quests}、{sell}、レベルアップ。トレード、決闘、強盗、ブラックジャックは対象外です。報酬はシーズン終了時に届きます。",
+      "last": "前シーズン（{season}）：{tier}、{points} ポイント",
+      "ended": "シーズン {season} が終了しました：{tier} に到達し、{coins} と宝箱 {chests} 個を獲得しました。",
+      "endedNoTier": "シーズン {season} が {points} ポイントで終了しました。次回はブロンズに到達して報酬を獲得しましょう！",
+      "tier": {
+        "bronze": "ブロンズ",
+        "silver": "シルバー",
+        "gold": "ゴールド",
+        "platinum": "プラチナ",
+        "diamond": "ダイヤモンド",
+        "legend": "レジェンド"
+      }
+    },
+    "blackjack": {
+      "title": "ブラックジャック",
+      "dealer": "ディーラー",
+      "you": "あなた",
+      "soft": "ソフト {total}",
+      "bet": "ベット {coins}",
+      "doubled": "ダブル",
+      "hit": "ヒット",
+      "stand": "スタンド",
+      "double": "ダブル（+{coins}）",
+      "again": "もう一度配る（{coins}）",
+      "idle": "放置されたハンドは {time} 後に自動でスタンドします。",
+      "won": "{coins} 獲得！",
+      "lost": "{coins} 失いました。",
+      "pushBack": "ベットが返却されました。",
+      "void": "このハンドは無効になりました。コインは動いていません。",
+      "outcome": {
+        "blackjack": "ブラックジャック！",
+        "win": "あなたの勝ち！",
+        "push": "引き分け。",
+        "lose": "ディーラーの勝ち。",
+        "bust": "バースト！",
+        "dealerBlackjack": "ディーラーがブラックジャック。"
+      },
+      "low": "最小のベットは {coins} です。",
+      "high": "最大のベットは {coins} です。",
+      "funds": "財布にそこまでの残高がありません（{wallet}）。{command} でコインを引き出してください。",
+      "active": "先に進行中のハンドを終わらせてください：",
+      "gone": "そのハンドはもうありません。",
+      "notYours": "それは他の人のハンドです。自分のハンドは {command} で配ってください。",
+      "doubleFunds": "ダブルするには財布にあと {coins} 必要です。"
+    },
+    "duel": {
+      "title": "ダイスデュエル",
+      "challenge": "{user}、受けますか？両者が2つのサイコロを振り、合計の高い方がポットを獲得します。",
+      "stakes": "それぞれ {stake} を賭ける · 勝者は {prize} を獲得（運営手数料 {fee}）",
+      "expires": "挑戦の有効期限は {time} です。",
+      "accept": "受ける",
+      "decline": "断る",
+      "cancel": "取り消す",
+      "winner": "{user} が {coins} を獲得！",
+      "ties": "{count} 回の引き分けで振り直しました。",
+      "closed": {
+        "declined": "挑戦は断られました。賭けの {coins} は返却されました。",
+        "cancelled": "挑戦は取り消されました。賭けの {coins} は返却されました。",
+        "expired": "時間内に応答がありませんでした。賭けの {coins} は返却されました。",
+        "failed": "挑戦を開始できませんでした。"
+      },
+      "self": "自分自身とはデュエルできません。",
+      "bot": "ボットとはデュエルできません。",
+      "low": "最小の賭け金は {coins} です。",
+      "high": "最大の賭け金は {coins} です。",
+      "funds": "財布にそこまでの残高がありません（{wallet}）。{command} でコインを引き出してください。",
+      "acceptFunds": "受けるには財布に {coins} 必要です（現在 {wallet}）。",
+      "gone": "そのデュエルはもうありません。",
+      "notTarget": "応答できるのは挑戦された本人だけです。",
+      "notChallenger": "取り消せるのは挑戦者だけです。"
+    },
+    "rob": {
+      "title": "強盗",
+      "success": "{user} から {coins} を奪いました！",
+      "caught": "{user} に見つかりました！罰金 {coins} を支払いました。",
+      "odds": "成功確率は {chance}% でした",
+      "next": "次の挑戦は {time}",
+      "vaultTip": "{command} で自分のコインを安全に保管しましょう。",
+      "cooldown": "しばらく身を潜めましょう。次に強盗できるのは {time} です。",
+      "targetShield": "{user} は最近襲われたため、{time} まで警戒中です。",
+      "robberPoor": "失敗した場合の罰金に備えて、財布に最低 {coins} 必要です。",
+      "targetPoor": "{user} の財布には {coins} 未満しかありません。割に合いません。",
+      "self": "自分自身から強盗することはできません。",
+      "bot": "強盗できるのは、このサーバーのメンバーだけです。ボットは対象外です。",
+      "robberNew": "新規プレイヤーは初日を過ぎると強盗できます。まずは {command} でコインを稼ぎましょう。",
+      "targetNew": "{user} は経済システムに参加したばかりのため、最初の2日間は保護されています。",
+      "gotAway": "{user} は直前で逃げ切りました。またすぐに挑戦してください。"
+    },
+    "market": {
+      "title": "マーケット",
+      "each": "1個 {coins}",
+      "by": "出品者: {user} · 終了 {time}",
+      "empty": "まだ出品はありません。{command} で自分のアイテムを出品できます。",
+      "footer": "グローバルマーケット: 全サーバー共通。{list} で出品（出品手数料 {fee}%）· {mine} · 売上に {tax}% の税。",
+      "buy": "#{n} · {coins}",
+      "prev": "前へ",
+      "next": "次へ",
+      "mineTitle": "あなたの出品",
+      "openCount": "出品中: {count}/{max}",
+      "noneOpen": "出品中のアイテムはありません。{command} で出品しましょう。",
+      "recentSales": "最近の売上",
+      "cancel": "#{n} を取り消す",
+      "listedTitle": "出品しました",
+      "listed": "{item} を {coins} で出品しました。",
+      "listedFees": "支払った出品手数料: {fee} · 売れると {proceeds} を受け取れます · 終了 {time}",
+      "boughtTitle": "購入しました",
+      "bought": "{user} から {item} を {coins} で購入しました。",
+      "funds": "{coins} かかりますが、財布には {wallet} しかありません。",
+      "gone": "誰かに先を越されたか、出品が終了しました。",
+      "own": "それはあなたの出品です。出品一覧からキャンセルしてください。",
+      "cannotCancel": "その出品はもうキャンセルできません。",
+      "cancelled": "出品を取り消しました: {item} は手元に戻りました。出品手数料は返金されません。",
+      "refused": {
+        "unknownItem": "それはアイテムではありません。",
+        "notTradable": "{item} は取引できません。",
+        "quantity": "一度に出品できるのは 1 ～ 1,000 個です。",
+        "notEnoughItems": "{item} をそれだけ所持していません。",
+        "priceLow": "安すぎます: {item} は 1 個あたり最低 {min} で出品してください。",
+        "priceHigh": "高すぎます: {item} は 1 個あたり最大 {max} までです。",
+        "fee": "出品手数料のために財布にコインが必要です。",
+        "tooMany": "すでに {limit} 件出品中です。1 件取り消すか、売れるのを待ってください。",
+        "busy": "出品中に状況が変わりました。もう一度お試しください。"
+      }
+    },
+    "roles": {
+      "title": "ロールショップ",
+      "shopTitle": "{server} のロールショップ",
+      "cmd": {
+        "list": "このサーバーでコインで買えるロールを表示",
+        "buy": "このサーバーのショップからロールを購入",
+        "add": "ロールを販売に出す（ロールの管理権限が必要）",
+        "remove": "ロールをショップから外す（ロールの管理権限が必要）"
+      },
+      "pick": "ロールを購入…",
+      "hint": "{command} またはメニューから購入できます。ロールに使ったコインは戻りません。",
+      "empty": "このサーバーのロールショップは空です。管理者は {command} でロールを追加できます。",
+      "staffOnly": "ロールショップを変更できるのは、ロールの管理権限を持つメンバーだけです。",
+      "price": "価格は 1 から {max} の間で指定してください。",
+      "full": "ロールショップに登録できるロールは最大 {max} 個です。",
+      "added": "{role} が {coins} で販売されるようになりました。",
+      "updated": "{role} の価格が {coins} になりました。",
+      "removed": "{role} はショップから削除されました。",
+      "notListed": "{role} はここでは販売されていません。",
+      "gone": "そのロールはもう存在しません。",
+      "owned": "すでに {role} を持っています。",
+      "funds": "そのロールは {coins} です。ウォレットには {wallet} しかありません。",
+      "bought": "{role} を {coins} で購入しました！",
+      "addFailed": "{role} を付与できなかったため、コインを返金しました。管理者が Bypass の権限を確認してください。",
+      "auditReason": "ロールショップで購入",
+      "problem": {
+        "everyone": "@everyone は販売できません。",
+        "managed": "{role} は連携機能によって管理されているため、付与できません。",
+        "botPermission": "ロールを付与するには、ロールの管理権限が必要です。",
+        "hierarchy": "{role}を付与するには、私の最上位ロールがそれより上にある必要があります。サーバー設定 → ロールで、私のロールを上に移動してください。"
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "リッチランキング",
+        "unit": "{value} コイン"
+      },
+      "season": {
+        "name": "シーズンポイント",
+        "unit": "{value} ポイント"
+      }
+    }
+  },
+  "dj": {
+    "description": "DJ 限定モード、DJ ロール、DJ：誰が音楽を操作できるかを管理します",
+    "status": {
+      "description": "DJ 限定モードがオンかどうか、DJ が誰かを確認します"
+    },
+    "mode": {
+      "description": "スキップ、停止、キュー編集、音量、エフェクトを DJ のみに制限するかを切り替えます",
+      "optionEnabled": "オン：DJ だけが音楽を操作できます。オフ：全員が操作できます"
+    },
+    "give": {
+      "description": "メンバーを DJ にします",
+      "optionMember": "DJ になるメンバー"
+    },
+    "take": {
+      "description": "メンバーの DJ 権限を取り消します（DJ ロールは引き続き有効です）",
+      "optionMember": "DJ をやめるメンバー"
+    },
+    "role": {
+      "description": "DJ ロールを追加・削除、または DJ ロールの一覧を表示します",
+      "optionAdd": "メンバーを DJ にするロール",
+      "optionRemove": "削除する DJ ロール"
+    },
+    "state": {
+      "on": "オン：DJ だけが音楽を操作できます",
+      "off": "オフ：全員が音楽を操作できます",
+      "mixed": "カスタム：一部の操作だけが DJ 限定です（ダッシュボードで設定）"
+    },
+    "statusTitle": "このサーバーの DJ",
+    "modeLabel": "DJ 限定モード",
+    "rolesLabel": "DJ ロール",
+    "usersLabel": "DJ",
+    "none": "なし",
+    "more": "ほか {count} 人",
+    "adminsAlways": "サーバーの管理者は常に DJ として扱われます。",
+    "alsoAllowed": "DJ でなくても、メンバーは次の操作ができます：{ways}。",
+    "wayRequester": "自分が追加した曲をスキップ・削除する",
+    "wayAlone": "Bypass と二人きりのときは音楽を操作する",
+    "wayVote": "投票でスキップする（リスナーの {percentage}%）",
+    "youAreDj": "ここでは音楽を操作できます。",
+    "youAreNotDj": "ここでは DJ ではありません。",
+    "howTo": "サーバー管理者は {mode} で DJ 限定モードをオン・オフでき、{give} で誰かを DJ にできます。",
+    "modeOn": "DJ 限定モードは **オン** です：スキップ、停止、キュー編集、音量、シーク、ループ、シャッフル、エフェクトには今後 DJ 権限が必要です。曲の追加は引き続き全員ができます。",
+    "modeOff": "DJ 限定モードは **オフ** です：全員が音楽を操作できます。",
+    "noDjsYet": "まだ DJ はいません。{give} または {role} を使ってください。それまではサーバー管理者が DJ として扱われます。",
+    "given": "{user} が DJ になりました。",
+    "taken": "{user} は名指しの DJ ではなくなりました。",
+    "roleAdded": "{role} が DJ ロールになりました。",
+    "roleRemoved": "{role} は DJ ロールではなくなりました。",
+    "already": "変更はありません：すでにその状態です。",
+    "notDj": "変更はありません：そのメンバーは DJ ではありません。",
+    "full": "このサーバーは Bypass が保持できる DJ または DJ ロールの上限に達しています。先に 1 つ削除してください。",
+    "notBots": "Bot は DJ になれません。",
+    "saveFailed": "変更を保存できませんでした。しばらくしてからもう一度お試しください。",
+    "logModeOn": "DJ 限定モードをオンにしました",
+    "logModeOff": "DJ 限定モードをオフにしました"
   }
 }

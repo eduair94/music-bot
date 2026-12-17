@@ -108,7 +108,6 @@
     "songAccessErr": "Video je omezeno věkem, soukromé nebo nedostupné",
     "errorNoResults": "Pro {url} nebyly nalezeny žádné výsledky",
     "errorInvalidURL": "Neplatná URL, zkus vyhledávání nebo odkaz na YouTube",
-    "optionSong": "Název skladby nebo odkaz (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Přehrát hned po aktuální skladbě",
     "optionSource": "Kde hledat, když zadáš název",
     "addedTitle": "Přidáno do fronty",
@@ -133,15 +132,29 @@
     "contextName": "Přehrát v hlasovém kanálu",
     "contextNextName": "Přehrát jako další",
     "contextNoQuery": "Ta zpráva neobsahuje odkaz, zvukový soubor ani text, který bych mohl přehrát.",
-    "description": "Pusť písničku nebo playlist z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer",
     "joinToPlay": "Ještě nejsi v hlasovém kanálu. Připoj se do {minutes} minut a já začnu přehrávat.",
-    "noResultsWordsHint": "Zkus zadat jméno interpreta a název písničky dohromady, nebo vlož odkaz z YouTube, Spotify, SoundCloud, Apple Music nebo Deezer.",
-    "noResultsLinkHint": "Tento odkaz může být soukromý, odstraněný, nebo z webu, který Bypass nedokáže přehrát. Odkazy z YouTube, Spotify, SoundCloud, Apple Music a Deezer fungují, nebo napiš jméno interpreta a název písničky.",
     "cantJoinHint": "Jak to opravit: otevři nastavení hlasového kanálu → Oprávnění, přidej Bypass (nebo jeho roli) a povol Zobrazit kanál, Připojit se a Mluvit. Nebo se připoj do jiného hlasového kanálu a zkus to znovu.",
     "queueFullRaise": "Správci můžou limit zvýšit (až na {max} songů) pomocí {command}.",
     "queueFullFounder": "Founder ji může naplnit až na {max} songů.",
     "queueFullPartial": "Přidáno {added} z {total} songů: fronta je plná ({max} songů).",
-    "queueFullPartialRest": "Přidáno {added} songů; zbytek se nevešel, fronta je plná ({max} songů)."
+    "queueFullPartialRest": "Přidáno {added} songů; zbytek se nevešel, fronta je plná ({max} songů).",
+    "description": "Přehraj skladbu, playlist nebo živé vysílání z YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Název skladby nebo odkaz (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, rozhlasový stream…)",
+    "noResultsWordsHint": "Zkus zadat interpreta a název skladby dohromady, nebo vlož odkaz z YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal nebo Bandcamp.",
+    "noResultsLinkHint": "Tenhle odkaz může být soukromý, smazaný nebo z webu, který Bypass nepřehraje. Fungují odkazy z YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch a Mixcloud, stejně jako přímé odkazy na audio soubory, rozhlasové streamy a playlisty M3U nebo PLS. Nebo napiš interpreta a název skladby.",
+    "unknownLength": "Není jasné, jak dlouhé to je, takže to nejde ověřit proti limitu délky tohoto serveru ({max}). Správce serveru může limit zvýšit nebo zrušit.",
+    "linkRefused": {
+      "offline": "Tenhle kanál {site} zrovna nevysílá. Zkus to znovu, až bude živě, nebo přehraj některé z jeho videí.",
+      "protected": "Toto video {site} je chráněno DRM, takže se nedá přehrát.",
+      "signIn": "Tenhle odkaz {site} vyžaduje přihlášený účet (soukromý obsah, obsah jen pro členy nebo předplatitele), takže ho Bypass nemůže přehrát.",
+      "blocked": "{site} odmítl požadavek na tenhle odkaz. Zkus to znovu za pár minut.",
+      "unavailable": "Tenhle odkaz {site} neobsahuje nic, co by Bypass mohl přehrát: může být soukromý, smazaný nebo nejde o nahrávku.",
+      "notAudio": "Tenhle odkaz vede na webovou stránku, ne na zvuk. Vlož odkaz na skladbu (YouTube, Spotify, SoundCloud, Bandcamp…) nebo přímý odkaz na audio soubor či rozhlasový stream.",
+      "hls": "Tenhle odkaz je playlist HLS videostreamu, který Bypass nepřehraje. Vlož přímý odkaz na audio stream nebo odkaz na samotnou stránku.",
+      "unreachable": "Tenhle odkaz neodpověděl. Zkontroluj, že se otevře v prohlížeči, a zkus to znovu.",
+      "empty": "Tenhle soubor playlistu neobsahuje žádný zvuk.",
+      "tidalMix": "Mixy Tidalu se vytvářejí pro každého posluchače zvlášť a bez účtu Tidal se nedají načíst. Vlož místo toho odkaz na skladbu, album, playlist nebo interpreta z Tidalu."
+    }
   },
   "playlist": {
     "description": "Přehrát playlist z YouTube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Přeskočit právě hrající skladbu",
     "errorNotQueue": "Momentálně nehraje nic, co bych mohl přeskočit.",
-    "result": "<@{author}> ⏭ přeskočil skladbu"
+    "result": "<@{author}> ⏭ přeskočil skladbu",
+    "optionForce": "DJové a admini: přeskoč hned bez hlasování, i skladbu na smyčce",
+    "forceNeedsDj": "Vynucené přeskočení mohou použít jen DJové a admini serveru. Pro hlasování použij /skip bez force.",
+    "forced": "<@{author}> ⏭ skladbu vynuceně přeskočil",
+    "loopOff": "Skladba byla na smyčce, takže smyčka je teď vypnutá."
   },
   "skipto": {
     "description": "Přeskočit na vybrané číslo skladby ve frontě",
@@ -366,8 +383,8 @@
   "Invite": "Pozvat",
   "about": {
     "description": "Zobrazí informace o botovi",
-    "embedDescription": "Výkonný hudební bot pro Discord s vysoce kvalitním přehráváním zvuku",
-    "footer": "Díky, že používáš našeho bota!"
+    "footer": "Díky, že používáš našeho bota!",
+    "embedDescription": "Hi-fi hudební bot pro Discord s volitelnou moderací, ekonomikou, tickety, hrami a dalším"
   },
   "support": {
     "description": "Získej odkaz na server podpory",
@@ -555,15 +572,15 @@
     "gone": "Tato kolekce už neexistuje.",
     "notYours": "Tohle menu patří někomu jinému. Své kolekce uvidíš přes /collections list.",
     "import": {
-      "description": "Importuj playlist ze Spotify, YouTube, Deezer nebo Apple Music",
-      "urlOption": "Odkaz na playlist (Spotify, YouTube, Deezer, album Apple Music)",
       "nameOption": "Název nové kolekce (výchozí: název playlistu)",
-      "invalidUrl": "Tohle nevypadá jako odkaz. Vlož URL playlistu ze Spotify, YouTube, Deezer nebo alba Apple Music.",
-      "failed": "Ten playlist se mi nepodařilo načíst. Ujisti se, že je veřejný a odkaz je ze Spotify, YouTube, Deezer nebo alba Apple Music.",
       "exists": "Už máš kolekci s názvem **{name}**. Zvol jiný název pomocí možnosti `name`.",
       "success": "📥 Importováno **{count}** skladeb z {source} do **{name}**.",
       "skipped": "Přeskočeno: {count} (nad limitem {max} skladeb na kolekci nebo nepřehratelné).",
-      "spotifyCap": "Spotify z odkazu na playlist sdílí jen prvních 100 skladeb."
+      "spotifyCap": "Spotify z odkazu na playlist sdílí jen prvních 100 skladeb.",
+      "description": "Importuj playlist ze Spotify, YouTube, Deezer, Tidalu, Bandcampu nebo album z Apple Music",
+      "urlOption": "Odkaz na playlist (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, album z Apple Music…)",
+      "invalidUrl": "Tohle nevypadá jako odkaz. Vlož URL playlistu ze Spotify, YouTube, Deezer, Tidalu, SoundCloudu, Bandcampu nebo album z Apple Music.",
+      "failed": "Ten playlist se mi nepodařilo načíst. Ujisti se, že je veřejný a že odkaz je ze Spotify, YouTube, Deezer, Tidalu, SoundCloudu, Bandcampu nebo z alba v Apple Music."
     },
     "limitFounder": "Founder může uložit až {max}."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "Jaké hudební zdroje jsou podporované?",
-      "answer": "Podporujeme YouTube, Spotify, SoundCloud a přímé URL."
+      "answer": "Odkazy z YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidalu, Bandcampu, Vimeo, Twitche (živé kanály, videa a klipy) a Mixcloud, internetové rozhlasové stanice (/station), podcasty (/podcast) a přímé odkazy na audio soubory, rozhlasové streamy a playlisty M3U nebo PLS."
     },
     "q5": {
       "question": "Jak přeskočím skladbu?",
@@ -616,7 +633,11 @@
       "question": "Jak zapnu režim 24/7?",
       "answer": "Režim 24/7 je prémiová funkce. Více informací najdeš přes `/premium`."
     },
-    "footer": "Potřebuješ další pomoc? Připoj se na náš support server přes /support"
+    "footer": "Potřebuješ další pomoc? Připoj se na náš support server přes /support",
+    "modules": {
+      "question": "Umí Bypass víc než hudbu?",
+      "answer": "Ano, pokud chceš. Volitelné moduly přidávají moderaci, ekonomiku, hodnosti a žebříčky, tickety, giveawaye, starboard, počítání pozvánek, dočasné hlasové místnosti, AI postavy a hudební hry (`/game`). Admini je zapínají a vypínají příkazem `/settings modules` nebo na dashboardu."
+    }
   },
   "next": {
     "description": "Přeskočit na další skladbu ve frontě",
@@ -998,7 +1019,40 @@
       "title": "Uhádni písničku",
       "description": "Zkus uhádnout písničky ze své historie poslechu!"
     },
-    "footer": "Hru spustíš zobrazeným příkazem"
+    "footer": "Hru spustíš zobrazeným příkazem",
+    "commandDescription": "Hrej hudební hry společně v Discord Activity: kvíz, Higher or Lower, texty písní",
+    "optionWhich": "Hra, která se má otevřít jako první (v lobby můžeš přepnout)",
+    "name": {
+      "quiz": "Hudební kvíz",
+      "higherlower": "Higher or Lower",
+      "lyrics": "Dokonči text"
+    },
+    "launch": {
+      "noPermission": "K otevření her potřebuješ v tomhle kanálu oprávnění Použít aktivity.",
+      "notEnabled": "Hry v Activity ještě nejsou zapnuté.",
+      "cannotHost": "Discord nemohl v tomhle kanálu otevřít hry v Activity. Zkus hlasový kanál nebo textový kanál, kde jsou aktivity povolené.",
+      "meanwhile": "Mezitím si můžeš v hlasovém kanálu zahrát hádání písniček s {guess}.",
+      "links": "[Bypass v App Directory]({directory}) · [Podpůrný server]({support})"
+    },
+    "card": {
+      "title": "{game} · výsledky",
+      "points": "{points} b.",
+      "correct": "{correct}/{rounds} správně",
+      "nobody": "Tentokrát nikdo nezískal body.",
+      "more": "…a {count} dalších v žebříčku Activity",
+      "again": "Hrát znovu s {game}",
+      "chart": "Spotify žebříček · {market}",
+      "rounds": "{rounds, plural, one {# kolo} few {# kola} other {# kol}}",
+      "ask": {
+        "song": "Názvy skladeb",
+        "artist": "Interpreti",
+        "mixed": "Skladby a interpreti"
+      }
+    },
+    "board": {
+      "name": "Hudební hry",
+      "unit": "{value} b."
+    }
   },
   "guesssong": {
     "description": "Zahraj si hru Uhádni písničku",
@@ -1235,7 +1289,8 @@
     "followButton": "Sledovat interpreta",
     "restarting": "Restartuji se kvůli aktualizaci. Hudba se za chvíli obnoví přesně tam, kde skončila.",
     "keepPlaying": "Pokračovat v přehrávání",
-    "keepPlayingNothing": "Tentokrát jsem nenašel žádnou související skladbu. Přidej jednu pomocí /play a automatické přehrávání bude pokračovat odtud."
+    "keepPlayingNothing": "Tentokrát jsem nenašel žádnou související skladbu. Přidej jednu pomocí /play a automatické přehrávání bude pokračovat odtud.",
+    "pinnedIn": "Živý přehrávač je připnutý v {channel}. Tlačítka v této soukromé kopii fungují také."
   },
   "queueView": {
     "title": "Fronta",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "Díky, že sis přidal {bot}!",
-    "body": "Připoj se do hlasového kanálu a napiš **/play** s názvem skladby nebo odkazem z YouTube, Spotify, SoundCloud nebo Apple Music. Tlačítka pod každou skladbou umožní komukoli v kanálu pozastavit, přeskočit, opakovat a další.",
-    "tips": "**/help** vypíše všechny příkazy · **/settings** nastaví DJ roli, jazyk a limity · **/autoplay** pouští další podobné skladby",
     "commands": "Příkazy",
     "dashboard": "Nástěnka",
     "support": "Server podpory",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "Chceš, aby se právě hraná skladba zobrazovala pod názvem hlasového kanálu? [Autorizuj mě znovu]({url}) a uděl oprávnění Nastavit stav hlasového kanálu.",
     "fleet": "Chceš hudbu ve více hlasových kanálech najednou? Přidej taky {bots}. Jsou zdarma a převezmou /play, když je Bypass zaneprázdněný v jiném kanálu.",
     "setup": "Rychlé nastavení",
-    "guessTip": "🎮 {command} spustí hádání písniček se všemi ve tvém hlasovém kanálu"
+    "guessTip": "🎮 {command} spustí hádání písniček se všemi ve tvém hlasovém kanálu",
+    "body": "Připoj se do hlasového kanálu a napiš **/play** s názvem skladby nebo odkazem z YouTube, Spotify, SoundCloud, Apple Music, Tidalu, Bandcampu nebo Twitche. Tlačítka pod každou skladbou umožní komukoli v kanálu pozastavit, přeskočit, zapnout smyčku a další. Moderace, ekonomika, tickety, hry a další funkce jsou ve stejném botovi, pokud je server chce.",
+    "tips": "**/help** ukáže všechny příkazy · **/settings** nastaví DJ roli, jazyk, limity a zapnuté moduly · **/autoplay** nechá hrát podobné skladby"
   },
   "router": {
     "guildOnly": "Tento příkaz funguje jen na serveru.",
@@ -1272,11 +1327,11 @@
     "cooldown": "Zpomal! Zkus /{name} znovu za {time} s.",
     "missingPermissions": "Tady mi chybí oprávnění: {permissions}",
     "error": "Při spuštění se něco pokazilo. Chyba byla zaznamenána, zkus to prosím znovu.",
-    "expired": "Tyto ovládací prvky už nejsou aktivní."
+    "expired": "Tyto ovládací prvky už nejsou aktivní.",
+    "moduleDisabled": "{module} je na tomhle serveru vypnutý. Admin ho může znovu zapnout v /settings nebo na dashboardu."
   },
   "helpMenu": {
     "title": "{bot} — příkazy",
-    "intro": "Připoj se do hlasového kanálu a použij </play:{playId}> s názvem skladby nebo odkazem. Níže vyber kategorii a uvidíš všechno ostatní.",
     "pick": "Vyber kategorii",
     "category": {
       "music": "Přehrávání",
@@ -1286,7 +1341,11 @@
       "info": "Texty a info",
       "settings": "Nastavení serveru",
       "premium": "Premium a hlasování",
-      "other": "Ostatní"
+      "other": "Ostatní",
+      "community": "Komunita a úrovně",
+      "economy": "Ekonomika",
+      "moderation": "Moderace",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "Přehrát, pozastavit, přeskočit, přetočit, opakovat, autoplay",
@@ -1296,9 +1355,14 @@
       "info": "Texty, právě hraje, statistiky",
       "settings": "DJ role, jazyk, limity, kanály",
       "premium": "Výhody Founder, odměny za hlasování",
-      "other": "Všechno ostatní"
+      "other": "Všechno ostatní",
+      "community": "Hodnosti, tickety, giveawaye, starboard, pozvánky, místnosti",
+      "economy": "Mince, rybaření, těžba, obchod, trh, hry",
+      "moderation": "Ban, kick, timeout, varování, případy, lockdown",
+      "ai": "AI DJ, postavy a obrázky"
     },
-    "links": "Odkazy"
+    "links": "Odkazy",
+    "intro": "Připoj se do hlasového kanálu a použij </play:{playId}> s názvem skladby nebo odkazem. Níže vyber kategorii pro všechno ostatní, od nástrojů fronty po moderaci, ekonomiku a AI."
   },
   "stay247": {
     "enabledHere": "24/7 zapnuto: zůstanu v {channel} a po restartu se znovu připojím.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Barva embedu",
       "footer": "Pro změnu nastavení použij /settings <možnost>",
       "tips": "Tipy",
-      "levelUps": "Úrovně"
+      "levelUps": "Úrovně",
+      "crossfade": "Crossfade",
+      "playerChannel": "Kanál přehrávače"
     },
     "djrole": {
       "description": "Nastavit roli DJ pro ovládání hudby",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Celkem přehraných skladeb",
       "playtime": "Celková doba přehrávání",
       "playtimeValue": "{hours} h {minutes} min"
+    },
+    "modules": {
+      "description": "Zapnout nebo vypnout moduly funkcí (ekonomika, moderace, tickety…)",
+      "prompt": "Vyber moduly, které tenhle server používá. Nevybrané jsou vypnuty pro všechny; hudba je vždy zapnutá.",
+      "placeholder": "Zapnuté moduly",
+      "saved": "✅ Uloženo.",
+      "none": "Zatím nejsou k dispozici žádné volitelné moduly."
+    },
+    "commands": {
+      "description": "Vypnout jednotlivé příkazy pro členy (nebo všechny)",
+      "optionDisable": "Příkaz k vypnutí",
+      "optionEnable": "Příkaz k opětovnému zapnutí",
+      "optionEverything": "Vypnout nebo znovu zapnout všechny příkazy",
+      "noneOff": "Na tomhle serveru není vypnutý žádný příkaz.",
+      "status": "{count} příkazů je vypnuto pro členy bez oprávnění Spravovat server: {list}",
+      "protected": "{command} nelze vypnout: je potřeba ke změně nastavení nebo k získání nápovědy.",
+      "unknown": "Příkaz {command} neexistuje.",
+      "alreadyOff": "{command} je už vypnutý.",
+      "alreadyOn": "{command} není vypnutý.",
+      "disabled": "{command} je nyní vypnutý pro členy bez oprávnění Spravovat server. Znovu ho zapneš přes {settings}.",
+      "enabled": "{command} je zase zapnutý.",
+      "disabledAll": "Vypnuto {count} příkazů pro členy bez oprávnění Spravovat server. /settings a /help zůstávají zapnuté. Vrátit můžeš přes {settings}.",
+      "enabledAll": "Znovu zapnuto {count} příkazů."
+    },
+    "crossfade": {
+      "description": "Plynule ztlumit a zesílit skladby, aby na sebe navazovaly (0 = vypnuto)",
+      "optionSeconds": "Sekundy plynulého přechodu na začátku a na konci každé skladby (0–12, 0 = vypnuto)",
+      "seconds": "{value} s",
+      "hint": "Každá skladba se na začátku plynule zesílí a na konci zeslabí. Nastav to volbou sekund; 0 to vypne.",
+      "set": "Crossfade nastaven na **{value} s**: od další skladby se skladby plynule zesilují a zeslabují.",
+      "off": "Crossfade je **vypnutý**: skladby začínají i končí na plné hlasitosti."
+    },
+    "player": {
+      "description": "Připni přehrávač s jeho tlačítky do jednoho kanálu, aktualizovaný pro každou píseň",
+      "optionChannel": "Kanál, ve kterém přehrávač bude",
+      "optionOff": "Odepnout: přehrávač půjde za kanálem, odkud se spustila hudba",
+      "followsSession": "sleduje kanál, odkud se spustila hudba",
+      "hint": "Vyber kanál pomocí možnosti channel a připni tam přehrávač, nebo použij off a odepni ho.",
+      "pinned": "Přehrávač teď bude v {channel}: tam se pošle pro každou relaci a pro každou píseň se aktualizuje na místě.",
+      "unpinned": "Přehrávač je odepnutý: sleduje kanál, odkud se spustila hudba.",
+      "cannotPost": "V {channel} nemůžu psát. Dej mi tam oprávnění Zobrazit kanál a Odesílat zprávy a zkus to znovu."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Smazat serverový playlist (DJs)"
     },
-    "import": {
-      "description": "Importovat playlist ze Spotify, YouTube, Deezer nebo Apple Music jako serverový playlist (DJs)"
-    },
     "copy": {
       "description": "Zkopírovat serverový playlist do tvých kolekcí",
       "asOption": "Název tvé kopie (výchozí: stejný název)"
@@ -2216,7 +2320,10 @@
       "import": "importoval(a) serverový playlist {name}"
     },
     "limitReachedMax": "Tento server dosáhl maximálního počtu playlistů ({max}). Nejdřív jeden smaž.",
-    "limitReachedFree": "Tento server má {count} playlistů; členové bez Founder jich můžou vytvořit až {max}."
+    "limitReachedFree": "Tento server má {count} playlistů; členové bez Founder jich můžou vytvořit až {max}.",
+    "import": {
+      "description": "Importuj playlist ze Spotify, YouTube, Deezer, Tidal nebo Apple Music jako playlist serveru (DJové)"
+    }
   },
   "library": {
     "description": "Tvoje vlastní playlisty a oblíbené skladby ze Spotify a YouTube",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "Tipy mohou vypnout pouze členové s oprávněním Spravovat server."
   },
   "lastfm": {
-    "description": "Zapisuj songy, které posloucháš přes Bypass, do svého Last.fm",
     "link": {
       "description": "Propoj svůj účet Last.fm na webu Bypass"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "Zapisování je **zapnuto** pro **{name}**.",
     "scrobblingOff": "Zapisování je **pozastaveno** pro **{name}**. Účet zůstává propojený; kdykoli ho můžeš znovu zapnout.",
     "brokenNotice": "Last.fm přestal přijímat Bypass pro tvůj účet, takže se tvé songy nezapisují. Propoj ho znovu pomocí /lastfm link.",
-    "error": "Teď se nepodařilo spojit s tvým propojením Last.fm. Zkus to prosím za chvíli znovu."
+    "error": "Teď se nepodařilo spojit s tvým propojením Last.fm. Zkus to prosím za chvíli znovu.",
+    "description": "Zapisuj písně, které posloucháš s Bypassem, na Last.fm nebo ListenBrainz",
+    "notSetUp": "Zapisování na Last.fm na tomto botu zatím není nastavené. ListenBrainz už funguje: propoj ho příkazem {command}.",
+    "listenbrainz": {
+      "description": "Zapisuj na ListenBrainz pomocí svého uživatelského tokenu",
+      "link": {
+        "description": "Propoj ListenBrainz uživatelským tokenem z nastavení ListenBrainz"
+      },
+      "unlink": {
+        "description": "Odpoj ListenBrainz a zapomeň svůj token"
+      },
+      "status": {
+        "description": "Zjisti, který účet ListenBrainz je propojený"
+      },
+      "tokenOption": "Tvůj uživatelský token z listenbrainz.org/settings (vidí ho jen Bypass)",
+      "tokenButton": "Nastavení ListenBrainz",
+      "badToken": "Tohle nevypadá jako uživatelský token ListenBrainz. Zkopíruj token zobrazený na své stránce nastavení ListenBrainz (36 znaků).",
+      "invalidToken": "ListenBrainz tenhle token nepřijal. Zkopíruj ho znovu ze své stránky nastavení ListenBrainz; pokud jsi ho resetoval, použij nový.",
+      "linked": "Propojeno s **[{name}]({url})**. Písně, které posloucháš s Bypassem, teď půjdou na tvůj ListenBrainz.",
+      "notLinked": "Tvůj účet ListenBrainz není propojený. Použij {command} s uživatelským tokenem z nastavení ListenBrainz.",
+      "unlinked": "Odpojeno **{name}**. Bypass smazal tvůj token a přestal posílat tvoje poslechy. Token můžeš resetovat i na ListenBrainz.",
+      "statusOn": "Propojeno s **[{name}]({url})** · posílám tvoje poslechy",
+      "statusBroken": "ListenBrainz přestal přijímat token pro **{name}** (byl resetován). Znovu propoj příkazem {command} s novým tokenem.",
+      "rules": "Když jsi ve voice kanálu s Bypassem a nemáš ztlumený zvuk, píseň se na ListenBrainz zobrazí jako právě hraná a odešle se, jakmile přehraje polovinu nebo 4 minuty. Písně kratší než 30 sekund a živé streamy se nikdy neodesílají.",
+      "brokenNotice": "ListenBrainz přestal přijímat tvůj token (byl resetován), takže se tvoje poslechy neposílají. Použij /lastfm listenbrainz link s novým tokenem.",
+      "error": "Teď se nepodařilo spojit s ListenBrainz nebo s tvým propojením. Zkus to prosím za chvilku znovu."
+    }
   },
   "follow": {
     "description": "Poslouchej společně: Bypass přehrává to, co ty na Spotify, ve tvém hlasovém kanálu",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Přehrát internetové rádio",
-    "optionName": "Název stanice, nebo vyber ze seznamu",
     "optionCountry": "Jen stanice z této země",
     "optionGenre": "Jen stanice tohoto žánru (jazz, rock, zprávy...)",
     "author": "Internetové rádio",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Zkus jiný název, nebo vynech zemi či žánr. Vypsány jsou jen stanice se zabezpečeným (https) streamem, který dnes funguje.",
     "searchFor": "Hledat \"{text}\"",
     "filterChoice": "{name} · {count} stanic",
-    "picked": "stanice, kterou jsi vybral"
+    "picked": "stanice, kterou jsi vybral",
+    "optionName": "Název stanice, nebo vyber jednu ze seznamu. Nech prázdné pro náhodnou stanici",
+    "optionState": "Jen stanice z tohoto státu nebo regionu (některé uvádějí své město)",
+    "random": "náhodná stanice"
   },
   "podcasts": {
     "description": "Přehrát epizodu podcastu",
@@ -2913,5 +3047,1467 @@
       "empty": "Na tomto serveru zatím nikdo nemá XP za poslech. Pusť písničku příkazem /play a poslouchej v hlasovém kanálu.",
       "footer": "XP se získávají za minuty poslechu v hlasovém kanálu s Bypassem."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Moderace",
+      "description": "Ban, vyhoštění, timeout a varování s číslovanými případy, logem moderace, eskalací varování a uzamčením při náletu"
+    },
+    "community": {
+      "name": "Komunita",
+      "description": "Hodnosti serveru, žebříčky, statistiky serveru a shoda hudebního vkusu"
+    },
+    "giveaways": {
+      "name": "Soutěže",
+      "description": "Pořádej soutěže, do kterých se členové přihlašují tlačítkem; výherci se při ukončení losují férově."
+    },
+    "tickets": {
+      "name": "Tikety",
+      "description": "Členové otevírají soukromé tikety z panelu; personál je přebírá, zavírá a znovu otevírá, s logem toho, kdo co udělal."
+    },
+    "starboard": {
+      "name": "Nejlepší zprávy",
+      "description": "Znovu posílá nejlepší zprávy serveru, které vyberou členové reakcí hvězdičkou."
+    },
+    "invites": {
+      "name": "Pozvánky",
+      "description": "Počítá, kolikrát byly použity pozvánkové odkazy každého člena, s žebříčkem serveru."
+    },
+    "rooms": {
+      "name": "Dočasné místnosti",
+      "description": "Připoj se a vytvoř: členové dostanou vlastní hlasovou místnost, která se po vyprázdnění smaže."
+    },
+    "characters": {
+      "name": "AI postavy",
+      "description": "Mluv s AI postavami přes /talk, vytvoř si vlastní přes /character, vytvářej obrázky a nápady na písně přes /imagine"
+    },
+    "economy": {
+      "name": "Ekonomika",
+      "description": "Mince, rybaření, lov, těžba, výroba, questy, sezóny, blackjack, souboje, globální tržiště a obchod s rolemi."
+    },
+    "games": {
+      "name": "Hry",
+      "description": "Hudební kvíz, Vyšší nebo nižší a Dokonči text v Discord Activity, s kartami výsledků a žebříčkem serveru"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Vykázat člena, natrvalo nebo na chvíli",
+      "optionUser": "Koho vykázat (funguje i u lidí, kteří už odešli)",
+      "optionReason": "Proč (zobrazí se v logu moderace a v auditním logu)",
+      "optionDeleteMessages": "Smazat i jeho nedávné zprávy",
+      "optionDuration": "Dočasný ban, např. 1d nebo 7d (nech prázdné pro trvalý ban)",
+      "delete": {
+        "none": "Nemazat nic",
+        "hour": "Poslední hodina",
+        "sixHours": "Posledních 6 hodin",
+        "twelveHours": "Posledních 12 hodin",
+        "day": "Posledních 24 hodin",
+        "threeDays": "Poslední 3 dny",
+        "week": "Posledních 7 dní"
+      }
+    },
+    "kick": {
+      "description": "Vyhodit člena ze serveru (může se znovu připojit pomocí pozvánky)",
+      "optionUser": "Koho vyhodit",
+      "optionReason": "Proč (zobrazí se v logu moderace a v auditním logu)"
+    },
+    "timeout": {
+      "description": "Na chvíli umlčet člena: nemůže psát, reagovat ani se připojit do hlasu",
+      "optionUser": "Koho umlčet",
+      "optionDuration": "Jak dlouho, např. 10m, 2h nebo 1d (až 28 dní)",
+      "optionReason": "Proč (zobrazí se v logu moderace a v auditním logu)"
+    },
+    "warn": {
+      "description": "Varovat člena; varování se sčítají a mohou spustit automatický timeout nebo vyhození",
+      "optionUser": "Koho varovat",
+      "optionReason": "Proč (člen to uvidí)"
+    },
+    "mod": {
+      "description": "Moderace: odbanování, rušení timeoutů, poznámky, případy, uzamčení a nastavení",
+      "unban": {
+        "description": "Zrušit ban",
+        "optionUser": "Vykázaný uživatel (napiš jméno nebo vlož jeho ID)",
+        "optionReason": "Proč"
+      },
+      "untimeout": {
+        "description": "Předčasně ukončit členovi timeout",
+        "optionUser": "Koho osvobodit",
+        "optionReason": "Proč"
+      },
+      "note": {
+        "description": "Přidat soukromou poznámku o členovi, vidí ji jen moderátoři",
+        "optionUser": "Člen, kterého se poznámka týká",
+        "optionText": "Poznámka"
+      },
+      "cases": {
+        "description": "Všechny případy člena, nebo nejnovější případy na serveru",
+        "optionUser": "Čí případy (nech prázdné pro celý server)"
+      },
+      "case": {
+        "description": "Zobrazit jeden případ, změnit jeho důvod nebo zrušit varování",
+        "optionNumber": "Číslo případu",
+        "optionReason": "Nový důvod případu",
+        "optionVoid": "Zrušit varování, aby se přestalo počítat k eskalaci"
+      },
+      "lockdown": {
+        "description": "Pozastavit pozvánky a DM během náletu, až na 24 hodin",
+        "optionState": "Zapnout nebo vypnout uzamčení",
+        "optionDuration": "Jak dlouho, např. 30m nebo 6h (výchozí 1h, max. 24h)",
+        "optionPause": "Co pozastavit (výchozí obojí)",
+        "optionReason": "Proč",
+        "state": {
+          "on": "Zapnuto",
+          "off": "Vypnuto"
+        },
+        "pause": {
+          "both": "Pozvánky a DM",
+          "invites": "Pouze pozvánky",
+          "dms": "Pouze DM"
+        }
+      },
+      "config": {
+        "description": "Nastavení moderace: log moderace, DM členům, eskalace varování",
+        "optionLogChannel": "Kanál, kam se posílá každá moderátorská akce",
+        "optionLogOff": "Přestat posílat do logu moderace",
+        "optionDm": "Posílat členům DM, když jsou zabanováni, vyhozeni, umlčeni nebo varováni",
+        "optionEscalation": "Pravidla jako „3 timeout 1h, 5 kick“, nebo „off“, nebo „default“"
+      }
+    },
+    "action": {
+      "ban": "Ban",
+      "unban": "Odban",
+      "kick": "Vyhození",
+      "timeout": "Timeout",
+      "untimeout": "Timeout zrušen",
+      "warn": "Varování",
+      "note": "Poznámka",
+      "lockdown": "Lockdown",
+      "unlock": "Lockdown zrušen"
+    },
+    "permission": {
+      "BanMembers": "Banovat členy",
+      "KickMembers": "Vyhazovat členy",
+      "ModerateMembers": "Umlčovat členy",
+      "ManageGuild": "Spravovat server",
+      "ViewChannel": "Zobrazit kanál",
+      "SendMessages": "Odesílat zprávy",
+      "SendMessagesInThreads": "Odesílat zprávy ve vláknech"
+    },
+    "card": {
+      "title": "{action} · Případ #{number}",
+      "member": "Člen",
+      "moderator": "Moderátor",
+      "automatic": "automaticky",
+      "reason": "Důvod",
+      "noReason": "Důvod nebyl uveden",
+      "duration": "Délka",
+      "ends": "končí {when}",
+      "permanent": "Trvale",
+      "paused": "Pozastaveno",
+      "cause": "Spuštěno případem #{number}",
+      "voided": "Zrušeno: již se nepočítá do eskalace",
+      "edited": "Důvod upravil {user}"
+    },
+    "refuse": {
+      "needPermission": "K tomu potřebuješ oprávnění **{permission}**.",
+      "self": "Tohle nemůžeš použít na sebe.",
+      "owner": "Majitele serveru nelze moderovat.",
+      "bot": "Tohle nemůžu použít na sebe.",
+      "moderatorRank": "Nejvyšší role uživatele {user} je stejná nebo vyšší než tvoje, takže ho nemůžeš moderovat.",
+      "botRank": "Nejvyšší role uživatele {user} je stejná nebo vyšší než moje. Přesuň mou roli nad jeho roli v Nastavení serveru → Role.",
+      "administrator": "{user} je administrátor a Discord administrátory nikdy neumlčuje.",
+      "notMember": "{user} není na tomto serveru.",
+      "notBanned": "{user} zde není zabanován.",
+      "alreadyBanned": "{user} je již zabanován. Nejdřív ho odbanuj pomocí {command}, aby mohl být znovu zabanován s jinými podmínkami.",
+      "notTimedOut": "{user} nemá timeout.",
+      "durationInvalid": "„{input}“ není platná délka. Zkus 10m, 2h, 1d nebo 1d 12h.",
+      "durationTooShort": "To je moc krátké: minimum je 10 sekund.",
+      "durationTooLong": "To je moc dlouho: maximum je {max}.",
+      "noUser": "Vyber uživatele ze seznamu, nebo vlož jeho ID.",
+      "caseNotFound": "Na tomto serveru není případ #{number}.",
+      "voidOnlyWarnings": "Zrušit lze pouze varování (případ #{number} je {action}).",
+      "alreadyVoided": "Případ #{number} už je zrušen.",
+      "logChannelPermissions": "Nemůžu psát do {channel}: chybí mi {permissions}.",
+      "logChannelType": "Vyber textový kanál pro log moderace.",
+      "nothingToLift": "Momentálně není nic pozastaveno.",
+      "failed": "Discord odmítl: {error}",
+      "unavailable": "Záznamy moderace jsou momentálně nedostupné. Zkus to prosím za minutu."
+    },
+    "dm": {
+      "ban": "Byl(a) jsi zabanován(a) na serveru **{server}**.",
+      "tempBan": "Byl(a) jsi zabanován(a) na serveru **{server}** do {until}.",
+      "kick": "Byl(a) jsi vyhozen(a) ze serveru **{server}**.",
+      "timeout": "Na serveru **{server}** jsi dostal(a) timeout do {until}.",
+      "warn": "Na serveru **{server}** jsi dostal(a) varování.",
+      "reason": "Důvod: {reason}",
+      "warnings": "Aktivní varování: {count}"
+    },
+    "result": {
+      "dmFailed": "Nemohl jsem jim poslat DM (mají zavřené DM).",
+      "logFailed": "Nemohl jsem to zapsat do logu moderace: {problem}",
+      "notRecorded": "Hotovo, ale případ se nepodařilo uložit. Samotná akce však proběhla.",
+      "warnings": "Aktivní varování: **{count}**",
+      "escalated": "Dosaženo {count} varování: automaticky použito {action} (případ #{number}).",
+      "escalationFailed": "Dosaženo {count} varování, ale automatický {action} selhal: {problem}",
+      "escalationReason": "Dosaženo {count} varování (pravidlo eskalace)",
+      "tempBanEnded": "Dočasný ban skončil (případ #{number})",
+      "tempBanUnbanFailed": "Nemohl jsem zrušit dočasný ban uživatele {user} (případ #{number}): {error}"
+    },
+    "cases": {
+      "title": "Případy · {user}",
+      "titleServer": "Poslední případy na tomto serveru",
+      "empty": "Zatím žádné případy.",
+      "emptyUser": "{user} má čistý záznam.",
+      "summary": "Varování {warn} · Timeouty {timeout} · Vyhození {kick} · Bany {ban} · Poznámky {note}",
+      "by": "od {user}",
+      "page": "Strana {page} z {pages} · {total} případů",
+      "previous": "Předchozí",
+      "next": "Další"
+    },
+    "case": {
+      "updated": "Případ #{number} byl aktualizován.",
+      "voided": "Případ #{number} byl zrušen: už se nepočítá do eskalace."
+    },
+    "lockdown": {
+      "on": "{what} pozastaveny do {until}.",
+      "off": "{what} jsou znovu otevřené.",
+      "what": {
+        "both": "Pozvánky a DM",
+        "invites": "Pozvánky",
+        "dms": "DM"
+      },
+      "explain": "Dokud tohle platí, nemohou se noví členové připojit pomocí pozvánky a členové si nemohou psát DM, pokud nejsou přátelé. Discord to na konci zruší sám."
+    },
+    "config": {
+      "title": "Nastavení moderace",
+      "logChannel": "Log moderace",
+      "noLog": "Vypnuto",
+      "dm": "Posílat DM členům",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "escalation": "Eskalace varování",
+      "escalationOff": "Vypnuto",
+      "defaultRules": "výchozí",
+      "rule": "{warnings} varování → {action}",
+      "ruleFor": "{warnings} varování → {action} na {duration}",
+      "saved": "Nastavení uloženo.",
+      "help": "Změň je pomocí {command}. Pravidla eskalace vypadají takto: \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" není pravidlo. Piš pravidla jako \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": počet varování musí být mezi 1 a 50.",
+        "action": "\"{entry}\": akce musí být timeout, kick nebo ban.",
+        "duration": "\"{entry}\": timeout potřebuje délku až 28d, délka u banu je volitelná (až 365d), kick žádnou délku nemá.",
+        "duplicate": "\"{entry}\": dvě pravidla pro stejný počet varování.",
+        "tooMany": "Maximálně 10 pravidel."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Statistiky komunity teď nejsou dostupné. Zkus to za minutu.",
+    "rank": {
+      "description": "Tvoje úroveň poslechu a místo na tomto serveru jako karta",
+      "optionMember": "Čí pořadí zobrazit (výchozí: ty)",
+      "bot": "Boti nemají pořadí.",
+      "presents": "{server} představuje",
+      "lineup": "Line-up tady · posledních {days} dní",
+      "lineupEmpty": "Poslouchej s Bypassem v hlasovém kanálu tady a tvoji nejposlouchanější interpreti na tomto serveru se objeví jako headlineři.",
+      "statRank": "Pořadí na serveru",
+      "statHours": "Hodin tady",
+      "statDays": "Aktivních dní",
+      "position": "{user} je **#{rank}** z {total} posluchačů na tomto serveru.",
+      "unranked": "Tady zatím nemáš pořadí: XP získáváš za každou minutu, kterou posloucháš s Bypassem v hlasovém kanálu na tomto serveru.",
+      "unrankedOther": "{user} zatím na tomto serveru nemá žádná XP za poslech.",
+      "more": "Úroveň a XP tady počítají jen poslech na tomto serveru. Napříč všemi servery: {profile} · Všichni tady: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Žebříčky serveru: XP za poslech, body z hádání písniček, statistiky serveru a další",
+      "optionBoard": "Který žebříček (výchozí: poslech)",
+      "optionPage": "Stránka k otevření",
+      "title": "{board} · {server}",
+      "empty": "Tenhle žebříček zatím nikdo nemá.",
+      "pastEnd": "Tak daleko v žebříčku není nikdo.",
+      "you": "Ty: **#{rank}** · {value}",
+      "youNone": "Na tomto žebříčku zatím nejsi.",
+      "page": "Stránka {page}",
+      "prev": "Předchozí",
+      "next": "Další",
+      "pick": "Přepnout žebříček",
+      "unknownBoard": "Žebříček \"{board}\" neexistuje. Vyber si jeden z těchto:"
+    },
+    "board": {
+      "listening": {
+        "name": "Poslech",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Hádej písničku",
+        "unit": "{value} b."
+      }
+    },
+    "server": {
+      "name": "Statistiky serveru · posledních {days} dní",
+      "title": "{server} · posledních {days} dní",
+      "summary": "🎧 **{hours} h** poslechu · 👥 **{listeners}** posluchačů · ▶️ **{plays}** přehraných písní · 📅 aktivní **{active}** z {days} dní",
+      "summaryPlays": "▶️ **{plays}** přehraných písní",
+      "noListening": "Hodiny, posluchači a nejrušnější časy se zobrazí, jakmile tady lidé začnou poslouchat s Bypassem v hlasovém kanálu.",
+      "listeners": "Nejaktivnější posluchači",
+      "songs": "Nejoblíbenější písně",
+      "artists": "Nejposlouchanější interpreti",
+      "busiest": "Nejrušnější",
+      "busiestDay": "Den: {day} · {hours} h",
+      "busiestHour": "Hodina: kolem {time} (tvůj čas)",
+      "channels": "Hlasové kanály",
+      "hours": "{hours} h",
+      "plays": "{plays}×",
+      "empty": "Za posledních {days} dní tady nic nehrálo. Spusť písničku pomocí /play.",
+      "footer": "Hodiny, posluchači a kanály počítají minuty v hlasovém kanálu s Bypassem; písničky a interpreti pocházejí z historie přehrávání."
+    },
+    "match": {
+      "description": "Jak moc se tvůj hudební vkus shoduje s vkusem jiného člena, podle poslechu na tomto serveru",
+      "optionMember": "S kým porovnat",
+      "bot": "Boti nemají hudební vkus, se kterým by se dalo porovnávat.",
+      "self": "Vyber někoho jiného: sám se sebou se shodneš na 100 %.",
+      "score": "{score}% shoda",
+      "breakdown": "Společní interpreti: **{artists}%** z tvého poslechu · Společné žánry: **{genres}%**",
+      "breakdownArtists": "Společní interpreti: **{artists}%** z tvého poslechu",
+      "sharedArtists": "Interpreti, které posloucháte oba",
+      "sharedGenres": "Žánry, které sdílíte",
+      "sharedSongs": "Písně, které jste si oba vyžádali",
+      "noShared": "Zatím žádný společný interpret.",
+      "notEnough": "Na tomto serveru za posledních {days} dní zatím není dost poslechu na porovnání. Poslouchejte spolu s Bypassem v hlasovém kanálu a zkuste to znovu.",
+      "shortMember": "{user} potřebuje ještě asi {minutes} minut",
+      "footer": "Z posledních {days} dní na tomto serveru: minuty poslechu na interpreta plus písně, které si každý z vás vyžádal. Skóre = průměr shody interpretů a žánrů.",
+      "verdict": {
+        "none": "Jako z jiných planet. Vyměňte si playlist a uvidíte, co se stane.",
+        "low": "Pár průsečíků. Opaky dělají nejlepší fronty.",
+        "some": "Nějaký společný základ: na roadtrip s aux kabelem to stačí.",
+        "good": "Pevná shoda: frontu můžete sdílet bez hádek.",
+        "great": "Skvělá shoda: vy dva byste měli vést další poslechovou party.",
+        "twins": "Hudební dvojčata. Jste si jistí, že nejste stejný účet?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Pořádej giveaway: členové se přihlásí tlačítkem a výherci se losují férově",
+    "startDescription": "Spusť giveaway s cenou, dobou trvání a volitelnými pravidly účasti",
+    "endDescription": "Ukonči běžící giveaway hned a vylosuj jeho výherce",
+    "rerollDescription": "Vylosuj nové výherce ukončeného giveaway",
+    "deleteDescription": "Smaž giveaway i jeho kartu",
+    "listDescription": "Ukaž giveaway, které běží na tomto serveru",
+    "option": {
+      "prize": "Co výherci dostanou",
+      "duration": "Jak dlouho poběží: 30m, 2h, 1d, 1d12h (1 minuta až 30 dní)",
+      "winners": "Kolik výherců vylosovat (výchozí 1)",
+      "channel": "Kam ho zveřejnit (výchozí: tento kanál)",
+      "requiredRole": "Přihlásit se mohou jen členové s touto rolí",
+      "accountAge": "Minimální stáří účtu Discord pro přihlášení, ve dnech",
+      "boosterEntries": "Extra účasti pro boosterry serveru",
+      "giveaway": "Giveaway (vyber jeden nebo vlož odkaz na jeho zprávu)",
+      "rerollWinners": "Kolik nových výherců vylosovat (výchozí 1)"
+    },
+    "badDuration": "Nedokázal jsem přečíst **{input}** jako dobu trvání. Zkus 30m, 2h, 1d nebo 1d12h (1 minuta až 30 dní).",
+    "badChannel": "Vyber textový kanál pro giveaway.",
+    "postFailed": "Giveaway se mi tam nepodařilo zveřejnit. Zkontroluj, že kanál vidím a můžu v něm psát zprávy.",
+    "started": "Giveaway na {prize} běží: {channel}. Skončí {time}.",
+    "notFound": "Tento giveaway na serveru nemůžu najít.",
+    "alreadyEnded": "Tento giveaway už skončil.",
+    "stillRunning": "Tento giveaway ještě běží. Nejdřív ho ukonči příkazem {command}.",
+    "endedNow": "Giveaway na {prize} jsem ukončil a vylosoval výherce.",
+    "rerolledNow": "Znovu jsem losoval pro {prize}. Noví výherci jsou oznámeni pod kartou.",
+    "deleted": "Giveaway na {prize} smazán.",
+    "card": {
+      "ends": "Skončí {relative} ({date})",
+      "ended": "Skončilo {relative}",
+      "host": "Pořádá {user}",
+      "winnerCount": "Výherci: {count}",
+      "entrants": "Účastníci: {count}",
+      "requirements": "Pro přihlášení",
+      "requiredRole": "Mít roli {role}",
+      "accountAge": "Účet Discord alespoň {days} dní starý",
+      "boosterBonus": "Boosteři serveru získají {bonus} extra účastí",
+      "winners": "Výherci: {users}",
+      "rerolled": "Přelosováno: {users}",
+      "noWinners": "Žádní platní účastníci, takže není výherce.",
+      "enter": "Přihlásit se",
+      "leave": "Odhlásit se"
+    },
+    "announce": {
+      "winners": "Gratulujeme {users}! Vyhráli jste {prize}.",
+      "rerolled": "Nové losování na {prize}: gratulujeme {users}!",
+      "noWinners": "Na {prize} nemohl nikdo vyhrát: nebyli žádní platní účastníci.",
+      "noneLeft": "Pro {prize} už není koho losovat: každý platný účastník už vyhrál."
+    },
+    "enter": {
+      "joined": "Jsi přihlášen. Hodně štěstí!",
+      "joinedBonus": "Jsi přihlášen s {entries} účastmi díky boostu serveru. Hodně štěstí!",
+      "already": "V tomto giveaway už jsi přihlášen.",
+      "left": "Z giveaway jsi se odhlásil.",
+      "notIn": "V tomto giveaway jsi nebyl přihlášen.",
+      "over": "Tento giveaway už skončil.",
+      "bot": "Boti se do giveaway přihlásit nemohou.",
+      "needsRole": "Pro přihlášení do tohoto giveaway potřebuješ roli {role}.",
+      "accountTooNew": "Tvůj účet Discord musí být pro přihlášení alespoň {days} dní starý (tvůj je {age} dní starý)."
+    },
+    "list": {
+      "title": "Běžící giveaway",
+      "empty": "Na tomto serveru neběží žádné giveaway. Spusť jedno příkazem {command}.",
+      "row": "Skončí {time} · Účastníci: {count} · Výherci: {winners}"
+    },
+    "autocomplete": {
+      "running": "skončí za {time}",
+      "ended": "skončilo"
+    }
+  },
+  "tickets": {
+    "description": "Otevři soukromý tiket se štábem nebo spravuj tiket v tomto kanálu",
+    "openDescription": "Otevři soukromý tiket se štábem serveru",
+    "closeDescription": "Zavři tiket v tomto kanálu",
+    "reopenDescription": "Znovu otevři zavřený tiket v tomto kanálu (štáb)",
+    "claimDescription": "Převezmi tiket v tomto kanálu (štáb)",
+    "addDescription": "Přidej člena do tiketu v tomto kanálu (štáb)",
+    "removeDescription": "Odeber člena z tiketu v tomto kanálu (štáb)",
+    "renameDescription": "Přejmenuj tiket v tomto kanálu (štáb)",
+    "setupDescription": "Nastav tikety: roli štábu, logovací kanál, vlákna nebo kanály, limit otevřených",
+    "panelDescription": "Zveřejni panel, ze kterého členové otevírají tikety",
+    "reasonDescription": "Přidej nebo odeber důvod, který členové vybírají při otevírání tiketu",
+    "option": {
+      "reason": "O čem to je",
+      "closeReason": "Proč se zavírá (zobrazí se v tiketu a v logu)",
+      "addMember": "Koho přidat",
+      "removeMember": "Koho odebrat",
+      "name": "Nový název",
+      "staffRole": "Role, která vyřizuje tikety",
+      "logChannel": "Kam ukládat záznam o otevřených, převzatých a zavřených tiketech",
+      "mode": "Soukromá vlákna pod panelem (výchozí) nebo soukromé kanály",
+      "category": "Režim kanálů: kategorie, do které se budou tiketové kanály ukládat",
+      "maxOpen": "Kolik otevřených tiketů může mít člen najednou (výchozí 1)",
+      "panelChannel": "Kam zveřejnit panel",
+      "panelTitle": "Nadpis panelu",
+      "panelMessage": "Text panelu",
+      "reasonAction": "Přidat nebo odebrat",
+      "reasonLabel": "Název důvodu tak, jak ho členové vidí",
+      "reasonDescription": "Krátký popis pod ním v nabídce"
+    },
+    "mode": {
+      "thread": "Soukromá vlákna",
+      "channel": "Soukromé kanály"
+    },
+    "reasonAction": {
+      "add": "Přidat",
+      "remove": "Odebrat"
+    },
+    "managersOnly": "Tikety mohou nastavit jen členové s oprávněním Spravovat server.",
+    "notSetUp": "Tikety na tomto serveru zatím nejsou nastavené. Správce serveru je může nastavit příkazem {command}.",
+    "noPanel": "Tikety se otevírají jako vlákna pod panelem a panel zatím neexistuje. Správce serveru může jeden zveřejnit příkazem {command}.",
+    "panelNeedsText": "Tikety se otevírají jako soukromá vlákna pod panelem, proto potřebuje běžný textový kanál.",
+    "panelFailed": "Panel se mi tam nepodařilo zveřejnit. Zkontroluj, že na kanál vidím a můžu v něm psát zprávy.",
+    "panelPosted": "Panel je zveřejněný: {link}",
+    "setup": {
+      "title": "Tikety jsou nastavené",
+      "staff": "Personál: {role}",
+      "managersOnly": "členové s oprávněním Spravovat server",
+      "mode": "Tikety se otevírají jako: {mode}",
+      "category": "Kategorie: {category}",
+      "log": "Kanál protokolu: {channel}",
+      "none": "žádný",
+      "maxOpen": "Otevřené tikety na člena: {count}",
+      "noTranscript": "Protokol je strukturovaný záznam o tom, kdo který tiket otevřel, převzal a zavřel a kdy. Nejde o přepis: obsah zpráv nemůžu číst.",
+      "notMentionable": "Roli {role} nelze označit, takže její členové nebudou přidáni do tiketových vláken. Nastav roli jako označitelnou nebo mi dej oprávnění Označit všechny role. Členové s oprávněním Spravovat vlákna tak či onak vidí všechny tikety.",
+      "next": "Dál: zveřejni panel, ze kterého členové otevírají tikety, příkazem {command}.",
+      "panelLive": "Tvůj panel už je zveřejněný a používá tato nastavení. Přidej do něj důvody příkazem {command}."
+    },
+    "reasons": {
+      "added": "Přidán důvod **{label}**. Aktuální důvody:",
+      "removed": "Odebrán důvod **{label}**. Aktuální důvody:",
+      "noneLeft": "Žádné: panel ukazuje jediné tlačítko Otevřít.",
+      "empty": "Důvod potřebuje název.",
+      "duplicate": "Důvod s názvem **{label}** už existuje.",
+      "limit": "Panel pojme nejvýše 25 důvodů. Před přidáním **{label}** nějaký odeber.",
+      "notFound": "Důvod s názvem **{label}** neexistuje."
+    },
+    "alreadyOpen": "Už máš otevřený tiket: {channel}. Najednou můžeš mít otevřené {count}.",
+    "openFailed": "Tvůj tiket se mi nepodařilo otevřít. Prosím, řekni to personálu serveru.",
+    "opened": "Tvůj tiket je otevřený: {channel}",
+    "notATicket": "Tento kanál není tiket. Otevři ho příkazem {command}.",
+    "gone": "Ten tiket už nemůžu najít.",
+    "closeNotAllowed": "Zavřít tento tiket může jen člen, který ho otevřel, nebo personál.",
+    "staffOnly": "To může udělat jen personál tiketů.",
+    "alreadyClosed": "Tento tiket je už zavřený.",
+    "alreadyOpenState": "Tento tiket je už otevřený.",
+    "reopened": "Znovu otevřel {user}.",
+    "alreadyClaimed": "{user} tento tiket už převzal.",
+    "claimRace": "Tento tiket před chvílí někdo převzal.",
+    "claimed": "{user} převzal tento tiket a pomůže ti.",
+    "deleting": "Mažu tiket {number}…",
+    "member": {
+      "bot": "Boti se do tiketů přidat nedají.",
+      "opener": "Člena, který tiket otevřel, z něj nelze odebrat.",
+      "failed": "Nepodařilo se mi změnit, kdo je v tomto tiketu. Zkontroluj moje oprávnění k němu.",
+      "added": "{user} byl přidán uživatelem {by}.",
+      "removed": "{user} byl odebrán uživatelem {by}."
+    },
+    "rename": {
+      "invalid": "Tento název nemám z čeho použít. Zkus písmena nebo čísla.",
+      "wait": "Discord povoluje dva přejmenování za 10 minut. Tento tiket můžeš znovu přejmenovat {time}.",
+      "failed": "Tento tiket se mi nepodařilo přejmenovat.",
+      "done": "Přejmenováno na **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Potřebuješ pomoc?",
+      "defaultText": "Otevři tiket a soukromě se domluv s personálem. Uvidíš ho jen ty a personál.",
+      "pick": "S čím potřebuješ pomoct?",
+      "open": "Otevřít tiket"
+    },
+    "welcome": {
+      "title": "Tiket {number}",
+      "openedBy": "Otevřel {user} {time}",
+      "reason": "Důvod: {reason}",
+      "staffSoon": "{staff} se ti brzy ozve. Napiš sem, co potřebuješ.",
+      "staffSoonNoRole": "Personál se ti brzy ozve. Napiš sem, co potřebuješ.",
+      "claimedBy": "Převzal {user}"
+    },
+    "button": {
+      "close": "Zavřít",
+      "claim": "Převzít",
+      "reopen": "Znovu otevřít",
+      "delete": "Smazat"
+    },
+    "closed": {
+      "title": "Tiket {number} zavřen",
+      "by": "Zavřel {user} {time}",
+      "reason": "Důvod: {reason}",
+      "hint": "Personál ho může znovu otevřít, nebo smazat navždy."
+    },
+    "closeModal": {
+      "title": "Zavřít tento tiket",
+      "label": "Důvod (nepovinné)",
+      "placeholder": "Vyřešeno, bez odpovědi, duplicita…"
+    },
+    "log": {
+      "opened": "otevřel {user}",
+      "claimed": "převzal {user}",
+      "closed": "zavřel {user}",
+      "reopened": "znovu otevřel {user}",
+      "renamed": "přejmenoval {user}",
+      "added": "člena přidal {user}",
+      "removed": "člena odebral {user}",
+      "deleted": "smazal {user}",
+      "opener": "Otevřel {user}"
+    }
+  },
+  "starboard": {
+    "description": "Znovu zveřejňuje nejlepší zprávy serveru, které vybírají členové hvězdičkou",
+    "setupDescription": "Nastav starboard: jeho kanál, emoji a kolik hvězdiček je potřeba",
+    "ignoreDescription": "Přestat v kanálu počítat hvězdičky",
+    "unignoreDescription": "Znovu počítat hvězdičky v kanálu",
+    "settingsDescription": "Zobrazit nastavení starboardu",
+    "disableDescription": "Vypnout starboard (nastavení se zachová)",
+    "option": {
+      "channel": "Kanál, do kterého se přeposílají označené zprávy",
+      "emoji": "Emoji, které se počítá jako hvězdička (výchozí ⭐)",
+      "threshold": "Počet hvězdiček potřebný pro zveřejnění na nástěnce (výchozí 3)",
+      "selfStar": "Povolit autorům hvězdičkovat vlastní zprávy (výchozí: ne)",
+      "nsfw": "Přeposílat zprávy s omezením věku, jen do nástěnky s omezením věku (výchozí: ne)",
+      "removeBelow": "Odebrat příspěvky z nástěnky, když klesnou pod práh (výchozí: ano)",
+      "ignoreChannel": "Kanál, jehož hvězdičky přestanou počítat",
+      "unignoreChannel": "Kanál, jehož hvězdičky budou zase počítat"
+    },
+    "badEmoji": "**{input}** není emoji, které můžu použít. Vyber běžné emoji jako ⭐ nebo některé vlastní emoji tohoto serveru.",
+    "setupDone": "Nástěnka je zapnutá: {threshold} {emoji} pod zprávou ji přepošle do {channel}.",
+    "nsfwNeedsRestrictedBoard": "Zprávy z kanálů s omezením věku se budou přeposílat, až i {channel} bude mít omezení věku.",
+    "ignored": "Hvězdičky v {channel} už nebudou počítat.",
+    "unignored": "Hvězdičky v {channel} zase budou počítat.",
+    "notSetUp": "Nástěnka není nastavená. Spusť {command}, aby začala fungovat.",
+    "disabled": "Nástěnka je vypnutá. Nastavení zůstávají uložená: {command} ji znovu zapne.",
+    "jump": "Přejít na zprávu",
+    "card": {
+      "title": "Nástěnka",
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "channel": "Nástěnka: {channel}",
+      "noChannel": "Nástěnka: nenastaveno",
+      "threshold": "{threshold} {emoji} dostane zprávu na nástěnku",
+      "selfStarOn": "Hvězdičky od autorů se počítají",
+      "selfStarOff": "Hvězdičky od autorů se nepočítají",
+      "nsfwOn": "Zprávy z kanálů s omezením věku se přeposílají, jen do nástěnky s omezením věku",
+      "nsfwOff": "Zprávy z kanálů s omezením věku se nikdy nepřeposílají",
+      "removeBelowOn": "Příspěvky z nástěnky zmizí, když klesnou pod práh",
+      "removeBelowOff": "Příspěvky na nástěnce zůstanou, jakmile se tam dostanou",
+      "ignored": "Ignorované kanály: {channels}",
+      "ignoredNone": "Ignorované kanály: žádné",
+      "footer": "Bypass přepošle označenou zprávu beze změny, takže nikdy nemusí číst, co lidé píšou."
+    }
+  },
+  "invites": {
+    "description": "Zobraz, kolikrát byly použity odkazy na pozvání členů",
+    "viewDescription": "Kolikrát byla použita pozvání člena a jeho kódy pozvání",
+    "topDescription": "Členové, jejichž pozvání byla na tomto serveru použita nejvíckrát",
+    "trackingDescription": "Zapni nebo vypni sledování pozvání (Správa serveru)",
+    "resetDescription": "Vynuluj počty pozvání jednoho člena nebo všech (Správa serveru)",
+    "option": {
+      "member": "Čí pozvání zobrazit (výchozí: ty)",
+      "enabled": "Zapnuto začne počítat od teď, vypnuto přestane (počty se uchovají)",
+      "resetMember": "Čí počet vynulovat (nech prázdné pro vynulování všech)"
+    },
+    "honesty": "Počítá, kolikrát byly použity odkazy na pozvání každého člena. Bypass nevidí, kdo se připojil ani jestli zůstal.",
+    "managersOnly": "Sledování pozvání mohou měnit jen členové se Správou serveru.",
+    "needsManageServer": "Discord umožňuje zobrazit pozvání serveru a počet jejich použití jen botům se Správou serveru.",
+    "listFailed": "Nepodařilo se mi vypsat pozvání tohoto serveru. Zkontroluj, že mám Správu serveru, a zkus to znovu.",
+    "trackingOn": "Sledování pozvání je zapnuté. Viděl jsem {count} pozvání; od teď se každé nové použití těchto i nových pozvání počítá tomu, kdo ho vytvořil.",
+    "trackingAlreadyOn": "Sledování pozvání je už zapnuté.",
+    "trackingOff": "Sledování pozvání je vypnuté. Dosavadní počty zůstávají uložené.",
+    "trackingOffHint": "Sledování pozvání je na tomto serveru vypnuté. Vedení ho může zapnout příkazem {command}.",
+    "resetOne": "Počet pozvání uživatele {user} byl vynulován.",
+    "resetAll": "Počty pozvání všech na tomto serveru byly vynulovány ({count} členů).",
+    "view": {
+      "title": "Pozvání uživatele {user}",
+      "total": "Jeho pozvání byla použita **{uses}**krát · pořadí #{rank}",
+      "none": "Zatím nejsou spočítána žádná použití pozvání.",
+      "codes": "Jeho kódy pozvání",
+      "codeUses": "použito {uses}×",
+      "expires": "vyprší {time}"
+    },
+    "top": {
+      "title": "Nejlepší pozvávající",
+      "empty": "Zatím nejsou spočítána žádná použití pozvání. Vedení může sledování zapnout příkazem {command}."
+    },
+    "board": {
+      "name": "Pozvání",
+      "unit": "{value} použití pozvání"
+    }
+  },
+  "rooms": {
+    "description": "Tvoje dočasná hlasová místnost: název, limit, zamknutí, skrytí, povolení, vyhození, předání",
+    "nameDescription": "Přejmenuj svou místnost (2 přejmenování za 10 minut)",
+    "limitDescription": "Nastav, kolik lidí se vejde do tvé místnosti (0 = bez limitu)",
+    "lockDescription": "Zamkni místnost: připojit se mohou jen ty a členové, které povolíš",
+    "unlockDescription": "Odemkni místnost, aby se mohl připojit kdokoli",
+    "hideDescription": "Skryj místnost před všemi kromě tebe a členů, které povolíš",
+    "unhideDescription": "Znovu zobraz místnost",
+    "permitDescription": "Umožni členovi vidět a připojit se do tvé místnosti, i když je zamčená nebo skrytá",
+    "kickDescription": "Vyhoď člena z místnosti a nepusť ho zpět",
+    "transferDescription": "Předej svou místnost někomu, kdo v ní je",
+    "claimDescription": "Převezmi místnost, ve které jsi, když její majitel odešel",
+    "setupDescription": "Nastav Připojit a vytvořit: hlasový kanál, který vytváří místnosti",
+    "disableDescription": "Vypni Připojit a vytvořit (otevřené místnosti zůstanou, dokud se nevyprázdní)",
+    "option": {
+      "name": "Nový název ({user} = tvoje jméno)",
+      "limit": "Kolik lidí se vejde, 0 pro bez limitu",
+      "permitMember": "Kdo se smí připojit",
+      "kickMember": "Koho vyhodit",
+      "transferMember": "Nový majitel (musí být v místnosti)",
+      "hub": "Hlasový kanál, ke kterému se členové připojí pro místnost",
+      "category": "Kam se místnosti přidají (výchozí: kategorie hubu)",
+      "template": "Název místnosti; {user} je jméno majitele",
+      "defaultLimit": "Limit uživatelů nových místností, 0 pro žádný"
+    },
+    "defaultName": "Místnost uživatele {user}",
+    "fallbackName": "Hlasová místnost",
+    "updateFailed": "Discord tuto změnu nepřijal. Zkus to za chvilku znovu.",
+    "notARoom": "Tenhle hlasový kanál není dočasná místnost.",
+    "notInVoice": "Nejdřív se připoj do své místnosti: /room funguje na hlasovém kanálu, ve kterém jsi.",
+    "notAMember": "Tenhle člověk není na tomto serveru.",
+    "ownerOnly": "Tohle může udělat jen majitel místnosti, {owner}.",
+    "locked": "Místnost je zamčená: připojit se mohou jen ty a členové, které jsi povolil.",
+    "unlocked": "Místnost je odemčená: připojit se může každý, kdo ji vidí.",
+    "hidden": "Místnost je skrytá: vidíš ji jen ty a členové, které jsi povolil.",
+    "shown": "Místnost je zase viditelná.",
+    "claim": {
+      "alreadyOwner": "Tato místnost už je tvoje.",
+      "notInRoom": "Připoj se do místnosti, abys ji mohl převzít.",
+      "ownerPresent": "{owner} je tu pořád, takže místnost zůstává jeho.",
+      "done": "Místnost je teď tvoje."
+    },
+    "transfer": {
+      "self": "Místnost už je tvoje.",
+      "bot": "Bot nemůže vlastnit místnost.",
+      "notInRoom": "{user} musí být v místnosti, aby ji mohl převzít.",
+      "done": "{user} je teď majitelem místnosti. Do ní se můžeš dál připojit."
+    },
+    "permit": {
+      "self": "Tato místnost je tvoje; do ní se můžeš vždycky připojit.",
+      "done": "{user} teď vidí tvoji místnost a může se do ní připojit."
+    },
+    "kick": {
+      "self": "Sám sebe z vlastní místnosti vykopnout nemůžeš.",
+      "me": "Místnost držím v chodu, takže se sám vykopnout nemůžu.",
+      "done": "{user} je z tvojí místnosti venku a znovu se připojit nemůže."
+    },
+    "name": {
+      "empty": "Po odstranění zmínek je název prázdný. Vyber jiný.",
+      "wait": "Discord povoluje 2 přejmenování za 10 minut. Místnost můžeš znovu přejmenovat {time}.",
+      "done": "Místnost přejmenována na {name}."
+    },
+    "limit": {
+      "done": "Do místnosti se teď vejde až {limit} lidí.",
+      "none": "Místnost teď nemá limit uživatelů."
+    },
+    "setup": {
+      "title": "Připojit a vytvořit je zapnuto",
+      "hub": "Připoj se k {hub} a získej vlastní hlasovou místnost. Smaže se, když všichni odejdou.",
+      "category": "Místnosti se vytváří v: {category}",
+      "noCategory": "žádná kategorie",
+      "name": "Název: {template}",
+      "limit": "Limit uživatelů: {limit}",
+      "noLimit": "Limit uživatelů: žádný",
+      "footer": "Majitelé spravují svou místnost pomocí {command} a dalších příkazů /room, nebo tlačítky v jejím chatu.",
+      "needsManage": "Připojit a vytvořit může nastavit jen členové s oprávněním Spravovat kanály."
+    },
+    "disabled": "Připojit a vytvořit je vypnuto. Místnosti, které jsou teď otevřené, zůstanou, dokud se nevyprázdní.",
+    "notSetUp": "Připojit a vytvořit tu není nastaveno. Začni příkazem {command}.",
+    "card": {
+      "title": "{user}, tahle místnost je tvoje",
+      "help": "Zamkni ji, skryj nebo do ní pusť lidi tlačítky, případně použij {command} a další příkazy /room.",
+      "footer": "Smaže se, když všichni odejdou. Pokud odejdeš ty, může ji převzít někdo, kdo v ní zůstane.",
+      "lock": "Zamknout",
+      "unlock": "Odemknout",
+      "hide": "Skrýt",
+      "show": "Zobrazit",
+      "claim": "Převzít"
+    }
+  },
+  "characters": {
+    "notFound": "Tuhle postavu tu neznám. Všechny uvidíš příkazem /character list.",
+    "gone": "Tahle postava tu už není. Kdo tu je, zjistíš příkazem /character list.",
+    "builtin": {
+      "critic": "Hudební nadšenec-kritik: upřímné verdikty a hluboké skladby",
+      "hype": "Hype DJ: party energie a písničky do fronty",
+      "lofi": "Klidný lo-fi společník na učení a pozdní noci",
+      "trivia": "Moderátor hudebního kvízu, který ti vede skóre",
+      "songwriter": "Parťák na psaní písní: texty, rýmy a akordy",
+      "roadie": "Sarkastický roadie s historkami z turné a tipy na techniku",
+      "theory": "Přátelský učitel hudební teorie"
+    },
+    "talk": {
+      "description": "Mluv s AI postavou v tomto kanálu",
+      "characterOption": "S kým mluvit (všechny uvidíš příkazem /character list)",
+      "messageOption": "Co chceš říct",
+      "empty": "Napiš něco, co řekneš.",
+      "to": "pro {name}",
+      "replyButton": "Odpovědět",
+      "modalTitle": "Mluv s {name}",
+      "modalLabel": "Tvoje zpráva",
+      "modalPlaceholder": "Řekni něco pro {name}…"
+    },
+    "character": {
+      "description": "AI postavy: prohlédni si je, vytvoř vlastní nebo smaž, co si o tobě pamatují",
+      "list": {
+        "description": "Všechny postavy, se kterými můžeš na tomto serveru mluvit"
+      },
+      "info": {
+        "description": "Kdo postava je"
+      },
+      "create": {
+        "description": "Vytvoř postavu pro tento server (Spravovat server)"
+      },
+      "edit": {
+        "description": "Uprav jednu z postav tohoto serveru (Spravovat server)"
+      },
+      "delete": {
+        "description": "Smaž jednu z postav tohoto serveru (Spravovat server)"
+      },
+      "forget": {
+        "description": "Smaž, co si jedna postava, nebo všechny, o tobě pamatují"
+      },
+      "characterOption": "Postava",
+      "customOption": "Jedna z vlastních postav tohoto serveru",
+      "forgetOption": "Postava, která na tebe má zapomenout (prázdné = všechny)"
+    },
+    "list": {
+      "title": "AI postavy",
+      "intro": "S kteroukoli z nich mluv příkazem {talk}. Posledních pár zpráv si pamatují 30 dní.",
+      "builtin": "Vestavěné",
+      "server": "Postavy tohoto serveru ({count} z {limit})",
+      "noneYet": "Zatím žádné. Admini jednu mohou vytvořit příkazem {create}.",
+      "footer": "Smaž, co si o tobě pamatují, příkazem {forget}. Postavy jsou AI a mohou se mýlit."
+    },
+    "info": {
+      "personality": "Osobnost",
+      "builtin": "Vestavěná postava",
+      "custom": "Vytvořil/a pro tento server {user}",
+      "talk": "Mluv s {name}"
+    },
+    "form": {
+      "createTitle": "Nová postava",
+      "editTitle": "Upravit {name}",
+      "name": {
+        "label": "Jméno",
+        "description": "2 až 32 znaků. Nesmí jít o skutečnou osobu.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Krátký popis",
+        "description": "Jeden řádek zobrazený v seznamu postav.",
+        "placeholder": "Glam-rockový vesmírný cestovatel, který miluje syntezátory"
+      },
+      "persona": {
+        "label": "Osobnost",
+        "description": "Jak mluví a co ví. Bot hlídá, aby zůstala vhodná do práce.",
+        "placeholder": "Mluví jako glam-rocková hvězda ze 70. let z Marsu, dramaticky a laskavě, doporučuje syntezátorová alba…"
+      },
+      "emoji": {
+        "label": "Emoji (volitelné)",
+        "description": "Jedno standardní emoji: jeho avatar.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Barva (volitelné)",
+        "description": "Hex kód pro jeho karty.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Postava se neuložila:",
+        "name": {
+          "length": "Jméno musí mít 2 až 32 znaků.",
+          "characters": "Jméno nesmí obsahovat @ # : ` * _ ~ | < > ani \\.",
+          "reserved": "Toto jméno je vyhrazené: nesmí obsahovat Discord, Clyde, everyone, here, Bypass, system, admin ani moderator."
+        },
+        "emoji": {
+          "invalid": "Emoji musí být jedno standardní emoji, například 🎷 (serverová emoji nemohou být avatary)."
+        },
+        "color": {
+          "invalid": "Barva musí být hexadecimální kód, například #1db954."
+        },
+        "description": {
+          "length": "Krátký popis musí mít 3 až 100 znaků."
+        },
+        "persona": {
+          "length": "Osobnost musí mít 20 až 1000 znaků."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Postavy nemohou být skuteční lidé. Popiš raději původní postavu (žánr nebo styl je v pořádku).",
+      "sexual": "Postavy nemohou být sexuální nebo erotické.",
+      "hate": "Postavy nemohou shazovat lidi kvůli tomu, kdo jsou.",
+      "harassment": "Postavy nemohou být využity k urážení nebo cílení na lidi.",
+      "dangerous": "Postavy nemohou být využity k pomoci s nebezpečnými nebo nelegálními věcmi.",
+      "unavailable": "Postavu teď nelze zkontrolovat, takže nebyla uložena. Zkus to prosím znovu za pár minut."
+    },
+    "manage": {
+      "needManageServer": "Postavy mohou vytvářet, měnit a mazat jen členové s oprávněním Spravovat server.",
+      "builtinLocked": "Vestavěné postavy nelze měnit ani mazat. Vytvoř si vlastní pomocí /character create.",
+      "limit": "Tento server dosáhl limitu {limit} postav. Smaž jednu, aby se uvolnilo místo.",
+      "taken": "Postava jménem {name} už existuje. Vyber jiné jméno.",
+      "missing": "Tato postava tu už není.",
+      "created": "{name} je připravena. Mluv s ní pomocí /talk.",
+      "updated": "{name} je aktualizována.",
+      "deleteQuestion": "Smazat {name}?",
+      "deleteDetail": "Zapomene všechny konverzace, které na tomto serveru měla. Tuto akci nelze vrátit.",
+      "deleteConfirm": "Smazat",
+      "deleteCancel": "Ponechat",
+      "deleteCancelled": "Ponecháno. Nic se nesmazalo.",
+      "deleted": "{name} byla smazána i se vším, co si pamatovala."
+    },
+    "forget": {
+      "all": "Hotovo: postavy na tomto serveru si tě už nepamatují (vymazáno {count} konverzací).",
+      "one": "Hotovo: {name} si tě už nepamatuje.",
+      "nothing": "{name} si o tobě nic nepamatovala."
+    },
+    "safety": {
+      "refused": "S tím nemohu pomoci. Postavy zůstávají bezpečné pro práci a nikdy nesmí obsahovat nic sexuálního s nezletilými.",
+      "imageRefused": "Tento obrázek nemohu vytvořit. Obrázky zůstávají bezpečné pro práci: žádná nahota ani sexuální obsah."
+    },
+    "quota": {
+      "what": {
+        "chat": "zpráv od AI postav",
+        "image": "AI obrázků"
+      },
+      "busy": "Stále pracuji na tvém posledním požadavku. Prosím, jeden po druhém.",
+      "slowdown": "Je toho najednou hodně. Počkej minutu a zkus to znovu.",
+      "fleet": "Bypass dnes vytvořil tolik AI obrázků, kolik mohl. Obnoví se v 00:00 UTC.",
+      "member": "Dnes jsi vyčerpal svých {limit} {what}. Obnoví se v 00:00 UTC.",
+      "server": "Tento server dnes vyčerpal svých {limit} {what}. Obnoví se v 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "AI postavy na tomto botovi nejsou nastavené.",
+      "busy": "AI je teď zaneprázdněná. Zkus to znovu za pár minut.",
+      "refused": "Postava na to nemohla odpovědět. Zkus to formulovat jinak.",
+      "failed": "S AI se něco pokazilo. Zkus to prosím znovu.",
+      "image": "Obrázek nelze vytvořit. Zkus jiný popis, nebo to zkus znovu za pár minut."
+    },
+    "imagine": {
+      "description": "Vytvoř pomocí AI: obrázek, nebo nápad na píseň s texty a akordy",
+      "image": {
+        "description": "Vytvoř obrázek podle popisu"
+      },
+      "song": {
+        "description": "Napiš nápad na píseň: název, texty a akordy (jen text, bez zvuku)"
+      },
+      "promptOption": "Popiš obrázek",
+      "songPromptOption": "O čem píseň je: příběh, nálada, okamžik",
+      "genreOption": "Žánr, například indie pop nebo reggaeton",
+      "styleOption": "Výtvarný styl",
+      "sizeOption": "Tvar obrázku (výchozí: čtverec)",
+      "styles": {
+        "album": "Obal alba",
+        "poster": "Plakát na koncert",
+        "photo": "Fotografie",
+        "illustration": "Ilustrace",
+        "anime": "Anime",
+        "pixel": "Pixel art",
+        "watercolor": "Akvarel",
+        "neon": "Neonový synthwave"
+      },
+      "sizes": {
+        "square": "Čtverec",
+        "portrait": "Na výšku",
+        "landscape": "Na šířku"
+      },
+      "unconfigured": "Generování obrázků na tomto botovi není nastavené.",
+      "madeWithAi": "Vytvořeno pomocí AI"
+    },
+    "song": {
+      "label": "Nápad na píseň · jen text: texty a akordy, bez zvuku"
+    }
+  },
+  "economy": {
+    "unavailable": "Ekonomika je teď nedostupná. Zkus to znovu za minutu.",
+    "busy": "Během mé práce se něco změnilo. Zkus to znovu.",
+    "notYours": "Tato karta patří někomu jinému. Otevři si vlastní pomocí {command}.",
+    "levelUp": "Úroveň ekonomiky {level}! Odměna: {coins}.",
+    "cmd": {
+      "daily": "Vyzvedni si denní mince; každý den v řadě vynese víc",
+      "fish": "Hoď udici: ryby, harampádí a vlákna; lepší pruty chytají vzácnější ryby",
+      "hunt": "Jdi na lov: zvěř, dřevo a kůže; lepší luky ulovia vzácnější zvěř",
+      "mine": "Zamávej krumpáčem: rudy, drahokamy a kámen; lepší krumpáče kopou hlouběji",
+      "craft": "Vyrob pruty, luky, krumpáče a zásoby z toho, co nasbíráš",
+      "quests": "Tvoje denní a týdenní úkoly, některé o poslechu s Bypassem",
+      "blackjack": "Zahraj si partii blackjacku proti krupiérovi o mince",
+      "duel": "Vyzvi člena na kostkový souboj o mince",
+      "rob": "Pokus se ukrást mince z peněženky člena (trezory jsou v bezpečí)",
+      "roles": "Obchod s rolemi tohoto serveru: kupuj role za mince",
+      "eco": "Tvoje ekonomika: profil, předměty, obchod, tržiště, sezóna a trezor"
+    },
+    "eco": {
+      "profile": "Tvůj profil v ekonomice, nebo profil jiného člena",
+      "inventory": "Tvé předměty, nástroje a úlovky, nebo ty jiného člena",
+      "collection": "Každá ryba, zvíře a ruda, jaké kdy byly chyceny",
+      "use": "Použij spotřební předmět nebo si vybav nástroj",
+      "sell": "Prodej předměty obchodu za mince",
+      "shop": "Prohlédni si obchod",
+      "buy": "Nakupuj v obchodě",
+      "market": "Prohlédni si předměty, které prodávají ostatní hráči, na všech serverech",
+      "list": "Nabídni předměty k prodeji na tržišti",
+      "listings": "Tvé nabídky na trhu a nedávné prodeje",
+      "season": "Sezóna tohoto měsíce: tvá úroveň a její odměny",
+      "deposit": "Přesuň mince z peněženky do trezoru, kde je nikdo nemůže ukrást",
+      "withdraw": "Vyber mince z trezoru"
+    },
+    "option": {
+      "user": "Čí zobrazit (výchozí: tvé)",
+      "useItem": "Spotřební předmět nebo nástroj",
+      "sellItem": "Předmět k prodeji",
+      "sellAmount": "Kolik kusů (výchozí: všechny)",
+      "buyItem": "Co koupit",
+      "buyAmount": "Kolik kusů (výchozí: 1)",
+      "marketItem": "Zobrazit pouze tento předmět",
+      "listItem": "Předmět k prodeji",
+      "listQuantity": "Kolik kusů prodat",
+      "listPrice": "Cena za kus v mincích",
+      "depositAmount": "Kolik mincí (výchozí: kolik se vejde)",
+      "withdrawAmount": "Kolik mincí (výchozí: všechny)",
+      "recipe": "Co vyrobit (nech prázdné pro knihu receptů)",
+      "craftAmount": "Kolikrát (výchozí: 1)",
+      "bet": "Mince k sázce",
+      "opponent": "Koho vyzvat",
+      "stake": "Mince, které vloží každý hráč",
+      "victim": "Koho okrást",
+      "roleBuy": "Role ke koupi",
+      "roleSell": "Role k prodeji",
+      "rolePrice": "Její cena v mincích",
+      "roleRemove": "Role k odstranění z obchodu"
+    },
+    "nav": {
+      "profile": "Profil",
+      "inventory": "Inventář",
+      "collection": "Sbírka",
+      "quests": "Úkoly",
+      "season": "Sezóna",
+      "recipes": "Recepty",
+      "shop": "Obchod",
+      "daily": "Denní"
+    },
+    "rarity": {
+      "common": "Běžný",
+      "uncommon": "Neobvyklý",
+      "rare": "Vzácný",
+      "epic": "Epický",
+      "legendary": "Legendární",
+      "mythic": "Mytický"
+    },
+    "item": {
+      "boot": "Stará bota",
+      "tin_can": "Plechovka",
+      "minnow": "Ouklejka",
+      "sardine": "Sardinka",
+      "trout": "Pstruh",
+      "salmon": "Losos",
+      "pufferfish": "Ježovka",
+      "tuna": "Tuňák",
+      "octopus": "Chobotnice",
+      "swordfish": "Mečoun",
+      "shark": "Žralok",
+      "golden_koi": "Zlatý kapr koi",
+      "squirrel": "Veverka",
+      "rabbit": "Králík",
+      "duck": "Kachna",
+      "boar": "Kanec",
+      "deer": "Jelen",
+      "fox": "Liška",
+      "wolf": "Vlk",
+      "bear": "Medvěd",
+      "white_stag": "Bílý jelen",
+      "phoenix": "Fénix",
+      "coal": "Uhlí",
+      "copper_ore": "Měděná ruda",
+      "iron_ore": "Železná ruda",
+      "silver_ore": "Stříbrná ruda",
+      "gold_ore": "Zlatá ruda",
+      "amethyst": "Ametyst",
+      "emerald": "Smaragd",
+      "sapphire": "Safír",
+      "diamond": "Diamant",
+      "mythril": "Mythril",
+      "fiber": "Vlákno",
+      "wood": "Dřevo",
+      "leather": "Kůže",
+      "stone": "Kámen",
+      "bait": "Návnada",
+      "luck_charm": "Amulet štěstí",
+      "energy_drink": "Energetický nápoj",
+      "repair_kit": "Opravná sada",
+      "chest": "Truhla s pokladem",
+      "rod_wood": "Dřevěný prut",
+      "rod_copper": "Měděný prut",
+      "rod_iron": "Železný prut",
+      "rod_gold": "Zlatý prut",
+      "rod_mythril": "Mythrilový prut",
+      "bow_wood": "Dřevěný luk",
+      "bow_copper": "Měděný luk",
+      "bow_iron": "Železný luk",
+      "bow_gold": "Zlatý luk",
+      "bow_mythril": "Mithrilový luk",
+      "pickaxe_wood": "Dřevěný krumpáč",
+      "pickaxe_copper": "Měděný krumpáč",
+      "pickaxe_iron": "Železný krumpáč",
+      "pickaxe_gold": "Zlatý krumpáč",
+      "pickaxe_mythril": "Mithrilový krumpáč"
+    },
+    "activity": {
+      "fish": {
+        "title": "Rybaření",
+        "again": "Rybař znovu",
+        "caught": "Vytáhl jsi {item}!",
+        "miss": "Něco zabralo na vlasec… a uteklo.",
+        "cooldown": "Tvůj vlasec ještě schne. Rybař znovu {time}."
+      },
+      "hunt": {
+        "title": "Lov",
+        "again": "Lov znovu",
+        "caught": "Přinesl jsi {item}!",
+        "miss": "Chvíli jsi něco sledoval, ale zmizelo to mezi stromy.",
+        "cooldown": "Ještě popadáš dech. Lov znovu {time}."
+      },
+      "mine": {
+        "title": "Těžba",
+        "again": "Těž znovu",
+        "caught": "Vykopal jsi {item}!",
+        "miss": "V této štole není nic než prach.",
+        "cooldown": "Ruce potřebují odpočinek. Těž znovu {time}."
+      },
+      "junk": "Vytáhl jsi {item}. Aspoň je řeka o trochu čistší.",
+      "worth": "hodnota {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "Nový kousek ve tvé sbírce!",
+      "nextAt": "Znovu připraveno {time}",
+      "sell": "Prodat za {coins}",
+      "luckLeft": "Zbývající nabití štěstí: {count}",
+      "baitLeft": "Zbývající návnada: {count}",
+      "noTool": "Nemáš nástroj: vzácné nálezy jej vyžadují. Kup si {tool} v {shop} nebo si ho vyrob sám pomocí {craft}.",
+      "broke": "Tvůj {tool} se rozbil! Získej nový v {shop} nebo pomocí {craft}.",
+      "brokeReplaced": "Tvůj {tool} se rozbil! Vytáhl jsi svůj {next}."
+    },
+    "daily": {
+      "title": "Denní odměna",
+      "got": "Získal jsi {coins}!",
+      "streak": "Série dní: {streak} (nejlepší {best})",
+      "premium": "Zahrnutý prémiový bonus: {coins}",
+      "chest": "Sedm dní v řadě: poklad! Otevři ho pomocí {command}.",
+      "streakLost": "Vynechal jsi den, takže série začala znovu.",
+      "next": "Další denní odměna {time}",
+      "claimed": "Dnešní denní odměnu jsi už vyzvedl. Další se otevře {time}."
+    },
+    "profile": {
+      "title": "Ekonomika uživatele {name}",
+      "level": "Úroveň {level}",
+      "wallet": "Peněženka",
+      "vault": "Trezor",
+      "net": "Čisté jmění",
+      "rank": "#{rank} nejbohatší na tomto serveru",
+      "streak": "Denní série {streak} (nejlepší {best})",
+      "dailyReady": "denní odměna připravena: {command}",
+      "dailyNext": "další denní odměna {time}",
+      "season": "Sezóna: {tier} · {points} bodů",
+      "collection": "Sbírka: {found}/{total}",
+      "bot": "Boti ekonomiku nehrají.",
+      "none": "{user} zatím ekonomiku nehrál. Začni příkazem {command}."
+    },
+    "inventory": {
+      "title": "Inventář uživatele {name}",
+      "empty": "Zatím tu nic není. Zkus {fish}, {hunt} nebo {mine}.",
+      "sellBulk": "Prodat ryby a zvěř ({coins})",
+      "hint": "Použij nebo nasaď pomocí {use} · prodej pomocí {sell}. Prodej ryb a zvěře ponechá rudy, drahokamy a legendární úlovky.",
+      "group": {
+        "consumables": "Spotřební předměty",
+        "tools": "Náhradní nástroje",
+        "fish": "Ryby",
+        "hunt": "Zvěř",
+        "mine": "Rudy a drahokamy",
+        "materials": "Materiály"
+      }
+    },
+    "collection": {
+      "title": "Sbírka uživatele {name}",
+      "summary": "Nalezeno {found} z {total}",
+      "unknown": "Zatím nenalezeno"
+    },
+    "vault": {
+      "title": "Trezor",
+      "safe": "Mince v trezoru nelze ukrást. Zvyš úroveň nebo kup rozšíření v obchodě, získáš více místa.",
+      "deposit": {
+        "done": "Uložil jsi {coins} do trezoru.",
+        "empty": "Tvoje peněženka je prázdná.",
+        "full": "Tvůj trezor je plný. Zvyš úroveň nebo kup rozšíření v {command}."
+      },
+      "withdraw": {
+        "done": "Vybral jsi {coins} z trezoru.",
+        "empty": "Tvůj trezor je prázdný.",
+        "full": "Tvůj trezor je prázdný."
+      }
+    },
+    "shop": {
+      "title": "Obchod",
+      "vault": "Rozšíření trezoru",
+      "vaultInfo": "Místo pro dalších {coins} mincí v tvém trezoru. Každé další stojí víc.",
+      "toolInfo": "{emoji} Nástroj úrovně 1, {uses} použití. Lepší se vyrábějí.",
+      "footer": "Kup pomocí {buy} nebo z menu · prodej pomocí {sell} · předměty hráčů najdeš v {market}. Mince nemají peněžní hodnotu a nelze je koupit.",
+      "pick": "Kup jeden…",
+      "price": "{coins} mincí",
+      "bought": "Koupil jsi {item} za {coins}.",
+      "vaultNow": "Tvůj trezor nyní obsahuje {coins}.",
+      "funds": "To stojí {coins}; v peněžence máš {wallet}.",
+      "quantity": "Najednou můžeš koupit 1 až 50 kusů.",
+      "unknown": "Obchod tohle neprodává. Podívej se na {command}."
+    },
+    "sell": {
+      "title": "Prodáno",
+      "done": "Prodal jsi {item} za {coins}.",
+      "lots": "{count} úlovků",
+      "nothing": "Nic k prodeji – ryby ani zvěř (rudy, drahokamy a legendární úlovky se ponechávají).",
+      "unsellable": "Obchod tohle nevykupuje.",
+      "notOwned": "Nemáš žádný {item}.",
+      "allCatches": "Všechno, co jsi ulovil",
+      "allChoice": "Všechny ryby a zvěř (+{coins} mincí)"
+    },
+    "use": {
+      "title": "Použito",
+      "luck": "Štěstí ti přeje: {count} nábojů štěstí pro rybaření, lov a těžbu.",
+      "bait": "Návnada na háčku: {count} návnad pro rybaření.",
+      "energy": "Jsi připraven na cokoli: časové limity vynulovány pro {activities}.",
+      "repair": "Tvůj {tool} je jako nový ({uses} použití).",
+      "chest": "V truhle bylo {coins} a {items}!",
+      "equip": "Vybavil jsi svůj {tool}.",
+      "stored": "Tvůj {tool} se vrátil do inventáře.",
+      "recycled": "Tvůj opotřebovaný {tool} byl recyklován.",
+      "info": {
+        "luck": "10 nábojů lepších šancí na jakoukoli těžbu.",
+        "bait": "5 hodů s lepšími šancemi při rybaření.",
+        "energy": "Vynuluje časové limity rybaření, lovu a těžby.",
+        "repair": "Vrátí tvůj nejvíce opotřebovaný nástroj na plnou výdrž.",
+        "chest": "Otevře se na úlovky a mince.",
+        "none": "Nelze použít."
+      },
+      "refused": {
+        "notOwned": "Nemáš žádný {item}.",
+        "notUsable": "{item} nelze použít. Prodej to, dej na trh nebo z toho něco vyrob.",
+        "noCooldown": "Není co dobíjet: rybaření, lov i těžba jsou všechny připravené.",
+        "noTool": "Žádný z tvých vybavených nástrojů nepotřebuje opravu."
+      }
+    },
+    "craft": {
+      "title": "Výroba",
+      "intro": "Sbírej materiál pomocí /fish, /hunt a /mine a pak vyráběj pomocí {command}. ✅ = můžeš to vyrobit hned.",
+      "group": {
+        "fish": "Pruty",
+        "hunt": "Luky",
+        "mine": "Krumpáče",
+        "supplies": "Zásoby"
+      },
+      "pick": "Vyrob jeden…",
+      "costs": "Stojí {coins} mincí",
+      "done": "Vyrobil jsi {item}!",
+      "paid": "Poplatek za výrobu: {coins}",
+      "equipped": "Tvůj {item} je nyní vybavený.",
+      "missing": "Stále potřebuješ: {items}",
+      "funds": "Poplatek za výrobu je {coins}.",
+      "times": "Najednou můžeš vyrobit 1 až {max}.",
+      "unknown": "Pro tohle není žádný recept. Podívej se na {command}."
+    },
+    "quests": {
+      "title": "Úkoly",
+      "daily": "Denní",
+      "weekly": "Týdenní",
+      "resets": "nové úkoly {time}",
+      "allDone": "Splň všechny tři úkoly v sadě a získej bonusové poklady v truhlách.",
+      "premium": "Premium: odměny za úkoly +25 %.",
+      "claim": "Vyzvednout odměny ({coins})",
+      "nothing": "Zatím není co vyzvednout",
+      "claimed": "Vyzvednuto {coins} a {xp} XP.",
+      "chests": "Bonus: {count} truhla(y) s pokladem! Otevři pomocí {command}.",
+      "metric": {
+        "fish": "Chytej ryby {target}×",
+        "hunt": "Lov {target}×",
+        "mine": "Těž {target}×",
+        "craft": "Vyrob {target}×",
+        "sell": "Prodej obchodu {target} předmětů",
+        "earn": "Vydělej {target} mincí",
+        "listen": "Poslouchej s Bypassem {target} minut",
+        "request": "Vyžádej si {target} písní, které se přehrají",
+        "blackjack": "Zahraj {target} rund blackjacku",
+        "duel": "Svedi {target} kostkových soubojů"
+      }
+    },
+    "season": {
+      "title": "Sezóna {season}",
+      "ends": "Končí {time}",
+      "standing": "Ty: {tier} · {points} bodů",
+      "toNext": "{points} bodů do {tier}",
+      "top": "Dosažena nejvyšší úroveň. Legenda!",
+      "rank": "#{rank} na tomto serveru v této sezóně",
+      "unranked": "Bez umístění",
+      "how": "Body = mince získané hraním: {daily}, {quests}, {sell} a postup na vyšší level. Obchody, souboje, loupeže a blackjack se nepočítají. Odměny přijdou na konci sezóny.",
+      "last": "Minulá sezóna ({season}): {tier}, {points} bodů",
+      "ended": "Sezóna {season} skončila: dosáhl jsi úrovně {tier} a získal {coins} a {chests} truhlu(y) s pokladem.",
+      "endedNoTier": "Sezóna {season} skončila s {points} body. Příště dosáhni Bronzu a získej odměnu!",
+      "tier": {
+        "bronze": "Bronz",
+        "silver": "Stříbro",
+        "gold": "Zlato",
+        "platinum": "Platina",
+        "diamond": "Diamant",
+        "legend": "Legenda"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Krupiér",
+      "you": "Ty",
+      "soft": "měkká {total}",
+      "bet": "Sázka {coins}",
+      "doubled": "zdvojeno",
+      "hit": "Další karta",
+      "stand": "Stát",
+      "double": "Zdvojit (+{coins})",
+      "again": "Rozdat znovu ({coins})",
+      "idle": "Nečinná ruka stojí sama za sebe {time}.",
+      "won": "Vyhráváš {coins}.",
+      "lost": "Prohráváš {coins}.",
+      "pushBack": "Tvoje sázka se vrací.",
+      "void": "Tato ruka byla zrušena; žádné mince se nepohnuly.",
+      "outcome": {
+        "blackjack": "Blackjack!",
+        "win": "Vyhrál(a) jsi!",
+        "push": "Remíza.",
+        "lose": "Vyhrál krupiér.",
+        "bust": "Přes 21!",
+        "dealerBlackjack": "Krupiér má blackjack."
+      },
+      "low": "Nejmenší sázka je {coins}.",
+      "high": "Největší sázka je {coins}.",
+      "funds": "Na účtu nemáš tolik ({wallet}). Vyber mince pomocí {command}.",
+      "active": "Nejdřív dohraj svou otevřenou hru:",
+      "gone": "Ta hra už neexistuje.",
+      "notYours": "Tohle není tvoje hra. Začni vlastní pomocí {command}.",
+      "doubleFunds": "Na zdvojnásobení potřebuješ v peněžence ještě {coins}."
+    },
+    "duel": {
+      "title": "Kostkový souboj",
+      "challenge": "{user}, přijímáš? Oba hodíte dvěma kostkami; vyšší součet bere bank.",
+      "stakes": "Vklad {stake} za každého · vítěz dostane {prize} (podíl serveru {fee})",
+      "expires": "Výzva vyprší {time}.",
+      "accept": "Přijmout",
+      "decline": "Odmítnout",
+      "cancel": "Zrušit",
+      "winner": "{user} vyhrává {coins}!",
+      "ties": "{count} remíz(y), hází se znovu.",
+      "closed": {
+        "declined": "Výzva odmítnuta. Vklad {coins} byl vrácen.",
+        "cancelled": "Výzva zrušena. Vklad {coins} byl vrácen.",
+        "expired": "Nikdo včas neodpověděl. Vklad {coins} byl vrácen.",
+        "failed": "Výzvu se nepodařilo spustit."
+      },
+      "self": "Se sebou se soubojovat nemůžeš.",
+      "bot": "Boti se nesoubojují.",
+      "low": "Nejmenší vklad je {coins}.",
+      "high": "Největší vklad je {coins}.",
+      "funds": "Na účtu nemáš tolik ({wallet}). Vyber mince pomocí {command}.",
+      "acceptFunds": "Na přijetí potřebuješ v peněžence {coins} (máš {wallet}).",
+      "gone": "Ten souboj už neexistuje.",
+      "notTarget": "Odpovědět může jen vyzvaný člen.",
+      "notChallenger": "Zrušit může jen vyzyvatel."
+    },
+    "rob": {
+      "title": "Loupež",
+      "success": "Okradl(a) jsi {user} o {coins}!",
+      "caught": "{user} tě chytil(a)! Zaplatil(a) jsi pokutu {coins}.",
+      "odds": "Tvoje šance byla {chance} %",
+      "next": "další pokus {time}",
+      "vaultTip": "Svoje mince zabezpeč pomocí {command}.",
+      "cooldown": "Teď se schováváš. Znovu můžeš okrádat {time}.",
+      "targetShield": "{user} byl(a) nedávno okraden(a) a do {time} je ve střehu.",
+      "robberPoor": "Na krytí pokuty v případě odhalení potřebuješ v peněžence alespoň {coins}.",
+      "targetPoor": "{user} má v peněžence méně než {coins}. Nestojí to za to.",
+      "self": "Sám(a) sebe okrást nemůžeš.",
+      "bot": "Okrádat můžeš jen členy tohoto serveru, nikdy boty.",
+      "robberNew": "Noví hráči mohou okrádat až po prvním dni. Nejdřív si vydělej nějaké mince pomocí {command}.",
+      "targetNew": "{user} je v ekonomice nový(á) a první dva dny je chráněn(a).",
+      "gotAway": "{user} ti unikl(a) v poslední vteřině. Zkus to brzy znovu."
+    },
+    "market": {
+      "title": "Tržiště",
+      "each": "{coins} za kus",
+      "by": "od {user} · končí {time}",
+      "empty": "Zatím tu nic k prodeji není. Vlastní nabídku vytvoříš pomocí {command}.",
+      "footer": "Globální tržiště: všechny servery. Nabídka přes {list} (poplatek {fee} %) · {mine} · daň z prodeje {tax} %.",
+      "buy": "#{n} · {coins}",
+      "prev": "Předchozí",
+      "next": "Další",
+      "mineTitle": "Tvoje nabídky",
+      "openCount": "Na prodej: {count}/{max}",
+      "noneOpen": "Nic není na prodej. Předměty nabídneš pomocí {command}.",
+      "recentSales": "Nedávné prodeje",
+      "cancel": "Zrušit #{n}",
+      "listedTitle": "Nabídnuto",
+      "listed": "{item} je na tržišti za {coins}.",
+      "listedFees": "Zaplacený poplatek: {fee} · po prodeji dostaneš {proceeds} · končí {time}",
+      "boughtTitle": "Koupeno",
+      "bought": "Koupil(a) jsi {item} za {coins} od {user}.",
+      "funds": "To stojí {coins}; v peněžence máš {wallet}.",
+      "gone": "Někdo byl rychlejší, nebo nabídka skončila.",
+      "own": "Tohle je tvoje vlastní nabídka. Zruš ji ve svých nabídkách.",
+      "cannotCancel": "Tuhle nabídku už nelze zrušit.",
+      "cancelled": "Nabídka zrušena: tvůj {item} se vrátil. Poplatek za nabídku se nevrací.",
+      "refused": {
+        "unknownItem": "To není předmět.",
+        "notTradable": "{item} nelze obchodovat.",
+        "quantity": "Nabídni najednou 1 až 1 000 kusů.",
+        "notEnoughItems": "Tolik kusů {item} nemáš.",
+        "priceLow": "Je to příliš levné: {item} se prodává alespoň za {min} za kus.",
+        "priceHigh": "Je to příliš drahé: {item} se prodává nejvýše za {max} za kus.",
+        "fee": "Na poplatek za nabídku potřebuješ mince v peněžence.",
+        "tooMany": "Už máš {limit} nabídek na prodej. Zruš některou nebo počkej na prodej.",
+        "busy": "Během nabízení se něco změnilo. Zkus to znovu."
+      }
+    },
+    "roles": {
+      "title": "Obchod s rolemi",
+      "shopTitle": "Obchod s rolemi serveru {server}",
+      "cmd": {
+        "list": "Zobrazí role, které tento server prodává za mince",
+        "buy": "Koupí roli z obchodu tohoto serveru",
+        "add": "Nabídne roli k prodeji (Správa rolí)",
+        "remove": "Odebere roli z obchodu (Správa rolí)"
+      },
+      "pick": "Koupit roli…",
+      "hint": "Kup pomocí {command} nebo z nabídky. Mince utracené za role jsou navždy pryč.",
+      "empty": "Obchod s rolemi na tomto serveru je prázdný. Admini mohou přidat role pomocí {command}.",
+      "staffOnly": "Obchod s rolemi mohou měnit jen členové se oprávněním Spravovat role.",
+      "price": "Cena musí být mezi 1 a {max}.",
+      "full": "Obchod s rolemi pojme nejvýše {max} rolí.",
+      "added": "{role} je nyní v prodeji za {coins}.",
+      "updated": "{role} nyní stojí {coins}.",
+      "removed": "{role} byla odebrána z obchodu.",
+      "notListed": "{role} tu není k prodeji.",
+      "gone": "Tato role už neexistuje.",
+      "owned": "Tuto roli {role} už máš.",
+      "funds": "Tato role stojí {coins}; ve své peněžence máš {wallet}.",
+      "bought": "Koupil/a jsi roli {role} za {coins}!",
+      "addFailed": "Nemohl jsem ti přidat roli {role}, takže se ti mince vrátily. Admin by měl zkontrolovat moje oprávnění.",
+      "auditReason": "Koupeno v obchodě s rolemi",
+      "problem": {
+        "everyone": "@everyone nelze prodávat.",
+        "managed": "{role} spravuje integrace a nelze ji přidělit.",
+        "botPermission": "Pro přidělování rolí potřebuji oprávnění Spravovat role.",
+        "hierarchy": "Abych mohl přidělit roli {role}, musí být moje nejvyšší role nad ní. Přesuň mou roli výš v Nastavení serveru → Role."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Nejbohatší",
+        "unit": "{value} mincí"
+      },
+      "season": {
+        "name": "Sezónní body",
+        "unit": "{value} bodů"
+      }
+    }
+  },
+  "dj": {
+    "description": "Režim jen pro DJ, DJ role a DJové: kdo ovládá hudbu",
+    "status": {
+      "description": "Zjisti, zda je zapnutý režim jen pro DJ, a kdo jsou DJové"
+    },
+    "mode": {
+      "description": "Zapni nebo vypni režim jen pro DJ pro přeskakování, zastavení, úpravy fronty, hlasitost a efekty",
+      "optionEnabled": "Zapnuto: hudbu ovládají jen DJové. Vypnuto: ji ovládají všichni"
+    },
+    "give": {
+      "description": "Udělat z člena DJ",
+      "optionMember": "Člen, ze kterého se stane DJ"
+    },
+    "take": {
+      "description": "Přestat být členem DJ (jeho DJ role se stále počítají)",
+      "optionMember": "Člen, který přestane být DJ"
+    },
+    "role": {
+      "description": "Přidej nebo odeber DJ roli, nebo vypiš DJ role",
+      "optionAdd": "Role, jejíž členové se stanou DJ",
+      "optionRemove": "DJ role k odebrání"
+    },
+    "state": {
+      "on": "zapnuto: hudbu ovládají jen DJové",
+      "off": "vypnuto: hudbu ovládají všichni",
+      "mixed": "vlastní: některá ovládání jsou jen pro DJ (nastaveno na dashboardu)"
+    },
+    "statusTitle": "DJové na tomto serveru",
+    "modeLabel": "Režim jen pro DJ",
+    "rolesLabel": "DJ role",
+    "usersLabel": "DJové",
+    "none": "žádní",
+    "more": "a ještě {count}",
+    "adminsAlways": "Administrátoři serveru se vždy počítají jako DJové.",
+    "alsoAllowed": "I bez role DJ mohou členové: {ways}.",
+    "wayRequester": "přeskočit nebo odebrat písničky, které přidali",
+    "wayAlone": "ovládat hudbu, když jsou s Bypassem sami",
+    "wayVote": "hlasovat o přeskočení ({percentage} % posluchačů)",
+    "youAreDj": "Hudbu tu můžeš ovládat.",
+    "youAreNotDj": "Tady nejsi DJ.",
+    "howTo": "Administrátoři serveru: {mode} zapne nebo vypne režim jen pro DJ, {give} udělá z někoho DJ.",
+    "modeOn": "Režim jen pro DJ je **zapnutý**: přeskakování, zastavení, úpravy fronty, hlasitost, přetáčení, opakování, míchání a efekty teď vyžadují DJ. Přidávání písniček zůstává otevřené.",
+    "modeOff": "Režim jen pro DJ je **vypnutý**: hudbu může ovládat každý.",
+    "noDjsYet": "Zatím tu není žádný DJ. Použij {give} nebo {role}; administrátoři serveru mezitím platí jako DJové.",
+    "given": "{user} je nyní DJ.",
+    "taken": "{user} už podle jména není DJ.",
+    "roleAdded": "{role} je nyní DJ role.",
+    "roleRemoved": "{role} už není DJ role.",
+    "already": "Nic se nemění: tento stav už platí.",
+    "notDj": "Nic se nemění: tento člen není DJ.",
+    "full": "Na tomto serveru je dosažen maximální počet DJů nebo DJ rolí, které Bypass zvládne uchovat. Nejprve jeden odeber.",
+    "notBots": "Boti nemohou být DJové.",
+    "saveFailed": "Tuto změnu se nepodařilo uložit. Zkus to prosím znovu za chvíli.",
+    "logModeOn": "zapnul/a režim jen pro DJ",
+    "logModeOff": "vypnul/a režim jen pro DJ"
   }
 }

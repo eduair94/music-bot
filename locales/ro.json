@@ -108,7 +108,6 @@
     "songAccessErr": "Video restricționat pe bază de vârstă, privat sau indisponibil",
     "errorNoResults": "Niciun rezultat găsit pentru {url}",
     "errorInvalidURL": "URL invalid, te rog încearcă o căutare sau un URL de pe YouTube",
-    "optionSong": "Numele piesei sau link (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Pune-o imediat după piesa curentă",
     "optionSource": "Unde să caut când scrii un nume",
     "addedTitle": "Adăugată în coadă",
@@ -133,15 +132,29 @@
     "contextName": "Redă în canalul vocal",
     "contextNextName": "Redă următoarea",
     "contextNoQuery": "Mesajul nu are niciun link, fișier audio sau text pe care să-l pot reda.",
-    "description": "Redă o melodie sau un playlist de pe YouTube, Spotify, SoundCloud, Apple Music sau Deezer",
     "joinToPlay": "Nu ești încă într-un canal vocal. Intră într-unul în următoarele {minutes} minute și voi începe să redau muzica.",
-    "noResultsWordsHint": "Încearcă numele artistului și al piesei împreună sau lipește un link de la YouTube, Spotify, SoundCloud, Apple Music sau Deezer.",
-    "noResultsLinkHint": "Linkul ăsta poate fi privat, șters sau de pe un site pe care Bypass nu îl poate reda. Linkurile de la YouTube, Spotify, SoundCloud, Apple Music și Deezer funcționează, sau scrie numele artistului și al piesei.",
     "cantJoinHint": "Pentru a rezolva: deschide setările canalului vocal → Permisiuni, adaugă Bypass (sau rolul său) și permite Vizualizare canal, Conectare și Vorbire. Sau intră într-un alt canal vocal și încearcă din nou.",
     "queueFullRaise": "Adminii pot mări limita (până la {max} melodii) cu {command}.",
     "queueFullFounder": "Fondatorii o pot umple până la {max} melodii.",
     "queueFullPartial": "Am adăugat {added} din {total} melodii: coada este plină ({max} melodii).",
-    "queueFullPartialRest": "Am adăugat {added} melodii; restul nu a încăput: coada este plină ({max} melodii)."
+    "queueFullPartialRest": "Am adăugat {added} melodii; restul nu a încăput: coada este plină ({max} melodii).",
+    "description": "Redă o melodie, o listă sau un stream live de pe YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Numele melodiei sau linkul (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, stream radio…)",
+    "noResultsWordsHint": "Încearcă numele artistului și al melodiei împreună sau lipește un link de pe YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal sau Bandcamp.",
+    "noResultsLinkHint": "Linkul ăsta poate fi privat, șters sau de pe un site pe care Bypass nu poate reda. Linkurile de pe YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch și Mixcloud funcționează, la fel ca linkurile directe către fișiere audio, stream-uri radio și liste M3U sau PLS. Sau scrie numele artistului și al melodiei.",
+    "unknownLength": "Nu se știe cât durează, așa că nu poate fi verificat față de limita de durată a acestui server ({max}). Un administrator poate ridica sau elimina limita.",
+    "linkRefused": {
+      "offline": "Canalul {site} nu este live acum. Încearcă din nou când transmite sau redă unul dintre videoclipurile lui.",
+      "protected": "Videoclipul {site} este protejat DRM, așa că nu poate fi redat.",
+      "signIn": "Linkul {site} necesită un cont conectat (privat, doar pentru membri sau abonați), așa că Bypass nu îl poate reda.",
+      "blocked": "{site} a refuzat cererea pentru linkul respectiv. Încearcă din nou peste câteva minute.",
+      "unavailable": "Linkul {site} nu are nimic de redat pentru Bypass: poate fi privat, șters sau nu este o înregistrare.",
+      "notAudio": "Linkul duce către o pagină web, nu către audio. Lipește un link de melodie (YouTube, Spotify, SoundCloud, Bandcamp…) sau un link direct către un fișier audio ori un stream radio.",
+      "hls": "Linkul este o listă de stream video HLS, pe care Bypass nu o poate reda. Lipește un link direct către stream-ul audio sau linkul paginii.",
+      "unreachable": "Linkul nu a răspuns. Verifică dacă se deschide într-un browser și încearcă din nou.",
+      "empty": "Fișierul de listă nu conține niciun fișier audio.",
+      "tidalMix": "Mixurile Tidal sunt făcute pentru fiecare ascultător și nu pot fi citite fără un cont Tidal. Lipește în schimb un link Tidal către o piesă, un album, o listă sau un artist."
+    }
   },
   "playlist": {
     "description": "Redă o listă de redare de pe YouTube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Trece peste melodia care se redă în prezent",
     "errorNotQueue": "Nu se redă nimic ce aș putea să trec peste.",
-    "result": "<@{author}> ⏭ a trecut peste melodie"
+    "result": "<@{author}> ⏭ a trecut peste melodie",
+    "optionForce": "DJ-i și administratori: treci peste acum, fără vot, chiar și o melodie pusă pe buclă",
+    "forceNeedsDj": "Doar DJ-ii și administratorii serverului pot forța trecerea. Folosește /skip fără force ca să votezi.",
+    "forced": "<@{author}> ⏭ a trecut forțat peste melodie",
+    "loopOff": "Melodia era pusă pe buclă, așa că bucla este oprită acum."
   },
   "skipto": {
     "description": "Sari la numărul selectat din coadă",
@@ -367,8 +384,8 @@
   "Invite": "Invită",
   "about": {
     "description": "Afișează informații despre bot",
-    "embedDescription": "Un bot de muzică puternic pentru Discord, cu redare audio de înaltă calitate",
-    "footer": "Mulțumim că folosești botul!"
+    "footer": "Mulțumim că folosești botul!",
+    "embedDescription": "Un bot Discord de muzică hi-fi, cu moderare opțională, economie, tichete, jocuri și multe altele"
   },
   "support": {
     "description": "Primește linkul serverului de suport",
@@ -556,15 +573,15 @@
     "gone": "Colecția aceea nu mai există.",
     "notYours": "Meniul ăsta aparține altcuiva. Folosește /collections list ca să le vezi pe ale tale.",
     "import": {
-      "description": "Importă un playlist din Spotify, YouTube, Deezer sau Apple Music",
-      "urlOption": "Link playlist (Spotify, YouTube, Deezer, album Apple Music)",
       "nameOption": "Numele noii colecții (implicit: titlul playlistului)",
-      "invalidUrl": "Asta nu pare un link. Lipește URL-ul unui playlist din Spotify, YouTube, Deezer sau al unui album Apple Music.",
-      "failed": "Nu am putut citi playlistul. Asigură-te că e public și că linkul e din Spotify, YouTube, Deezer sau de la un album Apple Music.",
       "exists": "Ai deja o colecție numită **{name}**. Alege alt nume cu opțiunea `name`.",
       "success": "📥 Am importat **{count}** melodii din {source} în **{name}**.",
       "skipped": "{count} omise (peste limita de {max} melodii per colecție sau imposibil de redat).",
-      "spotifyCap": "Spotify oferă doar primele 100 de melodii dintr-un link de playlist."
+      "spotifyCap": "Spotify oferă doar primele 100 de melodii dintr-un link de playlist.",
+      "description": "Importă o listă de redare de pe Spotify, YouTube, Deezer, Tidal, Bandcamp sau un album Apple Music",
+      "urlOption": "Link către listă (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, album Apple Music…)",
+      "invalidUrl": "Nu pare un link. Lipește un URL de listă de pe Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp sau un album Apple Music.",
+      "failed": "Nu am putut citi lista aceea. Asigură-te că este publică și că linkul vine de pe Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp sau un album Apple Music."
     },
     "limitFounder": "Fondatorii pot salva până la {max}."
   },
@@ -607,7 +624,7 @@
     },
     "q4": {
       "question": "Ce surse de muzică sunt acceptate?",
-      "answer": "Sunt acceptate YouTube, Spotify, SoundCloud și URL-uri directe."
+      "answer": "Linkuri de pe YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (canale live, videoclipuri și clipuri) și Mixcloud, posturi de radio pe internet (/station), podcasturi (/podcast) și linkuri directe către fișiere audio, stream-uri radio și liste M3U sau PLS."
     },
     "q5": {
       "question": "Cum sar peste o piesă?",
@@ -617,7 +634,11 @@
       "question": "Cum activez modul 24/7?",
       "answer": "Modul 24/7 este o funcție premium. Folosește `/premium` pentru mai multe informații."
     },
-    "footer": "Ai nevoie de mai mult ajutor? Intră pe serverul nostru de suport cu /support"
+    "footer": "Ai nevoie de mai mult ajutor? Intră pe serverul nostru de suport cu /support",
+    "modules": {
+      "question": "Bypass face mai mult decât muzică?",
+      "answer": "Da, dacă vrei. Modulele opționale adaugă moderare, economie, ranguri și clasamente, tichete, concursuri, un starboard, numărătoare de invitații, camere vocale temporare, personaje AI și jocuri muzicale (`/game`). Administratorii le pot dezactiva cu `/settings modules` sau din dashboard."
+    }
   },
   "next": {
     "description": "Treci la următoarea piesă din coadă",
@@ -999,7 +1020,40 @@
       "title": "Ghicește melodia",
       "description": "Încearcă să ghicești melodii din istoricul tău de ascultare!"
     },
-    "footer": "Folosește comanda afișată pentru a începe un joc"
+    "footer": "Folosește comanda afișată pentru a începe un joc",
+    "commandDescription": "Joacă jocuri muzicale împreună într-o Activitate Discord: quiz, Higher or Lower, versuri",
+    "optionWhich": "Jocul cu care se deschide (poți schimba în lobby)",
+    "name": {
+      "quiz": "Quiz muzical",
+      "higherlower": "Higher or Lower",
+      "lyrics": "Termină versul"
+    },
+    "launch": {
+      "noPermission": "Ai nevoie de permisiunea Use Activities în acest canal ca să deschizi jocurile.",
+      "notEnabled": "Activitatea cu jocuri nu este activată încă.",
+      "cannotHost": "Discord nu a putut deschide Activitatea cu jocuri în acest canal. Încearcă un canal vocal sau un canal text unde Activitățile sunt permise.",
+      "meanwhile": "Între timp, joacă ghicește-melodia în voce cu {guess}.",
+      "links": "[Bypass în App Directory]({directory}) · [Serverul de suport]({support})"
+    },
+    "card": {
+      "title": "{game} · rezultate",
+      "points": "{points} pcte",
+      "correct": "{correct}/{rounds} corecte",
+      "nobody": "Nimeni nu a punctat de data aceasta.",
+      "more": "…și încă {count} în clasamentul Activității",
+      "again": "Joacă din nou cu {game}",
+      "chart": "Topul Spotify · {market}",
+      "rounds": "{rounds, plural, one {# rundă} few {# runde} other {# de runde}}",
+      "ask": {
+        "song": "Titluri de melodii",
+        "artist": "Artiști",
+        "mixed": "Melodii și artiști"
+      }
+    },
+    "board": {
+      "name": "Jocuri muzicale",
+      "unit": "{value} pcte"
+    }
   },
   "guesssong": {
     "description": "Joacă Ghicește melodia",
@@ -1236,7 +1290,8 @@
     "followButton": "Urmărește artistul",
     "restarting": "Se repornește pentru o actualizare. Muzica va continua de unde a rămas în câteva clipe.",
     "keepPlaying": "Continuă să redai",
-    "keepPlayingNothing": "Nu am găsit o melodie similară de data asta. Adaugă una cu /play și redarea automată continuă de acolo."
+    "keepPlayingNothing": "Nu am găsit o melodie similară de data asta. Adaugă una cu /play și redarea automată continuă de acolo.",
+    "pinnedIn": "Player-ul live este fixat în {channel}. Butoanele acestei copii private funcționează și ele."
   },
   "queueView": {
     "title": "Coadă",
@@ -1254,8 +1309,6 @@
   },
   "welcome": {
     "title": "Mersi că ai adăugat {bot}!",
-    "body": "Intră pe un canal vocal și scrie **/play** cu numele unei melodii sau un link de pe YouTube, Spotify, SoundCloud sau Apple Music. Butoanele de sub fiecare melodie le permit tuturor celor de pe canal să pună pauză, să sară, să repete și multe altele.",
-    "tips": "**/help** afișează toate comenzile · **/settings** setează un rol de DJ, limba și limitele · **/autoplay** continuă cu melodii similare",
     "commands": "Comenzi",
     "dashboard": "Panou de control",
     "support": "Server de suport",
@@ -1263,7 +1316,9 @@
     "voiceStatusHint": "Vrei ca melodia care rulează să apară sub numele canalului vocal? [Reautorizează-mă]({url}) ca să acorzi permisiunea Set Voice Channel Status.",
     "fleet": "Vrei muzică în mai multe canale vocale deodată? Adaugă și {bots}. Sunt gratuiți și preiau /play când Bypass e ocupat în alt canal.",
     "setup": "Configurare rapidă",
-    "guessTip": "🎮 {command} redă ghicește melodia cu toți cei din canalul tău vocal"
+    "guessTip": "🎮 {command} redă ghicește melodia cu toți cei din canalul tău vocal",
+    "body": "Intră într-un canal vocal și scrie **/play** cu numele unei melodii sau un link de pe YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp sau Twitch. Butoanele de sub fiecare melodie îi lasă pe toți din canal să pună pauză, să treacă peste, să pună pe buclă și altele. Moderarea, economia, tichetele, jocurile și multe altele vin în același bot, dacă serverul tău le vrea.",
+    "tips": "**/help** listează fiecare comandă · **/settings** setează un rol de DJ, limba, limitele și ce module sunt active · **/autoplay** ține melodiile similare pornite"
   },
   "router": {
     "guildOnly": "Această comandă funcționează doar pe un server.",
@@ -1273,11 +1328,11 @@
     "cooldown": "Mai încet! Încearcă /{name} din nou peste {time}s.",
     "missingPermissions": "Îmi lipsesc permisiuni aici: {permissions}",
     "error": "Ceva n-a mers bine. Eroarea a fost înregistrată; te rog încearcă din nou.",
-    "expired": "Aceste butoane nu mai sunt active."
+    "expired": "Aceste butoane nu mai sunt active.",
+    "moduleDisabled": "{module} este dezactivat pe acest server. Un administrator îl poate reactiva în /settings sau din dashboard."
   },
   "helpMenu": {
     "title": "{bot} — comenzi",
-    "intro": "Intră pe un canal vocal și folosește </play:{playId}> cu numele unei melodii sau un link. Alege o categorie de mai jos ca să vezi restul.",
     "pick": "Alege o categorie",
     "category": {
       "music": "Redare",
@@ -1287,7 +1342,11 @@
       "info": "Versuri și info",
       "settings": "Setări server",
       "premium": "Premium și voturi",
-      "other": "Altele"
+      "other": "Altele",
+      "community": "Comunitate și niveluri",
+      "economy": "Economie",
+      "moderation": "Moderare",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "Redare, pauză, sărire, derulare, repetare, autoplay",
@@ -1297,9 +1356,14 @@
       "info": "Versuri, melodia curentă, statistici",
       "settings": "Rol de DJ, limbă, limite, canale",
       "premium": "Avantaje Founder, recompense pentru vot",
-      "other": "Restul"
+      "other": "Restul",
+      "community": "Ranguri, tichete, concursuri, starboard, invitații, camere",
+      "economy": "Monede, pescuit, minerit, magazin, piață, jocuri",
+      "moderation": "Ban, kick, timeout, avertismente, cazuri, blocare",
+      "ai": "DJ AI, personaje și imagini"
     },
-    "links": "Linkuri"
+    "links": "Linkuri",
+    "intro": "Intră într-un canal vocal și folosește </play:{playId}> cu numele unei melodii sau cu un link. Alege o categorie de mai jos pentru tot restul, de la instrumentele de coadă până la moderare, economie și AI."
   },
   "stay247": {
     "enabledHere": "24/7 pornit: rămân în {channel} și revin după reporniri.",
@@ -1728,7 +1792,9 @@
       "embedColor": "Culoare embed",
       "footer": "Folosește /settings <opțiune> ca să schimbi setările",
       "tips": "Sfaturi",
-      "levelUps": "Nivele"
+      "levelUps": "Nivele",
+      "crossfade": "Crossfade",
+      "playerChannel": "Canal player"
     },
     "djrole": {
       "description": "Setează rolul de DJ pentru controlul muzicii",
@@ -1846,6 +1912,47 @@
       "songsPlayed": "Total melodii redate",
       "playtime": "Timp total de redare",
       "playtimeValue": "{hours}h {minutes}m"
+    },
+    "modules": {
+      "description": "Activează sau dezactivează modulele (economie, moderare, tichete…)",
+      "prompt": "Alege modulele folosite de acest server. Cele nebifate sunt dezactivate pentru toată lumea; muzica rămâne mereu activă.",
+      "placeholder": "Module active",
+      "saved": "✅ Salvat.",
+      "none": "Nu există încă module opționale."
+    },
+    "commands": {
+      "description": "Dezactivează comenzi individuale pentru membri (sau toate)",
+      "optionDisable": "Comanda de dezactivat",
+      "optionEnable": "Comanda de reactivat",
+      "optionEverything": "Dezactivează sau reactivează toate comenzile",
+      "noneOff": "Nicio comandă nu este dezactivată pe acest server.",
+      "status": "{count} comenzi sunt dezactivate pentru membrii fără permisiunea Manage Server: {list}",
+      "protected": "{command} nu poate fi dezactivată: este necesară pentru a modifica setările sau pentru a primi ajutor.",
+      "unknown": "Nu există comanda {command}.",
+      "alreadyOff": "{command} este deja dezactivată.",
+      "alreadyOn": "{command} nu este dezactivată.",
+      "disabled": "{command} este acum dezactivată pentru membrii fără Manage Server. Reactiveaz-o cu {settings}.",
+      "enabled": "{command} este din nou activă.",
+      "disabledAll": "Am dezactivat {count} comenzi pentru membrii fără Manage Server. /settings și /help rămân active. Anulează cu {settings}.",
+      "enabledAll": "Am reactivat {count} comenzi."
+    },
+    "crossfade": {
+      "description": "Estompează melodiile la intrare și ieșire, ca una să se topească în următoarea (0 = oprit)",
+      "optionSeconds": "Secunde de estompare la începutul și sfârșitul fiecărei melodii (0-12, 0 = oprit)",
+      "seconds": "{value} s",
+      "hint": "Fiecare melodie se estompează la intrare în primele secunde și la ieșire în ultimele. Setează-l cu opțiunea de secunde; 0 îl dezactivează.",
+      "set": "Crossfade setat la **{value} s**: de la următoarea melodie, melodiile se estompează la intrare și ieșire.",
+      "off": "Crossfade este **dezactivat**: melodiile pornesc și se termină la volum maxim."
+    },
+    "player": {
+      "description": "Fixează playerul cu butoanele lui pe un singur canal, actualizat pentru fiecare melodie",
+      "optionChannel": "Canalul în care stă playerul",
+      "optionOff": "Dezfixează: playerul urmează canalul din care a fost pornită muzica",
+      "followsSession": "urmează canalul din care a fost pornită muzica",
+      "hint": "Alege un canal cu opțiunea channel ca să fixezi playerul acolo, sau folosește off ca să-l dezfixezi.",
+      "pinned": "Playerul stă acum în {channel}: este postat acolo pentru fiecare sesiune și actualizat pe loc pentru fiecare melodie.",
+      "unpinned": "Playerul nu mai este fixat: urmează canalul din care a fost pornită muzica.",
+      "cannotPost": "Nu pot posta în {channel}. Dă-mi permisiunile Vezi canalul și Trimite mesaje acolo, apoi încearcă din nou."
     }
   },
   "stats": {
@@ -2203,9 +2310,6 @@
     "delete": {
       "description": "Șterge un playlist de server (DJ)"
     },
-    "import": {
-      "description": "Importă un playlist Spotify, YouTube, Deezer sau Apple Music ca playlist de server (DJ)"
-    },
     "copy": {
       "description": "Copiază un playlist de server în colecțiile tale",
       "asOption": "Numele copiei tale (implicit: același nume)"
@@ -2217,7 +2321,10 @@
       "import": "a importat playlistul de server {name}"
     },
     "limitReachedMax": "Acest server a atins numărul maxim de playlisturi ({max}). Șterge mai întâi unul.",
-    "limitReachedFree": "Acest server are {count} playlisturi; membrii fără Founder pot crea până la {max}."
+    "limitReachedFree": "Acest server are {count} playlisturi; membrii fără Founder pot crea până la {max}.",
+    "import": {
+      "description": "Importă o playlist de pe Spotify, YouTube, Deezer, Tidal sau Apple Music ca playlist a serverului (DJ-i)"
+    }
   },
   "library": {
     "description": "Playlisturile tale de pe Spotify și YouTube și melodiile apreciate",
@@ -2643,7 +2750,6 @@
     "offNoPermission": "Doar membrii cu permisiunea Gestionează serverul pot dezactiva sfaturile."
   },
   "lastfm": {
-    "description": "Trimite melodiile pe care le asculți cu Bypass către Last.fm-ul tău",
     "link": {
       "description": "Conectează-ți contul Last.fm pe site-ul Bypass"
     },
@@ -2671,7 +2777,33 @@
     "scrobblingOn": "Scrobble-urile sunt **pornite** pentru **{name}**.",
     "scrobblingOff": "Scrobble-urile sunt **pe pauză** pentru **{name}**. Contul rămâne conectat; le poți porni oricând.",
     "brokenNotice": "Last.fm a încetat să accepte Bypass pentru contul tău, deci melodiile tale nu mai sunt trimise ca scrobble. Folosește /lastfm link ca să îl conectezi din nou.",
-    "error": "Nu am putut contacta acum conexiunea ta Last.fm. Încearcă din nou peste puțin timp."
+    "error": "Nu am putut contacta acum conexiunea ta Last.fm. Încearcă din nou peste puțin timp.",
+    "description": "Trimite melodiile pe care le asculți cu Bypass către Last.fm sau ListenBrainz",
+    "notSetUp": "Scrobblingul Last.fm nu este configurat încă pe acest bot. ListenBrainz funcționează acum: conectează-l cu {command}.",
+    "listenbrainz": {
+      "description": "Trimite melodiile către ListenBrainz cu tokenul tău de utilizator",
+      "link": {
+        "description": "Conectează ListenBrainz cu tokenul de utilizator din setările tale ListenBrainz"
+      },
+      "unlink": {
+        "description": "Deconectează ListenBrainz și șterge tokenul tău"
+      },
+      "status": {
+        "description": "Vezi ce cont ListenBrainz este conectat"
+      },
+      "tokenOption": "Tokenul tău de utilizator de pe listenbrainz.org/settings (doar Bypass îl vede)",
+      "tokenButton": "Setările ListenBrainz",
+      "badToken": "Asta nu arată a un token de utilizator ListenBrainz. Copiază tokenul afișat pe pagina ta de setări ListenBrainz (36 de caractere).",
+      "invalidToken": "ListenBrainz nu a acceptat tokenul. Copiază-l din nou din pagina ta de setări ListenBrainz; dacă l-ai resetat, folosește-l pe cel nou.",
+      "linked": "Conectat la **[{name}]({url})**. Melodiile pe care le asculți cu Bypass merg acum în ListenBrainz-ul tău.",
+      "notLinked": "Contul tău ListenBrainz nu este conectat. Folosește {command} cu tokenul de utilizator din setările tale ListenBrainz.",
+      "unlinked": "Deconectat de la **{name}**. Bypass ți-a șters tokenul și a oprit trimiterea ascultărilor. Poți reseta și tokenul pe ListenBrainz.",
+      "statusOn": "Conectat la **[{name}]({url})** · trimite ascultările tale",
+      "statusBroken": "ListenBrainz nu mai acceptă tokenul pentru **{name}** (a fost resetat). Conectează-te din nou cu {command} și tokenul nou.",
+      "rules": "Cât timp ești în canalul vocal cu Bypass și nu ești ensurzit, melodia apare ca fiind redată acum pe ListenBrainz și este trimisă după ce s-a redat jumătate din ea sau 4 minute. Melodiile sub 30 de secunde și transmisiunile live nu sunt trimise niciodată.",
+      "brokenNotice": "ListenBrainz nu mai acceptă tokenul tău (a fost resetat), deci ascultările nu se mai trimit. Folosește /lastfm listenbrainz link cu tokenul tău nou.",
+      "error": "Nu am putut ajunge la ListenBrainz sau la conexiunea ta acum. Încearcă din nou în câteva momente."
+    }
   },
   "follow": {
     "description": "Ascultă împreună: Bypass redă ce redai tu pe Spotify, în canalul tău vocal",
@@ -2822,7 +2954,6 @@
   },
   "stations": {
     "description": "Redă un post de radio pe internet",
-    "optionName": "Numele postului sau alege unul din listă",
     "optionCountry": "Doar posturi din această țară",
     "optionGenre": "Doar posturi de acest gen (jazz, rock, știri...)",
     "author": "Radio pe internet",
@@ -2830,7 +2961,10 @@
     "noResultsHint": "Încearcă alt nume sau lasă necompletată țara sau genul. Sunt afișate doar posturile cu un flux securizat (https) care funcționează astăzi.",
     "searchFor": "Caută „{text}”",
     "filterChoice": "{name} · {count} posturi",
-    "picked": "postul pe care l-ai ales"
+    "picked": "postul pe care l-ai ales",
+    "optionName": "Numele postului, sau alege unul din listă. Lasă gol pentru un post aleatoriu",
+    "optionState": "Doar posturi din acest stat sau regiune (unele trec și orașul)",
+    "random": "un post aleatoriu"
   },
   "podcasts": {
     "description": "Redă un episod de podcast",
@@ -2914,5 +3048,1467 @@
       "empty": "Nimeni de pe acest server nu are încă XP de ascultare. Pornește o melodie cu /play și ascultă într-un canal vocal.",
       "footer": "XP-ul se obține din minutele ascultate într-un canal vocal cu Bypass."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Moderare",
+      "description": "Ban, kick, timeout și avertismente cu cazuri numerotate, jurnal de moderare, escaladare a avertismentelor și blocare în caz de raid"
+    },
+    "community": {
+      "name": "Comunitate",
+      "description": "Grade pe server, clasamente, statistici ale serverului și potrivirea gusturilor muzicale"
+    },
+    "giveaways": {
+      "name": "Giveaway-uri",
+      "description": "Organizează giveaway-uri la care membrii participă cu un buton; câștigătorii sunt aleși corect când se termină."
+    },
+    "tickets": {
+      "name": "Tichete",
+      "description": "Membrii deschid tichete private dintr-un panou; staff-ul le revendică, închide și redeschide, cu un jurnal al celor făcute de fiecare."
+    },
+    "starboard": {
+      "name": "Starboard",
+      "description": "Repostează cele mai bune mesaje ale serverului, alese de membri cu o reacție cu stea."
+    },
+    "invites": {
+      "name": "Invitații",
+      "description": "Numără de câte ori au fost folosite linkurile de invitație ale fiecărui membru, cu un clasament pe server."
+    },
+    "rooms": {
+      "name": "Camere temporare",
+      "description": "Intră ca să creezi: membrii primesc propria cameră vocală, ștearsă când se golește."
+    },
+    "characters": {
+      "name": "Personaje AI",
+      "description": "Vorbește cu personaje AI cu /talk, creează-ți propriul cu /character, generează imagini și idei de melodii cu /imagine"
+    },
+    "economy": {
+      "name": "Economie",
+      "description": "Monede, pescuit, vânătoare, minerit, crafting, misiuni, sezoane, blackjack, dueluri, o piață globală și un magazin de roluri."
+    },
+    "games": {
+      "name": "Jocuri",
+      "description": "Quiz muzical, Higher or Lower și Finish the lyric într-o Activitate Discord, cu carduri de rezultate și un clasament pe server"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Dă ban unui membru, definitiv sau pentru o perioadă",
+      "optionUser": "Cine să fie banat (funcționează și pentru cei care au plecat deja)",
+      "optionReason": "Motivul (apare în jurnalul de moderare și în jurnalul de audit)",
+      "optionDeleteMessages": "Șterge și mesajele lor recente",
+      "optionDuration": "Ban temporar, ex. 1d sau 7d (lasă gol pentru ban definitiv)",
+      "delete": {
+        "none": "Nu șterge nimic",
+        "hour": "Ultima oră",
+        "sixHours": "Ultimele 6 ore",
+        "twelveHours": "Ultimele 12 ore",
+        "day": "Ultimele 24 de ore",
+        "threeDays": "Ultimele 3 zile",
+        "week": "Ultimele 7 zile"
+      }
+    },
+    "kick": {
+      "description": "Scoate un membru de pe server (poate intra din nou cu o invitație)",
+      "optionUser": "Cine să fie dat afară",
+      "optionReason": "Motivul (apare în jurnalul de moderare și în jurnalul de audit)"
+    },
+    "timeout": {
+      "description": "Pune un membru la timeout: nu poate scrie, reacționa sau intra în voce o perioadă",
+      "optionUser": "Cui să i se pună timeout",
+      "optionDuration": "Cât timp, ex. 10m, 2h sau 1d (până la 28 de zile)",
+      "optionReason": "Motivul (apare în jurnalul de moderare și în jurnalul de audit)"
+    },
+    "warn": {
+      "description": "Avertizează un membru; avertismentele se adună și pot declanșa automat un timeout sau o eliminare",
+      "optionUser": "Cui să i se dea avertisment",
+      "optionReason": "Motivul (membrul îl vede)"
+    },
+    "mod": {
+      "description": "Moderare: unban, scoaterea timeout-urilor, notițe, cazuri, blocare și setări",
+      "unban": {
+        "description": "Ridică un ban",
+        "optionUser": "Utilizatorul banat (scrie un nume sau lipește ID-ul lui)",
+        "optionReason": "Motivul"
+      },
+      "untimeout": {
+        "description": "Încheie mai devreme timeout-ul unui membru",
+        "optionUser": "Cui să i se scoată timeout-ul",
+        "optionReason": "Motivul"
+      },
+      "note": {
+        "description": "Adaugă o notiță privată despre un membru, o văd doar moderatorii",
+        "optionUser": "Membrul la care se referă notița",
+        "optionText": "Notița"
+      },
+      "cases": {
+        "description": "Fiecare caz al unui membru sau ultimele cazuri din server",
+        "optionUser": "Ale cui cazuri (lasă gol pentru tot serverul)"
+      },
+      "case": {
+        "description": "Afișează un caz, schimbă motivul sau anulează un avertisment",
+        "optionNumber": "Numărul cazului",
+        "optionReason": "Un motiv nou pentru caz",
+        "optionVoid": "Anulează avertismentul ca să nu mai conteze la escaladare"
+      },
+      "lockdown": {
+        "description": "Pune pe pauză invitațiile și mesajele private în timpul unui raid, până la 24 de ore",
+        "optionState": "Pornește sau oprește blocarea",
+        "optionDuration": "Cât timp, de ex. 30m sau 6h (implicit 1h, maximum 24h)",
+        "optionPause": "Ce să oprești (implicit ambele)",
+        "optionReason": "Motivul",
+        "state": {
+          "on": "Pornit",
+          "off": "Oprit"
+        },
+        "pause": {
+          "both": "Invitații și mesajele private",
+          "invites": "Doar invitațiile",
+          "dms": "Doar mesajele private"
+        }
+      },
+      "config": {
+        "description": "Setări de moderare: jurnal de moderare, mesaje private către membri, escaladarea avertismentelor",
+        "optionLogChannel": "Canalul unde este postată fiecare acțiune de moderare",
+        "optionLogOff": "Oprește postarea în jurnalul de moderare",
+        "optionDm": "Trimite mesaj privat membrilor când sunt banați, expulzați, puși în timeout sau avertizați",
+        "optionEscalation": "Reguli precum „3 timeout 1h, 5 kick”, sau „off”, sau „default”"
+      }
+    },
+    "action": {
+      "ban": "Ban",
+      "unban": "Deban",
+      "kick": "Expulzare",
+      "timeout": "Timeout",
+      "untimeout": "Timeout eliminat",
+      "warn": "Avertisment",
+      "note": "Notă",
+      "lockdown": "Blocare",
+      "unlock": "Blocare ridicată"
+    },
+    "permission": {
+      "BanMembers": "Banare membri",
+      "KickMembers": "Expulzare membri",
+      "ModerateMembers": "Timeout membri",
+      "ManageGuild": "Gestionare server",
+      "ViewChannel": "Vizualizare canal",
+      "SendMessages": "Trimitere mesaje",
+      "SendMessagesInThreads": "Trimitere mesaje în thread-uri"
+    },
+    "card": {
+      "title": "{action} · Cazul #{number}",
+      "member": "Membru",
+      "moderator": "Moderator",
+      "automatic": "automat",
+      "reason": "Motiv",
+      "noReason": "Niciun motiv specificat",
+      "duration": "Durată",
+      "ends": "se termină {when}",
+      "permanent": "Permanent",
+      "paused": "Pus pe pauză",
+      "cause": "Declanșat de cazul #{number}",
+      "voided": "Anulat: nu mai contează pentru escaladare",
+      "edited": "Motiv modificat de {user}"
+    },
+    "refuse": {
+      "needPermission": "Ai nevoie de permisiunea **{permission}** pentru asta.",
+      "self": "Nu poți folosi asta asupra ta.",
+      "owner": "Proprietarul serverului nu poate fi moderat.",
+      "bot": "Nu pot folosi asta asupra mea.",
+      "moderatorRank": "Rolul cel mai înalt al lui {user} este egal sau mai sus decât al tău, deci nu îl poți modera.",
+      "botRank": "Rolul cel mai înalt al lui {user} este egal sau mai sus decât al meu. Mută rolul meu deasupra lor în Setările serverului → Roluri.",
+      "administrator": "{user} este administrator, iar Discord nu pune niciodată în timeout administratorii.",
+      "notMember": "{user} nu se află pe acest server.",
+      "notBanned": "{user} nu este banat aici.",
+      "alreadyBanned": "{user} este deja banat. Debanează-l mai întâi cu {command} ca să-l poți bana din nou cu alți termeni.",
+      "notTimedOut": "{user} nu este pus în timeout.",
+      "durationInvalid": "„{input}” nu este o durată. Încearcă 10m, 2h, 1d sau 1d 12h.",
+      "durationTooShort": "Este prea scurt: minimum 10 secunde.",
+      "durationTooLong": "Este prea lung: maximum {max}.",
+      "noUser": "Alege un utilizator din listă sau lipește ID-ul lui.",
+      "caseNotFound": "Nu există cazul #{number} pe acest server.",
+      "voidOnlyWarnings": "Doar avertismentele pot fi anulate (cazul #{number} este un {action}).",
+      "alreadyVoided": "Cazul #{number} este deja anulat.",
+      "logChannelPermissions": "Nu pot posta în {channel}: îmi lipsesc {permissions}.",
+      "logChannelType": "Alege un canal de text pentru jurnalul de moderare.",
+      "nothingToLift": "Momentan nu este nimic pus pe pauză.",
+      "failed": "Discord a refuzat: {error}",
+      "unavailable": "Înregistrările de moderare nu sunt disponibile momentan. Încearcă din nou peste un minut."
+    },
+    "dm": {
+      "ban": "Ai fost banat de pe **{server}**.",
+      "tempBan": "Ai fost banat de pe **{server}** până la {until}.",
+      "kick": "Ai fost expulzat de pe **{server}**.",
+      "timeout": "Ai fost pus în timeout pe **{server}** până la {until}.",
+      "warn": "Ai primit un avertisment pe **{server}**.",
+      "reason": "Motiv: {reason}",
+      "warnings": "Avertismente active: {count}"
+    },
+    "result": {
+      "dmFailed": "Nu i-am putut trimite mesaj privat (mesajele private sunt închise).",
+      "logFailed": "Nu am putut posta asta în jurnalul de moderare: {problem}",
+      "notRecorded": "Gata, dar cazul nu a putut fi salvat. Acțiunea în sine a reușit.",
+      "warnings": "Avertismente active: **{count}**",
+      "escalated": "S-au atins {count} avertismente: a fost aplicat automat {action} (cazul #{number}).",
+      "escalationFailed": "S-au atins {count} avertismente, dar {action} automat a eșuat: {problem}",
+      "escalationReason": "S-au atins {count} avertismente (regulă de escaladare)",
+      "tempBanEnded": "Banarea temporară s-a încheiat (cazul #{number})",
+      "tempBanUnbanFailed": "Nu am putut ridica banarea temporară a lui {user} (cazul #{number}): {error}"
+    },
+    "cases": {
+      "title": "Cazuri · {user}",
+      "titleServer": "Ultimele cazuri de pe acest server",
+      "empty": "Încă nu există cazuri.",
+      "emptyUser": "{user} are un cazier curat.",
+      "summary": "Avertismente {warn} · Timeout-uri {timeout} · Expulzări {kick} · Banări {ban} · Note {note}",
+      "by": "de {user}",
+      "page": "Pagina {page} din {pages} · {total} cazuri",
+      "previous": "Anterior",
+      "next": "Următor"
+    },
+    "case": {
+      "updated": "Cazul #{number} a fost actualizat.",
+      "voided": "Cazul #{number} a fost anulat: nu mai contează la escaladare."
+    },
+    "lockdown": {
+      "on": "{what} suspendate până la {until}.",
+      "off": "{what} sunt din nou deschise.",
+      "what": {
+        "both": "Invitațiile și mesajele private",
+        "invites": "Invitațiile",
+        "dms": "Mesajele private"
+      },
+      "explain": "Cât timp este activă această măsură, membrii noi nu se pot alătura cu o invitație, iar membrii nu își pot scrie mesaje private decât dacă sunt prieteni. Discord o ridică singur la final."
+    },
+    "config": {
+      "title": "Setări de moderare",
+      "logChannel": "Jurnal de moderare",
+      "noLog": "Dezactivat",
+      "dm": "Trimite mesaje private membrilor",
+      "on": "Activat",
+      "off": "Dezactivat",
+      "escalation": "Escaladarea avertismentelor",
+      "escalationOff": "Dezactivată",
+      "defaultRules": "implicite",
+      "rule": "{warnings} avertismente → {action}",
+      "ruleFor": "{warnings} avertismente → {action} timp de {duration}",
+      "saved": "Setările au fost salvate.",
+      "help": "Schimbă-le cu {command}. Regulile de escaladare arată așa: \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" nu este o regulă. Scrie regulile astfel: \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": numărul de avertismente trebuie să fie între 1 și 50.",
+        "action": "\"{entry}\": acțiunea trebuie să fie timeout, kick sau ban.",
+        "duration": "\"{entry}\": un timeout are nevoie de o durată de până la 28d, durata unui ban este opțională (până la 365d), iar un kick nu are durată.",
+        "duplicate": "\"{entry}\": două reguli pentru același număr de avertismente.",
+        "tooMany": "Cel mult 10 reguli."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Statisticile comunității nu sunt disponibile momentan. Încearcă din nou peste un minut.",
+    "rank": {
+      "description": "Nivelul tău de ascultare și locul tău pe acest server, sub formă de card",
+      "optionMember": "Al cui clasament să fie afișat (implicit: al tău)",
+      "bot": "Boții nu au clasament.",
+      "presents": "{server} prezintă",
+      "lineup": "Lineup aici · ultimele {days} zile",
+      "lineupEmpty": "Ascultă cu Bypass într-un canal vocal de aici și artiștii tăi preferați de pe acest server vor apărea pe afiș.",
+      "statRank": "Clasament pe server",
+      "statHours": "Ore aici",
+      "statDays": "Zile active",
+      "position": "{user} este pe locul **#{rank}** din {total} ascultători de pe acest server.",
+      "unranked": "Încă nu ești în clasament aici: câștigi XP pentru fiecare minut în care asculți cu Bypass într-un canal vocal de pe acest server.",
+      "unrankedOther": "{user} nu are încă XP de ascultare pe acest server.",
+      "more": "Nivelul și XP-ul de aici contează doar ascultarea de pe acest server. Pe toate serverele: {profile} · Toți de aici: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Clasamente ale serverului: XP de ascultare, puncte la ghicitul melodiei, statistici ale serverului și altele",
+      "optionBoard": "Ce clasament (implicit: ascultare)",
+      "optionPage": "Pagina de deschis",
+      "title": "{board} · {server}",
+      "empty": "Încă nu e nimeni în acest clasament.",
+      "pastEnd": "Nimeni atât de jos în clasament.",
+      "you": "Tu: **#{rank}** · {value}",
+      "youNone": "Încă nu ești în acest clasament.",
+      "page": "Pagina {page}",
+      "prev": "Înapoi",
+      "next": "Înainte",
+      "pick": "Schimbă clasamentul",
+      "unknownBoard": "Nu există clasamentul \"{board}\". Alege unul dintre acestea:"
+    },
+    "board": {
+      "listening": {
+        "name": "Ascultare",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Ghicește melodia",
+        "unit": "{value} pct"
+      }
+    },
+    "server": {
+      "name": "Statistici server · ultimele {days} zile",
+      "title": "{server} · ultimele {days} zile",
+      "summary": "🎧 **{hours} h** ascultate · 👥 **{listeners}** ascultători · ▶️ **{plays}** melodii redate · 📅 activ **{active}** din {days} zile",
+      "summaryPlays": "▶️ **{plays}** melodii redate",
+      "noListening": "Orele, ascultătorii și orele de vârf apar după ce oamenii ascultă cu Bypass într-un canal vocal de aici.",
+      "listeners": "Cei mai activi ascultători",
+      "songs": "Cele mai populare melodii",
+      "artists": "Cei mai ascultați artiști",
+      "busiest": "Cele mai aglomerate",
+      "busiestDay": "Zi: {day} · {hours} h",
+      "busiestHour": "Oră: în jur de {time} (ora ta)",
+      "channels": "Canale vocale",
+      "hours": "{hours} h",
+      "plays": "{plays}×",
+      "empty": "Nimic redat aici în ultimele {days} zile. Pornește o melodie cu /play.",
+      "footer": "Orele, ascultătorii și canalele numără minutele petrecute într-un canal vocal cu Bypass; melodiile și artiștii provin din istoricul redărilor."
+    },
+    "match": {
+      "description": "Cât de asemănător este gustul tău muzical cu cel al altui membru, pe baza ascultării de pe acest server",
+      "optionMember": "Cu cine să te compari",
+      "bot": "Boții nu au gust muzical de comparat.",
+      "self": "Alege pe altcineva: te-ai potrivi cu tine în proporție de 100%.",
+      "score": "{score}% potrivire",
+      "breakdown": "Artiști comuni: **{artists}%** din ascultarea ta · Genuri comune: **{genres}%**",
+      "breakdownArtists": "Artiști comuni: **{artists}%** din ascultarea ta",
+      "sharedArtists": "Artiști pe care îi ascultați amândoi",
+      "sharedGenres": "Genuri comune",
+      "sharedSongs": "Melodii cerute de amândoi",
+      "noShared": "Încă nu există niciun artist comun.",
+      "notEnough": "Nu este suficientă ascultare pe acest server în ultimele {days} zile pentru a face comparația. Ascultați împreună cu Bypass într-un canal vocal și încearcă din nou.",
+      "shortMember": "{user} mai are nevoie de aproximativ {minutes} de minute",
+      "footer": "Din ultimele {days} zile de pe acest server: minutele ascultate per artist plus melodiile cerute de fiecare. Scorul = media suprapunerii artiștilor și a genurilor.",
+      "verdict": {
+        "none": "Planete diferite. Schimbați o listă de redare și vedeți ce se întâmplă.",
+        "low": "Câteva puncte comune. Contrastele fac cele mai bune cozi.",
+        "some": "Ceva în comun: destul cât să împărțiți boxa într-o călătorie cu mașina.",
+        "good": "Potrivire solidă: ați putea împărți coada fără ceartă.",
+        "great": "Potrivire excelentă: voi doi ar trebui să organizați următoarea ascultare comună.",
+        "twins": "Gemeni muzicali. Sigur nu sunteți același cont?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Organizează giveaway-uri: membrii intră cu un buton, iar câștigătorii sunt aleși corect",
+    "startDescription": "Pornește un giveaway cu un premiu, o durată și reguli opționale de participare",
+    "endDescription": "Încheie acum un giveaway în desfășurare și alege câștigătorii",
+    "rerollDescription": "Alege noi câștigători pentru un giveaway încheiat",
+    "deleteDescription": "Șterge un giveaway și cardul lui",
+    "listDescription": "Afișează giveaway-urile care rulează pe acest server",
+    "option": {
+      "prize": "Ce primesc câștigătorii",
+      "duration": "Cât durează: 30m, 2h, 1d, 1d12h (de la 1 minut la 30 de zile)",
+      "winners": "Câți câștigători să fie aleși (implicit 1)",
+      "channel": "Unde să fie postat (implicit: acest canal)",
+      "requiredRole": "Doar membrii cu acest rol pot participa",
+      "accountAge": "Vechimea minimă a contului Discord pentru participare, în zile",
+      "boosterEntries": "Intrări suplimentare pentru boosterii serverului",
+      "giveaway": "Giveaway-ul (alege unul sau lipește linkul mesajului său)",
+      "rerollWinners": "Câți câștigători noi să fie aleși (implicit 1)"
+    },
+    "badDuration": "Nu am putut citi **{input}** ca durată. Încearcă 30m, 2h, 1d sau 1d12h (de la 1 minut la 30 de zile).",
+    "badChannel": "Alege un canal text pentru giveaway.",
+    "postFailed": "Nu am putut posta giveaway-ul acolo. Verifică dacă pot vedea canalul și trimite mesaje în el.",
+    "started": "Giveaway-ul pentru {prize} a început: {channel}. Se termină {time}.",
+    "notFound": "Nu am găsit acel giveaway pe acest server.",
+    "alreadyEnded": "Acest giveaway s-a încheiat deja.",
+    "stillRunning": "Acest giveaway încă rulează. Încheie-l mai întâi cu {command}.",
+    "endedNow": "Am încheiat giveaway-ul pentru {prize} și am ales câștigătorii.",
+    "rerolledNow": "Am tras din nou pentru {prize}. Noii câștigători sunt anunțați sub card.",
+    "deleted": "Am șters giveaway-ul pentru {prize}.",
+    "card": {
+      "ends": "Se termină {relative} ({date})",
+      "ended": "S-a încheiat {relative}",
+      "host": "Organizat de {user}",
+      "winnerCount": "Câștigători: {count}",
+      "entrants": "Participanți: {count}",
+      "requirements": "Pentru a participa",
+      "requiredRole": "Ai rolul {role}",
+      "accountAge": "Contul Discord are cel puțin {days} zile",
+      "boosterBonus": "Boosterii serverului primesc {bonus} intrări extra",
+      "winners": "Câștigători: {users}",
+      "rerolled": "Re-extras: {users}",
+      "noWinners": "Niciun participant valid, deci nu există câștigător.",
+      "enter": "Participă",
+      "leave": "Renunță"
+    },
+    "announce": {
+      "winners": "Felicitări {users}! Ai câștigat {prize}.",
+      "rerolled": "Extragere nouă pentru {prize}: felicitări {users}!",
+      "noWinners": "Nimeni nu a putut câștiga {prize}: nu au existat participanți valizi.",
+      "noneLeft": "Nu mai este nimeni de extras pentru {prize}: toți participanții valizi au câștigat deja."
+    },
+    "enter": {
+      "joined": "Ești înscris. Mult noroc!",
+      "joinedBonus": "Ești înscris cu {entries} intrări, datorită boost-ului tău pentru server. Mult noroc!",
+      "already": "Ești deja înscris la acest giveaway.",
+      "left": "Ai renunțat la giveaway.",
+      "notIn": "Nu erai înscris la acest giveaway.",
+      "over": "Acest giveaway s-a încheiat.",
+      "bot": "Boții nu pot participa la giveaway-uri.",
+      "needsRole": "Ai nevoie de rolul {role} ca să participi la acest giveaway.",
+      "accountTooNew": "Contul tău Discord trebuie să aibă cel puțin {days} zile ca să participi (al tău are {age} zile)."
+    },
+    "list": {
+      "title": "Giveaway-uri în desfășurare",
+      "empty": "Niciun giveaway nu rulează pe acest server. Pornește unul cu {command}.",
+      "row": "Se termină {time} · Participanți: {count} · Câștigători: {winners}"
+    },
+    "autocomplete": {
+      "running": "se termină în {time}",
+      "ended": "încheiat"
+    }
+  },
+  "tickets": {
+    "description": "Deschide un tichet privat cu staff-ul sau gestionează tichetul din acest canal",
+    "openDescription": "Deschide un tichet privat cu staff-ul serverului",
+    "closeDescription": "Închide tichetul din acest canal",
+    "reopenDescription": "Redeschide tichetul închis din acest canal (staff)",
+    "claimDescription": "Preia responsabilitatea tichetului din acest canal (staff)",
+    "addDescription": "Adaugă un membru la tichetul din acest canal (staff)",
+    "removeDescription": "Scoate un membru din tichetul din acest canal (staff)",
+    "renameDescription": "Redenumește tichetul din acest canal (staff)",
+    "setupDescription": "Configurează tichetele: rolul staff-ului, canalul de jurnal, thread-uri sau canale, limita de deschidere",
+    "panelDescription": "Postează panoul din care membrii deschid tichete",
+    "reasonDescription": "Adaugă sau elimină un motiv pe care membrii îl aleg la deschiderea unui tichet",
+    "option": {
+      "reason": "Despre ce este",
+      "closeReason": "De ce este închis (afișat în tichet și în jurnal)",
+      "addMember": "Cine să fie adăugat",
+      "removeMember": "Cine să fie scos",
+      "name": "Noul nume",
+      "staffRole": "Rolul care se ocupă de tichete",
+      "logChannel": "Unde să ținem evidența tichetelor deschise, preluate și închise",
+      "mode": "Thread-uri private sub panou (implicit) sau canale private",
+      "category": "Mod canal: categoria în care merg canalele tichetelor",
+      "maxOpen": "Câte tichete deschise poate avea un membru simultan (implicit 1)",
+      "panelChannel": "Unde să postezi panoul",
+      "panelTitle": "Titlul panoului",
+      "panelMessage": "Textul panoului",
+      "reasonAction": "Adaugă sau elimină",
+      "reasonLabel": "Numele motivului, așa cum îl văd membrii",
+      "reasonDescription": "O linie scurtă sub el în meniu"
+    },
+    "mode": {
+      "thread": "Thread-uri private",
+      "channel": "Canale private"
+    },
+    "reasonAction": {
+      "add": "Adaugă",
+      "remove": "Elimină"
+    },
+    "managersOnly": "Doar membrii cu permisiunea Gestionează serverul pot configura tichetele.",
+    "notSetUp": "Tichetele nu sunt configurate pe acest server încă. Un manager al serverului le poate configura cu {command}.",
+    "noPanel": "Tichetele se deschid ca fire sub panou, iar panoul nu există încă. Un manager al serverului poate posta unul cu {command}.",
+    "panelNeedsText": "Tichetele se deschid ca fire private sub panou, deci are nevoie de un canal de text obișnuit.",
+    "panelFailed": "Nu am putut posta panoul acolo. Verifică dacă pot vedea canalul și trimite mesaje în el.",
+    "panelPosted": "Panoul este activ: {link}",
+    "setup": {
+      "title": "Tichetele sunt configurate",
+      "staff": "Staff: {role}",
+      "managersOnly": "membri cu permisiunea Gestionează serverul",
+      "mode": "Tichetele se deschid ca: {mode}",
+      "category": "Categorie: {category}",
+      "log": "Canal de jurnal: {channel}",
+      "none": "niciunul",
+      "maxOpen": "Tichete deschise per membru: {count}",
+      "noTranscript": "Jurnalul este o evidență structurată a cine a deschis, preluat și închis fiecare tichet și când. Nu este o transcriere: nu pot citi conținutul mesajelor.",
+      "notMentionable": "{role} nu poate fi menționat, deci membrii săi nu vor fi adăugați în firele tichetelor. Fă rolul menționabil sau dă-mi permisiunea Menționează toate rolurile. Membrii cu permisiunea Gestionează firele văd oricum toate tichetele.",
+      "next": "Pasul următor: postează panoul de pe care membrii deschid tichete cu {command}.",
+      "panelLive": "Panoul tău este deja activ și folosește aceste setări. Adaugă motive la el cu {command}."
+    },
+    "reasons": {
+      "added": "Motivul **{label}** a fost adăugat. Motive acum:",
+      "removed": "Motivul **{label}** a fost eliminat. Motive acum:",
+      "noneLeft": "Niciunul: panoul afișează un singur buton Deschide.",
+      "empty": "Un motiv trebuie să aibă un nume.",
+      "duplicate": "Există deja un motiv numit **{label}**.",
+      "limit": "Un panou poate avea până la 25 de motive. Elimină unul înainte să adaugi **{label}**.",
+      "notFound": "Nu există un motiv numit **{label}**."
+    },
+    "alreadyOpen": "Ai deja un tichet deschis: {channel}. Poți avea {count} deschise în același timp.",
+    "openFailed": "Nu am putut deschide tichetul tău. Te rog anunță staff-ul serverului.",
+    "opened": "Tichetul tău este deschis: {channel}",
+    "notATicket": "Acest canal nu este un tichet. Deschide unul cu {command}.",
+    "gone": "Nu mai găsesc acest tichet.",
+    "closeNotAllowed": "Doar membrul care a deschis acest tichet sau staff-ul îl poate închide.",
+    "staffOnly": "Doar staff-ul tichetelor poate face asta.",
+    "alreadyClosed": "Acest tichet este deja închis.",
+    "alreadyOpenState": "Acest tichet este deja deschis.",
+    "reopened": "Redeschis de {user}.",
+    "alreadyClaimed": "{user} a preluat deja acest tichet.",
+    "claimRace": "Cineva a preluat acest tichet chiar acum.",
+    "claimed": "{user} a preluat acest tichet și te va ajuta.",
+    "deleting": "Se șterge tichetul {number}…",
+    "member": {
+      "bot": "Boții nu pot fi adăugați în tichete.",
+      "opener": "Membrul care a deschis tichetul nu poate fi scos din el.",
+      "failed": "Nu am putut schimba cine este în acest tichet. Verifică-mi permisiunile pe el.",
+      "added": "{user} a fost adăugat de {by}.",
+      "removed": "{user} a fost scos de {by}."
+    },
+    "rename": {
+      "invalid": "Numele acela nu conține nimic util pentru mine. Încearcă litere sau cifre.",
+      "wait": "Discord permite două redenumiri la 10 minute. Poți redenumi din nou acest tichet {time}.",
+      "failed": "Nu am putut redenumi acest tichet.",
+      "done": "Redenumit în **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Ai nevoie de ajutor?",
+      "defaultText": "Deschide un tichet ca să vorbești privat cu staff-ul. Doar tu și staff-ul îl veți vedea.",
+      "pick": "Cu ce ai nevoie de ajutor?",
+      "open": "Deschide un tichet"
+    },
+    "welcome": {
+      "title": "Tichetul {number}",
+      "openedBy": "Deschis de {user} pe {time}",
+      "reason": "Motiv: {reason}",
+      "staffSoon": "{staff} te va ajuta în curând. Spune-ne aici de ce ai nevoie.",
+      "staffSoonNoRole": "Staff-ul te va ajuta în curând. Spune-ne aici de ce ai nevoie.",
+      "claimedBy": "Preluat de {user}"
+    },
+    "button": {
+      "close": "Închide",
+      "claim": "Preia",
+      "reopen": "Redeschide",
+      "delete": "Șterge"
+    },
+    "closed": {
+      "title": "Tichetul {number} a fost închis",
+      "by": "Închis de {user} {time}",
+      "reason": "Motiv: {reason}",
+      "hint": "Staff-ul îl poate redeschide sau șterge definitiv."
+    },
+    "closeModal": {
+      "title": "Închide acest tichet",
+      "label": "Motiv (opțional)",
+      "placeholder": "Rezolvat, fără răspuns, duplicat…"
+    },
+    "log": {
+      "opened": "deschis de {user}",
+      "claimed": "preluat de {user}",
+      "closed": "închis de {user}",
+      "reopened": "redeschis de {user}",
+      "renamed": "redenumit de {user}",
+      "added": "membru adăugat de {user}",
+      "removed": "membru scos de {user}",
+      "deleted": "șters de {user}",
+      "opener": "Deschis de {user}"
+    }
+  },
+  "starboard": {
+    "description": "Repostează cele mai bune mesaje ale serverului, alese de membri cu o stea",
+    "setupDescription": "Configurează starboard-ul: canalul, emoji-ul și câte stele trebuie",
+    "ignoreDescription": "Oprește numărarea stelelor într-un canal",
+    "unignoreDescription": "Numără din nou stelele într-un canal",
+    "settingsDescription": "Afișează setările starboard-ului",
+    "disableDescription": "Oprește starboard-ul (setările sunt păstrate)",
+    "option": {
+      "channel": "Canalul în care sunt repostate mesajele cu stea",
+      "emoji": "Emoji-ul care contează ca stea (implicit ⭐)",
+      "threshold": "Câte stele sunt necesare ca mesajul să ajungă pe board (implicit 3)",
+      "selfStar": "Permite autorilor să-și pună stea singuri (implicit: nu)",
+      "nsfw": "Repostează mesajele cu restricție de vârstă, doar într-un panou cu restricție de vârstă (implicit: nu)",
+      "removeBelow": "Scoate postările de pe panou când scad sub prag (implicit: da)",
+      "ignoreChannel": "Canalul ale cărui stele nu mai contează",
+      "unignoreChannel": "Canalul ale cărui stele contează din nou"
+    },
+    "badEmoji": "**{input}** nu este un emoji pe care îl pot folosi. Alege un emoji standard, precum ⭐, sau unul dintre emoji-urile personalizate ale acestui server.",
+    "setupDone": "Panoul cu stele este activ: {threshold} {emoji} pe un mesaj îl repostează în {channel}.",
+    "nsfwNeedsRestrictedBoard": "Mesajele din canalele cu restricție de vârstă vor fi repostate doar când și {channel} are restricție de vârstă.",
+    "ignored": "Stelele din {channel} nu mai contează.",
+    "unignored": "Stelele din {channel} contează din nou.",
+    "notSetUp": "Panoul cu stele nu este configurat. Rulează {command} ca să îl pornești.",
+    "disabled": "Panoul cu stele este oprit. Setările lui sunt păstrate: {command} îl pornește din nou.",
+    "jump": "Mergi la mesaj",
+    "card": {
+      "title": "Panou cu stele",
+      "on": "Pornit",
+      "off": "Oprit",
+      "channel": "Panou: {channel}",
+      "noChannel": "Panou: nesetat",
+      "threshold": "{threshold} {emoji} pun un mesaj pe panou",
+      "selfStarOn": "Stelele autorilor le sunt numărate",
+      "selfStarOff": "Stelele autorilor nu sunt numărate",
+      "nsfwOn": "Mesajele din canalele cu restricție de vârstă sunt repostate, doar într-un panou cu restricție de vârstă",
+      "nsfwOff": "Mesajele din canalele cu restricție de vârstă nu sunt niciodată repostate",
+      "removeBelowOn": "Postările părăsesc panoul când scad sub prag",
+      "removeBelowOff": "Postările rămân pe panou odată ce ajung acolo",
+      "ignored": "Canale ignorate: {channels}",
+      "ignoredNone": "Canale ignorate: niciunul",
+      "footer": "Bypass redirecționează mesajul cu stele exact cum este, astfel încât nu trebuie niciodată să citească ce scriu oamenii."
+    }
+  },
+  "invites": {
+    "description": "Vezi de câte ori au fost folosite linkurile de invitație ale membrilor",
+    "viewDescription": "De câte ori au fost folosite invitațiile unui membru și codurile lor de invitație",
+    "topDescription": "Membrii ale căror invitații au fost folosite cel mai mult pe acest server",
+    "trackingDescription": "Activează sau dezactivează urmărirea invitațiilor (Gestionează serverul)",
+    "resetDescription": "Resetează numărătoarea invitațiilor unui membru sau a tuturor (Gestionează serverul)",
+    "option": {
+      "member": "Al cui invitații să afișez (implicit: ale tale)",
+      "enabled": "Pornit ca să începi numărătoarea de acum, oprit ca s-o oprești (numărătorile sunt păstrate)",
+      "resetMember": "Al cui număr să fie resetat (lasă gol pentru a reseta pe toată lumea)"
+    },
+    "honesty": "Numără de câte ori au fost folosite linkurile de invitație ale fiecărui membru. Bypass nu poate vedea cine a intrat sau dacă a rămas.",
+    "managersOnly": "Doar membrii cu permisiunea Gestionează serverul pot schimba urmărirea invitațiilor.",
+    "needsManageServer": "Discord permite botilor cu permisiunea Gestionează serverul să vadă invitațiile unui server și de câte ori au fost folosite.",
+    "listFailed": "Nu am putut lista invitațiile acestui server. Verifică dacă am permisiunea Gestionează serverul și încearcă din nou.",
+    "trackingOn": "Urmărirea invitațiilor este pornită. Am văzut {count} invitații; de acum, fiecare utilizare nouă a lor, precum și a celor noi, se numără pentru cel care a creat invitația.",
+    "trackingAlreadyOn": "Urmărirea invitațiilor este deja pornită.",
+    "trackingOff": "Urmărirea invitațiilor este oprită. Numărătorile de până acum sunt păstrate.",
+    "trackingOffHint": "Urmărirea invitațiilor este oprită pe acest server. Membrii din echipă o pot porni cu {command}.",
+    "resetOne": "Numărul de invitații al lui {user} a fost resetat.",
+    "resetAll": "Numărătorile de invitații ale tuturor membrilor de pe acest server ({count} membri) au fost resetate.",
+    "view": {
+      "title": "Invitațiile lui {user}",
+      "total": "Invitațiile lui au fost folosite de **{uses}** ori · locul #{rank}",
+      "none": "Nu a fost numărată încă nicio utilizare a invitațiilor.",
+      "codes": "Codurile lui de invitație",
+      "codeUses": "folosit de {uses} ori",
+      "expires": "expiră {time}"
+    },
+    "top": {
+      "title": "Cei mai mulți invitatori",
+      "empty": "Nu a fost numărată încă nicio utilizare a invitațiilor. Membrii din echipă pot porni urmărirea cu {command}."
+    },
+    "board": {
+      "name": "Invitații",
+      "unit": "{value} utilizări de invitații"
+    }
+  },
+  "rooms": {
+    "description": "Camera ta vocală temporară: nume, limită, blocare, ascundere, permisiune, scoatere, transfer",
+    "nameDescription": "Redenumește camera ta (2 redenumiri la 10 minute)",
+    "limitDescription": "Setează câți oameni încap în camera ta (0 = fără limită)",
+    "lockDescription": "Blochează camera ta: doar tu și membrii pe care îi permiți pot intra",
+    "unlockDescription": "Deblochează camera ta ca oricine să poată intra",
+    "hideDescription": "Ascunde camera ta de toată lumea, în afară de tine și de membrii pe care îi permiți",
+    "unhideDescription": "Arată din nou camera ta",
+    "permitDescription": "Lasă un membru să vadă și să intre în camera ta, chiar dacă este blocată sau ascunsă",
+    "kickDescription": "Scoate un membru din camera ta și nu-l mai lasă înăuntru",
+    "transferDescription": "Dă camera ta cuiva care se află în ea",
+    "claimDescription": "Preia camera în care ești, când proprietarul ei a plecat",
+    "setupDescription": "Configurează Join to create: canalul vocal care creează camere",
+    "disableDescription": "Dezactivează Join to create (camerele deschise rămân până se golesc)",
+    "option": {
+      "name": "Noul nume ({user} = numele tău)",
+      "limit": "Câți oameni încap, 0 pentru fără limită",
+      "permitMember": "Cine are voie să intre",
+      "kickMember": "Cine să fie scos",
+      "transferMember": "Noul proprietar (trebuie să fie în cameră)",
+      "hub": "Canalul vocal la care membrii se alătură ca să primească o cameră",
+      "category": "Unde se află camerele (implicit: categoria hubului)",
+      "template": "Numele camerei; {user} este numele proprietarului",
+      "defaultLimit": "Limita de utilizatori a camerelor noi, 0 pentru niciuna"
+    },
+    "defaultName": "Camera lui {user}",
+    "fallbackName": "Cameră vocală",
+    "updateFailed": "Discord nu a acceptat schimbarea. Încearcă din nou peste puțin timp.",
+    "notARoom": "Acest canal vocal nu este o cameră temporară.",
+    "notInVoice": "Intră mai întâi în camera ta: /room funcționează pe canalul vocal în care ești.",
+    "notAMember": "Persoana aceasta nu se află pe acest server.",
+    "ownerOnly": "Doar proprietarul camerei, {owner}, poate face asta.",
+    "locked": "Cameră blocată: doar tu și membrii pe care i-ai permis pot intra.",
+    "unlocked": "Cameră deblocată: oricine o poate vedea poate intra.",
+    "hidden": "Cameră ascunsă: doar tu și membrii pe care i-ai permis o pot vedea.",
+    "shown": "Camera este din nou vizibilă.",
+    "claim": {
+      "alreadyOwner": "Această cameră este deja a ta.",
+      "notInRoom": "Intră în cameră ca s-o preiei.",
+      "ownerPresent": "{owner} este încă aici, așa că the camera rămâne a lui.",
+      "done": "Camera este acum a ta."
+    },
+    "transfer": {
+      "self": "Camera este deja a ta.",
+      "bot": "Un bot nu poate deține o cameră.",
+      "notInRoom": "{user} trebuie să fie în cameră ca s-o preia.",
+      "done": "{user} deține acum camera. Tu poți totuși să te alături."
+    },
+    "permit": {
+      "self": "Tu deții această cameră; te poți alătura oricând.",
+      "done": "{user} poate acum să vadă și să se alăture camerei tale."
+    },
+    "kick": {
+      "self": "Nu te poți da afară singur din camera ta.",
+      "me": "Eu țin camera în funcțiune, deci nu mă pot da afară singur.",
+      "done": "{user} a fost scos din camera ta și nu se mai poate alătura."
+    },
+    "name": {
+      "empty": "Numele acela este gol după ce scoatem mențiunile. Alege altul.",
+      "wait": "Discord permite 2 redenumiri la 10 minute. Poți redenumi din nou camera {time}.",
+      "done": "Camera a fost redenumită în {name}."
+    },
+    "limit": {
+      "done": "Acum încap până la {limit} persoane în cameră.",
+      "none": "Camera nu are acum nicio limită de utilizatori."
+    },
+    "setup": {
+      "title": "Alătură-te ca să creezi este activat",
+      "hub": "Alătură-te la {hub} ca să primești propria ta cameră vocală. Se șterge când pleacă toți.",
+      "category": "Camerele se creează în: {category}",
+      "noCategory": "fără categorie",
+      "name": "Nume: {template}",
+      "limit": "Limită de utilizatori: {limit}",
+      "noLimit": "Limită de utilizatori: niciuna",
+      "footer": "Proprietarii își administrează camera cu {command} și celelalte comenzi /room, sau cu butoanele din chat-ul ei.",
+      "needsManage": "Doar membrii cu permisiunea Gestionare canale pot configura Alătură-te ca să creezi."
+    },
+    "disabled": "Alătură-te ca să creezi este dezactivat. Camerele deschise acum rămân până se golesc.",
+    "notSetUp": "Alătură-te ca să creezi nu este configurat aici. Începe cu {command}.",
+    "card": {
+      "title": "{user}, această cameră este a ta",
+      "help": "Blocheaz-o, ascunde-o sau lasă oameni să intre cu butoanele, sau folosește {command} și celelalte comenzi /room.",
+      "footer": "Se șterge când pleacă toți. Dacă pleci tu, cineva din cameră o poate revendica.",
+      "lock": "Blochează",
+      "unlock": "Deblochează",
+      "hide": "Ascunde",
+      "show": "Arată",
+      "claim": "Revendică"
+    }
+  },
+  "characters": {
+    "notFound": "Nu cunosc acest personaj aici. Vezi-i pe toți cu /character list.",
+    "gone": "Acest personaj nu mai este aici. Vezi cine este cu /character list.",
+    "builtin": {
+      "critic": "Critic pasionat de muzică: verdicte sincere și piese rare",
+      "hype": "DJ energic: energie de petrecere și melodii de pus în coadă",
+      "lofi": "Companion lo-fi relaxant pentru studiu și nopți târzii",
+      "trivia": "Gazdă de trivia muzicală care îți ține scorul",
+      "songwriter": "Partener de compunere: versuri, rime și acorduri",
+      "roadie": "Roadie sarcastic cu povești de turneu și sfaturi despre echipament",
+      "theory": "Profesor prietenos de teorie muzicală"
+    },
+    "talk": {
+      "description": "Vorbește cu un personaj AI în acest canal",
+      "characterOption": "Cu cine vorbești (vezi-i pe toți cu /character list)",
+      "messageOption": "Ce vrei să spui",
+      "empty": "Scrie ceva de spus.",
+      "to": "către {name}",
+      "replyButton": "Răspunde",
+      "modalTitle": "Vorbește cu {name}",
+      "modalLabel": "Mesajul tău",
+      "modalPlaceholder": "Spune ceva lui {name}…"
+    },
+    "character": {
+      "description": "Personaje AI: vezi-le, creează-le pe ale tale sau șterge ce își amintesc despre tine",
+      "list": {
+        "description": "Fiecare personaj cu care poți vorbi pe acest server"
+      },
+      "info": {
+        "description": "Cine este un personaj"
+      },
+      "create": {
+        "description": "Creează un personaj pentru acest server (Gestionare server)"
+      },
+      "edit": {
+        "description": "Modifică unul dintre personajele acestui server (Gestionare server)"
+      },
+      "delete": {
+        "description": "Șterge unul dintre personajele acestui server (Gestionare server)"
+      },
+      "forget": {
+        "description": "Șterge ce își amintește un personaj, sau al tuturor, despre tine"
+      },
+      "characterOption": "Personajul",
+      "customOption": "Unul dintre personajele proprii ale acestui server",
+      "forgetOption": "Personajul care ar trebui să te uite (lasă gol pentru toate)"
+    },
+    "list": {
+      "title": "Personaje AI",
+      "intro": "Vorbește cu oricare dintre ele cu {talk}. Își amintesc ultimele tale mesaje timp de 30 de zile.",
+      "builtin": "Integrate",
+      "server": "Personajele acestui server ({count} din {limit})",
+      "noneYet": "Încă niciunul. Administratorii pot crea unul cu {create}.",
+      "footer": "Șterge ce își amintesc despre tine cu {forget}. Personajele sunt AI și pot greși."
+    },
+    "info": {
+      "personality": "Personalitate",
+      "builtin": "Personaj integrat",
+      "custom": "Creat pentru acest server de {user}",
+      "talk": "Vorbește cu {name}"
+    },
+    "form": {
+      "createTitle": "Personaj nou",
+      "editTitle": "Editează {name}",
+      "name": {
+        "label": "Nume",
+        "description": "Între 2 și 32 de caractere. Nu o persoană reală.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Descriere scurtă",
+        "description": "O linie afișată în lista de personaje.",
+        "placeholder": "Călător spațial glam-rock care iubește synth-urile"
+      },
+      "persona": {
+        "label": "Personalitate",
+        "description": "Cum vorbește și ce știe. Menținut sigur pentru muncă de către bot.",
+        "placeholder": "Vorbește ca o vedetă glam-rock din anii 70 de pe Marte, dramatic și bun, recomandă albume synth…"
+      },
+      "emoji": {
+        "label": "Emoji (opțional)",
+        "description": "Un emoji standard: avatarul său.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Culoare (opțional)",
+        "description": "Un cod hex pentru cardurile sale.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Personajul nu a fost salvat:",
+        "name": {
+          "length": "Numele trebuie să aibă între 2 și 32 de caractere.",
+          "characters": "Numele nu poate folosi @ # : ` * _ ~ | < > sau \\.",
+          "reserved": "Acest nume este rezervat: nu poate conține Discord, Clyde, everyone, here, Bypass, system, admin sau moderator."
+        },
+        "emoji": {
+          "invalid": "Emoji-ul trebuie să fie un singur emoji standard, cum ar fi 🎷 (emoji-urile de server nu pot fi avatare)."
+        },
+        "color": {
+          "invalid": "Culoarea trebuie să fie un cod hex, cum ar fi #1db954."
+        },
+        "description": {
+          "length": "Scurta descriere trebuie să aibă între 3 și 100 de caractere."
+        },
+        "persona": {
+          "length": "Personalitatea trebuie să aibă între 20 și 1000 de caractere."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Personajele nu pot fi persoane reale. Descrie în schimb un personaj original (un gen sau un stil este în regulă).",
+      "sexual": "Personajele nu pot fi sexuale sau erotice.",
+      "hate": "Personajele nu pot înjosi oamenii pentru ceea ce sunt.",
+      "harassment": "Personajele nu pot fi făcute să insulte sau să vizeze oameni.",
+      "dangerous": "Personajele nu pot fi făcute să ajute cu lucruri periculoase sau ilegale.",
+      "unavailable": "Personajul nu a putut fi verificat acum, așa că nu a fost salvat. Te rugăm să încerci din nou peste câteva minute."
+    },
+    "manage": {
+      "needManageServer": "Doar membrii cu permisiunea Gestionează serverul pot crea, modifica sau șterge personaje.",
+      "builtinLocked": "Personajele integrate nu pot fi modificate sau șterse. Creează-ți propriul personaj cu /character create.",
+      "limit": "Acest server a atins limita de {limit} de personaje. Șterge unul pentru a face loc.",
+      "taken": "Există deja un personaj numit {name}. Alege alt nume.",
+      "missing": "Personajul acesta nu mai există aici.",
+      "created": "{name} este gata. Vorbește cu el folosind /talk.",
+      "updated": "{name} a fost actualizat.",
+      "deleteQuestion": "Ștergi {name}?",
+      "deleteDetail": "Va uita fiecare conversație pe care a avut-o în acest server. Acest lucru nu poate fi anulat.",
+      "deleteConfirm": "Șterge",
+      "deleteCancel": "Păstrează-l",
+      "deleteCancelled": "Păstrat. Nu s-a șters nimic.",
+      "deleted": "{name} a fost șters, împreună cu tot ce își amintea."
+    },
+    "forget": {
+      "all": "Gata: personajele din acest server nu te mai ține minte ({count} conversații șterse).",
+      "one": "Gata: {name} nu te mai ține minte.",
+      "nothing": "{name} nu își amintea nimic despre tine."
+    },
+    "safety": {
+      "refused": "Nu pot ajuta cu asta. Personajele rămân sigure pentru orice mediu de lucru și niciodată nu includ conținut sexual cu minori.",
+      "imageRefused": "Nu pot crea imaginea aceasta. Imaginile rămân sigure pentru orice mediu de lucru: fără nuditate sau conținut sexual."
+    },
+    "quota": {
+      "what": {
+        "chat": "mesaje cu personaje AI",
+        "image": "imagini AI"
+      },
+      "busy": "Încă lucrez la cererea ta anterioară. Una câte una, te rog.",
+      "slowdown": "Sunt prea multe deodată. Așteaptă un minut și încearcă din nou.",
+      "fleet": "Bypass a generat deja cât de multe imagini AI poate astăzi. Revin la 00:00 UTC.",
+      "member": "Ți-ai folosit cele {limit} {what} pentru astăzi. Se resetează la 00:00 UTC.",
+      "server": "Acest server și-a folosit cele {limit} {what} pentru astăzi. Se resetează la 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "Personajele AI nu sunt configurate pe acest bot.",
+      "busy": "AI-ul este ocupat acum. Încearcă din nou peste câteva minute.",
+      "refused": "Personajul nu a putut răspunde la asta. Încearcă să formulezi altfel.",
+      "failed": "A apărut o problemă cu AI-ul. Te rugăm să încerci din nou.",
+      "image": "Imaginea nu a putut fi creată. Încearcă o altă descriere sau din nou peste câteva minute."
+    },
+    "imagine": {
+      "description": "Creează cu AI: o imagine sau o idee de melodie cu versuri și acorduri",
+      "image": {
+        "description": "Creează o imagine dintr-o descriere"
+      },
+      "song": {
+        "description": "Scrie o idee de melodie: titlu, versuri și acorduri (text, fără audio)"
+      },
+      "promptOption": "Descrie imaginea",
+      "songPromptOption": "Despre ce este melodia: o poveste, o stare, un moment",
+      "genreOption": "Gen, cum ar fi indie pop sau reggaeton",
+      "styleOption": "Stil artistic",
+      "sizeOption": "Forma imaginii (implicit: pătrat)",
+      "styles": {
+        "album": "Copertă de album",
+        "poster": "Afiș de concert",
+        "photo": "Fotografie",
+        "illustration": "Ilustrație",
+        "anime": "Anime",
+        "pixel": "Pixel art",
+        "watercolor": "Acuarelă",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Pătrat",
+        "portrait": "Portret",
+        "landscape": "Peisaj"
+      },
+      "unconfigured": "Generarea de imagini nu este configurată pe acest bot.",
+      "madeWithAi": "Realizat cu AI"
+    },
+    "song": {
+      "label": "Idee de melodie · doar text: versuri și acorduri, fără audio"
+    }
+  },
+  "economy": {
+    "unavailable": "Economia nu este disponibilă acum. Încearcă din nou peste un minut.",
+    "busy": "Ceva s-a schimbat cât timp lucram la asta. Încearcă din nou.",
+    "notYours": "Cardul acesta aparține altcuiva. Deschide-l pe al tău cu {command}.",
+    "levelUp": "Nivel economic {level}! Recompensă: {coins}.",
+    "cmd": {
+      "daily": "Revendică-ți monedele zilnice; fiecare zi consecutivă aduce mai mult",
+      "fish": "Aruncă undița: pește, gunoi și fibre; undele mai bune prind pești mai rari",
+      "hunt": "Mergi la vânătoare: vânat, lemn și piele; arcurile mai bune găsesc vânat mai rar",
+      "mine": "Lovește cu târnăcopul: minereuri, pietre prețioase și piatră; târnăcoapele mai bune sapă mai adânc",
+      "craft": "Fabrică undițe, arcuri, târnăcoape și provizii din ce ai adunat",
+      "quests": "Misiunile tale zilnice și săptămânale, unele despre ascultatul cu Bypass",
+      "blackjack": "Joacă o mână de blackjack împotriva dealer-ului pentru monede",
+      "duel": "Provoacă un membru la un duel cu zaruri pentru monede",
+      "rob": "Încearcă să furi monede din portofelul unui membru (seifurile sunt sigure)",
+      "roles": "Magazinul de roluri al serverului: cumpără roluri cu monede",
+      "eco": "Economia ta: profil, obiecte, magazin, piață, sezon și seif"
+    },
+    "eco": {
+      "profile": "Profilul tău economic sau al unui alt membru",
+      "inventory": "Obiectele, uneltele și prinderile tale sau ale unui alt membru",
+      "collection": "Fiecare pește, animal și minereu prins vreodată",
+      "use": "Folosește un consumabil sau echipează o unealtă",
+      "sell": "Vinde obiecte magazinului pentru monede",
+      "shop": "Răsfoiește magazinul",
+      "buy": "Cumpără din magazin",
+      "market": "Răsfoiește obiectele vândute de alți jucători, pe toate serverele",
+      "list": "Pune obiecte la vânzare pe piață",
+      "listings": "Anunțurile tale de pe piață și vânzările recente",
+      "season": "Sezonul lunii: nivelul tău și recompensele lui",
+      "deposit": "Mută monedele din portofel în seiful tău, unde nimeni nu le poate fura",
+      "withdraw": "Scoate monede din seiful tău"
+    },
+    "option": {
+      "user": "Al cui să fie afișat (implicit: al tău)",
+      "useItem": "Consumabilul sau unealta",
+      "sellItem": "Obiectul de vândut",
+      "sellAmount": "Câte (implicit: toate)",
+      "buyItem": "Ce vrei să cumperi",
+      "buyAmount": "Câte (implicit: 1)",
+      "marketItem": "Afișează doar acest obiect",
+      "listItem": "Obiectul de vândut",
+      "listQuantity": "Câte de vândut",
+      "listPrice": "Prețul pentru fiecare, în monede",
+      "depositAmount": "Câte monede (implicit: cât încap)",
+      "withdrawAmount": "Câte monede (implicit: toate)",
+      "recipe": "Ce să fabrici (lasă gol pentru cartea de rețete)",
+      "craftAmount": "De câte ori (implicit: 1)",
+      "bet": "Monede de pariat",
+      "opponent": "Pe cine provoci",
+      "stake": "Monede pe care le pune fiecare jucător",
+      "victim": "Pe cine jefuiești",
+      "roleBuy": "Rolul de cumpărat",
+      "roleSell": "Rolul de vândut",
+      "rolePrice": "Prețul lui în monede",
+      "roleRemove": "Rolul de scos din magazin"
+    },
+    "nav": {
+      "profile": "Profil",
+      "inventory": "Inventar",
+      "collection": "Colecție",
+      "quests": "Misiuni",
+      "season": "Sezon",
+      "recipes": "Rețete",
+      "shop": "Magazin",
+      "daily": "Zilnic"
+    },
+    "rarity": {
+      "common": "Comun",
+      "uncommon": "Neobișnuit",
+      "rare": "Rar",
+      "epic": "Epic",
+      "legendary": "Legendar",
+      "mythic": "Mitic"
+    },
+    "item": {
+      "boot": "Cizmă veche",
+      "tin_can": "Cutie de conserve",
+      "minnow": "Porcușor",
+      "sardine": "Sardea",
+      "trout": "Păstrăv",
+      "salmon": "Somon",
+      "pufferfish": "Pește-balon",
+      "tuna": "Ton",
+      "octopus": "Caracatiță",
+      "swordfish": "Pește-spadă",
+      "shark": "Rechin",
+      "golden_koi": "Koi auriu",
+      "squirrel": "Veveriță",
+      "rabbit": "Iepure",
+      "duck": "Rață",
+      "boar": "Mistreț",
+      "deer": "Cerb",
+      "fox": "Vulpe",
+      "wolf": "Lup",
+      "bear": "Urs",
+      "white_stag": "Cerb alb",
+      "phoenix": "Phoenix",
+      "coal": "Cărbune",
+      "copper_ore": "Minereu de cupru",
+      "iron_ore": "Minereu de fier",
+      "silver_ore": "Minereu de argint",
+      "gold_ore": "Minereu de aur",
+      "amethyst": "Ametist",
+      "emerald": "Smarald",
+      "sapphire": "Safir",
+      "diamond": "Diamant",
+      "mythril": "Mithril",
+      "fiber": "Fibră",
+      "wood": "Lemn",
+      "leather": "Piele",
+      "stone": "Piatră",
+      "bait": "Momeală",
+      "luck_charm": "Talisman norocos",
+      "energy_drink": "Băutură energizantă",
+      "repair_kit": "Kit de reparații",
+      "chest": "Cufăr cu comori",
+      "rod_wood": "Undiță de lemn",
+      "rod_copper": "Undiță de cupru",
+      "rod_iron": "Undiță de fier",
+      "rod_gold": "Undiță de aur",
+      "rod_mythril": "Undiță de mithril",
+      "bow_wood": "Arc de lemn",
+      "bow_copper": "Arc de cupru",
+      "bow_iron": "Arc de fier",
+      "bow_gold": "Arc de aur",
+      "bow_mythril": "Arc din mithril",
+      "pickaxe_wood": "Târnăcop din lemn",
+      "pickaxe_copper": "Târnăcop din cupru",
+      "pickaxe_iron": "Târnăcop din fier",
+      "pickaxe_gold": "Târnăcop din aur",
+      "pickaxe_mythril": "Târnăcop din mithril"
+    },
+    "activity": {
+      "fish": {
+        "title": "Pescuit",
+        "again": "Pescuiește din nou",
+        "caught": "Ai scos din apă {item}!",
+        "miss": "Ceva a tras de undiță… și a scăpat.",
+        "cooldown": "Undița ta mai uscă încă. Pescuiește din nou {time}."
+      },
+      "hunt": {
+        "title": "Vânătoare",
+        "again": "Vânează din nou",
+        "caught": "Ai adus înapoi {item}!",
+        "miss": "Ai urmărit ceva o vreme, dar a dispărut printre copaci.",
+        "cooldown": "Încă îți tragi sufletul. Vânează din nou {time}."
+      },
+      "mine": {
+        "title": "Minerit",
+        "again": "Mineriază din nou",
+        "caught": "Ai scos {item}!",
+        "miss": "Nimic altceva decât praf în acest tunel.",
+        "cooldown": "Brațele tale au nevoie de odihnă. Mineriază din nou {time}."
+      },
+      "junk": "Ai scos din apă {item}. Cel puțin râul e mai curat.",
+      "worth": "valoare {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "Nou în colecția ta!",
+      "nextAt": "Din nou disponibil {time}",
+      "sell": "Vinde pentru {coins}",
+      "luckLeft": "Șanse de noroc rămase: {count}",
+      "baitLeft": "Momeală rămasă: {count}",
+      "noTool": "Fără unealtă: descoperirile rare necesită una. Cumpără un {tool} din {shop} sau fă-ți unul singur cu {craft}.",
+      "broke": "Unealta ta {tool} s-a stricat! Ia una nouă din {shop} sau cu {craft}.",
+      "brokeReplaced": "Unealta ta {tool} s-a stricat! Ai scos {next}."
+    },
+    "daily": {
+      "title": "Recompensa zilnică",
+      "got": "Ai primit {coins}!",
+      "streak": "Serie de zile: {streak} (cea mai bună {best})",
+      "premium": "Bonus premium inclus: {coins}",
+      "chest": "Șapte zile la rând: o ladă cu comori! Deschide-o cu {command}.",
+      "streakLost": "Ai ratat o zi, așa că seria a început din nou.",
+      "next": "Următoarea recompensă zilnică {time}",
+      "claimed": "Ai revendicat deja recompensa de azi. Următoarea se deschide {time}."
+    },
+    "profile": {
+      "title": "Economia lui {name}",
+      "level": "Nivel {level}",
+      "wallet": "Portofel",
+      "vault": "Seif",
+      "net": "Avere netă",
+      "rank": "#{rank} cel mai bogat din acest server",
+      "streak": "Serie zilnică {streak} (cea mai bună {best})",
+      "dailyReady": "recompensa zilnică e gata: {command}",
+      "dailyNext": "următoarea recompensă zilnică {time}",
+      "season": "Sezon: {tier} · {points} puncte",
+      "collection": "Colecție: {found}/{total}",
+      "bot": "Boții nu joacă economia.",
+      "none": "{user} nu a jucat încă economia. Începe cu {command}."
+    },
+    "inventory": {
+      "title": "Inventarul lui {name}",
+      "empty": "Nimic aici încă. Încearcă {fish}, {hunt} sau {mine}.",
+      "sellBulk": "Vinde pește și vânat ({coins})",
+      "hint": "Folosește sau echipează cu {use} · vinde cu {sell}. Vânzarea peștelui și a vânatului păstrează minereurile, pietrele prețioase și capturile legendare.",
+      "group": {
+        "consumables": "Consumabile",
+        "tools": "Unelte de rezervă",
+        "fish": "Pește",
+        "hunt": "Vânat",
+        "mine": "Minereuri și pietre prețioase",
+        "materials": "Materiale"
+      }
+    },
+    "collection": {
+      "title": "Colecția lui {name}",
+      "summary": "{found} din {total} găsite",
+      "unknown": "Încă nedescoperit"
+    },
+    "vault": {
+      "title": "Seif",
+      "safe": "Monedele din seif nu pot fi furate. Crește de nivel sau cumpără o extindere din magazin pentru mai mult spațiu.",
+      "deposit": {
+        "done": "Ai pus {coins} în seiful tău.",
+        "empty": "Portofelul tău este gol.",
+        "full": "Seiful tău este plin. Crește de nivel sau cumpără o extindere din {command}."
+      },
+      "withdraw": {
+        "done": "Ai scos {coins} din seiful tău.",
+        "empty": "Seiful tău este gol.",
+        "full": "Seiful tău este gol."
+      }
+    },
+    "shop": {
+      "title": "Magazin",
+      "vault": "Extindere seif",
+      "vaultInfo": "Loc pentru încă {coins} monede în seiful tău. Fiecare costă mai mult.",
+      "toolInfo": "{emoji} Unealtă nivel 1, {uses} utilizări. Cele mai bune se fabrică.",
+      "footer": "Cumpără cu {buy} sau din meniu · vinde cu {sell} · obiectele jucătorilor sunt în {market}. Monedele nu au valoare în bani și nu pot fi cumpărate.",
+      "pick": "Cumpără unul…",
+      "price": "{coins} monede",
+      "bought": "Ai cumpărat {item} pentru {coins}.",
+      "vaultNow": "Seiful tău conține acum {coins}.",
+      "funds": "Costă {coins}; ai {wallet} în portofel.",
+      "quantity": "Poți cumpăra între 1 și 50 odată.",
+      "unknown": "Magazinul nu vinde asta. Vezi {command}."
+    },
+    "sell": {
+      "title": "Vândut",
+      "done": "Ai vândut {item} pentru {coins}.",
+      "lots": "{count} capturi",
+      "nothing": "Nu ai pește sau vânat de vândut (minereurile, pietrele prețioase și capturile legendare sunt păstrate).",
+      "unsellable": "Magazinul nu cumpără asta.",
+      "notOwned": "Nu ai niciun {item}.",
+      "allCatches": "Tot ce am prins",
+      "allChoice": "Tot peștele și vânatul (+{coins} monede)"
+    },
+    "use": {
+      "title": "Folosit",
+      "luck": "Norocul e de partea ta: {count} încărcări de noroc pentru pescuit, vânătoare și minat.",
+      "bait": "Momeală pe cârlig: {count} momeli pentru pescuit.",
+      "energy": "Te simți gata de orice: timpii de așteptare au fost resetați {activities}.",
+      "repair": "{tool} tău e ca nou ({uses} utilizări).",
+      "chest": "Lada conținea {coins} și {items}!",
+      "equip": "Ți-ai echipat {tool}.",
+      "stored": "{tool} tău a revenit în inventar.",
+      "recycled": "{tool} tău uzat a fost reciclat.",
+      "info": {
+        "luck": "10 încărcări cu șanse mai bune la orice activitate de strângere.",
+        "bait": "5 aruncări cu șanse mai bune la pescuit.",
+        "energy": "Resetează timpii de așteptare pentru pescuit, vânătoare și minat.",
+        "repair": "Readuce cel mai uzat unealtă a ta la stare perfectă.",
+        "chest": "Se deschide în prinderi și monede.",
+        "none": "Nu poate fi folosit."
+      },
+      "refused": {
+        "notOwned": "Nu ai niciun {item}.",
+        "notUsable": "{item} nu poate fi folosit. Vinde-l, pune-l pe piață sau folosește-l la crafting.",
+        "noCooldown": "Nimic de reîncărcat: pescuitul, vânătoarea și minatul sunt deja gata.",
+        "noTool": "Niciuna dintre uneltele echipate nu are nevoie de reparație."
+      }
+    },
+    "craft": {
+      "title": "Crafting",
+      "intro": "Strânge materiale cu /fish, /hunt și /mine, apoi fabrică cu {command}. ✅ = o poți face acum.",
+      "group": {
+        "fish": "Undițe",
+        "hunt": "Arcuri",
+        "mine": "Târnăcoape",
+        "supplies": "Provizii"
+      },
+      "pick": "Fabrică unul…",
+      "costs": "Costă {coins} monede",
+      "done": "Ai fabricat {item}!",
+      "paid": "Taxa de fabricare: {coins}",
+      "equipped": "{item} este acum echipat.",
+      "missing": "Mai ai nevoie de: {items}",
+      "funds": "Taxa de fabricare este {coins}.",
+      "times": "Poți fabrica de la 1 până la {max} odată.",
+      "unknown": "Nu există rețetă pentru asta. Vezi {command}."
+    },
+    "quests": {
+      "title": "Misiuni",
+      "daily": "Zilnice",
+      "weekly": "Săptămânale",
+      "resets": "misiuni noi {time}",
+      "allDone": "Termină toate cele trei dintr-un set pentru lăzi de comori bonus.",
+      "premium": "Premium: recompensele misiunilor +25%.",
+      "claim": "Revendică recompensele ({coins})",
+      "nothing": "Nimic de revendicat încă",
+      "claimed": "Ai revendicat {coins} și {xp} XP.",
+      "chests": "Bonus: {count} ladă/lăzi de comori! Deschide-le cu {command}.",
+      "metric": {
+        "fish": "Pescuiește de {target} ori",
+        "hunt": "Vânează de {target} ori",
+        "mine": "Minează de {target} ori",
+        "craft": "Fabrică de {target} ori",
+        "sell": "Vinde {target} obiecte la magazin",
+        "earn": "Câștigă {target} monede",
+        "listen": "Ascultă cu Bypass timp de {target} minute",
+        "request": "Cere {target} melodii care se redau",
+        "blackjack": "Joacă {target} mâini de blackjack",
+        "duel": "Susține {target} dueluri cu zaruri"
+      }
+    },
+    "season": {
+      "title": "Sezonul {season}",
+      "ends": "Se termină {time}",
+      "standing": "Tu: {tier} · {points} puncte",
+      "toNext": "{points} puncte până la {tier}",
+      "top": "Ai atins nivelul maxim. Legendă!",
+      "rank": "#{rank} pe acest server în sezonul acesta",
+      "unranked": "Neclasat",
+      "how": "Punctele = monedele câștigate din joc: {daily}, {quests}, {sell} și creșterile de nivel. Schimburile, duelurile, jafurile și blackjack-ul nu contează. Recompensele sosesc la finalul sezonului.",
+      "last": "Sezonul trecut ({season}): {tier}, {points} puncte",
+      "ended": "Sezonul {season} s-a încheiat: ai ajuns la {tier} și ai primit {coins} și {chests} ladă/lăzi de comori.",
+      "endedNoTier": "Sezonul {season} s-a încheiat cu {points} puncte. Ajunge la Bronz data viitoare pentru o recompensă!",
+      "tier": {
+        "bronze": "Bronz",
+        "silver": "Argint",
+        "gold": "Aur",
+        "platinum": "Platină",
+        "diamond": "Diamant",
+        "legend": "Legendă"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Dealer",
+      "you": "Tu",
+      "soft": "moale {total}",
+      "bet": "Miză {coins}",
+      "doubled": "dublat",
+      "hit": "Cere carte",
+      "stand": "Stai",
+      "double": "Dublează (+{coins})",
+      "again": "Împarte din nou ({coins})",
+      "idle": "O mână inactivă se oprește singură {time}.",
+      "won": "Câștigi {coins}.",
+      "lost": "Pierzi {coins}.",
+      "pushBack": "Miza ta se întoarce.",
+      "void": "Mâna aceasta a fost anulată; nicio monedă nu s-a mișcat.",
+      "outcome": {
+        "blackjack": "Blackjack!",
+        "win": "Ai câștigat!",
+        "push": "Egalitate.",
+        "lose": "Dealerul a câștigat.",
+        "bust": "Ai depășit 21!",
+        "dealerBlackjack": "Dealerul are blackjack."
+      },
+      "low": "Mizele minime sunt de {coins}.",
+      "high": "Mizele maxime sunt de {coins}.",
+      "funds": "Nu ai atâția bani în portofel ({wallet}). Retrage monede cu {command}.",
+      "active": "Termină mai întâi mâna deschisă:",
+      "gone": "Mâna aceea nu mai există.",
+      "notYours": "Aceasta este mâna altcuiva. Începe-ți propria mână cu {command}.",
+      "doubleFunds": "Dublarea necesită încă {coins} în portofel."
+    },
+    "duel": {
+      "title": "Duel cu zaruri",
+      "challenge": "{user}, accepți? Fiecare aruncă două zaruri; totalul cel mai mare ia miza.",
+      "stakes": "Miză {stake} fiecare · câștigătorul primește {prize} (taxa casei {fee})",
+      "expires": "Provocarea expiră {time}.",
+      "accept": "Acceptă",
+      "decline": "Refuză",
+      "cancel": "Anulează",
+      "winner": "{user} câștigă {coins}!",
+      "ties": "{count} egalitate(i), zarurile au fost aruncate din nou.",
+      "closed": {
+        "declined": "Provocarea a fost refuzată. Miza de {coins} a fost returnată.",
+        "cancelled": "Provocarea a fost anulată. Miza de {coins} a fost returnată.",
+        "expired": "Nimeni nu a răspuns la timp. Miza de {coins} a fost returnată.",
+        "failed": "Provocarea nu a putut începe."
+      },
+      "self": "Nu te poți duela cu tine însuți.",
+      "bot": "Boții nu se duelează.",
+      "low": "Miza minimă este de {coins}.",
+      "high": "Miza maximă este de {coins}.",
+      "funds": "Nu ai atâția bani în portofel ({wallet}). Retrage monede cu {command}.",
+      "acceptFunds": "Ai nevoie de {coins} în portofel ca să accepți (ai {wallet}).",
+      "gone": "Duelul acela nu mai există.",
+      "notTarget": "Doar membrul provocat poate răspunde.",
+      "notChallenger": "Doar cel care a lansat provocarea o poate anula."
+    },
+    "rob": {
+      "title": "Jaf",
+      "success": "L-ai jefuit pe {user} cu {coins}!",
+      "caught": "{user} te-a prins! Ai plătit o amendă de {coins}.",
+      "odds": "Șansa ta a fost de {chance}%",
+      "next": "următoarea încercare {time}",
+      "vaultTip": "Păstrează-ți monedele în siguranță cu {command}.",
+      "cooldown": "Stai ascuns. Mai poți jefui {time}.",
+      "targetShield": "{user} a fost jefuit recent și este în gardă până {time}.",
+      "robberPoor": "Ai nevoie de cel puțin {coins} în portofel ca să acoperi o amendă dacă ești prins.",
+      "targetPoor": "{user} are mai puțin de {coins} în portofel. Nu merită.",
+      "self": "Nu te poți jefui pe tine însuți.",
+      "bot": "Poți jefui doar membri ai acestui server, niciodată boți.",
+      "robberNew": "Jucătorii noi pot jefui după prima zi. Câștigă mai întâi niște monede cu {command}.",
+      "targetNew": "{user} este nou în economie și este protejat în primele două zile.",
+      "gotAway": "{user} a scăpat în ultima clipă. Încearcă din nou curând."
+    },
+    "market": {
+      "title": "Piață",
+      "each": "{coins} bucata",
+      "by": "de {user} · se termină {time}",
+      "empty": "Nimic de vânzare aici încă. Vinde-le pe ale tale cu {command}.",
+      "footer": "Piață globală: toate serverele. Listează cu {list} (taxă de listare {fee}%) · {mine} · taxă de {tax}% la vânzări.",
+      "buy": "#{n} · {coins}",
+      "prev": "Anterior",
+      "next": "Următor",
+      "mineTitle": "Anunțurile tale",
+      "openCount": "De vânzare: {count}/{max}",
+      "noneOpen": "Nimic de vânzare. Listează obiecte cu {command}.",
+      "recentSales": "Vânzări recente",
+      "cancel": "Anulează #{n}",
+      "listedTitle": "Listat",
+      "listed": "{item} este pe piață pentru {coins}.",
+      "listedFees": "Taxă de listare plătită: {fee} · primești {proceeds} când se vinde · se termină {time}",
+      "boughtTitle": "Cumpărat",
+      "bought": "Ai cumpărat {item} cu {coins} de la {user}.",
+      "funds": "Costă {coins}; ai {wallet} în portofel.",
+      "gone": "Cineva a fost mai rapid, sau anunțul s-a încheiat.",
+      "own": "Acesta este anunțul tău. Anulează-l din anunțurile tale.",
+      "cannotCancel": "Acest anunț nu mai poate fi anulat.",
+      "cancelled": "Anunț anulat: {item} s-a întors la tine. Taxa de listare nu se rambursează.",
+      "refused": {
+        "unknownItem": "Acesta nu este un obiect.",
+        "notTradable": "{item} nu poate fi tranzacționat.",
+        "quantity": "Listează între 1 și 1.000 odată.",
+        "notEnoughItems": "Nu ai atâtea {item}.",
+        "priceLow": "Prea ieftin: {item} se vinde cel puțin {min} bucata.",
+        "priceHigh": "Prea scump: {item} se vinde cel mult {max} bucata.",
+        "fee": "Ai nevoie de monede în portofel pentru taxa de listare.",
+        "tooMany": "Ai deja {limit} anunțuri de vânzare. Anulează unul sau așteaptă o vânzare.",
+        "busy": "Ceva s-a schimbat în timpul listării. Încearcă din nou."
+      }
+    },
+    "roles": {
+      "title": "Magazinul de roluri",
+      "shopTitle": "Magazinul de roluri al {server}",
+      "cmd": {
+        "list": "Vezi rolurile pe care serverul le vinde pentru monede",
+        "buy": "Cumpără un rol din magazinul serverului",
+        "add": "Pune un rol de vânzare (Gestionează rolurile)",
+        "remove": "Scoate un rol din magazin (Gestionează rolurile)"
+      },
+      "pick": "Cumpără un rol…",
+      "hint": "Cumpără cu {command} sau din meniu. Monedele cheltuite pe roluri sunt pierdute definitiv.",
+      "empty": "Magazinul de roluri al acestui server este gol. Adminii pot adăuga roluri cu {command}.",
+      "staffOnly": "Doar membrii cu permisiunea Gestionare roluri pot modifica magazinul de roluri.",
+      "price": "Prețul trebuie să fie între 1 și {max}.",
+      "full": "Magazinul de roluri poate conține până la {max} roluri.",
+      "added": "{role} este acum la vânzare pentru {coins}.",
+      "updated": "{role} costă acum {coins}.",
+      "removed": "{role} a fost scos din magazin.",
+      "notListed": "{role} nu este la vânzare aici.",
+      "gone": "Rolul respectiv nu mai există.",
+      "owned": "Ai deja {role}.",
+      "funds": "Rolul acesta costă {coins}; tu ai {wallet} în portofel.",
+      "bought": "Ai cumpărat {role} pentru {coins}!",
+      "addFailed": "Nu am putut să îți dau {role}, așa că monedele tale au fost returnate. Un admin ar trebui să verifice permisiunile mele.",
+      "auditReason": "Cumpărat din magazinul de roluri",
+      "problem": {
+        "everyone": "@everyone nu poate fi vândut.",
+        "managed": "{role} este gestionat de o integrare și nu poate fi acordat.",
+        "botPermission": "Am nevoie de permisiunea Gestionare roluri ca să acord roluri.",
+        "hierarchy": "Rolul meu cel mai înalt trebuie să fie deasupra lui {role} ca să îl pot acorda. Mută rolul meu mai sus în Setările serverului → Roluri."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Cei mai bogați",
+        "unit": "{value} monede"
+      },
+      "season": {
+        "name": "Puncte de sezon",
+        "unit": "{value} puncte"
+      }
+    }
+  },
+  "dj": {
+    "description": "Modul doar pentru DJ, rolurile DJ și DJ-ii: cine controlează muzica",
+    "status": {
+      "description": "Vezi dacă modul doar pentru DJ este activ și cine sunt DJ-ii"
+    },
+    "mode": {
+      "description": "Activează sau dezactivează modul doar pentru DJ pentru skip, stop, editarea cozii, volum și efecte",
+      "optionEnabled": "Activat: doar DJ-ii controlează muzica. Dezactivat: toată lumea o controlează"
+    },
+    "give": {
+      "description": "Fă un membru DJ",
+      "optionMember": "Membrul care devine DJ"
+    },
+    "take": {
+      "description": "Oprește un membru din a fi DJ (rolurile lui DJ rămân valabile)",
+      "optionMember": "Membrul care nu mai este DJ"
+    },
+    "role": {
+      "description": "Adaugă sau elimină un rol DJ, sau listează rolurile DJ",
+      "optionAdd": "Un rol ai cărui membri devin DJ-i",
+      "optionRemove": "Un rol DJ de eliminat"
+    },
+    "state": {
+      "on": "activat: doar DJ-ii controlează muzica",
+      "off": "dezactivat: toată lumea controlează muzica",
+      "mixed": "personalizat: unele controale sunt doar pentru DJ (setat din panou)"
+    },
+    "statusTitle": "DJ-ii de pe acest server",
+    "modeLabel": "Modul doar pentru DJ",
+    "rolesLabel": "Roluri DJ",
+    "usersLabel": "DJ-i",
+    "none": "niciunul",
+    "more": "și încă {count}",
+    "adminsAlways": "Adminii serverului contează întotdeauna ca DJ-i.",
+    "alsoAllowed": "Chiar fără să fie DJ, membrii pot în continuare: {ways}.",
+    "wayRequester": "să sară peste sau să elimine melodiile pe care le-au adăugat",
+    "wayAlone": "să controleze muzica atunci când sunt singuri cu Bypass",
+    "wayVote": "să voteze pentru a sări peste ({percentage}% dintre ascultători)",
+    "youAreDj": "Poți controla muzica aici.",
+    "youAreNotDj": "Nu ești DJ aici.",
+    "howTo": "Adminii serverului: {mode} activează sau dezactivează modul doar pentru DJ, {give} face pe cineva DJ.",
+    "modeOn": "Modul doar pentru DJ este **activat**: skip, stop, editarea cozii, volumul, derularea, bucla, amestecarea și efectele necesită acum un DJ. Adăugarea de melodii rămâne deschisă.",
+    "modeOff": "Modul doar pentru DJ este **dezactivat**: toată lumea poate controla muzica.",
+    "noDjsYet": "Încă nu există niciun DJ. Folosește {give} sau {role}; între timp, adminii serverului contează ca DJ-i.",
+    "given": "{user} este acum DJ.",
+    "taken": "{user} nu mai este DJ după nume.",
+    "roleAdded": "{role} este acum rol DJ.",
+    "roleRemoved": "{role} nu mai este rol DJ.",
+    "already": "Nimic de schimbat: așa este deja.",
+    "notDj": "Nimic de schimbat: nu este DJ.",
+    "full": "Acest server a atins numărul maxim de DJ-i sau roluri DJ pe care Bypass le poate păstra. Elimină mai întâi unul.",
+    "notBots": "Boții nu pot fi DJ-i.",
+    "saveFailed": "Nu am putut salva modificarea. Te rugăm să încerci din nou în câteva momente.",
+    "logModeOn": "a activat modul doar pentru DJ",
+    "logModeOff": "a dezactivat modul doar pentru DJ"
   }
 }

@@ -108,7 +108,6 @@
     "songAccessErr": "Video dibatasi usia, pribadi atau tidak tersedia",
     "errorNoResults": "Tidak ada hasil untuk {url}",
     "errorInvalidURL": "URL tidak valid, coba cari atau pakai URL YouTube",
-    "optionSong": "Judul lagu atau link (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Putar tepat setelah lagu saat ini",
     "optionSource": "Tempat mencari saat kamu mengetik judul",
     "addedTitle": "Ditambahkan ke antrean",
@@ -133,15 +132,29 @@
     "contextName": "Putar di voice channel",
     "contextNextName": "Putar berikutnya",
     "contextNoQuery": "Pesan itu tidak berisi link, file audio, atau teks yang bisa kuputar.",
-    "description": "Putar lagu atau playlist dari YouTube, Spotify, SoundCloud, Apple Music, atau Deezer",
     "joinToPlay": "Kamu belum berada di voice channel. Masuk ke salah satu dalam {minutes} menit ke depan dan aku akan mulai memutar musiknya.",
-    "noResultsWordsHint": "Coba tulis nama artis dan judul lagunya bersama-sama, atau tempel tautan dari YouTube, Spotify, SoundCloud, Apple Music, atau Deezer.",
-    "noResultsLinkHint": "Tautan itu mungkin privat, sudah dihapus, atau berasal dari situs yang tidak bisa diputar oleh Bypass. Tautan dari YouTube, Spotify, SoundCloud, Apple Music, dan Deezer bisa dipakai, atau ketik nama artis dan judul lagunya.",
     "cantJoinHint": "Untuk memperbaikinya: buka pengaturan voice channel → Permissions, tambahkan Bypass (atau rolenya) dan izinkan View Channel, Connect, dan Speak. Atau gabung ke voice channel lain lalu coba lagi.",
     "queueFullRaise": "Admin bisa menaikkan batas (hingga {max} lagu) dengan {command}.",
     "queueFullFounder": "Founder bisa mengisi antrean hingga {max} lagu.",
     "queueFullPartial": "Menambahkan {added} dari {total} lagu: antrean sudah penuh ({max} lagu).",
-    "queueFullPartialRest": "Menambahkan {added} lagu; sisanya tidak muat: antrean sudah penuh ({max} lagu)."
+    "queueFullPartialRest": "Menambahkan {added} lagu; sisanya tidak muat: antrean sudah penuh ({max} lagu).",
+    "description": "Putar lagu, playlist, atau siaran langsung dari YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Nama lagu atau tautan (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, stream radio…)",
+    "noResultsWordsHint": "Coba tulis nama artis dan judul lagunya bersamaan, atau tempel tautan dari YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, atau Bandcamp.",
+    "noResultsLinkHint": "Tautan itu mungkin privat, sudah dihapus, atau dari situs yang tidak bisa diputar Bypass. Tautan dari YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, dan Mixcloud bisa, begitu juga tautan langsung ke file audio, stream radio, dan playlist M3U atau PLS. Atau ketik nama artis dan judul lagunya.",
+    "unknownLength": "Durasinya tidak diketahui, jadi tidak bisa dicek dengan batas durasi server ini ({max}). Pengelola server dapat menaikkan atau menghapus batas tersebut.",
+    "linkRefused": {
+      "offline": "Channel {site} itu sedang tidak live. Coba lagi saat sedang streaming, atau putar salah satu videonya.",
+      "protected": "Video {site} itu dilindungi DRM, jadi tidak bisa diputar.",
+      "signIn": "Tautan {site} itu membutuhkan akun yang sudah login (privat, khusus member, atau khusus pelanggan), jadi Bypass tidak bisa memutarnya.",
+      "blocked": "{site} menolak permintaan untuk tautan itu. Coba lagi dalam beberapa menit.",
+      "unavailable": "Tautan {site} itu tidak berisi apa pun yang bisa diputar Bypass: mungkin privat, sudah dihapus, atau bukan rekaman.",
+      "notAudio": "Tautan itu adalah halaman web, bukan audio. Tempel tautan lagu (YouTube, Spotify, SoundCloud, Bandcamp…) atau tautan langsung ke file audio atau stream radio.",
+      "hls": "Tautan itu adalah playlist stream video HLS, yang tidak bisa diputar Bypass. Tempel tautan langsung ke stream audionya, atau tautan halaman aslinya.",
+      "unreachable": "Tautan itu tidak merespons. Pastikan tautan itu bisa dibuka di browser lalu coba lagi.",
+      "empty": "File playlist itu tidak memuat audio apa pun.",
+      "tidalMix": "Mix Tidal dibuat khusus untuk setiap pendengar dan tidak bisa dibaca tanpa akun Tidal. Tempel tautan lagu, album, playlist, atau artis Tidal sebagai gantinya."
+    }
   },
   "playlist": {
     "description": "Memutar playlist dari youtube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Melewati lagu yang sedang diputar",
     "errorNotQueue": "Tidak ada musik yang sedang diputar untuk di lewati.",
-    "result": "<@{author}> ⏭ telah melewatkan lagu"
+    "result": "<@{author}> ⏭ telah melewatkan lagu",
+    "optionForce": "DJ dan admin: lewati sekarang tanpa voting, bahkan lagu yang sedang di-loop",
+    "forceNeedsDj": "Hanya DJ dan admin server yang bisa memaksa lewati. Gunakan /skip tanpa force untuk voting.",
+    "forced": "<@{author}> ⏭ melewati lagu secara paksa",
+    "loopOff": "Lagu sedang di-loop, jadi loop sekarang dimatikan."
   },
   "skipto": {
     "description": "Lewati ke nomor antrian yang dipilih",
@@ -366,8 +383,8 @@
   "Invite": "Undang",
   "about": {
     "description": "Tampilkan info tentang bot",
-    "embedDescription": "Bot musik Discord yang andal dengan pemutaran audio berkualitas tinggi",
-    "footer": "Terima kasih sudah memakai bot ini!"
+    "footer": "Terima kasih sudah memakai bot ini!",
+    "embedDescription": "Bot musik Discord hi-fi, dengan moderasi, ekonomi, tiket, game, dan fitur lain yang bisa dipilih"
   },
   "support": {
     "description": "Dapatkan link server dukungan",
@@ -555,15 +572,15 @@
     "gone": "Koleksi itu sudah tidak ada.",
     "notYours": "Menu ini milik orang lain. Pakai /collections list untuk melihat milikmu.",
     "import": {
-      "description": "Impor playlist dari Spotify, YouTube, Deezer, atau Apple Music",
-      "urlOption": "Link playlist (Spotify, YouTube, Deezer, album Apple Music)",
       "nameOption": "Nama koleksi baru (default: judul playlist)",
-      "invalidUrl": "Itu sepertinya bukan link. Tempel URL playlist dari Spotify, YouTube, Deezer, atau album Apple Music.",
-      "failed": "Aku tidak bisa membaca playlist itu. Pastikan playlist-nya publik dan link-nya dari Spotify, YouTube, Deezer, atau album Apple Music.",
       "exists": "Kamu sudah punya koleksi bernama **{name}**. Pilih nama lain dengan opsi `name`.",
       "success": "📥 **{count}** lagu dari {source} berhasil diimpor ke **{name}**.",
       "skipped": "{count} dilewati (melebihi batas {max} lagu per koleksi, atau tidak bisa diputar).",
-      "spotifyCap": "Spotify hanya membagikan 100 lagu pertama dari link playlist."
+      "spotifyCap": "Spotify hanya membagikan 100 lagu pertama dari link playlist.",
+      "description": "Impor playlist dari Spotify, YouTube, Deezer, Tidal, Bandcamp, atau album Apple Music",
+      "urlOption": "Tautan playlist (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, album Apple Music…)",
+      "invalidUrl": "Itu tidak terlihat seperti tautan. Tempel URL playlist dari Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp, atau album Apple Music.",
+      "failed": "Aku tidak bisa membaca playlist itu. Pastikan playlist-nya publik dan tautannya dari Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp, atau album Apple Music."
     },
     "limitFounder": "Founder bisa menyimpan hingga {max}."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "Sumber musik apa saja yang didukung?",
-      "answer": "YouTube, Spotify, SoundCloud, dan URL langsung didukung."
+      "answer": "Tautan YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (channel live, video, dan klip) dan Mixcloud, stasiun radio internet (/station), podcast (/podcast), serta tautan langsung ke file audio, stream radio, dan playlist M3U atau PLS."
     },
     "q5": {
       "question": "Bagaimana cara melewati lagu?",
@@ -616,7 +633,11 @@
       "question": "Bagaimana cara mengaktifkan mode 24/7?",
       "answer": "Mode 24/7 adalah fitur premium. Gunakan `/premium` untuk info lebih lanjut."
     },
-    "footer": "Butuh bantuan lagi? Gabung ke server support kami dengan /support"
+    "footer": "Butuh bantuan lagi? Gabung ke server support kami dengan /support",
+    "modules": {
+      "question": "Apakah Bypass bisa lebih dari sekadar musik?",
+      "answer": "Bisa, kalau kamu mau. Modul opsional menambahkan moderasi, ekonomi, rank dan papan peringkat, tiket, giveaway, starboard, hitungan undangan, ruang suara sementara, karakter AI, dan game musik (`/game`). Admin bisa mematikan masing-masing dengan `/settings modules` atau di dashboard."
+    }
   },
   "next": {
     "description": "Lewati ke lagu berikutnya di antrean",
@@ -998,7 +1019,40 @@
       "title": "Tebak Lagu",
       "description": "Coba tebak lagu dari riwayat dengarmu!"
     },
-    "footer": "Gunakan perintah yang ditampilkan untuk memulai game"
+    "footer": "Gunakan perintah yang ditampilkan untuk memulai game",
+    "commandDescription": "Main game musik bersama di Discord Activity: kuis, Higher or Lower, lirik",
+    "optionWhich": "Game yang dibuka pertama (kamu bisa ganti di lobi)",
+    "name": {
+      "quiz": "Kuis musik",
+      "higherlower": "Higher or Lower",
+      "lyrics": "Lengkapi liriknya"
+    },
+    "launch": {
+      "noPermission": "Kamu perlu izin Use Activities di channel ini untuk membuka game.",
+      "notEnabled": "Activity game belum diaktifkan.",
+      "cannotHost": "Discord tidak bisa membuka Activity game di channel ini. Coba channel suara atau channel teks yang mengizinkan Activity.",
+      "meanwhile": "Sementara itu, main tebak lagu di voice dengan {guess}.",
+      "links": "[Bypass di App Directory]({directory}) · [Server dukungan]({support})"
+    },
+    "card": {
+      "title": "{game} · hasil",
+      "points": "{points} poin",
+      "correct": "{correct}/{rounds} benar",
+      "nobody": "Tidak ada yang mencetak skor kali ini.",
+      "more": "…dan {count} lainnya di peringkat Activity",
+      "again": "Main lagi dengan {game}",
+      "chart": "Chart Spotify · {market}",
+      "rounds": "{rounds, plural, one {# ronde} other {# ronde}}",
+      "ask": {
+        "song": "Judul lagu",
+        "artist": "Artis",
+        "mixed": "Lagu dan artis"
+      }
+    },
+    "board": {
+      "name": "Game musik",
+      "unit": "{value} poin"
+    }
   },
   "guesssong": {
     "description": "Main game Tebak Lagu",
@@ -1235,7 +1289,8 @@
     "followButton": "Ikuti artis",
     "restarting": "Sedang dimulai ulang untuk pembaruan. Musiknya akan dilanjutkan dari posisi terakhir sebentar lagi.",
     "keepPlaying": "Lanjutkan memutar",
-    "keepPlayingNothing": "Kali ini tidak menemukan lagu yang terkait. Tambahkan satu dengan /play dan autoplay akan lanjut dari sana."
+    "keepPlayingNothing": "Kali ini tidak menemukan lagu yang terkait. Tambahkan satu dengan /play dan autoplay akan lanjut dari sana.",
+    "pinnedIn": "Pemutar langsung disematkan di {channel}. Tombol di salinan privat ini juga berfungsi."
   },
   "queueView": {
     "title": "Antrean",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "Terima kasih sudah menambahkan {bot}!",
-    "body": "Masuk ke voice channel lalu ketik **/play** dengan judul lagu atau link dari YouTube, Spotify, SoundCloud, atau Apple Music. Tombol di bawah setiap lagu memungkinkan siapa pun di channel untuk pause, skip, loop, dan lainnya.",
-    "tips": "**/help** menampilkan semua perintah · **/settings** untuk mengatur role DJ, bahasa, dan batasan · **/autoplay** terus memutar lagu terkait",
     "commands": "Perintah",
     "dashboard": "Dasbor",
     "support": "Server dukungan",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "Mau lagu yang sedang diputar tampil di bawah nama voice channel? [Otorisasi ulang aku]({url}) untuk memberi izin Set Voice Channel Status.",
     "fleet": "Mau musik di lebih dari satu voice channel sekaligus? Tambahkan juga {bots}. Gratis, dan mereka akan mengambil alih /play saat Bypass sedang sibuk di channel lain.",
     "setup": "Pengaturan cepat",
-    "guessTip": "🎮 {command} memainkan tebak lagu bersama semua orang di voice channel kamu"
+    "guessTip": "🎮 {command} memainkan tebak lagu bersama semua orang di voice channel kamu",
+    "body": "Masuk ke channel suara lalu ketik **/play** dengan nama lagu atau tautan dari YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp, atau Twitch. Tombol di bawah setiap lagu memungkinkan siapa pun di channel untuk jeda, lewati, loop, dan lainnya. Moderasi, ekonomi, tiket, game, dan fitur lain tersedia di bot yang sama, jika server kamu menginginkannya.",
+    "tips": "**/help** menampilkan semua perintah · **/settings** mengatur role DJ, bahasa, batas, dan modul yang aktif · **/autoplay** menjaga lagu serupa tetap diputar"
   },
   "router": {
     "guildOnly": "Perintah ini hanya bisa digunakan di server.",
@@ -1272,11 +1327,11 @@
     "cooldown": "Pelan-pelan! Coba /{name} lagi dalam {time} detik.",
     "missingPermissions": "Aku tidak punya izin di sini: {permissions}",
     "error": "Terjadi kesalahan saat menjalankannya. Sudah dicatat; silakan coba lagi.",
-    "expired": "Kontrol ini sudah tidak aktif."
+    "expired": "Kontrol ini sudah tidak aktif.",
+    "moduleDisabled": "{module} dimatikan di server ini. Admin bisa menyalakannya lagi di /settings atau di dashboard."
   },
   "helpMenu": {
     "title": "{bot} — perintah",
-    "intro": "Masuk ke voice channel dan gunakan </play:{playId}> dengan judul lagu atau link. Pilih kategori di bawah untuk melihat yang lainnya.",
     "pick": "Pilih kategori",
     "category": {
       "music": "Pemutaran",
@@ -1286,7 +1341,11 @@
       "info": "Lirik & info",
       "settings": "Pengaturan server",
       "premium": "Premium & vote",
-      "other": "Lainnya"
+      "other": "Lainnya",
+      "community": "Komunitas & level",
+      "economy": "Ekonomi",
+      "moderation": "Moderasi",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "Putar, jeda, skip, seek, loop, autoplay",
@@ -1296,9 +1355,14 @@
       "info": "Lirik, sedang diputar, statistik",
       "settings": "Role DJ, bahasa, batasan, channel",
       "premium": "Keuntungan Founder, hadiah vote",
-      "other": "Semua yang lainnya"
+      "other": "Semua yang lainnya",
+      "community": "Rank, tiket, giveaway, starboard, undangan, ruang",
+      "economy": "Koin, memancing, menambang, toko, pasar, game",
+      "moderation": "Ban, kick, timeout, peringatan, kasus, lockdown",
+      "ai": "DJ AI, karakter, dan gambar"
     },
-    "links": "Tautan"
+    "links": "Tautan",
+    "intro": "Masuk ke channel suara lalu gunakan </play:{playId}> dengan nama lagu atau tautan. Pilih kategori di bawah untuk semua fitur lainnya, dari alat antrean hingga moderasi, ekonomi, dan AI."
   },
   "stay247": {
     "enabledHere": "24/7 aktif: aku akan tetap di {channel} dan masuk lagi setelah restart.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Warna Embed",
       "footer": "Gunakan /settings <option> untuk mengubah pengaturan",
       "tips": "Tips",
-      "levelUps": "Level-up"
+      "levelUps": "Level-up",
+      "crossfade": "Crossfade",
+      "playerChannel": "Channel pemutar"
     },
     "djrole": {
       "description": "Atur role DJ untuk kontrol musik",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Total Lagu Diputar",
       "playtime": "Total Waktu Putar",
       "playtimeValue": "{hours}j {minutes}m"
+    },
+    "modules": {
+      "description": "Nyalakan atau matikan modul fitur (ekonomi, moderasi, tiket…)",
+      "prompt": "Pilih modul yang dipakai server ini. Yang tidak dipilih akan dimatikan untuk semua orang; musik selalu aktif.",
+      "placeholder": "Modul yang aktif",
+      "saved": "✅ Tersimpan.",
+      "none": "Belum ada modul opsional."
+    },
+    "commands": {
+      "description": "Matikan perintah tertentu untuk member (atau semuanya)",
+      "optionDisable": "Perintah yang akan dimatikan",
+      "optionEnable": "Perintah yang akan dinyalakan lagi",
+      "optionEverything": "Matikan atau nyalakan lagi semua perintah",
+      "noneOff": "Tidak ada perintah yang dimatikan di server ini.",
+      "status": "{count} perintah dimatikan untuk member tanpa izin Kelola Server: {list}",
+      "protected": "{command} tidak bisa dimatikan: dibutuhkan untuk mengubah pengaturan atau mendapatkan bantuan.",
+      "unknown": "Tidak ada perintah {command}.",
+      "alreadyOff": "{command} sudah dimatikan.",
+      "alreadyOn": "{command} tidak sedang dimatikan.",
+      "disabled": "{command} sekarang dimatikan untuk member tanpa izin Kelola Server. Nyalakan lagi dengan {settings}.",
+      "enabled": "{command} sudah aktif lagi.",
+      "disabledAll": "Mematikan {count} perintah untuk member tanpa izin Kelola Server. /settings dan /help tetap aktif. Batalkan dengan {settings}.",
+      "enabledAll": "Menyalakan lagi {count} perintah."
+    },
+    "crossfade": {
+      "description": "Fade lagu masuk dan keluar agar satu lagu menyatu ke lagu berikutnya (0 = mati)",
+      "optionSeconds": "Detik fade di awal dan akhir setiap lagu (0-12, 0 = mati)",
+      "seconds": "{value} dtk",
+      "hint": "Setiap lagu fade masuk di beberapa detik pertamanya dan fade keluar di beberapa detik terakhirnya. Atur dengan opsi detik; 0 untuk mematikan.",
+      "set": "Crossfade diatur ke **{value} dtk**: mulai dari lagu berikutnya, lagu akan fade masuk dan keluar.",
+      "off": "Crossfade **mati**: lagu mulai dan berakhir dengan volume penuh."
+    },
+    "player": {
+      "description": "Sematkan pemutar beserta tombolnya ke satu channel, diperbarui untuk setiap lagu",
+      "optionChannel": "Channel tempat pemutar berada",
+      "optionOff": "Lepas sematan: pemutar mengikuti channel tempat musik dimulai",
+      "followsSession": "mengikuti channel tempat musik dimulai",
+      "hint": "Pilih channel dengan opsi channel untuk menyematkan pemutar di sana, atau gunakan off untuk melepas sematannya.",
+      "pinned": "Pemutar sekarang berada di {channel}: akan dikirim ke sana untuk setiap sesi dan diperbarui di tempat untuk setiap lagu.",
+      "unpinned": "Pemutar tidak lagi disematkan: pemutar mengikuti channel tempat musik dimulai.",
+      "cannotPost": "Aku tidak bisa mengirim pesan di {channel}. Berikan izin Lihat Channel dan Kirim Pesan di sana, lalu coba lagi."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Hapus playlist server (DJ)"
     },
-    "import": {
-      "description": "Impor playlist Spotify, YouTube, Deezer, atau Apple Music sebagai playlist server (DJ)"
-    },
     "copy": {
       "description": "Salin playlist server ke koleksimu sendiri",
       "asOption": "Nama untuk salinanmu (default: nama yang sama)"
@@ -2216,7 +2320,10 @@
       "import": "mengimpor playlist server {name}"
     },
     "limitReachedMax": "Server ini sudah mencapai jumlah playlist maksimum ({max}). Hapus satu dulu.",
-    "limitReachedFree": "Server ini punya {count} playlist; anggota tanpa Founder bisa membuat hingga {max}."
+    "limitReachedFree": "Server ini punya {count} playlist; anggota tanpa Founder bisa membuat hingga {max}.",
+    "import": {
+      "description": "Impor playlist Spotify, YouTube, Deezer, Tidal, atau Apple Music sebagai playlist server (DJ)"
+    }
   },
   "library": {
     "description": "Playlist dan lagu yang kamu sukai dari Spotify dan YouTube milikmu",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "Hanya anggota dengan izin Kelola Server yang bisa mematikan tips."
   },
   "lastfm": {
-    "description": "Scrobble lagu yang kamu dengar lewat Bypass ke Last.fm-mu",
     "link": {
       "description": "Tautkan akun Last.fm-mu di situs web Bypass"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "Scrobble **aktif** untuk **{name}**.",
     "scrobblingOff": "Scrobble **dijeda** untuk **{name}**. Akunmu tetap tertaut; aktifkan kembali kapan saja.",
     "brokenNotice": "Last.fm berhenti menerima Bypass untuk akunmu, jadi lagumu tidak di-scrobble. Gunakan /lastfm link untuk menautkannya lagi.",
-    "error": "Tidak dapat menghubungi tautan Last.fm-mu saat ini. Silakan coba lagi sebentar lagi."
+    "error": "Tidak dapat menghubungi tautan Last.fm-mu saat ini. Silakan coba lagi sebentar lagi.",
+    "description": "Scrobble lagu yang kamu dengarkan lewat Bypass ke Last.fm atau ListenBrainz",
+    "notSetUp": "Scrobbling Last.fm belum disiapkan di bot ini. ListenBrainz sudah bisa dipakai: hubungkan dengan {command}.",
+    "listenbrainz": {
+      "description": "Scrobble ke ListenBrainz dengan token pengguna kamu",
+      "link": {
+        "description": "Hubungkan ListenBrainz dengan token pengguna dari pengaturan ListenBrainz kamu"
+      },
+      "unlink": {
+        "description": "Putuskan ListenBrainz dan hapus token kamu"
+      },
+      "status": {
+        "description": "Lihat akun ListenBrainz mana yang terhubung"
+      },
+      "tokenOption": "Token pengguna kamu dari listenbrainz.org/settings (hanya Bypass yang melihatnya)",
+      "tokenButton": "Pengaturan ListenBrainz",
+      "badToken": "Itu sepertinya bukan token pengguna ListenBrainz. Salin token yang ditampilkan di halaman pengaturan ListenBrainz kamu (36 karakter).",
+      "invalidToken": "ListenBrainz tidak menerima token itu. Salin lagi dari halaman pengaturan ListenBrainz kamu; jika kamu sudah mengatur ulangnya, gunakan yang baru.",
+      "linked": "Terhubung ke **[{name}]({url})**. Lagu yang kamu dengarkan lewat Bypass sekarang dikirim ke ListenBrainz kamu.",
+      "notLinked": "Akun ListenBrainz kamu belum terhubung. Gunakan {command} dengan token pengguna dari pengaturan ListenBrainz kamu.",
+      "unlinked": "Berhasil memutuskan **{name}**. Bypass menghapus token kamu dan berhenti mengirim riwayat dengarkan kamu. Kamu juga bisa mengatur ulang token di ListenBrainz.",
+      "statusOn": "Terhubung ke **[{name}]({url})** · mengirim riwayat dengarkan kamu",
+      "statusBroken": "ListenBrainz berhenti menerima token untuk **{name}** (token sudah diatur ulang). Hubungkan lagi dengan {command} dan token yang baru.",
+      "rules": "Selama kamu berada di channel suara bersama Bypass dan tidak dalam keadaan tuli, lagu akan tampil sebagai sedang diputar di ListenBrainz dan dikirim setelah setengah lagunya, atau 4 menit, sudah diputar. Lagu di bawah 30 detik dan siaran langsung tidak pernah dikirim.",
+      "brokenNotice": "ListenBrainz berhenti menerima token kamu (token sudah diatur ulang), jadi riwayat dengarkan kamu tidak dikirim. Gunakan /lastfm listenbrainz link dengan token baru kamu.",
+      "error": "Tidak dapat menghubungi ListenBrainz atau tautan kamu saat ini. Silakan coba lagi sebentar lagi."
+    }
   },
   "follow": {
     "description": "Dengarkan bersama: Bypass memutar apa yang kamu putar di Spotify, di voice channel-mu",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Putar stasiun radio internet",
-    "optionName": "Nama stasiun, atau pilih dari daftar",
     "optionCountry": "Hanya stasiun dari negara ini",
     "optionGenre": "Hanya stasiun dengan genre ini (jazz, rock, berita...)",
     "author": "Radio internet",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Coba nama lain, atau hapus negara atau genre. Hanya stasiun dengan stream aman (https) yang berfungsi hari ini yang ditampilkan.",
     "searchFor": "Cari \"{text}\"",
     "filterChoice": "{name} · {count} stasiun",
-    "picked": "stasiun yang kamu pilih"
+    "picked": "stasiun yang kamu pilih",
+    "optionName": "Nama stasiun, atau pilih dari daftar. Kosongkan untuk stasiun acak",
+    "optionState": "Hanya stasiun dari provinsi atau wilayah ini (beberapa mencantumkan kotanya)",
+    "random": "stasiun acak"
   },
   "podcasts": {
     "description": "Putar episode podcast",
@@ -2913,5 +3047,1467 @@
       "empty": "Belum ada yang mendapat XP mendengarkan di server ini. Mulai lagu dengan /play dan dengarkan di channel suara.",
       "footer": "XP didapat dari menit mendengarkan di channel suara bersama Bypass."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Moderasi",
+      "description": "Ban, kick, timeout, dan peringatan dengan nomor kasus, log moderasi, eskalasi peringatan, dan penguncian saat serangan"
+    },
+    "community": {
+      "name": "Komunitas",
+      "description": "Peringkat server, papan peringkat, statistik server, dan kecocokan selera musik"
+    },
+    "giveaways": {
+      "name": "Giveaway",
+      "description": "Adakan giveaway yang diikuti anggota dengan tombol; pemenang dipilih secara adil saat giveaway berakhir."
+    },
+    "tickets": {
+      "name": "Tiket",
+      "description": "Anggota membuka tiket pribadi dari panel; staf mengambil, menutup, dan membuka kembali tiket, dengan catatan siapa melakukan apa."
+    },
+    "starboard": {
+      "name": "Starboard",
+      "description": "Posting ulang pesan terbaik server, dipilih oleh anggota dengan reaksi bintang."
+    },
+    "invites": {
+      "name": "Undangan",
+      "description": "Hitung berapa kali tautan undangan setiap anggota digunakan, dengan peringkat server."
+    },
+    "rooms": {
+      "name": "Ruang sementara",
+      "description": "Gabung untuk membuat: anggota mendapat ruang suara sendiri, yang dihapus saat kosong."
+    },
+    "characters": {
+      "name": "Karakter AI",
+      "description": "Ngobrol dengan karakter AI lewat /talk, buat karaktermu sendiri dengan /character, buat gambar dan ide lagu dengan /imagine"
+    },
+    "economy": {
+      "name": "Ekonomi",
+      "description": "Koin, memancing, berburu, menambang, membuat kerajinan, quest, musim, blackjack, duel, pasar global, dan toko role."
+    },
+    "games": {
+      "name": "Permainan",
+      "description": "Kuis musik, Higher or Lower, dan Lengkapi liriknya di Discord Activity, dengan kartu hasil dan papan peringkat server"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Ban anggota, selamanya atau untuk sementara",
+      "optionUser": "Siapa yang di-ban (juga bisa untuk orang yang sudah keluar)",
+      "optionReason": "Alasannya (ditampilkan di log moderasi dan log audit)",
+      "optionDeleteMessages": "Hapus juga pesan terbarunya",
+      "optionDuration": "Ban sementara, misalnya 1d atau 7d (kosongkan untuk ban selamanya)",
+      "delete": {
+        "none": "Jangan hapus apa pun",
+        "hour": "1 jam terakhir",
+        "sixHours": "6 jam terakhir",
+        "twelveHours": "12 jam terakhir",
+        "day": "24 jam terakhir",
+        "threeDays": "3 hari terakhir",
+        "week": "7 hari terakhir"
+      }
+    },
+    "kick": {
+      "description": "Keluarkan anggota dari server (mereka bisa bergabung lagi dengan undangan)",
+      "optionUser": "Siapa yang akan di-kick",
+      "optionReason": "Alasannya (ditampilkan di log moderasi dan log audit)"
+    },
+    "timeout": {
+      "description": "Beri timeout kepada anggota: mereka tidak bisa mengobrol, bereaksi, atau bergabung ke suara untuk sementara",
+      "optionUser": "Siapa yang diberi timeout",
+      "optionDuration": "Berapa lama, misalnya 10m, 2h, atau 1d (maksimal 28 hari)",
+      "optionReason": "Alasannya (ditampilkan di log moderasi dan log audit)"
+    },
+    "warn": {
+      "description": "Beri peringatan kepada anggota; peringatan menumpuk dan bisa memicu timeout atau kick otomatis",
+      "optionUser": "Siapa yang diberi peringatan",
+      "optionReason": "Alasannya (dilihat oleh anggota)"
+    },
+    "mod": {
+      "description": "Moderasi: unban, hapus timeout, catatan, kasus, penguncian, dan pengaturan",
+      "unban": {
+        "description": "Cabut ban",
+        "optionUser": "Pengguna yang di-ban (ketik nama atau tempel ID-nya)",
+        "optionReason": "Alasannya"
+      },
+      "untimeout": {
+        "description": "Akhiri timeout anggota lebih awal",
+        "optionUser": "Siapa yang dibebaskan",
+        "optionReason": "Alasannya"
+      },
+      "note": {
+        "description": "Tambahkan catatan pribadi tentang anggota, hanya moderator yang bisa melihatnya",
+        "optionUser": "Anggota yang dicatat",
+        "optionText": "Catatannya"
+      },
+      "cases": {
+        "description": "Setiap kasus seorang anggota, atau kasus terbaru di server",
+        "optionUser": "Kasus milik siapa (kosongkan untuk seluruh server)"
+      },
+      "case": {
+        "description": "Tampilkan satu kasus, ubah alasannya, atau batalkan peringatan",
+        "optionNumber": "Nomor kasus",
+        "optionReason": "Alasan baru untuk kasus ini",
+        "optionVoid": "Batalkan peringatan agar tidak lagi dihitung untuk eskalasi"
+      },
+      "lockdown": {
+        "description": "Jeda undangan dan DM saat serangan, hingga 24 jam",
+        "optionState": "Nyalakan atau matikan penguncian",
+        "optionDuration": "Berapa lama, misalnya 30m atau 6h (default 1h, maksimal 24h)",
+        "optionPause": "Apa yang dijeda (default keduanya)",
+        "optionReason": "Alasannya",
+        "state": {
+          "on": "Aktif",
+          "off": "Nonaktif"
+        },
+        "pause": {
+          "both": "Undangan dan DM",
+          "invites": "Hanya undangan",
+          "dms": "Hanya DM"
+        }
+      },
+      "config": {
+        "description": "Pengaturan moderasi: log mod, DM ke member, eskalasi peringatan",
+        "optionLogChannel": "Channel tempat setiap tindakan moderasi dikirim",
+        "optionLogOff": "Berhenti mengirim ke log mod",
+        "optionDm": "DM member saat mereka di-ban, di-kick, di-timeout, atau diberi peringatan",
+        "optionEscalation": "Aturan seperti \"3 timeout 1h, 5 kick\", atau \"off\", atau \"default\""
+      }
+    },
+    "action": {
+      "ban": "Ban",
+      "unban": "Unban",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "untimeout": "Timeout dihapus",
+      "warn": "Peringatan",
+      "note": "Catatan",
+      "lockdown": "Lockdown",
+      "unlock": "Lockdown dicabut"
+    },
+    "permission": {
+      "BanMembers": "Ban Members",
+      "KickMembers": "Kick Members",
+      "ModerateMembers": "Timeout Members",
+      "ManageGuild": "Manage Server",
+      "ViewChannel": "View Channel",
+      "SendMessages": "Send Messages",
+      "SendMessagesInThreads": "Send Messages in Threads"
+    },
+    "card": {
+      "title": "{action} · Kasus #{number}",
+      "member": "Member",
+      "moderator": "Moderator",
+      "automatic": "otomatis",
+      "reason": "Alasan",
+      "noReason": "Tidak ada alasan",
+      "duration": "Durasi",
+      "ends": "berakhir {when}",
+      "permanent": "Permanen",
+      "paused": "Dijeda",
+      "cause": "Dipicu oleh kasus #{number}",
+      "voided": "Dibatalkan: tidak lagi dihitung untuk eskalasi",
+      "edited": "Alasan diubah oleh {user}"
+    },
+    "refuse": {
+      "needPermission": "Kamu butuh izin **{permission}** untuk ini.",
+      "self": "Kamu tidak bisa menggunakan ini pada dirimu sendiri.",
+      "owner": "Owner server tidak bisa dimoderasi.",
+      "bot": "Aku tidak bisa menggunakan ini pada diriku sendiri.",
+      "moderatorRank": "Role tertinggi {user} setara atau lebih tinggi dari milikmu, jadi kamu tidak bisa memoderasinya.",
+      "botRank": "Role tertinggi {user} setara atau lebih tinggi dari milikku. Pindahkan role-ku di atas role mereka di Pengaturan Server → Roles.",
+      "administrator": "{user} adalah administrator, dan Discord tidak pernah men-timeout administrator.",
+      "notMember": "{user} tidak ada di server ini.",
+      "notBanned": "{user} tidak di-ban di sini.",
+      "alreadyBanned": "{user} sudah di-ban. Unban dulu dengan {command} untuk mem-ban lagi dengan ketentuan lain.",
+      "notTimedOut": "{user} tidak sedang di-timeout.",
+      "durationInvalid": "\"{input}\" bukan durasi yang valid. Coba 10m, 2h, 1d, atau 1d 12h.",
+      "durationTooShort": "Itu terlalu singkat: minimal 10 detik.",
+      "durationTooLong": "Itu terlalu lama: maksimal {max}.",
+      "noUser": "Pilih user dari daftar, atau tempel ID-nya.",
+      "caseNotFound": "Tidak ada kasus #{number} di server ini.",
+      "voidOnlyWarnings": "Hanya peringatan yang bisa dibatalkan (kasus #{number} adalah {action}).",
+      "alreadyVoided": "Kasus #{number} sudah dibatalkan.",
+      "logChannelPermissions": "Aku tidak bisa mengirim di {channel}: aku kekurangan {permissions}.",
+      "logChannelType": "Pilih text channel untuk log mod.",
+      "nothingToLift": "Tidak ada yang sedang dijeda sekarang.",
+      "failed": "Discord menolak: {error}",
+      "unavailable": "Catatan moderasi sedang tidak tersedia. Coba lagi dalam semenit."
+    },
+    "dm": {
+      "ban": "Kamu di-ban dari **{server}**.",
+      "tempBan": "Kamu di-ban dari **{server}** sampai {until}.",
+      "kick": "Kamu di-kick dari **{server}**.",
+      "timeout": "Kamu di-timeout di **{server}** sampai {until}.",
+      "warn": "Kamu menerima peringatan di **{server}**.",
+      "reason": "Alasan: {reason}",
+      "warnings": "Peringatan aktif: {count}"
+    },
+    "result": {
+      "dmFailed": "Aku tidak bisa mengirim DM ke mereka (DM mereka ditutup).",
+      "logFailed": "Aku tidak bisa mengirim ini ke log mod: {problem}",
+      "notRecorded": "Selesai, tetapi kasusnya tidak bisa disimpan. Tindakannya sendiri sudah berhasil.",
+      "warnings": "Peringatan aktif: **{count}**",
+      "escalated": "Mencapai {count} peringatan: {action} otomatis diterapkan (kasus #{number}).",
+      "escalationFailed": "Mencapai {count} peringatan, tetapi {action} otomatis gagal: {problem}",
+      "escalationReason": "Mencapai {count} peringatan (aturan eskalasi)",
+      "tempBanEnded": "Ban sementara berakhir (kasus #{number})",
+      "tempBanUnbanFailed": "Aku tidak bisa mencabut ban sementara {user} (kasus #{number}): {error}"
+    },
+    "cases": {
+      "title": "Kasus · {user}",
+      "titleServer": "Kasus terbaru di server ini",
+      "empty": "Belum ada kasus.",
+      "emptyUser": "{user} tidak punya catatan.",
+      "summary": "Peringatan {warn} · Timeout {timeout} · Kick {kick} · Ban {ban} · Catatan {note}",
+      "by": "oleh {user}",
+      "page": "Halaman {page} dari {pages} · {total} kasus",
+      "previous": "Sebelumnya",
+      "next": "Berikutnya"
+    },
+    "case": {
+      "updated": "Kasus #{number} diperbarui.",
+      "voided": "Kasus #{number} dibatalkan: tidak lagi dihitung untuk eskalasi."
+    },
+    "lockdown": {
+      "on": "{what} dijeda sampai {until}.",
+      "off": "{what} sudah dibuka kembali.",
+      "what": {
+        "both": "Undangan dan DM",
+        "invites": "Undangan",
+        "dms": "DM"
+      },
+      "explain": "Selama ini berlaku, anggota baru tidak bisa bergabung dengan undangan dan anggota tidak bisa mengirim DM satu sama lain kecuali sudah berteman. Discord akan mencabutnya sendiri pada akhirnya."
+    },
+    "config": {
+      "title": "Pengaturan moderasi",
+      "logChannel": "Log moderasi",
+      "noLog": "Mati",
+      "dm": "DM anggota",
+      "on": "Aktif",
+      "off": "Mati",
+      "escalation": "Eskalasi peringatan",
+      "escalationOff": "Mati",
+      "defaultRules": "bawaan",
+      "rule": "{warnings} peringatan → {action}",
+      "ruleFor": "{warnings} peringatan → {action} selama {duration}",
+      "saved": "Pengaturan disimpan.",
+      "help": "Ubah dengan {command}. Aturan eskalasi ditulis seperti \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" bukan aturan. Tulis aturan seperti \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": jumlah peringatan harus antara 1 dan 50.",
+        "action": "\"{entry}\": tindakan harus timeout, kick, atau ban.",
+        "duration": "\"{entry}\": timeout membutuhkan durasi hingga 28d, durasi ban opsional (hingga 365d), kick tidak punya durasi.",
+        "duplicate": "\"{entry}\": ada dua aturan untuk jumlah peringatan yang sama.",
+        "tooMany": "Maksimal 10 aturan."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Statistik komunitas sedang tidak tersedia. Coba lagi dalam semenit.",
+    "rank": {
+      "description": "Level mendengarkan dan posisimu di server ini, dalam bentuk kartu",
+      "optionMember": "Peringkat siapa yang ditampilkan (bawaan: kamu)",
+      "bot": "Bot tidak punya peringkat.",
+      "presents": "{server} mempersembahkan",
+      "lineup": "Daftar tampil di sini · {days} hari terakhir",
+      "lineupEmpty": "Dengarkan dengan Bypass di kanal suara di sini dan artis favoritmu di server ini akan tampil sebagai headliner.",
+      "statRank": "Peringkat server",
+      "statHours": "Jam di sini",
+      "statDays": "Hari aktif",
+      "position": "{user} ada di **#{rank}** dari {total} pendengar di server ini.",
+      "unranked": "Kamu belum punya peringkat di sini: kamu mendapat XP setiap menit mendengarkan dengan Bypass di kanal suara server ini.",
+      "unrankedOther": "{user} belum punya XP mendengarkan di server ini.",
+      "more": "Level dan XP di sini hanya dihitung dari mendengarkan di server ini. Di semua server: {profile} · Semua orang di sini: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Papan peringkat server: XP mendengarkan, poin tebak lagu, statistik server, dan lainnya",
+      "optionBoard": "Papan peringkat mana (bawaan: mendengarkan)",
+      "optionPage": "Halaman yang dibuka",
+      "title": "{board} · {server}",
+      "empty": "Belum ada yang masuk papan ini.",
+      "pastEnd": "Tidak ada yang sejauh ini di papan peringkat.",
+      "you": "Kamu: **#{rank}** · {value}",
+      "youNone": "Kamu belum masuk papan ini.",
+      "page": "Halaman {page}",
+      "prev": "Sebelumnya",
+      "next": "Berikutnya",
+      "pick": "Ganti papan",
+      "unknownBoard": "Tidak ada papan \"{board}\". Pilih salah satu dari ini:"
+    },
+    "board": {
+      "listening": {
+        "name": "Mendengarkan",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Tebak lagu",
+        "unit": "{value} poin"
+      }
+    },
+    "server": {
+      "name": "Statistik server · {days} hari terakhir",
+      "title": "{server} · {days} hari terakhir",
+      "summary": "🎧 **{hours} jam** didengarkan · 👥 **{listeners}** pendengar · ▶️ **{plays}** lagu diputar · 📅 aktif **{active}** dari {days} hari",
+      "summaryPlays": "▶️ **{plays}** lagu diputar",
+      "noListening": "Jam, pendengar, dan waktu tersibuk akan muncul setelah orang mendengarkan dengan Bypass di kanal suara di sini.",
+      "listeners": "Pendengar teratas",
+      "songs": "Lagu teratas",
+      "artists": "Artis teratas",
+      "busiest": "Paling ramai",
+      "busiestDay": "Hari: {day} · {hours} jam",
+      "busiestHour": "Jam: sekitar pukul {time} (waktumu)",
+      "channels": "Kanal suara",
+      "hours": "{hours} jam",
+      "plays": "{plays}×",
+      "empty": "Tidak ada yang diputar di sini dalam {days} hari terakhir. Mulai lagu dengan /play.",
+      "footer": "Jam, pendengar, dan kanal dihitung dari menit di kanal suara bersama Bypass; lagu dan artis berasal dari riwayat putar."
+    },
+    "match": {
+      "description": "Seberapa mirip selera musikmu dengan anggota lain, dari mendengarkan di server ini",
+      "optionMember": "Siapa yang dibandingkan",
+      "bot": "Bot tidak punya selera musik untuk dibandingkan.",
+      "self": "Pilih orang lain: kamu akan cocok 100% dengan dirimu sendiri.",
+      "score": "Kecocokan {score}%",
+      "breakdown": "Artis yang sama: **{artists}%** dari mendengarkanmu · Genre yang sama: **{genres}%**",
+      "breakdownArtists": "Artis yang sama: **{artists}%** dari mendengarkanmu",
+      "sharedArtists": "Artis yang sama-sama kalian putar",
+      "sharedGenres": "Genre yang kalian bagi",
+      "sharedSongs": "Lagu yang sama-sama kalian minta",
+      "noShared": "Belum ada artis yang sama.",
+      "notEnough": "Belum cukup data mendengarkan di server ini dalam {days} hari terakhir untuk dibandingkan. Dengarkan bersama dengan Bypass di kanal suara lalu coba lagi.",
+      "shortMember": "{user} butuh sekitar {minutes} menit lagi",
+      "footer": "Dari {days} hari terakhir di server ini: menit mendengarkan per artis ditambah lagu yang diminta masing-masing. Skor = rata-rata tumpang tindih artis dan genre.",
+      "verdict": {
+        "none": "Planet yang berbeda. Tukar playlist dan lihat apa yang terjadi.",
+        "low": "Sedikit persamaan. Yang berlawanan justru membuat antrean terbaik.",
+        "some": "Ada sedikit kesamaan: cukup untuk gantian pegang aux saat road trip.",
+        "good": "Cocok banget: kalian bisa berbagi antrean tanpa ribut.",
+        "great": "Cocok banget! Kalian berdua harus bikin listening party berikutnya.",
+        "twins": "Kembaran musik! Yakin kalian bukan akun yang sama?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Adakan giveaway: member ikut dengan tombol, pemenang dipilih secara adil",
+    "startDescription": "Mulai giveaway dengan hadiah, durasi, dan aturan partisipasi (opsional)",
+    "endDescription": "Akhiri giveaway yang sedang berjalan sekarang dan pilih pemenangnya",
+    "rerollDescription": "Pilih pemenang baru untuk giveaway yang sudah berakhir",
+    "deleteDescription": "Hapus giveaway beserta kartunya",
+    "listDescription": "Tampilkan giveaway yang sedang berjalan di server ini",
+    "option": {
+      "prize": "Hadiah untuk pemenang",
+      "duration": "Berapa lama berjalan: 30m, 2h, 1d, 1d12h (1 menit sampai 30 hari)",
+      "winners": "Jumlah pemenang yang dipilih (default 1)",
+      "channel": "Di mana diposting (default: channel ini)",
+      "requiredRole": "Hanya member dengan role ini yang boleh ikut",
+      "accountAge": "Umur minimum akun Discord untuk ikut, dalam hari",
+      "boosterEntries": "Partisipasi tambahan untuk server booster",
+      "giveaway": "Giveaway-nya (pilih salah satu, atau tempel link pesannya)",
+      "rerollWinners": "Jumlah pemenang baru yang dipilih (default 1)"
+    },
+    "badDuration": "Aku tidak bisa membaca **{input}** sebagai durasi. Coba 30m, 2h, 1d, atau 1d12h (1 menit sampai 30 hari).",
+    "badChannel": "Pilih channel teks untuk giveaway.",
+    "postFailed": "Aku tidak bisa memposting giveaway di sana. Pastikan aku bisa melihat channel itu dan mengirim pesan di dalamnya.",
+    "started": "Giveaway untuk {prize} sudah dimulai: {channel}. Berakhir {time}.",
+    "notFound": "Aku tidak menemukan giveaway itu di server ini.",
+    "alreadyEnded": "Giveaway itu sudah berakhir.",
+    "stillRunning": "Giveaway itu masih berjalan. Akhiri dulu dengan {command}.",
+    "endedNow": "Giveaway untuk {prize} sudah diakhiri dan pemenangnya sudah dipilih.",
+    "rerolledNow": "Pemenang untuk {prize} sudah dipilih ulang. Pemenang barunya diumumkan di bawah kartu.",
+    "deleted": "Giveaway untuk {prize} sudah dihapus.",
+    "card": {
+      "ends": "Berakhir {relative} ({date})",
+      "ended": "Berakhir {relative}",
+      "host": "Diadakan oleh {user}",
+      "winnerCount": "Pemenang: {count}",
+      "entrants": "Peserta: {count}",
+      "requirements": "Syarat ikut",
+      "requiredRole": "Punya role {role}",
+      "accountAge": "Akun Discord minimal berumur {days} hari",
+      "boosterBonus": "Server booster dapat {bonus} partisipasi tambahan",
+      "winners": "Pemenang: {users}",
+      "rerolled": "Dipilih ulang: {users}",
+      "noWinners": "Tidak ada peserta yang valid, jadi tidak ada pemenang.",
+      "enter": "Ikut",
+      "leave": "Keluar"
+    },
+    "announce": {
+      "winners": "Selamat {users}! Kamu memenangkan {prize}.",
+      "rerolled": "Undian baru untuk {prize}: selamat {users}!",
+      "noWinners": "Tidak ada yang bisa memenangkan {prize}: tidak ada peserta yang valid.",
+      "noneLeft": "Tidak ada lagi yang bisa diundi untuk {prize}: semua peserta yang valid sudah pernah menang."
+    },
+    "enter": {
+      "joined": "Kamu sudah ikut. Semoga beruntung!",
+      "joinedBonus": "Kamu sudah ikut dengan {entries} partisipasi, berkat boost server-mu. Semoga beruntung!",
+      "already": "Kamu sudah ikut giveaway ini.",
+      "left": "Kamu sudah keluar dari giveaway.",
+      "notIn": "Kamu memang belum ikut giveaway ini.",
+      "over": "Giveaway ini sudah berakhir.",
+      "bot": "Bot tidak bisa ikut giveaway.",
+      "needsRole": "Kamu butuh role {role} untuk ikut giveaway ini.",
+      "accountTooNew": "Akun Discord-mu harus berumur minimal {days} hari untuk ikut (akunmu berumur {age} hari)."
+    },
+    "list": {
+      "title": "Giveaway yang sedang berjalan",
+      "empty": "Tidak ada giveaway yang sedang berjalan di server ini. Mulai satu dengan {command}.",
+      "row": "Berakhir {time} · Peserta: {count} · Pemenang: {winners}"
+    },
+    "autocomplete": {
+      "running": "berakhir dalam {time}",
+      "ended": "berakhir"
+    }
+  },
+  "tickets": {
+    "description": "Buka tiket pribadi dengan staf, atau kelola tiket di channel ini",
+    "openDescription": "Buka tiket pribadi dengan staf server",
+    "closeDescription": "Tutup tiket di channel ini",
+    "reopenDescription": "Buka kembali tiket yang sudah ditutup di channel ini (staf)",
+    "claimDescription": "Ambil alih tiket di channel ini (staf)",
+    "addDescription": "Tambahkan member ke tiket di channel ini (staf)",
+    "removeDescription": "Hapus member dari tiket di channel ini (staf)",
+    "renameDescription": "Ganti nama tiket di channel ini (staf)",
+    "setupDescription": "Atur tiket: role staf, channel log, thread atau channel, batas tiket terbuka",
+    "panelDescription": "Posting panel tempat member membuka tiket",
+    "reasonDescription": "Tambah atau hapus alasan yang dipilih member saat membuka tiket",
+    "option": {
+      "reason": "Tentang apa tiketnya",
+      "closeReason": "Alasan penutupan (ditampilkan di tiket dan log)",
+      "addMember": "Siapa yang ditambahkan",
+      "removeMember": "Siapa yang dihapus",
+      "name": "Nama baru",
+      "staffRole": "Role yang menangani tiket",
+      "logChannel": "Tempat menyimpan catatan tiket yang dibuka, diambil, dan ditutup",
+      "mode": "Thread pribadi di bawah panel (default) atau channel pribadi",
+      "category": "Mode channel: kategori tempat channel tiket dibuat",
+      "maxOpen": "Jumlah tiket terbuka yang boleh dimiliki member sekaligus (default 1)",
+      "panelChannel": "Tempat memposting panel",
+      "panelTitle": "Judul panel",
+      "panelMessage": "Teks panel",
+      "reasonAction": "Tambah atau hapus",
+      "reasonLabel": "Nama alasan, seperti yang dilihat member",
+      "reasonDescription": "Keterangan singkat di bawahnya dalam menu"
+    },
+    "mode": {
+      "thread": "Thread pribadi",
+      "channel": "Channel pribadi"
+    },
+    "reasonAction": {
+      "add": "Tambah",
+      "remove": "Hapus"
+    },
+    "managersOnly": "Hanya anggota dengan izin Kelola Server yang bisa mengatur tiket.",
+    "notSetUp": "Tiket belum diatur di server ini. Pengelola server bisa mengaturnya dengan {command}.",
+    "noPanel": "Tiket dibuka sebagai thread di bawah panel, dan belum ada panel. Pengelola server bisa membuatnya dengan {command}.",
+    "panelNeedsText": "Tiket dibuka sebagai thread privat di bawah panel, jadi panel membutuhkan kanal teks biasa.",
+    "panelFailed": "Aku tidak bisa memposting panel di sana. Pastikan aku bisa melihat kanal itu dan mengirim pesan di dalamnya.",
+    "panelPosted": "Panel sudah aktif: {link}",
+    "setup": {
+      "title": "Tiket sudah diatur",
+      "staff": "Staf: {role}",
+      "managersOnly": "anggota dengan izin Kelola Server",
+      "mode": "Tiket dibuka sebagai: {mode}",
+      "category": "Kategori: {category}",
+      "log": "Kanal log: {channel}",
+      "none": "tidak ada",
+      "maxOpen": "Tiket terbuka per anggota: {count}",
+      "noTranscript": "Log adalah catatan terstruktur tentang siapa yang membuka, mengambil, dan menutup setiap tiket serta kapan. Ini bukan transkrip: aku tidak bisa membaca isi pesan.",
+      "notMentionable": "{role} tidak bisa di-mention, jadi anggotanya tidak akan ditarik ke thread tiket. Jadikan peran ini bisa di-mention, atau beri aku izin Mention All Roles. Anggota dengan izin Kelola Thread tetap bisa melihat semua tiket.",
+      "next": "Selanjutnya: posting panel tempat anggota membuka tiket dengan {command}.",
+      "panelLive": "Panelmu sudah aktif dan memakai pengaturan ini. Tambahkan alasan ke panel dengan {command}."
+    },
+    "reasons": {
+      "added": "Alasan **{label}** ditambahkan. Alasan sekarang:",
+      "removed": "Alasan **{label}** dihapus. Alasan sekarang:",
+      "noneLeft": "Tidak ada: panel hanya menampilkan satu tombol Buka.",
+      "empty": "Alasan harus punya nama.",
+      "duplicate": "Sudah ada alasan bernama **{label}**.",
+      "limit": "Satu panel bisa berisi hingga 25 alasan. Hapus satu sebelum menambahkan **{label}**.",
+      "notFound": "Tidak ada alasan bernama **{label}**."
+    },
+    "alreadyOpen": "Kamu sudah punya tiket terbuka: {channel}. Kamu bisa memiliki {count} tiket terbuka sekaligus.",
+    "openFailed": "Aku tidak bisa membuka tiketmu. Tolong beri tahu staf server.",
+    "opened": "Tiketmu sudah dibuka: {channel}",
+    "notATicket": "Kanal ini bukan tiket. Buka tiket dengan {command}.",
+    "gone": "Aku tidak bisa menemukan tiket itu lagi.",
+    "closeNotAllowed": "Hanya anggota yang membuka tiket ini atau staf yang bisa menutupnya.",
+    "staffOnly": "Hanya staf tiket yang bisa melakukan itu.",
+    "alreadyClosed": "Tiket ini sudah ditutup.",
+    "alreadyOpenState": "Tiket ini sudah terbuka.",
+    "reopened": "Dibuka kembali oleh {user}.",
+    "alreadyClaimed": "{user} sudah mengambil tiket ini.",
+    "claimRace": "Seseorang baru saja mengambil tiket ini.",
+    "claimed": "{user} mengambil tiket ini dan akan membantumu.",
+    "deleting": "Menghapus tiket {number}…",
+    "member": {
+      "bot": "Bot tidak bisa ditambahkan ke tiket.",
+      "opener": "Anggota yang membuka tiket tidak bisa dikeluarkan dari tiket.",
+      "failed": "Aku tidak bisa mengubah siapa yang ada di tiket ini. Periksa izinku di tiket tersebut.",
+      "added": "{user} ditambahkan oleh {by}.",
+      "removed": "{user} dikeluarkan oleh {by}."
+    },
+    "rename": {
+      "invalid": "Nama itu tidak bisa kupakai. Coba gunakan huruf atau angka.",
+      "wait": "Discord hanya mengizinkan dua kali ganti nama per 10 menit. Kamu bisa mengganti nama tiket ini lagi {time}.",
+      "failed": "Aku tidak bisa mengganti nama tiket ini.",
+      "done": "Namanya diganti menjadi **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Butuh bantuan?",
+      "defaultText": "Buka tiket untuk bicara secara privat dengan staf. Hanya kamu dan staf yang bisa melihatnya.",
+      "pick": "Bantuan apa yang kamu butuhkan?",
+      "open": "Buka tiket"
+    },
+    "welcome": {
+      "title": "Tiket {number}",
+      "openedBy": "Dibuka oleh {user} pada {time}",
+      "reason": "Alasan: {reason}",
+      "staffSoon": "{staff} akan segera menghubungimu. Ceritakan apa yang kamu butuhkan di sini.",
+      "staffSoonNoRole": "Staf akan segera menghubungimu. Ceritakan apa yang kamu butuhkan di sini.",
+      "claimedBy": "Diambil oleh {user}"
+    },
+    "button": {
+      "close": "Tutup",
+      "claim": "Ambil",
+      "reopen": "Buka kembali",
+      "delete": "Hapus"
+    },
+    "closed": {
+      "title": "Tiket {number} ditutup",
+      "by": "Ditutup oleh {user} {time}",
+      "reason": "Alasan: {reason}",
+      "hint": "Staf bisa membukanya kembali, atau menghapusnya selamanya."
+    },
+    "closeModal": {
+      "title": "Tutup tiket ini",
+      "label": "Alasan (opsional)",
+      "placeholder": "Sudah selesai, tidak ada balasan, duplikat…"
+    },
+    "log": {
+      "opened": "dibuka oleh {user}",
+      "claimed": "diambil oleh {user}",
+      "closed": "ditutup oleh {user}",
+      "reopened": "dibuka kembali oleh {user}",
+      "renamed": "diganti namanya oleh {user}",
+      "added": "anggota ditambahkan oleh {user}",
+      "removed": "anggota dikeluarkan oleh {user}",
+      "deleted": "dihapus oleh {user}",
+      "opener": "Dibuka oleh {user}"
+    }
+  },
+  "starboard": {
+    "description": "Posting ulang pesan terbaik server, dipilih oleh anggota dengan bintang",
+    "setupDescription": "Atur starboard: kanalnya, emoji, dan berapa bintang yang dibutuhkan",
+    "ignoreDescription": "Berhenti menghitung bintang di sebuah kanal",
+    "unignoreDescription": "Hitung kembali bintang di sebuah kanal",
+    "settingsDescription": "Tampilkan pengaturan starboard",
+    "disableDescription": "Matikan starboard (pengaturannya tetap disimpan)",
+    "option": {
+      "channel": "Kanal tempat pesan berbintang dipost ulang",
+      "emoji": "Emoji yang dihitung sebagai bintang (default ⭐)",
+      "threshold": "Jumlah bintang yang dibutuhkan untuk masuk ke papan (default 3)",
+      "selfStar": "Izinkan penulis memberi bintang pada pesannya sendiri (default: tidak)",
+      "nsfw": "Posting ulang pesan berbatasan usia, hanya ke papan berbatasan usia (default: tidak)",
+      "removeBelow": "Hapus postingan dari papan saat jumlah bintangnya turun di bawah ambang (default: ya)",
+      "ignoreChannel": "Channel yang bintangnya tidak dihitung",
+      "unignoreChannel": "Channel yang bintangnya dihitung lagi"
+    },
+    "badEmoji": "**{input}** bukan emoji yang bisa aku pakai. Pilih emoji standar seperti ⭐, atau salah satu emoji kustom server ini.",
+    "setupDone": "Starboard sudah aktif: {threshold} {emoji} pada sebuah pesan akan mem-posting ulangnya di {channel}.",
+    "nsfwNeedsRestrictedBoard": "Pesan dari channel berbatasan usia hanya akan di-posting ulang jika {channel} juga berbatasan usia.",
+    "ignored": "Bintang di {channel} tidak lagi dihitung.",
+    "unignored": "Bintang di {channel} dihitung lagi.",
+    "notSetUp": "Starboard belum diatur. Jalankan {command} untuk memulainya.",
+    "disabled": "Starboard sedang nonaktif. Pengaturannya tetap tersimpan: {command} untuk menyalakannya kembali.",
+    "jump": "Lompat ke pesan",
+    "card": {
+      "title": "Starboard",
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "channel": "Papan: {channel}",
+      "noChannel": "Papan: belum diatur",
+      "threshold": "{threshold} {emoji} membuat pesan masuk ke papan",
+      "selfStarOn": "Bintang dari penulis sendiri dihitung",
+      "selfStarOff": "Bintang dari penulis sendiri tidak dihitung",
+      "nsfwOn": "Pesan dari channel berbatasan usia di-posting ulang, hanya ke papan berbatasan usia",
+      "nsfwOff": "Pesan dari channel berbatasan usia tidak pernah di-posting ulang",
+      "removeBelowOn": "Postingan keluar dari papan saat jumlah bintangnya turun di bawah ambang",
+      "removeBelowOff": "Postingan tetap di papan begitu sudah masuk",
+      "ignored": "Channel yang diabaikan: {channels}",
+      "ignoredNone": "Channel yang diabaikan: tidak ada",
+      "footer": "Bypass meneruskan pesan yang diberi bintang apa adanya, jadi tidak perlu membaca apa yang ditulis orang."
+    }
+  },
+  "invites": {
+    "description": "Lihat berapa kali link undangan anggota sudah dipakai",
+    "viewDescription": "Berapa kali undangan seorang anggota dipakai, dan kode undangannya",
+    "topDescription": "Anggota yang undangannya paling sering dipakai di server ini",
+    "trackingDescription": "Aktifkan atau nonaktifkan pelacakan undangan (Kelola Server)",
+    "resetDescription": "Reset jumlah undangan satu anggota atau semua anggota (Kelola Server)",
+    "option": {
+      "member": "Undangan siapa yang ditampilkan (default: kamu)",
+      "enabled": "Aktif untuk mulai menghitung dari sekarang, nonaktif untuk berhenti (hitungan tetap disimpan)",
+      "resetMember": "Hitungan siapa yang di-reset (kosongkan untuk reset semua)"
+    },
+    "honesty": "Menghitung berapa kali link undangan tiap anggota dipakai. Bypass tidak bisa melihat siapa yang bergabung atau apakah mereka tetap tinggal.",
+    "managersOnly": "Hanya anggota dengan izin Kelola Server yang bisa mengubah pelacakan undangan.",
+    "needsManageServer": "Discord hanya mengizinkan bot dengan izin Kelola Server untuk melihat undangan server dan berapa kali dipakai.",
+    "listFailed": "Aku tidak bisa menampilkan undangan server ini. Pastikan aku punya izin Kelola Server, lalu coba lagi.",
+    "trackingOn": "Pelacakan undangan aktif. Aku menemukan {count} undangan; mulai sekarang setiap pemakaian baru, termasuk undangan baru, dihitung untuk pembuat undangannya.",
+    "trackingAlreadyOn": "Pelacakan undangan sudah aktif.",
+    "trackingOff": "Pelacakan undangan nonaktif. Hitungan sejauh ini tetap disimpan.",
+    "trackingOffHint": "Pelacakan undangan nonaktif di server ini. Staf bisa mengaktifkannya dengan {command}.",
+    "resetOne": "Jumlah undangan {user} sudah di-reset.",
+    "resetAll": "Jumlah undangan semua anggota di server ini sudah di-reset ({count} anggota).",
+    "view": {
+      "title": "Undangan {user}",
+      "total": "Undangannya sudah dipakai **{uses}** kali · peringkat #{rank}",
+      "none": "Belum ada pemakaian undangan yang dihitung.",
+      "codes": "Kode undangannya",
+      "codeUses": "dipakai {uses}",
+      "expires": "berakhir {time}"
+    },
+    "top": {
+      "title": "Pengundang teratas",
+      "empty": "Belum ada pemakaian undangan yang dihitung. Staf bisa mengaktifkan pelacakan dengan {command}."
+    },
+    "board": {
+      "name": "Undangan",
+      "unit": "{value} pemakaian undangan"
+    }
+  },
+  "rooms": {
+    "description": "Ruang suara sementaramu: nama, batas, kunci, sembunyikan, izinkan, keluarkan, pindahkan kepemilikan",
+    "nameDescription": "Ganti nama ruangmu (2 kali ganti per 10 menit)",
+    "limitDescription": "Atur berapa orang yang bisa masuk ke ruangmu (0 = tanpa batas)",
+    "lockDescription": "Kunci ruangmu: hanya kamu dan anggota yang kamu izinkan yang bisa masuk",
+    "unlockDescription": "Buka kunci ruangmu agar siapa saja bisa masuk",
+    "hideDescription": "Sembunyikan ruangmu dari semua orang kecuali kamu dan anggota yang kamu izinkan",
+    "unhideDescription": "Tampilkan kembali ruangmu",
+    "permitDescription": "Izinkan anggota melihat dan masuk ke ruangmu, meski sedang dikunci atau disembunyikan",
+    "kickDescription": "Keluarkan anggota dari ruangmu dan cegah mereka masuk lagi",
+    "transferDescription": "Berikan ruangmu kepada seseorang yang ada di dalamnya",
+    "claimDescription": "Ambil alih ruang yang kamu masuki saat pemiliknya sudah pergi",
+    "setupDescription": "Atur Join to create: channel suara yang membuat ruang",
+    "disableDescription": "Matikan Join to create (ruang yang sudah terbuka tetap ada sampai kosong)",
+    "option": {
+      "name": "Nama baru ({user} = namamu)",
+      "limit": "Berapa orang yang bisa masuk, 0 untuk tanpa batas",
+      "permitMember": "Siapa yang boleh masuk",
+      "kickMember": "Siapa yang dikeluarkan",
+      "transferMember": "Pemilik baru (harus ada di dalam ruang)",
+      "hub": "Channel suara yang dimasuki anggota untuk mendapatkan ruang",
+      "category": "Tempat ruang dibuat (default: kategori hub)",
+      "template": "Nama ruang; {user} adalah nama pemiliknya",
+      "defaultLimit": "Batas pengguna ruang baru, 0 untuk tanpa batas"
+    },
+    "defaultName": "Ruang {user}",
+    "fallbackName": "Ruang suara",
+    "updateFailed": "Discord menolak perubahan itu. Coba lagi sebentar lagi.",
+    "notARoom": "Channel suara itu bukan ruang sementara.",
+    "notInVoice": "Masuk ke ruangmu dulu: /room hanya berfungsi di channel suara tempat kamu berada.",
+    "notAMember": "Orang itu tidak ada di server ini.",
+    "ownerOnly": "Hanya pemilik ruang, {owner}, yang bisa melakukan itu.",
+    "locked": "Ruang dikunci: hanya kamu dan anggota yang kamu izinkan yang bisa masuk.",
+    "unlocked": "Ruang dibuka: siapa pun yang bisa melihatnya bisa masuk.",
+    "hidden": "Ruang disembunyikan: hanya kamu dan anggota yang kamu izinkan yang bisa melihatnya.",
+    "shown": "Ruang terlihat kembali.",
+    "claim": {
+      "alreadyOwner": "Ruang ini sudah menjadi milikmu.",
+      "notInRoom": "Masuk ke ruang itu untuk mengambil alihnya.",
+      "ownerPresent": "{owner} masih ada di sini, jadi ruangan tetap milik mereka.",
+      "done": "Sekarang ruangan ini milikmu."
+    },
+    "transfer": {
+      "self": "Ruangan ini sudah milikmu.",
+      "bot": "Bot tidak bisa memiliki ruangan.",
+      "notInRoom": "{user} harus ada di ruangan untuk mengambil alihnya.",
+      "done": "Sekarang {user} memiliki ruangan ini. Kamu tetap bisa bergabung."
+    },
+    "permit": {
+      "self": "Kamu pemilik ruangan ini; kamu selalu bisa bergabung.",
+      "done": "{user} sekarang bisa melihat dan bergabung ke ruanganmu."
+    },
+    "kick": {
+      "self": "Kamu tidak bisa mengeluarkan dirimu sendiri dari ruanganmu.",
+      "me": "Aku yang menjalankan ruangan ini, jadi aku tidak bisa mengeluarkan diriku sendiri.",
+      "done": "{user} sudah dikeluarkan dari ruanganmu dan tidak bisa bergabung lagi."
+    },
+    "name": {
+      "empty": "Nama itu kosong setelah mention dihapus. Coba nama lain.",
+      "wait": "Discord mengizinkan 2 kali ganti nama per 10 menit. Kamu bisa mengganti nama ruangan lagi {time}.",
+      "done": "Nama ruangan diubah menjadi {name}."
+    },
+    "limit": {
+      "done": "Sekarang ruangan muat hingga {limit} orang.",
+      "none": "Ruangan ini sekarang tidak punya batas pengguna."
+    },
+    "setup": {
+      "title": "Gabung untuk membuat aktif",
+      "hub": "Gabung {hub} untuk mendapatkan ruangan suara milikmu sendiri. Ruangan akan dihapus saat semua orang keluar.",
+      "category": "Ruangan dibuat di: {category}",
+      "noCategory": "tanpa kategori",
+      "name": "Nama: {template}",
+      "limit": "Batas pengguna: {limit}",
+      "noLimit": "Batas pengguna: tidak ada",
+      "footer": "Pemilik mengelola ruangan dengan {command} dan perintah /room lainnya, atau tombol di chat ruangan.",
+      "needsManage": "Hanya anggota dengan izin Kelola Channel yang bisa mengatur Gabung untuk membuat."
+    },
+    "disabled": "Gabung untuk membuat sudah dimatikan. Ruangan yang sudah dibuat tetap ada sampai kosong.",
+    "notSetUp": "Gabung untuk membuat belum diatur di sini. Mulai dengan {command}.",
+    "card": {
+      "title": "{user}, ruangan ini milikmu",
+      "help": "Kunci, sembunyikan, atau izinkan orang masuk dengan tombol, atau gunakan {command} dan perintah /room lainnya.",
+      "footer": "Ruangan dihapus saat semua orang keluar. Jika kamu keluar, seseorang di dalamnya bisa mengklaimnya.",
+      "lock": "Kunci",
+      "unlock": "Buka kunci",
+      "hide": "Sembunyikan",
+      "show": "Tampilkan",
+      "claim": "Klaim"
+    }
+  },
+  "characters": {
+    "notFound": "Aku tidak mengenal karakter itu di sini. Lihat semuanya dengan /character list.",
+    "gone": "Karakter itu sudah tidak ada di sini. Lihat siapa saja yang ada dengan /character list.",
+    "builtin": {
+      "critic": "Kritikus pecinta musik: penilaian jujur dan lagu-lagu tersembunyi",
+      "hype": "DJ hype: energi pesta dan lagu untuk antrean",
+      "lofi": "Teman lo-fi santai untuk belajar dan begadang",
+      "trivia": "Pembawa kuis musik yang mencatat skormu",
+      "songwriter": "Partner menulis lagu: lirik, rima, dan kord",
+      "roadie": "Roadie sarkastik dengan cerita tur dan tips peralatan",
+      "theory": "Guru teori musik yang ramah"
+    },
+    "talk": {
+      "description": "Ngobrol dengan karakter AI di channel ini",
+      "characterOption": "Mau ngobrol dengan siapa (lihat semua dengan /character list)",
+      "messageOption": "Apa yang ingin kamu katakan",
+      "empty": "Tulis sesuatu untuk dikatakan.",
+      "to": "kepada {name}",
+      "replyButton": "Balas",
+      "modalTitle": "Ngobrol dengan {name}",
+      "modalLabel": "Pesanmu",
+      "modalPlaceholder": "Katakan sesuatu kepada {name}…"
+    },
+    "character": {
+      "description": "Karakter AI: lihat, buat sendiri, atau hapus apa yang mereka ingat tentangmu",
+      "list": {
+        "description": "Setiap karakter yang bisa kamu ajak ngobrol di server ini"
+      },
+      "info": {
+        "description": "Siapa karakter ini"
+      },
+      "create": {
+        "description": "Buat karakter untuk server ini (Kelola Server)"
+      },
+      "edit": {
+        "description": "Ubah salah satu karakter server ini (Kelola Server)"
+      },
+      "delete": {
+        "description": "Hapus salah satu karakter server ini (Kelola Server)"
+      },
+      "forget": {
+        "description": "Hapus apa yang diingat satu karakter, atau semua karakter, tentangmu"
+      },
+      "characterOption": "Karakternya",
+      "customOption": "Salah satu karakter buatan server ini",
+      "forgetOption": "Karakter yang harus melupakanmu (kosongkan untuk semuanya)"
+    },
+    "list": {
+      "title": "Karakter AI",
+      "intro": "Ajak ngobrol salah satunya dengan {talk}. Mereka mengingat beberapa pesan terakhirmu selama 30 hari.",
+      "builtin": "Bawaan",
+      "server": "Karakter server ini ({count} dari {limit})",
+      "noneYet": "Belum ada. Admin bisa membuatnya dengan {create}.",
+      "footer": "Hapus apa yang mereka ingat tentangmu dengan {forget}. Karakter adalah AI dan bisa keliru."
+    },
+    "info": {
+      "personality": "Kepribadian",
+      "builtin": "Karakter bawaan",
+      "custom": "Dibuat untuk server ini oleh {user}",
+      "talk": "Ngobrol dengan {name}"
+    },
+    "form": {
+      "createTitle": "Karakter baru",
+      "editTitle": "Ubah {name}",
+      "name": {
+        "label": "Nama",
+        "description": "2 sampai 32 karakter. Bukan orang sungguhan.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Deskripsi singkat",
+        "description": "Satu baris yang ditampilkan di daftar karakter.",
+        "placeholder": "Pengelana luar angkasa rock glam yang suka synth"
+      },
+      "persona": {
+        "label": "Kepribadian",
+        "description": "Cara bicara dan apa yang diketahuinya. Dijaga agar aman oleh bot.",
+        "placeholder": "Berbicara seperti bintang rock glam tahun 70-an dari Mars, dramatis dan baik hati, merekomendasikan album synth…"
+      },
+      "emoji": {
+        "label": "Emoji (opsional)",
+        "description": "Satu emoji standar: avatarnya.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Warna (opsional)",
+        "description": "Kode hex untuk kartunya.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Karakter belum disimpan:",
+        "name": {
+          "length": "Nama harus terdiri dari 2 sampai 32 karakter.",
+          "characters": "Nama tidak boleh memakai @ # : ` * _ ~ | < > atau \\.",
+          "reserved": "Nama itu dicadangkan: tidak boleh mengandung Discord, Clyde, everyone, here, Bypass, system, admin atau moderator."
+        },
+        "emoji": {
+          "invalid": "Emoji harus berupa satu emoji standar, seperti 🎷 (emoji server tidak bisa berupa avatar)."
+        },
+        "color": {
+          "invalid": "Warna harus berupa kode hex, seperti #1db954."
+        },
+        "description": {
+          "length": "Deskripsi singkat harus terdiri dari 3 sampai 100 karakter."
+        },
+        "persona": {
+          "length": "Kepribadian harus terdiri dari 20 sampai 1000 karakter."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Karakter tidak boleh berupa orang sungguhan. Deskripsikan karakter orisinal sebagai gantinya (genre atau gaya saja sudah boleh).",
+      "sexual": "Karakter tidak boleh bersifat seksual atau erotis.",
+      "hate": "Karakter tidak boleh merendahkan orang karena siapa mereka.",
+      "harassment": "Karakter tidak boleh dibuat untuk menghina atau menargetkan orang lain.",
+      "dangerous": "Karakter tidak boleh dibuat untuk membantu hal yang berbahaya atau ilegal.",
+      "unavailable": "Karakter tidak bisa diperiksa sekarang, jadi belum disimpan. Coba lagi dalam beberapa menit."
+    },
+    "manage": {
+      "needManageServer": "Hanya anggota dengan izin Kelola Server yang bisa membuat, mengubah, atau menghapus karakter.",
+      "builtinLocked": "Karakter bawaan tidak bisa diubah atau dihapus. Buat karaktermu sendiri dengan /character create.",
+      "limit": "Server ini sudah mencapai batas {limit} karakter. Hapus satu untuk membuat ruang.",
+      "taken": "Sudah ada karakter bernama {name}. Pilih nama lain.",
+      "missing": "Karakter itu sudah tidak ada di sini.",
+      "created": "{name} sudah siap. Ajak ngobrol dengan /talk.",
+      "updated": "{name} sudah diperbarui.",
+      "deleteQuestion": "Hapus {name}?",
+      "deleteDetail": "Semua percakapannya di server ini akan terlupakan. Tindakan ini tidak bisa dibatalkan.",
+      "deleteConfirm": "Hapus",
+      "deleteCancel": "Simpan saja",
+      "deleteCancelled": "Dibatalkan. Tidak ada yang dihapus.",
+      "deleted": "{name} telah dihapus, beserta semua yang diingatnya."
+    },
+    "forget": {
+      "all": "Selesai: karakter di server ini tidak lagi mengingatmu ({count} percakapan dihapus).",
+      "one": "Selesai: {name} tidak lagi mengingatmu.",
+      "nothing": "{name} tidak mengingat apa pun tentangmu."
+    },
+    "safety": {
+      "refused": "Aku tidak bisa membantu dengan itu. Karakter menjaga agar tetap aman untuk dilihat di tempat kerja, dan tidak pernah bersifat seksual yang melibatkan anak di bawah umur.",
+      "imageRefused": "Aku tidak bisa membuat gambar itu. Gambar tetap aman untuk dilihat di tempat kerja: tanpa ketelanjangan atau konten seksual."
+    },
+    "quota": {
+      "what": {
+        "chat": "pesan karakter AI",
+        "image": "gambar AI"
+      },
+      "busy": "Permintaan terakhirmu masih diproses. Satu per satu, ya.",
+      "slowdown": "Itu terlalu banyak sekaligus. Tunggu sebentar lalu coba lagi.",
+      "fleet": "Bypass sudah membuat gambar AI sebanyak yang bisa dibuat hari ini. Akan direset pada 00:00 UTC.",
+      "member": "Kamu sudah memakai {limit} {what} untuk hari ini. Akan direset pada 00:00 UTC.",
+      "server": "Server ini sudah memakai {limit} {what} untuk hari ini. Akan direset pada 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "Karakter AI belum diatur di bot ini.",
+      "busy": "AI sedang sibuk sekarang. Coba lagi dalam beberapa menit.",
+      "refused": "Karakter tidak bisa menjawab itu. Coba tanyakan dengan cara lain.",
+      "failed": "Ada yang salah dengan AI. Silakan coba lagi.",
+      "image": "Gambar tidak bisa dibuat. Coba deskripsi lain, atau coba lagi dalam beberapa menit."
+    },
+    "imagine": {
+      "description": "Buat dengan AI: gambar, atau ide lagu dengan lirik dan kord",
+      "image": {
+        "description": "Buat gambar dari sebuah deskripsi"
+      },
+      "song": {
+        "description": "Tulis ide lagu: judul, lirik dan kord (teks saja, tanpa audio)"
+      },
+      "promptOption": "Deskripsikan gambarnya",
+      "songPromptOption": "Lagunya tentang apa: sebuah cerita, suasana, atau momen",
+      "genreOption": "Genre, seperti indie pop atau reggaeton",
+      "styleOption": "Gaya seni",
+      "sizeOption": "Bentuk gambar (default: persegi)",
+      "styles": {
+        "album": "Sampul album",
+        "poster": "Poster konser",
+        "photo": "Foto",
+        "illustration": "Ilustrasi",
+        "anime": "Anime",
+        "pixel": "Pixel art",
+        "watercolor": "Cat air",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Persegi",
+        "portrait": "Potret",
+        "landscape": "Lanskap"
+      },
+      "unconfigured": "Pembuatan gambar belum diatur di bot ini.",
+      "madeWithAi": "Dibuat dengan AI"
+    },
+    "song": {
+      "label": "Ide lagu · hanya teks: lirik dan kord, tanpa audio"
+    }
+  },
+  "economy": {
+    "unavailable": "Ekonomi sedang tidak tersedia. Coba lagi dalam semenit.",
+    "busy": "Ada yang berubah saat aku sedang mengerjakannya. Coba lagi.",
+    "notYours": "Kartu itu milik orang lain. Buka kartumu sendiri dengan {command}.",
+    "levelUp": "Level ekonomi {level}! Hadiah {coins}.",
+    "cmd": {
+      "daily": "Ambil koin harianmu; semakin lama berturut-turut, semakin besar hadiahnya",
+      "fish": "Lempar pancing: ikan, sampah dan serat; pancing yang lebih bagus menangkap ikan yang lebih langka",
+      "hunt": "Pergi berburu: hewan buruan, kayu dan kulit; busur yang lebih bagus menemukan buruan yang lebih langka",
+      "mine": "Ayunkan beliung: bijih, permata dan batu; beliung yang lebih bagus menggali lebih dalam",
+      "craft": "Buat pancing, busur, beliung dan perlengkapan dari hasil yang kamu kumpulkan",
+      "quests": "Misi harian dan mingguanmu, sebagian tentang mendengarkan dengan Bypass",
+      "blackjack": "Mainkan satu ronde blackjack melawan dealer untuk mendapatkan koin",
+      "duel": "Tantang anggota untuk duel dadu demi koin",
+      "rob": "Coba curi koin dari dompet anggota (brankas aman)",
+      "roles": "Toko peran server ini: beli peran dengan koin",
+      "eco": "Ekonomimu: profil, item, toko, pasar, musim dan brankas"
+    },
+    "eco": {
+      "profile": "Profil ekonomimu, atau milik anggota lain",
+      "inventory": "Item, alat dan hasil tangkapanmu, atau milik anggota lain",
+      "collection": "Setiap ikan, hewan dan bijih yang pernah kamu tangkap",
+      "use": "Gunakan barang habis pakai atau pasang alat",
+      "sell": "Jual item ke toko untuk mendapatkan koin",
+      "shop": "Jelajahi toko",
+      "buy": "Beli dari toko",
+      "market": "Jelajahi item yang dijual pemain lain, di setiap server",
+      "list": "Pasang item untuk dijual di pasar",
+      "listings": "Daftar jualanmu di pasar dan penjualan terbaru",
+      "season": "Musim bulan ini: tingkatmu dan hadiahnya",
+      "deposit": "Pindahkan koin dari dompetmu ke brankas, tempat koin aman dari perampokan",
+      "withdraw": "Ambil koin dari brankasmu"
+    },
+    "option": {
+      "user": "Siapa yang ditampilkan (default: kamu)",
+      "useItem": "Barang habis pakai atau alat",
+      "sellItem": "Barang yang ingin dijual",
+      "sellAmount": "Berapa banyak (default: semuanya)",
+      "buyItem": "Barang yang ingin dibeli",
+      "buyAmount": "Berapa banyak (default: 1)",
+      "marketItem": "Tampilkan hanya barang ini",
+      "listItem": "Barang yang ingin dijual",
+      "listQuantity": "Berapa banyak yang ingin dijual",
+      "listPrice": "Harga per barang, dalam koin",
+      "depositAmount": "Berapa koin (default: sebanyak yang muat)",
+      "withdrawAmount": "Berapa koin (default: semua)",
+      "recipe": "Apa yang ingin dibuat (kosongkan untuk buku resep)",
+      "craftAmount": "Berapa kali (default: 1)",
+      "bet": "Koin yang dipertaruhkan",
+      "opponent": "Siapa yang ditantang",
+      "stake": "Koin yang dipasang tiap pemain",
+      "victim": "Siapa yang ingin dirampok",
+      "roleBuy": "Role yang ingin dibeli",
+      "roleSell": "Role yang ingin dijual",
+      "rolePrice": "Harganya dalam koin",
+      "roleRemove": "Role yang ingin dihapus dari toko"
+    },
+    "nav": {
+      "profile": "Profil",
+      "inventory": "Inventaris",
+      "collection": "Koleksi",
+      "quests": "Misi",
+      "season": "Musim",
+      "recipes": "Resep",
+      "shop": "Toko",
+      "daily": "Harian"
+    },
+    "rarity": {
+      "common": "Biasa",
+      "uncommon": "Tidak Biasa",
+      "rare": "Langka",
+      "epic": "Epik",
+      "legendary": "Legendaris",
+      "mythic": "Mitos"
+    },
+    "item": {
+      "boot": "Sepatu bot tua",
+      "tin_can": "Kaleng timah",
+      "minnow": "Ikan kecil",
+      "sardine": "Ikan sarden",
+      "trout": "Ikan trout",
+      "salmon": "Ikan salmon",
+      "pufferfish": "Ikan buntal",
+      "tuna": "Ikan tuna",
+      "octopus": "Gurita",
+      "swordfish": "Ikan pedang",
+      "shark": "Hiu",
+      "golden_koi": "Ikan koi emas",
+      "squirrel": "Tupai",
+      "rabbit": "Kelinci",
+      "duck": "Bebek",
+      "boar": "Babi hutan",
+      "deer": "Rusa",
+      "fox": "Rubah",
+      "wolf": "Serigala",
+      "bear": "Beruang",
+      "white_stag": "Rusa putih",
+      "phoenix": "Burung phoenix",
+      "coal": "Batu bara",
+      "copper_ore": "Bijih tembaga",
+      "iron_ore": "Bijih besi",
+      "silver_ore": "Bijih perak",
+      "gold_ore": "Bijih emas",
+      "amethyst": "Ametis",
+      "emerald": "Zamrud",
+      "sapphire": "Safir",
+      "diamond": "Berlian",
+      "mythril": "Mithril",
+      "fiber": "Serat",
+      "wood": "Kayu",
+      "leather": "Kulit",
+      "stone": "Batu",
+      "bait": "Umpan",
+      "luck_charm": "Jimat keberuntungan",
+      "energy_drink": "Minuman energi",
+      "repair_kit": "Kotak perbaikan",
+      "chest": "Peti harta karun",
+      "rod_wood": "Pancing kayu",
+      "rod_copper": "Pancing tembaga",
+      "rod_iron": "Pancing besi",
+      "rod_gold": "Pancing emas",
+      "rod_mythril": "Pancing mithril",
+      "bow_wood": "Busur kayu",
+      "bow_copper": "Busur tembaga",
+      "bow_iron": "Busur besi",
+      "bow_gold": "Busur emas",
+      "bow_mythril": "Busur Mythril",
+      "pickaxe_wood": "Beliung kayu",
+      "pickaxe_copper": "Beliung tembaga",
+      "pickaxe_iron": "Beliung besi",
+      "pickaxe_gold": "Beliung emas",
+      "pickaxe_mythril": "Beliung Mythril"
+    },
+    "activity": {
+      "fish": {
+        "title": "Memancing",
+        "again": "Mancing lagi",
+        "caught": "Kamu menarik {item}!",
+        "miss": "Ada yang menyentak pancingmu… dan lolos.",
+        "cooldown": "Pancingmu masih dijemur. Mancing lagi {time}."
+      },
+      "hunt": {
+        "title": "Berburu",
+        "again": "Berburu lagi",
+        "caught": "Kamu membawa pulang {item}!",
+        "miss": "Kamu sempat melacak sesuatu, tapi buruanmu kabur ke dalam pepohonan.",
+        "cooldown": "Kamu masih mengatur napas. Berburu lagi {time}."
+      },
+      "mine": {
+        "title": "Menambang",
+        "again": "Tambang lagi",
+        "caught": "Kamu menggali {item}!",
+        "miss": "Cuma debu di terowongan ini.",
+        "cooldown": "Lenganmu perlu istirahat. Tambang lagi {time}."
+      },
+      "junk": "Kamu menarik {item} dari air. Setidaknya sungainya jadi lebih bersih.",
+      "worth": "senilai {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "Baru di koleksimu!",
+      "nextAt": "Siap lagi {time}",
+      "sell": "Jual seharga {coins}",
+      "luckLeft": "Sisa charge keberuntungan: {count}",
+      "baitLeft": "Sisa umpan: {count}",
+      "noTool": "Tidak ada alat: temuan langka butuh alat. Beli {tool} di {shop} atau buat sendiri dengan {craft}.",
+      "broke": "{tool}mu rusak! Dapatkan yang baru di {shop} atau dengan {craft}.",
+      "brokeReplaced": "{tool}mu rusak! Kamu mengeluarkan {next}mu."
+    },
+    "daily": {
+      "title": "Hadiah harian",
+      "got": "Kamu mendapat {coins}!",
+      "streak": "Runtutan harian: {streak} hari (terbaik {best})",
+      "premium": "Bonus Premium termasuk: {coins}",
+      "chest": "Tujuh hari berturut-turut: peti harta karun! Bukalah dengan {command}.",
+      "streakLost": "Kamu melewatkan satu hari, jadi runtutanmu dimulai ulang.",
+      "next": "Harian berikutnya {time}",
+      "claimed": "Kamu sudah mengambil harian hari ini. Yang berikutnya terbuka {time}."
+    },
+    "profile": {
+      "title": "Ekonomi {name}",
+      "level": "Level {level}",
+      "wallet": "Dompet",
+      "vault": "Brankas",
+      "net": "Total kekayaan",
+      "rank": "#{rank} terkaya di server ini",
+      "streak": "Runtutan harian {streak} (terbaik {best})",
+      "dailyReady": "harian siap: {command}",
+      "dailyNext": "harian berikutnya {time}",
+      "season": "Musim: {tier} · {points} poin",
+      "collection": "Koleksi: {found}/{total}",
+      "bot": "Bot tidak ikut bermain ekonomi.",
+      "none": "{user} belum pernah bermain ekonomi. Mulai dengan {command}."
+    },
+    "inventory": {
+      "title": "Inventaris {name}",
+      "empty": "Belum ada apa-apa di sini. Coba {fish}, {hunt} atau {mine}.",
+      "sellBulk": "Jual ikan & buruan ({coins})",
+      "hint": "Gunakan atau pasang dengan {use} · jual dengan {sell}. Menjual ikan & buruan akan menyisakan bijih, permata, dan tangkapan legendaris.",
+      "group": {
+        "consumables": "Barang pakai habis",
+        "tools": "Alat cadangan",
+        "fish": "Ikan",
+        "hunt": "Buruan",
+        "mine": "Bijih & permata",
+        "materials": "Bahan"
+      }
+    },
+    "collection": {
+      "title": "Koleksi {name}",
+      "summary": "{found} dari {total} ditemukan",
+      "unknown": "Belum ditemukan"
+    },
+    "vault": {
+      "title": "Brankas",
+      "safe": "Koin di brankas tidak bisa dicuri. Naikkan level atau beli perluasan di toko untuk menambah ruang.",
+      "deposit": {
+        "done": "Kamu memasukkan {coins} ke brankasmu.",
+        "empty": "Dompetmu kosong.",
+        "full": "Brankasmu penuh. Naikkan level atau beli perluasan di {command}."
+      },
+      "withdraw": {
+        "done": "Kamu mengambil {coins} dari brankasmu.",
+        "empty": "Brankasmu kosong.",
+        "full": "Brankasmu kosong."
+      }
+    },
+    "shop": {
+      "title": "Toko",
+      "vault": "Perluasan brankas",
+      "vaultInfo": "Ruang untuk {coins} koin lagi di brankasmu. Setiap perluasan harganya makin mahal.",
+      "toolInfo": "{emoji} Alat tier 1, {uses} kali pakai. Alat yang lebih bagus bisa dibuat.",
+      "footer": "Beli dengan {buy} atau menu · jual dengan {sell} · barang pemain ada di {market}. Koin tidak punya nilai uang dan tidak bisa dibeli.",
+      "pick": "Beli satu…",
+      "price": "{coins} koin",
+      "bought": "Kamu membeli {item} seharga {coins}.",
+      "vaultNow": "Brankasmu sekarang berisi {coins}.",
+      "funds": "Harganya {coins}; dompetmu hanya berisi {wallet}.",
+      "quantity": "Kamu bisa membeli 1 sampai 50 sekaligus.",
+      "unknown": "Toko tidak menjual itu. Lihat {command}."
+    },
+    "sell": {
+      "title": "Terjual",
+      "done": "Kamu menjual {item} seharga {coins}.",
+      "lots": "{count} tangkapan",
+      "nothing": "Tidak ada ikan atau buruan untuk dijual (bijih, permata, dan tangkapan legendaris disimpan).",
+      "unsellable": "Toko tidak membeli itu.",
+      "notOwned": "Kamu tidak punya {item}.",
+      "allCatches": "Semua hasil tangkapanku",
+      "allChoice": "Semua ikan & buruan (+{coins} koin)"
+    },
+    "use": {
+      "title": "Digunakan",
+      "luck": "Keberuntungan ada di pihakmu: {count} isi keberuntungan untuk memancing, berburu, dan menambang.",
+      "bait": "Umpan dipasang di kail: {count} umpan untuk memancing.",
+      "energy": "Kamu merasa siap menghadapi apa pun: cooldown dihapus {activities}.",
+      "repair": "{tool}-mu kembali seperti baru ({uses} penggunaan).",
+      "chest": "Peti itu berisi {coins} dan {items}!",
+      "equip": "Kamu memasang {tool}-mu.",
+      "stored": "{tool}-mu kembali ke inventarismu.",
+      "recycled": "{tool}-mu yang aus telah didaur ulang.",
+      "info": {
+        "luck": "10 isi peluang lebih baik untuk aktivitas mengumpulkan apa pun.",
+        "bait": "5 lemparan dengan peluang lebih baik saat memancing.",
+        "energy": "Menghapus cooldown memancing, berburu, dan menambang.",
+        "repair": "Memulihkan alat paling aus-mu hingga penuh.",
+        "chest": "Dibuka menjadi hasil tangkapan dan koin.",
+        "none": "Tidak dapat digunakan."
+      },
+      "refused": {
+        "notOwned": "Kamu tidak punya {item}.",
+        "notUsable": "{item} tidak dapat digunakan. Jual, pasang di pasar, atau gunakan untuk membuat sesuatu.",
+        "noCooldown": "Tidak ada yang perlu diisi ulang: memancing, berburu, dan menambang sudah siap.",
+        "noTool": "Tidak ada alat yang kamu pasang yang perlu diperbaiki."
+      }
+    },
+    "craft": {
+      "title": "Membuat",
+      "intro": "Kumpulkan bahan dengan /fish, /hunt, dan /mine, lalu buat dengan {command}. ✅ = kamu bisa membuatnya sekarang.",
+      "group": {
+        "fish": "Joran",
+        "hunt": "Busur",
+        "mine": "Beliung",
+        "supplies": "Perlengkapan"
+      },
+      "pick": "Buat satu…",
+      "costs": "Biaya {coins} koin",
+      "done": "Kamu membuat {item}!",
+      "paid": "Biaya pembuatan: {coins}",
+      "equipped": "{item}-mu sekarang terpasang.",
+      "missing": "Kamu masih membutuhkan: {items}",
+      "funds": "Biaya pembuatan adalah {coins}.",
+      "times": "Kamu bisa membuat 1 sampai {max} sekaligus.",
+      "unknown": "Tidak ada resep untuk itu. Lihat {command}."
+    },
+    "quests": {
+      "title": "Misi",
+      "daily": "Harian",
+      "weekly": "Mingguan",
+      "resets": "misi baru {time}",
+      "allDone": "Selesaikan ketiga misi dalam satu set untuk mendapatkan peti harta bonus.",
+      "premium": "Premium: hadiah misi +25%.",
+      "claim": "Klaim hadiah ({coins})",
+      "nothing": "Belum ada yang bisa diklaim",
+      "claimed": "Kamu mengklaim {coins} dan {xp} XP.",
+      "chests": "Bonus: {count} peti harta! Buka dengan {command}.",
+      "metric": {
+        "fish": "Memancing {target} kali",
+        "hunt": "Berburu {target} kali",
+        "mine": "Menambang {target} kali",
+        "craft": "Membuat {target} kali",
+        "sell": "Jual {target} barang ke toko",
+        "earn": "Dapatkan {target} koin",
+        "listen": "Dengarkan dengan Bypass selama {target} menit",
+        "request": "Minta {target} lagu yang diputar",
+        "blackjack": "Mainkan {target} ronde blackjack",
+        "duel": "Lakukan {target} duel dadu"
+      }
+    },
+    "season": {
+      "title": "Musim {season}",
+      "ends": "Berakhir {time}",
+      "standing": "Kamu: {tier} · {points} poin",
+      "toNext": "{points} poin lagi menuju {tier}",
+      "top": "Tingkat tertinggi tercapai. Legenda!",
+      "rank": "#{rank} di server ini musim ini",
+      "unranked": "Belum berperingkat",
+      "how": "Poin = koin yang didapat dari permainan: {daily}, {quests}, {sell}, dan kenaikan level. Perdagangan, duel, perampokan, dan blackjack tidak dihitung. Hadiah diberikan saat musim berakhir.",
+      "last": "Musim lalu ({season}): {tier}, {points} poin",
+      "ended": "Musim {season} berakhir: kamu mencapai {tier} dan mendapatkan {coins} serta {chests} peti harta.",
+      "endedNoTier": "Musim {season} berakhir dengan {points} poin. Capai Perunggu di musim berikutnya untuk mendapatkan hadiah!",
+      "tier": {
+        "bronze": "Perunggu",
+        "silver": "Perak",
+        "gold": "Emas",
+        "platinum": "Platinum",
+        "diamond": "Berlian",
+        "legend": "Legenda"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Bandar",
+      "you": "Kamu",
+      "soft": "lunak {total}",
+      "bet": "Taruhan {coins}",
+      "doubled": "digandakan",
+      "hit": "Ambil",
+      "stand": "Tahan",
+      "double": "Gandakan (+{coins})",
+      "again": "Bagi lagi ({coins})",
+      "idle": "Tangan yang tidak aktif akan berhenti sendiri {time}.",
+      "won": "Kamu menang {coins}.",
+      "lost": "Kamu kalah {coins}.",
+      "pushBack": "Taruhanmu dikembalikan.",
+      "void": "Ronde ini dibatalkan; tidak ada koin yang berpindah.",
+      "outcome": {
+        "blackjack": "Blackjack!",
+        "win": "Kamu menang!",
+        "push": "Seri.",
+        "lose": "Dealer menang.",
+        "bust": "Bust!",
+        "dealerBlackjack": "Dealer punya blackjack."
+      },
+      "low": "Taruhan terkecil adalah {coins}.",
+      "high": "Taruhan terbesar adalah {coins}.",
+      "funds": "Saldo dompetmu tidak cukup ({wallet}). Ambil koin dengan {command}.",
+      "active": "Selesaikan dulu permainanmu yang masih berjalan:",
+      "gone": "Permainan itu sudah tidak ada.",
+      "notYours": "Itu permainan orang lain. Mulai permainanmu sendiri dengan {command}.",
+      "doubleFunds": "Untuk double, dompetmu perlu {coins} lagi."
+    },
+    "duel": {
+      "title": "Duel dadu",
+      "challenge": "{user}, apakah kamu menerima? Kalian berdua melempar dua dadu; total tertinggi mengambil hadiahnya.",
+      "stakes": "Taruhan {stake} masing-masing · pemenang dapat {prize} (potongan server {fee})",
+      "expires": "Tantangan berakhir {time}.",
+      "accept": "Terima",
+      "decline": "Tolak",
+      "cancel": "Batalkan",
+      "winner": "{user} menang {coins}!",
+      "ties": "{count} hasil seri, lempar ulang.",
+      "closed": {
+        "declined": "Tantangan ditolak. Taruhan {coins} dikembalikan.",
+        "cancelled": "Tantangan dibatalkan. Taruhan {coins} dikembalikan.",
+        "expired": "Tidak ada yang menjawab tepat waktu. Taruhan {coins} dikembalikan.",
+        "failed": "Tantangan tidak bisa dimulai."
+      },
+      "self": "Kamu tidak bisa berduel dengan dirimu sendiri.",
+      "bot": "Bot tidak bisa berduel.",
+      "low": "Taruhan terkecil adalah {coins}.",
+      "high": "Taruhan terbesar adalah {coins}.",
+      "funds": "Saldo dompetmu tidak cukup ({wallet}). Ambil koin dengan {command}.",
+      "acceptFunds": "Kamu perlu {coins} di dompetmu untuk menerima (kamu punya {wallet}).",
+      "gone": "Duel itu sudah tidak ada.",
+      "notTarget": "Hanya anggota yang ditantang yang bisa menjawab.",
+      "notChallenger": "Hanya penantang yang bisa membatalkan."
+    },
+    "rob": {
+      "title": "Perampokan",
+      "success": "Kamu merampok {user} sebesar {coins}!",
+      "caught": "{user} menangkapmu! Kamu membayar denda {coins}.",
+      "odds": "Peluangmu adalah {chance}%",
+      "next": "percobaan berikutnya {time}",
+      "vaultTip": "Amankan koinmu dengan {command}.",
+      "cooldown": "Kamu sedang bersembunyi. Rampok lagi {time}.",
+      "targetShield": "{user} baru saja dirampok dan waspada sampai {time}.",
+      "robberPoor": "Kamu perlu minimal {coins} di dompetmu untuk menutupi denda jika tertangkap.",
+      "targetPoor": "Saldo dompet {user} kurang dari {coins}. Tidak sepadan.",
+      "self": "Kamu tidak bisa merampok dirimu sendiri.",
+      "bot": "Kamu hanya bisa merampok anggota server ini, dan tidak pernah bot.",
+      "robberNew": "Pemain baru bisa merampok setelah hari pertama. Kumpulkan koin dengan {command} dulu.",
+      "targetNew": "{user} baru di ekonomi dan dilindungi selama dua hari pertama.",
+      "gotAway": "{user} kabur di detik terakhir. Coba lagi sebentar lagi."
+    },
+    "market": {
+      "title": "Pasar",
+      "each": "{coins} per item",
+      "by": "oleh {user} · berakhir {time}",
+      "empty": "Belum ada yang dijual di sini. Jual milikmu sendiri dengan {command}.",
+      "footer": "Pasar global: semua server. Pasang dengan {list} (biaya pasang {fee}%) · {mine} · pajak penjualan {tax}%.",
+      "buy": "#{n} · {coins}",
+      "prev": "Sebelumnya",
+      "next": "Berikutnya",
+      "mineTitle": "Daftar jualanmu",
+      "openCount": "Dijual: {count}/{max}",
+      "noneOpen": "Tidak ada yang dijual. Pasang item dengan {command}.",
+      "recentSales": "Penjualan terbaru",
+      "cancel": "Batalkan #{n}",
+      "listedTitle": "Dipasang",
+      "listed": "{item} sudah dipasang di pasar seharga {coins}.",
+      "listedFees": "Biaya pasang dibayar: {fee} · kamu dapat {proceeds} saat terjual · berakhir {time}",
+      "boughtTitle": "Dibeli",
+      "bought": "Kamu membeli {item} seharga {coins} dari {user}.",
+      "funds": "Harganya {coins}; saldo dompetmu {wallet}.",
+      "gone": "Ada yang lebih cepat, atau daftarnya sudah berakhir.",
+      "own": "Itu daftar jualanmu sendiri. Batalkan lewat daftar jualanmu.",
+      "cannotCancel": "Daftar itu sudah tidak bisa dibatalkan.",
+      "cancelled": "Daftar dibatalkan: {item} milikmu sudah kembali. Biaya pasang tidak dikembalikan.",
+      "refused": {
+        "unknownItem": "Itu bukan item.",
+        "notTradable": "{item} tidak bisa diperdagangkan.",
+        "quantity": "Pasang antara 1 dan 1.000 sekaligus.",
+        "notEnoughItems": "Kamu tidak punya {item} sebanyak itu.",
+        "priceLow": "Terlalu murah: {item} dijual minimal {min} per item.",
+        "priceHigh": "Terlalu mahal: {item} dijual maksimal {max} per item.",
+        "fee": "Kamu perlu koin di dompetmu untuk biaya pasang.",
+        "tooMany": "Kamu sudah punya {limit} daftar yang dijual. Batalkan salah satu atau tunggu ada yang membeli.",
+        "busy": "Ada perubahan saat memasang. Coba lagi."
+      }
+    },
+    "roles": {
+      "title": "Toko role",
+      "shopTitle": "Toko role {server}",
+      "cmd": {
+        "list": "Lihat role yang dijual server ini dengan koin",
+        "buy": "Beli role dari toko server ini",
+        "add": "Jual role (Kelola Role)",
+        "remove": "Hapus role dari toko (Kelola Role)"
+      },
+      "pick": "Beli role…",
+      "hint": "Beli dengan {command} atau menu. Koin yang dipakai untuk role tidak bisa kembali.",
+      "empty": "Toko role server ini masih kosong. Admin bisa menambah role dengan {command}.",
+      "staffOnly": "Hanya anggota dengan izin Kelola Role yang bisa mengubah toko role.",
+      "price": "Harga harus antara 1 dan {max}.",
+      "full": "Toko role hanya bisa menampung hingga {max} role.",
+      "added": "{role} sekarang dijual seharga {coins}.",
+      "updated": "{role} sekarang berharga {coins}.",
+      "removed": "{role} sudah dihapus dari toko.",
+      "notListed": "{role} tidak dijual di sini.",
+      "gone": "Role itu sudah tidak ada.",
+      "owned": "Kamu sudah memiliki {role}.",
+      "funds": "Role itu berharga {coins}; saldo dompetmu {wallet}.",
+      "bought": "Kamu membeli {role} seharga {coins}!",
+      "addFailed": "Aku tidak bisa memberikan {role} kepadamu, jadi koinmu dikembalikan. Admin sebaiknya memeriksa izinku.",
+      "auditReason": "Dibeli di toko role",
+      "problem": {
+        "everyone": "@everyone tidak bisa dijual.",
+        "managed": "{role} dikelola oleh integrasi dan tidak bisa diberikan.",
+        "botPermission": "Aku membutuhkan izin Kelola Role untuk memberikan role.",
+        "hierarchy": "Role tertinggiku harus berada di atas {role} agar bisa memberikannya. Pindahkan role-ku ke atas di Pengaturan Server → Role."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Terkaya",
+        "unit": "{value} koin"
+      },
+      "season": {
+        "name": "Poin musim",
+        "unit": "{value} poin"
+      }
+    }
+  },
+  "dj": {
+    "description": "Mode khusus DJ, role DJ, dan DJ: siapa yang mengontrol musik",
+    "status": {
+      "description": "Lihat apakah mode khusus DJ aktif dan siapa saja DJ-nya"
+    },
+    "mode": {
+      "description": "Aktifkan atau nonaktifkan mode khusus DJ untuk skip, stop, edit antrean, volume, dan efek",
+      "optionEnabled": "Aktif: hanya DJ yang mengontrol musik. Nonaktif: semua orang bisa"
+    },
+    "give": {
+      "description": "Jadikan anggota sebagai DJ",
+      "optionMember": "Anggota yang akan menjadi DJ"
+    },
+    "take": {
+      "description": "Hentikan status DJ seorang anggota (role DJ-nya tetap berlaku)",
+      "optionMember": "Anggota yang berhenti menjadi DJ"
+    },
+    "role": {
+      "description": "Tambah atau hapus role DJ, atau lihat daftar role DJ",
+      "optionAdd": "Role yang anggotanya akan menjadi DJ",
+      "optionRemove": "Role DJ yang akan dihapus"
+    },
+    "state": {
+      "on": "aktif: hanya DJ yang mengontrol musik",
+      "off": "nonaktif: semua orang mengontrol musik",
+      "mixed": "kustom: beberapa kontrol khusus DJ (diatur di dashboard)"
+    },
+    "statusTitle": "DJ di server ini",
+    "modeLabel": "Mode khusus DJ",
+    "rolesLabel": "Role DJ",
+    "usersLabel": "DJ",
+    "none": "tidak ada",
+    "more": "dan {count} lainnya",
+    "adminsAlways": "Admin server selalu dianggap sebagai DJ.",
+    "alsoAllowed": "Tanpa menjadi DJ, anggota tetap bisa: {ways}.",
+    "wayRequester": "melewati atau menghapus lagu yang mereka tambahkan",
+    "wayAlone": "mengontrol musik saat mereka sendirian bersama Bypass",
+    "wayVote": "memberikan suara untuk melewati ({percentage}% pendengar)",
+    "youAreDj": "Kamu bisa mengontrol musik di sini.",
+    "youAreNotDj": "Kamu bukan DJ di sini.",
+    "howTo": "Admin server: {mode} untuk mengaktifkan atau menonaktifkan mode khusus DJ, {give} untuk menjadikan seseorang sebagai DJ.",
+    "modeOn": "Mode khusus DJ **aktif**: melewati, menghentikan, edit antrean, volume, seek, loop, acak, dan efek sekarang membutuhkan DJ. Menambah lagu tetap terbuka.",
+    "modeOff": "Mode khusus DJ **nonaktif**: semua orang bisa mengontrol musik.",
+    "noDjsYet": "Belum ada DJ. Gunakan {give} atau {role}; sementara itu admin server dianggap sebagai DJ.",
+    "given": "{user} sekarang menjadi DJ.",
+    "taken": "{user} tidak lagi menjadi DJ secara individual.",
+    "roleAdded": "{role} sekarang menjadi role DJ.",
+    "roleRemoved": "{role} tidak lagi menjadi role DJ.",
+    "already": "Tidak ada yang perlu diubah: kondisinya sudah demikian.",
+    "notDj": "Tidak ada yang perlu diubah: mereka bukan DJ.",
+    "full": "Server ini sudah mencapai jumlah DJ atau role DJ maksimum yang bisa disimpan Bypass. Hapus satu terlebih dahulu.",
+    "notBots": "Bot tidak bisa menjadi DJ.",
+    "saveFailed": "Perubahan tidak bisa disimpan. Silakan coba lagi sebentar lagi.",
+    "logModeOn": "mengaktifkan mode khusus DJ",
+    "logModeOff": "menonaktifkan mode khusus DJ"
   }
 }

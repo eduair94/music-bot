@@ -108,7 +108,6 @@
     "songAccessErr": "视频有年龄限制、私人或不可用",
     "errorNoResults": "找不到 {url} 的结果",
     "errorInvalidURL": "链接无效，请尝试搜索或使用 YouTube 链接",
-    "optionSong": "歌名或链接（YouTube、Spotify、SoundCloud、Apple Music…）",
     "optionNext": "在当前歌曲之后立即播放",
     "optionSource": "输入歌名时的搜索平台",
     "addedTitle": "已加入队列",
@@ -133,15 +132,29 @@
     "contextName": "在语音频道播放",
     "contextNextName": "下一首播放",
     "contextNoQuery": "这条消息里没有可播放的链接、音频文件或文字。",
-    "description": "播放来自 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的歌曲或歌单",
     "joinToPlay": "你还没有加入语音频道。请在接下来的 {minutes} 分钟内加入，我就会开始播放。",
-    "noResultsWordsHint": "可以试试同时输入歌手和歌名，或者粘贴 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 的链接。",
-    "noResultsLinkHint": "这个链接可能是私密的、已被删除，或者来自 Bypass 无法播放的网站。来自 YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 的链接都可以用，也可以直接输入歌手和歌名。",
     "cantJoinHint": "解决方法：打开语音频道的设置 → 权限，添加 Bypass（或其身份组），并允许“查看频道”、“连接”和“说话”。或者加入其他语音频道后再试一次。",
     "queueFullRaise": "管理员可以用 {command} 把上限提高（最多 {max} 首歌）。",
     "queueFullFounder": "Founder 可以把队列加到 {max} 首歌。",
     "queueFullPartial": "已添加 {total} 首中的 {added} 首：队列已满（{max} 首歌）。",
-    "queueFullPartialRest": "已添加 {added} 首歌；其余的放不下：队列已满（{max} 首歌）。"
+    "queueFullPartialRest": "已添加 {added} 首歌；其余的放不下：队列已满（{max} 首歌）。",
+    "description": "从 YouTube、Spotify、SoundCloud、Tidal、Bandcamp、Twitch 等平台播放歌曲、播放列表或直播。",
+    "optionSong": "歌名或链接（YouTube、Spotify、SoundCloud、Tidal、Bandcamp、Twitch、电台流等）",
+    "noResultsWordsHint": "试试同时输入歌手和歌名，或粘贴 YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal 或 Bandcamp 的链接。",
+    "noResultsLinkHint": "该链接可能是私密的、已被删除，或来自 Bypass 无法播放的网站。YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch 和 Mixcloud 的链接都可以用，直接的音频文件、电台流以及 M3U 或 PLS 播放列表链接也可以。你也可以直接输入歌手和歌名。",
+    "unknownLength": "无法确定该内容的时长，因此无法与本服务器的时长上限（{max}）进行比对。服务器管理员可以提高或取消该上限。",
+    "linkRefused": {
+      "offline": "该 {site} 频道目前没有直播。请在它开播时再试，或播放它的某个视频。",
+      "protected": "该 {site} 视频受 DRM 保护，无法播放。",
+      "signIn": "该 {site} 链接需要登录账号才能访问（私密、会员专享或订阅者专属），因此 Bypass 无法播放。",
+      "blocked": "{site} 拒绝了对该链接的请求。请几分钟后再试。",
+      "unavailable": "该 {site} 链接没有 Bypass 可以播放的内容：它可能是私密的、已被删除，或者不是录音。",
+      "notAudio": "该链接是网页，不是音频。请粘贴歌曲链接（YouTube、Spotify、SoundCloud、Bandcamp 等），或音频文件或电台流的直接链接。",
+      "hls": "该链接是 HLS 视频流播放列表，Bypass 无法播放。请粘贴音频流的直接链接，或页面本身的链接。",
+      "unreachable": "该链接没有响应。请检查它能否在浏览器中打开，然后再试一次。",
+      "empty": "该播放列表文件中没有列出任何音频。",
+      "tidalMix": "Tidal 混音是为每位听众定制的，没有 Tidal 账号无法读取。请改为粘贴 Tidal 的歌曲、专辑、播放列表或歌手链接。"
+    }
   },
   "playlist": {
     "description": "播放 YouTube 的播放清单",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "跳过当前歌曲",
     "errorNotQueue": "现在没有任何歌曲正在播放",
-    "result": "<@{author}> ⏭ 跳过了歌曲"
+    "result": "<@{author}> ⏭ 跳过了歌曲",
+    "optionForce": "DJ 和管理员：无需投票，立即跳过（即使是循环播放的歌曲）",
+    "forceNeedsDj": "只有 DJ 和服务器管理员可以强制跳过。如需投票，请不加 force 使用 /skip。",
+    "forced": "<@{author}> ⏭ 已强制跳过这首歌",
+    "loopOff": "这首歌原本处于循环播放状态，现已关闭循环。"
   },
   "skipto": {
     "description": "跳到指定的歌曲",
@@ -366,8 +383,8 @@
   "Invite": "邀请",
   "about": {
     "description": "显示机器人信息",
-    "embedDescription": "一款功能强大的 Discord 音乐机器人，提供高品质音频播放",
-    "footer": "感谢使用本机器人！"
+    "footer": "感谢使用本机器人！",
+    "embedDescription": "一款高保真 Discord 音乐机器人，可选配审核、经济、工单、游戏等更多功能"
   },
   "support": {
     "description": "获取支持服务器链接",
@@ -555,15 +572,15 @@
     "gone": "该收藏集已不存在。",
     "notYours": "这个菜单属于其他人。使用 /collections list 查看你自己的收藏集。",
     "import": {
-      "description": "从 Spotify、YouTube、Deezer 或 Apple Music 导入歌单",
-      "urlOption": "歌单链接（Spotify、YouTube、Deezer、Apple Music 专辑）",
       "nameOption": "新收藏集的名称（默认：歌单标题）",
-      "invalidUrl": "这看起来不像链接。请粘贴 Spotify、YouTube、Deezer 的歌单链接或 Apple Music 专辑链接。",
-      "failed": "无法读取该歌单。请确认它是公开的，并且链接来自 Spotify、YouTube、Deezer 或 Apple Music 专辑。",
       "exists": "你已经有一个名为 **{name}** 的收藏集。请用 `name` 选项换个名字。",
       "success": "📥 已从 {source} 导入 **{count}** 首曲目到 **{name}**。",
       "skipped": "已跳过 {count} 首（超出每个收藏集 {max} 首的上限，或无法播放）。",
-      "spotifyCap": "Spotify 的歌单链接只提供前 100 首歌。"
+      "spotifyCap": "Spotify 的歌单链接只提供前 100 首歌。",
+      "description": "从 Spotify、YouTube、Deezer、Tidal、Bandcamp 或 Apple Music 专辑导入播放列表",
+      "urlOption": "播放列表链接（Spotify、YouTube、Deezer、Tidal、Bandcamp、SoundCloud、Apple Music 专辑等）",
+      "invalidUrl": "这看起来不像链接。请粘贴来自 Spotify、YouTube、Deezer、Tidal、SoundCloud、Bandcamp 或 Apple Music 专辑的播放列表网址。",
+      "failed": "无法读取该播放列表。请确认它是公开的，并且链接来自 Spotify、YouTube、Deezer、Tidal、SoundCloud、Bandcamp 或 Apple Music 专辑。"
     },
     "limitFounder": "Founder 最多可以保存 {max} 个。"
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "支持哪些音乐来源？",
-      "answer": "支持 YouTube、Spotify、SoundCloud 以及直接链接。"
+      "answer": "支持 YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch（直播频道、视频和剪辑）和 Mixcloud 链接，网络电台（/station）、播客（/podcast），以及音频文件、电台流和 M3U 或 PLS 播放列表的直接链接。"
     },
     "q5": {
       "question": "怎么跳过歌曲？",
@@ -616,7 +633,11 @@
       "question": "怎么开启 24/7 模式？",
       "answer": "24/7 模式是高级功能。使用 `/premium` 了解更多信息。"
     },
-    "footer": "需要更多帮助？使用 /support 加入我们的支持服务器"
+    "footer": "需要更多帮助？使用 /support 加入我们的支持服务器",
+    "modules": {
+      "question": "Bypass 除了音乐还有其他功能吗？",
+      "answer": "有，如果你需要的话。可选模块包括审核、经济系统、等级与排行榜、工单、抽奖、星标榜、邀请统计、临时语音房间、AI 角色和音乐游戏（`/game`）。管理员可以通过 `/settings modules` 或仪表盘逐个开启或关闭。"
+    }
   },
   "next": {
     "description": "跳到队列中的下一首曲目",
@@ -998,7 +1019,40 @@
       "title": "猜歌名",
       "description": "试着从你的播放记录中猜出歌曲！"
     },
-    "footer": "使用上面显示的指令开始游戏"
+    "footer": "使用上面显示的指令开始游戏",
+    "commandDescription": "在 Discord 活动中一起玩音乐游戏：猜歌、大小猜、歌词接龙",
+    "optionWhich": "打开时默认的游戏（你可以在大厅中切换）",
+    "name": {
+      "quiz": "音乐竞猜",
+      "higherlower": "大小猜",
+      "lyrics": "接歌词"
+    },
+    "launch": {
+      "noPermission": "你需要在此频道拥有“使用活动”权限才能打开游戏。",
+      "notEnabled": "游戏活动尚未开启。",
+      "cannotHost": "Discord 无法在此频道打开游戏活动。请尝试允许活动的语音频道或文字频道。",
+      "meanwhile": "同时，你可以在语音中使用 {guess} 玩猜歌游戏。",
+      "links": "[应用目录中的 Bypass]({directory}) · [支持服务器]({support})"
+    },
+    "card": {
+      "title": "{game} · 结果",
+      "points": "{points} 分",
+      "correct": "答对 {correct}/{rounds}",
+      "nobody": "这一次没有人得分。",
+      "more": "……另有 {count} 人在活动排行榜上",
+      "again": "再玩一次 {game}",
+      "chart": "Spotify 榜单 · {market}",
+      "rounds": "{rounds, plural, one {# 轮} other {# 轮}}",
+      "ask": {
+        "song": "歌名",
+        "artist": "歌手",
+        "mixed": "歌名和歌手"
+      }
+    },
+    "board": {
+      "name": "音乐游戏",
+      "unit": "{value} 分"
+    }
   },
   "guesssong": {
     "description": "玩猜歌名游戏",
@@ -1235,7 +1289,8 @@
     "followButton": "关注艺人",
     "restarting": "正在重启以进行更新，音乐稍后会从中断处继续播放。",
     "keepPlaying": "继续播放",
-    "keepPlayingNothing": "这次没有找到相关的歌曲。用 /play 添加一首，自动播放会从那里接着继续。"
+    "keepPlayingNothing": "这次没有找到相关的歌曲。用 /play 添加一首，自动播放会从那里接着继续。",
+    "pinnedIn": "实时播放器已固定在 {channel}。这个私人副本的按钮同样可用。"
   },
   "queueView": {
     "title": "播放队列",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "感谢你添加 {bot}！",
-    "body": "加入语音频道，然后输入 **/play** 加上歌名或 YouTube、Spotify、SoundCloud、Apple Music 的链接。每首歌下方的按钮让频道里的任何人都能暂停、跳过、循环等等。",
-    "tips": "**/help** 列出所有指令 · **/settings** 设置 DJ 身份组、语言和限制 · **/autoplay** 自动续播相关歌曲",
     "commands": "指令",
     "dashboard": "控制面板",
     "support": "支持服务器",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "想在语音频道名称下方显示正在播放的歌曲吗？[重新授权我]({url})，并授予“设置语音频道状态”权限。",
     "fleet": "想同时在多个语音频道播放音乐吗？把 {bots} 也加进来吧。它们是免费的，当 Bypass 在其他频道忙碌时，会自动接手 /play。",
     "setup": "快速设置",
-    "guessTip": "🎮 {command} 和语音频道里的所有人一起玩猜歌游戏"
+    "guessTip": "🎮 {command} 和语音频道里的所有人一起玩猜歌游戏",
+    "body": "加入语音频道，输入 **/play** 并附上歌名，或 YouTube、Spotify、SoundCloud、Apple Music、Tidal、Bandcamp 或 Twitch 的链接。每首歌下方的按钮可让频道中的任何人暂停、跳过、循环等。如果你的服务器需要，审核、经济、工单、游戏等功能也都在同一个机器人中。",
+    "tips": "**/help** 列出所有命令 · **/settings** 设置 DJ 身份组、语言、限制以及开启的模块 · **/autoplay** 让相关歌曲持续播放"
   },
   "router": {
     "guildOnly": "此指令只能在服务器中使用。",
@@ -1272,11 +1327,11 @@
     "cooldown": "慢一点！请在 {time} 秒后再试 /{name}。",
     "missingPermissions": "我在这里缺少以下权限：{permissions}",
     "error": "执行时出了点问题，已记录下来，请再试一次。",
-    "expired": "这些控制按钮已失效。"
+    "expired": "这些控制按钮已失效。",
+    "moduleDisabled": "本服务器已关闭 {module}。管理员可以在 /settings 或仪表盘中重新开启。"
   },
   "helpMenu": {
     "title": "{bot} — 指令",
-    "intro": "加入语音频道，然后使用 </play:{playId}> 加上歌名或链接。在下方选择一个类别查看其他功能。",
     "pick": "选择一个类别",
     "category": {
       "music": "播放",
@@ -1286,7 +1341,11 @@
       "info": "歌词与信息",
       "settings": "服务器设置",
       "premium": "高级版与投票",
-      "other": "其他"
+      "other": "其他",
+      "community": "社区与等级",
+      "economy": "经济",
+      "moderation": "审核",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "播放、暂停、跳过、跳转、循环、自动播放",
@@ -1296,9 +1355,14 @@
       "info": "歌词、正在播放、统计",
       "settings": "DJ 身份组、语言、限制、频道",
       "premium": "Founder 福利、投票奖励",
-      "other": "其他所有功能"
+      "other": "其他所有功能",
+      "community": "等级、工单、抽奖、星标榜、邀请、房间",
+      "economy": "金币、钓鱼、挖矿、商店、市场、游戏",
+      "moderation": "封禁、踢出、禁言、警告、案件、锁定",
+      "ai": "AI DJ、角色和图片"
     },
-    "links": "链接"
+    "links": "链接",
+    "intro": "加入语音频道，使用 </play:{playId}> 并输入歌名或链接。在下方选择一个分类，即可查看其他所有功能，从队列工具到审核、经济和 AI。"
   },
   "stay247": {
     "enabledHere": "24/7 已开启：我会留在 {channel}，重启后也会重新加入。",
@@ -1727,7 +1791,9 @@
       "embedColor": "嵌入颜色",
       "footer": "使用 /settings <option> 更改设置",
       "tips": "小贴士",
-      "levelUps": "升级通知"
+      "levelUps": "升级通知",
+      "crossfade": "淡入淡出",
+      "playerChannel": "播放器频道"
     },
     "djrole": {
       "description": "设置控制音乐的 DJ 身份组",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "累计播放歌曲",
       "playtime": "累计播放时长",
       "playtimeValue": "{hours}小时 {minutes}分钟"
+    },
+    "modules": {
+      "description": "开启或关闭功能模块（经济、审核、工单等）",
+      "prompt": "选择本服务器使用的模块。未选中的模块将对所有人关闭；音乐功能始终开启。",
+      "placeholder": "已开启的模块",
+      "saved": "✅ 已保存。",
+      "none": "目前没有可选模块。"
+    },
+    "commands": {
+      "description": "对成员关闭单个命令（或全部命令）",
+      "optionDisable": "要关闭的命令",
+      "optionEnable": "要重新开启的命令",
+      "optionEverything": "关闭或重新开启所有命令",
+      "noneOff": "本服务器没有关闭任何命令。",
+      "status": "没有“管理服务器”权限的成员无法使用以下 {count} 个命令：{list}",
+      "protected": "{command} 无法关闭：修改设置或获取帮助时需要用到它。",
+      "unknown": "不存在命令 {command}。",
+      "alreadyOff": "{command} 已经关闭。",
+      "alreadyOn": "{command} 未被关闭。",
+      "disabled": "{command} 现已对没有“管理服务器”权限的成员关闭。可使用 {settings} 重新开启。",
+      "enabled": "{command} 已重新开启。",
+      "disabledAll": "已对没有“管理服务器”权限的成员关闭 {count} 个命令。/settings 和 /help 仍保持开启。可使用 {settings} 撤销。",
+      "enabledAll": "已重新开启 {count} 个命令。"
+    },
+    "crossfade": {
+      "description": "让歌曲淡入淡出，使一首歌平滑过渡到下一首（0 = 关闭）",
+      "optionSeconds": "每首歌开头和结尾的淡入淡出秒数（0-12，0 = 关闭）",
+      "seconds": "{value} 秒",
+      "hint": "每首歌开头的几秒淡入，结尾的几秒淡出。使用秒数选项进行设置；设为 0 即关闭。",
+      "set": "淡入淡出已设为 **{value} 秒**：从下一首歌开始，歌曲将淡入和淡出。",
+      "off": "淡入淡出已**关闭**：歌曲以全音量开始和结束。"
+    },
+    "player": {
+      "description": "将播放器及其按钮固定在一个频道，每首歌都会更新",
+      "optionChannel": "播放器所在的频道",
+      "optionOff": "取消固定：播放器跟随开始播放音乐的频道",
+      "followsSession": "跟随开始播放音乐的频道",
+      "hint": "使用 channel 选项选择一个频道来固定播放器，或使用 off 取消固定。",
+      "pinned": "播放器现在位于 {channel}：每次播放都会在那里发布，并在每首歌时原地更新。",
+      "unpinned": "播放器已取消固定：它跟随开始播放音乐的频道。",
+      "cannotPost": "我无法在 {channel} 发送消息。请给我该频道的“查看频道”和“发送消息”权限，然后再试一次。"
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "删除服务器歌单（DJ）"
     },
-    "import": {
-      "description": "将 Spotify、YouTube、Deezer 或 Apple Music 歌单导入为服务器歌单（DJ）"
-    },
     "copy": {
       "description": "将服务器歌单复制到你自己的收藏",
       "asOption": "副本名称（默认：同名）"
@@ -2216,7 +2320,10 @@
       "import": "导入了服务器歌单 {name}"
     },
     "limitReachedMax": "此服务器已达到播放列表上限（{max} 个）。请先删除一个。",
-    "limitReachedFree": "此服务器有 {count} 个播放列表；没有 Founder 的成员最多可创建 {max} 个。"
+    "limitReachedFree": "此服务器有 {count} 个播放列表；没有 Founder 的成员最多可创建 {max} 个。",
+    "import": {
+      "description": "将 Spotify、YouTube、Deezer、Tidal 或 Apple Music 歌单导入为服务器歌单（DJ 专用）"
+    }
   },
   "library": {
     "description": "你自己的 Spotify 和 YouTube 歌单及喜欢的歌曲",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "只有拥有“管理服务器”权限的成员才能关闭小贴士。"
   },
   "lastfm": {
-    "description": "将你在 Bypass 中听的歌曲同步到你的 Last.fm",
     "link": {
       "description": "在 Bypass 网站上关联你的 Last.fm 账号"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "**{name}** 的同步 **已开启**。",
     "scrobblingOff": "**{name}** 的同步 **已暂停**。你的账号仍保持关联；随时可以重新开启。",
     "brokenNotice": "Last.fm 已停止接受你账号的 Bypass 访问，因此你的歌曲未被同步。请使用 /lastfm link 重新关联。",
-    "error": "暂时无法连接到你的 Last.fm 关联。请稍后再试。"
+    "error": "暂时无法连接到你的 Last.fm 关联。请稍后再试。",
+    "description": "将你在 Bypass 中听的歌曲同步到 Last.fm 或 ListenBrainz",
+    "notSetUp": "此机器人尚未设置 Last.fm 同步。ListenBrainz 现在可用：使用 {command} 进行绑定。",
+    "listenbrainz": {
+      "description": "使用你的用户令牌同步到 ListenBrainz",
+      "link": {
+        "description": "使用 ListenBrainz 设置中的用户令牌绑定 ListenBrainz"
+      },
+      "unlink": {
+        "description": "解除 ListenBrainz 绑定并删除你的令牌"
+      },
+      "status": {
+        "description": "查看已绑定的 ListenBrainz 账号"
+      },
+      "tokenOption": "你在 listenbrainz.org/settings 上的用户令牌（仅 Bypass 可见）",
+      "tokenButton": "ListenBrainz 设置",
+      "badToken": "这看起来不像 ListenBrainz 用户令牌。请复制 ListenBrainz 设置页面上显示的令牌（36 个字符）。",
+      "invalidToken": "ListenBrainz 不接受该令牌。请从 ListenBrainz 设置页面重新复制；如果你重置过令牌，请使用新令牌。",
+      "linked": "已绑定到 **[{name}]({url})**。你在 Bypass 中听的歌曲现在会同步到你的 ListenBrainz。",
+      "notLinked": "你的 ListenBrainz 账号尚未绑定。请使用 {command} 并输入你 ListenBrainz 设置中的用户令牌。",
+      "unlinked": "已解绑 **{name}**。Bypass 已删除你的令牌并停止发送你的收听记录。你也可以在 ListenBrainz 上重置该令牌。",
+      "statusOn": "已绑定到 **[{name}]({url})** · 正在发送你的收听记录",
+      "statusBroken": "ListenBrainz 已不再接受 **{name}** 的令牌（已被重置）。请使用 {command} 重新绑定并输入新令牌。",
+      "rules": "当你与 Bypass 处于同一语音频道且未被拒听时，歌曲会在 ListenBrainz 上显示为正在播放；播放到一半或 4 分钟后会提交该收听记录。时长不足 30 秒的歌曲和直播流永远不会提交。",
+      "brokenNotice": "ListenBrainz 已不再接受你的令牌（已被重置），因此你的收听记录未能发送。请使用 /lastfm listenbrainz link 并输入你的新令牌。",
+      "error": "目前无法连接到 ListenBrainz 或你的绑定信息。请稍后再试。"
+    }
   },
   "follow": {
     "description": "一起听：Bypass 会在你的语音频道中播放你在 Spotify 上播放的内容",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "播放网络电台",
-    "optionName": "电台名称，或从列表中选择",
     "optionCountry": "仅显示该国家/地区的电台",
     "optionGenre": "仅显示该类型的电台（爵士、摇滚、新闻等）",
     "author": "网络电台",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "试试其他名称，或去掉国家/地区或类型筛选。目前仅列出可正常使用的安全（https）音频流电台。",
     "searchFor": "搜索\"{text}\"",
     "filterChoice": "{name} · {count} 个电台",
-    "picked": "你选择的电台"
+    "picked": "你选择的电台",
+    "optionName": "电台名称，或从列表中选择一个。留空则随机选择电台",
+    "optionState": "仅显示来自该州或地区的电台（有些电台会列出所在城市）",
+    "random": "随机电台"
   },
   "podcasts": {
     "description": "播放播客单集",
@@ -2913,5 +3047,1467 @@
       "empty": "本服务器还没有人获得听歌 XP。使用 /play 播放一首歌，然后在语音频道中收听吧。",
       "footer": "XP 来自在语音频道中使用 Bypass 收听的时长。"
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "管理",
+      "description": "封禁、踢出、禁言和警告，带编号案件、管理日志、警告升级及突袭锁定"
+    },
+    "community": {
+      "name": "社区",
+      "description": "服务器等级、排行榜、服务器统计和音乐品味匹配"
+    },
+    "giveaways": {
+      "name": "抽奖",
+      "description": "举办成员可通过按钮参与的抽奖；活动结束时公平抽取获奖者。"
+    },
+    "tickets": {
+      "name": "工单",
+      "description": "成员通过面板开启私密工单；工作人员可认领、关闭和重新开启，并附有谁做了什么的记录。"
+    },
+    "starboard": {
+      "name": "星标板",
+      "description": "转发服务器中由成员用星标表情选出的最佳消息。"
+    },
+    "invites": {
+      "name": "邀请",
+      "description": "统计每位成员的邀请链接被使用的次数，并生成服务器排名。"
+    },
+    "rooms": {
+      "name": "临时房间",
+      "description": "加入即可创建：成员会获得自己的语音房间，房间清空后将被删除。"
+    },
+    "characters": {
+      "name": "AI 角色",
+      "description": "使用 /talk 与 AI 角色对话，用 /character 创建你自己的角色，用 /imagine 生成图片和歌曲创意"
+    },
+    "economy": {
+      "name": "经济",
+      "description": "金币、钓鱼、狩猎、采矿、制作、任务、赛季、21 点、决斗、全球市场和身份组商店。"
+    },
+    "games": {
+      "name": "游戏",
+      "description": "在 Discord 活动中进行音乐问答、猜大小和补全歌词，附带结果卡片和服务器排名"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "封禁成员，永久或限时",
+      "optionUser": "要封禁的人（也适用于已经离开的人）",
+      "optionReason": "原因（显示在管理日志和审计日志中）",
+      "optionDeleteMessages": "同时删除其近期消息",
+      "optionDuration": "限时封禁，例如 1d 或 7d（留空则永久封禁）",
+      "delete": {
+        "none": "不删除任何消息",
+        "hour": "最近 1 小时",
+        "sixHours": "最近 6 小时",
+        "twelveHours": "最近 12 小时",
+        "day": "最近 24 小时",
+        "threeDays": "最近 3 天",
+        "week": "最近 7 天"
+      }
+    },
+    "kick": {
+      "description": "将成员踢出服务器（他们可以通过邀请再次加入）",
+      "optionUser": "要踢出的人",
+      "optionReason": "原因（显示在管理日志和审计日志中）"
+    },
+    "timeout": {
+      "description": "禁言成员：一段时间内他们不能发言、添加表情回应或加入语音",
+      "optionUser": "要禁言的人",
+      "optionDuration": "时长，例如 10m、2h 或 1d（最长 28 天）",
+      "optionReason": "原因（显示在管理日志和审计日志中）"
+    },
+    "warn": {
+      "description": "警告成员；警告会累计，并可能触发自动禁言或踢出",
+      "optionUser": "要警告的人",
+      "optionReason": "原因（成员可以看到）"
+    },
+    "mod": {
+      "description": "管理：解除封禁、移除禁言、备注、案件、锁定和设置",
+      "unban": {
+        "description": "解除封禁",
+        "optionUser": "被封禁的用户（输入名称或粘贴其 ID）",
+        "optionReason": "原因"
+      },
+      "untimeout": {
+        "description": "提前结束成员的禁言",
+        "optionUser": "要解除禁言的人",
+        "optionReason": "原因"
+      },
+      "note": {
+        "description": "为成员添加私密备注，只有管理员可以看到",
+        "optionUser": "备注所针对的成员",
+        "optionText": "备注内容"
+      },
+      "cases": {
+        "description": "查看某位成员的所有案件，或服务器中最近的案件",
+        "optionUser": "查看谁的案件（留空则查看整个服务器）"
+      },
+      "case": {
+        "description": "查看单个案件、修改其原因或作废某条警告",
+        "optionNumber": "案件编号",
+        "optionReason": "该案件的新原因",
+        "optionVoid": "作废该警告，使其不再计入升级处罚"
+      },
+      "lockdown": {
+        "description": "在突袭期间暂停邀请和私信，最长 24 小时",
+        "optionState": "开启或关闭锁定",
+        "optionDuration": "时长，例如 30m 或 6h（默认 1h，最长 24h）",
+        "optionPause": "要暂停的内容（默认两者）",
+        "optionReason": "原因",
+        "state": {
+          "on": "开启",
+          "off": "关闭"
+        },
+        "pause": {
+          "both": "邀请和私信",
+          "invites": "仅邀请",
+          "dms": "仅私信"
+        }
+      },
+      "config": {
+        "description": "管理设置：管理日志、给成员发私信、警告升级",
+        "optionLogChannel": "每条管理操作都会发布到的频道",
+        "optionLogOff": "停止向管理日志发布消息",
+        "optionDm": "成员被封禁、踢出、禁言或警告时私信通知他们",
+        "optionEscalation": "规则，如\"3 timeout 1h, 5 kick\"，或\"off\"，或\"default\""
+      }
+    },
+    "action": {
+      "ban": "封禁",
+      "unban": "解封",
+      "kick": "踢出",
+      "timeout": "禁言",
+      "untimeout": "解除禁言",
+      "warn": "警告",
+      "note": "备注",
+      "lockdown": "锁定",
+      "unlock": "解除锁定"
+    },
+    "permission": {
+      "BanMembers": "封禁成员",
+      "KickMembers": "踢出成员",
+      "ModerateMembers": "禁言成员",
+      "ManageGuild": "管理服务器",
+      "ViewChannel": "查看频道",
+      "SendMessages": "发送消息",
+      "SendMessagesInThreads": "在子区中发送消息"
+    },
+    "card": {
+      "title": "{action} · 案例 #{number}",
+      "member": "成员",
+      "moderator": "管理员",
+      "automatic": "自动",
+      "reason": "原因",
+      "noReason": "未提供原因",
+      "duration": "时长",
+      "ends": "{when}结束",
+      "permanent": "永久",
+      "paused": "已暂停",
+      "cause": "由案例 #{number} 触发",
+      "voided": "已作废：不再计入升级规则",
+      "edited": "原因由 {user} 修改"
+    },
+    "refuse": {
+      "needPermission": "你需要 **{permission}** 权限才能执行此操作。",
+      "self": "你不能对自己使用此功能。",
+      "owner": "无法对服务器所有者执行管理操作。",
+      "bot": "我不能对自己使用此功能。",
+      "moderatorRank": "{user} 的最高身份组不低于你的，因此你无法管理他们。",
+      "botRank": "{user} 的最高身份组不低于我的。请在 服务器设置 → 身份组 中把我的身份组移到他们之上。",
+      "administrator": "{user} 是管理员，Discord 不允许对管理员进行禁言。",
+      "notMember": "{user} 不在此服务器中。",
+      "notBanned": "{user} 在此未被封禁。",
+      "alreadyBanned": "{user} 已被封禁。请先使用 {command} 解封，然后再以其他条件重新封禁。",
+      "notTimedOut": "{user} 当前未被禁言。",
+      "durationInvalid": "\"{input}\" 不是有效时长。可以试试 10m、2h、1d 或 1d 12h。",
+      "durationTooShort": "时间太短：至少 10 秒。",
+      "durationTooLong": "时间太长：最多 {max}。",
+      "noUser": "请从列表中选择一位用户，或粘贴他们的 ID。",
+      "caseNotFound": "此服务器中不存在案例 #{number}。",
+      "voidOnlyWarnings": "只能作废警告（案例 #{number} 是{action}）。",
+      "alreadyVoided": "案例 #{number} 已被作废。",
+      "logChannelPermissions": "我无法在 {channel} 中发布消息：缺少 {permissions} 权限。",
+      "logChannelType": "请为管理日志选择一个文字频道。",
+      "nothingToLift": "目前没有任何暂停的内容。",
+      "failed": "Discord 拒绝了此操作：{error}",
+      "unavailable": "管理记录目前不可用，请稍后一分钟再试。"
+    },
+    "dm": {
+      "ban": "你已被 **{server}** 封禁。",
+      "tempBan": "你已被 **{server}** 封禁，直至 {until}。",
+      "kick": "你已被踢出 **{server}**。",
+      "timeout": "你在 **{server}** 中被禁言，直至 {until}。",
+      "warn": "你在 **{server}** 中收到了一次警告。",
+      "reason": "原因：{reason}",
+      "warnings": "当前有效警告：{count}"
+    },
+    "result": {
+      "dmFailed": "我无法向他们发送私信（他们关闭了私信）。",
+      "logFailed": "我无法将此内容发布到管理日志：{problem}",
+      "notRecorded": "操作已完成，但案例无法保存。操作本身已成功执行。",
+      "warnings": "当前有效警告：**{count}**",
+      "escalated": "已达到 {count} 次警告：已自动应用{action}（案例 #{number}）。",
+      "escalationFailed": "已达到 {count} 次警告，但自动{action}失败：{problem}",
+      "escalationReason": "已达到 {count} 次警告（升级规则）",
+      "tempBanEnded": "临时封禁已结束（案例 #{number}）",
+      "tempBanUnbanFailed": "我无法解除 {user} 的临时封禁（案例 #{number}）：{error}"
+    },
+    "cases": {
+      "title": "案例 · {user}",
+      "titleServer": "本服务器最新案例",
+      "empty": "暂无案例。",
+      "emptyUser": "{user} 没有任何违规记录。",
+      "summary": "警告 {warn} · 禁言 {timeout} · 踢出 {kick} · 封禁 {ban} · 备注 {note}",
+      "by": "由 {user} 操作",
+      "page": "第 {page} / {pages} 页 · 共 {total} 个案例",
+      "previous": "上一页",
+      "next": "下一页"
+    },
+    "case": {
+      "updated": "案件 #{number} 已更新。",
+      "voided": "案件 #{number} 已作废：它不再计入升级处罚。"
+    },
+    "lockdown": {
+      "on": "{what} 已暂停，直到 {until}。",
+      "off": "{what} 已重新开放。",
+      "what": {
+        "both": "邀请和私信",
+        "invites": "邀请",
+        "dms": "私信"
+      },
+      "explain": "在此期间，新成员无法通过邀请加入，成员之间也无法在非好友的情况下私信。Discord 会在结束时自动解除。"
+    },
+    "config": {
+      "title": "管理设置",
+      "logChannel": "管理日志",
+      "noLog": "关闭",
+      "dm": "私信通知成员",
+      "on": "开启",
+      "off": "关闭",
+      "escalation": "警告升级",
+      "escalationOff": "关闭",
+      "defaultRules": "默认",
+      "rule": "{warnings} 次警告 → {action}",
+      "ruleFor": "{warnings} 次警告 → {action}，时长 {duration}",
+      "saved": "设置已保存。",
+      "help": "使用 {command} 进行更改。升级规则的写法示例：\"3 timeout 1h, 5 kick, 7 ban 7d\"。",
+      "escalationError": {
+        "syntax": "\"{entry}\" 不是有效的规则。请这样写：\"3 timeout 1h, 5 kick\"。",
+        "count": "\"{entry}\"：警告次数必须在 1 到 50 之间。",
+        "action": "\"{entry}\"：处理动作必须是 timeout、kick 或 ban。",
+        "duration": "\"{entry}\"：timeout 需要不超过 28d 的时长，ban 的时长可选（最多 365d），kick 不需要时长。",
+        "duplicate": "\"{entry}\"：同一警告次数有两条规则。",
+        "tooMany": "最多 10 条规则。"
+      }
+    }
+  },
+  "community": {
+    "unavailable": "社区统计暂时无法使用，请稍后一分钟再试。",
+    "rank": {
+      "description": "以卡片形式显示你的听歌等级和在本服务器中的排名",
+      "optionMember": "要显示谁的排名（默认：你）",
+      "bot": "机器人没有排名。",
+      "presents": "{server} 呈现",
+      "lineup": "本服务器阵容 · 最近 {days} 天",
+      "lineupEmpty": "在本服务器的语音频道中使用 Bypass 听歌，你最常听的艺人将出现在这里。",
+      "statRank": "服务器排名",
+      "statHours": "在此服务器的时长",
+      "statDays": "活跃天数",
+      "position": "{user} 在本服务器的 {total} 位听众中排第 **#{rank}**。",
+      "unranked": "你在本服务器还没有排名：每在本服务器的语音频道中使用 Bypass 听一分钟歌，就能获得经验值。",
+      "unrankedOther": "{user} 在本服务器还没有听歌经验值。",
+      "more": "此处的等级和经验值只统计你在本服务器的听歌。跨所有服务器：{profile} · 本服务器全体：{leaderboard}"
+    },
+    "leaderboard": {
+      "description": "服务器排行榜：听歌经验值、猜歌积分、服务器统计等",
+      "optionBoard": "要查看哪个排行榜（默认：听歌）",
+      "optionPage": "要打开的页码",
+      "title": "{board} · {server}",
+      "empty": "这个排行榜还没有人上榜。",
+      "pastEnd": "排行榜上没有这么靠后的人。",
+      "you": "你：**#{rank}** · {value}",
+      "youNone": "你还没有上这个排行榜。",
+      "page": "第 {page} 页",
+      "prev": "上一页",
+      "next": "下一页",
+      "pick": "切换排行榜",
+      "unknownBoard": "没有 \"{board}\" 这个排行榜。请从以下选择："
+    },
+    "board": {
+      "listening": {
+        "name": "听歌",
+        "unit": "{value} 经验值"
+      },
+      "guess": {
+        "name": "猜歌",
+        "unit": "{value} 分"
+      }
+    },
+    "server": {
+      "name": "服务器统计 · 最近 {days} 天",
+      "title": "{server} · 最近 {days} 天",
+      "summary": "🎧 聆听 **{hours} 小时** · 👥 **{listeners}** 位听众 · ▶️ 播放 **{plays}** 首歌 · 📅 活跃 {days} 天中的 **{active}** 天",
+      "summaryPlays": "▶️ 播放了 **{plays}** 首歌",
+      "noListening": "当有人在本服务器的语音频道中使用 Bypass 听歌后，这里会显示时长、听众和高峰时段。",
+      "listeners": "最活跃的听众",
+      "songs": "热门歌曲",
+      "artists": "热门艺人",
+      "busiest": "最热闹的时段",
+      "busiestDay": "星期：{day} · {hours} 小时",
+      "busiestHour": "时段：大约 {time}（你的时区）",
+      "channels": "语音频道",
+      "hours": "{hours} 小时",
+      "plays": "{plays}×",
+      "empty": "最近 {days} 天这里没有播放记录。用 /play 点一首歌吧。",
+      "footer": "时长、听众和频道统计的是在 Bypass 语音频道中的分钟数；歌曲和艺人来自播放历史。"
+    },
+    "match": {
+      "description": "根据本服务器的听歌记录，显示你与另一位成员的音乐口味有多相似",
+      "optionMember": "要与谁比较",
+      "bot": "机器人没有可比较的音乐口味。",
+      "self": "请选择其他人：和自己比较会是 100% 匹配。",
+      "score": "{score}% 匹配",
+      "breakdown": "共同艺人：占你听歌量的 **{artists}%** · 共同曲风：**{genres}%**",
+      "breakdownArtists": "共同艺人：占你听歌量的 **{artists}%**",
+      "sharedArtists": "你们都听的艺人",
+      "sharedGenres": "你们共有的曲风",
+      "sharedSongs": "你们都点过的歌曲",
+      "noShared": "目前还没有共同的艺人。",
+      "notEnough": "最近 {days} 天本服务器的听歌记录还不够，暂时无法比较。请在语音频道中和 Bypass 一起听歌后再试。",
+      "shortMember": "{user} 还需要约 {minutes} 分钟",
+      "footer": "基于本服务器最近 {days} 天的数据：每位艺人的聆听分钟数，加上你们各自点过的歌曲。分数 = 艺人与曲风重合度的平均值。",
+      "verdict": {
+        "none": "完全不同的星球。换一个歌单试试看会发生什么。",
+        "low": "有少量交集。对立的口味才能组成最好的队列。",
+        "some": "有一些共同点：路上一起分享音乐选歌绝对够用。",
+        "good": "很合拍：你们可以共用一个队列，不用吵架。",
+        "great": "超级合拍：你们俩应该来办下一场一起听歌派对。",
+        "twins": "音乐双胞胎。你们确定不是同一个账号吗？"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "举办抽奖：成员点按钮参与，公平抽出中奖者",
+    "startDescription": "发起一个抽奖，设置奖品、时长和可选的参与规则",
+    "endDescription": "立即结束正在进行的抽奖并抽出中奖者",
+    "rerollDescription": "为已结束的抽奖重新抽出中奖者",
+    "deleteDescription": "删除一个抽奖及其卡片",
+    "listDescription": "显示本服务器正在进行的抽奖",
+    "option": {
+      "prize": "中奖者能获得的奖品",
+      "duration": "持续时间：30m、2h、1d、1d12h（1分钟到30天）",
+      "winners": "抽出的中奖人数（默认1）",
+      "channel": "发布的位置（默认：当前频道）",
+      "requiredRole": "只有拥有此身份组的成员才能参与",
+      "accountAge": "参与所需的最短 Discord 账号注册天数",
+      "boosterEntries": "服务器助推者可获得的额外参与次数",
+      "giveaway": "要操作的抽奖（选择一个，或粘贴其消息链接）",
+      "rerollWinners": "重新抽出的新中奖人数（默认1）"
+    },
+    "badDuration": "我无法将 **{input}** 识别为时长。请试试 30m、2h、1d 或 1d12h（1分钟到30天）。",
+    "badChannel": "请为抽奖选择一个文字频道。",
+    "postFailed": "我无法在那里发布抽奖。请确认我能看到该频道并在其中发送消息。",
+    "started": "{prize}的抽奖已开始：{channel}。将于{time}结束。",
+    "notFound": "我在本服务器找不到那个抽奖。",
+    "alreadyEnded": "该抽奖已经结束。",
+    "stillRunning": "该抽奖仍在进行中。请先用{command}结束它。",
+    "endedNow": "已结束{prize}的抽奖并抽出中奖者。",
+    "rerolledNow": "已为{prize}重新抽奖。新的中奖者会公布在卡片下方。",
+    "deleted": "已删除{prize}的抽奖。",
+    "card": {
+      "ends": "{relative}结束（{date}）",
+      "ended": "已于{relative}结束",
+      "host": "发起人：{user}",
+      "winnerCount": "中奖人数：{count}",
+      "entrants": "参与人数：{count}",
+      "requirements": "参与条件",
+      "requiredRole": "需拥有{role}身份组",
+      "accountAge": "Discord 账号注册至少满{days}天",
+      "boosterBonus": "服务器助推者可获得{bonus}次额外参与机会",
+      "winners": "中奖者：{users}",
+      "rerolled": "重新抽取：{users}",
+      "noWinners": "没有有效参与者，因此没有中奖者。",
+      "enter": "参与",
+      "leave": "退出"
+    },
+    "announce": {
+      "winners": "恭喜{users}！你赢得了{prize}。",
+      "rerolled": "{prize}的新一轮抽奖：恭喜{users}！",
+      "noWinners": "没有人能赢得{prize}：没有有效参与者。",
+      "noneLeft": "{prize}已没有可抽的人：所有有效参与者都已中过奖。"
+    },
+    "enter": {
+      "joined": "你已参与，祝你好运！",
+      "joinedBonus": "你已参与，凭借服务器助推获得{entries}次参与机会，祝你好运！",
+      "already": "你已经参与了这个抽奖。",
+      "left": "你已退出抽奖。",
+      "notIn": "你并未参与这个抽奖。",
+      "over": "该抽奖已结束。",
+      "bot": "机器人不能参与抽奖。",
+      "needsRole": "你需要{role}身份组才能参与此抽奖。",
+      "accountTooNew": "你的 Discord 账号注册需满{days}天才能参与（你的账号已注册{age}天）。"
+    },
+    "list": {
+      "title": "正在进行的抽奖",
+      "empty": "本服务器没有正在进行的抽奖。用{command}发起一个吧。",
+      "row": "{time}结束 · 参与人数：{count} · 中奖人数：{winners}"
+    },
+    "autocomplete": {
+      "running": "{time}后结束",
+      "ended": "已结束"
+    }
+  },
+  "tickets": {
+    "description": "向工作人员开启私密工单，或管理本频道中的工单",
+    "openDescription": "向服务器工作人员开启一个私密工单",
+    "closeDescription": "关闭本频道中的工单",
+    "reopenDescription": "重新开启本频道中已关闭的工单（工作人员）",
+    "claimDescription": "接手本频道中的工单（工作人员）",
+    "addDescription": "将成员添加到本频道的工单中（工作人员）",
+    "removeDescription": "将成员移出本频道的工单（工作人员）",
+    "renameDescription": "重命名本频道中的工单（工作人员）",
+    "setupDescription": "设置工单：工作人员身份组、日志频道、子区或频道、开启数量上限",
+    "panelDescription": "发布成员用来开启工单的面板",
+    "reasonDescription": "添加或移除成员开启工单时可选的原因",
+    "option": {
+      "reason": "工单的主题",
+      "closeReason": "关闭原因（会显示在工单和日志中）",
+      "addMember": "要添加的成员",
+      "removeMember": "要移除的成员",
+      "name": "新名称",
+      "staffRole": "负责处理工单的身份组",
+      "logChannel": "记录已开启、已接手和已关闭工单的位置",
+      "mode": "面板下的私密子区（默认）或私密频道",
+      "category": "频道模式：工单频道所在的分类",
+      "maxOpen": "每位成员可同时开启的工单数（默认1）",
+      "panelChannel": "发布面板的位置",
+      "panelTitle": "面板标题",
+      "panelMessage": "面板文字",
+      "reasonAction": "添加或移除",
+      "reasonLabel": "原因名称（成员所见）",
+      "reasonDescription": "菜单中该名称下方的简短说明"
+    },
+    "mode": {
+      "thread": "私密子区",
+      "channel": "私密频道"
+    },
+    "reasonAction": {
+      "add": "添加",
+      "remove": "移除"
+    },
+    "managersOnly": "只有拥有“管理服务器”权限的成员才能设置工单。",
+    "notSetUp": "本服务器还没有设置工单。服务器管理员可以用 {command} 来设置。",
+    "noPanel": "工单会以子话题的形式在面板下开启，但目前还没有面板。服务器管理员可以用 {command} 发布一个。",
+    "panelNeedsText": "工单会以私密子话题的形式在面板下开启，所以面板需要放在普通文字频道里。",
+    "panelFailed": "我无法在那里发布面板。请检查我是否能看到该频道并在其中发送消息。",
+    "panelPosted": "面板已发布：{link}",
+    "setup": {
+      "title": "工单已设置好",
+      "staff": "工作人员：{role}",
+      "managersOnly": "拥有“管理服务器”权限的成员",
+      "mode": "工单开启方式：{mode}",
+      "category": "分类：{category}",
+      "log": "日志频道：{channel}",
+      "none": "无",
+      "maxOpen": "每位成员可同时开启的工单数：{count}",
+      "noTranscript": "日志是一份结构化记录，记载谁在何时开启、认领和关闭了每个工单。它不是聊天记录：我无法读取消息内容。",
+      "notMentionable": "{role} 无法被提及，因此其成员不会被拉入工单子话题。请将该身份组设为可提及，或授予我“提及所有身份组”权限。拥有“管理子话题”权限的成员无论如何都能看到所有工单。",
+      "next": "下一步：用 {command} 发布成员用来开启工单的面板。",
+      "panelLive": "你的面板已经发布并使用这些设置。用 {command} 为它添加原因。"
+    },
+    "reasons": {
+      "added": "已添加原因 **{label}**。当前原因：",
+      "removed": "已移除原因 **{label}**。当前原因：",
+      "noneLeft": "没有原因了：面板只会显示一个“开启”按钮。",
+      "empty": "原因需要一个名称。",
+      "duplicate": "已经有一个名为 **{label}** 的原因了。",
+      "limit": "一个面板最多可以有 25 个原因。请先移除一个，再添加 **{label}**。",
+      "notFound": "没有名为 **{label}** 的原因。"
+    },
+    "alreadyOpen": "你已经有一个开启中的工单：{channel}。同一时间最多可以开启 {count} 个。",
+    "openFailed": "我无法开启你的工单。请告知服务器的工作人员。",
+    "opened": "你的工单已开启：{channel}",
+    "notATicket": "这个频道不是工单。用 {command} 开启一个吧。",
+    "gone": "我找不到那个工单了。",
+    "closeNotAllowed": "只有开启此工单的成员或工作人员才能关闭它。",
+    "staffOnly": "只有工单工作人员才能执行此操作。",
+    "alreadyClosed": "此工单已经关闭。",
+    "alreadyOpenState": "此工单已经是开启状态。",
+    "reopened": "由 {user} 重新开启。",
+    "alreadyClaimed": "{user} 已经认领了此工单。",
+    "claimRace": "刚刚有人认领了此工单。",
+    "claimed": "{user} 已认领此工单，将为你提供帮助。",
+    "deleting": "正在删除工单 {number}…",
+    "member": {
+      "bot": "机器人无法被添加到工单中。",
+      "opener": "开启工单的成员不能被移出工单。",
+      "failed": "我无法更改此工单中的成员。请检查我在此工单中的权限。",
+      "added": "{user} 已由 {by} 添加。",
+      "removed": "{user} 已由 {by} 移除。"
+    },
+    "rename": {
+      "invalid": "这个名称里没有我能使用的内容。请尝试使用字母或数字。",
+      "wait": "Discord 每 10 分钟只允许重命名两次。你可以在 {time} 后再次重命名此工单。",
+      "failed": "我无法重命名此工单。",
+      "done": "已重命名为 **{name}**。"
+    },
+    "panel": {
+      "defaultTitle": "需要帮助吗？",
+      "defaultText": "开启一个工单，与工作人员私下交流。只有你和工作人员能看到它。",
+      "pick": "你需要什么帮助？",
+      "open": "开启工单"
+    },
+    "welcome": {
+      "title": "工单 {number}",
+      "openedBy": "由 {user} 于 {time} 开启",
+      "reason": "原因：{reason}",
+      "staffSoon": "{staff} 很快就会来帮你。请在这里告诉我们你需要什么。",
+      "staffSoonNoRole": "工作人员很快就会来帮你。请在这里告诉我们你需要什么。",
+      "claimedBy": "由 {user} 认领"
+    },
+    "button": {
+      "close": "关闭",
+      "claim": "认领",
+      "reopen": "重新开启",
+      "delete": "删除"
+    },
+    "closed": {
+      "title": "工单 {number} 已关闭",
+      "by": "由 {user} 于 {time} 关闭",
+      "reason": "原因：{reason}",
+      "hint": "工作人员可以重新开启它，或将其永久删除。"
+    },
+    "closeModal": {
+      "title": "关闭此工单",
+      "label": "原因（可选）",
+      "placeholder": "已解决、无回复、重复…"
+    },
+    "log": {
+      "opened": "由 {user} 开启",
+      "claimed": "由 {user} 认领",
+      "closed": "由 {user} 关闭",
+      "reopened": "由 {user} 重新开启",
+      "renamed": "由 {user} 重命名",
+      "added": "成员由 {user} 添加",
+      "removed": "成员由 {user} 移除",
+      "deleted": "由 {user} 删除",
+      "opener": "由 {user} 开启"
+    }
+  },
+  "starboard": {
+    "description": "转发服务器中获得成员星标最多的消息",
+    "setupDescription": "设置星标榜：频道、表情以及所需星标数",
+    "ignoreDescription": "停止统计某个频道中的星标",
+    "unignoreDescription": "重新统计某个频道中的星标",
+    "settingsDescription": "显示星标榜的设置",
+    "disableDescription": "关闭星标榜（设置会保留）",
+    "option": {
+      "channel": "被加星标的消息转发到的频道",
+      "emoji": "计为星标的表情（默认 ⭐）",
+      "threshold": "进入星标榜所需的星标数（默认 3）",
+      "selfStar": "允许作者给自己的消息加星标（默认：否）",
+      "nsfw": "将年龄限制的消息转发到年龄限制的频道（默认：否）",
+      "removeBelow": "当帖子的星星数低于阈值时将其从星标板移除（默认：是）",
+      "ignoreChannel": "星星不再计数的频道",
+      "unignoreChannel": "重新计算星星的频道"
+    },
+    "badEmoji": "**{input}** 不是我能使用的表情。请选择标准表情，比如 ⭐，或本服务器的自定义表情。",
+    "setupDone": "星标板已开启：消息获得 {threshold} 个 {emoji} 后会转发到 {channel}。",
+    "nsfwNeedsRestrictedBoard": "只有当 {channel} 也设为年龄限制后，年龄限制频道的消息才会被转发。",
+    "ignored": "{channel} 中的星星不再计数。",
+    "unignored": "{channel} 中的星星重新计数。",
+    "notSetUp": "星标板尚未设置。运行 {command} 即可开始使用。",
+    "disabled": "星标板已关闭，但设置已保留。运行 {command} 即可重新开启。",
+    "jump": "跳转到消息",
+    "card": {
+      "title": "星标板",
+      "on": "开启",
+      "off": "关闭",
+      "channel": "星标板：{channel}",
+      "noChannel": "星标板：未设置",
+      "threshold": "{threshold} 个 {emoji} 即可让消息上板",
+      "selfStarOn": "作者自己的星星计数",
+      "selfStarOff": "作者自己的星星不计数",
+      "nsfwOn": "年龄限制频道的消息会被转发，但只转发到年龄限制的星标板",
+      "nsfwOff": "年龄限制频道的消息永远不会被转发",
+      "removeBelowOn": "帖子星星数低于阈值时会从星标板移除",
+      "removeBelowOff": "帖子上板后会一直保留在星标板上",
+      "ignored": "已忽略的频道：{channels}",
+      "ignoredNone": "已忽略的频道：无",
+      "footer": "Bypass 会原样转发被加星的消息，因此从不需要读取人们写的内容。"
+    }
+  },
+  "invites": {
+    "description": "查看成员邀请链接被使用的次数",
+    "viewDescription": "某位成员的邀请被使用的次数及其邀请代码",
+    "topDescription": "本服务器中邀请被使用次数最多的成员",
+    "trackingDescription": "开启或关闭邀请追踪（需要管理服务器权限）",
+    "resetDescription": "重置某位成员或所有成员的邀请次数（需要管理服务器权限）",
+    "option": {
+      "member": "要查看谁的邀请（默认：你）",
+      "enabled": "开启则从现在开始计数，关闭则停止计数（已有计数会保留）",
+      "resetMember": "要重置谁的次数（留空则重置所有人）"
+    },
+    "honesty": "统计每位成员的邀请链接被使用的次数。Bypass 无法看到谁加入了，也无法得知他们是否留了下来。",
+    "managersOnly": "只有拥有管理服务器权限的成员才能更改邀请追踪。",
+    "needsManageServer": "Discord 只允许拥有管理服务器权限的机器人查看服务器的邀请及其使用次数。",
+    "listFailed": "无法列出本服务器的邀请。请确认我拥有管理服务器权限，然后再试一次。",
+    "trackingOn": "邀请追踪已开启。我看到了 {count} 个邀请；从现在起，这些邀请以及新邀请的每次使用都会计入创建者的名下。",
+    "trackingAlreadyOn": "邀请追踪已经开启。",
+    "trackingOff": "邀请追踪已关闭。目前的计数已保留。",
+    "trackingOffHint": "本服务器未开启邀请追踪。管理人员可以使用 {command} 开启。",
+    "resetOne": "已重置 {user} 的邀请次数。",
+    "resetAll": "已重置本服务器所有成员（{count} 人）的邀请次数。",
+    "view": {
+      "title": "{user} 的邀请",
+      "total": "他们的邀请被使用了 **{uses}** 次 · 排名第 {rank}",
+      "none": "目前还没有统计到邀请使用记录。",
+      "codes": "他们的邀请代码",
+      "codeUses": "已使用 {uses} 次",
+      "expires": "{time} 过期"
+    },
+    "top": {
+      "title": "邀请排行榜",
+      "empty": "目前还没有统计到邀请使用记录。管理人员可以使用 {command} 开启追踪。"
+    },
+    "board": {
+      "name": "邀请",
+      "unit": "{value} 次邀请使用"
+    }
+  },
+  "rooms": {
+    "description": "你的临时语音房间：名称、人数上限、锁定、隐藏、许可、踢出、转让",
+    "nameDescription": "重命名你的房间（每 10 分钟可改名 2 次）",
+    "limitDescription": "设置房间可容纳的人数（0 = 无上限）",
+    "lockDescription": "锁定房间：只有你和你允许的成员可以加入",
+    "unlockDescription": "解锁房间，任何人都可以加入",
+    "hideDescription": "对除你和你允许的成员以外的人隐藏你的房间",
+    "unhideDescription": "重新显示你的房间",
+    "permitDescription": "允许某位成员看到并加入你的房间，即使房间已锁定或隐藏",
+    "kickDescription": "将某位成员移出你的房间并阻止其再次进入",
+    "transferDescription": "将你的房间转让给房间里的某个人",
+    "claimDescription": "当房间的主人离开后，接管你所在的房间",
+    "setupDescription": "设置“加入以创建”：即用于创建房间的语音频道",
+    "disableDescription": "关闭“加入以创建”（已开启的房间会保留，直到无人为止）",
+    "option": {
+      "name": "新名称（{user} = 你的名字）",
+      "limit": "可容纳的人数，0 表示无上限",
+      "permitMember": "允许谁加入",
+      "kickMember": "要移出谁",
+      "transferMember": "新的主人（必须在房间内）",
+      "hub": "成员加入以获得房间的语音频道",
+      "category": "房间所在的分类（默认：枢纽频道所在的分类）",
+      "template": "房间名称；{user} 为主人的名字",
+      "defaultLimit": "新房间的人数上限，0 表示无上限"
+    },
+    "defaultName": "{user} 的房间",
+    "fallbackName": "语音房间",
+    "updateFailed": "Discord 未接受此更改。请稍后再试。",
+    "notARoom": "该语音频道不是临时房间。",
+    "notInVoice": "请先加入你的房间：/room 作用于你所在的语音频道。",
+    "notAMember": "该成员不在本服务器中。",
+    "ownerOnly": "只有房间的主人 {owner} 才能这样做。",
+    "locked": "房间已锁定：只有你和你允许的成员可以加入。",
+    "unlocked": "房间已解锁：任何能看到它的人都可以加入。",
+    "hidden": "房间已隐藏：只有你和你允许的成员可以看到它。",
+    "shown": "房间已重新可见。",
+    "claim": {
+      "alreadyOwner": "这个房间已经是你的了。",
+      "notInRoom": "请先加入房间再接管。",
+      "ownerPresent": "{owner} 还在房间里，所以这个房间仍然是他们的。",
+      "done": "这个房间现在归你了。"
+    },
+    "transfer": {
+      "self": "这个房间已经是你的了。",
+      "bot": "机器人不能拥有房间。",
+      "notInRoom": "{user} 需要在房间里才能接管。",
+      "done": "{user} 现在拥有这个房间了。你依然可以加入。"
+    },
+    "permit": {
+      "self": "这是你的房间，你随时都可以加入。",
+      "done": "{user} 现在可以看到并加入你的房间了。"
+    },
+    "kick": {
+      "self": "你不能把自己踢出自己的房间。",
+      "me": "我负责让房间正常运行，所以不能把自己踢出去。",
+      "done": "{user} 已被移出你的房间，无法再次加入。"
+    },
+    "name": {
+      "empty": "去掉提及后，这个名字就是空的了。换一个吧。",
+      "wait": "Discord 每 10 分钟最多允许改名 2 次。你可以在 {time} 再次修改房间名。",
+      "done": "房间已改名为 {name}。"
+    },
+    "limit": {
+      "done": "房间现在最多可容纳 {limit} 人。",
+      "none": "房间现在没有人数限制。"
+    },
+    "setup": {
+      "title": "加入即创建已开启",
+      "hub": "加入 {hub} 即可获得你自己的语音房间。所有人离开后房间会被删除。",
+      "category": "房间创建在：{category}",
+      "noCategory": "无分类",
+      "name": "名称：{template}",
+      "limit": "人数上限：{limit}",
+      "noLimit": "人数上限：无",
+      "footer": "房主可以用 {command} 以及其他 /room 命令，或房间聊天中的按钮来管理房间。",
+      "needsManage": "只有拥有“管理频道”权限的成员才能设置加入即创建。"
+    },
+    "disabled": "加入即创建已关闭。现在已开启的房间会保留到清空为止。",
+    "notSetUp": "这里还没有设置加入即创建。请先使用 {command}。",
+    "card": {
+      "title": "{user}，这个房间是你的",
+      "help": "用按钮锁定、隐藏房间或允许他人加入，或使用 {command} 以及其他 /room 命令。",
+      "footer": "所有人离开后房间会被删除。如果你离开，房间里的人可以认领它。",
+      "lock": "锁定",
+      "unlock": "解锁",
+      "hide": "隐藏",
+      "show": "显示",
+      "claim": "认领"
+    }
+  },
+  "characters": {
+    "notFound": "这里没有这个角色。使用 /character list 查看所有角色。",
+    "gone": "这个角色已经不在了。使用 /character list 查看现有角色。",
+    "builtin": {
+      "critic": "音乐发烧友评论家：诚实的评价和深度推荐",
+      "hype": "气氛 DJ：派对能量和适合加入队列的歌曲",
+      "lofi": "适合学习和深夜的轻松 lo-fi 伙伴",
+      "trivia": "音乐知识问答主持人，为你记录分数",
+      "songwriter": "词曲创作搭档：歌词、押韵和和弦",
+      "roadie": "毒舌的巡演工作人员，讲巡演故事和器材建议",
+      "theory": "友好的音乐理论老师"
+    },
+    "talk": {
+      "description": "在此频道与 AI 角色对话",
+      "characterOption": "与谁对话（使用 /character list 查看所有角色）",
+      "messageOption": "你想说的话",
+      "empty": "请输入要说的内容。",
+      "to": "对 {name} 说",
+      "replyButton": "回复",
+      "modalTitle": "与 {name} 对话",
+      "modalLabel": "你的消息",
+      "modalPlaceholder": "对 {name} 说点什么…"
+    },
+    "character": {
+      "description": "AI 角色：查看、创建角色，或清除他们对你的记忆",
+      "list": {
+        "description": "本服务器中所有你可以对话的角色"
+      },
+      "info": {
+        "description": "了解某个角色的信息"
+      },
+      "create": {
+        "description": "为本服务器创建一个角色（需要管理服务器权限）"
+      },
+      "edit": {
+        "description": "修改本服务器的某个角色（需要管理服务器权限）"
+      },
+      "delete": {
+        "description": "删除本服务器的某个角色（需要管理服务器权限）"
+      },
+      "forget": {
+        "description": "清除某个角色或所有角色对你的记忆"
+      },
+      "characterOption": "角色",
+      "customOption": "本服务器自定义的角色之一",
+      "forgetOption": "应忘记你的角色（留空则对所有角色生效）"
+    },
+    "list": {
+      "title": "AI 角色",
+      "intro": "使用 {talk} 与任意角色对话。他们会记住你最近的几条消息，为期 30 天。",
+      "builtin": "内置",
+      "server": "本服务器的角色（{count}/{limit}）",
+      "noneYet": "暂时还没有。管理员可以使用 {create} 创建一个。",
+      "footer": "使用 {forget} 清除他们对你的记忆。角色由 AI 生成，可能会出错。"
+    },
+    "info": {
+      "personality": "性格",
+      "builtin": "内置角色",
+      "custom": "由 {user} 为本服务器创建",
+      "talk": "与 {name} 对话"
+    },
+    "form": {
+      "createTitle": "新建角色",
+      "editTitle": "编辑 {name}",
+      "name": {
+        "label": "名称",
+        "description": "2 到 32 个字符，不能是真实人物。",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "简短描述",
+        "description": "在角色列表中显示的一行介绍。",
+        "placeholder": "热爱合成器的华丽摇滚太空旅者"
+      },
+      "persona": {
+        "label": "性格",
+        "description": "它的说话方式和知识范围。由机器人确保内容适合工作场合。",
+        "placeholder": "说话像来自火星的 70 年代华丽摇滚明星，戏剧化且友善，会推荐合成器专辑…"
+      },
+      "emoji": {
+        "label": "表情符号（可选）",
+        "description": "一个标准表情符号，作为它的头像。",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "颜色（可选）",
+        "description": "用于其卡片的十六进制颜色代码。",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "角色没有保存:",
+        "name": {
+          "length": "名字需要 2 到 32 个字符。",
+          "characters": "名字不能包含 @ # : ` * _ ~ | < > 或 \\。",
+          "reserved": "这个名字已被保留:不能包含 Discord、Clyde、everyone、here、Bypass、system、admin 或 moderator。"
+        },
+        "emoji": {
+          "invalid": "表情必须是一个标准 emoji,例如 🎷(服务器表情不能作为头像)。"
+        },
+        "color": {
+          "invalid": "颜色必须是十六进制代码,例如 #1db954。"
+        },
+        "description": {
+          "length": "简短描述需要 3 到 100 个字符。"
+        },
+        "persona": {
+          "length": "性格设定需要 20 到 1000 个字符。"
+        }
+      }
+    },
+    "review": {
+      "real_person": "角色不能是真实的人。请改为描述一个原创角色(题材或风格都可以)。",
+      "sexual": "角色不能带有性或色情内容。",
+      "hate": "角色不能因为人的身份而贬低他们。",
+      "harassment": "角色不能被设定为侮辱或针对他人。",
+      "dangerous": "角色不能被设定为协助危险或违法的事情。",
+      "unavailable": "现在无法检查这个角色,所以没有保存。请过几分钟再试一次。"
+    },
+    "manage": {
+      "needManageServer": "只有拥有“管理服务器”权限的成员才能创建、修改或删除角色。",
+      "builtinLocked": "内置角色不能修改或删除。你可以用 /character create 创建自己的角色。",
+      "limit": "这个服务器已达到 {limit} 个角色的上限。删除一个即可腾出位置。",
+      "taken": "已经有一个叫 {name} 的角色了。换一个名字吧。",
+      "missing": "这个角色已经不在了。",
+      "created": "{name} 已准备好。用 /talk 和它聊天吧。",
+      "updated": "{name} 已更新。",
+      "deleteQuestion": "要删除 {name} 吗?",
+      "deleteDetail": "它会忘掉在这个服务器里的所有对话。此操作无法撤销。",
+      "deleteConfirm": "删除",
+      "deleteCancel": "保留",
+      "deleteCancelled": "已保留,什么都没有删除。",
+      "deleted": "{name} 已删除,它记住的一切也一并清除。"
+    },
+    "forget": {
+      "all": "完成:这个服务器里的角色不再记得你了(已清除 {count} 段对话)。",
+      "one": "完成:{name} 不再记得你了。",
+      "nothing": "{name} 没有记住关于你的任何事情。"
+    },
+    "safety": {
+      "refused": "这个我帮不上忙。角色始终保持适合工作场合的内容,绝不涉及未成年人的任何性内容。",
+      "imageRefused": "这张图我无法生成。图片需保持适合工作场合:不含裸露或性内容。"
+    },
+    "quota": {
+      "what": {
+        "chat": "AI 角色消息",
+        "image": "AI 图片"
+      },
+      "busy": "还在处理你上一个请求。请一次只发一个哦。",
+      "slowdown": "一下子请求太多了。等一分钟再试吧。",
+      "fleet": "Bypass 今天生成的 AI 图片已达上限。将在 UTC 00:00 重置。",
+      "member": "你今天的 {limit} 次{what}已用完。将在 UTC 00:00 重置。",
+      "server": "这个服务器今天的 {limit} 次{what}已用完。将在 UTC 00:00 重置。"
+    },
+    "failure": {
+      "unconfigured": "这个机器人还没有设置 AI 角色功能。",
+      "busy": "AI 现在有点忙。过几分钟再试吧。",
+      "refused": "这个角色没法回答。换个说法试试吧。",
+      "failed": "AI 出了点问题。请再试一次。",
+      "image": "图片没能生成。换个描述再试,或过几分钟再来。"
+    },
+    "imagine": {
+      "description": "用 AI 创作:一张图片,或一个带歌词和和弦的歌曲创意",
+      "image": {
+        "description": "根据描述生成一张图片"
+      },
+      "song": {
+        "description": "写一个歌曲创意:标题、歌词和和弦(仅文字,无音频)"
+      },
+      "promptOption": "描述你想要的图片",
+      "songPromptOption": "歌曲讲什么:一个故事、一种氛围或一个瞬间",
+      "genreOption": "曲风,例如 indie pop 或 reggaeton",
+      "styleOption": "艺术风格",
+      "sizeOption": "图片的形状(默认:正方形)",
+      "styles": {
+        "album": "专辑封面",
+        "poster": "演出海报",
+        "photo": "照片",
+        "illustration": "插画",
+        "anime": "动漫",
+        "pixel": "像素艺术",
+        "watercolor": "水彩",
+        "neon": "霓虹合成波"
+      },
+      "sizes": {
+        "square": "正方形",
+        "portrait": "竖版",
+        "landscape": "横版"
+      },
+      "unconfigured": "这个机器人还没有设置图片生成功能。",
+      "madeWithAi": "由 AI 生成"
+    },
+    "song": {
+      "label": "歌曲创意 · 仅文字:歌词和和弦,无音频"
+    }
+  },
+  "economy": {
+    "unavailable": "经济系统暂时无法使用。请过一分钟再试。",
+    "busy": "我处理的时候情况发生了变化。请再试一次。",
+    "notYours": "这张卡属于别人。用 {command} 打开你自己的卡吧。",
+    "levelUp": "经济等级提升到 {level} 级!奖励 {coins}。",
+    "cmd": {
+      "daily": "领取每日金币;连续签到越多,奖励越多",
+      "fish": "甩竿钓鱼:鱼、垃圾和纤维;更好的鱼竿能钓到更稀有的鱼",
+      "hunt": "外出狩猎:猎物、木材和皮革;更好的弓能猎到更稀有的猎物",
+      "mine": "挥动镐子:矿石、宝石和石头;更好的镐子能挖得更深",
+      "craft": "用采集到的材料制作鱼竿、弓、镐子和补给品",
+      "quests": "你的每日和每周任务,其中有些与用 Bypass 听歌有关",
+      "blackjack": "和庄家玩一局二十一点,赢取金币",
+      "duel": "向一位成员发起骰子对决,赢取金币",
+      "rob": "尝试偷取成员钱包里的金币(保险库是安全的)",
+      "roles": "这个服务器的身份组商店:用金币购买身份组",
+      "eco": "你的经济系统:个人资料、物品、商店、市场、赛季和保险库"
+    },
+    "eco": {
+      "profile": "你的经济资料,或其他成员的资料",
+      "inventory": "你的物品、工具和收获,或其他成员的",
+      "collection": "所有曾经钓到、猎到和挖到的东西",
+      "use": "使用消耗品或装备工具",
+      "sell": "把物品卖给商店换取金币",
+      "shop": "浏览商店",
+      "buy": "从商店购买",
+      "market": "浏览其他玩家在各个服务器上出售的物品",
+      "list": "把物品挂到市场上出售",
+      "listings": "你的市场挂单和近期成交",
+      "season": "本月赛季：你的段位和奖励",
+      "deposit": "把金币从钱包存入保险库，没人能抢走",
+      "withdraw": "从保险库取出金币"
+    },
+    "option": {
+      "user": "要查看的用户（默认：你自己）",
+      "useItem": "消耗品或工具",
+      "sellItem": "要出售的物品",
+      "sellAmount": "数量（默认：全部）",
+      "buyItem": "要购买的物品",
+      "buyAmount": "数量（默认：1）",
+      "marketItem": "只显示这个物品",
+      "listItem": "要出售的物品",
+      "listQuantity": "要出售的数量",
+      "listPrice": "每件的价格（金币）",
+      "depositAmount": "金币数量（默认：尽可能多）",
+      "withdrawAmount": "金币数量（默认：全部）",
+      "recipe": "要合成的物品（留空查看配方书）",
+      "craftAmount": "合成次数（默认：1）",
+      "bet": "下注的金币",
+      "opponent": "要挑战的对象",
+      "stake": "每位玩家投入的金币",
+      "victim": "要抢劫的对象",
+      "roleBuy": "要购买的身份组",
+      "roleSell": "要出售的身份组",
+      "rolePrice": "身份组的价格（金币）",
+      "roleRemove": "要从商店下架的身份组"
+    },
+    "nav": {
+      "profile": "个人资料",
+      "inventory": "背包",
+      "collection": "收藏",
+      "quests": "任务",
+      "season": "赛季",
+      "recipes": "配方",
+      "shop": "商店",
+      "daily": "每日"
+    },
+    "rarity": {
+      "common": "普通",
+      "uncommon": "优秀",
+      "rare": "稀有",
+      "epic": "史诗",
+      "legendary": "传说",
+      "mythic": "神话"
+    },
+    "item": {
+      "boot": "旧靴子",
+      "tin_can": "铁罐头",
+      "minnow": "小鱼苗",
+      "sardine": "沙丁鱼",
+      "trout": "鳟鱼",
+      "salmon": "三文鱼",
+      "pufferfish": "河豚",
+      "tuna": "金枪鱼",
+      "octopus": "章鱼",
+      "swordfish": "剑鱼",
+      "shark": "鲨鱼",
+      "golden_koi": "金色锦鲤",
+      "squirrel": "松鼠",
+      "rabbit": "兔子",
+      "duck": "鸭子",
+      "boar": "野猪",
+      "deer": "鹿",
+      "fox": "狐狸",
+      "wolf": "狼",
+      "bear": "熊",
+      "white_stag": "白鹿",
+      "phoenix": "凤凰",
+      "coal": "煤炭",
+      "copper_ore": "铜矿石",
+      "iron_ore": "铁矿石",
+      "silver_ore": "银矿石",
+      "gold_ore": "金矿石",
+      "amethyst": "紫水晶",
+      "emerald": "祖母绿",
+      "sapphire": "蓝宝石",
+      "diamond": "钻石",
+      "mythril": "秘银",
+      "fiber": "纤维",
+      "wood": "木头",
+      "leather": "皮革",
+      "stone": "石头",
+      "bait": "鱼饵",
+      "luck_charm": "幸运符",
+      "energy_drink": "能量饮料",
+      "repair_kit": "修理包",
+      "chest": "宝箱",
+      "rod_wood": "木制鱼竿",
+      "rod_copper": "铜制鱼竿",
+      "rod_iron": "铁制鱼竿",
+      "rod_gold": "金制鱼竿",
+      "rod_mythril": "秘银鱼竿",
+      "bow_wood": "木弓",
+      "bow_copper": "铜弓",
+      "bow_iron": "铁弓",
+      "bow_gold": "金弓",
+      "bow_mythril": "秘银弓",
+      "pickaxe_wood": "木镐",
+      "pickaxe_copper": "铜镐",
+      "pickaxe_iron": "铁镐",
+      "pickaxe_gold": "金镐",
+      "pickaxe_mythril": "秘银镐"
+    },
+    "activity": {
+      "fish": {
+        "title": "钓鱼",
+        "again": "再钓一次",
+        "caught": "你钓到了 {item}！",
+        "miss": "鱼线动了一下……结果跑掉了。",
+        "cooldown": "你的鱼线还在晾干。{time}后再来钓吧。"
+      },
+      "hunt": {
+        "title": "狩猎",
+        "again": "再狩猎一次",
+        "caught": "你带回了 {item}！",
+        "miss": "你追踪了好一阵子，结果猎物钻进了树林。",
+        "cooldown": "你还在喘口气。{time}后再去狩猎吧。"
+      },
+      "mine": {
+        "title": "挖矿",
+        "again": "再挖一次",
+        "caught": "你挖出了 {item}！",
+        "miss": "这条矿道里只有灰尘。",
+        "cooldown": "你的手臂需要休息。{time}后再去挖矿吧。"
+      },
+      "junk": "你捞上来了 {item}。至少河水变干净了点。",
+      "worth": "价值 {coins}",
+      "xp": "+{xp} 经验",
+      "newEntry": "图鉴新增！",
+      "nextAt": "{time}后可再次行动",
+      "sell": "出售获得 {coins}",
+      "luckLeft": "剩余幸运次数：{count}",
+      "baitLeft": "剩余鱼饵：{count}",
+      "noTool": "没有工具：稀有收获需要工具。在 {shop} 买一把 {tool}，或者用 {craft} 自己做一把吧。",
+      "broke": "你的 {tool} 坏了！到 {shop} 买一把新的，或用 {craft} 制作。",
+      "brokeReplaced": "你的 {tool} 坏了！你拿出了备用的 {next}。"
+    },
+    "daily": {
+      "title": "每日奖励",
+      "got": "你获得了 {coins}！",
+      "streak": "连续签到：{streak} 天（最佳 {best} 天）",
+      "premium": "已包含高级会员奖励：{coins}",
+      "chest": "连续签到七天：获得一个宝箱！用 {command} 打开它。",
+      "streakLost": "你漏签了一天，所以连续签到重新开始了。",
+      "next": "下次每日奖励：{time}",
+      "claimed": "你今天已经领取过每日奖励了。下一次将在 {time} 开放。"
+    },
+    "profile": {
+      "title": "{name} 的经济",
+      "level": "等级 {level}",
+      "wallet": "钱包",
+      "vault": "保险库",
+      "net": "总资产",
+      "rank": "本服务器第 {rank} 富有",
+      "streak": "每日连续签到 {streak} 天（最佳 {best} 天）",
+      "dailyReady": "每日奖励已可领取：{command}",
+      "dailyNext": "下次每日奖励：{time}",
+      "season": "赛季：{tier} · {points} 积分",
+      "collection": "图鉴：{found}/{total}",
+      "bot": "机器人不参与经济系统。",
+      "none": "{user} 还没有玩过经济系统。用 {command} 开始吧。"
+    },
+    "inventory": {
+      "title": "{name} 的背包",
+      "empty": "这里还空空如也。试试 {fish}、{hunt} 或 {mine} 吧。",
+      "sellBulk": "出售鱼和猎物（{coins}）",
+      "hint": "用 {use} 使用或装备 · 用 {sell} 出售。出售鱼和猎物时会保留矿石、宝石和传说级战利品。",
+      "group": {
+        "consumables": "消耗品",
+        "tools": "备用工具",
+        "fish": "鱼",
+        "hunt": "猎物",
+        "mine": "矿石与宝石",
+        "materials": "材料"
+      }
+    },
+    "collection": {
+      "title": "{name} 的图鉴",
+      "summary": "已发现 {found}/{total}",
+      "unknown": "尚未发现"
+    },
+    "vault": {
+      "title": "保险库",
+      "safe": "保险库里的硬币不会被抢劫。升级或在商店购买扩容，可获得更多空间。",
+      "deposit": {
+        "done": "你把 {coins} 存入了保险库。",
+        "empty": "你的钱包是空的。",
+        "full": "你的保险库已满。升级或用 {command} 购买扩容吧。"
+      },
+      "withdraw": {
+        "done": "你从保险库取出了 {coins}。",
+        "empty": "你的保险库是空的。",
+        "full": "你的保险库是空的。"
+      }
+    },
+    "shop": {
+      "title": "商店",
+      "vault": "保险库扩容",
+      "vaultInfo": "保险库可再容纳 {coins} 枚硬币。每次扩容都会更贵。",
+      "toolInfo": "{emoji} 一级工具，可使用 {uses} 次。更好的工具需要制作。",
+      "footer": "用 {buy} 或菜单购买 · 用 {sell} 出售 · 玩家之间的物品在 {market} 交易。硬币没有现金价值，也无法购买。",
+      "pick": "购买一件……",
+      "price": "{coins} 枚硬币",
+      "bought": "你花费 {coins} 购买了 {item}。",
+      "vaultNow": "你的保险库现在有 {coins}。",
+      "funds": "需要 {coins}；你的钱包里只有 {wallet}。",
+      "quantity": "每次可购买 1 到 50 件。",
+      "unknown": "商店不出售这个。请查看 {command}。"
+    },
+    "sell": {
+      "title": "已出售",
+      "done": "你以 {coins} 的价格出售了 {item}。",
+      "lots": "{count} 件渔获",
+      "nothing": "没有可出售的鱼或猎物（矿石、宝石和传说级战利品会被保留）。",
+      "unsellable": "商店不收这个。",
+      "notOwned": "你没有{item}。",
+      "allCatches": "我抓到的所有东西",
+      "allChoice": "所有鱼和猎物（+{coins} 金币）"
+    },
+    "use": {
+      "title": "已使用",
+      "luck": "好运站在你这边：{count} 次好运次数，可用于钓鱼、狩猎和挖矿。",
+      "bait": "鱼饵已挂上钩：{count} 个鱼饵，用于钓鱼。",
+      "energy": "你已经准备好迎接一切：已清除以下冷却时间 {activities}。",
+      "repair": "你的{tool}已经焕然一新（可用 {uses} 次）。",
+      "chest": "宝箱里有 {coins} 和 {items}！",
+      "equip": "你已装备了你的{tool}。",
+      "stored": "你的{tool}已放回背包。",
+      "recycled": "你破旧的{tool}已被回收。",
+      "info": {
+        "luck": "在任何采集活动中提高 10 次成功几率。",
+        "bait": "钓鱼时 5 次抛竿提高成功几率。",
+        "energy": "清除钓鱼、狩猎和挖矿的冷却时间。",
+        "repair": "将你磨损最严重的工具恢复至完好。",
+        "chest": "打开后可获得渔获和金币。",
+        "none": "无法使用。"
+      },
+      "refused": {
+        "notOwned": "你没有{item}。",
+        "notUsable": "{item}无法使用。你可以卖掉它、在市场上挂售，或用它来合成物品。",
+        "noCooldown": "无需恢复：钓鱼、狩猎和挖矿都已就绪。",
+        "noTool": "你已装备的工具都不需要修理。"
+      }
+    },
+    "craft": {
+      "title": "合成",
+      "intro": "使用 /fish、/hunt 和 /mine 收集材料，然后用{command}进行合成。✅ = 你现在就能制作。",
+      "group": {
+        "fish": "鱼竿",
+        "hunt": "弓",
+        "mine": "镐",
+        "supplies": "补给品"
+      },
+      "pick": "合成一件……",
+      "costs": "花费 {coins} 金币",
+      "done": "你合成了{item}！",
+      "paid": "合成费用：{coins}",
+      "equipped": "你的{item}已装备。",
+      "missing": "你还需要：{items}",
+      "funds": "合成费用为 {coins}。",
+      "times": "你每次可合成 1 至 {max} 件。",
+      "unknown": "没有这个配方。请查看{command}。"
+    },
+    "quests": {
+      "title": "任务",
+      "daily": "每日",
+      "weekly": "每周",
+      "resets": "新任务{time}刷新",
+      "allDone": "完成一组中的全部三项任务，可获得额外宝箱奖励。",
+      "premium": "高级会员：任务奖励 +25%。",
+      "claim": "领取奖励（{coins}）",
+      "nothing": "暂时没有可领取的奖励",
+      "claimed": "已领取 {coins} 和 {xp} 经验值。",
+      "chests": "额外奖励：{count} 个宝箱！使用{command}打开。",
+      "metric": {
+        "fish": "钓鱼 {target} 次",
+        "hunt": "狩猎 {target} 次",
+        "mine": "挖矿 {target} 次",
+        "craft": "合成 {target} 次",
+        "sell": "向商店出售 {target} 件物品",
+        "earn": "赚取 {target} 金币",
+        "listen": "使用 Bypass 收听 {target} 分钟",
+        "request": "点播 {target} 首成功播放的歌曲",
+        "blackjack": "玩 {target} 局 21 点",
+        "duel": "进行 {target} 场骰子对决"
+      }
+    },
+    "season": {
+      "title": "第 {season} 赛季",
+      "ends": "{time}结束",
+      "standing": "你：{tier} · {points} 积分",
+      "toNext": "距离{tier}还需 {points} 积分",
+      "top": "已达到最高段位。传奇！",
+      "rank": "本赛季本服务器排名第 {rank}",
+      "unranked": "未排名",
+      "how": "积分 = 通过游戏赚取的金币：{daily}、{quests}、{sell} 以及升级奖励。交易、对决、抢劫和 21 点不计入积分。赛季结束时发放奖励。",
+      "last": "上赛季（第 {season} 赛季）：{tier}，{points} 积分",
+      "ended": "第 {season} 赛季已结束：你达到了{tier}，获得 {coins} 和 {chests} 个宝箱。",
+      "endedNoTier": "第 {season} 赛季已结束，你获得 {points} 积分。下赛季达到青铜段位即可获得奖励！",
+      "tier": {
+        "bronze": "青铜",
+        "silver": "白银",
+        "gold": "黄金",
+        "platinum": "铂金",
+        "diamond": "钻石",
+        "legend": "传奇"
+      }
+    },
+    "blackjack": {
+      "title": "21 点",
+      "dealer": "庄家",
+      "you": "你",
+      "soft": "软牌 {total}",
+      "bet": "下注 {coins}",
+      "doubled": "已加倍",
+      "hit": "要牌",
+      "stand": "停牌",
+      "double": "加倍（+{coins}）",
+      "again": "再来一局（{coins}）",
+      "idle": "长时间未操作的手牌将在{time}后自动停牌。",
+      "won": "你赢了 {coins}。",
+      "lost": "你输了 {coins}。",
+      "pushBack": "你的赌注已退回。",
+      "void": "本局已取消，未转移任何金币。",
+      "outcome": {
+        "blackjack": "黑杰克！",
+        "win": "你赢了！",
+        "push": "平局。",
+        "lose": "庄家赢了。",
+        "bust": "爆牌！",
+        "dealerBlackjack": "庄家拿到黑杰克。"
+      },
+      "low": "最小下注是 {coins}。",
+      "high": "最大下注是 {coins}。",
+      "funds": "你的钱包里没有那么多钱（{wallet}）。用 {command} 从保险箱取出金币。",
+      "active": "请先完成你未结束的牌局：",
+      "gone": "这局牌已经不存在了。",
+      "notYours": "这是别人的牌局。用 {command} 开始你自己的牌局。",
+      "doubleFunds": "加倍需要你的钱包里再有 {coins}。"
+    },
+    "duel": {
+      "title": "骰子对决",
+      "challenge": "{user}，你接受吗？双方各掷两颗骰子，点数高的拿走奖池。",
+      "stakes": "每人下注 {stake} · 赢家获得 {prize}（庄家抽成 {fee}）",
+      "expires": "挑战将在 {time} 过期。",
+      "accept": "接受",
+      "decline": "拒绝",
+      "cancel": "取消",
+      "winner": "{user} 赢得 {coins}！",
+      "ties": "{count} 次平局，重新掷骰。",
+      "closed": {
+        "declined": "挑战已被拒绝。{coins} 的下注已退还。",
+        "cancelled": "挑战已取消。{coins} 的下注已退还。",
+        "expired": "没有人及时应战。{coins} 的下注已退还。",
+        "failed": "这场挑战无法开始。"
+      },
+      "self": "你不能和自己决斗。",
+      "bot": "机器人不参与决斗。",
+      "low": "最小下注是 {coins}。",
+      "high": "最大下注是 {coins}。",
+      "funds": "你的钱包里没有那么多钱（{wallet}）。用 {command} 从保险箱取出金币。",
+      "acceptFunds": "接受挑战需要你的钱包里有 {coins}（你现有 {wallet}）。",
+      "gone": "这场决斗已经不存在了。",
+      "notTarget": "只有被挑战的成员可以应战。",
+      "notChallenger": "只有发起挑战的人可以取消。"
+    },
+    "rob": {
+      "title": "抢劫",
+      "success": "你从 {user} 那里抢走了 {coins}！",
+      "caught": "{user} 抓住了你！你需要支付 {coins} 的罚款。",
+      "odds": "你的成功率是 {chance}%",
+      "next": "下次尝试 {time}",
+      "vaultTip": "用 {command} 把你自己的金币存好。",
+      "cooldown": "你先低调一下。{time} 后才能再次抢劫。",
+      "targetShield": "{user} 最近刚被抢过，在 {time} 前都处于戒备状态。",
+      "robberPoor": "如果被抓，你的钱包里至少需要 {coins} 才能支付罚款。",
+      "targetPoor": "{user} 钱包里不足 {coins}。不值得。",
+      "self": "你不能抢劫自己。",
+      "bot": "你只能抢劫本服务器的成员，机器人永远不能被抢。",
+      "robberNew": "新玩家需要满一天后才能抢劫。先用 {command} 赚一些金币吧。",
+      "targetNew": "{user} 刚加入经济系统，前两天受到保护。",
+      "gotAway": "{user} 在最后一刻溜走了。稍后再试吧。"
+    },
+    "market": {
+      "title": "市场",
+      "each": "每个 {coins}",
+      "by": "卖家 {user} · 截止 {time}",
+      "empty": "这里还没有出售的物品。用 {command} 出售你自己的物品吧。",
+      "footer": "全球市场：所有服务器通用。使用 {list} 上架（上架费 {fee}%）· {mine} · 售出收取 {tax}% 税费。",
+      "buy": "#{n} · {coins}",
+      "prev": "上一页",
+      "next": "下一页",
+      "mineTitle": "你的上架物品",
+      "openCount": "在售：{count}/{max}",
+      "noneOpen": "没有在售物品。用 {command} 上架物品。",
+      "recentSales": "最近成交",
+      "cancel": "取消 #{n}",
+      "listedTitle": "已上架",
+      "listed": "{item} 已以 {coins} 上架市场。",
+      "listedFees": "已支付上架费：{fee} · 售出后你将获得 {proceeds} · 截止 {time}",
+      "boughtTitle": "已购买",
+      "bought": "你已花费 {coins} 从 {user} 那里购买了 {item}。",
+      "funds": "这需要 {coins}；你的钱包里只有 {wallet}。",
+      "gone": "有人更快一步，或者该上架已结束。",
+      "own": "这是你自己的上架物品。请到你的上架列表中取消它。",
+      "cannotCancel": "该上架物品已无法取消。",
+      "cancelled": "上架已取消：你的 {item} 已退回。上架费不予退还。",
+      "refused": {
+        "unknownItem": "这不是一个物品。",
+        "notTradable": "{item} 无法交易。",
+        "quantity": "每次上架数量请在 1 到 1,000 之间。",
+        "notEnoughItems": "你没有那么多 {item}。",
+        "priceLow": "价格太低：{item} 每个至少要卖 {min}。",
+        "priceHigh": "价格太高：{item} 每个最多只能卖 {max}。",
+        "fee": "你的钱包里需要有金币来支付上架费。",
+        "tooMany": "你已有 {limit} 个在售上架。取消一个或等待成交后再试。",
+        "busy": "上架过程中出现了变化，请重试。"
+      }
+    },
+    "roles": {
+      "title": "身份组商店",
+      "shopTitle": "{server} 身份组商店",
+      "cmd": {
+        "list": "查看本服务器用金币出售的身份组",
+        "buy": "从本服务器的商店购买身份组",
+        "add": "上架一个身份组出售（需要管理身份组权限）",
+        "remove": "从商店下架一个身份组（需要管理身份组权限）"
+      },
+      "pick": "购买身份组…",
+      "hint": "用 {command} 或菜单购买。用于购买身份组的金币将永久消失。",
+      "empty": "这个服务器的身份组商店是空的。管理员可以使用 {command} 添加身份组。",
+      "staffOnly": "只有拥有“管理身份组”权限的成员才能修改身份组商店。",
+      "price": "价格必须在 1 到 {max} 之间。",
+      "full": "身份组商店最多只能容纳 {max} 个身份组。",
+      "added": "{role} 现在以 {coins} 的价格出售。",
+      "updated": "{role} 现在的价格是 {coins}。",
+      "removed": "{role} 已从商店下架。",
+      "notListed": "{role} 在这里不出售。",
+      "gone": "该身份组已不存在。",
+      "owned": "你已经拥有 {role} 了。",
+      "funds": "该身份组需要 {coins}；你的钱包里只有 {wallet}。",
+      "bought": "你以 {coins} 购买了 {role}！",
+      "addFailed": "我无法给你 {role}，所以你的硬币已退还。请管理员检查我的权限。",
+      "auditReason": "在身份组商店购买",
+      "problem": {
+        "everyone": "@everyone 不能出售。",
+        "managed": "{role} 由集成功能管理，无法授予。",
+        "botPermission": "我需要“管理身份组”权限才能授予身份组。",
+        "hierarchy": "我的最高身份组必须高于 {role} 才能授予它。请在“服务器设置 → 身份组”中把我的身份组上移。"
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "最富有",
+        "unit": "{value} 硬币"
+      },
+      "season": {
+        "name": "赛季积分",
+        "unit": "{value} 积分"
+      }
+    }
+  },
+  "dj": {
+    "description": "DJ 专属模式、DJ 身份组和 DJ：谁来控制音乐",
+    "status": {
+      "description": "查看 DJ 专属模式是否开启，以及谁是 DJ"
+    },
+    "mode": {
+      "description": "开启或关闭 DJ 专属模式，用于跳过、停止、编辑队列、音量和效果",
+      "optionEnabled": "开：只有 DJ 能控制音乐。关：所有人都可以"
+    },
+    "give": {
+      "description": "将成员设为 DJ",
+      "optionMember": "要成为 DJ 的成员"
+    },
+    "take": {
+      "description": "取消成员的 DJ 身份（其 DJ 身份组仍然有效）",
+      "optionMember": "要取消 DJ 身份的成员"
+    },
+    "role": {
+      "description": "添加或移除 DJ 身份组，或列出 DJ 身份组",
+      "optionAdd": "其成员将成为 DJ 的身份组",
+      "optionRemove": "要移除的 DJ 身份组"
+    },
+    "state": {
+      "on": "开启：只有 DJ 能控制音乐",
+      "off": "关闭：所有人都能控制音乐",
+      "mixed": "自定义：部分控制仅限 DJ（在控制面板中设置）"
+    },
+    "statusTitle": "本服务器的 DJ",
+    "modeLabel": "DJ 专属模式",
+    "rolesLabel": "DJ 身份组",
+    "usersLabel": "DJ",
+    "none": "无",
+    "more": "以及另外 {count} 人",
+    "adminsAlways": "服务器管理员始终视为 DJ。",
+    "alsoAllowed": "即使不是 DJ，成员仍可以：{ways}。",
+    "wayRequester": "跳过或移除自己添加的歌曲",
+    "wayAlone": "在只有他们与 Bypass 在一起时控制音乐",
+    "wayVote": "投票跳过（需要 {percentage}% 的听众）",
+    "youAreDj": "你可以在这里控制音乐。",
+    "youAreNotDj": "你在这里不是 DJ。",
+    "howTo": "服务器管理员：{mode} 可开启或关闭 DJ 专属模式，{give} 可将某人设为 DJ。",
+    "modeOn": "DJ 专属模式已**开启**：跳过、停止、编辑队列、音量、快进、循环、随机播放和效果现在都需要 DJ。添加歌曲仍然开放。",
+    "modeOff": "DJ 专属模式已**关闭**：所有人都可以控制音乐。",
+    "noDjsYet": "目前还没有 DJ。请使用 {give} 或 {role}；在此期间服务器管理员视为 DJ。",
+    "given": "{user} 现在是 DJ。",
+    "taken": "{user} 不再以名字身份作为 DJ。",
+    "roleAdded": "{role} 现在是 DJ 身份组。",
+    "roleRemoved": "{role} 已不再是 DJ 身份组。",
+    "already": "无需更改：目前已是这种状态。",
+    "notDj": "无需更改：他们不是 DJ。",
+    "full": "本服务器已达到 Bypass 可保存的 DJ 或 DJ 身份组数量上限。请先移除一个。",
+    "notBots": "机器人不能成为 DJ。",
+    "saveFailed": "无法保存此更改，请稍后再试。",
+    "logModeOn": "开启了 DJ 专属模式",
+    "logModeOff": "关闭了 DJ 专属模式"
   }
 }

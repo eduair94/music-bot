@@ -108,7 +108,6 @@
     "songAccessErr": "Hit tis shh hugrig, defoxy sif letbig",
     "errorNoResults": "Kāore he hua i kitea mō {url}",
     "errorInvalidURL": "He URL hē, tēnā whakamātauria he rapu, he url YouTube rānei",
-    "optionSong": "Ingoa waiata, hono rānei (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Whakatangihia i muri tonu i te waiata o nāianei",
     "optionSource": "Te wāhi hei rapu ina patohia e koe he ingoa",
     "addedTitle": "Kua tāpiritia ki te rārangi tatari",
@@ -133,15 +132,29 @@
     "contextName": "Tākaro i te hongere reo",
     "contextNextName": "Tākaro ā muri",
     "contextNoQuery": "Kāore he hono, kōnae ororongo, kupu rānei i taua karere e taea ana e au te tākaro.",
-    "description": "Purei i tētahi waiata, rārangi waiata rānei mai i YouTube, Spotify, SoundCloud, Apple Music, Deezer rānei",
     "joinToPlay": "Kāore anō koe i tētahi reo-rōnaki. Uru ki tētahi i roto i ngā meneti {minutes} e heke mai nei, ka tīmata au ki te purei.",
-    "noResultsWordsHint": "Ngā mea ngātahi te ingoa o te kaiwaiata me te waiata, tērā pea, me te tuku mai rānei i tētahi hono YouTube, Spotify, SoundCloud, Apple Music, Deezer rānei.",
-    "noResultsLinkHint": "Akene he tūmataiti, kua tangohia rānei tēnei hono, he pae hoki rānei e kore ai e taea e Bypass te whakatākaro. Ka mahi ngā hono mai i YouTube, Spotify, SoundCloud, Apple Music me Deezer, tērā pea, tuhia mai rānei te ingoa o te kaiwaiata me te waiata.",
     "cantJoinHint": "Hei whakatika: whakatuwhera i ngā tautuhinga o te hongere reo → Whakaaetanga, tāpiri a Bypass (me tōna tūranga rānei), ka whakaae ki te Tirohia te Hongere, te Hono me te Kōrero. Me te hono rānei ki tētahi atu hongere reo, ka tono anō.",
     "queueFullRaise": "Ka taea e ngā kaiwhakahaere te whakanui i te tepu (ki te {max} waiata) mā te {command}.",
     "queueFullFounder": "Ka taea e ngā Kaihanga te whakakī ki te {max} waiata.",
     "queueFullPartial": "Kua tāpirihia {added} o {total} waiata: kua ki te rārangi ({max} waiata).",
-    "queueFullPartialRest": "Kua tāpirihia {added} waiata; kāore i uru te toenga: kua ki te rārangi ({max} waiata)."
+    "queueFullPartialRest": "Kua tāpirihia {added} waiata; kāore i uru te toenga: kua ki te rārangi ({max} waiata).",
+    "description": "Whakatangihia he waiata, he waiata-rārangi, he whakapāho ora rānei mai i YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Ingoa waiata, hononga rānei (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, whakapāho reo irirangi…)",
+    "noResultsWordsHint": "Whakamātauria te ingoa o te kaiwaiata me te ingoa waiata ngātahi, me te whakapiri rānei i tētahi hononga mai i YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp.",
+    "noResultsLinkHint": "Ka huna pea taua hononga, kua tangohia rānei, no tētahi paetukutuku rānei e kore ai e taea e Bypass te whakatangi. Ka mahi ngā hononga mai i YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch me Mixcloud, me ngā hononga tika ki ngā kōnae ororongo, ngā whakapāho reo irirangi me ngā rārangi waiata M3U me PLS. Me te tuhi rānei i te ingoa o te kaiwaiata me te ingoa waiata.",
+    "unknownLength": "Kāore tēnei e kī ana i tōna roa, nō reira kāore e taea te tirotiro ki te rohe roa o tēnei tūmau ({max}). Ka taea e te kaiwhakahaere tūmau te whakanui, te tango rānei i te rohe.",
+    "linkRefused": {
+      "offline": "Kāore te hongere {site} e whakapāho ana i tēnei wā. Whakamātauria anō i te wā e whakapāho ana ia, me te whakatangi rānei i tētahi o ana ataata.",
+      "protected": "He ataata {site} tērā kua tiakina e DRM, nō reira kāore e taea te whakatangi.",
+      "signIn": "Me whai kaute takiuru te hononga {site} tēnei (motuhake, mō ngā mema anake, mō ngā kaiwhakauru rānei), nō reira kāore e taea e Bypass te whakatangi.",
+      "blocked": "Kua whakakorea e {site} te tono mō taua hononga. Whakamātauria anō i roto i ngā meneti maha.",
+      "unavailable": "Kāore he mea ka taea e Bypass te whakatangi i taua hononga {site}: pea he motuhake, kua tangohia, kāore rānei he hopu ōro.",
+      "notAudio": "He whārangi paetukutuku te hononga, ehara i te ororongo. Whakapiri he hononga waiata (YouTube, Spotify, SoundCloud, Bandcamp…) me te hononga tika ki tētahi kōnae ororongo, whakapāho reo irirangi rānei.",
+      "hls": "He hononga ki tētahi rārangi whakapāho ataata HLS tēnei, e kore ai e taea e Bypass te whakatangi. Whakapiri he hononga tika ki te whakapāho ororongo, ki te hononga ake o te whārangi rānei.",
+      "unreachable": "Kāore i whakautu taua hononga. Tirohia mēnā ka whakatuwhera ki tētahi kaitirotiro, ka whakamātau anō.",
+      "empty": "Kāore he ororongo kei roto i taua kōnae rārangi waiata.",
+      "tidalMix": "Ko ngā whakakōtahitanga Tidal i hangaia mō ia kaiwhakarongo, ā, kāore e taea te pānui me te kore he kaute Tidal. Whakapiri he hononga waiata, pukaemi, rārangi waiata, kaiwaiata Tidal rānei hei utu."
+    }
   },
   "playlist": {
     "description": "Hopa a playlist da youtube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Skip ta pryers maenae amu",
     "errorNotQueue": "Bada tis secmop maenae pak Ka tup skip nunu to.",
-    "result": "<@{author}> ⏭ skipped ta amu"
+    "result": "<@{author}> ⏭ skipped ta amu",
+    "optionForce": "Ngā DJ me ngā kaiwhakahaere: whakapeke i tēnei wā kāore he pōti, ahakoa he waiata kei te lūpu",
+    "forceNeedsDj": "Ko ngā DJ me ngā kaiwhakahaere tūmau anake ka taea te whakapeke tūturu. Whakamahia /skip kāore he force hei pōti.",
+    "forced": "<@{author}> ⏭ i whakapekehia tūturu te waiata",
+    "loopOff": "Kei te lūpu te waiata, nō reira kua whakakorea te lūpu inaianei."
   },
   "skipto": {
     "description": "Skip da ta sirsei tic nobam",
@@ -366,8 +383,8 @@
   "Invite": "Tono",
   "about": {
     "description": "Whakaatu mōhiohio mō te bot",
-    "embedDescription": "He bot puoro Discord kaha, he oro kounga teitei",
-    "footer": "Ngā mihi mōu i whakamahi i te bot!"
+    "footer": "Ngā mihi mōu i whakamahi i te bot!",
+    "embedDescription": "He bot waiata Discord hi-fi, me te whakahaere, te ohaoha, ngā tīkiti, ngā tākaro me ētahi atu, ā, ka whiriwhiria"
   },
   "support": {
     "description": "Tikina te hono ki te tūmau tautoko",
@@ -555,15 +572,15 @@
     "gone": "Kua kore taua kohinga.",
     "notYours": "Nā tētahi atu tēnei tahua. Whakamahia /collections list kia kite i ōu ake.",
     "import": {
-      "description": "Kawea mai he rārangi pūrei i Spotify, YouTube, Deezer, Apple Music rānei",
-      "urlOption": "Hono rārangi pūrei (Spotify, YouTube, Deezer, pukaemi Apple Music)",
       "nameOption": "Ingoa mō te kohinga hou (taunoa: te taitara o te rārangi pūrei)",
-      "invalidUrl": "Ehara tērā i te hono. Whakapiria he URL rārangi pūrei i Spotify, YouTube, Deezer, he pukaemi Apple Music rānei.",
-      "failed": "Kāore i taea e au te pānui i taua rārangi pūrei. Kia tūmatanui, ā, kia nō Spotify, YouTube, Deezer, he pukaemi Apple Music rānei te hono.",
       "exists": "He kohinga kē tōu ko **{name}** te ingoa. Kōwhiria he ingoa kē mā te kōwhiringa `name`.",
       "success": "📥 E **{count}** ngā waiata i kawea mai i {source} ki **{name}**.",
       "skipped": "{count} i peke (kua hipa te tepe {max} waiata ia kohinga, kāore rānei e taea te pūrei).",
-      "spotifyCap": "Ko ngā waiata 100 tuatahi anake o tētahi hono rārangi pūrei e tukuna ana e Spotify."
+      "spotifyCap": "Ko ngā waiata 100 tuatahi anake o tētahi hono rārangi pūrei e tukuna ana e Spotify.",
+      "description": "Kawemai he rārangi waiata mai i Spotify, YouTube, Deezer, Tidal, Bandcamp, rānei he pukaemi Apple Music",
+      "urlOption": "Hononga rārangi waiata (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, pukaemi Apple Music…)",
+      "invalidUrl": "Kāore tēnei e rite ki tētahi hononga. Whakapiri he URL rārangi waiata mai i Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp, rānei he pukaemi Apple Music.",
+      "failed": "Kāore au i taea te pānui i taua rārangi waiata. Whakarite kei te whakaaturia, ā, no Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp, rānei he pukaemi Apple Music te hononga."
     },
     "limitFounder": "Ka taea e ngā Kaihanga te penapena tae atu ki {max}."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "He aha ngā puna puoro e tautokona ana?",
-      "answer": "E tautokona ana a YouTube, Spotify, SoundCloud, me ngā URL tōtika."
+      "answer": "Hononga YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (ngā hongere ora, ataata me ngā karaipi) me Mixcloud, ngā teihana reo irirangi ipurangi (/station), ngā pōtikāhiti (/podcast), me ngā hononga tika ki ngā kōnae ororongo, ngā whakapāho reo irirangi me ngā rārangi waiata M3U me PLS."
     },
     "q5": {
       "question": "Me pēhea au e peke ai i tētahi waiata?",
@@ -616,7 +633,11 @@
       "question": "Me pēhea au e whakahohe ai i te aratau 24/7?",
       "answer": "He āhuatanga utu nui te aratau 24/7. Whakamahia te `/premium` mō ētahi atu mōhiohio."
     },
-    "footer": "He āwhina anō e hiahiatia ana? Uru mai ki tō mātou tūmau tautoko mā /support"
+    "footer": "He āwhina anō e hiahiatia ana? Uru mai ki tō mātou tūmau tautoko mā /support",
+    "modules": {
+      "question": "Ka mahi nui atu a Bypass i te waiata?",
+      "answer": "Ae, mēnā e hiahia ana koe. Ka taapirihia e ngā kōwae whiriwhiri te whakahaere, he ohaoha, ngā tūnga me ngā rārangi pai, ngā tīkiti, ngā koha, te papa whetū, ngā tatau whakaurunga, ngā rūma kōrero waea wā poto, ngā tangata AI me ngā tākaro waiata (`/game`). Ka whakakorea e ngā kaiwhakahaere ia mea mā `/settings modules` te whakamahi, te whakatere rānei i te papatohu."
+    }
   },
   "next": {
     "description": "Peke ki te ara e whai ake ana i te rārangi tatari",
@@ -998,7 +1019,40 @@
       "title": "Matapaetia te Waiata",
       "description": "Ngana ki te matapae i ngā waiata mai i tō hītori whakarongo!"
     },
-    "footer": "Whakamahia te tono e whakaaturia ana hei tīmata i tētahi kēmu"
+    "footer": "Whakamahia te tono e whakaaturia ana hei tīmata i tētahi kēmu",
+    "commandDescription": "Takaro tahi ngā tākaro waiata i roto i tētahi Mahi Discord: pātai, Higher or Lower, ngā kupu waiata",
+    "optionWhich": "Te tākaro hei whakatuwhera (ka taea te whakarerekē i te rūma tatari)",
+    "name": {
+      "quiz": "Pātai waiata",
+      "higherlower": "Higher or Lower",
+      "lyrics": "Whakaoti i te kupu waiata"
+    },
+    "launch": {
+      "noPermission": "Me whai whakaaetanga Use Activities koe i tēnei hongere kia whakatuwhera ai i ngā tākaro.",
+      "notEnabled": "Kāore anō kia whakahohe te Mahi tākaro.",
+      "cannotHost": "Kāore i taea e Discord te whakatuwhera i te Mahi tākaro i tēnei hongere. Whakamātauria he hongere waea, he hongere kōrero rānei e whakaaetia ana ngā Mahi.",
+      "meanwhile": "I tēnei wā, takaro whakaaro-waiata i te waea me {guess}.",
+      "links": "[Bypass i te Whārangi Taupānga]({directory}) · [Tūmau tautoko]({support})"
+    },
+    "card": {
+      "title": "{game} · hua",
+      "points": "{points} pts",
+      "correct": "{correct}/{rounds} tika",
+      "nobody": "Kāore tētahi i whiwhi piro i tēnei wā.",
+      "more": "…me {count} atu i te whakarārangi o te Mahi",
+      "again": "Takaro anō me {game}",
+      "chart": "Tātai Spotify · {market}",
+      "rounds": "{rounds, plural, one {# huringa} other {# ngā huringa}}",
+      "ask": {
+        "song": "Ngā ingoa waiata",
+        "artist": "Ngā kaiwaiata",
+        "mixed": "Ngā waiata me ngā kaiwaiata"
+      }
+    },
+    "board": {
+      "name": "Ngā tākaro waiata",
+      "unit": "{value} pts"
+    }
   },
   "guesssong": {
     "description": "Tākarohia te kēmu Matapaetia te Waiata",
@@ -1235,7 +1289,8 @@
     "followButton": "Whai i te kaitoi",
     "restarting": "Kei te tīmata anō mō te whakahou. Ka haere tonu te waiata i te wāhi i mutu ai i roto i te wā poto.",
     "keepPlaying": "Haere tonu te purei",
-    "keepPlayingNothing": "Kare i kitea he waiata e rite ana i tenei wa. Tāpirihia tētahi mā /play, ā, ka haere tonu te autoplay mai i reira."
+    "keepPlayingNothing": "Kare i kitea he waiata e rite ana i tenei wa. Tāpirihia tētahi mā /play, ā, ka haere tonu te autoplay mai i reira.",
+    "pinnedIn": "Kua whakapiritia te kaiwhakatangi ora ki {channel}. Ka mahi ngā pātene o tēnei kape motuhake hoki."
   },
   "queueView": {
     "title": "Rārangi",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "Ngā mihi mōu i tāpiri mai i a {bot}!",
-    "body": "Haere atu ki tētahi hongere reo, ka patopato i te **/play** me te ingoa waiata, he hono rānei nō YouTube, Spotify, SoundCloud, Apple Music rānei. Mā ngā pātene i raro i ia waiata ka taea e te katoa i te hongere te tatari, te peke, te koromeke me ētahi atu.",
-    "tips": "Ka whakaatu a **/help** i ngā tono katoa · Ka tautuhi a **/settings** i te tūranga DJ, te reo me ngā tepe · Ka pūrei tonu a **/autoplay** i ngā waiata e hāngai ana",
     "commands": "Ngā tono",
     "dashboard": "Papatohu",
     "support": "Tūmau tautoko",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "Kei te hiahia koe kia whakaaturia te waiata e pūrei ana i raro i te ingoa o te hongere reo? [Whakamana anō i ahau]({url}) kia whakaaetia te mana Set Voice Channel Status.",
     "fleet": "Kei te hiahia waiata koe i ngā hongere reo maha i te wā kotahi? Tāpirihia hoki a {bots}. He kore utu rātou, ā, ka riro mā rātou te /play ina pukumahi a Bypass i tētahi atu hongere.",
     "setup": "Tatūnga tere",
-    "guessTip": "🎮 {command} ka tākaro i te waiata tahi me te katoa kei roto i tō rūma kōrero"
+    "guessTip": "🎮 {command} ka tākaro i te waiata tahi me te katoa kei roto i tō rūma kōrero",
+    "body": "Uru ki tētahi hongere waea, ka tuhi **/play** me te ingoa waiata, me te hononga rānei mai i YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp, Twitch. Ka taea e te katoa i te hongere te whakatārewa, te whakapeke, te lūpu me ētahi atu pātene kei raro i ia waiata. Ka whai whakahaere, ohaoha, tīkiti, tākaro me ētahi atu i te pōti kotahi, mēnā e hiahia ana tō tūmau.",
+    "tips": "Ka whakarārangi **/help** i ia whakahau · Ka whakarite **/settings** i te tūranga DJ, te reo, ngā rohe me ngā kōwae kua whakahohe · Ka whakaroa **/autoplay** i ngā waiata e pā ana"
   },
   "router": {
     "guildOnly": "Ka mahi noa tēnei tono i roto i tētahi tūmau.",
@@ -1272,11 +1327,11 @@
     "cooldown": "Kia āta haere! Whakamātauhia anō a /{name} ā te {time}s.",
     "missingPermissions": "Kei te ngaro ētahi whakaaetanga i konei: {permissions}",
     "error": "I hapa tētahi mea. Kua tuhia; tēnā, whakamātauhia anō.",
-    "expired": "Kua kore e hohe ēnei mana whakahaere."
+    "expired": "Kua kore e hohe ēnei mana whakahaere.",
+    "moduleDisabled": "Kua whakakorea te {module} i tēnei tūmau. Ka taea e tētahi kaiwhakahaere te whakahohe anō i /settings, i te papatohu rānei."
   },
   "helpMenu": {
     "title": "{bot} — ngā tono",
-    "intro": "Haere atu ki tētahi hongere reo, ka whakamahi i te </play:{playId}> me te ingoa waiata, he hono rānei. Kōwhiria tētahi kāwai i raro nei kia kite i ērā atu katoa.",
     "pick": "Kōwhiria he kāwai",
     "category": {
       "music": "Pūreitanga",
@@ -1286,7 +1341,11 @@
       "info": "Ngā kupu me ngā mōhiohio",
       "settings": "Ngā tautuhinga tūmau",
       "premium": "Premium me te pōti",
-      "other": "Ētahi atu"
+      "other": "Ētahi atu",
+      "community": "Hapori me ngā taumata",
+      "economy": "Ohaoha",
+      "moderation": "Whakahaere",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "Pūrei, tatari, peke, rapu, koromeke, pūrei aunoa",
@@ -1296,9 +1355,14 @@
       "info": "Ngā kupu, e pūrei ana ināianei, tatauranga",
       "settings": "Tūranga DJ, reo, tepe, hongere",
       "premium": "Ngā painga Founder, ngā utu pōti",
-      "other": "Ērā atu katoa"
+      "other": "Ērā atu katoa",
+      "community": "Tūnga, tīkiti, koha, papa whetū, tatau, rūma",
+      "economy": "Moni, hī ika, keri, toa, mākete, tākaro",
+      "moderation": "Peke, pana, wā-whakatārewa, whakatūpato, kēhi, aukati",
+      "ai": "DJ AI, tangata me ngā whakaahua"
     },
-    "links": "Ngā hono"
+    "links": "Ngā hono",
+    "intro": "Uru ki tētahi hongere waea, whakamahia </play:{playId}> me te ingoa waiata, te hononga rānei. Kōwhiria he kōwae i raro nei mō ētahi atu katoa, mai i ngā taputapu rārangi ki te whakahaere, te ohaoha me te AI."
   },
   "stay247": {
     "enabledHere": "24/7 kua hohe: Ka noho au ki {channel}, ka hoki anō ki reira i muri i ngā tīmata anō.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Tae Tāmau",
       "footer": "Whakamahia te /settings <option> hei huri i ngā tautuhinga",
       "tips": "Ngā Akoranga",
-      "levelUps": "Ngā taumata"
+      "levelUps": "Ngā taumata",
+      "crossfade": "Whakangaromanga",
+      "playerChannel": "Hongere kaiwhakatangi"
     },
     "djrole": {
       "description": "Tautuhia te tūranga DJ mō te whakahaere puoro",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Te Tapeke o ngā Waiata kua Whakatangihia",
       "playtime": "Te Tapeke o te Wā Whakatangi",
       "playtimeValue": "{hours}h {minutes}m"
+    },
+    "modules": {
+      "description": "Whakahohe, whakakore rānei i ngā kōwae kaupapa (ohaoha, whakahaere, tīkiti…)",
+      "prompt": "Whiriwhiria ngā kōwae e whakamahia ana e tēnei tūmau. Ka whakakorea ngā kāore i kōwhiria mō te katoa; ka noho tonu te waiata.",
+      "placeholder": "Ngā kōwae kei te whakahohe",
+      "saved": "✅ Kua tiakina.",
+      "none": "Kāore anō he kōwae whiriwhiri."
+    },
+    "commands": {
+      "description": "Whakakorea ngā whakahau takitahi mō ngā mema (me te katoa rānei)",
+      "optionDisable": "Whakahau hei whakakore",
+      "optionEnable": "Whakahau hei whakahohe anō",
+      "optionEverything": "Whakakorea, whakahohe anō rānei ngā whakahau katoa",
+      "noneOff": "Kāore he whakahau kua whakakorea i tēnei tūmau.",
+      "status": "Kua whakakorea ngā whakahau {count} mō ngā mema kāore he Manage Server: {list}",
+      "protected": "Kāore e taea te whakakore i te {command}: he mea hiahia ki te whakarerekē i ngā tautuhinga, ki te tiki āwhina rānei.",
+      "unknown": "Kāore he whakahau {command}.",
+      "alreadyOff": "Kua whakakorea kē te {command}.",
+      "alreadyOn": "Kāore i whakakorea te {command}.",
+      "disabled": "Kua whakakorea te {command} mō ngā mema kāore he Manage Server. Whakahohea anō mā te {settings}.",
+      "enabled": "Kua whakahohe anō te {command}.",
+      "disabledAll": "Kua whakakorea ngā whakahau {count} mō ngā mema kāore he Manage Server. Ka noho tonu te /settings me te /help. Whakamuri mā te {settings}.",
+      "enabledAll": "Kua whakahohe anō ngā whakahau {count}."
+    },
+    "crossfade": {
+      "description": "Whakarewahia, whakamimihia ngā waiata kia rangona ai te whakaheke ki te mea e whai ake ana (0 = kāore)",
+      "optionSeconds": "Ngā hēkona whakangaromanga i te tīmatanga me te mutunga o ia waiata (0-12, 0 = kāore)",
+      "seconds": "{value} h",
+      "hint": "Ka whakarewa ia waiata i ōna hēkona tuatahi, ka whakamimi i ōna hēkona whakamutunga. Whakatauhia mā te kōwhiringa hēkona; mā te 0 e whakakore.",
+      "set": "Kua whakatauhia te whakangaromanga ki **{value} h**: mai i te waiata e whai ake nei, ka whakarewa, ka whakamimi ngā waiata.",
+      "off": "Kua **whakakorea** te whakangaromanga: ka tīmata, ka mutu ngā waiata i te reo katoa."
+    },
+    "player": {
+      "description": "Whakaurua te pūtaonga me ōna pātene ki tētahi hongere, ka hou ia waiata",
+      "optionChannel": "Te hongere e noho ai te pūtaonga",
+      "optionOff": "Tangohia te whakaurunga: ka whai te pūtaonga i te hongere i tīmataria ai te waiata",
+      "followsSession": "ka whai i te hongere i tīmataria ai te waiata",
+      "hint": "Kōwhiria he hongere mā te kōwhiringa hongere hei whakaurua te pūtaonga ki reira, āe rānei, whakamahia te off hei tango i te whakaurunga.",
+      "pinned": "Kei te noho te pūtaonga i {channel} inaianei: ka tukuna ki reira mō ia wānanga, ka hou ia ki te wāhi tonu mō ia waiata.",
+      "unpinned": "Kua tangohia te whakaurunga o te pūtaonga: ka whai ia i te hongere i tīmataria ai te waiata.",
+      "cannotPost": "Kāore e taea e au te tuku ki {channel}. Hoatu mai he Tirohia te Hongere me te Tukuna Karere ki reira, kātahi ka ngana anō."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Muku i tētahi rārangi waiata tūmau (DJ)"
     },
-    "import": {
-      "description": "Kawemai i tētahi rārangi waiata Spotify, YouTube, Deezer, Apple Music rānei hei rārangi waiata tūmau (DJ)"
-    },
     "copy": {
       "description": "Tārua i tētahi rārangi waiata tūmau ki ō ake kohinga",
       "asOption": "Te ingoa mō tō tārua (taunoa: he ingoa ōrite)"
@@ -2216,7 +2320,10 @@
       "import": "i kawemai i te rārangi waiata tūmau {name}"
     },
     "limitReachedMax": "Kua eke tēnei tūmau ki te tatū nui o ngā rārangi waiata ({max}). Mukua tētahi i mua.",
-    "limitReachedFree": "Kei tēnei tūmau {count} rārangi waiata; ko ngā mema kāore he Kaihanga ka taea te hanga tae atu ki {max}."
+    "limitReachedFree": "Kei tēnei tūmau {count} rārangi waiata; ko ngā mema kāore he Kaihanga ka taea te hanga tae atu ki {max}.",
+    "import": {
+      "description": "Kawemai he pātai waiata Spotify, YouTube, Deezer, Tidal, me Apple Music hei pātai waiata mō te kaupapa (DJs)"
+    }
   },
   "library": {
     "description": "Ō ake rārangi waiata Spotify me YouTube, me ō waiata e paingia ana",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "Ko ngā mema whai whakaaetanga Whakahaere Kāhui anake ka taea te whakakore ngā akoranga."
   },
   "lastfm": {
-    "description": "Tuhia ngā waiata e whakarongo ana koe ki Bypass ki tāu Last.fm",
     "link": {
       "description": "Hono i tāu kaute Last.fm ki te paetukutuku Bypass"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "Kei **runga** te tuhi waiata mō **{name}**.",
     "scrobblingOff": "Kua **tārewa** te tuhi waiata mō **{name}**. Kei te hononga tonu tāu kaute; huri ki runga ā tērā wā.",
     "brokenNotice": "Kua mutu te whakaae a Last.fm ki Bypass mō tāu kaute, nō reira kāore ō waiata e tuhia ana. Whakamahia te /lastfm link hei hono anō.",
-    "error": "Kāore e taea te whakapā ki tāu hononga Last.fm i tēnei wā. Whakamātau anō i muri iti."
+    "error": "Kāore e taea te whakapā ki tāu hononga Last.fm i tēnei wā. Whakamātau anō i muri iti.",
+    "description": "Tuhia ngā waiata e rongo ana koe mā Bypass ki Last.fm, ki ListenBrainz rānei",
+    "notSetUp": "Kāore anō kia whakaritea te tuhi Last.fm i tēnei bot. Kei te mahi a ListenBrainz inaianei: hono mā te {command}.",
+    "listenbrainz": {
+      "description": "Tuhia ki ListenBrainz mā tō tohu kaiwhakamahi",
+      "link": {
+        "description": "Hono ListenBrainz mā te tohu kaiwhakamahi nō āu tautuhinga ListenBrainz"
+      },
+      "unlink": {
+        "description": "Wetekina a ListenBrainz, wareware hoki i tō tohu"
+      },
+      "status": {
+        "description": "Tirohia ko tēhea kaute ListenBrainz kua honoa"
+      },
+      "tokenOption": "Tō tohu kaiwhakamahi nō listenbrainz.org/settings (ko Bypass anake e kite ana)",
+      "tokenButton": "Tautuhinga ListenBrainz",
+      "badToken": "Ehara tēnei i te tohu kaiwhakamahi ListenBrainz. Tāruatia te tohu kei te whārangi tautuhinga ListenBrainz (36 ngā tohu).",
+      "invalidToken": "Kāore i whakaaetia e ListenBrainz tērā tohu. Tāruatia mai i tō whārangi tautuhinga ListenBrainz; mēnā i whakahou koe, whakamahia te hou.",
+      "linked": "Kua honoa ki **[{name}]({url})**. Ko ngā waiata e rongo ana koe mā Bypass ka haere ki tō ListenBrainz inaianei.",
+      "notLinked": "Kāore anō kia honoa tō kaute ListenBrainz. Whakamahia te {command} me te tohu kaiwhakamahi nō āu tautuhinga ListenBrainz.",
+      "unlinked": "Kua wetekina **{name}**. Kua mukua e Bypass tō tohu, kua mutu hoki te tuku i ō whakarongo. Ka taea hoki te whakahou i te tohu ki ListenBrainz.",
+      "statusOn": "Kua honoa ki **[{name}]({url})** · e tuku ana i ō whakarongo",
+      "statusBroken": "Kua mutu te whakaaetanga a ListenBrainz ki te tohu mō **{name}** (kua whakahoutia). Honoa anō mā te {command} me te tohu hou.",
+      "rules": "Ina noho koe ki te hongere kōrero me Bypass, ā, kāore koe i te rongo-kore, ka whakaatu te waiata he e tākaro ana ki ListenBrainz, ā, ka tukuna ina kotahi haurua, ina 4 meneti rānei, kua tākaro. Kāore e tukuna ngā waiata iti iho i te 30 hekona, me ngā pāhoro ora.",
+      "brokenNotice": "Kua mutu te whakaaetanga a ListenBrainz ki tō tohu (kua whakahoutia), no reira kāore ō whakarongo e tukuna ana. Whakamahia te /lastfm listenbrainz link me tō tohu hou.",
+      "error": "Kāore i taea te whakapā atu ki ListenBrainz, ki tō hononga rānei i tēnei wā. Tēnā, ngana anō i muri iti."
+    }
   },
   "follow": {
     "description": "Whakarongo tahi: ka tākaro a Bypass i tāu e tākaro ana ki Spotify, i tōu rōpū oro",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Whakatangihia he teihana reo irirangi ipurangi",
-    "optionName": "Ingoa teihana, or kōwhiria tētahi i te rārangi",
     "optionCountry": "Ko ngā teihana o tēnei whenua anake",
     "optionGenre": "Ko ngā teihana o tēnei momo anake (jazz, rock, news...)",
     "author": "Reo irirangi ipurangi",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Whakamātauria tētahi atu ingoa, or waiho kia puta te whenua, te momo rānei. Ko ngā teihana me te hīnga https e mahi ana i tēnei rā anake ka whārangitia.",
     "searchFor": "Rapua mō \"{text}\"",
     "filterChoice": "{name} · {count} teihana",
-    "picked": "te teihana i kōwhiria e koe"
+    "picked": "te teihana i kōwhiria e koe",
+    "optionName": "Ingoa teihana, āe rānei, kōwhiria tētahi i te rārangi. Waiho kia takirua mō tētahi teihana ā-tupu",
+    "optionState": "Ko ngā teihana o tēnei kāwanatanga, rohe rānei anake (ētahi e rārangi ana i tō rātou tāone)",
+    "random": "tētahi teihana ā-tupu"
   },
   "podcasts": {
     "description": "Whakatangihia he wāhanga pōtcaho",
@@ -2913,5 +3047,1467 @@
       "empty": "Kāore anō tētahi kua whiwhi XP whakarongo i tēnei kāinga. Tīmata he waiata mā /play, ā, whakarongo i tētahi rūma kōrero.",
       "footer": "Ka puta te XP mai i ngā meneti whakarongo i tētahi rūma kōrero me Bypass."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Whakahaere",
+      "description": "Pāmu, peia, tāima-whakatārewa me whakatūpato me ngā take whakanumapua, he rangitaki whakahaere, he whakatikatika whakatūpato, me te raka whakahaere mō ngā whakaeke"
+    },
+    "community": {
+      "name": "Hapori",
+      "description": "Ngā tūranga kaupapa, ngā rārangi ārahi, ngā tatauranga kaupapa me te rite o te reo waiata"
+    },
+    "giveaways": {
+      "name": "Tuku koha",
+      "description": "Whakahaere i ngā tuku koha ka urutaki ngā mema mā tētahi pātene; ka kōwhiria ngā toa ā-tika ina mutu."
+    },
+    "tickets": {
+      "name": "Tikiti",
+      "description": "Ka whakatuwhera ngā mema i ngā tikiti motuhake mai i tētahi papa; ka whakahaere, ka kati, ka whakatuwhera anō ngā kaimahi i ērā, me tētahi rangitaki o te tangata i mahi i tā wai."
+    },
+    "starboard": {
+      "name": "Papa whetū",
+      "description": "Tukuna anō ngā karere pai rawa o te kaupapa, i kōwhiria e ngā mema mā tētahi tohu whetū."
+    },
+    "invites": {
+      "name": "Whakaringa",
+      "description": "Tatau pehea te maha o ngā wā i whakamahia ai ngā hononga whakaringa a ia mema, me tētahi tūranga kaupapa."
+    },
+    "rooms": {
+      "name": "Ngā rūma wā poto",
+      "description": "Urutaki kia hanga: ka whiwhi ngā mema i tōna ake rūma reo, ka mukua ina kore he tangata."
+    },
+    "characters": {
+      "name": "Ngā tangata AI",
+      "description": "Kōrero ki ngā tangata AI mā /talk, hanga ō ake mā /character, hanga whakaahua me ngā whakaaro waiata mā /imagine"
+    },
+    "economy": {
+      "name": "Ōhanga",
+      "description": "Moni, hī ika, whaiki kararehe, keri kōhatu, hanga mea, mahi rapu, ngā wā kaupapa, blackjack, whakataetae, he mākete ō te ao, me tētahi toa tūranga."
+    },
+    "games": {
+      "name": "Tākaro",
+      "description": "Whakataetae waiata, Teitei iho rānei, me Whakaoti i te waiata i tētahi Mahi Discord, me ngā kāri hua me tētahi tūranga kaupapa"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Pāmu tētahi mema, mō ake tonu, mō tētahi wā rānei",
+      "optionUser": "Ko wai ka pāmua (ka mahi hoki mō ngā tāngata kua wehe kē)",
+      "optionReason": "He aha (ka whakaatu ki te rangitaki whakahaere me te rangitaki arotake)",
+      "optionDeleteMessages": "Me mukua hoki ō rātou karere o nāianei",
+      "optionDuration": "Pāmu wā poto, hei tauira 1d, 7d (waiho takirua mō te pāmu mō ake tonu)",
+      "delete": {
+        "none": "Kaua e mukua tētahi",
+        "hour": "Te haora whakamutunga",
+        "sixHours": "Ngā haora 6 whakamutunga",
+        "twelveHours": "Ngā haora 12 whakamutunga",
+        "day": "Ngā haora 24 whakamutunga",
+        "threeDays": "Ngā rā 3 whakamutunga",
+        "week": "Ngā rā 7 whakamutunga"
+      }
+    },
+    "kick": {
+      "description": "Peia tētahi mema i waho o te kaupapa (ka taea e rātou te uru anō mā tētahi whakaringa)",
+      "optionUser": "Ko wai ka peia",
+      "optionReason": "He aha (ka whakaatu ki te rangitaki whakahaere me te rangitaki arotake)"
+    },
+    "timeout": {
+      "description": "Whakatārewa tētahi mema: kāore e taea e rātou te kōrero, te urupare, te uru ki te reo mō tētahi wā",
+      "optionUser": "Ko wai ka whakatārewa",
+      "optionDuration": "Te roa, hei tauira 10m, 2h, 1d (tae atu ki te 28 rā)",
+      "optionReason": "He aha (ka whakaatu ki te rangitaki whakahaere me te rangitaki arotake)"
+    },
+    "warn": {
+      "description": "Whakatūpato tētahi mema; ka tāpiri ngā whakatūpato, ka taea te whakahoki i te whakatārewa, te peia rānei aunoa",
+      "optionUser": "Ko wai ka whakatūpato",
+      "optionReason": "He aha (ka kite te mema)"
+    },
+    "mod": {
+      "description": "Whakahaere: whakawātea pāmu, tango whakatārewa, tuhipoka, take, raka me ngā tautuhinga",
+      "unban": {
+        "description": "Whakawātea tētahi pāmu",
+        "optionUser": "Te kaiwhakamahi kua pāmua (tuhia he ingoa, āe rānei, tāpiri mai tōna ID)",
+        "optionReason": "He aha"
+      },
+      "untimeout": {
+        "description": "Whakamutua moata te whakatārewa o tētahi mema",
+        "optionUser": "Ko wai ka whakawātea",
+        "optionReason": "He aha"
+      },
+      "note": {
+        "description": "Tāpiri he tuhipoka motuhake mō tētahi mema, ko ngā kaiwhakahaere anake ka kite",
+        "optionUser": "Te mema e pā ana te tuhipoka",
+        "optionText": "Te tuhipoka"
+      },
+      "cases": {
+        "description": "Ia take o tētahi mema, āe rānei, ngā take whakamutunga o te kaupapa",
+        "optionUser": "Ngā take a wai (waiho takirua mō te kaupapa katoa)"
+      },
+      "case": {
+        "description": "Whakaatu i tētahi take, whakarerekē i tōna take, āe rānei, whakakore he whakatūpato",
+        "optionNumber": "Te tau o te take",
+        "optionReason": "He take hou mō te take",
+        "optionVoid": "Whakakorea te whakatūpato kia kore e tatau ki te whakapiki"
+      },
+      "lockdown": {
+        "description": "Whakamātaki i ngā whakaringa me ngā DM i te wā whakaeke, tae atu ki te 24 haora",
+        "optionState": "Whakahohe, whakakore rānei i te raka",
+        "optionDuration": "Te roa, hei tauira 30m, 6h (taunoa 1h, tae atu ki 24h)",
+        "optionPause": "Te mea hei whakamutu (taunoa ko ngā mea e rua)",
+        "optionReason": "He aha",
+        "state": {
+          "on": "Kua whakaoti",
+          "off": "Kua kore"
+        },
+        "pause": {
+          "both": "Ngā karanga me ngā DM",
+          "invites": "Ngā karanga anake",
+          "dms": "Ngā DM anake"
+        }
+      },
+      "config": {
+        "description": "Ngā tautuhinga whakahaere: rārangi whakahaere, DM ki ngā mema, whakatika whakatūpato",
+        "optionLogChannel": "Te hongere ka tukuna ai ia mahi whakahaere",
+        "optionLogOff": "Kaua e tuku ki te rārangi whakahaere",
+        "optionDm": "DM ki ngā mema ina aukatia, peia, tārewa rānei, whakatūpato rānei",
+        "optionEscalation": "Ngā ture pēnei i te \"3 timeout 1h, 5 kick\", te \"off\", te \"default\""
+      }
+    },
+    "action": {
+      "ban": "Aukati",
+      "unban": "Wetekina te aukati",
+      "kick": "Pei",
+      "timeout": "Tārewa",
+      "untimeout": "Kua mutu te tārewa",
+      "warn": "Whakatūpato",
+      "note": "Tuhipoka",
+      "lockdown": "Arai",
+      "unlock": "Kua whakaarahia te arai"
+    },
+    "permission": {
+      "BanMembers": "Aukati Mema",
+      "KickMembers": "Pei Mema",
+      "ModerateMembers": "Tārewa Mema",
+      "ManageGuild": "Whakahaere Rūma",
+      "ViewChannel": "Tirohia Hongere",
+      "SendMessages": "Tuku Karere",
+      "SendMessagesInThreads": "Tuku Karere ki ngā Kōrero"
+    },
+    "card": {
+      "title": "{action} · Keehi #{number}",
+      "member": "Mema",
+      "moderator": "Kaiwhakahaere",
+      "automatic": "aunoa",
+      "reason": "Take",
+      "noReason": "Kāore he take i hoatu",
+      "duration": "Roa",
+      "ends": "ka mutu {when}",
+      "permanent": "Tūturu",
+      "paused": "Kua whakamutua",
+      "cause": "I whakaohohia e te keehi #{number}",
+      "voided": "Kua whakakorea: kāore e tatau ana ki te whakatika",
+      "edited": "Kua whakatikahia te take e {user}"
+    },
+    "refuse": {
+      "needPermission": "Me whai koe i te whakaaetanga **{permission}** mō tēnei.",
+      "self": "Kaore e taea te whakamahi tēnei ki a koe anō.",
+      "owner": "Kaore e taea te whakahaere i te kaiwhakaora o te rūma.",
+      "bot": "Kaore e taea e au te whakamahi tēnei ki ahau anō.",
+      "moderatorRank": "Ko te tūranga teitei rawa o {user} he rite ki, he teitei ake rānei i tōu, nō reira kaore e taea e koe te whakahaere i a rātou.",
+      "botRank": "Ko te tūranga teitei rawa o {user} he rite ki, he teitei ake rānei i tōku. Neke atu tāku tūranga ki runga ake i a rātou i Ngā Tautuhinga Rūma → Tūranga.",
+      "administrator": "He kaiwhakahaere a {user}, ā, kaore a Discord e tārewa i ngā kaiwhakahaere.",
+      "notMember": "Kāore a {user} i tēnei rūma.",
+      "notBanned": "Kāore a {user} i aukatihia i konei.",
+      "alreadyBanned": "Kua aukatihia kētia a {user}. Wetekina tuatahi mā {command} kia aukati anō ki ētahi atu tikanga.",
+      "notTimedOut": "Kāore a {user} i tārewatia.",
+      "durationInvalid": "Ehara \"{input}\" i te wā tika. Whakamātauria 10m, 2h, 1d, 1d 12h rānei.",
+      "durationTooShort": "He poto rawa atu: me 10 hēkona ka roa.",
+      "durationTooLong": "He roa rawa atu: me 2 ngā mea ka nui rawa atu, {max}.",
+      "noUser": "Kōwhiria he kaiwhakamahi mai i te rārangi, tāpiri rānei i tana ID.",
+      "caseNotFound": "Kāore he keehi #{number} i tēnei rūma.",
+      "voidOnlyWarnings": "Ko ngā whakatūpato anake ka taea te whakakore (ko te keehi #{number} he {action}).",
+      "alreadyVoided": "Kua whakakorea kētia te keehi #{number}.",
+      "logChannelPermissions": "Kaore e taea e au te tuku ki {channel}: kei te ngaro ahau i {permissions}.",
+      "logChannelType": "Kōwhiria he hongere kupu mō te rārangi whakahaere.",
+      "nothingToLift": "Kāore he mea kua whakamutua i tēnei wā.",
+      "failed": "I whakahē a Discord: {error}",
+      "unavailable": "Kāore e wātea ana ngā rekoata whakahaere i tēnei wā. Whakamātau anō i roto i te meneti."
+    },
+    "dm": {
+      "ban": "I aukatihia koe i **{server}**.",
+      "tempBan": "I aukatihia koe i **{server}** tae noa ki {until}.",
+      "kick": "I peia koe i **{server}**.",
+      "timeout": "I tārewatia koe i **{server}** tae noa ki {until}.",
+      "warn": "I whiwhi koe i tētahi whakatūpato i **{server}**.",
+      "reason": "Take: {reason}",
+      "warnings": "Ngā whakatūpato kei te mana: {count}"
+    },
+    "result": {
+      "dmFailed": "Kāore i taea e au te DM ki a rātou (kua kati ā rātou DM).",
+      "logFailed": "Kāore i taea e au te tuku tēnei ki te rārangi whakahaere: {problem}",
+      "notRecorded": "Kua oti, engari kāore i taea te tiaki i te keehi. Kua tutuki tonu te mahi ake.",
+      "warnings": "Ngā whakatūpato kei te mana: **{count}**",
+      "escalated": "Kua tae ki ngā whakatūpato {count}: kua whakamahia te {action} aunoa (keehi #{number}).",
+      "escalationFailed": "Kua tae ki ngā whakatūpato {count}, engari i rahua te {action} aunoa: {problem}",
+      "escalationReason": "Kua tae ki ngā whakatūpato {count} (ture whakaeke)",
+      "tempBanEnded": "Kua mutu te aukati wā poto (keehi #{number})",
+      "tempBanUnbanFailed": "Kāore i taea e au te whakaora i te aukati wā poto o {user} (keehi #{number}): {error}"
+    },
+    "cases": {
+      "title": "Keehi · {user}",
+      "titleServer": "Ngā keehi hou rawa i tēnei rūma",
+      "empty": "Kāore anō he keehi.",
+      "emptyUser": "He rekoata pai tō {user}.",
+      "summary": "Whakatūpato {warn} · Tārewa {timeout} · Pei {kick} · Aukati {ban} · Tuhipoka {note}",
+      "by": "nā {user}",
+      "page": "Whārangi {page} o {pages} · {total} ngā keehi",
+      "previous": "Ki mua",
+      "next": "Ki muri"
+    },
+    "case": {
+      "updated": "Kua whakahouhia te keehi #{number}.",
+      "voided": "Kua whakakorea te keehi #{number}: kare e tatau ana mō te whakapiki taumata."
+    },
+    "lockdown": {
+      "on": "Kua whakamarokehia {what} tae noa ki {until}.",
+      "off": "Kua tuwhera anō {what}.",
+      "what": {
+        "both": "Ngā karanga me ngā DM",
+        "invites": "Ngā karanga",
+        "dms": "Ngā DM"
+      },
+      "explain": "Ina mana tēnei, kāore e taea e ngā mema hou te uru mā tētahi karanga, ā, kāore e taea e ngā mema te DM tētahi atu mena kāore kō hoa. Ka whakaaturia e Discord tōna ake whakamutunga i te mutunga."
+    },
+    "config": {
+      "title": "Ngā tautuhinga whakahaere",
+      "logChannel": "Rēhita whakahaere",
+      "noLog": "Kua weto",
+      "dm": "DM ngā mema",
+      "on": "Kua whakaoho",
+      "off": "Kua weto",
+      "escalation": "Whakapiki taumata whakatūpato",
+      "escalationOff": "Kua weto",
+      "defaultRules": "taunoa",
+      "rule": "{warnings} whakatūpato → {action}",
+      "ruleFor": "{warnings} whakatūpato → {action} mō {duration}",
+      "saved": "Kua tiakina ngā tautuhinga.",
+      "help": "Whakarerekētia me {command}. Ko ngā ture whakapiki taumata pēnei i te \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" ehara i te ture. Tuhia ngā ture pēnei i te \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": me 1 ki te 50 te tau o ngā whakatūpato.",
+        "action": "\"{entry}\": me timeout, kick, te ban te mahi.",
+        "duration": "\"{entry}\": me hoki te timeout ki te roa tae atu ki te 28d, ka taea te ban te roa (tae atu ki te 365d), kāore he roa mō te kick.",
+        "duplicate": "\"{entry}\": e rua ngā ture mō te tau whakatūpato ōrite.",
+        "tooMany": "Tekau ngā ture rawa atu."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Kāore e wātea ana ngā tatauranga hapori i tēnei wā. Whakamātauria anō i roto i te meneti.",
+    "rank": {
+      "description": "Tō taumata whakarongo me tō wāhi i tēnei tūmau, hei kāri",
+      "optionMember": "Whose rank to show (default: you)",
+      "bot": "Kāore he taumata ā ngā pot.",
+      "presents": "{server} e whakaatu ana",
+      "lineup": "Rārangi kaiwaiata i konei · ngā {days} rā kua hipa",
+      "lineupEmpty": "Whakarongo ki Bypass i tētahi hongere ā-reo i konei, ā ka puta ō toki kaiwaiata i tēnei tūmau.",
+      "statRank": "Taumata tūmau",
+      "statHours": "Ngā hāora i konei",
+      "statDays": "Ngā rā mahi",
+      "position": "Ko {user} **#{rank}** o ngā kaiwhakarongo {total} i tēnei tūmau.",
+      "unranked": "Kāore anō koe kua tohua i konei: ka whiwhi XP koe mō ia meneti e whakarongo ana koe ki Bypass i tētahi hongere ā-reo i tēnei tūmau.",
+      "unrankedOther": "Kāore anō he XP whakarongo a {user} i tēnei tūmau.",
+      "more": "Ko te taumata me te XP i konei he whakarongo anake i tēnei tūmau. Puta noa i ngā tūmau katoa: {profile} · Ko te katoa i konei: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Ngā rārangi toa o te tūmau: XP whakarongo, ngā piro mō te whakaaro waiata, ngā tatauranga tūmau me ētahi atu",
+      "optionBoard": "Ko tēhea rārangi toa (taunoa: whakarongo)",
+      "optionPage": "Whārangi hei whakatuwhera",
+      "title": "{board} · {server}",
+      "empty": "Kāore anō tētahi kei tēnei rārangi.",
+      "pastEnd": "Kāore tētahi kei raro atu i tēnei wāhi.",
+      "you": "Koe: **#{rank}** · {value}",
+      "youNone": "Kāore anō koe kei tēnei rārangi.",
+      "page": "Whārangi {page}",
+      "prev": "Ō mua",
+      "next": "Ō muri",
+      "pick": "Whakarerekē te rārangi",
+      "unknownBoard": "Kāore he rārangi \"{board}\". Kōwhiria tētahi o ēnei:"
+    },
+    "board": {
+      "listening": {
+        "name": "Whakarongo",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Whakaaro waiata",
+        "unit": "{value} pi"
+      }
+    },
+    "server": {
+      "name": "Tatauranga tūmau · ngā {days} rā kua hipa",
+      "title": "{server} · ngā {days} rā kua hipa",
+      "summary": "🎧 **{hours} h** i whakarongo · 👥 **{listeners}** kaiwhakarongo · ▶️ **{plays}** waiata i takaro · 📅 mahi **{active}** o ngā {days} rā",
+      "summaryPlays": "▶️ **{plays}** waiata i takaro",
+      "noListening": "Ka puta ngā hāora, ngā kaiwhakarongo me ngā wā pukumahi i te wā e whakarongo ana ngā tāngata ki Bypass i tētahi hongere ā-reo i konei.",
+      "listeners": "Ngā kaiwhakarongo rongonui",
+      "songs": "Ngā waiata rongonui",
+      "artists": "Ngā kaiwaiata rongonui",
+      "busiest": "Te pukumahi rawa",
+      "busiestDay": "Rā: {day} · {hours} h",
+      "busiestHour": "Hāora: tata ki te {time} (tō wā)",
+      "channels": "Ngā hongere ā-reo",
+      "hours": "{hours} h",
+      "plays": "{plays}×",
+      "empty": "Kāore he waiata i takaro i konei i ngā {days} rā kua hipa. Tīmata he waiata ma te /play.",
+      "footer": "Ko ngā hāora, ngā kaiwhakarongo me ngā hongere he meneti i tētahi hongere ā-reo me Bypass; ko ngā waiata me ngā kaiwaiata he mai i te hītori takaro."
+    },
+    "match": {
+      "description": "Ko te rite o tō reka puoro ki tērā o tētahi mema atu, mai i te whakarongo i tēnei tūmau",
+      "optionMember": "Ko wai hei whakataurite",
+      "bot": "Kāore he reka puoro ā ngā pot hei whakataurite.",
+      "self": "Kōwhiria tētahi atu: ka rite koe ki a koe ki te 100%.",
+      "score": "{score}% te rite",
+      "breakdown": "Ngā kaiwaiata ōrite: **{artists}%** o tō whakarongo · Ngā momo ōrite: **{genres}%**",
+      "breakdownArtists": "Ngā kaiwaiata ōrite: **{artists}%** o tō whakarongo",
+      "sharedArtists": "Ngā kaiwaiata e takaro ana koutou katoa",
+      "sharedGenres": "Ngā momo e rite ana ki a koutou",
+      "sharedSongs": "Ngā waiata i tono ai koutou katoa",
+      "noShared": "Kāore anō he kaiwaiata ōrite.",
+      "notEnough": "Kāore anō he whakarongo nui i tēnei tūmau i ngā {days} rā kua hipa hei whakataurite. Whakarongo tahi ki Bypass i tētahi hongere ā-reo, ka whakamātau anō.",
+      "shortMember": "Me {minutes} meneti anō mō {user}",
+      "footer": "Mai i ngā {days} rā kua hipa i tēnei tūmau: ngā meneti whakarongo mō ia kaiwaiata me ngā waiata i tono ai ia tangata. Ko te tatau = te toharite o te ōrite kaiwaiata me momo.",
+      "verdict": {
+        "none": "He aorangi rerekē. Whakawhiti whakarārangi waiata, ka kite koe i te hua.",
+        "low": "He wā ngā tikanga e rite ana. Ko ngā mea rerekē ngā rārangi pai rawa.",
+        "some": "He whakaaro rite ki tētahi: he rite tonu mō te tiaki i te aux i tētahi haerenga huarahi.",
+        "good": "He hāngai pai: ka taea e koutou te tuari i tētahi rārangi waiata me te kore e whawhai.",
+        "great": "He hāngai pai rawa: me whakahaere e koutou tētahi pāti whakarongo waiata hei te wā e tū mai ana.",
+        "twins": "Mahi waiata kōtahi. He pono kāore koutou he kaute ōrite?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Whakahaerea he kōwhiringa koha: ka urunga ngā mema mā te pātene, ka tōtōhia ngā toa mā te tika",
+    "startDescription": "Tīmatahia he kōwhiringa koha me tētahi taonga, te roa me ngā ture urunga kōwhiri",
+    "endDescription": "Whakamutua inaianei tētahi kōwhiringa koha e rere ana, kātahi ka tōtōhia ōna toa",
+    "rerollDescription": "Tōtōhia anō ngā toa mō tētahi kōwhiringa koha kua oti",
+    "deleteDescription": "Muku tētahi kōwhiringa koha me tōna kāri",
+    "listDescription": "Whakaatu ngā kōwhiringa koha e rere ana i tēnei tūranga",
+    "option": {
+      "prize": "Te mea ka riro i ngā toa",
+      "duration": "Te roa o te rere: 30m, 2h, 1d, 1d12h (1 meneti ki te 30 rā)",
+      "winners": "Ka hia ngā toa hei tōtō (taunoa 1)",
+      "channel": "Ko hea te wāhi hei tuku (taunoa: tēnei hongere)",
+      "requiredRole": "Ko ngā mema anake e whai ana i tēnei tūranga ka taea te urunga",
+      "accountAge": "Te pakeke iti rawa o te kaute Discord hei urunga, i ngā rā",
+      "boosterEntries": "Ngā urunga taapiri mō ngā kaiāwhina tūranga",
+      "giveaway": "Te kōwhiringa koha (kōwhiria tētahi, te whakapiri rānei i tōna hono karere)",
+      "rerollWinners": "Ka hia ngā toa hou hei tōtō (taunoa 1)"
+    },
+    "badDuration": "Kāore i taea e au te pānui i **{input}** hei roa. Whakamātauria 30m, 2h, 1d, 1d12h rānei (1 meneti ki te 30 rā).",
+    "badChannel": "Kōwhiria he hongere kupu mō te kōwhiringa koha.",
+    "postFailed": "Kāore i taea e au te tuku te kōwhiringa koha ki reira. Tirohia mena ka kitea e au te hongere me te tuku karere ki reira.",
+    "started": "Kua ora te kōwhiringa koha mō {prize}: {channel}. Ka mutu ia {time}.",
+    "notFound": "Kāore i kitea e au taua kōwhiringa koha i tēnei tūranga.",
+    "alreadyEnded": "Kua mutu kē taua kōwhiringa koha.",
+    "stillRunning": "Kei te rere tonu taua kōwhiringa koha. Whakamutua tuatahi mā te {command}.",
+    "endedNow": "Kua mutu te kōwhiringa koha mō {prize} me te tōtō i ōna toa.",
+    "rerolledNow": "Kua tōtō anō mō {prize}. Ka whakapuaki ngā toa hou i raro i te kāri.",
+    "deleted": "Kua mukua te kōwhiringa koha mō {prize}.",
+    "card": {
+      "ends": "Ka mutu {relative} ({date})",
+      "ended": "Kua mutu {relative}",
+      "host": "Nā {user} i whakahaere",
+      "winnerCount": "Ngā toa: {count}",
+      "entrants": "Ngā urunga: {count}",
+      "requirements": "Hei urunga",
+      "requiredRole": "Me whai te tūranga {role}",
+      "accountAge": "Me pākeke te kaute Discord kia 1 rā {days} te iti",
+      "boosterBonus": "Ka whai ngā kaiāwhina tūranga i ngā urunga taapiri {bonus}",
+      "winners": "Ngā toa: {users}",
+      "rerolled": "Kua tōtō anō: {users}",
+      "noWinners": "Kāore he urunga whai mana, no reira kāore he toa.",
+      "enter": "Urunga",
+      "leave": "Wehe"
+    },
+    "announce": {
+      "winners": "Mihi ki a {users}! I toa koutou i {prize}.",
+      "rerolled": "Tōtōhanga hou mō {prize}: mihi ki a {users}!",
+      "noWinners": "Kāore i taea e tētahi te toa i {prize}: kāore he urunga whai mana.",
+      "noneLeft": "Kāore he tangata hei tōtō mō {prize}: kua toa katoa ngā urunga whai mana."
+    },
+    "enter": {
+      "joined": "Kei roto koe. Kia kaha!",
+      "joinedBonus": "Kei roto koe me {entries} urunga, nā tō piki tūranga. Kia kaha!",
+      "already": "Kei roto kē koe i tēnei kōwhiringa koha.",
+      "left": "Kua wehe koe i te kōwhiringa koha.",
+      "notIn": "Kāore koe i roto i tēnei kōwhiringa koha.",
+      "over": "Kua mutu tēnei kōwhiringa koha.",
+      "bot": "Kāore e taea e ngā pōti te urunga ki ngā kōwhiringa koha.",
+      "needsRole": "Me whai koe i te tūranga {role} hei urunga ki tēnei kōwhiringa koha.",
+      "accountTooNew": "Me pākeke tō kaute Discord kia 1 rā {days} te iti hei urunga (ko tōu {age} rā te pākeke)."
+    },
+    "list": {
+      "title": "Ngā kōwhiringa koha e rere ana",
+      "empty": "Kāore he kōwhiringa koha e rere ana i tēnei tūranga. Tīmatahia tētahi mā te {command}.",
+      "row": "Ka mutu {time} · Ngā urunga: {count} · Ngā toa: {winners}"
+    },
+    "autocomplete": {
+      "running": "ka mutu i roto i {time}",
+      "ended": "kua mutu"
+    }
+  },
+  "tickets": {
+    "description": "Tuwhera he tiketi motuhake ki ngā kaimahi, te whakahaere rānei i te tiketi i tēnei hongere",
+    "openDescription": "Tuwhera he tiketi motuhake ki ngā kaimahi o te tūranga",
+    "closeDescription": "Katia te tiketi i tēnei hongere",
+    "reopenDescription": "Tuwherahia anō te tiketi kua katia i tēnei hongere (kaimahi)",
+    "claimDescription": "Whai mana ki te tiketi i tēnei hongere (kaimahi)",
+    "addDescription": "Tāpiria he mema ki te tiketi i tēnei hongere (kaimahi)",
+    "removeDescription": "Tangohia he mema i te tiketi i tēnei hongere (kaimahi)",
+    "renameDescription": "Whakaingoatia te tiketi i tēnei hongere (kaimahi)",
+    "setupDescription": "Whakaritea ngā tiketi: tūranga kaimahi, hongere rekoata, kōrero me ngā hongere, rohe tuwhera",
+    "panelDescription": "Tukuna te paepae e tuwhera ai ngā mema i ngā tiketi",
+    "reasonDescription": "Tāpiria, tangohia rānei tētahi take ka kōwhiria e ngā mema i te tuwhera tiketi",
+    "option": {
+      "reason": "He aha te kaupapa",
+      "closeReason": "He aha te take i katia ai (ka whakaatu i te tiketi me te rekoata)",
+      "addMember": "Ko wai ka tāpiria",
+      "removeMember": "Ko wai ka tangohia",
+      "name": "Te ingoa hou",
+      "staffRole": "Te tūranga e whakahaere ana i ngā tiketi",
+      "logChannel": "Ko hea te wāhi hei pupuri i te rekoata o ngā tiketi kua tuwhera, kua whai mana, kua katia",
+      "mode": "Ngā kōrero motuhake i raro i te paepae (taunoa) me ngā hongere motuhake rānei",
+      "category": "Aratau hongere: te kāwanatanga e takoto ai ngā hongere tiketi",
+      "maxOpen": "Ka hia ngā tiketi tuwhera e taea e tētahi mema i te wā kotahi (taunoa 1)",
+      "panelChannel": "Ko hea te wāhi hei tuku i te paepae",
+      "panelTitle": "Te taitara o te paepae",
+      "panelMessage": "Te kupu o te paepae",
+      "reasonAction": "Tāpiri, tango rānei",
+      "reasonLabel": "Te ingoa o te take, kia kitea e ngā mema",
+      "reasonDescription": "He rārangi poto i raro i tērā i te rārangi kōwhiri"
+    },
+    "mode": {
+      "thread": "Ngā kōrero motuhake",
+      "channel": "Ngā hongere motuhake"
+    },
+    "reasonAction": {
+      "add": "Tāpiri",
+      "remove": "Tango"
+    },
+    "managersOnly": "Ko ngā mema anake me te Whakahaere Tūtohu e taea ai te whakarite tikiti.",
+    "notSetUp": "Kāore anō kia whakaritea ngā tikiti i tēnei tūtohu. Ka taea e tētahi kaiwhakahaere tūtohu te whakarite mā te {command}.",
+    "noPanel": "Ka whakatuwhera ngā tikiti hei kōrero i raro i te paewhiri, engari kāore anō he paewhiri. Ka taea e tētahi kaiwhakahaere tūtohu te tuku tētahi mā te {command}.",
+    "panelNeedsText": "Ka whakatuwhera ngā tikiti hei kōrero motuhake i raro i te paewhiri, nā reira me whai tauira kōrero noa.",
+    "panelFailed": "Kāore i taea e au te tuku te paewhiri ki reira. Tirohia kei te kitea e au te hongere me te tuku karere ki reira.",
+    "panelPosted": "Kua tuku te paewhiri: {link}",
+    "setup": {
+      "title": "Kua whakaritea ngā tikiti",
+      "staff": "Kaimahi: {role}",
+      "managersOnly": "ngā mema me te Whakahaere Tūtohu",
+      "mode": "Ka whakatuwhera ngā tikiti hei: {mode}",
+      "category": "Kāwai: {category}",
+      "log": "Hongere rēhita: {channel}",
+      "none": "kāore",
+      "maxOpen": "Tikiti whakatuwhera ia mema: {count}",
+      "noTranscript": "Ko te rēhita he hanga whakahāngai o ngā tangata i whakatuwhera, i tango, i kati i ia tikiti me te wā. Ehara i te tuhinga: kāore au e pānui i ngā ihirangi karere.",
+      "notMentionable": "Kāore e taea te tohu {role}, nā reira kāore ngā mema o taua tūranga e kawea ki ngā kōrero tikiti. Me waihanga te tūranga kia taea te tohu, me hoatu rānei tōku mana Tohu Ngā Tūranga Katoa. Ko ngā mema me te Whakahaere Kōrero ka kite i ngā tikiti katoa heoi anō.",
+      "next": "Ka whai ake: tukua te paewhiri e tuwhera ai ngā mema i ngā tikiti mā te {command}.",
+      "panelLive": "Kua puta kē tō paewhiri e whai ana i ēnei whakaritenga. Tāpirihia he take ki reira mā te {command}."
+    },
+    "reasons": {
+      "added": "Kua tāpirihia te take **{label}**. Ko ngā take inaianei:",
+      "removed": "Kua tangohia te take **{label}**. Ko ngā take inaianei:",
+      "noneLeft": "Kāore he take: ka whakaatu te paewhiri i te pātene Whakatuwhera kotahi.",
+      "empty": "Me whai ingoa te take.",
+      "duplicate": "Kei a koe kē he take e kīa ana ko **{label}**.",
+      "limit": "Ka pupuri te paewhiri i te 25 take te nui. Tangohia tētahi i mua i te tāpiri i **{label}**.",
+      "notFound": "Kāore he take e kīa ana ko **{label}**."
+    },
+    "alreadyOpen": "He tikiti whakatuwhera kē kei a koe: {channel}. Ka taea e koe te whai {count} i te wā kotahi.",
+    "openFailed": "Kāore i taea e au te whakatuwhera i tō tikiti. Tēnā kōrerotia ngā kaimahi o te tūtohu.",
+    "opened": "Kua whakatuwheratia tō tikiti: {channel}",
+    "notATicket": "Ehara tēnei hongere i te tikiti. Whakatuwhera tētahi mā te {command}.",
+    "gone": "Kāore au e kitea tērā tikiti inaianei.",
+    "closeNotAllowed": "Ko te mema i whakatuwhera i tēnei tikiti, me ngā kaimahi anake ka taea te kati.",
+    "staffOnly": "Ko ngā kaimahi tikiti anake ka taea te mahi i tērā.",
+    "alreadyClosed": "Kua katia kē tēnei tikiti.",
+    "alreadyOpenState": "Kua tuwhera kē tēnei tikiti.",
+    "reopened": "Kua tuwhera anō e {user}.",
+    "alreadyClaimed": "Kua tango kē {user} i tēnei tikiti.",
+    "claimRace": "I tango tētahi i tēnei tikiti i te wā poto kua hipa.",
+    "claimed": "Kua tango a {user} i tēnei tikiti, ā, ka āwhina ia i a koe.",
+    "deleting": "Kei te muku i te tikiti {number}…",
+    "member": {
+      "bot": "Kāore e taea te tāpiri ngā pot ki ngā tikiti.",
+      "opener": "Kāore e taea te tango te mema i whakatuwhera i te tikiti.",
+      "failed": "Kāore i taea e au te whakarerekē i te hunga kei tēnei tikiti. Tirohia aku whakaaetanga mō reira.",
+      "added": "Kua tāpirihia a {user} e {by}.",
+      "removed": "Kua tangohia a {user} e {by}."
+    },
+    "rename": {
+      "invalid": "Kāore he mea ka taea e au te whakamahi i taua ingoa. Ngana ki ngā reta, ki ngā tau rānei.",
+      "wait": "E whakaae ana a Discord ki ngā whakaingoa e rua ia 10 meneti. Ka taea anō e koe te whakaingoa i tēnei tikiti {time}.",
+      "failed": "Kāore i taea e au te whakaingoa i tēnei tikiti.",
+      "done": "Kua whakaingoatia ko **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "E hiahia āwhina ana?",
+      "defaultText": "Whakatuwhera tikiti kia kōrero motuhake ki ngā kaimahi. Ko koe anake me ngā kaimahi ka kite.",
+      "pick": "He aha tāu e hiahia āwhina ai?",
+      "open": "Whakatuwhera tikiti"
+    },
+    "welcome": {
+      "title": "Tikiti {number}",
+      "openedBy": "Kua whakatuwherahia e {user} i te {time}",
+      "reason": "Take: {reason}",
+      "staffSoon": "Ka haere mai {staff} ki a koe ā muri ake nei. Kōrerohia mai ki konei he aha tāu e hiahia ai.",
+      "staffSoonNoRole": "Ka haere mai ngā kaimahi ki a koe ā muri ake nei. Kōrerohia mai ki konei he aha tāu e hiahia ai.",
+      "claimedBy": "Kua tangohia e {user}"
+    },
+    "button": {
+      "close": "Katia",
+      "claim": "Tango",
+      "reopen": "Tuwhera anō",
+      "delete": "Muku"
+    },
+    "closed": {
+      "title": "Kua katia te tikiti {number}",
+      "by": "Kua katia e {user} {time}",
+      "reason": "Take: {reason}",
+      "hint": "Ka taea e ngā kaimahi te tuwhera anō, te muku rānei mō ake tonu atu."
+    },
+    "closeModal": {
+      "title": "Katia tēnei tikiti",
+      "label": "Take (ā-kowhiri)",
+      "placeholder": "Kua oti, kāore he whakautu, ōrite…"
+    },
+    "log": {
+      "opened": "kua whakatuwherahia e {user}",
+      "claimed": "kua tangohia e {user}",
+      "closed": "kua katia e {user}",
+      "reopened": "kua tuwhera anō e {user}",
+      "renamed": "kua whakaingoatia e {user}",
+      "added": "kua tāpirihia he mema e {user}",
+      "removed": "kua tangohia he mema e {user}",
+      "deleted": "kua mukua e {user}",
+      "opener": "Kua whakatuwherahia e {user}"
+    }
+  },
+  "starboard": {
+    "description": "Tuku anō ngā karere pai rawa o te tūtohu, i whiriwhirihia e ngā mema me te whetū",
+    "setupDescription": "Whakaritea te starboard: tōna hongere, tōna emoji me te nui o ngā whetū e hiahiatia ana",
+    "ignoreDescription": "Kati te tatau whetū i tētahi hongere",
+    "unignoreDescription": "Tatau anō whetū i tētahi hongere",
+    "settingsDescription": "Whakaatu ngā whakaritenga o te starboard",
+    "disableDescription": "Whakakorea te starboard (ka pupuri tonu ōna whakaritenga)",
+    "option": {
+      "channel": "Te hongere ka tukuna anōtia ai ngā karere whetūtia",
+      "emoji": "Te emoji e tatau ana hei whetū (taunoa ⭐)",
+      "threshold": "Ngā whetū e hiahiatia ana kia puta ki te papa (taunoa 3)",
+      "selfStar": "Me whakaae ngā kaituhi ki te whetū i ā rātou ake karere (taunoa: kāo)",
+      "nsfw": "Tukua anō ngā karere mō te hunga kua whakatauhia te pakeketanga, ki te papa kua whakatauhia te pakeketanga anake (taunoa: kao)",
+      "removeBelow": "Tangohia ngā pou i te papa ina heke iho i te paepae (taunoa: ae)",
+      "ignoreChannel": "Te hongere ka kore ai e tatau ngā whetū o reira",
+      "unignoreChannel": "Te hongere ka tatau anō ai ngā whetū o reira"
+    },
+    "badEmoji": "Kāore a **{input}** i te emoji ka taea e au te whakamahi. Kōwhiria he emoji paerewa pēnei i ⭐, or tētahi o ngā emoji ritenga o tēnei kaupapa.",
+    "setupDone": "Kua whakaoti te papa whetū: ka tukua anō te karere ki {channel} ina whiwhi ki te {threshold} {emoji}.",
+    "nsfwNeedsRestrictedBoard": "Ka tukuna anō ngā karere mai i ngā hongere kua whakatauhia te pakeketanga ina whakatauhia hoki te pakeketanga o {channel}.",
+    "ignored": "Kāore e tatau ngā whetū i {channel}.",
+    "unignored": "Ka tatau anō ngā whetū i {channel}.",
+    "notSetUp": "Kāore anō kia whakaritea te papa whetū. Whakahaerea {command} hei tīmata.",
+    "disabled": "Kua kati te papa whetū. Ka mau tonu ōna tautuhinga: whakahaerea {command} hei whakaara anō.",
+    "jump": "Haere ki te karere",
+    "card": {
+      "title": "Papa Whetū",
+      "on": "Kei te whakaaro",
+      "off": "Kua kati",
+      "channel": "Papa: {channel}",
+      "noChannel": "Papa: kāore anō kia whakaritea",
+      "threshold": "{threshold} {emoji} hei whakanoho i te karere ki te papa",
+      "selfStarOn": "Ka tatau ngā whetū a ngā kaituhi ake",
+      "selfStarOff": "Kāore e tatau ngā whetū a ngā kaituhi ake",
+      "nsfwOn": "Ka tukuna anō ngā karere mai i ngā hongere kua whakatauhia te pakeketanga, ki te papa kua whakatauhia te pakeketanga anake",
+      "nsfwOff": "Kāore rawa e tukuna anō ngā karere mai i ngā hongere kua whakatauhia te pakeketanga",
+      "removeBelowOn": "Ka wehe ngā pou i te papa ina heke iho i te paepae",
+      "removeBelowOff": "Ka noho tonu ngā pou i te papa ina tae atu ki reira",
+      "ignored": "Ngā hongere kua aukatia: {channels}",
+      "ignoredNone": "Ngā hongere kua aukatia: kāore",
+      "footer": "Ka tuku anō a Bypass i te karere whetūtia tae noa ki te ahua o tōna taketake, no reira kāore e hiahiatia kia pānui ia i ngā kupu a te tangata."
+    }
+  },
+  "invites": {
+    "description": "Titiro ki te maha o ngā wā i whakamahia ai ngā hononga pōwhiri a ngā mema",
+    "viewDescription": "Te maha o ngā wā i whakamahia ai ngā pōwhiri a tētahi mema, me ngā waehere pōwhiri a ia",
+    "topDescription": "Ngā mema ngā pōwhiri o rātou i whakamahia nui rawa i tēnei kaupapa",
+    "trackingDescription": "Whakaaraia, whakakatia rānei te aroturuki pōwhiri (Whakahaere Kaupapa)",
+    "resetDescription": "Whakahoki ki te kore ngā tatau pōwhiri o tētahi mema, o ngā mema katoa rānei (Whakahaere Kaupapa)",
+    "option": {
+      "member": "Whose invites to show (taunoa: koe)",
+      "enabled": "Whakaaraia kia tīmata te tatau mai i tēnei wā, whakakatia kia mutu (ka mau tonu ngā tatau)",
+      "resetMember": "Whose count to reset (waiho kia wātea hei whakahoki ki te kore ngā mema katoa)"
+    },
+    "honesty": "Ka tatau i te maha o ngā wā i whakamahia ai ngā hononga pōwhiri a ia mema. Kāore e taea e Bypass te kite ko wai i uru mai, ā, kāore rānei i noho.",
+    "managersOnly": "Ko ngā mema anake me te Whakahaere Kaupapa ka taea te whakarerekē i te aroturuki pōwhiri.",
+    "needsManageServer": "Ka whakaae noa a Discord kia kite ngā bot whai Whakahaere Kaupapa i ngā pōwhiri o tētahi kaupapa me te maha o ngā wā i whakamahia ai.",
+    "listFailed": "Kāore au i taea te rārangi i ngā pōwhiri o tēnei kaupapa. Tirohia kei a au te Whakahaere Kaupapa, ka ngana anō.",
+    "trackingOn": "Kua whakaaraia te aroturuki pōwhiri. I kite au i {count} pōwhiri; mai i tēnei wā, ka tatau ia whakamahinga hou o ēnei, me ngā pōwhiri hou, ki te tangata nāna i hanga te pōwhiri.",
+    "trackingAlreadyOn": "Kua whakaaraia kē te aroturuki pōwhiri.",
+    "trackingOff": "Kua kati te aroturuki pōwhiri. Ka mau tonu ngā tatau kua tatauria tae noa ki tēnei wā.",
+    "trackingOffHint": "Kua kati te aroturuki pōwhiri i tēnei kaupapa. Ka taea e ngā kaimahi te whakaara mā te {command}.",
+    "resetOne": "Kua whakahoki ki te kore te tatau pōwhiri a {user}.",
+    "resetAll": "Kua whakahoki ki te kore ngā tatau pōwhiri o ngā mema katoa o tēnei kaupapa ({count} mema).",
+    "view": {
+      "title": "Ngā pōwhiri a {user}",
+      "total": "I whakamahia ō rātou pōwhiri **{uses}** ngā wā · tūnga #{rank}",
+      "none": "Kāore anō kia tatauria he whakamahinga pōwhiri.",
+      "codes": "Ō rātou waehere pōwhiri",
+      "codeUses": "whakamahia {uses}",
+      "expires": "ka mutu {time}"
+    },
+    "top": {
+      "title": "Ngā kaipōwhiri pai rawa",
+      "empty": "Kāore anō kia tatauria he whakamahinga pōwhiri. Ka taea e ngā kaimahi te whakaara i te aroturuki mā te {command}."
+    },
+    "board": {
+      "name": "Pōwhiri",
+      "unit": "{value} ngā whakamahinga pōwhiri"
+    }
+  },
+  "rooms": {
+    "description": "Tō rūma kōrero wā poto: ingoa, tepe, rakatuwhera, huna, whakaaetanga, peke, whakawhiti",
+    "nameDescription": "Whakaingoatia anō tō rūma (2 ngā whakaingoa mō ia 10 meneti)",
+    "limitDescription": "Whakatauhia te maha o te tangata ka tutuki ki tō rūma (0 = kāore he tepe)",
+    "lockDescription": "Rakatuwhera tō rūma: ko koe anake me ngā mema i whakaaetia e koe ka taea te uru",
+    "unlockDescription": "Wetewete tō rūma kia taea e te katoa te uru",
+    "hideDescription": "Huna tō rūma i te katoa engari koe me ngā mema i whakaaetia e koe",
+    "unhideDescription": "Whakaatu anō tō rūma",
+    "permitDescription": "Tukua tētahi mema kia kite, kia uru ki tō rūma, ahakoa kua rakatuwhera, kua huna rānei",
+    "kickDescription": "Peke tētahi mema i tō rūma, ā, kaua e tukua anō ki roto",
+    "transferDescription": "Hoatu tō rūma ki tētahi kei roto",
+    "claimDescription": "Tangohia te rūma kei roto koe ina wehe atu tōna rangatira",
+    "setupDescription": "Whakaritea te Uru ki te hanga: te hongere kōrero ka hanga rūma",
+    "disableDescription": "Kati te Uru ki te hanga (ka mau tonu ngā rūma tuwhera kia kore ai he tangata)",
+    "option": {
+      "name": "Te ingoa hou ({user} = tō ingoa)",
+      "limit": "Ka maha te tangata ka uru, 0 mō te kore tepe",
+      "permitMember": "Ko wai ka taea te uru",
+      "kickMember": "Ko wai ka peke",
+      "transferMember": "Te rangatira hou (me kei te rūma)",
+      "hub": "Te hongere kōrero ka uru ai ngā mema kia whiwhi rūma",
+      "category": "Kei hea ngā rūma (taunoa: te kāwanatanga o te hub)",
+      "template": "Ingoa rūma; ko {user} te ingoa o te rangatira",
+      "defaultLimit": "Te tepe o ngā tangata o ngā rūma hou, 0 mō te kore"
+    },
+    "defaultName": "Te rūma a {user}",
+    "fallbackName": "Rūma kōrero",
+    "updateFailed": "Kāore i whakaaetia e Discord taua whakarerekētanga. Ngana anō i muri iho.",
+    "notARoom": "Ehara taua hongere kōrero i te rūma wā poto.",
+    "notInVoice": "Uru ki tō rūma i mua: ka mahi /room ki te hongere kōrero kei roto koe.",
+    "notAMember": "Kāore taua tangata i tēnei kaupapa.",
+    "ownerOnly": "Ko te rangatira o te rūma anake, {owner}, ka taea te mahi i tērā.",
+    "locked": "Kua rakatuwhera te rūma: ko koe anake me ngā mema i whakaaetia e koe ka taea te uru.",
+    "unlocked": "Kua wetewete te rūma: ka taea e te katoa e kite ana i a ia te uru.",
+    "hidden": "Kua huna te rūma: ko koe anake me ngā mema i whakaaetia e koe ka taea te kite.",
+    "shown": "Kua kitea anō te rūma.",
+    "claim": {
+      "alreadyOwner": "Kei a koe kē tēnei rūma.",
+      "notInRoom": "Uru ki te rūma kia tangohia.",
+      "ownerPresent": "Kei te noho tonu a {owner} i konei, nā reira ka noho tonu te rūma ki a rātou.",
+      "done": "Kua tirohia te rūma ki a koe inaianei."
+    },
+    "transfer": {
+      "self": "Kei a koe kē te rūma.",
+      "bot": "Kāore e taea e te pot te whai rūma.",
+      "notInRoom": "Me noho a {user} ki te rūma kia taea ai te tango.",
+      "done": "Kei a {user} te rūma inaianei. Ka taea tonu e koe te uru atu."
+    },
+    "permit": {
+      "self": "Kei a koe tēnei rūma; ka taea tonu e koe te uru atu.",
+      "done": "Ka taea e {user} te kite me te uru atu ki tō rūma."
+    },
+    "kick": {
+      "self": "Kāore e taea e koe te peia ō anō i tō ake rūma.",
+      "me": "Ko au te kaitiaki o te rūma, nā reira kāore e taea e au te peia i ahau anō.",
+      "done": "Kua pea atu a {user} i tō rūma, ā kāore e taea e ia te uru anō."
+    },
+    "name": {
+      "empty": "He kore noa taua ingoa i muri i te tango i ngā whakahua. Kōwhiria tētahi atu.",
+      "wait": "Ka whakaaetia e Discord ngā whakaingoa e 2 i ia 10 meneti. Ka taea anō e koe te whakaingoa i te rūma {time}.",
+      "done": "Kua whakaingoatia te rūma ki {name}."
+    },
+    "limit": {
+      "done": "Tae atu ki {limit} tāngata ka uru ki te rūma inaianei.",
+      "none": "Kāore he rahinga tāngata mō te rūma inaianei."
+    },
+    "setup": {
+      "title": "Kua whakaaetia te Uru ki te Hanga",
+      "hub": "Uru ki {hub} kia whai ai koe i tō rūma reo ake. Ka mukua ia ina wehe katoa te tangata.",
+      "category": "Ka whakaurua ngā rūma ki: {category}",
+      "noCategory": "kāore he rōpū",
+      "name": "Ingoa: {template}",
+      "limit": "Rahinga tāngata: {limit}",
+      "noLimit": "Rahinga tāngata: kāore",
+      "footer": "Ka whakahaerehia e ngā kaitiaki ō rātou rūma mā {command} me ētahi atu hiko /room, me ngā pātene i tana kōrero.",
+      "needsManage": "Ko ngā mema me te mana Whakahaere Hongere anake ka taea te whakarite i te Uru ki te Hanga."
+    },
+    "disabled": "Kua whakakorea te Uru ki te Hanga. Ko ngā rūma kua huakina ka noho tonu kia korekore rawa.",
+    "notSetUp": "Kāore anō te Uru ki te Hanga kia whakaritea ki konei. Tīmataria mā {command}.",
+    "card": {
+      "title": "{user}, nō koe tēnei rūma",
+      "help": "Rokohia, huna, tāutua rānei ngā tāngata ki te uru mā ngā pātene, mā {command} rānei me ētahi atu hiko /room.",
+      "footer": "Ka mukua ina wehe katoa te tangata. Ki te wehe koe, ka taea e tētahi kei roto te tango.",
+      "lock": "Rokohia",
+      "unlock": "Tuwhera",
+      "hide": "Huna",
+      "show": "Whakaatu",
+      "claim": "Tango"
+    }
+  },
+  "characters": {
+    "notFound": "Kāore au e mōhio ki taua kiripuaki i konei. Tirohia te katoa mā /character list.",
+    "gone": "Kāore e noho ana taua kiripuaki inaianei. Tirohia ko wai kei konei mā /character list.",
+    "builtin": {
+      "critic": "Kaiarotake pūoro: whakawā pono me ngā waiata ngaro",
+      "hype": "DJ hihiko: kaha pāti me ngā waiata hei raarangi",
+      "lofi": "Hoa mārie lo-fi mō te ako me ngā pō roa",
+      "trivia": "Kaiwhakahaere pātai pūoro e tiaki ana i tō kaute",
+      "songwriter": "Hoa waiata: kupu, rīmi me ngā kōrero",
+      "roadie": "Roadie kōrero kino me ngā kōrero haerenga me ngā tohutohu taputapu",
+      "theory": "Kaiako ariā pūoro hoa"
+    },
+    "talk": {
+      "description": "Korero ki tētahi kiripuaki AI i tēnei hongere",
+      "characterOption": "Ki wai koe e korero (tirohia te katoa mā /character list)",
+      "messageOption": "He aha tāu e hiahia ana kia kī",
+      "empty": "Tuhia tētahi mea hei kī.",
+      "to": "ki a {name}",
+      "replyButton": "Whakautu",
+      "modalTitle": "Korero ki a {name}",
+      "modalLabel": "Tō karere",
+      "modalPlaceholder": "Kīa tētahi mea ki a {name}…"
+    },
+    "character": {
+      "description": "Kiripuaki AI: tirohia, hangaia tō ake, rānei mukua ā rātou mahara mōu",
+      "list": {
+        "description": "Ngā kiripuaki katoa e taea ai e koe te korero i tēnei hēpara"
+      },
+      "info": {
+        "description": "Ko wai tētahi kiripuaki"
+      },
+      "create": {
+        "description": "Hangaia he kiripuaki mō tēnei hēpara (Whakahaere Hēpara)"
+      },
+      "edit": {
+        "description": "Whakarerekētia tētahi o ngā kiripuaki o tēnei hēpara (Whakahaere Hēpara)"
+      },
+      "delete": {
+        "description": "Mukua tētahi o ngā kiripuaki o tēnei hēpara (Whakahaere Hēpara)"
+      },
+      "forget": {
+        "description": "Mukua ā tētahi kiripuaki, ā, ā rātou katoa rānei ngā mahara mōu"
+      },
+      "characterOption": "Te kiripuaki",
+      "customOption": "Tētahi o ngā kiripuaki ake o tēnei hēpara",
+      "forgetOption": "Te kiripuaki me wareware koe (waiho kore hei ngā katoa)"
+    },
+    "list": {
+      "title": "Ngā kiripuaki AI",
+      "intro": "Korero ki tētahi o ēnei mā {talk}. Ka maumahara rātou ki ō karere whakamutunga mō 30 rā.",
+      "builtin": "Kei roto kē",
+      "server": "Ngā kiripuaki o tēnei hēpara ({count} o {limit})",
+      "noneYet": "Kāore anō. Ka taea e ngā kaiwhakahaere te hanga mā {create}.",
+      "footer": "Mukua ngā mahara mōu mā {forget}. He AI ngā kiripuaki, ā, he hē pea."
+    },
+    "info": {
+      "personality": "Whanonga",
+      "builtin": "Kiripuaki kei roto kē",
+      "custom": "I hangaia mō tēnei hēpara e {user}",
+      "talk": "Korero ki a {name}"
+    },
+    "form": {
+      "createTitle": "Kiripuaki hou",
+      "editTitle": "Whakatikatika i a {name}",
+      "name": {
+        "label": "Ingoa",
+        "description": "2 ki te 32 ngā tohu. Ehara i te tangata pono.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Whakaahua poto",
+        "description": "Tētahi rārangi e whakaatuhia ana i te rārangi kiripuaki.",
+        "placeholder": "Kaihaere ātea glam-rock e aroha ana ki ngā synth"
+      },
+      "persona": {
+        "label": "Whanonga",
+        "description": "Me pēhea te kōrero me ngā mea e mōhio ana. Ka tiakina e te pot kia pai mō te mahi.",
+        "placeholder": "Kōrero ana pēnei i tētahi whetū glam-rock 70s nō Mars, whakaari me manaaki, e tohutohu ana i ngā pukaemi synth…"
+      },
+      "emoji": {
+        "label": "Emoji (kāore e hiahiatia)",
+        "description": "Tētahi emoji paerewa: tana whakaahua.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Tae (kāore e hiahiatia)",
+        "description": "He tohu hex mō āna kāri.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Kāore i tiakina te kaiwhakaari:",
+        "name": {
+          "length": "Me 2 ki te 32 ngā tohu o te ingoa.",
+          "characters": "Kāore e taea te whakamahi i @ # : ` * _ ~ | < > me \\ i te ingoa.",
+          "reserved": "Kua rāhuitia taua ingoa: kāore e taea te whakamahi i Discord, Clyde, everyone, here, Bypass, system, admin me moderator."
+        },
+        "emoji": {
+          "invalid": "Me kotahi emoji paerewa anake, pēnei i 🎷 (kāore e taea te whakamahi i ngā emoji o te kāinga ki te āhua o te ahokore)."
+        },
+        "color": {
+          "invalid": "Me waehere hex te tae, pēnei i #1db954."
+        },
+        "description": {
+          "length": "Me 3 ki te 100 ngā tohu o te whakaahua poto."
+        },
+        "persona": {
+          "length": "Me 20 ki te 1000 ngā tohu o te whanonga."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Kāore e taea te whakamahi i ngā tangata whai oranga hei kaiwhakaari. Whakaahuatia tētahi kaiwhakaari taketake, ahakoa he momo ā-puoro, he āhua rānei.",
+      "sexual": "Kāore e taea te whakamahi i ngā kaiwhakaari hei mea ā-taiao, ā-wairua rānei.",
+      "hate": "Kāore e taea te whakamahi i ngā kaiwhakaari hei whakahāwea i ngā tangata mō tō rātou ahua.",
+      "harassment": "Kāore e taea te whakamahi i ngā kaiwhakaari hei tūkino, hei whakaiti rānei i ngā tangata.",
+      "dangerous": "Kāore e taea te whakamahi i ngā kaiwhakaari hei āwhina i ngā mahi morearea, hē rānei.",
+      "unavailable": "Kāore i taea te arotake i te kaiwhakaari i tēnei wā, nō reira kāore i tiakina. Whakamātauria anō i roto i ngā meneti spe."
+    },
+    "manage": {
+      "needManageServer": "Ko ngā mema me te whakaaetanga Manage Server anake ka taea te hanga, te whakarerekē, te muku rānei i ngā kaiwhakaari.",
+      "builtinLocked": "Kāore e taea te whakarerekē, te muku rānei i ngā kaiwhakaari matua. Hangahia tō ake mā te /character create.",
+      "limit": "Kua tae tēnei kāinga ki tōna rohe o {limit} kaiwhakaari. Mukua tētahi kia whai wāhi.",
+      "taken": "Kei reira kē tētahi kaiwhakaari e kīia ana ko {name}. Kōwhiria tētahi atu ingoa.",
+      "missing": "Kāore kē taua kaiwhakaari i konei.",
+      "created": "Kua rite a {name}. Korerohia ki a ia mā te /talk.",
+      "updated": "Kua whakahoutia a {name}.",
+      "deleteQuestion": "Muku a {name}?",
+      "deleteDetail": "Ka warewaree ia i ngā kōrerorero katoa i tēnei kāinga. Kāore e taea te whakahoki.",
+      "deleteConfirm": "Muku",
+      "deleteCancel": "Kia mau",
+      "deleteCancelled": "Kua mau. Kāore tētahi mea i mukua.",
+      "deleted": "Kua mukua a {name}, me ngā mea katoa i maumahara ai ia."
+    },
+    "forget": {
+      "all": "Kua oti: kāore ngā kaiwhakaari i tēnei kāinga e maumahara ana ki a koe (kua muku {count} kōrerorero).",
+      "one": "Kua oti: kāore a {name} e maumahara ana ki a koe.",
+      "nothing": "Kāore a {name} i maumahara ki tētahi mea mōu."
+    },
+    "safety": {
+      "refused": "Kāore e taea e au te āwhina i tērā. He haumaru mahi ngā kaiwhakaari, ā, kāore rawa e whai wāhi ki ngā mea ā-taiao e pā ana ki ngā tamariki.",
+      "imageRefused": "Kāore e taea e au te hanga taua whakaahua. He haumaru mahi ngā whakaahua: kāore he kiri tangata, he ihirangi ā-taiao rānei."
+    },
+    "quota": {
+      "what": {
+        "chat": "ngā karere kaiwhakaari AI",
+        "image": "ngā whakaahua AI"
+      },
+      "busy": "Kei te mahi tonu au i tō tono whakamutunga. Kotahi i te wā, tēnā koa.",
+      "slowdown": "He nui tēnei i te wā kotahi. Tatari he meneti, ka whakamātau anō.",
+      "fleet": "Kua hanga a Bypass i ngā whakaahua AI e taea ana i tēnei rā. Ka hoki mai ā 00:00 UTC.",
+      "member": "Kua whakamahia e koe ō {limit} {what} mō tēnei rā. Ka whakahoki anō ā 00:00 UTC.",
+      "server": "Kua whakamahia e tēnei kāinga ōna {limit} {what} mō tēnei rā. Ka whakahoki anō ā 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "Kāore kē i whakaritea ngā kaiwhakaari AI ki tēnei bot.",
+      "busy": "Kei te pukumahi te AI i tēnei wā. Whakamātauria anō i roto i ngā meneti spe.",
+      "refused": "Kāore i taea e te kaiwhakaari te whakautu i tērā. Whakamātauria te kōrero ki tētahi atu āhua.",
+      "failed": "He raru i te AI. Whakamātauria anō, tēnā koa.",
+      "image": "Kāore i hangahia te whakaahua. Whakamātauria tētahi whakaahuatanga kē, te whakamātau anō rānei i roto i ngā meneti spe."
+    },
+    "imagine": {
+      "description": "Hangahia mā te AI: he whakaahua, he kaupapa waiata rānei me ngā kupu waiata me ngā tīpako",
+      "image": {
+        "description": "Hangahia he whakaahua mai i tētahi whakaahuatanga"
+      },
+      "song": {
+        "description": "Tuhia he kaupapa waiata: taitara, kupu waiata me ngā tīpako (tuhinga anake, kāore he ororongo)"
+      },
+      "promptOption": "Whakaahuatia te whakaahua",
+      "songPromptOption": "Mō tahi te waiata: he kōrero, he ahua, he wā",
+      "genreOption": "Momo, pēnei i te indie pop, te reggaeton",
+      "styleOption": "Momo toi",
+      "sizeOption": "Āhua o te whakaahua (taunoa: tapawhā)",
+      "styles": {
+        "album": "Uhi pukaemi",
+        "poster": "Pōtae hākari",
+        "photo": "Whakaahua",
+        "illustration": "Whakaahua toi",
+        "anime": "Anime",
+        "pixel": "Toi pika",
+        "watercolor": "Peita wai",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Tapawhā",
+        "portrait": "Pōtrait",
+        "landscape": "Whenua"
+      },
+      "unconfigured": "Kāore kē i whakaritea te hanga whakaahua ki tēnei bot.",
+      "madeWithAi": "Hangahia mā te AI"
+    },
+    "song": {
+      "label": "Kaupapa waiata · tuhinga anake: kupu waiata me ngā tīpako, kāore he ororongo"
+    }
+  },
+  "economy": {
+    "unavailable": "Kāore e wātea ana te ohanga i tēnei wā. Whakamātauria anō i roto i te meneti.",
+    "busy": "He mea i rerekē i a au e mahi ana i tērā. Whakamātauria anō.",
+    "notYours": "He nō tētahi atu te kāri tērā. Whakatuwhera tō ake mā te {command}.",
+    "levelUp": "Taumata ohanga {level}! Utu: {coins}.",
+    "cmd": {
+      "daily": "Tono ō moni o ia rā; ka nui ake te utu mō ia rā e whai ana",
+      "fish": "Tukuna tō aho: ika, para me te muka; he pai ake ngā rama, ka hopu i ngā ika onge ake",
+      "hunt": "Haere hopu: kēmu, rākau me te hiako; he pai ake ngā pakokori, ka kitea ngā kēmu onge ake",
+      "mine": "Wiri i tētahi pikaki: kōhatu, toka uara me te kōhatu; he pai ake ngā pikaki, ka hohonu atu te keri",
+      "craft": "Hanga rama, pakokori, pikaki me ngā rawa mai i ngā mea i kohia e koe",
+      "quests": "Ō rapunga o ia rā, o ia wiki, tētahi e pā ana ki te whakarongo ki a Bypass",
+      "blackjack": "Takaro i tētahi ringa blackjack ki te kaihoko mō ngā moni",
+      "duel": "Wero tētahi mema ki tētahi tākaro kōpere mō ngā moni",
+      "rob": "Ngana ki te tahae moni i te putea o tētahi mema (he haumaru ngā whare taiepa)",
+      "roles": "Te toa tūranga o tēnei kāinga: hokona ngā tūranga mā ngā moni",
+      "eco": "Tō ohanga: kōrero whaiaro, taonga, toa, mākete, wā me te whare taiepa"
+    },
+    "eco": {
+      "profile": "Tō kōrero whaiaro ohanga, te mema kē rānei",
+      "inventory": "Ō taonga, ō taputapu me ō hopu, te mema kē rānei",
+      "collection": "Ngā ika, kararehe me ngā kōhatu katoa kua hopukia",
+      "use": "Whakamahia he taonga whakapau, whakamau rānei i tētahi taputapu",
+      "sell": "Hokona ngā taonga ki te toa mō ngā moni",
+      "shop": "Tirohia te toa",
+      "buy": "Hokona mai i te toa",
+      "market": "Tirohia ngā taonga e hokona ana e ētahi atu takaro, i ngā kāinga katoa",
+      "list": "Whakatakotoria ngā taonga hei hoko i te mākete",
+      "listings": "Ō hokonga me ngā hokonga o nāianei",
+      "season": "Te wā o tēnei marama: tō taumata me ōna utu",
+      "deposit": "Neke ō moni i tō pōketi ki tō whare taonga, kāore e taea e tētahi te tahae",
+      "withdraw": "Tangohia ngā moni i tō whare taonga"
+    },
+    "option": {
+      "user": "Whose hei whakaatu (taunoa: tō tāu)",
+      "useItem": "Te taonga whakapau, te taputapu rānei",
+      "sellItem": "Te taonga hei hoko",
+      "sellAmount": "E hia (taunoa: ngā mea katoa)",
+      "buyItem": "Ko wai hei hoko",
+      "buyAmount": "E hia (taunoa: 1)",
+      "marketItem": "Whakaatu anake tēnei taonga",
+      "listItem": "Te taonga hei hoko",
+      "listQuantity": "E hia hei hoko",
+      "listPrice": "Utu mō ia tētahi, i ngā moni",
+      "depositAmount": "E hia ngā moni (taunoa: pērā i te nui e uru ai)",
+      "withdrawAmount": "E hia ngā moni (taunoa: katoa)",
+      "recipe": "Me hanga te aha (kia noho kau mō te pukapuka tohutohu)",
+      "craftAmount": "E hia ngā wā (taunoa: 1)",
+      "bet": "Ngā moni hei pātai",
+      "opponent": "Ko wai hei wero",
+      "stake": "Ngā moni ia kaitākaro e whakauru ana",
+      "victim": "Ko wai hei tahae",
+      "roleBuy": "Te tūranga hei hoko",
+      "roleSell": "Te tūranga hei hoko atu",
+      "rolePrice": "Tōna utu i ngā moni",
+      "roleRemove": "Te tūranga hei tango i te toa"
+    },
+    "nav": {
+      "profile": "Kōrero whaiaro",
+      "inventory": "Rārangi taonga",
+      "collection": "Kohinga",
+      "quests": "Rapu",
+      "season": "Wā",
+      "recipes": "Tohutohu",
+      "shop": "Toa",
+      "daily": "Ia rā"
+    },
+    "rarity": {
+      "common": "Noa",
+      "uncommon": "Kāore i te noa",
+      "rare": "Onge",
+      "epic": "Mana rawa",
+      "legendary": "Ingoa nui",
+      "mythic": "Pākiwaha"
+    },
+    "item": {
+      "boot": "Pūtu tawhito",
+      "tin_can": "Ipu tin",
+      "minnow": "Tuna iti",
+      "sardine": "Hāpipi",
+      "trout": "Rawaru",
+      "salmon": "Hāmana",
+      "pufferfish": "Pūkeri",
+      "tuna": "Tuna",
+      "octopus": "Wheke",
+      "swordfish": "Ika hoari",
+      "shark": "Mangō",
+      "golden_koi": "Koi kōura",
+      "squirrel": "Kiore rākau",
+      "rabbit": "Rapiti",
+      "duck": "Pākura",
+      "boar": "Poaka hiakai",
+      "deer": "Tia",
+      "fox": "Kīwi",
+      "wolf": "Wūru",
+      "bear": "Pea",
+      "white_stag": "Tia mā",
+      "phoenix": "Pūnga",
+      "coal": "Waro",
+      "copper_ore": "Kōhatu parahi",
+      "iron_ore": "Kōhatu rino",
+      "silver_ore": "Kōhatu hiriwa",
+      "gold_ore": "Kōhatu koura",
+      "amethyst": "Ametahi",
+      "emerald": "Emerald",
+      "sapphire": "Hafaira",
+      "diamond": "Taimana",
+      "mythril": "Mithril",
+      "fiber": "Muka",
+      "wood": "Rākau",
+      "leather": "Kiri",
+      "stone": "Kōhatu",
+      "bait": "Mahi kai",
+      "luck_charm": "Whakamarumaru waimarie",
+      "energy_drink": "Inu kaha",
+      "repair_kit": "Kete whakatika",
+      "chest": "Pouaka taonga",
+      "rod_wood": "Rākau rākau",
+      "rod_copper": "Rākau parahi",
+      "rod_iron": "Rākau rino",
+      "rod_gold": "Rākau koura",
+      "rod_mythril": "Rākau mithril",
+      "bow_wood": "Pere rākau",
+      "bow_copper": "Pere parahi",
+      "bow_iron": "Pere rino",
+      "bow_gold": "Pere koura",
+      "bow_mythril": "Kopere mythril",
+      "pickaxe_wood": "Kōkōta rākau",
+      "pickaxe_copper": "Kōkōta parahi",
+      "pickaxe_iron": "Kōkōta rino",
+      "pickaxe_gold": "Kōkōta koura",
+      "pickaxe_mythril": "Kōkōta mythril"
+    },
+    "activity": {
+      "fish": {
+        "title": "Hī ika",
+        "again": "Hī ika anō",
+        "caught": "I hopukina e koe {item}!",
+        "miss": "I kumea te aho e tētahi… ā, kua mawhiti.",
+        "cooldown": "Kei te maroke tonu tō aho. Hī anō {time}."
+      },
+      "hunt": {
+        "title": "Whaiwhai kai",
+        "again": "Whaiwhai anō",
+        "caught": "I whakahokia mai e koe {item}!",
+        "miss": "I whaitia e koe tētahi mea mō tētahi wā, engari i ngaro ki roto i ngā rākau.",
+        "cooldown": "Kei te whakaora tonu tō hā. Whaiwhai anō {time}."
+      },
+      "mine": {
+        "title": "Keri kohuki",
+        "again": "Keri anō",
+        "caught": "I keria e koe {item}!",
+        "miss": "He oneone anake i roto i tēnei tunnel.",
+        "cooldown": "Me okioki ō ringa. Keri anō {time}."
+      },
+      "junk": "I hopukina e koe {item}. Kua ora ake te awa.",
+      "worth": "te utu {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "He mea hou ki tō kohinga!",
+      "nextAt": "Ka taea anō {time}",
+      "sell": "Hoko mō {coins}",
+      "luckLeft": "Ngā utu waimarie e toe ana: {count}",
+      "baitLeft": "Ngā ngohe e toe ana: {count}",
+      "noTool": "Kāore he taputapu: me whai taputapu ngā kitenga onge. Hokona he {tool} i {shop}, rānei hangaia tōu ake i {craft}.",
+      "broke": "Kua pakaru tō {tool}! Tikina he mea hou i {shop}, i {craft} rānei.",
+      "brokeReplaced": "Kua pakaru tō {tool}! Ka tangohia e koe tō {next}."
+    },
+    "daily": {
+      "title": "Utu ia rā",
+      "got": "I riro i a koe {coins}!",
+      "streak": "Rautaki rangi: {streak} (te pai rawa {best})",
+      "premium": "Kei roto te utu pai o te premium: {coins}",
+      "chest": "Whitu rā tūturu: he pouaka taonga! Whakatuwherahia ki {command}.",
+      "streakLost": "I ngaro tētahi rā, no reira kua tīmata anō tō rautaki.",
+      "next": "Ko te utu ia rā e whai ake nei {time}",
+      "claimed": "Kua tangohia kētia e koe te utu o tēnei rā. Ka whai ake te mea e whai ake nei {time}."
+    },
+    "profile": {
+      "title": "Te ohaoha a {name}",
+      "level": "Taumata {level}",
+      "wallet": "Peeke",
+      "vault": "Whare taonga",
+      "net": "Te tino taonga",
+      "rank": "#{rank} te tino whai taonga i tēnei pūtahi",
+      "streak": "Rautaki utu ia rā {streak} (te pai rawa {best})",
+      "dailyReady": "utu ia rā kua rite: {command}",
+      "dailyNext": "utu ia rā e whai ake nei {time}",
+      "season": "Wā: {tier} · {points} ngā piro",
+      "collection": "Kohinga: {found}/{total}",
+      "bot": "Kāore ngā pot e tākaro i te ohaoha.",
+      "none": "Kāore anō a {user} kia tākaro i te ohaoha. Tīmata ki {command}."
+    },
+    "inventory": {
+      "title": "Rārangi taonga a {name}",
+      "empty": "Kāore he mea kei konei anō. Whakamātau {fish}, {hunt} rānei {mine}.",
+      "sellBulk": "Hoko ika me te kai ({coins})",
+      "hint": "Whakamahia, whakamau rānei ki {use} · hokona ki {sell}. Ka mau ngā kohuki, ngā kohatu uara me ngā mea hī ika rongonui ina hokona ngā ika me te kai.",
+      "group": {
+        "consumables": "Ngā mea ka pau",
+        "tools": "Ngā taputapu tuarua",
+        "fish": "Ika",
+        "hunt": "Kai",
+        "mine": "Kohuki me ngā kohatu uara",
+        "materials": "Rawa"
+      }
+    },
+    "collection": {
+      "title": "Kohinga a {name}",
+      "summary": "{found} i kitea mai i {total}",
+      "unknown": "Kāore anō kia kitea"
+    },
+    "vault": {
+      "title": "Whare taonga",
+      "safe": "Kāore e taea te tahae ngā moni kei te whare taonga. Piki ake te taumata, rānei hokona he whakawhānui i te toa mō tētahi wāhi anō.",
+      "deposit": {
+        "done": "I whakauruhia e koe {coins} ki tō whare taonga.",
+        "empty": "He kore tō peeke.",
+        "full": "Kua ki tō whare taonga. Piki ake te taumata, rānei hokona he whakawhānui i {command}."
+      },
+      "withdraw": {
+        "done": "I tangohia e koe {coins} i tō whare taonga.",
+        "empty": "He kore tō whare taonga.",
+        "full": "He kore tō whare taonga."
+      }
+    },
+    "shop": {
+      "title": "Toa",
+      "vault": "Whakawhānui whare taonga",
+      "vaultInfo": "He wāhi mō {coins} atu moni ki tō whare taonga. He nui ake te utu o ia mea.",
+      "toolInfo": "{emoji} Taputapu taumata 1, {uses} ngā whakamahinga. Ka hangaia ngā mea pai ake.",
+      "footer": "Hokona ki {buy} rānei i te rārangi kōwhiri · hokona ki {sell} · ngā taonga a ngā kaitākaro kei {market}. He kore uara ā-moni ngā moni, ā, kāore e taea te hoko.",
+      "pick": "Hokona tētahi…",
+      "price": "{coins} moni",
+      "bought": "I hokona e koe {item} mō {coins}.",
+      "vaultNow": "Kei tō whare taonga inaianei {coins}.",
+      "funds": "E {coins} te utu; kei tō peeke {wallet}.",
+      "quantity": "Ka taea e koe te hoko 1 ki te 50 i te wā kotahi.",
+      "unknown": "Kāore te toa e hoko ana i tērā. Titiro ki {command}."
+    },
+    "sell": {
+      "title": "Kua hokona",
+      "done": "I hokona e koe {item} mō {coins}.",
+      "lots": "{count} ngā hopukinga",
+      "nothing": "Kāore he ika, he kai rānei hei hoko (ka mau ngā kohuki, ngā kohatu uara me ngā mea hī rongonui).",
+      "unsellable": "Kāore te toa e hoko ana i tērā.",
+      "notOwned": "Kāore he {item} kei a koe.",
+      "allCatches": "Ngā mea katoa i hopukina e au",
+      "allChoice": "Ngā ika me ngā kai katoa (+{coins} coins)"
+    },
+    "use": {
+      "title": "Kua whakamahia",
+      "luck": "Kei a koe te waimarie: {count} ngā pūtea waimarie mō te hī ika, te whai kai me te keri kōhatu.",
+      "bait": "Kei te matau te kai: {count} kai mō te hī ika.",
+      "energy": "Kua rite koe mō ngā mea katoa: kua whakakorea ngā wā tatari {activities}.",
+      "repair": "Kua ora anō tō {tool} ki te āhua hou ({uses} ngā whakamahinga).",
+      "chest": "I roto i te kete he {coins} me {items}!",
+      "equip": "Kua whakamaherehia tō {tool}.",
+      "stored": "Kua hoki tō {tool} ki tō rārangi taonga.",
+      "recycled": "Kua whakamahia anew tō {tool} kua pakaru.",
+      "info": {
+        "luck": "10 pūtea o ngā tūpono pai mō ngā kohinga katoa.",
+        "bait": "5 ngā tuku me ngā tūpono pai i te hī ika.",
+        "energy": "Whakakorea ngā wā tatari mō te hī ika, te whai kai me te keri kōhatu.",
+        "repair": "Whakaora i tō taputapu kua tino pakaru ki te oranga katoa.",
+        "chest": "Ka huaki ki ngā mea hopukina me ngā moni.",
+        "none": "Kāore e taea te whakamahi."
+      },
+      "refused": {
+        "notOwned": "Kāore he {item} kei a koe.",
+        "notUsable": "Kāore e taea te whakamahi i te {item}. Hokona, whakatakotoria ki te mākete, or mahia he mea me tērā.",
+        "noCooldown": "Kāore he mea hei whakaora: kua rite katoa te hī ika, te whai kai me te keri kōhatu.",
+        "noTool": "Kāore tētahi o ō taputapu kua whakamaherehia e hiahia ana ki te whakatika."
+      }
+    },
+    "craft": {
+      "title": "Hanga",
+      "intro": "Kohia he rawa mā /fish, /hunt me /mine, katahi ka hanga mā {command}. ✅ = ka taea e koe te hanga inaianei.",
+      "group": {
+        "fish": "Ngā rākau hī",
+        "hunt": "Ngā pōua",
+        "mine": "Ngā pickaxe",
+        "supplies": "Ngā rawa"
+      },
+      "pick": "Hangahia kotahi…",
+      "costs": "Ka utu {coins} coins",
+      "done": "I hangaia e koe te {item}!",
+      "paid": "Utu hanga: {coins}",
+      "equipped": "Kua whakamaherehia tō {item} inaianei.",
+      "missing": "E hiahia tonu ana koe ki: {items}",
+      "funds": "Ko te utu hanga ko {coins}.",
+      "times": "Ka taea e koe te hanga 1 ki te {max} i te wa kotahi.",
+      "unknown": "Kāore he tohutao mō tērā. Titiro ki {command}."
+    },
+    "quests": {
+      "title": "Ngā rapunga",
+      "daily": "Ia rā",
+      "weekly": "Ia wiki",
+      "resets": "ngā rapunga hou {time}",
+      "allDone": "Whakaotia ngā mea e toru o tētahi huinga kia whiwhi i ngā kete taonga utu.",
+      "premium": "Premium: ngā utu rapunga +25%.",
+      "claim": "Tono utu ({coins})",
+      "nothing": "Kāore anō he mea hei tono",
+      "claimed": "I tonoa e koe {coins} me {xp} XP.",
+      "chests": "Utu tāpiri: {count} kete taonga! Huakina mā {command}.",
+      "metric": {
+        "fish": "Hī ika {target} ngā wā",
+        "hunt": "Whai kai {target} ngā wā",
+        "mine": "Keri kōhatu {target} ngā wā",
+        "craft": "Hanga {target} ngā wā",
+        "sell": "Hokona {target} ngā taonga ki te toa",
+        "earn": "Whiwhi {target} coins",
+        "listen": "Whakarongo ki a Bypass mō {target} meneti",
+        "request": "Tono {target} waiata ka whakatangihia",
+        "blackjack": "Tākaro {target} ringa blackjack",
+        "duel": "Whawhai {target} tauwhāinga dice"
+      }
+    },
+    "season": {
+      "title": "Wā {season}",
+      "ends": "Ka mutu {time}",
+      "standing": "Koe: {tier} · {points} piro",
+      "toNext": "{points} piro ki {tier}",
+      "top": "Kua tae ki te taumata teitei. Legend!",
+      "rank": "#{rank} i tenei kāinga i tēnei wā",
+      "unranked": "Kāore he tūranga",
+      "how": "Ngā piro = ngā coins i whiwhi mai i te tākaro: {daily}, {quests}, {sell} me ngā piki taumata. Ngā hokohoko, tauwhāinga, tahuna me blackjack kāore e tatau. Ka tae mai ngā utu i te mutunga o te wā.",
+      "last": "Wā o mua ({season}): {tier}, {points} piro",
+      "ended": "Kua mutu te wā {season}: i tae koe ki {tier} ā, i whiwhi koe i {coins} me {chests} kete taonga.",
+      "endedNoTier": "Kua mutu te wā {season} me {points} piro. Whakatūtaki ki Bronze i te wā e heke mai ana kia whiwhi utu!",
+      "tier": {
+        "bronze": "Bronze",
+        "silver": "Silver",
+        "gold": "Gold",
+        "platinum": "Platinum",
+        "diamond": "Diamond",
+        "legend": "Legend"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Kaituku",
+      "you": "Koe",
+      "soft": "malu {total}",
+      "bet": "Tohe {coins}",
+      "doubled": "rua ngā mea",
+      "hit": "Tango",
+      "stand": "Noho",
+      "double": "Rua (+{coins})",
+      "again": "Tuku anō ({coins})",
+      "idle": "Ka noho tonu tētahi ringa kāore e nekehia {time}.",
+      "won": "Ka wini koe i {coins}.",
+      "lost": "Ka hē koe i {coins}.",
+      "pushBack": "Ka hoki mai tō tohe.",
+      "void": "Kua whakakorea tēnei ringa; kāore he moni i nekehia.",
+      "outcome": {
+        "blackjack": "Blackjack!",
+        "win": "Kua wini koe!",
+        "push": "Tōkeke.",
+        "lose": "Kua wini te kaihoko.",
+        "bust": "Pakaru!",
+        "dealerBlackjack": "Kei te kaihoko te blackjack."
+      },
+      "low": "Ko te pūtea iti rawa he {coins}.",
+      "high": "Ko te pūtea nui rawa he {coins}.",
+      "funds": "Kāore he moni pēnei i roto i tō pɵkete ({wallet}). Tangohia he moni mā {command}.",
+      "active": "Whakaotia tō ringa tuwhera i mua:",
+      "gone": "Kua ngaro taua ringa.",
+      "notYours": "He ringa nō tētahi atu. Tukuna tōu ake mā {command}.",
+      "doubleFunds": "Me {coins} anō i roto i tō pɵkete hei whakarua."
+    },
+    "duel": {
+      "title": "Whakataetae dice",
+      "challenge": "{user}, ka whakaae koe? Ka rītaha e rua ngā dice a te tokorua; ko te tapeke teitei ka riro i te pūtea.",
+      "stakes": "Te whakapaunga {stake} ia tangata · ka riro i te toa {prize} (tango a te whare {fee})",
+      "expires": "Ka pau te wero {time}.",
+      "accept": "Whakaae",
+      "decline": "Whakakore",
+      "cancel": "Whakakore",
+      "winner": "Kua wini a {user} i {coins}!",
+      "ties": "{count} ōrite, ka rītaha anō.",
+      "closed": {
+        "declined": "Kua whakakorea te wero. Kua hoki mai te whakapau {coins}.",
+        "cancelled": "Kua whakakorea te wero. Kua hoki mai te whakapau {coins}.",
+        "expired": "Kāore i whakautu wā. Kua hoki mai te whakapau {coins}.",
+        "failed": "Kāore i taea te tīmata te wero."
+      },
+      "self": "Kāore e taea te whakataetae ki a koe anō.",
+      "bot": "Kāore e whakataetae ngā bot.",
+      "low": "Ko te whakapau iti rawa he {coins}.",
+      "high": "Ko te whakapau nui rawa he {coins}.",
+      "funds": "Kāore he moni pēnei i roto i tō pɵkete ({wallet}). Tangohia he moni mā {command}.",
+      "acceptFunds": "Me {coins} i roto i tō pɵkete kia whakaae ai (kei a koe {wallet}).",
+      "gone": "Kua ngaro taua whakataetae.",
+      "notTarget": "Ko te mema i wero anake ka taea te whakautu.",
+      "notChallenger": "Ko te kaiwero anake ka taea te whakakore."
+    },
+    "rob": {
+      "title": "Tahae",
+      "success": "Kua tahaetia e koe a {user} mō {coins}!",
+      "caught": "Kua mau koe e {user}! Kua utua e koe he whiu o {coins}.",
+      "odds": "Ko tō tūpono ko {chance}%",
+      "next": "ngana anō {time}",
+      "vaultTip": "Whakamaruhia ō moni mā {command}.",
+      "cooldown": "Kei te noho ngū koe. Tahae anō {time}.",
+      "targetShield": "Kua tahaetia a {user} inanahi nei, ā, kei te tiaki tōna pūtea tae noa ki {time}.",
+      "robberPoor": "Me {coins} te iti rawa i roto i tō pɵkete hei utu whiu mēnā ka mau koe.",
+      "targetPoor": "He iti iho i {coins} tō {user} i roto i tōna pɵkete. Kāore e tika.",
+      "self": "Kāore e taea te tahae i a koe anō.",
+      "bot": "Ka taea anake te tahae i ngā mema o tēnei tūranga, kāore rawa ngā bot.",
+      "robberNew": "Ka taea e ngā kaitākaro hou te tahae i muri i tō rātou rā tuatahi. Whiwhia tētahi moni mā {command} i te tuatahi.",
+      "targetNew": "He hou a {user} ki te ōhanga, ā, kua tiakina mō ōna rā e rua tuatahi.",
+      "gotAway": "Kua mawhiti atu a {user} i te mutunga. Ngana anō ā muri ake nei."
+    },
+    "market": {
+      "title": "Mākete",
+      "each": "{coins} ia tētahi",
+      "by": "nā {user} · ka mutu {time}",
+      "empty": "Kāore anō he mea hei hoko i konei. Hokona tō ake mā {command}.",
+      "footer": "Mākete ōrite: ngā tūranga katoa. Rārangi mā {list} (utu rārangi {fee}%) · {mine} · tāke {tax}% i ngā hokonga.",
+      "buy": "#{n} · {coins}",
+      "prev": "Ō mua",
+      "next": "Ō muri",
+      "mineTitle": "Ō rārangi",
+      "openCount": "Kei te hoko: {count}/{max}",
+      "noneOpen": "Kāore he mea kei te hoko. Rārangitia ngā mea mā {command}.",
+      "recentSales": "Ngā hokonga tata nei",
+      "cancel": "Whakakore #{n}",
+      "listedTitle": "Kua rārangitia",
+      "listed": "Kei te mākete a {item} mō {coins}.",
+      "listedFees": "Utu rārangi kua utua: {fee} · ka riro i a koe {proceeds} ina hokona · ka mutu {time}",
+      "boughtTitle": "Kua hokona",
+      "bought": "Kua hokona e koe {item} mō {coins} mai i a {user}.",
+      "funds": "Ko te utu {coins}; kei a koe {wallet} i roto i tō pɵkete.",
+      "gone": "He tere atu tētahi, nō te mutunga rānei te rārangi.",
+      "own": "Ō tōnā rārangi. Whakakorea ki ō rārangi.",
+      "cannotCancel": "Kāore e taea te whakakore taua rārangi i tēnei wā.",
+      "cancelled": "Kua whakakorea te rārangi: kua hoki mai tō {item}. Kāore te utu rārangi e whakahokia.",
+      "refused": {
+        "unknownItem": "Ehara tērā i te taonga.",
+        "notTradable": "Kāore e taea te hokohoko {item}.",
+        "quantity": "Rārangitia i waenga i te 1 ki te 1,000 i te wā kotahi.",
+        "notEnoughItems": "Kāore he {item} pēnei i a koe.",
+        "priceLow": "He iti rawa tērā: ka hokona te {item} ki te iti rawa o {min} ia tētahi.",
+        "priceHigh": "He nui rawa tērā: ka hokona te {item} ki te nui rawa o {max} ia tētahi.",
+        "fee": "Me whai moni i roto i tō pɵkete mō te utu rārangi.",
+        "tooMany": "Kei a koe kē ngā rārangi {limit} e hoko ana. Whakakorea tētahi, whakatatari rānei kia hokona.",
+        "busy": "He mea i rerekē i te wā e rārangitia ana. Ngana anō."
+      }
+    },
+    "roles": {
+      "title": "Toa tūranga",
+      "shopTitle": "Toa tūranga o {server}",
+      "cmd": {
+        "list": "Tirohia ngā tūranga e hokona ana ki te moni i tēnei tūranga",
+        "buy": "Hokona he tūranga mai i te toa o tēnei tūranga",
+        "add": "Tukuna he tūranga hei hoko (Whakahaere Tūranga)",
+        "remove": "Tangohia he tūranga i te toa (Whakahaere Tūranga)"
+      },
+      "pick": "Hokona he tūranga…",
+      "hint": "Hokona mā {command} me te rārangi kōwhiri. Ko ngā moni i whakapaua ki ngā tūranga, kua ngaro tonu.",
+      "empty": "Kāore he toa tūtae rōle kei tēnei tūmau. Ka taea e ngā kaiwhakahaere te tāpiri rōle mā {command}.",
+      "staffOnly": "Ko ngā mema me te Whakahaere Rōle anake ka taea te whakarerekē i te toa rōle.",
+      "price": "Me waiwai te utu i waenga i te 1 me te {max}.",
+      "full": "Ka pupuri te toa rōle i a {max} rōle.",
+      "added": "Kua hoko atu a {role} i {coins}.",
+      "updated": "Ko te utu o {role} inaianei ko {coins}.",
+      "removed": "Kua tangohia a {role} i te toa.",
+      "notListed": "Kāore a {role} e hokona ana i konei.",
+      "gone": "Kua kore noa iho taua rōle.",
+      "owned": "Kei a koe kē a {role}.",
+      "funds": "Ko te utu o taua rōle ko {coins}; kei tō wallet {wallet}.",
+      "bought": "I hokona e koe a {role} mō {coins}!",
+      "addFailed": "Kāore i taea e au te hoatu a {role} ki a koe, nā reira kua whakahokia ō moni. Me tirotiro e tētahi kaiwhakahaere aku whakaaetanga.",
+      "auditReason": "I hokona i te toa rōle",
+      "problem": {
+        "everyone": "Kāore e taea te hoko a @everyone.",
+        "managed": "Ko {role} kei raro i te whakahaere a tētahi whakauru, nā reira kāore e taea te hoatu.",
+        "botPermission": "Me whai whakaaetanga Whakahaere Rōle ahau kia hoatu rōle.",
+        "hierarchy": "Me teitei ake taku rōle teitei i a {role} kia taea e au te hoatu. Neke ake taku rōle i Server Settings → Roles."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Te tino whai taonga",
+        "unit": "{value} moni"
+      },
+      "season": {
+        "name": "Piro o te wā",
+        "unit": "{value} piro"
+      }
+    }
+  },
+  "dj": {
+    "description": "Aratau DJ anake, rōle DJ me ngā DJ: ko wai e whakahaere ana i te waiata",
+    "status": {
+      "description": "Kitea mēnā kei runga te aratau DJ anake me ko wai ngā DJ"
+    },
+    "mode": {
+      "description": "Huri i te aratau DJ anake ki runga, ki raro rānei mō te whakawhiti, te whakamutu, te whakatika i te rārangi, te oro me ngā whanaungatanga",
+      "optionEnabled": "Kei runga: ko ngā DJ anake e whakahaere ana i te waiata. Kei raro: ko te katoa"
+    },
+    "give": {
+      "description": "Waiho tētahi mema hei DJ",
+      "optionMember": "Te mema ka noho hei DJ"
+    },
+    "take": {
+      "description": "Kaua e waiho tētahi mema hei DJ (ka whai mana tonu ō rātou rōle DJ)",
+      "optionMember": "Te mema ka mutu tana noho hei DJ"
+    },
+    "role": {
+      "description": "Tāpiri, tango rānei i tētahi rōle DJ, rārangi rānei i ngā rōle DJ",
+      "optionAdd": "He rōle ka noho ōna mema hei DJ",
+      "optionRemove": "He rōle DJ hei tango"
+    },
+    "state": {
+      "on": "kei runga: ko ngā DJ anake e whakahaere ana i te waiata",
+      "off": "kei raro: ko te katoa e whakahaere ana i te waiata",
+      "mixed": "ritenga ā-ringa: he mana DJ anake etahi whakahaere (kua whakaritea i te papatohu)"
+    },
+    "statusTitle": "Ngā DJ i tēnei tūmau",
+    "modeLabel": "Aratau DJ anake",
+    "rolesLabel": "Ngā rōle DJ",
+    "usersLabel": "Ngā DJ",
+    "none": "kāore",
+    "more": "me {count} atu",
+    "adminsAlways": "Ka noho tonu ngā kaiwhakahaere tūmau hei DJ.",
+    "alsoAllowed": "Ahakoa kāore he DJ, ka taea tonu e ngā mema te: {ways}.",
+    "wayRequester": "whakawhiti, tango rānei i ngā waiata i tāpirihia e rātou",
+    "wayAlone": "whakahaere i te waiata i a rātou anake me Bypass",
+    "wayVote": "pōti whakawhiti ({percentage}% o ngā kaiwhakarongo)",
+    "youAreDj": "Ka taea e koe te whakahaere i te waiata i konei.",
+    "youAreNotDj": "Kāore koe he DJ i konei.",
+    "howTo": "Ngā kaiwhakahaere tūmau: {mode} ka huri i te aratau DJ anake ki runga, ki raro rānei, {give} ka waiho i tētahi hei DJ.",
+    "modeOn": "Kei **runga** te aratau DJ anake: whakawhiti, whakamutu, whakatika rārangi, oro, rapu, wetewete, whakakōrea me ngā whanaungatanga me tētahi DJ inaianei. Kei te tuwhera tonu te tāpiri waiata.",
+    "modeOff": "Kei **raro** te aratau DJ anake: ka taea e te katoa te whakahaere i te waiata.",
+    "noDjsYet": "Kāore anō he DJ. Whakamahia {give} or {role}; ka noho hei DJ ngā kaiwhakahaere tūmau i tēnei wā.",
+    "given": "Kua noho a {user} hei DJ.",
+    "taken": "Kāore a {user} e noho ana hei DJ mā te ingoa.",
+    "roleAdded": "Kua noho a {role} hei rōle DJ.",
+    "roleRemoved": "Kāore a {role} e noho ana hei rōle DJ.",
+    "already": "Kāore he mea hei whakarerekē: kua pēnei kē.",
+    "notDj": "Kāore he mea hei whakarerekē: kāore rātou he DJ.",
+    "full": "Kua tae tēnei tūmau ki te nui rawa o ngā DJ, ngā rōle DJ rānei ka taea e Bypass te pupuri. Tangohia tētahi i mua.",
+    "notBots": "Kāore e taea e ngā bot te noho hei DJ.",
+    "saveFailed": "Kāore i taea te tiaki i taua whakarerekētanga. Whakamātauria anō i tētahi wā poto.",
+    "logModeOn": "i huri i te aratau DJ anake ki runga",
+    "logModeOff": "i huri i te aratau DJ anake ki raro"
   }
 }

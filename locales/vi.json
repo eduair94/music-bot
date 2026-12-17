@@ -108,7 +108,6 @@
     "songAccessErr": "Video có giới hạn độ tuổi, riêng tư hoặc không khả dụng",
     "errorNoResults": "Không có kết quả cho {url}",
     "errorInvalidURL": "URL không hợp lệ, vui lòng thử tìm kiếm hoặc nhập URL YouTube",
-    "optionSong": "Tên bài hát hoặc link (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Phát ngay sau bài hiện tại",
     "optionSource": "Nơi tìm kiếm khi bạn nhập tên",
     "addedTitle": "Đã thêm vào hàng chờ",
@@ -133,15 +132,29 @@
     "contextName": "Phát trong kênh thoại",
     "contextNextName": "Phát tiếp theo",
     "contextNoQuery": "Tin nhắn này không có link, file âm thanh hay nội dung nào để phát.",
-    "description": "Phát bài hát hoặc playlist từ YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer",
     "joinToPlay": "Bạn chưa vào kênh thoại. Hãy tham gia trong vòng {minutes} phút tới và mình sẽ bắt đầu phát nhạc.",
-    "noResultsWordsHint": "Thử nhập tên nghệ sĩ và tên bài hát cùng lúc, hoặc dán liên kết YouTube, Spotify, SoundCloud, Apple Music hoặc Deezer.",
-    "noResultsLinkHint": "Liên kết đó có thể là riêng tư, đã bị xóa hoặc đến từ một trang mà Bypass không thể phát. Liên kết từ YouTube, Spotify, SoundCloud, Apple Music và Deezer đều hoạt động, hoặc bạn có thể nhập tên nghệ sĩ và tên bài hát.",
     "cantJoinHint": "Cách khắc phục: mở cài đặt kênh thoại → Quyền (Permissions), thêm Bypass (hoặc vai trò của bot) rồi cho phép Xem kênh (View Channel), Kết nối (Connect) và Nói (Speak). Hoặc bạn có thể vào kênh thoại khác và thử lại.",
     "queueFullRaise": "Quản trị viên có thể nâng giới hạn (tối đa {max} bài) bằng {command}.",
     "queueFullFounder": "Founder có thể lấp đầy hàng chờ đến {max} bài.",
     "queueFullPartial": "Đã thêm {added} trên tổng {total} bài: hàng chờ đã đầy ({max} bài).",
-    "queueFullPartialRest": "Đã thêm {added} bài; các bài còn lại không vừa: hàng chờ đã đầy ({max} bài)."
+    "queueFullPartialRest": "Đã thêm {added} bài; các bài còn lại không vừa: hàng chờ đã đầy ({max} bài).",
+    "description": "Phát một bài hát, danh sách phát hoặc luồng trực tiếp từ YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Tên bài hát hoặc liên kết (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, luồng radio…)",
+    "noResultsWordsHint": "Thử nhập cả tên nghệ sĩ và tên bài hát, hoặc dán liên kết từ YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal hoặc Bandcamp.",
+    "noResultsLinkHint": "Liên kết đó có thể là riêng tư, đã bị xóa hoặc đến từ một trang Bypass không phát được. Liên kết từ YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch và Mixcloud đều hoạt động, cũng như liên kết trực tiếp tới tệp âm thanh, luồng radio và danh sách phát M3U hoặc PLS. Hoặc bạn có thể nhập tên nghệ sĩ và tên bài hát.",
+    "unknownLength": "Không xác định được độ dài nên không thể kiểm tra với giới hạn độ dài của máy chủ này ({max}). Quản trị viên máy chủ có thể tăng hoặc gỡ bỏ giới hạn.",
+    "linkRefused": {
+      "offline": "Kênh {site} đó hiện không phát trực tiếp. Hãy thử lại khi kênh đang phát, hoặc phát một trong các video của kênh.",
+      "protected": "Video {site} đó được bảo vệ bằng DRM nên không thể phát.",
+      "signIn": "Liên kết {site} đó yêu cầu đăng nhập tài khoản (riêng tư, chỉ dành cho thành viên hoặc người đăng ký), nên Bypass không thể phát.",
+      "blocked": "{site} đã từ chối yêu cầu cho liên kết đó. Hãy thử lại sau vài phút.",
+      "unavailable": "Liên kết {site} đó không có nội dung nào Bypass có thể phát: có thể là riêng tư, đã bị xóa hoặc không phải bản ghi âm.",
+      "notAudio": "Liên kết đó là một trang web, không phải âm thanh. Hãy dán liên kết bài hát (YouTube, Spotify, SoundCloud, Bandcamp…) hoặc liên kết trực tiếp tới tệp âm thanh hay luồng radio.",
+      "hls": "Liên kết đó là danh sách phát luồng video HLS, mà Bypass không thể phát. Hãy dán liên kết trực tiếp tới luồng âm thanh, hoặc liên kết của chính trang đó.",
+      "unreachable": "Liên kết đó không phản hồi. Hãy kiểm tra xem nó có mở được trên trình duyệt không rồi thử lại.",
+      "empty": "Tệp danh sách phát đó không liệt kê âm thanh nào.",
+      "tidalMix": "Mix Tidal được tạo riêng cho từng người nghe và không thể đọc nếu không có tài khoản Tidal. Hãy dán thay vào đó liên kết bài hát, album, danh sách phát hoặc nghệ sĩ trên Tidal."
+    }
   },
   "playlist": {
     "description": "Phát danh sách phát từ youtube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Bỏ qua bài hát đang phát",
     "errorNotQueue": "Không có gì đang phát để bỏ qua cho bạn.",
-    "result": "<@{author}> ⏭ đã bỏ qua bài hát"
+    "result": "<@{author}> ⏭ đã bỏ qua bài hát",
+    "optionForce": "DJ và quản trị viên: bỏ qua ngay không cần bình chọn, kể cả bài hát đang lặp",
+    "forceNeedsDj": "Chỉ DJ và quản trị viên máy chủ mới có thể bỏ qua ngay. Dùng /skip không kèm force để bình chọn.",
+    "forced": "<@{author}> ⏭ đã bỏ qua bài hát ngay lập tức",
+    "loopOff": "Bài hát đang được lặp, nên giờ đã tắt lặp."
   },
   "skipto": {
     "description": "Bỏ qua đến số hàng đợi được chọn",
@@ -366,8 +383,8 @@
   },
   "about": {
     "description": "Hiển thị thông tin về bot",
-    "embedDescription": "Bot nhạc Discord mạnh mẽ với chất lượng âm thanh cao",
-    "footer": "Cảm ơn bạn đã dùng bot!"
+    "footer": "Cảm ơn bạn đã dùng bot!",
+    "embedDescription": "Bot nhạc Discord chất lượng cao, với kiểm duyệt, kinh tế, vé hỗ trợ, trò chơi và nhiều tính năng khác tùy chọn"
   },
   "support": {
     "description": "Lấy link server hỗ trợ",
@@ -555,15 +572,15 @@
     "gone": "Bộ sưu tập này không còn tồn tại.",
     "notYours": "Menu này là của người khác. Dùng /collections list để xem của bạn.",
     "import": {
-      "description": "Nhập playlist từ Spotify, YouTube, Deezer hoặc Apple Music",
-      "urlOption": "Link playlist (Spotify, YouTube, Deezer, album Apple Music)",
       "nameOption": "Tên cho bộ sưu tập mới (mặc định: tên playlist)",
-      "invalidUrl": "Cái này có vẻ không phải link. Hãy dán URL playlist từ Spotify, YouTube, Deezer hoặc album Apple Music.",
-      "failed": "Mình không đọc được playlist đó. Hãy chắc chắn nó ở chế độ công khai và link từ Spotify, YouTube, Deezer hoặc album Apple Music.",
       "exists": "Bạn đã có bộ sưu tập tên **{name}**. Chọn tên khác bằng tùy chọn `name`.",
       "success": "📥 Đã nhập **{count}** bài từ {source} vào **{name}**.",
       "skipped": "Đã bỏ qua {count} bài (vượt giới hạn {max} bài mỗi bộ sưu tập, hoặc không phát được).",
-      "spotifyCap": "Spotify chỉ chia sẻ 100 bài đầu tiên của link playlist."
+      "spotifyCap": "Spotify chỉ chia sẻ 100 bài đầu tiên của link playlist.",
+      "description": "Nhập danh sách phát từ Spotify, YouTube, Deezer, Tidal, Bandcamp hoặc album Apple Music",
+      "urlOption": "Liên kết danh sách phát (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, album Apple Music…)",
+      "invalidUrl": "Có vẻ đây không phải liên kết. Hãy dán URL danh sách phát từ Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp hoặc album Apple Music.",
+      "failed": "Mình không thể đọc danh sách phát đó. Hãy đảm bảo nó ở chế độ công khai và liên kết đến từ Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp hoặc album Apple Music."
     },
     "limitFounder": "Founder có thể lưu tối đa {max}."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "Hỗ trợ những nguồn nhạc nào?",
-      "answer": "Hỗ trợ YouTube, Spotify, SoundCloud và URL trực tiếp."
+      "answer": "Liên kết YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (kênh trực tiếp, video và clip) và Mixcloud, đài radio internet (/station), podcast (/podcast), cũng như liên kết trực tiếp tới tệp âm thanh, luồng radio và danh sách phát M3U hoặc PLS."
     },
     "q5": {
       "question": "Làm sao để bỏ qua bài hát?",
@@ -616,7 +633,11 @@
       "question": "Làm sao để bật chế độ 24/7?",
       "answer": "Chế độ 24/7 là tính năng premium. Dùng `/premium` để biết thêm thông tin."
     },
-    "footer": "Cần thêm trợ giúp? Tham gia server hỗ trợ bằng /support"
+    "footer": "Cần thêm trợ giúp? Tham gia server hỗ trợ bằng /support",
+    "modules": {
+      "question": "Bypass có làm được gì ngoài nhạc không?",
+      "answer": "Có, nếu bạn muốn. Các module tùy chọn bổ sung kiểm duyệt, kinh tế, cấp bậc và bảng xếp hạng, vé hỗ trợ, giveaway, starboard, đếm lượt mời, phòng thoại tạm thời, nhân vật AI và trò chơi âm nhạc (`/game`). Quản trị viên có thể tắt hoặc bật từng module bằng `/settings modules` hoặc trên bảng điều khiển."
+    }
   },
   "next": {
     "description": "Chuyển sang bài tiếp theo trong hàng chờ",
@@ -998,7 +1019,40 @@
       "title": "Đoán bài hát",
       "description": "Thử đoán các bài hát từ lịch sử nghe của bạn!"
     },
-    "footer": "Dùng lệnh hiển thị để bắt đầu trò chơi"
+    "footer": "Dùng lệnh hiển thị để bắt đầu trò chơi",
+    "commandDescription": "Chơi trò chơi âm nhạc cùng nhau trong Hoạt động Discord: đố vui, Cao hơn hay Thấp hơn, lời bài hát",
+    "optionWhich": "Trò chơi sẽ mở ra đầu tiên (bạn có thể chuyển trong sảnh chờ)",
+    "name": {
+      "quiz": "Đố vui âm nhạc",
+      "higherlower": "Cao hơn hay Thấp hơn",
+      "lyrics": "Hoàn thành lời bài hát"
+    },
+    "launch": {
+      "noPermission": "Bạn cần quyền Sử dụng Hoạt động trong kênh này để mở trò chơi.",
+      "notEnabled": "Hoạt động trò chơi chưa được bật.",
+      "cannotHost": "Discord không thể mở hoạt động trò chơi trong kênh này. Hãy thử một kênh thoại hoặc kênh văn bản cho phép Hoạt động.",
+      "meanwhile": "Trong lúc chờ, hãy chơi đoán bài hát trong kênh thoại với {guess}.",
+      "links": "[Bypass trong App Directory]({directory}) · [Máy chủ hỗ trợ]({support})"
+    },
+    "card": {
+      "title": "{game} · kết quả",
+      "points": "{points} điểm",
+      "correct": "{correct}/{rounds} đúng",
+      "nobody": "Lần này không ai ghi điểm.",
+      "more": "…và {count} người khác trên bảng xếp hạng của Hoạt động",
+      "again": "Chơi lại với {game}",
+      "chart": "Bảng xếp hạng Spotify · {market}",
+      "rounds": "{rounds, plural, one {# vòng} other {# vòng}}",
+      "ask": {
+        "song": "Tên bài hát",
+        "artist": "Nghệ sĩ",
+        "mixed": "Bài hát và nghệ sĩ"
+      }
+    },
+    "board": {
+      "name": "Trò chơi âm nhạc",
+      "unit": "{value} điểm"
+    }
   },
   "guesssong": {
     "description": "Chơi trò Đoán bài hát",
@@ -1235,7 +1289,8 @@
     "followButton": "Theo dõi nghệ sĩ",
     "restarting": "Đang khởi động lại để cập nhật. Nhạc sẽ tiếp tục từ chỗ đang dừng trong giây lát.",
     "keepPlaying": "Tiếp tục phát",
-    "keepPlayingNothing": "Lần này không tìm thấy bài hát liên quan. Thêm một bài bằng /play và tính năng tự động phát sẽ tiếp tục từ đó."
+    "keepPlayingNothing": "Lần này không tìm thấy bài hát liên quan. Thêm một bài bằng /play và tính năng tự động phát sẽ tiếp tục từ đó.",
+    "pinnedIn": "Trình phát trực tiếp được ghim trong {channel}. Các nút của bản sao riêng này cũng hoạt động."
   },
   "queueView": {
     "title": "Hàng chờ",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "Cảm ơn bạn đã thêm {bot}!",
-    "body": "Vào một kênh thoại và gõ **/play** kèm tên bài hát hoặc link từ YouTube, Spotify, SoundCloud hay Apple Music. Các nút bên dưới mỗi bài cho phép mọi người trong kênh tạm dừng, bỏ qua, lặp lại và nhiều hơn nữa.",
-    "tips": "**/help** liệt kê mọi lệnh · **/settings** đặt vai trò DJ, ngôn ngữ và giới hạn · **/autoplay** tự phát tiếp các bài liên quan",
     "commands": "Lệnh",
     "dashboard": "Bảng điều khiển",
     "support": "Server hỗ trợ",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "Muốn hiển thị bài đang phát dưới tên kênh thoại? [Cấp quyền lại cho mình]({url}) để cho phép quyền Đặt trạng thái kênh thoại.",
     "fleet": "Muốn có nhạc ở nhiều kênh thoại cùng lúc? Hãy thêm cả {bots}. Chúng miễn phí và sẽ đảm nhận /play khi Bypass đang bận ở kênh khác.",
     "setup": "Thiết lập nhanh",
-    "guessTip": "🎮 {command} phát trò đoán bài hát cùng mọi người trong kênh thoại của bạn"
+    "guessTip": "🎮 {command} phát trò đoán bài hát cùng mọi người trong kênh thoại của bạn",
+    "body": "Vào một kênh thoại và gõ **/play** kèm tên bài hát hoặc liên kết từ YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp hoặc Twitch. Các nút dưới mỗi bài hát cho phép mọi người trong kênh tạm dừng, bỏ qua, lặp lại và hơn thế nữa. Kiểm duyệt, kinh tế, vé hỗ trợ, trò chơi và nhiều tính năng khác đều có trong cùng bot này, nếu máy chủ của bạn muốn.",
+    "tips": "**/help** liệt kê mọi lệnh · **/settings** đặt vai trò DJ, ngôn ngữ, giới hạn và các module được bật · **/autoplay** giữ cho các bài hát liên quan tiếp tục phát"
   },
   "router": {
     "guildOnly": "Lệnh này chỉ dùng được trong server.",
@@ -1272,11 +1327,11 @@
     "cooldown": "Chậm lại chút! Thử lại /{name} sau {time}s nhé.",
     "missingPermissions": "Mình đang thiếu quyền ở đây: {permissions}",
     "error": "Đã có lỗi khi chạy lệnh. Lỗi đã được ghi lại, bạn thử lại nhé.",
-    "expired": "Các nút điều khiển này không còn hoạt động nữa."
+    "expired": "Các nút điều khiển này không còn hoạt động nữa.",
+    "moduleDisabled": "{module} đã bị tắt trên máy chủ này. Quản trị viên có thể bật lại trong /settings hoặc trên bảng điều khiển."
   },
   "helpMenu": {
     "title": "{bot} — danh sách lệnh",
-    "intro": "Vào một kênh thoại và dùng </play:{playId}> kèm tên bài hát hoặc link. Chọn một danh mục bên dưới để xem các lệnh khác.",
     "pick": "Chọn danh mục",
     "category": {
       "music": "Phát nhạc",
@@ -1286,7 +1341,11 @@
       "info": "Lời bài hát & thông tin",
       "settings": "Cài đặt server",
       "premium": "Premium & bình chọn",
-      "other": "Khác"
+      "other": "Khác",
+      "community": "Cộng đồng & cấp độ",
+      "economy": "Kinh tế",
+      "moderation": "Kiểm duyệt",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "Phát, tạm dừng, bỏ qua, tua, lặp lại, tự phát",
@@ -1296,9 +1355,14 @@
       "info": "Lời bài hát, bài đang phát, thống kê",
       "settings": "Vai trò DJ, ngôn ngữ, giới hạn, kênh",
       "premium": "Đặc quyền Founder, phần thưởng bình chọn",
-      "other": "Mọi thứ khác"
+      "other": "Mọi thứ khác",
+      "community": "Cấp bậc, vé hỗ trợ, giveaway, starboard, lượt mời, phòng",
+      "economy": "Xu, câu cá, đào khoáng, cửa hàng, chợ, trò chơi",
+      "moderation": "Cấm, đuổi, cấm chat tạm thời, cảnh cáo, hồ sơ, khóa máy chủ",
+      "ai": "DJ AI, nhân vật và hình ảnh"
     },
-    "links": "Liên kết"
+    "links": "Liên kết",
+    "intro": "Vào một kênh thoại và dùng </play:{playId}> kèm tên bài hát hoặc liên kết. Chọn một danh mục bên dưới để xem mọi thứ khác, từ công cụ hàng đợi đến kiểm duyệt, kinh tế và AI."
   },
   "stay247": {
     "enabledHere": "Đã bật 24/7: Mình sẽ ở lại {channel} và vào lại sau khi khởi động lại.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Màu embed",
       "footer": "Dùng /settings <option> để thay đổi cài đặt",
       "tips": "Mẹo",
-      "levelUps": "Cấp độ"
+      "levelUps": "Cấp độ",
+      "crossfade": "Chuyển mờ",
+      "playerChannel": "Kênh trình phát"
     },
     "djrole": {
       "description": "Đặt vai trò DJ để điều khiển nhạc",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Tổng số bài đã phát",
       "playtime": "Tổng thời gian phát",
       "playtimeValue": "{hours} giờ {minutes} phút"
+    },
+    "modules": {
+      "description": "Bật hoặc tắt các module tính năng (kinh tế, kiểm duyệt, vé hỗ trợ…)",
+      "prompt": "Chọn các module mà máy chủ này sử dụng. Những module không được chọn sẽ bị tắt với mọi người; phần nhạc luôn được bật.",
+      "placeholder": "Các module đang bật",
+      "saved": "✅ Đã lưu.",
+      "none": "Hiện chưa có module tùy chọn nào."
+    },
+    "commands": {
+      "description": "Tắt từng lệnh đối với thành viên (hoặc tất cả)",
+      "optionDisable": "Lệnh cần tắt",
+      "optionEnable": "Lệnh cần bật lại",
+      "optionEverything": "Tắt hoặc bật lại mọi lệnh",
+      "noneOff": "Hiện không có lệnh nào bị tắt trên máy chủ này.",
+      "status": "{count} lệnh đang bị tắt với thành viên không có quyền Quản lý máy chủ: {list}",
+      "protected": "{command} không thể tắt: lệnh này cần thiết để thay đổi cài đặt hoặc xem trợ giúp.",
+      "unknown": "Không có lệnh {command}.",
+      "alreadyOff": "{command} đã bị tắt rồi.",
+      "alreadyOn": "{command} không bị tắt.",
+      "disabled": "{command} giờ đã tắt với thành viên không có quyền Quản lý máy chủ. Bật lại bằng {settings}.",
+      "enabled": "{command} đã được bật lại.",
+      "disabledAll": "Đã tắt {count} lệnh với thành viên không có quyền Quản lý máy chủ. /settings và /help vẫn bật. Hoàn tác bằng {settings}.",
+      "enabledAll": "Đã bật lại {count} lệnh."
+    },
+    "crossfade": {
+      "description": "Làm mờ dần bài hát khi vào và ra để bài nọ hòa vào bài kia (0 = tắt)",
+      "optionSeconds": "Số giây làm mờ ở đầu và cuối mỗi bài hát (0-12, 0 = tắt)",
+      "seconds": "{value} giây",
+      "hint": "Mỗi bài hát sẽ mờ dần vào trong vài giây đầu và mờ dần ra trong vài giây cuối. Đặt bằng tùy chọn số giây; 0 để tắt.",
+      "set": "Chuyển mờ đã đặt thành **{value} giây**: từ bài tiếp theo, các bài hát sẽ mờ dần vào và ra.",
+      "off": "Chuyển mờ **đã tắt**: bài hát bắt đầu và kết thúc ở âm lượng tối đa."
+    },
+    "player": {
+      "description": "Ghim trình phát cùng các nút của nó vào một kênh, được cập nhật cho mỗi bài hát",
+      "optionChannel": "Kênh mà trình phát sẽ hiển thị",
+      "optionOff": "Bỏ ghim: trình phát sẽ theo kênh nơi nhạc được bật",
+      "followsSession": "theo kênh nơi nhạc được bật",
+      "hint": "Chọn một kênh bằng tùy chọn kênh để ghim trình phát ở đó, hoặc dùng off để bỏ ghim.",
+      "pinned": "Trình phát giờ nằm ở {channel}: nó được gửi ở đó cho mọi phiên và được cập nhật tại chỗ cho từng bài hát.",
+      "unpinned": "Trình phát đã được bỏ ghim: nó sẽ theo kênh nơi nhạc được bật.",
+      "cannotPost": "Mình không thể gửi tin nhắn trong {channel}. Hãy cấp cho mình quyền Xem kênh và Gửi tin nhắn ở đó, rồi thử lại nhé."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Xóa playlist server (DJ)"
     },
-    "import": {
-      "description": "Nhập playlist Spotify, YouTube, Deezer hoặc Apple Music thành playlist server (DJ)"
-    },
     "copy": {
       "description": "Sao chép playlist server vào bộ sưu tập của bạn",
       "asOption": "Tên cho bản sao (mặc định: giữ nguyên tên)"
@@ -2216,7 +2320,10 @@
       "import": "đã nhập playlist server {name}"
     },
     "limitReachedMax": "Máy chủ này đã đạt số danh sách tối đa ({max}). Hãy xóa bớt một danh sách trước.",
-    "limitReachedFree": "Máy chủ này có {count} danh sách; thành viên không có Founder chỉ được tạo tối đa {max}."
+    "limitReachedFree": "Máy chủ này có {count} danh sách; thành viên không có Founder chỉ được tạo tối đa {max}.",
+    "import": {
+      "description": "Nhập playlist từ Spotify, YouTube, Deezer, Tidal hoặc Apple Music thành playlist của máy chủ (DJ)"
+    }
   },
   "library": {
     "description": "Playlist và bài hát đã thích của riêng bạn trên Spotify và YouTube",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "Chỉ thành viên có quyền Quản lý máy chủ mới tắt được mẹo."
   },
   "lastfm": {
-    "description": "Ghi lại (scrobble) các bài bạn nghe qua Bypass vào Last.fm của bạn",
     "link": {
       "description": "Liên kết tài khoản Last.fm của bạn trên trang web Bypass"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "Ghi lại bài hát **đang bật** cho **{name}**.",
     "scrobblingOff": "Ghi lại bài hát **đang tạm dừng** cho **{name}**. Tài khoản vẫn được liên kết; bạn có thể bật lại bất cứ lúc nào.",
     "brokenNotice": "Last.fm đã ngừng chấp nhận Bypass cho tài khoản của bạn, nên các bài hát của bạn không được ghi lại. Dùng /lastfm link để liên kết lại.",
-    "error": "Hiện chưa thể kết nối tới liên kết Last.fm của bạn. Vui lòng thử lại sau ít phút."
+    "error": "Hiện chưa thể kết nối tới liên kết Last.fm của bạn. Vui lòng thử lại sau ít phút.",
+    "description": "Ghi lại các bài bạn nghe qua Bypass lên Last.fm hoặc ListenBrainz",
+    "notSetUp": "Tính năng ghi lại (scrobble) Last.fm chưa được thiết lập trên bot này. ListenBrainz đã dùng được: liên kết bằng {command}.",
+    "listenbrainz": {
+      "description": "Ghi lại lên ListenBrainz bằng user token của bạn",
+      "link": {
+        "description": "Liên kết ListenBrainz bằng user token trong phần cài đặt ListenBrainz của bạn"
+      },
+      "unlink": {
+        "description": "Hủy liên kết ListenBrainz và xóa token của bạn"
+      },
+      "status": {
+        "description": "Xem tài khoản ListenBrainz nào đang được liên kết"
+      },
+      "tokenOption": "User token của bạn từ listenbrainz.org/settings (chỉ Bypass nhìn thấy)",
+      "tokenButton": "Cài đặt ListenBrainz",
+      "badToken": "Có vẻ đây không phải user token của ListenBrainz. Hãy sao chép token hiển thị trên trang cài đặt ListenBrainz của bạn (36 ký tự).",
+      "invalidToken": "ListenBrainz không chấp nhận token này. Hãy sao chép lại từ trang cài đặt ListenBrainz; nếu bạn đã đặt lại token, hãy dùng token mới.",
+      "linked": "Đã liên kết với **[{name}]({url})**. Các bài bạn nghe qua Bypass giờ sẽ được gửi lên ListenBrainz của bạn.",
+      "notLinked": "Tài khoản ListenBrainz của bạn chưa được liên kết. Dùng {command} với user token trong cài đặt ListenBrainz của bạn.",
+      "unlinked": "Đã hủy liên kết **{name}**. Bypass đã xóa token của bạn và ngừng gửi lượt nghe. Bạn cũng có thể đặt lại token trên ListenBrainz.",
+      "statusOn": "Đã liên kết với **[{name}]({url})** · đang gửi lượt nghe của bạn",
+      "statusBroken": "ListenBrainz đã ngừng chấp nhận token của **{name}** (token đã bị đặt lại). Hãy liên kết lại bằng {command} và token mới.",
+      "rules": "Khi bạn ở trong kênh thoại cùng Bypass và không bị tắt tiếng loa, bài hát sẽ hiển thị là đang phát trên ListenBrainz và được gửi đi khi đã phát được một nửa bài hoặc 4 phút. Bài dưới 30 giây và luồng trực tiếp sẽ không bao giờ được gửi.",
+      "brokenNotice": "ListenBrainz đã ngừng chấp nhận token của bạn (token đã bị đặt lại), nên các lượt nghe của bạn chưa được gửi đi. Hãy dùng /lastfm listenbrainz link với token mới của bạn.",
+      "error": "Hiện không thể kết nối tới ListenBrainz hoặc liên kết của bạn. Vui lòng thử lại sau ít phút."
+    }
   },
   "follow": {
     "description": "Nghe cùng: Bypass phát những gì bạn đang nghe trên Spotify, trong kênh thoại của bạn",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Phát một đài phát thanh internet",
-    "optionName": "Tên đài, hoặc chọn một đài trong danh sách",
     "optionCountry": "Chỉ các đài từ quốc gia này",
     "optionGenre": "Chỉ các đài thuộc thể loại này (jazz, rock, news...)",
     "author": "Đài phát thanh internet",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Thử tên khác, hoặc bỏ quốc gia hoặc thể loại. Chỉ các đài có luồng an toàn (https) và hoạt động hôm nay mới được liệt kê.",
     "searchFor": "Tìm \"{text}\"",
     "filterChoice": "{name} · {count} đài",
-    "picked": "đài bạn đã chọn"
+    "picked": "đài bạn đã chọn",
+    "optionName": "Tên đài, hoặc chọn một đài trong danh sách. Để trống để chọn đài ngẫu nhiên",
+    "optionState": "Chỉ hiển thị đài từ bang hoặc khu vực này (một số đài ghi kèm tên thành phố)",
+    "random": "một đài ngẫu nhiên"
   },
   "podcasts": {
     "description": "Phát một tập podcast",
@@ -2913,5 +3047,1467 @@
       "empty": "Chưa có ai có XP nghe nhạc trong máy chủ này. Hãy bắt đầu một bài bằng /play và nghe trong kênh thoại nhé.",
       "footer": "XP được tính theo số phút nghe trong kênh thoại cùng Bypass."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Kiểm duyệt",
+      "description": "Cấm, đuổi, tạm cấm chat và cảnh cáo với số thứ tự vụ việc, nhật ký kiểm duyệt, leo thang cảnh cáo và khóa máy chủ khi bị tấn công"
+    },
+    "community": {
+      "name": "Cộng đồng",
+      "description": "Cấp bậc máy chủ, bảng xếp hạng, thống kê máy chủ và so khớp gu nghe nhạc"
+    },
+    "giveaways": {
+      "name": "Quà tặng",
+      "description": "Tổ chức các đợt tặng quà mà thành viên tham gia bằng nút bấm; người thắng được chọn công bằng khi kết thúc."
+    },
+    "tickets": {
+      "name": "Phiếu hỗ trợ",
+      "description": "Thành viên mở phiếu riêng từ một bảng điều khiển; nhân viên nhận, đóng và mở lại phiếu, kèm nhật ký ai đã làm gì."
+    },
+    "starboard": {
+      "name": "Bảng vinh danh",
+      "description": "Đăng lại những tin nhắn hay nhất của máy chủ, do thành viên chọn bằng biểu tượng ngôi sao."
+    },
+    "invites": {
+      "name": "Lời mời",
+      "description": "Đếm số lần liên kết mời của mỗi thành viên được sử dụng, kèm bảng xếp hạng máy chủ."
+    },
+    "rooms": {
+      "name": "Phòng tạm thời",
+      "description": "Tham gia để tạo: mỗi thành viên có phòng thoại riêng, phòng sẽ bị xóa khi trống."
+    },
+    "characters": {
+      "name": "Nhân vật AI",
+      "description": "Trò chuyện với nhân vật AI bằng /talk, tự tạo nhân vật của bạn bằng /character, tạo ảnh và ý tưởng bài hát bằng /imagine"
+    },
+    "economy": {
+      "name": "Kinh tế",
+      "description": "Xu, câu cá, săn bắn, khai thác, chế tạo, nhiệm vụ, mùa giải, xì dách, đấu tay đôi, chợ toàn cầu và cửa hàng vai trò."
+    },
+    "games": {
+      "name": "Trò chơi",
+      "description": "Đố vui âm nhạc, Cao hơn hay Thấp hơn và Hoàn thành lời bài hát trong Hoạt động Discord, kèm thẻ kết quả và bảng xếp hạng máy chủ"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Cấm một thành viên, vĩnh viễn hoặc trong một thời gian",
+      "optionUser": "Ai sẽ bị cấm (cũng dùng được với những người đã rời máy chủ)",
+      "optionReason": "Lý do (hiển thị trong nhật ký kiểm duyệt và nhật ký kiểm toán)",
+      "optionDeleteMessages": "Đồng thời xóa các tin nhắn gần đây của họ",
+      "optionDuration": "Cấm tạm thời, ví dụ 1d hoặc 7d (để trống để cấm vĩnh viễn)",
+      "delete": {
+        "none": "Không xóa gì",
+        "hour": "1 giờ qua",
+        "sixHours": "6 giờ qua",
+        "twelveHours": "12 giờ qua",
+        "day": "24 giờ qua",
+        "threeDays": "3 ngày qua",
+        "week": "7 ngày qua"
+      }
+    },
+    "kick": {
+      "description": "Đuổi một thành viên khỏi máy chủ (họ có thể tham gia lại bằng lời mời)",
+      "optionUser": "Ai sẽ bị đuổi",
+      "optionReason": "Lý do (hiển thị trong nhật ký kiểm duyệt và nhật ký kiểm toán)"
+    },
+    "timeout": {
+      "description": "Tạm cấm một thành viên: họ không thể nhắn tin, thả cảm xúc hay vào kênh thoại trong một thời gian",
+      "optionUser": "Ai sẽ bị tạm cấm",
+      "optionDuration": "Trong bao lâu, ví dụ 10m, 2h hoặc 1d (tối đa 28 ngày)",
+      "optionReason": "Lý do (hiển thị trong nhật ký kiểm duyệt và nhật ký kiểm toán)"
+    },
+    "warn": {
+      "description": "Cảnh cáo một thành viên; các cảnh cáo được cộng dồn và có thể kích hoạt tạm cấm hoặc đuổi tự động",
+      "optionUser": "Ai sẽ bị cảnh cáo",
+      "optionReason": "Lý do (thành viên sẽ thấy)"
+    },
+    "mod": {
+      "description": "Kiểm duyệt: gỡ cấm, bỏ tạm cấm, ghi chú, vụ việc, khóa máy chủ và cài đặt",
+      "unban": {
+        "description": "Gỡ lệnh cấm",
+        "optionUser": "Người bị cấm (nhập tên hoặc dán ID của họ)",
+        "optionReason": "Lý do"
+      },
+      "untimeout": {
+        "description": "Kết thúc sớm thời gian tạm cấm của một thành viên",
+        "optionUser": "Ai sẽ được gỡ",
+        "optionReason": "Lý do"
+      },
+      "note": {
+        "description": "Thêm ghi chú riêng về một thành viên, chỉ quản trị viên mới xem được",
+        "optionUser": "Thành viên mà ghi chú nói về",
+        "optionText": "Nội dung ghi chú"
+      },
+      "cases": {
+        "description": "Mọi vụ việc của một thành viên, hoặc các vụ việc gần nhất trong máy chủ",
+        "optionUser": "Vụ việc của ai (để trống để xem toàn máy chủ)"
+      },
+      "case": {
+        "description": "Xem một vụ việc, đổi lý do hoặc hủy một cảnh cáo",
+        "optionNumber": "Số thứ tự vụ việc",
+        "optionReason": "Lý do mới cho vụ việc",
+        "optionVoid": "Hủy cảnh cáo để nó không còn được tính khi leo thang"
+      },
+      "lockdown": {
+        "description": "Tạm dừng lời mời và tin nhắn riêng trong khi bị tấn công, tối đa 24 giờ",
+        "optionState": "Bật hoặc tắt chế độ khóa",
+        "optionDuration": "Thời gian, ví dụ 30m hoặc 6h (mặc định 1h, tối đa 24h)",
+        "optionPause": "Tạm dừng gì (mặc định là cả hai)",
+        "optionReason": "Lý do",
+        "state": {
+          "on": "Bật",
+          "off": "Tắt"
+        },
+        "pause": {
+          "both": "Lời mời và tin nhắn riêng",
+          "invites": "Chỉ lời mời",
+          "dms": "Chỉ tin nhắn riêng"
+        }
+      },
+      "config": {
+        "description": "Cài đặt kiểm duyệt: nhật ký kiểm duyệt, tin nhắn riêng cho thành viên, leo thang cảnh cáo",
+        "optionLogChannel": "Kênh đăng mọi hành động kiểm duyệt",
+        "optionLogOff": "Ngừng đăng vào nhật ký kiểm duyệt",
+        "optionDm": "Nhắn tin riêng cho thành viên khi họ bị cấm, đuổi, cấm chat tạm thời hoặc cảnh cáo",
+        "optionEscalation": "Quy tắc như \"3 timeout 1h, 5 kick\", hoặc \"off\", hoặc \"default\""
+      }
+    },
+    "action": {
+      "ban": "Cấm",
+      "unban": "Bỏ cấm",
+      "kick": "Đuổi",
+      "timeout": "Cấm chat tạm thời",
+      "untimeout": "Đã gỡ cấm chat tạm thời",
+      "warn": "Cảnh cáo",
+      "note": "Ghi chú",
+      "lockdown": "Khóa server",
+      "unlock": "Đã gỡ khóa server"
+    },
+    "permission": {
+      "BanMembers": "Cấm Thành viên",
+      "KickMembers": "Đuổi Thành viên",
+      "ModerateMembers": "Cấm chat Thành viên",
+      "ManageGuild": "Quản lý Máy chủ",
+      "ViewChannel": "Xem Kênh",
+      "SendMessages": "Gửi Tin nhắn",
+      "SendMessagesInThreads": "Gửi Tin nhắn trong Chủ đề"
+    },
+    "card": {
+      "title": "{action} · Vụ #{number}",
+      "member": "Thành viên",
+      "moderator": "Người kiểm duyệt",
+      "automatic": "tự động",
+      "reason": "Lý do",
+      "noReason": "Không có lý do",
+      "duration": "Thời gian",
+      "ends": "kết thúc {when}",
+      "permanent": "Vĩnh viễn",
+      "paused": "Tạm dừng",
+      "cause": "Được kích hoạt bởi vụ #{number}",
+      "voided": "Đã hủy: không còn được tính vào leo thang",
+      "edited": "Lý do được sửa bởi {user}"
+    },
+    "refuse": {
+      "needPermission": "Bạn cần quyền **{permission}** để làm việc này.",
+      "self": "Bạn không thể dùng lệnh này với chính mình.",
+      "owner": "Không thể kiểm duyệt chủ server.",
+      "bot": "Tôi không thể dùng lệnh này với chính mình.",
+      "moderatorRank": "Vai trò cao nhất của {user} ngang hoặc cao hơn của bạn, nên bạn không thể kiểm duyệt họ.",
+      "botRank": "Vai trò cao nhất của {user} ngang hoặc cao hơn của tôi. Hãy kéo vai trò của tôi lên trên họ trong Cài đặt máy chủ → Vai trò.",
+      "administrator": "{user} là quản trị viên, và Discord không bao giờ cấm chat tạm thời quản trị viên.",
+      "notMember": "{user} không có trong máy chủ này.",
+      "notBanned": "{user} không bị cấm ở đây.",
+      "alreadyBanned": "{user} đã bị cấm. Hãy bỏ cấm họ trước bằng {command} để cấm lại với điều khoản khác.",
+      "notTimedOut": "{user} không bị cấm chat tạm thời.",
+      "durationInvalid": "\"{input}\" không phải là khoảng thời gian hợp lệ. Thử 10m, 2h, 1d hoặc 1d 12h.",
+      "durationTooShort": "Thời gian quá ngắn: tối thiểu 10 giây.",
+      "durationTooLong": "Thời gian quá dài: tối đa {max}.",
+      "noUser": "Hãy chọn một người dùng trong danh sách, hoặc dán ID của họ.",
+      "caseNotFound": "Không có vụ #{number} trong máy chủ này.",
+      "voidOnlyWarnings": "Chỉ có thể hủy cảnh cáo (vụ #{number} là {action}).",
+      "alreadyVoided": "Vụ #{number} đã được hủy.",
+      "logChannelPermissions": "Tôi không thể đăng vào {channel}: tôi thiếu {permissions}.",
+      "logChannelType": "Hãy chọn một kênh văn bản cho nhật ký kiểm duyệt.",
+      "nothingToLift": "Hiện không có gì đang bị tạm dừng.",
+      "failed": "Discord từ chối: {error}",
+      "unavailable": "Hồ sơ kiểm duyệt hiện không khả dụng. Vui lòng thử lại sau một phút."
+    },
+    "dm": {
+      "ban": "Bạn đã bị cấm khỏi **{server}**.",
+      "tempBan": "Bạn đã bị cấm khỏi **{server}** đến {until}.",
+      "kick": "Bạn đã bị đuổi khỏi **{server}**.",
+      "timeout": "Bạn đã bị cấm chat tạm thời trong **{server}** đến {until}.",
+      "warn": "Bạn đã nhận một cảnh cáo trong **{server}**.",
+      "reason": "Lý do: {reason}",
+      "warnings": "Cảnh cáo đang hiệu lực: {count}"
+    },
+    "result": {
+      "dmFailed": "Tôi không thể nhắn tin riêng cho họ (tin nhắn riêng của họ đang đóng).",
+      "logFailed": "Tôi không thể đăng việc này vào nhật ký kiểm duyệt: {problem}",
+      "notRecorded": "Xong, nhưng không thể lưu vụ việc. Hành động vẫn đã được thực hiện.",
+      "warnings": "Cảnh cáo đang hiệu lực: **{count}**",
+      "escalated": "Đã đạt {count} cảnh cáo: áp dụng {action} tự động (vụ #{number}).",
+      "escalationFailed": "Đã đạt {count} cảnh cáo, nhưng {action} tự động thất bại: {problem}",
+      "escalationReason": "Đã đạt {count} cảnh cáo (quy tắc leo thang)",
+      "tempBanEnded": "Lệnh cấm tạm thời đã kết thúc (vụ #{number})",
+      "tempBanUnbanFailed": "Tôi không thể gỡ lệnh cấm tạm thời của {user} (vụ #{number}): {error}"
+    },
+    "cases": {
+      "title": "Vụ việc · {user}",
+      "titleServer": "Vụ việc mới nhất trong máy chủ này",
+      "empty": "Chưa có vụ việc nào.",
+      "emptyUser": "{user} có hồ sơ sạch.",
+      "summary": "Cảnh cáo {warn} · Cấm chat tạm thời {timeout} · Đuổi {kick} · Cấm {ban} · Ghi chú {note}",
+      "by": "bởi {user}",
+      "page": "Trang {page} / {pages} · {total} vụ việc",
+      "previous": "Trước",
+      "next": "Tiếp"
+    },
+    "case": {
+      "updated": "Đã cập nhật trường hợp #{number}.",
+      "voided": "Đã hủy trường hợp #{number}: nó không còn được tính vào việc leo thang xử phạt."
+    },
+    "lockdown": {
+      "on": "{what} đã tạm dừng đến {until}.",
+      "off": "{what} đã mở lại.",
+      "what": {
+        "both": "Lời mời và tin nhắn riêng",
+        "invites": "Lời mời",
+        "dms": "Tin nhắn riêng"
+      },
+      "explain": "Khi đang bật, thành viên mới không thể tham gia bằng lời mời và thành viên không thể nhắn tin riêng cho nhau trừ khi là bạn bè. Discord sẽ tự gỡ bỏ ở cuối thời gian."
+    },
+    "config": {
+      "title": "Cài đặt kiểm duyệt",
+      "logChannel": "Nhật ký kiểm duyệt",
+      "noLog": "Tắt",
+      "dm": "Nhắn tin riêng cho thành viên",
+      "on": "Bật",
+      "off": "Tắt",
+      "escalation": "Leo thang cảnh cáo",
+      "escalationOff": "Tắt",
+      "defaultRules": "mặc định",
+      "rule": "{warnings} cảnh cáo → {action}",
+      "ruleFor": "{warnings} cảnh cáo → {action} trong {duration}",
+      "saved": "Đã lưu cài đặt.",
+      "help": "Thay đổi bằng {command}. Quy tắc leo thang có dạng \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" không phải là một quy tắc. Hãy viết quy tắc như \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": số cảnh cáo phải từ 1 đến 50.",
+        "action": "\"{entry}\": hành động phải là timeout, kick hoặc ban.",
+        "duration": "\"{entry}\": timeout cần thời hạn tối đa 28d, thời hạn của ban là tùy chọn (tối đa 365d), kick không có thời hạn.",
+        "duplicate": "\"{entry}\": có hai quy tắc cho cùng một số cảnh cáo.",
+        "tooMany": "Tối đa 10 quy tắc."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Thống kê cộng đồng tạm thời không khả dụng. Hãy thử lại sau một phút.",
+    "rank": {
+      "description": "Cấp độ nghe nhạc và vị trí của bạn trong máy chủ này, dưới dạng thẻ",
+      "optionMember": "Hạng của ai để hiển thị (mặc định: bạn)",
+      "bot": "Bot không có hạng.",
+      "presents": "{server} trình bày",
+      "lineup": "Danh sách biểu diễn ở đây · {days} ngày gần đây",
+      "lineupEmpty": "Nghe cùng Bypass trong kênh thoại ở đây và các nghệ sĩ bạn nghe nhiều nhất trong máy chủ này sẽ được xếp đầu danh sách.",
+      "statRank": "Hạng máy chủ",
+      "statHours": "Giờ ở đây",
+      "statDays": "Ngày hoạt động",
+      "position": "{user} đứng **#{rank}** trong số {total} người nghe trong máy chủ này.",
+      "unranked": "Bạn chưa có hạng ở đây: bạn nhận XP cho mỗi phút nghe cùng Bypass trong kênh thoại của máy chủ này.",
+      "unrankedOther": "{user} chưa có XP nghe nhạc trong máy chủ này.",
+      "more": "Cấp độ và XP ở đây chỉ tính việc nghe trong máy chủ này. Trên mọi máy chủ: {profile} · Mọi người ở đây: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Bảng xếp hạng máy chủ: XP nghe nhạc, điểm đoán bài hát, thống kê máy chủ và nhiều hơn nữa",
+      "optionBoard": "Bảng xếp hạng nào (mặc định: nghe nhạc)",
+      "optionPage": "Trang cần mở",
+      "title": "{board} · {server}",
+      "empty": "Chưa có ai trên bảng này.",
+      "pastEnd": "Không có ai ở vị trí thấp như vậy.",
+      "you": "Bạn: **#{rank}** · {value}",
+      "youNone": "Bạn chưa có mặt trên bảng này.",
+      "page": "Trang {page}",
+      "prev": "Trước",
+      "next": "Tiếp",
+      "pick": "Đổi bảng",
+      "unknownBoard": "Không có bảng \"{board}\". Hãy chọn một trong các bảng sau:"
+    },
+    "board": {
+      "listening": {
+        "name": "Nghe nhạc",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Đoán bài hát",
+        "unit": "{value} điểm"
+      }
+    },
+    "server": {
+      "name": "Thống kê máy chủ · {days} ngày gần đây",
+      "title": "{server} · {days} ngày gần đây",
+      "summary": "🎧 **{hours} giờ** đã nghe · 👥 **{listeners}** người nghe · ▶️ **{plays}** bài đã phát · 📅 hoạt động **{active}** trên {days} ngày",
+      "summaryPlays": "▶️ **{plays}** bài đã phát",
+      "noListening": "Số giờ, người nghe và khung giờ đông nhất sẽ xuất hiện khi mọi người nghe cùng Bypass trong kênh thoại ở đây.",
+      "listeners": "Người nghe nhiều nhất",
+      "songs": "Bài hát nhiều nhất",
+      "artists": "Nghệ sĩ nhiều nhất",
+      "busiest": "Đông nhất",
+      "busiestDay": "Ngày: {day} · {hours} giờ",
+      "busiestHour": "Giờ: khoảng {time} (giờ của bạn)",
+      "channels": "Kênh thoại",
+      "hours": "{hours} giờ",
+      "plays": "{plays}×",
+      "empty": "Không có bài nào được phát ở đây trong {days} ngày gần đây. Hãy bắt đầu một bài bằng /play.",
+      "footer": "Số giờ, người nghe và kênh tính số phút trong kênh thoại có Bypass; bài hát và nghệ sĩ lấy từ lịch sử phát."
+    },
+    "match": {
+      "description": "Gu âm nhạc của bạn giống với thành viên khác đến mức nào, dựa trên việc nghe trong máy chủ này",
+      "optionMember": "So sánh với ai",
+      "bot": "Bot không có gu âm nhạc để so sánh.",
+      "self": "Hãy chọn người khác: bạn sẽ khớp 100% với chính mình.",
+      "score": "Khớp {score}%",
+      "breakdown": "Nghệ sĩ chung: **{artists}%** lượt nghe của bạn · Thể loại chung: **{genres}%**",
+      "breakdownArtists": "Nghệ sĩ chung: **{artists}%** lượt nghe của bạn",
+      "sharedArtists": "Nghệ sĩ cả hai cùng nghe",
+      "sharedGenres": "Thể loại bạn chia sẻ",
+      "sharedSongs": "Bài hát cả hai cùng yêu cầu",
+      "noShared": "Chưa có nghệ sĩ chung nào.",
+      "notEnough": "Chưa có đủ lượt nghe trong máy chủ này trong {days} ngày gần đây để so sánh. Hãy nghe cùng Bypass trong kênh thoại rồi thử lại.",
+      "shortMember": "{user} cần thêm khoảng {minutes} phút",
+      "footer": "Từ {days} ngày gần đây trong máy chủ này: số phút nghe theo nghệ sĩ cộng với các bài hát mỗi người đã yêu cầu. Điểm = trung bình mức trùng khớp nghệ sĩ và thể loại.",
+      "verdict": {
+        "none": "Hai hành tinh khác nhau. Hãy đổi playlist và xem chuyện gì xảy ra.",
+        "low": "Có vài điểm giao nhau. Những thứ đối lập lại tạo nên hàng đợi hay nhất.",
+        "some": "Có chút điểm chung: đủ để cùng chọn nhạc trong chuyến đi đường dài.",
+        "good": "Khá hợp nhau: hai bạn có thể dùng chung hàng chờ mà không cãi nhau.",
+        "great": "Rất hợp nhau: hai bạn nên tổ chức buổi nghe nhạc tiếp theo.",
+        "twins": "Cặp song sinh âm nhạc. Bạn chắc không phải cùng một tài khoản chứ?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Tổ chức giveaway: thành viên tham gia bằng nút bấm, người thắng được chọn công bằng",
+    "startDescription": "Bắt đầu giveaway với phần thưởng, thời gian và quy tắc tham gia (tùy chọn)",
+    "endDescription": "Kết thúc giveaway đang chạy ngay bây giờ và chọn người thắng",
+    "rerollDescription": "Chọn lại người thắng cho giveaway đã kết thúc",
+    "deleteDescription": "Xóa giveaway và thẻ của nó",
+    "listDescription": "Hiển thị các giveaway đang chạy trong máy chủ này",
+    "option": {
+      "prize": "Người thắng sẽ nhận được gì",
+      "duration": "Thời gian chạy: 30m, 2h, 1d, 1d12h (từ 1 phút đến 30 ngày)",
+      "winners": "Số người thắng cần chọn (mặc định 1)",
+      "channel": "Đăng ở đâu (mặc định: kênh này)",
+      "requiredRole": "Chỉ thành viên có vai trò này mới được tham gia",
+      "accountAge": "Tuổi tài khoản Discord tối thiểu để tham gia, tính bằng ngày",
+      "boosterEntries": "Số lượt tham gia thêm cho người boost máy chủ",
+      "giveaway": "Giveaway (chọn một cái hoặc dán liên kết tin nhắn của nó)",
+      "rerollWinners": "Số người thắng mới cần chọn (mặc định 1)"
+    },
+    "badDuration": "Mình không hiểu **{input}** là khoảng thời gian nào. Hãy thử 30m, 2h, 1d hoặc 1d12h (từ 1 phút đến 30 ngày).",
+    "badChannel": "Hãy chọn một kênh văn bản cho giveaway.",
+    "postFailed": "Mình không thể đăng giveaway ở đó. Hãy kiểm tra xem mình có thấy kênh và được gửi tin nhắn trong đó không.",
+    "started": "Giveaway cho {prize} đã bắt đầu: {channel}. Kết thúc {time}.",
+    "notFound": "Mình không tìm thấy giveaway đó trong máy chủ này.",
+    "alreadyEnded": "Giveaway đó đã kết thúc rồi.",
+    "stillRunning": "Giveaway đó vẫn đang chạy. Hãy kết thúc nó trước bằng {command}.",
+    "endedNow": "Đã kết thúc giveaway cho {prize} và chọn người thắng.",
+    "rerolledNow": "Đã chọn lại cho {prize}. Người thắng mới được thông báo dưới thẻ.",
+    "deleted": "Đã xóa giveaway cho {prize}.",
+    "card": {
+      "ends": "Kết thúc {relative} ({date})",
+      "ended": "Đã kết thúc {relative}",
+      "host": "Được tổ chức bởi {user}",
+      "winnerCount": "Người thắng: {count}",
+      "entrants": "Người tham gia: {count}",
+      "requirements": "Để tham gia",
+      "requiredRole": "Có vai trò {role}",
+      "accountAge": "Tài khoản Discord có tuổi ít nhất {days} ngày",
+      "boosterBonus": "Người boost máy chủ được thêm {bonus} lượt tham gia",
+      "winners": "Người thắng: {users}",
+      "rerolled": "Đã chọn lại: {users}",
+      "noWinners": "Không có người tham gia hợp lệ nên không có người thắng.",
+      "enter": "Tham gia",
+      "leave": "Rời"
+    },
+    "announce": {
+      "winners": "Chúc mừng {users}! Bạn đã thắng {prize}.",
+      "rerolled": "Lượt chọn mới cho {prize}: chúc mừng {users}!",
+      "noWinners": "Không ai có thể thắng {prize} vì không có người tham gia hợp lệ.",
+      "noneLeft": "Không còn ai để chọn cho {prize}: mọi người tham gia hợp lệ đều đã thắng rồi."
+    },
+    "enter": {
+      "joined": "Bạn đã tham gia. Chúc may mắn!",
+      "joinedBonus": "Bạn đã tham gia với {entries} lượt, nhờ bạn boost máy chủ. Chúc may mắn!",
+      "already": "Bạn đã tham gia giveaway này rồi.",
+      "left": "Bạn đã rời khỏi giveaway.",
+      "notIn": "Bạn chưa tham gia giveaway này.",
+      "over": "Giveaway này đã kết thúc.",
+      "bot": "Bot không thể tham gia giveaway.",
+      "needsRole": "Bạn cần có vai trò {role} để tham gia giveaway này.",
+      "accountTooNew": "Tài khoản Discord của bạn phải có tuổi ít nhất {days} ngày để tham gia (tài khoản của bạn {age} ngày tuổi)."
+    },
+    "list": {
+      "title": "Giveaway đang chạy",
+      "empty": "Hiện không có giveaway nào đang chạy trong máy chủ này. Hãy bắt đầu một cái bằng {command}.",
+      "row": "Kết thúc {time} · Người tham gia: {count} · Người thắng: {winners}"
+    },
+    "autocomplete": {
+      "running": "kết thúc sau {time}",
+      "ended": "đã kết thúc"
+    }
+  },
+  "tickets": {
+    "description": "Mở ticket riêng tư với ban quản trị, hoặc quản lý ticket trong kênh này",
+    "openDescription": "Mở ticket riêng tư với ban quản trị của máy chủ",
+    "closeDescription": "Đóng ticket trong kênh này",
+    "reopenDescription": "Mở lại ticket đã đóng trong kênh này (quản trị viên)",
+    "claimDescription": "Nhận xử lý ticket trong kênh này (quản trị viên)",
+    "addDescription": "Thêm một thành viên vào ticket trong kênh này (quản trị viên)",
+    "removeDescription": "Xóa một thành viên khỏi ticket trong kênh này (quản trị viên)",
+    "renameDescription": "Đổi tên ticket trong kênh này (quản trị viên)",
+    "setupDescription": "Thiết lập ticket: vai trò quản trị, kênh nhật ký, luồng hoặc kênh, giới hạn số ticket mở",
+    "panelDescription": "Đăng bảng để thành viên mở ticket",
+    "reasonDescription": "Thêm hoặc xóa lý do mà thành viên chọn khi mở ticket",
+    "option": {
+      "reason": "Nội dung cần hỗ trợ",
+      "closeReason": "Lý do đóng (hiển thị trong ticket và nhật ký)",
+      "addMember": "Ai sẽ được thêm",
+      "removeMember": "Ai sẽ bị xóa",
+      "name": "Tên mới",
+      "staffRole": "Vai trò xử lý ticket",
+      "logChannel": "Nơi lưu nhật ký các ticket đã mở, đã nhận và đã đóng",
+      "mode": "Luồng riêng tư dưới bảng (mặc định) hoặc kênh riêng tư",
+      "category": "Chế độ kênh: danh mục chứa các kênh ticket",
+      "maxOpen": "Số ticket mở tối đa mỗi thành viên có thể có cùng lúc (mặc định 1)",
+      "panelChannel": "Nơi đăng bảng",
+      "panelTitle": "Tiêu đề bảng",
+      "panelMessage": "Nội dung bảng",
+      "reasonAction": "Thêm hoặc xóa",
+      "reasonLabel": "Tên lý do, như thành viên sẽ thấy",
+      "reasonDescription": "Một dòng ngắn hiển thị bên dưới trong menu"
+    },
+    "mode": {
+      "thread": "Luồng riêng tư",
+      "channel": "Kênh riêng tư"
+    },
+    "reasonAction": {
+      "add": "Thêm",
+      "remove": "Xóa"
+    },
+    "managersOnly": "Chỉ thành viên có quyền Quản lý máy chủ mới có thể thiết lập ticket.",
+    "notSetUp": "Ticket chưa được thiết lập trong máy chủ này. Quản lý máy chủ có thể thiết lập bằng {command}.",
+    "noPanel": "Ticket mở dưới dạng luồng trong bảng điều khiển, nhưng chưa có bảng nào. Quản lý máy chủ có thể đăng một bảng bằng {command}.",
+    "panelNeedsText": "Ticket mở dưới dạng luồng riêng tư trong bảng điều khiển, nên cần một kênh văn bản thông thường.",
+    "panelFailed": "Mình không thể đăng bảng điều khiển ở đó. Hãy kiểm tra xem mình có thấy kênh và gửi tin nhắn trong kênh đó được không.",
+    "panelPosted": "Bảng điều khiển đã sẵn sàng: {link}",
+    "setup": {
+      "title": "Ticket đã được thiết lập",
+      "staff": "Nhân viên: {role}",
+      "managersOnly": "thành viên có quyền Quản lý máy chủ",
+      "mode": "Ticket mở dưới dạng: {mode}",
+      "category": "Danh mục: {category}",
+      "log": "Kênh nhật ký: {channel}",
+      "none": "không có",
+      "maxOpen": "Số ticket mở tối đa mỗi thành viên: {count}",
+      "noTranscript": "Nhật ký là bản ghi có cấu trúc về ai đã mở, nhận và đóng từng ticket, cùng thời gian. Đây không phải bản sao nội dung trò chuyện: mình không đọc được nội dung tin nhắn.",
+      "notMentionable": "{role} không thể được gắn thẻ, nên các thành viên trong vai trò này sẽ không được thêm vào luồng ticket. Hãy bật khả năng gắn thẻ cho vai trò, hoặc cấp cho mình quyền Gắn thẻ tất cả vai trò. Thành viên có quyền Quản lý luồng vẫn thấy mọi ticket.",
+      "next": "Tiếp theo: đăng bảng điều khiển để thành viên mở ticket bằng {command}.",
+      "panelLive": "Bảng điều khiển của bạn đã hoạt động và đang dùng các cài đặt này. Thêm lý do vào bảng bằng {command}."
+    },
+    "reasons": {
+      "added": "Đã thêm lý do **{label}**. Các lý do hiện tại:",
+      "removed": "Đã xóa lý do **{label}**. Các lý do hiện tại:",
+      "noneLeft": "Không còn lý do nào: bảng chỉ hiển thị một nút Mở duy nhất.",
+      "empty": "Lý do cần có tên.",
+      "duplicate": "Đã có lý do tên **{label}**.",
+      "limit": "Một bảng điều khiển có tối đa 25 lý do. Hãy xóa bớt một lý do trước khi thêm **{label}**.",
+      "notFound": "Không có lý do nào tên **{label}**."
+    },
+    "alreadyOpen": "Bạn đã có một ticket đang mở: {channel}. Bạn chỉ có thể mở tối đa {count} ticket cùng lúc.",
+    "openFailed": "Mình không thể mở ticket cho bạn. Vui lòng báo cho nhân viên máy chủ.",
+    "opened": "Ticket của bạn đã mở: {channel}",
+    "notATicket": "Kênh này không phải là ticket. Hãy mở một ticket bằng {command}.",
+    "gone": "Mình không còn tìm thấy ticket đó nữa.",
+    "closeNotAllowed": "Chỉ thành viên đã mở ticket này hoặc nhân viên mới có thể đóng nó.",
+    "staffOnly": "Chỉ nhân viên ticket mới có thể làm việc đó.",
+    "alreadyClosed": "Ticket này đã được đóng.",
+    "alreadyOpenState": "Ticket này đã đang mở.",
+    "reopened": "Được mở lại bởi {user}.",
+    "alreadyClaimed": "{user} đã nhận ticket này rồi.",
+    "claimRace": "Ai đó vừa nhận ticket này.",
+    "claimed": "{user} đã nhận ticket này và sẽ hỗ trợ bạn.",
+    "deleting": "Đang xóa ticket {number}…",
+    "member": {
+      "bot": "Không thể thêm bot vào ticket.",
+      "opener": "Không thể xóa thành viên đã mở ticket khỏi ticket đó.",
+      "failed": "Mình không thể thay đổi danh sách thành viên trong ticket này. Hãy kiểm tra quyền của mình trong ticket.",
+      "added": "{user} đã được {by} thêm vào.",
+      "removed": "{user} đã bị {by} xóa khỏi ticket."
+    },
+    "rename": {
+      "invalid": "Tên đó không có ký tự nào mình dùng được. Hãy thử dùng chữ cái hoặc số.",
+      "wait": "Discord cho phép đổi tên hai lần mỗi 10 phút. Bạn có thể đổi tên ticket này lại {time}.",
+      "failed": "Mình không thể đổi tên ticket này.",
+      "done": "Đã đổi tên thành **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Cần trợ giúp?",
+      "defaultText": "Mở một ticket để trò chuyện riêng với nhân viên. Chỉ bạn và nhân viên mới thấy ticket này.",
+      "pick": "Bạn cần trợ giúp về vấn đề gì?",
+      "open": "Mở ticket"
+    },
+    "welcome": {
+      "title": "Ticket {number}",
+      "openedBy": "Được mở bởi {user} lúc {time}",
+      "reason": "Lý do: {reason}",
+      "staffSoon": "{staff} sẽ sớm hỗ trợ bạn. Hãy cho chúng mình biết bạn cần gì ở đây.",
+      "staffSoonNoRole": "Nhân viên sẽ sớm hỗ trợ bạn. Hãy cho chúng mình biết bạn cần gì ở đây.",
+      "claimedBy": "Được {user} nhận"
+    },
+    "button": {
+      "close": "Đóng",
+      "claim": "Nhận",
+      "reopen": "Mở lại",
+      "delete": "Xóa"
+    },
+    "closed": {
+      "title": "Ticket {number} đã đóng",
+      "by": "Được đóng bởi {user} {time}",
+      "reason": "Lý do: {reason}",
+      "hint": "Nhân viên có thể mở lại, hoặc xóa vĩnh viễn."
+    },
+    "closeModal": {
+      "title": "Đóng ticket này",
+      "label": "Lý do (không bắt buộc)",
+      "placeholder": "Đã giải quyết, không phản hồi, trùng lặp…"
+    },
+    "log": {
+      "opened": "được mở bởi {user}",
+      "claimed": "được nhận bởi {user}",
+      "closed": "được đóng bởi {user}",
+      "reopened": "được mở lại bởi {user}",
+      "renamed": "được đổi tên bởi {user}",
+      "added": "thành viên được thêm bởi {user}",
+      "removed": "thành viên được xóa bởi {user}",
+      "deleted": "được xóa bởi {user}",
+      "opener": "Được mở bởi {user}"
+    }
+  },
+  "starboard": {
+    "description": "Đăng lại những tin nhắn hay nhất của máy chủ, do thành viên chọn bằng sao",
+    "setupDescription": "Thiết lập starboard: kênh, biểu tượng và số sao cần thiết",
+    "ignoreDescription": "Ngừng đếm sao trong một kênh",
+    "unignoreDescription": "Đếm sao trong một kênh trở lại",
+    "settingsDescription": "Hiển thị cài đặt của starboard",
+    "disableDescription": "Tắt starboard (cài đặt vẫn được giữ lại)",
+    "option": {
+      "channel": "Kênh để đăng lại các tin nhắn được gắn sao",
+      "emoji": "Biểu tượng được tính là sao (mặc định ⭐)",
+      "threshold": "Số sao cần có để lên bảng (mặc định 3)",
+      "selfStar": "Cho phép tác giả gắn sao tin nhắn của chính mình (mặc định: không)",
+      "nsfw": "Đăng lại tin nhắn giới hạn độ tuổi, chỉ vào bảng cũng giới hạn độ tuổi (mặc định: không)",
+      "removeBelow": "Gỡ bài khỏi bảng khi số sao xuống dưới ngưỡng (mặc định: có)",
+      "ignoreChannel": "Kênh mà sao trong đó sẽ không được tính",
+      "unignoreChannel": "Kênh mà sao trong đó sẽ được tính trở lại"
+    },
+    "badEmoji": "**{input}** không phải emoji mình dùng được. Hãy chọn một emoji chuẩn như ⭐, hoặc một emoji tùy chỉnh của máy chủ này.",
+    "setupDone": "Bảng sao đã bật: {threshold} {emoji} trên một tin nhắn sẽ đăng lại nó trong {channel}.",
+    "nsfwNeedsRestrictedBoard": "Tin nhắn từ các kênh giới hạn độ tuổi chỉ được đăng lại khi {channel} cũng được đặt giới hạn độ tuổi.",
+    "ignored": "Sao trong {channel} không còn được tính nữa.",
+    "unignored": "Sao trong {channel} được tính trở lại.",
+    "notSetUp": "Bảng sao chưa được thiết lập. Hãy chạy {command} để bắt đầu.",
+    "disabled": "Bảng sao đang tắt. Cài đặt vẫn được giữ lại: {command} sẽ bật lại nó.",
+    "jump": "Đi tới tin nhắn",
+    "card": {
+      "title": "Bảng sao",
+      "on": "Bật",
+      "off": "Tắt",
+      "channel": "Bảng: {channel}",
+      "noChannel": "Bảng: chưa đặt",
+      "threshold": "{threshold} {emoji} để đưa một tin nhắn lên bảng",
+      "selfStarOn": "Sao của chính tác giả được tính",
+      "selfStarOff": "Sao của chính tác giả không được tính",
+      "nsfwOn": "Tin nhắn từ kênh giới hạn độ tuổi được đăng lại, chỉ vào bảng cũng giới hạn độ tuổi",
+      "nsfwOff": "Tin nhắn từ kênh giới hạn độ tuổi không bao giờ được đăng lại",
+      "removeBelowOn": "Bài sẽ rời khỏi bảng khi số sao xuống dưới ngưỡng",
+      "removeBelowOff": "Bài sẽ ở lại bảng một khi đã lên đó",
+      "ignored": "Kênh bị bỏ qua: {channels}",
+      "ignoredNone": "Kênh bị bỏ qua: không có",
+      "footer": "Bypass chuyển tiếp tin nhắn có sao đúng như nguyên bản, nên bot không cần đọc nội dung người dùng viết."
+    }
+  },
+  "invites": {
+    "description": "Xem số lần link mời của thành viên đã được sử dụng",
+    "viewDescription": "Số lần lời mời của một thành viên đã được dùng, cùng mã mời của họ",
+    "topDescription": "Những thành viên có lời mời được dùng nhiều nhất trong máy chủ này",
+    "trackingDescription": "Bật hoặc tắt theo dõi lời mời (Quản lý máy chủ)",
+    "resetDescription": "Đặt lại số lượt mời của một thành viên hoặc của tất cả (Quản lý máy chủ)",
+    "option": {
+      "member": "Lời mời của ai cần xem (mặc định: bạn)",
+      "enabled": "Bật để bắt đầu đếm từ bây giờ, tắt để dừng (số đã đếm vẫn được giữ)",
+      "resetMember": "Số đếm của ai cần đặt lại (để trống để đặt lại cho tất cả)"
+    },
+    "honesty": "Đếm số lần link mời của mỗi thành viên đã được sử dụng. Bypass không thể thấy ai đã tham gia hay họ có ở lại hay không.",
+    "managersOnly": "Chỉ thành viên có quyền Quản lý máy chủ mới có thể thay đổi việc theo dõi lời mời.",
+    "needsManageServer": "Discord chỉ cho phép bot có quyền Quản lý máy chủ xem lời mời của máy chủ và số lần chúng được sử dụng.",
+    "listFailed": "Mình không thể liệt kê lời mời của máy chủ này. Hãy kiểm tra xem mình có quyền Quản lý máy chủ không rồi thử lại.",
+    "trackingOn": "Theo dõi lời mời đã bật. Mình đã thấy {count} lời mời; từ giờ mỗi lần chúng (và các lời mời mới) được dùng, sẽ được tính cho người đã tạo ra lời mời.",
+    "trackingAlreadyOn": "Theo dõi lời mời đã được bật từ trước.",
+    "trackingOff": "Theo dõi lời mời đã tắt. Số đếm cho tới giờ vẫn được giữ lại.",
+    "trackingOffHint": "Theo dõi lời mời đang tắt trong máy chủ này. Ban quản trị có thể bật nó bằng {command}.",
+    "resetOne": "Đã đặt lại số lượt mời của {user}.",
+    "resetAll": "Đã đặt lại số lượt mời của tất cả thành viên trong máy chủ này ({count} thành viên).",
+    "view": {
+      "title": "Lời mời của {user}",
+      "total": "Lời mời của họ đã được dùng **{uses}** lần · hạng #{rank}",
+      "none": "Chưa có lượt mời nào được đếm.",
+      "codes": "Mã mời của họ",
+      "codeUses": "đã dùng {uses}",
+      "expires": "hết hạn {time}"
+    },
+    "top": {
+      "title": "Những người mời nhiều nhất",
+      "empty": "Chưa có lượt mời nào được đếm. Ban quản trị có thể bật theo dõi bằng {command}."
+    },
+    "board": {
+      "name": "Lời mời",
+      "unit": "{value} lượt mời được dùng"
+    }
+  },
+  "rooms": {
+    "description": "Phòng thoại tạm thời của bạn: đổi tên, giới hạn, khóa, ẩn, cho phép, mời ra, chuyển quyền",
+    "nameDescription": "Đổi tên phòng của bạn (2 lần đổi mỗi 10 phút)",
+    "limitDescription": "Đặt số người tối đa trong phòng của bạn (0 = không giới hạn)",
+    "lockDescription": "Khóa phòng của bạn: chỉ bạn và các thành viên được cho phép mới vào được",
+    "unlockDescription": "Mở khóa phòng để bất kỳ ai cũng có thể vào",
+    "hideDescription": "Ẩn phòng của bạn với mọi người trừ bạn và các thành viên được cho phép",
+    "unhideDescription": "Hiện lại phòng của bạn",
+    "permitDescription": "Cho phép một thành viên thấy và vào phòng của bạn, kể cả khi phòng đang khóa hoặc ẩn",
+    "kickDescription": "Mời một thành viên ra khỏi phòng của bạn và chặn họ vào lại",
+    "transferDescription": "Chuyển phòng của bạn cho một người đang ở trong đó",
+    "claimDescription": "Nhận quyền sở hữu phòng bạn đang ở khi chủ phòng đã rời đi",
+    "setupDescription": "Thiết lập Tham gia để tạo: kênh thoại dùng để tạo phòng",
+    "disableDescription": "Tắt Tham gia để tạo (các phòng đang mở vẫn tồn tại cho đến khi trống)",
+    "option": {
+      "name": "Tên mới ({user} = tên của bạn)",
+      "limit": "Số người tối đa, 0 là không giới hạn",
+      "permitMember": "Ai được phép vào",
+      "kickMember": "Ai cần mời ra",
+      "transferMember": "Chủ phòng mới (phải đang ở trong phòng)",
+      "hub": "Kênh thoại mà thành viên tham gia để nhận phòng",
+      "category": "Phòng được đặt ở đâu (mặc định: danh mục của kênh chính)",
+      "template": "Tên phòng; {user} là tên của chủ phòng",
+      "defaultLimit": "Giới hạn người của phòng mới, 0 là không có"
+    },
+    "defaultName": "Phòng của {user}",
+    "fallbackName": "Phòng thoại",
+    "updateFailed": "Discord không chấp nhận thay đổi đó. Hãy thử lại sau ít phút.",
+    "notARoom": "Kênh thoại đó không phải là phòng tạm thời.",
+    "notInVoice": "Hãy vào phòng của bạn trước: /room hoạt động trên kênh thoại bạn đang ở.",
+    "notAMember": "Người đó không có trong máy chủ này.",
+    "ownerOnly": "Chỉ chủ phòng, {owner}, mới có thể làm điều đó.",
+    "locked": "Phòng đã khóa: chỉ bạn và các thành viên được cho phép mới vào được.",
+    "unlocked": "Phòng đã mở khóa: bất kỳ ai nhìn thấy phòng đều có thể vào.",
+    "hidden": "Phòng đã ẩn: chỉ bạn và các thành viên được cho phép mới thấy được.",
+    "shown": "Phòng đã hiện lại.",
+    "claim": {
+      "alreadyOwner": "Phòng này đã thuộc về bạn.",
+      "notInRoom": "Hãy vào phòng để nhận quyền sở hữu.",
+      "ownerPresent": "{owner} vẫn đang ở đây, nên phòng vẫn thuộc về họ.",
+      "done": "Phòng giờ là của bạn rồi."
+    },
+    "transfer": {
+      "self": "Phòng này vốn đã là của bạn rồi.",
+      "bot": "Bot không thể sở hữu phòng.",
+      "notInRoom": "{user} cần ở trong phòng để nhận quyền sở hữu.",
+      "done": "{user} giờ là chủ phòng. Bạn vẫn có thể tham gia."
+    },
+    "permit": {
+      "self": "Bạn là chủ phòng này nên luôn có thể tham gia.",
+      "done": "{user} giờ có thể thấy và tham gia phòng của bạn."
+    },
+    "kick": {
+      "self": "Bạn không thể tự đuổi mình khỏi phòng của mình.",
+      "me": "Mình luôn giữ cho phòng hoạt động, nên mình không thể tự đuổi mình.",
+      "done": "{user} đã bị đuổi khỏi phòng của bạn và không thể vào lại."
+    },
+    "name": {
+      "empty": "Tên đó sẽ trống sau khi bỏ các lượt nhắc tên. Hãy chọn tên khác nhé.",
+      "wait": "Discord chỉ cho đổi tên 2 lần mỗi 10 phút. Bạn có thể đổi tên phòng lại {time}.",
+      "done": "Đã đổi tên phòng thành {name}."
+    },
+    "limit": {
+      "done": "Phòng giờ chứa tối đa {limit} người.",
+      "none": "Phòng hiện không giới hạn số người."
+    },
+    "setup": {
+      "title": "Tham gia để tạo đang bật",
+      "hub": "Tham gia {hub} để có phòng thoại riêng. Phòng sẽ bị xóa khi mọi người rời đi.",
+      "category": "Phòng được tạo trong: {category}",
+      "noCategory": "không có danh mục",
+      "name": "Tên: {template}",
+      "limit": "Giới hạn người dùng: {limit}",
+      "noLimit": "Giới hạn người dùng: không có",
+      "footer": "Chủ phòng quản lý phòng bằng {command} và các lệnh /room khác, hoặc các nút trong khung chat của phòng.",
+      "needsManage": "Chỉ thành viên có quyền Quản lý kênh mới có thể thiết lập Tham gia để tạo."
+    },
+    "disabled": "Tham gia để tạo đã tắt. Các phòng đang mở sẽ tồn tại cho đến khi không còn ai.",
+    "notSetUp": "Tham gia để tạo chưa được thiết lập ở đây. Hãy bắt đầu với {command}.",
+    "card": {
+      "title": "{user}, phòng này là của bạn",
+      "help": "Khóa, ẩn hoặc cho người khác vào bằng các nút, hoặc dùng {command} và các lệnh /room khác.",
+      "footer": "Phòng sẽ bị xóa khi mọi người rời đi. Nếu bạn rời đi, ai đó trong phòng có thể nhận quyền sở hữu.",
+      "lock": "Khóa",
+      "unlock": "Mở khóa",
+      "hide": "Ẩn",
+      "show": "Hiện",
+      "claim": "Nhận quyền"
+    }
+  },
+  "characters": {
+    "notFound": "Mình không biết nhân vật đó ở đây. Xem tất cả bằng /character list.",
+    "gone": "Nhân vật đó không còn ở đây nữa. Xem ai đang có mặt bằng /character list.",
+    "builtin": {
+      "critic": "Nhà phê bình mê nhạc: đánh giá thẳng thắn và các bài ít người biết",
+      "hype": "DJ sôi động: năng lượng tiệc tùng và các bài hát để xếp hàng",
+      "lofi": "Bạn đồng hành lo-fi thư giãn cho việc học và những đêm khuya",
+      "trivia": "Người dẫn chương trình đố vui âm nhạc, ghi điểm cho bạn",
+      "songwriter": "Bạn đồng sáng tác: lời bài hát, vần điệu và hợp âm",
+      "roadie": "Roadie hay châm biếm với những câu chuyện lưu diễn và mẹo về thiết bị",
+      "theory": "Giáo viên lý thuyết âm nhạc thân thiện"
+    },
+    "talk": {
+      "description": "Trò chuyện với một nhân vật AI trong kênh này",
+      "characterOption": "Trò chuyện với ai (xem tất cả bằng /character list)",
+      "messageOption": "Bạn muốn nói gì",
+      "empty": "Hãy viết gì đó để nói nhé.",
+      "to": "gửi tới {name}",
+      "replyButton": "Trả lời",
+      "modalTitle": "Trò chuyện với {name}",
+      "modalLabel": "Tin nhắn của bạn",
+      "modalPlaceholder": "Nói gì đó với {name}…"
+    },
+    "character": {
+      "description": "Nhân vật AI: xem, tạo nhân vật riêng, hoặc xóa những gì họ nhớ về bạn",
+      "list": {
+        "description": "Mọi nhân vật bạn có thể trò chuyện trong máy chủ này"
+      },
+      "info": {
+        "description": "Nhân vật này là ai"
+      },
+      "create": {
+        "description": "Tạo một nhân vật cho máy chủ này (Quản lý máy chủ)"
+      },
+      "edit": {
+        "description": "Sửa một nhân vật của máy chủ này (Quản lý máy chủ)"
+      },
+      "delete": {
+        "description": "Xóa một nhân vật của máy chủ này (Quản lý máy chủ)"
+      },
+      "forget": {
+        "description": "Xóa những gì một nhân vật, hoặc tất cả, nhớ về bạn"
+      },
+      "characterOption": "Nhân vật",
+      "customOption": "Một nhân vật riêng của máy chủ này",
+      "forgetOption": "Nhân vật nên quên bạn (để trống để quên tất cả)"
+    },
+    "list": {
+      "title": "Nhân vật AI",
+      "intro": "Trò chuyện với bất kỳ ai trong số họ bằng {talk}. Họ nhớ vài tin nhắn gần nhất của bạn trong 30 ngày.",
+      "builtin": "Có sẵn",
+      "server": "Nhân vật của máy chủ này ({count} trên {limit})",
+      "noneYet": "Chưa có. Quản trị viên có thể tạo một nhân vật bằng {create}.",
+      "footer": "Xóa những gì họ nhớ về bạn bằng {forget}. Nhân vật là AI và có thể sai."
+    },
+    "info": {
+      "personality": "Tính cách",
+      "builtin": "Nhân vật có sẵn",
+      "custom": "Được tạo cho máy chủ này bởi {user}",
+      "talk": "Trò chuyện với {name}"
+    },
+    "form": {
+      "createTitle": "Nhân vật mới",
+      "editTitle": "Sửa {name}",
+      "name": {
+        "label": "Tên",
+        "description": "Từ 2 đến 32 ký tự. Không phải người thật.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Mô tả ngắn",
+        "description": "Một dòng hiển thị trong danh sách nhân vật.",
+        "placeholder": "Du hành vũ trụ phong cách glam-rock, yêu thích synth"
+      },
+      "persona": {
+        "label": "Tính cách",
+        "description": "Cách nói chuyện và những gì họ biết. Bot giữ nội dung phù hợp để làm việc.",
+        "placeholder": "Nói như một ngôi sao glam-rock thập niên 70 đến từ sao Hỏa, kịch tính và tử tế, gợi ý các album synth…"
+      },
+      "emoji": {
+        "label": "Emoji (không bắt buộc)",
+        "description": "Một emoji tiêu chuẩn: làm ảnh đại diện của nhân vật.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Màu sắc (không bắt buộc)",
+        "description": "Mã hex cho thẻ của nhân vật.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Nhân vật chưa được lưu:",
+        "name": {
+          "length": "Tên cần có từ 2 đến 32 ký tự.",
+          "characters": "Tên không được dùng các ký tự @ # : ` * _ ~ | < > hoặc \\.",
+          "reserved": "Tên đó đã được dành riêng: không được chứa Discord, Clyde, everyone, here, Bypass, system, admin hoặc moderator."
+        },
+        "emoji": {
+          "invalid": "Emoji phải là một emoji tiêu chuẩn, như 🎷 (emoji của máy chủ không thể là ảnh đại diện)."
+        },
+        "color": {
+          "invalid": "Màu phải là mã hex, như #1db954."
+        },
+        "description": {
+          "length": "Mô tả ngắn cần có từ 3 đến 100 ký tự."
+        },
+        "persona": {
+          "length": "Tính cách cần có từ 20 đến 1000 ký tự."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Nhân vật không thể là người thật. Hãy mô tả một nhân vật độc đáo (một thể loại hoặc phong cách cũng được).",
+      "sexual": "Nhân vật không thể mang tính tình dục hoặc khiêu dâm.",
+      "hate": "Nhân vật không thể hạ thấp con người vì con người của họ.",
+      "harassment": "Nhân vật không thể bị biến thành công cụ xúc phạm hoặc nhắm vào người khác.",
+      "dangerous": "Nhân vật không thể được điều khiển để giúp đỡ những việc nguy hiểm hoặc bất hợp pháp.",
+      "unavailable": "Hiện chưa thể kiểm tra nhân vật, nên nhân vật chưa được lưu. Vui lòng thử lại sau vài phút."
+    },
+    "manage": {
+      "needManageServer": "Chỉ thành viên có quyền Quản lý máy chủ mới có thể tạo, thay đổi hoặc xóa nhân vật.",
+      "builtinLocked": "Nhân vật có sẵn không thể thay đổi hoặc xóa. Hãy tự tạo nhân vật của bạn bằng /character create.",
+      "limit": "Máy chủ này đã đạt giới hạn {limit} nhân vật. Hãy xóa bớt một nhân vật để có chỗ trống.",
+      "taken": "Đã có một nhân vật tên {name}. Hãy chọn tên khác.",
+      "missing": "Nhân vật đó không còn ở đây nữa.",
+      "created": "{name} đã sẵn sàng. Hãy trò chuyện với nhân vật bằng /talk.",
+      "updated": "{name} đã được cập nhật.",
+      "deleteQuestion": "Xóa {name}?",
+      "deleteDetail": "Nhân vật sẽ quên mọi cuộc trò chuyện trong máy chủ này. Hành động này không thể hoàn tác.",
+      "deleteConfirm": "Xóa",
+      "deleteCancel": "Giữ lại",
+      "deleteCancelled": "Đã giữ lại. Chưa xóa gì cả.",
+      "deleted": "Đã xóa {name} cùng toàn bộ những gì nhân vật đã ghi nhớ."
+    },
+    "forget": {
+      "all": "Xong: các nhân vật trong máy chủ này không còn nhớ bạn nữa (đã xóa {count} cuộc trò chuyện).",
+      "one": "Xong: {name} không còn nhớ bạn nữa.",
+      "nothing": "{name} không nhớ gì về bạn cả."
+    },
+    "safety": {
+      "refused": "Mình không thể giúp việc đó. Nhân vật luôn giữ nội dung phù hợp nơi làm việc, và tuyệt đối không có nội dung tình dục liên quan đến trẻ vị thành niên.",
+      "imageRefused": "Mình không thể tạo ảnh đó. Ảnh luôn phải phù hợp nơi làm việc: không khỏa thân hay nội dung tình dục."
+    },
+    "quota": {
+      "what": {
+        "chat": "tin nhắn nhân vật AI",
+        "image": "ảnh AI"
+      },
+      "busy": "Mình vẫn đang xử lý yêu cầu trước của bạn. Vui lòng chờ, mỗi lần một yêu cầu.",
+      "slowdown": "Bạn gửi quá nhiều cùng lúc. Hãy đợi một phút rồi thử lại.",
+      "fleet": "Bypass đã tạo đủ số ảnh AI có thể trong hôm nay. Lượt mới sẽ có lại lúc 00:00 UTC.",
+      "member": "Bạn đã dùng hết {limit} {what} hôm nay. Lượt sẽ được đặt lại lúc 00:00 UTC.",
+      "server": "Máy chủ này đã dùng hết {limit} {what} hôm nay. Lượt sẽ được đặt lại lúc 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "Nhân vật AI chưa được thiết lập trên bot này.",
+      "busy": "AI đang bận lúc này. Hãy thử lại sau vài phút.",
+      "refused": "Nhân vật không thể trả lời điều đó. Hãy thử diễn đạt khác đi.",
+      "failed": "Đã có lỗi với AI. Vui lòng thử lại.",
+      "image": "Không thể tạo ảnh. Hãy thử mô tả khác, hoặc thử lại sau vài phút."
+    },
+    "imagine": {
+      "description": "Tạo bằng AI: một bức ảnh, hoặc ý tưởng bài hát kèm lời và hợp âm",
+      "image": {
+        "description": "Tạo ảnh từ mô tả"
+      },
+      "song": {
+        "description": "Viết ý tưởng bài hát: tiêu đề, lời và hợp âm (chỉ văn bản, không có âm thanh)"
+      },
+      "promptOption": "Mô tả bức ảnh",
+      "songPromptOption": "Bài hát nói về điều gì: một câu chuyện, một tâm trạng, một khoảnh khắc",
+      "genreOption": "Thể loại, như indie pop hoặc reggaeton",
+      "styleOption": "Phong cách nghệ thuật",
+      "sizeOption": "Hình dạng ảnh (mặc định: vuông)",
+      "styles": {
+        "album": "Bìa album",
+        "poster": "Áp phích buổi diễn",
+        "photo": "Ảnh chụp",
+        "illustration": "Tranh minh họa",
+        "anime": "Anime",
+        "pixel": "Pixel art",
+        "watercolor": "Màu nước",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Vuông",
+        "portrait": "Dọc",
+        "landscape": "Ngang"
+      },
+      "unconfigured": "Tạo ảnh chưa được thiết lập trên bot này.",
+      "madeWithAi": "Được tạo bằng AI"
+    },
+    "song": {
+      "label": "Ý tưởng bài hát · chỉ văn bản: lời và hợp âm, không có âm thanh"
+    }
+  },
+  "economy": {
+    "unavailable": "Hệ thống kinh tế hiện không khả dụng. Hãy thử lại sau một phút.",
+    "busy": "Có gì đó đã thay đổi khi mình đang xử lý. Hãy thử lại.",
+    "notYours": "Thẻ đó thuộc về người khác. Hãy mở thẻ của riêng bạn bằng {command}.",
+    "levelUp": "Đã lên cấp kinh tế {level}! Phần thưởng {coins}.",
+    "cmd": {
+      "daily": "Nhận xu hằng ngày; càng điểm danh liên tiếp càng nhận được nhiều",
+      "fish": "Thả câu: cá, đồ bỏ đi và sợi; cần câu tốt hơn sẽ câu được cá hiếm hơn",
+      "hunt": "Đi săn: thú rừng, gỗ và da; cung tốt hơn sẽ săn được thú hiếm hơn",
+      "mine": "Vung cuốc: quặng, đá quý và đá; cuốc tốt hơn sẽ đào được sâu hơn",
+      "craft": "Chế tạo cần câu, cung, cuốc và vật tư từ những thứ bạn thu thập được",
+      "quests": "Nhiệm vụ hằng ngày và hằng tuần, một số liên quan đến việc nghe nhạc cùng Bypass",
+      "blackjack": "Chơi một ván xì dách với nhà cái để kiếm xu",
+      "duel": "Thách một thành viên đấu xúc xắc để giành xu",
+      "rob": "Thử ăn trộm xu từ ví của một thành viên (két sắt thì an toàn)",
+      "roles": "Cửa hàng vai trò của máy chủ này: mua vai trò bằng xu",
+      "eco": "Hệ thống kinh tế của bạn: hồ sơ, vật phẩm, cửa hàng, chợ, mùa giải và két sắt"
+    },
+    "eco": {
+      "profile": "Hồ sơ kinh tế của bạn, hoặc của thành viên khác",
+      "inventory": "Vật phẩm, công cụ và đồ đã bắt được của bạn, hoặc của thành viên khác",
+      "collection": "Mọi loại cá, thú và quặng từng bắt được",
+      "use": "Dùng vật phẩm tiêu hao hoặc trang bị công cụ",
+      "sell": "Bán vật phẩm cho cửa hàng để lấy xu",
+      "shop": "Xem cửa hàng",
+      "buy": "Mua từ cửa hàng",
+      "market": "Xem các vật phẩm người chơi khác bán, trên mọi máy chủ",
+      "list": "Đăng vật phẩm lên chợ để bán",
+      "listings": "Các món đang bán trên chợ và giao dịch gần đây của bạn",
+      "season": "Mùa tháng này: hạng của bạn và phần thưởng",
+      "deposit": "Chuyển xu từ ví sang két của bạn, nơi không ai có thể cướp được",
+      "withdraw": "Rút xu từ két của bạn"
+    },
+    "option": {
+      "user": "Người muốn xem (mặc định: bạn)",
+      "useItem": "Vật phẩm tiêu hao hoặc công cụ",
+      "sellItem": "Vật phẩm muốn bán",
+      "sellAmount": "Số lượng (mặc định: tất cả)",
+      "buyItem": "Vật phẩm muốn mua",
+      "buyAmount": "Số lượng (mặc định: 1)",
+      "marketItem": "Chỉ hiển thị vật phẩm này",
+      "listItem": "Vật phẩm muốn bán",
+      "listQuantity": "Số lượng muốn bán",
+      "listPrice": "Giá cho mỗi món, tính bằng xu",
+      "depositAmount": "Số xu (mặc định: càng nhiều càng tốt)",
+      "withdrawAmount": "Số xu (mặc định: tất cả)",
+      "recipe": "Muốn chế tạo gì (để trống để xem sổ công thức)",
+      "craftAmount": "Số lần (mặc định: 1)",
+      "bet": "Số xu đặt cược",
+      "opponent": "Người muốn thách đấu",
+      "stake": "Số xu mỗi người chơi góp vào",
+      "victim": "Người muốn cướp",
+      "roleBuy": "Vai trò muốn mua",
+      "roleSell": "Vai trò muốn bán",
+      "rolePrice": "Giá của vai trò, tính bằng xu",
+      "roleRemove": "Vai trò muốn gỡ khỏi cửa hàng"
+    },
+    "nav": {
+      "profile": "Hồ sơ",
+      "inventory": "Kho đồ",
+      "collection": "Bộ sưu tập",
+      "quests": "Nhiệm vụ",
+      "season": "Mùa",
+      "recipes": "Công thức",
+      "shop": "Cửa hàng",
+      "daily": "Hằng ngày"
+    },
+    "rarity": {
+      "common": "Thường",
+      "uncommon": "Không thường",
+      "rare": "Hiếm",
+      "epic": "Sử thi",
+      "legendary": "Huyền thoại",
+      "mythic": "Thần thoại"
+    },
+    "item": {
+      "boot": "Chiếc giày cũ",
+      "tin_can": "Lon thiếc",
+      "minnow": "Cá măng nhỏ",
+      "sardine": "Cá mòi",
+      "trout": "Cá hồi suối",
+      "salmon": "Cá hồi",
+      "pufferfish": "Cá nóc",
+      "tuna": "Cá ngừ",
+      "octopus": "Bạch tuộc",
+      "swordfish": "Cá kiếm",
+      "shark": "Cá mập",
+      "golden_koi": "Cá chép vàng",
+      "squirrel": "Sóc",
+      "rabbit": "Thỏ",
+      "duck": "Vịt",
+      "boar": "Lợn rừng",
+      "deer": "Nai",
+      "fox": "Cáo",
+      "wolf": "Sói",
+      "bear": "Gấu",
+      "white_stag": "Hươu trắng",
+      "phoenix": "Phượng hoàng lửa",
+      "coal": "Than đá",
+      "copper_ore": "Quặng đồng",
+      "iron_ore": "Quặng sắt",
+      "silver_ore": "Quặng bạc",
+      "gold_ore": "Quặng vàng",
+      "amethyst": "Thạch anh tím",
+      "emerald": "Ngọc lục bảo",
+      "sapphire": "Ngọc bích xanh",
+      "diamond": "Kim cương",
+      "mythril": "Mithril",
+      "fiber": "Sợi xơ",
+      "wood": "Gỗ",
+      "leather": "Da thuộc",
+      "stone": "Đá",
+      "bait": "Mồi câu",
+      "luck_charm": "Bùa may mắn",
+      "energy_drink": "Nước tăng lực",
+      "repair_kit": "Bộ sửa chữa",
+      "chest": "Rương kho báu",
+      "rod_wood": "Cần câu gỗ",
+      "rod_copper": "Cần câu đồng",
+      "rod_iron": "Cần câu sắt",
+      "rod_gold": "Cần câu vàng",
+      "rod_mythril": "Cần câu mithril",
+      "bow_wood": "Cung gỗ",
+      "bow_copper": "Cung đồng",
+      "bow_iron": "Cung sắt",
+      "bow_gold": "Cung vàng",
+      "bow_mythril": "Cung Mythril",
+      "pickaxe_wood": "Cuốc gỗ",
+      "pickaxe_copper": "Cuốc đồng",
+      "pickaxe_iron": "Cuốc sắt",
+      "pickaxe_gold": "Cuốc vàng",
+      "pickaxe_mythril": "Cuốc Mythril"
+    },
+    "activity": {
+      "fish": {
+        "title": "Câu cá",
+        "again": "Câu tiếp",
+        "caught": "Bạn đã kéo lên {item}!",
+        "miss": "Có gì đó giật dây… rồi thoát mất.",
+        "cooldown": "Cần câu của bạn vẫn đang khô. Câu tiếp {time}."
+      },
+      "hunt": {
+        "title": "Săn bắn",
+        "again": "Săn tiếp",
+        "caught": "Bạn đã mang về {item}!",
+        "miss": "Bạn đã lần theo dấu vết một lúc, nhưng con mồi đã biến mất vào rừng.",
+        "cooldown": "Bạn vẫn đang thở lấy hơi. Săn tiếp {time}."
+      },
+      "mine": {
+        "title": "Khai khoáng",
+        "again": "Đào tiếp",
+        "caught": "Bạn đã đào được {item}!",
+        "miss": "Trong đường hầm này chỉ có bụi.",
+        "cooldown": "Tay bạn cần nghỉ một chút. Đào tiếp {time}."
+      },
+      "junk": "Bạn vớt lên {item}. Ít ra con sông cũng sạch hơn.",
+      "worth": "trị giá {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "Mục mới trong bộ sưu tập của bạn!",
+      "nextAt": "Sẵn sàng lại {time}",
+      "sell": "Bán với giá {coins}",
+      "luckLeft": "Lượt may mắn còn lại: {count}",
+      "baitLeft": "Mồi còn lại: {count}",
+      "noTool": "Không có công cụ: vật hiếm cần công cụ. Mua {tool} ở {shop} hoặc tự {craft} nhé.",
+      "broke": "{tool} của bạn đã hỏng! Lấy cái mới ở {shop} hoặc chế tạo bằng {craft}.",
+      "brokeReplaced": "{tool} của bạn đã hỏng! Bạn lấy {next} ra dùng."
+    },
+    "daily": {
+      "title": "Phần thưởng hằng ngày",
+      "got": "Bạn nhận được {coins}!",
+      "streak": "Chuỗi ngày: {streak} (cao nhất {best})",
+      "premium": "Đã bao gồm thưởng Premium: {coins}",
+      "chest": "Bảy ngày liên tiếp: một rương kho báu! Mở bằng {command}.",
+      "streakLost": "Bạn đã bỏ lỡ một ngày, nên chuỗi ngày của bạn bắt đầu lại.",
+      "next": "Phần thưởng hằng ngày tiếp theo {time}",
+      "claimed": "Bạn đã nhận phần thưởng hôm nay rồi. Phần tiếp theo mở vào {time}."
+    },
+    "profile": {
+      "title": "Kinh tế của {name}",
+      "level": "Cấp {level}",
+      "wallet": "Ví",
+      "vault": "Két",
+      "net": "Tổng tài sản",
+      "rank": "Giàu thứ #{rank} trong máy chủ này",
+      "streak": "Chuỗi ngày {streak} (cao nhất {best})",
+      "dailyReady": "phần thưởng hằng ngày đã sẵn sàng: {command}",
+      "dailyNext": "phần thưởng hằng ngày tiếp theo {time}",
+      "season": "Mùa: {tier} · {points} điểm",
+      "collection": "Bộ sưu tập: {found}/{total}",
+      "bot": "Bot không tham gia hệ thống kinh tế.",
+      "none": "{user} chưa chơi hệ thống kinh tế. Bắt đầu với {command}."
+    },
+    "inventory": {
+      "title": "Túi đồ của {name}",
+      "empty": "Chưa có gì ở đây. Thử {fish}, {hunt} hoặc {mine}.",
+      "sellBulk": "Bán cá & thú săn ({coins})",
+      "hint": "Dùng hoặc trang bị bằng {use} · bán bằng {sell}. Bán cá & thú săn sẽ giữ lại quặng, đá quý và các vật phẩm huyền thoại.",
+      "group": {
+        "consumables": "Vật phẩm tiêu hao",
+        "tools": "Công cụ dự phòng",
+        "fish": "Cá",
+        "hunt": "Thú săn",
+        "mine": "Quặng & đá quý",
+        "materials": "Nguyên liệu"
+      }
+    },
+    "collection": {
+      "title": "Bộ sưu tập của {name}",
+      "summary": "Đã tìm thấy {found} / {total}",
+      "unknown": "Chưa tìm thấy"
+    },
+    "vault": {
+      "title": "Két",
+      "safe": "Xu trong két không thể bị cướp. Lên cấp hoặc mua mở rộng trong cửa hàng để có thêm chỗ.",
+      "deposit": {
+        "done": "Bạn đã cất {coins} vào két.",
+        "empty": "Ví của bạn đang trống.",
+        "full": "Két của bạn đã đầy. Lên cấp hoặc mua mở rộng trong {command}."
+      },
+      "withdraw": {
+        "done": "Bạn đã lấy {coins} ra khỏi két.",
+        "empty": "Két của bạn đang trống.",
+        "full": "Két của bạn đang trống."
+      }
+    },
+    "shop": {
+      "title": "Cửa hàng",
+      "vault": "Mở rộng két",
+      "vaultInfo": "Thêm chỗ cho {coins} xu trong két. Mỗi lần mở rộng đều đắt hơn.",
+      "toolInfo": "{emoji} Công cụ bậc 1, {uses} lần sử dụng. Công cụ tốt hơn cần chế tạo.",
+      "footer": "Mua bằng {buy} hoặc menu · bán bằng {sell} · vật phẩm của người chơi ở {market}. Xu không có giá trị tiền mặt và không thể mua.",
+      "pick": "Mua một món…",
+      "price": "{coins} xu",
+      "bought": "Bạn đã mua {item} với giá {coins}.",
+      "vaultNow": "Két của bạn hiện chứa {coins}.",
+      "funds": "Món này có giá {coins}; trong ví bạn chỉ có {wallet}.",
+      "quantity": "Bạn có thể mua từ 1 đến 50 món mỗi lần.",
+      "unknown": "Cửa hàng không bán món đó. Xem {command}."
+    },
+    "sell": {
+      "title": "Đã bán",
+      "done": "Bạn đã bán {item} với giá {coins}.",
+      "lots": "{count} lần câu/săn",
+      "nothing": "Không có cá hay thú săn để bán (quặng, đá quý và vật phẩm huyền thoại sẽ được giữ lại).",
+      "unsellable": "Cửa hàng không mua món đó.",
+      "notOwned": "Bạn không có {item} nào.",
+      "allCatches": "Mọi thứ mình câu được",
+      "allChoice": "Tất cả cá & thú săn (+{coins} xu)"
+    },
+    "use": {
+      "title": "Đã dùng",
+      "luck": "May mắn đang đứng về phía bạn: {count} lượt may mắn cho câu cá, săn bắn và đào mỏ.",
+      "bait": "Mồi đã gắn vào lưỡi: {count} mồi để câu cá.",
+      "energy": "Bạn cảm thấy sẵn sàng cho mọi thứ: đã xóa thời gian chờ {activities}.",
+      "repair": "{tool} của bạn đã như mới ({uses} lần dùng).",
+      "chest": "Rương chứa {coins} và {items}!",
+      "equip": "Bạn đã trang bị {tool}.",
+      "stored": "{tool} của bạn đã quay lại kho đồ.",
+      "recycled": "{tool} đã hỏng của bạn đã được tái chế.",
+      "info": {
+        "luck": "10 lượt tỉ lệ tốt hơn cho mọi hoạt động thu thập.",
+        "bait": "5 lần thả câu với tỉ lệ tốt hơn khi câu cá.",
+        "energy": "Xóa thời gian chờ của câu cá, săn bắn và đào mỏ.",
+        "repair": "Phục hồi công cụ bị mòn nhất về trạng thái đầy đủ.",
+        "chest": "Mở ra cá, thú săn và xu.",
+        "none": "Không thể sử dụng."
+      },
+      "refused": {
+        "notOwned": "Bạn không có {item} nào.",
+        "notUsable": "{item} không thể sử dụng. Hãy bán nó, đăng lên chợ hoặc dùng để chế tạo.",
+        "noCooldown": "Chưa cần hồi lại: câu cá, săn bắn và đào mỏ đều đã sẵn sàng.",
+        "noTool": "Không có công cụ nào đang trang bị cần sửa."
+      }
+    },
+    "craft": {
+      "title": "Chế tạo",
+      "intro": "Thu thập nguyên liệu bằng /fish, /hunt và /mine, sau đó chế tạo bằng {command}. ✅ = bạn có thể làm ngay bây giờ.",
+      "group": {
+        "fish": "Cần câu",
+        "hunt": "Cung tên",
+        "mine": "Cuốc chim",
+        "supplies": "Vật tư"
+      },
+      "pick": "Chế tạo một món…",
+      "costs": "Tốn {coins} xu",
+      "done": "Bạn đã chế tạo {item}!",
+      "paid": "Phí chế tạo: {coins}",
+      "equipped": "{item} của bạn đã được trang bị.",
+      "missing": "Bạn vẫn cần: {items}",
+      "funds": "Phí chế tạo là {coins}.",
+      "times": "Bạn có thể chế tạo từ 1 đến {max} món mỗi lần.",
+      "unknown": "Không có công thức cho món đó. Xem {command}."
+    },
+    "quests": {
+      "title": "Nhiệm vụ",
+      "daily": "Hằng ngày",
+      "weekly": "Hằng tuần",
+      "resets": "nhiệm vụ mới {time}",
+      "allDone": "Hoàn thành cả ba nhiệm vụ trong một nhóm để nhận rương kho báu thưởng.",
+      "premium": "Premium: phần thưởng nhiệm vụ +25%.",
+      "claim": "Nhận thưởng ({coins})",
+      "nothing": "Chưa có gì để nhận",
+      "claimed": "Đã nhận {coins} và {xp} XP.",
+      "chests": "Thưởng: {count} rương kho báu! Mở bằng {command}.",
+      "metric": {
+        "fish": "Câu cá {target} lần",
+        "hunt": "Săn bắn {target} lần",
+        "mine": "Đào mỏ {target} lần",
+        "craft": "Chế tạo {target} lần",
+        "sell": "Bán {target} món cho cửa hàng",
+        "earn": "Kiếm {target} xu",
+        "listen": "Nghe nhạc với Bypass trong {target} phút",
+        "request": "Yêu cầu {target} bài hát được phát",
+        "blackjack": "Chơi {target} ván xì dách",
+        "duel": "Đấu xúc xắc {target} trận"
+      }
+    },
+    "season": {
+      "title": "Mùa {season}",
+      "ends": "Kết thúc {time}",
+      "standing": "Bạn: {tier} · {points} điểm",
+      "toNext": "Còn {points} điểm để đạt {tier}",
+      "top": "Đã đạt hạng cao nhất. Huyền thoại!",
+      "rank": "Hạng #{rank} trong máy chủ này mùa này",
+      "unranked": "Chưa xếp hạng",
+      "how": "Điểm = xu kiếm được từ chơi: {daily}, {quests}, {sell} và khi lên cấp. Giao dịch, đấu, cướp và xì dách không được tính. Phần thưởng sẽ được gửi khi mùa kết thúc.",
+      "last": "Mùa trước ({season}): {tier}, {points} điểm",
+      "ended": "Mùa {season} đã kết thúc: bạn đạt {tier} và nhận {coins} cùng {chests} rương kho báu.",
+      "endedNoTier": "Mùa {season} đã kết thúc với {points} điểm. Hãy đạt Đồng lần sau để nhận thưởng!",
+      "tier": {
+        "bronze": "Đồng",
+        "silver": "Bạc",
+        "gold": "Vàng",
+        "platinum": "Bạch kim",
+        "diamond": "Kim cương",
+        "legend": "Huyền thoại"
+      }
+    },
+    "blackjack": {
+      "title": "Xì dách",
+      "dealer": "Nhà cái",
+      "you": "Bạn",
+      "soft": "mềm {total}",
+      "bet": "Cược {coins}",
+      "doubled": "đã nhân đôi",
+      "hit": "Rút thêm",
+      "stand": "Dừng",
+      "double": "Nhân đôi (+{coins})",
+      "again": "Chia lại ({coins})",
+      "idle": "Ván bài không hoạt động sẽ tự dừng sau {time}.",
+      "won": "Bạn thắng {coins}.",
+      "lost": "Bạn thua {coins}.",
+      "pushBack": "Tiền cược được hoàn lại.",
+      "void": "Ván bài này đã bị hủy; không có xu nào được chuyển.",
+      "outcome": {
+        "blackjack": "Xì dách!",
+        "win": "Bạn thắng!",
+        "push": "Hòa.",
+        "lose": "Nhà cái thắng.",
+        "bust": "Quắc!",
+        "dealerBlackjack": "Nhà cái có xì dách."
+      },
+      "low": "Mức cược tối thiểu là {coins}.",
+      "high": "Mức cược tối đa là {coins}.",
+      "funds": "Ví của bạn không đủ tiền ({wallet}). Rút xu bằng {command}.",
+      "active": "Hãy hoàn thành ván bài đang mở trước:",
+      "gone": "Ván bài đó không còn nữa.",
+      "notYours": "Đây là ván bài của người khác. Hãy chia bài của bạn bằng {command}.",
+      "doubleFunds": "Nhân đôi cược cần thêm {coins} trong ví của bạn."
+    },
+    "duel": {
+      "title": "Đấu xúc xắc",
+      "challenge": "{user}, bạn có nhận không? Cả hai tung hai xúc xắc; tổng điểm cao hơn sẽ lấy tiền cược.",
+      "stakes": "Mỗi người cược {stake} · người thắng nhận {prize} (phí nhà cái {fee})",
+      "expires": "Lời thách đấu hết hạn {time}.",
+      "accept": "Chấp nhận",
+      "decline": "Từ chối",
+      "cancel": "Hủy",
+      "winner": "{user} thắng {coins}!",
+      "ties": "{count} lần hòa, tung lại.",
+      "closed": {
+        "declined": "Lời thách đấu đã bị từ chối. Tiền cược {coins} đã được hoàn lại.",
+        "cancelled": "Lời thách đấu đã bị hủy. Tiền cược {coins} đã được hoàn lại.",
+        "expired": "Không ai trả lời kịp thời. Tiền cược {coins} đã được hoàn lại.",
+        "failed": "Không thể bắt đầu lời thách đấu."
+      },
+      "self": "Bạn không thể tự đấu với chính mình.",
+      "bot": "Bot không tham gia đấu.",
+      "low": "Mức cược tối thiểu là {coins}.",
+      "high": "Mức cược tối đa là {coins}.",
+      "funds": "Ví của bạn không đủ tiền ({wallet}). Rút xu bằng {command}.",
+      "acceptFunds": "Bạn cần {coins} trong ví để chấp nhận (bạn có {wallet}).",
+      "gone": "Trận đấu đó không còn nữa.",
+      "notTarget": "Chỉ thành viên được thách đấu mới có thể trả lời.",
+      "notChallenger": "Chỉ người thách đấu mới có thể hủy."
+    },
+    "rob": {
+      "title": "Cướp",
+      "success": "Bạn đã cướp {coins} từ {user}!",
+      "caught": "{user} đã bắt được bạn! Bạn phải nộp phạt {coins}.",
+      "odds": "Cơ hội của bạn là {chance}%",
+      "next": "lần thử tiếp theo {time}",
+      "vaultTip": "Giữ xu của bạn an toàn bằng {command}.",
+      "cooldown": "Bạn đang lẩn trốn. Hãy cướp lại {time}.",
+      "targetShield": "{user} vừa bị cướp gần đây và đang cảnh giác đến {time}.",
+      "robberPoor": "Bạn cần ít nhất {coins} trong ví để trả tiền phạt nếu bị bắt.",
+      "targetPoor": "{user} có ít hơn {coins} trong ví. Không đáng để cướp.",
+      "self": "Bạn không thể tự cướp chính mình.",
+      "bot": "Bạn chỉ có thể cướp thành viên trong máy chủ này, và không bao giờ cướp bot.",
+      "robberNew": "Người chơi mới có thể cướp sau ngày đầu tiên. Hãy kiếm xu bằng {command} trước.",
+      "targetNew": "{user} mới tham gia nền kinh tế và được bảo vệ trong hai ngày đầu.",
+      "gotAway": "{user} đã trốn thoát vào phút chót. Hãy thử lại sau nhé."
+    },
+    "market": {
+      "title": "Chợ",
+      "each": "{coins} mỗi cái",
+      "by": "bởi {user} · kết thúc {time}",
+      "empty": "Chưa có gì được bán ở đây. Hãy bán đồ của bạn bằng {command}.",
+      "footer": "Chợ toàn cầu: mọi máy chủ. Đăng bán bằng {list} (phí đăng {fee}%) · {mine} · thuế bán {tax}%.",
+      "buy": "#{n} · {coins}",
+      "prev": "Trước",
+      "next": "Tiếp",
+      "mineTitle": "Các món bạn đăng bán",
+      "openCount": "Đang bán: {count}/{max}",
+      "noneOpen": "Chưa có món nào đang bán. Đăng bán bằng {command}.",
+      "recentSales": "Giao dịch gần đây",
+      "cancel": "Hủy #{n}",
+      "listedTitle": "Đã đăng bán",
+      "listed": "{item} đang được rao bán với giá {coins}.",
+      "listedFees": "Đã trả phí đăng: {fee} · bạn nhận {proceeds} khi bán được · kết thúc {time}",
+      "boughtTitle": "Đã mua",
+      "bought": "Bạn đã mua {item} với giá {coins} từ {user}.",
+      "funds": "Món này có giá {coins}; ví bạn có {wallet}.",
+      "gone": "Ai đó đã nhanh tay hơn, hoặc món này đã hết hạn bán.",
+      "own": "Đây là món bạn đăng bán. Hãy hủy trong danh sách của bạn.",
+      "cannotCancel": "Món này không thể hủy được nữa.",
+      "cancelled": "Đã hủy đăng bán: {item} của bạn đã được trả lại. Phí đăng không được hoàn.",
+      "refused": {
+        "unknownItem": "Đó không phải là vật phẩm.",
+        "notTradable": "{item} không thể giao dịch.",
+        "quantity": "Đăng bán từ 1 đến 1.000 cái mỗi lần.",
+        "notEnoughItems": "Bạn không có nhiều {item} đến vậy.",
+        "priceLow": "Giá quá thấp: {item} phải bán ít nhất {min} mỗi cái.",
+        "priceHigh": "Giá quá cao: {item} chỉ được bán tối đa {max} mỗi cái.",
+        "fee": "Bạn cần có xu trong ví để trả phí đăng bán.",
+        "tooMany": "Bạn đã có {limit} món đang bán. Hãy hủy một món hoặc chờ có người mua.",
+        "busy": "Có điều gì đó vừa thay đổi khi đăng bán. Hãy thử lại."
+      }
+    },
+    "roles": {
+      "title": "Cửa hàng vai trò",
+      "shopTitle": "Cửa hàng vai trò của {server}",
+      "cmd": {
+        "list": "Xem các vai trò máy chủ này bán bằng xu",
+        "buy": "Mua một vai trò từ cửa hàng của máy chủ này",
+        "add": "Đưa một vai trò lên bán (Quản lý vai trò)",
+        "remove": "Gỡ một vai trò khỏi cửa hàng (Quản lý vai trò)"
+      },
+      "pick": "Mua một vai trò…",
+      "hint": "Mua bằng {command} hoặc menu. Xu đã chi cho vai trò sẽ không được hoàn lại.",
+      "empty": "Cửa hàng vai trò của máy chủ này đang trống. Quản trị viên có thể thêm vai trò bằng {command}.",
+      "staffOnly": "Chỉ thành viên có quyền Quản lý vai trò mới có thể thay đổi cửa hàng vai trò.",
+      "price": "Giá phải nằm trong khoảng từ 1 đến {max}.",
+      "full": "Cửa hàng vai trò chỉ chứa tối đa {max} vai trò.",
+      "added": "{role} giờ đã được bán với giá {coins}.",
+      "updated": "{role} giờ có giá {coins}.",
+      "removed": "{role} đã được gỡ khỏi cửa hàng.",
+      "notListed": "{role} không được bán ở đây.",
+      "gone": "Vai trò đó không còn tồn tại nữa.",
+      "owned": "Bạn đã có {role} rồi.",
+      "funds": "Vai trò đó có giá {coins}; trong ví bạn đang có {wallet}.",
+      "bought": "Bạn đã mua {role} với giá {coins}!",
+      "addFailed": "Mình không thể trao {role} cho bạn, nên số xu của bạn đã được hoàn lại. Quản trị viên nên kiểm tra quyền của mình.",
+      "auditReason": "Mua trong cửa hàng vai trò",
+      "problem": {
+        "everyone": "@everyone không thể được bán.",
+        "managed": "{role} do một tích hợp quản lý và không thể trao được.",
+        "botPermission": "Mình cần quyền Quản lý vai trò để trao vai trò.",
+        "hierarchy": "Vai trò cao nhất của mình phải nằm trên {role} thì mình mới trao được. Hãy kéo vai trò của mình lên cao hơn trong Cài đặt máy chủ → Vai trò."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Giàu nhất",
+        "unit": "{value} xu"
+      },
+      "season": {
+        "name": "Điểm mùa",
+        "unit": "{value} điểm"
+      }
+    }
+  },
+  "dj": {
+    "description": "Chế độ chỉ DJ, vai trò DJ và DJ: ai được điều khiển nhạc",
+    "status": {
+      "description": "Xem chế độ chỉ DJ có đang bật không và những ai là DJ"
+    },
+    "mode": {
+      "description": "Bật hoặc tắt chế độ chỉ DJ cho bỏ qua, dừng, chỉnh hàng đợi, âm lượng và hiệu ứng",
+      "optionEnabled": "Bật: chỉ DJ điều khiển nhạc. Tắt: mọi người đều điều khiển được"
+    },
+    "give": {
+      "description": "Chọn một thành viên làm DJ",
+      "optionMember": "Thành viên sẽ trở thành DJ"
+    },
+    "take": {
+      "description": "Gỡ tư cách DJ của một thành viên (vai trò DJ của họ vẫn có hiệu lực)",
+      "optionMember": "Thành viên sẽ không còn là DJ"
+    },
+    "role": {
+      "description": "Thêm hoặc gỡ một vai trò DJ, hoặc liệt kê các vai trò DJ",
+      "optionAdd": "Một vai trò mà thành viên của nó sẽ trở thành DJ",
+      "optionRemove": "Một vai trò DJ cần gỡ"
+    },
+    "state": {
+      "on": "bật: chỉ DJ điều khiển nhạc",
+      "off": "tắt: mọi người đều điều khiển nhạc",
+      "mixed": "tùy chỉnh: một số thao tác chỉ dành cho DJ (cài đặt trên bảng điều khiển)"
+    },
+    "statusTitle": "DJ trên máy chủ này",
+    "modeLabel": "Chế độ chỉ DJ",
+    "rolesLabel": "Vai trò DJ",
+    "usersLabel": "DJ",
+    "none": "không có",
+    "more": "và {count} người khác",
+    "adminsAlways": "Quản trị viên máy chủ luôn được tính là DJ.",
+    "alsoAllowed": "Dù không phải DJ, thành viên vẫn có thể: {ways}.",
+    "wayRequester": "bỏ qua hoặc xóa các bài do chính họ thêm vào",
+    "wayAlone": "điều khiển nhạc khi họ ở một mình với Bypass",
+    "wayVote": "bỏ phiếu để bỏ qua ({percentage}% người nghe)",
+    "youAreDj": "Bạn có thể điều khiển nhạc ở đây.",
+    "youAreNotDj": "Bạn không phải DJ ở đây.",
+    "howTo": "Quản trị viên máy chủ: {mode} để bật hoặc tắt chế độ chỉ DJ, {give} để chọn ai đó làm DJ.",
+    "modeOn": "Chế độ chỉ DJ đang **bật**: bỏ qua, dừng, chỉnh hàng đợi, âm lượng, tua, lặp, trộn và hiệu ứng hiện cần DJ. Việc thêm bài vẫn mở cho mọi người.",
+    "modeOff": "Chế độ chỉ DJ đang **tắt**: mọi người đều có thể điều khiển nhạc.",
+    "noDjsYet": "Chưa có DJ nào. Hãy dùng {give} hoặc {role}; trong lúc này quản trị viên máy chủ được tính là DJ.",
+    "given": "{user} giờ đã là DJ.",
+    "taken": "{user} không còn là DJ theo tên nữa.",
+    "roleAdded": "{role} giờ đã là vai trò DJ.",
+    "roleRemoved": "{role} không còn là vai trò DJ nữa.",
+    "already": "Không có gì để thay đổi: trạng thái đó đã được áp dụng rồi.",
+    "notDj": "Không có gì để thay đổi: họ không phải DJ.",
+    "full": "Máy chủ này đã đạt số lượng DJ hoặc vai trò DJ tối đa mà Bypass có thể lưu. Hãy gỡ bớt một cái trước.",
+    "notBots": "Bot không thể là DJ.",
+    "saveFailed": "Không thể lưu thay đổi đó. Vui lòng thử lại sau ít phút.",
+    "logModeOn": "đã bật chế độ chỉ DJ",
+    "logModeOff": "đã tắt chế độ chỉ DJ"
   }
 }

@@ -108,7 +108,6 @@
     "songAccessErr": "Video is age restricted, private or unavailable",
     "errorNoResults": "{url} için sonuç bulunamadı",
     "errorInvalidURL": "Geçersiz URL, arama yapmayı ya da bir youtube linki dene",
-    "optionSong": "Şarkı adı veya linki (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Mevcut şarkıdan hemen sonra çal",
     "optionSource": "İsim yazdığında nerede aranacağı",
     "addedTitle": "Sıraya eklendi",
@@ -133,15 +132,29 @@
     "contextName": "Ses kanalında çal",
     "contextNextName": "Sıradaki olarak çal",
     "contextNoQuery": "Bu mesajda çalabileceğim bir link, ses dosyası veya metin yok.",
-    "description": "YouTube, Spotify, SoundCloud, Apple Music veya Deezer'dan şarkı ya da çalma listesi çal",
     "joinToPlay": "Henüz bir ses kanalında değilsin. Önümüzdeki {minutes} dakika içinde birine katıl, ben de çalmaya başlayayım.",
-    "noResultsWordsHint": "Sanatçı adını ve şarkı adını birlikte deneyin ya da bir YouTube, Spotify, SoundCloud, Apple Music veya Deezer bağlantısı yapıştırın.",
-    "noResultsLinkHint": "Bu bağlantı özel, kaldırılmış olabilir ya da Bypass'ın oynatamadığı bir siteden geliyor olabilir. YouTube, Spotify, SoundCloud, Apple Music ve Deezer bağlantıları çalışır; ya da sanatçı adını ve şarkı adını yazın.",
     "cantJoinHint": "Çözmek için: ses kanalının ayarlarını aç → İzinler, Bypass'ı (veya rolünü) ekle ve Kanalı Görüntüle, Bağlan ve Konuş iznlerini ver. Ya da başka bir ses kanalına katıl ve tekrar dene.",
     "queueFullRaise": "Yöneticiler {command} ile limiti artırabilir (en fazla {max} şarkıya kadar).",
     "queueFullFounder": "Founder'lar kuyruğu {max} şarkıya kadar doldurabilir.",
     "queueFullPartial": "{total} şarkıdan {added} tanesi eklendi: kuyruk dolu ({max} şarkı).",
-    "queueFullPartialRest": "{added} şarkı eklendi; geri kalanı sığmadı: kuyruk dolu ({max} şarkı)."
+    "queueFullPartialRest": "{added} şarkı eklendi; geri kalanı sığmadı: kuyruk dolu ({max} şarkı).",
+    "description": "YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch… üzerinden bir şarkı, çalma listesi veya canlı yayın çal",
+    "optionSong": "Şarkı adı veya bağlantı (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radyo yayını…)",
+    "noResultsWordsHint": "Sanatçı ve şarkı adını birlikte dene ya da YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal veya Bandcamp bağlantısı yapıştır.",
+    "noResultsLinkHint": "Bu bağlantı özel, kaldırılmış olabilir ya da Bypass'ın oynatamadığı bir siteden geliyor olabilir. YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch ve Mixcloud bağlantıları çalışır; ayrıca doğrudan ses dosyası, radyo yayını ve M3U veya PLS çalma listesi bağlantıları da çalışır. Ya da sanatçı ve şarkı adını yaz.",
+    "unknownLength": "Bu parçanın süresi belirtilmemiş, bu yüzden sunucunun süre sınırı ({max}) ile kontrol edilemiyor. Bir sunucu yöneticisi sınırı yükseltebilir veya kaldırabilir.",
+    "linkRefused": {
+      "offline": "Bu {site} kanalı şu anda yayında değil. Yayın açıldığında tekrar dene ya da videolarından birini çal.",
+      "protected": "Bu {site} videosu DRM korumalı, bu yüzden çalınamaz.",
+      "signIn": "Bu {site} bağlantısı oturum açılmış bir hesap gerektiriyor (özel, yalnızca üyelere veya abonelere özel), bu yüzden Bypass onu çalamaz.",
+      "blocked": "{site} bu bağlantı için gelen isteği reddetti. Birkaç dakika sonra tekrar dene.",
+      "unavailable": "Bu {site} bağlantısında Bypass'ın çalabileceği bir şey yok: özel, kaldırılmış olabilir ya da bir kayıt olmayabilir.",
+      "notAudio": "Bu bağlantı bir web sayfası, ses değil. Bir şarkı bağlantısı (YouTube, Spotify, SoundCloud, Bandcamp…) ya da doğrudan bir ses dosyası veya radyo yayını bağlantısı yapıştır.",
+      "hls": "Bu bağlantı Bypass'ın çalamayacağı bir HLS video yayın listesi. Doğrudan ses yayını bağlantısını ya da sayfanın kendi bağlantısını yapıştır.",
+      "unreachable": "Bu bağlantı yanıt vermedi. Bir tarayıcıda açılıp açılmadığını kontrol edip tekrar dene.",
+      "empty": "Bu çalma listesi dosyasında hiçbir ses listelenmemiş.",
+      "tidalMix": "Tidal mixleri her dinleyici için özel hazırlanır ve Tidal hesabı olmadan okunamaz. Bunun yerine bir Tidal parça, albüm, çalma listesi veya sanatçı bağlantısı yapıştır."
+    }
   },
   "playlist": {
     "description": "Youtubeden bir çalma listesi oynat",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Çalan şarkıyı atla",
     "errorNotQueue": "Sırada başka şarkı olmadığından atlayamıyorum.",
-    "result": "<@{author}> ⏭ şarkıyı geçti"
+    "result": "<@{author}> ⏭ şarkıyı geçti",
+    "optionForce": "DJ'ler ve yöneticiler: oylama olmadan hemen atla, döngüde olan şarkı bile olsa",
+    "forceNeedsDj": "Yalnızca DJ'ler ve sunucu yöneticileri zorla atlayabilir. Oylamak için force seçeneği olmadan /skip kullan.",
+    "forced": "<@{author}> ⏭ şarkıyı zorla atladı",
+    "loopOff": "Şarkı döngüdeydi, bu yüzden döngü artık kapalı."
   },
   "skipto": {
     "description": "Seçili liste numarasına atla",
@@ -366,8 +383,8 @@
   "Invite": "Davet Et",
   "about": {
     "description": "Bot hakkında bilgi göster",
-    "embedDescription": "Yüksek kaliteli ses oynatmaya sahip güçlü bir Discord müzik botu",
-    "footer": "Botu kullandığın için teşekkürler!"
+    "footer": "Botu kullandığın için teşekkürler!",
+    "embedDescription": "İsteğe bağlı moderasyon, ekonomi, biletler, oyunlar ve daha fazlasıyla bir hi-fi Discord müzik botu"
   },
   "support": {
     "description": "Destek sunucusu bağlantısını al",
@@ -555,15 +572,15 @@
     "gone": "Bu koleksiyon artık mevcut değil.",
     "notYours": "Bu menü başkasına ait. Kendi koleksiyonlarını görmek için /collections list kullan.",
     "import": {
-      "description": "Spotify, YouTube, Deezer veya Apple Music'ten çalma listesi içe aktar",
-      "urlOption": "Çalma listesi bağlantısı (Spotify, YouTube, Deezer, Apple Music albümü)",
       "nameOption": "Yeni koleksiyonun adı (varsayılan: çalma listesinin başlığı)",
-      "invalidUrl": "Bu bir bağlantıya benzemiyor. Spotify, YouTube, Deezer'dan bir çalma listesi veya Apple Music albüm URL'si yapıştır.",
-      "failed": "Bu çalma listesini okuyamadım. Herkese açık olduğundan ve bağlantının Spotify, YouTube, Deezer veya bir Apple Music albümünden olduğundan emin ol.",
       "exists": "Zaten **{name}** adında bir koleksiyonun var. `name` seçeneğiyle başka bir ad seç.",
       "success": "📥 {source} kaynağından **{count}** parça **{name}** koleksiyonuna aktarıldı.",
       "skipped": "{count} atlandı (koleksiyon başına {max} parça sınırının üstünde veya çalınamıyor).",
-      "spotifyCap": "Spotify, bir çalma listesi bağlantısının yalnızca ilk 100 şarkısını paylaşır."
+      "spotifyCap": "Spotify, bir çalma listesi bağlantısının yalnızca ilk 100 şarkısını paylaşır.",
+      "description": "Spotify, YouTube, Deezer, Tidal, Bandcamp veya bir Apple Music albümünden çalma listesi içe aktar",
+      "urlOption": "Çalma listesi bağlantısı (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, Apple Music albümü…)",
+      "invalidUrl": "Bu bir bağlantıya benzemiyor. Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp veya bir Apple Music albümünden bir çalma listesi URL'si yapıştır.",
+      "failed": "Bu çalma listesini okuyamadım. Listenin herkese açık olduğundan ve bağlantının Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp veya bir Apple Music albümünden geldiğinden emin ol."
     },
     "limitFounder": "Founder'lar en fazla {max} koleksiyon kaydedebilir."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "Hangi müzik kaynakları destekleniyor?",
-      "answer": "YouTube, Spotify, SoundCloud ve doğrudan URL'ler destekleniyor."
+      "answer": "YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (canlı kanallar, videolar ve klipler) ve Mixcloud bağlantıları, internet radyo istasyonları (/station), podcast'ler (/podcast), ayrıca doğrudan ses dosyası, radyo yayını ve M3U veya PLS çalma listesi bağlantıları."
     },
     "q5": {
       "question": "Bir şarkıyı nasıl geçerim?",
@@ -616,7 +633,11 @@
       "question": "7/24 modunu nasıl açarım?",
       "answer": "7/24 modu bir premium özelliktir. Daha fazla bilgi için `/premium` kullan."
     },
-    "footer": "Daha fazla yardım mı lazım? /support ile destek sunucumuza katıl"
+    "footer": "Daha fazla yardım mı lazım? /support ile destek sunucumuza katıl",
+    "modules": {
+      "question": "Bypass müzikten daha fazlasını yapabiliyor mu?",
+      "answer": "Evet, istersen. İsteğe bağlı modüller moderasyon, ekonomi, rütbeler ve liderlik tabloları, biletler, çekilişler, yıldız panosu, davet sayıları, geçici ses odaları, yapay zeka karakterleri ve müzik oyunları (`/game`) ekler. Yöneticiler her birini `/settings modules` ile ya da panelden kapatabilir veya açabilir."
+    }
   },
   "next": {
     "description": "Sıradaki parçaya geç",
@@ -998,7 +1019,40 @@
       "title": "Şarkıyı Tahmin Et",
       "description": "Dinleme geçmişindeki şarkıları tahmin etmeye çalış!"
     },
-    "footer": "Oyun başlatmak için gösterilen komutu kullan"
+    "footer": "Oyun başlatmak için gösterilen komutu kullan",
+    "commandDescription": "Discord Etkinliği içinde birlikte müzik oyunları oyna: bilgi yarışması, Yüksek mi Düşük mü, şarkı sözleri",
+    "optionWhich": "Açılacak oyun (lobide değiştirebilirsin)",
+    "name": {
+      "quiz": "Müzik bilgi yarışması",
+      "higherlower": "Yüksek mi Düşük mü",
+      "lyrics": "Şarkı sözünü tamamla"
+    },
+    "launch": {
+      "noPermission": "Oyunları açmak için bu kanalda Etkinlik Kullan iznine sahip olmalısın.",
+      "notEnabled": "Oyun Etkinliği henüz açık değil.",
+      "cannotHost": "Discord bu kanalda oyun Etkinliğini açamadı. Etkinliklerin izinli olduğu bir ses kanalı veya metin kanalı dene.",
+      "meanwhile": "Bu arada, sesli kanalda {guess} ile şarkıyı tahmin et oyunu oyna.",
+      "links": "[Uygulama Dizininde Bypass]({directory}) · [Destek sunucusu]({support})"
+    },
+    "card": {
+      "title": "{game} · sonuçlar",
+      "points": "{points} puan",
+      "correct": "{correct}/{rounds} doğru",
+      "nobody": "Bu sefer kimse puan alamadı.",
+      "more": "…ve Etkinliğin sıralamasında {count} kişi daha",
+      "again": "{game} ile tekrar oyna",
+      "chart": "Spotify listesi · {market}",
+      "rounds": "{rounds, plural, one {# tur} other {# tur}}",
+      "ask": {
+        "song": "Şarkı adları",
+        "artist": "Sanatçılar",
+        "mixed": "Şarkılar ve sanatçılar"
+      }
+    },
+    "board": {
+      "name": "Müzik oyunları",
+      "unit": "{value} puan"
+    }
   },
   "guesssong": {
     "description": "Şarkıyı Tahmin Et oyununu oyna",
@@ -1235,7 +1289,8 @@
     "followButton": "Sanatçıyı takip et",
     "restarting": "Bir güncelleme için yeniden başlatılıyor. Müzik birazdan kaldığı yerden devam edecek.",
     "keepPlaying": "Çalmaya devam et",
-    "keepPlayingNothing": "Bu sefer ilgili bir şarkı bulamadık. /play ile bir tane ekle, otomatik oynatma oradan devam etsin."
+    "keepPlayingNothing": "Bu sefer ilgili bir şarkı bulamadık. /play ile bir tane ekle, otomatik oynatma oradan devam etsin.",
+    "pinnedIn": "Canlı oynatıcı {channel} kanalında sabitlendi. Bu özel kopyanın düğmeleri de çalışır."
   },
   "queueView": {
     "title": "Sıra",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "{bot} botunu eklediğin için teşekkürler!",
-    "body": "Bir ses kanalına katıl ve şarkı adı ya da YouTube, Spotify, SoundCloud veya Apple Music bağlantısıyla **/play** yaz. Her şarkının altındaki butonlarla kanaldaki herkes duraklatabilir, geçebilir, tekrarlayabilir ve daha fazlasını yapabilir.",
-    "tips": "**/help** tüm komutları listeler · **/settings** DJ rolü, dil ve limitleri ayarlar · **/autoplay** benzer şarkıları çalmaya devam eder",
     "commands": "Komutlar",
     "dashboard": "Panel",
     "support": "Destek sunucusu",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "Çalan şarkının ses kanalı adının altında görünmesini ister misin? Ses Kanalı Durumunu Ayarla iznini vermek için [beni yeniden yetkilendir]({url}).",
     "fleet": "Aynı anda birden fazla ses kanalında müzik mi istiyorsun? {bots} botlarını da ekle. Ücretsizler ve Bypass başka bir kanalda meşgulken /play komutunu devralırlar.",
     "setup": "Hızlı kurulum",
-    "guessTip": "🎮 {command} ile sesli kanalındaki herkesle şarkı tahmin oyunu oynayabilirsin"
+    "guessTip": "🎮 {command} ile sesli kanalındaki herkesle şarkı tahmin oyunu oynayabilirsin",
+    "body": "Bir ses kanalına katıl ve **/play** yazıp bir şarkı adı veya YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp ya da Twitch bağlantısı gir. Her şarkının altındaki düğmelerle kanaldaki herkes duraklatabilir, atlayabilir, döngüye alabilir ve daha fazlasını yapabilir. Sunucunuz isterse moderasyon, ekonomi, biletler, oyunlar ve daha fazlası aynı botta gelir.",
+    "tips": "**/help** tüm komutları listeler · **/settings** bir DJ rolü, dil, sınırlar ve hangi modüllerin açık olduğunu ayarlar · **/autoplay** ilgili şarkıları çalmaya devam ettirir"
   },
   "router": {
     "guildOnly": "Bu komut yalnızca bir sunucuda çalışır.",
@@ -1272,11 +1327,11 @@
     "cooldown": "Yavaş ol! /{name} komutunu {time} sn sonra tekrar dene.",
     "missingPermissions": "Burada şu izinlerim eksik: {permissions}",
     "error": "Bunu çalıştırırken bir şeyler ters gitti. Hata kaydedildi; lütfen tekrar dene.",
-    "expired": "Bu kontroller artık aktif değil."
+    "expired": "Bu kontroller artık aktif değil.",
+    "moduleDisabled": "{module} bu sunucuda kapalı. Bir yönetici bunu /settings veya panelden tekrar açabilir."
   },
   "helpMenu": {
     "title": "{bot} — komutlar",
-    "intro": "Bir ses kanalına katıl ve şarkı adı ya da bağlantıyla </play:{playId}> kullan. Diğer her şeyi görmek için aşağıdan bir kategori seç.",
     "pick": "Bir kategori seç",
     "category": {
       "music": "Oynatma",
@@ -1286,7 +1341,11 @@
       "info": "Sözler ve bilgi",
       "settings": "Sunucu ayarları",
       "premium": "Premium ve oylama",
-      "other": "Diğer"
+      "other": "Diğer",
+      "community": "Topluluk ve seviyeler",
+      "economy": "Ekonomi",
+      "moderation": "Moderasyon",
+      "ai": "Yapay zeka"
     },
     "categoryDesc": {
       "music": "Çal, duraklat, geç, sar, tekrarla, otomatik çal",
@@ -1296,9 +1355,14 @@
       "info": "Sözler, şimdi çalan, istatistikler",
       "settings": "DJ rolü, dil, limitler, kanallar",
       "premium": "Founder avantajları, oy ödülleri",
-      "other": "Geri kalan her şey"
+      "other": "Geri kalan her şey",
+      "community": "Rütbeler, biletler, çekilişler, yıldız panosu, davetler, odalar",
+      "economy": "Coin'ler, balıkçılık, madencilik, mağaza, pazar, oyunlar",
+      "moderation": "Ban, kick, zaman aşımı, uyarılar, vakalar, kilitleme",
+      "ai": "Yapay zeka DJ'i, karakterler ve görseller"
     },
-    "links": "Bağlantılar"
+    "links": "Bağlantılar",
+    "intro": "Bir ses kanalına katıl ve bir şarkı adı ya da bağlantıyla </play:{playId}> kullan. Aşağıdan bir kategori seç; kuyruk araçlarından moderasyona, ekonomiden yapay zekaya kadar her şey orada."
   },
   "stay247": {
     "enabledHere": "24/7 açık: {channel} kanalında kalacağım ve yeniden başlatmalardan sonra tekrar katılacağım.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Embed Rengi",
       "footer": "Ayarları değiştirmek için /settings <seçenek> kullan",
       "tips": "İpuçları",
-      "levelUps": "Seviye atlamaları"
+      "levelUps": "Seviye atlamaları",
+      "crossfade": "Çapraz geçiş",
+      "playerChannel": "Oynatıcı kanalı"
     },
     "djrole": {
       "description": "Müzik kontrolü için DJ rolünü ayarla",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Toplam Çalınan Şarkı",
       "playtime": "Toplam Çalma Süresi",
       "playtimeValue": "{hours}sa {minutes}dk"
+    },
+    "modules": {
+      "description": "Özellik modüllerini (ekonomi, moderasyon, biletler…) aç veya kapat",
+      "prompt": "Bu sunucunun kullanacağı modülleri seç. Seçilmeyenler herkes için kapatılır; müzik her zaman açık kalır.",
+      "placeholder": "Açık olan modüller",
+      "saved": "✅ Kaydedildi.",
+      "none": "Henüz isteğe bağlı modül yok."
+    },
+    "commands": {
+      "description": "Üyeler için tek tek komutları (veya hepsini) kapat",
+      "optionDisable": "Kapatılacak komut",
+      "optionEnable": "Yeniden açılacak komut",
+      "optionEverything": "Her komutu kapat veya yeniden aç",
+      "noneOff": "Bu sunucuda kapalı bir komut yok.",
+      "status": "Sunucuyu Yönet izni olmayan üyeler için {count} komut kapalı: {list}",
+      "protected": "{command} kapatılamaz: ayarları değiştirmek veya yardım almak için gerekli.",
+      "unknown": "{command} adında bir komut yok.",
+      "alreadyOff": "{command} zaten kapalı.",
+      "alreadyOn": "{command} kapatılmamış.",
+      "disabled": "{command} artık Sunucuyu Yönet izni olmayan üyeler için kapalı. {settings} ile tekrar açabilirsin.",
+      "enabled": "{command} yeniden açıldı.",
+      "disabledAll": "Sunucuyu Yönet izni olmayan üyeler için {count} komut kapatıldı. /settings ve /help açık kalır. Geri almak için {settings} kullan.",
+      "enabledAll": "{count} komut yeniden açıldı."
+    },
+    "crossfade": {
+      "description": "Şarkıları solma efektiyle girip çıkararak birinin diğerine karışmasını sağla (0 = kapalı)",
+      "optionSeconds": "Her şarkının başında ve sonunda saniye cinsinden solma süresi (0-12, 0 = kapalı)",
+      "seconds": "{value} sn",
+      "hint": "Her şarkı ilk saniyelerinde yavaşça açılır, son saniyelerinde yavaşça kapanır. Süreyi seconds seçeneğiyle ayarla; 0 kapatır.",
+      "set": "Çapraz geçiş **{value} sn** olarak ayarlandı: bir sonraki şarkıdan itibaren şarkılar solarak girip çıkacak.",
+      "off": "Çapraz geçiş **kapalı**: şarkılar tam ses seviyesinde başlayıp biter."
+    },
+    "player": {
+      "description": "Oynatıcıyı düğmeleriyle birlikte tek bir kanala sabitle; her şarkıda güncellenir",
+      "optionChannel": "Oynatıcının bulunacağı kanal",
+      "optionOff": "Sabitlemeyi kaldır: oynatıcı müziğin başlatıldığı kanalı takip eder",
+      "followsSession": "müziğin başlatıldığı kanalı takip eder",
+      "hint": "Oynatıcıyı orada sabitlemek için kanal seçeneğiyle bir kanal seç ya da sabitlemeyi kaldırmak için kapalı seçeneğini kullan.",
+      "pinned": "Oynatıcı artık {channel} kanalında: her oturum için orada paylaşılır ve her şarkıda yerinde güncellenir.",
+      "unpinned": "Oynatıcının sabitlemesi kaldırıldı: müziğin başlatıldığı kanalı takip ediyor.",
+      "cannotPost": "{channel} kanalına mesaj gönderemiyorum. Orada Kanalı Görüntüle ve Mesaj Gönder iznini ver, sonra tekrar dene."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Bir sunucu çalma listesini sil (DJ'ler)"
     },
-    "import": {
-      "description": "Spotify, YouTube, Deezer veya Apple Music çalma listesini sunucu çalma listesi olarak içe aktar (DJ'ler)"
-    },
     "copy": {
       "description": "Bir sunucu çalma listesini kendi koleksiyonlarına kopyala",
       "asOption": "Kopyanın adı (varsayılan: aynı ad)"
@@ -2216,7 +2320,10 @@
       "import": "{name} sunucu çalma listesini içe aktardı"
     },
     "limitReachedMax": "Bu sunucu en fazla playlist sayısına ulaştı ({max}). Önce birini sil.",
-    "limitReachedFree": "Bu sunucuda {count} playlist var; Founder olmayan üyeler en fazla {max} tane oluşturabilir."
+    "limitReachedFree": "Bu sunucuda {count} playlist var; Founder olmayan üyeler en fazla {max} tane oluşturabilir.",
+    "import": {
+      "description": "Spotify, YouTube, Deezer, Tidal veya Apple Music çalma listesini sunucu çalma listesi olarak içe aktar (DJ'ler)"
+    }
   },
   "library": {
     "description": "Kendi Spotify ve YouTube çalma listelerin ve beğendiğin şarkılar",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "İpuçlarını yalnızca Sunucuyu Yönet yetkisine sahip üyeler kapatabilir."
   },
   "lastfm": {
-    "description": "Bypass ile dinlediğin şarkıları Last.fm hesabına scrobble et",
     "link": {
       "description": "Last.fm hesabını Bypass web sitesinde bağla"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "**{name}** için scrobble **açık**.",
     "scrobblingOff": "**{name}** için scrobble **duraklatıldı**. Hesabın bağlı kalır; istediğin zaman tekrar açabilirsin.",
     "brokenNotice": "Last.fm hesabın için Bypass'ı kabul etmeyi bıraktı, bu yüzden şarkıların scrobble edilmiyor. Yeniden bağlamak için /lastfm link kullan.",
-    "error": "Şu an Last.fm bağlantına ulaşılamıyor. Lütfen birazdan tekrar dene."
+    "error": "Şu an Last.fm bağlantına ulaşılamıyor. Lütfen birazdan tekrar dene.",
+    "description": "Bypass ile dinlediğin şarkıları Last.fm veya ListenBrainz'e kaydet",
+    "notSetUp": "Bu botta Last.fm kaydı henüz kurulmadı. ListenBrainz şu an çalışıyor: {command} komutuyla bağla.",
+    "listenbrainz": {
+      "description": "Kullanıcı belirtecinle ListenBrainz'e kaydet",
+      "link": {
+        "description": "ListenBrainz ayarlarındaki kullanıcı belirteciyle ListenBrainz'i bağla"
+      },
+      "unlink": {
+        "description": "ListenBrainz bağlantısını kaldır ve belirtecini sil"
+      },
+      "status": {
+        "description": "Hangi ListenBrainz hesabının bağlı olduğunu gör"
+      },
+      "tokenOption": "listenbrainz.org/settings adresindeki kullanıcı belirtecin (yalnızca Bypass görür)",
+      "tokenButton": "ListenBrainz ayarları",
+      "badToken": "Bu bir ListenBrainz kullanıcı belirtecine benzemiyor. ListenBrainz ayarlar sayfasında gösterilen belirteci kopyala (36 karakter).",
+      "invalidToken": "ListenBrainz bu belirteci kabul etmedi. ListenBrainz ayarlar sayfasından tekrar kopyala; sıfırladıysan yeni olanı kullan.",
+      "linked": "**[{name}]({url})** hesabına bağlandı. Bypass ile dinlediğin şarkılar artık ListenBrainz'ine gidiyor.",
+      "notLinked": "ListenBrainz hesabın bağlı değil. ListenBrainz ayarlarındaki kullanıcı belirteciyle {command} komutunu kullan.",
+      "unlinked": "**{name}** bağlantısı kaldırıldı. Bypass belirtecini sildi ve dinlemelerini göndermeyi durdurdu. Belirteci ListenBrainz'de de sıfırlayabilirsin.",
+      "statusOn": "**[{name}]({url})** hesabına bağlı · dinlemelerin gönderiliyor",
+      "statusBroken": "ListenBrainz, **{name}** için belirteci artık kabul etmiyor (sıfırlanmış). {command} komutuyla ve yeni belirteçle yeniden bağlan.",
+      "rules": "Bypass ile ses kanalındayken ve sağırlaştırılmamışken şarkı ListenBrainz'de hemen 'şu an çalıyor' olarak görünür; yarısı ya da 4 dakikası çalındığında gönderilir. 30 saniyeden kısa şarkılar ve canlı yayınlar asla gönderilmez.",
+      "brokenNotice": "ListenBrainz belirtecini artık kabul etmiyor (sıfırlanmış), bu yüzden dinlemelerin gönderilmiyor. /lastfm listenbrainz link komutunu yeni belirtecinle kullan.",
+      "error": "Şu an ListenBrainz'e veya bağlantına ulaşılamıyor. Lütfen biraz sonra tekrar dene."
+    }
   },
   "follow": {
     "description": "Birlikte dinle: Bypass, Spotify'da çaldığın şarkıyı ses kanalında çalar",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Bir internet radyo istasyonu çal",
-    "optionName": "İstasyon adı veya listeden bir tane seç",
     "optionCountry": "Yalnızca bu ülkeden olan istasyonlar",
     "optionGenre": "Yalnızca bu türdeki istasyonlar (caz, rock, haber...)",
     "author": "İnternet radyosu",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Başka bir ad dene veya ülke ya da tür belirtmeden ara. Yalnızca bugün çalışan, güvenli (https) yayını olan istasyonlar listelenir.",
     "searchFor": "\"{text}\" için ara",
     "filterChoice": "{name} · {count} istasyon",
-    "picked": "seçtiğin istasyon"
+    "picked": "seçtiğin istasyon",
+    "optionName": "İstasyon adı ya da listeden bir tane seç. Rastgele istasyon için boş bırak",
+    "optionState": "Yalnızca bu eyaletten veya bölgeden istasyonlar (bazıları şehirlerini de belirtir)",
+    "random": "rastgele bir istasyon"
   },
   "podcasts": {
     "description": "Bir podcast bölümü çal",
@@ -2913,5 +3047,1467 @@
       "empty": "Bu sunucuda henüz dinleme XP'si olan yok. /play ile bir şarkı başlat ve bir ses kanalında dinle.",
       "footer": "XP, Bypass ile bir ses kanalında dinlenen dakikalardan kazanılır."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Moderasyon",
+      "description": "Numaralı vakalarla ban, atma, zaman aşımı ve uyarı; mod günlüğü, uyarı artırımı ve baskın kilidi"
+    },
+    "community": {
+      "name": "Topluluk",
+      "description": "Sunucu rütbeleri, liderlik tabloları, sunucu istatistikleri ve müzik zevki eşleşmesi"
+    },
+    "giveaways": {
+      "name": "Çekilişler",
+      "description": "Üyelerin bir düğmeyle katıldığı çekilişler düzenle; bitince kazananlar adil şekilde seçilir."
+    },
+    "tickets": {
+      "name": "Biletler",
+      "description": "Üyeler bir panelden özel bilet açar; yetkililer bunları üstlenir, kapatır ve yeniden açar, kimin ne yaptığının kaydıyla."
+    },
+    "starboard": {
+      "name": "Yıldız Panosu",
+      "description": "Üyelerin yıldız tepkisiyle seçtiği sunucunun en iyi mesajlarını yeniden paylaş."
+    },
+    "invites": {
+      "name": "Davetler",
+      "description": "Her üyenin davet bağlantılarının kaç kez kullanıldığını say ve sunucu sıralaması yap."
+    },
+    "rooms": {
+      "name": "Geçici odalar",
+      "description": "Oluşturmak için katıl: üyeler kendi ses odasını alır; oda boşalınca silinir."
+    },
+    "characters": {
+      "name": "Yapay zeka karakterleri",
+      "description": "/talk ile yapay zeka karakterleriyle konuş, /character ile kendi karakterini yap, /imagine ile görsel ve şarkı fikirleri oluştur"
+    },
+    "economy": {
+      "name": "Ekonomi",
+      "description": "Coin, balık tutma, avcılık, madencilik, üretim, görevler, sezonlar, blackjack, düellolar, küresel pazar ve rol mağazası."
+    },
+    "games": {
+      "name": "Oyunlar",
+      "description": "Discord Etkinliğinde müzik bilmecesi, Yüksek mi Düşük mü ve Şarkı sözünü tamamla; sonuç kartları ve sunucu sıralamasıyla"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Bir üyeyi kalıcı ya da belirli bir süreliğine yasakla",
+      "optionUser": "Kimi yasaklamalı (sunucudan çıkmış kişiler için de çalışır)",
+      "optionReason": "Neden (mod günlüğünde ve denetim kaydında görünür)",
+      "optionDeleteMessages": "Son mesajlarını da sil",
+      "optionDuration": "Geçici yasak, ör. 1d veya 7d (kalıcı yasak için boş bırak)",
+      "delete": {
+        "none": "Hiçbirini silme",
+        "hour": "Son 1 saat",
+        "sixHours": "Son 6 saat",
+        "twelveHours": "Son 12 saat",
+        "day": "Son 24 saat",
+        "threeDays": "Son 3 gün",
+        "week": "Son 7 gün"
+      }
+    },
+    "kick": {
+      "description": "Bir üyeyi sunucudan at (davetle tekrar katılabilir)",
+      "optionUser": "Kimi atmalı",
+      "optionReason": "Neden (mod günlüğünde ve denetim kaydında görünür)"
+    },
+    "timeout": {
+      "description": "Bir üyeyi bir süre engelle: konuşamaz, tepki veremez veya ses kanalına katılamaz",
+      "optionUser": "Kimi zaman aşımına almalı",
+      "optionDuration": "Ne kadar süre, ör. 10m, 2h veya 1d (en fazla 28 gün)",
+      "optionReason": "Neden (mod günlüğünde ve denetim kaydında görünür)"
+    },
+    "warn": {
+      "description": "Bir üyeyi uyar; uyarılar birikir ve otomatik zaman aşımı ya da atmaya yol açabilir",
+      "optionUser": "Kimi uyarmalı",
+      "optionReason": "Neden (üye bunu görür)"
+    },
+    "mod": {
+      "description": "Moderasyon: yasak kaldırma, zaman aşımlarını kaldırma, notlar, vakalar, kilit ve ayarlar",
+      "unban": {
+        "description": "Bir yasağı kaldır",
+        "optionUser": "Yasaklı kullanıcı (ad yaz ya da kimliğini yapıştır)",
+        "optionReason": "Neden"
+      },
+      "untimeout": {
+        "description": "Bir üyenin zaman aşımını erken bitir",
+        "optionUser": "Kimin engelini kaldırmalı",
+        "optionReason": "Neden"
+      },
+      "note": {
+        "description": "Bir üye hakkında özel not ekle; yalnızca moderatörler görür",
+        "optionUser": "Notun ilgili olduğu üye",
+        "optionText": "Not"
+      },
+      "cases": {
+        "description": "Bir üyenin her vakası ya da sunucudaki son vakalar",
+        "optionUser": "Kimin vakaları (tüm sunucu için boş bırak)"
+      },
+      "case": {
+        "description": "Bir vakayı göster, nedenini değiştir ya da bir uyarıyı geçersiz kıl",
+        "optionNumber": "Vaka numarası",
+        "optionReason": "Vaka için yeni bir neden",
+        "optionVoid": "Uyarıyı geçersiz kıl, böylece artırıma sayılmaz"
+      },
+      "lockdown": {
+        "description": "Baskın sırasında davetleri ve DM'leri 24 saate kadar durdur",
+        "optionState": "Kilidi aç veya kapat",
+        "optionDuration": "Ne kadar süre, ör. 30m veya 6h (varsayılan 1h, en fazla 24h)",
+        "optionPause": "Neyi duraklatsın (varsayılan ikisi)",
+        "optionReason": "Neden",
+        "state": {
+          "on": "Açık",
+          "off": "Kapalı"
+        },
+        "pause": {
+          "both": "Davetler ve DM'ler",
+          "invites": "Yalnızca davetler",
+          "dms": "Yalnızca DM'ler"
+        }
+      },
+      "config": {
+        "description": "Moderasyon ayarları: mod günlüğü, üyelere DM, uyarı artırımı",
+        "optionLogChannel": "Her moderasyon işleminin gönderildiği kanal",
+        "optionLogOff": "Mod günlüğüne göndermeyi durdur",
+        "optionDm": "Üyeler yasaklandığında, atıldığında, susturulduğunda veya uyarıldığında DM gönder",
+        "optionEscalation": "\"3 timeout 1h, 5 kick\" gibi kurallar, \"off\" veya \"default\""
+      }
+    },
+    "action": {
+      "ban": "Yasaklama",
+      "unban": "Yasağı kaldırma",
+      "kick": "Atma",
+      "timeout": "Susturma",
+      "untimeout": "Susturma kaldırıldı",
+      "warn": "Uyarı",
+      "note": "Not",
+      "lockdown": "Kilitleme",
+      "unlock": "Kilitleme kaldırıldı"
+    },
+    "permission": {
+      "BanMembers": "Üyeleri Yasakla",
+      "KickMembers": "Üyeleri At",
+      "ModerateMembers": "Üyeleri Sustur",
+      "ManageGuild": "Sunucuyu Yönet",
+      "ViewChannel": "Kanalı Görüntüle",
+      "SendMessages": "Mesaj Gönder",
+      "SendMessagesInThreads": "Konu Başlıklarında Mesaj Gönder"
+    },
+    "card": {
+      "title": "{action} · Vaka #{number}",
+      "member": "Üye",
+      "moderator": "Moderatör",
+      "automatic": "otomatik",
+      "reason": "Neden",
+      "noReason": "Neden belirtilmedi",
+      "duration": "Süre",
+      "ends": "{when} bitiyor",
+      "permanent": "Kalıcı",
+      "paused": "Duraklatıldı",
+      "cause": "Tetikleyen vaka: #{number}",
+      "voided": "İptal edildi: artık artırıma dahil değil",
+      "edited": "Neden {user} tarafından düzenlendi"
+    },
+    "refuse": {
+      "needPermission": "Bunun için **{permission}** iznine ihtiyacın var.",
+      "self": "Bunu kendinde kullanamazsın.",
+      "owner": "Sunucu sahibine moderasyon uygulanamaz.",
+      "bot": "Bunu kendimde kullanamam.",
+      "moderatorRank": "{user} kişisinin en yüksek rolü seninkiyle aynı veya daha yüksek, bu yüzden ona moderasyon uygulayamazsın.",
+      "botRank": "{user} kişisinin en yüksek rolü benimkiyle aynı veya daha yüksek. Sunucu Ayarları → Roller bölümünden rolümü onların üstüne taşı.",
+      "administrator": "{user} bir yönetici ve Discord yöneticileri asla susturmaz.",
+      "notMember": "{user} bu sunucuda değil.",
+      "notBanned": "{user} bu sunucuda yasaklı değil.",
+      "alreadyBanned": "{user} zaten yasaklı. Farklı koşullarla yeniden yasaklamak için önce {command} komutuyla yasağını kaldır.",
+      "notTimedOut": "{user} susturulmuş değil.",
+      "durationInvalid": "\"{input}\" geçerli bir süre değil. 10m, 2h, 1d veya 1d 12h gibi deneyebilirsin.",
+      "durationTooShort": "Bu çok kısa: en az 10 saniye olmalı.",
+      "durationTooLong": "Bu çok uzun: en fazla {max} olabilir.",
+      "noUser": "Listeden bir kullanıcı seç veya ID'sini yapıştır.",
+      "caseNotFound": "Bu sunucuda #{number} numaralı vaka yok.",
+      "voidOnlyWarnings": "Yalnızca uyarılar iptal edilebilir (#{number} numaralı vaka bir {action}).",
+      "alreadyVoided": "#{number} numaralı vaka zaten iptal edilmiş.",
+      "logChannelPermissions": "{channel} kanalına yazamıyorum: şu izinler eksik: {permissions}.",
+      "logChannelType": "Mod günlüğü için bir metin kanalı seç.",
+      "nothingToLift": "Şu anda duraklatılmış bir şey yok.",
+      "failed": "Discord reddetti: {error}",
+      "unavailable": "Moderasyon kayıtlarına şu anda ulaşılamıyor. Lütfen bir dakika sonra tekrar dene."
+    },
+    "dm": {
+      "ban": "**{server}** sunucusundan yasaklandın.",
+      "tempBan": "**{server}** sunucusundan {until} tarihine kadar yasaklandın.",
+      "kick": "**{server}** sunucusundan atıldın.",
+      "timeout": "**{server}** sunucusunda {until} tarihine kadar susturuldun.",
+      "warn": "**{server}** sunucusunda bir uyarı aldın.",
+      "reason": "Neden: {reason}",
+      "warnings": "Aktif uyarılar: {count}"
+    },
+    "result": {
+      "dmFailed": "Kendilerine DM gönderemedim (DM'leri kapalı).",
+      "logFailed": "Bunu mod günlüğüne gönderemedim: {problem}",
+      "notRecorded": "Tamam, ama vaka kaydedilemedi. İşlem kendisi başarıyla uygulandı.",
+      "warnings": "Aktif uyarılar: **{count}**",
+      "escalated": "{count} uyarıya ulaşıldı: otomatik {action} uygulandı (vaka #{number}).",
+      "escalationFailed": "{count} uyarıya ulaşıldı, ancak otomatik {action} başarısız oldu: {problem}",
+      "escalationReason": "{count} uyarıya ulaşıldı (artırım kuralı)",
+      "tempBanEnded": "Geçici yasak sona erdi (vaka #{number})",
+      "tempBanUnbanFailed": "{user} kişisinin geçici yasağını (vaka #{number}) kaldıramadım: {error}"
+    },
+    "cases": {
+      "title": "Vakalar · {user}",
+      "titleServer": "Bu sunucudaki son vakalar",
+      "empty": "Henüz vaka yok.",
+      "emptyUser": "{user} temiz bir geçmişe sahip.",
+      "summary": "Uyarılar {warn} · Susturmalar {timeout} · Atmalar {kick} · Yasaklar {ban} · Notlar {note}",
+      "by": "{user} tarafından",
+      "page": "Sayfa {page} / {pages} · {total} vaka",
+      "previous": "Önceki",
+      "next": "Sonraki"
+    },
+    "case": {
+      "updated": "Vaka #{number} güncellendi.",
+      "voided": "Vaka #{number} geçersiz kılındı: artık uyarı yükseltmesine sayılmıyor."
+    },
+    "lockdown": {
+      "on": "{what} {until} tarihine kadar duraklatıldı.",
+      "off": "{what} yeniden açıldı.",
+      "what": {
+        "both": "Davetler ve DM'ler",
+        "invites": "Davetler",
+        "dms": "DM'ler"
+      },
+      "explain": "Bu süre boyunca yeni üyeler davetle katılamaz ve üyeler arkadaş olmadan birbirine DM gönderemez. Discord bu kısıtlamayı sonunda kendiliğinden kaldırır."
+    },
+    "config": {
+      "title": "Moderasyon ayarları",
+      "logChannel": "Mod günlüğü",
+      "noLog": "Kapalı",
+      "dm": "Üyelere DM gönder",
+      "on": "Açık",
+      "off": "Kapalı",
+      "escalation": "Uyarı yükseltmesi",
+      "escalationOff": "Kapalı",
+      "defaultRules": "varsayılan",
+      "rule": "{warnings} uyarı → {action}",
+      "ruleFor": "{warnings} uyarı → {duration} süreyle {action}",
+      "saved": "Ayarlar kaydedildi.",
+      "help": "Bunları {command} ile değiştirebilirsin. Yükseltme kuralları şöyle görünür: \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" bir kural değil. Kuralları \"3 timeout 1h, 5 kick\" gibi yaz.",
+        "count": "\"{entry}\": uyarı sayısı 1 ile 50 arasında olmalı.",
+        "action": "\"{entry}\": işlem timeout, kick veya ban olmalı.",
+        "duration": "\"{entry}\": timeout en fazla 28g süre gerektirir, ban'in süresi isteğe bağlıdır (en fazla 365g), kick'in süresi yoktur.",
+        "duplicate": "\"{entry}\": aynı uyarı sayısı için iki kural var.",
+        "tooMany": "En fazla 10 kural olabilir."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Topluluk istatistikleri şu anda kullanılamıyor. Bir dakika sonra tekrar dene.",
+    "rank": {
+      "description": "Dinleme seviyeniz ve bu sunucudaki yeriniz, bir kart olarak",
+      "optionMember": "Kimin sıralamasının gösterileceği (varsayılan: sen)",
+      "bot": "Botların sıralaması yok.",
+      "presents": "{server} sunar",
+      "lineup": "Buradaki kadro · son {days} gün",
+      "lineupEmpty": "Bu sunucudaki bir ses kanalında Bypass ile dinle, bu sunucudaki en çok dinlediğin sanatçılar burada öne çıksın.",
+      "statRank": "Sunucu sıralaması",
+      "statHours": "Buradaki saatler",
+      "statDays": "Aktif olduğu günler",
+      "position": "{user}, bu sunucudaki {total} dinleyici arasında **#{rank}**.",
+      "unranked": "Henüz burada sıralamada değilsin: bu sunucuda bir ses kanalında Bypass ile dinlediğin her dakika için XP kazanırsın.",
+      "unrankedOther": "{user}'in bu sunucuda henüz dinleme XP'si yok.",
+      "more": "Buradaki seviye ve XP yalnızca bu sunucudaki dinlemeleri sayar. Tüm sunucular: {profile} · Buradaki herkes: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Sunucu liderlik tabloları: dinleme XP'si, şarkı tahmin puanları, sunucu istatistikleri ve daha fazlası",
+      "optionBoard": "Hangi liderlik tablosu (varsayılan: dinleme)",
+      "optionPage": "Açılacak sayfa",
+      "title": "{board} · {server}",
+      "empty": "Bu tabloda henüz kimse yok.",
+      "pastEnd": "Tablonun bu kadar aşağısında kimse yok.",
+      "you": "Sen: **#{rank}** · {value}",
+      "youNone": "Henüz bu tabloda değilsin.",
+      "page": "Sayfa {page}",
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "pick": "Tablo değiştir",
+      "unknownBoard": "\"{board}\" adında bir tablo yok. Bunlardan birini seç:"
+    },
+    "board": {
+      "listening": {
+        "name": "Dinleme",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Şarkıyı tahmin et",
+        "unit": "{value} puan"
+      }
+    },
+    "server": {
+      "name": "Sunucu istatistikleri · son {days} gün",
+      "title": "{server} · son {days} gün",
+      "summaryPlays": "▶️ **{plays}** şarkı çalındı",
+      "noListening": "Saatler, dinleyiciler ve en yoğun zamanlar, insanlar burada bir ses kanalında Bypass ile dinlediğinde görünür.",
+      "listeners": "En çok dinleyenler",
+      "songs": "En çok çalınan şarkılar",
+      "artists": "En çok dinlenen sanatçılar",
+      "busiest": "En yoğun",
+      "busiestDay": "Gün: {day} · {hours} sa",
+      "busiestHour": "Saat: yaklaşık {time} (senin saatinle)",
+      "channels": "Ses kanalları",
+      "hours": "{hours} sa",
+      "plays": "{plays}×",
+      "empty": "Son {days} günde burada hiçbir şey çalınmadı. /play ile bir şarkı başlat.",
+      "footer": "Saatler, dinleyiciler ve kanallar Bypass ile bir ses kanalında geçirilen dakikaları sayar; şarkılar ve sanatçılar çalma geçmişinden gelir.",
+      "summary": "🎧 **{hours} sa** dinlendi · 👥 **{listeners}** dinleyici · ▶️ **{plays}** şarkı çalındı · 📅 {days} günün **{active}** tanesinde aktif"
+    },
+    "match": {
+      "description": "Bu sunucudaki dinlemelere göre, müzik zevkinin başka bir üyeninkiyle ne kadar benzediği",
+      "optionMember": "Kiminle karşılaştırılacağı",
+      "bot": "Botların karşılaştırılacak bir müzik zevki yok.",
+      "self": "Başka birini seç: kendinle %100 eşleşirsin.",
+      "score": "%{score} eşleşme",
+      "breakdown": "Ortak sanatçılar: dinlemelerinin **%{artists}**'i · Ortak türler: **%{genres}**",
+      "breakdownArtists": "Ortak sanatçılar: dinlemelerinin **%{artists}**'i",
+      "sharedArtists": "İkinizin de dinlediği sanatçılar",
+      "sharedGenres": "Ortak olduğunuz türler",
+      "sharedSongs": "İkinizin de istediği şarkılar",
+      "noShared": "Henüz ortak bir sanatçı yok.",
+      "notEnough": "Karşılaştırma için bu sunucuda son {days} günde yeterli dinleme yok. Bir ses kanalında Bypass ile birlikte dinleyin ve tekrar deneyin.",
+      "shortMember": "{user} için yaklaşık {minutes} dakika daha gerekiyor",
+      "footer": "Bu sunucuda son {days} günden: sanatçı başına dinlenen dakikalar ile ikinizin istediği şarkılar. Puan = sanatçı ve tür örtüşmesinin ortalaması.",
+      "verdict": {
+        "none": "Farklı gezegenler. Bir çalma listesi değiştirip ne olacağını gör.",
+        "low": "Birkaç ortak nokta var. Zıtlar en iyi kuyruğu yapar.",
+        "some": "Ortak bir yanınız var: yol arkadaşlığında aux'u paylaşmaya yeter.",
+        "good": "Sağlam bir uyum: kavga etmeden aynı kuyruğu paylaşabilirsiniz.",
+        "great": "Harika bir uyum: ikiniz bir sonraki dinleme partisini yönetmelisiniz.",
+        "twins": "Müzik ikizleri. Aynı hesap olmadığınızdan emin misiniz?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Çekiliş düzenle: üyeler bir düğmeyle katılır, kazananlar adil şekilde çekilir",
+    "startDescription": "Ödüllü, süreli ve isteğe bağlı katılım kurallı bir çekiliş başlat",
+    "endDescription": "Devam eden bir çekilişi şimdi bitir ve kazananlarını çek",
+    "rerollDescription": "Bitmiş bir çekiliş için yeni kazananlar çek",
+    "deleteDescription": "Bir çekilişi ve kartını sil",
+    "listDescription": "Bu sunucuda devam eden çekilişleri göster",
+    "option": {
+      "prize": "Kazananların alacağı ödül",
+      "duration": "Ne kadar sürecek: 30m, 2h, 1d, 1d12h (1 dakika ile 30 gün arası)",
+      "winners": "Kaç kazanan çekilecek (varsayılan 1)",
+      "channel": "Nereye gönderilecek (varsayılan: bu kanal)",
+      "requiredRole": "Yalnızca bu role sahip üyeler katılabilir",
+      "accountAge": "Katılmak için gereken minimum Discord hesap yaşı, gün olarak",
+      "boosterEntries": "Sunucu destekçileri için ek katılım hakkı",
+      "giveaway": "Çekiliş (birini seç veya mesaj bağlantısını yapıştır)",
+      "rerollWinners": "Kaç yeni kazanan çekilecek (varsayılan 1)"
+    },
+    "badDuration": "**{input}** süresini anlayamadım. 30m, 2h, 1d veya 1d12h dene (1 dakika ile 30 gün arası).",
+    "badChannel": "Çekiliş için bir metin kanalı seç.",
+    "postFailed": "Çekilişi orada paylaşamadım. Kanalı görebildiğimi ve orada mesaj gönderebildiğimi kontrol et.",
+    "started": "{prize} için çekiliş başladı: {channel}. Bitiş zamanı {time}.",
+    "notFound": "Bu sunucuda o çekilişi bulamadım.",
+    "alreadyEnded": "Bu çekiliş zaten bitti.",
+    "stillRunning": "Bu çekiliş hâlâ devam ediyor. Önce {command} ile bitir.",
+    "endedNow": "{prize} için çekilişi bitirdim ve kazananlarını çektim.",
+    "rerolledNow": "{prize} için yeniden çektim. Yeni kazananlar kartın altında duyuruluyor.",
+    "deleted": "{prize} için çekilişi sildim.",
+    "card": {
+      "ends": "Bitiş: {relative} ({date})",
+      "ended": "Bitti: {relative}",
+      "host": "Düzenleyen: {user}",
+      "winnerCount": "Kazanan sayısı: {count}",
+      "entrants": "Katılımcılar: {count}",
+      "requirements": "Katılmak için",
+      "requiredRole": "{role} rolüne sahip olmak",
+      "accountAge": "Discord hesabın en az {days} günlük olmalı",
+      "boosterBonus": "Sunucu destekçileri {bonus} ek katılım hakkı kazanır",
+      "winners": "Kazananlar: {users}",
+      "rerolled": "Yeniden çekilen: {users}",
+      "noWinners": "Geçerli katılımcı yok, bu yüzden kazanan yok.",
+      "enter": "Katıl",
+      "leave": "Ayrıl"
+    },
+    "announce": {
+      "winners": "Tebrikler {users}! {prize} kazandınız.",
+      "rerolled": "{prize} için yeni çekiliş: tebrikler {users}!",
+      "noWinners": "{prize} kazanabilecek kimse yok: geçerli katılımcı yoktu.",
+      "noneLeft": "{prize} için çekilecek kimse kalmadı: tüm geçerli katılımcılar zaten kazandı."
+    },
+    "enter": {
+      "joined": "Katıldın. Bol şans!",
+      "joinedBonus": "Sunucu destekçi olman sayesinde {entries} katılım hakkıyla katıldın. Bol şans!",
+      "already": "Zaten bu çekilişe katıldın.",
+      "left": "Çekilişten ayrıldın.",
+      "notIn": "Bu çekilişte zaten yoktun.",
+      "over": "Bu çekiliş bitti.",
+      "bot": "Botlar çekilişlere katılamaz.",
+      "needsRole": "Bu çekilişe katılmak için {role} rolüne sahip olman gerekiyor.",
+      "accountTooNew": "Katılabilmek için Discord hesabın en az {days} günlük olmalı (senin hesabın {age} günlük)."
+    },
+    "list": {
+      "title": "Devam eden çekilişler",
+      "empty": "Bu sunucuda devam eden çekiliş yok. {command} ile bir tane başlat.",
+      "row": "Bitiş: {time} · Katılımcılar: {count} · Kazananlar: {winners}"
+    },
+    "autocomplete": {
+      "running": "{time} sonra bitiyor",
+      "ended": "bitti"
+    }
+  },
+  "tickets": {
+    "description": "Yetkililerle özel bir destek talebi aç ya da bu kanaldaki talebi yönet",
+    "openDescription": "Sunucu yetkilileriyle özel bir destek talebi aç",
+    "closeDescription": "Bu kanaldaki talebi kapat",
+    "reopenDescription": "Bu kanaldaki kapatılmış talebi yeniden aç (yetkili)",
+    "claimDescription": "Bu kanaldaki talebin sorumluluğunu üstlen (yetkili)",
+    "addDescription": "Bu kanaldaki talebe bir üye ekle (yetkili)",
+    "removeDescription": "Bu kanaldaki talepten bir üyeyi çıkar (yetkili)",
+    "renameDescription": "Bu kanaldaki talebi yeniden adlandır (yetkili)",
+    "setupDescription": "Talepleri ayarla: yetkili rolü, kayıt kanalı, konular ya da kanallar, açık talep sınırı",
+    "panelDescription": "Üyelerin talep açtığı paneli gönder",
+    "reasonDescription": "Üyelerin talep açarken seçtiği bir nedeni ekle ya da kaldır",
+    "option": {
+      "reason": "Konusu ne",
+      "closeReason": "Neden kapatıldığı (talepte ve kayıtta gösterilir)",
+      "addMember": "Kimi ekleyeyim",
+      "removeMember": "Kimi çıkarayım",
+      "name": "Yeni ad",
+      "staffRole": "Talepleri yöneten rol",
+      "logChannel": "Açılan, üstlenilen ve kapatılan taleplerin kaydının tutulacağı kanal",
+      "mode": "Panelin altındaki özel konular (varsayılan) ya da özel kanallar",
+      "category": "Kanal modu: talep kanallarının konulacağı kategori",
+      "maxOpen": "Bir üyenin aynı anda açabileceği talep sayısı (varsayılan 1)",
+      "panelChannel": "Panelin gönderileceği kanal",
+      "panelTitle": "Panelin başlığı",
+      "panelMessage": "Panelin metni",
+      "reasonAction": "Ekle ya da kaldır",
+      "reasonLabel": "Nedenin adı, üyelerin gördüğü haliyle",
+      "reasonDescription": "Menüde adının altında görünen kısa açıklama"
+    },
+    "mode": {
+      "thread": "Özel konular",
+      "channel": "Özel kanallar"
+    },
+    "reasonAction": {
+      "add": "Ekle",
+      "remove": "Kaldır"
+    },
+    "managersOnly": "Biletleri yalnızca Sunucuyu Yönet iznine sahip üyeler ayarlayabilir.",
+    "notSetUp": "Bu sunucuda biletler henüz ayarlanmamış. Bir sunucu yöneticisi {command} komutuyla ayarlayabilir.",
+    "noPanel": "Biletler panelin altında konular olarak açılır, ama henüz bir panel yok. Bir sunucu yöneticisi {command} komutuyla bir tane paylaşabilir.",
+    "panelNeedsText": "Biletler panelin altında özel konular olarak açılır, bu yüzden normal bir metin kanalı gerekir.",
+    "panelFailed": "Paneli orada paylaşamadım. Kanalı görebildiğimi ve orada mesaj gönderebildiğimi kontrol et.",
+    "panelPosted": "Panel hazır: {link}",
+    "setup": {
+      "title": "Biletler ayarlandı",
+      "staff": "Yetkili: {role}",
+      "managersOnly": "Sunucuyu Yönet iznine sahip üyeler",
+      "mode": "Biletler şöyle açılır: {mode}",
+      "category": "Kategori: {category}",
+      "log": "Kayıt kanalı: {channel}",
+      "none": "yok",
+      "maxOpen": "Üye başına açık bilet: {count}",
+      "noTranscript": "Kayıt, her biletin kim tarafından ne zaman açıldığını, üstlenildiğini ve kapatıldığını gösteren yapılandırılmış bir kayıttır. Döküm değildir: mesaj içeriklerini okuyamam.",
+      "notMentionable": "{role} etiketlenemiyor, bu yüzden üyeleri bilet konularına eklenmeyecek. Rolü etiketlenebilir yap ya da bana Tüm Rolleri Etiketle iznini ver. Konuları Yönet iznine sahip üyeler yine de her bileti görür.",
+      "next": "Sonraki adım: üyelerin bilet açacağı paneli {command} komutuyla paylaş.",
+      "panelLive": "Panelin zaten yayında ve bu ayarları kullanıyor. Ona neden eklemek için {command} komutunu kullan."
+    },
+    "reasons": {
+      "added": "**{label}** nedeni eklendi. Şu anki nedenler:",
+      "removed": "**{label}** nedeni kaldırıldı. Şu anki nedenler:",
+      "noneLeft": "Hiç yok: panelde tek bir Aç düğmesi gösterilir.",
+      "empty": "Bir nedenin bir adı olmalı.",
+      "duplicate": "Zaten **{label}** adında bir neden var.",
+      "limit": "Bir panel en fazla 25 neden tutabilir. **{label}** eklemeden önce birini kaldır.",
+      "notFound": "**{label}** adında bir neden yok."
+    },
+    "alreadyOpen": "Zaten açık bir biletin var: {channel}. Aynı anda en fazla {count} açık bilet olabilir.",
+    "openFailed": "Biletini açamadım. Lütfen sunucunun yetkilileriyle iletişime geç.",
+    "opened": "Biletin açıldı: {channel}",
+    "notATicket": "Bu kanal bir bilet değil. {command} komutuyla bir tane aç.",
+    "gone": "Bu bileti artık bulamıyorum.",
+    "closeNotAllowed": "Bu bileti yalnızca açan üye ya da yetkililer kapatabilir.",
+    "staffOnly": "Bunu yalnızca bilet yetkilileri yapabilir.",
+    "alreadyClosed": "Bu bilet zaten kapalı.",
+    "alreadyOpenState": "Bu bilet zaten açık.",
+    "reopened": "{user} tarafından yeniden açıldı.",
+    "alreadyClaimed": "{user} bu bileti zaten üstlendi.",
+    "claimRace": "Bu bileti az önce biri üstlendi.",
+    "claimed": "{user} bu bileti üstlendi ve sana yardımcı olacak.",
+    "deleting": "{number} numaralı bilet siliniyor…",
+    "member": {
+      "bot": "Botlar biletlere eklenemez.",
+      "opener": "Bileti açan üye biletten çıkarılamaz.",
+      "failed": "Bu biletteki üyeleri değiştiremedim. Bu bilet için izinlerimi kontrol et.",
+      "added": "{user}, {by} tarafından eklendi.",
+      "removed": "{user}, {by} tarafından çıkarıldı."
+    },
+    "rename": {
+      "invalid": "Bu adda kullanabileceğim bir şey yok. Harf ya da rakam dene.",
+      "wait": "Discord, 10 dakikada en fazla iki yeniden adlandırmaya izin verir. Bu bileti {time} tekrar yeniden adlandırabilirsin.",
+      "failed": "Bu bileti yeniden adlandıramadım.",
+      "done": "**{name}** olarak yeniden adlandırıldı."
+    },
+    "panel": {
+      "defaultTitle": "Yardıma mı ihtiyacın var?",
+      "defaultText": "Yetkililerle özel olarak konuşmak için bir bilet aç. Yalnızca sen ve yetkililer görecek.",
+      "pick": "Hangi konuda yardıma ihtiyacın var?",
+      "open": "Bilet aç"
+    },
+    "welcome": {
+      "title": "Bilet {number}",
+      "openedBy": "{user} tarafından {time} açıldı",
+      "reason": "Neden: {reason}",
+      "staffSoon": "{staff} birazdan seninle ilgilenecek. Burada neye ihtiyacın olduğunu bize anlat.",
+      "staffSoonNoRole": "Yetkililer birazdan seninle ilgilenecek. Burada neye ihtiyacın olduğunu bize anlat.",
+      "claimedBy": "{user} tarafından üstlenildi"
+    },
+    "button": {
+      "close": "Kapat",
+      "claim": "Üstlen",
+      "reopen": "Yeniden aç",
+      "delete": "Sil"
+    },
+    "closed": {
+      "title": "Bilet {number} kapatıldı",
+      "by": "{user} tarafından {time} kapatıldı",
+      "reason": "Neden: {reason}",
+      "hint": "Yetkililer yeniden açabilir ya da kalıcı olarak silebilir."
+    },
+    "closeModal": {
+      "title": "Bu bileti kapat",
+      "label": "Neden (isteğe bağlı)",
+      "placeholder": "Çözüldü, yanıt yok, kopya…"
+    },
+    "log": {
+      "opened": "{user} tarafından açıldı",
+      "claimed": "{user} tarafından üstlenildi",
+      "closed": "{user} tarafından kapatıldı",
+      "reopened": "{user} tarafından yeniden açıldı",
+      "renamed": "{user} tarafından yeniden adlandırıldı",
+      "added": "üye {user} tarafından eklendi",
+      "removed": "üye {user} tarafından çıkarıldı",
+      "deleted": "{user} tarafından silindi",
+      "opener": "{user} tarafından açıldı"
+    }
+  },
+  "starboard": {
+    "description": "Sunucunun üyeler tarafından yıldızlanan en iyi mesajlarını yeniden paylaş",
+    "setupDescription": "Yıldız panosunu ayarla: kanalı, emojisi ve kaç yıldız gerektiği",
+    "ignoreDescription": "Bir kanaldaki yıldızları saymayı durdur",
+    "unignoreDescription": "Bir kanaldaki yıldızları yeniden say",
+    "settingsDescription": "Yıldız panosunun ayarlarını göster",
+    "disableDescription": "Yıldız panosunu kapat (ayarları korunur)",
+    "option": {
+      "channel": "Yıldızlanan mesajların yeniden paylaşılacağı kanal",
+      "emoji": "Yıldız sayılacak emoji (varsayılan ⭐)",
+      "threshold": "Panoya girmek için gereken yıldız sayısı (varsayılan 3)",
+      "selfStar": "Yazarların kendi mesajlarını yıldızlamasına izin ver (varsayılan: hayır)",
+      "nsfw": "Yaş sınırlı mesajları yalnızca yaş sınırlı bir panoya yeniden gönder (varsayılan: hayır)",
+      "removeBelow": "Yıldız sayısı eşiğin altına düştüğünde gönderileri panodan kaldır (varsayılan: evet)",
+      "ignoreChannel": "Yıldızlarının sayılmayacağı kanal",
+      "unignoreChannel": "Yıldızlarının yeniden sayılacağı kanal"
+    },
+    "badEmoji": "**{input}** kullanabileceğim bir emoji değil. ⭐ gibi standart bir emoji veya bu sunucunun özel emojilerinden birini seç.",
+    "setupDone": "Yıldız panosu açık: bir mesaja {threshold} {emoji} gelirse {channel} kanalında yeniden paylaşılır.",
+    "nsfwNeedsRestrictedBoard": "Yaş sınırlı kanallardaki mesajlar, yalnızca {channel} de yaş sınırlı olduğunda yeniden paylaşılacak.",
+    "ignored": "{channel} kanalındaki yıldızlar artık sayılmıyor.",
+    "unignored": "{channel} kanalındaki yıldızlar yeniden sayılıyor.",
+    "notSetUp": "Yıldız panosu kurulmamış. Başlatmak için {command} komutunu çalıştır.",
+    "disabled": "Yıldız panosu kapalı. Ayarları saklandı: {command} komutuyla yeniden açabilirsin.",
+    "jump": "Mesaja git",
+    "card": {
+      "title": "Yıldız Panosu",
+      "on": "Açık",
+      "off": "Kapalı",
+      "channel": "Pano: {channel}",
+      "noChannel": "Pano: ayarlanmadı",
+      "threshold": "Bir mesajın panoya çıkması için {threshold} {emoji} gerekir",
+      "selfStarOn": "Yazarların kendi yıldızları sayılır",
+      "selfStarOff": "Yazarların kendi yıldızları sayılmaz",
+      "nsfwOn": "Yaş sınırlı kanallardaki mesajlar yalnızca yaş sınırlı bir panoya yeniden gönderilir",
+      "nsfwOff": "Yaş sınırlı kanallardaki mesajlar asla yeniden gönderilmez",
+      "removeBelowOn": "Yıldız sayısı eşiğin altına düştüğünde gönderiler panodan çıkar",
+      "removeBelowOff": "Gönderiler panoya girdikten sonra orada kalır",
+      "ignored": "Yoksayılan kanallar: {channels}",
+      "ignoredNone": "Yoksayılan kanallar: yok",
+      "footer": "Bypass, yıldızlanan mesajı olduğu gibi iletir; bu yüzden insanların ne yazdığını okumak zorunda kalmaz."
+    }
+  },
+  "invites": {
+    "description": "Üyelerin davet bağlantılarının kaç kez kullanıldığını gör",
+    "viewDescription": "Bir üyenin davetlerinin kaç kez kullanıldığı ve davet kodları",
+    "topDescription": "Bu sunucuda davetleri en çok kullanılan üyeler",
+    "trackingDescription": "Davet takibini aç veya kapat (Sunucuyu Yönet)",
+    "resetDescription": "Bir üyenin veya herkesin davet sayılarını sıfırla (Sunucuyu Yönet)",
+    "option": {
+      "member": "Hangi üyenin davetleri gösterilsin (varsayılan: sen)",
+      "enabled": "Şimdiden saymaya başlamak için açık, durdurmak için kapalı (sayılar korunur)",
+      "resetMember": "Hangi üyenin sayısı sıfırlansın (herkes için boş bırak)"
+    },
+    "honesty": "Her üyenin davet bağlantılarının kaç kez kullanıldığını sayar. Bypass kimin katıldığını veya kalıp kalmadığını göremez.",
+    "managersOnly": "Davet takibini yalnızca Sunucuyu Yönet yetkisine sahip üyeler değiştirebilir.",
+    "needsManageServer": "Discord, bir sunucunun davetlerini ve bunların kaç kez kullanıldığını yalnızca Sunucuyu Yönet yetkisine sahip botlara gösterir.",
+    "listFailed": "Bu sunucunun davetlerini listeleyemedim. Sunucuyu Yönet yetkisine sahip olduğumu kontrol edip tekrar dene.",
+    "trackingOn": "Davet takibi açık. {count} davet gördüm; bundan sonra bunların ve yenilerinin her yeni kullanımı, daveti oluşturan kişiye sayılacak.",
+    "trackingAlreadyOn": "Davet takibi zaten açık.",
+    "trackingOff": "Davet takibi kapalı. Şimdiye kadarki sayılar korundu.",
+    "trackingOffHint": "Bu sunucuda davet takibi kapalı. Yetkililer {command} komutuyla açabilir.",
+    "resetOne": "{user} kullanıcısının davet sayısı sıfırlandı.",
+    "resetAll": "Bu sunucudaki herkesin davet sayısı sıfırlandı ({count} üye).",
+    "view": {
+      "title": "{user} kullanıcısının davetleri",
+      "total": "Davetleri **{uses}** kez kullanıldı · sıralama #{rank}",
+      "none": "Henüz sayılan davet kullanımı yok.",
+      "codes": "Davet kodları",
+      "codeUses": "{uses} kez kullanıldı",
+      "expires": "{time} tarihinde sona erer"
+    },
+    "top": {
+      "title": "En çok davet edenler",
+      "empty": "Henüz sayılan davet kullanımı yok. Yetkililer takibi {command} komutuyla açabilir."
+    },
+    "board": {
+      "name": "Davetler",
+      "unit": "{value} davet kullanımı"
+    }
+  },
+  "rooms": {
+    "description": "Geçici ses odan: ad, limit, kilit, gizleme, izin, atma, devretme",
+    "nameDescription": "Odanın adını değiştir (10 dakikada 2 değişiklik)",
+    "limitDescription": "Odana kaç kişinin girebileceğini ayarla (0 = sınır yok)",
+    "lockDescription": "Odanı kilitle: yalnızca sen ve izin verdiğin üyeler girebilir",
+    "unlockDescription": "Odanın kilidini aç, herkes girebilsin",
+    "hideDescription": "Odanı, sen ve izin verdiğin üyeler dışında herkesten gizle",
+    "unhideDescription": "Odanı yeniden görünür yap",
+    "permitDescription": "Bir üyenin odanı görmesine ve girmesine izin ver, oda kilitli veya gizli olsa bile",
+    "kickDescription": "Bir üyeyi odandan çıkar ve içeri almamak üzere engelle",
+    "transferDescription": "Odanı içerideki birine devret",
+    "claimDescription": "Bulunduğun odanın sahibi ayrıldıysa odayı devral",
+    "setupDescription": "Katıl-oda-oluştur özelliğini kur: odaları oluşturan ses kanalı",
+    "disableDescription": "Katıl-oda-oluştur özelliğini kapat (açık odalar boşalana kadar kalır)",
+    "option": {
+      "name": "Yeni ad ({user} = senin adın)",
+      "limit": "Kaç kişi girebilir, sınır yoksa 0",
+      "permitMember": "Kimin girebileceği",
+      "kickMember": "Kimin çıkarılacağı",
+      "transferMember": "Yeni sahip (odada olmalı)",
+      "hub": "Üyelerin oda almak için katıldığı ses kanalı",
+      "category": "Odaların yerleştirileceği kategori (varsayılan: merkez kanalın kategorisi)",
+      "template": "Oda adı; {user} sahibin adıdır",
+      "defaultLimit": "Yeni odaların kullanıcı limiti, yoksa 0"
+    },
+    "defaultName": "{user} odası",
+    "fallbackName": "Ses odası",
+    "updateFailed": "Discord bu değişikliği kabul etmedi. Biraz sonra tekrar dene.",
+    "notARoom": "Bu ses kanalı geçici bir oda değil.",
+    "notInVoice": "Önce odana katıl: /room komutu, bulunduğun ses kanalında çalışır.",
+    "notAMember": "Bu kişi bu sunucuda değil.",
+    "ownerOnly": "Bunu yalnızca odanın sahibi {owner} yapabilir.",
+    "locked": "Oda kilitlendi: yalnızca sen ve izin verdiğin üyeler girebilir.",
+    "unlocked": "Oda kilidi açıldı: odayı görebilen herkes girebilir.",
+    "hidden": "Oda gizlendi: yalnızca sen ve izin verdiğin üyeler görebilir.",
+    "shown": "Oda yeniden görünür.",
+    "claim": {
+      "alreadyOwner": "Bu oda zaten senin.",
+      "notInRoom": "Odayı devralmak için odaya katıl.",
+      "ownerPresent": "{owner} hâlâ burada, o yüzden oda onun olarak kalıyor.",
+      "done": "Oda artık senin."
+    },
+    "transfer": {
+      "self": "Oda zaten senin.",
+      "bot": "Bir bot odaya sahip olamaz.",
+      "notInRoom": "Odayı devralmak için {user} odada olmalı.",
+      "done": "Oda artık {user} kişisinin. Yine de katılabilirsin."
+    },
+    "permit": {
+      "self": "Bu odanın sahibisin; istediğin zaman katılabilirsin.",
+      "done": "{user} artık odanı görebilir ve katılabilir."
+    },
+    "kick": {
+      "self": "Kendini kendi odandan atamazsın.",
+      "me": "Odayı ben açık tutuyorum, o yüzden kendimi atamam.",
+      "done": "{user} odandan çıkarıldı ve tekrar katılamaz."
+    },
+    "name": {
+      "empty": "Bahsetmeler çıkarıldığında bu ad boş kalıyor. Başka bir ad seç.",
+      "wait": "Discord 10 dakikada 2 yeniden adlandırmaya izin veriyor. Odayı {time} tekrar adlandırabilirsin.",
+      "done": "Oda adı {name} olarak değiştirildi."
+    },
+    "limit": {
+      "done": "Odaya artık en fazla {limit} kişi sığabilir.",
+      "none": "Odanın artık bir kullanıcı sınırı yok."
+    },
+    "setup": {
+      "title": "Oda oluşturmak için katıl açık",
+      "hub": "Kendi sesli odanı almak için {hub} kanalına katıl. Herkes ayrıldığında silinir.",
+      "category": "Odalar şuraya eklenir: {category}",
+      "noCategory": "kategori yok",
+      "name": "Ad: {template}",
+      "limit": "Kullanıcı sınırı: {limit}",
+      "noLimit": "Kullanıcı sınırı: yok",
+      "footer": "Sahipler odalarını {command} ve diğer /room komutlarıyla ya da odanın sohbetindeki düğmelerle yönetir.",
+      "needsManage": "Oda oluşturmak için katıl kurulumunu yalnızca Kanalları Yönet izni olan üyeler yapabilir."
+    },
+    "disabled": "Oda oluşturmak için katıl kapalı. Şu an açık olan odalar boşalana kadar kalır.",
+    "notSetUp": "Oda oluşturmak için katıl bu sunucuda kurulmamış. {command} ile başla.",
+    "card": {
+      "title": "{user}, bu oda senin",
+      "help": "Düğmelerle kilitle, gizle ya da insanları içeri al; ya da {command} ve diğer /room komutlarını kullan.",
+      "footer": "Herkes ayrıldığında silinir. Sen ayrılırsan, içerideki biri odayı sahiplenebilir.",
+      "lock": "Kilitle",
+      "unlock": "Kilidi aç",
+      "hide": "Gizle",
+      "show": "Göster",
+      "claim": "Sahiplen"
+    }
+  },
+  "characters": {
+    "notFound": "Burada böyle bir karakter yok. Hepsini /character list ile görebilirsin.",
+    "gone": "Bu karakter artık burada değil. Kimlerin olduğunu /character list ile görebilirsin.",
+    "builtin": {
+      "critic": "Müzik meraklısı eleştirmen: dürüst değerlendirmeler ve derin parçalar",
+      "hype": "Hype DJ: parti enerjisi ve kuyruğa eklenecek şarkılar",
+      "lofi": "Ders çalışmak ve geç saatler için sakin lo-fi arkadaş",
+      "trivia": "Puanını tutan müzik bilgisi yarışması sunucusu",
+      "songwriter": "Şarkı yazma ortağı: sözler, kafiyeler ve akorlar",
+      "roadie": "Tur hikâyeleri ve ekipman ipuçları veren iğneleyici roadie",
+      "theory": "Samimi müzik teorisi öğretmeni"
+    },
+    "talk": {
+      "description": "Bu kanalda bir yapay zekâ karakteriyle konuş",
+      "characterOption": "Kiminle konuşulacak (hepsini /character list ile gör)",
+      "messageOption": "Söylemek istediğin şey",
+      "empty": "Söylemek için bir şey yaz.",
+      "to": "{name} için",
+      "replyButton": "Yanıtla",
+      "modalTitle": "{name} ile konuş",
+      "modalLabel": "Mesajın",
+      "modalPlaceholder": "{name} kişisine bir şeyler söyle…"
+    },
+    "character": {
+      "description": "Yapay zekâ karakterleri: onlara bak, kendi karakterini yap ya da hakkında hatırladıklarını sil",
+      "list": {
+        "description": "Bu sunucuda konuşabileceğin her karakter"
+      },
+      "info": {
+        "description": "Bir karakterin kim olduğu"
+      },
+      "create": {
+        "description": "Bu sunucu için bir karakter oluştur (Sunucuyu Yönet)"
+      },
+      "edit": {
+        "description": "Bu sunucunun karakterlerinden birini değiştir (Sunucuyu Yönet)"
+      },
+      "delete": {
+        "description": "Bu sunucunun karakterlerinden birini sil (Sunucuyu Yönet)"
+      },
+      "forget": {
+        "description": "Bir karakterin ya da hepsinin senin hakkında hatırladıklarını sil"
+      },
+      "characterOption": "Karakter",
+      "customOption": "Bu sunucunun kendi karakterlerinden biri",
+      "forgetOption": "Seni unutması gereken karakter (hepsi için boş bırak)"
+    },
+    "list": {
+      "title": "Yapay zekâ karakterleri",
+      "intro": "Bunlardan herhangi biriyle {talk} komutuyla konuş. Son birkaç mesajını 30 gün boyunca hatırlarlar.",
+      "builtin": "Yerleşik",
+      "server": "Bu sunucunun karakterleri ({count} / {limit})",
+      "noneYet": "Henüz yok. Yöneticiler {create} ile bir tane oluşturabilir.",
+      "footer": "Senin hakkında hatırladıklarını {forget} ile sil. Karakterler yapay zekâdır ve yanılabilir."
+    },
+    "info": {
+      "personality": "Kişilik",
+      "builtin": "Yerleşik karakter",
+      "custom": "Bu sunucu için {user} tarafından yapıldı",
+      "talk": "{name} ile konuş"
+    },
+    "form": {
+      "createTitle": "Yeni karakter",
+      "editTitle": "{name} karakterini düzenle",
+      "name": {
+        "label": "Ad",
+        "description": "2 ila 32 karakter. Gerçek bir kişi olmamalı.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Kısa açıklama",
+        "description": "Karakter listesinde gösterilen tek satırlık metin.",
+        "placeholder": "Synth müziği seven glam-rock uzay gezgini"
+      },
+      "persona": {
+        "label": "Kişilik",
+        "description": "Nasıl konuşacağı ve neler bildiği. Bot tarafından iş yerine uygun tutulur.",
+        "placeholder": "Mars'tan gelen, 70'lerin glam-rock yıldızı gibi konuşur; dramatik ve nazik, synth albümleri önerir…"
+      },
+      "emoji": {
+        "label": "Emoji (isteğe bağlı)",
+        "description": "Tek bir standart emoji: karakterin avatarı.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Renk (isteğe bağlı)",
+        "description": "Kartları için bir hex kodu.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Karakter kaydedilemedi:",
+        "name": {
+          "length": "İsim 2 ile 32 karakter arasında olmalı.",
+          "characters": "İsimde @ # : ` * _ ~ | < > veya \\ kullanılamaz.",
+          "reserved": "Bu isim ayrılmış: Discord, Clyde, everyone, here, Bypass, system, admin veya moderator içeremez."
+        },
+        "emoji": {
+          "invalid": "Emoji tek bir standart emoji olmalı, örneğin 🎷 (sunucu emojileri avatar olamaz)."
+        },
+        "color": {
+          "invalid": "Renk bir hex kodu olmalı, örneğin #1db954."
+        },
+        "description": {
+          "length": "Kısa açıklama 3 ile 100 karakter arasında olmalı."
+        },
+        "persona": {
+          "length": "Kişilik 20 ile 1000 karakter arasında olmalı."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Karakterler gerçek insanlar olamaz. Bunun yerine özgün bir karakter tanımla (bir tür veya bir üslup olabilir).",
+      "sexual": "Karakterler cinsel veya erotik olamaz.",
+      "hate": "Karakterler insanları kim oldukları nedeniyle aşağılayamaz.",
+      "harassment": "Karakterler insanlara hakaret etmek veya onları hedef almak için kullanılamaz.",
+      "dangerous": "Karakterler tehlikeli veya yasa dışı şeylerde yardımcı olacak şekilde kullanılamaz.",
+      "unavailable": "Karakter şu an kontrol edilemedi, bu yüzden kaydedilmedi. Lütfen birkaç dakika sonra tekrar dene."
+    },
+    "manage": {
+      "needManageServer": "Yalnızca Sunucuyu Yönet iznine sahip üyeler karakter oluşturabilir, değiştirebilir veya silebilir.",
+      "builtinLocked": "Yerleşik karakterler değiştirilemez veya silinemez. /character create ile kendi karakterini oluştur.",
+      "limit": "Bu sunucu {limit} karakter sınırına ulaştı. Yer açmak için birini sil.",
+      "taken": "Zaten {name} adında bir karakter var. Başka bir isim seç.",
+      "missing": "Bu karakter artık burada değil.",
+      "created": "{name} hazır. Onunla /talk ile konuş.",
+      "updated": "{name} güncellendi.",
+      "deleteQuestion": "{name} silinsin mi?",
+      "deleteDetail": "Bu sunucudaki tüm konuşmalarını unutur. Bu geri alınamaz.",
+      "deleteConfirm": "Sil",
+      "deleteCancel": "Kalsın",
+      "deleteCancelled": "Kaldı. Hiçbir şey silinmedi.",
+      "deleted": "{name} ve hatırladığı her şey silindi."
+    },
+    "forget": {
+      "all": "Tamam: bu sunucudaki karakterler artık seni hatırlamıyor ({count} konuşma silindi).",
+      "one": "Tamam: {name} artık seni hatırlamıyor.",
+      "nothing": "{name} senin hakkında hiçbir şey hatırlamıyordu."
+    },
+    "safety": {
+      "refused": "Bu konuda yardımcı olamam. Karakterler güvenli ve uygun içerik kalır; reşit olmayanları içeren cinsel içerik asla olamaz.",
+      "imageRefused": "Bu görseli oluşturamam. Görseller güvenli ve uygun kalır: çıplaklık ve cinsel içerik yok."
+    },
+    "quota": {
+      "what": {
+        "chat": "AI karakter mesajları",
+        "image": "AI görselleri"
+      },
+      "busy": "Hâlâ son isteğinde çalışıyorum. Lütfen birer birer gönder.",
+      "slowdown": "Bir anda çok fazla istek var. Bir dakika bekleyip tekrar dene.",
+      "fleet": "Bypass bugün yapabileceği kadar AI görseli üretti. Yarın 00:00 UTC'de yenilenecek.",
+      "member": "Bugünlük {limit} {what} hakkını kullandın. 00:00 UTC'de sıfırlanacak.",
+      "server": "Bu sunucu bugünlük {limit} {what} hakkını kullandı. 00:00 UTC'de sıfırlanacak."
+    },
+    "failure": {
+      "unconfigured": "AI karakterleri bu bot için ayarlanmamış.",
+      "busy": "AI şu an meşgul. Birkaç dakika sonra tekrar dene.",
+      "refused": "Karakter bunu yanıtlayamadı. Farklı bir şekilde söylemeyi dene.",
+      "failed": "AI ile bir sorun oluştu. Lütfen tekrar dene.",
+      "image": "Görsel oluşturulamadı. Başka bir açıklama dene ya da birkaç dakika sonra tekrar dene."
+    },
+    "imagine": {
+      "description": "Yapay zekayla oluştur: bir görsel ya da şarkı fikri, sözler ve akorlarla",
+      "image": {
+        "description": "Bir açıklamadan görsel oluştur"
+      },
+      "song": {
+        "description": "Bir şarkı fikri yaz: başlık, sözler ve akorlar (yalnızca metin, ses yok)"
+      },
+      "promptOption": "Görseli açıkla",
+      "songPromptOption": "Şarkının konusu: bir hikâye, bir ruh hali, bir an",
+      "genreOption": "Tür, örneğin indie pop ya da reggaeton",
+      "styleOption": "Sanat tarzı",
+      "sizeOption": "Görselin biçimi (varsayılan: kare)",
+      "styles": {
+        "album": "Albüm kapağı",
+        "poster": "Konser afişi",
+        "photo": "Fotoğraf",
+        "illustration": "İllüstrasyon",
+        "anime": "Anime",
+        "pixel": "Piksel sanatı",
+        "watercolor": "Suluboya",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Kare",
+        "portrait": "Dikey",
+        "landscape": "Yatay"
+      },
+      "unconfigured": "Görsel oluşturma bu bot için ayarlanmamış.",
+      "madeWithAi": "Yapay zekayla oluşturuldu"
+    },
+    "song": {
+      "label": "Şarkı fikri · yalnızca metin: sözler ve akorlar, ses yok"
+    }
+  },
+  "economy": {
+    "unavailable": "Ekonomi şu an kullanılamıyor. Bir dakika sonra tekrar dene.",
+    "busy": "Bunu yaparken bir şey değişti. Tekrar dene.",
+    "notYours": "Bu kart başka birine ait. Kendi kartını {command} ile aç.",
+    "levelUp": "Ekonomi seviyesi {level}! Ödül: {coins}.",
+    "cmd": {
+      "daily": "Günlük coinlerini al; üst üste her gün daha fazla kazandırır",
+      "fish": "Olta at: balık, çöp ve lif; daha iyi oltalar daha nadir balıklar yakalar",
+      "hunt": "Avlanmaya çık: av hayvanı, odun ve deri; daha iyi yaylar daha nadir avlar bulur",
+      "mine": "Kazma salla: cevherler, mücevherler ve taş; daha iyi kazmalar daha derine iner",
+      "craft": "Topladıklarından olta, yay, kazma ve malzeme üret",
+      "quests": "Günlük ve haftalık görevlerin; bazıları Bypass ile dinleme hakkında",
+      "blackjack": "Krupiyeye karşı coin için bir el blackjack oyna",
+      "duel": "Bir üyeyi coin için zar düellosuna davet et",
+      "rob": "Bir üyenin cüzdanından coin çalmayı dene (kasalar güvende)",
+      "roles": "Bu sunucunun rol mağazası: coinlerle rol satın al",
+      "eco": "Ekonomin: profil, eşyalar, mağaza, pazar, sezon ve kasa"
+    },
+    "eco": {
+      "profile": "Senin ekonomi profilin veya başka bir üyenin profili",
+      "inventory": "Senin eşyaların, araçların ve yakalamaların ya da başka bir üyenin",
+      "collection": "Şimdiye kadar yakalanan her balık, hayvan ve cevher",
+      "use": "Tüketilebilir bir eşyayı kullan veya bir aracı donat",
+      "sell": "Eşyaları mağazaya satıp coin kazan",
+      "shop": "Mağazaya göz at",
+      "buy": "Mağazadan satın al",
+      "market": "Diğer oyuncuların her sunucuda sattığı eşyalara göz at",
+      "list": "Pazarda satılmak üzere eşya koy",
+      "listings": "Pazar ilanların ve son satışların",
+      "season": "Bu ayın sezonu: seviyen ve ödülleri",
+      "deposit": "Coinlerini cüzdanından kasana taşı, kimse onları çalamaz",
+      "withdraw": "Kasandan coin çek"
+    },
+    "option": {
+      "user": "Kimin gösterilsin (varsayılan: sen)",
+      "useItem": "Tüketilebilir eşya veya alet",
+      "sellItem": "Satılacak eşya",
+      "sellAmount": "Kaç tane (varsayılan: hepsi)",
+      "buyItem": "Ne satın alınsın",
+      "buyAmount": "Kaç tane (varsayılan: 1)",
+      "marketItem": "Yalnızca bu eşyayı göster",
+      "listItem": "Satılacak eşya",
+      "listQuantity": "Kaç tane satılsın",
+      "listPrice": "Her biri için fiyat, coin olarak",
+      "depositAmount": "Kaç coin (varsayılan: sığabildiği kadar)",
+      "withdrawAmount": "Kaç coin (varsayılan: hepsi)",
+      "recipe": "Ne üretilsin (tarif defteri için boş bırak)",
+      "craftAmount": "Kaç kez (varsayılan: 1)",
+      "bet": "Bahse girilecek coin",
+      "opponent": "Kiminle düello yapılsın",
+      "stake": "Her oyuncunun koyacağı coin",
+      "victim": "Kimden çalınsın",
+      "roleBuy": "Satın alınacak rol",
+      "roleSell": "Satılacak rol",
+      "rolePrice": "Rolün coin cinsinden fiyatı",
+      "roleRemove": "Mağazadan kaldırılacak rol"
+    },
+    "nav": {
+      "profile": "Profil",
+      "inventory": "Envanter",
+      "collection": "Koleksiyon",
+      "quests": "Görevler",
+      "season": "Sezon",
+      "recipes": "Tarifler",
+      "shop": "Mağaza",
+      "daily": "Günlük"
+    },
+    "rarity": {
+      "common": "Yaygın",
+      "uncommon": "Sıra dışı",
+      "rare": "Nadir",
+      "epic": "Epik",
+      "legendary": "Efsanevi",
+      "mythic": "Mitik"
+    },
+    "item": {
+      "boot": "Eski bot",
+      "tin_can": "Teneke kutu",
+      "minnow": "Minik balık",
+      "sardine": "Sardalya",
+      "trout": "Alabalık",
+      "salmon": "Somon",
+      "pufferfish": "Kirpi balığı",
+      "tuna": "Ton balığı",
+      "octopus": "Ahtapot",
+      "swordfish": "Kılıç balığı",
+      "shark": "Köpekbalığı",
+      "golden_koi": "Altın koi",
+      "squirrel": "Sincap",
+      "rabbit": "Tavşan",
+      "duck": "Ördek",
+      "boar": "Yaban domuzu",
+      "deer": "Geyik",
+      "fox": "Tilki",
+      "wolf": "Kurt",
+      "bear": "Ayı",
+      "white_stag": "Beyaz geyik",
+      "phoenix": "Anka kuşu",
+      "coal": "Kömür",
+      "copper_ore": "Bakır cevheri",
+      "iron_ore": "Demir cevheri",
+      "silver_ore": "Gümüş cevheri",
+      "gold_ore": "Altın cevheri",
+      "amethyst": "Ametist",
+      "emerald": "Zümrüt",
+      "sapphire": "Safir",
+      "diamond": "Elmas",
+      "mythril": "Mitril",
+      "fiber": "Lif",
+      "wood": "Odun",
+      "leather": "Deri",
+      "stone": "Taş",
+      "bait": "Yem",
+      "luck_charm": "Şans tılsımı",
+      "energy_drink": "Enerji içeceği",
+      "repair_kit": "Tamir seti",
+      "chest": "Hazine sandığı",
+      "rod_wood": "Ahşap olta",
+      "rod_copper": "Bakır olta",
+      "rod_iron": "Demir olta",
+      "rod_gold": "Altın olta",
+      "rod_mythril": "Mitril olta",
+      "bow_wood": "Ahşap yay",
+      "bow_copper": "Bakır yay",
+      "bow_iron": "Demir yay",
+      "bow_gold": "Altın yay",
+      "bow_mythril": "Mithril yay",
+      "pickaxe_wood": "Tahta kazma",
+      "pickaxe_copper": "Bakır kazma",
+      "pickaxe_iron": "Demir kazma",
+      "pickaxe_gold": "Altın kazma",
+      "pickaxe_mythril": "Mithril kazma"
+    },
+    "activity": {
+      "fish": {
+        "title": "Balıkçılık",
+        "again": "Tekrar balık tut",
+        "caught": "Olta {item} ile geldi!",
+        "miss": "Olta bir şeyle çekişti… ama kaçtı.",
+        "cooldown": "Oltan hâlâ kuruyor. {time} tekrar balık tut."
+      },
+      "hunt": {
+        "title": "Avcılık",
+        "again": "Tekrar av yap",
+        "caught": "{item} ile döndün!",
+        "miss": "Bir süre iz sürdün, ama bir şey ağaçların arasına kaçtı.",
+        "cooldown": "Hâlâ nefesini topluyorsun. {time} tekrar av yap."
+      },
+      "mine": {
+        "title": "Madencilik",
+        "again": "Tekrar kaz",
+        "caught": "{item} çıkardın!",
+        "miss": "Bu tünelde tozdan başka bir şey yok.",
+        "cooldown": "Kolların dinlenmeye ihtiyacı var. {time} tekrar kaz."
+      },
+      "junk": "Ağdan {item} çıktı. En azından nehir biraz daha temiz.",
+      "worth": "değeri {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "Koleksiyonuna yeni eklendi!",
+      "nextAt": "{time} tekrar hazır",
+      "sell": "{coins} karşılığında sat",
+      "luckLeft": "Kalan şans hakkı: {count}",
+      "baitLeft": "Kalan yem: {count}",
+      "noTool": "Aletin yok: nadir ganimetler için bir alete ihtiyacın var. {shop} içinden bir {tool} satın al ya da {craft} ile kendin yap.",
+      "broke": "{tool} aletin kırıldı! {shop} içinden ya da {craft} ile yenisini al.",
+      "brokeReplaced": "{tool} aletin kırıldı! Bunun yerine {next} aletini kullandın."
+    },
+    "daily": {
+      "title": "Günlük ödül",
+      "got": "{coins} kazandın!",
+      "streak": "Gün serisi: {streak} (en iyi {best})",
+      "premium": "Premium bonusu dahil: {coins}",
+      "chest": "Yedi gün üst üste: bir hazine sandığı! {command} ile aç.",
+      "streakLost": "Bir gün kaçırdın, bu yüzden serin yeniden başladı.",
+      "next": "Sonraki günlük {time}",
+      "claimed": "Bugünün günlük ödülünü zaten aldın. Bir sonraki {time} açılır."
+    },
+    "profile": {
+      "title": "{name} kişisinin ekonomisi",
+      "level": "Seviye {level}",
+      "wallet": "Cüzdan",
+      "vault": "Kasa",
+      "net": "Net varlık",
+      "rank": "Bu sunucudaki en zengin #{rank}",
+      "streak": "Günlük seri {streak} (en iyi {best})",
+      "dailyReady": "günlük hazır: {command}",
+      "dailyNext": "sonraki günlük {time}",
+      "season": "Sezon: {tier} · {points} puan",
+      "collection": "Koleksiyon: {found}/{total}",
+      "bot": "Botlar ekonomiyle oynamaz.",
+      "none": "{user} henüz ekonomiyle oynamadı. {command} ile başla."
+    },
+    "inventory": {
+      "title": "{name} kişisinin envanteri",
+      "empty": "Burada henüz bir şey yok. {fish}, {hunt} ya da {mine} dene.",
+      "sellBulk": "Balık ve avı sat ({coins})",
+      "hint": "{use} ile kullan ya da kuşan · {sell} ile sat. Balık ve avı satmak cevherleri, mücevherleri ve efsanevi avları saklar.",
+      "group": {
+        "consumables": "Tüketilebilirler",
+        "tools": "Yedek aletler",
+        "fish": "Balıklar",
+        "hunt": "Av",
+        "mine": "Cevherler ve mücevherler",
+        "materials": "Malzemeler"
+      }
+    },
+    "collection": {
+      "title": "{name} kişisinin koleksiyonu",
+      "summary": "{total} tanesinden {found} tanesi bulundu",
+      "unknown": "Henüz bulunmadı"
+    },
+    "vault": {
+      "title": "Kasa",
+      "safe": "Kasadaki paralar soyulamaz. Daha fazla yer için seviye atla ya da mağazadan genişletme satın al.",
+      "deposit": {
+        "done": "Kasana {coins} koydun.",
+        "empty": "Cüzdanın boş.",
+        "full": "Kasan dolu. {command} içinden seviye atla ya da genişletme satın al."
+      },
+      "withdraw": {
+        "done": "Kasandan {coins} çektin.",
+        "empty": "Kasan boş.",
+        "full": "Kasan boş."
+      }
+    },
+    "shop": {
+      "title": "Mağaza",
+      "vault": "Kasa genişletmesi",
+      "vaultInfo": "Kasana {coins} daha fazla para sığabilir. Her biri daha pahalıya gelir.",
+      "toolInfo": "{emoji} 1. seviye alet, {uses} kullanım. Daha iyileri zanaatla yapılır.",
+      "footer": "{buy} ile ya da menüden satın al · {sell} ile sat · oyuncuların eşyaları {market} içinde. Paranın nakit değeri yoktur ve satın alınamaz.",
+      "pick": "Bir tane satın al…",
+      "price": "{coins} para",
+      "bought": "{item} eşyasını {coins} karşılığında satın aldın.",
+      "vaultNow": "Kasanda artık {coins} var.",
+      "funds": "Bu {coins} tutuyor; cüzdanında {wallet} var.",
+      "quantity": "Bir seferde 1 ile 50 arasında satın alabilirsin.",
+      "unknown": "Mağaza bunu satmıyor. {command} komutuna bak."
+    },
+    "sell": {
+      "title": "Satıldı",
+      "done": "{item} eşyasını {coins} karşılığında sattın.",
+      "lots": "{count} av",
+      "nothing": "Satılacak balık ya da av yok (cevherler, mücevherler ve efsanevi avlar saklanır).",
+      "unsellable": "Dükkan bunu satın almıyor.",
+      "notOwned": "Hiç {item} yok.",
+      "allCatches": "Yakaladığım her şey",
+      "allChoice": "Tüm balık ve av (+{coins} coin)"
+    },
+    "use": {
+      "title": "Kullanıldı",
+      "luck": "Şans yanında: balıkçılık, avcılık ve madencilik için {count} şans hakkı.",
+      "bait": "Oltada yem: balıkçılık için {count} yem.",
+      "energy": "Her şeye hazırsın: bekleme süreleri sıfırlandı {activities}.",
+      "repair": "{tool} aletin yepyeni gibi ({uses} kullanım).",
+      "chest": "Sandıktan {coins} ve {items} çıktı!",
+      "equip": "{tool} aletini kuşandın.",
+      "stored": "{tool} aletin envanterine geri döndü.",
+      "recycled": "Eskimiş {tool} aletin geri dönüştürüldü.",
+      "info": {
+        "luck": "Her toplamada daha iyi şanslar için 10 hak.",
+        "bait": "Balık tutarken daha iyi şanslarla 5 atış.",
+        "energy": "Balık, av ve maden bekleme sürelerini sıfırlar.",
+        "repair": "En çok aşınmış aletini tamamen onarır.",
+        "chest": "Yakalamalara ve coinlere açılır.",
+        "none": "Kullanılamaz."
+      },
+      "refused": {
+        "notOwned": "Hiç {item} yok.",
+        "notUsable": "{item} kullanılamaz. Sat, pazara koy ya da bununla üretim yap.",
+        "noCooldown": "Yenilenecek bir şey yok: balıkçılık, avcılık ve madencilik hazır.",
+        "noTool": "Kuşandığın aletlerin hiçbiri onarıma ihtiyaç duymuyor."
+      }
+    },
+    "craft": {
+      "title": "Üretim",
+      "intro": "/fish, /hunt ve /mine ile malzeme topla, sonra {command} ile üret. ✅ = şu an yapabilirsin.",
+      "group": {
+        "fish": "Oltalar",
+        "hunt": "Yaylar",
+        "mine": "Kazmalar",
+        "supplies": "Malzemeler"
+      },
+      "pick": "Bir tane üret…",
+      "costs": "{coins} coin tutar",
+      "done": "{item} ürettin!",
+      "paid": "Üretim ücreti: {coins}",
+      "equipped": "{item} artık kuşanıldı.",
+      "missing": "Hâlâ şunlara ihtiyacın var: {items}",
+      "funds": "Üretim ücreti {coins}.",
+      "times": "Seferde 1 ile {max} arasında üretebilirsin.",
+      "unknown": "Bunun için bir tarif yok. {command} komutuna bak."
+    },
+    "quests": {
+      "title": "Görevler",
+      "daily": "Günlük",
+      "weekly": "Haftalık",
+      "resets": "yeni görevler {time}",
+      "allDone": "Bir setteki üç görevi de bitir, bonus hazine sandıkları kazan.",
+      "premium": "Premium: görev ödülleri +%25.",
+      "claim": "Ödülleri al ({coins})",
+      "nothing": "Henüz alınacak bir şey yok",
+      "claimed": "{coins} ve {xp} XP alındı.",
+      "chests": "Bonus: {count} hazine sandığı! {command} ile aç.",
+      "metric": {
+        "fish": "{target} kez balık tut",
+        "hunt": "{target} kez av yap",
+        "mine": "{target} kez madencilik yap",
+        "craft": "{target} kez üretim yap",
+        "sell": "Dükkana {target} eşya sat",
+        "earn": "{target} coin kazan",
+        "listen": "Bypass ile {target} dakika dinle",
+        "request": "Çalınan {target} şarkı iste",
+        "blackjack": "{target} el blackjack oyna",
+        "duel": "{target} zar düellosu yap"
+      }
+    },
+    "season": {
+      "title": "Sezon {season}",
+      "ends": "Bitiş {time}",
+      "standing": "Sen: {tier} · {points} puan",
+      "toNext": "{tier} için {points} puan",
+      "top": "En üst seviyeye ulaştın. Efsane!",
+      "rank": "Bu sezon bu sunucuda #{rank}",
+      "unranked": "Sıralamasız",
+      "how": "Puan = oynayarak kazanılan coinler: {daily}, {quests}, {sell} ve seviye atlamaları. Takaslar, düellolar, soygunlar ve blackjack sayılmaz. Ödüller sezon bitince gelir.",
+      "last": "Geçen sezon ({season}): {tier}, {points} puan",
+      "ended": "Sezon {season} bitti: {tier} seviyesine ulaştın ve {coins} ile {chests} hazine sandığı kazandın.",
+      "endedNoTier": "Sezon {season} {points} puanla bitti. Bir dahaki sefere ödül için Bronz'a ulaş!",
+      "tier": {
+        "bronze": "Bronz",
+        "silver": "Gümüş",
+        "gold": "Altın",
+        "platinum": "Platin",
+        "diamond": "Elmas",
+        "legend": "Efsane"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Krupiye",
+      "you": "Sen",
+      "soft": "yumuşak {total}",
+      "bet": "Bahis {coins}",
+      "doubled": "ikiye katlandı",
+      "hit": "Kart çek",
+      "stand": "Dur",
+      "double": "İkiye katla (+{coins})",
+      "again": "Tekrar dağıt ({coins})",
+      "idle": "Hareketsiz el {time} sonra kendiliğinden durur.",
+      "won": "{coins} kazandın.",
+      "lost": "{coins} kaybettin.",
+      "pushBack": "Bahsin geri döndü.",
+      "void": "Bu el iptal edildi; coin hareketi olmadı.",
+      "outcome": {
+        "blackjack": "Blackjack!",
+        "win": "Kazandın!",
+        "push": "Berabere.",
+        "lose": "Krupiye kazandı.",
+        "bust": "Battın!",
+        "dealerBlackjack": "Krupiyenin blackjack'i var."
+      },
+      "low": "En küçük bahis {coins}.",
+      "high": "En büyük bahis {coins}.",
+      "funds": "Cüzdanında bu kadar yok ({wallet}). {command} ile bakiyeni çek.",
+      "active": "Önce açık elini bitir:",
+      "gone": "Bu el artık yok.",
+      "notYours": "Bu başkasının eli. Kendi elini {command} ile başlat.",
+      "doubleFunds": "Bahsi ikiye katlamak için cüzdanında {coins} daha olmalı."
+    },
+    "duel": {
+      "title": "Zar düellosu",
+      "challenge": "{user}, kabul ediyor musun? İkiniz de iki zar atarsınız; toplamı yüksek olan ödülü alır.",
+      "stakes": "Herkes {stake} yatırır · kazanan {prize} alır (ev kesintisi {fee})",
+      "expires": "Meydan okuma {time} sona erer.",
+      "accept": "Kabul et",
+      "decline": "Reddet",
+      "cancel": "İptal et",
+      "winner": "{user} {coins} kazandı!",
+      "ties": "{count} berabere, tekrar atıldı.",
+      "closed": {
+        "declined": "Meydan okuma reddedildi. {coins} tutarındaki bahis iade edildi.",
+        "cancelled": "Meydan okuma iptal edildi. {coins} tutarındaki bahis iade edildi.",
+        "expired": "Kimse zamanında cevap vermedi. {coins} tutarındaki bahis iade edildi.",
+        "failed": "Meydan okuma başlatılamadı."
+      },
+      "self": "Kendinle düello yapamazsın.",
+      "bot": "Botlar düello yapmaz.",
+      "low": "En düşük bahis {coins}.",
+      "high": "En yüksek bahis {coins}.",
+      "funds": "Cüzdanında bu kadar yok ({wallet}). {command} ile bakiyeni çek.",
+      "acceptFunds": "Kabul etmek için cüzdanında {coins} olmalı (şu an {wallet} var).",
+      "gone": "Bu düello artık yok.",
+      "notTarget": "Sadece meydan okunan üye cevap verebilir.",
+      "notChallenger": "Sadece meydan okuyan iptal edebilir."
+    },
+    "rob": {
+      "title": "Soygun",
+      "success": "{user} kişisinden {coins} çaldın!",
+      "caught": "{user} seni yakaladı! {coins} ceza ödedin.",
+      "odds": "Şansın %{chance} idi",
+      "next": "bir sonraki deneme {time}",
+      "vaultTip": "Paranı {command} ile güvende tut.",
+      "cooldown": "Şimdilik sakin ol. Tekrar soymak için {time} bekle.",
+      "targetShield": "{user} yakın zamanda soyuldu ve {time} kadar tetikte.",
+      "robberPoor": "Yakalanırsan cezayı ödeyebilmek için cüzdanında en az {coins} olmalı.",
+      "targetPoor": "{user} cüzdanında {coins} değerinden az para var. Buna değmez.",
+      "self": "Kendini soyamazsın.",
+      "bot": "Sadece bu sunucudaki üyeleri soyabilirsin, botları asla.",
+      "robberNew": "Yeni oyuncular ilk günlerinden sonra soyabilir. Önce {command} ile biraz bakiye kazan.",
+      "targetNew": "{user} ekonomiye yeni katıldı ve ilk iki gün korunuyor.",
+      "gotAway": "{user} son anda sıvışıp kaçtı. Yakında tekrar dene."
+    },
+    "market": {
+      "title": "Pazar",
+      "each": "tanesi {coins}",
+      "by": "satan: {user} · bitiş {time}",
+      "empty": "Burada henüz satılık bir şey yok. {command} ile kendi ürününü sat.",
+      "footer": "Küresel pazar: tüm sunucular. {list} ile listele (liste ücreti %{fee}) · {mine} · satışlarda %{tax} vergi.",
+      "buy": "#{n} · {coins}",
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "mineTitle": "İlanların",
+      "openCount": "Satışta: {count}/{max}",
+      "noneOpen": "Satışta hiçbir şey yok. {command} ile eşya listele.",
+      "recentSales": "Son satışlar",
+      "cancel": "#{n} iptal et",
+      "listedTitle": "Listelendi",
+      "listed": "{item} pazarda {coins} karşılığında satışta.",
+      "listedFees": "Ödenen liste ücreti: {fee} · satıldığında {proceeds} alırsın · bitiş {time}",
+      "boughtTitle": "Satın alındı",
+      "bought": "{user} kişisinden {item} eşyasını {coins} karşılığında aldın.",
+      "funds": "Bu {coins} tutuyor; cüzdanında {wallet} var.",
+      "gone": "Biri daha hızlıydı ya da ilan sona erdi.",
+      "own": "Bu senin kendi ilanın. Bunun yerine ilanlarından iptal et.",
+      "cannotCancel": "Bu ilan artık iptal edilemez.",
+      "cancelled": "İlan iptal edildi: {item} eşyan geri geldi. Liste ücreti iade edilmez.",
+      "refused": {
+        "unknownItem": "Bu bir eşya değil.",
+        "notTradable": "{item} takas edilemez.",
+        "quantity": "Seferde 1 ile 1.000 arasında listele.",
+        "notEnoughItems": "O kadar {item} eşyan yok.",
+        "priceLow": "Çok ucuz: {item} tanesi en az {min} satılır.",
+        "priceHigh": "Çok pahalı: {item} tanesi en fazla {max} satılır.",
+        "fee": "Liste ücreti için cüzdanında bakiye olmalı.",
+        "tooMany": "Zaten satışta {limit} ilanın var. Birini iptal et ya da bir satış olmasını bekle.",
+        "busy": "Listeleme sırasında bir şey değişti. Tekrar dene."
+      }
+    },
+    "roles": {
+      "title": "Rol mağazası",
+      "shopTitle": "{server} rol mağazası",
+      "cmd": {
+        "list": "Bu sunucunun bakiyeyle sattığı rolleri gör",
+        "buy": "Bu sunucunun mağazasından rol satın al",
+        "add": "Bir rolü satışa çıkar (Rolleri Yönet)",
+        "remove": "Bir rolü mağazadan kaldır (Rolleri Yönet)"
+      },
+      "pick": "Bir rol satın al…",
+      "hint": "{command} ile ya da menüden satın al. Rollere harcanan bakiye geri gelmez.",
+      "empty": "Bu sunucunun rol mağazası boş. Yöneticiler {command} ile rol ekleyebilir.",
+      "staffOnly": "Rol mağazasını yalnızca Rolleri Yönet iznine sahip üyeler değiştirebilir.",
+      "price": "Fiyat 1 ile {max} arasında olmalı.",
+      "full": "Rol mağazası en fazla {max} rol tutabilir.",
+      "added": "{role} artık {coins} karşılığında satışta.",
+      "updated": "{role} artık {coins} değerinde.",
+      "removed": "{role} mağazadan kaldırıldı.",
+      "notListed": "{role} burada satılmıyor.",
+      "gone": "Bu rol artık mevcut değil.",
+      "owned": "Zaten {role} rolüne sahipsin.",
+      "funds": "Bu rolün fiyatı {coins}; cüzdanında {wallet} var.",
+      "bought": "{role} rolünü {coins} karşılığında satın aldın!",
+      "addFailed": "{role} rolünü veremedim, bu yüzden paran iade edildi. Bir yönetici izinlerimi kontrol etmeli.",
+      "auditReason": "Rol mağazasından satın alındı",
+      "problem": {
+        "everyone": "@everyone satışa çıkarılamaz.",
+        "managed": "{role} bir entegrasyon tarafından yönetiliyor ve verilemez.",
+        "botPermission": "Rol verebilmem için Rolleri Yönet iznine ihtiyacım var.",
+        "hierarchy": "{role} rolünü verebilmem için en üst rolüm bu rolün üstünde olmalı. Sunucu Ayarları → Roller bölümünden rolümü yukarı taşı."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "En zenginler",
+        "unit": "{value} coin"
+      },
+      "season": {
+        "name": "Sezon puanları",
+        "unit": "{value} puan"
+      }
+    }
+  },
+  "dj": {
+    "description": "DJ'e özel mod, DJ rolleri ve DJ'ler: müziği kimin kontrol ettiği",
+    "status": {
+      "description": "DJ'e özel modun açık olup olmadığını ve DJ'lerin kim olduğunu gör"
+    },
+    "mode": {
+      "description": "Atlama, durdurma, kuyruk düzenleme, ses ve efektler için DJ'e özel modu aç veya kapat",
+      "optionEnabled": "Açık: müziği yalnızca DJ'ler kontrol eder. Kapalı: herkes kontrol eder"
+    },
+    "give": {
+      "description": "Bir üyeyi DJ yap",
+      "optionMember": "DJ olacak üye"
+    },
+    "take": {
+      "description": "Bir üyenin DJ olmasını durdur (DJ rolleri hâlâ geçerli)",
+      "optionMember": "DJ olmayı bırakacak üye"
+    },
+    "role": {
+      "description": "Bir DJ rolü ekle veya kaldır ya da DJ rollerini listele",
+      "optionAdd": "Üyeleri DJ olan bir rol",
+      "optionRemove": "Kaldırılacak bir DJ rolü"
+    },
+    "state": {
+      "on": "açık: müziği yalnızca DJ'ler kontrol eder",
+      "off": "kapalı: müziği herkes kontrol eder",
+      "mixed": "özel: bazı kontroller yalnızca DJ'lere açık (panelde ayarlanmış)"
+    },
+    "statusTitle": "Bu sunucudaki DJ'ler",
+    "modeLabel": "DJ'e özel mod",
+    "rolesLabel": "DJ rolleri",
+    "usersLabel": "DJ'ler",
+    "none": "yok",
+    "more": "ve {count} kişi daha",
+    "adminsAlways": "Sunucu yöneticileri her zaman DJ sayılır.",
+    "alsoAllowed": "DJ olmasalar da üyeler şunları yapabilir: {ways}.",
+    "wayRequester": "kendi ekledikleri şarkıları atlayabilir veya kaldırabilir",
+    "wayAlone": "Bypass ile yalnız kaldıklarında müziği kontrol edebilir",
+    "wayVote": "oy vererek atlayabilir (dinleyicilerin %{percentage}'i)",
+    "youAreDj": "Burada müziği kontrol edebilirsin.",
+    "youAreNotDj": "Burada DJ değilsin.",
+    "howTo": "Sunucu yöneticileri: {mode} DJ'e özel modu açar veya kapatır, {give} birini DJ yapar.",
+    "modeOn": "DJ'e özel mod **açık**: atlama, durdurma, kuyruk düzenleme, ses, ileri sarma, döngü, karıştırma ve efektler artık bir DJ gerektirir. Şarkı eklemek açık kalır.",
+    "modeOff": "DJ'e özel mod **kapalı**: herkes müziği kontrol edebilir.",
+    "noDjsYet": "Henüz kimse DJ değil. {give} veya {role} kullan; bu arada sunucu yöneticileri DJ sayılır.",
+    "given": "{user} artık bir DJ.",
+    "taken": "{user} artık adıyla DJ değil.",
+    "roleAdded": "{role} artık bir DJ rolü.",
+    "roleRemoved": "{role} artık bir DJ rolü değil.",
+    "already": "Değiştirilecek bir şey yok: durum zaten bu.",
+    "notDj": "Değiştirilecek bir şey yok: bu kişi DJ değil.",
+    "full": "Bu sunucu, Bypass'in tutabildiği en fazla DJ veya DJ rolü sayısına ulaştı. Önce birini kaldır.",
+    "notBots": "Botlar DJ olamaz.",
+    "saveFailed": "Bu değişiklik kaydedilemedi. Lütfen biraz sonra tekrar dene.",
+    "logModeOn": "DJ'e özel modu açtı",
+    "logModeOff": "DJ'e özel modu kapattı"
   }
 }

@@ -108,7 +108,6 @@
     "songAccessErr": "Video is age restricted, private or unavailable",
     "errorNoResults": "Geen resultaten gevonden voor {url}",
     "errorInvalidURL": "Ongeldige URL, probeer een zoekopdracht of YouTube-URL",
-    "optionSong": "Naam of link van nummer (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Speel het direct na het huidige nummer",
     "optionSource": "Waar zoeken als je een naam typt",
     "addedTitle": "Toegevoegd aan de wachtrij",
@@ -133,15 +132,29 @@
     "contextName": "Afspelen in spraakkanaal",
     "contextNextName": "Hierna afspelen",
     "contextNoQuery": "Dat bericht bevat geen link, audiobestand of tekst die ik kan afspelen.",
-    "description": "Speel een nummer of playlist af van YouTube, Spotify, SoundCloud, Apple Music of Deezer",
     "joinToPlay": "Je zit nog niet in een spraakkanaal. Join er binnen de komende {minutes} minuten een en ik begin met afspelen.",
-    "noResultsWordsHint": "Probeer de artiest en de songnaam samen, of plak een YouTube-, Spotify-, SoundCloud-, Apple Music- of Deezer-link.",
-    "noResultsLinkHint": "Die link is mogelijk privé, verwijderd of afkomstig van een site die Bypass niet kan afspelen. Links van YouTube, Spotify, SoundCloud, Apple Music en Deezer werken wel, of typ de artiest en de songnaam.",
     "cantJoinHint": "Om dit op te lossen: open de instellingen van het spraakkanaal → Machtigingen, voeg Bypass (of zijn rol) toe en sta Kanaal bekijken, Verbinden en Spreken toe. Of join een ander spraakkanaal en vraag het opnieuw.",
     "queueFullRaise": "Admins kunnen de limiet verhogen (tot {max} nummers) met {command}.",
     "queueFullFounder": "Founders kunnen hem vullen tot {max} nummers.",
     "queueFullPartial": "{added} van {total} nummers toegevoegd: de wachtrij is vol ({max} nummers).",
-    "queueFullPartialRest": "{added} nummers toegevoegd; de rest paste er niet meer in: de wachtrij is vol ({max} nummers)."
+    "queueFullPartialRest": "{added} nummers toegevoegd; de rest paste er niet meer in: de wachtrij is vol ({max} nummers).",
+    "description": "Speel een nummer, afspeellijst of livestream af van YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Naam van een nummer of link (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radiostream…)",
+    "noResultsWordsHint": "Probeer de artiest en de titel van het nummer samen, of plak een link van YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal of Bandcamp.",
+    "noResultsLinkHint": "Die link is misschien privé, verwijderd of van een site die Bypass niet kan afspelen. Links van YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch en Mixcloud werken, net als directe links naar audiobestanden, radiostreams en M3U- of PLS-afspeellijsten. Of typ de artiest en de titel van het nummer.",
+    "unknownLength": "Er staat niet hoe lang het is, dus het kan niet worden gecontroleerd tegen de lengtelimiet van deze server ({max}). Een serverbeheerder kan de limiet verhogen of verwijderen.",
+    "linkRefused": {
+      "offline": "Dat {site}-kanaal is op dit moment niet live. Probeer het opnieuw wanneer het streamt, of speel een van de video's af.",
+      "protected": "Die {site}-video is beveiligd met DRM, dus hij kan niet worden afgespeeld.",
+      "signIn": "Voor die {site}-link is een ingelogd account nodig (privé, alleen voor leden of voor abonnees), dus Bypass kan hem niet afspelen.",
+      "blocked": "{site} heeft het verzoek voor die link geweigerd. Probeer het over een paar minuten opnieuw.",
+      "unavailable": "Die {site}-link bevat niets wat Bypass kan afspelen: hij is misschien privé, verwijderd of geen opname.",
+      "notAudio": "Die link is een webpagina, geen audio. Plak een nummerlink (YouTube, Spotify, SoundCloud, Bandcamp…) of een directe link naar een audiobestand of radiostream.",
+      "hls": "Die link is een HLS-videostreamafspeellijst, die Bypass niet kan afspelen. Plak een directe link naar de audiostream, of de eigen link van de pagina.",
+      "unreachable": "Die link reageerde niet. Controleer of hij in een browser opent en probeer het opnieuw.",
+      "empty": "Dat afspeellijstbestand bevat geen audio.",
+      "tidalMix": "Tidal-mixen worden per luisteraar gemaakt en kunnen niet worden gelezen zonder Tidal-account. Plak in plaats daarvan een link naar een Tidal-nummer, -album, -afspeellijst of -artiest."
+    }
   },
   "playlist": {
     "description": "Speel een playlist af van youtube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Sla het huidige nummer over.",
     "errorNotQueue": "Er is niks aan het afspelen dat ik kan overslaan.",
-    "result": "<@{author}> ⏭ Sloeg het huidige nummer over"
+    "result": "<@{author}> ⏭ Sloeg het huidige nummer over",
+    "optionForce": "DJ's en beheerders: nu overslaan zonder stemming, ook een nummer op herhaling",
+    "forceNeedsDj": "Alleen DJ's en serverbeheerders kunnen een nummer geforceerd overslaan. Gebruik /skip zonder force om te stemmen.",
+    "forced": "<@{author}> ⏭ heeft het nummer geforceerd overgeslagen",
+    "loopOff": "Het nummer stond op herhaling, dus herhaling staat nu uit."
   },
   "skipto": {
     "description": "Ga naar het geselecteerde wachtrijnummer",
@@ -366,8 +383,8 @@
   "Invite": "Uitnodigen",
   "about": {
     "description": "Toon informatie over de bot",
-    "embedDescription": "Een krachtige Discord-muziekbot met audio van hoge kwaliteit",
-    "footer": "Bedankt voor het gebruiken van de bot!"
+    "footer": "Bedankt voor het gebruiken van de bot!",
+    "embedDescription": "Een hifi Discord-muziekbot, met optionele moderatie, economie, tickets, games en meer"
   },
   "support": {
     "description": "Krijg de link naar de supportserver",
@@ -555,15 +572,15 @@
     "gone": "Die collectie bestaat niet meer.",
     "notYours": "Dit menu is van iemand anders. Gebruik /collections list om je eigen collecties te zien.",
     "import": {
-      "description": "Importeer een afspeellijst van Spotify, YouTube, Deezer of Apple Music",
-      "urlOption": "Afspeellijstlink (Spotify, YouTube, Deezer, Apple Music-album)",
       "nameOption": "Naam voor de nieuwe collectie (standaard: de titel van de afspeellijst)",
-      "invalidUrl": "Dat lijkt geen link. Plak een afspeellijst-URL van Spotify, YouTube, Deezer of een Apple Music-album.",
-      "failed": "Ik kon die afspeellijst niet lezen. Zorg dat hij openbaar is en dat de link van Spotify, YouTube, Deezer of een Apple Music-album komt.",
       "exists": "Je hebt al een collectie met de naam **{name}**. Kies een andere naam met de optie `name`.",
       "success": "📥 **{count}** nummers van {source} geïmporteerd in **{name}**.",
       "skipped": "{count} overgeslagen (boven de limiet van {max} nummers per collectie, of niet afspeelbaar).",
-      "spotifyCap": "Spotify deelt alleen de eerste 100 nummers van een afspeellijstlink."
+      "spotifyCap": "Spotify deelt alleen de eerste 100 nummers van een afspeellijstlink.",
+      "description": "Importeer een afspeellijst van Spotify, YouTube, Deezer, Tidal, Bandcamp of een Apple Music-album",
+      "urlOption": "Link naar afspeellijst (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, Apple Music-album…)",
+      "invalidUrl": "Dat lijkt niet op een link. Plak een afspeellijst-URL van Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp of een Apple Music-album.",
+      "failed": "Ik kon die afspeellijst niet lezen. Zorg dat hij openbaar is en dat de link afkomstig is van Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp of een Apple Music-album."
     },
     "limitFounder": "Founders kunnen tot {max} collecties opslaan."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "Welke muziekbronnen worden ondersteund?",
-      "answer": "YouTube, Spotify, SoundCloud en directe URL's worden ondersteund."
+      "answer": "Links van YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (live kanalen, video's en clips) en Mixcloud, internetradiozenders (/station), podcasts (/podcast), en directe links naar audiobestanden, radiostreams en M3U- of PLS-afspeellijsten."
     },
     "q5": {
       "question": "Hoe sla ik een nummer over?",
@@ -616,7 +633,11 @@
       "question": "Hoe zet ik de 24/7-modus aan?",
       "answer": "De 24/7-modus is een premiumfunctie. Gebruik `/premium` voor meer informatie."
     },
-    "footer": "Meer hulp nodig? Word lid van onze supportserver met /support"
+    "footer": "Meer hulp nodig? Word lid van onze supportserver met /support",
+    "modules": {
+      "question": "Doet Bypass meer dan muziek?",
+      "answer": "Ja, als je dat wilt. Optionele modules voegen moderatie, een economie, rangen en ranglijsten, tickets, giveaways, een starboard, uitnodigingstellingen, tijdelijke spraakkamers, AI-karakters en muziekgames (`/game`) toe. Beheerders schakelen elk van deze uit of in met `/settings modules` of via het dashboard."
+    }
   },
   "next": {
     "description": "Ga naar het volgende nummer in de wachtrij",
@@ -998,7 +1019,40 @@
       "title": "Raad het nummer",
       "description": "Probeer nummers uit je luistergeschiedenis te raden!"
     },
-    "footer": "Gebruik het getoonde commando om een game te starten"
+    "footer": "Gebruik het getoonde commando om een game te starten",
+    "commandDescription": "Speel muziekgames samen in een Discord-activiteit: quiz, Higher or Lower, songteksten",
+    "optionWhich": "Het spel waarmee je start (je kunt wisselen in de lobby)",
+    "name": {
+      "quiz": "Muziekquiz",
+      "higherlower": "Higher or Lower",
+      "lyrics": "Maak de songtekst af"
+    },
+    "launch": {
+      "noPermission": "Je hebt de permissie Activiteiten gebruiken nodig in dit kanaal om de games te openen.",
+      "notEnabled": "De games-activiteit is nog niet ingeschakeld.",
+      "cannotHost": "Discord kon de games-activiteit niet openen in dit kanaal. Probeer een spraakkanaal of een tekstkanaal waar activiteiten zijn toegestaan.",
+      "meanwhile": "Speel ondertussen raad-het-nummer in spraak met {guess}.",
+      "links": "[Bypass in de App Directory]({directory}) · [Supportserver]({support})"
+    },
+    "card": {
+      "title": "{game} · resultaten",
+      "points": "{points} pt",
+      "correct": "{correct}/{rounds} goed",
+      "nobody": "Niemand heeft deze keer punten gescoord.",
+      "more": "…en {count} meer op de ranglijst van de activiteit",
+      "again": "Speel opnieuw met {game}",
+      "chart": "Spotify-hitlijst · {market}",
+      "rounds": "{rounds, plural, one {# ronde} other {# rondes}}",
+      "ask": {
+        "song": "Nummertitels",
+        "artist": "Artiesten",
+        "mixed": "Nummers en artiesten"
+      }
+    },
+    "board": {
+      "name": "Muziekgames",
+      "unit": "{value} pt"
+    }
   },
   "guesssong": {
     "description": "Speel Raad het nummer",
@@ -1235,7 +1289,8 @@
     "followButton": "Volg artiest",
     "restarting": "Bezig met herstarten voor een update. De muziek gaat zo weer verder waar hij gebleven was.",
     "keepPlaying": "Blijf afspelen",
-    "keepPlayingNothing": "Ik kon deze keer geen gerelateerd nummer vinden. Voeg er een toe met /play en autoplay gaat vanaf daar verder."
+    "keepPlayingNothing": "Ik kon deze keer geen gerelateerd nummer vinden. Voeg er een toe met /play en autoplay gaat vanaf daar verder.",
+    "pinnedIn": "De live-speler is vastgezet in {channel}. De knoppen van deze privékopie werken ook."
   },
   "queueView": {
     "title": "Wachtrij",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "Bedankt voor het toevoegen van {bot}!",
-    "body": "Join een spraakkanaal en typ **/play** met een nummer of een link van YouTube, Spotify, SoundCloud of Apple Music. Met de knoppen onder elk nummer kan iedereen in het kanaal pauzeren, overslaan, herhalen en meer.",
-    "tips": "**/help** toont alle commando's · **/settings** stelt een DJ-rol, taal en limieten in · **/autoplay** blijft vergelijkbare nummers afspelen",
     "commands": "Commando's",
     "dashboard": "Dashboard",
     "support": "Supportserver",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "Wil je het nummer dat speelt onder de naam van het spraakkanaal zien? [Autoriseer me opnieuw]({url}) om de machtiging Spraakkanaalstatus instellen te geven.",
     "fleet": "Wil je muziek in meer dan één spraakkanaal tegelijk? Voeg dan ook {bots} toe. Ze zijn gratis en nemen /play over als Bypass bezig is in een ander kanaal.",
     "setup": "Snelle setup",
-    "guessTip": "🎮 {command} speelt raad het liedje af met iedereen in je spraakkanaal"
+    "guessTip": "🎮 {command} speelt raad het liedje af met iedereen in je spraakkanaal",
+    "body": "Ga naar een spraakkanaal en typ **/play** met een nummernaam of een link van YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp of Twitch. Knoppen onder elk nummer laten iedereen in het kanaal pauzeren, overslaan, herhalen en meer. Moderatie, een economie, tickets, games en meer komen in dezelfde bot, als je server dat wil.",
+    "tips": "**/help** toont elk commando · **/settings** stelt een DJ-rol, taal, limieten in en welke modules aan staan · **/autoplay** houdt gerelateerde nummers doorlopen"
   },
   "router": {
     "guildOnly": "Dit commando werkt alleen in een server.",
@@ -1272,11 +1327,11 @@
     "cooldown": "Rustig aan! Probeer /{name} opnieuw over {time}s.",
     "missingPermissions": "Ik mis hier rechten: {permissions}",
     "error": "Er ging iets mis bij het uitvoeren. Het is gelogd; probeer het opnieuw.",
-    "expired": "Deze knoppen zijn niet meer actief."
+    "expired": "Deze knoppen zijn niet meer actief.",
+    "moduleDisabled": "{module} is uitgeschakeld op deze server. Een beheerder kan het weer inschakelen in /settings of via het dashboard."
   },
   "helpMenu": {
     "title": "{bot} — commando's",
-    "intro": "Join een spraakkanaal en gebruik </play:{playId}> met een nummer of link. Kies hieronder een categorie om de rest te zien.",
     "pick": "Kies een categorie",
     "category": {
       "music": "Afspelen",
@@ -1286,7 +1341,11 @@
       "info": "Songteksten & info",
       "settings": "Serverinstellingen",
       "premium": "Premium & stemmen",
-      "other": "Overig"
+      "other": "Overig",
+      "community": "Community & niveaus",
+      "economy": "Economie",
+      "moderation": "Moderatie",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "Afspelen, pauzeren, overslaan, spoelen, herhalen, autoplay",
@@ -1296,9 +1355,14 @@
       "info": "Songteksten, nu aan het spelen, statistieken",
       "settings": "DJ-rol, taal, limieten, kanalen",
       "premium": "Founder-voordelen, stembeloningen",
-      "other": "Al het andere"
+      "other": "Al het andere",
+      "community": "Rangen, tickets, giveaways, starboard, uitnodigingen, kamers",
+      "economy": "Munten, vissen, minen, winkel, markt, games",
+      "moderation": "Verbannen, kicken, time-out, waarschuwingen, zaken, lockdown",
+      "ai": "AI-DJ, karakters en afbeeldingen"
     },
-    "links": "Links"
+    "links": "Links",
+    "intro": "Ga naar een spraakkanaal en gebruik </play:{playId}> met een nummernaam of link. Kies hieronder een categorie voor al het andere, van wachtrijtools tot moderatie, de economie en AI."
   },
   "stay247": {
     "enabledHere": "24/7 aan: ik blijf in {channel} en kom terug na herstarts.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Embedkleur",
       "footer": "Gebruik /settings <optie> om instellingen te wijzigen",
       "tips": "Tips",
-      "levelUps": "Level-ups"
+      "levelUps": "Level-ups",
+      "crossfade": "Crossfade",
+      "playerChannel": "Spelerkanaal"
     },
     "djrole": {
       "description": "Stel de DJ-rol in voor muziekbediening",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Totaal afgespeelde nummers",
       "playtime": "Totale afspeeltijd",
       "playtimeValue": "{hours}u {minutes}m"
+    },
+    "modules": {
+      "description": "Feature-modules (economie, moderatie, tickets…) aan- of uitzetten",
+      "prompt": "Kies de modules die deze server gebruikt. Niet-geselecteerde modules worden voor iedereen uitgeschakeld; muziek blijft altijd aan.",
+      "placeholder": "Modules die aan staan",
+      "saved": "✅ Opgeslagen.",
+      "none": "Er zijn nog geen optionele modules."
+    },
+    "commands": {
+      "description": "Losse commando's uitzetten voor leden (of allemaal)",
+      "optionDisable": "Commando om uit te zetten",
+      "optionEnable": "Commando om weer aan te zetten",
+      "optionEverything": "Elk commando uit- of weer aanzetten",
+      "noneOff": "Er staat geen commando uit op deze server.",
+      "status": "{count} commando's staan uit voor leden zonder Server beheren: {list}",
+      "protected": "{command} kan niet worden uitgezet: het is nodig om instellingen te wijzigen of hulp te krijgen.",
+      "unknown": "Er is geen commando {command}.",
+      "alreadyOff": "{command} staat al uit.",
+      "alreadyOn": "{command} staat niet uit.",
+      "disabled": "{command} staat nu uit voor leden zonder Server beheren. Zet het weer aan met {settings}.",
+      "enabled": "{command} staat weer aan.",
+      "disabledAll": "{count} commando's uitgezet voor leden zonder Server beheren. /settings en /help blijven aan. Ongedaan maken met {settings}.",
+      "enabledAll": "{count} commando's weer aangezet."
+    },
+    "crossfade": {
+      "description": "Laat nummers in- en uitfaden zodat ze in elkaar overlopen (0 = uit)",
+      "optionSeconds": "Seconden fade aan het begin en einde van elk nummer (0-12, 0 = uit)",
+      "seconds": "{value} s",
+      "hint": "Elk nummer faadt in over de eerste seconden en uit over de laatste. Stel dit in met de seconden-optie; 0 zet het uit.",
+      "set": "Crossfade ingesteld op **{value} s**: vanaf het volgende nummer faden nummers in en uit.",
+      "off": "Crossfade staat **uit**: nummers beginnen en eindigen op volle volume."
+    },
+    "player": {
+      "description": "Zet de speler met zijn knoppen vast in één kanaal, en laat hem bij elk nummer bijwerken",
+      "optionChannel": "Het kanaal waar de speler komt te staan",
+      "optionOff": "Losmaken: de speler volgt het kanaal waarin de muziek is gestart",
+      "followsSession": "volgt het kanaal waarin de muziek is gestart",
+      "hint": "Kies een kanaal met de kanaaloptie om de speler daar vast te zetten, of gebruik off om hem los te maken.",
+      "pinned": "De speler staat nu in {channel}: hij wordt daar voor elke sessie geplaatst en voor elk nummer ter plekke bijgewerkt.",
+      "unpinned": "De speler is losgemaakt: hij volgt het kanaal waarin de muziek is gestart.",
+      "cannotPost": "Ik kan niet posten in {channel}. Geef me daar de rechten Kanaal bekijken en Berichten sturen, en probeer het dan opnieuw."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Verwijder een serverafspeellijst (DJ's)"
     },
-    "import": {
-      "description": "Importeer een Spotify-, YouTube-, Deezer- of Apple Music-afspeellijst als serverafspeellijst (DJ's)"
-    },
     "copy": {
       "description": "Kopieer een serverafspeellijst naar je eigen collecties",
       "asOption": "Naam voor je kopie (standaard: dezelfde naam)"
@@ -2216,7 +2320,10 @@
       "import": "heeft de serverafspeellijst {name} geïmporteerd"
     },
     "limitReachedMax": "Deze server heeft het maximale aantal playlists bereikt ({max}). Verwijder eerst er een.",
-    "limitReachedFree": "Deze server heeft {count} playlists; leden zonder Founder kunnen er tot {max} maken."
+    "limitReachedFree": "Deze server heeft {count} playlists; leden zonder Founder kunnen er tot {max} maken.",
+    "import": {
+      "description": "Importeer een Spotify-, YouTube-, Deezer-, Tidal- of Apple Music-playlist als serverplaylist (DJ's)"
+    }
   },
   "library": {
     "description": "Je eigen Spotify- en YouTube-playlists en gelikete nummers",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "Alleen leden met de rechten Server beheren kunnen tips uitschakelen."
   },
   "lastfm": {
-    "description": "Scrobble de nummers die je hoort met Bypass naar je Last.fm",
     "link": {
       "description": "Koppel je Last.fm-account op de Bypass-website"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "Scrobblen is **aan** voor **{name}**.",
     "scrobblingOff": "Scrobblen is **gepauzeerd** voor **{name}**. Je account blijft gekoppeld; zet het op elk moment weer aan.",
     "brokenNotice": "Last.fm accepteert Bypass niet meer voor je account, dus je nummers worden niet gescrobbled. Gebruik /lastfm link om opnieuw te koppelen.",
-    "error": "Kon je Last.fm-koppeling nu niet bereiken. Probeer het over een ogenblik opnieuw."
+    "error": "Kon je Last.fm-koppeling nu niet bereiken. Probeer het over een ogenblik opnieuw.",
+    "description": "Scrobble de nummers die je via Bypass hoort naar Last.fm of ListenBrainz",
+    "notSetUp": "Last.fm-scrobbling is op deze bot nog niet ingesteld. ListenBrainz werkt wel al: koppel het met {command}.",
+    "listenbrainz": {
+      "description": "Scrobble naar ListenBrainz met je gebruikerstoken",
+      "link": {
+        "description": "Koppel ListenBrainz met het gebruikerstoken uit je ListenBrainz-instellingen"
+      },
+      "unlink": {
+        "description": "Ontkoppel ListenBrainz en vergeet je token"
+      },
+      "status": {
+        "description": "Bekijk welk ListenBrainz-account is gekoppeld"
+      },
+      "tokenOption": "Je gebruikerstoken van listenbrainz.org/settings (alleen Bypass ziet het)",
+      "tokenButton": "ListenBrainz-instellingen",
+      "badToken": "Dat lijkt niet op een ListenBrainz-gebruikerstoken. Kopieer het token dat op je ListenBrainz-instellingenpagina staat (36 tekens).",
+      "invalidToken": "ListenBrainz accepteerde dat token niet. Kopieer het opnieuw van je ListenBrainz-instellingenpagina; als je het hebt gereset, gebruik dan het nieuwe.",
+      "linked": "Gekoppeld aan **[{name}]({url})**. De nummers die je via Bypass hoort, gaan nu naar je ListenBrainz.",
+      "notLinked": "Je ListenBrainz-account is niet gekoppeld. Gebruik {command} met het gebruikerstoken uit je ListenBrainz-instellingen.",
+      "unlinked": "**{name}** ontkoppeld. Bypass heeft je token verwijderd en stopt met het sturen van je luisterbeurten. Je kunt het token ook resetten op ListenBrainz.",
+      "statusOn": "Gekoppeld aan **[{name}]({url})** · luisterbeurten worden verstuurd",
+      "statusBroken": "ListenBrainz accepteert het token voor **{name}** niet meer (het is gereset). Koppel opnieuw met {command} en het nieuwe token.",
+      "rules": "Zolang je in het spraakkanaal met Bypass zit en niet doof gezet bent, wordt het nummer op ListenBrainz als 'nu aan het luisteren' getoond en verstuurd zodra de helft ervan, of 4 minuten, is afgespeeld. Nummers van minder dan 30 seconden en livestreams worden nooit verstuurd.",
+      "brokenNotice": "ListenBrainz accepteert je token niet meer (het is gereset), dus je luisterbeurten worden niet verstuurd. Gebruik /lastfm listenbrainz link met je nieuwe token.",
+      "error": "Ik kan op dit moment ListenBrainz of je koppeling niet bereiken. Probeer het zo meteen opnieuw."
+    }
   },
   "follow": {
     "description": "Luister mee: Bypass speelt af wat jij op Spotify speelt, in je spraakkanaal",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Speel een internetradiozender af",
-    "optionName": "Naam van de zender, of kies er een uit de lijst",
     "optionCountry": "Alleen zenders uit dit land",
     "optionGenre": "Alleen zenders van dit genre (jazz, rock, nieuws...)",
     "author": "Internetradio",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Probeer een andere naam, of laat het land of genre weg. Alleen zenders met een beveiligde (https) stream die vandaag werkt worden getoond.",
     "searchFor": "Zoek naar \"{text}\"",
     "filterChoice": "{name} · {count} zenders",
-    "picked": "de zender die je hebt gekozen"
+    "picked": "de zender die je hebt gekozen",
+    "optionName": "Naam van het station, of kies er een uit de lijst. Laat leeg voor een willekeurig station",
+    "optionState": "Alleen stations uit deze staat of regio (sommige noemen hun stad)",
+    "random": "een willekeurig station"
   },
   "podcasts": {
     "description": "Speel een podcastaflevering af",
@@ -2913,5 +3047,1467 @@
       "empty": "Nog niemand op deze server heeft luister-XP. Start een nummer met /play en luister in een spraakkanaal.",
       "footer": "XP komt van minuten die je in een spraakkanaal luistert met Bypass."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Moderatie",
+      "description": "Ban, kick, timeout en waarschuwingen met genummerde zaken, een moderatielog, escalatie van waarschuwingen en raidvergrendeling"
+    },
+    "community": {
+      "name": "Community",
+      "description": "Serverrangen, ranglijsten, serverstatistieken en muzieksmaak-match"
+    },
+    "giveaways": {
+      "name": "Giveaways",
+      "description": "Organiseer giveaways waar leden met een knop aan meedoen; winnaars worden eerlijk getrokken als ze eindigen."
+    },
+    "tickets": {
+      "name": "Tickets",
+      "description": "Leden openen privétickets vanuit een paneel; stafleden nemen ze over, sluiten en heropenen ze, met een log van wie wat deed."
+    },
+    "starboard": {
+      "name": "Starboard",
+      "description": "Plaatst de beste berichten van de server opnieuw, gekozen door leden met een sterreactie."
+    },
+    "invites": {
+      "name": "Uitnodigingen",
+      "description": "Telt hoe vaak de uitnodigingslinks van elk lid zijn gebruikt, met een serverranglijst."
+    },
+    "rooms": {
+      "name": "Tijdelijke kamers",
+      "description": "Word lid om te maken: leden krijgen hun eigen spraakkamer, die wordt verwijderd zodra hij leeg is."
+    },
+    "characters": {
+      "name": "AI-personages",
+      "description": "Praat met AI-personages via /talk, maak je eigen personage met /character en maak afbeeldingen en liedideeën met /imagine"
+    },
+    "economy": {
+      "name": "Economie",
+      "description": "Munten, vissen, jagen, mijnbouw, crafting, quests, seizoenen, blackjack, duels, een globale markt en een rollenwinkel."
+    },
+    "games": {
+      "name": "Spellen",
+      "description": "Muziekquiz, Higher or Lower en Finish the lyric in een Discord Activity, met resultaatkaarten en een serverranglijst"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Ban een lid, voorgoed of voor even",
+      "optionUser": "Wie er geband wordt (werkt ook voor mensen die al weg zijn)",
+      "optionReason": "Waarom (wordt getoond in het moderatielog en het auditlog)",
+      "optionDeleteMessages": "Verwijder ook hun recente berichten",
+      "optionDuration": "Tijdelijke ban, bijv. 1d of 7d (laat leeg voor een permanente ban)",
+      "delete": {
+        "none": "Verwijder niets",
+        "hour": "Laatste uur",
+        "sixHours": "Laatste 6 uur",
+        "twelveHours": "Laatste 12 uur",
+        "day": "Laatste 24 uur",
+        "threeDays": "Laatste 3 dagen",
+        "week": "Laatste 7 dagen"
+      }
+    },
+    "kick": {
+      "description": "Stuur een lid van de server af (die kan later weer joinen met een uitnodiging)",
+      "optionUser": "Wie er gekickt wordt",
+      "optionReason": "Waarom (wordt getoond in het moderatielog en het auditlog)"
+    },
+    "timeout": {
+      "description": "Zet een lid even in time-out: die kan een tijdje niet praten, reageren of het spraakkanaal joinen",
+      "optionUser": "Wie er in time-out gaat",
+      "optionDuration": "Hoe lang, bijv. 10m, 2h of 1d (maximaal 28 dagen)",
+      "optionReason": "Waarom (wordt getoond in het moderatielog en het auditlog)"
+    },
+    "warn": {
+      "description": "Waarschuw een lid; waarschuwingen tellen op en kunnen een automatische time-out of kick activeren",
+      "optionUser": "Wie er gewaarschuwd wordt",
+      "optionReason": "Waarom (het lid ziet dit)"
+    },
+    "mod": {
+      "description": "Moderatie: unban, time-outs opheffen, notities, zaken, vergrendeling en instellingen",
+      "unban": {
+        "description": "Hef een ban op",
+        "optionUser": "De geblokkeerde gebruiker (typ een naam of plak hun ID)",
+        "optionReason": "Waarom"
+      },
+      "untimeout": {
+        "description": "Hef de time-out van een lid vroegtijdig op",
+        "optionUser": "Wie er vrijgelaten wordt",
+        "optionReason": "Waarom"
+      },
+      "note": {
+        "description": "Voeg een privénotitie over een lid toe, alleen moderators zien die",
+        "optionUser": "Het lid waar de notitie over gaat",
+        "optionText": "De notitie"
+      },
+      "cases": {
+        "description": "Elke zaak van een lid, of de nieuwste zaken in de server",
+        "optionUser": "Wiens zaken (laat leeg voor de hele server)"
+      },
+      "case": {
+        "description": "Toon één zaak, wijzig de reden of maak een waarschuwing ongeldig",
+        "optionNumber": "Het zaaknummer",
+        "optionReason": "Een nieuwe reden voor de zaak",
+        "optionVoid": "Maak de waarschuwing ongeldig zodat die niet meer meetelt voor escalatie"
+      },
+      "lockdown": {
+        "description": "Pauzeer uitnodigingen en DM's tijdens een raid, tot 24 uur",
+        "optionState": "Zet de vergrendeling aan of uit",
+        "optionDuration": "Hoelang, bijv. 30m of 6h (standaard 1h, maximaal 24h)",
+        "optionPause": "Wat je wilt pauzeren (standaard beide)",
+        "optionReason": "Waarom",
+        "state": {
+          "on": "Aan",
+          "off": "Uit"
+        },
+        "pause": {
+          "both": "Uitnodigingen en DM's",
+          "invites": "Alleen uitnodigingen",
+          "dms": "Alleen DM's"
+        }
+      },
+      "config": {
+        "description": "Moderatie-instellingen: modlog, DM's naar leden, escalatie van waarschuwingen",
+        "optionLogChannel": "Kanaal waar elke moderatieactie wordt geplaatst",
+        "optionLogOff": "Stop met plaatsen in de modlog",
+        "optionDm": "DM leden wanneer ze worden verbannen, gekickt, in time-out gezet of gewaarschuwd",
+        "optionEscalation": "Regels zoals \"3 timeout 1h, 5 kick\", of \"off\", of \"default\""
+      }
+    },
+    "action": {
+      "ban": "Ban",
+      "unban": "Unban",
+      "kick": "Kick",
+      "timeout": "Time-out",
+      "untimeout": "Time-out opgeheven",
+      "warn": "Waarschuwing",
+      "note": "Notitie",
+      "lockdown": "Lockdown",
+      "unlock": "Lockdown opgeheven"
+    },
+    "permission": {
+      "BanMembers": "Leden verbannen",
+      "KickMembers": "Leden kicken",
+      "ModerateMembers": "Leden in time-out zetten",
+      "ManageGuild": "Server beheren",
+      "ViewChannel": "Kanaal bekijken",
+      "SendMessages": "Berichten sturen",
+      "SendMessagesInThreads": "Berichten sturen in threads"
+    },
+    "card": {
+      "title": "{action} · Zaak #{number}",
+      "member": "Lid",
+      "moderator": "Moderator",
+      "automatic": "automatisch",
+      "reason": "Reden",
+      "noReason": "Geen reden opgegeven",
+      "duration": "Duur",
+      "ends": "eindigt {when}",
+      "permanent": "Permanent",
+      "paused": "Gepauzeerd",
+      "cause": "Veroorzaakt door zaak #{number}",
+      "voided": "Ongeldig gemaakt: telt niet meer mee voor escalatie",
+      "edited": "Reden aangepast door {user}"
+    },
+    "refuse": {
+      "needPermission": "Hiervoor heb je de **{permission}**-rechten nodig.",
+      "self": "Je kunt dit niet op jezelf gebruiken.",
+      "owner": "De servereigenaar kan niet gemodereerd worden.",
+      "bot": "Ik kan dit niet op mezelf gebruiken.",
+      "moderatorRank": "De hoogste rol van {user} is gelijk aan of hoger dan die van jou, dus je kunt hem/haar niet modereren.",
+      "botRank": "De hoogste rol van {user} is gelijk aan of hoger dan die van mij. Zet mijn rol boven die van hen in Serverinstellingen → Rollen.",
+      "administrator": "{user} is een beheerder, en Discord zet beheerders nooit in time-out.",
+      "notMember": "{user} zit niet op deze server.",
+      "notBanned": "{user} is hier niet verbannen.",
+      "alreadyBanned": "{user} is al verbannen. Hef de ban eerst op met {command} om hem/haar opnieuw te verbannen met andere voorwaarden.",
+      "notTimedOut": "{user} staat niet in time-out.",
+      "durationInvalid": "\"{input}\" is geen geldige duur. Probeer 10m, 2h, 1d of 1d 12h.",
+      "durationTooShort": "Dat is te kort: minimaal 10 seconden.",
+      "durationTooLong": "Dat is te lang: maximaal {max}.",
+      "noUser": "Kies een gebruiker uit de lijst, of plak hun ID.",
+      "caseNotFound": "Er is geen zaak #{number} op deze server.",
+      "voidOnlyWarnings": "Alleen waarschuwingen kunnen ongeldig worden gemaakt (zaak #{number} is een {action}).",
+      "alreadyVoided": "Zaak #{number} is al ongeldig gemaakt.",
+      "logChannelPermissions": "Ik kan niet plaatsen in {channel}: ik mis {permissions}.",
+      "logChannelType": "Kies een tekstkanaal voor de modlog.",
+      "nothingToLift": "Er is momenteel niets gepauzeerd.",
+      "failed": "Discord weigerde: {error}",
+      "unavailable": "Moderatiegegevens zijn momenteel niet beschikbaar. Probeer het over een minuut opnieuw."
+    },
+    "dm": {
+      "ban": "Je bent verbannen van **{server}**.",
+      "tempBan": "Je bent verbannen van **{server}** tot {until}.",
+      "kick": "Je bent gekickt uit **{server}**.",
+      "timeout": "Je bent in **{server}** in time-out gezet tot {until}.",
+      "warn": "Je hebt een waarschuwing ontvangen in **{server}**.",
+      "reason": "Reden: {reason}",
+      "warnings": "Actieve waarschuwingen: {count}"
+    },
+    "result": {
+      "dmFailed": "Ik kon hen niet DM'en (hun DM's staan dicht).",
+      "logFailed": "Ik kon dit niet in de modlog plaatsen: {problem}",
+      "notRecorded": "Gedaan, maar de zaak kon niet worden opgeslagen. De actie zelf is wel doorgevoerd.",
+      "warnings": "Actieve waarschuwingen: **{count}**",
+      "escalated": "{count} waarschuwingen bereikt: automatische {action} toegepast (zaak #{number}).",
+      "escalationFailed": "{count} waarschuwingen bereikt, maar de automatische {action} is mislukt: {problem}",
+      "escalationReason": "{count} waarschuwingen bereikt (escalatieregel)",
+      "tempBanEnded": "Tijdelijke ban beëindigd (zaak #{number})",
+      "tempBanUnbanFailed": "Ik kon de tijdelijke ban van {user} niet opheffen (zaak #{number}): {error}"
+    },
+    "cases": {
+      "title": "Zaken · {user}",
+      "titleServer": "Laatste zaken op deze server",
+      "empty": "Nog geen zaken.",
+      "emptyUser": "{user} heeft een schone lucht.",
+      "summary": "Waarschuwingen {warn} · Time-outs {timeout} · Kicks {kick} · Bans {ban} · Notities {note}",
+      "by": "door {user}",
+      "page": "Pagina {page} van {pages} · {total} zaken",
+      "previous": "Vorige",
+      "next": "Volgende"
+    },
+    "case": {
+      "updated": "Case #{number} bijgewerkt.",
+      "voided": "Case #{number} ongeldig gemaakt: hij telt niet meer mee voor escalatie."
+    },
+    "lockdown": {
+      "on": "{what} gepauzeerd tot {until}.",
+      "off": "{what} zijn weer open.",
+      "what": {
+        "both": "Uitnodigingen en DM's",
+        "invites": "Uitnodigingen",
+        "dms": "DM's"
+      },
+      "explain": "Zolang dit actief is, kunnen nieuwe leden niet met een uitnodiging joinen en kunnen leden elkaar geen DM's sturen tenzij ze vrienden zijn. Discord heft dit aan het eind zelf weer op."
+    },
+    "config": {
+      "title": "Moderatie-instellingen",
+      "logChannel": "Modlog",
+      "noLog": "Uit",
+      "dm": "Leden een DM sturen",
+      "on": "Aan",
+      "off": "Uit",
+      "escalation": "Escalatie van waarschuwingen",
+      "escalationOff": "Uit",
+      "defaultRules": "standaard",
+      "rule": "{warnings} waarschuwingen → {action}",
+      "ruleFor": "{warnings} waarschuwingen → {action} voor {duration}",
+      "saved": "Instellingen opgeslagen.",
+      "help": "Pas ze aan met {command}. Escalatieregels zien er zo uit: \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" is geen regel. Schrijf regels zoals \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": het aantal waarschuwingen moet tussen 1 en 50 liggen.",
+        "action": "\"{entry}\": de actie moet timeout, kick of ban zijn.",
+        "duration": "\"{entry}\": een timeout heeft een duur nodig tot 28d, bij een ban is de duur optioneel (tot 365d), een kick heeft geen duur.",
+        "duplicate": "\"{entry}\": twee regels voor hetzelfde aantal waarschuwingen.",
+        "tooMany": "Maximaal 10 regels."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Community-statistieken zijn nu niet beschikbaar. Probeer het over een minuut opnieuw.",
+    "rank": {
+      "description": "Je luisterlevel en plek in deze server, als kaart",
+      "optionMember": "Wiens rang je wilt zien (standaard: jij)",
+      "bot": "Bots hebben geen rang.",
+      "presents": "{server} presenteert",
+      "lineup": "Line-up hier · laatste {days} dagen",
+      "lineupEmpty": "Luister hier met Bypass in een spraakkanaal en je topartiesten van deze server komen op het affiche.",
+      "statRank": "Serverrang",
+      "statHours": "Uren hier",
+      "statDays": "Actieve dagen",
+      "position": "{user} staat op **#{rank}** van {total} luisteraars in deze server.",
+      "unranked": "Je staat hier nog niet in de rangschikking: je verdient XP voor elke minuut die je met Bypass in een spraakkanaal op deze server luistert.",
+      "unrankedOther": "{user} heeft nog geen luister-XP op deze server.",
+      "more": "Level en XP hier tellen alleen het luisteren op deze server. Over alle servers: {profile} · Iedereen hier: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Serverranglijsten: luister-XP, punten voor raad-het-nummer, serverstatistieken en meer",
+      "optionBoard": "Welke ranglijst (standaard: luisteren)",
+      "optionPage": "Pagina om te openen",
+      "title": "{board} · {server}",
+      "empty": "Er staat nog niemand op deze ranglijst.",
+      "pastEnd": "Zo ver naar beneden staat er niemand.",
+      "you": "Jij: **#{rank}** · {value}",
+      "youNone": "Je staat nog niet op deze ranglijst.",
+      "page": "Pagina {page}",
+      "prev": "Vorige",
+      "next": "Volgende",
+      "pick": "Ranglijst wisselen",
+      "unknownBoard": "Er is geen ranglijst \"{board}\". Kies een van deze:"
+    },
+    "board": {
+      "listening": {
+        "name": "Luisteren",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Raad het nummer",
+        "unit": "{value} pt"
+      }
+    },
+    "server": {
+      "name": "Serverstatistieken · laatste {days} dagen",
+      "title": "{server} · laatste {days} dagen",
+      "summary": "🎧 **{hours} u** geluisterd · 👥 **{listeners}** luisteraars · ▶️ **{plays}** nummers gespeeld · 📅 actief **{active}** van {days} dagen",
+      "summaryPlays": "▶️ **{plays}** nummers gespeeld",
+      "noListening": "Uren, luisteraars en drukste momenten verschijnen zodra mensen hier met Bypass in een spraakkanaal luisteren.",
+      "listeners": "Topluisteraars",
+      "songs": "Topnummers",
+      "artists": "Topartiesten",
+      "busiest": "Drukst",
+      "busiestDay": "Dag: {day} · {hours} u",
+      "busiestHour": "Uur: rond {time} (jouw tijd)",
+      "channels": "Spraakkanalen",
+      "hours": "{hours} u",
+      "plays": "{plays}×",
+      "empty": "Hier is de afgelopen {days} dagen niets gespeeld. Start een nummer met /play.",
+      "footer": "Uren, luisteraars en kanalen tellen minuten in een spraakkanaal met Bypass; nummers en artiesten komen uit de afspeelgeschiedenis."
+    },
+    "match": {
+      "description": "Hoe sterk jouw muzieksmaak overeenkomt met die van een ander lid, op basis van luisteren op deze server",
+      "optionMember": "Met wie vergelijken",
+      "bot": "Bots hebben geen muzieksmaak om mee te vergelijken.",
+      "self": "Kies iemand anders: jij komt met jezelf natuurlijk 100% overeen.",
+      "score": "{score}% overeenkomst",
+      "breakdown": "Gedeelde artiesten: **{artists}%** van je luistertijd · Gedeelde genres: **{genres}%**",
+      "breakdownArtists": "Gedeelde artiesten: **{artists}%** van je luistertijd",
+      "sharedArtists": "Artiesten die jullie allebei draaien",
+      "sharedGenres": "Genres die jullie delen",
+      "sharedSongs": "Nummers die jullie allebei hebben aangevraagd",
+      "noShared": "Nog geen gedeelde artiesten.",
+      "notEnough": "Er is nog te weinig geluisterd op deze server in de afgelopen {days} dagen om te vergelijken. Luister samen met Bypass in een spraakkanaal en probeer het opnieuw.",
+      "shortMember": "{user} heeft nog ongeveer {minutes} minuten nodig",
+      "footer": "Van de afgelopen {days} dagen op deze server: geluisterde minuten per artiest plus de nummers die jullie elk hebben aangevraagd. Score = het gemiddelde van de overlap in artiesten en genres.",
+      "verdict": {
+        "none": "Verschillende planeten. Wissel een playlist en kijk wat er gebeurt.",
+        "low": "Een paar kruispunten. Tegenpolen maken de beste wachtrijen.",
+        "some": "Een beetje gemeenschappelijke smaak: genoeg om samen de aux te delen op een roadtrip.",
+        "good": "Goede match: je kunt een wachtrij delen zonder ruzie.",
+        "great": "Geweldige match: jullie twee moeten de volgende luisterparty organiseren.",
+        "twins": "Muzikale tweelingen. Weet je zeker dat jullie niet hetzelfde account zijn?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Organiseer giveaways: leden doen mee met een knop en de winnaars worden eerlijk getrokken",
+    "startDescription": "Start een giveaway met een prijs, een duur en optionele deelnameregels",
+    "endDescription": "Beëindig nu een lopende giveaway en trek de winnaars",
+    "rerollDescription": "Trek nieuwe winnaars voor een beëindigde giveaway",
+    "deleteDescription": "Verwijder een giveaway en de kaart ervan",
+    "listDescription": "Toon de giveaways die op deze server lopen",
+    "option": {
+      "prize": "Wat de winnaars krijgen",
+      "duration": "Hoe lang het duurt: 30m, 2h, 1d, 1d12h (1 minuut tot 30 dagen)",
+      "winners": "Hoeveel winnaars er getrokken worden (standaard 1)",
+      "channel": "Waar het geplaatst wordt (standaard: dit kanaal)",
+      "requiredRole": "Alleen leden met deze rol mogen meedoen",
+      "accountAge": "Minimale leeftijd van het Discord-account om mee te doen, in dagen",
+      "boosterEntries": "Extra deelnames voor serverboosters",
+      "giveaway": "De giveaway (kies er een of plak de berichtlink)",
+      "rerollWinners": "Hoeveel nieuwe winnaars er getrokken worden (standaard 1)"
+    },
+    "badDuration": "Ik kon **{input}** niet lezen als duur. Probeer 30m, 2h, 1d of 1d12h (1 minuut tot 30 dagen).",
+    "badChannel": "Kies een tekstkanaal voor de giveaway.",
+    "postFailed": "Ik kon de giveaway daar niet plaatsen. Controleer of ik het kanaal kan zien en er berichten in kan sturen.",
+    "started": "De giveaway voor {prize} is live: {channel}. Hij eindigt {time}.",
+    "notFound": "Ik kon die giveaway niet vinden op deze server.",
+    "alreadyEnded": "Die giveaway is al beëindigd.",
+    "stillRunning": "Die giveaway loopt nog. Beëindig hem eerst met {command}.",
+    "endedNow": "De giveaway voor {prize} is beëindigd en de winnaars zijn getrokken.",
+    "rerolledNow": "Opnieuw getrokken voor {prize}. De nieuwe winnaars worden onder de kaart aangekondigd.",
+    "deleted": "De giveaway voor {prize} is verwijderd.",
+    "card": {
+      "ends": "Eindigt {relative} ({date})",
+      "ended": "Beëindigd {relative}",
+      "host": "Georganiseerd door {user}",
+      "winnerCount": "Winnaars: {count}",
+      "entrants": "Deelnemers: {count}",
+      "requirements": "Om mee te doen",
+      "requiredRole": "Heb de rol {role}",
+      "accountAge": "Discord-account minstens {days} dagen oud",
+      "boosterBonus": "Serverboosters krijgen {bonus} extra deelnames",
+      "winners": "Winnaars: {users}",
+      "rerolled": "Opnieuw getrokken: {users}",
+      "noWinners": "Geen geldige deelnemers, dus er is geen winnaar.",
+      "enter": "Doe mee",
+      "leave": "Stap uit"
+    },
+    "announce": {
+      "winners": "Gefeliciteerd {users}! Je hebt {prize} gewonnen.",
+      "rerolled": "Nieuwe trekking voor {prize}: gefeliciteerd {users}!",
+      "noWinners": "Niemand kon {prize} winnen: er waren geen geldige deelnemers.",
+      "noneLeft": "Er is niemand meer over om te trekken voor {prize}: elke geldige deelnemer heeft al gewonnen."
+    },
+    "enter": {
+      "joined": "Je doet mee. Veel succes!",
+      "joinedBonus": "Je doet mee met {entries} deelnames, dankzij je serverboost. Veel succes!",
+      "already": "Je doet al mee aan deze giveaway.",
+      "left": "Je bent uitgestapt uit de giveaway.",
+      "notIn": "Je deed niet mee aan deze giveaway.",
+      "over": "Deze giveaway is beëindigd.",
+      "bot": "Bots kunnen niet meedoen aan giveaways.",
+      "needsRole": "Je hebt de rol {role} nodig om mee te doen aan deze giveaway.",
+      "accountTooNew": "Je Discord-account moet minstens {days} dagen oud zijn om mee te doen (jouw account is {age} dagen oud)."
+    },
+    "list": {
+      "title": "Lopende giveaways",
+      "empty": "Er lopen geen giveaways op deze server. Start er een met {command}.",
+      "row": "Eindigt {time} · Deelnemers: {count} · Winnaars: {winners}"
+    },
+    "autocomplete": {
+      "running": "eindigt over {time}",
+      "ended": "beëindigd"
+    }
+  },
+  "tickets": {
+    "description": "Open een privéticket bij het team, of beheer het ticket in dit kanaal",
+    "openDescription": "Open een privéticket bij het team van de server",
+    "closeDescription": "Sluit het ticket in dit kanaal",
+    "reopenDescription": "Heropen het gesloten ticket in dit kanaal (team)",
+    "claimDescription": "Neem de leiding over het ticket in dit kanaal (team)",
+    "addDescription": "Voeg een lid toe aan het ticket in dit kanaal (team)",
+    "removeDescription": "Verwijder een lid uit het ticket in dit kanaal (team)",
+    "renameDescription": "Hernoem het ticket in dit kanaal (team)",
+    "setupDescription": "Stel tickets in: teamrol, logkanaal, threads of kanalen, openlimiet",
+    "panelDescription": "Plaats het paneel waarmee leden tickets openen",
+    "reasonDescription": "Voeg een reden toe of verwijder er een die leden kiezen bij het openen van een ticket",
+    "option": {
+      "reason": "Waar het over gaat",
+      "closeReason": "Waarom het gesloten wordt (getoond in het ticket en het log)",
+      "addMember": "Wie je wilt toevoegen",
+      "removeMember": "Wie je wilt verwijderen",
+      "name": "De nieuwe naam",
+      "staffRole": "De rol die tickets behandelt",
+      "logChannel": "Waar een logboek wordt bijgehouden van geopende, geclaimde en gesloten tickets",
+      "mode": "Privéthreads onder het paneel (standaard) of privékanalen",
+      "category": "Kanaalmodus: de categorie waarin ticketkanalen komen",
+      "maxOpen": "Het aantal open tickets dat een lid tegelijk mag hebben (standaard 1)",
+      "panelChannel": "Waar het paneel geplaatst wordt",
+      "panelTitle": "De titel van het paneel",
+      "panelMessage": "De tekst van het paneel",
+      "reasonAction": "Toevoegen of verwijderen",
+      "reasonLabel": "De naam van de reden, zoals leden die zien",
+      "reasonDescription": "Een korte regel eronder in het menu"
+    },
+    "mode": {
+      "thread": "Privéthreads",
+      "channel": "Privékanalen"
+    },
+    "reasonAction": {
+      "add": "Toevoegen",
+      "remove": "Verwijderen"
+    },
+    "managersOnly": "Alleen leden met de rechten Server beheren kunnen tickets instellen.",
+    "notSetUp": "Tickets zijn nog niet ingesteld op deze server. Een serverbeheerder kan ze instellen met {command}.",
+    "noPanel": "Tickets openen als threads onder het paneel, en er is nog geen paneel. Een serverbeheerder kan er een plaatsen met {command}.",
+    "panelNeedsText": "Tickets openen als privéthreads onder het paneel, dus het heeft een gewoon tekstkanaal nodig.",
+    "panelFailed": "Ik kon het paneel daar niet plaatsen. Controleer of ik het kanaal kan zien en er berichten in kan sturen.",
+    "panelPosted": "Het paneel staat online: {link}",
+    "setup": {
+      "title": "Tickets zijn ingesteld",
+      "staff": "Staf: {role}",
+      "managersOnly": "leden met de rechten Server beheren",
+      "mode": "Tickets openen als: {mode}",
+      "category": "Categorie: {category}",
+      "log": "Logkanaal: {channel}",
+      "none": "geen",
+      "maxOpen": "Open tickets per lid: {count}",
+      "noTranscript": "Het log is een gestructureerd overzicht van wie elk ticket heeft geopend, geclaimd en gesloten, en wanneer. Het is geen transcript: ik kan de inhoud van berichten niet lezen.",
+      "notMentionable": "{role} kan niet worden getagd, dus de leden ervan worden niet bij tickets-threads betrokken. Maak de rol vermeldbaar, of geef mij het recht Alle rollen vermelden. Leden met het recht Threads beheren zien sowieso elk ticket.",
+      "next": "Volgende stap: plaats het paneel waarmee leden tickets openen met {command}.",
+      "panelLive": "Je paneel staat al online en gebruikt deze instellingen. Voeg er redenen aan toe met {command}."
+    },
+    "reasons": {
+      "added": "De reden **{label}** is toegevoegd. Redenen nu:",
+      "removed": "De reden **{label}** is verwijderd. Redenen nu:",
+      "noneLeft": "Geen: het paneel toont één knop Openen.",
+      "empty": "Een reden heeft een naam nodig.",
+      "duplicate": "Er bestaat al een reden met de naam **{label}**.",
+      "limit": "Een paneel kan maximaal 25 redenen bevatten. Verwijder eerst een reden voordat je **{label}** toevoegt.",
+      "notFound": "Er is geen reden met de naam **{label}**."
+    },
+    "alreadyOpen": "Je hebt al een open ticket: {channel}. Je kunt er maximaal {count} tegelijk hebben.",
+    "openFailed": "Ik kon je ticket niet openen. Laat het aan het serverpersoneel weten.",
+    "opened": "Je ticket is geopend: {channel}",
+    "notATicket": "Dit kanaal is geen ticket. Open er een met {command}.",
+    "gone": "Ik kan dat ticket niet meer vinden.",
+    "closeNotAllowed": "Alleen het lid dat dit ticket heeft geopend of het personeel kan het sluiten.",
+    "staffOnly": "Alleen ticketpersoneel kan dat doen.",
+    "alreadyClosed": "Dit ticket is al gesloten.",
+    "alreadyOpenState": "Dit ticket is al open.",
+    "reopened": "Heropend door {user}.",
+    "alreadyClaimed": "{user} heeft dit ticket al geclaimd.",
+    "claimRace": "Iemand heeft dit ticket zojuist geclaimd.",
+    "claimed": "{user} heeft dit ticket geclaimd en helpt je verder.",
+    "deleting": "Ticket {number} wordt verwijderd…",
+    "member": {
+      "bot": "Bots kunnen niet aan tickets worden toegevoegd.",
+      "opener": "Het lid dat het ticket heeft geopend, kan er niet uit worden verwijderd.",
+      "failed": "Ik kon de leden van dit ticket niet aanpassen. Controleer mijn rechten erin.",
+      "added": "{user} is toegevoegd door {by}.",
+      "removed": "{user} is verwijderd door {by}."
+    },
+    "rename": {
+      "invalid": "Die naam bevat niets wat ik kan gebruiken. Probeer letters of cijfers.",
+      "wait": "Discord staat twee hernoemingen per 10 minuten toe. Je kunt dit ticket weer hernoemen {time}.",
+      "failed": "Ik kon dit ticket niet hernoemen.",
+      "done": "Hernoemd naar **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Hulp nodig?",
+      "defaultText": "Open een ticket om privé met het personeel te praten. Alleen jij en het personeel zien het.",
+      "pick": "Waar heb je hulp bij nodig?",
+      "open": "Een ticket openen"
+    },
+    "welcome": {
+      "title": "Ticket {number}",
+      "openedBy": "Geopend door {user} op {time}",
+      "reason": "Reden: {reason}",
+      "staffSoon": "{staff} is er zo voor je. Vertel hier wat je nodig hebt.",
+      "staffSoonNoRole": "Het personeel is er zo voor je. Vertel hier wat je nodig hebt.",
+      "claimedBy": "Geclaimd door {user}"
+    },
+    "button": {
+      "close": "Sluiten",
+      "claim": "Claimen",
+      "reopen": "Heropenen",
+      "delete": "Verwijderen"
+    },
+    "closed": {
+      "title": "Ticket {number} gesloten",
+      "by": "Gesloten door {user} {time}",
+      "reason": "Reden: {reason}",
+      "hint": "Het personeel kan het heropenen of definitief verwijderen."
+    },
+    "closeModal": {
+      "title": "Dit ticket sluiten",
+      "label": "Reden (optioneel)",
+      "placeholder": "Opgelost, geen reactie, dubbel…"
+    },
+    "log": {
+      "opened": "geopend door {user}",
+      "claimed": "geclaimd door {user}",
+      "closed": "gesloten door {user}",
+      "reopened": "heropend door {user}",
+      "renamed": "hernoemd door {user}",
+      "added": "lid toegevoegd door {user}",
+      "removed": "lid verwijderd door {user}",
+      "deleted": "verwijderd door {user}",
+      "opener": "Geopend door {user}"
+    }
+  },
+  "starboard": {
+    "description": "Plaats de beste berichten van de server opnieuw, gekozen door leden met een ster",
+    "setupDescription": "Stel het starboard in: het kanaal, de emoji en hoeveel sterren er nodig zijn",
+    "ignoreDescription": "Stop met het tellen van sterren in een kanaal",
+    "unignoreDescription": "Tel sterren in een kanaal weer mee",
+    "settingsDescription": "Toon de instellingen van het starboard",
+    "disableDescription": "Schakel het starboard uit (de instellingen blijven bewaard)",
+    "option": {
+      "channel": "Het kanaal waarin met een ster gemarkeerde berichten opnieuw worden geplaatst",
+      "emoji": "De emoji die als ster telt (standaard ⭐)",
+      "threshold": "Aantal sterren dat nodig is om op het bord te komen (standaard 3)",
+      "selfStar": "Auteurs toestaan hun eigen berichten met een ster te markeren (standaard: nee)",
+      "nsfw": "Repost berichten met leeftijdsbeperking, alleen naar een bord met leeftijdsbeperking (standaard: nee)",
+      "removeBelow": "Haal berichten van het bord als ze onder de drempel zakken (standaard: ja)",
+      "ignoreChannel": "Het kanaal waarvan de sterren niet meer tellen",
+      "unignoreChannel": "Het kanaal waarvan de sterren weer tellen"
+    },
+    "badEmoji": "**{input}** is geen emoji die ik kan gebruiken. Kies een standaard emoji zoals ⭐, of een van de eigen emoji van deze server.",
+    "setupDone": "Het starboard staat aan: {threshold} {emoji} op een bericht plaatst het in {channel}.",
+    "nsfwNeedsRestrictedBoard": "Berichten uit kanalen met leeftijdsbeperking worden alleen gerepost zodra {channel} ook leeftijdsbeperkt is.",
+    "ignored": "Sterren in {channel} tellen niet meer mee.",
+    "unignored": "Sterren in {channel} tellen weer mee.",
+    "notSetUp": "Het starboard is nog niet ingesteld. Voer {command} uit om het te starten.",
+    "disabled": "Het starboard is uit. De instellingen blijven bewaard: met {command} zet je het weer aan.",
+    "jump": "Ga naar bericht",
+    "card": {
+      "title": "Starboard",
+      "on": "Aan",
+      "off": "Uit",
+      "channel": "Bord: {channel}",
+      "noChannel": "Bord: niet ingesteld",
+      "threshold": "{threshold} {emoji} zet een bericht op het bord",
+      "selfStarOn": "Eigen sterren van auteurs tellen mee",
+      "selfStarOff": "Eigen sterren van auteurs tellen niet mee",
+      "nsfwOn": "Berichten uit kanalen met leeftijdsbeperking worden gerepost, alleen naar een bord met leeftijdsbeperking",
+      "nsfwOff": "Berichten uit kanalen met leeftijdsbeperking worden nooit gerepost",
+      "removeBelowOn": "Berichten verdwijnen van het bord als ze onder de drempel zakken",
+      "removeBelowOff": "Berichten blijven op het bord zodra ze erop staan",
+      "ignored": "Genegeerde kanalen: {channels}",
+      "ignoredNone": "Genegeerde kanalen: geen",
+      "footer": "Bypass stuurt het met een ster gemarkeerde bericht ongewijzigd door, dus het hoeft nooit te lezen wat mensen schrijven."
+    }
+  },
+  "invites": {
+    "description": "Bekijk hoe vaak de uitnodigingslinks van leden zijn gebruikt",
+    "viewDescription": "Hoe vaak de uitnodigingen van een lid zijn gebruikt, en hun uitnodigingscodes",
+    "topDescription": "De leden wiens uitnodigingen het vaakst zijn gebruikt op deze server",
+    "trackingDescription": "Zet uitnodigingen bijhouden aan of uit (Server beheren)",
+    "resetDescription": "Reset de uitnodigingstellingen van één lid of van iedereen (Server beheren)",
+    "option": {
+      "member": "Wiens uitnodigingen tonen (standaard: jij)",
+      "enabled": "Aan om vanaf nu te tellen, uit om te stoppen (tellingen blijven bewaard)",
+      "resetMember": "Wiens telling resetten (leeg laten om iedereen te resetten)"
+    },
+    "honesty": "Telt hoe vaak de uitnodigingslinks van elk lid zijn gebruikt. Bypass kan niet zien wie er is binnengekomen of of ze zijn gebleven.",
+    "managersOnly": "Alleen leden met Server beheren kunnen het bijhouden van uitnodigingen wijzigen.",
+    "needsManageServer": "Discord staat alleen bots met Server beheren toe om de uitnodigingen van een server en hoe vaak ze zijn gebruikt te zien.",
+    "listFailed": "Ik kon de uitnodigingen van deze server niet ophalen. Controleer of ik Server beheren heb en probeer het opnieuw.",
+    "trackingOn": "Uitnodigingen bijhouden staat aan. Ik heb {count} uitnodigingen gezien; vanaf nu telt elk nieuw gebruik ervan, en van nieuwe uitnodigingen, voor degene die de uitnodiging heeft gemaakt.",
+    "trackingAlreadyOn": "Uitnodigingen bijhouden staat al aan.",
+    "trackingOff": "Uitnodigingen bijhouden staat uit. De tot nu toe verzamelde tellingen blijven bewaard.",
+    "trackingOffHint": "Uitnodigingen bijhouden staat uit op deze server. Stafleden kunnen het aanzetten met {command}.",
+    "resetOne": "De uitnodigingstelling van {user} is gereset.",
+    "resetAll": "De uitnodigingstellingen van iedereen op deze server ({count} leden) zijn gereset.",
+    "view": {
+      "title": "Uitnodigingen van {user}",
+      "total": "Hun uitnodigingen zijn **{uses}** keer gebruikt · plaats #{rank}",
+      "none": "Nog geen uitnodigingsgebruik geteld.",
+      "codes": "Hun uitnodigingscodes",
+      "codeUses": "gebruikt {uses}",
+      "expires": "verloopt {time}"
+    },
+    "top": {
+      "title": "Beste uitnodigers",
+      "empty": "Nog geen uitnodigingsgebruik geteld. Stafleden kunnen het bijhouden aanzetten met {command}."
+    },
+    "board": {
+      "name": "Uitnodigingen",
+      "unit": "{value} uitnodigingsgebruiken"
+    }
+  },
+  "rooms": {
+    "description": "Je tijdelijke spraakruimte: naam, limiet, vergrendelen, verbergen, toestaan, verwijderen, overdragen",
+    "nameDescription": "Hernoem je ruimte (2 keer per 10 minuten)",
+    "limitDescription": "Stel in hoeveel mensen in je ruimte passen (0 = geen limiet)",
+    "lockDescription": "Vergrendel je ruimte: alleen jij en leden die je toestaat kunnen binnenkomen",
+    "unlockDescription": "Ontgrendel je ruimte zodat iedereen binnen kan",
+    "hideDescription": "Verberg je ruimte voor iedereen behalve jou en leden die je toestaat",
+    "unhideDescription": "Maak je ruimte weer zichtbaar",
+    "permitDescription": "Laat een lid je ruimte zien en binnenkomen, ook als die vergrendeld of verborgen is",
+    "kickDescription": "Verwijder een lid uit je ruimte en houd het buiten",
+    "transferDescription": "Geef je ruimte aan iemand die erin zit",
+    "claimDescription": "Neem de ruimte over waarin je zit wanneer de eigenaar is vertrokken",
+    "setupDescription": "Stel Join to create in: het spraakkanaal dat ruimtes maakt",
+    "disableDescription": "Zet Join to create uit (open ruimtes blijven bestaan tot ze leeg zijn)",
+    "option": {
+      "name": "De nieuwe naam ({user} = jouw naam)",
+      "limit": "Hoeveel mensen erin passen, 0 voor geen limiet",
+      "permitMember": "Wie mag binnenkomen",
+      "kickMember": "Wie verwijderd moet worden",
+      "transferMember": "De nieuwe eigenaar (moet in de ruimte zitten)",
+      "hub": "Het spraakkanaal waar leden op klikken om een ruimte te krijgen",
+      "category": "Waar ruimtes komen (standaard: de categorie van de hub)",
+      "template": "Ruimtenaam; {user} is de naam van de eigenaar",
+      "defaultLimit": "Gebruikerslimiet van nieuwe ruimtes, 0 voor geen"
+    },
+    "defaultName": "Ruimte van {user}",
+    "fallbackName": "Spraakruimte",
+    "updateFailed": "Discord heeft die wijziging niet geaccepteerd. Probeer het zo opnieuw.",
+    "notARoom": "Dat spraakkanaal is geen tijdelijke ruimte.",
+    "notInVoice": "Ga eerst naar je ruimte: /room werkt op het spraakkanaal waarin je zit.",
+    "notAMember": "Die persoon zit niet op deze server.",
+    "ownerOnly": "Alleen de eigenaar van de ruimte, {owner}, kan dat doen.",
+    "locked": "Ruimte vergrendeld: alleen jij en de leden die je hebt toegestaan kunnen binnenkomen.",
+    "unlocked": "Ruimte ontgrendeld: iedereen die hem kan zien, kan binnenkomen.",
+    "hidden": "Ruimte verborgen: alleen jij en de leden die je hebt toegestaan kunnen hem zien.",
+    "shown": "Ruimte is weer zichtbaar.",
+    "claim": {
+      "alreadyOwner": "Deze ruimte is al van jou.",
+      "notInRoom": "Ga de ruimte binnen om hem te claimen.",
+      "ownerPresent": "{owner} is er nog, dus de kamer blijft van hen.",
+      "done": "De kamer is nu van jou."
+    },
+    "transfer": {
+      "self": "De kamer is al van jou.",
+      "bot": "Een bot kan geen kamer bezitten.",
+      "notInRoom": "{user} moet in de kamer zitten om die over te nemen.",
+      "done": "{user} is nu de eigenaar van de kamer. Jij kunt er nog steeds in."
+    },
+    "permit": {
+      "self": "Jij bent de eigenaar van deze kamer; je kunt er altijd in.",
+      "done": "{user} kan nu je kamer zien en er in."
+    },
+    "kick": {
+      "self": "Je kunt jezelf niet uit je eigen kamer gooien.",
+      "me": "Ik zorg dat de kamer blijft draaien, dus ik kan mezelf niet eruit gooien.",
+      "done": "{user} is uit je kamer gegooid en kan niet opnieuw binnenkomen."
+    },
+    "name": {
+      "empty": "Die naam is leeg zodra vermeldingen eruit zijn gehaald. Kies een andere.",
+      "wait": "Discord staat 2 hernoemingen per 10 minuten toe. Je kunt de kamer weer hernoemen {time}.",
+      "done": "De kamer is hernoemd naar {name}."
+    },
+    "limit": {
+      "done": "Er passen nu maximaal {limit} mensen in de kamer.",
+      "none": "De kamer heeft nu geen gebruikerslimiet."
+    },
+    "setup": {
+      "title": "Deelnemen om aan te maken staat aan",
+      "hub": "Ga naar {hub} om je eigen spraakkamer te krijgen. Die wordt verwijderd zodra iedereen weg is.",
+      "category": "Kamers komen in: {category}",
+      "noCategory": "geen categorie",
+      "name": "Naam: {template}",
+      "limit": "Gebruikerslimiet: {limit}",
+      "noLimit": "Gebruikerslimiet: geen",
+      "footer": "Eigenaars beheren hun kamer met {command} en de andere /room-commando's, of met de knoppen in de chat ervan.",
+      "needsManage": "Alleen leden met het recht Kanalen beheren kunnen Deelnemen om aan te maken instellen."
+    },
+    "disabled": "Deelnemen om aan te maken staat uit. Kamers die nu open zijn, blijven bestaan tot ze leeg zijn.",
+    "notSetUp": "Deelnemen om aan te maken is hier niet ingesteld. Begin met {command}.",
+    "card": {
+      "title": "{user}, deze kamer is van jou",
+      "help": "Vergrendel hem, verberg hem of laat mensen binnen met de knoppen, of gebruik {command} en de andere /room-commando's.",
+      "footer": "Hij wordt verwijderd zodra iedereen weg is. Als jij weggaat, kan iemand die er nog in zit hem overnemen.",
+      "lock": "Vergrendelen",
+      "unlock": "Ontgrendelen",
+      "hide": "Verbergen",
+      "show": "Tonen",
+      "claim": "Overnemen"
+    }
+  },
+  "characters": {
+    "notFound": "Ik ken dat personage hier niet. Bekijk ze allemaal met /character list.",
+    "gone": "Dat personage is hier niet meer. Bekijk wie er wel zijn met /character list.",
+    "builtin": {
+      "critic": "Muzieknerd-recensent: eerlijke oordelen en verborgen parels",
+      "hype": "Hype-DJ: feestenergie en nummers om in de wachtrij te zetten",
+      "lofi": "Relaxte lo-fi-metgezel voor studeren en late nachten",
+      "trivia": "Muziekquiz-host die jouw score bijhoudt",
+      "songwriter": "Songschrijfpartner: teksten, rijmen en akkoorden",
+      "roadie": "Sarcastische roadie met tourverhalen en tips over apparatuur",
+      "theory": "Vriendelijke muziektheorieleraar"
+    },
+    "talk": {
+      "description": "Praat met een AI-personage in dit kanaal",
+      "characterOption": "Met wie je wilt praten (bekijk ze allemaal met /character list)",
+      "messageOption": "Wat je wilt zeggen",
+      "empty": "Schrijf iets om te zeggen.",
+      "to": "aan {name}",
+      "replyButton": "Antwoorden",
+      "modalTitle": "Praat met {name}",
+      "modalLabel": "Jouw bericht",
+      "modalPlaceholder": "Zeg iets tegen {name}…"
+    },
+    "character": {
+      "description": "AI-personages: bekijk ze, maak je eigen personage, of wis wat ze over je onthouden",
+      "list": {
+        "description": "Elk personage waarmee je in deze server kunt praten"
+      },
+      "info": {
+        "description": "Wie een personage is"
+      },
+      "create": {
+        "description": "Maak een personage voor deze server (Server beheren)"
+      },
+      "edit": {
+        "description": "Wijzig een van de personages van deze server (Server beheren)"
+      },
+      "delete": {
+        "description": "Verwijder een van de personages van deze server (Server beheren)"
+      },
+      "forget": {
+        "description": "Wis wat één personage, of alle personages, over je onthouden"
+      },
+      "characterOption": "Het personage",
+      "customOption": "Een van de eigen personages van deze server",
+      "forgetOption": "Het personage dat je moet vergeten (leeg laten voor alle personages)"
+    },
+    "list": {
+      "title": "AI-personages",
+      "intro": "Praat met een van hen via {talk}. Ze onthouden je laatste paar berichten 30 dagen.",
+      "builtin": "Ingebouwd",
+      "server": "Personages van deze server ({count} van {limit})",
+      "noneYet": "Nog geen. Beheerders kunnen er een maken met {create}.",
+      "footer": "Wis wat ze over je onthouden met {forget}. Personages zijn AI en kunnen het mis hebben."
+    },
+    "info": {
+      "personality": "Persoonlijkheid",
+      "builtin": "Ingebouwd personage",
+      "custom": "Gemaakt voor deze server door {user}",
+      "talk": "Praat met {name}"
+    },
+    "form": {
+      "createTitle": "Nieuw personage",
+      "editTitle": "{name} bewerken",
+      "name": {
+        "label": "Naam",
+        "description": "2 tot 32 tekens. Geen echt persoon.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Korte beschrijving",
+        "description": "Één regel die in de lijst met personages wordt getoond.",
+        "placeholder": "Glamrock-ruimtereiziger die van synths houdt"
+      },
+      "persona": {
+        "label": "Persoonlijkheid",
+        "description": "Hoe het praat en wat het weet. Door de bot veilig gehouden voor op het werk.",
+        "placeholder": "Praat als een glamrockster uit de jaren 70 van Mars, dramatisch en vriendelijk, raadt synthalbums aan…"
+      },
+      "emoji": {
+        "label": "Emoji (optioneel)",
+        "description": "Eén standaardemoji: de avatar ervan.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Kleur (optioneel)",
+        "description": "Een hexcode voor de kaarten.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Het personage is niet opgeslagen:",
+        "name": {
+          "length": "De naam moet tussen 2 en 32 tekens lang zijn.",
+          "characters": "De naam mag geen @ # : ` * _ ~ | < > of \\ bevatten.",
+          "reserved": "Die naam is gereserveerd: hij mag geen Discord, Clyde, everyone, here, Bypass, system, admin of moderator bevatten."
+        },
+        "emoji": {
+          "invalid": "De emoji moet één standaardemoji zijn, zoals 🎷 (server-emoji kunnen geen avatar zijn)."
+        },
+        "color": {
+          "invalid": "De kleur moet een hexcode zijn, zoals #1db954."
+        },
+        "description": {
+          "length": "De korte beschrijving moet tussen 3 en 100 tekens lang zijn."
+        },
+        "persona": {
+          "length": "De persoonlijkheid moet tussen 20 en 1000 tekens lang zijn."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Personages kunnen geen echte personen zijn. Beschrijf in plaats daarvan een origineel personage (een genre of een stijl is prima).",
+      "sexual": "Personages mogen niet seksueel of erotisch zijn.",
+      "hate": "Personages mogen mensen niet neerzetten om wie ze zijn.",
+      "harassment": "Personages mogen niet worden gemaakt om mensen te beledigen of te viseren.",
+      "dangerous": "Personages mogen niet worden gemaakt om te helpen met gevaarlijke of illegale dingen.",
+      "unavailable": "Het personage kon nu niet worden gecontroleerd, dus is het niet opgeslagen. Probeer het over een paar minuten opnieuw."
+    },
+    "manage": {
+      "needManageServer": "Alleen leden met de permissie Server beheren kunnen personages maken, wijzigen of verwijderen.",
+      "builtinLocked": "Ingebouwde personages kunnen niet worden gewijzigd of verwijderd. Maak je eigen personage met /character create.",
+      "limit": "Deze server heeft het maximum van {limit} personages bereikt. Verwijder er één om ruimte te maken.",
+      "taken": "Er is al een personage genaamd {name}. Kies een andere naam.",
+      "missing": "Dat personage is hier niet meer.",
+      "created": "{name} is klaar. Praat ermee met /talk.",
+      "updated": "{name} is bijgewerkt.",
+      "deleteQuestion": "{name} verwijderen?",
+      "deleteDetail": "Het vergeet elk gesprek dat het in deze server had. Dit kan niet ongedaan worden gemaakt.",
+      "deleteConfirm": "Verwijderen",
+      "deleteCancel": "Houden",
+      "deleteCancelled": "Gehouden. Er is niets verwijderd.",
+      "deleted": "{name} is verwijderd, met alles wat het onthield."
+    },
+    "forget": {
+      "all": "Klaar: de personages in deze server onthouden je niet meer ({count} gesprekken gewist).",
+      "one": "Klaar: {name} onthoudt je niet meer.",
+      "nothing": "{name} wist niets over jou."
+    },
+    "safety": {
+      "refused": "Daar kan ik niet mee helpen. Personages blijven veilig voor werk, en nooit seksueel met minderjarigen.",
+      "imageRefused": "Dat afbeelding kan ik niet maken. Afbeeldingen blijven veilig voor werk: geen naaktheid of seksuele inhoud."
+    },
+    "quota": {
+      "what": {
+        "chat": "AI-personageberichten",
+        "image": "AI-afbeeldingen"
+      },
+      "busy": "Ik ben nog bezig met je vorige verzoek. Graag één tegelijk.",
+      "slowdown": "Dat is veel tegelijk. Wacht een minuut en probeer het opnieuw.",
+      "fleet": "Bypass heeft vandaag zoveel AI-afbeeldingen gemaakt als mogelijk is. Ze worden om 00:00 UTC weer beschikbaar.",
+      "member": "Je hebt je {limit} {what} voor vandaag gebruikt. Ze worden om 00:00 UTC gereset.",
+      "server": "Deze server heeft zijn {limit} {what} voor vandaag gebruikt. Ze worden om 00:00 UTC gereset."
+    },
+    "failure": {
+      "unconfigured": "AI-personages zijn niet ingesteld op deze bot.",
+      "busy": "De AI is nu bezet. Probeer het over een paar minuten opnieuw.",
+      "refused": "Het personage kon daar niet op antwoorden. Probeer het anders te zeggen.",
+      "failed": "Er ging iets mis met de AI. Probeer het opnieuw.",
+      "image": "De afbeelding kon niet worden gemaakt. Probeer een andere beschrijving, of over een paar minuten opnieuw."
+    },
+    "imagine": {
+      "description": "Maak met AI: een afbeelding, of een liedidee met tekst en akkoorden",
+      "image": {
+        "description": "Maak een afbeelding van een beschrijving"
+      },
+      "song": {
+        "description": "Schrijf een liedidee: titel, tekst en akkoorden (tekst, geen audio)"
+      },
+      "promptOption": "Beschrijf de afbeelding",
+      "songPromptOption": "Waar het lied over gaat: een verhaal, een stemming, een moment",
+      "genreOption": "Genre, zoals indiepop of reggaeton",
+      "styleOption": "Kunststijl",
+      "sizeOption": "Vorm van de afbeelding (standaard: vierkant)",
+      "styles": {
+        "album": "Albumhoes",
+        "poster": "Concertposter",
+        "photo": "Foto",
+        "illustration": "Illustratie",
+        "anime": "Anime",
+        "pixel": "Pixelart",
+        "watercolor": "Aquarel",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Vierkant",
+        "portrait": "Staand",
+        "landscape": "Liggend"
+      },
+      "unconfigured": "Afbeeldingen maken is niet ingesteld op deze bot.",
+      "madeWithAi": "Gemaakt met AI"
+    },
+    "song": {
+      "label": "Liedidee · alleen tekst: tekst en akkoorden, geen audio"
+    }
+  },
+  "economy": {
+    "unavailable": "De economie is nu niet beschikbaar. Probeer het over een minuut opnieuw.",
+    "busy": "Er is iets veranderd terwijl ik daar mee bezig was. Probeer het opnieuw.",
+    "notYours": "Die kaart is van iemand anders. Open je eigen kaart met {command}.",
+    "levelUp": "Economieniveau {level}! Beloning: {coins}.",
+    "cmd": {
+      "daily": "Claim je dagelijkse munten; elke dag op rij levert meer op",
+      "fish": "Gooi je lijn uit: vis, rommel en vezels; betere hengels vangen zeldzamere vis",
+      "hunt": "Ga jagen: wild, hout en leer; betere bogen vinden zeldzamer wild",
+      "mine": "Zwaai met een houweel: erts, edelstenen en steen; betere pikhouwelen graven dieper",
+      "craft": "Maak hengels, bogen, pikhouwelen en benodigdheden van wat je verzamelt",
+      "quests": "Je dagelijkse en wekelijkse quests, sommige over luisteren met Bypass",
+      "blackjack": "Speel een hand blackjack tegen de dealer om munten",
+      "duel": "Daag een lid uit voor een dobbelsteenduel om munten",
+      "rob": "Probeer munten uit de portemonnee van een lid te stelen (kluizen zijn veilig)",
+      "roles": "De rollenwinkel van deze server: koop rollen met munten",
+      "eco": "Je economie: profiel, items, winkel, markt, seizoen en kluis"
+    },
+    "eco": {
+      "profile": "Je economieprofiel, of dat van een ander lid",
+      "inventory": "Je items, gereedschap en vangsten, of die van een ander lid",
+      "collection": "Elke vis, elk dier en elk erts dat ooit is gevangen",
+      "use": "Gebruik een verbruiksartikel of rust een gereedschap uit",
+      "sell": "Verkoop items aan de winkel voor munten",
+      "shop": "Blader door de winkel",
+      "buy": "Koop iets in de winkel",
+      "market": "Blader door items die andere spelers verkopen, op elke server",
+      "list": "Zet items te koop op de markt",
+      "listings": "Je marktaanbiedingen en recente verkopen",
+      "season": "Het seizoen van deze maand: je niveau en de beloningen",
+      "deposit": "Zet munten van je portemonnee in je kluis, waar niemand ze kan stelen",
+      "withdraw": "Haal munten uit je kluis"
+    },
+    "option": {
+      "user": "Wiens gegevens tonen (standaard: die van jou)",
+      "useItem": "Het verbruiksartikel of gereedschap",
+      "sellItem": "Het item om te verkopen",
+      "sellAmount": "Hoeveel (standaard: alle)",
+      "buyItem": "Wat wil je kopen",
+      "buyAmount": "Hoeveel (standaard: 1)",
+      "marketItem": "Toon alleen dit item",
+      "listItem": "Het item om te verkopen",
+      "listQuantity": "Hoeveel wil je verkopen",
+      "listPrice": "Prijs per stuk, in munten",
+      "depositAmount": "Hoeveel munten (standaard: zoveel als er past)",
+      "withdrawAmount": "Hoeveel munten (standaard: alles)",
+      "recipe": "Wat wil je maken (laat leeg voor het receptenboek)",
+      "craftAmount": "Hoe vaak (standaard: 1)",
+      "bet": "Munten om in te zetten",
+      "opponent": "Wie wil je uitdagen",
+      "stake": "Munten die elke speler inlegt",
+      "victim": "Wie wil je beroven",
+      "roleBuy": "De rol om te kopen",
+      "roleSell": "De rol om te verkopen",
+      "rolePrice": "De prijs in munten",
+      "roleRemove": "De rol om uit de winkel te halen"
+    },
+    "nav": {
+      "profile": "Profiel",
+      "inventory": "Inventaris",
+      "collection": "Verzameling",
+      "quests": "Opdrachten",
+      "season": "Seizoen",
+      "recipes": "Recepten",
+      "shop": "Winkel",
+      "daily": "Dagelijks"
+    },
+    "rarity": {
+      "common": "Gewoon",
+      "uncommon": "Ongewoon",
+      "rare": "Zeldzaam",
+      "epic": "Episch",
+      "legendary": "Legendarisch",
+      "mythic": "Mythisch"
+    },
+    "item": {
+      "boot": "Oude laars",
+      "tin_can": "Blikje",
+      "minnow": "Witvis",
+      "sardine": "Sardientje",
+      "trout": "Forel",
+      "salmon": "Zalm",
+      "pufferfish": "Kogelvis",
+      "tuna": "Tonijn",
+      "octopus": "Octopus",
+      "swordfish": "Zwaardvis",
+      "shark": "Haai",
+      "golden_koi": "Gouden koi",
+      "squirrel": "Eekhoorn",
+      "rabbit": "Konijn",
+      "duck": "Eend",
+      "boar": "Wild zwijn",
+      "deer": "Hert",
+      "fox": "Vos",
+      "wolf": "Wolf",
+      "bear": "Beer",
+      "white_stag": "Witte hert",
+      "phoenix": "Feniks",
+      "coal": "Steenkool",
+      "copper_ore": "Kopererts",
+      "iron_ore": "Ijzererts",
+      "silver_ore": "Zilvererts",
+      "gold_ore": "Goudererts",
+      "amethyst": "Amethist",
+      "emerald": "Smaragd",
+      "sapphire": "Saffier",
+      "diamond": "Diamant",
+      "mythril": "Mythril",
+      "fiber": "Vezel",
+      "wood": "Hout",
+      "leather": "Leer",
+      "stone": "Steen",
+      "bait": "Aas",
+      "luck_charm": "Geluksbedeltje",
+      "energy_drink": "Energiedrankje",
+      "repair_kit": "Reparatieset",
+      "chest": "Schatkist",
+      "rod_wood": "Houten hengel",
+      "rod_copper": "Koperen hengel",
+      "rod_iron": "Ijzeren hengel",
+      "rod_gold": "Gouden hengel",
+      "rod_mythril": "Mythril hengel",
+      "bow_wood": "Houten boog",
+      "bow_copper": "Koperen boog",
+      "bow_iron": "Ijzeren boog",
+      "bow_gold": "Gouden boog",
+      "bow_mythril": "Mythrilboog",
+      "pickaxe_wood": "Houten houweel",
+      "pickaxe_copper": "Koperen houweel",
+      "pickaxe_iron": "IJzeren houweel",
+      "pickaxe_gold": "Gouden houweel",
+      "pickaxe_mythril": "Mythrilhouweel"
+    },
+    "activity": {
+      "fish": {
+        "title": "Vissen",
+        "again": "Opnieuw vissen",
+        "caught": "Je hebt {item} binnengehaald!",
+        "miss": "Er trok iets aan je lijn… en het ontsnapte.",
+        "cooldown": "Je lijn is nog aan het drogen. Vis opnieuw {time}."
+      },
+      "hunt": {
+        "title": "Jagen",
+        "again": "Opnieuw jagen",
+        "caught": "Je hebt {item} meegebracht!",
+        "miss": "Je volgde iets een tijdje, maar het verdween tussen de bomen.",
+        "cooldown": "Je komt nog bij adem. Jag opnieuw {time}."
+      },
+      "mine": {
+        "title": "Mijnbouw",
+        "again": "Opnieuw delven",
+        "caught": "Je hebt {item} opgegraven!",
+        "miss": "Niets dan stof in deze tunnel.",
+        "cooldown": "Je armen hebben rust nodig. Delf opnieuw {time}."
+      },
+      "junk": "Je hebt {item} uit het water gevist. De rivier is in elk geval wat schoner.",
+      "worth": "waard {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "Nieuw in je verzameling!",
+      "nextAt": "Weer klaar {time}",
+      "sell": "Verkopen voor {coins}",
+      "luckLeft": "Resterende geluksladingen: {count}",
+      "baitLeft": "Aas over: {count}",
+      "noTool": "Geen gereedschap: zeldzame vondsten hebben er één nodig. Koop een {tool} in {shop} of maak er zelf een met {craft}.",
+      "broke": "Je {tool} is kapot! Haal een nieuwe in {shop} of met {craft}.",
+      "brokeReplaced": "Je {tool} is kapot! Je hebt je {next} tevoorschijn gehaald."
+    },
+    "daily": {
+      "title": "Dagelijkse beloning",
+      "got": "Je hebt {coins} gekregen!",
+      "streak": "Dagenreeks: {streak} (beste {best})",
+      "premium": "Premiumbonus inbegrepen: {coins}",
+      "chest": "Zeven dagen op rij: een schatkist! Open hem met {command}.",
+      "streakLost": "Je hebt een dag gemist, dus je reeks begint opnieuw.",
+      "next": "Volgende dagelijkse beloning {time}",
+      "claimed": "Je hebt de dagelijkse beloning van vandaag al opgeëist. De volgende opent {time}."
+    },
+    "profile": {
+      "title": "De economie van {name}",
+      "level": "Level {level}",
+      "wallet": "Portemonnee",
+      "vault": "Kluis",
+      "net": "Totaal vermogen",
+      "rank": "#{rank} rijkste op deze server",
+      "streak": "Dagelijkse reeks {streak} (beste {best})",
+      "dailyReady": "dagelijkse beloning klaar: {command}",
+      "dailyNext": "volgende dagelijkse beloning {time}",
+      "season": "Seizoen: {tier} · {points} punten",
+      "collection": "Verzameling: {found}/{total}",
+      "bot": "Bots spelen de economie niet.",
+      "none": "{user} heeft de economie nog niet gespeeld. Begin met {command}."
+    },
+    "inventory": {
+      "title": "Het inventaris van {name}",
+      "empty": "Hier is nog niets. Probeer {fish}, {hunt} of {mine}.",
+      "sellBulk": "Vis & wild verkopen ({coins})",
+      "hint": "Gebruik of uitrusten met {use} · verkopen met {sell}. Vis & wild verkopen houdt erts, edelstenen en legendarische vangsten over.",
+      "group": {
+        "consumables": "Verbruiksartikelen",
+        "tools": "Reservegereedschap",
+        "fish": "Vis",
+        "hunt": "Wild",
+        "mine": "Erts & edelstenen",
+        "materials": "Materialen"
+      }
+    },
+    "collection": {
+      "title": "De verzameling van {name}",
+      "summary": "{found} van {total} gevonden",
+      "unknown": "Nog niet gevonden"
+    },
+    "vault": {
+      "title": "Kluis",
+      "safe": "Munten in de kluis kunnen niet worden gestolen. Stijg in level of koop een uitbreiding in de winkel voor meer ruimte.",
+      "deposit": {
+        "done": "Je hebt {coins} in je kluis gestopt.",
+        "empty": "Je portemonnee is leeg.",
+        "full": "Je kluis is vol. Stijg in level of koop een uitbreiding in {command}."
+      },
+      "withdraw": {
+        "done": "Je hebt {coins} uit je kluis gehaald.",
+        "empty": "Je kluis is leeg.",
+        "full": "Je kluis is leeg."
+      }
+    },
+    "shop": {
+      "title": "Winkel",
+      "vault": "Kluisuitbreiding",
+      "vaultInfo": "Ruimte voor {coins} extra munten in je kluis. Elke uitbreiding kost meer.",
+      "toolInfo": "{emoji} Gereedschap niveau 1, {uses} gebruiken. Betere worden gemaakt.",
+      "footer": "Koop met {buy} of via het menu · verkoop met {sell} · items van spelers in {market}. Munten hebben geen geldwaarde en kunnen niet worden gekocht.",
+      "pick": "Koop er één…",
+      "price": "{coins} munten",
+      "bought": "Je hebt {item} gekocht voor {coins}.",
+      "vaultNow": "Je kluis bevat nu {coins}.",
+      "funds": "Dat kost {coins}; je hebt {wallet} in je portemonnee.",
+      "quantity": "Je kunt 1 tot 50 tegelijk kopen.",
+      "unknown": "De winkel verkoopt dat niet. Zie {command}."
+    },
+    "sell": {
+      "title": "Verkocht",
+      "done": "Je hebt {item} verkocht voor {coins}.",
+      "lots": "{count} vangsten",
+      "nothing": "Geen vis of wild om te verkopen (erts, edelstenen en legendarische vangsten worden bewaard).",
+      "unsellable": "De winkel koopt dat niet.",
+      "notOwned": "Je hebt geen {item}.",
+      "allCatches": "Alles wat ik heb gevangen",
+      "allChoice": "Alle vis en wild (+{coins} munten)"
+    },
+    "use": {
+      "title": "Gebruikt",
+      "luck": "Het geluk is met je: {count} geluksladingen voor vissen, jagen en mijnen.",
+      "bait": "Aas aan de haak: {count} aas voor vissen.",
+      "energy": "Je voelt je klaar voor alles: wachttijden gewist voor {activities}.",
+      "repair": "Je {tool} is weer als nieuw ({uses} gebruiken).",
+      "chest": "De kist bevatte {coins} en {items}!",
+      "equip": "Je hebt je {tool} uitgerust.",
+      "stored": "Je {tool} is teruggegaan naar je inventaris.",
+      "recycled": "Je versleten {tool} is gerecycled.",
+      "info": {
+        "luck": "10 ladingen met betere kansen bij elke verzamelactie.",
+        "bait": "5 worpen met betere kansen tijdens het vissen.",
+        "energy": "Wist de wachttijden voor vissen, jagen en mijnen.",
+        "repair": "Herstelt je meest versleten gereedschap volledig.",
+        "chest": "Opent naar vangsten en munten.",
+        "none": "Kan niet worden gebruikt."
+      },
+      "refused": {
+        "notOwned": "Je hebt geen {item}.",
+        "notUsable": "{item} kan niet worden gebruikt. Verkoop het, zet het op de markt of maak er iets mee.",
+        "noCooldown": "Niets om op te laden: vissen, jagen en mijnen zijn allemaal klaar.",
+        "noTool": "Geen van je uitgeruste gereedschappen heeft reparatie nodig."
+      }
+    },
+    "craft": {
+      "title": "Crafting",
+      "intro": "Verzamel materialen met /fish, /hunt en /mine, en maak daarna iets met {command}. ✅ = je kunt het nu maken.",
+      "group": {
+        "fish": "Hengels",
+        "hunt": "Bogen",
+        "mine": "Houwelen",
+        "supplies": "Benodigdheden"
+      },
+      "pick": "Maak er één…",
+      "costs": "Kost {coins} munten",
+      "done": "Je hebt {item} gemaakt!",
+      "paid": "Craftingkosten: {coins}",
+      "equipped": "Je {item} is nu uitgerust.",
+      "missing": "Je hebt nog nodig: {items}",
+      "funds": "De craftingkosten bedragen {coins}.",
+      "times": "Je kunt er 1 tot {max} tegelijk maken.",
+      "unknown": "Er is geen recept voor. Zie {command}."
+    },
+    "quests": {
+      "title": "Opdrachten",
+      "daily": "Dagelijks",
+      "weekly": "Wekelijks",
+      "resets": "nieuwe opdrachten {time}",
+      "allDone": "Voltooi alle drie de opdrachten van een set voor bonusschatkisten.",
+      "premium": "Premium: opdrachtbeloningen +25%.",
+      "claim": "Beloningen ophalen ({coins})",
+      "nothing": "Nog niets om op te halen",
+      "claimed": "{coins} en {xp} XP ontvangen.",
+      "chests": "Bonus: {count} schatkist(en)! Open met {command}.",
+      "metric": {
+        "fish": "Vis {target} keer",
+        "hunt": "Jaag {target} keer",
+        "mine": "Mijn {target} keer",
+        "craft": "Maak {target} keer iets",
+        "sell": "Verkoop {target} items aan de winkel",
+        "earn": "Verdien {target} munten",
+        "listen": "Luister {target} minuten met Bypass",
+        "request": "Vraag {target} nummers aan die worden afgespeeld",
+        "blackjack": "Speel {target} handen blackjack",
+        "duel": "Vecht {target} dobbelsteenduels"
+      }
+    },
+    "season": {
+      "title": "Seizoen {season}",
+      "ends": "Eindigt {time}",
+      "standing": "Jij: {tier} · {points} punten",
+      "toNext": "{points} punten tot {tier}",
+      "top": "Hoogste niveau bereikt. Legende!",
+      "rank": "#{rank} op deze server dit seizoen",
+      "unranked": "Niet gerangschikt",
+      "how": "Punten = munten verdiend met spelen: {daily}, {quests}, {sell} en level-ups. Handel, duels, overvallen en blackjack tellen niet mee. Beloningen worden uitgereikt als het seizoen eindigt.",
+      "last": "Vorig seizoen ({season}): {tier}, {points} punten",
+      "ended": "Seizoen {season} is afgelopen: je bereikte {tier} en kreeg {coins} en {chests} schatkist(en).",
+      "endedNoTier": "Seizoen {season} is afgelopen met {points} punten. Haal volgende keer Brons voor een beloning!",
+      "tier": {
+        "bronze": "Brons",
+        "silver": "Zilver",
+        "gold": "Goud",
+        "platinum": "Platina",
+        "diamond": "Diamant",
+        "legend": "Legende"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Dealer",
+      "you": "Jij",
+      "soft": "zacht {total}",
+      "bet": "Inzet {coins}",
+      "doubled": "verdubbeld",
+      "hit": "Kaart",
+      "stand": "Pass",
+      "double": "Verdubbelen (+{coins})",
+      "again": "Opnieuw delen ({coins})",
+      "idle": "Een inactieve hand past zichzelf automatisch {time}.",
+      "won": "Je wint {coins}.",
+      "lost": "Je verliest {coins}.",
+      "pushBack": "Je inzet komt terug.",
+      "void": "Deze hand is geannuleerd; er zijn geen munten verplaatst.",
+      "outcome": {
+        "blackjack": "Blackjack!",
+        "win": "Je wint!",
+        "push": "Gelijkspel.",
+        "lose": "De dealer wint.",
+        "bust": "Over de 21!",
+        "dealerBlackjack": "De dealer heeft blackjack."
+      },
+      "low": "De kleinste inzet is {coins}.",
+      "high": "De grootste inzet is {coins}.",
+      "funds": "Zoveel heb je niet in je portemonnee ({wallet}). Haal munten eruit met {command}.",
+      "active": "Maak eerst je openstaande hand af:",
+      "gone": "Die hand is verdwenen.",
+      "notYours": "Dat is de hand van iemand anders. Deel je eigen hand met {command}.",
+      "doubleFunds": "Verdubbelen heeft nog {coins} extra nodig in je portemonnee."
+    },
+    "duel": {
+      "title": "Dobbelduel",
+      "challenge": "{user}, accepteer je? Beiden gooien twee dobbelstenen; het hoogste totaal pakt de pot.",
+      "stakes": "Inzet {stake} per persoon · winnaar krijgt {prize} (huisaandeel {fee})",
+      "expires": "De uitdaging vervalt {time}.",
+      "accept": "Accepteren",
+      "decline": "Weigeren",
+      "cancel": "Annuleren",
+      "winner": "{user} wint {coins}!",
+      "ties": "{count} gelijkspel(en), opnieuw gegooid.",
+      "closed": {
+        "declined": "Uitdaging geweigerd. De inzet van {coins} is teruggestort.",
+        "cancelled": "Uitdaging geannuleerd. De inzet van {coins} is teruggestort.",
+        "expired": "Niemand reageerde op tijd. De inzet van {coins} is teruggestort.",
+        "failed": "De uitdaging kon niet starten."
+      },
+      "self": "Je kunt niet tegen jezelf duelleren.",
+      "bot": "Bots duelleren niet.",
+      "low": "De kleinste inzet is {coins}.",
+      "high": "De grootste inzet is {coins}.",
+      "funds": "Zoveel heb je niet in je portemonnee ({wallet}). Haal munten eruit met {command}.",
+      "acceptFunds": "Je hebt {coins} in je portemonnee nodig om te accepteren (je hebt {wallet}).",
+      "gone": "Dat duel is verdwenen.",
+      "notTarget": "Alleen het uitgedaagde lid kan antwoorden.",
+      "notChallenger": "Alleen de uitdager kan annuleren."
+    },
+    "rob": {
+      "title": "Overval",
+      "success": "Je hebt {user} {coins} afgepakt!",
+      "caught": "{user} heeft je betrapt! Je betaalt een boete van {coins}.",
+      "odds": "Je kans was {chance}%",
+      "next": "volgende poging {time}",
+      "vaultTip": "Bewaar je eigen munten veilig met {command}.",
+      "cooldown": "Je houdt je even gedeisd. Overval opnieuw {time}.",
+      "targetShield": "{user} is onlangs overvallen en staat tot {time} op scherp.",
+      "robberPoor": "Je hebt minstens {coins} in je portemonnee nodig om een boete te betalen als je gepakt wordt.",
+      "targetPoor": "{user} heeft minder dan {coins} in de portemonnee. Het loont niet.",
+      "self": "Je kunt jezelf niet overvallen.",
+      "bot": "Je kunt alleen leden van deze server overvallen, en nooit bots.",
+      "robberNew": "Nieuwe spelers kunnen na hun eerste dag overvallen. Verdien eerst wat munten met {command}.",
+      "targetNew": "{user} is nieuw in de economie en is de eerste twee dagen beschermd.",
+      "gotAway": "{user} ontsnapte op het laatste moment. Probeer het snel opnieuw."
+    },
+    "market": {
+      "title": "Markt",
+      "each": "{coins} per stuk",
+      "by": "door {user} · eindigt {time}",
+      "empty": "Hier staat nog niets te koop. Verkoop je eigen spullen met {command}.",
+      "footer": "Wereldmarkt: alle servers. Plaatsen met {list} ({fee}% plaatsingskosten) · {mine} · {tax}% belasting op verkopen.",
+      "buy": "#{n} · {coins}",
+      "prev": "Vorige",
+      "next": "Volgende",
+      "mineTitle": "Jouw aanbiedingen",
+      "openCount": "Te koop: {count}/{max}",
+      "noneOpen": "Niets te koop. Plaats items met {command}.",
+      "recentSales": "Recente verkopen",
+      "cancel": "Annuleer #{n}",
+      "listedTitle": "Geplaatst",
+      "listed": "{item} staat voor {coins} op de markt.",
+      "listedFees": "Plaatsingskosten betaald: {fee} · je krijgt {proceeds} wanneer het verkocht wordt · eindigt {time}",
+      "boughtTitle": "Gekocht",
+      "bought": "Je hebt {item} voor {coins} gekocht van {user}.",
+      "funds": "Dat kost {coins}; je hebt {wallet} in je portemonnee.",
+      "gone": "Iemand was sneller, of de aanbieding is beëindigd.",
+      "own": "Dat is je eigen aanbieding. Annuleer die in je aanbiedingen.",
+      "cannotCancel": "Die aanbieding kan niet meer worden geannuleerd.",
+      "cancelled": "Aanbieding geannuleerd: je {item} is teruggekomen. De plaatsingskosten worden niet terugbetaald.",
+      "refused": {
+        "unknownItem": "Dat is geen item.",
+        "notTradable": "{item} kan niet worden verhandeld.",
+        "quantity": "Plaats er tussen 1 en 1.000 tegelijk.",
+        "notEnoughItems": "Zoveel {item} heb je niet.",
+        "priceLow": "Dat is te goedkoop: {item} gaat voor minstens {min} per stuk.",
+        "priceHigh": "Dat is te duur: {item} gaat voor hooguit {max} per stuk.",
+        "fee": "Je hebt munten in je portemonnee nodig voor de plaatsingskosten.",
+        "tooMany": "Je hebt al {limit} aanbiedingen te koop. Annuleer er één of wacht tot er iets verkocht is.",
+        "busy": "Er is iets veranderd tijdens het plaatsen. Probeer het opnieuw."
+      }
+    },
+    "roles": {
+      "title": "Rollenwinkel",
+      "shopTitle": "Rollenwinkel van {server}",
+      "cmd": {
+        "list": "Bekijk de rollen die deze server voor munten verkoopt",
+        "buy": "Koop een rol uit de winkel van deze server",
+        "add": "Zet een rol te koop (Rollen beheren)",
+        "remove": "Haal een rol uit de winkel (Rollen beheren)"
+      },
+      "pick": "Koop een rol…",
+      "hint": "Koop met {command} of het menu. Munten die aan rollen zijn uitgegeven, zijn definitief weg.",
+      "empty": "De rollenwinkel van deze server is leeg. Admins kunnen rollen toevoegen met {command}.",
+      "staffOnly": "Alleen leden met de permissie Rollen beheren kunnen de rollenwinkel aanpassen.",
+      "price": "De prijs moet tussen 1 en {max} liggen.",
+      "full": "De rollenwinkel kan maximaal {max} rollen bevatten.",
+      "added": "{role} is nu te koop voor {coins}.",
+      "updated": "{role} kost nu {coins}.",
+      "removed": "{role} is uit de winkel gehaald.",
+      "notListed": "{role} is hier niet te koop.",
+      "gone": "Die rol bestaat niet meer.",
+      "owned": "Je hebt {role} al.",
+      "funds": "Die rol kost {coins}; jij hebt {wallet} in je portemonnee.",
+      "bought": "Je hebt {role} gekocht voor {coins}!",
+      "addFailed": "Ik kon je {role} niet geven, dus je coins zijn teruggestort. Een admin moet mijn permissies controleren.",
+      "auditReason": "Gekocht in de rollenwinkel",
+      "problem": {
+        "everyone": "@everyone kan niet worden verkocht.",
+        "managed": "{role} wordt beheerd door een integratie en kan niet worden gegeven.",
+        "botPermission": "Ik heb de permissie Rollen beheren nodig om rollen te geven.",
+        "hierarchy": "Mijn hoogste rol moet boven {role} staan om die te kunnen geven. Verplaats mijn rol omhoog in Serverinstellingen → Rollen."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Rijkste",
+        "unit": "{value} coins"
+      },
+      "season": {
+        "name": "Seizoenspunten",
+        "unit": "{value} punten"
+      }
+    }
+  },
+  "dj": {
+    "description": "DJ-only modus, DJ-rollen en DJ's: wie bepaalt de muziek",
+    "status": {
+      "description": "Bekijk of DJ-only modus aan staat en wie de DJ's zijn"
+    },
+    "mode": {
+      "description": "Zet DJ-only modus aan of uit voor skip, stoppen, wachtrij aanpassen, volume en effecten",
+      "optionEnabled": "Aan: alleen DJ's bepalen de muziek. Uit: iedereen doet dat"
+    },
+    "give": {
+      "description": "Maak een lid een DJ",
+      "optionMember": "Het lid dat een DJ wordt"
+    },
+    "take": {
+      "description": "Zorg dat een lid geen DJ meer is (hun DJ-rollen tellen nog steeds)",
+      "optionMember": "Het lid dat geen DJ meer is"
+    },
+    "role": {
+      "description": "Voeg een DJ-rol toe of verwijder er een, of toon de DJ-rollen",
+      "optionAdd": "Een rol waarvan de leden DJ's worden",
+      "optionRemove": "Een DJ-rol om te verwijderen"
+    },
+    "state": {
+      "on": "aan: alleen DJ's bepalen de muziek",
+      "off": "uit: iedereen bepaalt de muziek",
+      "mixed": "aangepast: sommige bedieningen zijn alleen voor DJ's (in te stellen op het dashboard)"
+    },
+    "statusTitle": "DJ's op deze server",
+    "modeLabel": "DJ-only modus",
+    "rolesLabel": "DJ-rollen",
+    "usersLabel": "DJ's",
+    "none": "geen",
+    "more": "en {count} meer",
+    "adminsAlways": "Serveradmins tellen altijd als DJ.",
+    "alsoAllowed": "Ook zonder DJ te zijn kunnen leden nog: {ways}.",
+    "wayRequester": "de nummers overslaan of verwijderen die ze zelf hebben toegevoegd",
+    "wayAlone": "de muziek bedienen als ze alleen met Bypass zijn",
+    "wayVote": "stemmen om over te slaan ({percentage}% van de luisteraars)",
+    "youAreDj": "Jij kunt hier de muziek bedienen.",
+    "youAreNotDj": "Jij bent hier geen DJ.",
+    "howTo": "Serveradmins: {mode} zet DJ-only modus aan of uit, {give} maakt iemand een DJ.",
+    "modeOn": "DJ-only modus staat **aan**: skip, stoppen, wachtrij aanpassen, volume, zoeken, herhalen, shuffle en effecten vereisen nu een DJ. Nummers toevoegen blijft open.",
+    "modeOff": "DJ-only modus staat **uit**: iedereen kan de muziek bedienen.",
+    "noDjsYet": "Er is nog niemand DJ. Gebruik {give} of {role}; serveradmins tellen intussen als DJ.",
+    "given": "{user} is nu een DJ.",
+    "taken": "{user} is op naam niet langer een DJ.",
+    "roleAdded": "{role} is nu een DJ-rol.",
+    "roleRemoved": "{role} is geen DJ-rol meer.",
+    "already": "Er valt niets te wijzigen: dat is al zo.",
+    "notDj": "Er valt niets te wijzigen: deze persoon is geen DJ.",
+    "full": "Deze server heeft het maximum aantal DJ's of DJ-rollen bereikt dat Bypass kan bijhouden. Verwijder er eerst één.",
+    "notBots": "Bots kunnen geen DJ zijn.",
+    "saveFailed": "Die wijziging kon niet worden opgeslagen. Probeer het zo meteen opnieuw.",
+    "logModeOn": "heeft DJ-only modus aangezet",
+    "logModeOff": "heeft DJ-only modus uitgezet"
   }
 }

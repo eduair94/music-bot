@@ -108,7 +108,6 @@
     "songAccessErr": "Video is age restricted, private or unavailable",
     "errorNoResults": "Inga resultat hittades för {url}",
     "errorInvalidURL": "Ogiltig URL, testa en sökning eller en YouTube-länk",
-    "optionSong": "Låtnamn eller länk (YouTube, Spotify, SoundCloud, Apple Music…)",
     "optionNext": "Spela direkt efter den aktuella låten",
     "optionSource": "Var det ska sökas när du skriver ett namn",
     "addedTitle": "Tillagd i kön",
@@ -133,15 +132,29 @@
     "contextName": "Spela i röstkanal",
     "contextNextName": "Spela härnäst",
     "contextNoQuery": "Meddelandet har ingen länk, ljudfil eller text som jag kan spela.",
-    "description": "Spela en låt eller spellista från YouTube, Spotify, SoundCloud, Apple Music eller Deezer",
     "joinToPlay": "Du är inte i en röstkanal än. Gå med i en inom de närmaste {minutes} minuterna så börjar jag spela.",
-    "noResultsWordsHint": "Försök med artistens namn och låtens titel tillsammans, eller klistra in en länk från YouTube, Spotify, SoundCloud, Apple Music eller Deezer.",
-    "noResultsLinkHint": "Den länken kan vara privat, borttagen eller från en sida som Bypass inte kan spela upp. Länkar från YouTube, Spotify, SoundCloud, Apple Music och Deezer fungerar, eller skriv artistens namn och låtens titel.",
     "cantJoinHint": "Så här åtgärdar du det: öppna röstkanalens inställningar → Behörigheter, lägg till Bypass (eller dess roll) och tillåt Visa kanal, Anslut och Tala. Eller anslut till en annan röstkanal och försök igen.",
     "queueFullRaise": "Admins kan höja gränsen (upp till {max} låtar) med {command}.",
     "queueFullFounder": "Founders kan fylla den till {max} låtar.",
     "queueFullPartial": "Lade till {added} av {total} låtar: kön är full ({max} låtar).",
-    "queueFullPartialRest": "Lade till {added} låtar; resten fick inte plats: kön är full ({max} låtar)."
+    "queueFullPartialRest": "Lade till {added} låtar; resten fick inte plats: kön är full ({max} låtar).",
+    "description": "Spela en låt, spellista eller livesändning från YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
+    "optionSong": "Låtnamn eller länk (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radiostream…)",
+    "noResultsWordsHint": "Prova att skriva artisten och låtens namn tillsammans, eller klistra in en länk från YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal eller Bandcamp.",
+    "noResultsLinkHint": "Den länken kan vara privat, borttagen eller från en sajt som Bypass inte kan spela. Länkar från YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch och Mixcloud fungerar, liksom direktlänkar till ljudfiler, radiostreamar och M3U- eller PLS-spellistor. Eller skriv artisten och låtens namn.",
+    "unknownLength": "Det går inte att se hur lång den är, så den kan inte kontrolleras mot den här serverns längdgräns ({max}). En serveradmin kan höja eller ta bort gränsen.",
+    "linkRefused": {
+      "offline": "Den här {site}-kanalen är inte live just nu. Försök igen när den sänder, eller spela en av dess videor.",
+      "protected": "Den här {site}-videon är DRM-skyddad, så den kan inte spelas.",
+      "signIn": "Den här {site}-länken kräver ett inloggat konto (privat, endast för medlemmar eller för prenumeranter), så Bypass kan inte spela den.",
+      "blocked": "{site} nekade förfrågan för den länken. Försök igen om några minuter.",
+      "unavailable": "Den här {site}-länken innehåller inget Bypass kan spela: den kan vara privat, borttagen eller inte en inspelning.",
+      "notAudio": "Länken är en webbsida, inte ljud. Klistra in en låtlänk (YouTube, Spotify, SoundCloud, Bandcamp…) eller en direktlänk till en ljudfil eller radiostream.",
+      "hls": "Länken är en HLS-videoströmsspellista, som Bypass inte kan spela. Klistra in en direktlänk till ljudströmmen, eller sidans egen länk.",
+      "unreachable": "Länken svarade inte. Kontrollera att den öppnas i en webbläsare och försök igen.",
+      "empty": "Spellistfilen innehåller inget ljud.",
+      "tidalMix": "Tidal-mixar skapas för varje lyssnare och kan inte läsas utan ett Tidal-konto. Klistra in en Tidal-låt-, album-, spellist- eller artistlänk i stället."
+    }
   },
   "playlist": {
     "description": "Spela en spellista från youtube",
@@ -200,7 +213,11 @@
   "skip": {
     "description": "Hoppa över låten",
     "errorNotQueue": "Det finns inget som jag kan hoppa över för dig.",
-    "result": "<@{author}> ⏭ hoppade över låten"
+    "result": "<@{author}> ⏭ hoppade över låten",
+    "optionForce": "DJ:ar och admins: hoppa över nu utan röstning, även en låt på loop",
+    "forceNeedsDj": "Endast DJ:ar och serveradmins kan tvinga fram en hoppning. Använd /skip utan force för att rösta.",
+    "forced": "<@{author}> ⏭ tvingade fram ett hopp över låten",
+    "loopOff": "Låten låg på loop, så loop är nu av."
   },
   "skipto": {
     "description": "Hoppa till valt könummer",
@@ -366,8 +383,8 @@
   "Invite": "Bjud in",
   "about": {
     "description": "Visa information om boten",
-    "embedDescription": "En kraftfull musikbot för Discord med ljuduppspelning i hög kvalitet",
-    "footer": "Tack för att du använder boten!"
+    "footer": "Tack för att du använder boten!",
+    "embedDescription": "En hi-fi-musikbot för Discord, med valfri moderering, ekonomi, biljetter, spel och mer"
   },
   "support": {
     "description": "Få länken till supportservern",
@@ -555,15 +572,15 @@
     "gone": "Den samlingen finns inte längre.",
     "notYours": "Den här menyn tillhör någon annan. Använd /collections list för att se dina egna.",
     "import": {
-      "description": "Importera en spellista från Spotify, YouTube, Deezer eller Apple Music",
-      "urlOption": "Länk till spellista (Spotify, YouTube, Deezer, Apple Music-album)",
       "nameOption": "Namn på den nya samlingen (standard: spellistans titel)",
-      "invalidUrl": "Det där ser inte ut som en länk. Klistra in en spellistelänk från Spotify, YouTube, Deezer eller ett Apple Music-album.",
-      "failed": "Jag kunde inte läsa spellistan. Se till att den är offentlig och att länken är från Spotify, YouTube, Deezer eller ett Apple Music-album.",
       "exists": "Du har redan en samling som heter **{name}**. Välj ett annat namn med alternativet `name`.",
       "success": "📥 Importerade **{count}** låtar från {source} till **{name}**.",
       "skipped": "{count} hoppades över (över gränsen på {max} låtar per samling, eller inte spelbara).",
-      "spotifyCap": "Spotify delar bara de första 100 låtarna i en spellistelänk."
+      "spotifyCap": "Spotify delar bara de första 100 låtarna i en spellistelänk.",
+      "description": "Importera en spellista från Spotify, YouTube, Deezer, Tidal, Bandcamp eller ett Apple Music-album",
+      "urlOption": "Spellistlänk (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, Apple Music-album…)",
+      "invalidUrl": "Det ser inte ut som en länk. Klistra in en spellistlänk från Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp eller ett Apple Music-album.",
+      "failed": "Jag kunde inte läsa den spellistan. Se till att den är offentlig och att länken är från Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp eller ett Apple Music-album."
     },
     "limitFounder": "Founders kan spara upp till {max}."
   },
@@ -606,7 +623,7 @@
     },
     "q4": {
       "question": "Vilka musikkällor stöds?",
-      "answer": "YouTube, Spotify, SoundCloud och direkta URL:er stöds."
+      "answer": "Länkar från YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (livekanaler, videor och klipp) och Mixcloud, internetradiostationer (/station), poddar (/podcast) samt direktlänkar till ljudfiler, radiostreamar och M3U- eller PLS-spellistor."
     },
     "q5": {
       "question": "Hur hoppar jag över en låt?",
@@ -616,7 +633,11 @@
       "question": "Hur aktiverar jag 24/7-läget?",
       "answer": "24/7-läget är en premiumfunktion. Använd `/premium` för mer information."
     },
-    "footer": "Behöver du mer hjälp? Gå med i vår supportserver med /support"
+    "footer": "Behöver du mer hjälp? Gå med i vår supportserver med /support",
+    "modules": {
+      "question": "Gör Bypass mer än musik?",
+      "answer": "Ja, om du vill. Valfria moduler lägger till moderering, en ekonomi, rangordningar och topplistor, biljetter, utlottningar, en starboard, inbjudningsräkning, tillfälliga röstrum, AI-karaktärer och musikspel (`/game`). Admins stänger av eller slår på var och en med `/settings modules` eller på dashboarden."
+    }
   },
   "next": {
     "description": "Hoppa till nästa låt i kön",
@@ -998,7 +1019,40 @@
       "title": "Gissa låten",
       "description": "Försök gissa låtar från din lyssningshistorik!"
     },
-    "footer": "Använd kommandot som visas för att starta ett spel"
+    "footer": "Använd kommandot som visas för att starta ett spel",
+    "commandDescription": "Spela musikspel tillsammans i en Discord-aktivitet: quiz, Higher or Lower, texter",
+    "optionWhich": "Spelet som ska öppnas (du kan byta i lobbyn)",
+    "name": {
+      "quiz": "Musikquiz",
+      "higherlower": "Higher or Lower",
+      "lyrics": "Avsluta texten"
+    },
+    "launch": {
+      "noPermission": "Du behöver behörigheten Använd aktiviteter i den här kanalen för att öppna spelen.",
+      "notEnabled": "Spelaktiviteten är inte påslagen än.",
+      "cannotHost": "Discord kunde inte öppna spelaktiviteten i den här kanalen. Prova en röstkanal eller en textkanal där aktiviteter är tillåtna.",
+      "meanwhile": "Under tiden kan ni spela gissa-låten i röst med {guess}.",
+      "links": "[Bypass i App Directory]({directory}) · [Supportserver]({support})"
+    },
+    "card": {
+      "title": "{game} · resultat",
+      "points": "{points} p",
+      "correct": "{correct}/{rounds} rätt",
+      "nobody": "Ingen fick poäng den här gången.",
+      "more": "…och {count} till i aktivitetens ranking",
+      "again": "Spela igen med {game}",
+      "chart": "Spotify-lista · {market}",
+      "rounds": "{rounds, plural, one {# runda} other {# rundor}}",
+      "ask": {
+        "song": "Låttitlar",
+        "artist": "Artister",
+        "mixed": "Låtar och artister"
+      }
+    },
+    "board": {
+      "name": "Musikspel",
+      "unit": "{value} p"
+    }
   },
   "guesssong": {
     "description": "Spela Gissa låten",
@@ -1235,7 +1289,8 @@
     "followButton": "Följ artist",
     "restarting": "Startar om för en uppdatering. Musiken fortsätter där den slutade om en stund.",
     "keepPlaying": "Fortsätt spela",
-    "keepPlayingNothing": "Hittade ingen relaterad låt den här gången. Lägg till en med /play så fortsätter autoplay därifrån."
+    "keepPlayingNothing": "Hittade ingen relaterad låt den här gången. Lägg till en med /play så fortsätter autoplay därifrån.",
+    "pinnedIn": "Livespelaren är fäst i {channel}. Knapparna i den här privata kopian fungerar också."
   },
   "queueView": {
     "title": "Kö",
@@ -1253,8 +1308,6 @@
   },
   "welcome": {
     "title": "Tack för att du lade till {bot}!",
-    "body": "Gå med i en röstkanal och skriv **/play** med ett låtnamn eller en länk från YouTube, Spotify, SoundCloud eller Apple Music. Med knapparna under varje låt kan alla i kanalen pausa, hoppa över, loopa och mycket mer.",
-    "tips": "**/help** listar alla kommandon · **/settings** ställer in DJ-roll, språk och gränser · **/autoplay** fortsätter spela liknande låtar",
     "commands": "Kommandon",
     "dashboard": "Kontrollpanel",
     "support": "Supportserver",
@@ -1262,7 +1315,9 @@
     "voiceStatusHint": "Vill du att låten som spelas visas under röstkanalens namn? [Auktorisera mig igen]({url}) för att ge behörigheten Ange röstkanalstatus.",
     "fleet": "Vill du ha musik i mer än en röstkanal samtidigt? Lägg till {bots} också. De är gratis och tar över /play när Bypass är upptagen i en annan kanal.",
     "setup": "Snabbinställning",
-    "guessTip": "🎮 {command} spelar gissa låten med alla i din röstkanal"
+    "guessTip": "🎮 {command} spelar gissa låten med alla i din röstkanal",
+    "body": "Gå med i en röstkanal och skriv **/play** med ett låtnamn eller en länk från YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp eller Twitch. Knappar under varje låt låter vem som helst i kanalen pausa, hoppa över, loopa och mer. Moderering, ekonomi, biljetter, spel och mer finns i samma bot, om din server vill ha det.",
+    "tips": "**/help** listar alla kommandon · **/settings** väljer en DJ-roll, språk, gränser och vilka moduler som är på · **/autoplay** håller igång relaterade låtar"
   },
   "router": {
     "guildOnly": "Det här kommandot fungerar bara på en server.",
@@ -1272,11 +1327,11 @@
     "cooldown": "Ta det lugnt! Försök med /{name} igen om {time} s.",
     "missingPermissions": "Jag saknar behörigheter här: {permissions}",
     "error": "Något gick fel. Felet har loggats, försök igen.",
-    "expired": "De här kontrollerna är inte längre aktiva."
+    "expired": "De här kontrollerna är inte längre aktiva.",
+    "moduleDisabled": "{module} är avstängd på den här servern. En admin kan slå på den igen i /settings eller på dashboarden."
   },
   "helpMenu": {
     "title": "{bot} — kommandon",
-    "intro": "Gå med i en röstkanal och använd </play:{playId}> med ett låtnamn eller en länk. Välj en kategori nedan för att se allt annat.",
     "pick": "Välj en kategori",
     "category": {
       "music": "Uppspelning",
@@ -1286,7 +1341,11 @@
       "info": "Låttexter & info",
       "settings": "Serverinställningar",
       "premium": "Premium & röstning",
-      "other": "Övrigt"
+      "other": "Övrigt",
+      "community": "Gemenskap & nivåer",
+      "economy": "Ekonomi",
+      "moderation": "Moderering",
+      "ai": "AI"
     },
     "categoryDesc": {
       "music": "Spela, pausa, hoppa över, spola, loopa, autoplay",
@@ -1296,9 +1355,14 @@
       "info": "Låttexter, spelas nu, statistik",
       "settings": "DJ-roll, språk, gränser, kanaler",
       "premium": "Founder-förmåner, röstbelöningar",
-      "other": "Allt annat"
+      "other": "Allt annat",
+      "community": "Rangordningar, biljetter, utlottningar, starboard, inbjudningar, rum",
+      "economy": "Mynt, fiske, gruvdrift, butik, marknad, spel",
+      "moderation": "Ban, kick, timeout, varningar, ärenden, nedstängning",
+      "ai": "AI-DJ, karaktärer och bilder"
     },
-    "links": "Länkar"
+    "links": "Länkar",
+    "intro": "Gå med i en röstkanal och använd </play:{playId}> med ett låtnamn eller en länk. Välj en kategori nedan för allt annat, från köverktyg till moderering, ekonomi och AI."
   },
   "stay247": {
     "enabledHere": "24/7 på: Jag stannar i {channel} och går med igen efter omstarter.",
@@ -1727,7 +1791,9 @@
       "embedColor": "Embed-färg",
       "footer": "Använd /settings <option> för att ändra inställningar",
       "tips": "Tips",
-      "levelUps": "Nivåuppgångar"
+      "levelUps": "Nivåuppgångar",
+      "crossfade": "Crossfade",
+      "playerChannel": "Spelarkanal"
     },
     "djrole": {
       "description": "Ange DJ-rollen för musikstyrning",
@@ -1845,6 +1911,47 @@
       "songsPlayed": "Totalt antal spelade låtar",
       "playtime": "Total speltid",
       "playtimeValue": "{hours} h {minutes} min"
+    },
+    "modules": {
+      "description": "Slå av eller på funktionsmoduler (ekonomi, moderering, biljetter…)",
+      "prompt": "Välj vilka moduler den här servern använder. De som inte är valda stängs av för alla; musiken är alltid på.",
+      "placeholder": "Moduler som är på",
+      "saved": "✅ Sparat.",
+      "none": "Det finns inga valfria moduler ännu."
+    },
+    "commands": {
+      "description": "Stäng av enskilda kommandon för medlemmar (eller alla)",
+      "optionDisable": "Kommando att stänga av",
+      "optionEnable": "Kommando att slå på igen",
+      "optionEverything": "Stäng av eller slå på alla kommandon igen",
+      "noneOff": "Inget kommando är avstängt på den här servern.",
+      "status": "{count} kommandon är avstängda för medlemmar utan Hantera server: {list}",
+      "protected": "{command} kan inte stängas av: det behövs för att ändra inställningar eller få hjälp.",
+      "unknown": "Det finns inget kommando {command}.",
+      "alreadyOff": "{command} är redan avstängt.",
+      "alreadyOn": "{command} är inte avstängt.",
+      "disabled": "{command} är nu avstängt för medlemmar utan Hantera server. Slå på det igen med {settings}.",
+      "enabled": "{command} är på igen.",
+      "disabledAll": "Stängde av {count} kommandon för medlemmar utan Hantera server. /settings och /help är kvar på. Ångra med {settings}.",
+      "enabledAll": "Slog på {count} kommandon igen."
+    },
+    "crossfade": {
+      "description": "Tona in och ut låtar så att en smälter in i nästa (0 = av)",
+      "optionSeconds": "Sekunder av tonande i början och slutet av varje låt (0–12, 0 = av)",
+      "seconds": "{value} s",
+      "hint": "Varje låt tonar in under sina första sekunder och ut under sina sista. Ställ in det med sekundalternativet; 0 stänger av det.",
+      "set": "Crossfade satt till **{value} s**: från nästa låt tonas låtar in och ut.",
+      "off": "Crossfade är **av**: låtar startar och slutar med full volym."
+    },
+    "player": {
+      "description": "Fäst spelaren med dess knappar i en kanal, uppdaterad för varje låt",
+      "optionChannel": "Kanalen spelaren ska ligga i",
+      "optionOff": "Lossa: spelaren följer kanalen musiken startades från",
+      "followsSession": "följer kanalen musiken startades från",
+      "hint": "Välj en kanal med kanalalternativet för att fästa spelaren där, eller använd off för att lossa den.",
+      "pinned": "Spelaren ligger nu i {channel}: den postas där för varje session och uppdateras på plats för varje låt.",
+      "unpinned": "Spelaren är lossad: den följer kanalen musiken startades från.",
+      "cannotPost": "Jag kan inte posta i {channel}. Ge mig behörigheterna Visa kanal och Skicka meddelanden där, och försök sedan igen."
     }
   },
   "stats": {
@@ -2202,9 +2309,6 @@
     "delete": {
       "description": "Ta bort en serverspellista (DJ:s)"
     },
-    "import": {
-      "description": "Importera en spellista från Spotify, YouTube, Deezer eller Apple Music som serverspellista (DJ:s)"
-    },
     "copy": {
       "description": "Kopiera en serverspellista till dina egna samlingar",
       "asOption": "Namn på din kopia (standard: samma namn)"
@@ -2216,7 +2320,10 @@
       "import": "importerade serverspellistan {name}"
     },
     "limitReachedMax": "Den här servern har nått maxantalet spellistor ({max}). Ta bort en först.",
-    "limitReachedFree": "Den här servern har {count} spellistor; medlemmar utan Founder kan skapa upp till {max}."
+    "limitReachedFree": "Den här servern har {count} spellistor; medlemmar utan Founder kan skapa upp till {max}.",
+    "import": {
+      "description": "Importera en Spotify-, YouTube-, Deezer-, Tidal- eller Apple Music-spellista som serverspellista (DJ:ar)"
+    }
   },
   "library": {
     "description": "Dina egna Spotify- och YouTube-spellistor och gillade låtar",
@@ -2642,7 +2749,6 @@
     "offNoPermission": "Bara medlemmar med behörigheten Hantera server kan stänga av tips."
   },
   "lastfm": {
-    "description": "Scrobbla låtarna du lyssnar på med Bypass till ditt Last.fm",
     "link": {
       "description": "Koppla ditt Last.fm-konto på Bypass webbplats"
     },
@@ -2670,7 +2776,33 @@
     "scrobblingOn": "Scrobbling är **på** för **{name}**.",
     "scrobblingOff": "Scrobbling är **pausad** för **{name}**. Ditt konto förblir kopplat; slå på det igen när som helst.",
     "brokenNotice": "Last.fm slutade acceptera Bypass för ditt konto, så dina låtar scrobblas inte. Använd /lastfm link för att koppla igen.",
-    "error": "Kunde inte nå din Last.fm-koppling just nu. Försök igen om en stund."
+    "error": "Kunde inte nå din Last.fm-koppling just nu. Försök igen om en stund.",
+    "description": "Scrobbla låtarna du lyssnar på med Bypass till Last.fm eller ListenBrainz",
+    "notSetUp": "Last.fm-scrobbling är inte konfigurerat på den här boten än. ListenBrainz fungerar nu: koppla det med {command}.",
+    "listenbrainz": {
+      "description": "Scrobbla till ListenBrainz med din användartoken",
+      "link": {
+        "description": "Koppla ListenBrainz med användartoken från dina ListenBrainz-inställningar"
+      },
+      "unlink": {
+        "description": "Koppla bort ListenBrainz och glöm din token"
+      },
+      "status": {
+        "description": "Se vilket ListenBrainz-konto som är kopplat"
+      },
+      "tokenOption": "Din användartoken från listenbrainz.org/settings (endast Bypass ser den)",
+      "tokenButton": "ListenBrainz-inställningar",
+      "badToken": "Det ser inte ut som en ListenBrainz-användartoken. Kopiera token som visas på din ListenBrainz-inställningssida (36 tecken).",
+      "invalidToken": "ListenBrainz godkände inte den token. Kopiera den igen från din ListenBrainz-inställningssida; om du återställde den, använd den nya.",
+      "linked": "Kopplad till **[{name}]({url})**. Låtarna du lyssnar på med Bypass går nu till din ListenBrainz.",
+      "notLinked": "Ditt ListenBrainz-konto är inte kopplat. Använd {command} med användartoken från dina ListenBrainz-inställningar.",
+      "unlinked": "Kopplade bort **{name}**. Bypass raderade din token och slutade skicka dina lyssningar. Du kan även återställa token på ListenBrainz.",
+      "statusOn": "Kopplad till **[{name}]({url})** · skickar dina lyssningar",
+      "statusBroken": "ListenBrainz slutade godkänna token för **{name}** (den återställdes). Koppla igen med {command} och den nya token.",
+      "rules": "Medan du är i röstkanalen med Bypass och inte är dövad visas låten som spelas nu på ListenBrainz, och den skickas när hälften, eller 4 minuter, har spelats. Låtar under 30 sekunder och liveströmmar skickas aldrig.",
+      "brokenNotice": "ListenBrainz slutade godkänna din token (den återställdes), så dina lyssningar skickas inte. Använd /lastfm listenbrainz link med din nya token.",
+      "error": "Kunde inte nå ListenBrainz eller din koppling just nu. Försök igen om en stund."
+    }
   },
   "follow": {
     "description": "Lyssna med: Bypass spelar det du spelar på Spotify, i din röstkanal",
@@ -2821,7 +2953,6 @@
   },
   "stations": {
     "description": "Spela en internetradiostation",
-    "optionName": "Stationens namn, eller välj en från listan",
     "optionCountry": "Endast stationer från detta land",
     "optionGenre": "Endast stationer i denna genre (jazz, rock, nyheter...)",
     "author": "Internetradio",
@@ -2829,7 +2960,10 @@
     "noResultsHint": "Prova ett annat namn, eller utelämna land eller genre. Endast stationer med en säker (https) ström som fungerar idag visas.\n",
     "searchFor": "Sök efter \"{text}\"",
     "filterChoice": "{name} · {count} stationer",
-    "picked": "stationen du valde"
+    "picked": "stationen du valde",
+    "optionName": "Stationsnamn, eller välj ett från listan. Lämna tomt för en slumpmässig station",
+    "optionState": "Endast stationer från denna delstat eller region (vissa anger sin stad)",
+    "random": "en slumpmässig station"
   },
   "podcasts": {
     "description": "Spela ett podcastavsnitt",
@@ -2913,5 +3047,1467 @@
       "empty": "Ingen har lyssnings-XP på den här servern än. Starta en låt med /play och lyssna i en röstkanal.",
       "footer": "XP kommer från minuter som lyssnats i en röstkanal med Bypass."
     }
+  },
+  "modules": {
+    "moderation": {
+      "name": "Moderering",
+      "description": "Banna, kicka, timeout och varna med numrerade ärenden, en modlogg, eskalering av varningar och raid-nedstängning"
+    },
+    "community": {
+      "name": "Gemenskap",
+      "description": "Serverrankningar, topplistor, serverstatistik och musiksmakmatchning"
+    },
+    "giveaways": {
+      "name": "Utlottningar",
+      "description": "Kör utlottningar som medlemmar deltar i med en knapp; vinnarna dras rättvist när de avslutas."
+    },
+    "tickets": {
+      "name": "Ärenden",
+      "description": "Medlemmar öppnar privata ärenden från en panel; personal tar över, stänger och öppnar dem igen, med en logg över vem som gjorde vad."
+    },
+    "starboard": {
+      "name": "Stjärntavla",
+      "description": "Repostar serverns bästa meddelanden, valda av medlemmar med en stjärnreaktion."
+    },
+    "invites": {
+      "name": "Inbjudningar",
+      "description": "Räknar hur många gånger varje medlems inbjudningslänkar använts, med en serverrankning."
+    },
+    "rooms": {
+      "name": "Tillfälliga rum",
+      "description": "Gå med för att skapa: medlemmar får ett eget röstrum som raderas när det blir tomt."
+    },
+    "characters": {
+      "name": "AI-karaktärer",
+      "description": "Prata med AI-karaktärer med /talk, skapa egna med /character, skapa bilder och låtidéer med /imagine"
+    },
+    "economy": {
+      "name": "Ekonomi",
+      "description": "Mynt, fiske, jakt, gruvdrift, hantverk, uppdrag, säsonger, blackjack, dueller, en global marknad och en rollbutik."
+    },
+    "games": {
+      "name": "Spel",
+      "description": "Musikquiz, Högre eller Lägre och Avsluta texten i en Discord-aktivitet, med resultatkort och en serverrankning"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Banna en medlem, för gott eller en stund",
+      "optionUser": "Vem som ska bannas (fungerar även för personer som redan lämnat)",
+      "optionReason": "Varför (visas i modloggen och granskningsloggen)",
+      "optionDeleteMessages": "Radera även deras senaste meddelanden",
+      "optionDuration": "Tillfällig ban, t.ex. 1d eller 7d (lämna tomt för att banna för gott)",
+      "delete": {
+        "none": "Radera inget",
+        "hour": "Senaste timmen",
+        "sixHours": "Senaste 6 timmarna",
+        "twelveHours": "Senaste 12 timmarna",
+        "day": "Senaste 24 timmarna",
+        "threeDays": "Senaste 3 dagarna",
+        "week": "Senaste 7 dagarna"
+      }
+    },
+    "kick": {
+      "description": "Kicka en medlem från servern (de kan gå med igen med en inbjudan)",
+      "optionUser": "Vem som ska kickas",
+      "optionReason": "Varför (visas i modloggen och granskningsloggen)"
+    },
+    "timeout": {
+      "description": "Stäng av en medlem en stund: de kan inte prata, reagera eller gå med i röst",
+      "optionUser": "Vem som ska få timeout",
+      "optionDuration": "Hur länge, t.ex. 10m, 2h eller 1d (upp till 28 dagar)",
+      "optionReason": "Varför (visas i modloggen och granskningsloggen)"
+    },
+    "warn": {
+      "description": "Varna en medlem; varningar adderas och kan utlösa en automatisk timeout eller kick",
+      "optionUser": "Vem som ska varnas",
+      "optionReason": "Varför (medlemmen ser detta)"
+    },
+    "mod": {
+      "description": "Moderering: avbanna, ta bort timeouts, anteckningar, ärenden, nedstängning och inställningar",
+      "unban": {
+        "description": "Häv en ban",
+        "optionUser": "Den bannade användaren (skriv ett namn eller klistra in deras ID)",
+        "optionReason": "Varför"
+      },
+      "untimeout": {
+        "description": "Avsluta en medlems timeout i förtid",
+        "optionUser": "Vem som ska friges",
+        "optionReason": "Varför"
+      },
+      "note": {
+        "description": "Lägg till en privat anteckning om en medlem, endast moderatorer ser den",
+        "optionUser": "Medlemmen anteckningen gäller",
+        "optionText": "Anteckningen"
+      },
+      "cases": {
+        "description": "Varje ärende för en medlem, eller de senaste ärendena på servern",
+        "optionUser": "Vems ärenden (lämna tomt för hela servern)"
+      },
+      "case": {
+        "description": "Visa ett ärende, ändra dess orsak eller ogiltigförklara en varning",
+        "optionNumber": "Ärendenumret",
+        "optionReason": "En ny orsak för ärendet",
+        "optionVoid": "Ogiltigförklara varningen så att den slutar räknas mot eskalering"
+      },
+      "lockdown": {
+        "description": "Pausa inbjudningar och DM under en raid, upp till 24 timmar",
+        "optionState": "Slå på eller av nedstängningen",
+        "optionDuration": "Hur länge, t.ex. 30m eller 6h (standard 1h, upp till 24h)",
+        "optionPause": "Vad som ska pausas (standard båda)",
+        "optionReason": "Varför",
+        "state": {
+          "on": "På",
+          "off": "Av"
+        },
+        "pause": {
+          "both": "Inbjudningar och DM",
+          "invites": "Endast inbjudningar",
+          "dms": "Endast DM"
+        }
+      },
+      "config": {
+        "description": "Moderationsinställningar: modlogg, DM till medlemmar, varningseskalering",
+        "optionLogChannel": "Kanal där varje modereringsåtgärd publiceras",
+        "optionLogOff": "Sluta publicera i modloggen",
+        "optionDm": "Skicka DM till medlemmar när de bannas, sparkas, timeoutas eller varnas",
+        "optionEscalation": "Regler som \"3 timeout 1h, 5 kick\", eller \"off\", eller \"default\""
+      }
+    },
+    "action": {
+      "ban": "Ban",
+      "unban": "Avbannad",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "untimeout": "Timeout borttagen",
+      "warn": "Varning",
+      "note": "Anteckning",
+      "lockdown": "Lockdown",
+      "unlock": "Lockdown upphävd"
+    },
+    "permission": {
+      "BanMembers": "Banna medlemmar",
+      "KickMembers": "Sparka medlemmar",
+      "ModerateMembers": "Timeouta medlemmar",
+      "ManageGuild": "Hantera server",
+      "ViewChannel": "Visa kanal",
+      "SendMessages": "Skicka meddelanden",
+      "SendMessagesInThreads": "Skicka meddelanden i trådar"
+    },
+    "card": {
+      "title": "{action} · Ärende #{number}",
+      "member": "Medlem",
+      "moderator": "Moderator",
+      "automatic": "automatisk",
+      "reason": "Anledning",
+      "noReason": "Ingen anledning angiven",
+      "duration": "Längd",
+      "ends": "slutar {when}",
+      "permanent": "Permanent",
+      "paused": "Pausad",
+      "cause": "Utlöst av ärende #{number}",
+      "voided": "Ogiltigförklarad: räknas inte längre mot eskalering",
+      "edited": "Anledning redigerad av {user}"
+    },
+    "refuse": {
+      "needPermission": "Du behöver behörigheten **{permission}** för detta.",
+      "self": "Du kan inte använda detta på dig själv.",
+      "owner": "Serverägaren kan inte modereras.",
+      "bot": "Jag kan inte använda detta på mig själv.",
+      "moderatorRank": "{user}s högsta roll är lika med eller högre än din, så du kan inte modera dem.",
+      "botRank": "{user}s högsta roll är lika med eller högre än min. Flytta min roll över deras i Serverinställningar → Roller.",
+      "administrator": "{user} är administratör, och Discord timeoutar aldrig administratörer.",
+      "notMember": "{user} finns inte på den här servern.",
+      "notBanned": "{user} är inte bannad här.",
+      "alreadyBanned": "{user} är redan bannad. Avbanna dem först med {command} för att banna dem igen med andra villkor.",
+      "notTimedOut": "{user} är inte timeoutad.",
+      "durationInvalid": "\"{input}\" är ingen giltig längd. Prova 10m, 2h, 1d eller 1d 12h.",
+      "durationTooShort": "Det är för kort: minst 10 sekunder.",
+      "durationTooLong": "Det är för långt: högst {max}.",
+      "noUser": "Välj en användare från listan, eller klistra in deras ID.",
+      "caseNotFound": "Det finns inget ärende #{number} på den här servern.",
+      "voidOnlyWarnings": "Endast varningar kan ogiltigförklaras (ärende #{number} är en {action}).",
+      "alreadyVoided": "Ärende #{number} är redan ogiltigförklarat.",
+      "logChannelPermissions": "Jag kan inte skriva i {channel}: jag saknar {permissions}.",
+      "logChannelType": "Välj en textkanal för modloggen.",
+      "nothingToLift": "Inget är pausat just nu.",
+      "failed": "Discord nekade: {error}",
+      "unavailable": "Modereringsposter är inte tillgängliga just nu. Försök igen om en minut."
+    },
+    "dm": {
+      "ban": "Du blev bannad från **{server}**.",
+      "tempBan": "Du blev bannad från **{server}** till {until}.",
+      "kick": "Du blev sparkad från **{server}**.",
+      "timeout": "Du blev timeoutad i **{server}** till {until}.",
+      "warn": "Du fick en varning i **{server}**.",
+      "reason": "Anledning: {reason}",
+      "warnings": "Aktiva varningar: {count}"
+    },
+    "result": {
+      "dmFailed": "Jag kunde inte skicka DM till dem (deras DM är stängda).",
+      "logFailed": "Jag kunde inte publicera detta i modloggen: {problem}",
+      "notRecorded": "Klart, men ärendet kunde inte sparas. Åtgärden i sig gick igenom.",
+      "warnings": "Aktiva varningar: **{count}**",
+      "escalated": "Nådde {count} varningar: automatisk {action} tillämpad (ärende #{number}).",
+      "escalationFailed": "Nådde {count} varningar, men den automatiska {action}en misslyckades: {problem}",
+      "escalationReason": "Nådde {count} varningar (eskaleringsregel)",
+      "tempBanEnded": "Tillfällig ban avslutad (ärende #{number})",
+      "tempBanUnbanFailed": "Jag kunde inte häva den tillfälliga bannen av {user} (ärende #{number}): {error}"
+    },
+    "cases": {
+      "title": "Ärenden · {user}",
+      "titleServer": "Senaste ärendena på den här servern",
+      "empty": "Inga ärenden ännu.",
+      "emptyUser": "{user} har ett rent register.",
+      "summary": "Varningar {warn} · Timeouts {timeout} · Sparkar {kick} · Bans {ban} · Anteckningar {note}",
+      "by": "av {user}",
+      "page": "Sida {page} av {pages} · {total} ärenden",
+      "previous": "Föregående",
+      "next": "Nästa"
+    },
+    "case": {
+      "updated": "Ärende #{number} uppdaterat.",
+      "voided": "Ärende #{number} ogiltigförklarat: det räknas inte längre mot eskalering."
+    },
+    "lockdown": {
+      "on": "{what} pausade till {until}.",
+      "off": "{what} är öppna igen.",
+      "what": {
+        "both": "Inbjudningar och DM",
+        "invites": "Inbjudningar",
+        "dms": "DM"
+      },
+      "explain": "Nya medlemmar kan inte gå med via inbjudan och medlemmar kan inte skicka DM till varandra om de inte är vänner så länge detta gäller. Discord häver det automatiskt när tiden är slut."
+    },
+    "config": {
+      "title": "Moderationsinställningar",
+      "logChannel": "Modlogg",
+      "noLog": "Av",
+      "dm": "DM:a medlemmar",
+      "on": "På",
+      "off": "Av",
+      "escalation": "Eskalering av varningar",
+      "escalationOff": "Av",
+      "defaultRules": "standard",
+      "rule": "{warnings} varningar → {action}",
+      "ruleFor": "{warnings} varningar → {action} i {duration}",
+      "saved": "Inställningarna sparade.",
+      "help": "Ändra dem med {command}. Eskaleringsregler ser ut så här: \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" är inte en regel. Skriv regler så här: \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": antalet varningar måste vara mellan 1 och 50.",
+        "action": "\"{entry}\": åtgärden måste vara timeout, kick eller ban.",
+        "duration": "\"{entry}\": en timeout behöver en längd på upp till 28d, en bans längd är valfri (upp till 365d), en kick har ingen längd.",
+        "duplicate": "\"{entry}\": två regler för samma antal varningar.",
+        "tooMany": "Högst 10 regler."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Community-statistiken är inte tillgänglig just nu. Försök igen om en minut.",
+    "rank": {
+      "description": "Din lyssnarnivå och placering på den här servern, som ett kort",
+      "optionMember": "Vars rank som ska visas (standard: du)",
+      "bot": "Bottar har ingen rank.",
+      "presents": "{server} presenterar",
+      "lineup": "Lineup här · senaste {days} dagarna",
+      "lineupEmpty": "Lyssna med Bypass i en röstkanal här så kommer dina topartister på den här servern att toppa lineupen.",
+      "statRank": "Serverrank",
+      "statHours": "Timmar här",
+      "statDays": "Aktiva dagar",
+      "position": "{user} är **#{rank}** av {total} lyssnare på den här servern.",
+      "unranked": "Du är inte rankad här än: du får XP för varje minut du lyssnar med Bypass i en röstkanal på den här servern.",
+      "unrankedOther": "{user} har ingen lyssnings-XP på den här servern än.",
+      "more": "Nivå och XP här räknar bara lyssning på den här servern. Över alla servrar: {profile} · Alla här: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Serverrankningar: lyssnings-XP, poäng i gissa låten, serverstatistik och mer",
+      "optionBoard": "Vilken rankning (standard: lyssning)",
+      "optionPage": "Sida att öppna",
+      "title": "{board} · {server}",
+      "empty": "Ingen finns på den här listan än.",
+      "pastEnd": "Ingen så långt ner på listan.",
+      "you": "Du: **#{rank}** · {value}",
+      "youNone": "Du finns inte på den här listan än.",
+      "page": "Sida {page}",
+      "prev": "Föregående",
+      "next": "Nästa",
+      "pick": "Byt lista",
+      "unknownBoard": "Det finns ingen lista \"{board}\". Välj en av dessa:"
+    },
+    "board": {
+      "listening": {
+        "name": "Lyssning",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Gissa låten",
+        "unit": "{value} p"
+      }
+    },
+    "server": {
+      "name": "Serverstatistik · senaste {days} dagarna",
+      "title": "{server} · senaste {days} dagarna",
+      "summary": "🎧 **{hours} h** lyssnat · 👥 **{listeners}** lyssnare · ▶️ **{plays}** låtar spelade · 📅 aktiv **{active}** av {days} dagar",
+      "summaryPlays": "▶️ **{plays}** låtar spelade",
+      "noListening": "Timmar, lyssnare och mest aktiva tider visas när folk lyssnar med Bypass i en röstkanal här.",
+      "listeners": "Topplyssnare",
+      "songs": "Topplåtar",
+      "artists": "Topartister",
+      "busiest": "Mest aktivt",
+      "busiestDay": "Dag: {day} · {hours} h",
+      "busiestHour": "Timme: runt {time} (din tid)",
+      "channels": "Röstkanaler",
+      "hours": "{hours} h",
+      "plays": "{plays}×",
+      "empty": "Inget spelat här de senaste {days} dagarna. Starta en låt med /play.",
+      "footer": "Timmar, lyssnare och kanaler räknar minuter i en röstkanal med Bypass; låtar och artister kommer från spelhistoriken."
+    },
+    "match": {
+      "description": "Hur likt din musiksmak är en annan medlems, baserat på lyssning på den här servern",
+      "optionMember": "Vem att jämföra med",
+      "bot": "Bottar har ingen musiksmak att jämföra med.",
+      "self": "Välj någon annan: du skulle matcha dig själv till 100 %.",
+      "score": "{score} % matchning",
+      "breakdown": "Gemensamma artister: **{artists} %** av din lyssning · Gemensamma genrer: **{genres} %**",
+      "breakdownArtists": "Gemensamma artister: **{artists} %** av din lyssning",
+      "sharedArtists": "Artister ni båda spelar",
+      "sharedGenres": "Genrer ni delar",
+      "sharedSongs": "Låtar ni båda begärt",
+      "noShared": "Inga gemensamma artister än.",
+      "notEnough": "Det finns inte tillräckligt med lyssning på den här servern de senaste {days} dagarna för att jämföra än. Lyssna tillsammans med Bypass i en röstkanal och försök igen.",
+      "shortMember": "{user} behöver ungefär {minutes} minuter till",
+      "footer": "Från de senaste {days} dagarna på den här servern: minuter lyssnade per artist plus låtarna var och en av er begärt. Poäng = medelvärdet av överlappningen i artister och genrer.",
+      "verdict": {
+        "none": "Olika planeter. Byt spellista och se vad som händer.",
+        "low": "Några korsningar. Motsatser gör de bästa köerna.",
+        "some": "Lite gemensamt: tillräckligt för att dela aux på en roadtrip.",
+        "good": "Stabil matchning: ni kan dela kö utan att bråka.",
+        "great": "Grym matchning: ni två borde köra nästa lyssningsfest.",
+        "twins": "Musiktvillingar. Är du säker på att ni inte är samma konto?"
+      }
+    }
+  },
+  "giveaways": {
+    "description": "Kör giveaways: medlemmar deltar med en knapp och vinnare dras rättvist",
+    "startDescription": "Starta en giveaway med ett pris, en längd och valfria deltagarregler",
+    "endDescription": "Avsluta en pågående giveaway nu och dra dess vinnare",
+    "rerollDescription": "Dra nya vinnare för en avslutad giveaway",
+    "deleteDescription": "Ta bort en giveaway och dess kort",
+    "listDescription": "Visa giveaways som pågår på den här servern",
+    "option": {
+      "prize": "Vad vinnarna får",
+      "duration": "Hur länge den pågår: 30m, 2h, 1d, 1d12h (1 minut till 30 dagar)",
+      "winners": "Hur många vinnare som ska dras (standard 1)",
+      "channel": "Var den ska publiceras (standard: den här kanalen)",
+      "requiredRole": "Endast medlemmar med den här rollen får delta",
+      "accountAge": "Lägsta ålder på Discord-kontot för att delta, i dagar",
+      "boosterEntries": "Extra lottningar för serverboosters",
+      "giveaway": "Giveawayen (välj en, eller klistra in dess meddelandelänk)",
+      "rerollWinners": "Hur många nya vinnare som ska dras (standard 1)"
+    },
+    "badDuration": "Jag kunde inte tolka **{input}** som en längd. Prova 30m, 2h, 1d eller 1d12h (1 minut till 30 dagar).",
+    "badChannel": "Välj en textkanal för giveawayen.",
+    "postFailed": "Jag kunde inte publicera giveawayen där. Kontrollera att jag kan se kanalen och skicka meddelanden i den.",
+    "started": "Giveawayen för {prize} är igång: {channel}. Den slutar {time}.",
+    "notFound": "Jag hittade inte den giveawayen på den här servern.",
+    "alreadyEnded": "Den giveawayen har redan avslutats.",
+    "stillRunning": "Den giveawayen pågår fortfarande. Avsluta den först med {command}.",
+    "endedNow": "Avslutade giveawayen för {prize} och drog dess vinnare.",
+    "rerolledNow": "Drog igen för {prize}. De nya vinnarna meddelas under kortet.",
+    "deleted": "Tog bort giveawayen för {prize}.",
+    "card": {
+      "ends": "Slutar {relative} ({date})",
+      "ended": "Avslutades {relative}",
+      "host": "Arrangeras av {user}",
+      "winnerCount": "Vinnare: {count}",
+      "entrants": "Deltagare: {count}",
+      "requirements": "För att delta",
+      "requiredRole": "Ha rollen {role}",
+      "accountAge": "Discord-kontot är minst {days} dagar gammalt",
+      "boosterBonus": "Serverboosters får {bonus} extra lottningar",
+      "winners": "Vinnare: {users}",
+      "rerolled": "Omdragen: {users}",
+      "noWinners": "Inga giltiga deltagare, så det finns ingen vinnare.",
+      "enter": "Delta",
+      "leave": "Lämna"
+    },
+    "announce": {
+      "winners": "Grattis {users}! Du vann {prize}.",
+      "rerolled": "Ny dragning för {prize}: grattis {users}!",
+      "noWinners": "Ingen kunde vinna {prize}: det fanns inga giltiga deltagare.",
+      "noneLeft": "Det finns ingen kvar att dra för {prize}: alla giltiga deltagare har redan vunnit."
+    },
+    "enter": {
+      "joined": "Du är med. Lycka till!",
+      "joinedBonus": "Du är med med {entries} lottningar, tack vare din serverboost. Lycka till!",
+      "already": "Du är redan med i den här giveawayen.",
+      "left": "Du lämnade giveawayen.",
+      "notIn": "Du var inte med i den här giveawayen.",
+      "over": "Den här giveawayen har avslutats.",
+      "bot": "Bottar kan inte delta i giveaways.",
+      "needsRole": "Du behöver rollen {role} för att delta i den här giveawayen.",
+      "accountTooNew": "Ditt Discord-konto måste vara minst {days} dagar gammalt för att delta (ditt är {age} dagar gammalt)."
+    },
+    "list": {
+      "title": "Pågående giveaways",
+      "empty": "Inga giveaways pågår på den här servern. Starta en med {command}.",
+      "row": "Slutar {time} · Deltagare: {count} · Vinnare: {winners}"
+    },
+    "autocomplete": {
+      "running": "slutar om {time}",
+      "ended": "avslutad"
+    }
+  },
+  "tickets": {
+    "description": "Öppna en privat ticket till personalen, eller hantera ticketen i den här kanalen",
+    "openDescription": "Öppna en privat ticket till serverns personal",
+    "closeDescription": "Stäng ticketen i den här kanalen",
+    "reopenDescription": "Öppna den stängda ticketen i den här kanalen igen (personal)",
+    "claimDescription": "Ta hand om ticketen i den här kanalen (personal)",
+    "addDescription": "Lägg till en medlem i ticketen i den här kanalen (personal)",
+    "removeDescription": "Ta bort en medlem från ticketen i den här kanalen (personal)",
+    "renameDescription": "Byt namn på ticketen i den här kanalen (personal)",
+    "setupDescription": "Ställ in tickets: personalroll, loggkanal, trådar eller kanaler, gräns för öppna",
+    "panelDescription": "Publicera panelen som medlemmar öppnar tickets från",
+    "reasonDescription": "Lägg till eller ta bort en anledning som medlemmar väljer när de öppnar en ticket",
+    "option": {
+      "reason": "Vad det handlar om",
+      "closeReason": "Varför den stängs (visas i ticketen och loggen)",
+      "addMember": "Vem som ska läggas till",
+      "removeMember": "Vem som ska tas bort",
+      "name": "Det nya namnet",
+      "staffRole": "Rollen som hanterar tickets",
+      "logChannel": "Var en logg över öppnade, tagna och stängda tickets ska sparas",
+      "mode": "Privata trådar under panelen (standard) eller privata kanaler",
+      "category": "Kanalläge: kategorin som ticketkanalerna ska ligga i",
+      "maxOpen": "Antal öppna tickets en medlem får ha samtidigt (standard 1)",
+      "panelChannel": "Var panelen ska publiceras",
+      "panelTitle": "Panelens titel",
+      "panelMessage": "Panelens text",
+      "reasonAction": "Lägg till eller ta bort",
+      "reasonLabel": "Anledningens namn, så som medlemmar ser det",
+      "reasonDescription": "En kort rad under den i menyn"
+    },
+    "mode": {
+      "thread": "Privata trådar",
+      "channel": "Privata kanaler"
+    },
+    "reasonAction": {
+      "add": "Lägg till",
+      "remove": "Ta bort"
+    },
+    "managersOnly": "Endast medlemmar med behörigheten Hantera servern kan konfigurera ärenden.",
+    "notSetUp": "Ärenden är inte konfigurerade på den här servern än. En serveransvarig kan konfigurera dem med {command}.",
+    "noPanel": "Ärenden öppnas som trådar under panelen, och det finns ingen panel än. En serveransvarig kan skapa en med {command}.",
+    "panelNeedsText": "Ärenden öppnas som privata trådar under panelen, så den behöver en vanlig textkanal.",
+    "panelFailed": "Jag kunde inte skicka panelen där. Kontrollera att jag kan se kanalen och skriva meddelanden i den.",
+    "panelPosted": "Panelen är uppe: {link}",
+    "setup": {
+      "title": "Ärenden är konfigurerade",
+      "staff": "Personal: {role}",
+      "managersOnly": "medlemmar med behörigheten Hantera servern",
+      "mode": "Ärenden öppnas som: {mode}",
+      "category": "Kategori: {category}",
+      "log": "Loggkanal: {channel}",
+      "none": "ingen",
+      "maxOpen": "Öppna ärenden per medlem: {count}",
+      "noTranscript": "Loggen är en strukturerad uppteckning över vem som öppnade, tog över och stängde varje ärende och när. Den är inte en avskrift: jag kan inte läsa meddelandeinnehåll.",
+      "notMentionable": "{role} kan inte pingas, så dess medlemmar dras inte in i ärendetrådar. Gör rollen nämnbar, eller ge mig behörigheten Nämn alla roller. Medlemmar med behörigheten Hantera trådar ser ändå alla ärenden.",
+      "next": "Nästa steg: skicka panelen som medlemmar öppnar ärenden från med {command}.",
+      "panelLive": "Din panel är redan uppe och använder dessa inställningar. Lägg till orsaker i den med {command}."
+    },
+    "reasons": {
+      "added": "Lade till orsaken **{label}**. Orsaker nu:",
+      "removed": "Tog bort orsaken **{label}**. Orsaker nu:",
+      "noneLeft": "Inga: panelen visar en enda knapp för Öppna.",
+      "empty": "En orsak behöver ett namn.",
+      "duplicate": "Det finns redan en orsak som heter **{label}**.",
+      "limit": "En panel kan ha högst 25 orsaker. Ta bort en innan du lägger till **{label}**.",
+      "notFound": "Det finns ingen orsak som heter **{label}**."
+    },
+    "alreadyOpen": "Du har redan ett öppet ärende: {channel}. Du kan ha {count} öppna åt gången.",
+    "openFailed": "Jag kunde inte öppna ditt ärende. Be serverns personal om hjälp.",
+    "opened": "Ditt ärende är öppet: {channel}",
+    "notATicket": "Den här kanalen är inget ärende. Öppna ett med {command}.",
+    "gone": "Jag kan inte längre hitta det ärendet.",
+    "closeNotAllowed": "Endast medlemmen som öppnade ärendet eller personalen kan stänga det.",
+    "staffOnly": "Endast ärendepersonalen kan göra det.",
+    "alreadyClosed": "Det här ärendet är redan stängt.",
+    "alreadyOpenState": "Det här ärendet är redan öppet.",
+    "reopened": "Återöppnat av {user}.",
+    "alreadyClaimed": "{user} har redan tagit över det här ärendet.",
+    "claimRace": "Någon tog över det här ärendet för en stund sedan.",
+    "claimed": "{user} har tagit över det här ärendet och hjälper dig.",
+    "deleting": "Raderar ärende {number}…",
+    "member": {
+      "bot": "Botar kan inte läggas till i ärenden.",
+      "opener": "Medlemmen som öppnade ärendet kan inte tas bort från det.",
+      "failed": "Jag kunde inte ändra vem som är med i det här ärendet. Kontrollera mina behörigheter på det.",
+      "added": "{user} lades till av {by}.",
+      "removed": "{user} togs bort av {by}."
+    },
+    "rename": {
+      "invalid": "Det namnet innehåller inget jag kan använda. Prova med bokstäver eller siffror.",
+      "wait": "Discord tillåter två namnbyten per 10 minuter. Du kan byta namn på det här ärendet igen {time}.",
+      "failed": "Jag kunde inte byta namn på det här ärendet.",
+      "done": "Bytte namn till **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Behöver du hjälp?",
+      "defaultText": "Öppna ett ärende för att prata privat med personalen. Bara du och personalen kan se det.",
+      "pick": "Vad behöver du hjälp med?",
+      "open": "Öppna ett ärende"
+    },
+    "welcome": {
+      "title": "Ärende {number}",
+      "openedBy": "Öppnat av {user} {time}",
+      "reason": "Orsak: {reason}",
+      "staffSoon": "{staff} hör av sig inom kort. Berätta här vad du behöver.",
+      "staffSoonNoRole": "Personalen hör av sig inom kort. Berätta här vad du behöver.",
+      "claimedBy": "Övertaget av {user}"
+    },
+    "button": {
+      "close": "Stäng",
+      "claim": "Ta över",
+      "reopen": "Öppna igen",
+      "delete": "Radera"
+    },
+    "closed": {
+      "title": "Ärende {number} stängt",
+      "by": "Stängt av {user} {time}",
+      "reason": "Orsak: {reason}",
+      "hint": "Personalen kan öppna det igen, eller radera det för gott."
+    },
+    "closeModal": {
+      "title": "Stäng det här ärendet",
+      "label": "Orsak (valfritt)",
+      "placeholder": "Löst, inget svar, dubblett…"
+    },
+    "log": {
+      "opened": "öppnat av {user}",
+      "claimed": "övertaget av {user}",
+      "closed": "stängt av {user}",
+      "reopened": "återöppnat av {user}",
+      "renamed": "bytt namn av {user}",
+      "added": "medlem tillagd av {user}",
+      "removed": "medlem borttagen av {user}",
+      "deleted": "raderat av {user}",
+      "opener": "Öppnat av {user}"
+    }
+  },
+  "starboard": {
+    "description": "Publicera om serverns bästa meddelanden, valda av medlemmar med en stjärna",
+    "setupDescription": "Konfigurera stjärntavlan: dess kanal, emoji och hur många stjärnor den kräver",
+    "ignoreDescription": "Sluta räkna stjärnor i en kanal",
+    "unignoreDescription": "Börja räkna stjärnor i en kanal igen",
+    "settingsDescription": "Visa stjärntavlans inställningar",
+    "disableDescription": "Stäng av stjärntavlan (dess inställningar sparas)",
+    "option": {
+      "channel": "Kanalen där stjärnmärkta meddelanden publiceras om",
+      "emoji": "Emojin som räknas som stjärna (standard ⭐)",
+      "threshold": "Antal stjärnor som krävs för att komma med på tavlan (standard 3)",
+      "selfStar": "Tillåt att författare stjärnmärker sina egna meddelanden (standard: nej)",
+      "nsfw": "Skicka om meddelanden med åldersgräns, bara till en kanal med åldersgräns (standard: nej)",
+      "removeBelow": "Ta bort inlägg från kanalen när de faller under gränsen (standard: ja)",
+      "ignoreChannel": "Kanalen vars stjärnor slutar räknas",
+      "unignoreChannel": "Kanalen vars stjärnor räknas igen"
+    },
+    "badEmoji": "**{input}** är inte en emoji jag kan använda. Välj en vanlig emoji som ⭐, eller en av den här serverns egna emojis.",
+    "setupDone": "Starboarden är igång: {threshold} {emoji} på ett meddelande skickar om det i {channel}.",
+    "nsfwNeedsRestrictedBoard": "Meddelanden från kanaler med åldersgräns skickas bara om {channel} också har åldersgräns.",
+    "ignored": "Stjärnor i {channel} räknas inte längre.",
+    "unignored": "Stjärnor i {channel} räknas igen.",
+    "notSetUp": "Starboarden är inte konfigurerad. Kör {command} för att starta den.",
+    "disabled": "Starboarden är avstängd. Inställningarna sparas: {command} slår på den igen.",
+    "jump": "Hoppa till meddelandet",
+    "card": {
+      "title": "Starboard",
+      "on": "På",
+      "off": "Av",
+      "channel": "Kanal: {channel}",
+      "noChannel": "Kanal: inte vald",
+      "threshold": "{threshold} {emoji} sätter ett meddelande på kanalen",
+      "selfStarOn": "Upphovsmännens egna stjärnor räknas",
+      "selfStarOff": "Upphovsmännens egna stjärnor räknas inte",
+      "nsfwOn": "Meddelanden från kanaler med åldersgräns skickas om, bara till en kanal med åldersgräns",
+      "nsfwOff": "Meddelanden från kanaler med åldersgräns skickas aldrig om",
+      "removeBelowOn": "Inlägg försvinner från kanalen när de faller under gränsen",
+      "removeBelowOff": "Inlägg stannar kvar på kanalen när de väl är där",
+      "ignored": "Ignorerade kanaler: {channels}",
+      "ignoredNone": "Ignorerade kanaler: inga",
+      "footer": "Bypass vidarebefordrar det stjärnmärkta meddelandet oförändrat, så den behöver aldrig läsa vad folk skriver."
+    }
+  },
+  "invites": {
+    "description": "Se hur många gånger medlemmarnas inbjudningslänkar har använts",
+    "viewDescription": "Hur många gånger en medlems inbjudningar har använts, och deras inbjudningskoder",
+    "topDescription": "Medlemmarna vars inbjudningar har använts flest gånger på den här servern",
+    "trackingDescription": "Slå på eller av inbjudningsspårning (Hantera server)",
+    "resetDescription": "Nollställ inbjudningsräknaren för en medlem eller alla (Hantera server)",
+    "option": {
+      "member": "Vars inbjudningar som ska visas (standard: du)",
+      "enabled": "På för att börja räkna från nu, av för att sluta (räknarna sparas)",
+      "resetMember": "Vars räknare som ska nollställas (lämna tomt för att nollställa alla)"
+    },
+    "honesty": "Räknar hur många gånger varje medlems inbjudningslänkar har använts. Bypass kan inte se vem som gick med eller om de stannade.",
+    "managersOnly": "Bara medlemmar med Hantera server kan ändra inbjudningsspårningen.",
+    "needsManageServer": "Discord tillåter bara bottar med Hantera server att se en servers inbjudningar och hur ofta de har använts.",
+    "listFailed": "Jag kunde inte lista den här serverns inbjudningar. Kontrollera att jag har Hantera server och försök igen.",
+    "trackingOn": "Inbjudningsspårning är på. Jag såg {count} inbjudningar; från och med nu räknas varje ny användning av dem, och av nya, för den som skapade inbjudan.",
+    "trackingAlreadyOn": "Inbjudningsspårning är redan på.",
+    "trackingOff": "Inbjudningsspårning är av. Räknarna hittills sparas.",
+    "trackingOffHint": "Inbjudningsspårning är av på den här servern. Personal kan slå på den med {command}.",
+    "resetOne": "Nollställde inbjudningsräknaren för {user}.",
+    "resetAll": "Nollställde inbjudningsräknarna för alla på den här servern ({count} medlemmar).",
+    "view": {
+      "title": "Inbjudningar från {user}",
+      "total": "Deras inbjudningar har använts **{uses}** gånger · plats #{rank}",
+      "none": "Inga inbjudningsanvändningar räknade ännu.",
+      "codes": "Deras inbjudningskoder",
+      "codeUses": "använd {uses} gånger",
+      "expires": "går ut {time}"
+    },
+    "top": {
+      "title": "Främsta inbjudarna",
+      "empty": "Inga inbjudningsanvändningar räknade ännu. Personal kan slå på spårningen med {command}."
+    },
+    "board": {
+      "name": "Inbjudningar",
+      "unit": "{value} inbjudningsanvändningar"
+    }
+  },
+  "rooms": {
+    "description": "Ditt tillfälliga röstrum: namn, gräns, lås, dölj, tillåt, kicka, överlåt",
+    "nameDescription": "Byt namn på ditt rum (2 namnbyten per 10 minuter)",
+    "limitDescription": "Ange hur många som får plats i ditt rum (0 = ingen gräns)",
+    "lockDescription": "Lås ditt rum: bara du och medlemmar du tillåtit kan gå med",
+    "unlockDescription": "Lås upp ditt rum så att vem som helst kan gå med",
+    "hideDescription": "Dölj ditt rum för alla utom dig och medlemmar du tillåtit",
+    "unhideDescription": "Visa ditt rum igen",
+    "permitDescription": "Låt en medlem se och gå med i ditt rum, även när det är låst eller dolt",
+    "kickDescription": "Ta bort en medlem från ditt rum och håll ute dem",
+    "transferDescription": "Ge ditt rum till någon som är i det",
+    "claimDescription": "Ta över rummet du är i när dess ägare har lämnat",
+    "setupDescription": "Ställ in Gå med för att skapa: röstkanalen som skapar rum",
+    "disableDescription": "Stäng av Gå med för att skapa (öppna rum finns kvar tills de blir tomma)",
+    "option": {
+      "name": "Det nya namnet ({user} = ditt namn)",
+      "limit": "Hur många som får plats, 0 för ingen gräns",
+      "permitMember": "Vem som får gå med",
+      "kickMember": "Vem som ska tas bort",
+      "transferMember": "Den nya ägaren (måste vara i rummet)",
+      "hub": "Röstkanalen medlemmar går med i för att få ett rum",
+      "category": "Var rummen hamnar (standard: navkanalens kategori)",
+      "template": "Rumsnamn; {user} är ägarens namn",
+      "defaultLimit": "Medlemsgräns för nya rum, 0 för ingen"
+    },
+    "defaultName": "{user}s rum",
+    "fallbackName": "Röstrum",
+    "updateFailed": "Discord godkände inte den ändringen. Försök igen om en stund.",
+    "notARoom": "Den röstkanalen är inte ett tillfälligt rum.",
+    "notInVoice": "Gå med i ditt rum först: /room fungerar på röstkanalen du är i.",
+    "notAMember": "Den personen finns inte på den här servern.",
+    "ownerOnly": "Bara rummets ägare, {owner}, kan göra det.",
+    "locked": "Rummet är låst: bara du och medlemmar du tillåtit kan gå med.",
+    "unlocked": "Rummet är upplåst: vem som helst som kan se det kan gå med.",
+    "hidden": "Rummet är dolt: bara du och medlemmar du tillåtit kan se det.",
+    "shown": "Rummet är synligt igen.",
+    "claim": {
+      "alreadyOwner": "Det här rummet är redan ditt.",
+      "notInRoom": "Gå med i rummet för att ta över det.",
+      "ownerPresent": "{owner} är fortfarande här, så rummet förblir deras.",
+      "done": "Rummet är ditt nu."
+    },
+    "transfer": {
+      "self": "Rummet är redan ditt.",
+      "bot": "En bot kan inte äga ett rum.",
+      "notInRoom": "{user} måste vara i rummet för att ta över det.",
+      "done": "{user} äger rummet nu. Du kan fortfarande gå med i det."
+    },
+    "permit": {
+      "self": "Du äger det här rummet; du kan alltid gå med i det.",
+      "done": "{user} kan nu se och gå med i ditt rum."
+    },
+    "kick": {
+      "self": "Du kan inte kicka dig själv från ditt eget rum.",
+      "me": "Jag håller rummet igång, så jag kan inte kicka mig själv.",
+      "done": "{user} är utkastad från ditt rum och kan inte gå med igen."
+    },
+    "name": {
+      "empty": "Det namnet är tomt när omnämnanden tagits bort. Välj ett annat.",
+      "wait": "Discord tillåter 2 namnbyten per 10 minuter. Du kan byta namn på rummet igen {time}.",
+      "done": "Bytte namn på rummet till {name}."
+    },
+    "limit": {
+      "done": "Upp till {limit} personer får plats i rummet nu.",
+      "none": "Rummet har ingen användargräns nu."
+    },
+    "setup": {
+      "title": "Gå med för att skapa är på",
+      "hub": "Gå med i {hub} för att få ditt eget röstrum. Det raderas när alla har lämnat.",
+      "category": "Rum hamnar i: {category}",
+      "noCategory": "ingen kategori",
+      "name": "Namn: {template}",
+      "limit": "Användargräns: {limit}",
+      "noLimit": "Användargräns: ingen",
+      "footer": "Ägare styr sitt rum med {command} och de andra /room-kommandona, eller knapparna i dess chatt.",
+      "needsManage": "Endast medlemmar med behörigheten Hantera kanaler kan konfigurera Gå med för att skapa."
+    },
+    "disabled": "Gå med för att skapa är av. Rum som öppnats nu finns kvar tills de blir tomma.",
+    "notSetUp": "Gå med för att skapa är inte konfigurerat här. Börja med {command}.",
+    "card": {
+      "title": "{user}, det här rummet är ditt",
+      "help": "Lås det, dölj det eller släpp in folk med knapparna, eller använd {command} och de andra /room-kommandona.",
+      "footer": "Det raderas när alla har lämnat. Om du lämnar kan någon i rummet ta över det.",
+      "lock": "Lås",
+      "unlock": "Lås upp",
+      "hide": "Dölj",
+      "show": "Visa",
+      "claim": "Ta över"
+    }
+  },
+  "characters": {
+    "notFound": "Jag känner inte till den karaktären här. Se alla med /character list.",
+    "gone": "Den karaktären finns inte längre här. Se vilka som finns med /character list.",
+    "builtin": {
+      "critic": "Musiknörd-kritiker: ärliga omdömen och djupa låtar",
+      "hype": "Hype-DJ: festenergi och låtar att köa",
+      "lofi": "Avslappnad lo-fi-kompanjon för studier och sena kvällar",
+      "trivia": "Musikquizvärd som håller koll på din poäng",
+      "songwriter": "Låtskrivarpartner: texter, rim och ackord",
+      "roadie": "Sarkastisk roadie med turnéhistorier och utrustningstips",
+      "theory": "Vänlig musikteorilärare"
+    },
+    "talk": {
+      "description": "Prata med en AI-karaktär i den här kanalen",
+      "characterOption": "Vem du vill prata med (se alla med /character list)",
+      "messageOption": "Vad du vill säga",
+      "empty": "Skriv något att säga.",
+      "to": "till {name}",
+      "replyButton": "Svara",
+      "modalTitle": "Prata med {name}",
+      "modalLabel": "Ditt meddelande",
+      "modalPlaceholder": "Säg något till {name}…"
+    },
+    "character": {
+      "description": "AI-karaktärer: se dem, skapa egna eller radera vad de minns om dig",
+      "list": {
+        "description": "Alla karaktärer du kan prata med på den här servern"
+      },
+      "info": {
+        "description": "Vem en karaktär är"
+      },
+      "create": {
+        "description": "Skapa en karaktär för den här servern (Hantera server)"
+      },
+      "edit": {
+        "description": "Ändra en av den här serverns karaktärer (Hantera server)"
+      },
+      "delete": {
+        "description": "Ta bort en av den här serverns karaktärer (Hantera server)"
+      },
+      "forget": {
+        "description": "Radera vad en karaktär, eller alla, minns om dig"
+      },
+      "characterOption": "Karaktären",
+      "customOption": "En av den här serverns egna karaktärer",
+      "forgetOption": "Karaktären som ska glömma dig (lämna tomt för alla)"
+    },
+    "list": {
+      "title": "AI-karaktärer",
+      "intro": "Prata med någon av dem med {talk}. De minns dina senaste meddelanden i 30 dagar.",
+      "builtin": "Inbyggda",
+      "server": "Den här serverns karaktärer ({count} av {limit})",
+      "noneYet": "Inga än. Administratörer kan skapa en med {create}.",
+      "footer": "Radera vad de minns om dig med {forget}. Karaktärer är AI och kan ha fel."
+    },
+    "info": {
+      "personality": "Personlighet",
+      "builtin": "Inbyggd karaktär",
+      "custom": "Skapad för den här servern av {user}",
+      "talk": "Prata med {name}"
+    },
+    "form": {
+      "createTitle": "Ny karaktär",
+      "editTitle": "Redigera {name}",
+      "name": {
+        "label": "Namn",
+        "description": "2 till 32 tecken. Inte en riktig person.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Kort beskrivning",
+        "description": "En rad som visas i karaktärslistan.",
+        "placeholder": "Glamrock-rymdresenär som älskar synthar"
+      },
+      "persona": {
+        "label": "Personlighet",
+        "description": "Hur den pratar och vad den vet. Hålls lämplig av boten.",
+        "placeholder": "Pratar som en 70-tals glamrockstjärna från Mars, dramatisk och vänlig, rekommenderar synthalbum…"
+      },
+      "emoji": {
+        "label": "Emoji (valfritt)",
+        "description": "En standardemoji: dess avatar.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Färg (valfritt)",
+        "description": "En hexkod för dess kort.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "Karaktären sparades inte:",
+        "name": {
+          "length": "Namnet måste vara 2 till 32 tecken.",
+          "characters": "Namnet får inte innehålla @ # : ` * _ ~ | < > eller \\.",
+          "reserved": "Det namnet är reserverat: det får inte innehålla Discord, Clyde, everyone, here, Bypass, system, admin eller moderator."
+        },
+        "emoji": {
+          "invalid": "Emojin måste vara en vanlig emoji, till exempel 🎷 (serveremojis kan inte vara avatarer)."
+        },
+        "color": {
+          "invalid": "Färgen måste vara en hexkod, till exempel #1db954."
+        },
+        "description": {
+          "length": "Den korta beskrivningen måste vara 3 till 100 tecken."
+        },
+        "persona": {
+          "length": "Personligheten måste vara 20 till 1000 tecken."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Karaktärer kan inte vara riktiga personer. Beskriv en originalkaraktär istället (en genre eller en stil går bra).",
+      "sexual": "Karaktärer kan inte vara sexuella eller erotiska.",
+      "hate": "Karaktärer kan inte förnedra människor för vilka de är.",
+      "harassment": "Karaktärer kan inte göras till att förolämpa eller rikta sig mot människor.",
+      "dangerous": "Karaktärer kan inte göras till att hjälpa till med farliga eller olagliga saker.",
+      "unavailable": "Karaktären kunde inte kontrolleras just nu, så den sparades inte. Försök igen om några minuter."
+    },
+    "manage": {
+      "needManageServer": "Endast medlemmar med behörigheten Hantera server kan skapa, ändra eller ta bort karaktärer.",
+      "builtinLocked": "Inbyggda karaktärer kan inte ändras eller tas bort. Skapa din egen med /character create.",
+      "limit": "Den här servern har nått sin gräns på {limit} karaktärer. Ta bort en för att få plats.",
+      "taken": "Det finns redan en karaktär som heter {name}. Välj ett annat namn.",
+      "missing": "Den karaktären finns inte här längre.",
+      "created": "{name} är klar. Prata med den med /talk.",
+      "updated": "{name} är uppdaterad.",
+      "deleteQuestion": "Ta bort {name}?",
+      "deleteDetail": "Den glömmer alla samtal den hade på den här servern. Det går inte att ångra.",
+      "deleteConfirm": "Ta bort",
+      "deleteCancel": "Behåll den",
+      "deleteCancelled": "Behållen. Inget togs bort.",
+      "deleted": "{name} togs bort, tillsammans med allt den mindes."
+    },
+    "forget": {
+      "all": "Klart: karaktärerna på den här servern minns dig inte längre ({count} samtal raderade).",
+      "one": "Klart: {name} minns dig inte längre.",
+      "nothing": "{name} mindes inget om dig."
+    },
+    "safety": {
+      "refused": "Jag kan inte hjälpa till med det. Karaktärer håller det säkert för jobbet, och aldrig något sexuellt som involverar minderåriga.",
+      "imageRefused": "Jag kan inte skapa den bilden. Bilder ska vara säkra för jobbet: ingen nakenhet eller sexuellt innehåll."
+    },
+    "quota": {
+      "what": {
+        "chat": "AI-karaktärsmeddelanden",
+        "image": "AI-bilder"
+      },
+      "busy": "Jag jobbar fortfarande på din förra begäran. En i taget, tack.",
+      "slowdown": "Det är mycket på en gång. Vänta en minut och försök igen.",
+      "fleet": "Bypass har gjort så många AI-bilder som det kan idag. De återställs kl. 00:00 UTC.",
+      "member": "Du har använt dina {limit} {what} för idag. De återställs kl. 00:00 UTC.",
+      "server": "Den här servern har använt sina {limit} {what} för idag. De återställs kl. 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "AI-karaktärer är inte inställda på den här boten.",
+      "busy": "AI:n är upptagen just nu. Försök igen om några minuter.",
+      "refused": "Karaktären kunde inte svara på det. Försök formulera det på ett annat sätt.",
+      "failed": "Något gick fel med AI:n. Försök igen.",
+      "image": "Bilden kunde inte skapas. Prova en annan beskrivning, eller försök igen om några minuter."
+    },
+    "imagine": {
+      "description": "Skapa med AI: en bild, eller en låtidé med texter och ackord",
+      "image": {
+        "description": "Skapa en bild från en beskrivning"
+      },
+      "song": {
+        "description": "Skriv en låtidé: titel, texter och ackord (text, inget ljud)"
+      },
+      "promptOption": "Beskriv bilden",
+      "songPromptOption": "Vad låten handlar om: en berättelse, en stämning, ett ögonblick",
+      "genreOption": "Genre, till exempel indiepop eller reggaeton",
+      "styleOption": "Konststil",
+      "sizeOption": "Bildens form (standard: kvadrat)",
+      "styles": {
+        "album": "Albumomslag",
+        "poster": "Konsertaffisch",
+        "photo": "Foto",
+        "illustration": "Illustration",
+        "anime": "Anime",
+        "pixel": "Pixelkonst",
+        "watercolor": "Akvarell",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Kvadrat",
+        "portrait": "Porträtt",
+        "landscape": "Liggande"
+      },
+      "unconfigured": "Bildskapande är inte inställt på den här boten.",
+      "madeWithAi": "Skapad med AI"
+    },
+    "song": {
+      "label": "Låtidé · endast text: texter och ackord, inget ljud"
+    }
+  },
+  "economy": {
+    "unavailable": "Ekonomin är otillgänglig just nu. Försök igen om en minut.",
+    "busy": "Något ändrades medan jag arbetade med det. Försök igen.",
+    "notYours": "Det kortet tillhör någon annan. Öppna ditt eget med {command}.",
+    "levelUp": "Ekonomi-nivå {level}! {coins} belöning.",
+    "cmd": {
+      "daily": "Hämta dina dagliga mynt; varje dag i rad ger mer",
+      "fish": "Kasta ut linan: fisk, skräp och fiber; bättre spön fångar sällsyntare fisk",
+      "hunt": "Gå på jakt: vilt, ved och läder; bättre bågar hittar sällsyntare vilt",
+      "mine": "Svinga en hacka: malm, ädelstenar och sten; bättre hackor gräver djupare",
+      "craft": "Tillverka spön, bågar, hackor och förnödenheter av det du samlat",
+      "quests": "Dina dagliga och veckovisa uppdrag, några om att lyssna med Bypass",
+      "blackjack": "Spela en omgång blackjack mot croupiern om mynt",
+      "duel": "Utmana en medlem till en tärningsduell om mynt",
+      "rob": "Försök stjäla mynt från en medlems plånbok (valv är säkra)",
+      "roles": "Den här serverns rollbutik: köp roller med mynt",
+      "eco": "Din ekonomi: profil, föremål, butik, marknad, säsong och valv"
+    },
+    "eco": {
+      "profile": "Din ekonomiprofil, eller en annan medlems",
+      "inventory": "Dina föremål, verktyg och fångster, eller en annan medlems",
+      "collection": "Varje fisk, djur och malm som någonsin fångats",
+      "use": "Använd ett förbrukningsföremål eller utrusta ett verktyg",
+      "sell": "Sälj föremål till butiken för mynt",
+      "shop": "Bläddra i butiken",
+      "buy": "Köp från butiken",
+      "market": "Bläddra bland föremål andra spelare säljer, på alla servrar",
+      "list": "Lägg ut föremål till salu på marknaden",
+      "listings": "Dina marknadsannonser och senaste försäljningar",
+      "season": "Månadens säsong: din nivå och dess belöningar",
+      "deposit": "Flytta mynt från din plånbok till ditt valv, där ingen kan råna dem",
+      "withdraw": "Ta ut mynt från ditt valv"
+    },
+    "option": {
+      "user": "Vars att visa (standard: din)",
+      "useItem": "Förbrukningsvaran eller verktyget",
+      "sellItem": "Föremålet att sälja",
+      "sellAmount": "Hur många (standard: alla)",
+      "buyItem": "Vad du vill köpa",
+      "buyAmount": "Hur många (standard: 1)",
+      "marketItem": "Visa endast detta föremål",
+      "listItem": "Föremålet att sälja",
+      "listQuantity": "Hur många att sälja",
+      "listPrice": "Pris per styck, i mynt",
+      "depositAmount": "Hur många mynt (standard: så många som ryms)",
+      "withdrawAmount": "Hur många mynt (standard: alla)",
+      "recipe": "Vad du vill tillverka (lämna tomt för receptboken)",
+      "craftAmount": "Hur många gånger (standard: 1)",
+      "bet": "Mynt att satsa",
+      "opponent": "Vem du vill utmana",
+      "stake": "Mynt varje spelare lägger in",
+      "victim": "Vem du vill råna",
+      "roleBuy": "Rollen att köpa",
+      "roleSell": "Rollen att sälja",
+      "rolePrice": "Dess pris i mynt",
+      "roleRemove": "Rollen att ta bort från butiken"
+    },
+    "nav": {
+      "profile": "Profil",
+      "inventory": "Inventarie",
+      "collection": "Samling",
+      "quests": "Uppdrag",
+      "season": "Säsong",
+      "recipes": "Recept",
+      "shop": "Butik",
+      "daily": "Dagligen"
+    },
+    "rarity": {
+      "common": "Vanlig",
+      "uncommon": "Ovanlig",
+      "rare": "Sällsynt",
+      "epic": "Episk",
+      "legendary": "Legendarisk",
+      "mythic": "Mytisk"
+    },
+    "item": {
+      "boot": "Gammal sko",
+      "tin_can": "Konservburk",
+      "minnow": "Sarvfisk",
+      "sardine": "Sardin",
+      "trout": "Öring",
+      "salmon": "Lax",
+      "pufferfish": "Blåsfisk",
+      "tuna": "Tonfisk",
+      "octopus": "Bläckfisk",
+      "swordfish": "Svärdfisk",
+      "shark": "Haj",
+      "golden_koi": "Guldkarp",
+      "squirrel": "Ekorre",
+      "rabbit": "Kanin",
+      "duck": "Anka",
+      "boar": "Vildsvin",
+      "deer": "Hjort",
+      "fox": "Räv",
+      "wolf": "Varg",
+      "bear": "Björn",
+      "white_stag": "Vit hjort",
+      "phoenix": "Fenix",
+      "coal": "Kol",
+      "copper_ore": "Kopparmalm",
+      "iron_ore": "Järnmalm",
+      "silver_ore": "Silvermalm",
+      "gold_ore": "Guldmalm",
+      "amethyst": "Ametist",
+      "emerald": "Smaragd",
+      "sapphire": "Safir",
+      "diamond": "Diamant",
+      "mythril": "Mytril",
+      "fiber": "Fiber",
+      "wood": "Trä",
+      "leather": "Läder",
+      "stone": "Sten",
+      "bait": "Bete",
+      "luck_charm": "Lyckoamulett",
+      "energy_drink": "Energidryck",
+      "repair_kit": "Reparationssats",
+      "chest": "Skattkista",
+      "rod_wood": "Trädspö",
+      "rod_copper": "Kopparspö",
+      "rod_iron": "Järnspö",
+      "rod_gold": "Guldspö",
+      "rod_mythril": "Mytrilspö",
+      "bow_wood": "Träbåge",
+      "bow_copper": "Kopparbåge",
+      "bow_iron": "Järnbåge",
+      "bow_gold": "Guldbåge",
+      "bow_mythril": "Mithrilbåge",
+      "pickaxe_wood": "Trähacka",
+      "pickaxe_copper": "Kopparhacka",
+      "pickaxe_iron": "Järnhacka",
+      "pickaxe_gold": "Guldhacka",
+      "pickaxe_mythril": "Mithrilhacka"
+    },
+    "activity": {
+      "fish": {
+        "title": "Fiske",
+        "again": "Fiska igen",
+        "caught": "Du drog upp {item}!",
+        "miss": "Något nappade på linan… och försvann.",
+        "cooldown": "Ditt metspö torkar fortfarande. Fiska igen {time}."
+      },
+      "hunt": {
+        "title": "Jakt",
+        "again": "Jaga igen",
+        "caught": "Du kom tillbaka med {item}!",
+        "miss": "Du spårade något en stund, men det smet in bland träden.",
+        "cooldown": "Du hämtar fortfarande andan. Jaga igen {time}."
+      },
+      "mine": {
+        "title": "Gruvdrift",
+        "again": "Gräv igen",
+        "caught": "Du grävde upp {item}!",
+        "miss": "Bara damm i den här tunneln.",
+        "cooldown": "Dina armar behöver vila. Gräv igen {time}."
+      },
+      "junk": "Du fiskade upp {item}. Åtminstone blir floden renare.",
+      "worth": "värt {coins}",
+      "xp": "+{xp} XP",
+      "newEntry": "Nytt i din samling!",
+      "nextAt": "Redo igen {time}",
+      "sell": "Sälj för {coins}",
+      "luckLeft": "Kvar av lyckladdningar: {count}",
+      "baitLeft": "Bete kvar: {count}",
+      "noTool": "Inget verktyg: sällsynta fynd kräver ett. Köp en {tool} i {shop} eller {craft} din egen.",
+      "broke": "Din {tool} gick sönder! Skaffa en ny i {shop} eller med {craft}.",
+      "brokeReplaced": "Din {tool} gick sönder! Du tog fram din {next}."
+    },
+    "daily": {
+      "title": "Daglig belöning",
+      "got": "Du fick {coins}!",
+      "streak": "Dagar i rad: {streak} (bäst {best})",
+      "premium": "Premiumbonus inkluderad: {coins}",
+      "chest": "Sju dagar i rad: en skattkista! Öppna den med {command}.",
+      "streakLost": "Du missade en dag, så din svit började om.",
+      "next": "Nästa daglig {time}",
+      "claimed": "Du har redan hämtat dagens belöning. Nästa öppnas {time}."
+    },
+    "profile": {
+      "title": "{name}s ekonomi",
+      "level": "Nivå {level}",
+      "wallet": "Plånbok",
+      "vault": "Valv",
+      "net": "Nettoförmögenhet",
+      "rank": "#{rank} rikast på den här servern",
+      "streak": "Daglig svit {streak} (bäst {best})",
+      "dailyReady": "daglig klar: {command}",
+      "dailyNext": "nästa daglig {time}",
+      "season": "Säsong: {tier} · {points} poäng",
+      "collection": "Samling: {found}/{total}",
+      "bot": "Botar spelar inte ekonomin.",
+      "none": "{user} har inte spelat ekonomin än. Börja med {command}."
+    },
+    "inventory": {
+      "title": "{name}s inventarie",
+      "empty": "Inget här än. Prova {fish}, {hunt} eller {mine}.",
+      "sellBulk": "Sälj fisk & vilt ({coins})",
+      "hint": "Använd eller utrusta med {use} · sälj med {sell}. Att sälja fisk & vilt behåller malm, ädelstenar och legendariska fynd.",
+      "group": {
+        "consumables": "Förbrukningsvara",
+        "tools": "Reservverktyg",
+        "fish": "Fisk",
+        "hunt": "Vilt",
+        "mine": "Malm & ädelstenar",
+        "materials": "Material"
+      }
+    },
+    "collection": {
+      "title": "{name}s samling",
+      "summary": "{found} av {total} hittade",
+      "unknown": "Ännu inte hittad"
+    },
+    "vault": {
+      "title": "Valv",
+      "safe": "Mynt i valvet kan inte rånas. Gå upp i nivå eller köp en utökning i butiken för mer plats.",
+      "deposit": {
+        "done": "Du la {coins} i ditt valv.",
+        "empty": "Din plånbok är tom.",
+        "full": "Ditt valv är fullt. Gå upp i nivå eller köp en utökning i {command}."
+      },
+      "withdraw": {
+        "done": "Du tog ut {coins} ur ditt valv.",
+        "empty": "Ditt valv är tomt.",
+        "full": "Ditt valv är tomt."
+      }
+    },
+    "shop": {
+      "title": "Butik",
+      "vault": "Valvutökning",
+      "vaultInfo": "Plats för {coins} till mynt i ditt valv. Varje utökning kostar mer.",
+      "toolInfo": "{emoji} Verktyg nivå 1, {uses} användningar. Bättre sådana tillverkas.",
+      "footer": "Köp med {buy} eller menyn · sälj med {sell} · spelares föremål i {market}. Mynt har inget kontantvärde och kan inte köpas.",
+      "pick": "Köp en…",
+      "price": "{coins} mynt",
+      "bought": "Du köpte {item} för {coins}.",
+      "vaultNow": "Ditt valv innehåller nu {coins}.",
+      "funds": "Det kostar {coins}; du har {wallet} i din plånbok.",
+      "quantity": "Du kan köpa 1 till 50 åt gången.",
+      "unknown": "Butiken säljer inte det. Se {command}."
+    },
+    "sell": {
+      "title": "Såld",
+      "done": "Du sålde {item} för {coins}.",
+      "lots": "{count} fångster",
+      "nothing": "Ingen fisk eller vilt att sälja (malm, ädelstenar och legendariska fynd behålls).",
+      "unsellable": "Butiken köper inte det.",
+      "notOwned": "Du har inga {item}.",
+      "allCatches": "Allt jag fångade",
+      "allChoice": "All fisk & vilt (+{coins} mynt)"
+    },
+    "use": {
+      "title": "Använt",
+      "luck": "Lyckan är på din sida: {count} lyckladdningar för fiske, jakt och gruvdrift.",
+      "bait": "Bete på kroken: {count} bete för fiske.",
+      "energy": "Du känner dig redo för allt: nedkylningar rensade {activities}.",
+      "repair": "Din {tool} är som ny igen ({uses} användningar).",
+      "chest": "Kistan innehöll {coins} och {items}!",
+      "equip": "Du utrustade din {tool}.",
+      "stored": "Din {tool} har lagts tillbaka i ditt förråd.",
+      "recycled": "Din slitna {tool} återvanns.",
+      "info": {
+        "luck": "10 laddningar med bättre odds på all insamling.",
+        "bait": "5 kast med bättre odds när du fiskar.",
+        "energy": "Rensar nedkylningarna för fiske, jakt och gruvdrift.",
+        "repair": "Återställer ditt mest slitna verktyg till full.",
+        "chest": "Öppnas till fångster och mynt.",
+        "none": "Kan inte användas."
+      },
+      "refused": {
+        "notOwned": "Du har inga {item}.",
+        "notUsable": "{item} kan inte användas. Sälj den, lista den på marknaden eller crafta med den.",
+        "noCooldown": "Inget att ladda om: fiske, jakt och gruvdrift är alla redo.",
+        "noTool": "Inget av dina utrustade verktyg behöver lagas."
+      }
+    },
+    "craft": {
+      "title": "Tillverkning",
+      "intro": "Samla material med /fish, /hunt och /mine, och crafta sedan med {command}. ✅ = du kan tillverka det nu.",
+      "group": {
+        "fish": "Spön",
+        "hunt": "Bågar",
+        "mine": "Hackor",
+        "supplies": "Förnödenheter"
+      },
+      "pick": "Crafta en…",
+      "costs": "Kostar {coins} mynt",
+      "done": "Du tillverkade {item}!",
+      "paid": "Tillverkningsavgift: {coins}",
+      "equipped": "Din {item} är nu utrustad.",
+      "missing": "Du behöver fortfarande: {items}",
+      "funds": "Tillverkningsavgiften är {coins}.",
+      "times": "Du kan crafta 1 till {max} åt gången.",
+      "unknown": "Det finns inget recept för det. Se {command}."
+    },
+    "quests": {
+      "title": "Uppdrag",
+      "daily": "Dagliga",
+      "weekly": "Veckovisa",
+      "resets": "nya uppdrag {time}",
+      "allDone": "Klara alla tre i en serie för bonusskattkistor.",
+      "premium": "Premium: uppdragsbelöningar +25%.",
+      "claim": "Hämta belöningar ({coins})",
+      "nothing": "Inget att hämta ännu",
+      "claimed": "Hämtade {coins} och {xp} XP.",
+      "chests": "Bonus: {count} skattkista/kistor! Öppna med {command}.",
+      "metric": {
+        "fish": "Fiska {target} gånger",
+        "hunt": "Jaga {target} gånger",
+        "mine": "Gruva {target} gånger",
+        "craft": "Crafta {target} gånger",
+        "sell": "Sälj {target} föremål till butiken",
+        "earn": "Tjäna {target} mynt",
+        "listen": "Lyssna med Bypass i {target} minuter",
+        "request": "Begär {target} låtar som spelas",
+        "blackjack": "Spela {target} händer blackjack",
+        "duel": "Utkämpa {target} tärningsduellar"
+      }
+    },
+    "season": {
+      "title": "Säsong {season}",
+      "ends": "Slutar {time}",
+      "standing": "Du: {tier} · {points} poäng",
+      "toNext": "{points} poäng till {tier}",
+      "top": "Högsta nivån nådd. Legend!",
+      "rank": "#{rank} på den här servern denna säsong",
+      "unranked": "Orankad",
+      "how": "Poäng = mynt tjänade från spel: {daily}, {quests}, {sell} och nivåhöjningar. Byten, duellerna, rånen och blackjack räknas inte. Belöningar delas ut när säsongen slutar.",
+      "last": "Förra säsongen ({season}): {tier}, {points} poäng",
+      "ended": "Säsong {season} är slut: du nådde {tier} och fick {coins} och {chests} skattkista/kistor.",
+      "endedNoTier": "Säsong {season} slutade med {points} poäng. Nå Brons nästa gång för en belöning!",
+      "tier": {
+        "bronze": "Brons",
+        "silver": "Silver",
+        "gold": "Guld",
+        "platinum": "Platina",
+        "diamond": "Diamant",
+        "legend": "Legend"
+      }
+    },
+    "blackjack": {
+      "title": "Blackjack",
+      "dealer": "Croupier",
+      "you": "Du",
+      "soft": "mjuk {total}",
+      "bet": "Insats {coins}",
+      "doubled": "fördubblad",
+      "hit": "Ta kort",
+      "stand": "Stå",
+      "double": "Dubbla (+{coins})",
+      "again": "Dela igen ({coins})",
+      "idle": "En overksam hand står själv {time}.",
+      "won": "Du vinner {coins}.",
+      "lost": "Du förlorar {coins}.",
+      "pushBack": "Din insats får du tillbaka.",
+      "void": "Den här handen avbröts; inga mynt flyttades.",
+      "outcome": {
+        "blackjack": "Blackjack!",
+        "win": "Du vinner!",
+        "push": "Oavgjort.",
+        "lose": "Croupiern vinner.",
+        "bust": "Över 21!",
+        "dealerBlackjack": "Croupiern har blackjack."
+      },
+      "low": "Den minsta insatsen är {coins}.",
+      "high": "Den största insatsen är {coins}.",
+      "funds": "Du har inte så mycket i plånboken ({wallet}). Ta ut mynt med {command}.",
+      "active": "Avsluta din pågående hand först:",
+      "gone": "Den handen finns inte längre.",
+      "notYours": "Den handen tillhör någon annan. Dela ut din egen med {command}.",
+      "doubleFunds": "Att dubbla kräver {coins} till i plånboken."
+    },
+    "duel": {
+      "title": "Tärningsduell",
+      "challenge": "{user}, accepterar du? Ni slår båda två tärningar; högst summa tar potten.",
+      "stakes": "Insats {stake} var · vinnaren får {prize} (husets andel {fee})",
+      "expires": "Utmaningen går ut {time}.",
+      "accept": "Acceptera",
+      "decline": "Avböj",
+      "cancel": "Avbryt",
+      "winner": "{user} vinner {coins}!",
+      "ties": "{count} oavgjort slog om.",
+      "closed": {
+        "declined": "Utmaningen avböjdes. Insatsen på {coins} betalades tillbaka.",
+        "cancelled": "Utmaningen avbröts. Insatsen på {coins} betalades tillbaka.",
+        "expired": "Ingen svarade i tid. Insatsen på {coins} betalades tillbaka.",
+        "failed": "Utmaningen kunde inte starta."
+      },
+      "self": "Du kan inte duellera dig själv.",
+      "bot": "Botar duellerar inte.",
+      "low": "Den minsta insatsen är {coins}.",
+      "high": "Den största insatsen är {coins}.",
+      "funds": "Du har inte så mycket i plånboken ({wallet}). Ta ut mynt med {command}.",
+      "acceptFunds": "Du behöver {coins} i plånboken för att acceptera (du har {wallet}).",
+      "gone": "Den duellen finns inte längre.",
+      "notTarget": "Bara den utmanade medlemmen kan svara.",
+      "notChallenger": "Bara den som utmanade kan avbryta."
+    },
+    "rob": {
+      "title": "Rån",
+      "success": "Du rånade {user} på {coins}!",
+      "caught": "{user} tog dig på bar gärning! Du betalar ett böter på {coins}.",
+      "odds": "Din chans var {chance} %",
+      "next": "nästa försök {time}",
+      "vaultTip": "Skydda dina egna mynt med {command}.",
+      "cooldown": "Du håller dig undan. Råna igen {time}.",
+      "targetShield": "{user} blev nyligen rånad och är på sin vakt till {time}.",
+      "robberPoor": "Du behöver minst {coins} i plånboken för att täcka ett böter om du blir tagen.",
+      "targetPoor": "{user} har mindre än {coins} i plånboken. Det lönar sig inte.",
+      "self": "Du kan inte råna dig själv.",
+      "bot": "Du kan bara råna medlemmar på den här servern, aldrig botar.",
+      "robberNew": "Nya spelare kan råna först efter sin första dag. Tjäna lite mynt med {command} först.",
+      "targetNew": "{user} är ny i ekonomin och skyddad de första två dagarna.",
+      "gotAway": "{user} smet undan i sista sekunden. Försök igen snart."
+    },
+    "market": {
+      "title": "Marknad",
+      "each": "{coins} st",
+      "by": "av {user} · slutar {time}",
+      "empty": "Inget till salu här än. Sälj dina egna med {command}.",
+      "footer": "Global marknad: alla servrar. Lägg upp med {list} ({fee} % avgift) · {mine} · {tax} % skatt på försäljningar.",
+      "buy": "#{n} · {coins}",
+      "prev": "Föregående",
+      "next": "Nästa",
+      "mineTitle": "Dina annonser",
+      "openCount": "Till salu: {count}/{max}",
+      "noneOpen": "Inget till salu. Lägg upp föremål med {command}.",
+      "recentSales": "Senaste försäljningarna",
+      "cancel": "Avbryt #{n}",
+      "listedTitle": "Upplagd",
+      "listed": "{item} är ute på marknaden för {coins}.",
+      "listedFees": "Betald uppläggningsavgift: {fee} · du får {proceeds} när den säljs · slutar {time}",
+      "boughtTitle": "Köpt",
+      "bought": "Du köpte {item} för {coins} av {user}.",
+      "funds": "Det kostar {coins}; du har {wallet} i plånboken.",
+      "gone": "Någon var snabbare, eller annonsen har gått ut.",
+      "own": "Det är din egen annons. Avbryt den bland dina annonser i stället.",
+      "cannotCancel": "Den annonsen kan inte längre avbrytas.",
+      "cancelled": "Annonsen avbröts: din {item} kom tillbaka. Uppläggningsavgiften betalas inte tillbaka.",
+      "refused": {
+        "unknownItem": "Det är inget föremål.",
+        "notTradable": "{item} kan inte handlas.",
+        "quantity": "Lägg upp mellan 1 och 1 000 åt gången.",
+        "notEnoughItems": "Du har inte så många {item}.",
+        "priceLow": "Det är för billigt: {item} säljs för minst {min} st.",
+        "priceHigh": "Det är för dyrt: {item} säljs för högst {max} st.",
+        "fee": "Du behöver mynt i plånboken för uppläggningsavgiften.",
+        "tooMany": "Du har redan {limit} annonser till salu. Avbryt en eller vänta på en försäljning.",
+        "busy": "Något ändrades medan du lade upp. Försök igen."
+      }
+    },
+    "roles": {
+      "title": "Rollbutik",
+      "shopTitle": "{server}s rollbutik",
+      "cmd": {
+        "list": "Se rollerna den här servern säljer för mynt",
+        "buy": "Köp en roll från den här serverns butik",
+        "add": "Lägg upp en roll till salu (Hantera roller)",
+        "remove": "Ta bort en roll från butiken (Hantera roller)"
+      },
+      "pick": "Köp en roll…",
+      "hint": "Köp med {command} eller menyn. Mynt som spenderas på roller är borta för gott.",
+      "empty": "Den här serverns rollbutik är tom. Admins kan lägga till roller med {command}.",
+      "staffOnly": "Bara medlemmar med behörigheten Hantera roller kan ändra rollbutiken.",
+      "price": "Priset måste vara mellan 1 och {max}.",
+      "full": "Rollbutiken rymmer upp till {max} roller.",
+      "added": "{role} säljs nu för {coins}.",
+      "updated": "{role} kostar nu {coins}.",
+      "removed": "{role} är borttagen från butiken.",
+      "notListed": "{role} säljs inte här.",
+      "gone": "Den rollen finns inte längre.",
+      "owned": "Du har redan {role}.",
+      "funds": "Den rollen kostar {coins}; du har {wallet} i plånboken.",
+      "bought": "Du köpte {role} för {coins}!",
+      "addFailed": "Jag kunde inte ge dig {role}, så dina mynt har återbetalats. En admin bör kontrollera mina behörigheter.",
+      "auditReason": "Köpt i rollbutiken",
+      "problem": {
+        "everyone": "@everyone kan inte säljas.",
+        "managed": "{role} hanteras av en integration och kan inte delas ut.",
+        "botPermission": "Jag behöver behörigheten Hantera roller för att kunna ge ut roller.",
+        "hierarchy": "Min högsta roll måste vara över {role} för att jag ska kunna ge den. Flytta upp min roll under Serverinställningar → Roller."
+      }
+    },
+    "board": {
+      "coins": {
+        "name": "Rikast",
+        "unit": "{value} mynt"
+      },
+      "season": {
+        "name": "Säsongspoäng",
+        "unit": "{value} poäng"
+      }
+    }
+  },
+  "dj": {
+    "description": "DJ-läge, DJ-roller och DJ:ar: vem som styr musiken",
+    "status": {
+      "description": "Se om DJ-läget är på och vilka DJ:arna är"
+    },
+    "mode": {
+      "description": "Slå på eller av DJ-läget för skip, stopp, köredigering, volym och effekter",
+      "optionEnabled": "På: bara DJ:ar styr musiken. Av: alla gör det"
+    },
+    "give": {
+      "description": "Gör en medlem till DJ",
+      "optionMember": "Medlemmen som blir DJ"
+    },
+    "take": {
+      "description": "Sluta göra en medlem till DJ (deras DJ-roller räknas fortfarande)",
+      "optionMember": "Medlemmen som slutar vara DJ"
+    },
+    "role": {
+      "description": "Lägg till eller ta bort en DJ-roll, eller lista DJ-rollerna",
+      "optionAdd": "En roll vars medlemmar blir DJ:ar",
+      "optionRemove": "En DJ-roll att ta bort"
+    },
+    "state": {
+      "on": "på: bara DJ:ar styr musiken",
+      "off": "av: alla styr musiken",
+      "mixed": "anpassat: vissa kontroller är bara för DJ:ar (ställs in på instrumentpanelen)"
+    },
+    "statusTitle": "DJ:ar på den här servern",
+    "modeLabel": "DJ-läge",
+    "rolesLabel": "DJ-roller",
+    "usersLabel": "DJ:ar",
+    "none": "inga",
+    "more": "och {count} till",
+    "adminsAlways": "Serveradmins räknas alltid som DJ:ar.",
+    "alsoAllowed": "Utan att vara DJ kan medlemmar fortfarande: {ways}.",
+    "wayRequester": "hoppa över eller ta bort låtar de själva lagt till",
+    "wayAlone": "styra musiken när de är ensamma med Bypass",
+    "wayVote": "rösta för att hoppa över ({percentage} % av lyssnarna)",
+    "youAreDj": "Du kan styra musiken här.",
+    "youAreNotDj": "Du är inte DJ här.",
+    "howTo": "Serveradmins: {mode} slår på eller av DJ-läget, {give} gör någon till DJ.",
+    "modeOn": "DJ-läget är **på**: skip, stopp, köredigering, volym, spola, loop, blanda och effekter kräver en DJ nu. Att lägga till låtar är fortfarande öppet.",
+    "modeOff": "DJ-läget är **av**: alla kan styra musiken.",
+    "noDjsYet": "Ingen är DJ än. Använd {give} eller {role}; serveradmins räknas som DJ:ar under tiden.",
+    "given": "{user} är nu DJ.",
+    "taken": "{user} är inte längre DJ vid namn.",
+    "roleAdded": "{role} är nu en DJ-roll.",
+    "roleRemoved": "{role} är inte längre en DJ-roll.",
+    "already": "Inget att ändra: så är det redan.",
+    "notDj": "Inget att ändra: de är inte DJ.",
+    "full": "Den här servern har nått max antal DJ:ar eller DJ-roller som Bypass kan hålla. Ta bort en först.",
+    "notBots": "Bottar kan inte vara DJ:ar.",
+    "saveFailed": "Kunde inte spara ändringen. Försök igen om en stund.",
+    "logModeOn": "slog på DJ-läget",
+    "logModeOff": "slog av DJ-läget"
   }
 }
