@@ -1,5 +1,6 @@
 import { spawn as nodeSpawn, type ChildProcess } from "child_process";
 import { PassThrough, Readable } from "stream";
+import { YTDLP_NETWORK_ARGS } from "./ytdlpJson";
 
 /**
  * yt-dlp audio streaming for the player.
@@ -28,6 +29,8 @@ export interface YtDlpStreamOptions {
   cookies: boolean;
   /** youtube player_client list for the first attempt; empty = yt-dlp defaults only. */
   playerClient?: string;
+  /** yt-dlp's format selector (default: YOUTUBE_AUDIO_FORMAT). */
+  format?: string;
   /** Memory between yt-dlp and FFmpeg (see YTDLP_BUFFER_BYTES in discordPlayer). */
   highWaterMark: number;
   label?: string;
@@ -45,19 +48,19 @@ export interface YtDlpStreamOptions {
   alternate?: (failedSource: string) => Promise<string | null>;
 }
 
-export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: string): string[] {
+/** YouTube's audio-only formats, Opus first; anything with sound as a last resort. */
+export const YOUTUBE_AUDIO_FORMAT = "bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio[ext=opus]/bestaudio*/bestaudio/best";
+
+export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: string, format: string = YOUTUBE_AUDIO_FORMAT): string[] {
   return [
-    "--format", "bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio[ext=opus]/bestaudio*/bestaudio/best",
+    "--format", format,
     "--no-playlist",
     "--no-check-certificates",
     "--no-warnings",
     "--extractor-retries", "3",
-    "--socket-timeout", "15",
     "--retries", "3",
     "--fragment-retries", "3",
-    "--force-ipv4",
-    "--geo-bypass",
-    "--js-runtimes", "node",
+    ...YTDLP_NETWORK_ARGS,
     ...(playerClient ? ["--extractor-args", `youtube:player_client=${playerClient}`] : []),
     "--output", "-",
     ...(cookies ? ["--cookies", "./cookies.txt"] : []),
@@ -66,9 +69,9 @@ export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: st
 }
 
 /** Arg lists to try in order: the fast client set first (when set), then yt-dlp's defaults. */
-export function ytdlpAttempts(url: string, cookies: boolean, playerClient?: string): string[][] {
-  const plain = ytdlpStreamArgs(url, cookies);
-  return playerClient ? [ytdlpStreamArgs(url, cookies, playerClient), plain] : [plain];
+export function ytdlpAttempts(url: string, cookies: boolean, playerClient?: string, format?: string): string[][] {
+  const plain = ytdlpStreamArgs(url, cookies, undefined, format);
+  return playerClient ? [ytdlpStreamArgs(url, cookies, playerClient, format), plain] : [plain];
 }
 
 /** One way to get a song's audio. */
@@ -83,8 +86,8 @@ export type Attempt =
  * (8-19 s), then another upload of the same song. Without a fast client set
  * the local run is the defaults one, and it goes first.
  */
-export function planAttempts(source: string, opts: Pick<YtDlpStreamOptions, "cookies" | "playerClient" | "remote" | "alternate">): Attempt[] {
-  const [first, ...rest] = ytdlpAttempts(source, opts.cookies, opts.playerClient).map((args): Attempt => ({ kind: "ytdlp", args, source }));
+export function planAttempts(source: string, opts: Pick<YtDlpStreamOptions, "cookies" | "playerClient" | "format" | "remote" | "alternate">): Attempt[] {
+  const [first, ...rest] = ytdlpAttempts(source, opts.cookies, opts.playerClient, opts.format).map((args): Attempt => ({ kind: "ytdlp", args, source }));
   return [
     first,
     ...(opts.remote ? [{ kind: "remote", source } as Attempt] : []),

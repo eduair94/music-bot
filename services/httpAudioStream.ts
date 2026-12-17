@@ -34,6 +34,21 @@ export const HTTP_AUDIO_USER_AGENT = "BypassMusicBot/3 (+https://bypassmusicbot.
  * bytes of audio, so such a station is asked again without metadata.
  */
 export const MIN_METAINT = 256;
+/** Live audio held for FFmpeg (~30 s of a 128 kbps station): what does not fit while the player is paused is dropped. */
+export const LIVE_BUFFER_BYTES = 512 * 1024;
+/**
+ * Least bitrate assumed for a live stream's rate cap. Listed bitrates are
+ * often 0 or lower than what is sent; this still lets lossless streams through.
+ */
+const MIN_ASSUMED_KBPS = 512;
+/** A live stream may send this many times its bitrate (after its connect burst) before it is hung up. */
+const RATE_HEADROOM = 4;
+
+/** `maxBytesPerSecond` for a live stream that says it sends `kbps` (0: unknown). */
+export function liveRateCap(kbps: number | null | undefined): number {
+  return (RATE_HEADROOM * Math.max(Number(kbps) || 0, MIN_ASSUMED_KBPS) * 1000) / 8;
+}
+
 /** What a station may send at once on connecting (servers burst their buffer) before its rate counts. */
 const LIVE_BURST_BYTES = 1024 * 1024;
 

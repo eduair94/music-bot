@@ -34,6 +34,11 @@ export class TtlCache<V> {
     while (this.entries.size > this.max) this.entries.delete(this.entries.keys().next().value as string);
   }
 
+  /** Forget `key` (a value that no longer holds). */
+  delete(key: string): void {
+    this.entries.delete(key);
+  }
+
   /**
    * The fresh value, or `load`'s (kept when it succeeds, for `ttlOf(value)`
    * when given, e.g. a shorter time for "not found"; a failure is not cached).
