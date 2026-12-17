@@ -34,7 +34,8 @@ export type CommandCategory =
   | "Info"
   | "Utility"
   | "Settings"
-  | "Premium";
+  | "Premium"
+  | "Community";
 
 export interface Command {
   /** Catalog key of its copy (commandsData.client.commands.<id>). */
@@ -178,6 +179,11 @@ export const commands: Command[] = [
   { id: "infoAbout", name: "/info about", description: "About Bypass: servers, uptime, and versions", usage: "/info about", category: "Info" },
   { id: "infoChangelogs", name: "/info changelogs", description: "Recent updates and changes", usage: "/info changelogs", category: "Info" },
 
+  // Community: ranks, leaderboards, server stats and taste match (modules/community)
+  { id: "rank", name: "/rank", description: "Your listening level and place in this server as a card, or another member’s", usage: "/rank [member]", category: "Community", isNew: true },
+  { id: "leaderboard", name: "/leaderboard", description: "Server leaderboards (listening XP, guess-the-song points and more) and the server’s last 30 days: top songs, artists, listeners and busiest hours", usage: "/leaderboard [board] [page]", category: "Community", isNew: true },
+  { id: "match", name: "/match", description: "How alike your music taste is to another member’s, from listening in this server", usage: "/match <member>", category: "Community", isNew: true },
+
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },
   { id: "ping", name: "/ping", description: "Check bot latency", usage: "/ping", category: "Utility" },
@@ -241,6 +247,7 @@ export const categories: Array<CommandCategory | "All"> = [
   "Utility",
   "Settings",
   "Premium",
+  "Community",
 ];
 
 export const categoryDescriptions: Record<CommandCategory | "All", string> = {
@@ -254,6 +261,7 @@ export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   Utility: "Help, latency, and invite links",
   Settings: "Server configuration for admins",
   Premium: "Patreon linking and premium configuration",
+  Community: "Server ranks, leaderboards, server stats and taste match",
 };
 
 export type UsageArg = keyof (typeof commandsCopy)["client"]["args"];

@@ -21,6 +21,7 @@ const EXAMPLES: Record<CommandCategory, string[]> = {
   Utility: ["/help", "/ping", "/dashboard"],
   Settings: ["/settings djrole", "/settings voicechannels", "/settings blacklist"],
   Premium: ["/premium status", "/patreon status", "/patreon sync"],
+  Community: ["/rank", "/leaderboard", "/match"],
 };
 
 const groups = (Object.keys(EXAMPLES) as CommandCategory[]).map((category) => ({
