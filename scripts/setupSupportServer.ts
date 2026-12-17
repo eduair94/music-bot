@@ -578,7 +578,7 @@ async function main() {
     .setAccentColor(accent)
     .addTextDisplayComponents((t) =>
       t.setContent(
-        `# ${logo} Welcome to Bypass\nBypass is a hi-fi music bot for Discord. It plays YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud and internet radio, with a button player that never times out, autoplay radio, lyrics, effects and 28 languages.`
+        `# ${logo} Welcome to Bypass\nBypass is a hi-fi music bot for Discord. It plays YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud and internet radio, with a button player that never times out, autoplay radio, lyrics, effects and 28 languages.\nMusic comes first. Optional modules add moderation, an economy, ranks, tickets, giveaways, AI characters and music games; admins turn each one off with \`/settings modules\`.`
       )
     )
     .addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small))
@@ -697,7 +697,7 @@ async function main() {
           "`/autoplay` queues related songs when the queue ends; `/radio song:<name>` starts an endless station. `/247` keeps the bot in the channel around the clock (Founder, or 12 h after a vote with `/vote`).",
           "",
           "**Only some people should control the music**",
-          "Set a DJ role with `/settings djrole`. Without one, anyone in the voice channel can use the controls.",
+          "Turn on DJ-only mode with `/dj mode`, then add DJs with `/dj role` or `/dj give`. DJs can `/skip force`; anyone else's skip becomes a vote.",
           "",
           "**Change the language**",
           "Bypass follows each member's Discord language. Admins can force one with `/language`.",
@@ -707,6 +707,9 @@ async function main() {
           "",
           "**Bandcamp, Vimeo, Twitch, Mixcloud and direct links**",
           "Paste them in `/play` too: Bandcamp tracks and albums, Twitch live channels, videos and clips, Mixcloud mixes, and links to audio files, radio streams or M3U / PLS playlists.",
+          "",
+          "**Moderation, economy and the other modules**",
+          "They're optional: admins turn each one off with `/settings modules` or on the dashboard. If a module needs a permission Bypass doesn't have (Ban Members for `/ban`, for example), it says which one.",
           "",
           "**Lyrics**",
           "Press 🎤 on the player, or `/lyrics` (also works in DMs if you install Bypass to your account).",
