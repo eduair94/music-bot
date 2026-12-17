@@ -37,6 +37,10 @@
         "name": "Settings",
         "description": "Server configuration for admins"
       },
+      "Moderation": {
+        "name": "Moderation",
+        "description": "Ban, kick, timeout and warn with numbered cases, a mod log and raid lockdown"
+      },
       "Premium": {
         "name": "Premium",
         "description": "Patreon linking and premium configuration"
@@ -192,7 +196,18 @@
       "releasefeedUnfollow": "Remove an artist from this server's release feed",
       "releasefeedList": "See this server's release feed",
       "releasefeedTest": "Post a test card in the feed channel",
-      "releasefeedOff": "Pause this server's release feed"
+      "releasefeedOff": "Pause this server's release feed",
+      "ban": "Ban a member for good or for a while, and delete their recent messages",
+      "kick": "Kick a member out of the server, with a reason in the mod log",
+      "timeout": "Time a member out for 10m, 2h, 1d… up to 28 days",
+      "warn": "Warn a member; warnings add up to an automatic timeout or kick",
+      "modUnban": "Lift a ban, picking from the server's bans",
+      "modUntimeout": "End a member's timeout early",
+      "modNote": "Add a private note about a member that only moderators see",
+      "modCases": "Every case of a member, or the latest cases in the server",
+      "modCase": "Show one case, change its reason or void a warning",
+      "modLockdown": "Pause invites and DMs during a raid, for up to 24 hours",
+      "modConfig": "Mod-log channel, DMs to members and warning escalation rules"
     },
     "args": {
       "songOrUrl": "song or URL",

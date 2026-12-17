@@ -20,6 +20,7 @@ const EXAMPLES: Record<CommandCategory, string[]> = {
   Info: ["/info song", "/stats history", "/stats leaderboard"],
   Utility: ["/help", "/ping", "/dashboard"],
   Settings: ["/settings djrole", "/settings voicechannels", "/settings blacklist"],
+  Moderation: ["/ban", "/warn", "/mod lockdown"],
   Premium: ["/premium status", "/patreon status", "/patreon sync"],
 };
 
