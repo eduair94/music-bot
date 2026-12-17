@@ -22,7 +22,9 @@
         "premiumStatus": "<b>Premium status:</b> information about Patreon subscriptions for premium features",
         "supportJoin": "<b>Support server join:</b> when you sign in to the dashboard, Discord’s “Join servers for you” permission lets us add you to the Bypass support server once; we record that we did so we never add you again after you leave",
         "privateBotTokens": "<b>Private bot tokens:</b> if you link your own bot (Premium), its token is stored encrypted and used only to run that bot; unlinking deletes it",
-        "connectedAccounts": "<b>Connected YouTube, Spotify and Last.fm accounts, and listen along:</b> only if you choose to connect one or to have a bot play along with your Spotify; described in section 7",
+        "connectedAccounts": "<b>Connected YouTube, Spotify, Last.fm and ListenBrainz accounts, and listen along:</b> only if you choose to connect one or to have a bot play along with your Spotify; described in section 7",
+        "modules": "<b>Optional server features (modules):</b> only in servers that use them, Bypass keeps what each one needs to work: moderation cases (the member, the moderator, the action, the reason and the dates), ticket records (who opened, claimed and closed each ticket, and when; not the messages written in it), giveaway entries and winners, starboard references and star counts, how many times each member’s invite links were used, who owns a temporary voice room, economy accounts (coins, items, quests and seasons, one per person across servers), each server’s listening statistics (minutes, songs, artists and hours), Activity game results and scores, and the AI characters a server creates. A server’s admins can turn any module off with <code>/settings modules</code> or in the dashboard",
+        "aiCharacters": "<b>AI character conversations:</b> when you talk to an AI character, it keeps your last few messages and a short summary of the conversation with you in that server, so it can carry on; described in section 5",
         "analytics": "<b>Website analytics, invite attribution and feedback:</b> described in sections 8, 9 and 10",
         "assistant": "<b>Site assistant conversations:</b> described in section 11"
       }
@@ -45,7 +47,7 @@
     },
     "retention": {
       "heading": "5. Data Retention",
-      "body": "We retain your data for as long as necessary to provide our services. Playback history is retained for a limited period (typically 30 days). User-created playlists and settings are retained until you delete them or request data deletion. Connected YouTube, Spotify and Last.fm accounts are kept until you disconnect them (section 7). Records of site assistant answers are deleted after 30 days (section 11). If you remove the bot from your server, server-specific data may be retained for up to 90 days before automatic deletion."
+      "body": "We retain your data for as long as necessary to provide our services. Playback history is retained for a limited period (typically 30 days). User-created playlists and settings are retained until you delete them or request data deletion. Connected YouTube, Spotify, Last.fm and ListenBrainz accounts are kept until you disconnect them (section 7). Records of site assistant answers are deleted after 30 days (section 11). A server’s listening statistics are deleted after 32 days. Economy transaction records are deleted after 30 days; the economy account itself stays while you use it. What an AI character remembers of you is deleted after 30 days without a message, or at once with <code>/character forget</code> or when the character is deleted. Moderation cases, ticket records and other module data stay while the server uses Bypass, until its admins ask us to delete them. If you remove the bot from your server, server-specific data may be retained for up to 90 days before automatic deletion."
     },
     "thirdParty": {
       "heading": "6. Third-Party Services",
@@ -56,17 +58,19 @@
         "youtubeApi": "<b>YouTube API Services (Google):</b> reading your own playlists when you connect your YouTube account (section 7)",
         "spotify": "<b>Spotify:</b> music search and playlist import",
         "lastfm": "<b>Last.fm:</b> scrobbling the songs you hear, when you link your account (section 7)",
-        "soundcloud": "<b>SoundCloud:</b> music playback",
+        "listenbrainz": "<b>ListenBrainz (MetaBrainz Foundation):</b> recording the songs you hear, when you link your account (section 7)",
+        "soundcloud": "<b>SoundCloud, Bandcamp, Mixcloud, Twitch, Vimeo, Apple Music, Deezer and Tidal:</b> music playback, or reading the song names from links you play",
+        "radio": "<b>Radio Browser:</b> the directory behind <code>/station</code>",
         "patreon": "<b>Patreon:</b> premium subscription management",
         "lyrics": "<b>Lyrics providers:</b> lyrics and song information",
         "analytics": "<b>Google Analytics and Microsoft Clarity:</b> website analytics (section 8)",
-        "anthropic": "<b>Anthropic:</b> writes the site assistant’s answers (section 11)",
+        "anthropic": "<b>Anthropic:</b> writes the site assistant’s answers (section 11) and the replies of AI characters (section 2)",
         "cloudflare": "<b>Cloudflare:</b> delivers the website and tells us each visitor’s country"
       },
       "outro": "These services have their own privacy policies, and we encourage you to review them."
     },
     "connected": {
-      "heading": "7. Connected Accounts (YouTube, Spotify, Last.fm) and Listen Along",
+      "heading": "7. Connected Accounts (YouTube, Spotify, Last.fm, ListenBrainz) and Listen Along",
       "intro": "Connecting an account is optional. On the dashboard, under Profile → Connections, you can sign in with your YouTube (Google) or Spotify account so the <code>/library</code> command can play or import your own playlists and liked songs, or link Last.fm so the songs you hear are scrobbled. Nothing in this section happens unless you connect an account or use <code>/follow</code>.",
       "youtube": "<b>YouTube (Google).</b> We ask Google for one permission, <code>youtube.readonly</code> (“View your YouTube account”). We use it only to:",
       "youtubeItems": {
@@ -81,7 +85,9 @@
       "googlePolicy": "Bypass’s use and transfer to any other app of information received from Google APIs will adhere to the <policy>Google API Services User Data Policy</policy>, including the Limited Use requirements.",
       "youtubeTerms": "Bypass uses YouTube API Services. By connecting your YouTube account you also agree to the <terms>YouTube Terms of Service</terms>, and Google handles your data under the <privacy>Google Privacy Policy</privacy>.",
       "lastfm": "<b>Last.fm.</b> When you link Last.fm (Profile → Connections, or <code>/lastfm link</code>), Last.fm gives Bypass a session key for your account. We store it with your Discord user ID and your Last.fm username, encrypted with AES-256-GCM, and use it only to send Last.fm the songs you hear with Bypass in a voice channel: the song that is playing (“now playing”) and, once half of it or 4 minutes has played, a scrobble with its artist, title, album when known, length and the time it started. Nothing is sent while scrobbling is paused (<code>/lastfm scrobbling</code>), while you are deafened, or for live streams. If Last.fm stops accepting the key, we mark the link as broken and tell you once by direct message. <code>/lastfm unlink</code> or Disconnect deletes the session key right away; you can also remove Bypass on Last.fm’s <lastfm>Applications page</lastfm>. Last.fm keeps your scrobbles under its own <lastfmPolicy>privacy policy</lastfmPolicy>.",
-      "listenAlong": "<b>Listen along (your Spotify status).</b> <code>/follow start</code> has a Bypass bot read your Discord status to see which song your Spotify is playing, so it can play the same song in your voice channel. It only follows the member who ran the command, never anyone else. While the follow runs it reads the song’s title, artists, album, cover, length and position from your status and nothing else; it stops when you run <code>/follow stop</code>, leave the voice channel or stop listening for two minutes, and it stores none of that status. The songs it plays count in the server’s playback history like any other song. To read statuses, Discord sends that bot the status updates of the server’s members; the bot drops all of them at once, except those of members who are listening to Spotify (kept in memory only and replaced by each new status, so a follow can start with the song already playing) and of the member it follows."
+      "listenbrainz": "<b>ListenBrainz.</b> When you link ListenBrainz with <code>/lastfm listenbrainz link</code>, you give Bypass your ListenBrainz user token. We check it with ListenBrainz, store it with your Discord user ID and your ListenBrainz username, encrypted with AES-256-GCM, and never show it back or log it. We use it only to send ListenBrainz the songs you hear with Bypass, on the same rules as Last.fm above: the song playing now and, once enough of it has played, a listen with its artist, title and the time it started. <code>/lastfm listenbrainz unlink</code> deletes the token right away. ListenBrainz keeps your listens under the <listenbrainzPolicy>MetaBrainz privacy policy</listenbrainzPolicy>.",
+      "listenAlong": "<b>Listen along (your Spotify status).</b> <code>/follow start</code> has a Bypass bot read your Discord status to see which song your Spotify is playing, so it can play the same song in your voice channel. It only follows the member who ran the command, never anyone else. While the follow runs it reads the song’s title, artists, album, cover, length and position from your status and nothing else; it stops when you run <code>/follow stop</code>, leave the voice channel or stop listening for two minutes, and it stores none of that status. The songs it plays count in the server’s playback history like any other song. To read statuses, Discord sends that bot the status updates of the server’s members; the bot drops all of them at once, except those of members who are listening to Spotify (kept in memory only and replaced by each new status, so a follow can start with the song already playing) and of the member it follows.",
+      "activity": "<b>Games Activity.</b> When you open Bypass’s games in a voice channel (<code>/game</code>), Discord asks you to let Bypass see your basic account (scope <code>identify</code>). We use your user ID, name and avatar to show you in the game and to check you are in that Activity; the results of a match played in a server are kept for its rankings."
     },
     "cookies": {
       "heading": "8. Website Analytics and Cookies",
@@ -144,7 +150,7 @@
     },
     "service": {
       "heading": "2. Description of Service",
-      "body": "Bypass is a Discord music bot that provides music playback, queue management, audio filters, and various utility features. The Bot allows users to play music from platforms like YouTube, Spotify, and SoundCloud within Discord voice channels."
+      "body": "Bypass is a Discord music bot that provides music playback, queue management, audio filters, and various utility features. The Bot allows users to play music from platforms like YouTube, Spotify, and SoundCloud within Discord voice channels. Servers can also turn on optional features such as moderation, tickets, giveaways, leaderboards, games, AI characters and an economy. Economy coins and items are virtual: they have no cash value, cannot be bought or exchanged for money, and may be changed or reset."
     },
     "eligibility": {
       "heading": "3. Eligibility",

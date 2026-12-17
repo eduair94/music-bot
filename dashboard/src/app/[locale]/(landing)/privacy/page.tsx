@@ -17,7 +17,7 @@ import { social } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string }> };
 
 /** Day the policy text below was last changed (UTC). */
-const UPDATED = "2026-12-15";
+const UPDATED = "2026-12-17";
 
 const linkClass = "text-amber underline underline-offset-2 transition-colors hover:text-amber-hot";
 
@@ -31,6 +31,8 @@ const COLLECT_ITEMS = [
   "supportJoin",
   "privateBotTokens",
   "connectedAccounts",
+  "modules",
+  "aiCharacters",
   "analytics",
   "assistant",
 ] as const;
@@ -41,7 +43,9 @@ const THIRD_PARTY_ITEMS = [
   "youtubeApi",
   "spotify",
   "lastfm",
+  "listenbrainz",
   "soundcloud",
+  "radio",
   "patreon",
   "lyrics",
   "analytics",
@@ -115,7 +119,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
               <p>{t("collect.lead")}</p>
               <ul>
                 {COLLECT_ITEMS.map((id) => (
-                  <li key={id}>{t.rich(`collect.items.${id}`, { b })}</li>
+                  <li key={id}>{t.rich(`collect.items.${id}`, { b, code })}</li>
                 ))}
               </ul>
             </section>
@@ -145,7 +149,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
               <p>{t("thirdParty.lead")}</p>
               <ul>
                 {THIRD_PARTY_ITEMS.map((id) => (
-                  <li key={id}>{t.rich(`thirdParty.items.${id}`, { b })}</li>
+                  <li key={id}>{t.rich(`thirdParty.items.${id}`, { b, code })}</li>
                 ))}
               </ul>
               <p>{t("thirdParty.outro")}</p>
@@ -189,7 +193,15 @@ export default async function PrivacyPolicyPage({ params }: Props) {
                   lastfmPolicy: ext("https://www.last.fm/legal/privacy"),
                 })}
               </p>
+              <p>
+                {t.rich("connected.listenbrainz", {
+                  b,
+                  code,
+                  listenbrainzPolicy: ext("https://metabrainz.org/privacy"),
+                })}
+              </p>
               <p>{t.rich("connected.listenAlong", { b, code })}</p>
+              <p>{t.rich("connected.activity", { b, code })}</p>
             </section>
 
             <section id="cookies" aria-labelledby="p8">

@@ -13,7 +13,7 @@ import { social } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string }> };
 
 /** Month the terms below were last changed (shown as month and year). */
-const UPDATED = "2026-01";
+const UPDATED = "2026-12";
 
 /** Sections that are a heading and one paragraph, in page order after the lists (t6 onwards). */
 const PLAIN_SECTIONS = [
