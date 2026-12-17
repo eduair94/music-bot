@@ -179,6 +179,13 @@ export const commands: Command[] = [
   { id: "infoAbout", name: "/info about", description: "About Bypass: servers, uptime, and versions", usage: "/info about", category: "Info" },
   { id: "infoChangelogs", name: "/info changelogs", description: "Recent updates and changes", usage: "/info changelogs", category: "Info" },
 
+  // Community: tickets, giveaways, starboard, invite counts, temporary voice rooms
+  { id: "giveawayStart", name: "/giveaway start", description: "Start a giveaway members enter with a button: winners, required role, minimum account age, extra entries for boosters", usage: "/giveaway start <prize> <duration> [winners] [channel] [required_role] [account_age] [booster_entries]", category: "Community", isNew: true, adminOnly: true },
+  { id: "giveawayEnd", name: "/giveaway end", description: "End a running giveaway now and draw its winners", usage: "/giveaway end <giveaway>", category: "Community", isNew: true, adminOnly: true },
+  { id: "giveawayReroll", name: "/giveaway reroll", description: "Draw new winners for an ended giveaway, among those who haven't won", usage: "/giveaway reroll <giveaway> [winners]", category: "Community", isNew: true, adminOnly: true },
+  { id: "giveawayDelete", name: "/giveaway delete", description: "Delete a giveaway and its card", usage: "/giveaway delete <giveaway>", category: "Community", isNew: true, adminOnly: true },
+  { id: "giveawayList", name: "/giveaway list", description: "The giveaways running in this server, with their entrants and end times", usage: "/giveaway list", category: "Community", isNew: true, adminOnly: true },
+
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },
   { id: "ping", name: "/ping", description: "Check bot latency", usage: "/ping", category: "Utility" },

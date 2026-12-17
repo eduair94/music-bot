@@ -196,7 +196,12 @@
       "releasefeedUnfollow": "Remove an artist from this server's release feed",
       "releasefeedList": "See this server's release feed",
       "releasefeedTest": "Post a test card in the feed channel",
-      "releasefeedOff": "Pause this server's release feed"
+      "releasefeedOff": "Pause this server's release feed",
+      "giveawayStart": "Start a giveaway members enter with a button: winners, required role, minimum account age, extra entries for boosters",
+      "giveawayEnd": "End a running giveaway now and draw its winners",
+      "giveawayReroll": "Draw new winners for an ended giveaway, among those who haven't won",
+      "giveawayDelete": "Delete a giveaway and its card",
+      "giveawayList": "The giveaways running in this server, with their entrants and end times"
     },
     "args": {
       "songOrUrl": "song or URL",

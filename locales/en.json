@@ -2949,5 +2949,82 @@
       "empty": "Nobody has listening XP in this server yet. Start a song with /play and listen in a voice channel.",
       "footer": "XP comes from minutes listened in a voice channel with Bypass."
     }
+  },
+  "giveaways": {
+    "description": "Run giveaways: members enter with a button, winners are drawn fairly",
+    "startDescription": "Start a giveaway with a prize, a duration and optional entry rules",
+    "endDescription": "End a running giveaway now and draw its winners",
+    "rerollDescription": "Draw new winners for an ended giveaway",
+    "deleteDescription": "Delete a giveaway and its card",
+    "listDescription": "Show the giveaways running in this server",
+    "option": {
+      "prize": "What the winners get",
+      "duration": "How long it runs: 30m, 2h, 1d, 1d12h (1 minute to 30 days)",
+      "winners": "How many winners to draw (default 1)",
+      "channel": "Where to post it (default: this channel)",
+      "requiredRole": "Only members with this role may enter",
+      "accountAge": "Minimum Discord account age to enter, in days",
+      "boosterEntries": "Extra entries for server boosters",
+      "giveaway": "The giveaway (pick one, or paste its message link)",
+      "rerollWinners": "How many new winners to draw (default 1)"
+    },
+    "badDuration": "I couldn't read **{input}** as a duration. Try 30m, 2h, 1d or 1d12h (1 minute to 30 days).",
+    "badChannel": "Pick a text channel for the giveaway.",
+    "postFailed": "I couldn't post the giveaway there. Check that I can see the channel and send messages in it.",
+    "started": "The giveaway for {prize} is live: {channel}. It ends {time}.",
+    "notFound": "I couldn't find that giveaway in this server.",
+    "alreadyEnded": "That giveaway has already ended.",
+    "stillRunning": "That giveaway is still running. End it first with {command}.",
+    "endedNow": "Ended the giveaway for {prize} and drew its winners.",
+    "rerolledNow": "Drew again for {prize}. The new winners are announced under the card.",
+    "deleted": "Deleted the giveaway for {prize}.",
+    "card": {
+      "ends": "Ends {relative} ({date})",
+      "ended": "Ended {relative}",
+      "host": "Hosted by {user}",
+      "winnerCount": "Winners: {count}",
+      "entrants": "Entrants: {count}",
+      "requirements": "To enter",
+      "requiredRole": "Have the {role} role",
+      "accountAge": "Discord account at least {days} days old",
+      "boosterBonus": "Server boosters get {bonus} extra entries",
+      "winners": "Winners: {users}",
+      "rerolled": "Rerolled: {users}",
+      "noWinners": "No valid entrants, so there is no winner.",
+      "enter": "Enter",
+      "leave": "Leave"
+    },
+    "announce": {
+      "winners": "Congratulations {users}! You won {prize}.",
+      "rerolled": "New draw for {prize}: congratulations {users}!",
+      "noWinners": "Nobody could win {prize}: there were no valid entrants.",
+      "noneLeft": "Nobody left to draw for {prize}: every valid entrant has already won."
+    },
+    "enter": {
+      "joined": "You're in. Good luck!",
+      "joinedBonus": "You're in with {entries} entries, thanks to your server boost. Good luck!",
+      "already": "You're already in this giveaway.",
+      "left": "You left the giveaway.",
+      "notIn": "You weren't in this giveaway.",
+      "over": "This giveaway has ended.",
+      "bot": "Bots can't enter giveaways.",
+      "needsRole": "You need the {role} role to enter this giveaway.",
+      "accountTooNew": "Your Discord account must be at least {days} days old to enter (yours is {age} days old)."
+    },
+    "list": {
+      "title": "Running giveaways",
+      "empty": "No giveaways are running in this server. Start one with {command}.",
+      "row": "Ends {time} · Entrants: {count} · Winners: {winners}"
+    },
+    "autocomplete": {
+      "running": "ends in {time}",
+      "ended": "ended"
+    }
+  },
+  "modules": {
+    "giveaways": {
+      "name": "Giveaways",
+      "description": "Run giveaways members enter with a button; winners are drawn fairly when they end."
+    }
   }
 }
