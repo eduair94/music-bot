@@ -18,12 +18,12 @@ const EXAMPLES: Record<CommandCategory, string[]> = {
   Controls: ["/pause", "/seek", "/loop"],
   Filters: ["/effects vaporwave", "/effects lofi", "/effects karaoke"],
   Info: ["/info song", "/stats history", "/stats leaderboard"],
-  Community: ["/ticket panel", "/giveaway start", "/room lock"],
+  Community: ["/rank", "/ticket panel", "/giveaway start"],
+  AI: ["/talk", "/character create", "/imagine song"],
   Utility: ["/help", "/ping", "/dashboard"],
   Settings: ["/settings djrole", "/settings voicechannels", "/settings blacklist"],
   Moderation: ["/ban", "/warn", "/mod lockdown"],
   Premium: ["/premium status", "/patreon status", "/patreon sync"],
-  Community: ["/rank", "/leaderboard", "/match"],
 };
 
 const groups = (Object.keys(EXAMPLES) as CommandCategory[]).map((category) => ({

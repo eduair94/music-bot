@@ -32,6 +32,7 @@ export type CommandCategory =
   | "Controls"
   | "Filters"
   | "Info"
+  | "AI"
   | "Utility"
   | "Settings"
   | "Community"
@@ -221,6 +222,15 @@ export const commands: Command[] = [
   { id: "roomClaim", name: "/room claim", description: "Take over the room you're in when its owner has left", usage: "/room claim", category: "Community", isNew: true },
   { id: "roomSetup", name: "/room setup", description: "Join to create: members who join the hub channel get their own voice room, deleted when it empties", usage: "/room setup <hub> [category] [name] [limit]", category: "Community", isNew: true, adminOnly: true },
   { id: "roomDisable", name: "/room disable", description: "Turn Join to create off; open rooms stay until they empty", usage: "/room disable", category: "Community", isNew: true, adminOnly: true },
+  // AI: characters (modules/characters). /imagine image is left out until an image key is live (commands.test.ts).
+  { id: "talk", name: "/talk", description: "Talk to an AI character in the channel; it answers in its own voice and remembers your last messages", usage: "/talk <character> <message>", category: "AI", isNew: true },
+  { id: "characterList", name: "/character list", description: "The AI characters you can talk to: seven built in, plus your server's own", usage: "/character list", category: "AI", isNew: true },
+  { id: "characterInfo", name: "/character info", description: "Who an AI character is, with a button to talk to it", usage: "/character info <character>", category: "AI" },
+  { id: "characterCreate", name: "/character create", description: "Make an AI character for your server: name, emoji, colour and personality", usage: "/character create", category: "AI", isNew: true, adminOnly: true },
+  { id: "characterEdit", name: "/character edit", description: "Change one of your server's AI characters", usage: "/character edit <character>", category: "AI", adminOnly: true },
+  { id: "characterDelete", name: "/character delete", description: "Delete one of your server's AI characters and what it remembers", usage: "/character delete <character>", category: "AI", adminOnly: true },
+  { id: "characterForget", name: "/character forget", description: "Erase what one AI character, or all of them, remember of you", usage: "/character forget [character]", category: "AI" },
+  { id: "imagineSong", name: "/imagine song", description: "A song idea written by AI: title, lyrics and chords (text, no audio)", usage: "/imagine song <prompt> [genre]", category: "AI", isNew: true },
 
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },
@@ -295,6 +305,7 @@ export const categories: Array<CommandCategory | "All"> = [
   "Controls",
   "Filters",
   "Info",
+  "AI",
   "Utility",
   "Settings",
   "Community",
@@ -310,6 +321,7 @@ export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   Controls: "Transport, volume, seeking, and loops",
   Filters: "Audio effects that stack on the live stream",
   Info: "What is playing, lyrics, history, and stats",
+  AI: "AI characters to talk to, and song ideas written with AI",
   Utility: "Help, latency, and invite links",
   Settings: "Server configuration for admins",
   Community: "Ranks, leaderboards, server stats, taste match, tickets, giveaways, starboard, invite counts and temporary voice rooms",

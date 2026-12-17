@@ -48,6 +48,10 @@
       "Community": {
         "name": "Community",
         "description": "Ranks, leaderboards, server stats, taste match, tickets, giveaways, starboard, invite counts and temporary voice rooms"
+      },
+      "AI": {
+        "name": "AI",
+        "description": "AI characters to talk to, and song ideas written with AI"
       }
     },
     "commands": {
@@ -252,7 +256,15 @@
       "roomTransfer": "Give your room to someone in it",
       "roomClaim": "Take over the room you're in when its owner has left",
       "roomSetup": "Join to create: members who join the hub channel get their own voice room, deleted when it empties",
-      "roomDisable": "Turn Join to create off; open rooms stay until they empty"
+      "roomDisable": "Turn Join to create off; open rooms stay until they empty",
+      "talk": "Talk to an AI character in the channel; it answers in its own voice and remembers your last messages",
+      "characterList": "The AI characters you can talk to: seven built in, plus your server's own",
+      "characterInfo": "Who an AI character is, with a button to talk to it",
+      "characterCreate": "Make an AI character for your server: name, emoji, colour and personality",
+      "characterEdit": "Change one of your server's AI characters",
+      "characterDelete": "Delete one of your server's AI characters and what it remembers",
+      "characterForget": "Erase what one AI character, or all of them, remember of you",
+      "imagineSong": "A song idea written by AI: title, lyrics and chords (text, no audio)"
     },
     "args": {
       "songOrUrl": "song or URL",

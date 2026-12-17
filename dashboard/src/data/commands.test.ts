@@ -7,6 +7,7 @@ import { categories, categoryDescriptions, commands, localizeUsage } from "./com
 
 /** Commands the bot registers that the site leaves out on purpose, and why. */
 const LEFT_OUT: Record<string, string> = {
+  "/imagine image": "registered only when an image key (VENICE_API_KEY or OPENAI_API_KEY) is set; list it once AI images are on in production",
   "/follow": "hidden until PRESENCE_INTENT_INSTANCES names an instance with the Presence Intent; list it once it is on",
   "/lastfm": "hidden until LASTFM_API_KEY/LASTFM_API_SECRET are set; list it once scrobbling is live",
   "/library": "needs the Spotify app out of development mode (5 users); listing it is the owner's call",

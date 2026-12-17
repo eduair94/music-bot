@@ -1,4 +1,5 @@
 import type { ModuleManifest } from "../interfaces/Module";
+import characters from "./characters/manifest";
 import community from "./community/manifest";
 import giveaways from "./giveaways/manifest";
 import invites from "./invites/manifest";
@@ -23,5 +24,7 @@ export const MODULES: readonly ModuleManifest[] = [
   giveaways,
   starboard,
   invites,
-  rooms
+  rooms,
+  // AI
+  characters
 ];

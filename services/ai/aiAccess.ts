@@ -53,17 +53,26 @@ export async function aiAccess(userId: string, guildId: string): Promise<AiAcces
   };
 }
 
-/** "gen": free-trial uses, "genp": premium uses, "refill": AI radio batches. */
-export type QuotaBucket = "gen" | "genp" | "refill";
+/**
+ * "gen": free-trial uses, "genp": premium uses, "refill": AI radio batches.
+ * The characters module (modules/characters) counts in its own buckets:
+ * "chat" / "chatu" (character replies and song ideas, per server / per member),
+ * "image" / "imageu" (images, per server / per member) and "imagefleet"
+ * (images across every server: a cost ceiling).
+ */
+export type QuotaBucket = "gen" | "genp" | "refill" | "chat" | "chatu" | "image" | "imageu" | "imagefleet";
 
 /** The generation bucket for someone with this access (free trials don't share premium's counter). */
 export function genBucket(access: AiAccess): QuotaBucket {
   return access.premium ? "genp" : "gen";
 }
 
-/** Pure: the counter id for a bucket, server and UTC day. */
-export function quotaId(bucket: QuotaBucket, guildId: string, now = new Date()): string {
-  return `${bucket}:${guildId}:${now.toISOString().slice(0, 10)}`;
+/**
+ * Pure: the counter id for a bucket, scope and UTC day. The scope is a server
+ * id for the per-server buckets and a user id for the per-member ones.
+ */
+export function quotaId(bucket: QuotaBucket, scope: string, now = new Date()): string {
+  return `${bucket}:${scope}:${now.toISOString().slice(0, 10)}`;
 }
 
 /**
@@ -71,7 +80,7 @@ export function quotaId(bucket: QuotaBucket, guildId: string, now = new Date()):
  * instances: the update only matches while count < limit, and the upsert of
  * a full counter fails on the duplicate _id.
  */
-export async function consumeQuota(bucket: QuotaBucket, guildId: string, limit: number): Promise<boolean> {
+export async function consumeQuota(bucket: QuotaBucket, scope: string, limit: number): Promise<boolean> {
   if (limit === Infinity) return true;
   if (limit <= 0) return false;
   // Two first uses of the day can race on the insert: the loser retries once and
@@ -79,7 +88,7 @@ export async function consumeQuota(bucket: QuotaBucket, guildId: string, limit: 
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       await AiQuota.findOneAndUpdate(
-        { _id: quotaId(bucket, guildId), count: { $lt: limit } },
+        { _id: quotaId(bucket, scope), count: { $lt: limit } },
         { $inc: { count: 1 }, $setOnInsert: { createdAt: new Date() } },
         { upsert: true, new: true }
       );
@@ -95,14 +104,19 @@ export async function consumeQuota(bucket: QuotaBucket, guildId: string, limit: 
 }
 
 /** Give back a use when the generation failed (the user got nothing). Unlimited callers never took one. */
-export async function refundQuota(bucket: QuotaBucket, guildId: string, access?: AiAccess): Promise<void> {
+export async function refundQuota(bucket: QuotaBucket, scope: string, access?: AiAccess): Promise<void> {
   if (access?.unlimited) return;
-  await AiQuota.updateOne({ _id: quotaId(bucket, guildId), count: { $gt: 0 } }, { $inc: { count: -1 } }).catch(() => undefined);
+  await AiQuota.updateOne({ _id: quotaId(bucket, scope), count: { $gt: 0 } }, { $inc: { count: -1 } }).catch(() => undefined);
+}
+
+/** Uses taken today from a bucket (0 when the counter can't be read). */
+export async function usedToday(bucket: QuotaBucket, scope: string): Promise<number> {
+  const doc = await AiQuota.findById(quotaId(bucket, scope)).lean().catch(() => null);
+  return doc?.count ?? 0;
 }
 
 /** Free-trial uses left today on this server. */
 export async function remainingToday(guildId: string, limit: number): Promise<number> {
   if (limit === Infinity) return Infinity;
-  const doc = await AiQuota.findById(quotaId("gen", guildId)).lean().catch(() => null);
-  return Math.max(0, limit - (doc?.count ?? 0));
+  return Math.max(0, limit - (await usedToday("gen", guildId)));
 }
