@@ -163,6 +163,13 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | bypassmusicbot.com catalogue + llms.txt | /user left out as "settings not applied" | /user profile + /user leaderboard listed in 10 locales, llms.txt names the levels (370bdbb); /user poster stays out until posters are on | — |
 | DEL, SaaSHub, radarcord, discordforge, justdiscord, thediscordlist | 200, 200, API 200, 308, 404, 404 | — | No new lists: 0 joins from lists in 5 weeks |
 
+### Check of 2026-12-17
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| Discord App Directory | 4.0.0 "all in one" (live 12-17) missing: new sources and the optional modules; 46 servers | Summary: "Hi-fi music first", Tidal/Bandcamp/Twitch/radio, "Optional games, economy, moderation and tickets". Description: the 10 sources + radio and direct links, /dj, /game, an "Optional modules" section (moderation, economy, ranks, tickets, giveaways, starboard, AI characters; off with /settings modules) and the permission line now says modules ask for what they need (portal, servidor Chrome; public API es-ES at once, en-US cached) | Not claimed: Newgrounds, Tidal mixes, Last.fm |
+| DEL, radarcord API, discordforge, SaaSHub, botlist.me API, justdiscord, thediscordlist | 200, 200, 200, 200, 200, 404, 404 | — | No new lists (0 joins from lists in 6 weeks) |
+
 
 The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
 on discord.com and the Developer Portal). **The servidor Chrome is signed in to Discord as deadair3729**
