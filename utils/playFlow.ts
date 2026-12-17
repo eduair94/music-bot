@@ -105,16 +105,37 @@ export class PlayRejection extends Error {
 export type ChannelLabel = (channelId: string, channelName: string) => string;
 const mentionChannel: ChannelLabel = (channelId) => `<#${channelId}>`;
 
+/**
+ * Why a link gave nothing to play, when the lookup knows (PlayError
+ * "noResults" detail `reason`, and `site` for a yt-dlp site): a Twitch
+ * channel that is offline, a web page that is no audio, a Tidal mix…
+ */
+const LINK_REFUSALS = new Set(["offline", "protected", "signIn", "blocked", "unavailable", "notAudio", "hls", "unreachable", "empty", "tidalMix"]);
+
+/**
+ * Why tracks of unknown length were refused under a server's length limit of
+ * `maxMs`: podcast episodes (`kind` "episode", the default) or recordings of
+ * a yt-dlp site (`kind` "recording": a Bandcamp album's songs are listed
+ * without lengths). PlayError "unknownLength" carries `kind` in its detail.
+ */
+export function unknownLengthMessage(maxMs: number, kind: unknown = "episode"): string {
+  const key = kind === "recording" ? "play.unknownLength" : "podcasts.unknownLength";
+  return `⏱️ ${i18n.__mf(key, { max: formatDuration(maxMs) })}`;
+}
+
 /** Localized message for a play failure. */
 export function playErrorMessage(error: unknown, query: string): string {
   if (error instanceof PlayError) {
     switch (error.code) {
-      case "noResults":
+      case "noResults": {
+        const reason = String(error.detail.reason ?? "");
+        if (LINK_REFUSALS.has(reason)) return `🔍 ${i18n.__mf(`play.linkRefused.${reason}`, { site: String(error.detail.site ?? "") })}`;
         return `🔍 ${i18n.__mf("play.noResults", { query: `\`${safeText(query, 80)}\`` })}`;
+      }
       case "tooLong":
         return `⏱️ ${i18n.__mf("play.tooLong", { max: formatDuration(Number(error.detail.max)) })}`;
       case "unknownLength":
-        return `⏱️ ${i18n.__mf("podcasts.unknownLength", { max: formatDuration(Number(error.detail.max)) })}`;
+        return unknownLengthMessage(Number(error.detail.max), error.detail.kind);
       case "duplicate":
         return `🔁 ${i18n.__mf("play.duplicate", { title: safeText(String(error.detail.title), 80) })}`;
       case "queueFull":
@@ -665,9 +686,10 @@ export async function enqueueFor(
     }
     // A search that found nothing says what to try next: the command's own advice, else the
     // search advice unless the command named the request itself (a file) or the lookup
-    // already gave its own words for it.
+    // already gave its own words for it (a message, or why a link gave nothing).
+    const explained = (error instanceof PlayRejection && error.detail.message) || (error instanceof PlayError && error.detail.reason);
     const hint =
-      code === "noResults" && !(error instanceof PlayRejection && error.detail.message) && (replies.hint || replies.label === undefined)
+      code === "noResults" && !explained && (replies.hint || replies.label === undefined)
         ? `\n${replies.hint ?? noResultsHint(query)}`
         : "";
     if (error instanceof PlayRejection) {

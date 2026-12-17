@@ -25,6 +25,7 @@ const stations: RadioBrowser = {
   byId: vi.fn(async (id: string) => (id === STATION.id ? STATION : null)),
   click: vi.fn(async () => undefined),
   countries: vi.fn(async () => []),
+  states: vi.fn(async () => []),
   tags: vi.fn(async () => [])
 };
 

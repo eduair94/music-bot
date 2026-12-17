@@ -1,7 +1,7 @@
 import { BaseExtractor, type ExtractorInfo, type ExtractorSearchContext, type ExtractorStreamable, type SearchQueryType, Track } from "discord-player";
 import type { Readable } from "stream";
 import { i18n } from "../../utils/i18n";
-import { openHttpAudioStream } from "../httpAudioStream";
+import { LIVE_BUFFER_BYTES, liveRateCap, openHttpAudioStream } from "../httpAudioStream";
 import { isStationTrack, parseStationQuery, STATION_EXTRACTOR_ID, STATION_QUERY_TYPE, stationQuery } from "../sourceQueries";
 import { setOnAir } from "./onAir";
 import { radioBrowser, type RadioBrowser, type Station } from "./radioBrowser";
@@ -16,16 +16,6 @@ export interface StationExtractorOptions {
   /** For tests: what fetches the audio. */
   fetch?: typeof fetch;
 }
-
-/** ~30 s of a 128 kbps station. */
-const LIVE_BUFFER_BYTES = 512 * 1024;
-/**
- * Least bitrate assumed for a station's rate cap. Listed bitrates are often 0
- * or lower than what is sent; this still lets lossless streams through.
- */
-const MIN_ASSUMED_KBPS = 512;
-/** A station may send this many times its bitrate (after its connect burst) before it is hung up. */
-const RATE_HEADROOM = 4;
 
 interface StationRaw {
   stationId: string;
@@ -87,7 +77,7 @@ export class StationExtractor extends BaseExtractor<StationExtractorOptions> {
       highWaterMark: this.options.highWaterMark ?? LIVE_BUFFER_BYTES,
       label: track.title,
       onTitle: (title) => setOnAir(track, title),
-      maxBytesPerSecond: (RATE_HEADROOM * Math.max(raw.bitrate ?? 0, MIN_ASSUMED_KBPS) * 1000) / 8,
+      maxBytesPerSecond: liveRateCap(raw.bitrate),
       fetch: this.options.fetch
     }) as unknown as Readable;
   }

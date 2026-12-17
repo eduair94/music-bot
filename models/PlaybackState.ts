@@ -1,5 +1,5 @@
 import { Document, Schema, model } from "mongoose";
-import type { IPlaybackState as IPlaybackStateBase, ITrack as ITrackBase } from "../shared/types";
+import { TRACK_SOURCES, type IPlaybackState as IPlaybackStateBase, type ITrack as ITrackBase } from "../shared/types";
 
 // Re-export shared types for backwards compatibility
 export type { IPlaybackStateBase as IPlaybackState, ITrackBase as ITrack };
@@ -26,7 +26,7 @@ const trackSchema = new Schema<ITrack>(
     },
     source: {
       type: String,
-      enum: ["youtube", "spotify", "soundcloud", "file", "unknown"],
+      enum: [...TRACK_SOURCES],
       default: "unknown",
     },
   },

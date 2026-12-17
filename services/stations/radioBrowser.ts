@@ -37,7 +37,11 @@ export interface StationSearch {
   name?: string;
   /** ISO code ("DE") or English name ("Germany"). */
   country?: string;
+  /** A state, province or region as the directory names it ("Bayern", "California"); some stations list their city here. */
+  state?: string;
   tag?: string;
+  /** Any station that matches, picked at random, instead of the most listened. */
+  random?: boolean;
 }
 
 export interface CountryOption {
@@ -51,8 +55,15 @@ export interface TagOption {
   stations: number;
 }
 
+export interface StateOption {
+  name: string;
+  /** ISO code of its country. */
+  countryCode: string;
+  stations: number;
+}
+
 export interface RadioBrowser {
-  /** Playable stations for a search, most listened first. Empty when nothing matched or the API is down. */
+  /** Playable stations for a search, most listened first (or in random order). Empty when nothing matched or the API is down. */
   search(query: StationSearch, limit: number, timeoutMs?: number): Promise<Station[]>;
   /** A station by uuid, or null (unknown, no longer playable, or the API is down). */
   byId(id: string, timeoutMs?: number): Promise<Station | null>;
@@ -62,6 +73,8 @@ export interface RadioBrowser {
   countries(typed: string, timeoutMs?: number): Promise<CountryOption[]>;
   /** Genres (tags) containing `typed`, most stations first. */
   tags(typed: string, timeoutMs?: number): Promise<TagOption[]>;
+  /** States (regions) containing `typed`, of one country (ISO code) when given, most stations first. */
+  states(typed: string, countryCode?: string, timeoutMs?: number): Promise<StateOption[]>;
 }
 
 const ROUND_ROBIN = "all.api.radio-browser.info";
@@ -181,21 +194,24 @@ export function createRadioBrowser(deps: RadioBrowserDeps = {}): RadioBrowser {
       const params: Record<string, string> = {
         hidebroken: "true",
         is_https: "true",
-        order: "clickcount",
-        reverse: "true",
+        ...(query.random ? { order: "random" } : { order: "clickcount", reverse: "true" }),
         // Asked for a few more: some entries fail our own checks.
         limit: String(Math.min(100, limit + 10))
       };
       const name = query.name?.trim();
       const country = query.country?.trim();
+      const state = query.state?.trim();
       const tag = query.tag?.trim();
       if (name) params.name = name;
       if (country && /^[a-z]{2}$/i.test(country)) params.countrycode = country.toUpperCase();
       else if (country) params.country = country;
+      if (state) params.state = state;
       if (tag) params.tag = tag.toLowerCase();
-      const key = JSON.stringify([name?.toLowerCase(), country?.toLowerCase(), tag?.toLowerCase(), limit]);
+      const lookup = async () => playable(await get("/json/stations/search", params, timeoutMs)).slice(0, limit);
+      // A random pick is a new pick each time; a search is the same for a while.
+      const key = JSON.stringify([name?.toLowerCase(), country?.toLowerCase(), state?.toLowerCase(), tag?.toLowerCase(), limit]);
       try {
-        return await searches.remember(key, async () => playable(await get("/json/stations/search", params, timeoutMs)).slice(0, limit));
+        return await (query.random ? lookup() : searches.remember(key, lookup));
       } catch (error) {
         console.warn(`[Stations] Search failed: ${(error as Error)?.message ?? error}`);
         return [];
@@ -242,6 +258,20 @@ export function createRadioBrowser(deps: RadioBrowserDeps = {}): RadioBrowser {
           .map((t) => t as Record<string, unknown>)
           .map((t) => ({ name: String(t.name ?? "").trim(), stations: Number(t.stationcount) || 0 }))
           .filter((t) => t.name && t.name.length <= 100 && (!text || t.name.toLowerCase().includes(text)));
+      } catch {
+        return [];
+      }
+    },
+
+    async states(typed, countryCode, timeoutMs) {
+      const text = typed.trim().toLowerCase();
+      const code = countryCode?.trim().toUpperCase();
+      try {
+        // Every state of every country in one list (a few thousand), kept for a day like the others.
+        return (await list("/json/states", { hidebroken: "true", order: "stationcount", reverse: "true", limit: "100000" }, timeoutMs))
+          .map((s) => s as Record<string, unknown>)
+          .map((s) => ({ name: String(s.name ?? "").trim(), countryCode: String(s.countrycode ?? "").trim().toUpperCase(), stations: Number(s.stationcount) || 0 }))
+          .filter((s) => s.name && s.name.length <= 100 && (!code || s.countryCode === code) && (!text || s.name.toLowerCase().includes(text)));
       } catch {
         return [];
       }

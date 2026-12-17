@@ -1,11 +1,12 @@
 import axios from "axios";
 import { fetchChart, parseChartUrl } from "./charts";
 import { spotifyData, SPOTIFY_DATA_SITE } from "./spotifyData";
+import { isTidalHost, parseTidalArtistName, parseTidalEmbed, parseTidalTrackPage, parseTidalUrl, TIDAL_SHORT_HOST, tidalEmbedUrl } from "./tidal";
 
 const SPOTIFY_SITE_HOST = new URL(SPOTIFY_DATA_SITE).hostname;
 
 /**
- * Spotify, Apple Music and Deezer links → songs we can find on YouTube.
+ * Spotify, Apple Music, Deezer and Tidal links → songs we can find on YouTube.
  *
  * None of them hand out audio, so we read the real title/artist/duration and
  * cover art and play the matching YouTube upload (services/songMatch.ts picks
@@ -23,8 +24,15 @@ const SPOTIFY_SITE_HOST = new URL(SPOTIFY_DATA_SITE).hostname;
  *   from our Spotify data API (trustpilot repo, `/spotify-data`: Web API
  *   shape, every playlist song with its album cover, editorial playlists
  *   too, ~0.6 s per page of 100). The public embed page
- *   (open.spotify.com/embed/...) is the fallback, and the source for albums:
- *   name, artists, duration and cover, first 100 songs, no key needed.
+ *   (open.spotify.com/embed/...) is the fallback, and the source for albums
+ *   and artists: name, artists, duration and cover, first 100 songs, no key
+ *   needed.
+ * - Tidal: its public pages and embed player (services/tidal.ts).
+ *
+ * An artist link plays the artist's most played songs (ARTIST_TOP_SONGS):
+ * Spotify's from its embed page, Deezer's from its API, and Apple Music's
+ * and Tidal's, which publish no such list without a key, from Deezer's list
+ * for the artist of that name.
  */
 export interface BridgedSong {
   title: string;
@@ -38,7 +46,10 @@ export type BridgeResult =
   | { kind: "song"; song: BridgedSong; query: string }
   | { kind: "collection"; title: string; url: string; thumbnail: string | null; songs: BridgedSong[]; type?: "album" | "playlist" };
 
-export type BridgeService = "spotify" | "apple" | "deezer";
+export type BridgeService = "spotify" | "apple" | "deezer" | "tidal";
+
+/** Songs an artist link queues: the artist's most played. */
+export const ARTIST_TOP_SONGS = 10;
 
 const http = axios.create({ timeout: 8000, headers: { "User-Agent": "Mozilla/5.0 (BypassMusicBot)" } });
 
@@ -92,32 +103,32 @@ async function appleMusic(url: URL, limit: number): Promise<BridgeResult | null>
     if (!songs.length) return null;
     return { kind: "collection", title: album?.collectionName ?? "Apple Music album", url: url.toString(), thumbnail: appleArt(album?.artworkUrl100), songs, type: "album" };
   }
+
+  const artistId = url.pathname.includes("/artist/") ? url.pathname.split("/").pop() : null;
+  if (artistId && /^\d+$/.test(artistId)) {
+    const { data } = await http.get("https://itunes.apple.com/lookup", { params: { id: artistId, country } });
+    const name = data?.results?.[0]?.artistName;
+    return typeof name === "string" && name ? deezerArtistTopByName(name, url.toString(), limit) : null;
+  }
   return null; // playlists etc.: let the extractor try
 }
 
 async function deezer(url: URL, limit: number): Promise<BridgeResult | null> {
   // Short links (link.deezer.com / deezer.page.link) redirect to the real one.
   if (!url.hostname.endsWith("deezer.com") || url.hostname.startsWith("link.")) {
-    const res = await http.get(url.toString(), { maxRedirects: 5, validateStatus: () => true });
-    const finalUrl = res.request?.res?.responseUrl as string | undefined;
-    if (!finalUrl || finalUrl === url.toString()) return null;
-    return deezer(new URL(finalUrl), limit);
+    const target = await followShortLink(url);
+    return target ? deezer(target, limit) : null;
   }
 
-  const match = url.pathname.match(/\/(track|album|playlist)\/(\d+)/);
+  const match = url.pathname.match(/\/(track|album|playlist|artist)\/(\d+)/);
   if (!match) return null;
   const [, type, id] = match;
-  const toSong = (t: any): BridgedSong => ({
-    title: t.title,
-    artist: t.artist?.name ?? "",
-    durationSec: typeof t.duration === "number" ? t.duration : null,
-    thumbnail: t.album?.cover_big ?? t.album?.cover_medium ?? null
-  });
 
+  if (type === "artist") return deezerArtistTop(id, url.toString(), limit);
   if (type === "track") {
     const { data } = await http.get(`https://api.deezer.com/track/${id}`);
     if (!data?.title) return null;
-    const song = toSong(data);
+    const song = deezerSong(data);
     return { kind: "song", song, query: searchQueryFor(song) };
   }
 
@@ -131,7 +142,7 @@ async function deezer(url: URL, limit: number): Promise<BridgeResult | null> {
     tracks = tracks.concat(page.data?.data ?? []);
     next = page.data?.next;
   }
-  const songs = tracks.filter((t) => t?.title && t.readable !== false).slice(0, limit).map(toSong);
+  const songs = tracks.filter((t) => t?.title && t.readable !== false).slice(0, limit).map(deezerSong);
   if (!songs.length) return null;
   return {
     kind: "collection",
@@ -143,12 +154,58 @@ async function deezer(url: URL, limit: number): Promise<BridgeResult | null> {
   };
 }
 
+/** A Deezer API track object → song. */
+function deezerSong(t: any): BridgedSong {
+  return {
+    title: t.title,
+    artist: t.artist?.name ?? "",
+    durationSec: typeof t.duration === "number" ? t.duration : null,
+    thumbnail: t.album?.cover_big ?? t.album?.cover_medium ?? null
+  };
+}
 
-/** open.spotify.com/(intl-xx/)(track|album|playlist)/<id>; null for other paths. */
-export function parseSpotifyUrl(url: URL): { type: "track" | "album" | "playlist"; id: string } | null {
+/** A Deezer artist's most played songs (keyless: api.deezer.com/artist/<id>/top). */
+async function deezerArtistTop(id: string | number, url: string, limit: number): Promise<BridgeResult | null> {
+  const count = Math.max(1, Math.min(ARTIST_TOP_SONGS, limit));
+  const [{ data: artist }, { data: top }] = await Promise.all([
+    http.get(`https://api.deezer.com/artist/${id}`),
+    http.get(`https://api.deezer.com/artist/${id}/top`, { params: { limit: count } })
+  ]);
+  if (!artist?.name) return null;
+  const songs = ((top?.data ?? []) as any[]).filter((t) => t?.title && t.readable !== false).slice(0, count).map(deezerSong);
+  if (!songs.length) return null;
+  return { kind: "collection", title: artist.name, url, thumbnail: artist.picture_big ?? artist.picture_medium ?? null, songs, type: "playlist" };
+}
+
+/** An artist name compared across services: case, accents and punctuation aside. */
+export function artistKey(name: string): string {
+  return name
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^\p{L}\p{N}]+/gu, "");
+}
+
+/**
+ * The most played songs of the artist called `name`, from Deezer (for
+ * services whose artist pages list none without a key). Only an artist of
+ * that very name counts: another artist's songs would be worse than none.
+ */
+async function deezerArtistTopByName(name: string, url: string, limit: number): Promise<BridgeResult | null> {
+  const { data } = await http.get("https://api.deezer.com/search/artist", { params: { q: name, limit: 10 } });
+  const wanted = artistKey(name);
+  const artist = ((data?.data ?? []) as any[]).find((a) => artistKey(String(a?.name ?? "")) === wanted);
+  return artist?.id ? deezerArtistTop(artist.id, url, limit) : null;
+}
+
+type SpotifyType = "track" | "album" | "playlist" | "artist";
+
+/** open.spotify.com/(intl-xx/)(track|album|playlist|artist)/<id>; null for other paths. */
+export function parseSpotifyUrl(url: URL): { type: SpotifyType; id: string } | null {
   if (url.hostname !== "open.spotify.com") return null;
-  const match = url.pathname.match(/^\/(?:intl-[a-z-]+\/)?(?:embed\/)?(track|album|playlist)\/([A-Za-z0-9]{10,40})/i);
-  return match ? { type: match[1].toLowerCase() as "track" | "album" | "playlist", id: match[2] } : null;
+  const match = url.pathname.match(/^\/(?:intl-[a-z-]+\/)?(?:embed\/)?(track|album|playlist|artist)\/([A-Za-z0-9]{10,40})/i);
+  return match ? { type: match[1].toLowerCase() as SpotifyType, id: match[2] } : null;
 }
 
 /** Largest image of an embed entity (visualIdentity.image or coverArt.sources). */
@@ -173,7 +230,8 @@ export function parseSpotifyEmbed(html: string): any | null {
   }
 }
 
-export function spotifyEntityToBridge(entity: any, type: "track" | "album" | "playlist", url: string, limit: number): BridgeResult | null {
+/** An embed page's entity → songs; an artist's page lists their most played (ARTIST_TOP_SONGS). */
+export function spotifyEntityToBridge(entity: any, type: SpotifyType, url: string, limit: number): BridgeResult | null {
   if (!entity) return null;
   const cover = spotifyImage(entity);
   if (type === "track") {
@@ -190,7 +248,7 @@ export function spotifyEntityToBridge(entity: any, type: "track" | "album" | "pl
   }
   const songs: BridgedSong[] = (entity.trackList ?? [])
     .filter((t: any) => t?.title && t.isPlayable !== false)
-    .slice(0, limit)
+    .slice(0, type === "artist" ? Math.min(limit, ARTIST_TOP_SONGS) : limit)
     .map((t: any) => ({
       title: t.title,
       artist: t.subtitle ?? "",
@@ -199,7 +257,7 @@ export function spotifyEntityToBridge(entity: any, type: "track" | "album" | "pl
       thumbnail: type === "album" ? cover : null
     }));
   if (!songs.length) return null;
-  return { kind: "collection", title: entity.name ?? entity.title ?? "Spotify", url, thumbnail: cover, songs, type };
+  return { kind: "collection", title: entity.name ?? entity.title ?? "Spotify", url, thumbnail: cover, songs, type: type === "album" ? "album" : "playlist" };
 }
 
 const SPOTIFY_PAGE = 100;
@@ -221,7 +279,7 @@ export function spotifyApiTrackToSong(t: any): BridgedSong | null {
   };
 }
 
-async function spotifyFromDataApi(type: "track" | "album" | "playlist", id: string, url: string, limit: number): Promise<BridgeResult | null> {
+async function spotifyFromDataApi(type: SpotifyType, id: string, url: string, limit: number): Promise<BridgeResult | null> {
   if (type === "track") {
     const data = await spotifyData(`tracks/${id}`);
     const song = spotifyApiTrackToSong(data);
@@ -265,10 +323,8 @@ async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
   }
   // spotify.link short links redirect to open.spotify.com.
   if (url.hostname === "spotify.link") {
-    const res = await http.get(url.toString(), { maxRedirects: 5, validateStatus: () => true });
-    const finalUrl = res.request?.res?.responseUrl as string | undefined;
-    if (!finalUrl || finalUrl === url.toString()) return null;
-    return spotify(new URL(finalUrl), limit);
+    const target = await followShortLink(url);
+    return target ? spotify(target, limit) : null;
   }
   const parsed = parseSpotifyUrl(url);
   if (!parsed) return null;
@@ -283,6 +339,60 @@ async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
   return spotifyEntityToBridge(parseSpotifyEmbed(String(data)), parsed.type, canonical, limit);
 }
 
+/** Follow a short link (spotify.link, deezer.page.link, tidal.link) to where it points; null when it goes nowhere. */
+async function followShortLink(url: URL): Promise<URL | null> {
+  const res = await http.get(url.toString(), { maxRedirects: 5, validateStatus: () => true });
+  const finalUrl = res.request?.res?.responseUrl as string | undefined;
+  return finalUrl && finalUrl !== url.toString() ? new URL(finalUrl) : null;
+}
+
+async function tidal(url: URL, limit: number): Promise<BridgeResult | null> {
+  if (url.hostname.toLowerCase() === TIDAL_SHORT_HOST) {
+    const target = await followShortLink(url);
+    return target && parseTidalUrl(target) ? tidal(target, limit) : null;
+  }
+  const link = parseTidalUrl(url);
+  if (!link) return null;
+  const page = async (address: string): Promise<string> => String((await http.get(address, { responseType: "text" })).data);
+
+  if (link.type === "track") {
+    const song = parseTidalTrackPage(await page(link.url));
+    return song ? { kind: "song", song, query: searchQueryFor(song) } : null;
+  }
+  if (link.type === "artist") {
+    const name = parseTidalArtistName(await page(link.url));
+    return name ? deezerArtistTopByName(name, link.url, limit) : null;
+  }
+  const embed = tidalEmbedUrl(link);
+  // Mixes and videos: no public page lists them (see services/tidal.ts).
+  if (!embed) return null;
+  const collection = parseTidalEmbed(await page(embed));
+  if (!collection) return null;
+  return {
+    kind: "collection",
+    title: collection.title,
+    url: link.url,
+    thumbnail: collection.thumbnail,
+    songs: collection.songs.slice(0, limit),
+    type: link.type === "album" ? "album" : "playlist"
+  };
+}
+
+/**
+ * Why a link of a service we bridge cannot be played at all (before asking
+ * anyone): a Tidal mix or video, which no public page lists. Null otherwise.
+ */
+export function unplayableBridgeLink(query: string): "tidalMix" | null {
+  let url: URL;
+  try {
+    url = new URL(query);
+  } catch {
+    return null;
+  }
+  const link = parseTidalUrl(url);
+  return link && (link.type === "mix" || link.type === "video") ? "tidalMix" : null;
+}
+
 /** Which service a link belongs to, when we bridge it. */
 export function bridgeServiceOf(query: string): BridgeService | null {
   let host: string;
@@ -294,10 +404,11 @@ export function bridgeServiceOf(query: string): BridgeService | null {
   if (host === "open.spotify.com" || host === "spotify.link" || host === SPOTIFY_SITE_HOST) return "spotify";
   if (host === "music.apple.com" || host === "itunes.apple.com") return "apple";
   if (/(^|\.)deezer\.(com|page\.link)$/.test(host) || host === "deezer.page.link") return "deezer";
+  if (isTidalHost(host)) return "tidal";
   return null;
 }
 
-/** Bridge a Spotify / Apple Music / Deezer link; null for anything else (or on failure). */
+/** Bridge a Spotify / Apple Music / Deezer / Tidal link; null for anything else (or on failure). */
 export async function bridgeLink(query: string, limit = 100): Promise<BridgeResult | null> {
   let url: URL;
   try {
@@ -310,6 +421,7 @@ export async function bridgeLink(query: string, limit = 100): Promise<BridgeResu
     if (service === "spotify") return await spotify(url, limit);
     if (service === "apple") return await appleMusic(url, limit);
     if (service === "deezer") return await deezer(url, limit);
+    if (service === "tidal") return await tidal(url, limit);
   } catch (error) {
     console.warn(`[LinkBridge] ${url.hostname} lookup failed:`, (error as Error)?.message ?? error);
   }

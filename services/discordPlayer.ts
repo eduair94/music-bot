@@ -1,7 +1,7 @@
 import { AttachmentExtractor, SoundCloudExtractor, SpotifyExtractor } from "@discord-player/extractor";
-import { spawn } from "child_process";
-import { GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
-import { bridgeLink, BridgedSong, ytSearchUrl } from "./linkBridge";
+import { ytdlpJson } from "./ytdlpJson";
+import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
+import { bridgeLink, BridgedSong, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
@@ -25,9 +25,12 @@ import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream
 import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { findYouTubeVideo } from "./youtubeSearch";
-import { fitsLengthLimit, lengthRefusal, sourceSearchEngine } from "./sourceQueries";
+import { fitsLengthLimit, hasOwnExtractor, lengthRefusal, sourceSearchEngine, unknownLengthKind } from "./sourceQueries";
 import { StationExtractor } from "./stations/extractor";
 import { PodcastExtractor } from "./podcasts/extractor";
+import { SiteExtractor } from "./sites/extractor";
+import { classifySiteUrl, SITE_LABELS } from "./sites/sites";
+import { WebAudioExtractor } from "./webAudio/extractor";
 import { replayStationsLive } from "./stations/liveReplay";
 import { errorEvent, playedMs, trackEvent } from "./telemetry/events";
 import type { TrackEventType } from "../shared/types";
@@ -44,6 +47,31 @@ import type { TrackEventType } from "../shared/types";
  * YTDLP_BUFFER_MB.
  */
 const YTDLP_BUFFER_BYTES = Math.max(1, Number(process.env.YTDLP_BUFFER_MB) || 8) * 1024 * 1024;
+
+/**
+ * discord-player's attachment extractor, which looks up only files this bot
+ * wrote to its own disk (generated speech). For a web link it would fetch
+ * any address it is given, private ones included; those are looked up by
+ * WebAudioExtractor, which fetches public addresses only (utils/safeFetch.ts).
+ * It still streams the tracks built with a known audio address (the guess
+ * game's previews).
+ */
+class LocalFileExtractor extends AttachmentExtractor {
+  public static identifier = AttachmentExtractor.identifier;
+
+  public async handle(query: string, context: ExtractorSearchContext): Promise<ExtractorInfo> {
+    return context.type === QueryType.FILE ? super.handle(query, context) : this.createResponse();
+  }
+}
+
+/**
+ * The search engine for a query: one of Bypass's own extractors when it
+ * plays the query alone (stations, podcasts, yt-dlp sites, direct links:
+ * services/sourceQueries.ts), any extractor for other links, else `fallback`.
+ */
+function searchEngineFor(query: string, fallback: SearchQueryType): SearchQueryType {
+  return (sourceSearchEngine(query) as SearchQueryType | null) ?? (isHttpUrl(query) ? QueryType.AUTO : fallback);
+}
 
 /** One entry of a yt-dlp --flat-playlist listing. */
 export interface PlaylistEntry {
@@ -488,12 +516,12 @@ export class DiscordPlayerService {
       console.error("[DiscordPlayer] ⚠️ SpotifyExtractor registration failed:", error);
     }
 
-    // Register Attachment extractor for direct audio file URLs
+    // Files on this bot's own disk (generated speech); web links are WebAudioExtractor's (below).
     try {
-      await this.player.extractors.register(AttachmentExtractor, {});
-      console.log("[DiscordPlayer] ✅ AttachmentExtractor registered");
+      await this.player.extractors.register(LocalFileExtractor, {});
+      console.log("[DiscordPlayer] ✅ LocalFileExtractor registered");
     } catch (error) {
-      console.error("[DiscordPlayer] ⚠️ AttachmentExtractor registration failed:", error);
+      console.error("[DiscordPlayer] ⚠️ LocalFileExtractor registration failed:", error);
     }
 
     // Internet radio stations and podcast episodes (bypass-station: / bypass-podcast: queries,
@@ -504,6 +532,16 @@ export class DiscordPlayerService {
       console.log("[DiscordPlayer] ✅ Station and podcast extractors registered");
     } catch (error) {
       console.error("[DiscordPlayer] ⚠️ Station/podcast extractor registration failed:", error);
+    }
+
+    // Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds (yt-dlp, services/sites) and direct
+    // links to audio files, radio streams and M3U / PLS playlists (services/webAudio).
+    try {
+      await this.player.extractors.register(SiteExtractor, { highWaterMark: YTDLP_BUFFER_BYTES });
+      await this.player.extractors.register(WebAudioExtractor, { highWaterMark: YTDLP_BUFFER_BYTES });
+      console.log("[DiscordPlayer] ✅ Site and web audio extractors registered");
+    } catch (error) {
+      console.error("[DiscordPlayer] ⚠️ Site/web audio extractor registration failed:", error);
     }
 
     // Log all registered extractors for debugging
@@ -1023,11 +1061,13 @@ export class DiscordPlayerService {
 
     const normalized = normalizeYouTubeQuery(query);
     const requestedBy = options.requestedBy ?? null;
+    // A link one of our own extractors plays goes to it whatever the caller asked for.
+    const searchEngine = (sourceSearchEngine(normalized) as SearchQueryType | null) ?? options.searchEngine;
     let result: SearchResult | null = null;
     try {
       result = await this.player.search(normalized, {
         requestedBy: requestedBy ?? undefined,
-        ...(options.searchEngine ? { searchEngine: options.searchEngine } : {}),
+        ...(searchEngine ? { searchEngine } : {}),
       });
     } catch (error) {
       console.error("[DiscordPlayer] Search error:", error);
@@ -1069,64 +1109,25 @@ export class DiscordPlayerService {
    * streams every track we play and now self-updates on boot, so it is the
    * more durable source for the track list too.
    */
-  public listYouTubePlaylist(
+  public async listYouTubePlaylist(
     url: string,
     limit: number
   ): Promise<{ title: string; entries: PlaylistEntry[] } | null> {
-    return new Promise((resolve) => {
-      const args = [
-        "--flat-playlist",
-        "--dump-single-json",
-        "--no-warnings",
-        "--ignore-errors",
-        "--playlist-end", String(Math.max(1, limit)),
-        "--socket-timeout", "15",
-        "--force-ipv4",
-        "--geo-bypass",
-        "--js-runtimes", "node",
-        url,
-      ];
-
-      const proc = spawn("yt-dlp", args, { stdio: ["ignore", "pipe", "pipe"] });
-      let stdout = "";
-      let stderr = "";
-
-      proc.stdout.setEncoding("utf8");
-      proc.stdout.on("data", (chunk: string) => {
-        stdout += chunk;
-      });
-      proc.stderr.on("data", (chunk: Buffer) => {
-        stderr += chunk.toString();
-      });
-
-      proc.on("error", (err) => {
-        console.error("[DiscordPlayer] ❌ yt-dlp playlist spawn error:", err);
-        resolve(null);
-      });
-
-      proc.on("close", (code) => {
-        if (code !== 0) {
-          const line = stderr.split("\n").find((l) => l.includes("ERROR"))?.trim() || `exit code ${code}`;
-          console.error(`[DiscordPlayer] ❌ Playlist expansion failed: ${line}`);
-          return resolve(null);
-        }
-        try {
-          const json = JSON.parse(stdout);
-          const entries: PlaylistEntry[] = (json.entries || [])
-            .filter((entry: any) => entry && entry.id)
-            .map((entry: any) => ({
-              id: String(entry.id),
-              title: entry.title || "Unknown title",
-              duration: typeof entry.duration === "number" ? entry.duration : null,
-              uploader: entry.uploader || entry.channel || null,
-            }));
-          resolve({ title: json.title || "YouTube Playlist", entries });
-        } catch (error) {
-          console.error("[DiscordPlayer] ❌ Could not parse yt-dlp playlist JSON:", (error as Error).message);
-          resolve(null);
-        }
-      });
-    });
+    try {
+      const json = await ytdlpJson(url, { flat: true, limit });
+      const entries: PlaylistEntry[] = (json.entries || [])
+        .filter((entry: any) => entry && entry.id)
+        .map((entry: any) => ({
+          id: String(entry.id),
+          title: entry.title || "Unknown title",
+          duration: typeof entry.duration === "number" ? entry.duration : null,
+          uploader: entry.uploader || entry.channel || null,
+        }));
+      return { title: json.title || "YouTube Playlist", entries };
+    } catch (error) {
+      console.error(`[DiscordPlayer] ❌ Playlist expansion failed: ${(error as Error).message}`);
+      return null;
+    }
   }
 
   /**
@@ -1457,6 +1458,8 @@ export class DiscordPlayerService {
    */
   private async lookUp(query: string, bridgedSong: BridgedSong | null, searchEngine: SearchQueryType, requestedBy: User | null): Promise<SearchResult> {
     const player = this.player!;
+    const unplayable = bridgedSong ? null : unplayableBridgeLink(query);
+    if (unplayable) throw new PlayError("noResults", { query, reason: unplayable });
     let searchResult: SearchResult | null =
       bridgedSong
         ? new SearchResult(player, {
@@ -1498,21 +1501,38 @@ export class DiscordPlayerService {
     }
 
     if (!searchResult || searchResult.isEmpty()) {
-      throw new PlayError("noResults", { query });
+      throw new PlayError("noResults", { query, ...this.linkRefusal(query) });
     }
     return searchResult;
   }
 
   /**
+   * Why a link our own extractors read gave nothing (a Twitch channel that
+   * is offline, a web page that is no audio…), for the reply: `reason` and,
+   * for a yt-dlp site, `site` (its name). Empty when there is no reason.
+   */
+  private linkRefusal(query: string): Record<string, string> {
+    if (!hasOwnExtractor(query)) return {};
+    const extractors = this.player?.extractors;
+    const site = classifySiteUrl(query);
+    if (site) {
+      const reason = (extractors?.get(SiteExtractor.identifier) as SiteExtractor | undefined)?.refusalFor(query);
+      return reason ? { reason, site: SITE_LABELS[site.site] } : {};
+    }
+    const reason = (extractors?.get(WebAudioExtractor.identifier) as WebAudioExtractor | undefined)?.refusalFor(query);
+    return reason ? { reason } : {};
+  }
+
+  /**
    * The server's song rules on what a lookup found: songs over the length
-   * limit go (all of them: PlayError "tooLong", or "unknownLength" for episodes whose feed gives none), and a song already playing
+   * limit go (all of them: PlayError "tooLong", or "unknownLength" for episodes and recordings with none), and a song already playing
    * or queued in `duplicatesIn` is refused (PlayError "duplicate").
    */
   private songRules(tracks: Track[], rules: { maxDurationMs: number; duplicatesIn: GuildQueue | null }): Track[] {
     let allowed = tracks;
     if (rules.maxDurationMs > 0) {
       allowed = tracks.filter((t) => fitsLengthLimit(t, rules.maxDurationMs));
-      if (allowed.length === 0) throw new PlayError(lengthRefusal(tracks), { max: rules.maxDurationMs });
+      if (allowed.length === 0) throw new PlayError(lengthRefusal(tracks), { max: rules.maxDurationMs, kind: unknownLengthKind(tracks) });
     }
     const queue = rules.duplicatesIn;
     if (queue) {
@@ -1535,7 +1555,7 @@ export class DiscordPlayerService {
     const bridged = await bridgeLink(normalized, 1);
     const bridgedSong = bridged?.kind === "song" ? bridged.song : bridged?.kind === "collection" ? bridged.songs[0] ?? null : null;
     const requestedBy = options.requestedBy ?? null;
-    const result = await this.lookUp(normalized, bridgedSong, isHttpUrl(normalized) ? QueryType.AUTO : QueryType.YOUTUBE_SEARCH, requestedBy);
+    const result = await this.lookUp(normalized, bridgedSong, searchEngineFor(normalized, QueryType.YOUTUBE_SEARCH), requestedBy);
     const settings = await this.settingsFor(queue.guild.id);
     const [track] = this.songRules([result.tracks[0]], {
       maxDurationMs: options.ignoreDurationLimit ? 0 : (settings?.maxSongDuration ?? 0) * 1000,
@@ -1579,11 +1599,10 @@ export class DiscordPlayerService {
 
     // Listings ask for one entry more than fits: getting it tells that some were left out.
     const room = Math.max(1, playlistLimit);
-    // Spotify / Apple Music / Deezer: read real metadata and match on YouTube.
+    // Spotify / Apple Music / Deezer / Tidal: read real metadata and match on YouTube.
     const bridged = options.song ? { kind: "song" as const, song: options.song, query } : await bridgeLink(query, room + 1);
 
-    // Determine if query is a URL, a local audio file (e.g. generated TTS), or a search term
-    const isUrl = query.startsWith("http://") || query.startsWith("https://");
+    // A local audio file (e.g. generated TTS) goes to LocalFileExtractor.
     const isLocalFile = isLocalFileQuery(query, options);
 
     const settings = await this.settingsFor(guildId);
@@ -1657,9 +1676,8 @@ export class DiscordPlayerService {
       return this.playBridgedCollection(voiceChannel, bridged, playOptions, requestedBy, maxDurationMs, room, place);
     }
 
-    // A station or episode only ever goes to its own extractor: never searched for on YouTube.
-    const sourceEngine = sourceSearchEngine(query) as SearchQueryType | null;
-    const searchEngine = isUrl ? QueryType.AUTO : isLocalFile ? QueryType.FILE : sourceEngine ?? options.searchEngine ?? QueryType.YOUTUBE_SEARCH;
+    // A station, an episode, a yt-dlp site's page or a direct link only ever goes to its own extractor: never searched for on YouTube.
+    const searchEngine = isLocalFile ? QueryType.FILE : searchEngineFor(query, options.searchEngine ?? QueryType.YOUTUBE_SEARCH);
     const searchResult = await this.lookUp(query, bridged?.kind === "song" ? bridged.song : null, searchEngine, requestedBy);
     const playlist = searchResult.playlist ?? null;
     let tracks = this.songRules(playlist ? [...searchResult.tracks] : [searchResult.tracks[0]], {

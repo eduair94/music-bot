@@ -22,7 +22,8 @@ describe("Spotify links", () => {
     expect(parseSpotifyUrl(new URL("https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC?si=x"))).toEqual({ type: "track", id: "4uLU6hMCjMI75M1A2tKUQC" });
     expect(parseSpotifyUrl(new URL("https://open.spotify.com/intl-es/album/4aawyAB9vmqN3uQ7FjRGTy"))).toEqual({ type: "album", id: "4aawyAB9vmqN3uQ7FjRGTy" });
     expect(parseSpotifyUrl(new URL("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"))).toEqual({ type: "playlist", id: "37i9dQZF1DXcBWIGoYBM5M" });
-    expect(parseSpotifyUrl(new URL("https://open.spotify.com/artist/0gxyHStUsqpMadRV0Di1Qt"))).toBeNull();
+    expect(parseSpotifyUrl(new URL("https://open.spotify.com/artist/0gxyHStUsqpMadRV0Di1Qt"))).toEqual({ type: "artist", id: "0gxyHStUsqpMadRV0Di1Qt" });
+    expect(parseSpotifyUrl(new URL("https://open.spotify.com/show/0gxyHStUsqpMadRV0Di1Qt"))).toBeNull();
   });
 
   it("knows which service a link belongs to", () => {

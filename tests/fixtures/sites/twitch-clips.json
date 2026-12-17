@@ -1,0 +1,24 @@
+{
+  "_type": "playlist",
+  "id": "monstercat",
+  "title": "monstercat - Clips Top All",
+  "webpage_url": "https://www.twitch.tv/monstercat/clips?range=all",
+  "entries": [
+    {
+      "_type": "url_transparent",
+      "id": "3750693310",
+      "title": "We did it Reddit!",
+      "duration": 22,
+      "thumbnail": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/622d7a7d-f360-4a3e-93e5-dbd5579943ae/landscape/thumb/thumb-0000000000-1280x720.jpg",
+      "url": "https://www.twitch.tv/monstercat/clip/SassyObliquePandaChefFrank"
+    },
+    {
+      "_type": "url_transparent",
+      "id": "1205186153",
+      "title": "when muzzy b2b going quantum drops the crab rave",
+      "duration": 35,
+      "thumbnail": "https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/06e966fb-4aa6-4754-963a-94fb5db92394/landscape/thumb/thumb-0000000000-1920x1080.jpg",
+      "url": "https://www.twitch.tv/monstercat/clip/MushyElegantAsparagusDendiFace"
+    }
+  ]
+}

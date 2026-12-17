@@ -66,7 +66,7 @@
       "playnext": "Play a track next, or start playback if nothing is on",
       "playnow": "Play a track right away, skipping the current one",
       "radio": "Start an endless station from one song",
-      "station": "Play an internet radio station live, found by name, country or genre",
+      "station": "Play an internet radio station live, found by name, country, state or genre, or at random",
       "podcast": "Play a podcast's latest episode or pick one, and queue the episodes after it",
       "charts": "Play today’s Spotify Top 50 (up to 100) or Viral 50 of any of 72 countries, or Global",
       "aiPlaylist": "AI DJ: describe a mood or occasion and get a playlist that starts playing",
@@ -482,21 +482,23 @@
     },
     "station": {
       "title": "/station command: play live internet radio stations in Discord",
-      "description": "Play a live internet radio station in your Discord voice channel with /station: search thousands of stations by name, country or genre.",
-      "summary": "Play a live internet radio station, found by name, country or genre.",
+      "description": "Play a live internet radio station in your Discord voice channel with /station: search thousands of stations by name, country, state or genre.",
+      "summary": "Play a live internet radio station, found by name, country, state or genre, or one at random.",
       "intro": {
         "0": "`/station` plays an internet radio station live in your voice channel. The stations come from radio-browser.info, a free community directory with stations from almost every country. Start typing a name and pick a station from the list: the most listened ones come first, each with its country, genre and bitrate. Or press Enter on the words you typed and Bypass plays the most listened station that matches them.",
-        "1": "Set `country` or `genre` to narrow the list, for example jazz stations from France. While a station plays, the player card shows the song the station says is on air and updates when it changes. A station is live: it has no length and plays until you skip or stop it, and a seek or an effect change picks it up at the live moment instead of replaying."
+        "1": "Set `country`, `state` or `genre` to narrow the list, for example jazz stations from France or stations from Texas. Leave `name` empty and Bypass plays a random station, within the filters you set. While a station plays, the player card shows the song the station says is on air and updates when it changes. A station is live: it has no length and plays until you skip or stop it, and a seek or an effect change picks it up at the live moment instead of replaying."
       },
       "options": {
         "name": "The station to play. Pick one from the list, or type words to search for.",
         "country": "Only stations from this country. The list shows how many stations each country has.",
-        "genre": "Only stations of this genre, such as jazz, rock or news. The list shows how many stations each genre has."
+        "genre": "Only stations of this genre, such as jazz, rock or news. The list shows how many stations each genre has.",
+        "state": "Only stations from this state or region, such as Texas or Bayern (some stations list their city here). The list shows the states of the country you picked."
       },
       "examples": {
         "0": "Plays the most listened station whose name matches, or exactly the one you picked from the list.",
         "1": "Looks for that name among French jazz stations only, and plays the most listened match.",
-        "2": "Plays the station live. If a song is already playing, the station waits in the queue like any song."
+        "2": "Plays the station live. If a song is already playing, the station waits in the queue like any song.",
+        "3": "No name: plays a random country music station from Texas. Run it again for another one."
       },
       "permissions": {
         "0": "It follows the server’s \"Add songs\" rule (everyone by default), like `/play`.",

@@ -131,6 +131,18 @@ describe("/station", () => {
     expect(play.mock.calls[0][1]).toBe("bypass-station:name=jazz+fm&country=UY&tag=jazz");
   });
 
+  it("plays a random station when no name is given, within the country, state and genre set", async () => {
+    await stationCommand.execute(slash({ country: "US", state: "Texas", genre: "country" }));
+
+    expect(play.mock.calls[0][1]).toBe("bypass-station:country=US&state=Texas&tag=country&random=1");
+  });
+
+  it("plays a random station of anywhere for a bare /station", async () => {
+    await stationCommand.execute(slash({}));
+
+    expect(play.mock.calls[0][1]).toBe("bypass-station:random=1");
+  });
+
   it("confirms a station as live, not as a song of 0:00", async () => {
     const interaction = slash({ name: `bypass-station:id=${UUID}` });
 
@@ -199,6 +211,27 @@ describe("/station autocomplete", () => {
     await answered;
 
     expect(choicesOf(interaction)).toEqual([{ name: '🔍 Search for "radio paradise"', value: "radio paradise" }]);
+  });
+
+  it("offers the states of the country picked, named with their country", async () => {
+    const states = vi.spyOn(radioBrowser, "states").mockResolvedValue([{ name: "Texas", countryCode: "US", stations: 310 }]);
+    const byCode = typing("state", "tex", { country: "US" });
+    const byName = typing("state", "tex", { country: "United States" });
+
+    await stationCommand.autocomplete(byCode);
+    await stationCommand.autocomplete(byName);
+
+    expect(states).toHaveBeenNthCalledWith(1, "tex", "US");
+    // A country typed by name is no code the state list can be narrowed by.
+    expect(states).toHaveBeenNthCalledWith(2, "tex", undefined);
+    expect(choicesOf(byCode)).toEqual([{ name: "Texas (US) · 310 stations", value: "Texas" }]);
+  });
+
+  it("lists stations within the state picked", async () => {
+    const search = vi.spyOn(radioBrowser, "search").mockResolvedValue([]);
+    await stationCommand.autocomplete(typing("name", "", { country: "US", state: "Texas" }));
+
+    expect(search).toHaveBeenCalledWith({ name: undefined, country: "US", state: "Texas", tag: undefined }, 24);
   });
 
   it("offers countries by code and genres by name, with their station counts", async () => {

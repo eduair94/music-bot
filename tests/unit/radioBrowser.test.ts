@@ -137,4 +137,33 @@ describe("the radio-browser client", () => {
     expect(await api.countries("de")).toEqual([{ name: "Germany", code: "DE", stations: 6754 }]);
     expect((await api.tags("jazz")).map((t) => t.name)).toEqual(["jazz", "smooth jazz"]);
   });
+
+  it("lists states from one cached list, of the country picked, filtered by what is typed", async () => {
+    const fetch = fakeFetch(() =>
+      json([
+        { name: "California", countrycode: "US", stationcount: 900 },
+        { name: "Texas", countrycode: "US", stationcount: 600 },
+        { name: "Texas", countrycode: "MX", stationcount: 2 },
+        { name: "Bayern", countrycode: "DE", stationcount: 700 }
+      ])
+    );
+    const api = createRadioBrowser({ fetch });
+    expect(await api.states("tex", "us")).toEqual([{ name: "Texas", countryCode: "US", stations: 600 }]);
+    expect((await api.states("tex")).map((s) => s.countryCode)).toEqual(["US", "MX"]);
+    expect((await api.states("", "DE")).map((s) => s.name)).toEqual(["Bayern"]);
+    expect(fetch.mock.calls.filter(([u]) => String(u).includes("/json/states"))).toHaveLength(1);
+  });
+
+  it("searches within a state, and picks at random afresh each time instead of the most listened", async () => {
+    const fetch = fakeFetch(() => json(search));
+    const api = createRadioBrowser({ fetch });
+    await api.search({ country: "US", state: "Texas", random: true }, 1);
+    await api.search({ country: "US", state: "Texas", random: true }, 1);
+    const calls = fetch.mock.calls.filter(([u]) => String(u).includes("/stations/search"));
+    expect(calls).toHaveLength(2);
+    const url = new URL(String(calls[0][0]));
+    expect(url.searchParams.get("state")).toBe("Texas");
+    expect(url.searchParams.get("order")).toBe("random");
+    expect(url.searchParams.has("reverse")).toBe(false);
+  });
 });

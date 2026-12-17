@@ -164,13 +164,14 @@ const shapes: DocShape[] = [
   {
     slug: "station",
     command: "/station",
-    usage: "/station name:<station> [country:<country>] [genre:<genre>]",
+    usage: "/station [name:<station>] [country:<country>] [genre:<genre>] [state:<state>]",
     options: [
-      { name: "name", type: "text", required: true, autocomplete: true },
+      { name: "name", type: "text", required: false, autocomplete: true },
       { name: "country", type: "text", required: false, autocomplete: true },
       { name: "genre", type: "text", required: false, autocomplete: true },
+      { name: "state", type: "text", required: false, autocomplete: true },
     ],
-    examples: ["/station name:BBC Radio 1", "/station name:FIP country:France genre:jazz", "/station name:Lofi Girl"],
+    examples: ["/station name:BBC Radio 1", "/station name:FIP country:France genre:jazz", "/station name:Lofi Girl", "/station country:US state:Texas genre:country"],
     related: ["radio", "play", "247", "queue"],
   },
   {

@@ -14,7 +14,7 @@
 import { INVITE_PERMISSIONS } from "../shared/links";
 
 const DESCRIPTION = [
-  "Hi-fi music for your server. /play from YouTube, Spotify, SoundCloud, Apple Music or Deezer with live search, " +
+  "Hi-fi music for your server. /play from YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp or Twitch with " +
     "a button player, autoplay radio, lyrics, effects (bass boost, nightcore, 8D) and 24/7 mode. " +
     "New: /charts plays today's Spotify Top 50 of 72 countries, /songinfo shows plays, BPM and credits. " +
     "Speaks 28 languages.",

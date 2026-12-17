@@ -578,7 +578,7 @@ async function main() {
     .setAccentColor(accent)
     .addTextDisplayComponents((t) =>
       t.setContent(
-        `# ${logo} Welcome to Bypass\nBypass is a hi-fi music bot for Discord. It plays YouTube, Spotify, SoundCloud, Apple Music and Deezer, with a button player that never times out, autoplay radio, lyrics, effects and 28 languages.`
+        `# ${logo} Welcome to Bypass\nBypass is a hi-fi music bot for Discord. It plays YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud and internet radio, with a button player that never times out, autoplay radio, lyrics, effects and 28 languages.`
       )
     )
     .addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small))
@@ -702,8 +702,11 @@ async function main() {
           "**Change the language**",
           "Bypass follows each member's Discord language. Admins can force one with `/language`.",
           "",
-          "**Spotify / Apple Music / Deezer links**",
-          "Paste them in `/play`. Bypass finds each song on YouTube and plays it; playlists and albums work too.",
+          "**Spotify / Apple Music / Deezer / Tidal links**",
+          "Paste them in `/play`. Bypass finds each song on YouTube and plays it; playlists, albums and artists (their top songs) work too.",
+          "",
+          "**Bandcamp, Vimeo, Twitch, Mixcloud and direct links**",
+          "Paste them in `/play` too: Bandcamp tracks and albums, Twitch live channels, videos and clips, Mixcloud mixes, and links to audio files, radio streams or M3U / PLS playlists.",
           "",
           "**Lyrics**",
           "Press 🎤 on the player, or `/lyrics` (also works in DMs if you install Bypass to your account).",

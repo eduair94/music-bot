@@ -1,5 +1,10 @@
+import { isDirectLink } from "./musicServices";
+import { classifySiteUrl, SITE_EXTRACTOR_ID, SITE_QUERY_TYPE } from "./sites/sites";
+import { WEB_AUDIO_EXTRACTOR_ID, WEB_AUDIO_QUERY_TYPE } from "./webAudio/links";
+
 /**
- * The play queries of internet radio stations and podcast episodes.
+ * The play queries of internet radio stations and podcast episodes, and the
+ * links that, like them, only one of Bypass's own extractors plays.
  *
  * A station or an episode is asked for like any song: a string handed to the
  * play pipeline (utils/playFlow.ts), which a fleet instance, the history, a
@@ -8,12 +13,19 @@
  * extractor.ts, services/podcasts/extractor.ts), so nothing else searches for it.
  *
  *   bypass-station:id=<radio-browser station uuid>
- *   bypass-station:name=<words>[&country=<code or name>][&tag=<genre>]
+ *   bypass-station:name=<words>[&country=<code or name>][&state=<region>][&tag=<genre>]
+ *   bypass-station:random=1[&country=…][&state=…][&tag=…]   (a random station)
  *   bypass-podcast:show=<iTunes collection id or words>[&episode=<key or words>][&more=<n>]
  *
  * The prefixes are no discord-player protocols (it routes `^\w+:` queries to
  * the extractor that claims the word, so "station: wanna get away" typed into
  * /play would never reach YouTube) and no song text starts with them.
+ *
+ * Links go the same way: a Bandcamp, Vimeo, Twitch, Mixcloud or Newgrounds
+ * page to services/sites/extractor.ts, and a direct link (any server that is
+ * no music service: an audio file, a radio stream, an M3U / PLS playlist) to
+ * services/webAudio/extractor.ts. `sourceSearchEngine` / `sourceQueryTypeOf`
+ * tell the player, a saved collection and a resumed session which.
  *
  * Pure: no player, no network.
  */
@@ -46,8 +58,12 @@ export interface StationQuery {
   name?: string;
   /** Only stations of this country (ISO code or English name). */
   country?: string;
+  /** Only stations of this state or region (as the directory names it). */
+  state?: string;
   /** Only stations with this tag (genre). */
   tag?: string;
+  /** Any matching station at random instead of the most listened (with or without words). */
+  random?: boolean;
 }
 
 export interface PodcastQuery {
@@ -84,7 +100,13 @@ export function isRadioBrowserId(value: string | null | undefined): boolean {
 export function stationQuery(query: StationQuery): string {
   const id = clean(query.id) ?? (isRadioBrowserId(query.name) ? clean(query.name) : undefined);
   if (id) return encode(STATION_PROTOCOL, { id: id.toLowerCase() });
-  return encode(STATION_PROTOCOL, { name: clean(query.name), country: clean(query.country), tag: clean(query.tag) });
+  return encode(STATION_PROTOCOL, {
+    name: clean(query.name),
+    country: clean(query.country),
+    state: clean(query.state),
+    tag: clean(query.tag),
+    random: query.random ? 1 : undefined
+  });
 }
 
 /** What a station query asks for, or null when it names nothing. Takes it with or without its prefix. */
@@ -92,8 +114,14 @@ export function parseStationQuery(text: string): StationQuery | null {
   const params = new URLSearchParams(body(text, STATION_PROTOCOL));
   const id = clean(params.get("id"));
   if (id) return isRadioBrowserId(id) ? { id: id.toLowerCase() } : null;
-  const query: StationQuery = { name: clean(params.get("name")), country: clean(params.get("country")), tag: clean(params.get("tag")) };
-  return query.name || query.country || query.tag ? query : null;
+  const query: StationQuery = {
+    name: clean(params.get("name")),
+    country: clean(params.get("country")),
+    state: clean(params.get("state")),
+    tag: clean(params.get("tag")),
+    ...(params.get("random") === "1" ? { random: true } : {})
+  };
+  return query.name || query.country || query.state || query.tag || query.random ? query : null;
 }
 
 /** The play query for a podcast episode (the latest one when `episode` is left out). */
@@ -111,7 +139,7 @@ export function parsePodcastQuery(text: string): PodcastQuery | null {
   return { show, episode: clean(params.get("episode")), ...(more ? { more } : {}) };
 }
 
-const STATION_QUERY = new RegExp(`^${STATION_PROTOCOL}:(id|name|country|tag)=`, "i");
+const STATION_QUERY = new RegExp(`^${STATION_PROTOCOL}:(id|name|country|state|tag|random)=`, "i");
 const PODCAST_QUERY = new RegExp(`^${PODCAST_PROTOCOL}:show=`, "i");
 
 /**
@@ -125,24 +153,52 @@ export function sourceProtocolOf(text: string | null | undefined): typeof STATIO
   return null;
 }
 
-/**
- * The discord-player search engine for a station or podcast query: its own
- * extractor and nothing else. Null for anything else.
- */
-export function sourceSearchEngine(text: string | null | undefined): `ext:${string}` | null {
-  const protocol = sourceProtocolOf(text);
-  return protocol === STATION_PROTOCOL ? `ext:${STATION_EXTRACTOR_ID}` : protocol === PODCAST_PROTOCOL ? `ext:${PODCAST_EXTRACTOR_ID}` : null;
-}
-
-/** The query type of the track a station or podcast query plays (what streams it), or null for anything else. */
-export function sourceQueryTypeOf(text: string | null | undefined): typeof STATION_QUERY_TYPE | typeof PODCAST_QUERY_TYPE | null {
-  const protocol = sourceProtocolOf(text);
-  return protocol === STATION_PROTOCOL ? STATION_QUERY_TYPE : protocol === PODCAST_PROTOCOL ? PODCAST_QUERY_TYPE : null;
-}
-
 /** Whether `text` is a station or podcast query (a member may type one into /play too). */
 export function isSourceQuery(text: string | null | undefined): boolean {
   return sourceProtocolOf(text) !== null;
+}
+
+/** Each own extractor and the query type of the tracks it builds (what streams them). */
+const OWN_QUERY_TYPES: Record<string, string> = {
+  [STATION_EXTRACTOR_ID]: STATION_QUERY_TYPE,
+  [PODCAST_EXTRACTOR_ID]: PODCAST_QUERY_TYPE,
+  [SITE_EXTRACTOR_ID]: SITE_QUERY_TYPE,
+  [WEB_AUDIO_EXTRACTOR_ID]: WEB_AUDIO_QUERY_TYPE
+};
+
+/**
+ * The one extractor of Bypass's own that plays `text`: a station or podcast
+ * query, a page of a yt-dlp site, or a direct link. Null for searches and
+ * for the links of YouTube, SoundCloud and the services matched on YouTube.
+ */
+export function ownExtractorOf(text: string | null | undefined): string | null {
+  const protocol = sourceProtocolOf(text);
+  if (protocol === STATION_PROTOCOL) return STATION_EXTRACTOR_ID;
+  if (protocol === PODCAST_PROTOCOL) return PODCAST_EXTRACTOR_ID;
+  if (classifySiteUrl(text)) return SITE_EXTRACTOR_ID;
+  if (isDirectLink(text)) return WEB_AUDIO_EXTRACTOR_ID;
+  return null;
+}
+
+/** Whether `text` is played by one of Bypass's own extractors (and so kept as it is, never searched for). */
+export function hasOwnExtractor(text: string | null | undefined): boolean {
+  return ownExtractorOf(text) !== null;
+}
+
+/**
+ * The discord-player search engine for a query one of Bypass's own
+ * extractors plays (`ownExtractorOf`): that extractor and nothing else.
+ * Null for anything else.
+ */
+export function sourceSearchEngine(text: string | null | undefined): `ext:${string}` | null {
+  const id = ownExtractorOf(text);
+  return id ? `ext:${id}` : null;
+}
+
+/** The query type of the track such a query plays (what streams it), or null for anything else. */
+export function sourceQueryTypeOf(text: string | null | undefined): string | null {
+  const id = ownExtractorOf(text);
+  return id ? OWN_QUERY_TYPES[id] : null;
 }
 
 type TrackLike = { url?: string | null } | null | undefined;
@@ -161,17 +217,31 @@ type TimedTrack = { url?: string | null; durationMS?: number | null } | null | u
 
 /**
  * Audio with no end (a station, a live stream): a track with no length,
- * unless it is a podcast episode whose feed just did not give one (that is a
- * file of unknown length, not live).
+ * unless its length is just unknown: a podcast episode whose feed did not
+ * give one, or a recording of a yt-dlp site not described yet (a Bandcamp
+ * album's songs are listed without lengths). A site link is live only when
+ * it is a live channel.
  */
 export function isLiveTrack(track: TimedTrack): boolean {
-  return !track?.durationMS && !isPodcastTrack(track);
+  if (track?.durationMS || isPodcastTrack(track)) return false;
+  const site = classifySiteUrl(track?.url);
+  return site ? site.kind === "live" : true;
+}
+
+/**
+ * A live stream one of Bypass's own extractors plays (a station, a live
+ * Twitch channel, a radio stream link): no end, nothing to seek to, no song
+ * to find related music for. A YouTube live video is not counted: YouTube
+ * keeps its own seek and autoplay.
+ */
+export function isLiveStream(track: TimedTrack): boolean {
+  return isLiveTrack(track) && hasOwnExtractor(track?.url);
 }
 
 /**
  * Whether a track fits a server's song length limit (`maxMs`, 0: none). Live
- * audio does (it is not a song); an episode of unknown length does not, as it
- * could run for hours.
+ * audio does (it is not a song); an episode or recording of unknown length
+ * does not, as it could run for hours.
  */
 export function fitsLengthLimit(track: TimedTrack, maxMs: number): boolean {
   if (!maxMs) return true;
@@ -179,7 +249,12 @@ export function fitsLengthLimit(track: TimedTrack, maxMs: number): boolean {
   return track.durationMS <= maxMs;
 }
 
-/** Why none of `tracks` fit a length limit: episodes of unknown length are not "too long", their length is unknown. */
+/** What tracks of unknown length are, for the refusal's wording: podcast episodes, else recordings. */
+export function unknownLengthKind(tracks: TimedTrack[]): "episode" | "recording" {
+  return tracks.every((track) => !track?.durationMS && isPodcastTrack(track)) ? "episode" : "recording";
+}
+
+/** Why none of `tracks` fit a length limit: episodes and recordings of unknown length are not "too long", their length is unknown. */
 export function lengthRefusal(tracks: TimedTrack[]): "tooLong" | "unknownLength" {
   return tracks.length > 0 && tracks.every((track) => !track?.durationMS && !isLiveTrack(track)) ? "unknownLength" : "tooLong";
 }

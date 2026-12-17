@@ -1,7 +1,8 @@
 import { createFFmpegStream } from "discord-player";
 import { EventEmitter } from "events";
 import ffmpegPath from "ffmpeg-static";
-import { existsSync } from "fs";
+import { existsSync, writeFileSync } from "fs";
+import { isAbsolute } from "path";
 import { PassThrough, Writable } from "stream";
 import { describe, expect, it, vi } from "vitest";
 import { FAST_PLAYER_CLIENTS, fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "../../services/ytdlpStream";
@@ -14,8 +15,11 @@ function fakeProc() {
   proc.stdout = new PassThrough();
   proc.stderr = new PassThrough();
   proc.killed = false;
+  // Like a real process: killed, it closes (and its run's temp directory goes).
   proc.kill = () => {
+    if (proc.killed) return;
     proc.killed = true;
+    setImmediate(() => proc.emit("close", null));
   };
   return proc;
 }
@@ -73,6 +77,8 @@ describe("ytdlp attempts", () => {
     expect(fast).toContain("youtube:player_client=default,-tv_samsung");
     expect(plain).not.toContain("--extractor-args");
     expect(fast).toContain("--cookies");
+    // yt-dlp runs in a temp directory of its own: the cookie file is named by its full path.
+    expect(isAbsolute(fast[fast.indexOf("--cookies") + 1])).toBe(true);
     expect(fast.at(-1)).toBe(URL);
   });
 
@@ -92,6 +98,22 @@ describe("openYtDlpStream", () => {
     finish(procs[0], 0);
     expect(await result).toEqual({ data: "audio", error: null });
     expect(calls).toHaveLength(1);
+  });
+
+  // HLS downloads leave "--Frag<n>" files in yt-dlp's working directory when killed mid-song.
+  it("runs each yt-dlp in a directory of its own, removed when it ends", async () => {
+    const { procs, spawn } = setup();
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);
+    const result = collect(out);
+    const cwd = ((spawn as unknown as { mock: { calls: [string, string[], { cwd: string }][] } }).mock.calls[0][2]).cwd;
+    expect(cwd).toContain("bypass-ytdlp-");
+    expect(existsSync(cwd)).toBe(true);
+    writeFileSync(`${cwd}/--Frag1`, "fragment");
+    procs[0].stdout.write("audio");
+    finish(procs[0], 0);
+    await result;
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(existsSync(cwd)).toBe(false);
   });
 
   it("falls back to the defaults when the fast clients fail before any audio", async () => {

@@ -1,0 +1,24 @@
+{
+  "_type": "playlist",
+  "id": "dholbach_uploads",
+  "title": "dholbach (uploads)",
+  "webpage_url": "https://www.mixcloud.com/dholbach/uploads/",
+  "description": "As a DJ I was socialised with techno music in my early days and moved on, almost exclusively to Drum'n'Bass music. I lov",
+  "entries": [
+    {
+      "_type": "url",
+      "id": "dholbach_the-real-bellydance-2026-xxl-dj-session-mit-root-olivenbaum",
+      "url": "https://www.mixcloud.com/dholbach/the-real-bellydance-2026-xxl-dj-session-mit-root-olivenbaum/"
+    },
+    {
+      "_type": "url",
+      "id": "dholbach_something-like-something-like-bellydance-2026-fragments-of-the-rest-of-the-night",
+      "url": "https://www.mixcloud.com/dholbach/something-like-something-like-bellydance-2026-fragments-of-the-rest-of-the-night/"
+    },
+    {
+      "_type": "url",
+      "id": "dholbach_something-like-something-like-bellydance-2026-aftershow",
+      "url": "https://www.mixcloud.com/dholbach/something-like-something-like-bellydance-2026-aftershow/"
+    }
+  ]
+}
