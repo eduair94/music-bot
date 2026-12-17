@@ -67,6 +67,15 @@ export function getRedisSubscriber(): Redis {
     subscriberInstance = new Redis(redisUrl, {
       maxRetriesPerRequest: 3,
       lazyConnect: true,
+      // This connection only ever (un)subscribes. With the ready check on, a SUBSCRIBE
+      // sent while ioredis is still setting the connection up (a second listener starting
+      // just after the first, as the games module does on the primary bot) puts it in
+      // subscriber mode before the check's INFO; the check fails and ioredis drops the
+      // connection with every listener on it (settings sync and /game results, 2026-12-17).
+      enableReadyCheck: false,
+    });
+    subscriberInstance.on("error", (err) => {
+      console.error("[Redis] Subscriber error:", err.message);
     });
   }
   return subscriberInstance;
