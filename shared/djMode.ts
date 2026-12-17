@@ -107,6 +107,37 @@ export function removeDjRole(config: PermissionConfig, roleId: string): DjChange
 }
 
 /**
+ * The ways through DJ-only mode a server switches (/dj options, or the
+ * dashboard's permission options). A field left out stays as it is.
+ */
+export interface DjExemptions {
+  /** The song's requester may skip or remove it. */
+  requesterCanSkipOwn?: boolean;
+  /** A member alone with the bot counts as a DJ. */
+  aloneIsDj?: boolean;
+  /** Members who are not DJs vote to skip. */
+  voteSkip?: boolean;
+  /** Share of the listeners a vote-skip needs, 1-100. */
+  votePercentage?: number;
+}
+
+export function setDjExemptions(config: PermissionConfig, change: DjExemptions): DjChange {
+  const next = copyOf(config);
+  const options = next.options;
+  if (change.requesterCanSkipOwn !== undefined) options.requesterCanSkipOwn = change.requesterCanSkipOwn;
+  if (change.aloneIsDj !== undefined) options.aloneIsDj = change.aloneIsDj;
+  if (change.voteSkip !== undefined) options.voteSkip.enabled = change.voteSkip;
+  if (change.votePercentage !== undefined) options.voteSkip.percentage = Math.min(100, Math.max(1, Math.round(change.votePercentage)));
+  const before = config.options;
+  const same =
+    options.requesterCanSkipOwn === before.requesterCanSkipOwn &&
+    options.aloneIsDj === before.aloneIsDj &&
+    options.voteSkip.enabled === before.voteSkip.enabled &&
+    options.voteSkip.percentage === before.voteSkip.percentage;
+  return same ? { ok: false, reason: "already" } : { ok: true, config: next };
+}
+
+/**
  * The rules with `group` limited to DJs, to ask "is this member a DJ for
  * that control?" whatever the server's own mode for it is.
  */

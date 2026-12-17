@@ -4494,7 +4494,6 @@
     "wayVote": "memberikan suara untuk melewati ({percentage}% pendengar)",
     "youAreDj": "Kamu bisa mengontrol musik di sini.",
     "youAreNotDj": "Kamu bukan DJ di sini.",
-    "howTo": "Admin server: {mode} untuk mengaktifkan atau menonaktifkan mode khusus DJ, {give} untuk menjadikan seseorang sebagai DJ.",
     "modeOn": "Mode khusus DJ **aktif**: melewati, menghentikan, edit antrean, volume, seek, loop, acak, dan efek sekarang membutuhkan DJ. Menambah lagu tetap terbuka.",
     "modeOff": "Mode khusus DJ **nonaktif**: semua orang bisa mengontrol musik.",
     "noDjsYet": "Belum ada DJ. Gunakan {give} atau {role}; sementara itu admin server dianggap sebagai DJ.",
@@ -4508,6 +4507,15 @@
     "notBots": "Bot tidak bisa menjadi DJ.",
     "saveFailed": "Perubahan tidak bisa disimpan. Silakan coba lagi sebentar lagi.",
     "logModeOn": "mengaktifkan mode khusus DJ",
-    "logModeOff": "menonaktifkan mode khusus DJ"
+    "logModeOff": "menonaktifkan mode khusus DJ",
+    "options": {
+      "description": "Siapa yang bisa melewati lagu tanpa jadi DJ: peminta lagu, anggota yang sendirian bersama Bypass, dan voting",
+      "optionRequester": "Siapa pun yang menambahkan lagu bisa melewati atau menghapusnya",
+      "optionAlone": "Anggota yang sendirian bersama Bypass di voice dihitung sebagai DJ",
+      "optionVote": "Anggota yang bukan DJ bisa voting untuk melewati lagu",
+      "optionVotePercent": "Persentase pendengar yang dibutuhkan untuk voting melewati lagu (1-100%)"
+    },
+    "noWays": "Hanya DJ dan admin server yang bisa melewati atau mengontrol musik selama mode khusus DJ aktif.",
+    "howTo": "Admin server: {mode} mengaktifkan atau menonaktifkan mode khusus DJ, {give} menjadikan seseorang DJ, {options} mengatur siapa lagi yang bisa melewati lagu."
   }
 }

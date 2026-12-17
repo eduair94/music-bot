@@ -4494,7 +4494,6 @@
     "wayVote": "pōti whakawhiti ({percentage}% o ngā kaiwhakarongo)",
     "youAreDj": "Ka taea e koe te whakahaere i te waiata i konei.",
     "youAreNotDj": "Kāore koe he DJ i konei.",
-    "howTo": "Ngā kaiwhakahaere tūmau: {mode} ka huri i te aratau DJ anake ki runga, ki raro rānei, {give} ka waiho i tētahi hei DJ.",
     "modeOn": "Kei **runga** te aratau DJ anake: whakawhiti, whakamutu, whakatika rārangi, oro, rapu, wetewete, whakakōrea me ngā whanaungatanga me tētahi DJ inaianei. Kei te tuwhera tonu te tāpiri waiata.",
     "modeOff": "Kei **raro** te aratau DJ anake: ka taea e te katoa te whakahaere i te waiata.",
     "noDjsYet": "Kāore anō he DJ. Whakamahia {give} or {role}; ka noho hei DJ ngā kaiwhakahaere tūmau i tēnei wā.",
@@ -4508,6 +4507,15 @@
     "notBots": "Kāore e taea e ngā bot te noho hei DJ.",
     "saveFailed": "Kāore i taea te tiaki i taua whakarerekētanga. Whakamātauria anō i tētahi wā poto.",
     "logModeOn": "i huri i te aratau DJ anake ki runga",
-    "logModeOff": "i huri i te aratau DJ anake ki raro"
+    "logModeOff": "i huri i te aratau DJ anake ki raro",
+    "options": {
+      "description": "Ko wai ka taea te whakahoki atu waiata me te kore he DJ: te kaitono waiata, te mema anake me Bypass, ngā pōti",
+      "optionRequester": "Ko te tangata i tāpiri i te waiata ka taea te whakahoki atu, te tango rānei",
+      "optionAlone": "Ko te mema anake me Bypass i te kōrero ka whai hiahia hei DJ",
+      "optionVote": "Ko ngā mema kāore he DJ ka taea te pōti kia whakahoki atu",
+      "optionVotePercent": "Te wahanga o ngā kaiwaiata e hiahiatia mō te pōti whakahoki atu (1-100%)"
+    },
+    "noWays": "Ko ngā DJ me ngā kaiwhakahaere tūmau anake ka taea te whakahoki atu, te whakahaere rānei i te waiata i te wā e whakahohe ana te aratau DJ-anake.",
+    "howTo": "Ngā kaiwhakahaere tūmau: {mode} ka whakahohe, ka whakakore rānei i te aratau DJ-anake, {give} ka hanga i tētahi hei DJ, {options} ka whakatakoto ko wai atu ka taea te whakahoki."
   }
 }

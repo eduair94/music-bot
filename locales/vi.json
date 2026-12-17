@@ -4494,7 +4494,6 @@
     "wayVote": "bỏ phiếu để bỏ qua ({percentage}% người nghe)",
     "youAreDj": "Bạn có thể điều khiển nhạc ở đây.",
     "youAreNotDj": "Bạn không phải DJ ở đây.",
-    "howTo": "Quản trị viên máy chủ: {mode} để bật hoặc tắt chế độ chỉ DJ, {give} để chọn ai đó làm DJ.",
     "modeOn": "Chế độ chỉ DJ đang **bật**: bỏ qua, dừng, chỉnh hàng đợi, âm lượng, tua, lặp, trộn và hiệu ứng hiện cần DJ. Việc thêm bài vẫn mở cho mọi người.",
     "modeOff": "Chế độ chỉ DJ đang **tắt**: mọi người đều có thể điều khiển nhạc.",
     "noDjsYet": "Chưa có DJ nào. Hãy dùng {give} hoặc {role}; trong lúc này quản trị viên máy chủ được tính là DJ.",
@@ -4508,6 +4507,15 @@
     "notBots": "Bot không thể là DJ.",
     "saveFailed": "Không thể lưu thay đổi đó. Vui lòng thử lại sau ít phút.",
     "logModeOn": "đã bật chế độ chỉ DJ",
-    "logModeOff": "đã tắt chế độ chỉ DJ"
+    "logModeOff": "đã tắt chế độ chỉ DJ",
+    "options": {
+      "description": "Ai có thể bỏ qua mà không cần là DJ: người đã yêu cầu bài hát, một thành viên ở một mình với Bypass, hoặc biểu quyết",
+      "optionRequester": "Ai đã thêm bài hát thì có thể bỏ qua hoặc xóa bài đó",
+      "optionAlone": "Thành viên ở một mình với Bypass trong kênh thoại được tính là DJ",
+      "optionVote": "Thành viên không phải DJ có thể biểu quyết để bỏ qua",
+      "optionVotePercent": "Tỷ lệ người nghe cần có để một biểu quyết bỏ qua được thông qua (1-100%)"
+    },
+    "noWays": "Chỉ DJ và quản trị viên máy chủ mới có thể bỏ qua hoặc điều khiển nhạc khi chế độ chỉ DJ đang bật.",
+    "howTo": "Quản trị viên máy chủ: {mode} bật hoặc tắt chế độ chỉ DJ, {give} để chỉ định một người làm DJ, {options} để đặt ai khác có thể bỏ qua."
   }
 }

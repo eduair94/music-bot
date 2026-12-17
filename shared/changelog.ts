@@ -96,7 +96,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     items: [
       "**More to play:** paste Tidal, Bandcamp, Vimeo, Twitch (live channels, videos and clips) or Mixcloud links in `/play`. An artist link from Spotify, Apple Music, Deezer or Tidal queues their top 10 songs.",
       "**Direct links** to audio files (mp3, flac, wav, ogg, m4a…), Icecast and SHOUTcast streams and M3U or PLS radios play too. `/station` with no name picks a random station, and the new `state:` filter narrows it down.",
-      "**`/dj`**: turn on DJ-only mode and give or take DJ from members and roles. DJs can `/skip force`; for everyone else, a refused skip (`/skip` or ⏭) now casts a vote.",
+      "**`/dj`**: turn on DJ-only mode and give or take DJ from members and roles, and pick with `/dj options` who else may skip (the song's requester, someone alone with Bypass, a vote). DJs can `/skip force`; for everyone else, a refused skip (`/skip` or ⏭) now casts a vote.",
       "**Crossfade** with `/settings crossfade` and a **pinned player** channel with `/settings player`, both also on the dashboard. Scrobble to ListenBrainz with `/lastfm listenbrainz`.",
       "**Moderation:** `/ban`, `/kick`, `/timeout` and `/warn` with numbered cases, a mod log, warnings that add up to a timeout or kick, and a raid lockdown (`/mod`).",
       "**Economy:** `/daily`, `/fish`, `/hunt`, `/mine`, `/craft`, `/quests`, `/blackjack`, `/duel`, `/rob`, a `/roles` shop and `/eco` for your profile, the market, seasons and your vault. Coins have no cash value and are never sold.",

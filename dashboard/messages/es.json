@@ -1086,6 +1086,7 @@
         "djGive": "Haz DJ a un miembro",
         "djTake": "Quita a un miembro el rol de DJ",
         "djRole": "Añade o quita roles de DJ, o muéstralos",
+        "djOptions": "Elige quién más puede saltar canciones en el modo solo DJ: quien pidió la canción, un miembro solo con Bypass, o una votación (y su porcentaje)",
         "settingsCrossfade": "Funde las canciones al entrar y salir para que una se mezcle con la siguiente, de 1 a 12 segundos",
         "settingsPlayer": "Fija el reproductor con sus botones a un canal, actualizado en cada canción",
         "listenbrainzLink": "Envía las canciones que escuchas con Bypass a tu ListenBrainz, con tu token de usuario",

@@ -1086,6 +1086,7 @@
         "djGive": "Jadikan anggota sebagai DJ",
         "djTake": "Hentikan status DJ seorang anggota",
         "djRole": "Tambah atau hapus role DJ, atau tampilkan daftarnya",
+        "djOptions": "Pilih siapa yang bisa melewati lagu dalam mode DJ-only: peminta lagu, anggota yang sendirian bersama Bypass, atau voting (beserta jumlah suaranya)",
         "settingsCrossfade": "Lagu memudar masuk dan keluar sehingga satu lagu menyatu dengan lagu berikutnya, 1 sampai 12 detik",
         "settingsPlayer": "Pasang pemutar beserta tombolnya di satu kanal, diperbarui untuk setiap lagu",
         "listenbrainzLink": "Kirim lagu yang Anda dengar lewat Bypass ke ListenBrainz Anda, dengan token pengguna Anda",

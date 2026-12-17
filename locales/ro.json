@@ -4495,7 +4495,6 @@
     "wayVote": "să voteze pentru a sări peste ({percentage}% dintre ascultători)",
     "youAreDj": "Poți controla muzica aici.",
     "youAreNotDj": "Nu ești DJ aici.",
-    "howTo": "Adminii serverului: {mode} activează sau dezactivează modul doar pentru DJ, {give} face pe cineva DJ.",
     "modeOn": "Modul doar pentru DJ este **activat**: skip, stop, editarea cozii, volumul, derularea, bucla, amestecarea și efectele necesită acum un DJ. Adăugarea de melodii rămâne deschisă.",
     "modeOff": "Modul doar pentru DJ este **dezactivat**: toată lumea poate controla muzica.",
     "noDjsYet": "Încă nu există niciun DJ. Folosește {give} sau {role}; între timp, adminii serverului contează ca DJ-i.",
@@ -4509,6 +4508,15 @@
     "notBots": "Boții nu pot fi DJ-i.",
     "saveFailed": "Nu am putut salva modificarea. Te rugăm să încerci din nou în câteva momente.",
     "logModeOn": "a activat modul doar pentru DJ",
-    "logModeOff": "a dezactivat modul doar pentru DJ"
+    "logModeOff": "a dezactivat modul doar pentru DJ",
+    "options": {
+      "description": "Cine poate da skip fără să fie DJ: cel care a adăugat melodia, un membru singur cu Bypass, voturile",
+      "optionRequester": "Cine a adăugat o melodie poate da skip sau o poate scoate",
+      "optionAlone": "Un membru singur cu Bypass în canalul vocal contează ca DJ",
+      "optionVote": "Membrii care nu sunt DJ pot vota pentru skip",
+      "optionVotePercent": "Procentul de ascultători necesar unui vot pentru skip (1-100%)"
+    },
+    "noWays": "Doar DJ-ii și adminii serverului pot da skip sau controla muzica cât timp modul doar-DJ este activ.",
+    "howTo": "Adminii serverului: {mode} activează sau dezactivează modul doar-DJ, {give} face pe cineva DJ, {options} stabilește cine altcineva poate da skip."
   }
 }

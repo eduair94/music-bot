@@ -4494,7 +4494,6 @@
     "wayVote": "votar para saltar ({percentage}% de los oyentes)",
     "youAreDj": "Puedes controlar la música aquí.",
     "youAreNotDj": "Aquí no eres DJ.",
-    "howTo": "Admins del servidor: {mode} activa o desactiva el modo solo DJ, {give} hace DJ a alguien.",
     "modeOn": "El modo solo DJ está **activado**: saltar, detener, editar la cola, el volumen, buscar posición, repetir, aleatorio y efectos ahora requieren un DJ. Añadir canciones sigue abierto.",
     "modeOff": "El modo solo DJ está **desactivado**: todos pueden controlar la música.",
     "noDjsYet": "Todavía no hay DJs. Usa {give} o {role}; mientras tanto, los admins del servidor cuentan como DJs.",
@@ -4508,6 +4507,15 @@
     "notBots": "Los bots no pueden ser DJs.",
     "saveFailed": "No se pudo guardar el cambio. Inténtalo de nuevo en un momento.",
     "logModeOn": "activó el modo solo DJ",
-    "logModeOff": "desactivó el modo solo DJ"
+    "logModeOff": "desactivó el modo solo DJ",
+    "options": {
+      "description": "Quién puede saltar sin ser DJ: quien pidió la canción, un miembro solo con Bypass, votaciones",
+      "optionRequester": "Quien añadió una canción puede saltarla o quitarla",
+      "optionAlone": "Un miembro solo con Bypass en el canal de voz cuenta como DJ",
+      "optionVote": "Los miembros que no son DJ pueden votar para saltar",
+      "optionVotePercent": "Porcentaje de oyentes que necesita una votación para saltar (1-100%)"
+    },
+    "noWays": "Solo los DJ y los administradores del servidor pueden saltar o controlar la música mientras el modo solo DJ está activado.",
+    "howTo": "Administradores del servidor: {mode} activa o desactiva el modo solo DJ, {give} convierte a alguien en DJ, {options} define quién más puede saltar."
   }
 }

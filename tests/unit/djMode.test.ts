@@ -8,6 +8,7 @@ import {
   grantDj,
   removeDjRole,
   revokeDj,
+  setDjExemptions,
   setDjMode
 } from "../../shared/djMode";
 import { createDefaultConfig, evaluate, PERMISSION_LIMITS, type PermissionConfig } from "../../shared/permissions";
@@ -134,5 +135,36 @@ describe("asDjOnly (is this member a DJ, whatever the mode?)", () => {
     const config = createDefaultConfig();
     config.groups.skip.mode = "admins";
     expect(asDjOnly(config, "skip").groups.skip.mode).toBe("admins");
+  });
+});
+
+describe("ways through DJ-only mode", () => {
+  it("switches each way on its own and leaves the others as they were", () => {
+    const base = createDefaultConfig();
+    const next = ok(setDjExemptions(base, { aloneIsDj: false }));
+    expect(next.options.aloneIsDj).toBe(false);
+    expect(next.options.requesterCanSkipOwn).toBe(base.options.requesterCanSkipOwn);
+    expect(next.options.voteSkip).toEqual(base.options.voteSkip);
+    expect(base.options.aloneIsDj).toBe(true);
+  });
+
+  it("turns votes off and sets their share, kept between 1 and 100", () => {
+    const off = ok(setDjExemptions(createDefaultConfig(), { voteSkip: false, votePercentage: 75 }));
+    expect(off.options.voteSkip).toEqual({ enabled: false, percentage: 75 });
+    expect(ok(setDjExemptions(createDefaultConfig(), { votePercentage: 250 })).options.voteSkip.percentage).toBe(100);
+    expect(ok(setDjExemptions(createDefaultConfig(), { votePercentage: 0 })).options.voteSkip.percentage).toBe(1);
+  });
+
+  it("has nothing to change when every value is already so", () => {
+    const base = createDefaultConfig();
+    expect(setDjExemptions(base, {})).toEqual({ ok: false, reason: "already" });
+    expect(setDjExemptions(base, { requesterCanSkipOwn: base.options.requesterCanSkipOwn })).toEqual({ ok: false, reason: "already" });
+  });
+
+  it("a member alone with the bot is no longer a DJ once that way is off", () => {
+    const on = setDjMode(createDefaultConfig(), true);
+    const closed = ok(setDjExemptions(on, { aloneIsDj: false }));
+    expect(evaluate(on, member(USER), "skip", { aloneWithBot: true }).ok).toBe(true);
+    expect(evaluate(closed, member(USER), "skip", { aloneWithBot: true }).ok).toBe(false);
   });
 });

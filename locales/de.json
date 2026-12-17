@@ -4494,7 +4494,6 @@
     "wayVote": "für das Überspringen abstimmen ({percentage} % der Zuhörer)",
     "youAreDj": "Du kannst hier die Musik steuern.",
     "youAreNotDj": "Du bist hier kein DJ.",
-    "howTo": "Server-Admins: {mode} schaltet den DJ-Modus an oder aus, {give} macht jemanden zum DJ.",
     "modeOn": "Der DJ-Modus ist **an**: Überspringen, Stoppen, Warteschlangen-Änderungen, Lautstärke, Spulen, Wiederholen, Zufallswiedergabe und Effekte brauchen jetzt einen DJ. Songs hinzufügen bleibt offen.",
     "modeOff": "Der DJ-Modus ist **aus**: Alle können die Musik steuern.",
     "noDjsYet": "Noch niemand ist DJ. Nutze {give} oder {role}; bis dahin zählen Server-Admins als DJs.",
@@ -4508,6 +4507,15 @@
     "notBots": "Bots können keine DJs sein.",
     "saveFailed": "Die Änderung konnte nicht gespeichert werden. Bitte versuche es gleich noch einmal.",
     "logModeOn": "hat den DJ-Modus eingeschaltet",
-    "logModeOff": "hat den DJ-Modus ausgeschaltet"
+    "logModeOff": "hat den DJ-Modus ausgeschaltet",
+    "options": {
+      "description": "Wer ohne DJ sein kann überspringen: der Anfrager des Songs, ein Mitglied allein mit Bypass, Abstimmungen",
+      "optionRequester": "Wer einen Song hinzugefügt hat, kann ihn überspringen oder entfernen",
+      "optionAlone": "Ein Mitglied, das im Sprachkanal allein mit Bypass ist, zählt als DJ",
+      "optionVote": "Mitglieder, die keine DJs sind, können zum Überspringen abstimmen",
+      "optionVotePercent": "Anteil der Zuhörer, den eine Abstimmung zum Überspringen braucht (1–100 %)"
+    },
+    "noWays": "Solange der DJ-Modus aktiv ist, können nur DJs und Server-Admins die Musik überspringen oder steuern.",
+    "howTo": "Server-Admins: {mode} schaltet den DJ-Modus ein oder aus, {give} macht jemanden zum DJ, {options} legt fest, wer sonst überspringen kann."
   }
 }

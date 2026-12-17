@@ -4494,7 +4494,6 @@
     "wayVote": "stemmen om over te slaan ({percentage}% van de luisteraars)",
     "youAreDj": "Jij kunt hier de muziek bedienen.",
     "youAreNotDj": "Jij bent hier geen DJ.",
-    "howTo": "Serveradmins: {mode} zet DJ-only modus aan of uit, {give} maakt iemand een DJ.",
     "modeOn": "DJ-only modus staat **aan**: skip, stoppen, wachtrij aanpassen, volume, zoeken, herhalen, shuffle en effecten vereisen nu een DJ. Nummers toevoegen blijft open.",
     "modeOff": "DJ-only modus staat **uit**: iedereen kan de muziek bedienen.",
     "noDjsYet": "Er is nog niemand DJ. Gebruik {give} of {role}; serveradmins tellen intussen als DJ.",
@@ -4508,6 +4507,15 @@
     "notBots": "Bots kunnen geen DJ zijn.",
     "saveFailed": "Die wijziging kon niet worden opgeslagen. Probeer het zo meteen opnieuw.",
     "logModeOn": "heeft DJ-only modus aangezet",
-    "logModeOff": "heeft DJ-only modus uitgezet"
+    "logModeOff": "heeft DJ-only modus uitgezet",
+    "options": {
+      "description": "Wie kan overslaan zonder DJ te zijn: de aanvrager van het nummer, een lid dat alleen met Bypass in het kanaal zit, stemmen",
+      "optionRequester": "Wie een nummer heeft toegevoegd, kan het overslaan of verwijderen",
+      "optionAlone": "Een lid dat alleen met Bypass in het spraakkanaal zit, telt als DJ",
+      "optionVote": "Leden die geen DJ zijn, kunnen stemmen om over te slaan",
+      "optionVotePercent": "Aandeel luisteraars dat nodig is om over te slaan via stemming (1-100%)"
+    },
+    "noWays": "Alleen DJ's en serverbeheerders kunnen overslaan of de muziek bedienen zolang de DJ-modus aan staat.",
+    "howTo": "Serverbeheerders: {mode} zet de DJ-modus aan of uit, {give} maakt iemand DJ, {options} bepaalt wie er verder kan overslaan."
   }
 }

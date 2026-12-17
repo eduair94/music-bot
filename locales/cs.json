@@ -4494,7 +4494,6 @@
     "wayVote": "hlasovat o přeskočení ({percentage} % posluchačů)",
     "youAreDj": "Hudbu tu můžeš ovládat.",
     "youAreNotDj": "Tady nejsi DJ.",
-    "howTo": "Administrátoři serveru: {mode} zapne nebo vypne režim jen pro DJ, {give} udělá z někoho DJ.",
     "modeOn": "Režim jen pro DJ je **zapnutý**: přeskakování, zastavení, úpravy fronty, hlasitost, přetáčení, opakování, míchání a efekty teď vyžadují DJ. Přidávání písniček zůstává otevřené.",
     "modeOff": "Režim jen pro DJ je **vypnutý**: hudbu může ovládat každý.",
     "noDjsYet": "Zatím tu není žádný DJ. Použij {give} nebo {role}; administrátoři serveru mezitím platí jako DJové.",
@@ -4508,6 +4507,15 @@
     "notBots": "Boti nemohou být DJové.",
     "saveFailed": "Tuto změnu se nepodařilo uložit. Zkus to prosím znovu za chvíli.",
     "logModeOn": "zapnul/a režim jen pro DJ",
-    "logModeOff": "vypnul/a režim jen pro DJ"
+    "logModeOff": "vypnul/a režim jen pro DJ",
+    "options": {
+      "description": "Kdo může přeskakovat, aniž by byl DJ: zadavatel skladby, člen sám s Bypassem, hlasování",
+      "optionRequester": "Kdo přidal skladbu, může ji přeskočit nebo odebrat",
+      "optionAlone": "Člen, který je ve voice kanálu sám s Bypassem, se počítá jako DJ",
+      "optionVote": "Členové, kteří nejsou DJ, mohou hlasovat o přeskočení",
+      "optionVotePercent": "Podíl posluchačů potřebný k přeskočení hlasováním (1-100 %)"
+    },
+    "noWays": "Dokud je zapnutý režim jen pro DJ, mohou hudbu přeskakovat a ovládat jen DJ a administrátoři serveru.",
+    "howTo": "Administrátoři serveru: {mode} zapne nebo vypne režim jen pro DJ, {give} udělí roli DJ, {options} nastaví, kdo další může přeskakovat."
   }
 }

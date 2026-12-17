@@ -4494,7 +4494,6 @@
     "wayVote": "oy vererek atlayabilir (dinleyicilerin %{percentage}'i)",
     "youAreDj": "Burada müziği kontrol edebilirsin.",
     "youAreNotDj": "Burada DJ değilsin.",
-    "howTo": "Sunucu yöneticileri: {mode} DJ'e özel modu açar veya kapatır, {give} birini DJ yapar.",
     "modeOn": "DJ'e özel mod **açık**: atlama, durdurma, kuyruk düzenleme, ses, ileri sarma, döngü, karıştırma ve efektler artık bir DJ gerektirir. Şarkı eklemek açık kalır.",
     "modeOff": "DJ'e özel mod **kapalı**: herkes müziği kontrol edebilir.",
     "noDjsYet": "Henüz kimse DJ değil. {give} veya {role} kullan; bu arada sunucu yöneticileri DJ sayılır.",
@@ -4508,6 +4507,15 @@
     "notBots": "Botlar DJ olamaz.",
     "saveFailed": "Bu değişiklik kaydedilemedi. Lütfen biraz sonra tekrar dene.",
     "logModeOn": "DJ'e özel modu açtı",
-    "logModeOff": "DJ'e özel modu kapattı"
+    "logModeOff": "DJ'e özel modu kapattı",
+    "options": {
+      "description": "DJ değilken kimin atlayabileceği: şarkıyı isteyen kişi, yalnız sesli kanalda Bypass ile olan bir üye, oylar",
+      "optionRequester": "Bir şarkıyı ekleyen kişi onu atlayabilir veya kaldırabilir",
+      "optionAlone": "Sesli kanalda yalnız Bypass ile olan bir üye DJ sayılır",
+      "optionVote": "DJ olmayan üyeler şarkıyı atlamak için oy verebilir",
+      "optionVotePercent": "Şarkıyı atlamak için gereken dinleyici oranı (%1-100)"
+    },
+    "noWays": "DJ modu açıkken yalnızca DJ'ler ve sunucu yöneticileri müziği atlayabilir veya kontrol edebilir.",
+    "howTo": "Sunucu yöneticileri: {mode} DJ modunu açıp kapatır, {give} birini DJ yapar, {options} diğer kimlerin atlayabileceğini belirler."
   }
 }

@@ -4494,7 +4494,6 @@
     "wayVote": "rösta för att hoppa över ({percentage} % av lyssnarna)",
     "youAreDj": "Du kan styra musiken här.",
     "youAreNotDj": "Du är inte DJ här.",
-    "howTo": "Serveradmins: {mode} slår på eller av DJ-läget, {give} gör någon till DJ.",
     "modeOn": "DJ-läget är **på**: skip, stopp, köredigering, volym, spola, loop, blanda och effekter kräver en DJ nu. Att lägga till låtar är fortfarande öppet.",
     "modeOff": "DJ-läget är **av**: alla kan styra musiken.",
     "noDjsYet": "Ingen är DJ än. Använd {give} eller {role}; serveradmins räknas som DJ:ar under tiden.",
@@ -4508,6 +4507,15 @@
     "notBots": "Bottar kan inte vara DJ:ar.",
     "saveFailed": "Kunde inte spara ändringen. Försök igen om en stund.",
     "logModeOn": "slog på DJ-läget",
-    "logModeOff": "slog av DJ-läget"
+    "logModeOff": "slog av DJ-läget",
+    "options": {
+      "description": "Vem som kan hoppa över utan att vara DJ: den som begärde låten, en medlem ensam med Bypass, röstning",
+      "optionRequester": "Den som lade till en låt kan hoppa över eller ta bort den",
+      "optionAlone": "En medlem som är ensam med Bypass i röstkanalen räknas som DJ",
+      "optionVote": "Medlemmar som inte är DJ:ar kan rösta för att hoppa över",
+      "optionVotePercent": "Andel lyssnare som krävs för att en röstning ska hoppa över (1–100 %)"
+    },
+    "noWays": "Endast DJ:ar och serveradministratörer kan hoppa över eller styra musiken när DJ-läge är på.",
+    "howTo": "Serveradministratörer: {mode} slår på eller av DJ-läge, {give} gör någon till DJ, {options} anger vem annars som kan hoppa över."
   }
 }

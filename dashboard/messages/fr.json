@@ -1086,6 +1086,7 @@
         "djGive": "Nomme un membre DJ",
         "djTake": "Retire à un membre son statut de DJ",
         "djRole": "Ajoute ou retire des rôles DJ, ou affiche-les",
+        "djOptions": "Choisis qui d'autre peut passer une musique en mode DJ uniquement : le demandeur du morceau, un membre seul avec Bypass, ou un vote (et sa part)",
         "settingsCrossfade": "Fais un fondu d'entrée et de sortie entre les morceaux pour que l'un se fonde dans le suivant, de 1 à 12 secondes",
         "settingsPlayer": "Épingle le lecteur avec ses boutons dans un seul salon, mis à jour à chaque morceau",
         "listenbrainzLink": "Envoie les morceaux que tu écoutes avec Bypass vers ton ListenBrainz, avec ton jeton utilisateur",

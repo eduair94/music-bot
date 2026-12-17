@@ -4501,7 +4501,6 @@
     "wayVote": "głosować za pominięciem ({percentage}% słuchaczy)",
     "youAreDj": "Możesz tutaj sterować muzyką.",
     "youAreNotDj": "Nie jesteś tutaj DJ-em.",
-    "howTo": "Administratorzy serwera: {mode} włącza lub wyłącza tryb tylko dla DJ-ów, a {give} nadaje komuś rolę DJ-a.",
     "modeOn": "Tryb tylko dla DJ-ów jest **włączony**: pomijanie, zatrzymywanie, edycja kolejki, głośność, przewijanie, zapętlanie, losowanie i efekty wymagają teraz DJ-a. Dodawanie utworów pozostaje otwarte.",
     "modeOff": "Tryb tylko dla DJ-ów jest **wyłączony**: każdy może sterować muzyką.",
     "noDjsYet": "Nikt jeszcze nie jest DJ-em. Użyj {give} lub {role}; do tego czasu administratorzy serwera liczą się jako DJ-e.",
@@ -4515,6 +4514,15 @@
     "notBots": "Boty nie mogą być DJ-ami.",
     "saveFailed": "Nie udało się zapisać tej zmiany. Spróbuj ponownie za chwilę.",
     "logModeOn": "włączył tryb tylko dla DJ-ów",
-    "logModeOff": "wyłączył tryb tylko dla DJ-ów"
+    "logModeOff": "wyłączył tryb tylko dla DJ-ów",
+    "options": {
+      "description": "Kto może pomijać bez bycia DJ-em: autor utworu, członek sam z Bypassem, głosowanie",
+      "optionRequester": "Kto dodał utwór, może go pominąć lub usunąć",
+      "optionAlone": "Członek sam z Bypassem na kanale głosowym liczy się jako DJ",
+      "optionVote": "Członkowie, którzy nie są DJ-ami, mogą głosować za pominięciem",
+      "optionVotePercent": "Udział słuchaczy potrzebny do pominięcia utworu w głosowaniu (1-100%)"
+    },
+    "noWays": "Tylko DJ-e i administratorzy serwera mogą pomijać lub sterować muzyką, gdy tryb DJ jest włączony.",
+    "howTo": "Administratorzy serwera: {mode} włącza lub wyłącza tryb DJ, {give} nadaje komuś rolę DJ-a, {options} ustawia, kto jeszcze może pomijać."
   }
 }

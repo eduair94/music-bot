@@ -4494,7 +4494,6 @@
     "wayVote": "投票跳過（需要 {percentage}% 的聽眾）",
     "youAreDj": "你可以在這裡控制音樂。",
     "youAreNotDj": "你在這裡不是 DJ。",
-    "howTo": "伺服器管理員：{mode} 可開啟或關閉 DJ 專屬模式，{give} 可指定某人成為 DJ。",
     "modeOn": "DJ 專屬模式已**開啟**：跳過、停止、編輯佇列、音量、快進、循環、隨機播放與音效現在都需要 DJ 權限。新增歌曲仍然開放。",
     "modeOff": "DJ 專屬模式已**關閉**：所有人都能控制音樂。",
     "noDjsYet": "目前還沒有 DJ。請使用 {give} 或 {role}；在此之前，伺服器管理員視為 DJ。",
@@ -4508,6 +4507,15 @@
     "notBots": "機器人不能成為 DJ。",
     "saveFailed": "無法儲存這項變更，請稍後再試一次。",
     "logModeOn": "開啟了 DJ 專屬模式",
-    "logModeOff": "關閉了 DJ 專屬模式"
+    "logModeOff": "關閉了 DJ 專屬模式",
+    "options": {
+      "description": "誰可以在不是 DJ 的情況下跳歌：點歌的人、語音中只有你與 Bypass 的成員，或投票",
+      "optionRequester": "誰加入歌曲，誰就可以跳過或移除它",
+      "optionAlone": "語音頻道中只剩你與 Bypass 的成員視為 DJ",
+      "optionVote": "非 DJ 的成員可以投票跳過",
+      "optionVotePercent": "投票跳過所需的聽眾比例（1-100%）"
+    },
+    "noWays": "開啟 DJ 限定模式時，只有 DJ 與伺服器管理員可以跳過或控制音樂。",
+    "howTo": "伺服器管理員：{mode} 可開啟或關閉 DJ 限定模式，{give} 可將某人設為 DJ，{options} 可設定其他誰能跳過。"
   }
 }

@@ -255,6 +255,7 @@ export const commands: Command[] = [
   { id: "djGive", name: "/dj give", description: "Make a member a DJ", usage: "/dj give <member>", category: "Settings", isNew: true, adminOnly: true },
   { id: "djTake", name: "/dj take", description: "Stop a member being a DJ", usage: "/dj take <member>", category: "Settings", isNew: true, adminOnly: true },
   { id: "djRole", name: "/dj role", description: "Add or remove DJ roles, or list them", usage: "/dj role [add] [remove]", category: "Settings", isNew: true, adminOnly: true },
+  { id: "djOptions", name: "/dj options", description: "Choose who else can skip under DJ-only mode: the song's requester, a member alone with Bypass, or a vote (and its share)", usage: "/dj options [requester] [alone] [vote] [votepercent]", category: "Settings", isNew: true, adminOnly: true },
   { id: "settingsView", name: "/settings view", description: "Show the current server settings", usage: "/settings view", category: "Settings", adminOnly: true },
   { id: "settingsDjrole", name: "/settings djrole", description: "Pick the DJ role allowed to control music", usage: "/settings djrole", category: "Settings", adminOnly: true },
   { id: "settingsAdminrole", name: "/settings adminrole", description: "Pick the role allowed to change settings", usage: "/settings adminrole", category: "Settings", adminOnly: true },

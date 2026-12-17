@@ -1086,6 +1086,7 @@
         "djGive": "Ein Mitglied zum DJ machen",
         "djTake": "Einem Mitglied die DJ-Rolle wieder entziehen",
         "djRole": "DJ-Rollen hinzufügen oder entfernen oder sie auflisten",
+        "djOptions": "Lege fest, wer im DJ-only-Modus noch überspringen darf: der Anforderer des Songs, ein Mitglied allein mit Bypass oder eine Abstimmung (und deren Anteil)",
         "settingsCrossfade": "Songs ein- und ausblenden, damit einer nahtlos in den nächsten übergeht, 1 bis 12 Sekunden",
         "settingsPlayer": "Den Player mit seinen Buttons in einem Kanal anheften, der bei jedem Song aktualisiert wird",
         "listenbrainzLink": "Die Songs, die du mit Bypass hörst, mit deinem Benutzer-Token an dein ListenBrainz senden",

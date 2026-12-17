@@ -4494,7 +4494,6 @@
     "wayVote": "votar para pular ({percentage}% dos ouvintes)",
     "youAreDj": "Você pode controlar a música aqui.",
     "youAreNotDj": "Você não é DJ aqui.",
-    "howTo": "Admins do servidor: {mode} liga ou desliga o modo somente DJ, {give} torna alguém DJ.",
     "modeOn": "O modo somente DJ está **ligado**: pular, parar, editar a fila, volume, avançar, repetir, embaralhar e efeitos agora precisam de um DJ. Adicionar músicas continua liberado.",
     "modeOff": "O modo somente DJ está **desligado**: todos podem controlar a música.",
     "noDjsYet": "Ninguém é DJ ainda. Use {give} ou {role}; enquanto isso, admins do servidor contam como DJs.",
@@ -4508,6 +4507,15 @@
     "notBots": "Bots não podem ser DJs.",
     "saveFailed": "Não consegui salvar essa alteração. Tente novamente em instantes.",
     "logModeOn": "ligou o modo somente DJ",
-    "logModeOff": "desligou o modo somente DJ"
+    "logModeOff": "desligou o modo somente DJ",
+    "options": {
+      "description": "Quem pode pular sem ser DJ: quem pediu a música, um membro sozinho com o Bypass, votos",
+      "optionRequester": "Quem adicionou uma música pode pulá-la ou removê-la",
+      "optionAlone": "Um membro sozinho com o Bypass no canal de voz conta como DJ",
+      "optionVote": "Membros que não são DJs podem votar para pular",
+      "optionVotePercent": "Porcentagem de ouvintes necessária para pular por votação (1-100%)"
+    },
+    "noWays": "Apenas DJs e administradores do servidor podem pular ou controlar a música enquanto o modo somente DJ estiver ativado.",
+    "howTo": "Administradores do servidor: {mode} ativa ou desativa o modo somente DJ, {give} torna alguém DJ, {options} define quem mais pode pular."
   }
 }

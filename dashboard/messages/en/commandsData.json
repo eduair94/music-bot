@@ -301,6 +301,7 @@
       "djGive": "Make a member a DJ",
       "djTake": "Stop a member being a DJ",
       "djRole": "Add or remove DJ roles, or list them",
+      "djOptions": "Choose who else can skip under DJ-only mode: the song's requester, a member alone with Bypass, or a vote (and its share)",
       "settingsCrossfade": "Fade songs in and out so one melts into the next, 1 to 12 seconds",
       "settingsPlayer": "Pin the player with its buttons to one channel, updated for every song",
       "listenbrainzLink": "Send the songs you hear with Bypass to your ListenBrainz, with your user token",

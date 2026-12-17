@@ -4494,7 +4494,6 @@
     "wayVote": "stemme for å hoppe over ({percentage} % av lytterne)",
     "youAreDj": "Du kan styre musikken her.",
     "youAreNotDj": "Du er ikke DJ her.",
-    "howTo": "Serveradmins: {mode} slår DJ-only-modus av eller på, {give} gjør noen til DJ.",
     "modeOn": "DJ-only-modus er **på**: hopp over, stopp, køredigering, volum, spoling, løkke, tilfeldig rekkefølge og effekter krever nå en DJ. Å legge til sanger er fortsatt åpent.",
     "modeOff": "DJ-only-modus er **av**: alle kan styre musikken.",
     "noDjsYet": "Ingen er DJ ennå. Bruk {give} eller {role}; serveradmins teller som DJ-er i mellomtiden.",
@@ -4508,6 +4507,15 @@
     "notBots": "Boter kan ikke være DJ-er.",
     "saveFailed": "Klarte ikke å lagre endringen. Prøv igjen om litt.",
     "logModeOn": "slo på DJ-only-modus",
-    "logModeOff": "slo av DJ-only-modus"
+    "logModeOff": "slo av DJ-only-modus",
+    "options": {
+      "description": "Hvem som kan hoppe over uten å være DJ: den som ba om sangen, et medlem alene med Bypass, stemmer",
+      "optionRequester": "Den som la til en sang kan hoppe over eller fjerne den",
+      "optionAlone": "Et medlem alene med Bypass i talekanalen teller som DJ",
+      "optionVote": "Medlemmer som ikke er DJ-er kan stemme for å hoppe over",
+      "optionVotePercent": "Andel lyttere som trengs for å hoppe over ved stemming (1–100 %)"
+    },
+    "noWays": "Bare DJ-er og serveradministratorer kan hoppe over eller styre musikken når DJ-only-modus er på.",
+    "howTo": "Serveradministratorer: {mode} slår DJ-only-modus av eller på, {give} gjør noen til DJ, {options} angir hvem andre som kan hoppe over."
   }
 }

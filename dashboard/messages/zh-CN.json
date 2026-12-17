@@ -1086,6 +1086,7 @@
         "djGive": "将某位成员设为 DJ",
         "djTake": "取消某位成员的 DJ 身份",
         "djRole": "添加或移除 DJ 身份组，或列出所有 DJ 身份组",
+        "djOptions": "选择在 DJ 模式下还有谁可以跳过歌曲：点歌者、与 Bypass 独自在语音频道的成员，或投票（及投票比例）",
         "settingsCrossfade": "歌曲淡入淡出，使前后曲目无缝衔接，时长 1 至 12 秒",
         "settingsPlayer": "将带按钮的播放器固定在某个频道，并随每首歌曲更新",
         "listenbrainzLink": "使用你的用户令牌，将你通过 Bypass 收听的歌曲同步到 ListenBrainz",

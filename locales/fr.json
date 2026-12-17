@@ -4496,7 +4496,6 @@
     "wayVote": "voter pour passer ({percentage} % des auditeurs)",
     "youAreDj": "Tu peux contrôler la musique ici.",
     "youAreNotDj": "Tu n'es pas DJ ici.",
-    "howTo": "Admins du serveur : {mode} active ou désactive le mode DJ uniquement, {give} fait de quelqu'un un DJ.",
     "modeOn": "Le mode DJ uniquement est **activé** : passer, arrêter, modifier la file, le volume, avancer, boucler, mélanger et les effets nécessitent maintenant un DJ. Ajouter des morceaux reste ouvert.",
     "modeOff": "Le mode DJ uniquement est **désactivé** : tout le monde peut contrôler la musique.",
     "noDjsYet": "Personne n'est encore DJ. Utilise {give} ou {role} ; en attendant, les admins du serveur comptent comme DJs.",
@@ -4510,6 +4509,15 @@
     "notBots": "Les bots ne peuvent pas être DJs.",
     "saveFailed": "Impossible d'enregistrer cette modification. Réessaie dans un instant.",
     "logModeOn": "a activé le mode DJ uniquement",
-    "logModeOff": "a désactivé le mode DJ uniquement"
+    "logModeOff": "a désactivé le mode DJ uniquement",
+    "options": {
+      "description": "Qui peut passer sans être DJ : le demandeur de la chanson, un membre seul avec Bypass, les votes",
+      "optionRequester": "Celui qui a ajouté une chanson peut la passer ou la retirer",
+      "optionAlone": "Un membre seul avec Bypass dans le salon vocal compte comme DJ",
+      "optionVote": "Les membres qui ne sont pas DJ peuvent voter pour passer",
+      "optionVotePercent": "Part des auditeurs nécessaire pour un vote de passage (1-100 %)"
+    },
+    "noWays": "Seuls les DJ et les administrateurs du serveur peuvent passer ou contrôler la musique tant que le mode réservé aux DJ est activé.",
+    "howTo": "Administrateurs du serveur : {mode} active ou désactive le mode réservé aux DJ, {give} donne le rôle de DJ à quelqu'un, {options} définit qui d'autre peut passer."
   }
 }

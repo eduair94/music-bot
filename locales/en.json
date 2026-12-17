@@ -4476,6 +4476,13 @@
       "optionAdd": "A role whose members become DJs",
       "optionRemove": "A DJ role to remove"
     },
+    "options": {
+      "description": "Who can skip without being a DJ: the song's requester, a member alone with Bypass, votes",
+      "optionRequester": "Whoever added a song can skip or remove it",
+      "optionAlone": "A member alone with Bypass in voice counts as a DJ",
+      "optionVote": "Members who are not DJs can vote to skip",
+      "optionVotePercent": "Share of listeners a vote to skip needs (1-100%)"
+    },
     "state": {
       "on": "on: only DJs control the music",
       "off": "off: everyone controls the music",
@@ -4492,9 +4499,10 @@
     "wayRequester": "skip or remove the songs they added",
     "wayAlone": "control the music when they are alone with Bypass",
     "wayVote": "vote to skip ({percentage}% of listeners)",
+    "noWays": "Only DJs and server admins can skip or control the music while DJ-only mode is on.",
     "youAreDj": "You can control the music here.",
     "youAreNotDj": "You are not a DJ here.",
-    "howTo": "Server admins: {mode} turns DJ-only mode on or off, {give} makes someone a DJ.",
+    "howTo": "Server admins: {mode} turns DJ-only mode on or off, {give} makes someone a DJ, {options} sets who else can skip.",
     "modeOn": "DJ-only mode is **on**: skip, stop, queue edits, volume, seek, loop, shuffle and effects need a DJ now. Adding songs stays open.",
     "modeOff": "DJ-only mode is **off**: everyone can control the music.",
     "noDjsYet": "Nobody is a DJ yet. Use {give} or {role}; server admins count as DJs meanwhile.",
