@@ -72,7 +72,7 @@
       "queue": "View the current queue with pagination",
       "infoQueue": "Queue length, total duration, and contributors",
       "infoNextup": "Preview the next five tracks in the queue",
-      "skip": "Skip the current song",
+      "skip": "Skip the current song; without permission it counts as a vote. DJs can force it past a vote or a loop",
       "jump": "Jump to a position in the queue",
       "voteskip": "Start a vote to skip the current track",
       "partyVote": "Let your voice channel vote the next song, or add a song to the vote",
@@ -759,8 +759,8 @@
       "description": "Skip the song Bypass is playing with /skip. Who may skip, how requesters can skip their own songs, and when to use /voteskip instead.",
       "summary": "Skip the song playing now.",
       "intro": {
-        "0": "`/skip` ends the song playing now and starts the next one in the queue. It has no options. To go several songs ahead at once, use `/jump` with a position from `/queue`.",
-        "1": "Skipping follows the server’s Skip rule, which lets everyone skip by default. When an admin limits skipping to DJs, members can usually still skip songs they added themselves, and everyone else can start a vote with `/voteskip`. The skip button on the player (`/nowplaying`) follows the same rules. The reply names who skipped."
+        "0": "`/skip` ends the song playing now and starts the next one in the queue. To go several songs ahead at once, use `/jump` with a position from `/queue`. DJs and server admins can add `force:True` to skip at once with no vote, even a song on loop: its loop is turned off.",
+        "1": "Skipping follows the server’s Skip rule, which lets everyone skip by default. When an admin limits skipping to DJs (`/dj mode`), members can usually still skip songs they added themselves, and for everyone else `/skip` counts as a vote, the same as `/voteskip`. The skip button on the player (`/nowplaying`) follows the same rules. The reply names who skipped."
       },
       "examples": {
         "0": "The next song in the queue starts, and the reply names who skipped.",

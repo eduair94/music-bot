@@ -96,7 +96,7 @@ This document tracks all expected commands from the Jockie Music API compared ag
 |--------|---------|-------------|-------|
 | [x] | `next` | Go to next track | Implemented |
 | [x] | `previous` | Go to previous track | Implemented |
-| [x] | `skip` | Skip current track | Implemented |
+| [x] | `skip` | Skip current track | Implemented. Members the "skip" rule keeps out vote instead (same ballot as `voteskip`); `force:` = DJs/admins only, no vote, turns a song loop off (services/voteSkip.ts) |
 | [x] | `skipto` | Skip to specific track | Implemented (also `jump`) |
 | [x] | `voteskip` | Vote to skip | Implemented |
 | [x] | `party vote` | The voice channel votes the next song: up to 4 on the ballot (next in queue, related songs, nominations with `song:`), one changeable vote per listener, winner moved/added to play next 20 s before the song ends | Implemented (party.ts, services/partyVote.ts) — also the 🗳️ Vote next button on the player card |

@@ -8,7 +8,6 @@ import {
   PermissionFlagsBits,
   RepliableInteraction
 } from "discord.js";
-import { DiscordPlayerService } from "../services/discordPlayer";
 import { GuildSettingsService } from "../services/guildSettings";
 import { asDjOnly } from "../shared/djMode";
 import {
@@ -142,9 +141,10 @@ export async function gate(
 /**
  * Commands that check their own group with per-call context (which songs they
  * target), or with their own refusal: /setup answers "only server admins can
- * run setup", the same line as the welcome message's setup button.
+ * run setup", the same line as the welcome message's setup button; /skip
+ * turns a refusal into a vote, and `force` asks for a DJ.
  */
-const SELF_GATED = new Set(["remove", "voteskip", "setup"]);
+const SELF_GATED = new Set(["remove", "voteskip", "setup", "skip"]);
 
 /**
  * Slash-command groups that differ from the shared table: /join only joins
@@ -180,11 +180,6 @@ export async function commandGate(interaction: ChatInputCommandInteraction | Con
   if (!interaction.inCachedGuild()) return null;
   const group = slashCommandGroup(interaction.commandName);
   if (!group) return null;
-  const ctx: PermissionContext = {};
-  if (interaction.commandName === "skip") {
-    const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
-    ctx.isRequester = isRequesterOf(queue?.currentTrack, interaction.user.id);
-  }
-  const result = await canUse(interaction, group, ctx);
+  const result = await canUse(interaction, group);
   return result.ok ? null : denialMessage(result);
 }

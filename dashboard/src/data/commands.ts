@@ -114,7 +114,7 @@ export const commands: Command[] = [
   { id: "queue", name: "/queue", description: "View the current queue with pagination", usage: "/queue", category: "Queue" },
   { id: "infoQueue", name: "/info queue", description: "Queue length, total duration, and contributors", usage: "/info queue", category: "Queue" },
   { id: "infoNextup", name: "/info nextup", description: "Preview the next five tracks in the queue", usage: "/info nextup", category: "Queue" },
-  { id: "skip", name: "/skip", description: "Skip the current song", usage: "/skip", category: "Queue" },
+  { id: "skip", name: "/skip", description: "Skip the current song; without permission it counts as a vote. DJs can force it past a vote or a loop", usage: "/skip [force]", category: "Queue" },
   { id: "jump", name: "/jump", description: "Jump to a position in the queue", usage: "/jump <position>", category: "Queue" },
   { id: "voteskip", name: "/voteskip", description: "Start a vote to skip the current track", usage: "/voteskip", category: "Queue" },
   { id: "partyVote", name: "/party vote", description: "Let your voice channel vote the next song, or add a song to the vote", usage: "/party vote [song]", category: "Queue", isNew: true },
