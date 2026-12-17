@@ -41,7 +41,7 @@ This document tracks all expected commands from the Jockie Music API compared ag
 | [x] | `play` | Play a track | Implemented |
 | [x] | `playrecent` | Play recently played tracks | Implemented |
 | [x] | `radio` | Endless radio: `song`, genre `station` (18), or AI `prompt`; no option = from the current song | Implemented (radio.ts, services/radio.ts) |
-| [x] | `station` | Internet radio station, live: `name` (autocomplete), optional `country` and `genre` | Implemented (station.ts, services/stations/): radio-browser.info, https streams that passed the directory's last check only; panel shows the song on air (ICY) |
+| [x] | `station` | Internet radio station, live: `name` (autocomplete), optional `country`, `genre` and `state`; no name = a random station | Implemented (station.ts, services/stations/): radio-browser.info, https streams that passed the directory's last check only; panel shows the song on air (ICY) |
 | [x] | `podcast` | Podcast episode: `show` (autocomplete, iTunes directory), `episode` (autocomplete from the feed; latest when left out), `more` (1-10 following episodes) | Implemented (podcast.ts, services/podcasts/): seekable; feeds cached 10 min |
 | [x] | `ai playlist` | AI DJ: playlist from a description, queued, with save buttons | ⭐ Implemented (ai.ts) — 3/day free trial per server, 50/day premium |
 | [x] | `ai radio` | Endless AI radio for a description | ⭐ Implemented (ai.ts) — short sessions on the free trial |
@@ -286,6 +286,7 @@ Both are hidden until configured (see `docs/connected-accounts.md` and `.env.exa
 | [x] | `games` | List your games | Implemented |
 | [x] | `guess the song` | Play guess the song | Implemented (guesssong.ts) |
 | [x] | `leaderboard games` | Game leaderboard | Implemented (gameleaderboard.ts) |
+| [x] | `game [which]` | Music games Activity: music quiz, Higher or Lower, Finish the lyric | Module `games`, see Feature Module Commands |
 
 ---
 
@@ -589,6 +590,151 @@ These are commands that exist in our bot but may not be in Jockie's API:
 
 ---
 
+## Feature Module Commands
+
+Optional modules (`modules/`, see [modules/README.md](modules/README.md)). Each one loads on the primary bot only and can be turned off per server with `/settings modules` or from the dashboard; a turned-off module answers that it is off.
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `settings modules` | Turn feature modules (economy, moderation, tickets…) on or off | Manage Server + `settings` rule; stored in `GuildSettings.disabledModules` |
+
+### Moderation (`modules/moderation`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `ban <user> [reason] [delete_messages] [duration]` | Ban a member for good or for a while, and delete their recent messages | Ban Members by default; respects the role hierarchy |
+| [x] | `kick <user> [reason]` | Kick a member out of the server, with a reason in the mod log | Kick Members by default |
+| [x] | `timeout <user> <duration> [reason]` | Time a member out for 10m, 2h, 1d… up to 28 days | Moderate Members by default |
+| [x] | `warn <user> [reason]` | Warn a member; warnings add up to an automatic timeout or kick | Moderate Members by default |
+| [x] | `mod unban <user> [reason]` | Lift a ban, picking from the server's bans | Moderate Members by default |
+| [x] | `mod untimeout <user> [reason]` | End a member's timeout early | Moderate Members by default |
+| [x] | `mod note <user> <text>` | Add a private note about a member that only moderators see | Moderate Members by default |
+| [x] | `mod cases [user]` | Every case of a member, or the latest cases in the server | Moderate Members by default |
+| [x] | `mod case <number> [reason] [void]` | Show one case, change its reason or void a warning | Moderate Members by default |
+| [x] | `mod lockdown <on/off> [duration] [pause] [reason]` | Pause invites and DMs during a raid, for up to 24 hours | Moderate Members by default |
+| [x] | `mod config [log_channel] [log_off] [dm_members] [escalation]` | Mod-log channel, DMs to members and warning escalation rules | Moderate Members by default |
+
+### Economy (`modules/economy`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `daily` | Claim your daily coins; every day in a row pays more, and every seventh day brings a treasure chest | Global wallet; coins have no cash value and are never sold |
+| [x] | `fish` | Fish for coins and collectibles in six rarities; better rods catch rarer fish | Global wallet; coins have no cash value and are never sold |
+| [x] | `hunt` | Hunt for game, wood and leather; better bows find rarer animals | Global wallet; coins have no cash value and are never sold |
+| [x] | `mine` | Mine ores, gems and stone; better pickaxes dig deeper | Global wallet; coins have no cash value and are never sold |
+| [x] | `craft [item] [amount]` | Craft rods, bows, pickaxes and supplies from the materials you gather | Global wallet; coins have no cash value and are never sold |
+| [x] | `blackjack <bet>` | Blackjack against the dealer with Hit, Stand and Double buttons | Global wallet; coins have no cash value and are never sold |
+| [x] | `duel <user> <bet>` | Challenge a member to a dice duel; both stakes are held until it ends | Global wallet; coins have no cash value and are never sold |
+| [x] | `rob <user>` | Try to steal from a member's wallet; get caught and you pay a fine. Vaults are safe | Global wallet; coins have no cash value and are never sold |
+| [x] | `quests` | Daily and weekly quests, some for listening with Bypass, paid in coins, XP and chests | Global wallet; coins have no cash value and are never sold |
+| [x] | `roles list` | The roles this server sells for coins | Global wallet; coins have no cash value and are never sold |
+| [x] | `roles buy <role>` | Buy a role from this server's role shop | Global wallet; coins have no cash value and are never sold |
+| [x] | `roles add <role> <price>` | Put a role up for sale in this server's role shop | Staff (Manage Roles or Manage Server); Bypass needs Manage Roles and a role above the one it sells |
+| [x] | `roles remove <role>` | Take a role off this server's role shop | Staff (Manage Roles or Manage Server); Bypass needs Manage Roles and a role above the one it sells |
+| [x] | `eco profile [user]` | Level, wallet, vault, daily streak and season of you or another member | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco inventory [user]` | Your items, tools and catches; sell fish and game in one tap | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco collection [user]` | Every fish, animal and ore found so far, by rarity | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco use <item>` | Use a luck charm, bait, energy drink, repair kit or chest, or equip a tool | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco sell <item> [amount]` | Sell items to the shop for coins | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco shop` | Starter tools, supplies and vault expansions | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco buy <item> [amount]` | Buy tools, supplies or a vault expansion from the shop | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco market [item]` | Browse the items other players sell, from every server | Global market, shared by every server |
+| [x] | `eco list <item> <quantity> <price>` | Sell items to other players on the global market | Global market, shared by every server |
+| [x] | `eco listings` | Your market listings and recent sales | Global market, shared by every server |
+| [x] | `eco season` | This month's season: your tier, your points and the rewards at the end | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco deposit [amount]` | Move coins into your vault, where nobody can rob them | Global wallet; coins have no cash value and are never sold |
+| [x] | `eco withdraw [amount]` | Take coins out of your vault | Global wallet; coins have no cash value and are never sold |
+
+### Community: ranks and leaderboards (`modules/community`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `rank [member]` | Your listening level and place in this server as a card, or another member's | See Profile Commands above for how XP and the lineup are counted |
+| [x] | `leaderboard [board] [page]` | Server leaderboards (listening XP, guess-the-song points and more) and the server's last 30 days: top songs, artists, listeners and busiest hours | See Profile Commands above for how XP and the lineup are counted |
+| [x] | `match <member>` | How alike your music taste is to another member's, from listening in this server | See Profile Commands above for how XP and the lineup are counted |
+
+### Tickets (`modules/tickets`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `ticket open [reason]` | Open a private ticket with the server's staff, optionally with a reason | The opener or staff |
+| [x] | `ticket close [reason]` | Close the ticket you're in, with an optional reason (the opener or staff) | The opener or staff |
+| [x] | `ticket reopen` | Reopen a closed ticket | The opener or staff |
+| [x] | `ticket claim` | Take charge of a ticket so members know who is helping them | The opener or staff |
+| [x] | `ticket add <member>` | Add a member to the ticket you're in | The opener or staff |
+| [x] | `ticket remove <member>` | Remove a member from the ticket you're in | The opener or staff |
+| [x] | `ticket rename <name>` | Rename the ticket you're in | The opener or staff |
+| [x] | `ticket setup <staff_role> [log_channel] [mode] [category] [max_open]` | Set up tickets: staff role, log channel, private threads or channels, how many a member may have open | Staff (Manage Server) |
+| [x] | `ticket panel <channel> [title] [message]` | Post the panel members open tickets from, with a button or a menu of reasons | Staff (Manage Server) |
+| [x] | `ticket reason <action> <label> [description]` | Add or remove the reasons members pick when they open a ticket | Staff (Manage Server) |
+
+### Giveaways (`modules/giveaways`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `giveaway start <prize> <duration> [winners] [channel] [required_role] [account_age] [booster_entries]` | Start a giveaway members enter with a button: winners, required role, minimum account age, extra entries for boosters | Manage Server by default |
+| [x] | `giveaway end <giveaway>` | End a running giveaway now and draw its winners | Manage Server by default |
+| [x] | `giveaway reroll <giveaway> [winners]` | Draw new winners for an ended giveaway, among those who haven't won | Manage Server by default |
+| [x] | `giveaway delete <giveaway>` | Delete a giveaway and its card | Manage Server by default |
+| [x] | `giveaway list` | The giveaways running in this server, with their entrants and end times | Manage Server by default |
+
+### Starboard (`modules/starboard`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `starboard setup <channel> [emoji] [threshold] [self_star] [nsfw] [remove_below]` | Repost the server's best messages in a channel once they get enough stars: pick the emoji, how many it takes, self-stars and age-restricted handling | Manage Server by default; reposts by forwarding (no Message Content intent) |
+| [x] | `starboard ignore <channel>` | Stop counting stars in a channel | Manage Server by default; reposts by forwarding (no Message Content intent) |
+| [x] | `starboard unignore <channel>` | Count stars in an ignored channel again | Manage Server by default; reposts by forwarding (no Message Content intent) |
+| [x] | `starboard settings` | Show the starboard's channel, emoji, threshold and ignored channels | Manage Server by default; reposts by forwarding (no Message Content intent) |
+| [x] | `starboard disable` | Turn the starboard off, keeping its settings | Manage Server by default; reposts by forwarding (no Message Content intent) |
+
+### Invites (`modules/invites`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `invites view [member]` | How many times a member's invite links were used, with their codes | Counts invite uses, not who joined (no Guild Members intent) |
+| [x] | `invites top` | The members whose invite links were used most in the server | Counts invite uses, not who joined (no Guild Members intent) |
+| [x] | `invites tracking <enabled>` | Turn invite tracking on or off; it counts invite uses, not who joined | Manage Server; Bypass needs Manage Server to read invite uses |
+| [x] | `invites reset [member]` | Reset the invite counts of one member or everyone | Manage Server; Bypass needs Manage Server to read invite uses |
+
+### Temporary voice rooms (`modules/rooms`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `room name <name>` | Rename your temporary voice room | Room owner |
+| [x] | `room limit <limit>` | Set how many people fit in your room | Room owner |
+| [x] | `room lock` | Lock your room: only you and the members you permit can join | Room owner |
+| [x] | `room unlock` | Unlock your room so anyone can join | Room owner |
+| [x] | `room hide` | Hide your room from everyone but you and the members you permit | Room owner |
+| [x] | `room unhide` | Show your hidden room again | Room owner |
+| [x] | `room permit <member>` | Let a member see and join your room, even when it's locked or hidden | Room owner |
+| [x] | `room kick <member>` | Remove a member from your room and keep them out | Room owner |
+| [x] | `room transfer <member>` | Give your room to someone in it | Room owner |
+| [x] | `room claim` | Take over the room you're in when its owner has left | Room owner |
+| [x] | `room setup <hub> [category] [name] [limit]` | Join to create: members who join the hub channel get their own voice room, deleted when it empties | Manage Channels; Bypass needs Manage Channels and Move Members |
+| [x] | `room disable` | Turn Join to create off; open rooms stay until they empty | Manage Channels; Bypass needs Manage Channels and Move Members |
+
+### Games (`modules/games`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `game [which]` | Music games for the whole channel in a Discord Activity: music quiz, higher or lower, finish the lyric | Needs Use Activities in the channel and the Activity switched on for the application |
+
+### AI characters (`modules/characters`)
+
+| Status | Command | Description | Notes |
+|--------|---------|-------------|-------|
+| [x] | `talk <character> <message>` | Talk to an AI character in the channel; it answers in its own voice and remembers your last messages | Claude credit keys; daily limits per server and member, higher with premium |
+| [x] | `character list` | The AI characters you can talk to: seven built in, plus your server's own | Claude credit keys; daily limits per server and member, higher with premium |
+| [x] | `character info <character>` | Who an AI character is, with a button to talk to it | Claude credit keys; daily limits per server and member, higher with premium |
+| [x] | `character create` | Make an AI character for your server: name, emoji, colour and personality | Claude credit keys; daily limits per server and member, higher with premium |
+| [x] | `character edit <character>` | Change one of your server's AI characters | Claude credit keys; daily limits per server and member, higher with premium |
+| [x] | `character delete <character>` | Delete one of your server's AI characters and what it remembers | Claude credit keys; daily limits per server and member, higher with premium |
+| [x] | `character forget [character]` | Erase what one AI character, or all of them, remember of you | Claude credit keys; daily limits per server and member, higher with premium |
+| [x] | `imagine song <prompt> [genre]` | A song idea written by AI: title, lyrics and chords (text, no audio) | Text only, no audio. `/imagine image` registers only when `VENICE_API_KEY` or `OPENAI_API_KEY` is set |
+
+---
+
 ## Summary
 
 ### Implemented Commands: 164 command files
@@ -641,3 +787,4 @@ These are commands that exist in our bot but may not be in Jockie's API:
 13. ✅ **Announcement Settings** - Text, voice, stage announcements
 14. ✅ **Repeat Commands** - Unified repeat with multiple modes
 15. ✅ **Ownership Commands** - Claim, transfer, ownership management
+16. ✅ **Feature Modules** - Moderation, economy, community, tickets, giveaways, starboard, invites, rooms, games and AI characters, each one off with `/settings modules`
