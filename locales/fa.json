@@ -1324,33 +1324,6 @@
     "addToServer": "افزودن به سرور",
     "invite": "دعوت"
   },
-  "commanddisable": {
-    "description": "غیرفعال کردن دستورها در این سرور",
-    "optionCommand": "دستوری که می‌خوای غیرفعال بشه",
-    "protected": "دستور ضروری قابل غیرفعال‌سازی نیست: {command}",
-    "notFound": "دستور پیدا نشد: {command}",
-    "alreadyDisabled": "دستور {command} از قبل غیرفعاله.",
-    "title": "دستور غیرفعال شد",
-    "done": "دستور {command} در این سرور غیرفعال شد.\n\nبرای فعال‌سازی دوباره از `/commandenable` استفاده کن."
-  },
-  "commanddisableall": {
-    "description": "غیرفعال کردن همه دستورها به‌جز دستورهای ضروری",
-    "title": "همه دستورات غیرفعال شدند",
-    "done": "**{count}** دستور غیرفعال شد.\n\nدستورات محافظت‌شده همچنان در دسترس‌اند:\n{commands}\n\nبرای بازگرداندن همه دستورات از `/commandenableall` استفاده کن."
-  },
-  "commandenable": {
-    "description": "فعال کردن یک دستور غیرفعال",
-    "optionCommand": "دستوری که می‌خوای فعال بشه",
-    "notDisabled": "دستور {command} غیرفعال نیست.",
-    "title": "دستور فعال شد",
-    "done": "دستور {command} در این سرور دوباره فعال شد."
-  },
-  "commandenableall": {
-    "description": "فعال کردن همه دستورهای غیرفعال",
-    "title": "همه دستورات فعال شدند",
-    "done": "**{count}** دستور دوباره فعال شد.\n\nحالا همه دستورات در دسترس‌اند.",
-    "none": "هیچ دستوری غیرفعال نبود."
-  },
   "effects": {
     "description": "مدیریت افکت‌های صوتی",
     "optionEnabled": "فعال یا غیرفعال",

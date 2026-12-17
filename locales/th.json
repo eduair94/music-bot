@@ -1324,33 +1324,6 @@
     "addToServer": "เพิ่มลงเซิร์ฟเวอร์",
     "invite": "เชิญ"
   },
-  "commanddisable": {
-    "description": "ปิดใช้งานคำสั่งในเซิร์ฟเวอร์นี้",
-    "optionCommand": "คำสั่งที่จะปิด",
-    "protected": "ไม่สามารถปิดคำสั่งสำคัญได้: {command}",
-    "notFound": "ไม่พบคำสั่ง: {command}",
-    "alreadyDisabled": "คำสั่ง {command} ถูกปิดอยู่แล้ว",
-    "title": "ปิดคำสั่งแล้ว",
-    "done": "ปิดคำสั่ง {command} ในเซิร์ฟเวอร์นี้แล้ว\n\nใช้ `/commandenable` เพื่อเปิดใหม่"
-  },
-  "commanddisableall": {
-    "description": "ปิดใช้งานคำสั่งทั้งหมด ยกเว้นคำสั่งที่จำเป็น",
-    "title": "ปิดคำสั่งทั้งหมดแล้ว",
-    "done": "ปิดไป **{count}** คำสั่ง\n\nคำสั่งที่ป้องกันไว้ยังใช้ได้:\n{commands}\n\nใช้ `/commandenableall` เพื่อเปิดคำสั่งทั้งหมดกลับมา"
-  },
-  "commandenable": {
-    "description": "เปิดใช้งานคำสั่งที่ถูกปิดไว้",
-    "optionCommand": "คำสั่งที่จะเปิด",
-    "notDisabled": "คำสั่ง {command} ไม่ได้ถูกปิดอยู่",
-    "title": "เปิดคำสั่งแล้ว",
-    "done": "เปิดคำสั่ง {command} ในเซิร์ฟเวอร์นี้อีกครั้งแล้ว"
-  },
-  "commandenableall": {
-    "description": "เปิดใช้งานคำสั่งที่ถูกปิดไว้ทั้งหมด",
-    "title": "เปิดคำสั่งทั้งหมดแล้ว",
-    "done": "เปิดกลับมา **{count}** คำสั่ง\n\nตอนนี้ใช้ได้ทุกคำสั่งแล้ว",
-    "none": "ไม่มีคำสั่งที่ถูกปิดอยู่"
-  },
   "effects": {
     "description": "จัดการเอฟเฟกต์เสียง",
     "optionEnabled": "เปิดหรือปิด",

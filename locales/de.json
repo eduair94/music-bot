@@ -1324,33 +1324,6 @@
     "addToServer": "Zum Server hinzufügen",
     "invite": "Einladen"
   },
-  "commanddisable": {
-    "description": "Befehle auf diesem Server deaktivieren",
-    "optionCommand": "Zu deaktivierender Befehl",
-    "protected": "Wichtiger Befehl kann nicht deaktiviert werden: {command}",
-    "notFound": "Befehl nicht gefunden: {command}",
-    "alreadyDisabled": "Befehl {command} ist bereits deaktiviert.",
-    "title": "Befehl deaktiviert",
-    "done": "Befehl {command} wurde auf diesem Server deaktiviert.\n\nNutze `/commandenable`, um ihn wieder zu aktivieren."
-  },
-  "commanddisableall": {
-    "description": "Alle Befehle außer den wichtigsten deaktivieren",
-    "title": "Alle Befehle deaktiviert",
-    "done": "**{count}** Befehle deaktiviert.\n\nGeschützte Befehle weiterhin verfügbar:\n{commands}\n\nNutze `/commandenableall`, um alle Befehle wiederherzustellen."
-  },
-  "commandenable": {
-    "description": "Einen deaktivierten Befehl aktivieren",
-    "optionCommand": "Zu aktivierender Befehl",
-    "notDisabled": "Befehl {command} ist nicht deaktiviert.",
-    "title": "Befehl aktiviert",
-    "done": "Befehl {command} wurde auf diesem Server wieder aktiviert."
-  },
-  "commandenableall": {
-    "description": "Alle deaktivierten Befehle aktivieren",
-    "title": "Alle Befehle aktiviert",
-    "done": "**{count}** Befehle wieder aktiviert.\n\nAlle Befehle sind jetzt verfügbar.",
-    "none": "Es waren keine Befehle deaktiviert."
-  },
   "effects": {
     "description": "Audioeffekte verwalten",
     "optionEnabled": "Aktivieren oder deaktivieren",

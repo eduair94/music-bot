@@ -1525,33 +1525,6 @@
     "addToServer": "Add to server",
     "invite": "Invite"
   },
-  "commanddisable": {
-    "description": "Disable commands in this server",
-    "optionCommand": "Command to disable",
-    "protected": "Cannot disable essential command: {command}",
-    "notFound": "Command not found: {command}",
-    "alreadyDisabled": "Command {command} is already disabled.",
-    "title": "Command Disabled",
-    "done": "Command {command} has been disabled in this server.\n\nUse `/commandenable` to re-enable it."
-  },
-  "commanddisableall": {
-    "description": "Disable all commands except essential ones",
-    "title": "All Commands Disabled",
-    "done": "Disabled **{count}** commands.\n\nProtected commands still available:\n{commands}\n\nUse `/commandenableall` to restore all commands."
-  },
-  "commandenable": {
-    "description": "Enable a disabled command",
-    "optionCommand": "Command to enable",
-    "notDisabled": "Command {command} is not disabled.",
-    "title": "Command Enabled",
-    "done": "Command {command} has been re-enabled in this server."
-  },
-  "commandenableall": {
-    "description": "Enable all disabled commands",
-    "title": "All Commands Enabled",
-    "done": "Re-enabled **{count}** commands.\n\nAll commands are now available.",
-    "none": "No commands were disabled."
-  },
   "effects": {
     "description": "Manage audio effects",
     "optionEnabled": "Enable or disable",
@@ -2073,6 +2046,29 @@
       "songsPlayed": "Total Songs Played",
       "playtime": "Total Playtime",
       "playtimeValue": "{hours}h {minutes}m"
+    },
+    "modules": {
+      "description": "Turn feature modules (economy, moderation, tickets…) on or off",
+      "prompt": "Pick the modules this server uses. Unselected ones are turned off for everyone; music always stays on.",
+      "placeholder": "Modules that are on",
+      "saved": "✅ Saved.",
+      "none": "There are no optional modules yet."
+    },
+    "commands": {
+      "description": "Turn single commands off for members (or all of them)",
+      "optionDisable": "Command to turn off",
+      "optionEnable": "Command to turn back on",
+      "optionEverything": "Turn every command off or back on",
+      "noneOff": "No command is turned off in this server.",
+      "status": "{count} commands are off for members without Manage Server: {list}",
+      "protected": "{command} can't be turned off: it is needed to change settings or get help.",
+      "unknown": "There is no command {command}.",
+      "alreadyOff": "{command} is already off.",
+      "alreadyOn": "{command} is not turned off.",
+      "disabled": "{command} is now off for members without Manage Server. Turn it back on with {settings}.",
+      "enabled": "{command} is back on.",
+      "disabledAll": "Turned off {count} commands for members without Manage Server. /settings and /help stay on. Undo with {settings}.",
+      "enabledAll": "Turned {count} commands back on."
     }
   },
   "stats": {
@@ -2949,5 +2945,6 @@
       "empty": "Nobody has listening XP in this server yet. Start a song with /play and listen in a voice channel.",
       "footer": "XP comes from minutes listened in a voice channel with Bypass."
     }
-  }
+  },
+  "modules": {}
 }

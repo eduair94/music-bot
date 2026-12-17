@@ -1324,33 +1324,6 @@
     "addToServer": "サーバーに追加",
     "invite": "招待"
   },
-  "commanddisable": {
-    "description": "このサーバーでコマンドを無効にする",
-    "optionCommand": "無効にするコマンド",
-    "protected": "必須コマンドは無効にできません：{command}",
-    "notFound": "コマンドが見つかりません：{command}",
-    "alreadyDisabled": "コマンド {command} はすでに無効です。",
-    "title": "コマンドを無効化しました",
-    "done": "このサーバーでコマンド {command} を無効にしました。\n\n`/commandenable` で再び有効にできます。"
-  },
-  "commanddisableall": {
-    "description": "必須コマンド以外をすべて無効にする",
-    "title": "すべてのコマンドを無効化しました",
-    "done": "**{count}** 個のコマンドを無効にしました。\n\n引き続き使える保護コマンド：\n{commands}\n\n`/commandenableall` ですべてのコマンドを元に戻せます。"
-  },
-  "commandenable": {
-    "description": "無効化したコマンドを有効にする",
-    "optionCommand": "有効にするコマンド",
-    "notDisabled": "コマンド {command} は無効になっていません。",
-    "title": "コマンドを有効化しました",
-    "done": "このサーバーでコマンド {command} を再び有効にしました。"
-  },
-  "commandenableall": {
-    "description": "無効化したコマンドをすべて有効にする",
-    "title": "すべてのコマンドを有効化しました",
-    "done": "**{count}** 個のコマンドを再び有効にしました。\n\nすべてのコマンドが使えるようになりました。",
-    "none": "無効になっているコマンドはありません。"
-  },
   "effects": {
     "description": "オーディオエフェクトを管理",
     "optionEnabled": "オンまたはオフ",

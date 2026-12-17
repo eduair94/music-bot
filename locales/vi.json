@@ -1324,33 +1324,6 @@
     "addToServer": "Thêm vào server",
     "invite": "Mời bot"
   },
-  "commanddisable": {
-    "description": "Tắt lệnh trong server này",
-    "optionCommand": "Lệnh cần tắt",
-    "protected": "Không thể tắt lệnh thiết yếu: {command}",
-    "notFound": "Không tìm thấy lệnh: {command}",
-    "alreadyDisabled": "Lệnh {command} đã bị tắt rồi.",
-    "title": "Đã tắt lệnh",
-    "done": "Lệnh {command} đã bị tắt trong server này.\n\nDùng `/commandenable` để bật lại."
-  },
-  "commanddisableall": {
-    "description": "Tắt tất cả lệnh trừ các lệnh thiết yếu",
-    "title": "Đã tắt tất cả lệnh",
-    "done": "Đã tắt **{count}** lệnh.\n\nCác lệnh được bảo vệ vẫn dùng được:\n{commands}\n\nDùng `/commandenableall` để khôi phục tất cả lệnh."
-  },
-  "commandenable": {
-    "description": "Bật lại một lệnh đã tắt",
-    "optionCommand": "Lệnh cần bật",
-    "notDisabled": "Lệnh {command} không bị tắt.",
-    "title": "Đã bật lệnh",
-    "done": "Lệnh {command} đã được bật lại trong server này."
-  },
-  "commandenableall": {
-    "description": "Bật lại tất cả lệnh đã tắt",
-    "title": "Đã bật tất cả lệnh",
-    "done": "Đã bật lại **{count}** lệnh.\n\nTất cả lệnh giờ đã dùng được.",
-    "none": "Không có lệnh nào bị tắt."
-  },
   "effects": {
     "description": "Quản lý hiệu ứng âm thanh",
     "optionEnabled": "Bật hoặc tắt",

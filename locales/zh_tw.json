@@ -1324,33 +1324,6 @@
     "addToServer": "加入伺服器",
     "invite": "邀請"
   },
-  "commanddisable": {
-    "description": "在這個伺服器停用指令",
-    "optionCommand": "要停用的指令",
-    "protected": "無法停用必要指令：{command}",
-    "notFound": "找不到指令：{command}",
-    "alreadyDisabled": "指令 {command} 已經停用了。",
-    "title": "指令已停用",
-    "done": "已在此伺服器停用指令 {command}。\n\n使用 `/commandenable` 重新啟用。"
-  },
-  "commanddisableall": {
-    "description": "停用所有指令（必要指令除外）",
-    "title": "已停用所有指令",
-    "done": "已停用 **{count}** 個指令。\n\n仍可使用的受保護指令：\n{commands}\n\n使用 `/commandenableall` 恢復所有指令。"
-  },
-  "commandenable": {
-    "description": "啟用已停用的指令",
-    "optionCommand": "要啟用的指令",
-    "notDisabled": "指令 {command} 並未停用。",
-    "title": "指令已啟用",
-    "done": "已在此伺服器重新啟用指令 {command}。"
-  },
-  "commandenableall": {
-    "description": "啟用所有已停用的指令",
-    "title": "已啟用所有指令",
-    "done": "已重新啟用 **{count}** 個指令。\n\n現在所有指令都可以使用了。",
-    "none": "沒有被停用的指令。"
-  },
   "effects": {
     "description": "管理音效",
     "optionEnabled": "啟用或停用",

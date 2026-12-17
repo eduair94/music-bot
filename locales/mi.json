@@ -1324,33 +1324,6 @@
     "addToServer": "Tāpiri ki te tūmau",
     "invite": "Pōwhiri"
   },
-  "commanddisable": {
-    "description": "Monokia ngā tono i tēnei tūmau",
-    "optionCommand": "Te whakahau hei whakakore",
-    "protected": "Kāore e taea te whakakore i te whakahau matua: {command}",
-    "notFound": "Kāore i kitea te whakahau: {command}",
-    "alreadyDisabled": "Kua whakakorea kē te whakahau {command}.",
-    "title": "Kua Whakakorea te Whakahau",
-    "done": "Kua whakakorea te whakahau {command} i tēnei tūmau.\n\nWhakamahia te `/commandenable` hei whakahohe anō."
-  },
-  "commanddisableall": {
-    "description": "Monokia ngā tono katoa, hāunga ngā mea waiwai",
-    "title": "Kua Whakakorea Ngā Whakahau Katoa",
-    "done": "Kua whakakorea ngā whakahau **{count}**.\n\nNgā whakahau tiaki e wātea tonu ana:\n{commands}\n\nWhakamahia te `/commandenableall` hei whakahoki i ngā whakahau katoa."
-  },
-  "commandenable": {
-    "description": "Whakahohea tētahi tono kua monokia",
-    "optionCommand": "Te whakahau hei whakahohe",
-    "notDisabled": "Kāore te whakahau {command} i whakakorea.",
-    "title": "Kua Whakahohea te Whakahau",
-    "done": "Kua whakahohea anō te whakahau {command} i tēnei tūmau."
-  },
-  "commandenableall": {
-    "description": "Whakahohea ngā tono katoa kua monokia",
-    "title": "Kua Whakahohea Ngā Whakahau Katoa",
-    "done": "Kua whakahohea anō ngā whakahau **{count}**.\n\nKua wātea ngā whakahau katoa ināianei.",
-    "none": "Kāore he whakahau i whakakorea."
-  },
   "effects": {
     "description": "Whakahaerehia ngā pānga oro",
     "optionEnabled": "Whakahohe, whakakore rānei",

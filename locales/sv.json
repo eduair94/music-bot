@@ -1324,33 +1324,6 @@
     "addToServer": "Lägg till på server",
     "invite": "Bjud in"
   },
-  "commanddisable": {
-    "description": "Inaktivera kommandon på den här servern",
-    "optionCommand": "Kommando att inaktivera",
-    "protected": "Kan inte inaktivera viktigt kommando: {command}",
-    "notFound": "Kommandot hittades inte: {command}",
-    "alreadyDisabled": "Kommandot {command} är redan inaktiverat.",
-    "title": "Kommando inaktiverat",
-    "done": "Kommandot {command} har inaktiverats på den här servern.\n\nAnvänd `/commandenable` för att aktivera det igen."
-  },
-  "commanddisableall": {
-    "description": "Inaktivera alla kommandon utom de viktigaste",
-    "title": "Alla kommandon inaktiverade",
-    "done": "Inaktiverade **{count}** kommandon.\n\nSkyddade kommandon som fortfarande är tillgängliga:\n{commands}\n\nAnvänd `/commandenableall` för att återställa alla kommandon."
-  },
-  "commandenable": {
-    "description": "Aktivera ett inaktiverat kommando",
-    "optionCommand": "Kommando att aktivera",
-    "notDisabled": "Kommandot {command} är inte inaktiverat.",
-    "title": "Kommando aktiverat",
-    "done": "Kommandot {command} har aktiverats igen på den här servern."
-  },
-  "commandenableall": {
-    "description": "Aktivera alla inaktiverade kommandon",
-    "title": "Alla kommandon aktiverade",
-    "done": "Aktiverade **{count}** kommandon igen.\n\nAlla kommandon är nu tillgängliga.",
-    "none": "Inga kommandon var inaktiverade."
-  },
   "effects": {
     "description": "Hantera ljudeffekter",
     "optionEnabled": "Aktivera eller inaktivera",

@@ -1324,33 +1324,6 @@
     "addToServer": "Tambahkan ke server",
     "invite": "Undang"
   },
-  "commanddisable": {
-    "description": "Nonaktifkan perintah di server ini",
-    "optionCommand": "Perintah yang ingin dinonaktifkan",
-    "protected": "Tidak bisa menonaktifkan perintah penting: {command}",
-    "notFound": "Perintah tidak ditemukan: {command}",
-    "alreadyDisabled": "Perintah {command} sudah nonaktif.",
-    "title": "Perintah Dinonaktifkan",
-    "done": "Perintah {command} telah dinonaktifkan di server ini.\n\nGunakan `/commandenable` untuk mengaktifkannya lagi."
-  },
-  "commanddisableall": {
-    "description": "Nonaktifkan semua perintah kecuali yang penting",
-    "title": "Semua Perintah Dinonaktifkan",
-    "done": "**{count}** perintah dinonaktifkan.\n\nPerintah terlindungi yang masih tersedia:\n{commands}\n\nGunakan `/commandenableall` untuk memulihkan semua perintah."
-  },
-  "commandenable": {
-    "description": "Aktifkan perintah yang dinonaktifkan",
-    "optionCommand": "Perintah yang ingin diaktifkan",
-    "notDisabled": "Perintah {command} tidak sedang nonaktif.",
-    "title": "Perintah Diaktifkan",
-    "done": "Perintah {command} telah diaktifkan kembali di server ini."
-  },
-  "commandenableall": {
-    "description": "Aktifkan semua perintah yang dinonaktifkan",
-    "title": "Semua Perintah Diaktifkan",
-    "done": "**{count}** perintah diaktifkan kembali.\n\nSemua perintah sekarang tersedia.",
-    "none": "Tidak ada perintah yang dinonaktifkan."
-  },
   "effects": {
     "description": "Kelola efek audio",
     "optionEnabled": "Aktifkan atau nonaktifkan",

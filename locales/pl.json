@@ -1331,33 +1331,6 @@
     "addToServer": "Dodaj na serwer",
     "invite": "Zaproś"
   },
-  "commanddisable": {
-    "description": "Wyłącz komendy na tym serwerze",
-    "optionCommand": "Komenda do wyłączenia",
-    "protected": "Nie można wyłączyć kluczowej komendy: {command}",
-    "notFound": "Nie znaleziono komendy: {command}",
-    "alreadyDisabled": "Komenda {command} jest już wyłączona.",
-    "title": "Komenda wyłączona",
-    "done": "Komenda {command} została wyłączona na tym serwerze.\n\nUżyj `/commandenable`, aby ją ponownie włączyć."
-  },
-  "commanddisableall": {
-    "description": "Wyłącz wszystkie komendy oprócz podstawowych",
-    "title": "Wszystkie komendy wyłączone",
-    "done": "Wyłączono **{count}** komend.\n\nChronione komendy nadal dostępne:\n{commands}\n\nUżyj `/commandenableall`, aby przywrócić wszystkie komendy."
-  },
-  "commandenable": {
-    "description": "Włącz wyłączoną komendę",
-    "optionCommand": "Komenda do włączenia",
-    "notDisabled": "Komenda {command} nie jest wyłączona.",
-    "title": "Komenda włączona",
-    "done": "Komenda {command} została ponownie włączona na tym serwerze."
-  },
-  "commandenableall": {
-    "description": "Włącz wszystkie wyłączone komendy",
-    "title": "Wszystkie komendy włączone",
-    "done": "Ponownie włączono **{count}** komend.\n\nWszystkie komendy są teraz dostępne.",
-    "none": "Żadne komendy nie były wyłączone."
-  },
   "effects": {
     "description": "Zarządzaj efektami dźwiękowymi",
     "optionEnabled": "Włącz lub wyłącz",

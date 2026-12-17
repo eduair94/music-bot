@@ -1326,33 +1326,6 @@
     "addToServer": "Ajouter au serveur",
     "invite": "Inviter"
   },
-  "commanddisable": {
-    "description": "Désactiver des commandes sur ce serveur",
-    "optionCommand": "Commande à désactiver",
-    "protected": "Impossible de désactiver une commande essentielle : {command}",
-    "notFound": "Commande introuvable : {command}",
-    "alreadyDisabled": "La commande {command} est déjà désactivée.",
-    "title": "Commande désactivée",
-    "done": "La commande {command} a été désactivée sur ce serveur.\n\nUtilise `/commandenable` pour la réactiver."
-  },
-  "commanddisableall": {
-    "description": "Désactiver toutes les commandes sauf les essentielles",
-    "title": "Toutes les commandes désactivées",
-    "done": "**{count}** commandes désactivées.\n\nCommandes protégées toujours disponibles :\n{commands}\n\nUtilise `/commandenableall` pour restaurer toutes les commandes."
-  },
-  "commandenable": {
-    "description": "Réactiver une commande désactivée",
-    "optionCommand": "Commande à activer",
-    "notDisabled": "La commande {command} n'est pas désactivée.",
-    "title": "Commande activée",
-    "done": "La commande {command} a été réactivée sur ce serveur."
-  },
-  "commandenableall": {
-    "description": "Réactiver toutes les commandes désactivées",
-    "title": "Toutes les commandes activées",
-    "done": "**{count}** commandes réactivées.\n\nToutes les commandes sont maintenant disponibles.",
-    "none": "Aucune commande n'était désactivée."
-  },
   "effects": {
     "description": "Gérer les effets audio",
     "optionEnabled": "Activer ou désactiver",

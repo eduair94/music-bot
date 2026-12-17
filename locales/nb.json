@@ -1324,33 +1324,6 @@
     "addToServer": "Legg til på server",
     "invite": "Inviter"
   },
-  "commanddisable": {
-    "description": "Deaktiver kommandoer på denne serveren",
-    "optionCommand": "Kommando som skal deaktiveres",
-    "protected": "Kan ikke deaktivere viktig kommando: {command}",
-    "notFound": "Fant ikke kommando: {command}",
-    "alreadyDisabled": "Kommandoen {command} er allerede deaktivert.",
-    "title": "Kommando deaktivert",
-    "done": "Kommandoen {command} er deaktivert på denne serveren.\n\nBruk `/commandenable` for å aktivere den igjen."
-  },
-  "commanddisableall": {
-    "description": "Deaktiver alle kommandoer unntatt de viktigste",
-    "title": "Alle kommandoer deaktivert",
-    "done": "Deaktiverte **{count}** kommandoer.\n\nBeskyttede kommandoer som fortsatt er tilgjengelige:\n{commands}\n\nBruk `/commandenableall` for å gjenopprette alle kommandoer."
-  },
-  "commandenable": {
-    "description": "Aktiver en deaktivert kommando",
-    "optionCommand": "Kommando som skal aktiveres",
-    "notDisabled": "Kommandoen {command} er ikke deaktivert.",
-    "title": "Kommando aktivert",
-    "done": "Kommandoen {command} er aktivert igjen på denne serveren."
-  },
-  "commandenableall": {
-    "description": "Aktiver alle deaktiverte kommandoer",
-    "title": "Alle kommandoer aktivert",
-    "done": "Aktiverte **{count}** kommandoer igjen.\n\nAlle kommandoer er nå tilgjengelige.",
-    "none": "Ingen kommandoer var deaktivert."
-  },
   "effects": {
     "description": "Administrer lydeffekter",
     "optionEnabled": "Slå på eller av",

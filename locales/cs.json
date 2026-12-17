@@ -1324,33 +1324,6 @@
     "addToServer": "Přidat na server",
     "invite": "Pozvat"
   },
-  "commanddisable": {
-    "description": "Vypni příkazy na tomto serveru",
-    "optionCommand": "Příkaz k vypnutí",
-    "protected": "Nelze vypnout základní příkaz: {command}",
-    "notFound": "Příkaz nenalezen: {command}",
-    "alreadyDisabled": "Příkaz {command} je už vypnutý.",
-    "title": "Příkaz vypnut",
-    "done": "Příkaz {command} byl na tomto serveru vypnut.\n\nPro opětovné zapnutí použij `/commandenable`."
-  },
-  "commanddisableall": {
-    "description": "Vypni všechny příkazy kromě těch nezbytných",
-    "title": "Všechny příkazy vypnuty",
-    "done": "Vypnuto **{count}** příkazů.\n\nChráněné příkazy jsou stále dostupné:\n{commands}\n\nPro obnovení všech příkazů použij `/commandenableall`."
-  },
-  "commandenable": {
-    "description": "Zapni vypnutý příkaz",
-    "optionCommand": "Příkaz k zapnutí",
-    "notDisabled": "Příkaz {command} není vypnutý.",
-    "title": "Příkaz zapnut",
-    "done": "Příkaz {command} byl na tomto serveru znovu zapnut."
-  },
-  "commandenableall": {
-    "description": "Zapni všechny vypnuté příkazy",
-    "title": "Všechny příkazy zapnuty",
-    "done": "Znovu zapnuto **{count}** příkazů.\n\nVšechny příkazy jsou teď dostupné.",
-    "none": "Žádné příkazy nebyly vypnuté."
-  },
   "effects": {
     "description": "Spravuj zvukové efekty",
     "optionEnabled": "Zapnout nebo vypnout",

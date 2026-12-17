@@ -1324,33 +1324,6 @@
     "addToServer": "أضفه إلى سيرفرك",
     "invite": "دعوة"
   },
-  "commanddisable": {
-    "description": "عطّل الأوامر في هذا السيرفر",
-    "optionCommand": "الأمر المراد تعطيله",
-    "protected": "لا يمكن تعطيل أمر أساسي: {command}",
-    "notFound": "الأمر غير موجود: {command}",
-    "alreadyDisabled": "الأمر {command} معطّل بالفعل.",
-    "title": "تم تعطيل الأمر",
-    "done": "تم تعطيل الأمر {command} في هذا السيرفر.\n\nاستخدم `/commandenable` لإعادة تفعيله."
-  },
-  "commanddisableall": {
-    "description": "عطّل كل الأوامر ما عدا الأساسية",
-    "title": "تم تعطيل كل الأوامر",
-    "done": "تم تعطيل **{count}** أمر.\n\nالأوامر المحمية لا تزال متاحة:\n{commands}\n\nاستخدم `/commandenableall` لاستعادة كل الأوامر."
-  },
-  "commandenable": {
-    "description": "فعّل أمرًا معطّلًا",
-    "optionCommand": "الأمر المراد تفعيله",
-    "notDisabled": "الأمر {command} غير معطّل.",
-    "title": "تم تفعيل الأمر",
-    "done": "تمت إعادة تفعيل الأمر {command} في هذا السيرفر."
-  },
-  "commandenableall": {
-    "description": "فعّل كل الأوامر المعطّلة",
-    "title": "تم تفعيل كل الأوامر",
-    "done": "تمت إعادة تفعيل **{count}** أمر.\n\nكل الأوامر متاحة الآن.",
-    "none": "لا توجد أوامر معطّلة."
-  },
   "effects": {
     "description": "إدارة المؤثرات الصوتية",
     "optionEnabled": "تفعيل أو تعطيل",

@@ -1324,33 +1324,6 @@
     "addToServer": "Añadir al servidor",
     "invite": "Invitar"
   },
-  "commanddisable": {
-    "description": "Desactiva comandos en este servidor",
-    "optionCommand": "Comando a desactivar",
-    "protected": "No se puede desactivar un comando esencial: {command}",
-    "notFound": "Comando no encontrado: {command}",
-    "alreadyDisabled": "El comando {command} ya está desactivado.",
-    "title": "Comando desactivado",
-    "done": "El comando {command} se ha desactivado en este servidor.\n\nUsa `/commandenable` para volver a activarlo."
-  },
-  "commanddisableall": {
-    "description": "Desactiva todos los comandos excepto los esenciales",
-    "title": "Todos los comandos desactivados",
-    "done": "Se desactivaron **{count}** comandos.\n\nComandos protegidos aún disponibles:\n{commands}\n\nUsa `/commandenableall` para restaurar todos los comandos."
-  },
-  "commandenable": {
-    "description": "Activa un comando desactivado",
-    "optionCommand": "Comando a activar",
-    "notDisabled": "El comando {command} no está desactivado.",
-    "title": "Comando activado",
-    "done": "El comando {command} se ha vuelto a activar en este servidor."
-  },
-  "commandenableall": {
-    "description": "Activa todos los comandos desactivados",
-    "title": "Todos los comandos activados",
-    "done": "Se reactivaron **{count}** comandos.\n\nTodos los comandos están disponibles.",
-    "none": "No había comandos desactivados."
-  },
   "effects": {
     "description": "Gestiona los efectos de audio",
     "optionEnabled": "Activar o desactivar",

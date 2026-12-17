@@ -1325,33 +1325,6 @@
     "addToServer": "Adaugă pe server",
     "invite": "Invită"
   },
-  "commanddisable": {
-    "description": "Dezactivează comenzi pe acest server",
-    "optionCommand": "Comanda de dezactivat",
-    "protected": "Nu poți dezactiva o comandă esențială: {command}",
-    "notFound": "Comanda nu a fost găsită: {command}",
-    "alreadyDisabled": "Comanda {command} este deja dezactivată.",
-    "title": "Comandă dezactivată",
-    "done": "Comanda {command} a fost dezactivată pe acest server.\n\nFolosește `/commandenable` ca s-o reactivezi."
-  },
-  "commanddisableall": {
-    "description": "Dezactivează toate comenzile, cu excepția celor esențiale",
-    "title": "Toate comenzile au fost dezactivate",
-    "done": "Am dezactivat **{count}** comenzi.\n\nComenzi protejate încă disponibile:\n{commands}\n\nFolosește `/commandenableall` ca să restaurezi toate comenzile."
-  },
-  "commandenable": {
-    "description": "Activează o comandă dezactivată",
-    "optionCommand": "Comanda de activat",
-    "notDisabled": "Comanda {command} nu este dezactivată.",
-    "title": "Comandă activată",
-    "done": "Comanda {command} a fost reactivată pe acest server."
-  },
-  "commandenableall": {
-    "description": "Activează toate comenzile dezactivate",
-    "title": "Toate comenzile au fost activate",
-    "done": "Am reactivat **{count}** comenzi.\n\nToate comenzile sunt acum disponibile.",
-    "none": "Nicio comandă nu era dezactivată."
-  },
   "effects": {
     "description": "Gestionează efectele audio",
     "optionEnabled": "Activează sau dezactivează",

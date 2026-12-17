@@ -1324,33 +1324,6 @@
     "addToServer": "Toevoegen aan server",
     "invite": "Uitnodigen"
   },
-  "commanddisable": {
-    "description": "Schakel commando's uit in deze server",
-    "optionCommand": "Commando om uit te schakelen",
-    "protected": "Essentieel commando kan niet worden uitgeschakeld: {command}",
-    "notFound": "Commando niet gevonden: {command}",
-    "alreadyDisabled": "Commando {command} is al uitgeschakeld.",
-    "title": "Commando uitgeschakeld",
-    "done": "Commando {command} is uitgeschakeld in deze server.\n\nGebruik `/commandenable` om het weer in te schakelen."
-  },
-  "commanddisableall": {
-    "description": "Schakel alle commando's uit behalve de essentiële",
-    "title": "Alle commando's uitgeschakeld",
-    "done": "**{count}** commando's uitgeschakeld.\n\nBeschermde commando's die nog beschikbaar zijn:\n{commands}\n\nGebruik `/commandenableall` om alle commando's te herstellen."
-  },
-  "commandenable": {
-    "description": "Schakel een uitgeschakeld commando in",
-    "optionCommand": "Commando om in te schakelen",
-    "notDisabled": "Commando {command} is niet uitgeschakeld.",
-    "title": "Commando ingeschakeld",
-    "done": "Commando {command} is weer ingeschakeld in deze server."
-  },
-  "commandenableall": {
-    "description": "Schakel alle uitgeschakelde commando's in",
-    "title": "Alle commando's ingeschakeld",
-    "done": "**{count}** commando's weer ingeschakeld.\n\nAlle commando's zijn nu beschikbaar.",
-    "none": "Er waren geen commando's uitgeschakeld."
-  },
   "effects": {
     "description": "Beheer audio-effecten",
     "optionEnabled": "In- of uitschakelen",

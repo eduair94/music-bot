@@ -6,6 +6,7 @@ import { onLanguageComponent } from "./customizationHandler";
 import { denialMessage } from "../../utils/permissions";
 import { settingsVerdict } from "./permissions";
 import { onAdminRoleComponent, onDJRoleComponent } from "./rolesHandler";
+import { onModulesComponent } from "./modulesHandler";
 import { onResetComponent } from "./systemHandler";
 
 /**
@@ -26,7 +27,8 @@ const MENUS: Record<string, SettingsComponentHandler> = {
   text: onTextChannelsComponent,
   log: onLogChannelComponent,
   language: onLanguageComponent,
-  reset: onResetComponent
+  reset: onResetComponent,
+  modules: onModulesComponent
 };
 
 registerComponentHandler("settings", async (interaction, args) => {

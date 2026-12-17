@@ -1324,33 +1324,6 @@
     "addToServer": "Sunucuya ekle",
     "invite": "Davet Et"
   },
-  "commanddisable": {
-    "description": "Bu sunucuda komutları devre dışı bırak",
-    "optionCommand": "Devre dışı bırakılacak komut",
-    "protected": "Temel komut devre dışı bırakılamaz: {command}",
-    "notFound": "Komut bulunamadı: {command}",
-    "alreadyDisabled": "{command} komutu zaten devre dışı.",
-    "title": "Komut Devre Dışı",
-    "done": "{command} komutu bu sunucuda devre dışı bırakıldı.\n\nTekrar etkinleştirmek için `/commandenable` kullan."
-  },
-  "commanddisableall": {
-    "description": "Temel komutlar hariç tüm komutları devre dışı bırak",
-    "title": "Tüm Komutlar Devre Dışı",
-    "done": "**{count}** komut devre dışı bırakıldı.\n\nHâlâ kullanılabilen korumalı komutlar:\n{commands}\n\nTüm komutları geri getirmek için `/commandenableall` kullan."
-  },
-  "commandenable": {
-    "description": "Devre dışı bırakılmış bir komutu etkinleştir",
-    "optionCommand": "Etkinleştirilecek komut",
-    "notDisabled": "{command} komutu devre dışı değil.",
-    "title": "Komut Etkinleştirildi",
-    "done": "{command} komutu bu sunucuda tekrar etkinleştirildi."
-  },
-  "commandenableall": {
-    "description": "Devre dışı bırakılmış tüm komutları etkinleştir",
-    "title": "Tüm Komutlar Etkin",
-    "done": "**{count}** komut tekrar etkinleştirildi.\n\nArtık tüm komutlar kullanılabilir.",
-    "none": "Devre dışı bırakılmış komut yoktu."
-  },
   "effects": {
     "description": "Ses efektlerini yönet",
     "optionEnabled": "Aç veya kapat",

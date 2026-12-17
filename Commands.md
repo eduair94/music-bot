@@ -439,11 +439,11 @@ Feedback: when the music ends (queue finished or stopped) after at least 30 s of
 
 | Status | Command | Description | Notes |
 |--------|---------|-------------|-------|
-| [x] | `command disable all` | Disable all commands | Implemented (commanddisableall.ts) |
-| [x] | `command disable` | Disable command | Implemented (commanddisable.ts) |
+| [x] | `command disable all` | Disable all commands | Implemented (`/settings commands everything:off`) |
+| [x] | `command disable` | Disable command | Implemented (`/settings commands disable`) |
 | [x] | `disabled commands` | View disabled commands | Implemented (disabledcommands.ts) |
-| [x] | `command enable all` | Enable all commands | Implemented (commandenableall.ts) |
-| [x] | `command enable` | Enable command | Implemented (commandenable.ts) |
+| [x] | `command enable all` | Enable all commands | Implemented (`/settings commands everything:on`) |
+| [x] | `command enable` | Enable command | Implemented (`/settings commands enable`) |
 | [x] | `command toggle` | Toggle command | Implemented (commandtoggle.ts) |
 
 ### Channel Commands

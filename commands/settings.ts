@@ -11,7 +11,10 @@ import { GuildSettingsService } from "../services/guildSettings";
 import { MAX_QUEUE_SIZE_SETTING } from "../shared/queueLimits";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import {
+  autocompleteCommands,
   handleAdminRole,
+  handleCommands,
+  handleModules,
   handleBehavior,
   handleBlacklist,
   handleDJRole,
@@ -96,13 +99,29 @@ export default {
         )
         .addStringOption((opt) => described(opt.setName("country"), "weekly.optionCountry").setAutocomplete(true).setMaxLength(60))
         .addBooleanOption((opt) => described(opt.setName("off"), "weekly.optionOff"))
+    )
+    .addSubcommand((sub) => described(sub.setName("modules"), "settings.modules.description"))
+    .addSubcommand((sub) =>
+      described(sub.setName("commands"), "settings.commands.description")
+        .addStringOption((opt) => described(opt.setName("disable"), "settings.commands.optionDisable").setAutocomplete(true).setMaxLength(32))
+        .addStringOption((opt) => described(opt.setName("enable"), "settings.commands.optionEnable").setAutocomplete(true).setMaxLength(32))
+        .addStringOption((opt) =>
+          described(opt.setName("everything"), "settings.commands.optionEverything").addChoices(
+            { name: "off", value: "off" },
+            { name: "on", value: "on" }
+          )
+        )
     ),
 
   cooldown: 3,
 
-  /** /settings weeklycharts country: the chart markets, like /charts. */
+  /** /settings weeklycharts country: the chart markets, like /charts; /settings commands: command names. */
   async autocomplete(interaction: AutocompleteInteraction) {
     const focused = interaction.options.getFocused(true);
+    if (interaction.options.getSubcommand(false) === "commands" && interaction.inCachedGuild()) {
+      const settings = await GuildSettingsService.getInstance().getSettings(interaction.guildId);
+      return autocompleteCommands(interaction, settings.disabledCommands ?? []);
+    }
     if (focused.name !== "country") return interaction.respond([]);
     return interaction.respond(countryChoices(String(focused.value ?? ""), interaction.locale, interaction.guildLocale));
   },
@@ -146,6 +165,8 @@ export default {
       reset: handleReset,
       stats: handleStats,
       weeklycharts: handleWeeklyCharts,
+      modules: handleModules,
+      commands: handleCommands,
     };
 
     const handler = handlers[subcommand];
