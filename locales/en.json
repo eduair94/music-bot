@@ -3158,6 +3158,49 @@
       "opener": "Opened by {user}"
     }
   },
+  "starboard": {
+    "description": "Repost the server's best messages, chosen by members with a star",
+    "setupDescription": "Set up the starboard: its channel, emoji and how many stars it takes",
+    "ignoreDescription": "Stop counting stars in a channel",
+    "unignoreDescription": "Count stars in a channel again",
+    "settingsDescription": "Show the starboard's settings",
+    "disableDescription": "Turn the starboard off (its settings are kept)",
+    "option": {
+      "channel": "The channel starred messages are reposted in",
+      "emoji": "The emoji that counts as a star (default ⭐)",
+      "threshold": "Stars it takes to get on the board (default 3)",
+      "selfStar": "Let authors star their own messages (default: no)",
+      "nsfw": "Repost age-restricted messages, only into an age-restricted board (default: no)",
+      "removeBelow": "Take posts off the board when they drop below the threshold (default: yes)",
+      "ignoreChannel": "The channel whose stars stop counting",
+      "unignoreChannel": "The channel whose stars count again"
+    },
+    "badEmoji": "**{input}** isn't an emoji I can use. Pick a standard emoji like ⭐, or one of this server's custom emoji.",
+    "setupDone": "The starboard is on: {threshold} {emoji} on a message reposts it in {channel}.",
+    "nsfwNeedsRestrictedBoard": "Messages from age-restricted channels will only be reposted once {channel} is age-restricted too.",
+    "ignored": "Stars in {channel} no longer count.",
+    "unignored": "Stars in {channel} count again.",
+    "notSetUp": "The starboard isn't set up. Run {command} to start it.",
+    "disabled": "The starboard is off. Its settings are kept: {command} turns it back on.",
+    "jump": "Jump to message",
+    "card": {
+      "title": "Starboard",
+      "on": "On",
+      "off": "Off",
+      "channel": "Board: {channel}",
+      "noChannel": "Board: not set",
+      "threshold": "{threshold} {emoji} put a message on the board",
+      "selfStarOn": "Authors' own stars count",
+      "selfStarOff": "Authors' own stars don't count",
+      "nsfwOn": "Messages from age-restricted channels are reposted, only into an age-restricted board",
+      "nsfwOff": "Messages from age-restricted channels are never reposted",
+      "removeBelowOn": "Posts leave the board when they drop below the threshold",
+      "removeBelowOff": "Posts stay on the board once they're there",
+      "ignored": "Ignored channels: {channels}",
+      "ignoredNone": "Ignored channels: none",
+      "footer": "Bypass forwards the starred message as it is, so it never needs to read what people write."
+    }
+  },
   "modules": {
     "giveaways": {
       "name": "Giveaways",
@@ -3166,6 +3209,10 @@
     "tickets": {
       "name": "Tickets",
       "description": "Members open private tickets from a panel; staff claim, close and reopen them, with a log of who did what."
+    },
+    "starboard": {
+      "name": "Starboard",
+      "description": "Repost the server's best messages, chosen by members with a star reaction."
     }
   }
 }

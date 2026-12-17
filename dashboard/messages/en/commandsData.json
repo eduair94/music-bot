@@ -211,7 +211,12 @@
       "giveawayEnd": "End a running giveaway now and draw its winners",
       "giveawayReroll": "Draw new winners for an ended giveaway, among those who haven't won",
       "giveawayDelete": "Delete a giveaway and its card",
-      "giveawayList": "The giveaways running in this server, with their entrants and end times"
+      "giveawayList": "The giveaways running in this server, with their entrants and end times",
+      "starboardSetup": "Repost the server's best messages in a channel once they get enough stars: pick the emoji, how many it takes, self-stars and age-restricted handling",
+      "starboardIgnore": "Stop counting stars in a channel",
+      "starboardUnignore": "Count stars in an ignored channel again",
+      "starboardSettings": "Show the starboard's channel, emoji, threshold and ignored channels",
+      "starboardDisable": "Turn the starboard off, keeping its settings"
     },
     "args": {
       "songOrUrl": "song or URL",

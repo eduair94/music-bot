@@ -195,6 +195,11 @@ export const commands: Command[] = [
   { id: "giveawayReroll", name: "/giveaway reroll", description: "Draw new winners for an ended giveaway, among those who haven't won", usage: "/giveaway reroll <giveaway> [winners]", category: "Community", isNew: true, adminOnly: true },
   { id: "giveawayDelete", name: "/giveaway delete", description: "Delete a giveaway and its card", usage: "/giveaway delete <giveaway>", category: "Community", isNew: true, adminOnly: true },
   { id: "giveawayList", name: "/giveaway list", description: "The giveaways running in this server, with their entrants and end times", usage: "/giveaway list", category: "Community", isNew: true, adminOnly: true },
+  { id: "starboardSetup", name: "/starboard setup", description: "Repost the server's best messages in a channel once they get enough stars: pick the emoji, how many it takes, self-stars and age-restricted handling", usage: "/starboard setup <channel> [emoji] [threshold] [self_star] [nsfw] [remove_below]", category: "Community", isNew: true, adminOnly: true },
+  { id: "starboardIgnore", name: "/starboard ignore", description: "Stop counting stars in a channel", usage: "/starboard ignore <channel>", category: "Community", isNew: true, adminOnly: true },
+  { id: "starboardUnignore", name: "/starboard unignore", description: "Count stars in an ignored channel again", usage: "/starboard unignore <channel>", category: "Community", isNew: true, adminOnly: true },
+  { id: "starboardSettings", name: "/starboard settings", description: "Show the starboard's channel, emoji, threshold and ignored channels", usage: "/starboard settings", category: "Community", isNew: true, adminOnly: true },
+  { id: "starboardDisable", name: "/starboard disable", description: "Turn the starboard off, keeping its settings", usage: "/starboard disable", category: "Community", isNew: true, adminOnly: true },
 
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },
