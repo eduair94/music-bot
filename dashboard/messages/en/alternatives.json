@@ -25,11 +25,11 @@
     "spotErrorBody": "Bots change. If something here is wrong or out of date, post it in the support server with a link and we will fix the page.",
     "report": "Report it in the support server"
   },
-  "summary": "A free Discord music bot: slash commands, playback buttons, lyrics, autoplay and radio, {freeBots} bots per server, a web dashboard and {languages} languages.",
+  "summary": "A free Discord music bot: slash commands, playback buttons, lyrics, autoplay and radio, {freeBots} bots per server, a web dashboard and {languages} languages, plus optional modules such as moderation, an economy, tickets and giveaways.",
   "needs": {
     "play": {
       "need": "Type a song name or paste a link and hear it in your voice channel",
-      "bypass": "/play takes a name or a YouTube, Spotify, SoundCloud, Apple Music or Deezer link, and joins your channel."
+      "bypass": "/play takes a name or a link from YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch or Mixcloud, or a direct audio or radio link, and joins your channel."
     },
     "buttons": {
       "need": "Control playback without typing",
@@ -58,6 +58,10 @@
     "allDay": {
       "need": "Stay in the channel all day",
       "bypass": "/247 with the Founder tier (USD {price} a month), a support-server boost, or for 12 hours after a vote."
+    },
+    "modules": {
+      "need": "Moderation, tickets and more in the same bot",
+      "bypass": "Optional modules add moderation, an economy, server ranks, tickets, giveaways, a starboard, invite counts, temporary voice rooms, AI characters and music games. Admins turn each one off with /settings modules."
     }
   },
   "commonFaq": {
@@ -67,7 +71,7 @@
     },
     "permissions": {
       "q": "What permissions does it ask for?",
-      "a": "Ten, and no Administrator or moderation permissions: reading and sending messages where it is used, and connecting and speaking in voice. The install page explains each one."
+      "a": "Ten, and no Administrator or moderation permissions: reading and sending messages where it is used, and connecting and speaking in voice. The install page explains each one. If you use a module that needs more, such as /ban or tickets, Bypass tells you which permission to give it."
     },
     "size": {
       "q": "How big is Bypass?",
@@ -146,16 +150,16 @@
       "description": "Hydra removed its music features in February 2023. Bypass is a free Discord music bot with slash commands, buttons, lyrics, radio and a web dashboard.",
       "h1": "Hydra stopped playing music. Bypass still does.",
       "status": "No music since February 2023",
-      "lede": "Hydra kept going as a server bot but removed every music feature in 2023. If you still want music in your voice channels, add Bypass next to it: they don’t overlap.",
+      "lede": "Hydra kept going as a server bot but removed every music feature in 2023. If you still want music in your voice channels, add Bypass next to it for the music.",
       "facts": {
         "0": "Hydra removed all music features on 7 February 2023, after a letter from YouTube’s legal team.",
         "1": "Its premium plans now cover levels, welcome messages, reaction roles and the message builder."
       },
-      "otherwise": "Keep Hydra for what it does now. Bypass only does music, so the two can sit in the same server without stepping on each other.",
+      "otherwise": "Keep Hydra for what it does now. Bypass is music first; its other modules, such as server ranks, can each be turned off, so the two can share a server without doing the same job twice.",
       "faq": {
         "0": {
           "q": "Can I use Bypass and Hydra in the same server?",
-          "a": "Yes. Hydra no longer plays music and Bypass does nothing else, so their commands don’t clash."
+          "a": "Yes. Hydra no longer plays music. Where both do the same thing, such as ranks, turn that Bypass module off with /settings modules."
         }
       }
     },
@@ -164,14 +168,14 @@
       "description": "Jockie Music vs Bypass: free bots per server, 24/7, web dashboard and sources, each claim linked to its source. See which Discord music bot fits your server.",
       "h1": "Jockie Music alternative: how Bypass compares",
       "status": "Active, one of the largest music bots",
-      "lede": "Jockie Music is active and very large. You may still want a second option, for a web player you can use from a browser or for a different way to unlock 24/7. Here are the facts on both, with sources.",
+      "lede": "Jockie Music is active and very large. You may still want a second option, for a web player you can use from a browser, for a different way to unlock 24/7, or for moderation, tickets and games in the same bot. Here are the facts on both, with sources.",
       "facts": {
         "0": "Four free Jockie bots act as one: they answer the same prefix, and when one is in use the next one joins.",
         "1": "Its premium works through Patreon boosts. The USD 5 a month tier gives 5 boosts; 5 boosts on a server unlock 24/7.",
         "2": "Its FAQ lists Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, direct audio links and over 20,000 radio stations.",
         "3": "Discord’s App Directory lists it in about 10.4 million servers."
       },
-      "otherwise": "Jockie Music has a much longer record and more sources, Tidal, Bandcamp, Twitch and thousands of radio stations among them. If those matter, it may suit you better. Bypass leans on its web dashboard, and unlocks 24/7 with a vote, a support-server boost or its USD {price} Founder tier.",
+      "otherwise": "Jockie Music has a much longer record, and its FAQ lists sources Bypass doesn’t play, such as Newgrounds and Tidal mixes. If those matter, it may suit you better. Bypass leans on its web dashboard and optional modules, and unlocks 24/7 with a vote, a support-server boost or its USD {price} Founder tier.",
       "faq": {
         "0": {
           "q": "Can I run Bypass next to Jockie Music?",

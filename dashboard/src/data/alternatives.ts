@@ -101,6 +101,7 @@ const NEED_ROWS: { id: keyof typeof copy.needs; guide?: string }[] = [
   { id: "channels" },
   { id: "browser" },
   { id: "allDay", guide: "247" },
+  { id: "modules" },
 ];
 
 /** Shared answers, appended to each page's own questions. */
