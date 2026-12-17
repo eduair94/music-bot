@@ -135,7 +135,12 @@ export class SiteExtractor extends BaseExtractor<SiteExtractorOptions> {
       }
       // The first entry starts now: describe it fully, so the panel shows its length and cover.
       if (listing.kind === "list" && isPartial(listing.entries[0])) {
-        listing.entries[0] = (await this.describeEntry(listing.entries[0]).catch(() => null)) ?? listing.entries[0];
+        // Not described: it plays with what the listing knew (title, link), like the others.
+        const first = listing.entries[0];
+        listing.entries[0] = await this.describeEntry(first).catch((error) => {
+          console.warn(`[Sites] Could not describe ${first.url}: ${(error as Error)?.message ?? error}`);
+          return first;
+        });
       }
       if (listing.kind === "item" && link.kind === "live" && !listing.entries[0].live) {
         // A channel link whose stream just ended is no recording to play.
