@@ -15,11 +15,14 @@ import { recordListeningMinute } from "./services/listeningDays";
  * (services/levels), the play history and the guess-the-song ranking.
  */
 
+let started = false;
 let listening = false;
 
 export default defineModule({
   commands: [rank, leaderboard, match],
   setup() {
+    if (started) return;
+    started = true;
     registerCommunityBoards();
     registerComponentHandler(NAMESPACE, handleCommunityComponent, "community");
   },
