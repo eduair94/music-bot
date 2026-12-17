@@ -30,6 +30,9 @@ describe("feature module registry", () => {
   // the first time in this file: ~14 s cold on a busy dev machine (measured
   // 2026-12-17 with only the community module), well past the 5 s default.
   // Same reason and budget as commandLanguage.test.ts, which imports every command.
+  // Imports every module's whole graph (services, models, settings, i18n):
+  // five server-tool modules took ~8 s cold on the dev PC (2026-12-17), past
+  // vitest's 5 s default.
   it("loads every module with commands that carry a name", async () => {
     for (const manifest of MODULES) {
       const { default: definition } = await manifest.load();

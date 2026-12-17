@@ -1,4 +1,4 @@
-import { ClientOptions, GatewayIntentBits, Options, type Presence } from "discord.js";
+import { ClientOptions, GatewayIntentBits, Options, Partials, type Presence } from "discord.js";
 import { keepPresence, spotifyNow } from "../services/follow/logic";
 import { isFollowed } from "../services/follow/registry";
 
@@ -22,7 +22,8 @@ export function presenceWorthKeeping(presence: Presence): boolean {
  * Gateway options for this process. Slash commands and buttons arrive as
  * interactions, so guild and voice state events are all music needs; feature
  * modules add the non-privileged intents their listeners use (`moduleIntents`,
- * e.g. reactions for the starboard), on the primary only. An instance with
+ * e.g. reactions for the starboard) and the partial structures they need
+ * (`modulePartials`), on the primary only. An instance with
  * the Presence Intent (utils/instance `hasPresenceIntent`) also gets member
  * presences, for listen along; it caches only the ones worth keeping and
  * sweeps the rest.
@@ -30,11 +31,14 @@ export function presenceWorthKeeping(presence: Presence): boolean {
 export function clientOptions(
   presence: boolean,
   keep: (presence: Presence) => boolean = presenceWorthKeeping,
-  moduleIntents: readonly GatewayIntentBits[] = []
+  moduleIntents: readonly GatewayIntentBits[] = [],
+  modulePartials: readonly Partials[] = []
 ): ClientOptions {
   const intents = [...new Set([GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates, ...moduleIntents])];
-  if (!presence) return { intents };
+  const partials = modulePartials.length ? { partials: [...new Set(modulePartials)] } : {};
+  if (!presence) return { intents, ...partials };
   return {
+    ...partials,
     intents: [...intents, GatewayIntentBits.GuildPresences],
     makeCache: Options.cacheWithLimits({
       ...Options.DefaultMakeCacheSettings,

@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
 // undefined"). The compiler cannot see that: the text lives in a JSON file.
 
 const ROOT = path.resolve(__dirname, "../..");
-const FOLDERS = ["commands", "services", "structs", "utils", "shared"];
+const FOLDERS = ["commands", "services", "structs", "utils", "shared", "modules"];
 const english = JSON.parse(fs.readFileSync(path.join(ROOT, "locales/en.json"), "utf8"));
 
 const textOf = (key: string): unknown => key.split(".").reduce<any>((node, part) => node?.[part], english);

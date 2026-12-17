@@ -18,6 +18,7 @@ const EXAMPLES: Record<CommandCategory, string[]> = {
   Controls: ["/pause", "/seek", "/loop"],
   Filters: ["/effects vaporwave", "/effects lofi", "/effects karaoke"],
   Info: ["/info song", "/stats history", "/stats leaderboard"],
+  Community: ["/ticket panel", "/giveaway start", "/room lock"],
   Utility: ["/help", "/ping", "/dashboard"],
   Settings: ["/settings djrole", "/settings voicechannels", "/settings blacklist"],
   Moderation: ["/ban", "/warn", "/mod lockdown"],

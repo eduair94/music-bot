@@ -2954,6 +2954,26 @@
     "community": {
       "name": "Community",
       "description": "Server ranks, leaderboards, server stats and music taste match"
+    },
+    "giveaways": {
+      "name": "Giveaways",
+      "description": "Run giveaways members enter with a button; winners are drawn fairly when they end."
+    },
+    "tickets": {
+      "name": "Tickets",
+      "description": "Members open private tickets from a panel; staff claim, close and reopen them, with a log of who did what."
+    },
+    "starboard": {
+      "name": "Starboard",
+      "description": "Repost the server's best messages, chosen by members with a star reaction."
+    },
+    "invites": {
+      "name": "Invites",
+      "description": "Count how many times each member's invite links were used, with a server ranking."
+    },
+    "rooms": {
+      "name": "Temporary rooms",
+      "description": "Join to create: members get their own voice room, deleted when it empties."
     }
   },
   "moderation": {
@@ -3252,6 +3272,385 @@
         "great": "Great match: you two should run the next listening party.",
         "twins": "Music twins. Are you sure you're not the same account?"
       }
+    }
+  },
+  "giveaways": {
+    "description": "Run giveaways: members enter with a button, winners are drawn fairly",
+    "startDescription": "Start a giveaway with a prize, a duration and optional entry rules",
+    "endDescription": "End a running giveaway now and draw its winners",
+    "rerollDescription": "Draw new winners for an ended giveaway",
+    "deleteDescription": "Delete a giveaway and its card",
+    "listDescription": "Show the giveaways running in this server",
+    "option": {
+      "prize": "What the winners get",
+      "duration": "How long it runs: 30m, 2h, 1d, 1d12h (1 minute to 30 days)",
+      "winners": "How many winners to draw (default 1)",
+      "channel": "Where to post it (default: this channel)",
+      "requiredRole": "Only members with this role may enter",
+      "accountAge": "Minimum Discord account age to enter, in days",
+      "boosterEntries": "Extra entries for server boosters",
+      "giveaway": "The giveaway (pick one, or paste its message link)",
+      "rerollWinners": "How many new winners to draw (default 1)"
+    },
+    "badDuration": "I couldn't read **{input}** as a duration. Try 30m, 2h, 1d or 1d12h (1 minute to 30 days).",
+    "badChannel": "Pick a text channel for the giveaway.",
+    "postFailed": "I couldn't post the giveaway there. Check that I can see the channel and send messages in it.",
+    "started": "The giveaway for {prize} is live: {channel}. It ends {time}.",
+    "notFound": "I couldn't find that giveaway in this server.",
+    "alreadyEnded": "That giveaway has already ended.",
+    "stillRunning": "That giveaway is still running. End it first with {command}.",
+    "endedNow": "Ended the giveaway for {prize} and drew its winners.",
+    "rerolledNow": "Drew again for {prize}. The new winners are announced under the card.",
+    "deleted": "Deleted the giveaway for {prize}.",
+    "card": {
+      "ends": "Ends {relative} ({date})",
+      "ended": "Ended {relative}",
+      "host": "Hosted by {user}",
+      "winnerCount": "Winners: {count}",
+      "entrants": "Entrants: {count}",
+      "requirements": "To enter",
+      "requiredRole": "Have the {role} role",
+      "accountAge": "Discord account at least {days} days old",
+      "boosterBonus": "Server boosters get {bonus} extra entries",
+      "winners": "Winners: {users}",
+      "rerolled": "Rerolled: {users}",
+      "noWinners": "No valid entrants, so there is no winner.",
+      "enter": "Enter",
+      "leave": "Leave"
+    },
+    "announce": {
+      "winners": "Congratulations {users}! You won {prize}.",
+      "rerolled": "New draw for {prize}: congratulations {users}!",
+      "noWinners": "Nobody could win {prize}: there were no valid entrants.",
+      "noneLeft": "Nobody left to draw for {prize}: every valid entrant has already won."
+    },
+    "enter": {
+      "joined": "You're in. Good luck!",
+      "joinedBonus": "You're in with {entries} entries, thanks to your server boost. Good luck!",
+      "already": "You're already in this giveaway.",
+      "left": "You left the giveaway.",
+      "notIn": "You weren't in this giveaway.",
+      "over": "This giveaway has ended.",
+      "bot": "Bots can't enter giveaways.",
+      "needsRole": "You need the {role} role to enter this giveaway.",
+      "accountTooNew": "Your Discord account must be at least {days} days old to enter (yours is {age} days old)."
+    },
+    "list": {
+      "title": "Running giveaways",
+      "empty": "No giveaways are running in this server. Start one with {command}.",
+      "row": "Ends {time} · Entrants: {count} · Winners: {winners}"
+    },
+    "autocomplete": {
+      "running": "ends in {time}",
+      "ended": "ended"
+    }
+  },
+  "tickets": {
+    "description": "Open a private ticket with staff, or manage the ticket in this channel",
+    "openDescription": "Open a private ticket with the server's staff",
+    "closeDescription": "Close the ticket in this channel",
+    "reopenDescription": "Reopen the closed ticket in this channel (staff)",
+    "claimDescription": "Take charge of the ticket in this channel (staff)",
+    "addDescription": "Add a member to the ticket in this channel (staff)",
+    "removeDescription": "Remove a member from the ticket in this channel (staff)",
+    "renameDescription": "Rename the ticket in this channel (staff)",
+    "setupDescription": "Set up tickets: staff role, log channel, threads or channels, open limit",
+    "panelDescription": "Post the panel members open tickets from",
+    "reasonDescription": "Add or remove a reason members pick when opening a ticket",
+    "option": {
+      "reason": "What it's about",
+      "closeReason": "Why it's closed (shown in the ticket and the log)",
+      "addMember": "Who to add",
+      "removeMember": "Who to remove",
+      "name": "The new name",
+      "staffRole": "The role that handles tickets",
+      "logChannel": "Where to keep a record of opened, claimed and closed tickets",
+      "mode": "Private threads under the panel (default) or private channels",
+      "category": "Channel mode: the category ticket channels go in",
+      "maxOpen": "Open tickets a member may have at once (default 1)",
+      "panelChannel": "Where to post the panel",
+      "panelTitle": "The panel's title",
+      "panelMessage": "The panel's text",
+      "reasonAction": "Add or remove",
+      "reasonLabel": "The reason's name, as members see it",
+      "reasonDescription": "A short line under it in the menu"
+    },
+    "mode": {
+      "thread": "Private threads",
+      "channel": "Private channels"
+    },
+    "reasonAction": {
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "managersOnly": "Only members with Manage Server can set up tickets.",
+    "notSetUp": "Tickets aren't set up in this server yet. A server manager can set them up with {command}.",
+    "noPanel": "Tickets open as threads under the panel, and there's no panel yet. A server manager can post one with {command}.",
+    "panelNeedsText": "Tickets open as private threads under the panel, so it needs a regular text channel.",
+    "panelFailed": "I couldn't post the panel there. Check that I can see the channel and send messages in it.",
+    "panelPosted": "The panel is up: {link}",
+    "setup": {
+      "title": "Tickets are set up",
+      "staff": "Staff: {role}",
+      "managersOnly": "members with Manage Server",
+      "mode": "Tickets open as: {mode}",
+      "category": "Category: {category}",
+      "log": "Log channel: {channel}",
+      "none": "none",
+      "maxOpen": "Open tickets per member: {count}",
+      "noTranscript": "The log is a structured record of who opened, claimed and closed each ticket and when. It is not a transcript: I can't read message content.",
+      "notMentionable": "{role} can't be pinged, so its members won't be pulled into ticket threads. Make the role mentionable, or give me Mention All Roles. Members with Manage Threads see every ticket anyway.",
+      "next": "Next: post the panel members open tickets from with {command}.",
+      "panelLive": "Your panel is already up and uses these settings. Add reasons to it with {command}."
+    },
+    "reasons": {
+      "added": "Added the reason **{label}**. Reasons now:",
+      "removed": "Removed the reason **{label}**. Reasons now:",
+      "noneLeft": "None: the panel shows a single Open button.",
+      "empty": "A reason needs a name.",
+      "duplicate": "There's already a reason called **{label}**.",
+      "limit": "A panel holds up to 25 reasons. Remove one before adding **{label}**.",
+      "notFound": "There's no reason called **{label}**."
+    },
+    "alreadyOpen": "You already have an open ticket: {channel}. You can have {count} open at a time.",
+    "openFailed": "I couldn't open your ticket. Please tell the server's staff.",
+    "opened": "Your ticket is open: {channel}",
+    "notATicket": "This channel isn't a ticket. Open one with {command}.",
+    "gone": "I can't find that ticket anymore.",
+    "closeNotAllowed": "Only the member who opened this ticket or staff can close it.",
+    "staffOnly": "Only ticket staff can do that.",
+    "alreadyClosed": "This ticket is already closed.",
+    "alreadyOpenState": "This ticket is already open.",
+    "reopened": "Reopened by {user}.",
+    "alreadyClaimed": "{user} already claimed this ticket.",
+    "claimRace": "Someone claimed this ticket a moment ago.",
+    "claimed": "{user} claimed this ticket and will help you.",
+    "deleting": "Deleting ticket {number}…",
+    "member": {
+      "bot": "Bots can't be added to tickets.",
+      "opener": "The member who opened the ticket can't be removed from it.",
+      "failed": "I couldn't change who is in this ticket. Check my permissions on it.",
+      "added": "{user} was added by {by}.",
+      "removed": "{user} was removed by {by}."
+    },
+    "rename": {
+      "invalid": "That name has nothing I can use. Try letters or numbers.",
+      "wait": "Discord allows two renames per 10 minutes. You can rename this ticket again {time}.",
+      "failed": "I couldn't rename this ticket.",
+      "done": "Renamed to **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Need help?",
+      "defaultText": "Open a ticket to talk privately with the staff. Only you and the staff will see it.",
+      "pick": "What do you need help with?",
+      "open": "Open a ticket"
+    },
+    "welcome": {
+      "title": "Ticket {number}",
+      "openedBy": "Opened by {user} on {time}",
+      "reason": "Reason: {reason}",
+      "staffSoon": "{staff} will be with you soon. Tell us what you need here.",
+      "staffSoonNoRole": "Staff will be with you soon. Tell us what you need here.",
+      "claimedBy": "Claimed by {user}"
+    },
+    "button": {
+      "close": "Close",
+      "claim": "Claim",
+      "reopen": "Reopen",
+      "delete": "Delete"
+    },
+    "closed": {
+      "title": "Ticket {number} closed",
+      "by": "Closed by {user} {time}",
+      "reason": "Reason: {reason}",
+      "hint": "Staff can reopen it, or delete it for good."
+    },
+    "closeModal": {
+      "title": "Close this ticket",
+      "label": "Reason (optional)",
+      "placeholder": "Solved, no reply, duplicate…"
+    },
+    "log": {
+      "opened": "opened by {user}",
+      "claimed": "claimed by {user}",
+      "closed": "closed by {user}",
+      "reopened": "reopened by {user}",
+      "renamed": "renamed by {user}",
+      "added": "member added by {user}",
+      "removed": "member removed by {user}",
+      "deleted": "deleted by {user}",
+      "opener": "Opened by {user}"
+    }
+  },
+  "starboard": {
+    "description": "Repost the server's best messages, chosen by members with a star",
+    "setupDescription": "Set up the starboard: its channel, emoji and how many stars it takes",
+    "ignoreDescription": "Stop counting stars in a channel",
+    "unignoreDescription": "Count stars in a channel again",
+    "settingsDescription": "Show the starboard's settings",
+    "disableDescription": "Turn the starboard off (its settings are kept)",
+    "option": {
+      "channel": "The channel starred messages are reposted in",
+      "emoji": "The emoji that counts as a star (default ⭐)",
+      "threshold": "Stars it takes to get on the board (default 3)",
+      "selfStar": "Let authors star their own messages (default: no)",
+      "nsfw": "Repost age-restricted messages, only into an age-restricted board (default: no)",
+      "removeBelow": "Take posts off the board when they drop below the threshold (default: yes)",
+      "ignoreChannel": "The channel whose stars stop counting",
+      "unignoreChannel": "The channel whose stars count again"
+    },
+    "badEmoji": "**{input}** isn't an emoji I can use. Pick a standard emoji like ⭐, or one of this server's custom emoji.",
+    "setupDone": "The starboard is on: {threshold} {emoji} on a message reposts it in {channel}.",
+    "nsfwNeedsRestrictedBoard": "Messages from age-restricted channels will only be reposted once {channel} is age-restricted too.",
+    "ignored": "Stars in {channel} no longer count.",
+    "unignored": "Stars in {channel} count again.",
+    "notSetUp": "The starboard isn't set up. Run {command} to start it.",
+    "disabled": "The starboard is off. Its settings are kept: {command} turns it back on.",
+    "jump": "Jump to message",
+    "card": {
+      "title": "Starboard",
+      "on": "On",
+      "off": "Off",
+      "channel": "Board: {channel}",
+      "noChannel": "Board: not set",
+      "threshold": "{threshold} {emoji} put a message on the board",
+      "selfStarOn": "Authors' own stars count",
+      "selfStarOff": "Authors' own stars don't count",
+      "nsfwOn": "Messages from age-restricted channels are reposted, only into an age-restricted board",
+      "nsfwOff": "Messages from age-restricted channels are never reposted",
+      "removeBelowOn": "Posts leave the board when they drop below the threshold",
+      "removeBelowOff": "Posts stay on the board once they're there",
+      "ignored": "Ignored channels: {channels}",
+      "ignoredNone": "Ignored channels: none",
+      "footer": "Bypass forwards the starred message as it is, so it never needs to read what people write."
+    }
+  },
+  "invites": {
+    "description": "See how many times members' invite links were used",
+    "viewDescription": "How many times a member's invites were used, and their invite codes",
+    "topDescription": "The members whose invites were used most in this server",
+    "trackingDescription": "Turn invite tracking on or off (Manage Server)",
+    "resetDescription": "Reset the invite counts of one member or everyone (Manage Server)",
+    "option": {
+      "member": "Whose invites to show (default: you)",
+      "enabled": "On to start counting from now, off to stop (counts are kept)",
+      "resetMember": "Whose count to reset (leave empty to reset everyone)"
+    },
+    "honesty": "Counts how many times each member's invite links were used. Bypass can't see who joined or whether they stayed.",
+    "managersOnly": "Only members with Manage Server can change invite tracking.",
+    "needsManageServer": "Discord only lets bots with Manage Server see a server's invites and how often they were used.",
+    "listFailed": "I couldn't list this server's invites. Check that I have Manage Server and try again.",
+    "trackingOn": "Invite tracking is on. I saw {count} invites; from now on every new use of them, and of new ones, counts for whoever made the invite.",
+    "trackingAlreadyOn": "Invite tracking is already on.",
+    "trackingOff": "Invite tracking is off. The counts so far are kept.",
+    "trackingOffHint": "Invite tracking is off in this server. Staff can turn it on with {command}.",
+    "resetOne": "Reset the invite count of {user}.",
+    "resetAll": "Reset the invite counts of everyone in this server ({count} members).",
+    "view": {
+      "title": "Invites of {user}",
+      "total": "Their invites were used **{uses}** times · rank #{rank}",
+      "none": "No invite uses counted yet.",
+      "codes": "Their invite codes",
+      "codeUses": "used {uses}",
+      "expires": "expires {time}"
+    },
+    "top": {
+      "title": "Top inviters",
+      "empty": "No invite uses counted yet. Staff can turn tracking on with {command}."
+    },
+    "board": {
+      "name": "Invites",
+      "unit": "{value} invite uses"
+    }
+  },
+  "rooms": {
+    "description": "Your temporary voice room: name, limit, lock, hide, permit, kick, transfer",
+    "nameDescription": "Rename your room (2 renames per 10 minutes)",
+    "limitDescription": "Set how many people fit in your room (0 = no limit)",
+    "lockDescription": "Lock your room: only you and members you permit can join",
+    "unlockDescription": "Unlock your room so anyone can join",
+    "hideDescription": "Hide your room from everyone but you and members you permit",
+    "unhideDescription": "Show your room again",
+    "permitDescription": "Let a member see and join your room, even when it's locked or hidden",
+    "kickDescription": "Remove a member from your room and keep them out",
+    "transferDescription": "Give your room to someone in it",
+    "claimDescription": "Take over the room you're in when its owner has left",
+    "setupDescription": "Set up Join to create: the voice channel that makes rooms",
+    "disableDescription": "Turn Join to create off (open rooms stay until they empty)",
+    "option": {
+      "name": "The new name ({user} = your name)",
+      "limit": "How many people fit, 0 for no limit",
+      "permitMember": "Who may join",
+      "kickMember": "Who to remove",
+      "transferMember": "The new owner (must be in the room)",
+      "hub": "The voice channel members join to get a room",
+      "category": "Where rooms go (default: the hub's category)",
+      "template": "Room name; {user} is the owner's name",
+      "defaultLimit": "User limit of new rooms, 0 for none"
+    },
+    "defaultName": "{user}'s room",
+    "fallbackName": "Voice room",
+    "updateFailed": "Discord didn't accept that change. Try again in a moment.",
+    "notARoom": "That voice channel isn't a temporary room.",
+    "notInVoice": "Join your room first: /room works on the voice channel you're in.",
+    "notAMember": "That person isn't in this server.",
+    "ownerOnly": "Only the room's owner, {owner}, can do that.",
+    "locked": "Room locked: only you and the members you permitted can join.",
+    "unlocked": "Room unlocked: anyone who can see it can join.",
+    "hidden": "Room hidden: only you and the members you permitted can see it.",
+    "shown": "Room visible again.",
+    "claim": {
+      "alreadyOwner": "This room is already yours.",
+      "notInRoom": "Join the room to claim it.",
+      "ownerPresent": "{owner} is still here, so the room stays theirs.",
+      "done": "The room is yours now."
+    },
+    "transfer": {
+      "self": "The room is already yours.",
+      "bot": "A bot can't own a room.",
+      "notInRoom": "{user} has to be in the room to take it over.",
+      "done": "{user} owns the room now. You can still join it."
+    },
+    "permit": {
+      "self": "You own this room; you can always join it.",
+      "done": "{user} can now see and join your room."
+    },
+    "kick": {
+      "self": "You can't kick yourself from your own room.",
+      "me": "I keep the room running, so I can't kick myself.",
+      "done": "{user} is out of your room and can't join again."
+    },
+    "name": {
+      "empty": "That name is empty once mentions are taken out. Pick another.",
+      "wait": "Discord allows 2 renames per 10 minutes. You can rename the room again {time}.",
+      "done": "Renamed the room to {name}."
+    },
+    "limit": {
+      "done": "Up to {limit} people fit in the room now.",
+      "none": "The room has no user limit now."
+    },
+    "setup": {
+      "title": "Join to create is on",
+      "hub": "Join {hub} to get your own voice room. It's deleted when everyone leaves.",
+      "category": "Rooms go in: {category}",
+      "noCategory": "no category",
+      "name": "Name: {template}",
+      "limit": "User limit: {limit}",
+      "noLimit": "User limit: none",
+      "footer": "Owners run their room with {command} and the other /room commands, or the buttons in its chat.",
+      "needsManage": "Only members with Manage Channels can set up Join to create."
+    },
+    "disabled": "Join to create is off. Rooms open now stay until they empty.",
+    "notSetUp": "Join to create isn't set up here. Start with {command}.",
+    "card": {
+      "title": "{user}, this room is yours",
+      "help": "Lock it, hide it or let people in with the buttons, or {command} and the other /room commands.",
+      "footer": "It's deleted when everyone leaves. If you leave, someone in it can claim it.",
+      "lock": "Lock",
+      "unlock": "Unlock",
+      "hide": "Hide",
+      "show": "Show",
+      "claim": "Claim"
     }
   }
 }

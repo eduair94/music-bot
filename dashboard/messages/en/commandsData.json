@@ -47,7 +47,7 @@
       },
       "Community": {
         "name": "Community",
-        "description": "Server ranks, leaderboards, server stats and taste match"
+        "description": "Ranks, leaderboards, server stats, taste match, tickets, giveaways, starboard, invite counts and temporary voice rooms"
       }
     },
     "commands": {
@@ -216,7 +216,43 @@
       "modCases": "Every case of a member, or the latest cases in the server",
       "modCase": "Show one case, change its reason or void a warning",
       "modLockdown": "Pause invites and DMs during a raid, for up to 24 hours",
-      "modConfig": "Mod-log channel, DMs to members and warning escalation rules"
+      "modConfig": "Mod-log channel, DMs to members and warning escalation rules",
+      "ticketOpen": "Open a private ticket with the server's staff, optionally with a reason",
+      "ticketClose": "Close the ticket you're in, with an optional reason (the opener or staff)",
+      "ticketReopen": "Reopen a closed ticket",
+      "ticketClaim": "Take charge of a ticket so members know who is helping them",
+      "ticketAdd": "Add a member to the ticket you're in",
+      "ticketRemove": "Remove a member from the ticket you're in",
+      "ticketRename": "Rename the ticket you're in",
+      "ticketSetup": "Set up tickets: staff role, log channel, private threads or channels, how many a member may have open",
+      "ticketPanel": "Post the panel members open tickets from, with a button or a menu of reasons",
+      "ticketReason": "Add or remove the reasons members pick when they open a ticket",
+      "giveawayStart": "Start a giveaway members enter with a button: winners, required role, minimum account age, extra entries for boosters",
+      "giveawayEnd": "End a running giveaway now and draw its winners",
+      "giveawayReroll": "Draw new winners for an ended giveaway, among those who haven't won",
+      "giveawayDelete": "Delete a giveaway and its card",
+      "giveawayList": "The giveaways running in this server, with their entrants and end times",
+      "starboardSetup": "Repost the server's best messages in a channel once they get enough stars: pick the emoji, how many it takes, self-stars and age-restricted handling",
+      "starboardIgnore": "Stop counting stars in a channel",
+      "starboardUnignore": "Count stars in an ignored channel again",
+      "starboardSettings": "Show the starboard's channel, emoji, threshold and ignored channels",
+      "starboardDisable": "Turn the starboard off, keeping its settings",
+      "invitesView": "How many times a member's invite links were used, with their codes",
+      "invitesTop": "The members whose invite links were used most in the server",
+      "invitesTracking": "Turn invite tracking on or off; it counts invite uses, not who joined",
+      "invitesReset": "Reset the invite counts of one member or everyone",
+      "roomName": "Rename your temporary voice room",
+      "roomLimit": "Set how many people fit in your room",
+      "roomLock": "Lock your room: only you and the members you permit can join",
+      "roomUnlock": "Unlock your room so anyone can join",
+      "roomHide": "Hide your room from everyone but you and the members you permit",
+      "roomUnhide": "Show your hidden room again",
+      "roomPermit": "Let a member see and join your room, even when it's locked or hidden",
+      "roomKick": "Remove a member from your room and keep them out",
+      "roomTransfer": "Give your room to someone in it",
+      "roomClaim": "Take over the room you're in when its owner has left",
+      "roomSetup": "Join to create: members who join the hub channel get their own voice room, deleted when it empties",
+      "roomDisable": "Turn Join to create off; open rooms stay until they empty"
     },
     "args": {
       "songOrUrl": "song or URL",

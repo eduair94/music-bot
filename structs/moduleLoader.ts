@@ -1,4 +1,4 @@
-import type { Collection, GatewayIntentBits } from "discord.js";
+import type { Collection, GatewayIntentBits, Partials } from "discord.js";
 import type { Command } from "../interfaces/Command";
 import type { ModuleContext, ModuleManifest } from "../interfaces/Module";
 import { MODULES } from "../modules/registry";
@@ -6,6 +6,11 @@ import { MODULES } from "../modules/registry";
 /** Gateway intents every registered module asks for (deduplicated). */
 export function moduleIntents(modules: readonly ModuleManifest[] = MODULES): GatewayIntentBits[] {
   return [...new Set(modules.flatMap((m) => m.intents ?? []))];
+}
+
+/** Partial structures every registered module asks for (deduplicated). */
+export function modulePartials(modules: readonly ModuleManifest[] = MODULES): Partials[] {
+  return [...new Set(modules.flatMap((m) => m.partials ?? []))];
 }
 
 /** The manifest a module name belongs to, if any. */
