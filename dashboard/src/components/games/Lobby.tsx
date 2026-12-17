@@ -49,7 +49,8 @@ function Choices<T extends string>({
               "disabled:cursor-default",
             )}
           >
-            <span className="block truncate">{render(option)}</span>
+            {/* Wraps (hyphenated) instead of clipping: "Título de la canción" in a third of a phone. */}
+            <span className="block text-balance leading-tight hyphens-auto [overflow-wrap:break-word]">{render(option)}</span>
           </button>
         );
       })}
