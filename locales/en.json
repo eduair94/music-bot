@@ -2946,5 +2946,205 @@
       "footer": "XP comes from minutes listened in a voice channel with Bypass."
     }
   },
-  "modules": {}
+  "modules": {
+    "characters": {
+      "name": "AI characters",
+      "description": "Talk to AI characters with /talk, make your own with /character, create images and song ideas with /imagine"
+    }
+  },
+  "characters": {
+    "notFound": "I don't know that character here. See them all with /character list.",
+    "gone": "That character isn't here anymore. See who is with /character list.",
+    "builtin": {
+      "critic": "Music-nerd critic: honest verdicts and deep cuts",
+      "hype": "Hype DJ: party energy and songs to queue",
+      "lofi": "Chill lo-fi companion for study and late nights",
+      "trivia": "Music trivia host who keeps your score",
+      "songwriter": "Songwriting partner: lyrics, rhymes and chords",
+      "roadie": "Sarcastic roadie with tour tales and gear tips",
+      "theory": "Friendly music theory teacher"
+    },
+    "talk": {
+      "description": "Talk to an AI character in this channel",
+      "characterOption": "Who to talk to (see them all with /character list)",
+      "messageOption": "What you want to say",
+      "empty": "Write something to say.",
+      "to": "to {name}",
+      "replyButton": "Reply",
+      "modalTitle": "Talk to {name}",
+      "modalLabel": "Your message",
+      "modalPlaceholder": "Say something to {name}…"
+    },
+    "character": {
+      "description": "AI characters: see them, make your own, or erase what they remember of you",
+      "list": {
+        "description": "Every character you can talk to in this server"
+      },
+      "info": {
+        "description": "Who a character is"
+      },
+      "create": {
+        "description": "Make a character for this server (Manage Server)"
+      },
+      "edit": {
+        "description": "Change one of this server's characters (Manage Server)"
+      },
+      "delete": {
+        "description": "Delete one of this server's characters (Manage Server)"
+      },
+      "forget": {
+        "description": "Erase what one character, or all of them, remember of you"
+      },
+      "characterOption": "The character",
+      "customOption": "One of this server's own characters",
+      "forgetOption": "The character that should forget you (leave empty for all of them)"
+    },
+    "list": {
+      "title": "AI characters",
+      "intro": "Talk to any of them with {talk}. They remember your last few messages for 30 days.",
+      "builtin": "Built in",
+      "server": "This server's characters ({count} of {limit})",
+      "noneYet": "None yet. Admins can make one with {create}.",
+      "footer": "Erase what they remember of you with {forget}. Characters are AI and can be wrong."
+    },
+    "info": {
+      "personality": "Personality",
+      "builtin": "Built-in character",
+      "custom": "Made for this server by {user}",
+      "talk": "Talk to {name}"
+    },
+    "form": {
+      "createTitle": "New character",
+      "editTitle": "Edit {name}",
+      "name": {
+        "label": "Name",
+        "description": "2 to 32 characters. Not a real person.",
+        "placeholder": "Ziggy Starlight"
+      },
+      "description": {
+        "label": "Short description",
+        "description": "One line shown in the character list.",
+        "placeholder": "Glam-rock space traveller who loves synths"
+      },
+      "persona": {
+        "label": "Personality",
+        "description": "How it talks and what it knows. Kept safe for work by the bot.",
+        "placeholder": "Speaks like a 70s glam-rock star from Mars, dramatic and kind, recommends synth albums…"
+      },
+      "emoji": {
+        "label": "Emoji (optional)",
+        "description": "One standard emoji: its avatar.",
+        "placeholder": "🚀"
+      },
+      "color": {
+        "label": "Colour (optional)",
+        "description": "A hex code for its cards.",
+        "placeholder": "#a855f7"
+      },
+      "problems": {
+        "title": "The character wasn't saved:",
+        "name": {
+          "length": "The name needs 2 to 32 characters.",
+          "characters": "The name can't use @ # : ` * _ ~ | < > or \\.",
+          "reserved": "That name is reserved: it can't contain Discord, Clyde, everyone, here, Bypass, system, admin or moderator."
+        },
+        "emoji": {
+          "invalid": "The emoji must be one standard emoji, like 🎷 (server emoji can't be avatars)."
+        },
+        "color": {
+          "invalid": "The colour must be a hex code, like #1db954."
+        },
+        "description": {
+          "length": "The short description needs 3 to 100 characters."
+        },
+        "persona": {
+          "length": "The personality needs 20 to 1000 characters."
+        }
+      }
+    },
+    "review": {
+      "real_person": "Characters can't be real people. Describe an original character instead (a genre or a style is fine).",
+      "sexual": "Characters can't be sexual or erotic.",
+      "hate": "Characters can't demean people for who they are.",
+      "harassment": "Characters can't be made to insult or target people.",
+      "dangerous": "Characters can't be made to help with dangerous or illegal things.",
+      "unavailable": "The character couldn't be checked right now, so it wasn't saved. Please try again in a few minutes."
+    },
+    "manage": {
+      "needManageServer": "Only members with the Manage Server permission can make, change or delete characters.",
+      "builtinLocked": "Built-in characters can't be changed or deleted. Make your own with /character create.",
+      "limit": "This server has reached its limit of {limit} characters. Delete one to make room.",
+      "taken": "There is already a character called {name}. Pick another name.",
+      "missing": "That character isn't here anymore.",
+      "created": "{name} is ready. Talk to it with /talk.",
+      "updated": "{name} is updated.",
+      "deleteQuestion": "Delete {name}?",
+      "deleteDetail": "It forgets every conversation it had in this server. This can't be undone.",
+      "deleteConfirm": "Delete",
+      "deleteCancel": "Keep it",
+      "deleteCancelled": "Kept. Nothing was deleted.",
+      "deleted": "{name} was deleted, with everything it remembered."
+    },
+    "forget": {
+      "all": "Done: the characters in this server no longer remember you ({count} conversations erased).",
+      "one": "Done: {name} no longer remembers you.",
+      "nothing": "{name} didn't remember anything about you."
+    },
+    "safety": {
+      "refused": "I can't help with that. Characters keep it safe for work, and never anything sexual involving minors.",
+      "imageRefused": "I can't make that image. Images stay safe for work: no nudity or sexual content."
+    },
+    "quota": {
+      "what": {
+        "chat": "AI character messages",
+        "image": "AI images"
+      },
+      "busy": "Still working on your last request. One at a time, please.",
+      "slowdown": "That's a lot at once. Wait a minute and try again.",
+      "fleet": "Bypass made as many AI images as it can today. They come back at 00:00 UTC.",
+      "member": "You used your {limit} {what} for today. They reset at 00:00 UTC.",
+      "server": "This server used its {limit} {what} for today. They reset at 00:00 UTC."
+    },
+    "failure": {
+      "unconfigured": "AI characters aren't set up on this bot.",
+      "busy": "The AI is busy right now. Try again in a few minutes.",
+      "refused": "The character couldn't answer that. Try saying it differently.",
+      "failed": "Something went wrong with the AI. Please try again.",
+      "image": "The image couldn't be made. Try another description, or again in a few minutes."
+    },
+    "imagine": {
+      "description": "Create with AI: an image, or a song idea with lyrics and chords",
+      "image": {
+        "description": "Create an image from a description"
+      },
+      "song": {
+        "description": "Write a song idea: title, lyrics and chords (text, no audio)"
+      },
+      "promptOption": "Describe the image",
+      "songPromptOption": "What the song is about: a story, a mood, a moment",
+      "genreOption": "Genre, like indie pop or reggaeton",
+      "styleOption": "Art style",
+      "sizeOption": "Shape of the image (default: square)",
+      "styles": {
+        "album": "Album cover",
+        "poster": "Gig poster",
+        "photo": "Photo",
+        "illustration": "Illustration",
+        "anime": "Anime",
+        "pixel": "Pixel art",
+        "watercolor": "Watercolor",
+        "neon": "Neon synthwave"
+      },
+      "sizes": {
+        "square": "Square",
+        "portrait": "Portrait",
+        "landscape": "Landscape"
+      },
+      "unconfigured": "Image generation isn't set up on this bot.",
+      "madeWithAi": "Made with AI"
+    },
+    "song": {
+      "label": "Song idea · text only: lyrics and chords, no audio"
+    }
+  }
 }

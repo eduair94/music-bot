@@ -29,6 +29,10 @@
         "name": "Info",
         "description": "What is playing, lyrics, history, and stats"
       },
+      "AI": {
+        "name": "AI",
+        "description": "AI characters to talk to, and song ideas written with AI"
+      },
       "Utility": {
         "name": "Utility",
         "description": "Help, latency, and invite links"
@@ -194,7 +198,15 @@
       "releasefeedUnfollow": "Remove an artist from this server's release feed",
       "releasefeedList": "See this server's release feed",
       "releasefeedTest": "Post a test card in the feed channel",
-      "releasefeedOff": "Pause this server's release feed"
+      "releasefeedOff": "Pause this server's release feed",
+      "talk": "Talk to an AI character in the channel; it answers in its own voice and remembers your last messages",
+      "characterList": "The AI characters you can talk to: seven built in, plus your server's own",
+      "characterInfo": "Who an AI character is, with a button to talk to it",
+      "characterCreate": "Make an AI character for your server: name, emoji, colour and personality",
+      "characterEdit": "Change one of your server's AI characters",
+      "characterDelete": "Delete one of your server's AI characters and what it remembers",
+      "characterForget": "Erase what one AI character, or all of them, remember of you",
+      "imagineSong": "A song idea written by AI: title, lyrics and chords (text, no audio)"
     },
     "args": {
       "songOrUrl": "song or URL",

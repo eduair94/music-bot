@@ -32,6 +32,7 @@ export type CommandCategory =
   | "Controls"
   | "Filters"
   | "Info"
+  | "AI"
   | "Utility"
   | "Settings"
   | "Premium";
@@ -178,6 +179,16 @@ export const commands: Command[] = [
   { id: "infoAbout", name: "/info about", description: "About Bypass: servers, uptime, and versions", usage: "/info about", category: "Info" },
   { id: "infoChangelogs", name: "/info changelogs", description: "Recent updates and changes", usage: "/info changelogs", category: "Info" },
 
+  // AI: characters (modules/characters). /imagine image is left out until an image key is live (commands.test.ts).
+  { id: "talk", name: "/talk", description: "Talk to an AI character in the channel; it answers in its own voice and remembers your last messages", usage: "/talk <character> <message>", category: "AI", isNew: true },
+  { id: "characterList", name: "/character list", description: "The AI characters you can talk to: seven built in, plus your server's own", usage: "/character list", category: "AI", isNew: true },
+  { id: "characterInfo", name: "/character info", description: "Who an AI character is, with a button to talk to it", usage: "/character info <character>", category: "AI" },
+  { id: "characterCreate", name: "/character create", description: "Make an AI character for your server: name, emoji, colour and personality", usage: "/character create", category: "AI", isNew: true, adminOnly: true },
+  { id: "characterEdit", name: "/character edit", description: "Change one of your server's AI characters", usage: "/character edit <character>", category: "AI", adminOnly: true },
+  { id: "characterDelete", name: "/character delete", description: "Delete one of your server's AI characters and what it remembers", usage: "/character delete <character>", category: "AI", adminOnly: true },
+  { id: "characterForget", name: "/character forget", description: "Erase what one AI character, or all of them, remember of you", usage: "/character forget [character]", category: "AI" },
+  { id: "imagineSong", name: "/imagine song", description: "A song idea written by AI: title, lyrics and chords (text, no audio)", usage: "/imagine song <prompt> [genre]", category: "AI", isNew: true },
+
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },
   { id: "ping", name: "/ping", description: "Check bot latency", usage: "/ping", category: "Utility" },
@@ -238,6 +249,7 @@ export const categories: Array<CommandCategory | "All"> = [
   "Controls",
   "Filters",
   "Info",
+  "AI",
   "Utility",
   "Settings",
   "Premium",
@@ -251,6 +263,7 @@ export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   Controls: "Transport, volume, seeking, and loops",
   Filters: "Audio effects that stack on the live stream",
   Info: "What is playing, lyrics, history, and stats",
+  AI: "AI characters to talk to, and song ideas written with AI",
   Utility: "Help, latency, and invite links",
   Settings: "Server configuration for admins",
   Premium: "Patreon linking and premium configuration",

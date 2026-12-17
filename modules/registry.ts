@@ -1,4 +1,5 @@
 import type { ModuleManifest } from "../interfaces/Module";
+import characters from "./characters/manifest";
 
 /**
  * Every feature module the bot loads, in help-menu order. Adding a module =
@@ -6,4 +7,6 @@ import type { ModuleManifest } from "../interfaces/Module";
  * purpose: no directory scanning, so a stray folder never ships by accident
  * and the build keeps one obvious entry point.
  */
-export const MODULES: readonly ModuleManifest[] = [];
+export const MODULES: readonly ModuleManifest[] = [
+  characters
+];

@@ -26,10 +26,14 @@ describe("feature module registry", () => {
     }
   });
 
+  // Loading a module transforms its whole import graph on a cold cache: the
+  // characters module alone took ~12 s here on 2026-12-17 (the Anthropic SDK
+  // via services/ai/claudeCredits ~4 s, the Patreon/premium chain via
+  // services/ai/aiAccess ~5 s), past vitest's 5 s default.
   it("loads every module with commands that carry a name", async () => {
     for (const manifest of MODULES) {
       const { default: definition } = await manifest.load();
       for (const command of definition.commands) expect(command.data.name).toBeTruthy();
     }
-  });
+  }, 60_000);
 });
