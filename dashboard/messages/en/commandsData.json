@@ -216,7 +216,11 @@
       "starboardIgnore": "Stop counting stars in a channel",
       "starboardUnignore": "Count stars in an ignored channel again",
       "starboardSettings": "Show the starboard's channel, emoji, threshold and ignored channels",
-      "starboardDisable": "Turn the starboard off, keeping its settings"
+      "starboardDisable": "Turn the starboard off, keeping its settings",
+      "invitesView": "How many times a member's invite links were used, with their codes",
+      "invitesTop": "The members whose invite links were used most in the server",
+      "invitesTracking": "Turn invite tracking on or off; it counts invite uses, not who joined",
+      "invitesReset": "Reset the invite counts of one member or everyone"
     },
     "args": {
       "songOrUrl": "song or URL",

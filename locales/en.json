@@ -3201,6 +3201,44 @@
       "footer": "Bypass forwards the starred message as it is, so it never needs to read what people write."
     }
   },
+  "invites": {
+    "description": "See how many times members' invite links were used",
+    "viewDescription": "How many times a member's invites were used, and their invite codes",
+    "topDescription": "The members whose invites were used most in this server",
+    "trackingDescription": "Turn invite tracking on or off (Manage Server)",
+    "resetDescription": "Reset the invite counts of one member or everyone (Manage Server)",
+    "option": {
+      "member": "Whose invites to show (default: you)",
+      "enabled": "On to start counting from now, off to stop (counts are kept)",
+      "resetMember": "Whose count to reset (leave empty to reset everyone)"
+    },
+    "honesty": "Counts how many times each member's invite links were used. Bypass can't see who joined or whether they stayed.",
+    "managersOnly": "Only members with Manage Server can change invite tracking.",
+    "needsManageServer": "Discord only lets bots with Manage Server see a server's invites and how often they were used.",
+    "listFailed": "I couldn't list this server's invites. Check that I have Manage Server and try again.",
+    "trackingOn": "Invite tracking is on. I saw {count} invites; from now on every new use of them, and of new ones, counts for whoever made the invite.",
+    "trackingAlreadyOn": "Invite tracking is already on.",
+    "trackingOff": "Invite tracking is off. The counts so far are kept.",
+    "trackingOffHint": "Invite tracking is off in this server. Staff can turn it on with {command}.",
+    "resetOne": "Reset the invite count of {user}.",
+    "resetAll": "Reset the invite counts of everyone in this server ({count} members).",
+    "view": {
+      "title": "Invites of {user}",
+      "total": "Their invites were used **{uses}** times · rank #{rank}",
+      "none": "No invite uses counted yet.",
+      "codes": "Their invite codes",
+      "codeUses": "used {uses}",
+      "expires": "expires {time}"
+    },
+    "top": {
+      "title": "Top inviters",
+      "empty": "No invite uses counted yet. Staff can turn tracking on with {command}."
+    },
+    "board": {
+      "name": "Invites",
+      "unit": "{value} invite uses"
+    }
+  },
   "modules": {
     "giveaways": {
       "name": "Giveaways",
@@ -3213,6 +3251,10 @@
     "starboard": {
       "name": "Starboard",
       "description": "Repost the server's best messages, chosen by members with a star reaction."
+    },
+    "invites": {
+      "name": "Invites",
+      "description": "Count how many times each member's invite links were used, with a server ranking."
     }
   }
 }

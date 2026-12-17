@@ -200,6 +200,10 @@ export const commands: Command[] = [
   { id: "starboardUnignore", name: "/starboard unignore", description: "Count stars in an ignored channel again", usage: "/starboard unignore <channel>", category: "Community", isNew: true, adminOnly: true },
   { id: "starboardSettings", name: "/starboard settings", description: "Show the starboard's channel, emoji, threshold and ignored channels", usage: "/starboard settings", category: "Community", isNew: true, adminOnly: true },
   { id: "starboardDisable", name: "/starboard disable", description: "Turn the starboard off, keeping its settings", usage: "/starboard disable", category: "Community", isNew: true, adminOnly: true },
+  { id: "invitesView", name: "/invites view", description: "How many times a member's invite links were used, with their codes", usage: "/invites view [member]", category: "Community", isNew: true },
+  { id: "invitesTop", name: "/invites top", description: "The members whose invite links were used most in the server", usage: "/invites top", category: "Community", isNew: true },
+  { id: "invitesTracking", name: "/invites tracking", description: "Turn invite tracking on or off; it counts invite uses, not who joined", usage: "/invites tracking <enabled>", category: "Community", isNew: true, adminOnly: true },
+  { id: "invitesReset", name: "/invites reset", description: "Reset the invite counts of one member or everyone", usage: "/invites reset [member]", category: "Community", isNew: true, adminOnly: true },
 
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },
