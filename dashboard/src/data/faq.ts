@@ -5,10 +5,10 @@
  * the same thing (faq.test.ts checks).
  */
 
-export type FAQId = "add" | "free" | "founder" | "patreon" | "founderLimit" | "multiServer" | "languages" | "noAudio";
+export type FAQId = "add" | "sources" | "free" | "modules" | "founder" | "patreon" | "founderLimit" | "multiServer" | "languages" | "noAudio";
 
 /** Question order on the page. The FAQ client component imports only this, so the English text stays out of its bundle. */
-export const FAQ_IDS: readonly FAQId[] = ["add", "free", "founder", "patreon", "founderLimit", "multiServer", "languages", "noAudio"];
+export const FAQ_IDS: readonly FAQId[] = ["add", "sources", "free", "modules", "founder", "patreon", "founderLimit", "multiServer", "languages", "noAudio"];
 
 export interface FAQItem {
   /** Stable key of the translated copy: landing.client.faq.items.<id>. */
@@ -25,10 +25,22 @@ export const faqs: FAQItem[] = [
       "Click Add to Discord on this page. Discord will ask you to pick a server and authorize the bot. You need the Manage Server permission on that server.",
   },
   {
+    id: "sources",
+    question: "What can Bypass play?",
+    answer:
+      "Songs by name, and links from YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (live channels, videos and clips) and Mixcloud. Spotify, Apple Music, Deezer and Tidal songs play the matching track from YouTube Music, and their artist links queue the artist's top 10 songs. It also plays internet radio with /station, podcasts with /podcast, and direct links to audio files, Icecast or SHOUTcast streams and M3U or PLS radios. Tidal mixes and DRM-protected Vimeo videos don't play.",
+  },
+  {
     id: "free",
     question: "Is Bypass really free?",
     answer:
       "Yes. Playing music from YouTube, queue management, volume control, lyrics, and every core command are free with no time limit. Premium features are optional and unlocked through Patreon.",
+  },
+  {
+    id: "modules",
+    question: "Does Bypass do more than music?",
+    answer:
+      "Yes, music comes first and the rest is optional. Feature modules add moderation (ban, kick, timeout and warnings with numbered cases and a mod log), an economy whose coins have no cash value, server ranks and leaderboards, tickets, giveaways, a starboard, invite counts, temporary voice rooms, AI characters with /talk, and music games in a Discord Activity with /game. Admins turn any module off with /settings modules or on the dashboard.",
   },
   {
     id: "founder",
