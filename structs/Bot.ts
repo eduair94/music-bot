@@ -598,10 +598,13 @@ export class Bot {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     }
 
-    // Feature modules (modules/registry.ts): their commands join the registry,
-    // their listeners attach (server-wide ones only on the primary).
-    const modules = await loadFeatureModules(commandRegistry, { client: this.client, isPrimary });
-    if (modules.length) console.log(`[Bot] Loaded modules: ${modules.join(", ")}`);
+    // Feature modules (modules/registry.ts) run on the primary only: fleet
+    // instances answer no slash commands, and a premium private bot stays a
+    // music bot (its listeners would double the primary's in shared servers).
+    if (isPrimary) {
+      const modules = await loadFeatureModules(commandRegistry, { client: this.client, isPrimary });
+      if (modules.length) console.log(`[Bot] Loaded modules: ${modules.join(", ")}`);
+    }
 
     // Persistent component handlers register themselves on import.
     await import("../services/helpMenu");

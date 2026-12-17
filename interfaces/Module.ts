@@ -15,8 +15,9 @@ export interface ModuleContext {
   client: Client;
   /**
    * The primary Bypass instance (not a fleet instance, not a premium private
-   * bot). Server-wide listeners (starboard, mod logs, giveaways ending…) run
-   * only here, so a server with several Bypass bots does not get them twice.
+   * bot). Modules are loaded only there today (structs/Bot.ts), so this is
+   * true; listeners still check it, so loading modules elsewhere later can
+   * never double the primary's posts, timers or rewards.
    */
   isPrimary: boolean;
 }
