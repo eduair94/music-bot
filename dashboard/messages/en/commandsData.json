@@ -29,6 +29,10 @@
         "name": "Info",
         "description": "What is playing, lyrics, history, and stats"
       },
+      "Community": {
+        "name": "Community",
+        "description": "Tickets, giveaways, starboard, invite counts, and temporary voice rooms"
+      },
       "Utility": {
         "name": "Utility",
         "description": "Help, latency, and invite links"

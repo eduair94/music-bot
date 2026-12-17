@@ -32,6 +32,7 @@ export type CommandCategory =
   | "Controls"
   | "Filters"
   | "Info"
+  | "Community"
   | "Utility"
   | "Settings"
   | "Premium";
@@ -236,6 +237,7 @@ export const categories: Array<CommandCategory | "All"> = [
   "Controls",
   "Filters",
   "Info",
+  "Community",
   "Utility",
   "Settings",
   "Premium",
@@ -249,6 +251,7 @@ export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   Controls: "Transport, volume, seeking, and loops",
   Filters: "Audio effects that stack on the live stream",
   Info: "What is playing, lyrics, history, and stats",
+  Community: "Tickets, giveaways, starboard, invite counts, and temporary voice rooms",
   Utility: "Help, latency, and invite links",
   Settings: "Server configuration for admins",
   Premium: "Patreon linking and premium configuration",
