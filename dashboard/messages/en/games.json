@@ -1,0 +1,138 @@
+{
+  "title": "Bypass games",
+  "boot": {
+    "connecting": "Connecting to Discord…",
+    "signingIn": "Signing you in…",
+    "joining": "Joining the game…",
+    "outsideTitle": "Open this in Discord",
+    "outside": "Bypass games run inside Discord. Type /game in a server with Bypass to play with everyone in the channel.",
+    "retry": "Try again"
+  },
+  "error": {
+    "signed_out": "Your session ended. Reopen the Activity to play.",
+    "not_in_instance": "Discord doesn’t list you in this Activity yet. Try again in a moment.",
+    "unknown_instance": "This Activity has ended. Open it again with /game.",
+    "module_off": "This server turned the games off. A server manager can turn them on in /settings.",
+    "room_full": "This game is full (25 players).",
+    "not_host": "Only the host can do that.",
+    "not_in_room": "You’re not in this game. Reopen the Activity.",
+    "bad_setup": "That setting isn’t available.",
+    "busy": "A round is already being set up.",
+    "no_match": "There’s no game running.",
+    "closed": "Too late, the round has closed.",
+    "bad_choice": "That answer isn’t one of the options.",
+    "no_room": "The game was reset. Joining again…",
+    "unavailable": "The games are unavailable right now. Try again in a minute.",
+    "discord": "Discord didn’t answer. Try again.",
+    "not_configured": "The games Activity isn’t set up on this server yet.",
+    "server": "Something went wrong on our side. Try again.",
+    "network": "Connection lost. Reconnecting…",
+    "authorize": "Bypass needs your Discord name to keep score. Reopen the Activity and allow it."
+  },
+  "notice": {
+    "load_failed": "Setting up the game took too long. Try again.",
+    "no_songs": "Couldn’t load songs for that pick right now. Try another genre or try again.",
+    "no_chart": "Spotify’s chart for that country isn’t available right now. Try another one.",
+    "no_lyrics": "Not enough lyrics were found for that pick. Try another genre.",
+    "match_lost": "The game was interrupted. Start a new one."
+  },
+  "game": {
+    "quiz": {
+      "name": "Music quiz",
+      "blurb": "Hear 30 seconds of a song and name it (or its artist) before everyone else."
+    },
+    "higherlower": {
+      "name": "Higher or Lower",
+      "blurb": "Did the next song get more Spotify streams yesterday? Real daily chart numbers."
+    },
+    "lyrics": {
+      "name": "Finish the lyric",
+      "blurb": "Two lines of a song: pick the one that comes next."
+    }
+  },
+  "lobby": {
+    "pickGame": "Pick a game",
+    "genre": "Songs",
+    "ask": "Question",
+    "market": "Chart",
+    "rounds": "Rounds",
+    "roundsValue": "{count, plural, one {# round} other {# rounds}}",
+    "players": "Players",
+    "playersCount": "{count, plural, one {# player} other {# players}}",
+    "host": "Host",
+    "away": "Away",
+    "you": "You",
+    "start": "Start {game}",
+    "waitingHost": "Waiting for {host} to start",
+    "hostOnly": "{host} picks the game.",
+    "loading": "Picking the songs…",
+    "howScoring": "Right answers score 500 points, up to 500 more for speed, and +100 from three in a row."
+  },
+  "genre": {
+    "top": "Top hits",
+    "pop": "Pop",
+    "rock": "Rock",
+    "hiphop": "Hip-hop",
+    "latin": "Latin",
+    "electronic": "Electronic",
+    "80s": "80s",
+    "90s": "90s",
+    "2000s": "2000s"
+  },
+  "ask": {
+    "song": "Song title",
+    "artist": "Artist",
+    "mixed": "Both"
+  },
+  "market": {
+    "global": "Global"
+  },
+  "round": {
+    "label": "Round {round} of {total}",
+    "getReady": "Get ready",
+    "secondsLeft": "{seconds, plural, one {# second left} other {# seconds left}}",
+    "answered": "{count} of {total} answered",
+    "lockedIn": "Locked in",
+    "nextIn": "Next round in {seconds}",
+    "finalIn": "Results in {seconds}",
+    "whichSong": "Which song is this?",
+    "whichArtist": "Who sings this?",
+    "listening": "Listening…",
+    "soundOff": "Sound is off",
+    "enableSound": "Turn sound on",
+    "volume": "Volume",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "streamsYesterday": "{streams} streams yesterday",
+    "moreOrFewer": "More or fewer streams?",
+    "higher": "Higher",
+    "lower": "Lower",
+    "whatComesNext": "What comes next?",
+    "right": "Right",
+    "wrong": "Wrong",
+    "noAnswer": "No answer",
+    "points": "+{points}",
+    "streak": "{count} in a row",
+    "itWas": "It was",
+    "chart": "Spotify daily chart · {market}",
+    "keys": "Keys 1–4 answer"
+  },
+  "final": {
+    "title": "Final results",
+    "winner": "{name} wins",
+    "tie": "It’s a tie",
+    "nobody": "No one scored this time",
+    "place": "Place",
+    "player": "Player",
+    "points": "Points",
+    "correct": "Right",
+    "streak": "Best streak",
+    "playAgain": "Play again",
+    "changeGame": "Change game",
+    "waitingHost": "Waiting for {host}",
+    "posted": "Bypass posts these results in the channel and adds them to /leaderboard."
+  },
+  "dev": {
+    "banner": "Dev mode: pretend player {player} in room {room}. Add ?player=2 in another tab to play against yourself."
+  }
+}

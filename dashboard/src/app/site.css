@@ -16,8 +16,10 @@
 @source not "../components/insights";
 @source not "../components/onboarding";
 @source not "../components/auth";
+@source not "../components/games";
 @source not "./(dashboard)";
 @source not "./(insights)";
 @source not "./(auth)";
+@source not "./activity";
 
 @import "./globals.css";

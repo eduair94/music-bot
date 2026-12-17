@@ -21,6 +21,7 @@ import releases from "../../messages/en/releases.json";
 import assistant from "../../messages/en/assistant.json";
 import feedback from "../../messages/en/feedback.json";
 import auth from "../../messages/en/auth.json";
+import games from "../../messages/en/games.json";
 
 export const en = {
   common,
@@ -41,6 +42,7 @@ export const en = {
   assistant,
   feedback,
   auth,
+  games,
 };
 
 export type Messages = typeof en;

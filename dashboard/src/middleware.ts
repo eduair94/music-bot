@@ -1,5 +1,6 @@
 import { auth } from "@/auth";
 import { LOCALES } from "@/i18n/locales";
+import { ACTIVITY_PATH, isActivityLaunch } from "@/lib/activity/launch";
 import { routing } from "@/i18n/routing";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
@@ -23,6 +24,12 @@ const PUBLIC_PAGE = new RegExp(
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl;
+  // Discord launching the games Activity at the proxy's root (lib/activity/launch.ts).
+  if (isActivityLaunch(pathname, req.nextUrl.searchParams)) {
+    const url = req.nextUrl.clone();
+    url.pathname = ACTIVITY_PATH;
+    return NextResponse.rewrite(url);
+  }
   if (pathname.startsWith("/api/")) return apiWithSession(req, event as never);
   if (PUBLIC_PAGE.test(pathname)) return intl(req);
   // Signed-in areas: Auth.js reads (and rolls) the session cookie, then the locale
@@ -36,9 +43,10 @@ export const config = {
   matcher: [
     /*
      * Everything except Auth.js routes, public API, Next internals, files with an
-     * extension and the root-level metadata images (they live outside [locale]).
+     * extension, the root-level metadata images (they live outside [locale]) and
+     * the games Activity (/activity and its API: no locale, no site session).
      */
     // Double backslashes: the string must hold `\.` (a literal dot) for Next's matcher.
-    "/((?!api/auth|api/public|_next/static|_next/image|_vercel|opengraph-image|twitter-image|apple-icon|icon|manifest\\.webmanifest|sitemap\\.xml|robots\\.txt|.*\\..*).*)",
+    "/((?!api/auth|api/public|api/activity|activity(?:/|$)|_next/static|_next/image|_vercel|opengraph-image|twitter-image|apple-icon|icon|manifest\\.webmanifest|sitemap\\.xml|robots\\.txt|.*\\..*).*)",
   ],
 };
