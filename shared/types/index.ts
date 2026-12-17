@@ -241,9 +241,26 @@ export interface IGuildSettings {
 // ============================================================================
 
 /**
- * Track source types
+ * Where a playing track comes from: its service, a yt-dlp site (Bandcamp,
+ * Vimeo, Twitch, Mixcloud, Newgrounds), an internet radio station, a podcast
+ * episode, a file, or "unknown" (a direct link to audio among them).
  */
-export type TrackSource = "youtube" | "spotify" | "soundcloud" | "file" | "unknown";
+export const TRACK_SOURCES = [
+  "youtube",
+  "spotify",
+  "soundcloud",
+  "bandcamp",
+  "vimeo",
+  "twitch",
+  "mixcloud",
+  "newgrounds",
+  "radio",
+  "podcast",
+  "file",
+  "unknown"
+] as const;
+
+export type TrackSource = (typeof TRACK_SOURCES)[number];
 
 /**
  * Loop mode options

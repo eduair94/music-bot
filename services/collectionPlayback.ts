@@ -19,13 +19,16 @@ import {
   playRejectionMessage,
   queueFullNote,
   queueRoomFor,
-  runPlay
+  runPlay,
+  unknownLengthMessage
 } from "../utils/playFlow";
 import { hasPremiumFeature } from "../utils/premiumCheck";
 import { markPlacement, planFollowing } from "../utils/queueOrder";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
-import { fitsLengthLimit, isSourceQuery, lengthRefusal, sourceQueryTypeOf } from "./sourceQueries";
+import { musicServiceOf } from "./musicServices";
+import { siteOfHost } from "./sites/sites";
+import { fitsLengthLimit, hasOwnExtractor, lengthRefusal, sourceQueryTypeOf, unknownLengthKind } from "./sourceQueries";
 import { noteRefusal } from "./telemetry/events";
 
 /**
@@ -43,22 +46,14 @@ export type LoadMode = "next" | "end";
 
 const ACCENT = 0xf8aa2a;
 
-function hostOf(url: string): string {
-  try {
-    return new URL(url).hostname.toLowerCase();
-  } catch {
-    return "";
-  }
-}
-
 function isSearchUrl(url: string): boolean {
   return /^ytsearch\d*:/i.test(url);
 }
 
-/** Links yt-dlp streams directly; anything else is matched on YouTube. */
+/** YouTube and SoundCloud links: their extractors stream them as they are. */
 function isDirectlyStreamable(url: string): boolean {
-  const host = hostOf(url);
-  return /(^|\.)youtube\.com$/.test(host) || host === "youtu.be" || /(^|\.)soundcloud\.com$/.test(host);
+  const service = musicServiceOf(url);
+  return service === "youtube" || service === "soundcloud";
 }
 
 function searchText(track: BusCollectionTrack): string {
@@ -67,13 +62,15 @@ function searchText(track: BusCollectionTrack): string {
 }
 
 /**
- * What yt-dlp streams for a stored track: YouTube and SoundCloud links as
- * they are, "ytsearch1:" queries as they are, and anything else (Spotify
- * links, old dead links) as a YouTube search for "Artist - Title".
+ * What streams for a stored track: YouTube and SoundCloud links, "ytsearch1:"
+ * queries, and what one of Bypass's own extractors plays (stations, podcast
+ * episodes, yt-dlp sites' pages, direct links) as they are; anything else
+ * (Spotify links, pages of a site that are no recording) as a YouTube
+ * search for "Artist - Title".
  */
 export function streamUrlFor(track: BusCollectionTrack): string {
   const url = (track.url || "").trim();
-  if (isSearchUrl(url) || isDirectlyStreamable(url) || isSourceQuery(url)) return url;
+  if (isSearchUrl(url) || isDirectlyStreamable(url) || hasOwnExtractor(url)) return url;
   return `ytsearch1:${searchText(track)} audio`;
 }
 
@@ -92,7 +89,8 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
   if (!player || !extractor) return null;
 
   const url = streamUrlFor(track);
-  // A station or episode streams from its own extractor, which looks its address up again.
+  // A station, episode, site recording or direct link streams from its own extractor
+  // (picked by the query type), which looks its address up again.
   const sourceType = sourceQueryTypeOf(url);
   const queued = new Track(player, {
     title: track.title,
@@ -103,7 +101,7 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
     duration: formatDuration((track.duration || 0) * 1000),
     views: 0,
     requestedBy,
-    source: sourceType ? "arbitrary" : /(^|\.)soundcloud\.com$/.test(hostOf(url)) ? "soundcloud" : "youtube",
+    source: (siteOfHost(url) as Track["source"] | null) ?? (sourceType ? "arbitrary" : musicServiceOf(url) === "soundcloud" ? "soundcloud" : "youtube"),
     queryType: (sourceType as SearchQueryType | null) ?? (isSearchUrl(url) ? QueryType.YOUTUBE_SEARCH : QueryType.YOUTUBE_VIDEO),
     raw: { title: track.title, author: track.author, url: track.url }
   });
@@ -232,8 +230,11 @@ export async function loadCollection(
   if (playable.length === 0) {
     const code = lengthRefusal(collection.tracks.map(timed));
     noteRefusal(interaction, code);
-    const key = code === "unknownLength" ? "podcasts.unknownLength" : "play.tooLong";
-    return respond(interaction, `⏱️ ${i18n.__mf(key, { max: formatDuration(maxSeconds * 1000) })}`);
+    const message =
+      code === "unknownLength"
+        ? unknownLengthMessage(maxSeconds * 1000, unknownLengthKind(collection.tracks.map(timed)))
+        : `⏱️ ${i18n.__mf("play.tooLong", { max: formatDuration(maxSeconds * 1000) })}`;
+    return respond(interaction, message);
   }
 
   // Fleet: when another Bypass instance serves (or should serve) the member's

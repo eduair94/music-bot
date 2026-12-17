@@ -1,6 +1,6 @@
 import type { RadioSession } from "../radioLogic";
 import { placementOf } from "../../utils/queueOrder";
-import { isSourceQuery } from "../sourceQueries";
+import { hasOwnExtractor } from "../sourceQueries";
 
 /**
  * Resuming sessions across a restart (deploys, crashes of the container):
@@ -113,14 +113,27 @@ export interface ResumeSnapshot {
 
 const finite = (value: number, fallback: number): number => (Number.isFinite(value) ? value : fallback);
 
+/** Discord's links to uploaded files: signed, they stop working within a day. */
+const DISCORD_FILE_HOST = /^(cdn\.discordapp\.com|media\.discordapp\.net)$/i;
+
+function isUploadedFile(url: string): boolean {
+  try {
+    return DISCORD_FILE_HOST.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Whether a track can be found again after a restart: anything with a web
- * link or a search query. Uploaded files and generated speech (local paths,
- * expiring attachment links) cannot.
+ * link or a search query. Uploaded files (expiring attachment links) and
+ * generated speech (local paths) cannot.
  */
 export function canResume(track: TrackLike): boolean {
-  // A station or podcast episode comes back by its query (its stream address is looked up again).
-  if (isSourceQuery(track.url)) return true;
+  if (isUploadedFile(track.url || "")) return false;
+  // A station, episode, site recording or direct link comes back by its query or link
+  // (its own extractor looks the stream up again).
+  if (hasOwnExtractor(track.url)) return true;
   if (track.source === "arbitrary") return false;
   return /^(https?:\/\/|ytsearch\d*:)/i.test(track.url || "");
 }

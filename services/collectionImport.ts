@@ -5,27 +5,25 @@ import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
 import type { NewCollectionTrack } from "./collection";
 import { DiscordPlayerService } from "./discordPlayer";
 import { bridgeLink, BridgedSong, bridgeServiceOf, ytSearchUrl } from "./linkBridge";
+import { musicServiceOf, MUSIC_SERVICE_NAMES, type MusicService } from "./musicServices";
 
 /**
  * Playlist links → tracks to store in a collection (/collections import).
  *
  * Every source goes through the resolver the player already uses for it:
  * YouTube playlists through yt-dlp (DiscordPlayerService.listYouTubePlaylist),
- * Apple Music albums and Deezer through linkBridge, Spotify (and SoundCloud
- * sets) through the registered discord-player extractors.
+ * Spotify, Apple Music, Deezer and Tidal through linkBridge, SoundCloud sets,
+ * yt-dlp sites (Bandcamp albums, Twitch videos, Mixcloud uploads…) and M3U /
+ * PLS playlist files through the registered extractors.
  *
  * Stored URLs are ones /collections load can play later: YouTube watch links,
  * real Spotify track links, or "ytsearch1:Artist - Title audio" for bridged
  * songs, which yt-dlp resolves when the song's turn comes.
  */
-export type ImportPlatform = "spotify" | "youtube" | "apple" | "deezer" | "soundcloud" | "link";
+export type ImportPlatform = MusicService | "link";
 
 export const PLATFORM_NAMES: Record<ImportPlatform, string> = {
-  spotify: "Spotify",
-  youtube: "YouTube",
-  apple: "Apple Music",
-  deezer: "Deezer",
-  soundcloud: "SoundCloud",
+  ...MUSIC_SERVICE_NAMES,
   link: "link",
 };
 
@@ -106,9 +104,9 @@ function fromBridgedSong(song: BridgedSong): NewCollectionTrack | null {
   };
 }
 
-function platformOf(source: string | undefined): ImportPlatform {
-  if (source === "spotify" || source === "youtube" || source === "soundcloud") return source;
-  return "link";
+/** The service a playlist link belongs to ("link" for a playlist file on any server). */
+function platformOf(query: string): ImportPlatform {
+  return bridgeServiceOf(query) ?? musicServiceOf(query) ?? "link";
 }
 
 function compact<T>(items: (T | null)[]): { kept: T[]; invalid: number } {
@@ -146,10 +144,10 @@ export async function resolvePlaylist(input: string, requestedBy: User | null, l
     return { title: expanded.title, platform: "youtube", tracks: kept, invalid };
   }
 
-  // Spotify, Apple Music and Deezer: their metadata, same as /play.
+  // Spotify, Apple Music, Deezer and Tidal: their metadata, same as /play.
   const bridged = await bridgeLink(query, limit);
   if (bridged) {
-    const platform: ImportPlatform = bridgeServiceOf(query) ?? "link";
+    const platform = platformOf(query);
     if (bridged.kind === "song") {
       const track = fromBridgedSong(bridged.song);
       if (!track) throw new ImportError("notFound");
@@ -171,7 +169,7 @@ export async function resolvePlaylist(input: string, requestedBy: User | null, l
   if (kept.length === 0) throw new ImportError("notFound");
   return {
     title: result.playlist?.title || tracks[0].title,
-    platform: platformOf(result.playlist?.source ?? tracks[0].source),
+    platform: platformOf(query),
     tracks: kept,
     invalid,
   };

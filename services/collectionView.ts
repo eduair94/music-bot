@@ -3,6 +3,7 @@ import type { ICollection } from "../models/Collection";
 import { formatDuration, isHttpUrl, linkLabel, safeText, truncate } from "../utils/format";
 import { i18n } from "../utils/i18n";
 import type { CollectionSummary } from "./collection";
+import { musicServiceOf, MUSIC_SERVICE_NAMES } from "./musicServices";
 
 /**
  * /collections as Components V2 messages. Every button and menu carries what
@@ -15,17 +16,10 @@ export const COLLECTION_PAGE_SIZE = 10;
 const LIST_LIMIT = 25;
 const ACCENT = 0xf8aa2a;
 
-const SOURCE_NAMES: [RegExp, string][] = [
-  [/(^|\.)spotify\.com$/, "Spotify"],
-  [/(^|\.)youtube\.com$|^youtu\.be$/, "YouTube"],
-  [/(^|\.)deezer\.(com|page\.link)$/, "Deezer"],
-  [/(^|\.)apple\.com$/, "Apple Music"],
-  [/(^|\.)soundcloud\.com$/, "SoundCloud"],
-];
-
+/** Where a collection was imported from: the music service, else the link's host. */
 function sourceName(url: string): string {
-  const host = new URL(url).hostname.toLowerCase();
-  return SOURCE_NAMES.find(([pattern]) => pattern.test(host))?.[1] ?? host;
+  const service = musicServiceOf(url);
+  return service ? MUSIC_SERVICE_NAMES[service] : new URL(url).hostname.toLowerCase();
 }
 
 function trackLine(n: number, title: string, author: string, url: string, durationSec: number): string {

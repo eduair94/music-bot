@@ -111,7 +111,7 @@
     "result": "📈 Average ping to API: {ping} ms"
   },
   "play": {
-    "description": "Play a song or playlist from YouTube, Spotify, SoundCloud, Apple Music or Deezer",
+    "description": "Play a song, playlist or live stream from YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch…",
     "errorNotChannel": "You need to join a voice channel first!",
     "joinToPlay": "You're not in a voice channel yet. Join one in the next {minutes} minutes and I'll start playing.",
     "errorNotInSameChannel": "You must be in the same channel as {user}",
@@ -137,7 +137,7 @@
     "songAccessErr": "Video is age restricted, private or unavailable",
     "errorNoResults": "No results found for {url}",
     "errorInvalidURL": "Invalid URL, please try a search or youtube url",
-    "optionSong": "Song name or link (YouTube, Spotify, SoundCloud, Apple Music…)",
+    "optionSong": "Song name or link (YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radio stream…)",
     "optionNext": "Play it right after the current song",
     "optionSource": "Where to search when you type a name",
     "addedTitle": "Added to the queue",
@@ -155,8 +155,21 @@
     "tooLong": "That song is longer than this server's limit ({max}).",
     "duplicate": "**{title}** is already in the queue.",
     "noResults": "Nothing found for {query}.",
-    "noResultsWordsHint": "Try the artist and the song name together, or paste a YouTube, Spotify, SoundCloud, Apple Music or Deezer link.",
-    "noResultsLinkHint": "That link may be private, removed or from a site Bypass can't play. Links from YouTube, Spotify, SoundCloud, Apple Music and Deezer work, or type the artist and the song name.",
+    "noResultsWordsHint": "Try the artist and the song name together, or paste a link from YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal or Bandcamp.",
+    "noResultsLinkHint": "That link may be private, removed or from a site Bypass can't play. Links from YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch and Mixcloud work, and so do direct links to audio files, radio streams and M3U or PLS playlists. Or type the artist and the song name.",
+    "unknownLength": "That doesn't say how long it is, so it can't be checked against this server's length limit ({max}). A server manager can raise or remove the limit.",
+    "linkRefused": {
+      "offline": "That {site} channel isn't live right now. Try again when it's streaming, or play one of its videos.",
+      "protected": "That {site} video is DRM-protected, so it can't be played.",
+      "signIn": "That {site} link needs a signed-in account (private, members-only or for subscribers), so Bypass can't play it.",
+      "blocked": "{site} refused the request for that link. Try again in a few minutes.",
+      "unavailable": "That {site} link has nothing Bypass can play: it may be private, removed or not a recording.",
+      "notAudio": "That link is a web page, not audio. Paste a song link (YouTube, Spotify, SoundCloud, Bandcamp…) or a direct link to an audio file or radio stream.",
+      "hls": "That link is an HLS video stream playlist, which Bypass can't play. Paste a direct link to the audio stream, or the page's own link.",
+      "unreachable": "That link didn't answer. Check that it opens in a browser and try again.",
+      "empty": "That playlist file doesn't list any audio.",
+      "tidalMix": "Tidal mixes are made for each listener and can't be read without a Tidal account. Paste a Tidal track, album, playlist or artist link instead."
+    },
     "initializing": "The player is starting up, try again in a few seconds.",
     "ageRestricted": "That video is age-restricted.",
     "private": "That video is private.",
@@ -582,11 +595,11 @@
     "gone": "That collection no longer exists.",
     "notYours": "This menu belongs to someone else. Use /collections list to see your own.",
     "import": {
-      "description": "Import a playlist from Spotify, YouTube, Deezer or Apple Music",
-      "urlOption": "Playlist link (Spotify, YouTube, Deezer, Apple Music album)",
+      "description": "Import a playlist from Spotify, YouTube, Deezer, Tidal, Bandcamp or an Apple Music album",
+      "urlOption": "Playlist link (Spotify, YouTube, Deezer, Tidal, Bandcamp, SoundCloud, Apple Music album…)",
       "nameOption": "Name for the new collection (default: the playlist's title)",
-      "invalidUrl": "That doesn't look like a link. Paste a playlist URL from Spotify, YouTube, Deezer or an Apple Music album.",
-      "failed": "I couldn't read that playlist. Make sure it's public and the link is from Spotify, YouTube, Deezer or an Apple Music album.",
+      "invalidUrl": "That doesn't look like a link. Paste a playlist URL from Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp or an Apple Music album.",
+      "failed": "I couldn't read that playlist. Make sure it's public and the link is from Spotify, YouTube, Deezer, Tidal, SoundCloud, Bandcamp or an Apple Music album.",
       "exists": "You already have a collection named **{name}**. Choose another name with the `name` option.",
       "success": "📥 Imported **{count}** tracks from {source} into **{name}**.",
       "skipped": "{count} skipped (over the {max}-track limit per collection, or not playable).",
@@ -633,7 +646,7 @@
     },
     "q4": {
       "question": "What music sources are supported?",
-      "answer": "YouTube, Spotify, SoundCloud, and direct URLs are supported."
+      "answer": "YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (live channels, videos and clips) and Mixcloud links, internet radio stations (/station), podcasts (/podcast), and direct links to audio files, radio streams and M3U or PLS playlists."
     },
     "q5": {
       "question": "How do I skip a song?",
@@ -1445,7 +1458,7 @@
   },
   "welcome": {
     "title": "Thanks for adding {bot}!",
-    "body": "Join a voice channel and type **/play** with a song name or a link from YouTube, Spotify, SoundCloud or Apple Music. Buttons under each song let anyone in the channel pause, skip, loop and more.",
+    "body": "Join a voice channel and type **/play** with a song name or a link from YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp or Twitch. Buttons under each song let anyone in the channel pause, skip, loop and more.",
     "tips": "**/help** lists every command · **/settings** sets a DJ role, language and limits · **/autoplay** keeps related songs going",
     "commands": "Commands",
     "setup": "Quick setup",
@@ -2433,7 +2446,7 @@
       "description": "Delete a server playlist (DJs)"
     },
     "import": {
-      "description": "Import a Spotify, YouTube, Deezer or Apple Music playlist as a server playlist (DJs)"
+      "description": "Import a Spotify, YouTube, Deezer, Tidal or Apple Music playlist as a server playlist (DJs)"
     },
     "copy": {
       "description": "Copy a server playlist into your own collections",
@@ -2857,15 +2870,17 @@
   },
   "stations": {
     "description": "Play an internet radio station",
-    "optionName": "Station name, or pick one from the list",
+    "optionName": "Station name, or pick one from the list. Leave empty for a random station",
     "optionCountry": "Only stations from this country",
     "optionGenre": "Only stations of this genre (jazz, rock, news...)",
+    "optionState": "Only stations from this state or region (some list their city)",
     "author": "Internet radio",
     "onAir": "On air: {title}",
     "noResultsHint": "Try another name, or leave out the country or genre. Only stations with a secure (https) stream that works today are listed.",
     "searchFor": "Search for \"{text}\"",
     "filterChoice": "{name} · {count} stations",
-    "picked": "the station you picked"
+    "picked": "the station you picked",
+    "random": "a random station"
   },
   "podcasts": {
     "description": "Play a podcast episode",

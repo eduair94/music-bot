@@ -11,12 +11,19 @@ import { INSTANCE, isLinked } from "../../utils/instance";
 import { DatabaseService } from "../database";
 import { isGuessGameQueue, QueueMetadata } from "../discordPlayer";
 import { targetKbps } from "../audioEncoder";
+import { classifySiteUrl } from "../sites/sites";
+import { isPodcastTrack, isStationTrack } from "../sourceQueries";
 import { activeEffects } from "../effects";
 
 /** Redis keys live 30 s; refresh well inside that while connected. */
 const REFRESH_MS = 5_000;
 
-export function trackSource(source: string | undefined): TrackSource {
+/** A track's source for the dashboard, from discord-player's name for it and, for Bypass's own sources, its link. */
+export function trackSource(source: string | undefined, url?: string): TrackSource {
+  if (isStationTrack({ url })) return "radio";
+  if (isPodcastTrack({ url })) return "podcast";
+  const site = classifySiteUrl(url);
+  if (site) return site.site;
   const s = (source ?? "").toLowerCase();
   if (s.includes("youtube")) return "youtube";
   if (s.includes("spotify")) return "spotify";
@@ -54,7 +61,7 @@ export function toLiveTrack(track: Track, withCollection = false): LiveTrack {
     thumbnail: track.thumbnail || undefined,
     duration: track.durationMS ? track.duration : "",
     durationMs: track.durationMS || 0,
-    source: trackSource(track.source),
+    source: trackSource(track.source, track.url),
     requestedBy: user
       ? { id: user.id, username: user.username, avatar: user.displayAvatarURL?.({ size: 64 }) ?? undefined }
       : undefined,
