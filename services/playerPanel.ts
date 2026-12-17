@@ -35,6 +35,7 @@ import { type EndedSession, maybeShareNudge } from "./growth/nudge";
 import { onAirOf, onOnAirChange } from "./stations/onAir";
 import { isLiveTrack } from "./sourceQueries";
 import { PanelRef, RESUME_MAX_AGE_MS } from "./resume/logic";
+import { panelPlacement, pinnedElsewhere } from "./panelPlacement";
 import { canGoLive, openLiveLyrics } from "./liveLyrics";
 import { findLyrics } from "./lyrics";
 import { buildQueueView } from "./queueView";
@@ -114,6 +115,17 @@ async function musicOver(queue: GuildQueue, limitMs = 1500): Promise<void> {
   while (!queue.deleted && hasSongOn(queue) && Date.now() < until) {
     await new Promise((resolve) => setTimeout(resolve, 25));
   }
+}
+
+/** `channel`, when it can take messages and the bot may view it and send there. */
+function postable(queue: GuildQueue, channel: TextBasedChannel | undefined): TextBasedChannel | null {
+  if (!channel || !("send" in channel)) return null;
+  const me = queue.guild.members.me;
+  if (me && "permissionsFor" in channel) {
+    const perms = (channel as any).permissionsFor(me);
+    if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages])) return null;
+  }
+  return channel;
 }
 
 function currentTrackOf(queue: GuildQueue): Track | null {
@@ -348,14 +360,13 @@ export class PlayerPanelService {
 
   /** The session's text channel, when the bot may post there (the panel, party mode's ballots). */
   public async channelFor(queue: GuildQueue): Promise<TextBasedChannel | null> {
-    const channel = ((queue.metadata || {}) as QueueMetadata).channel as TextBasedChannel | undefined;
-    if (!channel || !("send" in channel)) return null;
-    const me = queue.guild.members.me;
-    if (me && "permissionsFor" in channel) {
-      const perms = (channel as any).permissionsFor(me);
-      if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages])) return null;
-    }
-    return channel;
+    return postable(queue, ((queue.metadata || {}) as QueueMetadata).channel as TextBasedChannel | undefined);
+  }
+
+  /** The server's pinned player channel (/settings player), when it is set and the bot may post there. */
+  private pinnedChannel(queue: GuildQueue, playerChannelId: string | null | undefined): TextBasedChannel | null {
+    if (!playerChannelId) return null;
+    return postable(queue, queue.guild.channels.cache.get(playerChannelId) as TextBasedChannel | undefined);
   }
 
   private async fetchPanel(queue: GuildQueue): Promise<Message | null> {
@@ -382,13 +393,20 @@ export class PlayerPanelService {
       const settings = await GuildSettingsService.getInstance().getSettings(guildId).catch(() => null);
       if (settings && settings.announceNowPlaying === false) return;
 
-      const channel = await this.channelFor(queue);
+      const pinned = this.pinnedChannel(queue, settings?.playerChannelId);
+      const channel = pinned ?? (await this.channelFor(queue));
       if (!channel || !("send" in channel)) return;
 
       const container = await this.render(queue);
-      const existing = this.panels.get(guildId);
+      const existing = this.panels.get(guildId) ?? null;
+      const placement = panelPlacement({
+        existing,
+        channelId: channel.id,
+        lastMessageId: (channel as { lastMessageId?: string | null }).lastMessageId ?? null,
+        pinned: Boolean(pinned)
+      });
 
-      if (existing && existing.channelId === channel.id && (channel as any).lastMessageId === existing.messageId) {
+      if (placement === "edit") {
         const message = await this.fetchPanel(queue);
         if (message) {
           await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS });
@@ -414,12 +432,21 @@ export class PlayerPanelService {
 
   /**
    * /nowplaying: answer with a fresh panel and make it the live one, so the
-   * controls sit at the bottom of the channel again.
+   * controls sit at the bottom of the channel again. With a pinned player
+   * channel (/settings player) the live panel stays there: elsewhere the
+   * member gets a private copy whose buttons work the same.
    */
   public async repost(queue: GuildQueue, interaction: import("discord.js").ChatInputCommandInteraction<"cached">): Promise<unknown> {
     const guildId = queue.guild.id;
     if (isGuessGameQueue(queue)) {
       return interaction.reply({ content: `🎮 ${i18n.__("player.guessRunning")}`, flags: MessageFlags.Ephemeral });
+    }
+    const settings = await withTimeout(GuildSettingsService.getInstance().getSettings(guildId), SETTINGS_TIMEOUT_MS, null).catch(() => null);
+    const pinnedId = pinnedElsewhere(this.pinnedChannel(queue, settings?.playerChannelId)?.id ?? null, interaction.channelId);
+    if (pinnedId) {
+      const container = await this.render(queue);
+      container.addTextDisplayComponents((t) => t.setContent(`-# 📌 ${i18n.__mf("player.pinnedIn", { channel: `<#${pinnedId}>` })}`));
+      return interaction.reply({ components: [container], flags: V2 | MessageFlags.Ephemeral, allowedMentions: NO_MENTIONS });
     }
     return this.enqueue(guildId, async () => {
       const container = await this.render(queue);

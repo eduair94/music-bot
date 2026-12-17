@@ -5,7 +5,8 @@ import {
   ChannelSelectMenuBuilder,
   ChannelType,
   MessageComponentInteraction,
-  MessageFlags
+  MessageFlags,
+  PermissionFlagsBits
 } from "discord.js";
 import { GuildSettingsService } from "../../services/guildSettings";
 import { i18n } from "../../utils/i18n";
@@ -153,4 +154,40 @@ export async function onLogChannelComponent(interaction: MessageComponentInterac
   if (!channelId) return;
   await settingsService.updateSettings(interaction.guildId, { logChannelId: channelId });
   return interaction.update({ content: i18n.__mf("settings.logchannel.set", { channel: "<#" + channelId + ">" }), components: [] });
+}
+
+/**
+ * /settings player: pin the player panel to a text channel. It is posted
+ * there for every session and edited in place for each song; `off` lets it
+ * follow the channel the music was started from again.
+ */
+export async function handlePlayerChannel({ interaction, guildId, settings, settingsService }: SettingsHandlerContext) {
+  const channel = interaction.options.getChannel("channel");
+  const off = interaction.options.getBoolean("off") ?? false;
+  const current = settings.playerChannelId ? "<#" + settings.playerChannelId + ">" : i18n.__("settings.player.followsSession");
+
+  if (off) {
+    await settingsService.updateSettings(guildId, { playerChannelId: null });
+    return interaction.reply({ content: `📌 ${i18n.__("settings.player.unpinned")}`, flags: MessageFlags.Ephemeral });
+  }
+  if (!channel) {
+    return interaction.reply({
+      content: `${i18n.__mf("settings.current", { value: current })}\n-# ${i18n.__("settings.player.hint")}`,
+      flags: MessageFlags.Ephemeral
+    });
+  }
+
+  const me = interaction.guild?.members.me;
+  const perms = me && "permissionsFor" in channel ? channel.permissionsFor(me) : null;
+  if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages])) {
+    return interaction.reply({
+      content: `❌ ${i18n.__mf("settings.player.cannotPost", { channel: "<#" + channel.id + ">" })}`,
+      flags: MessageFlags.Ephemeral
+    });
+  }
+  await settingsService.updateSettings(guildId, { playerChannelId: channel.id });
+  return interaction.reply({
+    content: `📌 ${i18n.__mf("settings.player.pinned", { channel: "<#" + channel.id + ">" })}`,
+    flags: MessageFlags.Ephemeral
+  });
 }

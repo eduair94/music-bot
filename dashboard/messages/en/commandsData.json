@@ -269,7 +269,9 @@
       "djMode": "DJ-only mode: only DJs skip, stop, edit the queue, or change volume and effects. Server admins always count as DJs",
       "djGive": "Make a member a DJ",
       "djTake": "Stop a member being a DJ",
-      "djRole": "Add or remove DJ roles, or list them"
+      "djRole": "Add or remove DJ roles, or list them",
+      "settingsCrossfade": "Fade songs in and out so one melts into the next, 1 to 12 seconds",
+      "settingsPlayer": "Pin the player with its buttons to one channel, updated for every song"
     },
     "args": {
       "songOrUrl": "song or URL",

@@ -1431,7 +1431,8 @@
     "inviteButton": "Add to your server",
     "trackFailed": "Couldn't play **{title}**, skipping it. Try another link or search.",
     "guessRunning": "A guess-the-song game is running here. The player comes back when it ends.",
-    "followButton": "Follow artist"
+    "followButton": "Follow artist",
+    "pinnedIn": "The live player is pinned in {channel}. This private copy's buttons work too."
   },
   "queueView": {
     "title": "Queue",
@@ -1932,7 +1933,9 @@
       "embedColor": "Embed Color",
       "footer": "Use /settings <option> to change settings",
       "tips": "Tips",
-      "levelUps": "Level-ups"
+      "levelUps": "Level-ups",
+      "crossfade": "Crossfade",
+      "playerChannel": "Player channel"
     },
     "djrole": {
       "description": "Set the DJ role for music control",
@@ -2073,6 +2076,24 @@
       "enabled": "{command} is back on.",
       "disabledAll": "Turned off {count} commands for members without Manage Server. /settings and /help stay on. Undo with {settings}.",
       "enabledAll": "Turned {count} commands back on."
+    },
+    "crossfade": {
+      "description": "Fade songs in and out so one melts into the next (0 = off)",
+      "optionSeconds": "Seconds of fade at the start and end of each song (0-12, 0 = off)",
+      "seconds": "{value} s",
+      "hint": "Each song fades in over its first seconds and out over its last ones. Set it with the seconds option; 0 turns it off.",
+      "set": "Crossfade set to **{value} s**: from the next song, songs fade in and out.",
+      "off": "Crossfade is **off**: songs start and end at full volume."
+    },
+    "player": {
+      "description": "Pin the player with its buttons to one channel, updated for every song",
+      "optionChannel": "The channel the player lives in",
+      "optionOff": "Unpin: the player follows the channel the music was started from",
+      "followsSession": "follows the channel the music was started from",
+      "hint": "Pick a channel with the channel option to pin the player there, or use off to unpin it.",
+      "pinned": "The player now lives in {channel}: it is posted there for every session and updated in place for each song.",
+      "unpinned": "The player is unpinned: it follows the channel the music was started from.",
+      "cannotPost": "I can't post in {channel}. Give me View Channel and Send Messages there, then try again."
     }
   },
   "stats": {

@@ -256,6 +256,8 @@ export const commands: Command[] = [
   { id: "settingsVolume", name: "/settings volume", description: "Set the default and maximum volume", usage: "/settings volume [default] [max]", category: "Settings", adminOnly: true },
   { id: "settingsQueue", name: "/settings queue", description: "Set the queue size limit and block duplicates", usage: "/settings queue [maxsize] [preventduplicates]", category: "Settings", adminOnly: true },
   { id: "settingsBehavior", name: "/settings behavior", description: "Announcements, auto-leave, and leave timeout", usage: "/settings behavior [announcements] [autoleave] [leavetimeout]", category: "Settings", adminOnly: true },
+  { id: "settingsCrossfade", name: "/settings crossfade", description: "Fade songs in and out so one melts into the next, 1 to 12 seconds", usage: "/settings crossfade [seconds]", category: "Settings", isNew: true, adminOnly: true },
+  { id: "settingsPlayer", name: "/settings player", description: "Pin the player with its buttons to one channel, updated for every song", usage: "/settings player [channel] [off]", category: "Settings", isNew: true, adminOnly: true },
   { id: "settingsVoicechannels", name: "/settings voicechannels", description: "Restrict the bot to specific voice channels", usage: "/settings voicechannels", category: "Settings", adminOnly: true },
   { id: "settingsTextchannels", name: "/settings textchannels", description: "Restrict commands to specific text channels", usage: "/settings textchannels", category: "Settings", adminOnly: true },
   { id: "settingsLogchannel", name: "/settings logchannel", description: "Pick the channel for now-playing and bot logs", usage: "/settings logchannel", category: "Settings", adminOnly: true },

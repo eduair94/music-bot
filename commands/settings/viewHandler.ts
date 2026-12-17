@@ -7,6 +7,7 @@ import {
   MessageFlags,
   PermissionFlagsBits
 } from "discord.js";
+import { crossfadeSeconds } from "../../services/crossfade/logic";
 import { botInviteUrl } from "../../shared/links";
 import { BotLocale, LOCALE_NAMES, i18n } from "../../utils/i18n";
 import { SettingsHandlerContext } from "./types";
@@ -63,6 +64,7 @@ export async function handleView({ interaction, settings }: SettingsHandlerConte
           line("leaveTimeout", settings.autoLeaveTimeout + "s"),
           line("tips", onOff(settings.tips !== false)),
           line("levelUps", onOff(settings.levelUps !== false)),
+          line("crossfade", crossfadeSeconds(settings.crossfadeSeconds) > 0 ? i18n.__mf("settings.crossfade.seconds", { value: crossfadeSeconds(settings.crossfadeSeconds) }) : i18n.__("settings.off")),
           `**${i18n.__("party.partyMode")}:** ${onOff(settings.partyMode === true)}`,
         ].join("\n"),
         inline: true,
@@ -73,6 +75,7 @@ export async function handleView({ interaction, settings }: SettingsHandlerConte
           line("voiceChannels", settings.allowedVoiceChannels.length > 0 ? channelList(settings.allowedVoiceChannels) : i18n.__("settings.allAllowed")),
           line("textChannels", settings.allowedTextChannels.length > 0 ? channelList(settings.allowedTextChannels) : i18n.__("settings.allAllowed")),
           line("logChannel", logChannelDisplay),
+          line("playerChannel", settings.playerChannelId ? "<#" + settings.playerChannelId + ">" : i18n.__("settings.player.followsSession")),
         ].join("\n"),
         inline: false,
       },

@@ -2,8 +2,8 @@
 export * from "./types";
 export { handleView } from "./viewHandler";
 export { handleDJRole, handleAdminRole } from "./rolesHandler";
-export { handleVolume, handleQueue, handleBehavior } from "./configHandler";
-export { handleVoiceChannels, handleTextChannels, handleLogChannel } from "./channelsHandler";
+export { handleVolume, handleQueue, handleBehavior, handleCrossfade } from "./configHandler";
+export { handleVoiceChannels, handleTextChannels, handleLogChannel, handlePlayerChannel } from "./channelsHandler";
 export { handleBlacklist } from "./usersHandler";
 export { handleLanguage, handleEmbedColor } from "./customizationHandler";
 export { handleReset, handleStats } from "./systemHandler";
