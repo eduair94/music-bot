@@ -20,6 +20,7 @@ COPY contextMenus ./contextMenus
 COPY interfaces ./interfaces
 COPY locales ./locales
 COPY models ./models
+COPY modules ./modules
 COPY services ./services
 COPY shared ./shared
 COPY structs ./structs

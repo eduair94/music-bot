@@ -20,13 +20,19 @@ export function presenceWorthKeeping(presence: Presence): boolean {
 
 /**
  * Gateway options for this process. Slash commands and buttons arrive as
- * interactions and nothing reads messages or reactions, so guild and voice
- * state events are all a bot needs. An instance with the Presence Intent
- * (utils/instance `hasPresenceIntent`) also gets member presences, for
- * listen along; it caches only the ones worth keeping and sweeps the rest.
+ * interactions, so guild and voice state events are all music needs; feature
+ * modules add the non-privileged intents their listeners use (`moduleIntents`,
+ * e.g. reactions for the starboard), on the primary only. An instance with
+ * the Presence Intent (utils/instance `hasPresenceIntent`) also gets member
+ * presences, for listen along; it caches only the ones worth keeping and
+ * sweeps the rest.
  */
-export function clientOptions(presence: boolean, keep: (presence: Presence) => boolean = presenceWorthKeeping): ClientOptions {
-  const intents = [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates];
+export function clientOptions(
+  presence: boolean,
+  keep: (presence: Presence) => boolean = presenceWorthKeeping,
+  moduleIntents: readonly GatewayIntentBits[] = []
+): ClientOptions {
+  const intents = [...new Set([GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates, ...moduleIntents])];
   if (!presence) return { intents };
   return {
     intents: [...intents, GatewayIntentBits.GuildPresences],

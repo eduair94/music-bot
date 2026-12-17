@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 // Relative imports keep this test loadable from the repo root's vitest run (no "@/" alias there).
@@ -20,25 +20,35 @@ const LEFT_OUT: Record<string, string> = {
 };
 
 /**
- * What the bot registers, read from its source (commands/*.ts at the repo root):
- * each command's name and the names of its subcommands. Subcommands built in a
- * loop (the effects) are not seen, so they are not checked.
+ * What the bot registers, read from its source (commands/*.ts at the repo root
+ * and each feature module's modules/<name>/commands/*.ts): each command's name
+ * and the names of its subcommands. Subcommands built in a loop (the effects)
+ * are not seen, so they are not checked.
  */
+function commandSourceFiles(): string[] {
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  const ts = (dir: string) => readdirSync(dir).filter((file) => file.endsWith(".ts") && !file.endsWith(".d.ts")).map((file) => dir + file);
+  const modules = root + "modules/";
+  const inModules = existsSync(modules)
+    ? readdirSync(modules, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && existsSync(`${modules}${entry.name}/commands/`))
+        .flatMap((entry) => ts(`${modules}${entry.name}/commands/`))
+    : [];
+  return [...ts(root + "commands/"), ...inModules];
+}
+
 function registeredCommands(): { name: string; subcommands: string[] }[] {
-  const dir = fileURLToPath(new URL("../../../commands/", import.meta.url));
-  return readdirSync(dir)
-    .filter((file) => file.endsWith(".ts"))
-    .map((file) => {
-      const source = readFileSync(dir + file, "utf8");
-      const name = /SlashCommandBuilder\(\)\s*\.setName\("([^"]+)"\)/.exec(source)?.[1];
-      if (!name) throw new Error(`commands/${file}: no SlashCommandBuilder().setName("…") found`);
-      const subcommands = source
-        .split("addSubcommand(")
-        .slice(1)
-        .map((part) => /setName\("([^"]+)"\)/.exec(part)?.[1])
-        .filter((sub): sub is string => Boolean(sub));
-      return { name: `/${name}`, subcommands };
-    });
+  return commandSourceFiles().map((file) => {
+    const source = readFileSync(file, "utf8");
+    const name = /SlashCommandBuilder\(\)\s*\.setName\("([^"]+)"\)/.exec(source)?.[1];
+    if (!name) throw new Error(`${file}: no SlashCommandBuilder().setName("…") found`);
+    const subcommands = source
+      .split("addSubcommand(")
+      .slice(1)
+      .map((part) => /setName\("([^"]+)"\)/.exec(part)?.[1])
+      .filter((sub): sub is string => Boolean(sub));
+    return { name: `/${name}`, subcommands };
+  });
 }
 
 describe("commands catalogue", () => {

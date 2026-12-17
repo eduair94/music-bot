@@ -18,7 +18,20 @@ import { truncate } from "../utils/format";
 import { commandTextKey, currentLocale, i18n, ownTranslation } from "../utils/i18n";
 import { isPrimary } from "../utils/instance";
 
-const ORDER: CommandCategory[] = ["music", "queue", "effects", "playlists", "info", "settings", "premium", "other"];
+const ORDER: CommandCategory[] = [
+  "music",
+  "queue",
+  "effects",
+  "playlists",
+  "info",
+  "community",
+  "economy",
+  "moderation",
+  "ai",
+  "settings",
+  "premium",
+  "other"
+];
 const ICON: Record<CommandCategory, string> = {
   music: "🎵",
   queue: "📜",
@@ -26,6 +39,10 @@ const ICON: Record<CommandCategory, string> = {
   playlists: "💾",
   info: "🎤",
   settings: "⚙️",
+  community: "🏆",
+  economy: "🪙",
+  moderation: "🛡️",
+  ai: "🤖",
   premium: "⭐",
   other: "🧩"
 };

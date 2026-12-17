@@ -201,6 +201,8 @@ export interface IGuildSettings {
   blacklistedTitles?: string[];
   /** Commands that are disabled */
   disabledCommands?: string[];
+  /** Feature modules the server turned off (modules/registry.ts names, e.g. "economy"). */
+  disabledModules?: string[];
 
   /** Command permissions for roles */
   permissions?: Record<string, { allowed: string[]; denied: string[] }>;

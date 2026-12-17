@@ -24,13 +24,18 @@ export type ComponentHandler = (
   args: string[]
 ) => Promise<unknown> | unknown;
 
-const handlers = new Map<string, ComponentHandler>();
+const handlers = new Map<string, { handler: ComponentHandler; module?: string }>();
 
-export function registerComponentHandler(namespace: string, handler: ComponentHandler): void {
+/**
+ * `module`: the feature module that owns the namespace (interfaces/Module.ts).
+ * Its buttons then stop working in servers that turned the module off, the
+ * same as its commands.
+ */
+export function registerComponentHandler(namespace: string, handler: ComponentHandler, module?: string): void {
   if (handlers.has(namespace)) {
     throw new Error(`Component namespace "${namespace}" is already registered`);
   }
-  handlers.set(namespace, handler);
+  handlers.set(namespace, { handler, module });
 }
 
 export function parseCustomId(customId: string): { namespace: string; args: string[] } {
@@ -38,10 +43,10 @@ export function parseCustomId(customId: string): { namespace: string; args: stri
   return { namespace, args };
 }
 
-export function getComponentHandler(customId: string): { handler: ComponentHandler; args: string[] } | null {
+export function getComponentHandler(customId: string): { handler: ComponentHandler; args: string[]; module?: string } | null {
   const { namespace, args } = parseCustomId(customId);
-  const handler = handlers.get(namespace);
-  return handler ? { handler, args } : null;
+  const entry = handlers.get(namespace);
+  return entry ? { handler: entry.handler, args, module: entry.module } : null;
 }
 
 export function isButton(interaction: ComponentInteraction): interaction is ButtonInteraction {

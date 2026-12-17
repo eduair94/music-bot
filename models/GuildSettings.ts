@@ -196,6 +196,10 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
       type: [String],
       default: []
     },
+    disabledModules: {
+      type: [String],
+      default: []
+    },
     permissions: {
       type: Object,
       default: {}

@@ -57,6 +57,7 @@ import { commandGate } from "../utils/permissions";
 import { serverRuleMessage } from "../utils/serverRules";
 import { commands as commandRegistry, contextMenus, mention, setCommandId } from "./commandRegistry";
 import { getComponentHandler } from "./componentRouter";
+import { loadFeatureModules } from "./moduleLoader";
 
 const EPHEMERAL = MessageFlags.Ephemeral;
 
@@ -597,6 +598,11 @@ export class Bot {
       if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     }
 
+    // Feature modules (modules/registry.ts): their commands join the registry,
+    // their listeners attach (server-wide ones only on the primary).
+    const modules = await loadFeatureModules(commandRegistry, { client: this.client, isPrimary });
+    if (modules.length) console.log(`[Bot] Loaded modules: ${modules.join(", ")}`);
+
     // Persistent component handlers register themselves on import.
     await import("../services/helpMenu");
     await import("../services/queueView");
@@ -690,7 +696,7 @@ export class Bot {
     if (!interaction.inCachedGuild()) return null;
 
     // Blacklist, allowed text channels, disabled commands (shared with buttons).
-    const refused = await serverRuleMessage(interaction, name);
+    const refused = await serverRuleMessage(interaction, name, commandRegistry.get(name)?.module);
     if (refused) return refused;
 
     // A guess-the-song round owns the player: skipping, seeking or queueing
@@ -854,6 +860,10 @@ export class Bot {
       const settings = await GuildSettingsService.getInstance().getSettings(interaction.guildId);
       if (settings.blacklistedUsers?.includes(interaction.user.id)) {
         return this.replyEphemeral(interaction, `❌ ${i18n.__("router.blacklisted")}`);
+      }
+      if (found.module && settings.disabledModules?.includes(found.module)) {
+        const name = i18n.__(`modules.${found.module}.name`);
+        return this.replyEphemeral(interaction, `🚫 ${i18n.__mf("router.moduleDisabled", { module: name })}`);
       }
     }
 

@@ -27,6 +27,13 @@ async function main() {
     if (mod.default?.data) contextMenus.set(mod.default.data.name, mod.default);
   }
 
+  // Feature modules' commands, without running their setup (no client here).
+  const { MODULES } = await import("../modules/registry");
+  for (const manifest of MODULES) {
+    const { default: definition } = await manifest.load();
+    for (const command of definition.commands) commands.set(command.data.name, { ...command, module: manifest.name });
+  }
+
   // Reuse the real payload builder without constructing (and logging in) a Bot.
   const { Bot } = await import("../structs/Bot");
   const payload: any[] = Bot.prototype.buildCommandPayload.call({});

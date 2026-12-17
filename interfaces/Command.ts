@@ -16,6 +16,10 @@ export type CommandCategory =
   | "playlists"
   | "info"
   | "settings"
+  | "community"
+  | "economy"
+  | "moderation"
+  | "ai"
   | "premium"
   | "other";
 
@@ -34,6 +38,11 @@ export interface Command {
   userInstallable?: boolean;
   /** Hide the command when its backing service isn't configured (checked at registration). */
   isAvailable?(): boolean;
+  /**
+   * The feature module it belongs to (interfaces/Module.ts). Set by the loader,
+   * never by hand; the router refuses it where the server turned the module off.
+   */
+  module?: string;
 }
 
 export interface ContextMenuCommand {

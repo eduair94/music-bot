@@ -2,8 +2,9 @@ import { Client } from "discord.js";
 import { TelemetryService } from "./services/telemetry";
 import { errorEvent } from "./services/telemetry/events";
 import { Bot } from "./structs/Bot";
-import { clientOptions } from "./utils/gateway";
-import { hasPresenceIntent } from "./utils/instance";
+import { moduleIntents } from "./structs/moduleLoader";
+import { clientOptions, presenceWorthKeeping } from "./utils/gateway";
+import { hasPresenceIntent, isPrimary } from "./utils/instance";
 
 function reportProcessError(error: unknown): void {
   try {
@@ -138,7 +139,8 @@ process.on("message", (msg) => {
 if (process.env.LINKED_BOT_ID) process.on("disconnect", () => void shutdown("manager disconnected"));
 
 export const bot = new Bot(
-  // Guild and voice state events only; presences too on an instance listed in
-  // PRESENCE_INTENT_INSTANCES (listen along). See utils/gateway.ts.
-  new Client(clientOptions(hasPresenceIntent))
+  // Guild and voice state events, plus what feature modules listen to on the
+  // primary; presences too on an instance listed in PRESENCE_INTENT_INSTANCES
+  // (listen along). See utils/gateway.ts.
+  new Client(clientOptions(hasPresenceIntent, presenceWorthKeeping, isPrimary ? moduleIntents() : []))
 );

@@ -30,6 +30,18 @@ describe("serverRuleRefusal", () => {
     expect(serverRuleRefusal(base, member, "guess")).toBeNull();
   });
 
+  it("refuses a command of a module the server turned off, managers included", () => {
+    const settings = { ...base, disabledModules: ["economy"] };
+    expect(serverRuleRefusal(settings, member, "daily", "economy")).toBe("moduleDisabled");
+    expect(serverRuleRefusal(settings, { ...member, isManager: true }, "daily", "economy")).toBe("moduleDisabled");
+  });
+
+  it("leaves commands of other modules and core commands alone", () => {
+    const settings = { ...base, disabledModules: ["economy"] };
+    expect(serverRuleRefusal(settings, member, "ban", "moderation")).toBeNull();
+    expect(serverRuleRefusal(settings, member, "play")).toBeNull();
+  });
+
   it("tolerates settings saved before these fields existed", () => {
     expect(serverRuleRefusal({} as typeof base, member, "guess")).toBeNull();
   });

@@ -11,7 +11,7 @@ import { i18n } from "./i18n";
  * here, so a server that turned a command off doesn't get it through a button.
  */
 
-export type ServerRuleCode = "blacklisted" | "channelNotAllowed" | "commandDisabled";
+export type ServerRuleCode = "blacklisted" | "channelNotAllowed" | "commandDisabled" | "moduleDisabled";
 
 export interface ServerRuleSubject {
   userId: string;
@@ -22,10 +22,21 @@ export interface ServerRuleSubject {
   parentId: string | null;
 }
 
-type RuleSettings = Pick<IGuildSettings, "blacklistedUsers" | "allowedTextChannels" | "disabledCommands">;
+type RuleSettings = Pick<IGuildSettings, "blacklistedUsers" | "allowedTextChannels" | "disabledCommands" | "disabledModules">;
 
-export function serverRuleRefusal(settings: RuleSettings, subject: ServerRuleSubject, commandName: string): ServerRuleCode | null {
+/**
+ * `moduleName`: the feature module the command belongs to (Command.module).
+ * A module the server turned off is off for everyone, managers included: they
+ * turn it back on in /settings or the dashboard, which the refusal says.
+ */
+export function serverRuleRefusal(
+  settings: RuleSettings,
+  subject: ServerRuleSubject,
+  commandName: string,
+  moduleName?: string
+): ServerRuleCode | null {
   if (settings.blacklistedUsers?.includes(subject.userId)) return "blacklisted";
+  if (moduleName && settings.disabledModules?.includes(moduleName)) return "moduleDisabled";
   if (subject.isManager) return null;
 
   const allowed = settings.allowedTextChannels ?? [];
@@ -40,7 +51,11 @@ export function serverRuleRefusal(settings: RuleSettings, subject: ServerRuleSub
 }
 
 /** The refusal to send privately, or null when the member may go ahead. */
-export async function serverRuleMessage(interaction: BaseInteraction<"cached">, commandName: string): Promise<string | null> {
+export async function serverRuleMessage(
+  interaction: BaseInteraction<"cached">,
+  commandName: string,
+  moduleName?: string
+): Promise<string | null> {
   const settings = await GuildSettingsService.getInstance().getSettings(interaction.guildId);
   const channel = interaction.channel;
   const member = interaction.member as GuildMember;
@@ -52,7 +67,8 @@ export async function serverRuleMessage(interaction: BaseInteraction<"cached">, 
       channelId: interaction.channelId ?? null,
       parentId: channel?.isThread() ? channel.parentId : null
     },
-    commandName
+    commandName,
+    moduleName
   );
   switch (code) {
     case "blacklisted":
@@ -61,8 +77,20 @@ export async function serverRuleMessage(interaction: BaseInteraction<"cached">, 
       return `❌ ${i18n.__("router.channelNotAllowed")}`;
     case "commandDisabled":
       return `🚫 ${i18n.__mf("router.commandDisabled", { name: commandName })}`;
+    case "moduleDisabled":
+      return `🚫 ${i18n.__mf("router.moduleDisabled", { module: i18n.__(`modules.${moduleName}.name`) })}`;
     default:
       return null;
+  }
+}
+
+/** Whether the server turned the feature module off. False when settings can't be read. */
+export async function isModuleDisabled(guildId: string, moduleName: string): Promise<boolean> {
+  try {
+    const settings = await GuildSettingsService.getInstance().getSettings(guildId);
+    return Boolean(settings.disabledModules?.includes(moduleName));
+  } catch {
+    return false;
   }
 }
 
