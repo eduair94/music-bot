@@ -160,17 +160,19 @@
     }
   },
   "features": {
-    "title": "Every control your server actually uses.",
-    "lede": "No filler commands. Each module is built for the way communities listen together — fast, predictable, and loud.",
+    "title": "Music first. The rest of your server, too.",
+    "lede": "Every control a listening room uses, with songs from YouTube to Bandcamp, Twitch and internet radio. Then, only if you want them, modules for moderation, an economy, tickets and games.",
     "new": "New",
+    "modulesTitle": "Beyond music",
+    "modulesLede": "Optional and free. Admins turn each module off with /settings modules or on the dashboard, and Bypass tells you when a module needs a permission it doesn’t have.",
     "items": {
       "multiSource": {
         "title": "Multi-Source Playback",
-        "description": "Play music from YouTube, Spotify, SoundCloud, Apple Music and Deezer. Spotify, Apple Music and Deezer songs play the official album audio, matched on YouTube Music."
+        "description": "Play YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch and Mixcloud links, internet radio and direct audio links. Spotify, Apple Music, Deezer and Tidal songs play the official album audio, matched on YouTube Music."
       },
       "playlists": {
         "title": "Playlist Support",
-        "description": "Add whole playlists and albums from YouTube, Spotify, Apple Music or Deezer, cover art included."
+        "description": "Add whole playlists and albums from YouTube, Spotify, Apple Music, Deezer, Tidal or Bandcamp. An artist link queues the artist’s top 10 songs."
       },
       "charts": {
         "title": "Spotify Charts",
@@ -188,9 +190,9 @@
         "title": "Autoplay & Radio",
         "description": "When the queue ends, related songs keep playing. Or start an endless station from one song."
       },
-      "volume": {
-        "title": "Volume Control",
-        "description": "Fine-tune the volume from 0 to 100. Admins can set server-wide defaults and limits."
+      "dj": {
+        "title": "DJ Mode & Crossfade",
+        "description": "DJ-only mode keeps skip, stop and queue edits for your DJs, and a refused skip becomes a vote. Songs can fade out and in at every change, and the player can stay pinned in one channel."
       },
       "nowPlaying": {
         "title": "Now Playing",
@@ -211,6 +213,30 @@
       "premium": {
         "title": "Premium Features",
         "description": "Founders on Patreon get 256 kbps audio, 24/7 mode, a priority queue and no song-length limit."
+      },
+      "moderation": {
+        "title": "Moderation",
+        "description": "Ban, kick, timeout and warn with numbered cases and a mod log. Warnings add up to a timeout or kick, and a lockdown pauses invites during a raid."
+      },
+      "economy": {
+        "title": "Economy",
+        "description": "Daily coins, fishing, hunting, mining, crafting, quests, blackjack, duels, a global market and a role shop. Coins have no cash value and are never sold."
+      },
+      "community": {
+        "title": "Ranks & Leaderboards",
+        "description": "Rank cards from listening in your server, a leaderboard for every module, the server’s last 30 days in numbers, and a taste match between two members."
+      },
+      "serverTools": {
+        "title": "Tickets, Giveaways & More",
+        "description": "Private support tickets, giveaways with a fair draw, a starboard for the best messages, invite counts and Join to create voice rooms."
+      },
+      "games": {
+        "title": "Music Games",
+        "description": "A Discord Activity for the whole channel: a music quiz, Higher or Lower and Finish the lyric, with a results card and a server ranking."
+      },
+      "characters": {
+        "title": "AI Characters",
+        "description": "Talk to seven built-in characters or make your own for the server. /imagine song writes a song idea with lyrics and chords."
       }
     }
   },
@@ -393,7 +419,7 @@
     },
     "permissions": {
       "title": "{count, plural, =0 {Zero permissions} =1 {One permission} =2 {Two permissions} =3 {Three permissions} =4 {Four permissions} =5 {Five permissions} =6 {Six permissions} =7 {Seven permissions} =8 {Eight permissions} =9 {Nine permissions} =10 {Ten permissions} =11 {Eleven permissions} =12 {Twelve permissions} other {# permissions}}, no admin",
-      "body": "Bypass asks only for what voice playback and the player message need. It never asks for Administrator, moderation or any Manage permission.",
+      "body": "Bypass asks only for what voice playback and the player message need. It never asks for Administrator, moderation or any Manage permission. Optional modules such as moderation or tickets tell you which permission to add if you use them.",
       "link": "See each permission and why"
     }
   },
@@ -418,12 +444,13 @@
         "description": "Everything a server needs to press play",
         "cta": "Add to Discord",
         "features": {
-          "youtube": "Play music from YouTube",
+          "youtube": "Play music from YouTube, Spotify, SoundCloud and more",
           "queue": "Queue management",
           "controls": "Basic playback controls",
           "volume": "Volume control",
           "lyrics": "Lyrics display",
-          "languages": "{count, plural, one {# language} other {# languages}}"
+          "languages": "{count, plural, one {# language} other {# languages}}",
+          "modules": "Moderation, economy, tickets and the other modules"
         }
       },
       "founder": {
@@ -463,14 +490,15 @@
     "structuredData": {
       "subCategory": "Discord music bot",
       "features": {
-        "sources": "Play music from YouTube, Spotify, and SoundCloud",
+        "sources": "Play music from YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Twitch and internet radio",
         "playlists": "Playlist support",
         "queue": "Queue management",
         "filters": "Audio filters",
         "lyrics": "Lyrics",
         "voteSkip": "Vote skip",
         "dashboard": "Web dashboard",
-        "languages": "{count, plural, one {# language} other {# languages}}"
+        "languages": "{count, plural, one {# language} other {# languages}}",
+        "modules": "Optional moderation, economy, tickets, giveaways and games"
       }
     }
   },
@@ -565,7 +593,7 @@
       "ModerateMembers": "Timeout Members",
       "MentionEveryone": "Mention @everyone"
     },
-    "neverNote": "Bypass can’t edit your server settings, roles or members, or delete anyone’s messages. Removing it from the server takes every permission away.",
+    "neverNote": "With these permissions Bypass can’t edit your server settings, roles or members, or delete anyone’s messages. If you use a module that needs more, such as moderation or tickets, Bypass tells you which permission to add. Removing it from the server takes every permission away.",
     "essentialsTitle": "Essential commands",
     "viewAll": "View all {count, plural, one {# command} other {# commands}}",
     "settingsTitle": "Tune it for your server",
@@ -736,7 +764,7 @@
   },
   "gate": {
     "title": "Free entry. Music in three steps.",
-    "lede": "Add Bypass, join a voice channel, type /play. No sign-up, no card.",
+    "lede": "Add Bypass, join a voice channel, type /play. No sign-up, no card. Moderation, tickets, an economy and games come in the same bot, if you want them.",
     "cta": "Add to Discord — free",
     "seeCommands": "See the commands",
     "stepLabel": "Step {n}:",

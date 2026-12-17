@@ -28,7 +28,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
  */
 export const revalidate = 60;
 
-const FEATURE_LIST = ["sources", "playlists", "queue", "filters", "lyrics", "voteSkip", "dashboard", "languages"] as const;
+const FEATURE_LIST = ["sources", "playlists", "queue", "filters", "lyrics", "voteSkip", "dashboard", "languages", "modules"] as const;
 
 /**
  * Structured data: site identity, the bot as a software product, and the FAQ,
@@ -120,7 +120,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         generic placeholder the scrollbar jumped as sections rendered, and the
         footer sat over the taller sections' links until they did.
       */}
-      <div className="below-fold [--fold-h:2460px] md:[--fold-h:1540px] lg:[--fold-h:1140px]">
+      <div className="below-fold [--fold-h:3700px] md:[--fold-h:2350px] lg:[--fold-h:1750px]">
         <Features />
       </div>
       <div className="below-fold [--fold-h:1700px] md:[--fold-h:1200px] lg:[--fold-h:760px]">
@@ -135,7 +135,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
       <div className="below-fold [--fold-h:2190px] md:[--fold-h:1350px] lg:[--fold-h:1010px]">
         <CommandIndex />
       </div>
-      <div className="below-fold [--fold-h:1320px] md:[--fold-h:1070px] lg:[--fold-h:850px]">
+      <div className="below-fold [--fold-h:1500px] md:[--fold-h:1230px] lg:[--fold-h:1010px]">
         <FAQ />
       </div>
     </>

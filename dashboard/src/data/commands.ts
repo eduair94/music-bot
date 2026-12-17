@@ -356,7 +356,7 @@ export const categories: Array<CommandCategory | "All"> = [
 
 export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   All: "Every command Bypass answers to",
-  Music: "Start playback from YouTube, Spotify, SoundCloud, or a file",
+  Music: "Start playback from YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radio or a file",
   Playlists: "Your collections, the server's playlists, and new-release alerts",
   Queue: "Reorder, trim, and inspect what plays next",
   Controls: "Transport, volume, seeking, and loops",

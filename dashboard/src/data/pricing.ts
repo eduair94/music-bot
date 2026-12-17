@@ -38,12 +38,13 @@ export interface PricingTier {
 /** Feature lines by key; `features` and `featureIds` are both read from these, so they stay in step. */
 const FEATURES = {
   free: {
-    youtube: "Play music from YouTube",
+    youtube: "Play music from YouTube, Spotify, SoundCloud and more",
     queue: "Queue management",
     controls: "Basic playback controls",
     volume: "Volume control",
     lyrics: "Lyrics display",
     languages: `${LANGUAGE_COUNT} languages`,
+    modules: "Moderation, economy, tickets and the other modules",
   },
   founder: {
     allFree: "All Free features",

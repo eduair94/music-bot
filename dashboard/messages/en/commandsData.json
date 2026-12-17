@@ -7,7 +7,7 @@
       },
       "Music": {
         "name": "Music",
-        "description": "Start playback from YouTube, Spotify, SoundCloud, or a file"
+        "description": "Start playback from YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radio or a file"
       },
       "Playlists": {
         "name": "Playlists",
@@ -317,7 +317,7 @@
   "index": {
     "title": "Commands",
     "ogTitle": "Bypass Commands",
-    "description": "Browse all {count} Bypass slash commands: play music from YouTube and Spotify, manage the queue, apply audio filters, fetch lyrics, and configure your server."
+    "description": "Browse all {count} Bypass slash commands: play music from YouTube, Spotify, Tidal, Bandcamp, Twitch and radio, manage the queue, apply audio filters, fetch lyrics, and run moderation, economy, tickets and games."
   },
   "page": {
     "breadcrumb": "Commands",
