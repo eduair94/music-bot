@@ -31,5 +31,6 @@ describe("feature module registry", () => {
       const { default: definition } = await manifest.load();
       for (const command of definition.commands) expect(command.data.name).toBeTruthy();
     }
-  });
+    // Loading a module cold-loads discord.js and mongoose: 9 s and 5 s measured under a loaded runner.
+  }, 120_000);
 });

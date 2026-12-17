@@ -2946,5 +2946,223 @@
       "footer": "XP comes from minutes listened in a voice channel with Bypass."
     }
   },
-  "modules": {}
+  "modules": {
+    "moderation": {
+      "name": "Moderation",
+      "description": "Ban, kick, timeout and warn with numbered cases, a mod log, warning escalation and raid lockdown"
+    }
+  },
+  "moderation": {
+    "ban": {
+      "description": "Ban a member, for good or for a while",
+      "optionUser": "Who to ban (also works for people who already left)",
+      "optionReason": "Why (shown in the mod log and the audit log)",
+      "optionDeleteMessages": "Also delete their recent messages",
+      "optionDuration": "Temporary ban, e.g. 1d or 7d (leave empty to ban for good)",
+      "delete": {
+        "none": "Don't delete any",
+        "hour": "Last hour",
+        "sixHours": "Last 6 hours",
+        "twelveHours": "Last 12 hours",
+        "day": "Last 24 hours",
+        "threeDays": "Last 3 days",
+        "week": "Last 7 days"
+      }
+    },
+    "kick": {
+      "description": "Kick a member out of the server (they can join again with an invite)",
+      "optionUser": "Who to kick",
+      "optionReason": "Why (shown in the mod log and the audit log)"
+    },
+    "timeout": {
+      "description": "Time a member out: they can't talk, react or join voice for a while",
+      "optionUser": "Who to time out",
+      "optionDuration": "How long, e.g. 10m, 2h or 1d (up to 28 days)",
+      "optionReason": "Why (shown in the mod log and the audit log)"
+    },
+    "warn": {
+      "description": "Warn a member; warnings add up and can trigger an automatic timeout or kick",
+      "optionUser": "Who to warn",
+      "optionReason": "Why (the member sees it)"
+    },
+    "mod": {
+      "description": "Moderation: unban, remove timeouts, notes, cases, lockdown and settings",
+      "unban": {
+        "description": "Lift a ban",
+        "optionUser": "The banned user (type a name or paste their ID)",
+        "optionReason": "Why"
+      },
+      "untimeout": {
+        "description": "End a member's timeout early",
+        "optionUser": "Who to free",
+        "optionReason": "Why"
+      },
+      "note": {
+        "description": "Add a private note about a member, only moderators see it",
+        "optionUser": "The member the note is about",
+        "optionText": "The note"
+      },
+      "cases": {
+        "description": "Every case of a member, or the latest cases in the server",
+        "optionUser": "Whose cases (leave empty for the whole server)"
+      },
+      "case": {
+        "description": "Show one case, change its reason or void a warning",
+        "optionNumber": "The case number",
+        "optionReason": "A new reason for the case",
+        "optionVoid": "Void the warning so it stops counting toward escalation"
+      },
+      "lockdown": {
+        "description": "Pause invites and DMs during a raid, up to 24 hours",
+        "optionState": "Turn the lockdown on or off",
+        "optionDuration": "How long, e.g. 30m or 6h (default 1h, up to 24h)",
+        "optionPause": "What to pause (default both)",
+        "optionReason": "Why",
+        "state": {
+          "on": "On",
+          "off": "Off"
+        },
+        "pause": {
+          "both": "Invites and DMs",
+          "invites": "Invites only",
+          "dms": "DMs only"
+        }
+      },
+      "config": {
+        "description": "Moderation settings: mod log, DMs to members, warning escalation",
+        "optionLogChannel": "Channel where every moderation action is posted",
+        "optionLogOff": "Stop posting to the mod log",
+        "optionDm": "DM members when they are banned, kicked, timed out or warned",
+        "optionEscalation": "Rules like \"3 timeout 1h, 5 kick\", or \"off\", or \"default\""
+      }
+    },
+    "action": {
+      "ban": "Ban",
+      "unban": "Unban",
+      "kick": "Kick",
+      "timeout": "Timeout",
+      "untimeout": "Timeout removed",
+      "warn": "Warning",
+      "note": "Note",
+      "lockdown": "Lockdown",
+      "unlock": "Lockdown lifted"
+    },
+    "permission": {
+      "BanMembers": "Ban Members",
+      "KickMembers": "Kick Members",
+      "ModerateMembers": "Timeout Members",
+      "ManageGuild": "Manage Server",
+      "ViewChannel": "View Channel",
+      "SendMessages": "Send Messages",
+      "SendMessagesInThreads": "Send Messages in Threads"
+    },
+    "card": {
+      "title": "{action} · Case #{number}",
+      "member": "Member",
+      "moderator": "Moderator",
+      "automatic": "automatic",
+      "reason": "Reason",
+      "noReason": "No reason given",
+      "duration": "Duration",
+      "ends": "ends {when}",
+      "permanent": "Permanent",
+      "paused": "Paused",
+      "cause": "Triggered by case #{number}",
+      "voided": "Voided: no longer counts toward escalation",
+      "edited": "Reason edited by {user}"
+    },
+    "refuse": {
+      "needPermission": "You need the **{permission}** permission for this.",
+      "self": "You can't use this on yourself.",
+      "owner": "The server owner can't be moderated.",
+      "bot": "I can't use this on myself.",
+      "moderatorRank": "{user}'s highest role is at or above yours, so you can't moderate them.",
+      "botRank": "{user}'s highest role is at or above mine. Move my role above theirs in Server Settings → Roles.",
+      "administrator": "{user} is an administrator, and Discord never times out administrators.",
+      "notMember": "{user} isn't in this server.",
+      "notBanned": "{user} isn't banned here.",
+      "alreadyBanned": "{user} is already banned. Unban them first with {command} to ban them again with other terms.",
+      "notTimedOut": "{user} isn't timed out.",
+      "durationInvalid": "\"{input}\" isn't a duration. Try 10m, 2h, 1d or 1d 12h.",
+      "durationTooShort": "That's too short: at least 10 seconds.",
+      "durationTooLong": "That's too long: at most {max}.",
+      "noUser": "Pick a user from the list, or paste their ID.",
+      "caseNotFound": "There's no case #{number} in this server.",
+      "voidOnlyWarnings": "Only warnings can be voided (case #{number} is a {action}).",
+      "alreadyVoided": "Case #{number} is already voided.",
+      "logChannelPermissions": "I can't post in {channel}: I'm missing {permissions}.",
+      "logChannelType": "Pick a text channel for the mod log.",
+      "nothingToLift": "Nothing is paused right now.",
+      "failed": "Discord refused: {error}",
+      "unavailable": "Moderation records are unavailable right now. Please try again in a minute."
+    },
+    "dm": {
+      "ban": "You were banned from **{server}**.",
+      "tempBan": "You were banned from **{server}** until {until}.",
+      "kick": "You were kicked from **{server}**.",
+      "timeout": "You were timed out in **{server}** until {until}.",
+      "warn": "You received a warning in **{server}**.",
+      "reason": "Reason: {reason}",
+      "warnings": "Active warnings: {count}"
+    },
+    "result": {
+      "dmFailed": "I couldn't DM them (their DMs are closed).",
+      "logFailed": "I couldn't post this to the mod log: {problem}",
+      "notRecorded": "Done, but the case couldn't be saved. The action itself went through.",
+      "warnings": "Active warnings: **{count}**",
+      "escalated": "Reached {count} warnings: automatic {action} applied (case #{number}).",
+      "escalationFailed": "Reached {count} warnings, but the automatic {action} failed: {problem}",
+      "escalationReason": "Reached {count} warnings (escalation rule)",
+      "tempBanEnded": "Temporary ban ended (case #{number})",
+      "tempBanUnbanFailed": "I couldn't lift the temporary ban of {user} (case #{number}): {error}"
+    },
+    "cases": {
+      "title": "Cases · {user}",
+      "titleServer": "Latest cases in this server",
+      "empty": "No cases yet.",
+      "emptyUser": "{user} has a clean record.",
+      "summary": "Warnings {warn} · Timeouts {timeout} · Kicks {kick} · Bans {ban} · Notes {note}",
+      "by": "by {user}",
+      "page": "Page {page} of {pages} · {total} cases",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "case": {
+      "updated": "Case #{number} updated.",
+      "voided": "Case #{number} voided: it no longer counts toward escalation."
+    },
+    "lockdown": {
+      "on": "{what} paused until {until}.",
+      "off": "{what} are open again.",
+      "what": {
+        "both": "Invites and DMs",
+        "invites": "Invites",
+        "dms": "DMs"
+      },
+      "explain": "New members can't join with an invite and members can't DM each other without being friends while this holds. Discord lifts it on its own at the end."
+    },
+    "config": {
+      "title": "Moderation settings",
+      "logChannel": "Mod log",
+      "noLog": "Off",
+      "dm": "DM members",
+      "on": "On",
+      "off": "Off",
+      "escalation": "Warning escalation",
+      "escalationOff": "Off",
+      "defaultRules": "default",
+      "rule": "{warnings} warnings → {action}",
+      "ruleFor": "{warnings} warnings → {action} for {duration}",
+      "saved": "Settings saved.",
+      "help": "Change them with {command}. Escalation rules look like \"3 timeout 1h, 5 kick, 7 ban 7d\".",
+      "escalationError": {
+        "syntax": "\"{entry}\" isn't a rule. Write rules like \"3 timeout 1h, 5 kick\".",
+        "count": "\"{entry}\": the number of warnings must be between 1 and 50.",
+        "action": "\"{entry}\": the action must be timeout, kick or ban.",
+        "duration": "\"{entry}\": a timeout needs a duration up to 28d, a ban's is optional (up to 365d), a kick has none.",
+        "duplicate": "\"{entry}\": two rules for the same number of warnings.",
+        "tooMany": "At most 10 rules."
+      }
+    }
+  }
 }

@@ -34,6 +34,7 @@ export type CommandCategory =
   | "Info"
   | "Utility"
   | "Settings"
+  | "Moderation"
   | "Premium";
 
 export interface Command {
@@ -210,6 +211,19 @@ export const commands: Command[] = [
   { id: "settingsStats", name: "/settings stats", description: "Music statistics for this server", usage: "/settings stats", category: "Settings", adminOnly: true },
   { id: "settingsReset", name: "/settings reset", description: "Reset every setting to default", usage: "/settings reset", category: "Settings", adminOnly: true },
 
+  // Moderation (staff)
+  { id: "ban", name: "/ban", description: "Ban a member for good or for a while, and delete their recent messages", usage: "/ban <user> [reason] [delete_messages] [duration]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "kick", name: "/kick", description: "Kick a member out of the server, with a reason in the mod log", usage: "/kick <user> [reason]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "timeout", name: "/timeout", description: "Time a member out for 10m, 2h, 1d… up to 28 days", usage: "/timeout <user> <duration> [reason]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "warn", name: "/warn", description: "Warn a member; warnings add up to an automatic timeout or kick", usage: "/warn <user> [reason]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "modUnban", name: "/mod unban", description: "Lift a ban, picking from the server's bans", usage: "/mod unban <user> [reason]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "modUntimeout", name: "/mod untimeout", description: "End a member's timeout early", usage: "/mod untimeout <user> [reason]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "modNote", name: "/mod note", description: "Add a private note about a member that only moderators see", usage: "/mod note <user> <text>", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "modCases", name: "/mod cases", description: "Every case of a member, or the latest cases in the server", usage: "/mod cases [user]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "modCase", name: "/mod case", description: "Show one case, change its reason or void a warning", usage: "/mod case <number> [reason] [void]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "modLockdown", name: "/mod lockdown", description: "Pause invites and DMs during a raid, for up to 24 hours", usage: "/mod lockdown <on|off> [duration] [pause] [reason]", category: "Moderation", isNew: true, adminOnly: true },
+  { id: "modConfig", name: "/mod config", description: "Mod-log channel, DMs to members and warning escalation rules", usage: "/mod config [log_channel] [log_off] [dm_members] [escalation]", category: "Moderation", isNew: true, adminOnly: true },
+
   // Premium
   { id: "premiumLink", name: "/premium link", description: "Link this server to your Patreon account", usage: "/premium link", category: "Premium", isPremium: true },
   { id: "premiumUnlink", name: "/premium unlink", description: "Unlink this server from your Patreon account", usage: "/premium unlink", category: "Premium", isPremium: true },
@@ -240,6 +254,7 @@ export const categories: Array<CommandCategory | "All"> = [
   "Info",
   "Utility",
   "Settings",
+  "Moderation",
   "Premium",
 ];
 
@@ -253,6 +268,7 @@ export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   Info: "What is playing, lyrics, history, and stats",
   Utility: "Help, latency, and invite links",
   Settings: "Server configuration for admins",
+  Moderation: "Ban, kick, timeout and warn with numbered cases, a mod log and raid lockdown",
   Premium: "Patreon linking and premium configuration",
 };
 
