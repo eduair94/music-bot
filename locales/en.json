@@ -3239,6 +3239,96 @@
       "unit": "{value} invite uses"
     }
   },
+  "rooms": {
+    "description": "Your temporary voice room: name, limit, lock, hide, permit, kick, transfer",
+    "nameDescription": "Rename your room (2 renames per 10 minutes)",
+    "limitDescription": "Set how many people fit in your room (0 = no limit)",
+    "lockDescription": "Lock your room: only you and members you permit can join",
+    "unlockDescription": "Unlock your room so anyone can join",
+    "hideDescription": "Hide your room from everyone but you and members you permit",
+    "unhideDescription": "Show your room again",
+    "permitDescription": "Let a member see and join your room, even when it's locked or hidden",
+    "kickDescription": "Remove a member from your room and keep them out",
+    "transferDescription": "Give your room to someone in it",
+    "claimDescription": "Take over the room you're in when its owner has left",
+    "setupDescription": "Set up Join to create: the voice channel that makes rooms",
+    "disableDescription": "Turn Join to create off (open rooms stay until they empty)",
+    "option": {
+      "name": "The new name ({user} = your name)",
+      "limit": "How many people fit, 0 for no limit",
+      "permitMember": "Who may join",
+      "kickMember": "Who to remove",
+      "transferMember": "The new owner (must be in the room)",
+      "hub": "The voice channel members join to get a room",
+      "category": "Where rooms go (default: the hub's category)",
+      "template": "Room name; {user} is the owner's name",
+      "defaultLimit": "User limit of new rooms, 0 for none"
+    },
+    "defaultName": "{user}'s room",
+    "fallbackName": "Voice room",
+    "updateFailed": "Discord didn't accept that change. Try again in a moment.",
+    "notARoom": "That voice channel isn't a temporary room.",
+    "notInVoice": "Join your room first: /room works on the voice channel you're in.",
+    "notAMember": "That person isn't in this server.",
+    "ownerOnly": "Only the room's owner, {owner}, can do that.",
+    "locked": "Room locked: only you and the members you permitted can join.",
+    "unlocked": "Room unlocked: anyone who can see it can join.",
+    "hidden": "Room hidden: only you and the members you permitted can see it.",
+    "shown": "Room visible again.",
+    "claim": {
+      "alreadyOwner": "This room is already yours.",
+      "notInRoom": "Join the room to claim it.",
+      "ownerPresent": "{owner} is still here, so the room stays theirs.",
+      "done": "The room is yours now."
+    },
+    "transfer": {
+      "self": "The room is already yours.",
+      "bot": "A bot can't own a room.",
+      "notInRoom": "{user} has to be in the room to take it over.",
+      "done": "{user} owns the room now. You can still join it."
+    },
+    "permit": {
+      "self": "You own this room; you can always join it.",
+      "done": "{user} can now see and join your room."
+    },
+    "kick": {
+      "self": "You can't kick yourself from your own room.",
+      "me": "I keep the room running, so I can't kick myself.",
+      "done": "{user} is out of your room and can't join again."
+    },
+    "name": {
+      "empty": "That name is empty once mentions are taken out. Pick another.",
+      "wait": "Discord allows 2 renames per 10 minutes. You can rename the room again {time}.",
+      "done": "Renamed the room to {name}."
+    },
+    "limit": {
+      "done": "Up to {limit} people fit in the room now.",
+      "none": "The room has no user limit now."
+    },
+    "setup": {
+      "title": "Join to create is on",
+      "hub": "Join {hub} to get your own voice room. It's deleted when everyone leaves.",
+      "category": "Rooms go in: {category}",
+      "noCategory": "no category",
+      "name": "Name: {template}",
+      "limit": "User limit: {limit}",
+      "noLimit": "User limit: none",
+      "footer": "Owners run their room with {command} and the other /room commands, or the buttons in its chat.",
+      "needsManage": "Only members with Manage Channels can set up Join to create."
+    },
+    "disabled": "Join to create is off. Rooms open now stay until they empty.",
+    "notSetUp": "Join to create isn't set up here. Start with {command}.",
+    "card": {
+      "title": "{user}, this room is yours",
+      "help": "Lock it, hide it or let people in with the buttons, or {command} and the other /room commands.",
+      "footer": "It's deleted when everyone leaves. If you leave, someone in it can claim it.",
+      "lock": "Lock",
+      "unlock": "Unlock",
+      "hide": "Hide",
+      "show": "Show",
+      "claim": "Claim"
+    }
+  },
   "modules": {
     "giveaways": {
       "name": "Giveaways",
@@ -3255,6 +3345,10 @@
     "invites": {
       "name": "Invites",
       "description": "Count how many times each member's invite links were used, with a server ranking."
+    },
+    "rooms": {
+      "name": "Temporary rooms",
+      "description": "Join to create: members get their own voice room, deleted when it empties."
     }
   }
 }

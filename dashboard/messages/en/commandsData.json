@@ -220,7 +220,19 @@
       "invitesView": "How many times a member's invite links were used, with their codes",
       "invitesTop": "The members whose invite links were used most in the server",
       "invitesTracking": "Turn invite tracking on or off; it counts invite uses, not who joined",
-      "invitesReset": "Reset the invite counts of one member or everyone"
+      "invitesReset": "Reset the invite counts of one member or everyone",
+      "roomName": "Rename your temporary voice room",
+      "roomLimit": "Set how many people fit in your room",
+      "roomLock": "Lock your room: only you and the members you permit can join",
+      "roomUnlock": "Unlock your room so anyone can join",
+      "roomHide": "Hide your room from everyone but you and the members you permit",
+      "roomUnhide": "Show your hidden room again",
+      "roomPermit": "Let a member see and join your room, even when it's locked or hidden",
+      "roomKick": "Remove a member from your room and keep them out",
+      "roomTransfer": "Give your room to someone in it",
+      "roomClaim": "Take over the room you're in when its owner has left",
+      "roomSetup": "Join to create: members who join the hub channel get their own voice room, deleted when it empties",
+      "roomDisable": "Turn Join to create off; open rooms stay until they empty"
     },
     "args": {
       "songOrUrl": "song or URL",

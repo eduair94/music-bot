@@ -204,6 +204,18 @@ export const commands: Command[] = [
   { id: "invitesTop", name: "/invites top", description: "The members whose invite links were used most in the server", usage: "/invites top", category: "Community", isNew: true },
   { id: "invitesTracking", name: "/invites tracking", description: "Turn invite tracking on or off; it counts invite uses, not who joined", usage: "/invites tracking <enabled>", category: "Community", isNew: true, adminOnly: true },
   { id: "invitesReset", name: "/invites reset", description: "Reset the invite counts of one member or everyone", usage: "/invites reset [member]", category: "Community", isNew: true, adminOnly: true },
+  { id: "roomName", name: "/room name", description: "Rename your temporary voice room", usage: "/room name <name>", category: "Community", isNew: true },
+  { id: "roomLimit", name: "/room limit", description: "Set how many people fit in your room", usage: "/room limit <limit>", category: "Community", isNew: true },
+  { id: "roomLock", name: "/room lock", description: "Lock your room: only you and the members you permit can join", usage: "/room lock", category: "Community", isNew: true },
+  { id: "roomUnlock", name: "/room unlock", description: "Unlock your room so anyone can join", usage: "/room unlock", category: "Community", isNew: true },
+  { id: "roomHide", name: "/room hide", description: "Hide your room from everyone but you and the members you permit", usage: "/room hide", category: "Community", isNew: true },
+  { id: "roomUnhide", name: "/room unhide", description: "Show your hidden room again", usage: "/room unhide", category: "Community", isNew: true },
+  { id: "roomPermit", name: "/room permit", description: "Let a member see and join your room, even when it's locked or hidden", usage: "/room permit <member>", category: "Community", isNew: true },
+  { id: "roomKick", name: "/room kick", description: "Remove a member from your room and keep them out", usage: "/room kick <member>", category: "Community", isNew: true },
+  { id: "roomTransfer", name: "/room transfer", description: "Give your room to someone in it", usage: "/room transfer <member>", category: "Community", isNew: true },
+  { id: "roomClaim", name: "/room claim", description: "Take over the room you're in when its owner has left", usage: "/room claim", category: "Community", isNew: true },
+  { id: "roomSetup", name: "/room setup", description: "Join to create: members who join the hub channel get their own voice room, deleted when it empties", usage: "/room setup <hub> [category] [name] [limit]", category: "Community", isNew: true, adminOnly: true },
+  { id: "roomDisable", name: "/room disable", description: "Turn Join to create off; open rooms stay until they empty", usage: "/room disable", category: "Community", isNew: true, adminOnly: true },
 
   // Utility
   { id: "help", name: "/help", description: "List every command with a description", usage: "/help", category: "Utility" },

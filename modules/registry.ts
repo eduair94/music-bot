@@ -1,6 +1,7 @@
 import type { ModuleManifest } from "../interfaces/Module";
 import giveaways from "./giveaways/manifest";
 import invites from "./invites/manifest";
+import rooms from "./rooms/manifest";
 import starboard from "./starboard/manifest";
 import tickets from "./tickets/manifest";
 
@@ -15,5 +16,6 @@ export const MODULES: readonly ModuleManifest[] = [
   tickets,
   giveaways,
   starboard,
-  invites
+  invites,
+  rooms
 ];
