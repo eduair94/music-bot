@@ -32,6 +32,13 @@ export interface ModuleDefinition {
    * optional service: log and stay quiet instead.
    */
   setup?(context: ModuleContext): void | Promise<void>;
+  /**
+   * Runs on every Bypass instance, fleet ones included (never on a premium
+   * private bot), for data the module records from what any instance plays,
+   * e.g. listening minutes. Fleet instances load nothing else of the module.
+   * Must be cheap and idempotent: it may run in several processes at once.
+   */
+  everyInstance?(context: ModuleContext): void | Promise<void>;
 }
 
 /**

@@ -15,18 +15,20 @@ import { recordListeningMinute } from "./services/listeningDays";
  * (services/levels), the play history and the guess-the-song ranking.
  */
 
-let started = false;
+let listening = false;
 
 export default defineModule({
   commands: [rank, leaderboard, match],
   setup() {
-    if (started) return;
-    started = true;
     registerCommunityBoards();
     registerComponentHandler(NAMESPACE, handleCommunityComponent, "community");
-    // Every instance, not only the primary: the tracker claims each person's
-    // minute fleet-wide before emitting it, so each minute arrives here once
-    // across all bots, from whichever bot played it.
+  },
+  // Every instance, not only the primary: the tracker claims each person's
+  // minute fleet-wide before emitting it, so each minute arrives here once
+  // across all bots, from whichever bot played it.
+  everyInstance() {
+    if (listening) return;
+    listening = true;
     onListeningMinute((minute) => void recordListeningMinute(minute));
   }
 });

@@ -40,8 +40,10 @@ It is also:
   `GuildPresences` and `MessageContent` need Discord's review for the
   primary (verified); the registry test refuses them. Design around it:
   interactions carry the member; forwarding a message needs no content.
-- **Listeners and timers run on the primary only** (`context.isPrimary` in
-  `setup`): every Bypass instance in a server receives the same events.
+- **Modules load on the primary only** (fleet instances answer no slash
+  commands; premium private bots stay music bots), so `setup` runs once.
+  Data that any instance produces (listening minutes) is recorded from
+  `everyInstance`, which also runs on fleet instances, alone.
   Anything that must survive a restart (a giveaway's end, a timeout's
   expiry, a temp room) is stored in Mongo and rescheduled in `setup`.
 - **Permissions.** Set `setDefaultMemberPermissions` on staff commands, and

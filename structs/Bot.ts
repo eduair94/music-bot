@@ -57,7 +57,7 @@ import { commandGate } from "../utils/permissions";
 import { serverRuleMessage } from "../utils/serverRules";
 import { commands as commandRegistry, contextMenus, mention, setCommandId } from "./commandRegistry";
 import { getComponentHandler } from "./componentRouter";
-import { loadFeatureModules } from "./moduleLoader";
+import { loadFeatureModules, loadFleetHooks } from "./moduleLoader";
 
 const EPHEMERAL = MessageFlags.Ephemeral;
 
@@ -604,6 +604,10 @@ export class Bot {
     if (isPrimary) {
       const modules = await loadFeatureModules(commandRegistry, { client: this.client, isPrimary });
       if (modules.length) console.log(`[Bot] Loaded modules: ${modules.join(", ")}`);
+    } else if (!isLinked) {
+      // Fleet instances record what they play for the modules that ask (everyInstance).
+      const hooks = await loadFleetHooks({ client: this.client, isPrimary });
+      if (hooks.length) console.log(`[Bot] Module hooks: ${hooks.join(", ")}`);
     }
 
     // Persistent component handlers register themselves on import.

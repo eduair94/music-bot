@@ -40,9 +40,29 @@ export async function loadFeatureModules(
         registry.set(name, command);
       }
       await definition.setup?.(context);
+      await definition.everyInstance?.(context);
       loaded.push(manifest.name);
     } catch (error) {
       console.error(`[Modules] ❌ ${manifest.name} failed to load:`, error);
+    }
+  }
+  return loaded;
+}
+
+/**
+ * On a fleet instance: only each module's `everyInstance` hook (no commands,
+ * no setup). Failures are logged and skipped like on the primary.
+ */
+export async function loadFleetHooks(context: ModuleContext, modules: readonly ModuleManifest[] = MODULES): Promise<string[]> {
+  const loaded: string[] = [];
+  for (const manifest of modules) {
+    try {
+      const { default: definition } = await manifest.load();
+      if (!definition.everyInstance) continue;
+      await definition.everyInstance(context);
+      loaded.push(manifest.name);
+    } catch (error) {
+      console.error(`[Modules] ❌ ${manifest.name} fleet hook failed:`, error);
     }
   }
   return loaded;
