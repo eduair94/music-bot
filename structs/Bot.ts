@@ -55,7 +55,7 @@ import { hasPresenceIntent, INSTANCE, INSTANCE_NAME, isLinked, isPrimary, LINKED
 import { MissingPermissionsException } from "../utils/MissingPermissionsException";
 import { commandGate } from "../utils/permissions";
 import { serverRuleMessage } from "../utils/serverRules";
-import { commands as commandRegistry, contextMenus, mention, setCommandId } from "./commandRegistry";
+import { commands as commandRegistry, contextMenus, mention, setCommandId, withEntryPoint } from "./commandRegistry";
 import { getComponentHandler } from "./componentRouter";
 import { loadFeatureModules, loadFleetHooks } from "./moduleLoader";
 
@@ -651,8 +651,14 @@ export class Bot {
   private async registerSlashCommands() {
     await this.loaded;
     const rest = new REST({ version: "10" }).setToken(config.TOKEN);
-    const body = this.buildCommandPayload();
-    const registered = (await rest.put(Routes.applicationCommands(this.client.user!.id), { body })) as {
+    const route = Routes.applicationCommands(this.client.user!.id);
+    // Keep the Activity launcher, if the app has one (see withEntryPoint).
+    const current = (await rest.get(route).catch((error) => {
+      console.warn("[Bot] Could not read the registered commands:", (error as Error)?.message ?? error);
+      return [];
+    })) as { type?: number }[];
+    const body = withEntryPoint(this.buildCommandPayload(), current);
+    const registered = (await rest.put(route, { body })) as {
       id: string;
       name: string;
     }[];

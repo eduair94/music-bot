@@ -24,6 +24,22 @@ export function commandId(name: string): string | undefined {
   return ids.get(name);
 }
 
+/** Discord's ApplicationCommandType.PrimaryEntryPoint: the Activity launcher. */
+const PRIMARY_ENTRY_POINT = 4;
+
+/**
+ * The command list to register, with the app's Activity launcher kept.
+ * Turning Activities on in the Developer Portal gives the app a Primary Entry
+ * Point command (the "Launch" button in the App Launcher, /game's Activity).
+ * Discord refuses a bulk overwrite that leaves it out (error 50240), which
+ * would leave every other command change unregistered, so the one already
+ * registered is sent back as it is.
+ */
+export function withEntryPoint<T>(body: T[], registered: readonly { type?: number }[]): (T | { type?: number })[] {
+  const entryPoints = registered.filter((command) => command.type === PRIMARY_ENTRY_POINT);
+  return entryPoints.length ? [...body, ...entryPoints] : body;
+}
+
 /** Fallback categories for commands that don't declare one. */
 const CATEGORY_BY_NAME: Record<string, CommandCategory> = {
   play: "music",
