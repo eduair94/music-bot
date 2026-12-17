@@ -9,7 +9,10 @@ import { categories, categoryDescriptions, commands, localizeUsage } from "./com
 const LEFT_OUT: Record<string, string> = {
   "/imagine image": "registered only when an image key (VENICE_API_KEY or OPENAI_API_KEY) is set; list it once AI images are on in production",
   "/follow": "hidden until PRESENCE_INTENT_INSTANCES names an instance with the Presence Intent; list it once it is on",
-  "/lastfm": "hidden until LASTFM_API_KEY/LASTFM_API_SECRET are set; list it once scrobbling is live",
+  "/lastfm link": "the Last.fm part answers only once LASTFM_API_KEY/LASTFM_API_SECRET are set; list it then",
+  "/lastfm unlink": "the Last.fm part answers only once LASTFM_API_KEY/LASTFM_API_SECRET are set; list it then",
+  "/lastfm status": "the Last.fm part answers only once LASTFM_API_KEY/LASTFM_API_SECRET are set; list it then",
+  "/lastfm scrobbling": "the Last.fm part answers only once LASTFM_API_KEY/LASTFM_API_SECRET are set; list it then",
   "/library": "needs the Spotify app out of development mode (5 users); listing it is the owner's call",
   "/say": "text-to-speech is off in production (no TTS key), so the command hides itself",
   "/sayconfig": "text-to-speech is off in production (no TTS key), so the command hides itself",
@@ -19,8 +22,9 @@ const LEFT_OUT: Record<string, string> = {
 /**
  * What the bot registers, read from its source (commands/*.ts at the repo root
  * and each feature module's modules/<name>/commands/*.ts): each command's name
- * and the names of its subcommands. Subcommands built in a loop (the effects)
- * are not seen, so they are not checked.
+ * and the names of its subcommands, "group sub" for those in a subcommand
+ * group (a command adds its groups after its plain subcommands). Subcommands
+ * built in a loop (the effects) are not seen, so they are not checked.
  */
 function commandSourceFiles(): string[] {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
@@ -39,11 +43,20 @@ function registeredCommands(): { name: string; subcommands: string[] }[] {
     const source = readFileSync(file, "utf8");
     const name = /SlashCommandBuilder\(\)\s*\.setName\("([^"]+)"\)/.exec(source)?.[1];
     if (!name) throw new Error(`${file}: no SlashCommandBuilder().setName("…") found`);
-    const subcommands = source
-      .split("addSubcommand(")
-      .slice(1)
-      .map((part) => /setName\("([^"]+)"\)/.exec(part)?.[1])
-      .filter((sub): sub is string => Boolean(sub));
+    const namesIn = (text: string) =>
+      text
+        .split("addSubcommand(")
+        .slice(1)
+        .map((part) => /setName\("([^"]+)"\)/.exec(part)?.[1])
+        .filter((sub): sub is string => Boolean(sub));
+    const [plain, ...groups] = source.split("addSubcommandGroup(");
+    const subcommands = [
+      ...namesIn(plain),
+      ...groups.flatMap((group) => {
+        const groupName = /setName\("([^"]+)"\)/.exec(group)?.[1];
+        return groupName ? namesIn(group).map((sub) => `${groupName} ${sub}`) : [];
+      })
+    ];
     return { name: `/${name}`, subcommands };
   });
 }

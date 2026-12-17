@@ -180,6 +180,9 @@ export const commands: Command[] = [
   { id: "statsLeaderboard", name: "/stats leaderboard", description: "Who queued the most tracks in the current queue", usage: "/stats leaderboard", category: "Info" },
   { id: "infoAbout", name: "/info about", description: "About Bypass: servers, uptime, and versions", usage: "/info about", category: "Info" },
   { id: "infoChangelogs", name: "/info changelogs", description: "Recent updates and changes", usage: "/info changelogs", category: "Info" },
+  { id: "listenbrainzLink", name: "/lastfm listenbrainz link", description: "Send the songs you hear with Bypass to your ListenBrainz, with your user token", usage: "/lastfm listenbrainz link <token>", category: "Info", isNew: true },
+  { id: "listenbrainzUnlink", name: "/lastfm listenbrainz unlink", description: "Stop sending your listens to ListenBrainz and forget your token", usage: "/lastfm listenbrainz unlink", category: "Info", isNew: true },
+  { id: "listenbrainzStatus", name: "/lastfm listenbrainz status", description: "See which ListenBrainz account your listens go to", usage: "/lastfm listenbrainz status", category: "Info", isNew: true },
 
   // Community: ranks, leaderboards, server stats and taste match (modules/community)
   { id: "rank", name: "/rank", description: "Your listening level and place in this server as a card, or another member’s", usage: "/rank [member]", category: "Community", isNew: true },

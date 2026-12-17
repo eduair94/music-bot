@@ -2495,7 +2495,7 @@
     "howTo": "Connect accounts on the dashboard, then use /library play to play your own playlists and liked songs."
   },
   "lastfm": {
-    "description": "Scrobble the songs you hear with Bypass to your Last.fm",
+    "description": "Scrobble the songs you hear with Bypass to Last.fm or ListenBrainz",
     "link": {
       "description": "Link your Last.fm account on the Bypass website"
     },
@@ -2523,7 +2523,32 @@
     "scrobblingOn": "Scrobbling is **on** for **{name}**.",
     "scrobblingOff": "Scrobbling is **paused** for **{name}**. Your account stays linked; turn it back on any time.",
     "brokenNotice": "Last.fm stopped accepting Bypass for your account, so your songs aren't being scrobbled. Use /lastfm link to link it again.",
-    "error": "Couldn't reach your Last.fm link right now. Please try again in a moment."
+    "error": "Couldn't reach your Last.fm link right now. Please try again in a moment.",
+    "notSetUp": "Last.fm scrobbling isn't set up on this bot yet. ListenBrainz works now: link it with {command}.",
+    "listenbrainz": {
+      "description": "Scrobble to ListenBrainz with your user token",
+      "link": {
+        "description": "Link ListenBrainz with the user token from your ListenBrainz settings"
+      },
+      "unlink": {
+        "description": "Unlink ListenBrainz and forget your token"
+      },
+      "status": {
+        "description": "See which ListenBrainz account is linked"
+      },
+      "tokenOption": "Your user token from listenbrainz.org/settings (only Bypass sees it)",
+      "tokenButton": "ListenBrainz settings",
+      "badToken": "That doesn't look like a ListenBrainz user token. Copy the token shown on your ListenBrainz settings page (36 characters).",
+      "invalidToken": "ListenBrainz didn't accept that token. Copy it again from your ListenBrainz settings page; if you reset it, use the new one.",
+      "linked": "Linked to **[{name}]({url})**. The songs you hear with Bypass now go to your ListenBrainz.",
+      "notLinked": "Your ListenBrainz account isn't linked. Use {command} with the user token from your ListenBrainz settings.",
+      "unlinked": "Unlinked **{name}**. Bypass deleted your token and stopped sending your listens. You can also reset the token on ListenBrainz.",
+      "statusOn": "Linked to **[{name}]({url})** · sending your listens",
+      "statusBroken": "ListenBrainz stopped accepting the token for **{name}** (it was reset). Link again with {command} and the new token.",
+      "rules": "While you're in the voice channel with Bypass and not deafened, the song shows as playing now on ListenBrainz and is submitted once half of it, or 4 minutes, has played. Songs under 30 seconds and live streams are never submitted.",
+      "brokenNotice": "ListenBrainz stopped accepting your token (it was reset), so your listens aren't being sent. Use /lastfm listenbrainz link with your new token.",
+      "error": "Couldn't reach ListenBrainz or your link right now. Please try again in a moment."
+    }
   },
   "follow": {
     "description": "Listen along: Bypass plays what you play on Spotify, in your voice channel",

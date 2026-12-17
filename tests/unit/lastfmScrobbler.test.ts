@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LastfmError, type LastfmTrack, type ScrobbleEntry } from "../../shared/lastfmServer";
+import { ListenBrainzError } from "../../services/lastfm/listenbrainz";
 import { Scrobbler, type ScrobblerDeps } from "../../services/lastfm/scrobbler";
 
 const START = Date.UTC(2026, 11, 15, 12, 0, 0);
@@ -163,6 +164,35 @@ describe("Scrobbler", () => {
       ["a", "sk-a"]
     ]);
     expect(errors).toEqual([]);
+  });
+
+  it("reads ListenBrainz errors the same way: 401 marks the link broken, 429 is retried once", async () => {
+    let calls = 0;
+    const { scrobbler, invalid, errors } = setup({
+      nowPlaying: async () => {
+        throw new ListenBrainzError("ListenBrainz submit-listens: HTTP 401", 401);
+      },
+      scrobble: async () => {
+        calls += 1;
+        throw new ListenBrainzError("ListenBrainz submit-listens: HTTP 429", 429);
+      }
+    });
+    await scrobbler.trackStarted("g1", { song: SONG, listeners: new Set(["a"]) });
+    expect(invalid).toEqual([["a", "sk-a"]]);
+    await scrobbler.trackEnded("g1", { playedMs: 320_000, listeners: new Set(["a"]) });
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(calls).toBe(2);
+    expect(errors.map((e) => e.what)).toEqual(["scrobble"]);
+  });
+
+  it("sends at most maxBatch entries per call", async () => {
+    const { scrobbler, scrobbles } = setup({ maxBatch: 2 });
+    for (let i = 0; i < 3; i++) {
+      await scrobbler.trackStarted("g1", { song: SONG, listeners: new Set(["a"]) });
+      await scrobbler.trackEnded("g1", { playedMs: 320_000, listeners: new Set(["a"]) });
+    }
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(scrobbles.map((s) => s.entries.length)).toEqual([2, 1]);
   });
 
   it("ignores the end of a song other than the open one", async () => {

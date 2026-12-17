@@ -271,7 +271,10 @@
       "djTake": "Stop a member being a DJ",
       "djRole": "Add or remove DJ roles, or list them",
       "settingsCrossfade": "Fade songs in and out so one melts into the next, 1 to 12 seconds",
-      "settingsPlayer": "Pin the player with its buttons to one channel, updated for every song"
+      "settingsPlayer": "Pin the player with its buttons to one channel, updated for every song",
+      "listenbrainzLink": "Send the songs you hear with Bypass to your ListenBrainz, with your user token",
+      "listenbrainzUnlink": "Stop sending your listens to ListenBrainz and forget your token",
+      "listenbrainzStatus": "See which ListenBrainz account your listens go to"
     },
     "args": {
       "songOrUrl": "song or URL",
