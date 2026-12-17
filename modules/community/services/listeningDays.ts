@@ -1,5 +1,5 @@
 import { DatabaseService } from "../../../services/database";
-import type { ListeningMinute } from "../../../services/levels/events";
+import type { ListeningMinute } from "../../../structs/activityEvents";
 import { type IListeningDay, ListeningDay } from "../models/ListeningDay";
 import { minuteUpdate, windowDays } from "./listeningLogic";
 

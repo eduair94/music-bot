@@ -24,6 +24,7 @@ const EXAMPLES: Record<CommandCategory, string[]> = {
   Settings: ["/settings djrole", "/settings voicechannels", "/settings blacklist"],
   Moderation: ["/ban", "/warn", "/mod lockdown"],
   Premium: ["/premium status", "/patreon status", "/patreon sync"],
+  Economy: ["/fish", "/blackjack", "/eco market"],
 };
 
 const groups = (Object.keys(EXAMPLES) as CommandCategory[]).map((category) => ({

@@ -1,5 +1,5 @@
 import { defineModule } from "../../interfaces/Module";
-import { onListeningMinute } from "../../services/levels/events";
+import { onActivity } from "../../structs/activityEvents";
 import { registerComponentHandler } from "../../structs/componentRouter";
 import leaderboard from "./commands/leaderboard";
 import match from "./commands/match";
@@ -32,6 +32,6 @@ export default defineModule({
   everyInstance() {
     if (listening) return;
     listening = true;
-    onListeningMinute((minute) => void recordListeningMinute(minute));
+    onActivity("listenMinute", (minute) => recordListeningMinute(minute));
   }
 });

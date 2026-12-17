@@ -2,11 +2,11 @@ import type { GuildQueue, Track } from "discord-player";
 import type { Client, VoiceBasedChannel } from "discord.js";
 import { getRedis } from "../../shared/services/redis";
 import { minuteBucket, msUntilNextSample, USAGE_SAMPLE_MS, utcDay } from "../../shared/usage";
+import { emitActivity } from "../../structs/activityEvents";
 import { DatabaseService } from "../database";
 import { isAutoplayTrack } from "../autoplay";
 import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
 import { announceLevelUps, type LevelUp } from "./announce";
-import { emitListeningMinute } from "./events";
 import { applyListenMinute, applyRequest, leadArtist } from "./logic";
 import { writeProfile } from "./store";
 
@@ -126,7 +126,7 @@ export class LevelTracker {
         const artist = track ? leadArtist(track.author) : null;
         const paid = members.filter((m) => claimed.has(m.id));
         if (paid.length) {
-          emitListeningMinute({ guildId: queue.guild.id, channelId: queue.channel?.id ?? null, at: now, artist, userIds: paid.map((m) => m.id) });
+          emitActivity("listenMinute", { guildId: queue.guild.id, channelId: queue.channel?.id ?? null, at: now, artist, userIds: paid.map((m) => m.id) });
         }
         const ups: LevelUp[] = [];
         for (const member of paid) {
@@ -161,6 +161,7 @@ export class LevelTracker {
       const key = trackKey(track) ?? "";
       if (this.lastStart.get(queue.guild.id) === key) return;
       this.lastStart.set(queue.guild.id, key);
+      emitActivity("songRequested", { userId: requester.id, guildId: queue.guild.id });
       const day = utcDay(Date.now());
       const award = await writeProfile({
         userId: requester.id,

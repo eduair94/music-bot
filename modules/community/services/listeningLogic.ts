@@ -1,4 +1,4 @@
-import type { ListeningMinute } from "../../../services/levels/events";
+import type { ListeningMinute } from "../../../structs/activityEvents";
 import { artistKey, type ArtistMinutes } from "../../../services/levels/logic";
 import { lastUtcDays, utcDay } from "../../../shared/usage";
 import type { IListeningDay } from "../models/ListeningDay";

@@ -288,6 +288,10 @@
       "name": "Community",
       "description": "Server ranks, leaderboards, server stats and music taste match."
     },
+    "economy": {
+      "name": "Economy",
+      "description": "Coins, fishing, hunting, mining, crafting, quests, seasons, blackjack, duels, a global market and a role shop."
+    },
     "moderation": {
       "name": "Moderation",
       "description": "Ban, kick, timeout and warn with numbered cases, a mod log, warning escalation and raid lockdown."

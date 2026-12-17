@@ -5,7 +5,7 @@ export const LISTENING_DAY_TTL_SECONDS = 32 * 24 * 60 * 60;
 
 /**
  * One server's listening on one UTC day, fed by every listening minute the
- * levels tracker pays (services/levels/events.ts). Only ever `$inc`ed, so
+ * levels tracker pays (structs/activityEvents.ts listenMinute). Only ever `$inc`ed, so
  * several bots writing at once never lose a minute. The maps are keyed by
  * Discord ids and artist keys (logic.artistKey: letters, digits and spaces,
  * never "." or "$"), and stay small: one day of one server.

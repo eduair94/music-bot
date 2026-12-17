@@ -61,7 +61,7 @@ vi.mock("../../services/levels/store", () => ({
   }
 }));
 
-import { type ListeningMinute, onListeningMinute } from "../../services/levels/events";
+import { type ListeningMinute, onActivity } from "../../structs/activityEvents";
 import { LevelTracker } from "../../services/levels/tracker";
 
 function member(id: string, opts: { bot?: boolean; selfDeaf?: boolean; serverDeaf?: boolean } = {}) {
@@ -153,7 +153,7 @@ describe("LevelTracker.sample", () => {
 describe("listening-minute event", () => {
   it("tells subscribers once per server and minute, with only the people this bot paid", async () => {
     const heard: ListeningMinute[] = [];
-    const off = onListeningMinute((m) => heard.push(m));
+    const off = onActivity("listenMinute", (m) => void heard.push(m));
     const q = queue("g1", [member("a"), member("b", { selfDeaf: true }), member("c")], { author: "Muse - Topic" });
     (q.channel as any).id = "vc1";
     h.queues.push(q);
@@ -167,7 +167,7 @@ describe("listening-minute event", () => {
 
   it("keeps sampling when a subscriber throws", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
-    const off = onListeningMinute(() => {
+    const off = onActivity("listenMinute", () => {
       throw new Error("boom");
     });
     h.queues.push(queue("g1", [member("a")]));

@@ -7,6 +7,7 @@
  */
 export const FEATURE_MODULES = [
   "community",
+  "economy",
   "moderation",
   "tickets",
   "giveaways",
