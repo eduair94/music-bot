@@ -182,12 +182,22 @@ export function titleFromUrl(text: string): string {
 }
 
 /** Why a site link gave nothing to play, from yt-dlp's error line. */
-export type SiteRefusal = "offline" | "protected" | "signIn" | "blocked" | "unavailable";
+export type SiteRefusal = "offline" | "protected" | "signIn" | "blocked" | "browserCheck" | "unavailable";
 
-export function siteRefusalOf(message: string): SiteRefusal {
+/**
+ * Sites that refuse every visitor who is not signed in until a browser
+ * solves a check: Newgrounds' "NG Guard" (a WebAssembly puzzle, checked
+ * 2026-12-17, also with browser impersonation). Their 403 is no passing
+ * hiccup, so the reply says so instead of "try again in a few minutes".
+ */
+const BROWSER_CHECK_SITES: ReadonlySet<SiteId> = new Set(["newgrounds"]);
+
+export function siteRefusalOf(message: string, site?: SiteId): SiteRefusal {
   if (/not currently live|is offline|stream is offline/i.test(message)) return "offline";
   if (/DRM/i.test(message)) return "protected";
   if (/log(ged)?[- ]?in|sign[- ]?in|cookies|account credentials|private|password|subscri/i.test(message)) return "signIn";
-  if (/HTTP Error 403|Forbidden|client challenge|captcha|blocked/i.test(message)) return "blocked";
+  if (/HTTP Error 403|Forbidden|client challenge|captcha|blocked/i.test(message)) {
+    return site && BROWSER_CHECK_SITES.has(site) ? "browserCheck" : "blocked";
+  }
   return "unavailable";
 }

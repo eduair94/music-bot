@@ -153,7 +153,8 @@
       "hls": "Die link is een HLS-videostreamafspeellijst, die Bypass niet kan afspelen. Plak een directe link naar de audiostream, of de eigen link van de pagina.",
       "unreachable": "Die link reageerde niet. Controleer of hij in een browser opent en probeer het opnieuw.",
       "empty": "Dat afspeellijstbestand bevat geen audio.",
-      "tidalMix": "Tidal-mixen worden per luisteraar gemaakt en kunnen niet worden gelezen zonder Tidal-account. Plak in plaats daarvan een link naar een Tidal-nummer, -album, -afspeellijst of -artiest."
+      "tidalMix": "Tidal-mixen worden per luisteraar gemaakt en kunnen niet worden gelezen zonder Tidal-account. Plak in plaats daarvan een link naar een Tidal-nummer, -album, -afspeellijst of -artiest.",
+      "browserCheck": "{site} laat elke bezoeker een browsercontrole doorlopen die bots niet aankunnen, dus links van {site} spelen niet af. Typ in plaats daarvan de naam van het nummer en Bypass vindt het elders."
     }
   },
   "playlist": {

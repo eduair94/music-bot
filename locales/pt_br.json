@@ -153,7 +153,8 @@
       "hls": "Esse link é uma playlist de stream de vídeo HLS, que o Bypass não consegue tocar. Cole um link direto para o stream de áudio ou o link da própria página.",
       "unreachable": "Esse link não respondeu. Verifique se ele abre no navegador e tente novamente.",
       "empty": "Esse arquivo de playlist não lista nenhum áudio.",
-      "tidalMix": "Os mixes do Tidal são feitos para cada ouvinte e não podem ser lidos sem uma conta do Tidal. Cole um link de faixa, álbum, playlist ou artista do Tidal."
+      "tidalMix": "Os mixes do Tidal são feitos para cada ouvinte e não podem ser lidos sem uma conta do Tidal. Cole um link de faixa, álbum, playlist ou artista do Tidal.",
+      "browserCheck": "O {site} exige uma verificação de navegador que bots não conseguem passar, então links do {site} não tocam. Digite o nome da música e o Bypass encontra em outro lugar."
     }
   },
   "playlist": {

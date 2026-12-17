@@ -153,7 +153,8 @@
       "hls": "Dieser Link ist eine HLS-Videostream-Playlist, die Bypass nicht abspielen kann. Füge einen direkten Link zum Audiostream oder den Link der Seite selbst ein.",
       "unreachable": "Auf diesen Link kam keine Antwort. Prüf, ob er im Browser öffnet, und versuch es erneut.",
       "empty": "Diese Playlist-Datei enthält keine Audiotitel.",
-      "tidalMix": "Tidal-Mixe sind für jeden Hörer persönlich erstellt und können ohne Tidal-Konto nicht gelesen werden. Füge stattdessen einen Tidal-Track-, Album-, Playlist- oder Künstlerlink ein."
+      "tidalMix": "Tidal-Mixe sind für jeden Hörer persönlich erstellt und können ohne Tidal-Konto nicht gelesen werden. Füge stattdessen einen Tidal-Track-, Album-, Playlist- oder Künstlerlink ein.",
+      "browserCheck": "{site} verlangt von jedem Besucher eine Browserprüfung, die Bots nicht bestehen können. Deshalb funktionieren {site}-Links hier nicht. Gib stattdessen einfach den Namen des Songs ein, dann findet Bypass ihn woanders."
     }
   },
   "playlist": {

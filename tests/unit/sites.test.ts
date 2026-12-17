@@ -76,6 +76,12 @@ describe("siteRefusalOf", () => {
   ])("%s → %s", (message, reason) => {
     expect(siteRefusalOf(message)).toBe(reason);
   });
+
+  it("names Newgrounds' browser check instead of a passing refusal", () => {
+    const message = "ERROR: [Newgrounds] 467339: Unable to download webpage: HTTP Error 403: Forbidden";
+    expect(siteRefusalOf(message, "newgrounds")).toBe("browserCheck");
+    expect(siteRefusalOf("ERROR: [Bandcamp] x: HTTP Error 403: Forbidden", "bandcamp")).toBe("blocked");
+  });
 });
 
 describe("titleFromUrl", () => {

@@ -153,7 +153,8 @@
       "hls": "Linkul este o listă de stream video HLS, pe care Bypass nu o poate reda. Lipește un link direct către stream-ul audio sau linkul paginii.",
       "unreachable": "Linkul nu a răspuns. Verifică dacă se deschide într-un browser și încearcă din nou.",
       "empty": "Fișierul de listă nu conține niciun fișier audio.",
-      "tidalMix": "Mixurile Tidal sunt făcute pentru fiecare ascultător și nu pot fi citite fără un cont Tidal. Lipește în schimb un link Tidal către o piesă, un album, o listă sau un artist."
+      "tidalMix": "Mixurile Tidal sunt făcute pentru fiecare ascultător și nu pot fi citite fără un cont Tidal. Lipește în schimb un link Tidal către o piesă, un album, o listă sau un artist.",
+      "browserCheck": "{site} le cere fiecărui vizitator să treacă o verificare de browser pe care boții nu o pot trece, așa că linkurile de la {site} nu pot fi redate. Scrie în schimb numele melodiei și Bypass o găsește în altă parte."
     }
   },
   "playlist": {

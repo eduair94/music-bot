@@ -152,7 +152,7 @@ export class SiteExtractor extends BaseExtractor<SiteExtractorOptions> {
     } catch (error) {
       const message = (error as Error)?.message ?? String(error);
       console.warn(`[Sites] ${link.site} lookup failed for ${link.url}: ${message}`);
-      this.refusals.set(link.url, siteRefusalOf(message));
+      this.refusals.set(link.url, siteRefusalOf(message, link.site));
       return null;
     }
   }

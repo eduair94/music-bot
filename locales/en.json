@@ -163,6 +163,7 @@
       "protected": "That {site} video is DRM-protected, so it can't be played.",
       "signIn": "That {site} link needs a signed-in account (private, members-only or for subscribers), so Bypass can't play it.",
       "blocked": "{site} refused the request for that link. Try again in a few minutes.",
+      "browserCheck": "{site} makes every visitor pass a browser check that bots can't, so {site} links don't play. Type the song's name instead and Bypass finds it elsewhere.",
       "unavailable": "That {site} link has nothing Bypass can play: it may be private, removed or not a recording.",
       "notAudio": "That link is a web page, not audio. Paste a song link (YouTube, Spotify, SoundCloud, Bandcamp…) or a direct link to an audio file or radio stream.",
       "hls": "That link is an HLS video stream playlist, which Bypass can't play. Paste a direct link to the audio stream, or the page's own link.",

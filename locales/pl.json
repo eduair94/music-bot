@@ -156,7 +156,8 @@
       "hls": "Ten link to playlista strumienia wideo HLS, której Bypass nie potrafi odtworzyć. Wklej bezpośredni link do strumienia audio albo link do samej strony.",
       "unreachable": "Ten link nie odpowiedział. Sprawdź, czy otwiera się w przeglądarce, i spróbuj ponownie.",
       "empty": "Ten plik playlisty nie zawiera żadnych utworów audio.",
-      "tidalMix": "Miksy Tidal są tworzone dla każdego słuchacza osobno i nie da się ich odczytać bez konta Tidal. Zamiast tego wklej link do utworu, albumu, playlisty lub artysty z Tidal."
+      "tidalMix": "Miksy Tidal są tworzone dla każdego słuchacza osobno i nie da się ich odczytać bez konta Tidal. Zamiast tego wklej link do utworu, albumu, playlisty lub artysty z Tidal.",
+      "browserCheck": "{site} wymaga przejścia sprawdzenia przeglądarki, którego boty nie są w stanie wykonać, więc linki z {site} nie działają. Wpisz nazwę utworu, a Bypass znajdzie go gdzie indziej."
     }
   },
   "playlist": {

@@ -153,7 +153,8 @@
       "hls": "Quel link è una playlist di stream video HLS, che Bypass non può riprodurre. Incolla un link diretto allo stream audio, oppure il link della pagina stessa.",
       "unreachable": "Quel link non risponde. Controlla che si apra nel browser e riprova.",
       "empty": "Quel file di playlist non elenca alcun audio.",
-      "tidalMix": "I mix di Tidal sono creati per ogni ascoltatore e non possono essere letti senza un account Tidal. Incolla invece un link di un brano, album, playlist o artista Tidal."
+      "tidalMix": "I mix di Tidal sono creati per ogni ascoltatore e non possono essere letti senza un account Tidal. Incolla invece un link di un brano, album, playlist o artista Tidal.",
+      "browserCheck": "{site} sottopone ogni visitatore a un controllo del browser che i bot non riescono a superare, quindi i link di {site} non possono essere riprodotti. Scrivi invece il nome della canzone e Bypass la troverà altrove."
     }
   },
   "playlist": {

@@ -153,7 +153,8 @@
       "hls": "Tenhle odkaz je playlist HLS videostreamu, který Bypass nepřehraje. Vlož přímý odkaz na audio stream nebo odkaz na samotnou stránku.",
       "unreachable": "Tenhle odkaz neodpověděl. Zkontroluj, že se otevře v prohlížeči, a zkus to znovu.",
       "empty": "Tenhle soubor playlistu neobsahuje žádný zvuk.",
-      "tidalMix": "Mixy Tidalu se vytvářejí pro každého posluchače zvlášť a bez účtu Tidal se nedají načíst. Vlož místo toho odkaz na skladbu, album, playlist nebo interpreta z Tidalu."
+      "tidalMix": "Mixy Tidalu se vytvářejí pro každého posluchače zvlášť a bez účtu Tidal se nedají načíst. Vlož místo toho odkaz na skladbu, album, playlist nebo interpreta z Tidalu.",
+      "browserCheck": "{site} vyžaduje, aby každý návštěvník prošel kontrolou prohlížeče, kterou boti nezvládnou, takže odkazy z {site} nepůjdou přehrát. Napiš místo toho název písničky a Bypass ji najde jinde."
     }
   },
   "playlist": {

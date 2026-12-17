@@ -153,7 +153,8 @@
       "hls": "Tautan itu adalah playlist stream video HLS, yang tidak bisa diputar Bypass. Tempel tautan langsung ke stream audionya, atau tautan halaman aslinya.",
       "unreachable": "Tautan itu tidak merespons. Pastikan tautan itu bisa dibuka di browser lalu coba lagi.",
       "empty": "File playlist itu tidak memuat audio apa pun.",
-      "tidalMix": "Mix Tidal dibuat khusus untuk setiap pendengar dan tidak bisa dibaca tanpa akun Tidal. Tempel tautan lagu, album, playlist, atau artis Tidal sebagai gantinya."
+      "tidalMix": "Mix Tidal dibuat khusus untuk setiap pendengar dan tidak bisa dibaca tanpa akun Tidal. Tempel tautan lagu, album, playlist, atau artis Tidal sebagai gantinya.",
+      "browserCheck": "{site} mewajibkan setiap pengunjung melewati pemeriksaan browser yang tidak bisa dilewati bot, sehingga tautan {site} tidak bisa diputar. Ketik saja nama lagunya dan Bypass akan mencarinya di tempat lain."
     }
   },
   "playlist": {

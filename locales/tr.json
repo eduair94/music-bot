@@ -153,7 +153,8 @@
       "hls": "Bu bağlantı Bypass'ın çalamayacağı bir HLS video yayın listesi. Doğrudan ses yayını bağlantısını ya da sayfanın kendi bağlantısını yapıştır.",
       "unreachable": "Bu bağlantı yanıt vermedi. Bir tarayıcıda açılıp açılmadığını kontrol edip tekrar dene.",
       "empty": "Bu çalma listesi dosyasında hiçbir ses listelenmemiş.",
-      "tidalMix": "Tidal mixleri her dinleyici için özel hazırlanır ve Tidal hesabı olmadan okunamaz. Bunun yerine bir Tidal parça, albüm, çalma listesi veya sanatçı bağlantısı yapıştır."
+      "tidalMix": "Tidal mixleri her dinleyici için özel hazırlanır ve Tidal hesabı olmadan okunamaz. Bunun yerine bir Tidal parça, albüm, çalma listesi veya sanatçı bağlantısı yapıştır.",
+      "browserCheck": "{site}, ziyaretçilerin bot olarak çalışamayan bir tarayıcı doğrulamasından geçmesini zorunlu kılıyor, bu yüzden {site} bağlantıları çalınamaz. Bunun yerine şarkının adını yaz, Bypass onu başka yerlerde bulsun."
     }
   },
   "playlist": {

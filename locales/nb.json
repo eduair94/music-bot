@@ -153,7 +153,8 @@
       "hls": "Lenken er en HLS-videostrømspilleliste, som Bypass ikke kan spille. Lim inn en direkte lenke til lydstrømmen, eller sidens egen lenke.",
       "unreachable": "Lenken svarte ikke. Sjekk at den åpnes i en nettleser, og prøv igjen.",
       "empty": "Spillelistefilen lister ikke opp noe lyd.",
-      "tidalMix": "Tidal-miks lages for hver lytter og kan ikke leses uten en Tidal-konto. Lim inn en Tidal-lenke til et spor, album, spilleliste eller artist i stedet."
+      "tidalMix": "Tidal-miks lages for hver lytter og kan ikke leses uten en Tidal-konto. Lim inn en Tidal-lenke til et spor, album, spilleliste eller artist i stedet.",
+      "browserCheck": "{site} krever en nettleserkontroll for alle besøkende som roboter ikke klarer, så lenker fra {site} kan ikke spilles av. Skriv inn navnet på sangen i stedet, så finner Bypass den andre steder."
     }
   },
   "playlist": {

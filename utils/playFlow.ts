@@ -110,7 +110,7 @@ const mentionChannel: ChannelLabel = (channelId) => `<#${channelId}>`;
  * "noResults" detail `reason`, and `site` for a yt-dlp site): a Twitch
  * channel that is offline, a web page that is no audio, a Tidal mix…
  */
-const LINK_REFUSALS = new Set(["offline", "protected", "signIn", "blocked", "unavailable", "notAudio", "hls", "unreachable", "empty", "tidalMix"]);
+const LINK_REFUSALS = new Set(["offline", "protected", "signIn", "blocked", "browserCheck", "unavailable", "notAudio", "hls", "unreachable", "empty", "tidalMix"]);
 
 /**
  * Why tracks of unknown length were refused under a server's length limit of

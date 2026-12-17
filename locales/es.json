@@ -153,7 +153,8 @@
       "hls": "Ese enlace es una lista de transmisión de video HLS, que Bypass no puede reproducir. Pega un enlace directo a la transmisión de audio o el enlace propio de la página.",
       "unreachable": "Ese enlace no respondió. Comprueba que se abra en un navegador y vuelve a intentarlo.",
       "empty": "Ese archivo de lista de reproducción no incluye ningún audio.",
-      "tidalMix": "Los mixes de Tidal se crean para cada oyente y no se pueden leer sin una cuenta de Tidal. Pega en su lugar un enlace de una canción, álbum, lista de reproducción o artista de Tidal."
+      "tidalMix": "Los mixes de Tidal se crean para cada oyente y no se pueden leer sin una cuenta de Tidal. Pega en su lugar un enlace de una canción, álbum, lista de reproducción o artista de Tidal.",
+      "browserCheck": "{site} obliga a cada visitante a pasar una verificación del navegador que los bots no pueden superar, así que los enlaces de {site} no se pueden reproducir. Escribe el nombre de la canción y Bypass la encuentra en otro lugar."
     }
   },
   "playlist": {
