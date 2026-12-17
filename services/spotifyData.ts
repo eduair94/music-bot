@@ -1,31 +1,13 @@
 import axios from "axios";
+import { spotifyDataBase, spotifyDataHeaders } from "../shared/spotifyDataApi";
+
+export { SPOTIFY_DATA_SITE, SPOTIFY_ORIGIN_URL, SPOTIFY_PROXY_URL, spotifyDataBase, spotifyDataHeaders } from "../shared/spotifyDataApi";
 
 /**
  * Our Spotify data API (spotify.checkleaked.cc, trustpilot repo): catalogue,
- * charts, play counts, lyrics, credits and more with one key, no OAuth.
- *
- * With SPOTIFY_API_KEY (the bot's internal unlimited key, box83 .env) calls go
- * through the authenticated proxy; without it, to the origin the bot used
- * before the key existed. SPOTIFY_DATA_URL overrides the base URL.
+ * charts, play counts, lyrics, credits and more with one key, no OAuth. Base
+ * URL and key: shared/spotifyDataApi.ts (the dashboard reads the same API).
  */
-export const SPOTIFY_PROXY_URL = "https://spotify-proxy.checkleaked.cc/spotify-data";
-export const SPOTIFY_ORIGIN_URL = "https://trustpilot.digitalshopuy.com/spotify-data";
-/** Public pages of the API (track stats, charts); linked from the bot. */
-export const SPOTIFY_DATA_SITE = "https://spotify.checkleaked.cc";
-
-function apiKey(): string {
-  return process.env.SPOTIFY_API_KEY?.trim() || "";
-}
-
-export function spotifyDataBase(): string {
-  return (process.env.SPOTIFY_DATA_URL?.trim() || (apiKey() ? SPOTIFY_PROXY_URL : SPOTIFY_ORIGIN_URL)).replace(/\/$/, "");
-}
-
-/** Headers for a call to spotifyDataBase(). */
-export function spotifyDataHeaders(): Record<string, string> {
-  const key = apiKey();
-  return { "User-Agent": "BypassMusicBot", ...(key ? { "x-rapidapi-key": key } : {}) };
-}
 
 const http = axios.create({ timeout: 10000 });
 
