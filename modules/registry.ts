@@ -1,5 +1,6 @@
 import type { ModuleManifest } from "../interfaces/Module";
 import giveaways from "./giveaways/manifest";
+import tickets from "./tickets/manifest";
 
 /**
  * Every feature module the bot loads, in help-menu order. Adding a module =
@@ -9,5 +10,6 @@ import giveaways from "./giveaways/manifest";
  */
 export const MODULES: readonly ModuleManifest[] = [
   // Server tools
+  tickets,
   giveaways
 ];

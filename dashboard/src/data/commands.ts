@@ -180,6 +180,16 @@ export const commands: Command[] = [
   { id: "infoChangelogs", name: "/info changelogs", description: "Recent updates and changes", usage: "/info changelogs", category: "Info" },
 
   // Community: tickets, giveaways, starboard, invite counts, temporary voice rooms
+  { id: "ticketOpen", name: "/ticket open", description: "Open a private ticket with the server's staff, optionally with a reason", usage: "/ticket open [reason]", category: "Community", isNew: true },
+  { id: "ticketClose", name: "/ticket close", description: "Close the ticket you're in, with an optional reason (the opener or staff)", usage: "/ticket close [reason]", category: "Community", isNew: true },
+  { id: "ticketReopen", name: "/ticket reopen", description: "Reopen a closed ticket", usage: "/ticket reopen", category: "Community", isNew: true, adminOnly: true },
+  { id: "ticketClaim", name: "/ticket claim", description: "Take charge of a ticket so members know who is helping them", usage: "/ticket claim", category: "Community", isNew: true, adminOnly: true },
+  { id: "ticketAdd", name: "/ticket add", description: "Add a member to the ticket you're in", usage: "/ticket add <member>", category: "Community", isNew: true, adminOnly: true },
+  { id: "ticketRemove", name: "/ticket remove", description: "Remove a member from the ticket you're in", usage: "/ticket remove <member>", category: "Community", isNew: true, adminOnly: true },
+  { id: "ticketRename", name: "/ticket rename", description: "Rename the ticket you're in", usage: "/ticket rename <name>", category: "Community", isNew: true, adminOnly: true },
+  { id: "ticketSetup", name: "/ticket setup", description: "Set up tickets: staff role, log channel, private threads or channels, how many a member may have open", usage: "/ticket setup <staff_role> [log_channel] [mode] [category] [max_open]", category: "Community", isNew: true, adminOnly: true },
+  { id: "ticketPanel", name: "/ticket panel", description: "Post the panel members open tickets from, with a button or a menu of reasons", usage: "/ticket panel <channel> [title] [message]", category: "Community", isNew: true, adminOnly: true },
+  { id: "ticketReason", name: "/ticket reason", description: "Add or remove the reasons members pick when they open a ticket", usage: "/ticket reason <action> <label> [description]", category: "Community", isNew: true, adminOnly: true },
   { id: "giveawayStart", name: "/giveaway start", description: "Start a giveaway members enter with a button: winners, required role, minimum account age, extra entries for boosters", usage: "/giveaway start <prize> <duration> [winners] [channel] [required_role] [account_age] [booster_entries]", category: "Community", isNew: true, adminOnly: true },
   { id: "giveawayEnd", name: "/giveaway end", description: "End a running giveaway now and draw its winners", usage: "/giveaway end <giveaway>", category: "Community", isNew: true, adminOnly: true },
   { id: "giveawayReroll", name: "/giveaway reroll", description: "Draw new winners for an ended giveaway, among those who haven't won", usage: "/giveaway reroll <giveaway> [winners]", category: "Community", isNew: true, adminOnly: true },

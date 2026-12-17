@@ -3021,10 +3021,151 @@
       "ended": "ended"
     }
   },
+  "tickets": {
+    "description": "Open a private ticket with staff, or manage the ticket in this channel",
+    "openDescription": "Open a private ticket with the server's staff",
+    "closeDescription": "Close the ticket in this channel",
+    "reopenDescription": "Reopen the closed ticket in this channel (staff)",
+    "claimDescription": "Take charge of the ticket in this channel (staff)",
+    "addDescription": "Add a member to the ticket in this channel (staff)",
+    "removeDescription": "Remove a member from the ticket in this channel (staff)",
+    "renameDescription": "Rename the ticket in this channel (staff)",
+    "setupDescription": "Set up tickets: staff role, log channel, threads or channels, open limit",
+    "panelDescription": "Post the panel members open tickets from",
+    "reasonDescription": "Add or remove a reason members pick when opening a ticket",
+    "option": {
+      "reason": "What it's about",
+      "closeReason": "Why it's closed (shown in the ticket and the log)",
+      "addMember": "Who to add",
+      "removeMember": "Who to remove",
+      "name": "The new name",
+      "staffRole": "The role that handles tickets",
+      "logChannel": "Where to keep a record of opened, claimed and closed tickets",
+      "mode": "Private threads under the panel (default) or private channels",
+      "category": "Channel mode: the category ticket channels go in",
+      "maxOpen": "Open tickets a member may have at once (default 1)",
+      "panelChannel": "Where to post the panel",
+      "panelTitle": "The panel's title",
+      "panelMessage": "The panel's text",
+      "reasonAction": "Add or remove",
+      "reasonLabel": "The reason's name, as members see it",
+      "reasonDescription": "A short line under it in the menu"
+    },
+    "mode": {
+      "thread": "Private threads",
+      "channel": "Private channels"
+    },
+    "reasonAction": {
+      "add": "Add",
+      "remove": "Remove"
+    },
+    "managersOnly": "Only members with Manage Server can set up tickets.",
+    "notSetUp": "Tickets aren't set up in this server yet. A server manager can set them up with {command}.",
+    "noPanel": "Tickets open as threads under the panel, and there's no panel yet. A server manager can post one with {command}.",
+    "panelNeedsText": "Tickets open as private threads under the panel, so it needs a regular text channel.",
+    "panelFailed": "I couldn't post the panel there. Check that I can see the channel and send messages in it.",
+    "panelPosted": "The panel is up: {link}",
+    "setup": {
+      "title": "Tickets are set up",
+      "staff": "Staff: {role}",
+      "managersOnly": "members with Manage Server",
+      "mode": "Tickets open as: {mode}",
+      "category": "Category: {category}",
+      "log": "Log channel: {channel}",
+      "none": "none",
+      "maxOpen": "Open tickets per member: {count}",
+      "noTranscript": "The log is a structured record of who opened, claimed and closed each ticket and when. It is not a transcript: I can't read message content.",
+      "notMentionable": "{role} can't be pinged, so its members won't be pulled into ticket threads. Make the role mentionable, or give me Mention All Roles. Members with Manage Threads see every ticket anyway.",
+      "next": "Next: post the panel members open tickets from with {command}.",
+      "panelLive": "Your panel is already up and uses these settings. Add reasons to it with {command}."
+    },
+    "reasons": {
+      "added": "Added the reason **{label}**. Reasons now:",
+      "removed": "Removed the reason **{label}**. Reasons now:",
+      "noneLeft": "None: the panel shows a single Open button.",
+      "empty": "A reason needs a name.",
+      "duplicate": "There's already a reason called **{label}**.",
+      "limit": "A panel holds up to 25 reasons. Remove one before adding **{label}**.",
+      "notFound": "There's no reason called **{label}**."
+    },
+    "alreadyOpen": "You already have an open ticket: {channel}. You can have {count} open at a time.",
+    "openFailed": "I couldn't open your ticket. Please tell the server's staff.",
+    "opened": "Your ticket is open: {channel}",
+    "notATicket": "This channel isn't a ticket. Open one with {command}.",
+    "gone": "I can't find that ticket anymore.",
+    "closeNotAllowed": "Only the member who opened this ticket or staff can close it.",
+    "staffOnly": "Only ticket staff can do that.",
+    "alreadyClosed": "This ticket is already closed.",
+    "alreadyOpenState": "This ticket is already open.",
+    "reopened": "Reopened by {user}.",
+    "alreadyClaimed": "{user} already claimed this ticket.",
+    "claimRace": "Someone claimed this ticket a moment ago.",
+    "claimed": "{user} claimed this ticket and will help you.",
+    "deleting": "Deleting ticket {number}…",
+    "member": {
+      "bot": "Bots can't be added to tickets.",
+      "opener": "The member who opened the ticket can't be removed from it.",
+      "failed": "I couldn't change who is in this ticket. Check my permissions on it.",
+      "added": "{user} was added by {by}.",
+      "removed": "{user} was removed by {by}."
+    },
+    "rename": {
+      "invalid": "That name has nothing I can use. Try letters or numbers.",
+      "wait": "Discord allows two renames per 10 minutes. You can rename this ticket again {time}.",
+      "failed": "I couldn't rename this ticket.",
+      "done": "Renamed to **{name}**."
+    },
+    "panel": {
+      "defaultTitle": "Need help?",
+      "defaultText": "Open a ticket to talk privately with the staff. Only you and the staff will see it.",
+      "pick": "What do you need help with?",
+      "open": "Open a ticket"
+    },
+    "welcome": {
+      "title": "Ticket {number}",
+      "openedBy": "Opened by {user} on {time}",
+      "reason": "Reason: {reason}",
+      "staffSoon": "{staff} will be with you soon. Tell us what you need here.",
+      "staffSoonNoRole": "Staff will be with you soon. Tell us what you need here.",
+      "claimedBy": "Claimed by {user}"
+    },
+    "button": {
+      "close": "Close",
+      "claim": "Claim",
+      "reopen": "Reopen",
+      "delete": "Delete"
+    },
+    "closed": {
+      "title": "Ticket {number} closed",
+      "by": "Closed by {user} {time}",
+      "reason": "Reason: {reason}",
+      "hint": "Staff can reopen it, or delete it for good."
+    },
+    "closeModal": {
+      "title": "Close this ticket",
+      "label": "Reason (optional)",
+      "placeholder": "Solved, no reply, duplicate…"
+    },
+    "log": {
+      "opened": "opened by {user}",
+      "claimed": "claimed by {user}",
+      "closed": "closed by {user}",
+      "reopened": "reopened by {user}",
+      "renamed": "renamed by {user}",
+      "added": "member added by {user}",
+      "removed": "member removed by {user}",
+      "deleted": "deleted by {user}",
+      "opener": "Opened by {user}"
+    }
+  },
   "modules": {
     "giveaways": {
       "name": "Giveaways",
       "description": "Run giveaways members enter with a button; winners are drawn fairly when they end."
+    },
+    "tickets": {
+      "name": "Tickets",
+      "description": "Members open private tickets from a panel; staff claim, close and reopen them, with a log of who did what."
     }
   }
 }
