@@ -174,6 +174,19 @@ describe("openYtDlpStream", () => {
     expect((await result).error?.message).toContain("two");
   });
 
+  it("errors instead of hanging when the fallback run cannot even start", async () => {
+    const { procs, spawn } = setup();
+    let calls = 0;
+    const flaky = vi.fn((cmd: string, args: string[]) => {
+      if (++calls === 2) throw new Error("spawn EMFILE");
+      return (spawn as any)(cmd, args);
+    });
+    const out = openYtDlpStream(URL, { cookies: false, playerClient: FAST_PLAYER_CLIENTS, highWaterMark: 1024 }, flaky as never);
+    const result = collect(out);
+    finish(procs[0], 1, "ERROR: fast clients refused");
+    expect((await result).error?.message).toContain("EMFILE");
+  });
+
   it("resolves a lazy source before starting yt-dlp", async () => {
     const { procs, calls, spawn } = setup();
     const out = openYtDlpStream(async () => "https://www.youtube.com/watch?v=matched", { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn);

@@ -228,8 +228,16 @@ export function openYtDlpStream(
     // Fragmented formats (HLS: Twitch, Vimeo, some YouTube) are written to "--Frag<n>" files in
     // yt-dlp's working directory while it pipes them out, and left there when it is killed (a skip).
     // A directory of its own per run keeps concurrent downloads apart and goes when the run ends.
-    const workDir = mkdtempSync(join(tmpdir(), "bypass-ytdlp-"));
+    // No temp folder (full disk, no file handles) must not leave the song waiting forever:
+    // run in the app folder as before, and only the partial-file cleanup is lost.
+    let workDir: string | null = null;
+    try {
+      workDir = mkdtempSync(join(tmpdir(), "bypass-ytdlp-"));
+    } catch (err) {
+      console.warn(`[DiscordPlayer] No temp folder for yt-dlp (${(err as Error).message}); running in the app folder`);
+    }
     const removeWorkDir = (): void => {
+      if (!workDir) return;
       try {
         rmSync(workDir, { recursive: true, force: true, maxRetries: 3 });
       } catch (err) {
@@ -238,10 +246,13 @@ export function openYtDlpStream(
     };
     let proc: ChildProcess;
     try {
-      proc = spawn("yt-dlp", args, { stdio: ["ignore", "pipe", "pipe"], cwd: workDir });
+      proc = spawn("yt-dlp", args, { stdio: ["ignore", "pipe", "pipe"], cwd: workDir ?? undefined });
     } catch (err) {
+      // Thrown inside an event handler or a promise callback on fallback runs: hand it to the
+      // attempt chain, which fails the buffer, instead of letting it escape and hang the song.
       removeWorkDir();
-      throw err;
+      next(index, err as Error);
+      return;
     }
     stop = () => proc.kill();
     let stderr = "";

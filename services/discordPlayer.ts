@@ -1114,7 +1114,9 @@ export class DiscordPlayerService {
     limit: number
   ): Promise<{ title: string; entries: PlaylistEntry[] } | null> {
     try {
-      const json = await ytdlpJson(url, { flat: true, limit });
+      // Listing pages 100 entries at a time; a 1,000-song list on a busy box can take minutes,
+      // and it never had a limit before yt-dlp metadata got its 45 s default.
+      const json = await ytdlpJson(url, { flat: true, limit, timeoutMs: 45_000 + limit * 150 });
       const entries: PlaylistEntry[] = (json.entries || [])
         .filter((entry: any) => entry && entry.id)
         .map((entry: any) => ({
