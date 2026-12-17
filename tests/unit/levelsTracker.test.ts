@@ -61,6 +61,7 @@ vi.mock("../../services/levels/store", () => ({
   }
 }));
 
+import { type ListeningMinute, onListeningMinute } from "../../services/levels/events";
 import { LevelTracker } from "../../services/levels/tracker";
 
 function member(id: string, opts: { bot?: boolean; selfDeaf?: boolean; serverDeaf?: boolean } = {}) {
@@ -146,6 +147,34 @@ describe("LevelTracker.sample", () => {
       { userId: "a", name: "name-a", from: 1, to: 2 },
       { userId: "b", name: "name-b", from: 1, to: 2 }
     ]);
+  });
+});
+
+describe("listening-minute event", () => {
+  it("tells subscribers once per server and minute, with only the people this bot paid", async () => {
+    const heard: ListeningMinute[] = [];
+    const off = onListeningMinute((m) => heard.push(m));
+    const q = queue("g1", [member("a"), member("b", { selfDeaf: true }), member("c")], { author: "Muse - Topic" });
+    (q.channel as any).id = "vc1";
+    h.queues.push(q);
+    // "c" was already paid for this minute by another bot.
+    h.taken.add(`levels:min:c:${Math.floor(NOW / 60_000)}`);
+    await tracker().sample(NOW);
+    await tracker().sample(NOW + 5_000);
+    off();
+    expect(heard).toEqual([{ guildId: "g1", channelId: "vc1", at: NOW, artist: "Muse", userIds: ["a"] }]);
+  });
+
+  it("keeps sampling when a subscriber throws", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const off = onListeningMinute(() => {
+      throw new Error("boom");
+    });
+    h.queues.push(queue("g1", [member("a")]));
+    await tracker().sample(NOW);
+    off();
+    expect(h.writes).toHaveLength(1);
+    warn.mockRestore();
   });
 });
 

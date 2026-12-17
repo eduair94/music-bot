@@ -40,7 +40,8 @@ export function formatHours(minutes: number): string {
   return new Intl.NumberFormat(numberLocale(), { maximumFractionDigits: hours < 10 ? 1 : 0 }).format(hours);
 }
 
-async function fetchAvatar(user: User): Promise<Buffer | null> {
+/** The person's avatar as PNG bytes, or null when Discord is slow or down (the card draws without it). */
+export async function fetchAvatar(user: User): Promise<Buffer | null> {
   const url = user.displayAvatarURL({ extension: "png", size: 256, forceStatic: true });
   const res = await withTimeout(fetch(url).catch(() => null), AVATAR_TIMEOUT_MS, null);
   if (!res?.ok) return null;

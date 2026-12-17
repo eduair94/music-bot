@@ -2950,6 +2950,10 @@
     "moderation": {
       "name": "Moderation",
       "description": "Ban, kick, timeout and warn with numbered cases, a mod log, warning escalation and raid lockdown"
+    },
+    "community": {
+      "name": "Community",
+      "description": "Server ranks, leaderboards, server stats and music taste match"
     }
   },
   "moderation": {
@@ -3162,6 +3166,91 @@
         "duration": "\"{entry}\": a timeout needs a duration up to 28d, a ban's is optional (up to 365d), a kick has none.",
         "duplicate": "\"{entry}\": two rules for the same number of warnings.",
         "tooMany": "At most 10 rules."
+      }
+    }
+  },
+  "community": {
+    "unavailable": "Community stats are unavailable right now. Try again in a minute.",
+    "rank": {
+      "description": "Your listening level and place in this server, as a card",
+      "optionMember": "Whose rank to show (default: you)",
+      "bot": "Bots don't have a rank.",
+      "presents": "{server} presents",
+      "lineup": "Lineup here · last {days} days",
+      "lineupEmpty": "Listen with Bypass in a voice channel here and your top artists in this server will headline.",
+      "statRank": "Server rank",
+      "statHours": "Hours here",
+      "statDays": "Days active",
+      "position": "{user} is **#{rank}** of {total} listeners in this server.",
+      "unranked": "You're not ranked here yet: you earn XP for every minute you listen with Bypass in a voice channel in this server.",
+      "unrankedOther": "{user} has no listening XP in this server yet.",
+      "more": "Level and XP here count only listening in this server. Across every server: {profile} · Everyone here: {leaderboard}"
+    },
+    "leaderboard": {
+      "description": "Server leaderboards: listening XP, guess-the-song points, server stats and more",
+      "optionBoard": "Which leaderboard (default: listening)",
+      "optionPage": "Page to open",
+      "title": "{board} · {server}",
+      "empty": "Nobody is on this board yet.",
+      "pastEnd": "No one this far down the board.",
+      "you": "You: **#{rank}** · {value}",
+      "youNone": "You're not on this board yet.",
+      "page": "Page {page}",
+      "prev": "Previous",
+      "next": "Next",
+      "pick": "Switch board",
+      "unknownBoard": "There is no \"{board}\" board. Pick one of these:"
+    },
+    "board": {
+      "listening": {
+        "name": "Listening",
+        "unit": "{value} XP"
+      },
+      "guess": {
+        "name": "Guess the song",
+        "unit": "{value} pts"
+      }
+    },
+    "server": {
+      "name": "Server stats · last {days} days",
+      "title": "{server} · last {days} days",
+      "summary": "🎧 **{hours} h** listened · 👥 **{listeners}** listeners · ▶️ **{plays}** songs played · 📅 active **{active}** of {days} days",
+      "summaryPlays": "▶️ **{plays}** songs played",
+      "noListening": "Hours, listeners and busiest times appear once people listen with Bypass in a voice channel here.",
+      "listeners": "Top listeners",
+      "songs": "Top songs",
+      "artists": "Top artists",
+      "busiest": "Busiest",
+      "busiestDay": "Day: {day} · {hours} h",
+      "busiestHour": "Hour: around {time} (your time)",
+      "channels": "Voice channels",
+      "hours": "{hours} h",
+      "plays": "{plays}×",
+      "empty": "Nothing played here in the last {days} days. Start a song with /play.",
+      "footer": "Hours, listeners and channels count minutes in a voice channel with Bypass; songs and artists come from the play history."
+    },
+    "match": {
+      "description": "How alike your music taste is to another member's, from listening in this server",
+      "optionMember": "Who to compare with",
+      "bot": "Bots don't have a music taste to compare.",
+      "self": "Pick someone else: you'd match yourself 100%.",
+      "score": "{score}% match",
+      "breakdown": "Artists in common: **{artists}%** of your listening · Genres in common: **{genres}%**",
+      "breakdownArtists": "Artists in common: **{artists}%** of your listening",
+      "sharedArtists": "Artists you both play",
+      "sharedGenres": "Genres you share",
+      "sharedSongs": "Songs you both asked for",
+      "noShared": "No artist in common yet.",
+      "notEnough": "Not enough listening in this server in the last {days} days to compare yet. Listen together with Bypass in a voice channel and try again.",
+      "shortMember": "{user} needs about {minutes} more minutes",
+      "footer": "From the last {days} days in this server: minutes listened per artist plus the songs each of you asked for. Score = the average of the artist and genre overlap.",
+      "verdict": {
+        "none": "Different planets. Swap a playlist and see what happens.",
+        "low": "A few crossovers. Opposites make the best queues.",
+        "some": "Some common ground: enough to share the aux on a road trip.",
+        "good": "Solid match: you could share a queue without a fight.",
+        "great": "Great match: you two should run the next listening party.",
+        "twins": "Music twins. Are you sure you're not the same account?"
       }
     }
   }

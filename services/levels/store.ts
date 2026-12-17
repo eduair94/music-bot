@@ -87,9 +87,14 @@ export async function guildLeaderboard(guildId: string, limit = 10): Promise<Arr
     .exec();
 }
 
-export async function guildRank(guildId: string, userId: string): Promise<{ rank: number; xp: number } | null> {
-  const row = await ListenerGuildXp.findOne({ guildId, userId }).lean<{ xp: number }>().exec();
+export async function guildRank(guildId: string, userId: string): Promise<{ rank: number; xp: number; minutes: number } | null> {
+  const row = await ListenerGuildXp.findOne({ guildId, userId }).lean<{ xp: number; minutes?: number }>().exec();
   if (!row || !row.xp) return null;
   const ahead = await ListenerGuildXp.countDocuments({ guildId, xp: { $gt: row.xp } }).exec();
-  return { rank: ahead + 1, xp: row.xp };
+  return { rank: ahead + 1, xp: row.xp, minutes: row.minutes ?? 0 };
+}
+
+/** People with listening XP in a server (the length of its leaderboard). */
+export async function guildListenerCount(guildId: string): Promise<number> {
+  return ListenerGuildXp.countDocuments({ guildId, xp: { $gt: 0 } }).exec();
 }

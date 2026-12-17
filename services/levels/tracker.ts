@@ -6,6 +6,7 @@ import { DatabaseService } from "../database";
 import { isAutoplayTrack } from "../autoplay";
 import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
 import { announceLevelUps, type LevelUp } from "./announce";
+import { emitListeningMinute } from "./events";
 import { applyListenMinute, applyRequest, leadArtist } from "./logic";
 import { writeProfile } from "./store";
 
@@ -123,9 +124,12 @@ export class LevelTracker {
       for (const { queue, members } of sessions) {
         const track = songOf(queue);
         const artist = track ? leadArtist(track.author) : null;
+        const paid = members.filter((m) => claimed.has(m.id));
+        if (paid.length) {
+          emitListeningMinute({ guildId: queue.guild.id, channelId: queue.channel?.id ?? null, at: now, artist, userIds: paid.map((m) => m.id) });
+        }
         const ups: LevelUp[] = [];
-        for (const member of members) {
-          if (!claimed.has(member.id)) continue;
+        for (const member of paid) {
           const newSong = fresh.has(member.id);
           const award = await writeProfile({
             userId: member.id,

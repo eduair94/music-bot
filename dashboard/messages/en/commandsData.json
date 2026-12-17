@@ -44,6 +44,10 @@
       "Premium": {
         "name": "Premium",
         "description": "Patreon linking and premium configuration"
+      },
+      "Community": {
+        "name": "Community",
+        "description": "Server ranks, leaderboards, server stats and taste match"
       }
     },
     "commands": {
@@ -124,6 +128,9 @@
       "statsLeaderboard": "Who queued the most tracks in the current queue",
       "infoAbout": "About Bypass: servers, uptime, and versions",
       "infoChangelogs": "Recent updates and changes",
+      "rank": "Your listening level and place in this server as a card, or another member’s",
+      "leaderboard": "Server leaderboards (listening XP, guess-the-song points and more) and the server’s last 30 days: top songs, artists, listeners and busiest hours",
+      "match": "How alike your music taste is to another member’s, from listening in this server",
       "help": "List every command with a description",
       "ping": "Check bot latency",
       "statsUptime": "How long the bot has been online",

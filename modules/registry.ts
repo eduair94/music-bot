@@ -1,4 +1,5 @@
 import type { ModuleManifest } from "../interfaces/Module";
+import community from "./community/manifest";
 import moderation from "./moderation/manifest";
 
 /**
@@ -7,4 +8,4 @@ import moderation from "./moderation/manifest";
  * purpose: no directory scanning, so a stray folder never ships by accident
  * and the build keeps one obvious entry point.
  */
-export const MODULES: readonly ModuleManifest[] = [moderation];
+export const MODULES: readonly ModuleManifest[] = [community, moderation];
