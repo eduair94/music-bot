@@ -219,3 +219,26 @@ instance (fleet and private bots included).
    `/lastfm link` → sign in → approve on Last.fm → back on the profile page with
    "Last.fm is connected"; play a song for 2+ minutes in voice and look at the
    Last.fm profile (now playing, then the scrobble).
+
+## ListenBrainz
+
+A second scrobble target, free and open (<https://listenbrainz.org>). There is
+no app to register: each user brings their own **user token** from
+<https://listenbrainz.org/settings/> and runs `/lastfm listenbrainz link token:`.
+It needs only `LINKED_ACCOUNTS_KEY`, so `/lastfm` shows up with that key alone;
+its Last.fm subcommands then say Last.fm isn't set up yet.
+
+- The bot checks the token's shape (a UUID), then `GET /1/validate-token`
+  (`Authorization: Token …`), and stores it encrypted like the Last.fm session
+  keys: `linkedaccounts`, `provider: "listenbrainz"`, `providerUserId` = the
+  ListenBrainz user name. The token is never echoed back or logged (the
+  command's error log carries only the error message). `/lastfm listenbrainz
+  unlink` deletes it; `status` shows the link.
+- Same scrobbling rules and pipeline as Last.fm (`services/lastfm/scrobbler.ts`,
+  one scrobbler per service): `POST /1/submit-listens` with `playing_now` at the
+  start, `single`/`import` listens at the end (up to 50 per request). 401 = the
+  user reset the token: the link is marked broken and the user DMed once;
+  429/5xx/timeouts are retried once; errors land in `botevents` with
+  `scope: "listenbrainz"`.
+- Code: `services/lastfm/listenbrainz.ts` (API client), `services/lastfm/accounts.ts`
+  (storage shared with Last.fm), `services/lastfm/listenbrainzStore.ts`.

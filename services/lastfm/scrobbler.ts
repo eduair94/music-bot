@@ -1,9 +1,10 @@
-import { LASTFM_MAX_BATCH, LastfmError, type LastfmTrack, type ScrobbleEntry } from "../../shared/lastfmServer";
+import { LASTFM_MAX_BATCH, type LastfmTrack, type ScrobbleEntry } from "../../shared/lastfmServer";
 import { isLiveSong, type PlayedSong, scrobbleSong, shouldScrobble, creditedListeners } from "./logic";
 
 /**
- * Turns what plays in one voice channel into Last.fm calls for the linked
- * people listening there. One open song per key (a server); the player
+ * Turns what plays in one voice channel into scrobbling calls for the linked
+ * people listening there. One instance per service (Last.fm, ListenBrainz):
+ * the deps say how to reach it, the rules are the same. One open song per key (a server); the player
  * wiring (services/lastfm/index.ts) feeds it song starts and ends.
  *
  * - Now playing: sent to linked listeners when the song starts (not for live streams).
@@ -11,25 +12,41 @@ import { isLiveSong, type PlayedSong, scrobbleSong, shouldScrobble, creditedList
  *   person who was listening at its start and still is, if enough of it
  *   played (logic.shouldScrobble). Each person's scrobbles wait `flushDelayMs`
  *   and go out together, up to 50 per request.
- * - Failures: Last.fm or network trouble (5xx, timeout) is retried once after
- *   `retryDelayMs`; anything Last.fm refuses (4xx) is dropped and reported;
- *   a revoked session key (error 9) marks the link broken instead.
+ * - Failures: service or network trouble (5xx, timeout) is retried once after
+ *   `retryDelayMs`; anything the service refuses (4xx) is dropped and reported;
+ *   a revoked session key (Last.fm error 9, ListenBrainz 401) marks the link
+ *   broken instead. Errors say which through `retryable` / `sessionInvalid`
+ *   (LastfmError, ListenBrainzError).
  *
  * Never throws: it runs inside player events.
  */
 
 export interface ScrobblerDeps {
-  /** Session keys of the given Discord users who have Last.fm linked and scrobbling on. */
+  /** Session keys of the given Discord users who have this service linked and scrobbling on. */
   sessions(userIds: string[]): Promise<Map<string, string>>;
   nowPlaying(sessionKey: string, track: LastfmTrack): Promise<unknown>;
   scrobble(sessionKey: string, entries: ScrobbleEntry[]): Promise<{ accepted: number; ignored: number }>;
-  /** Last.fm refused this session key of the user's (error 9); it may have been replaced since. */
+  /** The service refused this session key of the user's; it may have been replaced since. */
   onSessionInvalid(userId: string, sessionKey: string): Promise<void>;
   /** A failure worth an error event: `what` = "sessions" | "nowPlaying" | "scrobble". */
   onError(error: unknown, what: string): void;
   now(): number;
   flushDelayMs: number;
   retryDelayMs: number;
+  /** Most entries per scrobble call (default: Last.fm's 50). */
+  maxBatch?: number;
+}
+
+/** What a failed call tells the scrobbler (LastfmError, ListenBrainzError). */
+interface ScrobbleFailure {
+  retryable: boolean;
+  sessionInvalid: boolean;
+}
+
+function failure(error: unknown): ScrobbleFailure | null {
+  if (!(error instanceof Error)) return null;
+  const e = error as Error & Partial<ScrobbleFailure>;
+  return typeof e.retryable === "boolean" && typeof e.sessionInvalid === "boolean" ? { retryable: e.retryable, sessionInvalid: e.sessionInvalid } : null;
 }
 
 export interface TrackStart {
@@ -157,14 +174,15 @@ export class Scrobbler {
     const pending = this.pending.get(userId);
     if (!pending) return;
     this.pending.delete(userId);
-    const batch = pending.entries.slice(0, LASTFM_MAX_BATCH);
-    const rest = pending.entries.slice(LASTFM_MAX_BATCH);
+    const max = this.deps.maxBatch ?? LASTFM_MAX_BATCH;
+    const batch = pending.entries.slice(0, max);
+    const rest = pending.entries.slice(max);
     for (const entry of rest) this.queue(userId, pending.sessionKey, entry);
 
     try {
       await this.deps.scrobble(pending.sessionKey, batch);
     } catch (error) {
-      if (error instanceof LastfmError && error.retryable && pending.attempt === 0) {
+      if (failure(error)?.retryable && pending.attempt === 0) {
         const retry: Pending = { sessionKey: pending.sessionKey, entries: batch, attempt: 1, timer: null };
         // Songs that ended meanwhile join the retry.
         const later = this.pending.get(userId);
@@ -181,12 +199,13 @@ export class Scrobbler {
   }
 
   private async failed(userId: string, sessionKey: string, error: unknown, what: string): Promise<void> {
-    if (error instanceof LastfmError && error.sessionInvalid) {
+    const known = failure(error);
+    if (known?.sessionInvalid) {
       await this.deps.onSessionInvalid(userId, sessionKey).catch((e) => this.deps.onError(e, "sessions"));
       return;
     }
     // A missed "now playing" is gone in a few minutes anyway: only a refusal is worth reporting.
-    if (what === "nowPlaying" && error instanceof LastfmError && error.retryable) return;
+    if (what === "nowPlaying" && known?.retryable) return;
     this.deps.onError(error, what);
   }
 }

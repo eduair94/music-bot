@@ -227,7 +227,11 @@
   "skip": {
     "description": "Skip the currently playing song",
     "errorNotQueue": "There is nothing playing that I could skip for you.",
-    "result": "<@{author}> ⏭ skipped the song"
+    "result": "<@{author}> ⏭ skipped the song",
+    "optionForce": "DJs and admins: skip now with no vote, even a song on loop",
+    "forceNeedsDj": "Only DJs and server admins can force a skip. Use /skip without force to vote.",
+    "forced": "<@{author}> ⏭ force-skipped the song",
+    "loopOff": "The song was on loop, so loop is off now."
   },
   "skipto": {
     "description": "Skip to the selected queue number",
@@ -1427,7 +1431,8 @@
     "inviteButton": "Add to your server",
     "trackFailed": "Couldn't play **{title}**, skipping it. Try another link or search.",
     "guessRunning": "A guess-the-song game is running here. The player comes back when it ends.",
-    "followButton": "Follow artist"
+    "followButton": "Follow artist",
+    "pinnedIn": "The live player is pinned in {channel}. This private copy's buttons work too."
   },
   "queueView": {
     "title": "Queue",
@@ -1928,7 +1933,9 @@
       "embedColor": "Embed Color",
       "footer": "Use /settings <option> to change settings",
       "tips": "Tips",
-      "levelUps": "Level-ups"
+      "levelUps": "Level-ups",
+      "crossfade": "Crossfade",
+      "playerChannel": "Player channel"
     },
     "djrole": {
       "description": "Set the DJ role for music control",
@@ -2069,6 +2076,24 @@
       "enabled": "{command} is back on.",
       "disabledAll": "Turned off {count} commands for members without Manage Server. /settings and /help stay on. Undo with {settings}.",
       "enabledAll": "Turned {count} commands back on."
+    },
+    "crossfade": {
+      "description": "Fade songs in and out so one melts into the next (0 = off)",
+      "optionSeconds": "Seconds of fade at the start and end of each song (0-12, 0 = off)",
+      "seconds": "{value} s",
+      "hint": "Each song fades in over its first seconds and out over its last ones. Set it with the seconds option; 0 turns it off.",
+      "set": "Crossfade set to **{value} s**: from the next song, songs fade in and out.",
+      "off": "Crossfade is **off**: songs start and end at full volume."
+    },
+    "player": {
+      "description": "Pin the player with its buttons to one channel, updated for every song",
+      "optionChannel": "The channel the player lives in",
+      "optionOff": "Unpin: the player follows the channel the music was started from",
+      "followsSession": "follows the channel the music was started from",
+      "hint": "Pick a channel with the channel option to pin the player there, or use off to unpin it.",
+      "pinned": "The player now lives in {channel}: it is posted there for every session and updated in place for each song.",
+      "unpinned": "The player is unpinned: it follows the channel the music was started from.",
+      "cannotPost": "I can't post in {channel}. Give me View Channel and Send Messages there, then try again."
     }
   },
   "stats": {
@@ -2470,7 +2495,7 @@
     "howTo": "Connect accounts on the dashboard, then use /library play to play your own playlists and liked songs."
   },
   "lastfm": {
-    "description": "Scrobble the songs you hear with Bypass to your Last.fm",
+    "description": "Scrobble the songs you hear with Bypass to Last.fm or ListenBrainz",
     "link": {
       "description": "Link your Last.fm account on the Bypass website"
     },
@@ -2498,7 +2523,32 @@
     "scrobblingOn": "Scrobbling is **on** for **{name}**.",
     "scrobblingOff": "Scrobbling is **paused** for **{name}**. Your account stays linked; turn it back on any time.",
     "brokenNotice": "Last.fm stopped accepting Bypass for your account, so your songs aren't being scrobbled. Use /lastfm link to link it again.",
-    "error": "Couldn't reach your Last.fm link right now. Please try again in a moment."
+    "error": "Couldn't reach your Last.fm link right now. Please try again in a moment.",
+    "notSetUp": "Last.fm scrobbling isn't set up on this bot yet. ListenBrainz works now: link it with {command}.",
+    "listenbrainz": {
+      "description": "Scrobble to ListenBrainz with your user token",
+      "link": {
+        "description": "Link ListenBrainz with the user token from your ListenBrainz settings"
+      },
+      "unlink": {
+        "description": "Unlink ListenBrainz and forget your token"
+      },
+      "status": {
+        "description": "See which ListenBrainz account is linked"
+      },
+      "tokenOption": "Your user token from listenbrainz.org/settings (only Bypass sees it)",
+      "tokenButton": "ListenBrainz settings",
+      "badToken": "That doesn't look like a ListenBrainz user token. Copy the token shown on your ListenBrainz settings page (36 characters).",
+      "invalidToken": "ListenBrainz didn't accept that token. Copy it again from your ListenBrainz settings page; if you reset it, use the new one.",
+      "linked": "Linked to **[{name}]({url})**. The songs you hear with Bypass now go to your ListenBrainz.",
+      "notLinked": "Your ListenBrainz account isn't linked. Use {command} with the user token from your ListenBrainz settings.",
+      "unlinked": "Unlinked **{name}**. Bypass deleted your token and stopped sending your listens. You can also reset the token on ListenBrainz.",
+      "statusOn": "Linked to **[{name}]({url})** · sending your listens",
+      "statusBroken": "ListenBrainz stopped accepting the token for **{name}** (it was reset). Link again with {command} and the new token.",
+      "rules": "While you're in the voice channel with Bypass and not deafened, the song shows as playing now on ListenBrainz and is submitted once half of it, or 4 minutes, has played. Songs under 30 seconds and live streams are never submitted.",
+      "brokenNotice": "ListenBrainz stopped accepting your token (it was reset), so your listens aren't being sent. Use /lastfm listenbrainz link with your new token.",
+      "error": "Couldn't reach ListenBrainz or your link right now. Please try again in a moment."
+    }
   },
   "follow": {
     "description": "Listen along: Bypass plays what you play on Spotify, in your voice channel",
@@ -4347,5 +4397,61 @@
         "unit": "{value} points"
       }
     }
+  },
+  "dj": {
+    "description": "DJ-only mode, DJ roles and DJs: who controls the music",
+    "status": {
+      "description": "See whether DJ-only mode is on and who the DJs are"
+    },
+    "mode": {
+      "description": "Turn DJ-only mode on or off for skip, stop, queue edits, volume and effects",
+      "optionEnabled": "On: only DJs control the music. Off: everyone does"
+    },
+    "give": {
+      "description": "Make a member a DJ",
+      "optionMember": "The member who becomes a DJ"
+    },
+    "take": {
+      "description": "Stop a member being a DJ (their DJ roles still count)",
+      "optionMember": "The member who stops being a DJ"
+    },
+    "role": {
+      "description": "Add or remove a DJ role, or list the DJ roles",
+      "optionAdd": "A role whose members become DJs",
+      "optionRemove": "A DJ role to remove"
+    },
+    "state": {
+      "on": "on: only DJs control the music",
+      "off": "off: everyone controls the music",
+      "mixed": "custom: some controls are DJ-only (set on the dashboard)"
+    },
+    "statusTitle": "DJs on this server",
+    "modeLabel": "DJ-only mode",
+    "rolesLabel": "DJ roles",
+    "usersLabel": "DJs",
+    "none": "none",
+    "more": "and {count} more",
+    "adminsAlways": "Server admins always count as DJs.",
+    "alsoAllowed": "Without being a DJ, members can still: {ways}.",
+    "wayRequester": "skip or remove the songs they added",
+    "wayAlone": "control the music when they are alone with Bypass",
+    "wayVote": "vote to skip ({percentage}% of listeners)",
+    "youAreDj": "You can control the music here.",
+    "youAreNotDj": "You are not a DJ here.",
+    "howTo": "Server admins: {mode} turns DJ-only mode on or off, {give} makes someone a DJ.",
+    "modeOn": "DJ-only mode is **on**: skip, stop, queue edits, volume, seek, loop, shuffle and effects need a DJ now. Adding songs stays open.",
+    "modeOff": "DJ-only mode is **off**: everyone can control the music.",
+    "noDjsYet": "Nobody is a DJ yet. Use {give} or {role}; server admins count as DJs meanwhile.",
+    "given": "{user} is now a DJ.",
+    "taken": "{user} is no longer a DJ by name.",
+    "roleAdded": "{role} is now a DJ role.",
+    "roleRemoved": "{role} is no longer a DJ role.",
+    "already": "Nothing to change: that is already the case.",
+    "notDj": "Nothing to change: they are not a DJ.",
+    "full": "This server has reached the most DJs or DJ roles Bypass can keep. Remove one first.",
+    "notBots": "Bots can't be DJs.",
+    "saveFailed": "Couldn't save that change. Please try again in a moment.",
+    "logModeOn": "turned DJ-only mode on",
+    "logModeOff": "turned DJ-only mode off"
   }
 }

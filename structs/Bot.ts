@@ -285,6 +285,9 @@ export class Bot {
       const playerService = DiscordPlayerService.getInstance();
       await playerService.initialize(this.client);
       console.log("✅ Discord Player service initialized");
+      // Before any queue exists: the hook is copied into each queue when it is created.
+      const { installCrossfade } = await import("../services/crossfade");
+      installCrossfade();
 
       const { PlayerPanelService } = await import("../services/playerPanel");
       PlayerPanelService.getInstance().attach();

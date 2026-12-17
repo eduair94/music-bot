@@ -7,6 +7,7 @@ import {
   SlashCommandBuilder,
 } from "discord.js";
 import { countryChoices } from "../services/charts";
+import { MAX_CROSSFADE_SECONDS } from "../services/crossfade/logic";
 import { GuildSettingsService } from "../services/guildSettings";
 import { MAX_QUEUE_SIZE_SETTING } from "../shared/queueLimits";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
@@ -17,10 +18,12 @@ import {
   handleModules,
   handleBehavior,
   handleBlacklist,
+  handleCrossfade,
   handleDJRole,
   handleEmbedColor,
   handleLanguage,
   handleLogChannel,
+  handlePlayerChannel,
   handleQueue,
   handleReset,
   handleStats,
@@ -76,9 +79,21 @@ export default {
           described(opt.setName("leavetimeout"), "settings.behavior.optionLeaveTimeout").setMinValue(30).setMaxValue(3600)
         )
     )
+    .addSubcommand((sub) =>
+      described(sub.setName("crossfade"), "settings.crossfade.description").addIntegerOption((opt) =>
+        described(opt.setName("seconds"), "settings.crossfade.optionSeconds").setMinValue(0).setMaxValue(MAX_CROSSFADE_SECONDS)
+      )
+    )
     .addSubcommand((sub) => described(sub.setName("voicechannels"), "settings.voicechannels.description"))
     .addSubcommand((sub) => described(sub.setName("textchannels"), "settings.textchannels.description"))
     .addSubcommand((sub) => described(sub.setName("logchannel"), "settings.logchannel.description"))
+    .addSubcommand((sub) =>
+      described(sub.setName("player"), "settings.player.description")
+        .addChannelOption((opt) =>
+          described(opt.setName("channel"), "settings.player.optionChannel").addChannelTypes(ChannelType.GuildText, ChannelType.GuildAnnouncement)
+        )
+        .addBooleanOption((opt) => described(opt.setName("off"), "settings.player.optionOff"))
+    )
     .addSubcommand((sub) =>
       described(sub.setName("blacklist"), "settings.blacklist.description")
         .addUserOption((opt) => described(opt.setName("add"), "settings.blacklist.optionAdd"))
@@ -156,9 +171,11 @@ export default {
       volume: handleVolume,
       queue: handleQueue,
       behavior: handleBehavior,
+      crossfade: handleCrossfade,
       voicechannels: handleVoiceChannels,
       textchannels: handleTextChannels,
       logchannel: handleLogChannel,
+      player: handlePlayerChannel,
       blacklist: handleBlacklist,
       language: handleLanguage,
       embedcolor: handleEmbedColor,

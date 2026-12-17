@@ -96,7 +96,7 @@ This document tracks all expected commands from the Jockie Music API compared ag
 |--------|---------|-------------|-------|
 | [x] | `next` | Go to next track | Implemented |
 | [x] | `previous` | Go to previous track | Implemented |
-| [x] | `skip` | Skip current track | Implemented |
+| [x] | `skip` | Skip current track | Implemented. Members the "skip" rule keeps out vote instead (same ballot as `voteskip`); `force:` = DJs/admins only, no vote, turns a song loop off (services/voteSkip.ts) |
 | [x] | `skipto` | Skip to specific track | Implemented (also `jump`) |
 | [x] | `voteskip` | Vote to skip | Implemented |
 | [x] | `party vote` | The voice channel votes the next song: up to 4 on the ballot (next in queue, related songs, nominations with `song:`), one changeable vote per listener, winner moved/added to play next 20 s before the song ends | Implemented (party.ts, services/partyVote.ts) — also the 🗳️ Vote next button on the player card |
@@ -274,6 +274,8 @@ Both are hidden until configured (see `docs/connected-accounts.md` and `.env.exa
 |--------|---------|-------------|-------|
 | [x] | `lastfm link` / `unlink` | Link or unlink Last.fm (web auth on the site) | Needs `LASTFM_API_KEY`, `LASTFM_API_SECRET`, `LINKED_ACCOUNTS_KEY` |
 | [x] | `lastfm status` / `scrobbling` | Show the link; pause or resume scrobbling | Scrobbles linked, undeafened listeners: half the song or 4 min, never under 30 s or live |
+| [x] | `lastfm listenbrainz link <token>` | Link ListenBrainz with the user token from listenbrainz.org/settings | Needs only `LINKED_ACCOUNTS_KEY`; the token is checked with ListenBrainz and stored encrypted |
+| [x] | `lastfm listenbrainz unlink` / `status` | Forget the token; show the linked account | Same rules as Last.fm; a reset token marks the link broken and DMs the user once |
 | [x] | `follow start` | Listen along: play what you play on Spotify, in your voice channel | Needs an instance in `PRESENCE_INTENT_INSTANCES` in the server; the primary hands it over |
 | [x] | `follow stop` | Stop listening along | Also ends on leaving voice, 2 min with Spotify paused, or anyone queuing music |
 
@@ -293,6 +295,8 @@ Both are hidden until configured (see `docs/connected-accounts.md` and `.env.exa
 |--------|---------|-------------|-------|
 | [x] | `settings` | View all settings | Implemented |
 | [x] | `settings reset` | Reset all settings | Implemented (setsettings.ts reset) |
+| [x] | `settings crossfade seconds:` | Each song fades in over its first and out over its last N seconds (0-12, 0 = off) | services/crossfade: PCM gain stage after discord-player's DSP (`onAfterCreateStream`), position from the player's seeker; short songs fade over at most a quarter; a song that runs past its stated length goes back to full volume after 1 s |
+| [x] | `settings player channel: off:` | Pin the player panel to one channel, edited in place for every song | `/nowplaying` elsewhere answers with a private copy; `off` = follow the session's channel again (services/panelPlacement.ts) |
 | [x] | `settings weeklycharts` | Post a country's Top 50 in a channel every Monday | Manage Server + `settings` rule; `channel`, `country` (default: server language), `off`. Post has Play the Top 50, Start a /guess round, Full chart; deletes itself before the next one. First post: the next Monday 16:00 UTC slot. Removed when the channel is deleted, after 2 weeks in a row without access, or by `settings reset` |
 
 Feedback: when the music ends (queue finished or stopped) after at least 30 s of music, the ended player card asks "How did it sound?" 👍/👎 (once a week per server). Servers that joined 2-4 days ago and played a song get one "Quick question" card in the channel the welcome card uses (👍, 👎, Suggest something), unless they turned off announcements or tips; it deletes itself after a week. The two questions never land in a server on the same day, and each member gives one rating per card. Answers land with `/feedback`'s in the staff feedback channel and /admin → Feedback.
@@ -379,6 +383,10 @@ Feedback: when the music ends (queue finished or stopped) after at least 30 s of
 | [x] | `permissions allow all` | Allow all permissions | Implemented (permissions.ts subcommand) |
 | [x] | `permissions deny all` | Deny all permissions | Implemented (permissions.ts subcommand) |
 | [x] | `permissions reset` | Reset permissions | Implemented (permissions.ts subcommand) |
+| [x] | `dj status` | DJ-only mode on/off, DJ roles, DJs by name, whether you are one | Everyone (dj.ts, shared/djMode.ts) |
+| [x] | `dj mode enabled:` | DJ-only mode: skip, stop, queue edits, volume, seek, loop, shuffle, effects need a DJ | `settings` rule. Same rules as the dashboard's permission editor; admins always pass, requester/alone/vote-skip exemptions as configured |
+| [x] | `dj give` / `dj take` | Make a member a DJ by name (allow list of every DJ control) or stop it | `settings` rule |
+| [x] | `dj role add: remove:` | Add/remove DJ roles; no option lists them | `settings` rule; removing the legacy `settings djrole` role clears it too |
 
 ---
 

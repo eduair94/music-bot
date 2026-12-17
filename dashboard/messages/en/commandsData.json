@@ -76,7 +76,7 @@
       "queue": "View the current queue with pagination",
       "infoQueue": "Queue length, total duration, and contributors",
       "infoNextup": "Preview the next five tracks in the queue",
-      "skip": "Skip the current song",
+      "skip": "Skip the current song; without permission it counts as a vote. DJs can force it past a vote or a loop",
       "jump": "Jump to a position in the queue",
       "voteskip": "Start a vote to skip the current track",
       "partyVote": "Let your voice channel vote the next song, or add a song to the vote",
@@ -294,7 +294,17 @@
       "ecoListings": "Your market listings and recent sales",
       "ecoSeason": "This month's season: your tier, your points and the rewards at the end",
       "ecoDeposit": "Move coins into your vault, where nobody can rob them",
-      "ecoWithdraw": "Take coins out of your vault"
+      "ecoWithdraw": "Take coins out of your vault",
+      "djStatus": "See whether DJ-only mode is on, who the DJs are and whether you are one",
+      "djMode": "DJ-only mode: only DJs skip, stop, edit the queue, or change volume and effects. Server admins always count as DJs",
+      "djGive": "Make a member a DJ",
+      "djTake": "Stop a member being a DJ",
+      "djRole": "Add or remove DJ roles, or list them",
+      "settingsCrossfade": "Fade songs in and out so one melts into the next, 1 to 12 seconds",
+      "settingsPlayer": "Pin the player with its buttons to one channel, updated for every song",
+      "listenbrainzLink": "Send the songs you hear with Bypass to your ListenBrainz, with your user token",
+      "listenbrainzUnlink": "Stop sending your listens to ListenBrainz and forget your token",
+      "listenbrainzStatus": "See which ListenBrainz account your listens go to"
     },
     "args": {
       "songOrUrl": "song or URL",
@@ -784,8 +794,8 @@
       "description": "Skip the song Bypass is playing with /skip. Who may skip, how requesters can skip their own songs, and when to use /voteskip instead.",
       "summary": "Skip the song playing now.",
       "intro": {
-        "0": "`/skip` ends the song playing now and starts the next one in the queue. It has no options. To go several songs ahead at once, use `/jump` with a position from `/queue`.",
-        "1": "Skipping follows the server’s Skip rule, which lets everyone skip by default. When an admin limits skipping to DJs, members can usually still skip songs they added themselves, and everyone else can start a vote with `/voteskip`. The skip button on the player (`/nowplaying`) follows the same rules. The reply names who skipped."
+        "0": "`/skip` ends the song playing now and starts the next one in the queue. To go several songs ahead at once, use `/jump` with a position from `/queue`. DJs and server admins can add `force:True` to skip at once with no vote, even a song on loop: its loop is turned off.",
+        "1": "Skipping follows the server’s Skip rule, which lets everyone skip by default. When an admin limits skipping to DJs (`/dj mode`), members can usually still skip songs they added themselves, and for everyone else `/skip` counts as a vote, the same as `/voteskip`. The skip button on the player (`/nowplaying`) follows the same rules. The reply names who skipped."
       },
       "examples": {
         "0": "The next song in the queue starts, and the reply names who skipped.",

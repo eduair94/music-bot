@@ -1,4 +1,5 @@
 import { MessageFlags } from "discord.js";
+import { crossfadeSeconds } from "../../services/crossfade/logic";
 import { logSettingChange } from "../../utils/actionLog";
 import { i18n } from "../../utils/i18n";
 import { SettingsHandlerContext } from "./types";
@@ -144,6 +145,30 @@ export async function handleBehavior({ interaction, guildId, settings, settingsS
   await settingsService.updateSettings(guildId, updates);
   return interaction.reply({
     content: messages.join("\n"),
+    flags: MessageFlags.Ephemeral,
+  });
+}
+
+/** /settings crossfade: seconds each song fades in and out (0 = off); no option shows the setting. */
+export async function handleCrossfade({ interaction, guildId, settings, settingsService }: SettingsHandlerContext) {
+  const seconds = interaction.options.getInteger("seconds");
+  const current = crossfadeSeconds(settings.crossfadeSeconds);
+  const describe = (value: number) => (value > 0 ? i18n.__mf("settings.crossfade.seconds", { value }) : i18n.__("settings.off"));
+
+  if (seconds === null) {
+    return interaction.reply({
+      content: `**${label("crossfade")}:** ${describe(current)}\n-# ${i18n.__("settings.crossfade.hint")}`,
+      flags: MessageFlags.Ephemeral,
+    });
+  }
+
+  const next = crossfadeSeconds(seconds);
+  await settingsService.updateSettings(guildId, { crossfadeSeconds: next });
+  if (interaction.guild) {
+    await logSettingChange(interaction.guild, interaction.user, label("crossfade"), describe(current), describe(next));
+  }
+  return interaction.reply({
+    content: next > 0 ? `🎚️ ${i18n.__mf("settings.crossfade.set", { value: next })}` : `🎚️ ${i18n.__("settings.crossfade.off")}`,
     flags: MessageFlags.Ephemeral,
   });
 }

@@ -165,6 +165,10 @@ export interface IGuildSettings {
   tips?: boolean;
   /** Level-up posts in the music channel (services/levels; unset = on). */
   levelUps?: boolean;
+  /** Text channel the player panel lives in, edited in place (/settings player); unset = the channel the music was started from. */
+  playerChannelId?: string | null;
+  /** Seconds each song fades in and out (services/crossfade; 0 or unset = off, at most 12). */
+  crossfadeSeconds?: number;
   /** Leave when voice channel is empty */
   autoLeaveEmpty: boolean;
   /** Seconds before leaving empty channel */
@@ -858,7 +862,7 @@ export type BotEventKind = "command" | "track" | "guild" | "error" | "game" | "f
 export type TrackEventType = "start" | "resume" | "finish" | "skip" | "error" | "stop";
 export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed";
 /** "lastfm": a scrobble or now-playing call Last.fm refused (services/lastfm). */
-export type ErrorScope = "command" | "player" | "process" | "lastfm";
+export type ErrorScope = "command" | "player" | "process" | "lastfm" | "listenbrainz";
 
 export interface CommandBotEvent {
   kind: "command";

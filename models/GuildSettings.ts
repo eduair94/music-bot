@@ -94,6 +94,18 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
       type: Boolean,
       default: true
     },
+    // Pinned player channel: the panel lives there, edited in place (/settings player); null = follow the session
+    playerChannelId: {
+      type: String,
+      default: null
+    },
+    // Fade in/out between songs, in seconds (services/crossfade); 0 = off
+    crossfadeSeconds: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 12
+    },
     autoLeaveEmpty: { 
       type: Boolean, 
       default: true 
