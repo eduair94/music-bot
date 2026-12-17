@@ -3115,7 +3115,7 @@
     "timeout": {
       "description": "Zet een lid even in time-out: die kan een tijdje niet praten, reageren of het spraakkanaal joinen",
       "optionUser": "Wie er in time-out gaat",
-      "optionDuration": "Hoe lang, bijv. 10m, 2h of 1d (maximaal 28 dagen)",
+      "optionDuration": "Duur, bijv. 10m, 2h of 1d (maximaal 28 dagen)",
       "optionReason": "Waarom (wordt getoond in het moderatielog en het auditlog)"
     },
     "warn": {
@@ -3397,7 +3397,7 @@
     "listDescription": "Toon de giveaways die op deze server lopen",
     "option": {
       "prize": "Wat de winnaars krijgen",
-      "duration": "Hoe lang het duurt: 30m, 2h, 1d, 1d12h (1 minuut tot 30 dagen)",
+      "duration": "Duur: 30m, 2h, 1d, 1d12h (1 minuut tot 30 dagen)",
       "winners": "Hoeveel winnaars er getrokken worden (standaard 1)",
       "channel": "Waar het geplaatst wordt (standaard: dit kanaal)",
       "requiredRole": "Alleen leden met deze rol mogen meedoen",
@@ -3640,8 +3640,8 @@
     }
   },
   "invites": {
-    "description": "Bekijk hoe vaak de uitnodigingslinks van leden zijn gebruikt",
-    "viewDescription": "Hoe vaak de uitnodigingen van een lid zijn gebruikt, en hun uitnodigingscodes",
+    "description": "Bekijk het gebruik van de uitnodigingslinks van leden",
+    "viewDescription": "Gebruik van de uitnodigingen van een lid, en hun uitnodigingscodes",
     "topDescription": "De leden wiens uitnodigingen het vaakst zijn gebruikt op deze server",
     "trackingDescription": "Zet uitnodigingen bijhouden aan of uit (Server beheren)",
     "resetDescription": "Reset de uitnodigingstellingen van één lid of van iedereen (Server beheren)",
@@ -4009,7 +4009,7 @@
       "depositAmount": "Hoeveel munten (standaard: zoveel als er past)",
       "withdrawAmount": "Hoeveel munten (standaard: alles)",
       "recipe": "Wat wil je maken (laat leeg voor het receptenboek)",
-      "craftAmount": "Hoe vaak (standaard: 1)",
+      "craftAmount": "Aantal keer (standaard: 1)",
       "bet": "Munten om in te zetten",
       "opponent": "Wie wil je uitdagen",
       "stake": "Munten die elke speler inlegt",

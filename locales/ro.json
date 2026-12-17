@@ -3487,7 +3487,7 @@
       "panelTitle": "Titlul panoului",
       "panelMessage": "Textul panoului",
       "reasonAction": "Adaugă sau elimină",
-      "reasonLabel": "Numele motivului, așa cum îl văd membrii",
+      "reasonLabel": "Numele motivului, afișat membrilor",
       "reasonDescription": "O linie scurtă sub el în meniu"
     },
     "mode": {
@@ -3938,7 +3938,7 @@
       },
       "promptOption": "Descrie imaginea",
       "songPromptOption": "Despre ce este melodia: o poveste, o stare, un moment",
-      "genreOption": "Gen, cum ar fi indie pop sau reggaeton",
+      "genreOption": "Gen, de exemplu indie pop sau reggaeton",
       "styleOption": "Stil artistic",
       "sizeOption": "Forma imaginii (implicit: pătrat)",
       "styles": {

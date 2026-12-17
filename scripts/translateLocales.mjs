@@ -131,6 +131,7 @@ Rules:
 - Translate naturally for Discord users, short and friendly, like a native app. Use the informal "you" where the language allows it.
 - Keep EXACTLY unchanged: placeholders in braces such as {title}, {count}, {{name}}; Discord command mentions like </play:{playId}>; slash command names like /play, /help, /settings, /247 (never translate the command word); markdown (**bold**, \`code\`, -# ); emoji; URLs; brand names (Bypass, Discord, YouTube, Spotify, SoundCloud, Apple Music, Deezer, Patreon, top.gg, Founder).
 - Keep line breaks (\\n) where they are.
+- Discord's App Directory runs an ENGLISH bad-word filter over every translated command name and description. Avoid native words that spell an English slur or vulgarity, even when harmless in your language (Dutch "hoe", Romanian "cum", Swedish "slut"/"pinga", Spanish/Portuguese "negra"/"negro"): rephrase around them (tests/unit/commandLanguage.test.ts enforces it).
 - Return one translation for every input key, with the same key.`;
 
 async function translateChunk(locale, entries) {
