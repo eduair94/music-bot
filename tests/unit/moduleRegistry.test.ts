@@ -31,5 +31,7 @@ describe("feature module registry", () => {
       const { default: definition } = await manifest.load();
       for (const command of definition.commands) expect(command.data.name).toBeTruthy();
     }
-  });
+    // Loads each module for real: mongoose plus the module graph took 6.2 s cold for the economy
+    // module alone on a loaded dev PC (5 s default timeout), like commandLanguage/modelWarnings.
+  }, 60_000);
 });
