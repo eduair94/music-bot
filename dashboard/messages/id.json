@@ -525,11 +525,11 @@
       "spotErrorBody": "Bot selalu berubah. Jika ada yang salah atau sudah usang di sini, kirimkan di server dukungan beserta tautannya dan kami akan memperbaiki halamannya.",
       "report": "Laporkan di server dukungan"
     },
-    "summary": "Bot musik Discord gratis: perintah slash, tombol pemutaran, lirik, autoplay dan radio, {freeBots} bot per server, dasbor web, dan {languages} bahasa.",
+    "summary": "Bot musik Discord gratis: perintah slash, tombol pemutaran, lirik, autoplay dan radio, {freeBots} bot per server, dasbor web, dan {languages} bahasa, plus modul opsional seperti moderasi, ekonomi, tiket, dan giveaway.",
     "needs": {
       "play": {
         "need": "Ketik nama lagu atau tempel tautan dan dengarkan di kanal suara kamu",
-        "bypass": "/play menerima nama atau tautan YouTube, Spotify, SoundCloud, Apple Music, atau Deezer, lalu bergabung ke kanalmu."
+        "bypass": "/play menerima nama atau tautan dari YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, atau Mixcloud, atau tautan audio atau radio langsung, lalu bergabung ke kanal Anda."
       },
       "buttons": {
         "need": "Kontrol pemutaran tanpa mengetik",
@@ -558,6 +558,10 @@
       "allDay": {
         "need": "Tetap di kanal sepanjang hari",
         "bypass": "/247 dengan tingkat Founder (USD {price} per bulan), boost server dukungan, atau selama 12 jam setelah vote."
+      },
+      "modules": {
+        "need": "Moderasi, tiket, dan lainnya dalam satu bot",
+        "bypass": "Modul opsional menambahkan moderasi, ekonomi, peringkat server, tiket, giveaway, starboard, hitungan undangan, ruang suara sementara, karakter AI, dan permainan musik. Admin dapat mematikan masing-masing lewat /settings modules."
       }
     },
     "commonFaq": {
@@ -567,7 +571,7 @@
       },
       "permissions": {
         "q": "Izin apa yang diminta?",
-        "a": "Sepuluh, dan tanpa izin Administrator atau moderasi: membaca dan mengirim pesan di tempat digunakan, serta terhubung dan berbicara di kanal suara. Halaman instalasi menjelaskan setiap izin."
+        "a": "Sepuluh, dan tanpa izin Administrator atau moderasi: membaca dan mengirim pesan di tempat bot digunakan, serta terhubung dan berbicara di kanal suara. Halaman pemasangan menjelaskan setiap izin. Jika Anda memakai modul yang membutuhkan lebih, seperti /ban atau tiket, Bypass akan memberi tahu izin mana yang perlu diberikan."
       },
       "size": {
         "q": "Seberapa besar Bypass?",
@@ -646,16 +650,16 @@
         "description": "Hydra menghapus fitur musiknya pada Februari 2023. Bypass adalah bot musik Discord gratis dengan slash command, tombol, lirik, radio, dan dasbor web.",
         "h1": "Hydra berhenti memutar musik. Bypass masih memutarnya.",
         "status": "Tidak ada musik sejak Februari 2023",
-        "lede": "Hydra tetap berjalan sebagai bot server tetapi menghapus semua fitur musiknya pada 2023. Jika kamu masih ingin musik di kanal suara, tambahkan Bypass di samping Hydra: keduanya tidak tumpang tindih.",
+        "lede": "Hydra tetap berjalan sebagai bot server, tetapi menghapus semua fitur musik pada 2023. Jika Anda masih ingin musik di kanal suara, tambahkan Bypass di sampingnya untuk musiknya.",
         "facts": {
           "0": "Hydra menghapus semua fitur musik pada 7 Februari 2023, setelah surat dari tim hukum YouTube.",
           "1": "Paket premiumnya kini mencakup level, pesan selamat datang, role reaksi, dan pembuat pesan."
         },
-        "otherwise": "Pertahankan Hydra untuk fungsinya saat ini. Bypass hanya menangani musik, jadi keduanya bisa berada di server yang sama tanpa saling mengganggu.",
+        "otherwise": "Tetap gunakan Hydra untuk fungsinya saat ini. Bypass mengutamakan musik; modul lainnya, seperti peringkat server, dapat dimatikan satu per satu, sehingga keduanya bisa berjalan di server yang sama tanpa melakukan pekerjaan yang sama dua kali.",
         "faq": {
           "0": {
             "q": "Bisakah aku memakai Bypass dan Hydra di server yang sama?",
-            "a": "Bisa. Hydra tidak lagi memutar musik dan Bypass tidak melakukan hal lain, jadi perintah mereka tidak akan bentrok."
+            "a": "Ya. Hydra tidak lagi memutar musik. Jika keduanya melakukan hal yang sama, seperti peringkat, matikan modul Bypass tersebut lewat /settings modules."
           }
         }
       },
@@ -664,14 +668,14 @@
         "description": "Jockie Music vs Bypass: bot gratis per server, 24/7, dasbor web, dan sumber, dengan setiap klaim tertaut ke sumbernya. Temukan bot musik Discord yang cocok untuk servermu.",
         "h1": "Alternatif Jockie Music: bagaimana Bypass dibandingkan",
         "status": "Aktif, salah satu bot musik terbesar",
-        "lede": "Jockie Music aktif dan sangat besar. Kamu mungkin tetap menginginkan pilihan kedua, misalnya pemutar web yang bisa dipakai dari peramban atau cara berbeda untuk membuka 24/7. Berikut fakta tentang keduanya, beserta sumbernya.",
+        "lede": "Jockie Music aktif dan sangat besar. Anda mungkin tetap ingin opsi kedua, misalnya pemutar web yang bisa dipakai dari browser, cara lain untuk membuka 24/7, atau moderasi, tiket, dan permainan dalam satu bot. Berikut fakta tentang keduanya, dengan sumbernya.",
         "facts": {
           "0": "Empat bot Jockie gratis bekerja sebagai satu: mereka merespons prefiks yang sama, dan saat satu sedang dipakai, bot berikutnya bergabung.",
           "1": "Premiumnya bekerja melalui boost Patreon. Paket USD 5 per bulan memberi 5 boost; 5 boost di sebuah server membuka 24/7.",
           "2": "FAQ-nya mencantumkan Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, tautan audio langsung, dan lebih dari 20.000 stasiun radio.",
           "3": "App Directory Discord mencantumkannya di sekitar 10,4 juta server."
         },
-        "otherwise": "Jockie Music memiliki rekam jejak yang jauh lebih panjang dan lebih banyak sumber, termasuk Tidal, Bandcamp, Twitch, dan ribuan stasiun radio. Jika itu penting bagimu, Jockie mungkin lebih cocok. Bypass mengandalkan dasbor webnya, dan membuka 24/7 dengan vote, boost server dukungan, atau paket Founder seharga USD {price}.",
+        "otherwise": "Jockie Music memiliki rekam jejak yang jauh lebih panjang, dan daftar sumber di FAQ-nya mencakup yang tidak diputar Bypass, seperti Newgrounds dan mix Tidal. Jika itu penting bagi Anda, Jockie Music mungkin lebih cocok. Bypass mengandalkan dasbor web dan modul opsionalnya, serta membuka 24/7 dengan voting, boost server pendukung, atau tingkat Founder seharga USD {price}.",
         "faq": {
           "0": {
             "q": "Bisakah aku menjalankan Bypass bersama Jockie Music?",
@@ -788,7 +792,7 @@
         },
         "Music": {
           "name": "Musik",
-          "description": "Mulai pemutaran dari YouTube, Spotify, SoundCloud, atau file"
+          "description": "Mulai pemutaran dari YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radio, atau file"
         },
         "Playlists": {
           "name": "Playlist",
@@ -818,20 +822,36 @@
           "name": "Pengaturan",
           "description": "Konfigurasi server untuk admin"
         },
+        "Moderation": {
+          "name": "Moderasi",
+          "description": "Ban, kick, timeout, dan peringatan dengan kasus bernomor, log moderasi, dan penguncian raid"
+        },
         "Premium": {
           "name": "Premium",
           "description": "Tautan Patreon dan konfigurasi premium"
+        },
+        "Community": {
+          "name": "Komunitas",
+          "description": "Peringkat, papan peringkat, statistik server, pencocokan selera musik, tiket, giveaway, starboard, hitungan undangan, dan ruang suara sementara"
+        },
+        "AI": {
+          "name": "AI",
+          "description": "Karakter AI untuk diajak bicara, dan ide lagu yang ditulis dengan AI"
+        },
+        "Economy": {
+          "name": "Ekonomi",
+          "description": "Koin, mengumpulkan, meracik, permainan, quest, musim, dan toko peran"
         }
       },
       "commands": {
-        "play": "Putar dari YouTube, Spotify, SoundCloud, Apple Music, atau Deezer; hasil muncul saat Anda mengetik",
+        "play": "Putar dari YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Twitch, dan lainnya; hasil muncul saat Anda mengetik",
         "playSpotify": "Cari dan putar musik dari Spotify",
         "playFile": "Putar file audio yang diunggah",
         "search": "Cari dan pilih dari beberapa hasil",
         "playnext": "Putar lagu berikutnya, atau mulai pemutaran jika tidak ada yang sedang diputar",
         "playnow": "Putar lagu sekarang juga, melewati lagu yang sedang diputar",
         "radio": "Mulai stasiun tanpa henti dari satu lagu",
-        "station": "Putar stasiun radio internet secara langsung, dicari berdasarkan nama, negara, atau genre",
+        "station": "Putar stasiun radio internet secara langsung, dicari berdasarkan nama, negara, provinsi, atau genre, atau acak",
         "podcast": "Putar episode terbaru sebuah podcast atau pilih salah satu, lalu antrekan episode berikutnya",
         "charts": "Putar Spotify Top 50 hari ini (hingga 100) atau Viral 50 dari 72 negara mana pun, atau Global",
         "aiPlaylist": "DJ AI: deskripsikan suasana atau acara, lalu dapatkan playlist yang langsung diputar",
@@ -841,7 +861,7 @@
         "queue": "Lihat antrean saat ini dengan pagination",
         "infoQueue": "Jumlah lagu dalam antrean, total durasi, dan kontributornya",
         "infoNextup": "Pratinjau lima lagu berikutnya dalam antrean",
-        "skip": "Lewati lagu yang sedang diputar",
+        "skip": "Lewati lagu yang sedang diputar; tanpa izin, ini dihitung sebagai suara. DJ dapat memaksanya melewati voting atau loop",
         "jump": "Loncat ke posisi tertentu dalam antrean",
         "voteskip": "Mulai voting untuk melewati lagu yang sedang diputar",
         "partyVote": "Biarkan voice channel-mu memilih lagu berikutnya, atau tambahkan lagu ke dalam voting",
@@ -901,6 +921,9 @@
         "statsLeaderboard": "Siapa yang paling banyak menambahkan lagu ke antrean saat ini",
         "infoAbout": "Tentang Bypass: server, waktu aktif, dan versi",
         "infoChangelogs": "Pembaruan dan perubahan terbaru",
+        "rank": "Level mendengarkan dan posisi Anda di server ini sebagai kartu, atau milik anggota lain",
+        "leaderboard": "Papan peringkat server (XP mendengarkan, poin tebak lagu, dan lainnya) serta 30 hari terakhir server: lagu, artis, pendengar, dan jam tersibuk teratas",
+        "match": "Seberapa mirip selera musik Anda dengan anggota lain, berdasarkan aktivitas mendengarkan di server ini",
         "help": "Tampilkan semua perintah beserta deskripsinya",
         "ping": "Cek latensi bot",
         "statsUptime": "Sudah berapa lama bot online",
@@ -925,6 +948,8 @@
         "settingsLanguage": "Pilih bahasa bot untuk server ini",
         "settingsEmbedcolor": "Warna aksen khusus untuk embed bot",
         "settingsWeeklycharts": "Posting Top 50 sebuah negara di channel setiap hari Senin",
+        "settingsModules": "Aktifkan atau nonaktifkan modul fitur (ekonomi, moderasi, tiket…)",
+        "settingsCommands": "Matikan perintah tertentu untuk anggota (atau semuanya)",
         "settingsStats": "Statistik musik untuk server ini",
         "settingsReset": "Kembalikan semua pengaturan ke default",
         "premiumLink": "Hubungkan server ini ke akun Patreon kamu",
@@ -938,6 +963,7 @@
         "perksView": "Isi paket Free dan Founder",
         "perksUser": "Keuntungan premium di akun kamu",
         "guessLeaderboard": "Peringkat tebak lagu server ini, bulan ini atau sepanjang masa",
+        "game": "Permainan musik untuk seluruh kanal dalam Aktivitas Discord: kuis musik, lebih tinggi atau lebih rendah, lengkapi liriknya",
         "collectionsList": "Lihat semua koleksimu",
         "collectionsCreate": "Buat koleksi baru",
         "collectionsSave": "Simpan antrean saat ini sebagai koleksi",
@@ -973,7 +999,98 @@
         "releasefeedUnfollow": "Hapus artis dari feed rilisan server ini",
         "releasefeedList": "Lihat feed rilisan server ini",
         "releasefeedTest": "Posting kartu uji di channel feed",
-        "releasefeedOff": "Jeda feed rilisan server ini"
+        "releasefeedOff": "Jeda feed rilisan server ini",
+        "ban": "Ban anggota secara permanen atau sementara, dan hapus pesan terbarunya",
+        "kick": "Keluarkan anggota dari server, dengan alasan di log moderasi",
+        "timeout": "Beri timeout anggota selama 10m, 2h, 1d… hingga 28 hari",
+        "warn": "Beri peringatan kepada anggota; peringatan menumpuk menjadi timeout atau kick otomatis",
+        "modUnban": "Cabut ban, pilih dari daftar ban server",
+        "modUntimeout": "Akhiri timeout anggota lebih awal",
+        "modNote": "Tambahkan catatan pribadi tentang anggota yang hanya dilihat moderator",
+        "modCases": "Setiap kasus dari seorang anggota, atau kasus terbaru di server",
+        "modCase": "Tampilkan satu kasus, ubah alasannya, atau batalkan peringatan",
+        "modLockdown": "Jeda undangan dan DM selama raid, hingga 24 jam",
+        "modConfig": "Kanal log moderasi, DM ke anggota, dan aturan eskalasi peringatan",
+        "ticketOpen": "Buka tiket privat dengan staf server, opsional dengan alasan",
+        "ticketClose": "Tutup tiket yang Anda ikuti, dengan alasan opsional (pembuka atau staf)",
+        "ticketReopen": "Buka kembali tiket yang sudah ditutup",
+        "ticketClaim": "Ambil alih tiket agar anggota tahu siapa yang membantu mereka",
+        "ticketAdd": "Tambahkan anggota ke tiket yang Anda ikuti",
+        "ticketRemove": "Hapus anggota dari tiket yang Anda ikuti",
+        "ticketRename": "Ganti nama tiket yang Anda ikuti",
+        "ticketSetup": "Atur tiket: peran staf, kanal log, thread atau kanal privat, dan batas tiket terbuka per anggota",
+        "ticketPanel": "Posting panel tempat anggota membuka tiket, dengan tombol atau menu alasan",
+        "ticketReason": "Tambahkan atau hapus alasan yang dipilih anggota saat membuka tiket",
+        "giveawayStart": "Mulai giveaway yang diikuti anggota lewat tombol: pemenang, peran wajib, usia akun minimum, dan entri tambahan untuk booster",
+        "giveawayEnd": "Akhiri giveaway yang sedang berjalan sekarang dan undi pemenangnya",
+        "giveawayReroll": "Undi pemenang baru untuk giveaway yang sudah selesai, dari peserta yang belum pernah menang",
+        "giveawayDelete": "Hapus giveaway beserta kartunya",
+        "giveawayList": "Giveaway yang sedang berjalan di server ini, dengan peserta dan waktu berakhirnya",
+        "starboardSetup": "Posting ulang pesan terbaik server di sebuah kanal setelah mendapat cukup bintang: pilih emoji, jumlah yang dibutuhkan, bintang dari diri sendiri, dan penanganan konten berusia terbatas",
+        "starboardIgnore": "Berhenti menghitung bintang di sebuah kanal",
+        "starboardUnignore": "Hitung kembali bintang di kanal yang diabaikan",
+        "starboardSettings": "Tampilkan kanal, emoji, ambang batas, dan kanal yang diabaikan dari starboard",
+        "starboardDisable": "Matikan starboard dengan tetap menyimpan pengaturannya",
+        "invitesView": "Berapa kali tautan undangan seorang anggota digunakan, beserta kodenya",
+        "invitesTop": "Anggota yang tautan undangannya paling sering dipakai di server",
+        "invitesTracking": "Aktifkan atau nonaktifkan pelacakan undangan; ini menghitung jumlah penggunaan undangan, bukan siapa yang bergabung",
+        "invitesReset": "Atur ulang jumlah undangan satu anggota atau semua anggota",
+        "roomName": "Ganti nama ruang suara sementara Anda",
+        "roomLimit": "Atur berapa banyak orang yang bisa masuk ke ruang Anda",
+        "roomLock": "Kunci ruang Anda: hanya Anda dan anggota yang Anda izinkan yang bisa bergabung",
+        "roomUnlock": "Buka kunci ruang Anda agar siapa pun bisa bergabung",
+        "roomHide": "Sembunyikan ruang Anda dari semua orang selain Anda dan anggota yang Anda izinkan",
+        "roomUnhide": "Tampilkan kembali ruang Anda yang tersembunyi",
+        "roomPermit": "Izinkan anggota melihat dan bergabung ke ruang Anda, meskipun ruang itu terkunci atau tersembunyi",
+        "roomKick": "Keluarkan anggota dari ruang Anda dan cegah mereka masuk kembali",
+        "roomTransfer": "Berikan ruang Anda kepada seseorang yang ada di dalamnya",
+        "roomClaim": "Ambil alih ruang tempat Anda berada saat pemiliknya sudah keluar",
+        "roomSetup": "Gabung untuk membuat: anggota yang bergabung ke kanal hub akan mendapatkan ruang suara sendiri, yang dihapus saat kosong",
+        "roomDisable": "Nonaktifkan Gabung untuk membuat; ruang yang sudah dibuka tetap ada sampai kosong",
+        "talk": "Ngobrol dengan karakter AI di kanal; karakter itu menjawab dengan suaranya sendiri dan mengingat pesan terakhir Anda",
+        "characterList": "Karakter AI yang bisa Anda ajak ngobrol: tujuh bawaan, ditambah karakter milik server Anda",
+        "characterInfo": "Siapa karakter AI ini, dengan tombol untuk mengajaknya ngobrol",
+        "characterCreate": "Buat karakter AI untuk server Anda: nama, emoji, warna, dan kepribadian",
+        "characterEdit": "Ubah salah satu karakter AI milik server Anda",
+        "characterDelete": "Hapus salah satu karakter AI milik server Anda beserta ingatannya",
+        "characterForget": "Hapus apa yang diingat satu karakter AI, atau semua karakter, tentang Anda",
+        "imagineSong": "Ide lagu yang ditulis AI: judul, lirik, dan kord (teks saja, tanpa audio)",
+        "daily": "Klaim koin harian Anda; setiap hari berturut-turut memberi lebih banyak, dan setiap hari ketujuh ada peti harta",
+        "fish": "Memancing koin dan koleksi dalam enam kelangkaan; pancing yang lebih baik menangkap ikan yang lebih langka",
+        "hunt": "Berburu daging, kayu, dan kulit; busur yang lebih baik menemukan hewan yang lebih langka",
+        "mine": "Menambang bijih, permata, dan batu; beliung yang lebih baik menggali lebih dalam",
+        "craft": "Membuat pancing, busur, beliung, dan perlengkapan dari bahan yang Anda kumpulkan",
+        "blackjack": "Blackjack melawan dealer dengan tombol Hit, Stand, dan Double",
+        "duel": "Tantang anggota untuk duel dadu; taruhan keduanya ditahan sampai duel selesai",
+        "rob": "Coba curi dari dompet anggota; jika ketahuan, Anda membayar denda. Brankas aman",
+        "quests": "Misi harian dan mingguan, sebagian dengan mendengarkan lewat Bypass, dibayar dengan koin, XP, dan peti",
+        "rolesList": "Role yang dijual server ini dengan koin",
+        "rolesBuy": "Beli role dari toko role server ini",
+        "rolesAdd": "Pasang role untuk dijual di toko role server ini",
+        "rolesRemove": "Hapus role dari toko role server ini",
+        "ecoProfile": "Level, dompet, brankas, rentetan harian, dan musim Anda atau anggota lain",
+        "ecoInventory": "Item, alat, dan hasil tangkapan Anda; jual ikan dan daging dengan sekali ketuk",
+        "ecoCollection": "Setiap ikan, hewan, dan bijih yang sudah ditemukan, diurutkan berdasarkan kelangkaan",
+        "ecoUse": "Gunakan jimat keberuntungan, umpan, minuman energi, kit perbaikan, atau peti, atau pasang alat",
+        "ecoSell": "Jual item ke toko dengan koin",
+        "ecoShop": "Alat pemula, perlengkapan, dan perluasan brankas",
+        "ecoBuy": "Beli alat, perlengkapan, atau perluasan brankas dari toko",
+        "ecoMarket": "Jelajahi item yang dijual pemain lain, dari setiap server",
+        "ecoList": "Jual item ke pemain lain di pasar global",
+        "ecoListings": "Daftar jual Anda di pasar dan penjualan terbaru",
+        "ecoSeason": "Musim bulan ini: tingkat Anda, poin Anda, dan hadiah di akhir musim",
+        "ecoDeposit": "Pindahkan koin ke brankas Anda, tempat tidak ada yang bisa merampasnya",
+        "ecoWithdraw": "Ambil koin dari brankas Anda",
+        "djStatus": "Lihat apakah mode khusus DJ aktif, siapa para DJ, dan apakah Anda salah satunya",
+        "djMode": "Mode khusus DJ: hanya DJ yang bisa melewati, menghentikan, mengubah antrean, atau mengatur volume dan efek. Admin server selalu dihitung sebagai DJ",
+        "djGive": "Jadikan anggota sebagai DJ",
+        "djTake": "Hentikan status DJ seorang anggota",
+        "djRole": "Tambah atau hapus role DJ, atau tampilkan daftarnya",
+        "settingsCrossfade": "Lagu memudar masuk dan keluar sehingga satu lagu menyatu dengan lagu berikutnya, 1 sampai 12 detik",
+        "settingsPlayer": "Pasang pemutar beserta tombolnya di satu kanal, diperbarui untuk setiap lagu",
+        "listenbrainzLink": "Kirim lagu yang Anda dengar lewat Bypass ke ListenBrainz Anda, dengan token pengguna Anda",
+        "listenbrainzUnlink": "Berhenti mengirim riwayat dengar Anda ke ListenBrainz dan hapus token Anda",
+        "listenbrainzStatus": "Lihat akun ListenBrainz tujuan riwayat dengar Anda"
       },
       "args": {
         "songOrUrl": "lagu atau URL",
@@ -985,7 +1102,7 @@
     "index": {
       "title": "Perintah",
       "ogTitle": "Perintah Bypass",
-      "description": "Jelajahi semua {count} perintah slash Bypass: putar musik dari YouTube dan Spotify, kelola antrean, terapkan filter audio, cari lirik, dan atur server kamu."
+      "description": "Jelajahi semua {count} perintah slash Bypass: putar musik dari YouTube, Spotify, Tidal, Bandcamp, Twitch, dan radio, kelola antrean, terapkan filter audio, ambil lirik, serta jalankan moderasi, ekonomi, tiket, dan permainan."
     },
     "page": {
       "breadcrumb": "Perintah",
@@ -1012,7 +1129,7 @@
       "options": "Opsi",
       "examples": "Contoh",
       "whoCanUse": "Siapa yang bisa memakainya",
-      "adminTools": "Admin juga bisa mematikan perintah untuk anggota yang tidak punya izin Kelola Server (`/commanddisable`), membatasi perintah ke channel teks tertentu (`/settings textchannels`), dan memblokir anggota dari bot (`/settings blacklist`).",
+      "adminTools": "Admin juga bisa mematikan perintah untuk anggota tanpa izin Kelola Server (`/settings commands`), membatasi perintah ke saluran teks tertentu (`/settings textchannels`), dan memblokir anggota agar tidak bisa menggunakan bot (`/settings blacklist`).",
       "premium": "Premium",
       "limits": "Batasan",
       "dashboard": "Di dashboard web",
@@ -1054,12 +1171,12 @@
       },
       "play": {
         "title": "Perintah /play: putar musik di channel voice Discord",
-        "description": "Cara kerja perintah /play Bypass: cari berdasarkan nama atau tempel tautan YouTube, Spotify, SoundCloud, Apple Music, atau Deezer, putar berikutnya, dan batas server.",
+        "description": "Cara kerja perintah /play di Bypass: cari berdasarkan nama atau tempel tautan dari YouTube, Spotify, Tidal, Bandcamp, Twitch, dan lainnya, putar berikutnya, serta batas server.",
         "summary": "Putar lagu, tautan, atau playlist di channel voice kamu.",
         "intro": {
           "0": "`/play` adalah cara utama memulai musik dengan Bypass. Masuk ke channel voice, ketik `/play`, lalu beri nama lagu atau tautan. Jika tidak ada yang diputar, lagu langsung mulai. Jika sudah ada yang diputar, lagu masuk ke akhir antrean dan balasan memberi tahu posisinya.",
           "1": "Nama dicari di YouTube kecuali kamu memilih SoundCloud sebagai sumber. Saat kamu mengetik, Discord menampilkan hingga sembilan hasil YouTube dengan channel dan durasi masing-masing, sehingga kamu bisa memilih video yang tepat alih-alih hanya hasil teratas. Saran pertama selalu teks kamu sendiri sebagai pencarian biasa. Jika kotak kosong, sarannya adalah lagu yang sedang diputar dan lagu yang diputar sebelumnya di sesi ini.",
-          "2": "Tautan dari YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, dan Deezer diputar sesuai tautan yang kamu tempel. `/playnext` adalah `/play` dengan next:Benar, dan `/playnow` langsung memutar lagu dengan melewati lagu yang sedang diputar."
+          "2": "Tautan dari YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (siaran langsung, video, dan klip) dan Mixcloud diputar sesuai yang ditempel, begitu juga tautan langsung ke file audio, streaming radio, dan playlist M3U atau PLS. Tautan artis dari Spotify, Apple Music, Deezer, atau Tidal akan memasukkan 10 lagu teratas artis tersebut ke antrean. `/playnext` adalah `/play` dengan next:True, dan `/playnow` langsung memutar lagu dengan melewati lagu yang sedang diputar."
         },
         "options": {
           "song": "Nama lagu untuk dicari, atau tautan. Saran muncul saat kamu mengetik; tautan diputar apa adanya.",
@@ -1150,21 +1267,23 @@
       },
       "station": {
         "title": "Perintah /station: putar stasiun radio internet langsung di Discord",
-        "description": "Putar stasiun radio internet langsung di kanal suara Discord kamu dengan /station: cari ribuan stasiun berdasarkan nama, negara, atau genre.",
-        "summary": "Putar stasiun radio internet langsung, ditemukan berdasarkan nama, negara, atau genre.",
+        "description": "Putar stasiun radio internet langsung di kanal suara Discord kamu dengan /station: cari ribuan stasiun berdasarkan nama, negara, provinsi, atau genre.",
+        "summary": "Putar stasiun radio internet langsung, dicari berdasarkan nama, negara, provinsi, atau genre, atau pilih secara acak.",
         "intro": {
           "0": "`/station` memutar stasiun radio internet secara langsung di kanal suaramu. Stasiunnya berasal dari radio-browser.info, direktori komunitas gratis dengan stasiun dari hampir setiap negara. Mulai ketik nama lalu pilih stasiun dari daftar: yang paling banyak didengarkan muncul lebih dulu, lengkap dengan negara, genre, dan bitrate-nya. Atau tekan Enter pada kata yang kamu ketik, dan Bypass akan memutar stasiun paling populer yang cocok dengannya.",
-          "1": "Atur `country` atau `genre` untuk mempersempit daftar, misalnya stasiun jazz dari Prancis. Saat stasiun sedang diputar, kartu pemutar menampilkan lagu yang sedang tayang menurut stasiun tersebut dan diperbarui saat berganti. Stasiun bersifat langsung: tidak punya durasi dan terus diputar sampai kamu melewati atau menghentikannya. Saat kamu melakukan seek atau mengubah efek, stasiun akan dilanjutkan pada momen langsung, bukan diputar ulang."
+          "1": "Atur `country`, `state`, atau `genre` untuk mempersempit daftar, misalnya stasiun jazz dari Prancis atau stasiun dari Texas. Kosongkan `name` dan Bypass akan memutar stasiun acak sesuai filter yang kamu atur. Saat stasiun diputar, kartu pemutar menampilkan lagu yang sedang disiarkan stasiun dan akan diperbarui saat berganti. Stasiun bersifat langsung: tidak punya durasi dan terus diputar sampai kamu melewatinya atau menghentikannya. Saat kamu melompat ke posisi lain atau mengubah efek, stasiun akan melanjutkan dari momen siaran saat ini, bukan mengulang dari awal."
         },
         "options": {
           "name": "Stasiun yang akan diputar. Pilih dari daftar, atau ketik kata untuk mencari.",
           "country": "Hanya stasiun dari negara ini. Daftar menampilkan jumlah stasiun di setiap negara.",
-          "genre": "Hanya stasiun dengan genre ini, seperti jazz, rock, atau news. Daftar menampilkan jumlah stasiun di setiap genre."
+          "genre": "Hanya stasiun dengan genre ini, seperti jazz, rock, atau news. Daftar menampilkan jumlah stasiun di setiap genre.",
+          "state": "Hanya stasiun dari provinsi atau wilayah ini, seperti Texas atau Bayern (beberapa stasiun mencantumkan kota mereka di sini). Daftar menampilkan provinsi dari negara yang kamu pilih."
         },
         "examples": {
           "0": "Memutar stasiun paling banyak didengarkan yang namanya cocok, atau persis stasiun yang kamu pilih dari daftar.",
           "1": "Mencari nama tersebut hanya di antara stasiun jazz Prancis, lalu memutar hasil yang paling banyak didengarkan.",
-          "2": "Memutar stasiun secara langsung. Jika sudah ada lagu yang diputar, stasiun menunggu di antrean seperti lagu lainnya."
+          "2": "Memutar stasiun secara langsung. Jika sudah ada lagu yang diputar, stasiun menunggu di antrean seperti lagu lainnya.",
+          "3": "Tanpa nama: memutar stasiun country acak dari Texas. Jalankan lagi untuk stasiun lain."
         },
         "permissions": {
           "0": "Mengikuti aturan \"Tambah lagu\" server (semua anggota secara default), seperti `/play`.",
@@ -1463,8 +1582,8 @@
         "description": "Lewati lagu yang sedang diputar Bypass dengan /skip. Siapa yang boleh melewati, bagaimana pemohon bisa melewati lagunya sendiri, dan kapan menggunakan /voteskip sebagai gantinya.",
         "summary": "Lewati lagu yang sedang diputar.",
         "intro": {
-          "0": "`/skip` mengakhiri lagu yang sedang diputar dan memulai lagu berikutnya dalam antrean. Perintah ini tidak memiliki opsi. Untuk melompat beberapa lagu sekaligus, gunakan `/jump` dengan posisi dari `/queue`.",
-          "1": "Melewati lagu mengikuti aturan Skip server, yang secara default mengizinkan semua orang. Ketika admin membatasi melewati lagu hanya untuk DJ, anggota biasanya tetap bisa melewati lagu yang mereka tambahkan sendiri, dan orang lain bisa memulai voting dengan `/voteskip`. Tombol skip di pemutar (`/nowplaying`) mengikuti aturan yang sama. Balasan menyebutkan siapa yang melewati lagu."
+          "0": "`/skip` mengakhiri lagu yang sedang diputar dan memulai lagu berikutnya dalam antrean. Untuk melompati beberapa lagu sekaligus, gunakan `/jump` dengan posisi dari `/queue`. DJ dan admin server bisa menambahkan `force:True` untuk langsung melewati tanpa voting, termasuk lagu yang sedang di-loop: loop-nya akan dimatikan.",
+          "1": "Melewati lagu mengikuti aturan Skip server, yang secara default memperbolehkan semua orang melewati lagu. Saat admin membatasi lewati hanya untuk DJ (`/dj mode`), anggota biasanya masih bisa melewati lagu yang mereka tambahkan sendiri, dan untuk yang lain `/skip` dihitung sebagai suara, sama seperti `/voteskip`. Tombol lewati di pemutar (`/nowplaying`) mengikuti aturan yang sama. Balasan akan menyebutkan siapa yang melewati lagu."
         },
         "examples": {
           "0": "Lagu berikutnya dalam antrean dimulai, dan balasan menyebutkan siapa yang melewati lagu.",
@@ -2132,6 +2251,144 @@
       "later": "Mungkin nanti"
     }
   },
+  "games": {
+    "title": "Game Bypass",
+    "boot": {
+      "connecting": "Menghubungkan ke Discord…",
+      "signingIn": "Sedang masuk…",
+      "joining": "Bergabung ke game…",
+      "outsideTitle": "Buka ini di Discord",
+      "outside": "Game Bypass berjalan di dalam Discord. Ketik /game di server yang memakai Bypass untuk bermain bersama semua orang di kanal.",
+      "retry": "Coba lagi"
+    },
+    "error": {
+      "signed_out": "Sesi kamu berakhir. Buka kembali Aktivitas untuk bermain.",
+      "not_in_instance": "Discord belum mencantumkan kamu di Aktivitas ini. Coba lagi sebentar lagi.",
+      "unknown_instance": "Aktivitas ini sudah berakhir. Buka lagi dengan /game.",
+      "module_off": "Server ini mematikan game. Pengelola server dapat menyalakannya di /settings.",
+      "room_full": "Game ini sudah penuh (25 pemain).",
+      "not_host": "Hanya host yang bisa melakukan itu.",
+      "not_in_room": "Kamu tidak ada di game ini. Buka kembali Aktivitas.",
+      "bad_setup": "Pengaturan itu tidak tersedia.",
+      "busy": "Ronde sedang disiapkan.",
+      "no_match": "Tidak ada game yang berjalan.",
+      "closed": "Terlambat, ronde sudah ditutup.",
+      "bad_choice": "Jawaban itu bukan salah satu pilihan.",
+      "no_room": "Game telah diatur ulang. Bergabung lagi…",
+      "unavailable": "Game sedang tidak tersedia. Coba lagi dalam satu menit.",
+      "discord": "Discord tidak merespons. Coba lagi.",
+      "not_configured": "Aktivitas game belum diatur di server ini.",
+      "server": "Terjadi kesalahan di sisi kami. Coba lagi.",
+      "network": "Koneksi terputus. Menghubungkan ulang…",
+      "authorize": "Bypass memerlukan nama Discord kamu untuk mencatat skor. Buka kembali Aktivitas dan izinkan."
+    },
+    "notice": {
+      "load_failed": "Menyiapkan game memakan waktu terlalu lama. Coba lagi.",
+      "no_songs": "Lagu untuk pilihan itu belum bisa dimuat saat ini. Coba genre lain atau coba lagi.",
+      "no_chart": "Chart Spotify untuk negara itu sedang tidak tersedia. Coba negara lain.",
+      "no_lyrics": "Lirik yang cukup untuk pilihan itu tidak ditemukan. Coba genre lain.",
+      "match_lost": "Game terganggu. Mulai game baru."
+    },
+    "game": {
+      "quiz": {
+        "name": "Kuis musik",
+        "blurb": "Dengarkan 30 detik sebuah lagu dan tebak judulnya (atau artisnya) sebelum yang lain."
+      },
+      "higherlower": {
+        "name": "Lebih Tinggi atau Lebih Rendah",
+        "blurb": "Apakah lagu berikutnya mendapat lebih banyak streaming Spotify kemarin? Angka chart harian sungguhan."
+      },
+      "lyrics": {
+        "name": "Lengkapi liriknya",
+        "blurb": "Dua baris dari sebuah lagu: pilih baris yang datang berikutnya."
+      }
+    },
+    "lobby": {
+      "pickGame": "Pilih game",
+      "genre": "Lagu",
+      "ask": "Pertanyaan",
+      "market": "Chart",
+      "rounds": "Ronde",
+      "roundsValue": "{count, plural, other {# ronde}}",
+      "players": "Pemain",
+      "playersCount": "{count, plural, other {# pemain}}",
+      "host": "Host",
+      "away": "Tidak di tempat",
+      "you": "Kamu",
+      "start": "Mulai {game}",
+      "waitingHost": "Menunggu {host} memulai",
+      "hostOnly": "{host} yang memilih game.",
+      "loading": "Memilih lagu…",
+      "howScoring": "Jawaban benar mendapat 500 poin, ditambah hingga 500 poin lagi untuk kecepatan, dan +100 untuk tiga jawaban benar berturut-turut."
+    },
+    "genre": {
+      "top": "Hit teratas",
+      "pop": "Pop",
+      "rock": "Rock",
+      "hiphop": "Hip-hop",
+      "latin": "Latin",
+      "electronic": "Elektronik",
+      "80s": "80-an",
+      "90s": "90-an",
+      "2000s": "2000-an"
+    },
+    "ask": {
+      "song": "Judul lagu",
+      "artist": "Artis",
+      "mixed": "Keduanya"
+    },
+    "market": {
+      "global": "Global"
+    },
+    "round": {
+      "label": "Ronde {round} dari {total}",
+      "getReady": "Bersiap",
+      "secondsLeft": "{seconds, plural, other {tersisa # detik}}",
+      "answered": "{count} dari {total} sudah menjawab",
+      "lockedIn": "Jawaban terkunci",
+      "nextIn": "Ronde berikutnya dalam {seconds}",
+      "finalIn": "Hasil dalam {seconds}",
+      "whichSong": "Ini lagu yang mana?",
+      "whichArtist": "Siapa yang menyanyikan ini?",
+      "listening": "Mendengarkan…",
+      "soundOff": "Suara mati",
+      "enableSound": "Nyalakan suara",
+      "volume": "Volume",
+      "mute": "Bisukan",
+      "unmute": "Aktifkan suara",
+      "streamsYesterday": "{streams} streaming kemarin",
+      "moreOrFewer": "Lebih banyak atau lebih sedikit streaming?",
+      "higher": "Lebih banyak",
+      "lower": "Lebih sedikit",
+      "whatComesNext": "Apa yang berikutnya?",
+      "right": "Benar",
+      "wrong": "Salah",
+      "noAnswer": "Tidak menjawab",
+      "points": "+{points}",
+      "streak": "{count} berturut-turut",
+      "itWas": "Jawabannya",
+      "chart": "Chart harian Spotify · {market}",
+      "keys": "Tombol 1–4 untuk menjawab"
+    },
+    "final": {
+      "title": "Hasil akhir",
+      "winner": "{name} menang",
+      "tie": "Seri",
+      "nobody": "Tidak ada yang mendapat poin kali ini",
+      "place": "Peringkat",
+      "player": "Pemain",
+      "points": "Poin",
+      "correct": "Benar",
+      "streak": "Rentetan terbaik",
+      "playAgain": "Main lagi",
+      "changeGame": "Ganti game",
+      "waitingHost": "Menunggu {host}",
+      "posted": "Bypass mengirim hasil ini ke channel dan menambahkannya ke /leaderboard."
+    },
+    "dev": {
+      "banner": "Mode dev: berpura-pura menjadi pemain {player} di room {room}. Tambahkan ?player=2 di tab lain untuk bermain melawan diri sendiri."
+    }
+  },
   "landing": {
     "client": {
       "header": {
@@ -2163,9 +2420,17 @@
             "question": "Bagaimana cara menambahkan Bypass ke server Discord saya?",
             "answer": "Klik Tambahkan ke Discord di halaman ini. Discord akan meminta kamu memilih server dan mengizinkan bot. Kamu memerlukan izin Kelola Server di server tersebut."
           },
+          "sources": {
+            "question": "Apa saja yang bisa diputar Bypass?",
+            "answer": "Lagu berdasarkan nama, dan tautan dari YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (siaran langsung, video, dan klip) serta Mixcloud. Lagu dari Spotify, Apple Music, Deezer, dan Tidal akan diputar dari YouTube Music, dan tautan artisnya akan memasukkan 10 lagu teratas artis tersebut ke antrean. Bypass juga memutar radio internet dengan /station, podcast dengan /podcast, serta tautan langsung ke file audio, stream Icecast atau SHOUTcast, dan radio M3U atau PLS. Playlist Tidal dan video Vimeo yang dilindungi DRM tidak dapat diputar."
+          },
           "free": {
             "question": "Apakah Bypass benar-benar gratis?",
             "answer": "Ya. Memutar musik dari YouTube, mengelola antrean, mengatur volume, lirik, dan semua perintah inti gratis tanpa batas waktu. Fitur premium bersifat opsional dan dibuka melalui Patreon."
+          },
+          "modules": {
+            "question": "Apakah Bypass punya fitur lain selain musik?",
+            "answer": "Ya, musik adalah yang utama dan fitur lainnya bersifat opsional. Modul fitur menambahkan moderasi (ban, kick, timeout, dan peringatan dengan kasus bernomor serta log moderator), ekonomi yang koinnya tidak punya nilai uang tunai, peringkat dan papan peringkat server, tiket, giveaway, starboard, hitungan undangan, ruang suara sementara, karakter AI dengan /talk, dan game musik di Discord Activity dengan /game. Admin dapat mematikan modul apa pun dengan /settings modules atau di dashboard."
           },
           "founder": {
             "question": "Fitur premium apa saja yang saya dapatkan sebagai Founder?",
@@ -2286,17 +2551,19 @@
       }
     },
     "features": {
-      "title": "Setiap kontrol yang benar-benar dipakai servermu.",
-      "lede": "Tanpa perintah yang tidak perlu. Setiap modul dibuat untuk cara komunitas mendengarkan musik bersama: cepat, dapat diprediksi, dan lantang.",
+      "title": "Musik dulu. Server kamu juga makin lengkap.",
+      "lede": "Semua kontrol yang dibutuhkan ruang dengar, dengan lagu dari YouTube sampai Bandcamp, Twitch, dan radio internet. Lalu, jika kamu mau, modul untuk moderasi, ekonomi, tiket, dan game.",
       "new": "Baru",
+      "modulesTitle": "Lebih dari musik",
+      "modulesLede": "Opsional dan gratis. Admin dapat mematikan setiap modul dengan /settings modules atau di dashboard, dan Bypass akan memberi tahu kamu jika sebuah modul membutuhkan izin yang belum dimiliki.",
       "items": {
         "multiSource": {
           "title": "Pemutaran Multi-Sumber",
-          "description": "Putar musik dari YouTube, Spotify, SoundCloud, Apple Music, dan Deezer. Lagu dari Spotify, Apple Music, dan Deezer diputar dengan audio album resmi, dicocokkan di YouTube Music."
+          "description": "Putar tautan YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, dan Mixcloud, radio internet, serta tautan audio langsung. Lagu dari Spotify, Apple Music, Deezer, dan Tidal diputar dengan audio album resmi yang dicocokkan di YouTube Music."
         },
         "playlists": {
           "title": "Dukungan Playlist",
-          "description": "Tambahkan seluruh playlist dan album dari YouTube, Spotify, Apple Music, atau Deezer, termasuk sampul album."
+          "description": "Tambahkan seluruh playlist dan album dari YouTube, Spotify, Apple Music, Deezer, Tidal, atau Bandcamp. Tautan artis akan memasukkan 10 lagu teratas artis tersebut ke antrean."
         },
         "charts": {
           "title": "Tangga Lagu Spotify",
@@ -2314,9 +2581,9 @@
           "title": "Putar Otomatis & Radio",
           "description": "Saat antrean habis, lagu-lagu terkait tetap diputar. Atau mulai stasiun tanpa henti dari satu lagu."
         },
-        "volume": {
-          "title": "Kontrol Volume",
-          "description": "Atur volume dari 0 sampai 100. Admin bisa menetapkan default dan batas untuk seluruh server."
+        "dj": {
+          "title": "Mode DJ & Crossfade",
+          "description": "Mode khusus DJ membuat lewati, berhenti, dan pengeditan antrean hanya bisa dilakukan oleh DJ kamu, dan lewati yang ditolak akan menjadi voting. Lagu bisa memudar keluar dan masuk di setiap pergantian, dan pemutar bisa tetap disematkan di satu channel."
         },
         "nowPlaying": {
           "title": "Sedang Diputar",
@@ -2337,6 +2604,30 @@
         "premium": {
           "title": "Fitur Premium",
           "description": "Founder di Patreon mendapatkan audio 256 kbps, mode 24/7, antrean prioritas, dan tanpa batas durasi lagu."
+        },
+        "moderation": {
+          "title": "Moderasi",
+          "description": "Ban, kick, timeout, dan peringatan dengan kasus bernomor serta log moderator. Peringatan yang menumpuk akan berujung pada timeout atau kick, dan lockdown menjeda undangan saat terjadi raid."
+        },
+        "economy": {
+          "title": "Ekonomi",
+          "description": "Koin harian, memancing, berburu, menambang, membuat kerajinan, quest, blackjack, duel, pasar global, dan toko role. Koin tidak punya nilai uang tunai dan tidak pernah dijual."
+        },
+        "community": {
+          "title": "Peringkat & Papan Peringkat",
+          "description": "Kartu peringkat dari aktivitas mendengarkan di server kamu, papan peringkat untuk setiap modul, statistik server selama 30 hari terakhir, dan kecocokan selera musik antara dua anggota."
+        },
+        "serverTools": {
+          "title": "Tiket, Giveaway & Lainnya",
+          "description": "Tiket dukungan privat, giveaway dengan undian yang adil, starboard untuk pesan-pesan terbaik, hitungan undangan, dan ruang suara sementara lewat Join to create."
+        },
+        "games": {
+          "title": "Game Musik",
+          "description": "Discord Activity untuk seluruh channel: kuis musik, Higher or Lower, dan Finish the lyric, lengkap dengan kartu hasil dan peringkat server."
+        },
+        "characters": {
+          "title": "Karakter AI",
+          "description": "Ngobrol dengan tujuh karakter bawaan atau buat karakter sendiri untuk server kamu. /imagine song menulis ide lagu dengan lirik dan kord."
         }
       }
     },
@@ -2372,6 +2663,10 @@
         "sources": {
           "label": "Sumber musik, sesuai daftar"
         },
+        "beyondMusic": {
+          "label": "Lebih dari musik, sesuai daftar",
+          "hint": "Fitur lain yang didaftarkan bot yang sama, seperti moderasi, tiket, atau game."
+        },
         "servers": {
           "label": "Server",
           "hint": "Angka dari Discord App Directory pada tanggal pemeriksaan. Bypass: jumlah langsung kami."
@@ -2385,16 +2680,19 @@
             "web": "Dashboard dengan pemutar dan antrean langsung untuk setiap bot, izin visual, dan semua pengaturan",
             "audio": "128 kbps; hingga 256 kbps dengan Premium, vote, atau boost server dukungan",
             "alwaysOn": "Dengan Founder atau boost server dukungan, atau selama 12 jam setelah vote",
-            "sources": "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, file audio",
+            "sources": "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, radio internet, podcast, file audio, dan tautan langsung",
+            "beyondMusic": "Modul opsional: moderasi, ekonomi, peringkat server, tiket, giveaway, starboard, hitungan undangan, ruang suara sementara, karakter AI, dan game musik di Discord Activity",
             "servers": "Sekitar 25 (jumlah langsung di halaman status)"
           },
-          "fit": "Server yang memutar musik di lebih dari satu kanal suara dan ingin menjalankannya dari browser: {count, plural, other {# bot gratis}}, pemutar dan antrean langsung untuk masing-masing di dashboard, serta izin yang bisa dilihat dan diubah tanpa perintah. Premium, vote, atau boost server dukungan menaikkan audio dari 128 kbps menjadi hingga 256 kbps.",
+          "fit": "Server yang memutar musik di lebih dari satu channel suara dan ingin menjalankannya dari browser: {count, plural, other {# bot gratis}}, pemutar dan antrean langsung untuk masing-masing di dashboard, serta izin yang bisa kamu lihat dan ubah tanpa perintah. Premium, vote, atau boost support server menaikkan audio dari 128 kbps hingga 256 kbps. Moderasi, ekonomi, tiket, giveaway, dan lainnya tersedia di bot yang sama, dan masing-masing bisa dimatikan.",
           "notes": {
             "freeBots": "{count, plural, other {# bot}} per server secara gratis: Bypass plus Bypass 2, 3, dan 4. Masing-masing memutar di kanal suaranya sendiri dengan antreannya sendiri.",
             "dashboard": "Dashboard web memiliki pemutar dan antrean langsung untuk setiap bot di server, editor izin yang menunjukkan siapa bisa melakukan apa, serta semua pengaturan server.",
             "audio": "Audio dikirim pada 128 kbps. Premium (tingkat Founder, USD {price} sebulan, {spots} tempat), vote, atau boost server dukungan menaikkannya hingga 256 kbps.",
+            "sources": "Bot ini memutar tautan YouTube, SoundCloud, Bandcamp, Vimeo, Twitch (channel live, video, dan klip), dan Mixcloud; tautan Spotify, Apple Music, Deezer, dan Tidal yang dicocokkan di YouTube Music; radio internet dengan /station, podcast dengan /podcast, serta tautan langsung ke file audio, stream Icecast atau SHOUTcast, dan radio M3U atau PLS.",
+            "modules": "Selain musik, modul opsional menambahkan moderasi dengan kasus bernomor dan log moderator, ekonomi yang koinnya tidak punya nilai uang tunai, peringkat dan papan peringkat server, tiket, giveaway, starboard, hitungan undangan, ruang suara sementara, karakter AI, dan game musik di Discord Activity. Admin dapat mematikan masing-masing lewat /settings modules atau di dashboard.",
             "languages": "Bot ini mendukung {languages, plural, other {# bahasa}}.",
-            "small": "Bypass masih baru dan kecil: sekitar 25 server pada November 2026. Kodenya bersifat publik di GitHub dengan lisensi MIT."
+            "small": "Bypass masih baru dan kecil: sekitar 25 server pada November 2026, dan modul fiturnya baru hadir pada Desember 2026. Kodenya bersifat publik di GitHub dengan lisensi MIT."
           }
         },
         "jockie-music": {
@@ -2404,50 +2702,54 @@
             "web": "Dashboard web dengan statistik mendengarkan",
             "alwaysOn": "Perlu 5 boost di server",
             "sources": "Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, 20.000+ stasiun radio, tautan audio langsung",
-            "servers": "10,4 juta"
+            "beyondMusic": "Tebak lagu, sebuah game musik",
+            "servers": "10,5 juta"
           },
-          "fit": "Bot terbesar dalam tabel ini, di sekitar 10,4 juta server di App Directory Discord, dengan daftar sumber terpanjang: Tidal, Bandcamp, Twitch, dan lebih dari 20.000 stasiun radio termasuk di dalamnya.",
+          "fit": "Bot terbesar dalam tabel ini, dengan sekitar 10,5 juta server di App Directory Discord, dan daftar sumber yang panjang: antara lain Tidal, Bandcamp, Twitch, dan lebih dari 20.000 stasiun radio.",
           "notes": {
             "fourBots": "Empat bot gratis bekerja sebagai satu: mereka merespons prefiks yang sama, dan ketika satu sedang digunakan, yang berikutnya ikut bergabung.",
             "boosts": "Premium berjalan melalui boost Patreon. Tingkat USD 5 sebulan memberi 5 boost; di server, 2 boost membuka filter audio dan 5 boost membuka 24/7 untuk keempat bot ditambah satu bot premium.",
             "sources": "FAQ-nya mencantumkan Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, tautan audio langsung, dan lebih dari 20.000 stasiun radio.",
             "permissions": "Izin seperti peran DJ diatur dengan perintah izinnya.",
+            "game": "FAQ-nya menjelaskan tebak lagu: 30 detik dari sebuah lagu, poin untuk judul, artis, dan kolaboratornya, 20 ronde per permainan.",
             "dashboard": "Situsnya menautkan dashboard; tingkat Patreon menjelaskan statistik mendengarkan di dalamnya.",
-            "servers": "App Directory Discord mencantumkannya di 10,4 juta server."
+            "servers": "App Directory Discord mencantumkannya di 10,5 juta server."
           }
         },
         "uzox": {
           "cells": {
             "freeBots": "4 (bot Pro dengan paket server)",
-            "paidFrom": "USD 3,99/bulan (Pro User)",
+            "paidFrom": "USD 3,99/bulan (Pro)",
             "web": "Dasbor web",
-            "alwaysOn": "Perlu paket server",
+            "alwaysOn": "Butuh paket server; gratis selama 24 jam pertama untuk server baru",
             "sources": "Spotify, Apple Music, Deezer, Tidal, YouTube",
-            "servers": "546.000"
+            "beyondMusic": "Kuis lagu; text-to-speech dengan Pro",
+            "servers": "548.000"
           },
-          "fit": "Juga empat bot gratis, ditambah stasiun radio gratis dan kuis lagu, di sekitar 546.000 server.",
+          "fit": "Juga menyediakan empat bot gratis, plus stasiun radio gratis dan kuis lagu, di sekitar 548.000 server.",
           "notes": {
             "fourBots": "Empat bot gratis (uzox dan tiga lainnya), masing-masing di kanal suaranya sendiri. Paket server menambahkan 3 sampai 6 bot Pro.",
             "free": "Gratis: memutar musik, antrean (hingga 300 lagu), putar otomatis, stasiun radio, kuis lagu, dan antrean tersimpan.",
-            "pro": "Pro User, mulai USD 3,99 sebulan, menambahkan filter audio, EQ 14 pita, lirik, dan text-to-speech. Paket server menambahkan 24/7 dan bot Pro, serta menghapus batas antrean 300 lagu.",
+            "pro": "Pro mulai dari USD 3,99 per bulan. Pro User menambahkan filter audio, EQ 14 band, lirik, dan text-to-speech. Paket server menambahkan bot 24/7 dan Pro, serta menghapus batas antrean 300 lagu.",
             "plans": "FAQ-nya menyebutkan bahwa paket dikelola dan dibatalkan dari dashboard web.",
-            "servers": "App Directory Discord mencantumkannya di 546.000 server."
+            "servers": "App Directory Discord mencantumkannya di 548.000 server."
           }
         },
         "green-bot": {
           "cells": {
-            "paidFrom": "USD 2/bulan (Pro); USD 3,50/bulan per server",
-            "web": "Dashboard web, pemutar web, dan Discord Activity, semuanya gratis",
-            "audio": "Pro mencantumkan “kualitas audio lebih baik”; tidak ada bitrate yang disebutkan",
-            "alwaysOn": "Perlu Pro Server atau Bot Kustom",
-            "servers": "1,46 juta"
+            "paidFrom": "USD 2,99/bulan (Premium); USD 4,99/bulan per server",
+            "web": "Dashboard web; pemutar web dan Discord Activity di paket gratis",
+            "audio": "Premium mencantumkan 320 kbps",
+            "alwaysOn": "Butuh Premium Server atau Custom Bot",
+            "beyondMusic": "Pesan selamat datang, level, game musik di panggilan, tiket, giveaway, ruang suara sementara, notifikasi live, menu role, perintah kustom, log, quest, statistik server, dan gambar atau lagu AI dengan /imagine",
+            "servers": "1,48 juta"
           },
-          "fit": "Pemutar web dan Discord Activity gratis untuk semua orang, level, tiket, dan giveaway dalam bot yang sama, serta paket berbayar termurah dalam tabel ini.",
+          "fit": "Pemutar web dan Discord Activity gratis untuk semua orang, banyak alat server dalam satu bot (level, tiket, giveaway, notifikasi live, dan lainnya), serta paket berbayar termurah dalam tabel ini.",
           "notes": {
-            "allInOne": "Bot serba bisa: musik plus level, tiket, giveaway, dan pesan selamat datang, diatur dari dashboard web.",
-            "webPlayer": "Pemutar web dan Discord Activity adalah pemutar yang sama, gratis, dengan lirik tersinkron; semua orang di kanal suara melihat perubahan sekaligus.",
-            "plans": "Pro (USD 2 sebulan) menambahkan filter audio dan mencantumkan kualitas audio yang lebih baik; Pro Server (USD 3,50 sebulan) menambahkan 24/7 untuk seluruh server; Bot Kustom dengan nama dan gambar sendiri seharga USD 7,50 sebulan.",
-            "servers": "App Directory Discord mencantumkannya di 1,46 juta server."
+            "allInOne": "Bot ini menyebut dirinya all-in-one: musik plus pesan selamat datang, level, game, tiket, giveaway, ruang suara sementara, notifikasi live untuk YouTube, Twitch, Kick, dan Reddit, menu role, perintah kustom, log, dan lainnya.",
+            "webPlayer": "Pemutar web dan Discord Activity adalah pemutar yang sama, dengan lirik yang mengikuti lagu baris demi baris.",
+            "plans": "Premium (USD 2,99 per bulan) menambahkan Beat AI DJ, filter audio, dan audio 320 kbps; Premium Server (USD 4,99 per bulan) menambahkan 24/7 dan karakter AI untuk satu server; Custom Bot dengan nama dan gambar sendiri seharga USD 7,50 per bulan.",
+            "servers": "App Directory Discord mencantumkannya di 1,48 juta server."
           }
         }
       },
@@ -2508,7 +2810,7 @@
       },
       "permissions": {
         "title": "{count, plural, =0 {Tanpa izin} =1 {Satu izin} other {# izin}}, tanpa admin",
-        "body": "Bypass hanya meminta izin yang dibutuhkan untuk pemutaran suara dan pesan player. Bot tidak pernah meminta Administrator, moderasi, atau izin Manage apa pun.",
+        "body": "Bypass hanya meminta izin yang dibutuhkan untuk pemutaran suara dan pesan pemutar. Bot ini tidak pernah meminta Administrator, moderasi, atau izin Manage apa pun. Modul opsional seperti moderasi atau tiket akan memberi tahu izin apa yang perlu ditambahkan jika kamu menggunakannya.",
         "link": "Lihat setiap izin dan alasannya"
       }
     },
@@ -2533,12 +2835,13 @@
           "description": "Semua yang dibutuhkan server untuk mulai memutar",
           "cta": "Tambahkan ke Discord",
           "features": {
-            "youtube": "Putar musik dari YouTube",
+            "youtube": "Putar musik dari YouTube, Spotify, SoundCloud, dan lainnya",
             "queue": "Pengelolaan antrean",
             "controls": "Kontrol pemutaran dasar",
             "volume": "Kontrol volume",
             "lyrics": "Tampilan lirik",
-            "languages": "{count, plural, other {# bahasa}}"
+            "languages": "{count, plural, other {# bahasa}}",
+            "modules": "Moderasi, ekonomi, tiket, dan modul lainnya"
           }
         },
         "founder": {
@@ -2578,14 +2881,15 @@
       "structuredData": {
         "subCategory": "Bot musik Discord",
         "features": {
-          "sources": "Putar musik dari YouTube, Spotify, dan SoundCloud",
+          "sources": "Putar musik dari YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Twitch, dan radio internet",
           "playlists": "Dukungan daftar putar",
           "queue": "Pengelolaan antrean",
           "filters": "Filter audio",
           "lyrics": "Lirik",
           "voteSkip": "Lewati dengan voting",
           "dashboard": "Dasbor web",
-          "languages": "{count, plural, other {# bahasa}}"
+          "languages": "{count, plural, other {# bahasa}}",
+          "modules": "Moderasi, ekonomi, tiket, giveaway, dan game opsional"
         }
       }
     },
@@ -2680,7 +2984,7 @@
         "ModerateMembers": "Beri Timeout ke Anggota",
         "MentionEveryone": "Sebut @everyone"
       },
-      "neverNote": "Bypass tidak dapat mengubah pengaturan server, peran, atau anggota kamu, atau menghapus pesan siapa pun. Mengeluarkan Bypass dari server akan mencabut semua izin.",
+      "neverNote": "Dengan izin ini Bypass tidak bisa mengubah pengaturan server, role, atau anggota kamu, dan tidak bisa menghapus pesan siapa pun. Jika kamu memakai modul yang membutuhkan lebih banyak izin, seperti moderasi atau tiket, Bypass akan memberi tahu izin apa yang perlu ditambahkan. Mengeluarkan bot dari server akan mencabut semua izinnya.",
       "essentialsTitle": "Perintah penting",
       "viewAll": "Lihat semua {count, plural, other {# perintah}}",
       "settingsTitle": "Sesuaikan untuk server Anda",
@@ -2822,7 +3126,7 @@
     "compare": {
       "meta": {
         "title": "Perbandingan bot musik Discord",
-        "description": "Bypass, Jockie Music, Uzox, dan Green-bot dibandingkan berdampingan: bot gratis per server, harga, dasbor web, dan audio, setiap klaim ditautkan ke sumbernya."
+        "description": "Bypass, Jockie Music, Uzox, dan Green-bot dibandingkan berdampingan: bot gratis, harga, audio, sumber, dan fitur di luar musik, dengan setiap klaim ditautkan ke sumbernya."
       },
       "title": "Perbandingan bot musik Discord.",
       "lede": "Bypass bersama tiga bot musik yang masih memutar musik hari ini. Setiap klaim tentang bot lain ditautkan ke halaman bot tersebut, diperiksa pada {date}.",
@@ -2851,7 +3155,7 @@
     },
     "gate": {
       "title": "Gratis. Musik dalam tiga langkah.",
-      "lede": "Tambahkan Bypass, masuk ke saluran suara, lalu ketik /play. Tanpa daftar, tanpa kartu.",
+      "lede": "Tambahkan Bypass, masuk ke kanal suara, lalu ketik /play. Tanpa pendaftaran, tanpa kartu. Moderasi, tiket, ekonomi, dan permainan tersedia di bot yang sama, jika kamu mau.",
       "cta": "Tambahkan ke Discord — gratis",
       "seeCommands": "Lihat perintahnya",
       "stepLabel": "Langkah {n}:",
@@ -2898,7 +3202,9 @@
           "premiumStatus": "<b>Status premium:</b> informasi tentang langganan Patreon untuk fitur premium",
           "supportJoin": "<b>Bergabung ke server dukungan:</b> saat Anda masuk ke dasbor, izin Discord “Bergabung ke server atas namamu” memungkinkan kami menambahkan Anda ke server dukungan Bypass sekali saja; kami mencatat bahwa hal itu sudah dilakukan sehingga Anda tidak akan ditambahkan lagi setelah keluar",
           "privateBotTokens": "<b>Token bot pribadi:</b> jika Anda menautkan bot Anda sendiri (Premium), tokennya disimpan terenkripsi dan hanya digunakan untuk menjalankan bot tersebut; memutus tautan akan menghapusnya",
-          "connectedAccounts": "<b>Akun YouTube, Spotify, dan Last.fm yang terhubung, serta fitur listen along:</b> hanya jika kamu memilih untuk menghubungkan akun atau meminta bot mengikuti Spotify-mu; dijelaskan di bagian 7",
+          "connectedAccounts": "<b>Akun YouTube, Spotify, Last.fm, dan ListenBrainz yang terhubung, serta dengarkan bersama:</b> hanya jika kamu memilih untuk menghubungkan akun atau meminta bot memutar bersama Spotify-mu; dijelaskan di bagian 7",
+          "modules": "<b>Fitur server opsional (modul):</b> hanya di server yang menggunakannya, Bypass menyimpan data yang dibutuhkan agar setiap fitur berfungsi: kasus moderasi (anggota, moderator, tindakan, alasan, dan tanggal), catatan tiket (siapa yang membuka, mengklaim, dan menutup setiap tiket, serta kapan; bukan pesan di dalamnya), entri dan pemenang giveaway, referensi starboard dan jumlah bintang, berapa kali tautan undangan setiap anggota digunakan, siapa pemilik ruang suara sementara, akun ekonomi (koin, item, quest, dan musim; satu per orang di seluruh server), statistik mendengarkan setiap server (menit, lagu, artis, dan jam), hasil dan skor permainan Activity, serta karakter AI yang dibuat server. Admin server dapat mematikan modul apa pun dengan <code>/settings modules</code> atau di dasbor",
+          "aiCharacters": "<b>Percakapan dengan karakter AI:</b> saat kamu berbicara dengan karakter AI, karakter tersebut menyimpan beberapa pesan terakhirmu dan ringkasan singkat percakapan denganmu di server itu, agar bisa melanjutkan obrolan; dijelaskan di bagian 5",
           "analytics": "<b>Analitik situs web, atribusi undangan, dan masukan:</b> dijelaskan di bagian 8, 9, dan 10",
           "assistant": "<b>Percakapan asisten situs:</b> dijelaskan di bagian 11"
         }
@@ -2921,7 +3227,7 @@
       },
       "retention": {
         "heading": "5. Retensi Data",
-        "body": "Kami menyimpan datamu selama diperlukan untuk menyediakan layanan kami. Riwayat pemutaran disimpan untuk jangka waktu terbatas (biasanya 30 hari). Playlist dan pengaturan yang kamu buat disimpan hingga kamu menghapusnya atau meminta penghapusan data. Akun YouTube, Spotify, dan Last.fm yang terhubung disimpan hingga kamu memutuskannya (bagian 7). Catatan jawaban asisten situs dihapus setelah 30 hari (bagian 11). Jika kamu mengeluarkan bot dari servermu, data khusus server dapat disimpan hingga 90 hari sebelum dihapus otomatis."
+        "body": "Kami menyimpan data kamu selama diperlukan untuk menyediakan layanan kami. Riwayat pemutaran disimpan untuk jangka waktu terbatas (biasanya 30 hari). Playlist dan pengaturan yang kamu buat disimpan hingga kamu menghapusnya atau meminta penghapusan data. Akun YouTube, Spotify, Last.fm, dan ListenBrainz yang terhubung disimpan hingga kamu memutuskannya (bagian 7). Catatan jawaban asisten situs dihapus setelah 30 hari (bagian 11). Statistik mendengarkan server dihapus setelah 32 hari. Catatan transaksi ekonomi dihapus setelah 30 hari; akun ekonomi itu sendiri tetap ada selama kamu menggunakannya. Apa pun yang diingat karakter AI tentangmu dihapus setelah 30 hari tanpa pesan, atau langsung dengan <code>/character forget</code> atau saat karakter dihapus. Kasus moderasi, catatan tiket, dan data modul lainnya tetap tersimpan selama server menggunakan Bypass, sampai adminnya meminta kami menghapusnya. Jika kamu mengeluarkan bot dari servermu, data khusus server dapat disimpan hingga 90 hari sebelum dihapus otomatis."
       },
       "thirdParty": {
         "heading": "6. Layanan Pihak Ketiga",
@@ -2932,17 +3238,19 @@
           "youtubeApi": "<b>YouTube API Services (Google):</b> membaca playlist milikmu saat kamu menghubungkan akun YouTube (bagian 7)",
           "spotify": "<b>Spotify:</b> pencarian musik dan impor playlist",
           "lastfm": "<b>Last.fm:</b> scrobbling lagu yang kamu dengarkan, saat kamu menautkan akunmu (bagian 7)",
-          "soundcloud": "<b>SoundCloud:</b> pemutaran musik",
+          "listenbrainz": "<b>ListenBrainz (MetaBrainz Foundation):</b> mencatat lagu yang kamu dengarkan, saat kamu menautkan akunmu (bagian 7)",
+          "soundcloud": "<b>SoundCloud, Bandcamp, Mixcloud, Twitch, Vimeo, Apple Music, Deezer, dan Tidal:</b> pemutaran musik, atau membaca nama lagu dari tautan yang kamu putar",
+          "radio": "<b>Radio Browser:</b> direktori di balik <code>/station</code>",
           "patreon": "<b>Patreon:</b> pengelolaan langganan premium",
           "lyrics": "<b>Penyedia lirik:</b> lirik dan informasi lagu",
           "analytics": "<b>Google Analytics dan Microsoft Clarity:</b> analitik situs web (bagian 8)",
-          "anthropic": "<b>Anthropic:</b> menulis jawaban asisten situs (bagian 11)",
+          "anthropic": "<b>Anthropic:</b> menulis jawaban asisten situs (bagian 11) dan balasan karakter AI (bagian 2)",
           "cloudflare": "<b>Cloudflare:</b> menyajikan situs web dan memberi tahu kami negara setiap pengunjung"
         },
         "outro": "Layanan-layanan ini memiliki kebijakan privasi sendiri, dan kami menyarankan Anda untuk meninjaunya."
       },
       "connected": {
-        "heading": "7. Akun Terhubung (YouTube, Spotify, Last.fm) dan Listen Along",
+        "heading": "7. Akun Terhubung (YouTube, Spotify, Last.fm, ListenBrainz) dan Dengarkan Bersama",
         "intro": "Menghubungkan akun bersifat opsional. Di dashboard, pada Profil → Koneksi, kamu dapat masuk dengan akun YouTube (Google) atau Spotify agar perintah <code>/library</code> dapat memutar atau mengimpor playlist dan lagu yang kamu sukai, atau menautkan Last.fm agar lagu yang kamu dengarkan di-scrobble. Tidak ada yang terjadi di bagian ini kecuali kamu menghubungkan akun atau menggunakan <code>/follow</code>.",
         "youtube": "<b>YouTube (Google).</b> Kami meminta satu izin dari Google, <code>youtube.readonly</code> (“Lihat akun YouTube kamu”). Kami hanya menggunakannya untuk:",
         "youtubeItems": {
@@ -2957,7 +3265,9 @@
         "googlePolicy": "Penggunaan dan pengalihan informasi yang diterima dari API Google oleh Bypass ke aplikasi lain akan mematuhi <policy>Kebijakan Data Pengguna Layanan API Google</policy>, termasuk persyaratan Penggunaan Terbatas.",
         "youtubeTerms": "Bypass menggunakan YouTube API Services. Dengan menghubungkan akun YouTube kamu, kamu juga menyetujui <terms>Persyaratan Layanan YouTube</terms>, dan Google menangani datamu sesuai <privacy>Kebijakan Privasi Google</privacy>.",
         "lastfm": "<b>Last.fm.</b> Saat kamu menautkan Last.fm (Profil → Koneksi, atau <code>/lastfm link</code>), Last.fm memberi Bypass kunci sesi untuk akunmu. Kami menyimpannya bersama ID pengguna Discord dan nama pengguna Last.fm-mu, dienkripsi dengan AES-256-GCM, dan hanya menggunakannya untuk mengirim ke Last.fm lagu yang kamu dengarkan dengan Bypass di voice channel: lagu yang sedang diputar (“now playing”) dan, setelah setengah lagu atau 4 menit terputar, scrobble dengan artis, judul, album jika diketahui, durasi, dan waktu mulai. Tidak ada yang dikirim saat scrobbling dijeda (<code>/lastfm scrobbling</code>), saat kamu di-deafen, atau untuk siaran langsung. Jika Last.fm berhenti menerima kunci tersebut, kami menandai tautan sebagai rusak dan memberitahumu sekali lewat pesan langsung. <code>/lastfm unlink</code> atau Putuskan koneksi langsung menghapus kunci sesi; kamu juga dapat menghapus Bypass di <lastfm>halaman Applications</lastfm> Last.fm. Last.fm menyimpan scrobble-mu sesuai <lastfmPolicy>kebijakan privasinya</lastfmPolicy> sendiri.",
-        "listenAlong": "<b>Listen along (status Spotify-mu).</b> <code>/follow start</code> membuat bot Bypass membaca status Discord-mu untuk melihat lagu apa yang sedang diputar Spotify-mu, sehingga bot dapat memutar lagu yang sama di voice channel-mu. Fitur ini hanya mengikuti anggota yang menjalankan perintah, bukan orang lain. Selama follow berjalan, bot hanya membaca judul lagu, artis, album, sampul, durasi, dan posisi dari statusmu, tidak ada yang lain; fitur ini berhenti saat kamu menjalankan <code>/follow stop</code>, meninggalkan voice channel, atau berhenti mendengarkan selama dua menit, dan tidak menyimpan status tersebut. Lagu yang diputar dihitung dalam riwayat pemutaran server seperti lagu lainnya. Untuk membaca status, Discord mengirim pembaruan status anggota server ke bot tersebut; bot membuang semuanya sekaligus, kecuali status anggota yang sedang mendengarkan Spotify (hanya disimpan di memori dan diganti setiap status baru, sehingga follow dapat dimulai saat lagu sudah diputar) dan status anggota yang diikuti."
+        "listenbrainz": "<b>ListenBrainz.</b> Saat kamu menautkan ListenBrainz dengan <code>/lastfm listenbrainz link</code>, kamu memberikan token pengguna ListenBrainz-mu kepada Bypass. Kami memverifikasinya dengan ListenBrainz, menyimpannya bersama ID pengguna Discord dan nama pengguna ListenBrainz-mu, terenkripsi dengan AES-256-GCM, dan tidak pernah menampilkannya kembali atau mencatatnya. Kami hanya menggunakannya untuk mengirim ke ListenBrainz lagu yang kamu dengarkan melalui Bypass, dengan aturan yang sama seperti Last.fm di atas: lagu yang sedang diputar dan, setelah cukup diputar, catatan pendengaran dengan artis, judul, dan waktu mulainya. <code>/lastfm listenbrainz unlink</code> langsung menghapus token. ListenBrainz menyimpan catatan pendengaranmu sesuai <listenbrainzPolicy>kebijakan privasi MetaBrainz</listenbrainzPolicy>.",
+        "listenAlong": "<b>Listen along (status Spotify-mu).</b> <code>/follow start</code> membuat bot Bypass membaca status Discord-mu untuk melihat lagu apa yang sedang diputar Spotify-mu, sehingga bot dapat memutar lagu yang sama di voice channel-mu. Fitur ini hanya mengikuti anggota yang menjalankan perintah, bukan orang lain. Selama follow berjalan, bot hanya membaca judul lagu, artis, album, sampul, durasi, dan posisi dari statusmu, tidak ada yang lain; fitur ini berhenti saat kamu menjalankan <code>/follow stop</code>, meninggalkan voice channel, atau berhenti mendengarkan selama dua menit, dan tidak menyimpan status tersebut. Lagu yang diputar dihitung dalam riwayat pemutaran server seperti lagu lainnya. Untuk membaca status, Discord mengirim pembaruan status anggota server ke bot tersebut; bot membuang semuanya sekaligus, kecuali status anggota yang sedang mendengarkan Spotify (hanya disimpan di memori dan diganti setiap status baru, sehingga follow dapat dimulai saat lagu sudah diputar) dan status anggota yang diikuti.",
+        "activity": "<b>Activity Permainan.</b> Saat kamu membuka permainan Bypass di kanal suara (<code>/game</code>), Discord meminta izinmu agar Bypass dapat melihat akun dasarmu (scope <code>identify</code>). Kami menggunakan ID pengguna, nama, dan avatarmu untuk menampilkanmu di dalam permainan dan memastikan kamu berada di Activity tersebut; hasil pertandingan yang dimainkan di server disimpan untuk peringkatnya."
       },
       "cookies": {
         "heading": "8. Analitik Situs Web dan Cookie",
@@ -3020,7 +3330,7 @@
       },
       "service": {
         "heading": "2. Deskripsi Layanan",
-        "body": "Bypass adalah bot musik Discord yang menyediakan pemutaran musik, pengelolaan antrean, filter audio, dan berbagai fitur utilitas. Bot memungkinkan pengguna memutar musik dari platform seperti YouTube, Spotify, dan SoundCloud di dalam saluran suara Discord."
+        "body": "Bypass adalah bot musik Discord yang menyediakan pemutaran musik, pengelolaan antrean, filter audio, dan berbagai fitur utilitas. Bot memungkinkan pengguna memutar musik dari platform seperti YouTube, Spotify, dan SoundCloud di kanal suara Discord. Server juga dapat mengaktifkan fitur opsional seperti moderasi, tiket, giveaway, papan peringkat, permainan, karakter AI, dan ekonomi. Koin dan item ekonomi bersifat virtual: tidak memiliki nilai uang, tidak dapat dibeli atau ditukar dengan uang, dan dapat diubah atau direset."
       },
       "eligibility": {
         "heading": "3. Kelayakan",
@@ -3095,7 +3405,7 @@
   },
   "meta": {
     "tagline": "Bot Musik Discord Kelas Studio",
-    "description": "Bot musik Discord gratis dengan audio kualitas studio hingga 256 kbps. Putar tautan YouTube dan Spotify, tambahkan filter audio, dan jalankan semuanya dari dashboard web."
+    "description": "Bot musik Discord gratis dengan audio hingga 256 kbps: YouTube, Spotify, Tidal, Bandcamp, Twitch, radio, dan dasbor web, plus moderasi dan permainan opsional."
   },
   "notFound": {
     "label": "Tidak ada sinyal di saluran ini",
@@ -4080,16 +4390,16 @@
       "channels": "Kanal",
       "stages": "Panggung",
       "look": "Bahasa & tampilan",
-      "commands": "Perintah",
+      "commands": "Modul & perintah",
       "safety": "Keamanan"
     },
     "intro": {
       "playback": "Batasan yang diikuti setiap bot di server ini. Volume default berlaku saat bot memulai antrean berikutnya.",
       "voice": "Kapan Bypass keluar dari kanal suara, dan apakah bot tetap berada di sana sepanjang waktu.",
-      "channels": "Di mana anggota dapat menggunakan Bypass, dan di mana log-nya disimpan.",
+      "channels": "Tempat anggota dapat menggunakan Bypass, tempat pemutarnya berada, dan tempat log disimpan.",
       "stages": "Setiap bot adalah panggung dengan warnanya sendiri di seluruh dasbor. Beri bot kanal utama dan bot akan memutar musik di sana; tanpa itu, bot yang kosong pertama yang akan merespons. Bot juga bisa dibatasi pada daftar kanal tertentu.",
       "look": "Bahasa yang digunakan Bypass saat membalas, warna pesannya, dan tips fiturnya.",
-      "commands": "Nonaktifkan perintah yang tidak ingin digunakan anggota.",
+      "commands": "Matikan seluruh fitur untuk semua orang, atau matikan perintah tertentu yang tidak boleh digunakan anggota.",
       "safety": "Anggota yang tidak dapat menggunakan Bypass di sini."
     },
     "save": {
@@ -4166,7 +4476,8 @@
       "maxBelowDefault": "Volume maksimum tidak boleh lebih rendah dari volume default ({volume}%). Naikkan volume maksimum, atau turunkan volume default.",
       "leaveTimeout": "Tunggu 30 detik hingga 1 jam.",
       "stay247Channel": "Pilih kanal suara tempat Bypass tetap berada.",
-      "embedColor": "Gunakan warna heksadesimal seperti #e8402a."
+      "embedColor": "Gunakan warna heksadesimal seperti #e8402a.",
+      "crossfade": "Pilih 0 sampai 12 detik (0 untuk mematikannya)."
     },
     "playback": {
       "defaultVolume": {
@@ -4199,6 +4510,11 @@
         "label": "Voting untuk melewati",
         "hint": "Persentase pendengar di kanal yang harus memberikan suara sebelum lagu dilewati.",
         "control": "Suara yang dibutuhkan untuk melewati"
+      },
+      "crossfade": {
+        "label": "Crossfade",
+        "hint": "Durasi setiap lagu memudar masuk dan keluar, sehingga lagu menyatu alih-alih terpotong. 0 untuk mematikannya.",
+        "suffix": "dtk"
       }
     },
     "voice": {
@@ -4245,7 +4561,12 @@
         "auto": "Otomatis: #bot-commands jika ada",
         "off": "Nonaktif: jangan catat"
       },
-      "deletedChannel": "Kanal yang dihapus"
+      "deletedChannel": "Kanal yang dihapus",
+      "player": {
+        "label": "Kanal pemutar",
+        "hint": "Sematkan pemutar beserta tombolnya di satu kanal; Bypass memperbaruinya untuk setiap lagu.",
+        "auto": "Ikuti musik: di tempat musik dimulai"
+      }
     },
     "stages": {
       "status": {
@@ -4346,6 +4667,48 @@
       "button": "Nonaktifkan",
       "invalid": "Ketik nama perintah seperti /lyrics, tanpa spasi.",
       "empty": "Semua perintah aktif"
+    },
+    "modules": {
+      "community": {
+        "name": "Komunitas",
+        "description": "Peringkat server, papan peringkat, statistik server, dan kecocokan selera musik."
+      },
+      "economy": {
+        "name": "Ekonomi",
+        "description": "Koin, memancing, berburu, menambang, membuat kerajinan, quest, musim, blackjack, duel, pasar global, dan toko peran."
+      },
+      "games": {
+        "name": "Permainan",
+        "description": "Kuis musik, Higher or Lower, dan Lengkapi liriknya di Discord Activity, dengan kartu hasil dan peringkat server."
+      },
+      "moderation": {
+        "name": "Moderasi",
+        "description": "Ban, kick, timeout, dan peringatan dengan kasus bernomor, log moderator, eskalasi peringatan, dan penguncian saat raid."
+      },
+      "tickets": {
+        "name": "Tiket",
+        "description": "Anggota membuka tiket pribadi dari panel; staf mengklaim, menutup, dan membuka kembali tiket, dengan log siapa melakukan apa."
+      },
+      "giveaways": {
+        "name": "Giveaway",
+        "description": "Adakan giveaway yang diikuti anggota dengan tombol; pemenang diundi secara adil saat giveaway berakhir."
+      },
+      "starboard": {
+        "name": "Starboard",
+        "description": "Posting ulang pesan terbaik server, dipilih anggota dengan reaksi bintang."
+      },
+      "invites": {
+        "name": "Undangan",
+        "description": "Hitung berapa kali tautan undangan setiap anggota digunakan, dengan peringkat server."
+      },
+      "rooms": {
+        "name": "Ruang sementara",
+        "description": "Gabung untuk membuat: anggota mendapat ruang suara sendiri, yang dihapus saat kosong."
+      },
+      "characters": {
+        "name": "Karakter AI",
+        "description": "Ngobrol dengan karakter AI lewat /talk, buat karaktermu sendiri dengan /character, dan buat gambar serta ide lagu dengan /imagine."
+      }
     },
     "safety": {
       "label": "Anggota yang diblokir",

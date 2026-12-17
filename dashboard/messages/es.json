@@ -525,11 +525,11 @@
       "spotErrorBody": "Los bots cambian. Si algo aquí está mal o desactualizado, publícalo en el servidor de soporte con un enlace y corregiremos la página.",
       "report": "Repórtalo en el servidor de soporte"
     },
-    "summary": "Un bot de música gratuito para Discord: comandos slash, botones de reproducción, letras, reproducción automática y radio, {freeBots} bots por servidor, un panel web y {languages} idiomas.",
+    "summary": "Un bot de música gratuito para Discord: comandos de barra, botones de reproducción, letras, reproducción automática y radio, {freeBots} bots por servidor, un panel web y {languages} idiomas, además de módulos opcionales como moderación, economía, tickets y sorteos.",
     "needs": {
       "play": {
         "need": "Escribir el nombre de una canción o pegar un enlace y escucharla en tu canal de voz",
-        "bypass": "/play acepta un nombre o un enlace de YouTube, Spotify, SoundCloud, Apple Music o Deezer, y se une a tu canal."
+        "bypass": "/play acepta un nombre o un enlace de YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch o Mixcloud, o un enlace directo de audio o radio, y se une a tu canal."
       },
       "buttons": {
         "need": "Controlar la reproducción sin escribir",
@@ -558,6 +558,10 @@
       "allDay": {
         "need": "Quedarte en el canal todo el día",
         "bypass": "/247 con el nivel Founder (USD {price} al mes), un boost en el servidor de soporte, o durante 12 horas tras un voto."
+      },
+      "modules": {
+        "need": "Moderación, tickets y más en el mismo bot",
+        "bypass": "Los módulos opcionales añaden moderación, economía, rangos del servidor, tickets, sorteos, un tablón de destacados, recuento de invitaciones, salas de voz temporales, personajes de IA y juegos musicales. Los administradores pueden desactivar cada uno con /settings modules."
       }
     },
     "commonFaq": {
@@ -567,7 +571,7 @@
       },
       "permissions": {
         "q": "¿Qué permisos pide?",
-        "a": "Diez, y ningún permiso de Administrador ni de moderación: leer y enviar mensajes donde se usa, y conectarse y hablar en canales de voz. La página de instalación explica cada uno."
+        "a": "Diez, y ningún permiso de Administrador ni de moderación: leer y enviar mensajes donde se use, y conectarse y hablar en canales de voz. La página de instalación explica cada uno. Si usas un módulo que necesite más, como /ban o los tickets, Bypass te indicará qué permiso darle."
       },
       "size": {
         "q": "¿Qué tan grande es Bypass?",
@@ -646,16 +650,16 @@
         "description": "Hydra eliminó sus funciones de música en febrero de 2023. Bypass es un bot de música gratuito para Discord con comandos de barra, botones, letras, radio y un panel web.",
         "h1": "Hydra dejó de reproducir música. Bypass sí lo hace.",
         "status": "Sin música desde febrero de 2023",
-        "lede": "Hydra siguió funcionando como bot de servidor, pero eliminó todas sus funciones de música en 2023. Si quieres seguir teniendo música en tus canales de voz, añade Bypass junto a él: no se solapan.",
+        "lede": "Hydra siguió funcionando como bot de servidor, pero eliminó todas las funciones de música en 2023. Si aún quieres música en tus canales de voz, añade Bypass junto a él para la música.",
         "facts": {
           "0": "Hydra eliminó todas las funciones de música el 7 de febrero de 2023, tras una carta del equipo legal de YouTube.",
           "1": "Sus planes premium cubren ahora niveles, mensajes de bienvenida, roles por reacción y el creador de mensajes."
         },
-        "otherwise": "Mantén Hydra por lo que hace ahora. Bypass solo hace música, así que ambos pueden convivir en el mismo servidor sin interferir.",
+        "otherwise": "Mantén Hydra para lo que hace ahora. Bypass se centra en la música; sus demás módulos, como los rangos del servidor, se pueden desactivar uno a uno, así que los dos pueden convivir en un servidor sin hacer el mismo trabajo dos veces.",
         "faq": {
           "0": {
             "q": "¿Puedo usar Bypass e Hydra en el mismo servidor?",
-            "a": "Sí. Hydra ya no reproduce música y Bypass no hace nada más, así que sus comandos no chocan."
+            "a": "Sí. Hydra ya no reproduce música. Donde ambos hacen lo mismo, como los rangos, desactiva ese módulo de Bypass con /settings modules."
           }
         }
       },
@@ -664,14 +668,14 @@
         "description": "Jockie Music frente a Bypass: bots gratuitos por servidor, 24/7, panel web y fuentes, con cada afirmación enlazada a su origen. Descubre qué bot de música para Discord encaja con tu servidor.",
         "h1": "Alternativa a Jockie Music: así se compara Bypass",
         "status": "Activo, uno de los bots de música más grandes",
-        "lede": "Jockie Music está activo y es muy grande. Aun así, puede que quieras una segunda opción, por un reproductor web al que acceder desde el navegador o por otra forma de activar el 24/7. Aquí tienes los datos de ambos, con fuentes.",
+        "lede": "Jockie Music está activo y tiene una base de usuarios muy grande. Aun así, quizá quieras una segunda opción: un reproductor web al que acceder desde el navegador, otra forma de desbloquear el 24/7, o moderación, tickets y juegos en el mismo bot. Aquí tienes los datos de ambos, con fuentes.",
         "facts": {
           "0": "Cuatro bots gratuitos de Jockie funcionan como uno: responden al mismo prefijo y, cuando uno está en uso, entra el siguiente.",
           "1": "Su premium funciona mediante impulsos de Patreon. El nivel de 5 USD al mes da 5 impulsos; 5 impulsos en un servidor desbloquean el 24/7.",
           "2": "Su FAQ incluye Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, enlaces de audio directo y más de 20 000 emisoras de radio.",
           "3": "El Directorio de Apps de Discord lo muestra en unos 10,4 millones de servidores."
         },
-        "otherwise": "Jockie Music tiene una trayectoria mucho más larga y más fuentes, entre ellas Tidal, Bandcamp, Twitch y miles de emisoras de radio. Si eso te importa, puede que te convenga más. Bypass se apoya en su panel web y desbloquea el 24/7 con un voto, un impulso en el servidor de soporte o su nivel Founder de {price} USD.",
+        "otherwise": "Jockie Music tiene una trayectoria mucho más larga, y su preguntas frecuentes enumeran fuentes que Bypass no reproduce, como Newgrounds y las mezclas de Tidal. Si esas fuentes te importan, quizá se ajuste mejor a lo que buscas. Bypass se apoya en su panel web y en sus módulos opcionales, y desbloquea el 24/7 con un voto, un refuerzo en el servidor de soporte o con su nivel Founder de {price} USD.",
         "faq": {
           "0": {
             "q": "¿Puedo tener Bypass junto a Jockie Music?",
@@ -788,7 +792,7 @@
         },
         "Music": {
           "name": "Música",
-          "description": "Empieza a reproducir desde YouTube, Spotify, SoundCloud o un archivo"
+          "description": "Empieza a reproducir desde YouTube, Spotify, SoundCloud, Tidal, Bandcamp, Twitch, radio o un archivo"
         },
         "Playlists": {
           "name": "Playlists",
@@ -818,20 +822,36 @@
           "name": "Ajustes",
           "description": "Configuración del servidor para administradores"
         },
+        "Moderation": {
+          "name": "Moderación",
+          "description": "Banea, expulsa, silencia temporalmente y advierte con casos numerados, un registro de moderación y bloqueo ante incursiones"
+        },
         "Premium": {
           "name": "Premium",
           "description": "Vinculación con Patreon y configuración premium"
+        },
+        "Community": {
+          "name": "Comunidad",
+          "description": "Rangos, clasificaciones, estadísticas del servidor, compatibilidad musical, tickets, sorteos, tablón de destacados, recuento de invitaciones y salas de voz temporales"
+        },
+        "AI": {
+          "name": "IA",
+          "description": "Personajes de IA con los que hablar e ideas de canciones escritas con IA"
+        },
+        "Economy": {
+          "name": "Economía",
+          "description": "Monedas, recolección, creación de objetos, juegos, misiones, temporadas y una tienda de roles"
         }
       },
       "commands": {
-        "play": "Reproduce desde YouTube, Spotify, SoundCloud, Apple Music o Deezer; los resultados aparecen mientras escribes",
+        "play": "Reproduce desde YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Twitch y más; los resultados aparecen mientras escribes",
         "playSpotify": "Busca y reproduce música de Spotify",
         "playFile": "Reproduce un archivo de audio subido",
         "search": "Busca y elige entre varios resultados",
         "playnext": "Reproduce una canción a continuación, o empieza a reproducir si no hay nada puesto",
         "playnow": "Reproduce una canción de inmediato, saltando la actual",
         "radio": "Inicia una radio infinita a partir de una canción",
-        "station": "Reproduce en directo una emisora de radio por internet, buscada por nombre, país o género",
+        "station": "Reproduce en directo una emisora de radio por internet, buscada por nombre, país, región o género, o al azar",
         "podcast": "Reproduce el último episodio de un podcast o elige uno, y pon en cola los episodios siguientes",
         "charts": "Reproduce el Top 50 de Spotify de hoy (hasta 100) o el Viral 50 de cualquiera de los 72 países, o el Global",
         "aiPlaylist": "DJ con IA: describe un ambiente u ocasión y obtén una playlist que empieza a sonar",
@@ -841,7 +861,7 @@
         "queue": "Muestra la cola actual con paginación",
         "infoQueue": "Longitud de la cola, duración total y quién la ha añadido",
         "infoNextup": "Vista previa de las cinco siguientes canciones de la cola",
-        "skip": "Salta la canción actual",
+        "skip": "Salta la canción actual; sin permiso cuenta como voto. Los DJ pueden forzar el salto por encima de una votación o de un bucle",
         "jump": "Salta a una posición de la cola",
         "voteskip": "Inicia una votación para saltar la canción actual",
         "partyVote": "Deja que tu canal de voz vote la siguiente canción, o añade una canción a la votación",
@@ -901,6 +921,9 @@
         "statsLeaderboard": "Quién añadió más pistas a la cola actual",
         "infoAbout": "Acerca de Bypass: servidores, tiempo en línea y versiones",
         "infoChangelogs": "Actualizaciones y cambios recientes",
+        "rank": "Tu nivel de escucha y tu posición en este servidor en forma de tarjeta, o la de otro miembro",
+        "leaderboard": "Clasificaciones del servidor (XP de escucha, puntos de adivinar la canción y más) y los últimos 30 días del servidor: canciones, artistas, oyentes y horas más activas",
+        "match": "Cuánto se parecen tus gustos musicales a los de otro miembro, según lo que escuchéis en este servidor",
         "help": "Lista todos los comandos con su descripción",
         "ping": "Comprueba la latencia del bot",
         "statsUptime": "Cuánto tiempo lleva el bot en línea",
@@ -925,6 +948,8 @@
         "settingsLanguage": "Elige el idioma del bot para este servidor",
         "settingsEmbedcolor": "Color de acento personalizado para los embeds del bot",
         "settingsWeeklycharts": "Publica cada lunes el Top 50 de un país en un canal",
+        "settingsModules": "Activa o desactiva módulos de funciones (economía, moderación, tickets…)",
+        "settingsCommands": "Desactiva comandos concretos para los miembros (o para todos)",
         "settingsStats": "Estadísticas musicales de este servidor",
         "settingsReset": "Restablece todos los ajustes a sus valores predeterminados",
         "premiumLink": "Vincula este servidor a tu cuenta de Patreon",
@@ -938,6 +963,7 @@
         "perksView": "Qué incluyen los niveles Free y Founder",
         "perksUser": "Las ventajas premium de tu cuenta",
         "guessLeaderboard": "Clasificación de adivinanzas de este servidor, de este mes o de todos los tiempos",
+        "game": "Juegos musicales para todo el canal en una Actividad de Discord: concurso musical, mayor o menor, termina la letra",
         "collectionsList": "Ve todas tus colecciones",
         "collectionsCreate": "Crea una nueva colección",
         "collectionsSave": "Guarda la cola actual como colección",
@@ -973,7 +999,98 @@
         "releasefeedUnfollow": "Quita un artista del feed de lanzamientos del servidor",
         "releasefeedList": "Mira el feed de lanzamientos del servidor",
         "releasefeedTest": "Publica una tarjeta de prueba en el canal del feed",
-        "releasefeedOff": "Pausa el feed de lanzamientos del servidor"
+        "releasefeedOff": "Pausa el feed de lanzamientos del servidor",
+        "ban": "Banea a un miembro de forma permanente o temporal, y borra sus mensajes recientes",
+        "kick": "Expulsa a un miembro del servidor, con un motivo en el registro de moderación",
+        "timeout": "Silencia a un miembro durante 10m, 2h, 1d… hasta 28 días",
+        "warn": "Advierte a un miembro; las advertencias se acumulan hasta un silenciamiento o expulsión automáticos",
+        "modUnban": "Levanta un baneo, eligiendo entre los baneos del servidor",
+        "modUntimeout": "Termina antes de tiempo el silenciamiento de un miembro",
+        "modNote": "Añade una nota privada sobre un miembro que solo ven los moderadores",
+        "modCases": "Todos los casos de un miembro, o los casos más recientes del servidor",
+        "modCase": "Muestra un caso, cambia su motivo o anula una advertencia",
+        "modLockdown": "Pausa las invitaciones y los mensajes privados durante una incursión, hasta 24 horas",
+        "modConfig": "Canal del registro de moderación, mensajes privados a los miembros y reglas de escalado de advertencias",
+        "ticketOpen": "Abre un ticket privado con el personal del servidor, opcionalmente con un motivo",
+        "ticketClose": "Cierra el ticket en el que estás, con un motivo opcional (quien lo abrió o el personal)",
+        "ticketReopen": "Vuelve a abrir un ticket cerrado",
+        "ticketClaim": "Hazte cargo de un ticket para que los miembros sepan quién les está ayudando",
+        "ticketAdd": "Añade a un miembro al ticket en el que estás",
+        "ticketRemove": "Quita a un miembro del ticket en el que estás",
+        "ticketRename": "Cambia el nombre del ticket en el que estás",
+        "ticketSetup": "Configura los tickets: rol del personal, canal de registro, hilos o canales privados, y cuántos puede tener abiertos un miembro",
+        "ticketPanel": "Publica el panel desde el que los miembros abren tickets, con un botón o un menú de motivos",
+        "ticketReason": "Añade o quita los motivos que los miembros eligen al abrir un ticket",
+        "giveawayStart": "Inicia un sorteo en el que los miembros participan con un botón: ganadores, rol necesario, antigüedad mínima de la cuenta y participaciones extra para los boosters",
+        "giveawayEnd": "Termina ahora un sorteo en curso y elige a sus ganadores",
+        "giveawayReroll": "Elige nuevos ganadores de un sorteo terminado, entre quienes no hayan ganado",
+        "giveawayDelete": "Elimina un sorteo y su tarjeta",
+        "giveawayList": "Los sorteos en curso en este servidor, con sus participantes y fechas de fin",
+        "starboardSetup": "Vuelve a publicar los mejores mensajes del servidor en un canal cuando reciban suficientes estrellas: elige el emoji, cuántas hacen falta, las estrellas propias y el trato a contenido restringido por edad",
+        "starboardIgnore": "Deja de contar estrellas en un canal",
+        "starboardUnignore": "Vuelve a contar estrellas en un canal ignorado",
+        "starboardSettings": "Muestra el canal, el emoji, el umbral y los canales ignorados del tablón de destacados",
+        "starboardDisable": "Desactiva el tablón de destacados, conservando su configuración",
+        "invitesView": "Cuántas veces se han usado los enlaces de invitación de un miembro, con sus códigos",
+        "invitesTop": "Los miembros cuyos enlaces de invitación se han usado más en el servidor",
+        "invitesTracking": "Activa o desactiva el seguimiento de invitaciones; cuenta los usos de las invitaciones, no quién se unió",
+        "invitesReset": "Restablece el recuento de invitaciones de un miembro o de todos",
+        "roomName": "Cambia el nombre de tu sala de voz temporal",
+        "roomLimit": "Define cuántas personas caben en tu sala",
+        "roomLock": "Bloquea tu sala: solo tú y los miembros que permitas podéis entrar",
+        "roomUnlock": "Desbloquea tu sala para que cualquiera pueda entrar",
+        "roomHide": "Oculta tu sala a todos excepto a ti y a los miembros que permitas",
+        "roomUnhide": "Vuelve a mostrar tu sala oculta",
+        "roomPermit": "Deja que un miembro vea y entre en tu sala, incluso si está bloqueada u oculta",
+        "roomKick": "Expulsa a un miembro de tu sala y evita que vuelva a entrar",
+        "roomTransfer": "Cede tu sala a alguien que esté en ella",
+        "roomClaim": "Toma el control de la sala en la que estás cuando su dueño se ha marchado",
+        "roomSetup": "Únete para crear: los miembros que se unan al canal central reciben su propia sala de voz, que se elimina al quedarse vacía",
+        "roomDisable": "Desactiva Únete para crear; las salas abiertas se mantienen hasta que se queden vacías",
+        "talk": "Habla con un personaje de IA en el canal; responde con su propia voz y recuerda tus últimos mensajes",
+        "characterList": "Los personajes de IA con los que puedes hablar: siete integrados y los propios de tu servidor",
+        "characterInfo": "Quién es un personaje de IA, con un botón para hablar con él",
+        "characterCreate": "Crea un personaje de IA para tu servidor: nombre, emoji, color y personalidad",
+        "characterEdit": "Cambia uno de los personajes de IA de tu servidor",
+        "characterDelete": "Elimina uno de los personajes de IA de tu servidor y lo que recuerda",
+        "characterForget": "Borra lo que uno o todos los personajes de IA recuerdan de ti",
+        "imagineSong": "Una idea de canción escrita por IA: título, letra y acordes (texto, sin audio)",
+        "daily": "Reclama tus monedas diarias; cada día seguido paga más, y cada séptimo día trae un cofre del tesoro",
+        "fish": "Pesca monedas y coleccionables en seis rarezas; las cañas mejores capturan peces más raros",
+        "hunt": "Caza animales, madera y cuero; los arcos mejores encuentran animales más raros",
+        "mine": "Extrae minerales, gemas y piedra; los picos mejores cavan más profundo",
+        "craft": "Fabrica cañas, arcos, picos y suministros con los materiales que reúnas",
+        "blackjack": "Blackjack contra el crupier con los botones Pedir, Plantarse y Doblar",
+        "duel": "Reta a un miembro a un duelo de dados; ambas apuestas quedan retenidas hasta que termine",
+        "rob": "Intenta robar de la cartera de un miembro; si te pillan, pagas una multa. Las cajas fuertes están a salvo",
+        "quests": "Misiones diarias y semanales, algunas por escuchar con Bypass, con recompensas en monedas, XP y cofres",
+        "rolesList": "Los roles que este servidor vende por monedas",
+        "rolesBuy": "Compra un rol de la tienda de roles de este servidor",
+        "rolesAdd": "Pon un rol a la venta en la tienda de roles de este servidor",
+        "rolesRemove": "Quita un rol de la tienda de roles de este servidor",
+        "ecoProfile": "Nivel, cartera, caja fuerte, racha diaria y temporada tuyos o de otro miembro",
+        "ecoInventory": "Tus objetos, herramientas y capturas; vende peces y caza con un solo toque",
+        "ecoCollection": "Cada pez, animal y mineral encontrado hasta ahora, por rareza",
+        "ecoUse": "Usa un amuleto de suerte, cebo, bebida energética, kit de reparación o cofre, o equipa una herramienta",
+        "ecoSell": "Vende objetos a la tienda por monedas",
+        "ecoShop": "Herramientas iniciales, suministros y ampliaciones de la caja fuerte",
+        "ecoBuy": "Compra herramientas, suministros o una ampliación de la caja fuerte en la tienda",
+        "ecoMarket": "Explora los objetos que otros jugadores venden, de todos los servidores",
+        "ecoList": "Vende objetos a otros jugadores en el mercado global",
+        "ecoListings": "Tus anuncios en el mercado y las ventas recientes",
+        "ecoSeason": "La temporada de este mes: tu nivel, tus puntos y las recompensas al final",
+        "ecoDeposit": "Mueve monedas a tu caja fuerte, donde nadie puede robarlas",
+        "ecoWithdraw": "Saca monedas de tu caja fuerte",
+        "djStatus": "Consulta si el modo solo para DJ está activado, quiénes son los DJ y si tú eres uno",
+        "djMode": "Modo solo para DJ: solo los DJ pueden saltar, detener, editar la cola o cambiar el volumen y los efectos. Los administradores del servidor siempre cuentan como DJ",
+        "djGive": "Haz DJ a un miembro",
+        "djTake": "Quita a un miembro el rol de DJ",
+        "djRole": "Añade o quita roles de DJ, o muéstralos",
+        "settingsCrossfade": "Funde las canciones al entrar y salir para que una se mezcle con la siguiente, de 1 a 12 segundos",
+        "settingsPlayer": "Fija el reproductor con sus botones a un canal, actualizado en cada canción",
+        "listenbrainzLink": "Envía las canciones que escuchas con Bypass a tu ListenBrainz, con tu token de usuario",
+        "listenbrainzUnlink": "Deja de enviar tus escuchas a ListenBrainz y elimina tu token",
+        "listenbrainzStatus": "Consulta a qué cuenta de ListenBrainz van tus escuchas"
       },
       "args": {
         "songOrUrl": "canción o URL",
@@ -985,7 +1102,7 @@
     "index": {
       "title": "Comandos",
       "ogTitle": "Comandos de Bypass",
-      "description": "Explora los {count} comandos de barra diagonal de Bypass: reproduce música de YouTube y Spotify, gestiona la cola, aplica filtros de audio, busca letras y configura tu servidor."
+      "description": "Explora los {count} comandos de barra de Bypass: reproduce música de YouTube, Spotify, Tidal, Bandcamp, Twitch y radio, gestiona la cola, aplica filtros de audio, busca letras y gestiona moderación, economía, tickets y juegos."
     },
     "page": {
       "breadcrumb": "Comandos",
@@ -1012,7 +1129,7 @@
       "options": "Opciones",
       "examples": "Ejemplos",
       "whoCanUse": "Quién puede usarlo",
-      "adminTools": "Los administradores también pueden desactivar un comando para los miembros sin el permiso Gestionar servidor (`/commanddisable`), limitar los comandos a algunos canales de texto (`/settings textchannels`) y bloquear a miembros del bot (`/settings blacklist`).",
+      "adminTools": "Los administradores también pueden desactivar un comando para los miembros sin el permiso Gestionar servidor (`/settings commands`), limitar los comandos a algunos canales de texto (`/settings textchannels`) y bloquear a miembros del bot (`/settings blacklist`).",
       "premium": "Premium",
       "limits": "Límites",
       "dashboard": "En el panel web",
@@ -1054,12 +1171,12 @@
       },
       "play": {
         "title": "Comando /play: reproduce música en un canal de voz de Discord",
-        "description": "Cómo funciona el comando /play de Bypass: busca por nombre o pega un enlace de YouTube, Spotify, SoundCloud, Apple Music o Deezer, reproduce a continuación y límites del servidor.",
+        "description": "Cómo funciona el comando /play de Bypass: busca por nombre o pega un enlace de YouTube, Spotify, Tidal, Bandcamp, Twitch y más, reproduce a continuación y límites del servidor.",
         "summary": "Reproduce una canción, un enlace o una lista en tu canal de voz.",
         "intro": {
           "0": "`/play` es la forma principal de empezar la música con Bypass. Entra en un canal de voz, escribe `/play` y dale el nombre de una canción o un enlace. Si no hay nada sonando, la canción empieza al instante. Si hay algo, la canción va al final de la cola y la respuesta te indica su posición.",
           "1": "Los nombres se buscan en YouTube, salvo que elijas SoundCloud como fuente. Mientras escribes, Discord muestra hasta nueve resultados de YouTube con el canal y la duración de cada uno, para que elijas el vídeo exacto en lugar de fiarte del primero. La primera sugerencia es siempre tu propio texto como búsqueda simple. Con el cuadro vacío, las sugerencias son la canción que suena ahora y las que se reprodujeron antes en esta sesión.",
-          "2": "Los enlaces de YouTube, YouTube Music, Spotify, SoundCloud, Apple Music y Deezer se reproducen tal como los pegues. `/playnext` es `/play` con next:Verdadero, y `/playnow` reproduce una canción de inmediato saltando la actual."
+          "2": "Los enlaces de YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (canales en directo, vídeos y clips) y Mixcloud se reproducen tal cual los pegas, igual que los enlaces directos a archivos de audio, emisoras de radio en streaming y listas de reproducción M3U o PLS. Un enlace de artista de Spotify, Apple Music, Deezer o Tidal añade a la cola sus 10 canciones más populares. `/playnext` es `/play` con next:True, y `/playnow` reproduce una canción de inmediato saltando la actual."
         },
         "options": {
           "song": "El nombre de una canción para buscar, o un enlace. Las sugerencias aparecen mientras escribes; un enlace se reproduce tal cual.",
@@ -1150,21 +1267,23 @@
       },
       "station": {
         "title": "Comando /station: reproduce emisoras de radio en vivo por internet en Discord",
-        "description": "Reproduce una emisora de radio en vivo por internet en tu canal de voz de Discord con /station: busca miles de emisoras por nombre, país o género.",
-        "summary": "Reproduce una emisora de radio en vivo por internet, encontrada por nombre, país o género.",
+        "description": "Reproduce una emisora de radio por internet en directo en tu canal de voz de Discord con /station: busca miles de emisoras por nombre, país, estado o género.",
+        "summary": "Reproduce una emisora de radio por internet en directo, encontrada por nombre, país, estado o género, o una al azar.",
         "intro": {
           "0": "`/station` reproduce en vivo una emisora de radio por internet en tu canal de voz. Las emisoras provienen de radio-browser.info, un directorio gratuito y colaborativo con emisoras de casi todos los países. Empieza a escribir un nombre y elige una emisora de la lista: las más escuchadas aparecen primero, cada una con su país, género y tasa de bits. O pulsa Intro sobre las palabras que escribiste y Bypass reproducirá la emisora más escuchada que coincida con ellas.",
-          "1": "Usa `country` o `genre` para acotar la lista, por ejemplo emisoras de jazz de Francia. Mientras una emisora suena, la tarjeta del reproductor muestra la canción que la emisora indica que está al aire y se actualiza cuando cambia. Una emisora es en directo: no tiene duración y sigue sonando hasta que la saltes o la detengas; al adelantar o cambiar un efecto, retoma el momento en vivo en lugar de reproducirse desde el principio."
+          "1": "Usa `country`, `state` o `genre` para reducir la lista, por ejemplo emisoras de jazz de Francia o emisoras de Texas. Deja `name` vacío y Bypass reproducirá una emisora al azar dentro de los filtros que hayas elegido. Mientras suena una emisora, la tarjeta del reproductor muestra la canción que la emisora indica que está en el aire y se actualiza cuando cambia. Una emisora es en directo: no tiene duración y se reproduce hasta que la saltes o la detengas; al buscar o cambiar un efecto, se retoma en el momento en vivo en lugar de volver a empezar."
         },
         "options": {
           "name": "La emisora a reproducir. Elige una de la lista o escribe palabras para buscarla.",
           "country": "Solo emisoras de este país. La lista muestra cuántas emisoras tiene cada país.",
-          "genre": "Solo emisoras de este género, como jazz, rock o noticias. La lista muestra cuántas emisoras tiene cada género."
+          "genre": "Solo emisoras de este género, como jazz, rock o noticias. La lista muestra cuántas emisoras tiene cada género.",
+          "state": "Solo emisoras de este estado o región, como Texas o Bayern (algunas emisoras indican aquí su ciudad). La lista muestra los estados del país que elegiste."
         },
         "examples": {
           "0": "Reproduce la emisora más escuchada cuyo nombre coincida, o exactamente la que elegiste de la lista.",
           "1": "Busca ese nombre solo entre las emisoras de jazz de Francia y reproduce la coincidencia más escuchada.",
-          "2": "Reproduce la emisora en vivo. Si ya hay una canción sonando, la emisora espera en la cola como cualquier canción."
+          "2": "Reproduce la emisora en vivo. Si ya hay una canción sonando, la emisora espera en la cola como cualquier canción.",
+          "3": "Sin nombre: reproduce una emisora de música country de Texas al azar. Ejecútalo de nuevo para escuchar otra."
         },
         "permissions": {
           "0": "Sigue la regla \"Añadir canciones\" del servidor (para todos por defecto), igual que `/play`.",
@@ -1463,8 +1582,8 @@
         "description": "Salta la canción que reproduce Bypass con /skip. Quién puede saltar, cómo pueden saltar sus propias canciones quienes las pidieron y cuándo usar /voteskip en su lugar.",
         "summary": "Salta la canción que suena ahora.",
         "intro": {
-          "0": "`/skip` termina la canción que suena ahora y empieza la siguiente de la cola. No tiene opciones. Para saltar varias canciones de una vez, usa `/jump` con una posición de `/queue`.",
-          "1": "Saltar sigue la regla Saltar del servidor, que por defecto permite a todos saltar. Cuando un administrador limita saltar a los DJ, los miembros normalmente siguen pudiendo saltar las canciones que añadieron ellos mismos, y los demás pueden iniciar una votación con `/voteskip`. El botón de saltar del reproductor (`/nowplaying`) sigue las mismas reglas. La respuesta indica quién saltó."
+          "0": "`/skip` termina la canción que suena ahora y empieza la siguiente de la cola. Para avanzar varias canciones de una vez, usa `/jump` con una posición de `/queue`. Los DJs y los administradores del servidor pueden añadir `force:True` para saltar al instante sin votación, incluso una canción en bucle: su bucle se desactiva.",
+          "1": "Saltar sigue la regla de Saltar del servidor, que por defecto permite a todos saltar. Cuando un administrador limita saltar a los DJs (`/dj mode`), los miembros normalmente pueden seguir saltando las canciones que añadieron ellos mismos, y para los demás `/skip` cuenta como un voto, igual que `/voteskip`. El botón de saltar del reproductor (`/nowplaying`) sigue las mismas reglas. La respuesta indica quién saltó la canción."
         },
         "examples": {
           "0": "Empieza la siguiente canción de la cola, y la respuesta indica quién saltó.",
@@ -2132,6 +2251,144 @@
       "later": "Quizás más tarde"
     }
   },
+  "games": {
+    "title": "Juegos de Bypass",
+    "boot": {
+      "connecting": "Conectando con Discord…",
+      "signingIn": "Iniciando tu sesión…",
+      "joining": "Uniéndote al juego…",
+      "outsideTitle": "Ábrelo en Discord",
+      "outside": "Los juegos de Bypass funcionan dentro de Discord. Escribe /game en un servidor con Bypass para jugar con todos los del canal.",
+      "retry": "Intentar de nuevo"
+    },
+    "error": {
+      "signed_out": "Tu sesión terminó. Vuelve a abrir la actividad para jugar.",
+      "not_in_instance": "Discord todavía no te muestra en esta actividad. Inténtalo de nuevo en un momento.",
+      "unknown_instance": "Esta actividad ha terminado. Ábrela de nuevo con /game.",
+      "module_off": "Este servidor desactivó los juegos. Un gestor del servidor puede activarlos en /settings.",
+      "room_full": "Este juego está lleno (25 jugadores).",
+      "not_host": "Solo el anfitrión puede hacer eso.",
+      "not_in_room": "No estás en este juego. Vuelve a abrir la actividad.",
+      "bad_setup": "Ese ajuste no está disponible.",
+      "busy": "Ya se está preparando una ronda.",
+      "no_match": "No hay ningún juego en marcha.",
+      "closed": "Demasiado tarde, la ronda ya se cerró.",
+      "bad_choice": "Esa respuesta no es una de las opciones.",
+      "no_room": "El juego se reinició. Volviendo a unirte…",
+      "unavailable": "Los juegos no están disponibles ahora mismo. Inténtalo de nuevo en un minuto.",
+      "discord": "Discord no respondió. Inténtalo de nuevo.",
+      "not_configured": "La actividad de juegos todavía no está configurada en este servidor.",
+      "server": "Algo salió mal por nuestra parte. Inténtalo de nuevo.",
+      "network": "Se perdió la conexión. Reconectando…",
+      "authorize": "Bypass necesita tu nombre de Discord para llevar la puntuación. Vuelve a abrir la actividad y permítelo."
+    },
+    "notice": {
+      "load_failed": "Preparar el juego tardó demasiado. Inténtalo de nuevo.",
+      "no_songs": "No se pudieron cargar canciones para esa selección en este momento. Prueba otro género o inténtalo de nuevo.",
+      "no_chart": "La lista de éxitos de Spotify para ese país no está disponible ahora mismo. Prueba otro.",
+      "no_lyrics": "No se encontraron suficientes letras para esa selección. Prueba otro género.",
+      "match_lost": "El juego se interrumpió. Empieza una nueva partida."
+    },
+    "game": {
+      "quiz": {
+        "name": "Trivia musical",
+        "blurb": "Escucha 30 segundos de una canción y di su nombre (o el de su artista) antes que los demás."
+      },
+      "higherlower": {
+        "name": "Más o menos",
+        "blurb": "¿La siguiente canción tuvo más reproducciones en Spotify ayer? Cifras reales del ranking diario."
+      },
+      "lyrics": {
+        "name": "Completa la letra",
+        "blurb": "Dos versos de una canción: elige el que viene después."
+      }
+    },
+    "lobby": {
+      "pickGame": "Elige un juego",
+      "genre": "Canciones",
+      "ask": "Pregunta",
+      "market": "Ranking",
+      "rounds": "Rondas",
+      "roundsValue": "{count, plural, one {# ronda} other {# rondas}}",
+      "players": "Jugadores",
+      "playersCount": "{count, plural, one {# jugador} other {# jugadores}}",
+      "host": "Anfitrión",
+      "away": "Ausente",
+      "you": "Tú",
+      "start": "Empezar {game}",
+      "waitingHost": "Esperando a que {host} empiece",
+      "hostOnly": "{host} elige el juego.",
+      "loading": "Eligiendo las canciones…",
+      "howScoring": "Las respuestas correctas dan 500 puntos, hasta 500 más por velocidad y +100 por acertar tres seguidas."
+    },
+    "genre": {
+      "top": "Éxitos",
+      "pop": "Pop",
+      "rock": "Rock",
+      "hiphop": "Hip-hop",
+      "latin": "Latino",
+      "electronic": "Electrónica",
+      "80s": "Años 80",
+      "90s": "Años 90",
+      "2000s": "Años 2000"
+    },
+    "ask": {
+      "song": "Título de la canción",
+      "artist": "Artista",
+      "mixed": "Ambos"
+    },
+    "market": {
+      "global": "Global"
+    },
+    "round": {
+      "label": "Ronda {round} de {total}",
+      "getReady": "Prepárate",
+      "secondsLeft": "{seconds, plural, one {queda # segundo} other {quedan # segundos}}",
+      "answered": "{count} de {total} han respondido",
+      "lockedIn": "Respuesta enviada",
+      "nextIn": "Siguiente ronda en {seconds}",
+      "finalIn": "Resultados en {seconds}",
+      "whichSong": "¿Qué canción es esta?",
+      "whichArtist": "¿Quién canta esto?",
+      "listening": "Escuchando…",
+      "soundOff": "El sonido está desactivado",
+      "enableSound": "Activa el sonido",
+      "volume": "Volumen",
+      "mute": "Silenciar",
+      "unmute": "Quitar silencio",
+      "streamsYesterday": "{streams} reproducciones ayer",
+      "moreOrFewer": "¿Más o menos reproducciones?",
+      "higher": "Más",
+      "lower": "Menos",
+      "whatComesNext": "¿Qué viene después?",
+      "right": "Correcto",
+      "wrong": "Incorrecto",
+      "noAnswer": "Sin respuesta",
+      "points": "+{points}",
+      "streak": "{count} seguidas",
+      "itWas": "Era",
+      "chart": "Ranking diario de Spotify · {market}",
+      "keys": "Teclas 1–4 para responder"
+    },
+    "final": {
+      "title": "Resultados finales",
+      "winner": "{name} gana",
+      "tie": "Empate",
+      "nobody": "Nadie puntuó esta vez",
+      "place": "Puesto",
+      "player": "Jugador",
+      "points": "Puntos",
+      "correct": "Correctas",
+      "streak": "Mejor racha",
+      "playAgain": "Jugar de nuevo",
+      "changeGame": "Cambiar juego",
+      "waitingHost": "Esperando a {host}",
+      "posted": "Bypass publica estos resultados en el canal y los añade a /leaderboard."
+    },
+    "dev": {
+      "banner": "Modo desarrollo: simulando al jugador {player} en la sala {room}. Añade ?player=2 en otra pestaña para jugar contra ti mismo."
+    }
+  },
   "landing": {
     "client": {
       "header": {
@@ -2163,9 +2420,17 @@
             "question": "¿Cómo añado Bypass a mi servidor de Discord?",
             "answer": "Haz clic en Añadir a Discord en esta página. Discord te pedirá que elijas un servidor y autorices el bot. Necesitas el permiso Gestionar servidor en ese servidor."
           },
+          "sources": {
+            "question": "¿Qué puede reproducir Bypass?",
+            "answer": "Canciones por nombre y enlaces de YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (canales en directo, vídeos y clips) y Mixcloud. Las canciones de Spotify, Apple Music, Deezer y Tidal reproducen la pista equivalente de YouTube Music, y los enlaces de artista añaden a la cola sus 10 canciones más populares. También reproduce radio por internet con /station, podcasts con /podcast, y enlaces directos a archivos de audio, streams de Icecast o SHOUTcast y radios M3U o PLS. No se pueden reproducir mezclas de Tidal ni vídeos de Vimeo protegidos por DRM."
+          },
           "free": {
             "question": "¿Bypass es realmente gratis?",
             "answer": "Sí. Reproducir música de YouTube, gestionar la cola, controlar el volumen, ver letras y todos los comandos principales son gratis y sin límite de tiempo. Las funciones premium son opcionales y se desbloquean a través de Patreon."
+          },
+          "modules": {
+            "question": "¿Bypass hace más que música?",
+            "answer": "Sí, la música va primero y lo demás es opcional. Los módulos añaden moderación (ban, kick, timeout y advertencias con casos numerados y un registro de moderación), una economía cuyas monedas no tienen valor real, rangos y clasificaciones del servidor, tickets, sorteos, un starboard, recuento de invitaciones, salas de voz temporales, personajes de IA con /talk y juegos musicales en una Actividad de Discord con /game. Los administradores desactivan cualquier módulo con /settings modules o en el panel."
           },
           "founder": {
             "question": "¿Qué funciones premium obtengo como Fundador?",
@@ -2286,17 +2551,19 @@
       }
     },
     "features": {
-      "title": "Todos los controles que tu servidor realmente usa.",
-      "lede": "Sin comandos de relleno. Cada módulo está pensado para la forma en que las comunidades escuchan música juntas: rápido, predecible y a todo volumen.",
+      "title": "Primero la música. Lo demás de tu servidor, también.",
+      "lede": "Todos los controles que usa una sala de escucha, con canciones de YouTube, Bandcamp, Twitch y radios por internet. Después, solo si quieres, módulos de moderación, economía, tickets y juegos.",
       "new": "Nuevo",
+      "modulesTitle": "Más allá de la música",
+      "modulesLede": "Opcionales y gratuitos. Los administradores desactivan cada módulo con /settings modules o en el panel, y Bypass te avisa cuando un módulo necesita un permiso que no tiene.",
       "items": {
         "multiSource": {
           "title": "Reproducción multifuente",
-          "description": "Reproduce música de YouTube, Spotify, SoundCloud, Apple Music y Deezer. Las canciones de Spotify, Apple Music y Deezer reproducen el audio oficial del álbum, emparejado en YouTube Music."
+          "description": "Reproduce enlaces de YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch y Mixcloud, radios por internet y enlaces directos de audio. Las canciones de Spotify, Apple Music, Deezer y Tidal suenan con el audio oficial del álbum, emparejado en YouTube Music."
         },
         "playlists": {
           "title": "Compatibilidad con listas de reproducción",
-          "description": "Añade playlists y álbumes completos de YouTube, Spotify, Apple Music o Deezer, con portadas incluidas."
+          "description": "Añade listas de reproducción y álbumes completos de YouTube, Spotify, Apple Music, Deezer, Tidal o Bandcamp. Un enlace de artista añade a la cola sus 10 canciones más populares."
         },
         "charts": {
           "title": "Listas de Spotify",
@@ -2314,9 +2581,9 @@
           "title": "Reproducción automática y radio",
           "description": "Cuando la cola termina, siguen sonando canciones relacionadas. O inicia una estación infinita a partir de una sola canción."
         },
-        "volume": {
-          "title": "Control de volumen",
-          "description": "Ajusta el volumen de 0 a 100. Los administradores pueden definir valores predeterminados y límites para todo el servidor."
+        "dj": {
+          "title": "Modo DJ y fundido",
+          "description": "El modo solo DJ reserva saltar, detener y editar la cola para tus DJ, y un salto rechazado se convierte en votación. Las canciones pueden fundirse al salir y entrar en cada cambio, y el reproductor puede quedarse fijo en un canal."
         },
         "nowPlaying": {
           "title": "Reproduciendo ahora",
@@ -2337,6 +2604,30 @@
         "premium": {
           "title": "Funciones premium",
           "description": "Los Founders en Patreon obtienen audio de 256 kbps, modo 24/7, cola prioritaria y sin límite de duración de canciones."
+        },
+        "moderation": {
+          "title": "Moderación",
+          "description": "Ban, kick, timeout y advertencias con casos numerados y un registro de moderación. Las advertencias se acumulan hasta un timeout o expulsión, y un bloqueo pausa las invitaciones durante un ataque."
+        },
+        "economy": {
+          "title": "Economía",
+          "description": "Monedas diarias, pesca, caza, minería, artesanía, misiones, blackjack, duelos, un mercado global y una tienda de roles. Las monedas no tienen valor real y nunca se venden."
+        },
+        "community": {
+          "title": "Rangos y clasificaciones",
+          "description": "Tarjetas de rango por escuchar música en tu servidor, una clasificación para cada módulo, los últimos 30 días del servidor en números y una compatibilidad musical entre dos miembros."
+        },
+        "serverTools": {
+          "title": "Tickets, sorteos y más",
+          "description": "Tickets de soporte privados, sorteos con un sorteo justo, un starboard para los mejores mensajes, recuento de invitaciones y salas de voz temporales con Únete para crear."
+        },
+        "games": {
+          "title": "Juegos musicales",
+          "description": "Una Actividad de Discord para todo el canal: un concurso musical, Más alto o más bajo y Termina la letra, con una tarjeta de resultados y una clasificación del servidor."
+        },
+        "characters": {
+          "title": "Personajes de IA",
+          "description": "Habla con siete personajes integrados o crea el tuyo para el servidor. /imagine song escribe una idea de canción con letra y acordes."
         }
       }
     },
@@ -2372,6 +2663,10 @@
         "sources": {
           "label": "Fuentes de música, según se indica"
         },
+        "beyondMusic": {
+          "label": "Más allá de la música, según la lista",
+          "hint": "Otras funciones que lista el mismo bot, como moderación, tickets o juegos."
+        },
         "servers": {
           "label": "Servidores",
           "hint": "Cifra del App Directory de Discord en la fecha de revisión. Bypass: nuestro recuento en vivo."
@@ -2385,16 +2680,19 @@
             "web": "Panel con reproductor y cola en vivo para cada bot, permisos visuales y todos los ajustes",
             "audio": "128 kbps; hasta 256 kbps con Premium, un voto o un refuerzo del servidor de soporte",
             "alwaysOn": "Con Founder o un refuerzo del servidor de soporte, o durante 12 horas tras un voto",
-            "sources": "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, archivos de audio",
+            "sources": "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, radios por internet, podcasts, archivos de audio y enlaces directos",
+            "beyondMusic": "Módulos opcionales: moderación, economía, rangos del servidor, tickets, sorteos, starboard, recuento de invitaciones, salas de voz temporales, personajes de IA y juegos musicales en una Actividad de Discord",
             "servers": "Unos 25 (recuento en vivo en la página de estado)"
           },
-          "fit": "Para servidores que reproducen música en más de un canal de voz y quieren manejarla desde el navegador: {count, plural, one {# bot gratuito} other {# bots gratuitos}}, un reproductor y cola en vivo para cada uno en el panel, y permisos que puedes ver y cambiar sin comandos. Premium, un voto o un refuerzo del servidor de soporte sube el audio de 128 kbps a hasta 256 kbps.",
+          "fit": "Servidores que reproducen música en más de un canal de voz y quieren manejarla desde el navegador: {count, plural, one {# bot gratuito} other {# bots gratuitos}}, un reproductor y cola en vivo para cada uno en el panel, y permisos que puedes ver y cambiar sin comandos. Premium, un voto o un boost del servidor de soporte sube el audio de 128 kbps a hasta 256 kbps. La moderación, la economía, los tickets, los sorteos y más vienen en el mismo bot, y cada uno puede desactivarse.",
           "notes": {
             "freeBots": "{count, plural, one {# bot} other {# bots}} por servidor gratis: Bypass más Bypass 2, 3 y 4. Cada uno reproduce en su propio canal de voz con su propia cola.",
             "dashboard": "El panel web tiene un reproductor y una cola en vivo para cada bot del servidor, un editor de permisos que muestra quién puede hacer qué, y todos los ajustes del servidor.",
             "audio": "El audio se envía a 128 kbps. Premium (el nivel Founder, USD {price} al mes, {spots} plazas), un voto o un refuerzo del servidor de soporte lo sube a hasta 256 kbps.",
+            "sources": "Reproduce enlaces de YouTube, SoundCloud, Bandcamp, Vimeo, Twitch (canales en directo, vídeos y clips) y Mixcloud; enlaces de Spotify, Apple Music, Deezer y Tidal, emparejados en YouTube Music; radios por internet con /station, podcasts con /podcast y enlaces directos a archivos de audio, streams de Icecast o SHOUTcast y radios M3U o PLS.",
+            "modules": "Más allá de la música, los módulos opcionales añaden moderación con casos numerados y un registro de moderación, una economía cuyas monedas no tienen valor real, rangos y clasificaciones del servidor, tickets, sorteos, un starboard, recuento de invitaciones, salas de voz temporales, personajes de IA y juegos musicales en una Actividad de Discord. Los administradores desactivan cada uno con /settings modules o en el panel.",
             "languages": "El bot habla {languages, plural, one {# idioma} other {# idiomas}}.",
-            "small": "Bypass es nuevo y pequeño: unos 25 servidores en noviembre de 2026. Su código es público en GitHub bajo la licencia MIT."
+            "small": "Bypass es nuevo y pequeño: unos 25 servidores en noviembre de 2026, y sus módulos llegaron en diciembre de 2026. Su código es público en GitHub bajo la licencia MIT."
           }
         },
         "jockie-music": {
@@ -2404,50 +2702,54 @@
             "web": "Panel web con estadísticas de escucha",
             "alwaysOn": "Requiere 5 refuerzos en el servidor",
             "sources": "Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, más de 20 000 emisoras de radio, enlaces de audio directos",
-            "servers": "10,4 millones"
+            "beyondMusic": "Adivina la canción, un juego musical",
+            "servers": "10,5 millones"
           },
-          "fit": "El bot más grande de esta tabla, en unos 10,4 millones de servidores del App Directory de Discord, con la lista de fuentes más larga: Tidal, Bandcamp, Twitch y más de 20 000 emisoras de radio, entre otras.",
+          "fit": "El bot más grande de esta tabla, en unos 10,5 millones de servidores en el Directorio de Apps de Discord, con una lista de fuentes amplia: Tidal, Bandcamp, Twitch y más de 20 000 emisoras de radio, entre otras.",
           "notes": {
             "fourBots": "Cuatro bots gratuitos funcionan como uno: responden al mismo prefijo y, cuando uno está en uso, entra el siguiente.",
             "boosts": "Premium funciona con refuerzos de Patreon. El nivel de USD 5 al mes da 5 refuerzos; en un servidor, 2 refuerzos desbloquean los filtros de audio y 5 desbloquean el 24/7 para los cuatro bots más un bot premium.",
             "sources": "Su FAQ enumera Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, enlaces de audio directos y más de 20 000 emisoras de radio.",
             "permissions": "Los permisos, como un rol de DJ, se configuran con sus comandos de permisos.",
+            "game": "Su FAQ describe adivina la canción: 30 segundos de una canción, puntos por el título, el artista y los colaboradores, 20 rondas por partida.",
             "dashboard": "La web enlaza a un panel; los niveles de Patreon describen las estadísticas de escucha que muestra.",
-            "servers": "El App Directory de Discord lo lista en 10,4 millones de servidores."
+            "servers": "El Directorio de Apps de Discord lo muestra en 10,5 millones de servidores."
           }
         },
         "uzox": {
           "cells": {
             "freeBots": "4 (bots Pro con planes de servidor)",
-            "paidFrom": "USD 3,99/mes (Pro User)",
+            "paidFrom": "USD 3,99/mes (Pro)",
             "web": "Panel web",
-            "alwaysOn": "Requiere un plan de servidor",
+            "alwaysOn": "Necesita un plan de servidor; gratis durante las primeras 24 horas de un servidor nuevo",
             "sources": "Spotify, Apple Music, Deezer, Tidal, YouTube",
-            "servers": "546 000"
+            "beyondMusic": "Un concurso de canciones; texto a voz con Pro",
+            "servers": "548 000"
           },
-          "fit": "También cuatro bots gratuitos, además de emisoras de radio gratis y un concurso de canciones, en unos 546 000 servidores.",
+          "fit": "También cuatro bots gratuitos, además de emisoras de radio gratuitas y un concurso de canciones, en unos 548 000 servidores.",
           "notes": {
             "fourBots": "Cuatro bots gratuitos (uzox y tres más), cada uno en su propio canal de voz. Los planes de servidor añaden de 3 a 6 bots Pro.",
             "free": "Gratis: reproducir música, la cola (hasta 300 pistas), reproducción automática, emisoras de radio, el concurso de canciones y colas guardadas.",
-            "pro": "Pro User, desde USD 3,99 al mes, añade filtros de audio, un ecualizador de 14 bandas, letras y texto a voz. Los planes de servidor añaden 24/7 y bots Pro, y levantan el límite de 300 pistas en la cola.",
+            "pro": "Pro empieza en USD 3,99 al mes. Pro User añade filtros de audio, un ecualizador de 14 bandas, letras y texto a voz. Los planes de servidor añaden 24/7 y bots Pro, y elevan el límite de 300 pistas en la cola.",
             "plans": "Su FAQ dice que los planes se gestionan y cancelan desde el panel web.",
-            "servers": "El App Directory de Discord lo lista en 546 000 servidores."
+            "servers": "El Directorio de Apps de Discord lo muestra en 548 000 servidores."
           }
         },
         "green-bot": {
           "cells": {
-            "paidFrom": "USD 2/mes (Pro); USD 3,50/mes por servidor",
-            "web": "Panel web, reproductor web y Actividad de Discord, todo gratis",
-            "audio": "Pro indica “mejor calidad de audio”; no se da tasa de bits",
-            "alwaysOn": "Requiere Pro Server o un Bot personalizado",
-            "servers": "1,46 millones"
+            "paidFrom": "USD 2,99/mes (Premium); USD 4,99/mes por servidor",
+            "web": "Panel web; reproductor web y Actividad de Discord en el plan gratuito",
+            "audio": "Premium indica 320 kbps",
+            "alwaysOn": "Necesita Premium Server o un Bot personalizado",
+            "beyondMusic": "Mensajes de bienvenida, niveles, juegos musicales en la llamada, tickets, sorteos, salas de voz temporales, alertas en directo, menús de roles, comandos personalizados, registros, misiones, estadísticas del servidor e imágenes o canciones de IA con /imagine",
+            "servers": "1,48 millones"
           },
-          "fit": "Un reproductor web y una Actividad de Discord gratis para todos, niveles, tickets y sorteos en el mismo bot, y el plan de pago más bajo de esta tabla.",
+          "fit": "Un reproductor web y una Actividad de Discord gratuitos para todos, muchas herramientas de servidor en el mismo bot (niveles, tickets, sorteos, alertas en directo y más) y el plan de pago más barato de esta tabla.",
           "notes": {
-            "allInOne": "Un bot todo en uno: música más niveles, tickets, sorteos y mensajes de bienvenida, configurado desde un panel web.",
-            "webPlayer": "El reproductor web y la Actividad de Discord son el mismo reproductor, gratis, con letras sincronizadas; todos en el canal de voz ven los cambios al instante.",
-            "plans": "Pro (USD 2 al mes) añade filtros de audio y anuncia mejor calidad de audio; Pro Server (USD 3,50 al mes) añade 24/7 para todo el servidor; un Bot personalizado con tu propio nombre e imagen cuesta USD 7,50 al mes.",
-            "servers": "El App Directory de Discord lo lista en 1,46 millones de servidores."
+            "allInOne": "Se llama a sí mismo bot todo en uno: música más mensajes de bienvenida, niveles, juegos, tickets, sorteos, salas de voz temporales, alertas en directo de YouTube, Twitch, Kick y Reddit, menús de roles, comandos personalizados, registros y más.",
+            "webPlayer": "El reproductor web y la Actividad de Discord son el mismo reproductor, con letras que siguen la canción línea a línea.",
+            "plans": "Premium (USD 2,99 al mes) añade el DJ IA Beat, filtros de audio y audio de 320 kbps; Premium Server (USD 4,99 al mes) añade 24/7 y personajes de IA para un servidor; un Bot personalizado con tu propio nombre e imagen cuesta USD 7,50 al mes.",
+            "servers": "El Directorio de Apps de Discord lo muestra en 1,48 millones de servidores."
           }
         }
       },
@@ -2508,7 +2810,7 @@
       },
       "permissions": {
         "title": "{count, plural, =0 {Cero permisos} =1 {Un permiso} =2 {Dos permisos} =3 {Tres permisos} =4 {Cuatro permisos} =5 {Cinco permisos} =6 {Seis permisos} =7 {Siete permisos} =8 {Ocho permisos} =9 {Nueve permisos} =10 {Diez permisos} =11 {Once permisos} =12 {Doce permisos} other {# permisos}}, sin admin",
-        "body": "Bypass solo pide lo que necesitan la reproducción de voz y el mensaje del reproductor. Nunca pide Administrador, moderación ni ningún permiso de gestión.",
+        "body": "Bypass solo pide lo que necesitan la reproducción de voz y el mensaje del reproductor. Nunca pide Administrador, moderación ni ningún permiso de gestión. Los módulos opcionales, como moderación o tickets, te indican qué permiso añadir si los usas.",
         "link": "Consulta cada permiso y su motivo"
       }
     },
@@ -2533,12 +2835,13 @@
           "description": "Todo lo que un servidor necesita para dar al play",
           "cta": "Añadir a Discord",
           "features": {
-            "youtube": "Reproduce música de YouTube",
+            "youtube": "Reproduce música de YouTube, Spotify, SoundCloud y más",
             "queue": "Gestión de la cola",
             "controls": "Controles básicos de reproducción",
             "volume": "Control de volumen",
             "lyrics": "Visualización de letras",
-            "languages": "{count, plural, one {# idioma} other {# idiomas}}"
+            "languages": "{count, plural, one {# idioma} other {# idiomas}}",
+            "modules": "Moderación, economía, tickets y los demás módulos"
           }
         },
         "founder": {
@@ -2578,14 +2881,15 @@
       "structuredData": {
         "subCategory": "Bot de música para Discord",
         "features": {
-          "sources": "Reproduce música de YouTube, Spotify y SoundCloud",
+          "sources": "Reproduce música de YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Twitch y radios por internet",
           "playlists": "Compatible con listas de reproducción",
           "queue": "Gestión de la cola",
           "filters": "Filtros de audio",
           "lyrics": "Letras",
           "voteSkip": "Votar para saltar",
           "dashboard": "Panel web",
-          "languages": "{count, plural, one {# idioma} other {# idiomas}}"
+          "languages": "{count, plural, one {# idioma} other {# idiomas}}",
+          "modules": "Moderación, economía, tickets, sorteos y juegos opcionales"
         }
       }
     },
@@ -2680,7 +2984,7 @@
         "ModerateMembers": "Aplicar tiempo de espera a miembros",
         "MentionEveryone": "Mencionar a @everyone"
       },
-      "neverNote": "Bypass no puede editar la configuración, los roles ni los miembros de tu servidor, ni eliminar mensajes de nadie. Quitarlo del servidor elimina todos los permisos.",
+      "neverNote": "Con estos permisos Bypass no puede editar la configuración, los roles ni los miembros de tu servidor, ni borrar mensajes de nadie. Si usas un módulo que necesita más, como moderación o tickets, Bypass te indica qué permiso añadir. Expulsarlo del servidor quita todos los permisos.",
       "essentialsTitle": "Comandos esenciales",
       "viewAll": "Ver {count, plural, one {# comando} other {# comandos}}",
       "settingsTitle": "Ajústalo para tu servidor",
@@ -2822,7 +3126,7 @@
     "compare": {
       "meta": {
         "title": "Bots de música para Discord comparados",
-        "description": "Bypass, Jockie Music, Uzox y Green-bot lado a lado: bots gratuitos por servidor, precios, paneles web y audio, con cada afirmación enlazada a su fuente."
+        "description": "Bypass, Jockie Music, Uzox y Green-bot lado a lado: bots gratuitos, precios, audio, fuentes y funciones más allá de la música, con cada dato enlazado a su fuente."
       },
       "title": "Bots de música para Discord comparados.",
       "lede": "Bypass junto a tres bots de música que reproducen hoy. Cada afirmación sobre otro bot enlaza a su propia página, revisada el {date}.",
@@ -2851,7 +3155,7 @@
     },
     "gate": {
       "title": "Entrada gratis. Música en tres pasos.",
-      "lede": "Añade Bypass, únete a un canal de voz y escribe /play. Sin registro, sin tarjeta.",
+      "lede": "Añade Bypass, únete a un canal de voz y escribe /play. Sin registro ni tarjeta. Moderación, tickets, una economía y juegos llegan en el mismo bot, si los quieres.",
       "cta": "Añadir a Discord — gratis",
       "seeCommands": "Ver los comandos",
       "stepLabel": "Paso {n}:",
@@ -2898,7 +3202,9 @@
           "premiumStatus": "<b>Estado Premium:</b> información sobre suscripciones de Patreon para las funciones Premium",
           "supportJoin": "<b>Unión al servidor de soporte:</b> cuando inicias sesión en el panel, el permiso «Unirse a servidores por ti» de Discord nos permite añadirte una sola vez al servidor de soporte de Bypass; registramos que lo hicimos para que nunca te volvamos a añadir después de que salgas",
           "privateBotTokens": "<b>Tokens privados de bot:</b> si vinculas tu propio bot (Premium), su token se guarda cifrado y solo se usa para ejecutar ese bot; al desvincularlo, se elimina",
-          "connectedAccounts": "<b>Cuentas conectadas de YouTube, Spotify y Last.fm, y escuchar juntos:</b> solo si eliges conectar una o que un bot reproduzca junto con tu Spotify; se describe en la sección 7",
+          "connectedAccounts": "<b>Cuentas conectadas de YouTube, Spotify, Last.fm y ListenBrainz, y escuchar juntos:</b> solo si decides conectar una o si haces que un bot siga tu Spotify; se describe en la sección 7",
+          "modules": "<b>Funciones opcionales del servidor (módulos):</b> solo en los servidores que las usan, Bypass guarda lo que cada una necesita para funcionar: casos de moderación (el miembro, el moderador, la acción, el motivo y las fechas), registros de tickets (quién abrió, reclamó y cerró cada ticket, y cuándo; no los mensajes escritos en él), participaciones y ganadores de sorteos, referencias del starboard y número de estrellas, cuántas veces se usaron los enlaces de invitación de cada miembro, quién es dueño de una sala de voz temporal, cuentas de la economía (monedas, objetos, misiones y temporadas, una por persona en todos los servidores), las estadísticas de escucha de cada servidor (minutos, canciones, artistas y horas), resultados y puntuaciones de los juegos de Activity, y los personajes de IA que crea un servidor. Los administradores de un servidor pueden desactivar cualquier módulo con <code>/settings modules</code> o en el panel",
+          "aiCharacters": "<b>Conversaciones con personajes de IA:</b> cuando hablas con un personaje de IA, guarda tus últimos mensajes y un breve resumen de la conversación contigo en ese servidor, para poder continuarla; se describe en la sección 5",
           "analytics": "<b>Analítica del sitio web, atribución de invitaciones y comentarios:</b> se describen en las secciones 8, 9 y 10",
           "assistant": "<b>Conversaciones con el asistente del sitio:</b> se describen en la sección 11"
         }
@@ -2921,7 +3227,7 @@
       },
       "retention": {
         "heading": "5. Conservación de datos",
-        "body": "Conservamos tus datos durante el tiempo necesario para prestar nuestros servicios. El historial de reproducción se conserva durante un periodo limitado (normalmente 30 días). Las listas de reproducción y los ajustes creados por el usuario se conservan hasta que los elimines o solicites la eliminación de datos. Las cuentas conectadas de YouTube, Spotify y Last.fm se mantienen hasta que las desconectes (sección 7). Los registros de las respuestas del asistente del sitio se eliminan a los 30 días (sección 11). Si quitas el bot de tu servidor, los datos específicos del servidor pueden conservarse hasta 90 días antes de su eliminación automática."
+        "body": "Conservamos tus datos durante el tiempo necesario para prestar nuestros servicios. El historial de reproducción se conserva durante un período limitado (normalmente 30 días). Las listas de reproducción y los ajustes creados por el usuario se conservan hasta que los elimines o solicites la eliminación de tus datos. Las cuentas conectadas de YouTube, Spotify, Last.fm y ListenBrainz se mantienen hasta que las desconectes (sección 7). Los registros de las respuestas del asistente del sitio se eliminan a los 30 días (sección 11). Las estadísticas de escucha de un servidor se eliminan a los 32 días. Los registros de transacciones de la economía se eliminan a los 30 días; la cuenta de economía en sí se mantiene mientras la uses. Lo que un personaje de IA recuerda de ti se elimina tras 30 días sin mensajes, o de inmediato con <code>/character forget</code> o cuando se elimina el personaje. Los casos de moderación, los registros de tickets y otros datos de los módulos se mantienen mientras el servidor use Bypass, hasta que sus administradores pidan eliminarlos. Si quitas el bot de tu servidor, los datos específicos de ese servidor pueden conservarse hasta 90 días antes de su eliminación automática."
       },
       "thirdParty": {
         "heading": "6. Servicios de terceros",
@@ -2932,17 +3238,19 @@
           "youtubeApi": "<b>Servicios de la API de YouTube (Google):</b> lectura de tus propias listas de reproducción cuando conectas tu cuenta de YouTube (sección 7)",
           "spotify": "<b>Spotify:</b> búsqueda de música e importación de listas de reproducción",
           "lastfm": "<b>Last.fm:</b> registro de las canciones que escuchas, cuando vinculas tu cuenta (sección 7)",
-          "soundcloud": "<b>SoundCloud:</b> reproducción de música",
+          "listenbrainz": "<b>ListenBrainz (MetaBrainz Foundation):</b> registro de las canciones que escuchas, cuando vinculas tu cuenta (sección 7)",
+          "soundcloud": "<b>SoundCloud, Bandcamp, Mixcloud, Twitch, Vimeo, Apple Music, Deezer y Tidal:</b> reproducción de música, o lectura de los nombres de las canciones de los enlaces que reproduces",
+          "radio": "<b>Radio Browser:</b> el directorio en el que se basa <code>/station</code>",
           "patreon": "<b>Patreon:</b> gestión de suscripciones Premium",
           "lyrics": "<b>Proveedores de letras:</b> letras e información de canciones",
           "analytics": "<b>Google Analytics y Microsoft Clarity:</b> analítica del sitio web (sección 8)",
-          "anthropic": "<b>Anthropic:</b> genera las respuestas del asistente del sitio (sección 11)",
+          "anthropic": "<b>Anthropic:</b> genera las respuestas del asistente del sitio (sección 11) y las respuestas de los personajes de IA (sección 2)",
           "cloudflare": "<b>Cloudflare:</b> entrega el sitio web y nos indica el país de cada visitante"
         },
         "outro": "Estos servicios tienen sus propias políticas de privacidad, y te recomendamos revisarlas."
       },
       "connected": {
-        "heading": "7. Cuentas conectadas (YouTube, Spotify, Last.fm) y escuchar juntos",
+        "heading": "7. Cuentas conectadas (YouTube, Spotify, Last.fm, ListenBrainz) y escuchar juntos",
         "intro": "Conectar una cuenta es opcional. En el panel, en Perfil → Conexiones, puedes iniciar sesión con tu cuenta de YouTube (Google) o Spotify para que el comando <code>/library</code> pueda reproducir o importar tus listas de reproducción y canciones que te gustan, o vincular Last.fm para que se registren las canciones que escuchas. Nada de esta sección ocurre a menos que conectes una cuenta o uses <code>/follow</code>.",
         "youtube": "<b>YouTube (Google).</b> Pedimos a Google un único permiso, <code>youtube.readonly</code> («Ver tu cuenta de YouTube»). Lo usamos solo para:",
         "youtubeItems": {
@@ -2957,7 +3265,9 @@
         "googlePolicy": "El uso y la transferencia por parte de Bypass a cualquier otra aplicación de la información recibida de las API de Google se ajustarán a la <policy>Política de datos de usuario de los Servicios de API de Google</policy>, incluidos los requisitos de uso limitado.",
         "youtubeTerms": "Bypass utiliza los Servicios de la API de YouTube. Al conectar tu cuenta de YouTube también aceptas las <terms>Condiciones del Servicio de YouTube</terms>, y Google trata tus datos según la <privacy>Política de privacidad de Google</privacy>.",
         "lastfm": "<b>Last.fm.</b> Cuando vinculas Last.fm (Perfil → Conexiones, o <code>/lastfm link</code>), Last.fm le da a Bypass una clave de sesión para tu cuenta. La guardamos junto con tu ID de usuario de Discord y tu nombre de usuario de Last.fm, cifrada con AES-256-GCM, y la usamos solo para enviar a Last.fm las canciones que escuchas con Bypass en un canal de voz: la canción que se reproduce («reproduciéndose ahora») y, una vez reproducida la mitad o 4 minutos, un registro con su artista, título, álbum si se conoce, duración y la hora de inicio. No se envía nada mientras el registro está en pausa (<code>/lastfm scrobbling</code>), mientras estás ensordecido o en transmisiones en directo. Si Last.fm deja de aceptar la clave, marcamos el vínculo como roto y te lo comunicamos una vez por mensaje directo. <code>/lastfm unlink</code> o Desconectar elimina la clave de sesión de inmediato; también puedes quitar Bypass en la <lastfm>página de Aplicaciones de Last.fm</lastfm>. Last.fm conserva tus registros según su propia <lastfmPolicy>política de privacidad</lastfmPolicy>.",
-        "listenAlong": "<b>Escuchar juntos (tu estado de Spotify).</b> <code>/follow start</code> hace que un bot de Bypass lea tu estado de Discord para ver qué canción está reproduciendo tu Spotify, de modo que pueda reproducir la misma canción en tu canal de voz. Solo sigue al miembro que ejecutó el comando, nunca a otra persona. Mientras el seguimiento está activo, lee del estado únicamente el título de la canción, los artistas, el álbum, la portada, la duración y la posición, y nada más; se detiene cuando ejecutas <code>/follow stop</code>, sales del canal de voz o dejas de escuchar durante dos minutos, y no guarda nada de ese estado. Las canciones que reproduce cuentan en el historial de reproducción del servidor como cualquier otra. Para leer los estados, Discord envía a ese bot las actualizaciones de estado de los miembros del servidor; el bot descarta todas a la vez, excepto las de los miembros que escuchan Spotify (que se mantienen solo en memoria y se reemplazan con cada nuevo estado, de modo que un seguimiento puede empezar con la canción ya sonando) y las del miembro seguido."
+        "listenbrainz": "<b>ListenBrainz.</b> Cuando vinculas ListenBrainz con <code>/lastfm listenbrainz link</code>, le das a Bypass tu token de usuario de ListenBrainz. Lo verificamos con ListenBrainz, lo guardamos junto con tu ID de usuario de Discord y tu nombre de usuario de ListenBrainz, cifrado con AES-256-GCM, y nunca lo mostramos de nuevo ni lo registramos. Solo lo usamos para enviar a ListenBrainz las canciones que escuchas con Bypass, con las mismas reglas que Last.fm arriba: la canción que suena ahora y, cuando se ha reproducido lo suficiente, una escucha con su artista, título y hora de inicio. <code>/lastfm listenbrainz unlink</code> elimina el token de inmediato. ListenBrainz conserva tus escuchas según la <listenbrainzPolicy>política de privacidad de MetaBrainz</listenbrainzPolicy>.",
+        "listenAlong": "<b>Escuchar juntos (tu estado de Spotify).</b> <code>/follow start</code> hace que un bot de Bypass lea tu estado de Discord para ver qué canción está reproduciendo tu Spotify, de modo que pueda reproducir la misma canción en tu canal de voz. Solo sigue al miembro que ejecutó el comando, nunca a otra persona. Mientras el seguimiento está activo, lee del estado únicamente el título de la canción, los artistas, el álbum, la portada, la duración y la posición, y nada más; se detiene cuando ejecutas <code>/follow stop</code>, sales del canal de voz o dejas de escuchar durante dos minutos, y no guarda nada de ese estado. Las canciones que reproduce cuentan en el historial de reproducción del servidor como cualquier otra. Para leer los estados, Discord envía a ese bot las actualizaciones de estado de los miembros del servidor; el bot descarta todas a la vez, excepto las de los miembros que escuchan Spotify (que se mantienen solo en memoria y se reemplazan con cada nuevo estado, de modo que un seguimiento puede empezar con la canción ya sonando) y las del miembro seguido.",
+        "activity": "<b>Activity de juegos.</b> Cuando abres los juegos de Bypass en un canal de voz (<code>/game</code>), Discord te pide permiso para que Bypass vea tu cuenta básica (permiso <code>identify</code>). Usamos tu ID de usuario, tu nombre y tu avatar para mostrarte en el juego y comprobar que estás en esa Activity; los resultados de una partida jugada en un servidor se guardan para sus clasificaciones."
       },
       "cookies": {
         "heading": "8. Analítica del sitio web y cookies",
@@ -3020,7 +3330,7 @@
       },
       "service": {
         "heading": "2. Descripción del servicio",
-        "body": "Bypass es un bot de música para Discord que ofrece reproducción de música, gestión de colas, filtros de audio y diversas funciones de utilidad. El Bot permite a los usuarios reproducir música de plataformas como YouTube, Spotify y SoundCloud dentro de los canales de voz de Discord."
+        "body": "Bypass es un bot de música para Discord que ofrece reproducción de música, gestión de colas, filtros de audio y diversas funciones útiles. El Bot permite a los usuarios reproducir música de plataformas como YouTube, Spotify y SoundCloud en los canales de voz de Discord. Los servidores también pueden activar funciones opcionales como moderación, tickets, sorteos, clasificaciones, juegos, personajes de IA y una economía. Las monedas y los objetos de la economía son virtuales: no tienen valor monetario, no se pueden comprar ni cambiar por dinero, y pueden modificarse o reiniciarse."
       },
       "eligibility": {
         "heading": "3. Elegibilidad",
@@ -3095,7 +3405,7 @@
   },
   "meta": {
     "tagline": "Bot de música para Discord de calidad de estudio",
-    "description": "Bot de música gratuito para Discord con audio de calidad de estudio de hasta 256 kbps. Reproduce enlaces de YouTube y Spotify, añade filtros de audio y controla todo desde un panel web."
+    "description": "Bot de música gratuito para Discord con audio de hasta 256 kbps: YouTube, Spotify, Tidal, Bandcamp, Twitch, radio y un panel web, además de moderación y juegos opcionales."
   },
   "notFound": {
     "label": "Sin señal en este canal",
@@ -4080,16 +4390,16 @@
       "channels": "Canales",
       "stages": "Escenarios",
       "look": "Idioma y apariencia",
-      "commands": "Comandos",
+      "commands": "Módulos y comandos",
       "safety": "Seguridad"
     },
     "intro": {
       "playback": "Límites que sigue cada bot de este servidor. El volumen predeterminado se aplica cuando un bot inicia su próxima cola.",
       "voice": "Cuándo Bypass sale de un canal de voz y si se queda conectado todo el tiempo.",
-      "channels": "Dónde pueden usar Bypass los miembros y dónde guarda su registro.",
+      "channels": "Dónde pueden usar Bypass los miembros, dónde está su reproductor y dónde guarda su registro.",
       "stages": "Cada bot es un escenario con su propio color en el panel. Asígnale un canal base y llevará la música allí; si no tiene uno, responderá el primer bot libre. También puedes limitar un bot a una lista de canales.",
       "look": "El idioma en el que responde Bypass, el color de sus mensajes y sus consejos de funciones.",
-      "commands": "Desactiva los comandos que no quieres que usen los miembros.",
+      "commands": "Desactiva funciones completas para todos, o desactiva comandos individuales que los miembros no pueden usar.",
       "safety": "Miembros que no pueden usar Bypass aquí."
     },
     "save": {
@@ -4166,7 +4476,8 @@
       "maxBelowDefault": "El volumen máximo no puede estar por debajo del volumen predeterminado ({volume} %). Súbelo o baja el predeterminado.",
       "leaveTimeout": "Espera de 30 segundos a 1 hora.",
       "stay247Channel": "Elige el canal de voz en el que se quedará Bypass.",
-      "embedColor": "Usa un color hexadecimal como #e8402a."
+      "embedColor": "Usa un color hexadecimal como #e8402a.",
+      "crossfade": "Elige entre 0 y 12 segundos (0 lo desactiva)."
     },
     "playback": {
       "defaultVolume": {
@@ -4199,6 +4510,11 @@
         "label": "Votar para saltar",
         "hint": "Porcentaje de oyentes del canal que deben votar antes de saltar una canción.",
         "control": "Votos necesarios para saltar"
+      },
+      "crossfade": {
+        "label": "Fundido cruzado",
+        "hint": "Segundos en los que cada canción aparece y desaparece gradualmente, para que las canciones se mezclen en lugar de cortarse. 0 lo desactiva.",
+        "suffix": "s"
       }
     },
     "voice": {
@@ -4245,7 +4561,12 @@
         "auto": "Automático: #bot-commands si existe",
         "off": "Desactivado: no registrar"
       },
-      "deletedChannel": "Canal eliminado"
+      "deletedChannel": "Canal eliminado",
+      "player": {
+        "label": "Canal del reproductor",
+        "hint": "Fija el reproductor con sus botones en un solo canal; Bypass lo actualiza en cada canción.",
+        "auto": "Seguir la música: donde se inició"
+      }
     },
     "stages": {
       "status": {
@@ -4346,6 +4667,48 @@
       "button": "Desactivar",
       "invalid": "Escribe el nombre de un comando como /letra, sin espacios.",
       "empty": "Todos los comandos están activados"
+    },
+    "modules": {
+      "community": {
+        "name": "Comunidad",
+        "description": "Rangos del servidor, clasificaciones, estadísticas del servidor y compatibilidad musical."
+      },
+      "economy": {
+        "name": "Economía",
+        "description": "Monedas, pesca, caza, minería, fabricación, misiones, temporadas, blackjack, duelos, un mercado global y una tienda de roles."
+      },
+      "games": {
+        "name": "Juegos",
+        "description": "Concurso musical, Mayor o menor y Termina la letra en una Activity de Discord, con tarjetas de resultados y una clasificación del servidor."
+      },
+      "moderation": {
+        "name": "Moderación",
+        "description": "Banear, expulsar, silenciar y advertir con casos numerados, un registro de moderación, escalado de advertencias y bloqueo ante raids."
+      },
+      "tickets": {
+        "name": "Tickets",
+        "description": "Los miembros abren tickets privados desde un panel; el personal los reclama, cierra y reabre, con un registro de quién hizo qué."
+      },
+      "giveaways": {
+        "name": "Sorteos",
+        "description": "Organiza sorteos en los que los miembros participan con un botón; los ganadores se eligen de forma justa cuando terminan."
+      },
+      "starboard": {
+        "name": "Starboard",
+        "description": "Vuelve a publicar los mejores mensajes del servidor, elegidos por los miembros con una reacción de estrella."
+      },
+      "invites": {
+        "name": "Invitaciones",
+        "description": "Cuenta cuántas veces se usaron los enlaces de invitación de cada miembro, con una clasificación del servidor."
+      },
+      "rooms": {
+        "name": "Salas temporales",
+        "description": "Únete para crear: los miembros obtienen su propia sala de voz, que se elimina cuando se vacía."
+      },
+      "characters": {
+        "name": "Personajes de IA",
+        "description": "Habla con personajes de IA con /talk, crea el tuyo con /character y genera imágenes e ideas de canciones con /imagine."
+      }
     },
     "safety": {
       "label": "Miembros bloqueados",

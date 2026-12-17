@@ -525,11 +525,11 @@
       "spotErrorBody": "机器人会不断变化。如果这里有错误或过时的内容，请附上链接发到支持服务器，我们会修正页面。",
       "report": "在支持服务器中反馈"
     },
-    "summary": "一款免费的 Discord 音乐机器人：斜杠命令、播放按钮、歌词、自动播放和电台，每个服务器可用 {freeBots} 个机器人，附带网页仪表盘，支持 {languages} 种语言。",
+    "summary": "一款免费的 Discord 音乐机器人：斜杠命令、播放按钮、歌词、自动播放与电台，每个服务器可使用 {freeBots} 个机器人，提供网页控制台和 {languages} 种语言，并可选安装审核、经济、工单和抽奖等模块。",
     "needs": {
       "play": {
         "need": "输入歌名或粘贴链接，即可在语音频道中听到音乐",
-        "bypass": "/play 支持歌名或 YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 链接，并自动加入你所在的频道。"
+        "bypass": "/play 支持输入歌名或来自 YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch 或 Mixcloud 的链接，也支持直接的音频或电台链接，并自动加入你所在的语音频道。"
       },
       "buttons": {
         "need": "无需输入即可控制播放",
@@ -558,6 +558,10 @@
       "allDay": {
         "need": "全天停留在频道中",
         "bypass": "创始人等级提供 /247（每月 USD {price}），也可通过支持服务器助力获得，或投票后免费获得 12 小时。"
+      },
+      "modules": {
+        "need": "同一个机器人中还可使用审核、工单等功能",
+        "bypass": "可选模块可添加审核、经济系统、服务器等级、工单、抽奖、精华消息板、邀请统计、临时语音房间、AI 角色和音乐游戏。管理员可通过 /settings modules 逐个关闭。"
       }
     },
     "commonFaq": {
@@ -567,7 +571,7 @@
       },
       "permissions": {
         "q": "它需要哪些权限？",
-        "a": "共十项，不包括管理员或管理类权限：在使用的位置读取和发送消息，以及在语音中连接和说话。安装页面会逐一说明。"
+        "a": "共十项，且不包含管理员或审核类权限：在使用的频道中读取和发送消息，以及在语音频道中连接和说话。安装页面会逐一说明。若你使用需要更多权限的模块（如 /ban 或工单），Bypass 会告诉你需要授予哪项权限。"
       },
       "size": {
         "q": "Bypass 的规模有多大？",
@@ -646,16 +650,16 @@
         "description": "Hydra 已于 2023 年 2 月移除音乐功能。Bypass 是一款免费的 Discord 音乐机器人，支持斜杠命令、按钮、歌词、电台和网页控制台。",
         "h1": "Hydra 已不再播放音乐，Bypass 仍在播放。",
         "status": "自 2023 年 2 月起不再提供音乐功能",
-        "lede": "Hydra 仍作为服务器机器人运行，但已于 2023 年移除了所有音乐功能。如果你仍想在语音频道里听音乐，可以在它旁边添加 Bypass：两者功能不重叠。",
+        "lede": "Hydra 以服务器机器人的形式继续运营，但已于 2023 年移除了所有音乐功能。如果你仍希望在语音频道中听音乐，可以在它旁边添加 Bypass 来负责播放。",
         "facts": {
           "0": "Hydra 于 2023 年 2 月 7 日移除了全部音乐功能，此前收到了 YouTube 法务团队的函件。",
           "1": "其付费方案现在涵盖等级、欢迎消息、反应身份组和消息编辑器。"
         },
-        "otherwise": "Hydra 目前提供的功能可以继续保留。Bypass 只做音乐，因此两者可以在同一服务器中共存，互不干扰。",
+        "otherwise": "Hydra 的现有功能可以继续保留。Bypass 以音乐为核心；它的其他模块（如服务器等级）都可以单独关闭，因此两者可以共存于同一服务器，而不会重复做同样的工作。",
         "faq": {
           "0": {
             "q": "我能否在同一服务器中同时使用 Bypass 和 Hydra？",
-            "a": "可以。Hydra 已不再播放音乐，而 Bypass 只做音乐，因此它们的命令不会冲突。"
+            "a": "可以。Hydra 已不再播放音乐。如果两者功能重叠（如等级系统），可通过 /settings modules 关闭 Bypass 的对应模块。"
           }
         }
       },
@@ -664,14 +668,14 @@
         "description": "Jockie Music 与 Bypass 对比：每个服务器可免费使用的机器人数量、24/7 运行、网页控制台及来源，每项说法都附有出处。看看哪款 Discord 音乐机器人更适合你的服务器。",
         "h1": "Jockie Music 替代方案：Bypass 如何对比",
         "status": "运行中，是规模最大的音乐机器人之一",
-        "lede": "Jockie Music 仍在运行且规模非常大。你可能仍希望有第二个选择，比如可以在浏览器中使用的网页播放器，或者另一种解锁 24/7 的方式。以下是两者的事实信息，并附有来源。",
+        "lede": "Jockie Music 仍在活跃运营，规模非常大。你可能仍希望有第二个选择：例如可在浏览器中使用的网页播放器、另一种解锁 24/7 全天候播放的方式，或是在同一机器人中提供审核、工单和游戏功能。以下是两者的事实信息，并附有来源。",
         "facts": {
           "0": "四个免费的 Jockie 机器人协同工作：它们响应相同的前缀，当其中一个正在使用时，下一个会加入。",
           "1": "其付费功能通过 Patreon 助力实现。每月 5 美元的档位提供 5 个助力；服务器获得 5 个助力即可解锁 24/7。",
           "2": "其常见问题列出了 Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、直接音频链接，以及超过 20,000 个电台。",
           "3": "Discord 应用目录显示其已加入约 1040 万个服务器。"
         },
-        "otherwise": "Jockie Music 拥有更长的运营记录和更多来源，包括 Tidal、Bandcamp、Twitch 以及数千个电台。如果这些对你很重要，它可能更适合你。Bypass 主要依托其网页控制台，可通过投票、支持服务器助力或每月 {price} 美元的 Founder 档位解锁 24/7。",
+        "otherwise": "Jockie Music 的运营历史更长，其常见问题中列出的来源包括 Bypass 不支持的 Newgrounds 和 Tidal 混音等。如果这些对你很重要，它可能更适合你。Bypass 则侧重于网页控制台和可选模块，并可通过投票、支持服务器助力或每月 {price} 美元的 Founder 档位解锁 24/7 全天候播放。",
         "faq": {
           "0": {
             "q": "我能在同一服务器中同时使用 Bypass 和 Jockie Music 吗？",
@@ -788,7 +792,7 @@
         },
         "Music": {
           "name": "音乐",
-          "description": "从 YouTube、Spotify、SoundCloud 或文件开始播放"
+          "description": "从 YouTube、Spotify、SoundCloud、Tidal、Bandcamp、Twitch、电台或文件开始播放"
         },
         "Playlists": {
           "name": "歌单",
@@ -818,20 +822,36 @@
           "name": "设置",
           "description": "管理员的服务器配置"
         },
+        "Moderation": {
+          "name": "审核",
+          "description": "封禁、踢出、禁言和警告，附带编号案例、审核日志和突袭锁定"
+        },
         "Premium": {
           "name": "高级版",
           "description": "Patreon 绑定和高级版配置"
+        },
+        "Community": {
+          "name": "社区",
+          "description": "等级、排行榜、服务器统计、口味匹配、工单、抽奖、精华消息板、邀请统计和临时语音房间"
+        },
+        "AI": {
+          "name": "AI",
+          "description": "可与之对话的 AI 角色，以及由 AI 撰写的歌曲创意"
+        },
+        "Economy": {
+          "name": "经济",
+          "description": "金币、采集、合成、游戏、任务、赛季和身份组商店"
         }
       },
       "commands": {
-        "play": "从 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 播放;输入时实时显示结果",
+        "play": "从 YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Twitch 等平台播放；输入时即时显示结果",
         "playSpotify": "在 Spotify 中搜索并播放音乐",
         "playFile": "播放已上传的音频文件",
         "search": "搜索并从多个结果中选择",
         "playnext": "将一首歌曲插入下一首播放;若当前没有播放内容则直接开始播放",
         "playnow": "立即播放一首歌曲,跳过当前歌曲",
         "radio": "从一首歌曲开始一个无限电台",
-        "station": "按名称、国家或流派查找并实时播放网络电台",
+        "station": "按名称、国家、地区或流派（也可随机）实时播放网络电台",
         "podcast": "播放播客的最新一集或选择一集，并将其后的剧集加入队列",
         "charts": "播放今日 Spotify 热门 50 首（最多 100 首）或 72 个国家/地区的 Viral 50，或全球榜单",
         "aiPlaylist": "AI DJ：描述心情或场合，即可获得一份立即开始播放的播放列表",
@@ -841,7 +861,7 @@
         "queue": "分页查看当前队列",
         "infoQueue": "队列长度、总时长和点歌人",
         "infoNextup": "预览队列中接下来的五首歌曲",
-        "skip": "跳过当前歌曲",
+        "skip": "跳过当前歌曲；没有权限时计为一票投票。DJ 可在投票或循环播放时强制跳过",
         "jump": "跳转到队列中的某个位置",
         "voteskip": "发起投票以跳过当前歌曲",
         "partyVote": "让语音频道投票决定下一首歌，或将一首歌加入投票",
@@ -901,6 +921,9 @@
         "statsLeaderboard": "当前队列中点歌最多的人",
         "infoAbout": "关于 Bypass：服务器、运行时长和版本",
         "infoChangelogs": "最近的更新和变动",
+        "rank": "以卡片形式显示你或其他成员的收听等级及其在本服务器中的排名",
+        "leaderboard": "服务器排行榜（收听经验、猜歌积分等），以及服务器过去 30 天的数据：热门歌曲、艺人、听众和最活跃时段",
+        "match": "根据你们在本服务器中的收听记录，显示你与另一位成员的音乐口味相似度",
         "help": "列出所有命令及其说明",
         "ping": "检测机器人延迟",
         "statsUptime": "机器人已在线的时长",
@@ -925,6 +948,8 @@
         "settingsLanguage": "为此服务器选择机器人语言",
         "settingsEmbedcolor": "机器人嵌入消息的自定义强调色",
         "settingsWeeklycharts": "每周一在频道中发布某个国家的 Top 50 榜单",
+        "settingsModules": "开启或关闭功能模块（经济、审核、工单等）",
+        "settingsCommands": "为成员关闭单个命令（或全部命令）",
         "settingsStats": "此服务器的音乐统计数据",
         "settingsReset": "将所有设置重置为默认值",
         "premiumLink": "将此服务器关联到你的 Patreon 账户",
@@ -938,6 +963,7 @@
         "perksView": "免费版和 Founder 版包含的内容",
         "perksUser": "你的账户所拥有的高级特权",
         "guessLeaderboard": "本服务器猜歌排行榜，本月或总榜",
+        "game": "在 Discord 活动中为整个频道提供的音乐游戏：音乐问答、猜大小、补全歌词",
         "collectionsList": "查看你的所有收藏夹",
         "collectionsCreate": "创建新收藏夹",
         "collectionsSave": "将当前队列保存为收藏夹",
@@ -973,7 +999,98 @@
         "releasefeedUnfollow": "从本服务器的新作动态中移除艺人",
         "releasefeedList": "查看本服务器的新作动态",
         "releasefeedTest": "在动态频道发布一张测试卡片",
-        "releasefeedOff": "暂停本服务器的新作动态"
+        "releasefeedOff": "暂停本服务器的新作动态",
+        "ban": "永久或临时封禁成员，并可删除其近期消息",
+        "kick": "将成员踢出服务器，并在审核日志中记录原因",
+        "timeout": "将成员禁言 10 分钟、2 小时、1 天……最长可达 28 天",
+        "warn": "警告成员；警告累计到一定次数会自动禁言或踢出",
+        "modUnban": "从服务器封禁列表中选择，解除封禁",
+        "modUntimeout": "提前结束成员的禁言",
+        "modNote": "为成员添加仅管理员可见的私密备注",
+        "modCases": "查看某位成员的所有案例，或服务器中最新的案例",
+        "modCase": "查看单个案例、修改其原因或撤销警告",
+        "modLockdown": "在突袭期间暂停邀请和私信，最长可达 24 小时",
+        "modConfig": "设置审核日志频道、向成员发送私信以及警告升级规则",
+        "ticketOpen": "与服务器工作人员开启私密工单，可选填写原因",
+        "ticketClose": "关闭你所在的工单，可选填写原因（由发起人或工作人员操作）",
+        "ticketReopen": "重新开启已关闭的工单",
+        "ticketClaim": "认领工单，让成员知道由谁为他们提供帮助",
+        "ticketAdd": "将成员添加到你所在的工单中",
+        "ticketRemove": "将成员从你所在的工单中移除",
+        "ticketRename": "重命名你所在的工单",
+        "ticketSetup": "设置工单：工作人员身份组、日志频道、私密子区或频道，以及每位成员可同时开启的工单数量",
+        "ticketPanel": "发布成员用于开启工单的面板，可使用按钮或原因菜单",
+        "ticketReason": "添加或移除成员开启工单时可选择的原因",
+        "giveawayStart": "发起抽奖，成员通过按钮参与：可设置获奖人数、所需身份组、最低账号注册时长，以及为助力者提供额外参与次数",
+        "giveawayEnd": "立即结束正在进行的抽奖并抽出获奖者",
+        "giveawayReroll": "为已结束的抽奖重新抽取获奖者，仅限尚未中奖的参与者",
+        "giveawayDelete": "删除抽奖及其卡片",
+        "giveawayList": "列出本服务器正在进行的抽奖，包括参与人数和结束时间",
+        "starboardSetup": "当消息获得足够的星标后，将服务器的精彩消息转发到指定频道：可选择表情、所需数量、是否计算自星，以及年龄限制内容的处理方式",
+        "starboardIgnore": "停止在某个频道中统计星标",
+        "starboardUnignore": "恢复在已忽略的频道中统计星标",
+        "starboardSettings": "显示精华消息板的频道、表情、阈值和已忽略的频道",
+        "starboardDisable": "关闭精华消息板，但保留其设置",
+        "invitesView": "查看成员邀请链接被使用的次数及对应的邀请码",
+        "invitesTop": "服务器中邀请链接被使用次数最多的成员",
+        "invitesTracking": "开启或关闭邀请追踪；统计的是邀请链接的使用次数，而非加入的成员",
+        "invitesReset": "重置某位成员或所有成员的邀请次数",
+        "roomName": "重命名你的临时语音房间",
+        "roomLimit": "设置你的房间可容纳的人数",
+        "roomLock": "锁定你的房间：只有你和你允许的成员可以加入",
+        "roomUnlock": "解锁你的房间，让任何人都可以加入",
+        "roomHide": "对除你和你允许的成员以外的所有人隐藏你的房间",
+        "roomUnhide": "重新显示已隐藏的房间",
+        "roomPermit": "允许某位成员看到并加入你的房间，即使房间已锁定或隐藏",
+        "roomKick": "将某位成员移出你的房间，并阻止其再次进入",
+        "roomTransfer": "将你的房间转让给房间里的某人",
+        "roomClaim": "当房间的所有者离开后，接管你所在的房间",
+        "roomSetup": "创建语音房间：成员加入枢纽频道后，将获得专属语音房间，房间清空后会自动删除",
+        "roomDisable": "关闭“加入创建”功能；已开启的房间会保留到清空为止",
+        "talk": "在频道中与 AI 角色对话；它会用自己的声音回答，并记住你最近的消息",
+        "characterList": "你可以对话的 AI 角色：七个内置角色，以及你服务器自己的角色",
+        "characterInfo": "查看某个 AI 角色的介绍，并附带一个与其对话的按钮",
+        "characterCreate": "为你的服务器创建 AI 角色：设置名称、表情符号、颜色和性格",
+        "characterEdit": "修改你服务器中的某个 AI 角色",
+        "characterDelete": "删除你服务器中的某个 AI 角色及其记忆",
+        "characterForget": "清除某个 AI 角色或全部 AI 角色对你的记忆",
+        "imagineSong": "由 AI 撰写的歌曲创意：标题、歌词和和弦（仅文字，无音频）",
+        "daily": "领取每日金币；连续签到的天数越多奖励越多，每连续签到第七天还会获得一个宝箱",
+        "fish": "钓取六种稀有度的金币和收藏品；更好的鱼竿能钓到更稀有的鱼",
+        "hunt": "狩猎获取肉类、木材和皮革；更好的弓箭能捕获更稀有的动物",
+        "mine": "开采矿石、宝石和石料；更好的镐子能挖得更深",
+        "craft": "用采集到的材料制作鱼竿、弓箭、镐子和补给品",
+        "blackjack": "与庄家玩二十一点，使用“要牌”“停牌”和“加倍”按钮操作",
+        "duel": "向某位成员发起骰子对决；对决结束前双方的赌注都会被暂存",
+        "rob": "尝试偷取某位成员的钱包；若被抓住，你需要支付罚款。保险库是安全的",
+        "quests": "每日和每周任务，部分任务需使用 Bypass 听歌完成，奖励为金币、经验值和宝箱",
+        "rolesList": "本服务器可用金币购买的身份组",
+        "rolesBuy": "从本服务器的身份组商店购买身份组",
+        "rolesAdd": "将身份组上架到本服务器的身份组商店出售",
+        "rolesRemove": "将身份组从本服务器的身份组商店下架",
+        "ecoProfile": "查看你或其他成员的等级、钱包、保险库、每日签到连续天数和赛季信息",
+        "ecoInventory": "你的物品、工具和渔获；一键出售鱼和猎物",
+        "ecoCollection": "按稀有度查看目前已发现的所有鱼类、动物和矿石",
+        "ecoUse": "使用幸运符、鱼饵、能量饮料、修理包或宝箱，或装备工具",
+        "ecoSell": "将物品卖给商店换取金币",
+        "ecoShop": "入门工具、补给品和保险库扩容",
+        "ecoBuy": "从商店购买工具、补给品或保险库扩容",
+        "ecoMarket": "浏览所有服务器中其他玩家出售的物品",
+        "ecoList": "在全球市场上向其他玩家出售物品",
+        "ecoListings": "你的市场挂单和近期成交记录",
+        "ecoSeason": "本月赛季：你的段位、积分以及赛季结束时的奖励",
+        "ecoDeposit": "将金币存入保险库，让任何人都无法抢走",
+        "ecoWithdraw": "从保险库中取出金币",
+        "djStatus": "查看 DJ 专属模式是否开启、谁是 DJ，以及你是否为 DJ",
+        "djMode": "DJ 专属模式：仅 DJ 可以跳过、停止、编辑队列，或调整音量和音效。服务器管理员始终视为 DJ",
+        "djGive": "将某位成员设为 DJ",
+        "djTake": "取消某位成员的 DJ 身份",
+        "djRole": "添加或移除 DJ 身份组，或列出所有 DJ 身份组",
+        "settingsCrossfade": "歌曲淡入淡出，使前后曲目无缝衔接，时长 1 至 12 秒",
+        "settingsPlayer": "将带按钮的播放器固定在某个频道，并随每首歌曲更新",
+        "listenbrainzLink": "使用你的用户令牌，将你通过 Bypass 收听的歌曲同步到 ListenBrainz",
+        "listenbrainzUnlink": "停止将你的收听记录同步到 ListenBrainz，并删除你的令牌",
+        "listenbrainzStatus": "查看你的收听记录同步到哪个 ListenBrainz 账户"
       },
       "args": {
         "songOrUrl": "歌曲或链接",
@@ -985,7 +1102,7 @@
     "index": {
       "title": "命令",
       "ogTitle": "Bypass 命令",
-      "description": "浏览全部 {count} 条 Bypass 斜杠命令：播放 YouTube 和 Spotify 上的音乐、管理队列、应用音频滤镜、获取歌词，并配置你的服务器。"
+      "description": "浏览全部 {count} 条 Bypass 斜杠命令：播放 YouTube、Spotify、Tidal、Bandcamp、Twitch 和电台的音乐，管理队列，应用音频滤镜，获取歌词，并使用管理、经济、工单和游戏功能。"
     },
     "page": {
       "breadcrumb": "命令",
@@ -1012,7 +1129,7 @@
       "options": "选项",
       "examples": "示例",
       "whoCanUse": "谁可以使用",
-      "adminTools": "管理员还可以为没有“管理服务器”权限的成员关闭某条命令（`/commanddisable`），将命令限制在部分文字频道中（`/settings textchannels`），并禁止成员使用机器人（`/settings blacklist`）。",
+      "adminTools": "管理员还可以为没有“管理服务器”权限的成员关闭某条命令（`/settings commands`），将命令限制在部分文字频道（`/settings textchannels`），并禁止成员使用机器人（`/settings blacklist`）。",
       "premium": "高级版",
       "limits": "限制",
       "dashboard": "在网页控制台中",
@@ -1054,12 +1171,12 @@
       },
       "play": {
         "title": "/play 命令：在 Discord 语音频道中播放音乐",
-        "description": "Bypass /play 命令的工作方式：按名称搜索，或粘贴 YouTube、Spotify、SoundCloud、Apple Music 或 Deezer 链接，插入到下一首播放，以及服务器限制。",
+        "description": "Bypass /play 命令的使用方法：按名称搜索，或粘贴来自 YouTube、Spotify、Tidal、Bandcamp、Twitch 等平台的链接，插入到下一首播放，以及服务器限制。",
         "summary": "在你的语音频道中播放一首歌曲、一个链接或一个播放列表。",
         "intro": {
           "0": "`/play` 是使用 Bypass 开始播放音乐的主要方式。加入语音频道，输入 `/play`，然后提供歌曲名称或链接。如果当前没有播放内容，歌曲会立即开始播放；如果正在播放，歌曲会被加入队列末尾，回复中会告诉你它的位置。",
           "1": "除非你选择 SoundCloud 作为来源，否则名称会在 YouTube 上搜索。输入时，Discord 会显示最多九个 YouTube 结果，并附上每个视频的频道和时长，方便你自行选择确切的视频，而不必只信任排名第一的结果。第一条推荐始终是你输入的原始文本，作为普通搜索使用。输入框为空时，推荐内容为当前正在播放的歌曲以及本次会话中之前播放过的歌曲。",
-          "2": "来自 YouTube、YouTube Music、Spotify、SoundCloud、Apple Music 和 Deezer 的链接会按粘贴的内容原样播放。`/playnext` 相当于设置 next:True 的 `/play`，`/playnow` 则会跳过当前歌曲，立即播放指定歌曲。"
+          "2": "粘贴 YouTube、YouTube Music、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch（直播频道、视频和剪辑）和 Mixcloud 的链接即可直接播放，直接的音频文件、电台流媒体以及 M3U 或 PLS 播放列表链接同样支持。来自 Spotify、Apple Music、Deezer 或 Tidal 的歌手链接会将该歌手的 10 首热门歌曲加入队列。`/playnext` 等同于设置 next:True 的 `/play`，`/playnow` 则会跳过当前歌曲并立即播放。"
         },
         "options": {
           "song": "要搜索的歌曲名称，或一个链接。输入时会出现推荐；链接会按原样播放。",
@@ -1150,21 +1267,23 @@
       },
       "station": {
         "title": "/station 命令：在 Discord 中播放网络电台直播",
-        "description": "使用 /station 在你的 Discord 语音频道中播放网络电台直播：按名称、国家或类型搜索数千个电台。",
-        "summary": "播放网络电台直播，可按名称、国家或类型查找。",
+        "description": "使用 /station 在 Discord 语音频道中播放网络直播电台：可按名称、国家、地区或流派搜索数千个电台。",
+        "summary": "播放网络直播电台，可按名称、国家、地区或流派查找，也可随机播放一个。",
         "intro": {
           "0": "`/station` 会在你的语音频道中直播一个网络电台。电台来自 radio-browser.info，这是一个免费的社区目录，几乎涵盖各个国家的电台。开始输入名称，然后从列表中选择一个电台：收听人数最多的排在前面，每个都会显示国家、类型和比特率。你也可以直接按 Enter 提交已输入的文字，Bypass 会播放与之匹配且收听人数最多的电台。",
-          "1": "设置 `country` 或 `genre` 可缩小列表范围，例如法国的爵士电台。电台播放时，播放器卡片会显示电台提供的当前播出歌曲，并在歌曲变化时更新。电台是直播，没有时长，会一直播放直到你跳过或停止它；进行快进或更改效果时，会从当前直播时刻继续，而不是重新播放。"
+          "1": "设置 `country`、`state` 或 `genre` 可以缩小列表范围，例如法国的爵士电台或德克萨斯州的电台。若留空 `name`，Bypass 会在你设置的筛选条件内随机播放一个电台。电台播放时，播放器卡片会显示电台表示正在播出的歌曲，并在变化时更新。电台是直播流，没有时长，会一直播放直到你跳过或停止；拖动进度或更改音效时，会从当前直播位置继续，而不是从头重播。"
         },
         "options": {
           "name": "要播放的电台。可从列表中选择，或输入关键词进行搜索。",
           "country": "仅显示该国家的电台。列表会显示每个国家有多少个电台。",
-          "genre": "仅显示该类型的电台，例如爵士、摇滚或新闻。列表会显示每种类型有多少个电台。"
+          "genre": "仅显示该类型的电台，例如爵士、摇滚或新闻。列表会显示每种类型有多少个电台。",
+          "state": "仅限该州或地区的电台，例如德克萨斯州或巴伐利亚（部分电台会在此处列出其所在城市）。列表会显示你所选国家的各州。"
         },
         "examples": {
           "0": "播放名称匹配且收听人数最多的电台，或播放你从列表中精确选择的那个电台。",
           "1": "仅在法国爵士电台中查找该名称，并播放收听人数最多的匹配结果。",
-          "2": "直播播放该电台。如果已有歌曲在播放，电台会像普通歌曲一样在队列中等待。"
+          "2": "直播播放该电台。如果已有歌曲在播放，电台会像普通歌曲一样在队列中等待。",
+          "3": "不填名称：随机播放来自德克萨斯州的一个乡村音乐电台。再次运行即可换一个。"
         },
         "permissions": {
           "0": "与 `/play` 一样，遵循服务器的“添加歌曲”规则（默认所有人可用）。",
@@ -1463,8 +1582,8 @@
         "description": "使用 /skip 跳过 Bypass 正在播放的歌曲。了解谁可以跳过、点歌者如何跳过自己添加的歌曲，以及何时改用 /voteskip。",
         "summary": "跳过正在播放的歌曲。",
         "intro": {
-          "0": "`/skip` 会结束当前播放的歌曲，并开始播放队列中的下一首。它没有选项。如果想一次跳过多首，请使用 `/jump` 并填入 `/queue` 中显示的位置。",
-          "1": "跳过遵循服务器的“跳过”规则，默认所有人都可以跳过。管理员将跳过限制为 DJ 后，成员通常仍可跳过自己添加的歌曲，其他人则可以使用 `/voteskip` 发起投票。播放器上的跳过按钮（`/nowplaying`）同样遵循这些规则。回复中会注明是谁跳过了歌曲。"
+          "0": "`/skip` 会结束当前正在播放的歌曲，并开始播放队列中的下一首。若要一次跳过多首，请使用 `/jump` 加上 `/queue` 中的位置。DJ 和服务器管理员可以添加 `force:True`，无需投票即可立即跳过，即使是循环播放的歌曲也会跳过，并会关闭其循环。",
+          "1": "跳过功能遵循服务器的“跳过”规则，默认允许所有人跳过。当管理员将跳过限制为 DJ（`/dj mode`）时，成员通常仍可跳过自己添加的歌曲；对其他人而言，`/skip` 会作为一次投票计入，与 `/voteskip` 相同。播放器上的跳过按钮（`/nowplaying`）遵循相同规则。回复中会注明是谁跳过的。"
         },
         "examples": {
           "0": "队列中的下一首歌曲开始播放，回复中会注明是谁跳过了歌曲。",
@@ -2132,6 +2251,144 @@
       "later": "稍后再说"
     }
   },
+  "games": {
+    "title": "Bypass 游戏",
+    "boot": {
+      "connecting": "正在连接 Discord…",
+      "signingIn": "正在为你登录…",
+      "joining": "正在加入游戏…",
+      "outsideTitle": "请在 Discord 中打开",
+      "outside": "Bypass 游戏需在 Discord 内运行。在已添加 Bypass 的服务器中输入 /game，即可与频道中的所有人一起玩。",
+      "retry": "重试"
+    },
+    "error": {
+      "signed_out": "你的会话已结束，请重新打开活动以继续游戏。",
+      "not_in_instance": "Discord 暂未将你列入此活动。请稍后再试。",
+      "unknown_instance": "此活动已结束。请使用 /game 重新打开。",
+      "module_off": "本服务器已关闭游戏功能。服务器管理员可在 /settings 中重新开启。",
+      "room_full": "此游戏已满员（25 人）。",
+      "not_host": "只有房主可以执行此操作。",
+      "not_in_room": "你不在此游戏中。请重新打开活动。",
+      "bad_setup": "该设置不可用。",
+      "busy": "已有一局游戏正在设置中。",
+      "no_match": "当前没有正在进行的游戏。",
+      "closed": "太晚了，本轮已结束。",
+      "bad_choice": "该答案不在选项之中。",
+      "no_room": "游戏已重置，正在重新加入…",
+      "unavailable": "游戏暂时不可用，请一分钟后再试。",
+      "discord": "Discord 没有响应，请重试。",
+      "not_configured": "本服务器尚未设置游戏活动。",
+      "server": "我们这边出了点问题，请重试。",
+      "network": "连接已断开，正在重新连接…",
+      "authorize": "Bypass 需要你的 Discord 名称来记录分数。请重新打开活动并予以授权。"
+    },
+    "notice": {
+      "load_failed": "游戏设置耗时过长，请重试。",
+      "no_songs": "暂时无法加载该选项的歌曲，请尝试其他流派或稍后重试。",
+      "no_chart": "该国家的 Spotify 榜单暂时无法获取，请尝试其他国家。",
+      "no_lyrics": "未能找到该选项的足够歌词，请尝试其他流派。",
+      "match_lost": "游戏已中断，请开始新的一局。"
+    },
+    "game": {
+      "quiz": {
+        "name": "音乐问答",
+        "blurb": "听一首歌的 30 秒片段，抢先说出歌名（或歌手）。"
+      },
+      "higherlower": {
+        "name": "猜高低",
+        "blurb": "下一首歌昨天的 Spotify 播放量更高还是更低？使用真实的每日榜单数据。"
+      },
+      "lyrics": {
+        "name": "接歌词",
+        "blurb": "给出一首歌的两句歌词，选出接下来的那一句。"
+      }
+    },
+    "lobby": {
+      "pickGame": "选择游戏",
+      "genre": "歌曲",
+      "ask": "问题",
+      "market": "榜单",
+      "rounds": "回合",
+      "roundsValue": "{count, plural, other {# 回合}}",
+      "players": "玩家",
+      "playersCount": "{count, plural, other {# 名玩家}}",
+      "host": "房主",
+      "away": "离开",
+      "you": "你",
+      "start": "开始{game}",
+      "waitingHost": "等待 {host} 开始游戏",
+      "hostOnly": "{host} 选择游戏。",
+      "loading": "正在挑选歌曲…",
+      "howScoring": "答对得 500 分，越快还可再得最多 500 分，连续答对三题额外 +100 分。"
+    },
+    "genre": {
+      "top": "热门金曲",
+      "pop": "流行",
+      "rock": "摇滚",
+      "hiphop": "嘻哈",
+      "latin": "拉丁",
+      "electronic": "电子",
+      "80s": "80 年代",
+      "90s": "90 年代",
+      "2000s": "2000 年代"
+    },
+    "ask": {
+      "song": "歌曲名",
+      "artist": "歌手",
+      "mixed": "两者都猜"
+    },
+    "market": {
+      "global": "全球"
+    },
+    "round": {
+      "label": "第 {round} / {total} 轮",
+      "getReady": "准备开始",
+      "secondsLeft": "{seconds, plural, other {剩余 # 秒}}",
+      "answered": "{count} / {total} 人已作答",
+      "lockedIn": "已锁定答案",
+      "nextIn": "{seconds} 秒后进入下一轮",
+      "finalIn": "{seconds} 秒后公布结果",
+      "whichSong": "这是哪首歌？",
+      "whichArtist": "这是谁的歌？",
+      "listening": "正在播放…",
+      "soundOff": "声音已关闭",
+      "enableSound": "开启声音",
+      "volume": "音量",
+      "mute": "静音",
+      "unmute": "取消静音",
+      "streamsYesterday": "昨日播放量 {streams}",
+      "moreOrFewer": "播放量是更多还是更少？",
+      "higher": "更多",
+      "lower": "更少",
+      "whatComesNext": "接下来是什么？",
+      "right": "答对了",
+      "wrong": "答错了",
+      "noAnswer": "未作答",
+      "points": "+{points}",
+      "streak": "连续 {count} 题",
+      "itWas": "正确答案是",
+      "chart": "Spotify 每日榜单 · {market}",
+      "keys": "按 1–4 键作答"
+    },
+    "final": {
+      "title": "最终结果",
+      "winner": "{name} 获胜",
+      "tie": "平局",
+      "nobody": "本局无人得分",
+      "place": "名次",
+      "player": "玩家",
+      "points": "积分",
+      "correct": "答对",
+      "streak": "最高连击",
+      "playAgain": "再玩一局",
+      "changeGame": "更换游戏",
+      "waitingHost": "等待 {host}",
+      "posted": "Bypass 会将这些结果发送到频道，并计入 /leaderboard。"
+    },
+    "dev": {
+      "banner": "开发模式：正在以玩家 {player} 的身份进入房间 {room}。在另一个标签页中添加 ?player=2 即可与自己对战。"
+    }
+  },
   "landing": {
     "client": {
       "header": {
@@ -2163,9 +2420,17 @@
             "question": "如何将 Bypass 添加到我的 Discord 服务器？",
             "answer": "点击本页面上的“添加到 Discord”。Discord 会让你选择一个服务器并授权机器人。你需要在该服务器上拥有“管理服务器”权限。"
           },
+          "sources": {
+            "question": "Bypass 能播放什么？",
+            "answer": "可以按名称点播歌曲，也支持来自 YouTube、YouTube Music、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch（直播频道、视频和片段）以及 Mixcloud 的链接。Spotify、Apple Music、Deezer 和 Tidal 的歌曲会从 YouTube Music 播放对应曲目，其歌手链接会将该歌手的 10 首热门歌曲加入队列。还支持通过 /station 播放网络电台、通过 /podcast 播放播客，以及音频文件、Icecast 或 SHOUTcast 流媒体的直接链接和 M3U 或 PLS 电台。Tidal 合集和受 DRM 保护的 Vimeo 视频无法播放。"
+          },
           "free": {
             "question": "Bypass 真的免费吗？",
             "answer": "是的。从 YouTube 播放音乐、队列管理、音量控制、歌词以及所有核心命令均免费使用，没有时间限制。高级功能为可选项，可通过 Patreon 解锁。"
+          },
+          "modules": {
+            "question": "Bypass 不只是音乐机器人吗？",
+            "answer": "是的，音乐是核心，其余功能都是可选的。功能模块包括管理（封禁、踢出、禁言和警告，附带编号案例与管理日志）、经济系统（金币没有现金价值）、服务器等级与排行榜、工单、抽奖、星标精华消息板、邀请统计、临时语音房间、可通过 /talk 对话的 AI 角色，以及通过 /game 在 Discord 活动中进行的音乐游戏。管理员可以使用 /settings modules 或在仪表板中关闭任意模块。"
           },
           "founder": {
             "question": "作为 Founder，我能获得哪些高级功能？",
@@ -2286,17 +2551,19 @@
       }
     },
     "features": {
-      "title": "服务器真正需要的每一项控制。",
-      "lede": "没有多余的命令。每个模块都为社群共同收听的方式而打造——快速、可预测，并且够劲爆。",
+      "title": "音乐优先，服务器其他功能也一应俱全。",
+      "lede": "听歌房间所需的每项控制，支持 YouTube、Bandcamp、Twitch 以及网络电台的歌曲。如果您需要，还可以启用管理、经济、工单和游戏模块。",
       "new": "新",
+      "modulesTitle": "音乐之外",
+      "modulesLede": "可选且免费。管理员可以使用 /settings modules 或在仪表板中关闭每个模块；当某个模块需要 Bypass 没有的权限时，Bypass 会告知您。",
       "items": {
         "multiSource": {
           "title": "多平台播放",
-          "description": "可播放来自 YouTube、Spotify、SoundCloud、Apple Music 和 Deezer 的音乐。Spotify、Apple Music 和 Deezer 的歌曲会在 YouTube Music 上匹配，播放官方专辑音频。"
+          "description": "支持播放 YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch 和 Mixcloud 链接、网络电台及音频直链。Spotify、Apple Music、Deezer 和 Tidal 的歌曲会在 YouTube Music 上匹配并播放官方专辑音频。"
         },
         "playlists": {
           "title": "播放列表支持",
-          "description": "添加来自 YouTube、Spotify、Apple Music 或 Deezer 的完整播放列表和专辑，包括封面图。"
+          "description": "可添加 YouTube、Spotify、Apple Music、Deezer、Tidal 或 Bandcamp 的整个播放列表和专辑。艺术家链接会将该艺术家的前 10 首热门歌曲加入队列。"
         },
         "charts": {
           "title": "Spotify 排行榜",
@@ -2314,9 +2581,9 @@
           "title": "自动播放与电台",
           "description": "队列结束后，相关歌曲会继续播放。或从一首歌开始一个无尽电台。"
         },
-        "volume": {
-          "title": "音量控制",
-          "description": "从 0 到 100 精细调节音量。管理员可以设置全服默认值和上限。"
+        "dj": {
+          "title": "DJ 模式与淡入淡出",
+          "description": "仅限 DJ 模式会将跳过、停止和队列编辑权限保留给您的 DJ，被拒绝的跳过请求会转为投票。每次切换时歌曲都可以淡出和淡入，播放器也可以固定在某个频道中。"
         },
         "nowPlaying": {
           "title": "正在播放",
@@ -2337,6 +2604,30 @@
         "premium": {
           "title": "高级功能",
           "description": "在 Patreon 成为 Founder 可享受 256 kbps 音频、24/7 模式、优先队列，并且没有歌曲时长限制。"
+        },
+        "moderation": {
+          "title": "管理",
+          "description": "封禁、踢出、禁言和警告，附带编号案例与管理日志。警告累计后可触发禁言或踢出，遇到突袭时可通过锁定暂停邀请。"
+        },
+        "economy": {
+          "title": "经济",
+          "description": "每日金币、钓鱼、狩猎、采矿、合成、任务、21 点、决斗、全球市场和身份组商店。金币没有现金价值，也不会出售。"
+        },
+        "community": {
+          "title": "等级与排行榜",
+          "description": "根据服务器内的听歌情况生成等级卡片，每个模块都有排行榜，展示服务器过去 30 天的数据概览，并可比较两位成员的音乐口味匹配度。"
+        },
+        "serverTools": {
+          "title": "工单、抽奖等更多功能",
+          "description": "私密支持工单、公平抽取的抽奖、展示最佳消息的星标精华板、邀请统计，以及「加入以创建」语音房间。"
+        },
+        "games": {
+          "title": "音乐游戏",
+          "description": "面向整个频道的 Discord 活动：音乐问答、猜大小和补全歌词，附带结果卡片和服务器排名。"
+        },
+        "characters": {
+          "title": "AI 角色",
+          "description": "与七个内置角色对话，或为服务器创建您自己的角色。/imagine song 可以生成包含歌词和和弦的歌曲构思。"
         }
       }
     },
@@ -2372,6 +2663,10 @@
         "sources": {
           "label": "列出的音乐来源"
         },
+        "beyondMusic": {
+          "label": "音乐之外（按列出的功能）",
+          "hint": "同一机器人列出的其他功能，例如管理、工单或游戏。"
+        },
         "servers": {
           "label": "服务器",
           "hint": "核对日期时 Discord 应用目录中的数据。Bypass：我们的实时统计。"
@@ -2385,16 +2680,19 @@
             "web": "仪表板提供每个机器人的实时播放器和队列、可视化权限以及所有设置",
             "audio": "128 kbps；使用 Premium、投票或支持服务器助推后最高可达 256 kbps",
             "alwaysOn": "使用 Founder 或支持服务器助推，或投票后保留 12 小时",
-            "sources": "YouTube、YouTube Music、Spotify、SoundCloud、Apple Music、Deezer、音频文件",
+            "sources": "YouTube、YouTube Music、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、网络电台、播客、音频文件和直链",
+            "beyondMusic": "可选模块：管理、经济、服务器等级、工单、抽奖、星标精华板、邀请统计、临时语音房间、AI 角色，以及 Discord 活动中的音乐游戏",
             "servers": "约 25 个（状态页面的实时统计）"
           },
-          "fit": "适合需要在多个语音频道播放音乐、并希望通过浏览器管理的服务器：{count, plural, other {# 个免费机器人}}，仪表板中每个机器人都有实时播放器和队列，权限一目了然，无需命令即可修改。使用 Premium、投票或支持服务器助推后，音质可从 128 kbps 提升至最高 256 kbps。",
+          "fit": "适合需要在多个语音频道播放音乐并希望通过浏览器管理的服务器：{count, plural, one {# 个免费机器人} other {# 个免费机器人}}，仪表板中每个机器人都有实时播放器和队列，权限无需命令即可查看和修改。开通 Premium、投票或为支持服务器助力后，音频码率可从 128 kbps 提升至最高 256 kbps。管理、经济、工单、抽奖等功能都在同一个机器人中，且均可关闭。",
           "notes": {
             "freeBots": "每个服务器免费提供 {count, plural, other {# 个机器人}}：Bypass 以及 Bypass 2、3、4。每个机器人在各自的语音频道中播放，拥有独立队列。",
             "dashboard": "网页仪表板为服务器中的每个机器人提供实时播放器和队列，权限编辑器可显示谁能做什么，并提供所有服务器设置。",
             "audio": "音频以 128 kbps 输出。Premium（Founder 等级，每月 USD {price}，共 {spots} 个名额）、投票或支持服务器助推可将其提升至最高 256 kbps。",
+            "sources": "支持播放 YouTube、SoundCloud、Bandcamp、Vimeo、Twitch（直播频道、视频和剪辑）和 Mixcloud 链接；Spotify、Apple Music、Deezer 和 Tidal 链接会在 YouTube Music 上匹配；使用 /station 收听网络电台，使用 /podcast 收听播客，并支持音频文件、Icecast 或 SHOUTcast 流以及 M3U 或 PLS 电台的直链。",
+            "modules": "除音乐外，可选模块还包括带编号案例与管理日志的管理功能、金币没有现金价值的经济系统、服务器等级与排行榜、工单、抽奖、星标精华板、邀请统计、临时语音房间、AI 角色，以及 Discord 活动中的音乐游戏。管理员可以使用 /settings modules 或在仪表板中逐一关闭。",
             "languages": "机器人支持 {languages, plural, other {# 种语言}}。",
-            "small": "Bypass 是一个新的小型机器人：2026 年 11 月约有 25 个服务器。其代码在 GitHub 上以 MIT 许可证公开。"
+            "small": "Bypass 是一个新的小型项目：截至 2026 年 11 月约有 25 个服务器使用，其功能模块于 2026 年 12 月推出。其代码以 MIT 许可证在 GitHub 上公开。"
           }
         },
         "jockie-music": {
@@ -2404,50 +2702,54 @@
             "web": "带收听统计的网页仪表板",
             "alwaysOn": "需要服务器上 5 次助推",
             "sources": "Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、20,000 多个电台、直接音频链接",
-            "servers": "1040 万"
+            "beyondMusic": "猜歌，一款音乐游戏",
+            "servers": "1050 万"
           },
-          "fit": "本表中规模最大的机器人，在 Discord 应用目录中约有 1040 万个服务器，音源列表最长，包括 Tidal、Bandcamp、Twitch 以及 20,000 多个电台。",
+          "fit": "本表中规模最大的机器人，在 Discord 应用目录中约有 1050 万个服务器，来源列表很长，包括 Tidal、Bandcamp、Twitch 以及超过 20000 个电台。",
           "notes": {
             "fourBots": "四个免费机器人协同工作：它们响应相同的前缀，当一个正在使用时，下一个会加入。",
             "boosts": "Premium 通过 Patreon 助推实现。每月 USD 5 的套餐提供 5 次助推；在服务器上，2 次助推可解锁音频滤镜，5 次助推可为四个机器人加一个高级机器人解锁 24/7 功能。",
             "sources": "其常见问题列出了 Spotify、Apple Music、Deezer、Tidal、Bandcamp、Vimeo、Twitch、Mixcloud、Newgrounds、直接音频链接以及 20,000 多个电台。",
             "permissions": "DJ 角色等权限通过其权限命令设置。",
+            "game": "其常见问题解答描述了猜歌：播放歌曲的 30 秒片段，猜对歌名、艺术家和合作者可获得积分，每局 20 轮。",
             "dashboard": "网站链接到仪表板；Patreon 套餐说明其中包含收听统计。",
-            "servers": "Discord 应用目录显示其位于 1040 万个服务器中。"
+            "servers": "Discord 应用目录显示其位于 1050 万个服务器中。"
           }
         },
         "uzox": {
           "cells": {
             "freeBots": "4 个（服务器套餐提供 Pro 机器人）",
-            "paidFrom": "每月 USD 3.99（Pro User）",
+            "paidFrom": "每月 3.99 美元起（Pro）",
             "web": "网页控制面板",
-            "alwaysOn": "需要服务器套餐",
+            "alwaysOn": "需要服务器套餐；新服务器的前 24 小时免费",
             "sources": "Spotify、Apple Music、Deezer、Tidal、YouTube",
-            "servers": "546,000"
+            "beyondMusic": "歌曲问答；Pro 版支持文字转语音",
+            "servers": "548,000"
           },
-          "fit": "同样提供四个免费机器人，另有免费电台和歌曲问答，约 546,000 个服务器在使用。",
+          "fit": "同样提供四个免费机器人，外加免费电台和歌曲问答，约在 548,000 个服务器中使用。",
           "notes": {
             "fourBots": "四个免费机器人（uzox 及另外三个），各自位于独立的语音频道。服务器套餐可增加 3 至 6 个 Pro 机器人。",
             "free": "免费功能：播放音乐、队列（最多 300 首）、自动播放、电台、歌曲问答和保存的队列。",
-            "pro": "Pro User 每月 USD 3.99 起，增加音频滤镜、14 段均衡器、歌词和文字转语音。服务器套餐增加 24/7 功能和 Pro 机器人，并取消 300 首队列的限制。",
+            "pro": "Pro 每月 3.99 美元起。Pro 用户可使用音频滤镜、14 段均衡器、歌词和文字转语音。服务器套餐可添加 24/7 和 Pro 机器人，并取消 300 首曲目的队列限制。",
             "plans": "其常见问题称套餐可在网页仪表板中管理和取消。",
-            "servers": "Discord 应用目录显示其位于 546,000 个服务器中。"
+            "servers": "Discord 应用目录显示其位于 548,000 个服务器中。"
           }
         },
         "green-bot": {
           "cells": {
-            "paidFrom": "每月 USD 2（Pro）；每个服务器每月 USD 3.50",
-            "web": "网页仪表板、网页播放器和 Discord 活动，全部免费",
-            "audio": "Pro 标注“更好的音质”；未给出比特率",
-            "alwaysOn": "需要 Pro Server 或自定义机器人",
-            "servers": "146 万"
+            "paidFrom": "每月 2.99 美元起（Premium）；每服务器每月 4.99 美元",
+            "web": "网页仪表板；免费套餐提供网页播放器和 Discord 活动",
+            "audio": "Premium 标明 320 kbps",
+            "alwaysOn": "需要 Premium Server 或自定义机器人",
+            "beyondMusic": "欢迎消息、等级、语音通话中的音乐游戏、工单、抽奖、临时语音房间、实时提醒、身份组菜单、自定义命令、日志、任务、服务器统计，以及通过 /imagine 生成的 AI 图片或歌曲",
+            "servers": "148 万"
           },
-          "fit": "为所有人提供免费的网页播放器和 Discord 活动，同一机器人内含等级、工单和抽奖功能，是本表中最低的付费套餐。",
+          "fit": "为所有人提供免费的网页播放器和 Discord 活动，同一机器人内有大量服务器工具（等级、工单、抽奖、实时提醒等），并且是本表中最便宜的付费套餐。",
           "notes": {
-            "allInOne": "一体化机器人：音乐功能，加上等级、工单、抽奖和欢迎消息，均可通过网页仪表板设置。",
-            "webPlayer": "网页播放器和 Discord 活动是同一个播放器，免费，并支持同步歌词；语音频道中的每个人都能即时看到变化。",
-            "plans": "Pro（每月 USD 2）增加音频滤镜并标注更好的音质；Pro Server（每月 USD 3.50）为整个服务器增加 24/7 功能；使用自己名称和头像的自定义机器人每月 USD 7.50。",
-            "servers": "Discord 应用目录显示其位于 146 万个服务器中。"
+            "allInOne": "它自称为一体化机器人：音乐，加上欢迎消息、等级、游戏、工单、抽奖、临时语音房间、针对 YouTube、Twitch、Kick 和 Reddit 的实时提醒、身份组菜单、自定义命令、日志等。",
+            "webPlayer": "网页播放器与 Discord 活动使用同一个播放器，歌词会逐行跟随歌曲。",
+            "plans": "Premium（每月 2.99 美元）增加 Beat AI DJ、音频滤镜和 320 kbps 音频；Premium Server（每月 4.99 美元）为一个服务器增加 24/7 和 AI 角色；使用您自己名称和头像的自定义机器人每月 7.50 美元。",
+            "servers": "Discord 应用目录显示其位于 148 万个服务器中。"
           }
         }
       },
@@ -2508,7 +2810,7 @@
       },
       "permissions": {
         "title": "{count, plural, =0 {零项权限} =1 {一项权限} =2 {两项权限} =3 {三项权限} =4 {四项权限} =5 {五项权限} =6 {六项权限} =7 {七项权限} =8 {八项权限} =9 {九项权限} =10 {十项权限} =11 {十一项权限} =12 {十二项权限} other {# 项权限}}，无管理员权限",
-        "body": "Bypass 只请求语音播放和播放器消息所需的权限。它从不请求管理员、管理或任何“管理”类权限。",
+        "body": "Bypass 仅请求语音播放和播放器消息所需的权限。它从不请求管理员、管理或任何“管理”类权限。如果您使用管理或工单等可选模块，这些模块会告诉您需要添加哪项权限。",
         "link": "查看每项权限及其用途"
       }
     },
@@ -2533,12 +2835,13 @@
           "description": "服务器开始播放所需的一切",
           "cta": "添加到 Discord",
           "features": {
-            "youtube": "播放 YouTube 音乐",
+            "youtube": "播放来自 YouTube、Spotify、SoundCloud 等平台的音乐",
             "queue": "队列管理",
             "controls": "基础播放控制",
             "volume": "音量控制",
             "lyrics": "歌词显示",
-            "languages": "{count, plural, other {# 种语言}}"
+            "languages": "{count, plural, other {# 种语言}}",
+            "modules": "管理、经济、工单及其他模块"
           }
         },
         "founder": {
@@ -2578,14 +2881,15 @@
       "structuredData": {
         "subCategory": "Discord 音乐机器人",
         "features": {
-          "sources": "支持从 YouTube、Spotify 和 SoundCloud 播放音乐",
+          "sources": "播放来自 YouTube、Spotify、SoundCloud、Apple Music、Deezer、Tidal、Bandcamp、Twitch 和网络电台的音乐",
           "playlists": "支持播放列表",
           "queue": "队列管理",
           "filters": "音频滤镜",
           "lyrics": "歌词",
           "voteSkip": "投票跳过",
           "dashboard": "网页控制面板",
-          "languages": "{count, plural, other {# 种语言}}"
+          "languages": "{count, plural, other {# 种语言}}",
+          "modules": "可选的管理、经济、工单、抽奖和游戏模块"
         }
       }
     },
@@ -2680,7 +2984,7 @@
         "ModerateMembers": "禁言成员",
         "MentionEveryone": "提及 @everyone"
       },
-      "neverNote": "Bypass 无法修改你的服务器设置、身份组或成员，也无法删除任何人的消息。将其移出服务器即可撤销所有权限。",
+      "neverNote": "在这些权限下，Bypass 无法修改您的服务器设置、身份组或成员，也无法删除任何人的消息。如果您使用需要更多权限的模块，例如管理或工单，Bypass 会告诉您需要添加哪项权限。将其移出服务器即可撤销所有权限。",
       "essentialsTitle": "常用命令",
       "viewAll": "查看全部 {count, plural, other {# 条命令}}",
       "settingsTitle": "根据你的服务器进行调整",
@@ -2822,7 +3126,7 @@
     "compare": {
       "meta": {
         "title": "Discord 音乐机器人对比",
-        "description": "并列对比 Bypass、Jockie Music、Uzox 和 Green-bot：每个服务器的免费机器人、价格、网页控制面板和音频，每项说法都附有来源链接。"
+        "description": "Bypass、Jockie Music、Uzox 和 Green-bot 的并排对比：免费机器人、价格、音频、来源以及音乐之外的功能，每项说法均附有来源链接。"
       },
       "title": "Discord 音乐机器人对比。",
       "lede": "将 Bypass 与三款目前仍在播放音乐的音乐机器人并列对比。对其他机器人的每项说法都链接至该机器人的官方页面，检查日期为 {date}。",
@@ -2851,7 +3155,7 @@
     },
     "gate": {
       "title": "免费加入，三步即可听歌。",
-      "lede": "添加 Bypass，加入语音频道，输入 /play。无需注册，无需绑定银行卡。",
+      "lede": "添加 Bypass，加入语音频道，输入 /play 即可开始。无需注册，也无需绑定银行卡。如果你需要，同一个机器人还提供管理、工单、经济系统和游戏功能。",
       "cta": "添加到 Discord — 免费",
       "seeCommands": "查看命令",
       "stepLabel": "第 {n} 步：",
@@ -2898,7 +3202,9 @@
           "premiumStatus": "<b>高级会员状态：</b>与 Patreon 订阅相关的高级功能信息",
           "supportJoin": "<b>加入支持服务器：</b>当您登录控制面板时，Discord 的“为您加入服务器”权限允许我们将您一次性添加到 Bypass 支持服务器；我们会记录此操作，因此您退出后我们绝不会再次添加您",
           "privateBotTokens": "<b>私有机器人令牌：</b>如果您绑定了自己的机器人（高级会员），其令牌将加密存储，且仅用于运行该机器人；解除绑定即会删除",
-          "connectedAccounts": "<b>已连接的 YouTube、Spotify 和 Last.fm 账户，以及一起听：</b>仅当你选择连接账户或让机器人跟随你的 Spotify 播放时；详见第 7 节",
+          "connectedAccounts": "<b>已连接的 YouTube、Spotify、Last.fm 和 ListenBrainz 账号，以及一起听功能：</b>仅当你选择连接账号或让机器人跟随你的 Spotify 播放时；详见第 7 节",
+          "modules": "<b>可选的服务器功能（模块）：</b>仅在使用这些功能的服务器中，Bypass 会保存每项功能运行所需的数据：管理案件（成员、管理员、操作、原因和日期）、工单记录（谁开启、认领和关闭了每个工单以及时间；不包括工单中的消息内容）、抽奖参与记录和中奖者、星标板引用和星标数量、每位成员邀请链接的使用次数、谁拥有临时语音房间、经济账户（金币、物品、任务和赛季，每人跨服务器一个）、每个服务器的收听统计（分钟、歌曲、艺人和小时数）、活动游戏的结果和分数，以及服务器创建的 AI 角色。服务器管理员可以通过 <code>/settings modules</code> 或在控制面板中关闭任何模块",
+          "aiCharacters": "<b>AI 角色对话：</b>当你与 AI 角色交谈时，它会保存你在该服务器中最近的几条消息以及与你对话的简短摘要，以便延续对话；详见第 5 节",
           "analytics": "<b>网站分析、邀请来源归因和反馈：</b>详见第 8、9 和 10 节",
           "assistant": "<b>网站助手对话：</b>详见第 11 节"
         }
@@ -2921,7 +3227,7 @@
       },
       "retention": {
         "heading": "5. 数据保留",
-        "body": "我们会在提供服务所必需的期间内保留你的数据。播放历史仅保留有限时间（通常为 30 天）。用户创建的歌单和设置将保留至你删除或请求删除数据为止。已连接的 YouTube、Spotify 和 Last.fm 账户将保留至你断开连接为止（第 7 节）。网站助手的回答记录将在 30 天后删除（第 11 节）。如果你将机器人移出服务器，服务器相关数据可能会在最多 90 天后自动删除。"
+        "body": "我们会在提供服务所必需的期间保留你的数据。播放历史保存的时间有限（通常为 30 天）。用户创建的播放列表和设置会一直保留，直到你将其删除或请求删除数据。已连接的 YouTube、Spotify、Last.fm 和 ListenBrainz 账号会保留到你断开连接为止（第 7 节）。网站助手的回答记录会在 30 天后删除（第 11 节）。服务器的收听统计会在 32 天后删除。经济交易记录会在 30 天后删除；只要你仍在使用，经济账户本身就会保留。AI 角色对你的记忆会在 30 天无消息后删除，或在你使用 <code>/character forget</code> 或删除该角色时立即删除。管理案件、工单记录及其他模块数据会在服务器继续使用 Bypass 期间保留，直至其管理员要求我们删除。如果你将机器人移出服务器，与该服务器相关的数据可能会保留最多 90 天，之后自动删除。"
       },
       "thirdParty": {
         "heading": "6. 第三方服务",
@@ -2932,17 +3238,19 @@
           "youtubeApi": "<b>YouTube API 服务（Google）：</b>在你关联 YouTube 账户时读取你自己的播放列表（第 7 节）",
           "spotify": "<b>Spotify：</b>音乐搜索与播放列表导入",
           "lastfm": "<b>Last.fm：</b>当你关联账户时，同步你所听的歌曲（第 7 节）",
-          "soundcloud": "<b>SoundCloud：</b>音乐播放",
+          "listenbrainz": "<b>ListenBrainz（MetaBrainz 基金会）：</b>当你关联账号时，记录你听过的歌曲（第 7 节）",
+          "soundcloud": "<b>SoundCloud、Bandcamp、Mixcloud、Twitch、Vimeo、Apple Music、Deezer 和 Tidal：</b>音乐播放，或读取你播放的链接中的歌曲名称",
+          "radio": "<b>Radio Browser：</b><code>/station</code> 背后的电台目录",
           "patreon": "<b>Patreon：</b>高级订阅管理",
           "lyrics": "<b>歌词提供方：</b>歌词与歌曲信息",
           "analytics": "<b>Google Analytics 和 Microsoft Clarity：</b>网站分析（第 8 节）",
-          "anthropic": "<b>Anthropic：</b>为网站助手生成回答（第 11 节）",
+          "anthropic": "<b>Anthropic：</b>生成网站助手的回答（第 11 节）以及 AI 角色的回复（第 2 节）",
           "cloudflare": "<b>Cloudflare：</b>提供网站服务，并告知我们每位访问者所在的国家或地区"
         },
         "outro": "这些服务有各自的隐私政策，我们建议您进行查阅。"
       },
       "connected": {
-        "heading": "7. 已连接的账户（YouTube、Spotify、Last.fm）与一起听",
+        "heading": "7. 已连接账号（YouTube、Spotify、Last.fm、ListenBrainz）与一起听",
         "intro": "连接账户是可选的。在仪表板的“个人资料 → 连接”中，你可以使用 YouTube（Google）或 Spotify 账户登录，以便 <code>/library</code> 命令播放或导入你自己的歌单和喜欢的歌曲；也可以关联 Last.fm，以便同步你所听的歌曲。除非你连接账户或使用 <code>/follow</code>，否则本节所述内容均不会发生。",
         "youtube": "<b>YouTube（Google）。</b>我们向 Google 申请一项权限，即 <code>youtube.readonly</code>（“查看你的 YouTube 账户”）。我们仅将其用于：",
         "youtubeItems": {
@@ -2957,7 +3265,9 @@
         "googlePolicy": "Bypass 对从 Google API 接收的信息的使用，以及向任何其他应用的转移，均将遵守 <policy>Google API 服务用户数据政策</policy>，包括其中的“有限使用”要求。",
         "youtubeTerms": "Bypass 使用 YouTube API 服务。关联你的 YouTube 账户即表示你同时同意 <terms>YouTube 服务条款</terms>，Google 将依据 <privacy>Google 隐私政策</privacy> 处理你的数据。",
         "lastfm": "<b>Last.fm。</b>当你关联 Last.fm（“个人资料 → 连接”，或 <code>/lastfm link</code>）时，Last.fm 会为 Bypass 提供你账户的会话密钥。我们会将其与你的 Discord 用户 ID 及 Last.fm 用户名一并存储，并使用 AES-256-GCM 加密，仅用于在你于语音频道中使用 Bypass 播放歌曲时向 Last.fm 发送相关信息：正在播放的歌曲（“正在播放”），以及在播放了该歌曲的一半或 4 分钟后，发送其艺术家、标题、（已知时）专辑、时长和开始时间的同步记录。在同步暂停（<code>/lastfm scrobbling</code>）期间、你被拒听期间或播放直播时，不会发送任何内容。如果 Last.fm 不再接受该密钥，我们会将该关联标记为失效，并通过私信告知你一次。<code>/lastfm unlink</code> 或断开连接会立即删除会话密钥；你也可以前往 Last.fm 的<lastfm>应用程序页面</lastfm>移除 Bypass。Last.fm 会依照其自身的<lastfmPolicy>隐私政策</lastfmPolicy>保存你的同步记录。",
-        "listenAlong": "<b>一起听（你的 Spotify 状态）。</b><code>/follow start</code> 会让一个 Bypass 机器人读取你的 Discord 状态，以查看你的 Spotify 正在播放哪首歌，从而在你的语音频道中播放同一首歌。它只跟随运行该命令的成员，绝不跟随其他任何人。跟随期间，它仅从你的状态中读取歌曲的标题、艺术家、专辑、封面、时长和播放进度，不读取其他任何内容；当你运行 <code>/follow stop</code>、离开语音频道或停止收听达两分钟时即会停止，且不会存储这些状态信息。它播放的歌曲会和其他歌曲一样计入服务器的播放历史。为了读取状态，Discord 会向该机器人发送服务器成员的状态更新；机器人会立即丢弃全部更新，但以下除外：正在收听 Spotify 的成员的更新（仅保存在内存中，并被每次新状态替换，因此跟随可以在歌曲已经播放时开始），以及被跟随成员的更新。"
+        "listenbrainz": "<b>ListenBrainz。</b>当你使用 <code>/lastfm listenbrainz link</code> 关联 ListenBrainz 时，你需要向 Bypass 提供你的 ListenBrainz 用户令牌。我们会向 ListenBrainz 验证该令牌，并将其与你的 Discord 用户 ID 和 ListenBrainz 用户名一起存储，使用 AES-256-GCM 加密，且从不回显或记录。我们仅用它向 ListenBrainz 发送你通过 Bypass 听过的歌曲，规则与上文的 Last.fm 相同：即当前正在播放的歌曲，以及在播放足够时长后，包含艺人、标题和开始时间的一条收听记录。<code>/lastfm listenbrainz unlink</code> 会立即删除该令牌。ListenBrainz 依据 <listenbrainzPolicy>MetaBrainz 隐私政策</listenbrainzPolicy> 保存你的收听记录。",
+        "listenAlong": "<b>一起听（你的 Spotify 状态）。</b><code>/follow start</code> 会让一个 Bypass 机器人读取你的 Discord 状态，以查看你的 Spotify 正在播放哪首歌，从而在你的语音频道中播放同一首歌。它只跟随运行该命令的成员，绝不跟随其他任何人。跟随期间，它仅从你的状态中读取歌曲的标题、艺术家、专辑、封面、时长和播放进度，不读取其他任何内容；当你运行 <code>/follow stop</code>、离开语音频道或停止收听达两分钟时即会停止，且不会存储这些状态信息。它播放的歌曲会和其他歌曲一样计入服务器的播放历史。为了读取状态，Discord 会向该机器人发送服务器成员的状态更新；机器人会立即丢弃全部更新，但以下除外：正在收听 Spotify 的成员的更新（仅保存在内存中，并被每次新状态替换，因此跟随可以在歌曲已经播放时开始），以及被跟随成员的更新。",
+        "activity": "<b>游戏活动。</b>当你在语音频道中打开 Bypass 的游戏（<code>/game</code>）时，Discord 会请求你允许 Bypass 查看你的基本账号信息（权限范围 <code>identify</code>）。我们使用你的用户 ID、名称和头像在游戏中向你展示，并确认你身处该活动中；在服务器中进行的对局结果将被保留，用于排行榜。"
       },
       "cookies": {
         "heading": "8. 网站分析与 Cookie",
@@ -3020,7 +3330,7 @@
       },
       "service": {
         "heading": "2. 服务说明",
-        "body": "Bypass 是一款 Discord 音乐机器人，提供音乐播放、队列管理、音频滤镜及各类实用功能。本机器人允许用户在 Discord 语音频道中播放来自 YouTube、Spotify、SoundCloud 等平台的音乐。"
+        "body": "Bypass 是一款 Discord 音乐机器人，提供音乐播放、队列管理、音频滤镜以及多种实用功能。机器人允许用户在 Discord 语音频道中播放来自 YouTube、Spotify 和 SoundCloud 等平台的音乐。服务器还可以开启可选功能，例如管理、工单、抽奖、排行榜、游戏、AI 角色和经济系统。经济系统中的金币和物品均为虚拟物品：没有现金价值，不能购买，也不能兑换为钱，并且可能会被更改或重置。"
       },
       "eligibility": {
         "heading": "3. 资格要求",
@@ -3095,7 +3405,7 @@
   },
   "meta": {
     "tagline": "录音棚级 Discord 音乐机器人",
-    "description": "免费的 Discord 音乐机器人，提供高达 256 kbps 的录音棚级音质。支持播放 YouTube 和 Spotify 链接、添加音频滤镜，并可通过网页控制面板进行全部操作。"
+    "description": "免费的 Discord 音乐机器人，音频最高可达 256 kbps，支持 YouTube、Spotify、Tidal、Bandcamp、Twitch、电台和网页控制面板，并提供可选的管理与游戏功能。"
   },
   "notFound": {
     "label": "此频道无信号",
@@ -4080,16 +4390,16 @@
       "channels": "频道",
       "stages": "舞台",
       "look": "语言与外观",
-      "commands": "命令",
+      "commands": "模块与命令",
       "safety": "安全"
     },
     "intro": {
       "playback": "本服务器中所有机器人遵循的限制。默认音量在机器人开始下一个队列时生效。",
       "voice": "Bypass 离开语音频道的时机，以及是否全天候保持在线。",
-      "channels": "成员可在哪些频道使用 Bypass，以及它在哪里记录日志。",
+      "channels": "成员可在哪些频道使用 Bypass，播放器放在哪里，以及日志记录在哪里。",
       "stages": "每个机器人都是一个舞台，在仪表板中拥有自己的颜色。为机器人设置主频道后，音乐会在那里播放；未设置时，第一个空闲的机器人负责响应。机器人也可以被限制在指定的频道列表中。",
       "look": "Bypass 回复所使用的语言、消息的颜色以及功能提示。",
-      "commands": "关闭你不希望成员使用的命令。",
+      "commands": "为所有人关闭整项功能，或关闭成员无法使用的单个命令。",
       "safety": "在此服务器中无法使用 Bypass 的成员。"
     },
     "save": {
@@ -4166,7 +4476,8 @@
       "maxBelowDefault": "最大音量不能低于默认音量（{volume}%）。请提高最大音量，或降低默认音量。",
       "leaveTimeout": "请设置为 30 秒至 1 小时之间。",
       "stay247Channel": "请选择 Bypass 要留守的语音频道。",
-      "embedColor": "请使用十六进制颜色，例如 #e8402a。"
+      "embedColor": "请使用十六进制颜色，例如 #e8402a。",
+      "crossfade": "请选择 0 到 12 秒（选择 0 即关闭）。"
     },
     "playback": {
       "defaultVolume": {
@@ -4199,6 +4510,11 @@
         "label": "投票跳过",
         "hint": "频道中需要投票的听众所占比例，达到该比例后才会跳过当前歌曲。",
         "control": "跳过所需票数"
+      },
+      "crossfade": {
+        "label": "渐变过渡",
+        "hint": "每首歌淡入和淡出的秒数，使歌曲之间平滑衔接而非直接切换。设为 0 即关闭。",
+        "suffix": "秒"
       }
     },
     "voice": {
@@ -4245,7 +4561,12 @@
         "auto": "自动：若存在 #bot-commands 则使用该频道",
         "off": "关闭：不记录日志"
       },
-      "deletedChannel": "已删除的频道"
+      "deletedChannel": "已删除的频道",
+      "player": {
+        "label": "播放器频道",
+        "hint": "将带按钮的播放器固定在一个频道；Bypass 会为每首歌更新它。",
+        "auto": "跟随音乐：在开始播放的地方"
+      }
     },
     "stages": {
       "status": {
@@ -4346,6 +4667,48 @@
       "button": "关闭",
       "invalid": "请输入命令名称，例如 /lyrics，不要包含空格。",
       "empty": "所有命令均已开启"
+    },
+    "modules": {
+      "community": {
+        "name": "社区",
+        "description": "服务器等级、排行榜、服务器统计和音乐口味匹配。"
+      },
+      "economy": {
+        "name": "经济",
+        "description": "金币、钓鱼、狩猎、挖矿、合成、任务、赛季、21 点、决斗、全球市场和身份组商店。"
+      },
+      "games": {
+        "name": "游戏",
+        "description": "在 Discord 活动中进行音乐问答、猜大小和补全歌词，附带结果卡片和服务器排行榜。"
+      },
+      "moderation": {
+        "name": "管理",
+        "description": "封禁、踢出、禁言和警告，带编号案件、管理日志、警告升级和突袭锁定。"
+      },
+      "tickets": {
+        "name": "工单",
+        "description": "成员通过面板开启私密工单；工作人员可认领、关闭和重新开启工单，并记录每个操作的执行者。"
+      },
+      "giveaways": {
+        "name": "抽奖",
+        "description": "举办成员可通过按钮参与的抽奖；活动结束时公平抽取中奖者。"
+      },
+      "starboard": {
+        "name": "星标板",
+        "description": "由成员用星标表情选出服务器中的最佳消息，并将其重新发布。"
+      },
+      "invites": {
+        "name": "邀请",
+        "description": "统计每位成员邀请链接的使用次数，并提供服务器排行榜。"
+      },
+      "rooms": {
+        "name": "临时房间",
+        "description": "加入即可创建：成员获得专属语音房间，房间清空后自动删除。"
+      },
+      "characters": {
+        "name": "AI 角色",
+        "description": "使用 /talk 与 AI 角色对话，用 /character 创建你自己的角色，并用 /imagine 生成图片和歌曲创意。"
+      }
     },
     "safety": {
       "label": "已屏蔽的成员",
