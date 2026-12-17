@@ -264,7 +264,12 @@
       "characterEdit": "Change one of your server's AI characters",
       "characterDelete": "Delete one of your server's AI characters and what it remembers",
       "characterForget": "Erase what one AI character, or all of them, remember of you",
-      "imagineSong": "A song idea written by AI: title, lyrics and chords (text, no audio)"
+      "imagineSong": "A song idea written by AI: title, lyrics and chords (text, no audio)",
+      "djStatus": "See whether DJ-only mode is on, who the DJs are and whether you are one",
+      "djMode": "DJ-only mode: only DJs skip, stop, edit the queue, or change volume and effects. Server admins always count as DJs",
+      "djGive": "Make a member a DJ",
+      "djTake": "Stop a member being a DJ",
+      "djRole": "Add or remove DJ roles, or list them"
     },
     "args": {
       "songOrUrl": "song or URL",

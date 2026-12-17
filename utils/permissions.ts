@@ -10,6 +10,7 @@ import {
 } from "discord.js";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { GuildSettingsService } from "../services/guildSettings";
+import { asDjOnly } from "../shared/djMode";
 import {
   Group,
   PermissionConfig,
@@ -65,16 +66,34 @@ export async function permissionConfigFor(guildId: string): Promise<PermissionCo
  * May this member (or the member behind this interaction) use `group`?
  * `aloneWithBot` is worked out here unless the caller passes it.
  */
-export async function canUse(subject: PermissionSubject, group: Group, ctx: PermissionContext = {}): Promise<PermissionResult> {
+export function canUse(subject: PermissionSubject, group: Group, ctx: PermissionContext = {}): Promise<PermissionResult> {
+  return check(subject, group, ctx, (config) => config);
+}
+
+/**
+ * Is this member a DJ for `group`: a server admin, allowed by name or role,
+ * holding a DJ role, or alone with the bot when the server counts that. What
+ * DJ-only mode lets through, whether or not the server turned it on; being
+ * the song's requester does not count. /skip force asks this.
+ */
+export function djVerdict(subject: PermissionSubject, group: Group): Promise<PermissionResult> {
+  return check(subject, group, {}, (config) => asDjOnly(config, group));
+}
+
+async function check(
+  subject: PermissionSubject,
+  group: Group,
+  ctx: PermissionContext,
+  rules: (config: PermissionConfig) => PermissionConfig
+): Promise<PermissionResult> {
   const member = memberOf(subject);
   if (!member) {
     // Outside a cached guild there are no roles to check: only "everyone" groups pass.
-    return evaluate(resolveConfig(null), { id: (subject as BaseInteraction).user?.id ?? "0", roleIds: [], isAdmin: false }, group, ctx);
+    return evaluate(rules(resolveConfig(null)), { id: (subject as BaseInteraction).user?.id ?? "0", roleIds: [], isAdmin: false }, group, ctx);
   }
   const settings = await GuildSettingsService.getInstance().getSettings(member.guild.id);
-  const config = resolveConfig(settings);
   return evaluate(
-    config,
+    rules(resolveConfig(settings)),
     { id: member.id, roleIds: member.roles.cache.map((role) => role.id), isAdmin: isServerAdmin(member, settings.adminRoleId) },
     group,
     { aloneWithBot: ctx.aloneWithBot ?? isAloneWithBot(member), isRequester: ctx.isRequester }

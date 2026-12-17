@@ -379,6 +379,10 @@ Feedback: when the music ends (queue finished or stopped) after at least 30 s of
 | [x] | `permissions allow all` | Allow all permissions | Implemented (permissions.ts subcommand) |
 | [x] | `permissions deny all` | Deny all permissions | Implemented (permissions.ts subcommand) |
 | [x] | `permissions reset` | Reset permissions | Implemented (permissions.ts subcommand) |
+| [x] | `dj status` | DJ-only mode on/off, DJ roles, DJs by name, whether you are one | Everyone (dj.ts, shared/djMode.ts) |
+| [x] | `dj mode enabled:` | DJ-only mode: skip, stop, queue edits, volume, seek, loop, shuffle, effects need a DJ | `settings` rule. Same rules as the dashboard's permission editor; admins always pass, requester/alone/vote-skip exemptions as configured |
+| [x] | `dj give` / `dj take` | Make a member a DJ by name (allow list of every DJ control) or stop it | `settings` rule |
+| [x] | `dj role add: remove:` | Add/remove DJ roles; no option lists them | `settings` rule; removing the legacy `settings djrole` role clears it too |
 
 ---
 

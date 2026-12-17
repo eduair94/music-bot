@@ -486,6 +486,8 @@ export const COMMAND_GROUPS: Readonly<Record<string, Group | null>> = Object.fre
   setup: "settings",
   releasefeed: "settings",
   // not gated
+  // DJ-only mode and DJs: status is open, changes follow the "settings" rule (commands/dj.ts).
+  dj: null,
   voteskip: null,
   queue: null,
   nowplaying: null,

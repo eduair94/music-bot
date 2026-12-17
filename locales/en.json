@@ -3851,5 +3851,61 @@
     "song": {
       "label": "Song idea · text only: lyrics and chords, no audio"
     }
+  },
+  "dj": {
+    "description": "DJ-only mode, DJ roles and DJs: who controls the music",
+    "status": {
+      "description": "See whether DJ-only mode is on and who the DJs are"
+    },
+    "mode": {
+      "description": "Turn DJ-only mode on or off for skip, stop, queue edits, volume and effects",
+      "optionEnabled": "On: only DJs control the music. Off: everyone does"
+    },
+    "give": {
+      "description": "Make a member a DJ",
+      "optionMember": "The member who becomes a DJ"
+    },
+    "take": {
+      "description": "Stop a member being a DJ (their DJ roles still count)",
+      "optionMember": "The member who stops being a DJ"
+    },
+    "role": {
+      "description": "Add or remove a DJ role, or list the DJ roles",
+      "optionAdd": "A role whose members become DJs",
+      "optionRemove": "A DJ role to remove"
+    },
+    "state": {
+      "on": "on: only DJs control the music",
+      "off": "off: everyone controls the music",
+      "mixed": "custom: some controls are DJ-only (set on the dashboard)"
+    },
+    "statusTitle": "DJs on this server",
+    "modeLabel": "DJ-only mode",
+    "rolesLabel": "DJ roles",
+    "usersLabel": "DJs",
+    "none": "none",
+    "more": "and {count} more",
+    "adminsAlways": "Server admins always count as DJs.",
+    "alsoAllowed": "Without being a DJ, members can still: {ways}.",
+    "wayRequester": "skip or remove the songs they added",
+    "wayAlone": "control the music when they are alone with Bypass",
+    "wayVote": "vote to skip ({percentage}% of listeners)",
+    "youAreDj": "You can control the music here.",
+    "youAreNotDj": "You are not a DJ here.",
+    "howTo": "Server admins: {mode} turns DJ-only mode on or off, {give} makes someone a DJ.",
+    "modeOn": "DJ-only mode is **on**: skip, stop, queue edits, volume, seek, loop, shuffle and effects need a DJ now. Adding songs stays open.",
+    "modeOff": "DJ-only mode is **off**: everyone can control the music.",
+    "noDjsYet": "Nobody is a DJ yet. Use {give} or {role}; server admins count as DJs meanwhile.",
+    "given": "{user} is now a DJ.",
+    "taken": "{user} is no longer a DJ by name.",
+    "roleAdded": "{role} is now a DJ role.",
+    "roleRemoved": "{role} is no longer a DJ role.",
+    "already": "Nothing to change: that is already the case.",
+    "notDj": "Nothing to change: they are not a DJ.",
+    "full": "This server has reached the most DJs or DJ roles Bypass can keep. Remove one first.",
+    "notBots": "Bots can't be DJs.",
+    "saveFailed": "Couldn't save that change. Please try again in a moment.",
+    "logModeOn": "turned DJ-only mode on",
+    "logModeOff": "turned DJ-only mode off"
   }
 }

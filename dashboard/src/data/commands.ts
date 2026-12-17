@@ -245,6 +245,11 @@ export const commands: Command[] = [
   // Settings (admin)
   { id: "setup", name: "/setup", description: "Quick setup in about a minute: who controls the music, the DJ role, the language and where commands work. Undo for 7 days", usage: "/setup", category: "Settings", isNew: true, adminOnly: true },
   { id: "language", name: "/language", description: "Pick the server language, or let each member use their own", usage: "/language <language|auto>", category: "Settings", isNew: true, adminOnly: true },
+  { id: "djStatus", name: "/dj status", description: "See whether DJ-only mode is on, who the DJs are and whether you are one", usage: "/dj status", category: "Settings", isNew: true },
+  { id: "djMode", name: "/dj mode", description: "DJ-only mode: only DJs skip, stop, edit the queue, or change volume and effects. Server admins always count as DJs", usage: "/dj mode <enabled>", category: "Settings", isNew: true, adminOnly: true },
+  { id: "djGive", name: "/dj give", description: "Make a member a DJ", usage: "/dj give <member>", category: "Settings", isNew: true, adminOnly: true },
+  { id: "djTake", name: "/dj take", description: "Stop a member being a DJ", usage: "/dj take <member>", category: "Settings", isNew: true, adminOnly: true },
+  { id: "djRole", name: "/dj role", description: "Add or remove DJ roles, or list them", usage: "/dj role [add] [remove]", category: "Settings", isNew: true, adminOnly: true },
   { id: "settingsView", name: "/settings view", description: "Show the current server settings", usage: "/settings view", category: "Settings", adminOnly: true },
   { id: "settingsDjrole", name: "/settings djrole", description: "Pick the DJ role allowed to control music", usage: "/settings djrole", category: "Settings", adminOnly: true },
   { id: "settingsAdminrole", name: "/settings adminrole", description: "Pick the role allowed to change settings", usage: "/settings adminrole", category: "Settings", adminOnly: true },

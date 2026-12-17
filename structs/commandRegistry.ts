@@ -71,6 +71,7 @@ const CATEGORY_BY_NAME: Record<string, CommandCategory> = {
   ping: "info",
   user: "info",
   settings: "settings",
+  dj: "settings",
   language: "settings",
   say: "other",
   sayconfig: "settings",
