@@ -47,6 +47,15 @@ describe("validateSettingsPatch", () => {
     }
   });
 
+  it("takes crossfade from 0 to 12 seconds and a pinned player channel or none", () => {
+    expect(validateSettingsPatch({ crossfadeSeconds: 6, playerChannelId: ID }, stored, { strict: true }).updates).toEqual({
+      crossfadeSeconds: 6,
+      playerChannelId: ID,
+    });
+    const r = validateSettingsPatch({ crossfadeSeconds: 13, playerChannelId: "general" }, stored, { strict: true });
+    expect(Object.keys(r.errors).sort()).toEqual(["crossfadeSeconds", "playerChannelId"]);
+  });
+
   it("rejects unknown fields in strict mode", () => {
     expect(validateSettingsPatch({ bogus: 1 }, stored, { strict: true }).errors.bogus).toBe("Unknown setting");
   });

@@ -22,7 +22,7 @@
   "intro": {
     "playback": "Limits every bot in this server follows. Default volume applies when a bot starts its next queue.",
     "voice": "When Bypass leaves a voice channel, and whether it stays around the clock.",
-    "channels": "Where members can use Bypass, and where it keeps its log.",
+    "channels": "Where members can use Bypass, where its player sits and where it keeps its log.",
     "stages": "Each bot is a stage with its own colour across the dashboard. Give a bot a home channel and it takes the music there; without one, the first free bot answers. A bot can also be kept to a list of channels.",
     "look": "The language Bypass replies in, the colour of its messages and its feature tips.",
     "commands": "Turn whole features off for everyone, or turn off single commands members can’t use.",
@@ -102,7 +102,8 @@
     "maxBelowDefault": "Max volume can’t be below the default volume ({volume}%). Raise it, or lower the default.",
     "leaveTimeout": "Wait 30 seconds to 1 hour.",
     "stay247Channel": "Pick the voice channel Bypass stays in.",
-    "embedColor": "Use a hex colour like #e8402a."
+    "embedColor": "Use a hex colour like #e8402a.",
+    "crossfade": "Pick 0 to 12 seconds (0 turns it off)."
   },
   "playback": {
     "defaultVolume": {
@@ -135,6 +136,11 @@
       "label": "Vote to skip",
       "hint": "Share of the listeners in the channel who must vote before a song is skipped.",
       "control": "Votes needed to skip"
+    },
+    "crossfade": {
+      "label": "Crossfade",
+      "hint": "Seconds each song fades in and out, so songs blend instead of cutting. 0 turns it off.",
+      "suffix": "sec"
     }
   },
   "voice": {
@@ -181,7 +187,12 @@
       "auto": "Automatic: #bot-commands if it exists",
       "off": "Off: don’t log"
     },
-    "deletedChannel": "Deleted channel"
+    "deletedChannel": "Deleted channel",
+    "player": {
+      "label": "Player channel",
+      "hint": "Pin the player with its buttons to one channel; Bypass edits it for every song.",
+      "auto": "Follow the music: where it was started"
+    }
   },
   "stages": {
     "status": {

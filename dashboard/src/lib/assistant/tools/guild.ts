@@ -348,6 +348,8 @@ export const SETTING_LABELS: Readonly<Record<string, string>> = Object.freeze({
   autoLeaveTimeout: "Wait before leaving (seconds)",
   preventDuplicates: "Block duplicates",
   voteSkipPercentage: "Votes needed to skip (%)",
+  crossfadeSeconds: "Crossfade (seconds)",
+  playerChannelId: "Pinned player channel",
   autoplay: "Autoplay",
   blacklistedUsers: "Blocked members",
   blacklistedSongs: "Blocked songs",
@@ -381,6 +383,8 @@ const SETTING_KINDS: Readonly<Record<string, SettingKind>> = Object.freeze({
   autoLeaveTimeout: "number",
   preventDuplicates: "flag",
   voteSkipPercentage: "number",
+  crossfadeSeconds: "number",
+  playerChannelId: "id",
   autoplay: "flag",
   blacklistedUsers: "ids",
   blacklistedSongs: "texts",
@@ -567,9 +571,9 @@ export const updateSettingsTool: AssistantTool<SettingsInput> = {
   description:
     "Change server settings. Shows the visitor a Confirm card with each change; nothing changes until they press Confirm. Needs the server-settings permission. " +
     "Fields: maxVolume (1-100), defaultVolume (0-100, at most maxVolume), maxQueueSize (1-" + MAX_QUEUE_SIZE_SETTING + "), maxSongDuration (seconds, 0 = no limit), " +
-    "voteSkipPercentage (1-100), autoLeaveTimeout (30-3600 seconds), autoLeaveEmpty, announceNowPlaying, tips (the Did-you-know clip tips), preventDuplicates, autoplay (true/false), " +
+    "voteSkipPercentage (1-100), crossfadeSeconds (0-12, 0 = off), autoLeaveTimeout (30-3600 seconds), autoLeaveEmpty, announceNowPlaying, tips (the Did-you-know clip tips), preventDuplicates, autoplay (true/false), " +
     'language ("auto" or a code like "en", "es", "pt_br"), embedColor ("#RRGGBB"), djRoleId and adminRoleId (role id or null), ' +
-    'logChannelId (channel id, "disabled" or null), allowedVoiceChannels, allowedTextChannels and blacklistedUsers (lists of ids), ' +
+    'logChannelId (channel id, "disabled" or null), playerChannelId (text channel id the player panel is pinned to, or null), allowedVoiceChannels, allowedTextChannels and blacklistedUsers (lists of ids), ' +
     "blacklistedSongs, blacklistedAuthors, blacklistedTitles (lists of text), disabledCommands (command names) and disabledModules (feature modules turned off for everyone: " + FEATURE_MODULES.join(", ") + "). " +
     "A list replaces the stored list, so read get_settings first and send the whole new list.",
   inputSchema: {

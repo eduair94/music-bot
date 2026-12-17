@@ -85,6 +85,8 @@ export const SETTINGS_FIELDS: Readonly<Record<string, Validator>> = Object.freez
   autoLeaveTimeout: int(30, 3600),
   preventDuplicates: bool,
   voteSkipPercentage: int(1, 100),
+  crossfadeSeconds: int(0, 12),
+  playerChannelId: nullableId,
   autoplay: bool,
   blacklistedUsers: idList(500),
   blacklistedSongs: textList(500, 200),

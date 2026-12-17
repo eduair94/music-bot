@@ -21,10 +21,10 @@ export interface SectionDef {
 export const SECTIONS: SectionDef[] = [
   {
     id: "playback",
-    keys: ["defaultVolume", "maxVolume", "maxQueueSize", "maxSongDuration", "preventDuplicates", "autoplay", "voteSkipPercentage"],
+    keys: ["defaultVolume", "maxVolume", "maxQueueSize", "maxSongDuration", "preventDuplicates", "autoplay", "voteSkipPercentage", "crossfadeSeconds"],
   },
   { id: "voice", keys: ["autoLeaveEmpty", "autoLeaveTimeout"] },
-  { id: "channels", keys: ["allowedTextChannels", "allowedVoiceChannels", "logChannelId"] },
+  { id: "channels", keys: ["allowedTextChannels", "allowedVoiceChannels", "logChannelId", "playerChannelId"] },
   { id: "stages", keys: [] },
   { id: "look", keys: ["language", "embedColor", "tips"] },
   { id: "commands", keys: ["disabledModules", "disabledCommands"] },
@@ -211,6 +211,7 @@ export function comparable(key: string, v: unknown): unknown {
     case "embedColor":
       return typeof v === "string" ? v.toLowerCase() : v;
     case "logChannelId":
+    case "playerChannelId":
       return v || null;
     case "allowedTextChannels":
     case "allowedVoiceChannels":
@@ -237,6 +238,7 @@ export type ValidationKey =
   | "maxVolume"
   | "queueSize"
   | "voteSkip"
+  | "crossfade"
   | "minutesNumber"
   | "minutesNegative"
   | "maxBelowDefault"
@@ -262,6 +264,10 @@ export function validate(id: SectionId, get: (k: string) => unknown): Record<str
     intIn("maxVolume", 0, 100, "maxVolume");
     intIn("maxQueueSize", 1, MAX_QUEUE_SIZE_SETTING, "queueSize");
     intIn("voteSkipPercentage", 1, 100, "voteSkip");
+    // Unset on servers from before crossfade existed: that is 0 (off), not a missing number.
+    const fade = num(get("crossfadeSeconds") ?? 0, NaN);
+    if (!Number.isFinite(fade)) e.crossfadeSeconds = { key: "number" };
+    else if (!Number.isInteger(fade) || fade < 0 || fade > 12) e.crossfadeSeconds = { key: "crossfade" };
     const minutes = num(get("maxSongDuration"), NaN) / 60;
     if (!Number.isFinite(minutes)) e.maxSongDuration = { key: "minutesNumber" };
     else if (minutes < 0) e.maxSongDuration = { key: "minutesNegative" };
@@ -288,7 +294,7 @@ export function outgoing(key: string, draft: unknown, saved: unknown): unknown {
     return { ...stay247Of(saved), enabled: s.enabled, voiceChannelId: s.voiceChannelId };
   }
   if (key === "language") return normLanguage(draft);
-  if (key === "logChannelId") return draft || null;
+  if (key === "logChannelId" || key === "playerChannelId") return draft || null;
   if (key === "maxSongDuration") return Math.round(num(draft) / 60) * 60;
   return draft;
 }

@@ -36,6 +36,10 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     // Behavior Settings
     announceNowPlaying: { type: Boolean, default: true },
     tips: { type: Boolean, default: true },
+    // Pinned player panel channel (bot: services/playerPanel.ts); null = where the music was started.
+    playerChannelId: { type: String, default: null },
+    // Seconds each song fades in and out (bot: services/crossfade); 0 = off.
+    crossfadeSeconds: { type: Number, default: 0, min: 0, max: 12 },
     autoLeaveEmpty: { type: Boolean, default: true },
     autoLeaveTimeout: { type: Number, default: 300, min: 30, max: 3600 },
     preventDuplicates: { type: Boolean, default: false },

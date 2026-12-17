@@ -187,7 +187,7 @@ describe("labels live in the settings catalog", () => {
   it("words every inline problem validate() reports", () => {
     const bad = (values: Record<string, unknown>) => (k: string) => values[k];
     const cases: [SectionId, Record<string, unknown>][] = [
-      ["playback", { defaultVolume: 120, maxVolume: 150, maxQueueSize: 0, voteSkipPercentage: 0, maxSongDuration: -60 }],
+      ["playback", { defaultVolume: 120, maxVolume: 150, maxQueueSize: 0, voteSkipPercentage: 0, maxSongDuration: -60, crossfadeSeconds: 13 }],
       ["playback", { defaultVolume: 80, maxVolume: 50, maxQueueSize: "x", voteSkipPercentage: 50, maxSongDuration: "x" }],
       ["voice", { autoLeaveTimeout: 5, stay247: { enabled: true, voiceChannelId: null } }],
       ["look", { embedColor: "red" }],
@@ -204,6 +204,13 @@ describe("labels live in the settings catalog", () => {
       key: "maxBelowDefault",
       values: { volume: 80 },
     });
+  });
+
+  it("reads unset crossfade as off, not as a missing number", () => {
+    const get = (values: Record<string, unknown>) => (k: string) => values[k];
+    const base = { defaultVolume: 80, maxVolume: 100, maxQueueSize: 10, voteSkipPercentage: 50, maxSongDuration: 0 };
+    expect(validate("playback", get(base)).crossfadeSeconds).toBeUndefined();
+    expect(validate("playback", get({ ...base, crossfadeSeconds: Number.NaN })).crossfadeSeconds).toEqual({ key: "number" });
   });
 
   it("names waits by duration key", () => {

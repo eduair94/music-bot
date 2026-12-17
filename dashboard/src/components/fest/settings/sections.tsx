@@ -170,6 +170,18 @@ export function PlaybackFields({ get, set, errors, readOnly, recommended }: Sect
           error={errors.voteSkipPercentage}
         />
       </FieldRow>
+      <FieldRow label={t("crossfade.label")} htmlFor="crossfadeSeconds" hint={t("crossfade.hint")}>
+        <NumberField
+          id="crossfadeSeconds"
+          value={num(get("crossfadeSeconds") ?? 0, Number.NaN)}
+          min={0}
+          max={12}
+          suffix={t("crossfade.suffix")}
+          onChange={(v) => set("crossfadeSeconds", v)}
+          disabled={readOnly}
+          error={errors.crossfadeSeconds}
+        />
+      </FieldRow>
     </>
   );
 }
@@ -246,6 +258,7 @@ export function VoiceFields({ get, set, errors, readOnly, recommended, meta }: S
 export function ChannelFields({ get, set, readOnly, meta }: SectionProps & { meta: GuildMeta | null }) {
   const t = useTranslations("settings.channels");
   const log = (get("logChannelId") as string | null) ?? "";
+  const player = (get("playerChannelId") as string | null) ?? "";
   const text = textOptions(meta);
   return (
     <>
@@ -299,6 +312,17 @@ export function ChannelFields({ get, set, readOnly, meta }: SectionProps & { met
             </option>
           ))}
           {log && log !== "disabled" && !text.some((c) => c.id === log) ? <option value={log}>{t("deletedChannel")}</option> : null}
+        </Select>
+      </FieldRow>
+      <FieldRow label={t("player.label")} htmlFor="playerChannelId" hint={t("player.hint")}>
+        <Select id="playerChannelId" value={player} disabled={readOnly} onChange={(e) => set("playerChannelId", e.target.value || null)}>
+          <option value="">{t("player.auto")}</option>
+          {text.map((c) => (
+            <option key={c.id} value={c.id}>
+              #{c.name}
+            </option>
+          ))}
+          {player && !text.some((c) => c.id === player) ? <option value={player}>{t("deletedChannel")}</option> : null}
         </Select>
       </FieldRow>
     </>
