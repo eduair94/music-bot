@@ -1,5 +1,6 @@
 import { isSnowflake } from "../../../shared/permissions";
 import { MAX_QUEUE_SIZE_SETTING } from "../../../shared/queueLimits";
+import { FEATURE_MODULES, isFeatureModule } from "../../../shared/featureModules";
 
 /**
  * Validation for settings writes from the dashboard (PATCH /settings and the
@@ -53,6 +54,12 @@ const commandList: Validator = (v) => {
   return ok(Array.from(new Set(v)));
 };
 
+const moduleList: Validator = (v) => {
+  if (!Array.isArray(v)) return bad("Expected a list of module names");
+  if (!v.every(isFeatureModule)) return bad(`Every entry must be one of ${FEATURE_MODULES.join(", ")}`);
+  return ok(Array.from(new Set(v)));
+};
+
 /** The bot stores "disabled" to turn the action log off; null = automatic. */
 const logChannel: Validator = (v) => (v === null || v === "disabled" || isSnowflake(v) ? ok(v) : bad('Expected a channel id, "disabled" or null'));
 
@@ -84,6 +91,7 @@ export const SETTINGS_FIELDS: Readonly<Record<string, Validator>> = Object.freez
   blacklistedAuthors: textList(500, 200),
   blacklistedTitles: textList(500, 200),
   disabledCommands: commandList,
+  disabledModules: moduleList,
   language,
   embedColor: hexColor
 });

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { MODULES } from "../../modules/registry";
 import { moduleIntents, toggleableModules } from "../../structs/moduleLoader";
 import en from "../../locales/en.json";
+import { FEATURE_MODULES } from "../../shared/featureModules";
 
 /** Need Discord's review for a verified bot such as the primary. */
 const PRIVILEGED = [GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildPresences, GatewayIntentBits.MessageContent];
@@ -26,18 +27,18 @@ describe("feature module registry", () => {
     }
   });
 
-  // Loading a module imports discord.js, mongoose and the services it uses for
-  // the first time in this file: ~14 s cold on a busy dev machine (measured
-  // 2026-12-17 with only the community module), well past the 5 s default.
-  // Same reason and budget as commandLanguage.test.ts, which imports every command.
-  // Imports every module's whole graph (services, models, settings, i18n):
-  // five server-tool modules took ~8 s cold on the dev PC (2026-12-17), past
-  // vitest's 5 s default.
+  it("lists the same toggleable modules as shared/featureModules (what the dashboard offers)", () => {
+    expect([...toggleableModules()]).toEqual([...FEATURE_MODULES]);
+  });
+
+  // Imports every module's whole graph (discord.js, mongoose, services, models,
+  // i18n) for the first time in this file: ~14 s cold on a busy dev machine
+  // (2026-12-17), well past vitest's 5 s default. Same reason and budget as
+  // commandLanguage.test.ts, which imports every command.
   it("loads every module with commands that carry a name", async () => {
     for (const manifest of MODULES) {
       const { default: definition } = await manifest.load();
       for (const command of definition.commands) expect(command.data.name).toBeTruthy();
     }
-    // Loading a module cold-loads discord.js and mongoose (9 s and 5 s measured on a loaded machine, ~14 s cold).
   }, 180_000);
 });

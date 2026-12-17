@@ -36,6 +36,17 @@ describe("validateSettingsPatch", () => {
     expect(lenient.ignored).toEqual(expect.arrayContaining(["totalSongsPlayed", "_id", "guildId"]));
   });
 
+  it("accepts only known feature modules, once each", () => {
+    expect(validateSettingsPatch({ disabledModules: ["moderation", "moderation", "tickets"] }, stored, { strict: true }).updates).toEqual({
+      disabledModules: ["moderation", "tickets"],
+    });
+    for (const disabledModules of [["music"], "moderation", [1]]) {
+      const r = validateSettingsPatch({ disabledModules }, stored, { strict: true });
+      expect(r.ok).toBe(false);
+      expect(r.errors.disabledModules).toBeDefined();
+    }
+  });
+
   it("rejects unknown fields in strict mode", () => {
     expect(validateSettingsPatch({ bogus: 1 }, stored, { strict: true }).errors.bogus).toBe("Unknown setting");
   });

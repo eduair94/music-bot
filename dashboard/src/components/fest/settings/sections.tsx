@@ -14,6 +14,7 @@ import { FieldRow, Select, Switch, TextInput, cx } from "../ui";
 import { ChannelOptions, ChannelSet, ChipList, FieldError, ListAdder, NumberField, PercentField } from "./controls";
 import type { ChannelOption } from "./controls";
 import type { StageChannelScope } from "./stageChannels";
+import { FEATURE_MODULES } from "../../../../../shared/featureModules";
 import { MAX_QUEUE_SIZE_SETTING } from "../../../../../shared/queueLimits";
 import { fmtSeconds, LANGUAGES, LEAVE_PRESETS, list, normLanguage, num, stageColourKey, stay247Of, type Doc } from "./model";
 
@@ -627,10 +628,35 @@ export function LookFields({ get, set, errors, readOnly, recommended }: SectionP
 
 // ── Commands ────────────────────────────────────────────────────────────────
 
-export function CommandFields({ get, set, readOnly }: SectionProps) {
+/** One switch per feature module; a module that is off answers no one, managers included. */
+function ModuleSwitches({ get, set, readOnly }: SectionProps) {
+  const t = useTranslations("settings.modules");
+  const off = list(get("disabledModules"));
+  const toggle = (id: string, on: boolean) =>
+    set(
+      "disabledModules",
+      on ? off.filter((x) => x !== id) : [...off, id],
+    );
+  return (
+    <>
+      {FEATURE_MODULES.map((id) => (
+        <FieldRow key={id} label={t(`${id}.name`)} hint={t(`${id}.description`)}>
+          <div className="flex sm:justify-end">
+            <Switch label={t(`${id}.name`)} checked={!off.includes(id)} onChange={(on) => toggle(id, on)} disabled={readOnly} />
+          </div>
+        </FieldRow>
+      ))}
+    </>
+  );
+}
+
+export function CommandFields(props: SectionProps) {
+  const { get, set, readOnly } = props;
   const t = useTranslations("settings.commands");
   const items = list(get("disabledCommands"));
   return (
+    <>
+    <ModuleSwitches {...props} />
     <FieldRow label={t("label")} htmlFor="disabledCommands" hint={t("hint")}>
       <ListAdder
         id="disabledCommands"
@@ -661,6 +687,7 @@ export function CommandFields({ get, set, readOnly }: SectionProps) {
         />
       </div>
     </FieldRow>
+    </>
   );
 }
 

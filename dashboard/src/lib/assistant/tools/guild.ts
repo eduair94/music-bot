@@ -20,6 +20,7 @@
  */
 
 import type { LivePlaybackState } from "../../../../../shared/fleet";
+import { FEATURE_MODULES } from "../../../../../shared/featureModules";
 import { MAX_QUEUE_SIZE_SETTING } from "../../../../../shared/queueLimits";
 import {
   describeDenial,
@@ -353,6 +354,7 @@ export const SETTING_LABELS: Readonly<Record<string, string>> = Object.freeze({
   blacklistedAuthors: "Blocked artists",
   blacklistedTitles: "Blocked title words",
   disabledCommands: "Turned-off commands",
+  disabledModules: "Turned-off modules",
   language: "Language",
   embedColor: "Message colour",
   permissionConfig: "Permission rules",
@@ -385,6 +387,7 @@ const SETTING_KINDS: Readonly<Record<string, SettingKind>> = Object.freeze({
   blacklistedAuthors: "texts",
   blacklistedTitles: "texts",
   disabledCommands: "texts",
+  disabledModules: "texts",
   language: "text",
   embedColor: "text",
 });
@@ -567,7 +570,7 @@ export const updateSettingsTool: AssistantTool<SettingsInput> = {
     "voteSkipPercentage (1-100), autoLeaveTimeout (30-3600 seconds), autoLeaveEmpty, announceNowPlaying, tips (the Did-you-know clip tips), preventDuplicates, autoplay (true/false), " +
     'language ("auto" or a code like "en", "es", "pt_br"), embedColor ("#RRGGBB"), djRoleId and adminRoleId (role id or null), ' +
     'logChannelId (channel id, "disabled" or null), allowedVoiceChannels, allowedTextChannels and blacklistedUsers (lists of ids), ' +
-    "blacklistedSongs, blacklistedAuthors, blacklistedTitles (lists of text) and disabledCommands (command names). " +
+    "blacklistedSongs, blacklistedAuthors, blacklistedTitles (lists of text), disabledCommands (command names) and disabledModules (feature modules turned off for everyone: " + FEATURE_MODULES.join(", ") + "). " +
     "A list replaces the stored list, so read get_settings first and send the whole new list.",
   inputSchema: {
     type: "object",

@@ -81,6 +81,8 @@ const guildSettingsSchema = new Schema<IGuildSettings>(
     blacklistedAuthors: { type: [String], default: [] },
     blacklistedTitles: { type: [String], default: [] },
     disabledCommands: { type: [String], default: [] },
+    // Feature modules off for everyone here (shared/featureModules.ts).
+    disabledModules: { type: [String], default: [] },
     permissions: { type: Object, default: {} },
     // Rule per action group (shared/permissions.ts); null = derived from djRoleId.
     permissionConfig: { type: Schema.Types.Mixed, default: null },

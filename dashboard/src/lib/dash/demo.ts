@@ -189,6 +189,7 @@ export function demoSettings(): Record<string, unknown> {
     adminRoleId: null,
     stay247: { enabled: false },
     disabledCommands: ["say"],
+    disabledModules: ["moderation"],
     blacklistedUsers: [],
   };
 }

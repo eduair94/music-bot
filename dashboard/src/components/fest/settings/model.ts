@@ -27,7 +27,7 @@ export const SECTIONS: SectionDef[] = [
   { id: "channels", keys: ["allowedTextChannels", "allowedVoiceChannels", "logChannelId"] },
   { id: "stages", keys: [] },
   { id: "look", keys: ["language", "embedColor", "tips"] },
-  { id: "commands", keys: ["disabledCommands"] },
+  { id: "commands", keys: ["disabledModules", "disabledCommands"] },
   { id: "safety", keys: ["blacklistedUsers"] },
 ];
 
@@ -215,6 +215,7 @@ export function comparable(key: string, v: unknown): unknown {
     case "allowedTextChannels":
     case "allowedVoiceChannels":
     case "disabledCommands":
+    case "disabledModules":
     case "blacklistedUsers":
       return [...list(v)].sort();
     default:

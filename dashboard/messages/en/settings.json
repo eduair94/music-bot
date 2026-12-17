@@ -16,7 +16,7 @@
     "channels": "Channels",
     "stages": "Stages",
     "look": "Language & look",
-    "commands": "Commands",
+    "commands": "Modules & commands",
     "safety": "Safety"
   },
   "intro": {
@@ -25,7 +25,7 @@
     "channels": "Where members can use Bypass, and where it keeps its log.",
     "stages": "Each bot is a stage with its own colour across the dashboard. Give a bot a home channel and it takes the music there; without one, the first free bot answers. A bot can also be kept to a list of channels.",
     "look": "The language Bypass replies in, the colour of its messages and its feature tips.",
-    "commands": "Turn off commands you don’t want members to use.",
+    "commands": "Turn whole features off for everyone, or turn off single commands members can’t use.",
     "safety": "Members who can’t use Bypass here."
   },
   "save": {
@@ -282,6 +282,40 @@
     "button": "Turn off",
     "invalid": "Type a command name like /lyrics, without spaces.",
     "empty": "Every command is on"
+  },
+  "modules": {
+    "community": {
+      "name": "Community",
+      "description": "Server ranks, leaderboards, server stats and music taste match."
+    },
+    "moderation": {
+      "name": "Moderation",
+      "description": "Ban, kick, timeout and warn with numbered cases, a mod log, warning escalation and raid lockdown."
+    },
+    "tickets": {
+      "name": "Tickets",
+      "description": "Members open private tickets from a panel; staff claim, close and reopen them, with a log of who did what."
+    },
+    "giveaways": {
+      "name": "Giveaways",
+      "description": "Run giveaways members enter with a button; winners are drawn fairly when they end."
+    },
+    "starboard": {
+      "name": "Starboard",
+      "description": "Repost the server's best messages, chosen by members with a star reaction."
+    },
+    "invites": {
+      "name": "Invites",
+      "description": "Count how many times each member's invite links were used, with a server ranking."
+    },
+    "rooms": {
+      "name": "Temporary rooms",
+      "description": "Join to create: members get their own voice room, deleted when it empties."
+    },
+    "characters": {
+      "name": "AI characters",
+      "description": "Talk to AI characters with /talk, make your own with /character, create images and song ideas with /imagine."
+    }
   },
   "safety": {
     "label": "Blocked members",
