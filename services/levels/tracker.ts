@@ -2,6 +2,7 @@ import type { GuildQueue, Track } from "discord-player";
 import type { Client, VoiceBasedChannel } from "discord.js";
 import { getRedis } from "../../shared/services/redis";
 import { minuteBucket, msUntilNextSample, USAGE_SAMPLE_MS, utcDay } from "../../shared/usage";
+import { emitActivity } from "../../structs/activityEvents";
 import { DatabaseService } from "../database";
 import { isAutoplayTrack } from "../autoplay";
 import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
@@ -126,6 +127,8 @@ export class LevelTracker {
         const ups: LevelUp[] = [];
         for (const member of members) {
           if (!claimed.has(member.id)) continue;
+          // Once per person and minute fleet-wide: modules (economy quests) count it.
+          emitActivity("listenMinute", { userId: member.id, guildId: queue.guild.id });
           const newSong = fresh.has(member.id);
           const award = await writeProfile({
             userId: member.id,
@@ -157,6 +160,7 @@ export class LevelTracker {
       const key = trackKey(track) ?? "";
       if (this.lastStart.get(queue.guild.id) === key) return;
       this.lastStart.set(queue.guild.id, key);
+      emitActivity("songRequested", { userId: requester.id, guildId: queue.guild.id });
       const day = utcDay(Date.now());
       const award = await writeProfile({
         userId: requester.id,
