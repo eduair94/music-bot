@@ -238,6 +238,10 @@
       "sources": {
         "label": "Music sources, as listed"
       },
+      "beyondMusic": {
+        "label": "Beyond music, as listed",
+        "hint": "Other features the same bot lists, such as moderation, tickets or games."
+      },
       "servers": {
         "label": "Servers",
         "hint": "Discord App Directory figure on the check date. Bypass: our live count."
@@ -251,16 +255,19 @@
           "web": "Dashboard with a live player and queue for each bot, visual permissions and every setting",
           "audio": "128 kbps; up to 256 kbps with Premium, a vote or a support-server boost",
           "alwaysOn": "With Founder or a support-server boost, or for 12 hours after a vote",
-          "sources": "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, audio files",
+          "sources": "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, internet radio, podcasts, audio files and direct links",
+          "beyondMusic": "Optional modules: moderation, economy, server ranks, tickets, giveaways, starboard, invite counts, temporary voice rooms, AI characters and music games in a Discord Activity",
           "servers": "About 25 (live count on the status page)"
         },
-        "fit": "Servers that play music in more than one voice channel and want to run it from a browser: {count, plural, one {# free bot} other {# free bots}}, a live player and queue for each one in the dashboard, and permissions you can see and change without commands. Premium, a vote or a support-server boost raises audio from 128 kbps to up to 256 kbps.",
+        "fit": "Servers that play music in more than one voice channel and want to run it from a browser: {count, plural, one {# free bot} other {# free bots}}, a live player and queue for each one in the dashboard, and permissions you can see and change without commands. Premium, a vote or a support-server boost raises audio from 128 kbps to up to 256 kbps. Moderation, an economy, tickets, giveaways and more come in the same bot, and each can be turned off.",
         "notes": {
           "freeBots": "{count, plural, one {# bot} other {# bots}} per server for free: Bypass plus Bypass 2, 3 and 4. Each one plays in its own voice channel with its own queue.",
           "dashboard": "The web dashboard has a live player and queue for every bot in the server, a permission editor that shows who can do what, and every server setting.",
           "audio": "Audio goes out at 128 kbps. Premium (the Founder tier, USD {price} a month, {spots} spots), a vote or a support-server boost raises it to up to 256 kbps.",
+          "sources": "It plays YouTube, SoundCloud, Bandcamp, Vimeo, Twitch (live channels, videos and clips) and Mixcloud links; Spotify, Apple Music, Deezer and Tidal links, matched on YouTube Music; internet radio with /station, podcasts with /podcast, and direct links to audio files, Icecast or SHOUTcast streams and M3U or PLS radios.",
+          "modules": "Beyond music, optional modules add moderation with numbered cases and a mod log, an economy whose coins have no cash value, server ranks and leaderboards, tickets, giveaways, a starboard, invite counts, temporary voice rooms, AI characters and music games in a Discord Activity. Admins turn each one off with /settings modules or on the dashboard.",
           "languages": "The bot speaks {languages, plural, one {# language} other {# languages}}.",
-          "small": "Bypass is new and small: about 25 servers in November 2026. Its code is public on GitHub under the MIT license."
+          "small": "Bypass is new and small: about 25 servers in November 2026, and its feature modules arrived in December 2026. Its code is public on GitHub under the MIT license."
         }
       },
       "jockie-music": {
@@ -270,50 +277,54 @@
           "web": "Web dashboard with listening statistics",
           "alwaysOn": "Needs 5 boosts on the server",
           "sources": "Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, 20,000+ radio stations, direct audio links",
-          "servers": "10.4 million"
+          "beyondMusic": "Guess the song, a music game",
+          "servers": "10.5 million"
         },
-        "fit": "The largest bot in this table, in about 10.4 million servers on Discord’s App Directory, with the longest source list: Tidal, Bandcamp, Twitch and over 20,000 radio stations among them.",
+        "fit": "The largest bot in this table, in about 10.5 million servers on Discord’s App Directory, with a long source list: Tidal, Bandcamp, Twitch and over 20,000 radio stations among them.",
         "notes": {
           "fourBots": "Four free bots act as one: they answer the same prefix, and when one is in use the next one joins.",
           "boosts": "Premium works through Patreon boosts. The USD 5 a month tier gives 5 boosts; on a server, 2 boosts unlock audio filters and 5 unlock 24/7 for all four bots plus one premium bot.",
           "sources": "Its FAQ lists Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, direct audio links and over 20,000 radio stations.",
           "permissions": "Permissions such as a DJ role are set with its permission commands.",
+          "game": "Its FAQ describes guess the song: 30 seconds of a song, points for the title, the artist and the collaborators, 20 rounds a game.",
           "dashboard": "The site links a dashboard; the Patreon tiers describe listening statistics on it.",
-          "servers": "Discord’s App Directory lists it in 10.4 million servers."
+          "servers": "Discord’s App Directory lists it in 10.5 million servers."
         }
       },
       "uzox": {
         "cells": {
           "freeBots": "4 (Pro bots with server plans)",
-          "paidFrom": "USD 3.99/month (Pro User)",
+          "paidFrom": "USD 3.99/month (Pro)",
           "web": "Web dashboard",
-          "alwaysOn": "Needs a server plan",
+          "alwaysOn": "Needs a server plan; free for a new server’s first 24 hours",
           "sources": "Spotify, Apple Music, Deezer, Tidal, YouTube",
-          "servers": "546,000"
+          "beyondMusic": "A song quiz; text-to-speech with Pro",
+          "servers": "548,000"
         },
-        "fit": "Also four free bots, plus free radio stations and a song quiz, in about 546,000 servers.",
+        "fit": "Also four free bots, plus free radio stations and a song quiz, in about 548,000 servers.",
         "notes": {
           "fourBots": "Four free bots (uzox and three more), each in its own voice channel. Server plans add 3 to 6 Pro bots.",
           "free": "Free: playing music, the queue (up to 300 tracks), autoplay, radio stations, the song quiz and saved queues.",
-          "pro": "Pro User, from USD 3.99 a month, adds audio filters, a 14-band EQ, lyrics and text-to-speech. Server plans add 24/7 and Pro bots, and lift the 300-track queue limit.",
+          "pro": "Pro starts at USD 3.99 a month. Pro User adds audio filters, a 14-band EQ, lyrics and text-to-speech. Server plans add 24/7 and Pro bots, and lift the 300-track queue limit.",
           "plans": "Its FAQ says plans are managed and cancelled from the web dashboard.",
-          "servers": "Discord’s App Directory lists it in 546,000 servers."
+          "servers": "Discord’s App Directory lists it in 548,000 servers."
         }
       },
       "green-bot": {
         "cells": {
-          "paidFrom": "USD 2/month (Pro); USD 3.50/month per server",
-          "web": "Web dashboard, web player and Discord Activity, all free",
-          "audio": "Pro lists “better audio quality”; no bitrate given",
-          "alwaysOn": "Needs Pro Server or a Custom Bot",
-          "servers": "1.46 million"
+          "paidFrom": "USD 2.99/month (Premium); USD 4.99/month per server",
+          "web": "Web dashboard; web player and Discord Activity on the free plan",
+          "audio": "Premium lists 320 kbps",
+          "alwaysOn": "Needs Premium Server or a Custom Bot",
+          "beyondMusic": "Welcome messages, levels, music games in the call, tickets, giveaways, temporary voice rooms, live alerts, role menus, custom commands, logs, quests, server stats and AI images or songs with /imagine",
+          "servers": "1.48 million"
         },
-        "fit": "A free web player and Discord Activity for everyone, levels, tickets and giveaways in the same bot, and the lowest paid plan in this table.",
+        "fit": "A free web player and Discord Activity for everyone, many server tools in the same bot (levels, tickets, giveaways, live alerts and more), and the lowest paid plan in this table.",
         "notes": {
-          "allInOne": "An all-in-one bot: music plus levels, tickets, giveaways and welcome messages, set up from a web dashboard.",
-          "webPlayer": "The web player and the Discord Activity are the same player, free, with synced lyrics; everyone in the voice channel sees changes at once.",
-          "plans": "Pro (USD 2 a month) adds audio filters and lists better audio quality; Pro Server (USD 3.50 a month) adds 24/7 for the whole server; a Custom Bot with your own name and picture is USD 7.50 a month.",
-          "servers": "Discord’s App Directory lists it in 1.46 million servers."
+          "allInOne": "It calls itself an all-in-one bot: music plus welcome messages, levels, games, tickets, giveaways, temporary voice rooms, live alerts for YouTube, Twitch, Kick and Reddit, role menus, custom commands, logs and more.",
+          "webPlayer": "The web player and the Discord Activity are the same player, with lyrics that follow the song line by line.",
+          "plans": "Premium (USD 2.99 a month) adds the Beat AI DJ, audio filters and 320 kbps audio; Premium Server (USD 4.99 a month) adds 24/7 and AI characters for one server; a Custom Bot with your own name and picture is USD 7.50 a month.",
+          "servers": "Discord’s App Directory lists it in 1.48 million servers."
         }
       }
     },
@@ -688,7 +699,7 @@
   "compare": {
     "meta": {
       "title": "Discord music bots compared",
-      "description": "Bypass, Jockie Music, Uzox and Green-bot side by side: free bots per server, prices, web dashboards and audio, every claim linked to its source."
+      "description": "Bypass, Jockie Music, Uzox and Green-bot side by side: free bots, prices, audio, sources and features beyond music, each claim linked to its source."
     },
     "title": "Discord music bots compared.",
     "lede": "Bypass next to three music bots that play today. Every claim about another bot links to that bot’s own page, checked on {date}.",

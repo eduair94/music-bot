@@ -30,7 +30,7 @@ describe("comparison data", () => {
   it("has a check date", () => {
     expect(checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(Number.isNaN(Date.parse(checkedOn))).toBe(false);
-    expect(checkedOnShort).toBe("28 Nov 2026");
+    expect(checkedOnShort).toBe("17 Dec 2026");
   });
 
   it("lists Bypass once and at least two competitors", () => {

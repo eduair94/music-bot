@@ -11,7 +11,9 @@ describe("knowledgeText", () => {
     expect(k).toContain("128 kbps");
     expect(k).toContain("256 kbps");
     expect(k).toContain("3 uses a day per server free, 50 a day with premium");
-    expect(k).not.toMatch(/320/);
+    // 320 kbps is never a Bypass fact; it may appear only where a competitor's own page states it.
+    const lines320 = k.split("\n").filter((line) => /320/.test(line));
+    for (const line of lines320) expect(line, line).toMatch(/^Green-bot — .*\(source: /);
     expect(k).not.toMatch(/enterprise|\bpro\b tier/i);
     expect(k).not.toMatch(/unlimited playlists|exclusive commands|early access/i);
     for (const f of faqs) expect(k).toContain(f.question);

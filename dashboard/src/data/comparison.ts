@@ -12,7 +12,7 @@
  *  - Bypass cells come from our own code and pricing: shared/fleet.ts (free
  *    instances), shared/links.ts (Founder price), services/audioEncoder.ts
  *    (128 kbps standard, 256 kbps ceiling for Premium, a vote or a boost), the
- *    README (sources, 24/7). Never 320 kbps, never 256 for free users, no
+ *    README (sources, 24/7), modules/registry.ts (feature modules). Never 320 kbps, never 256 for free users, no
  *    "unlimited", no server count above the real one. The priority queue is a
  *    Founder perk only (utils/queueOrder.ts).
  *  - Re-check every URL when anything here changes, and move `checkedOn` with it.
@@ -30,17 +30,17 @@ import { FOUNDER_PRICE_USD, FOUNDER_SPOTS, PATREON_URL } from "../../../shared/l
 import { GITHUB_URL, LANGUAGE_COUNT } from "../lib/site";
 
 /** Day every competitor source below was last read (ISO, UTC). */
-export const checkedOn = "2026-11-28";
+export const checkedOn = "2026-12-17";
 
 const day = new Date(`${checkedOn}T00:00:00Z`);
-/** "28 Nov 2026" */
+/** "17 Dec 2026" */
 export const checkedOnShort = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
   year: "numeric",
   timeZone: "UTC",
 }).format(day);
-/** "28 November 2026" */
+/** "17 December 2026" */
 export const checkedOnLong = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "long",
@@ -62,7 +62,7 @@ export interface Cell {
   source?: Source;
 }
 
-export type ColumnKey = "freeBots" | "paidFrom" | "alwaysOn" | "web" | "audio" | "sources" | "servers";
+export type ColumnKey = "freeBots" | "paidFrom" | "alwaysOn" | "web" | "audio" | "sources" | "beyondMusic" | "servers";
 
 export interface Column {
   key: ColumnKey;
@@ -113,6 +113,12 @@ export const columns: Column[] = [
   { key: "audio", label: "Audio quality, as stated", hint: "Only figures the vendor publishes.", home: true },
   { key: "alwaysOn", label: "24/7 mode", hint: "Staying in voice when everyone has left.", home: false },
   { key: "sources", label: "Music sources, as listed", home: false },
+  {
+    key: "beyondMusic",
+    label: "Beyond music, as listed",
+    hint: "Other features the same bot lists, such as moderation, tickets or games.",
+    home: false,
+  },
   {
     key: "servers",
     label: "Servers",
@@ -190,9 +196,9 @@ export const SRC = {
 } satisfies Record<string, Source & { id: SourceId }>;
 
 /** Discord App Directory server counts on the check date. */
-const JOCKIE_SERVERS = "10.4 million";
-const UZOX_SERVERS = "546,000";
-const GREEN_SERVERS = "1.46 million";
+const JOCKIE_SERVERS = "10.5 million";
+const UZOX_SERVERS = "548,000";
+const GREEN_SERVERS = "1.48 million";
 
 const bypass: Bot = {
   id: "bypass",
@@ -204,10 +210,17 @@ const bypass: Bot = {
     web: { value: "Dashboard with a live player and queue for each bot, visual permissions and every setting" },
     audio: { value: "128 kbps; up to 256 kbps with Premium, a vote or a support-server boost" },
     alwaysOn: { value: "With Founder or a support-server boost, or for 12 hours after a vote" },
-    sources: { value: "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, audio files" },
+    sources: {
+      value:
+        "YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, internet radio, podcasts, audio files and direct links",
+    },
+    beyondMusic: {
+      value:
+        "Optional modules: moderation, economy, server ranks, tickets, giveaways, starboard, invite counts, temporary voice rooms, AI characters and music games in a Discord Activity",
+    },
     servers: { value: "About 25 (live count on the status page)" },
   },
-  fit: `Servers that play music in more than one voice channel and want to run it from a browser: ${FLEET_FREE_INSTANCES} free bots, a live player and queue for each one in the dashboard, and permissions you can see and change without commands. Premium, a vote or a support-server boost raises audio from 128 kbps to up to 256 kbps.`,
+  fit: `Servers that play music in more than one voice channel and want to run it from a browser: ${FLEET_FREE_INSTANCES} free bots, a live player and queue for each one in the dashboard, and permissions you can see and change without commands. Premium, a vote or a support-server boost raises audio from 128 kbps to up to 256 kbps. Moderation, an economy, tickets, giveaways and more come in the same bot, and each can be turned off.`,
   notes: [
     {
       id: "freeBots",
@@ -221,10 +234,18 @@ const bypass: Bot = {
       id: "audio",
       text: `Audio goes out at 128 kbps. Premium (the Founder tier, USD ${FOUNDER_PRICE_USD} a month, ${FOUNDER_SPOTS} spots), a vote or a support-server boost raises it to up to 256 kbps.`,
     },
+    {
+      id: "sources",
+      text: "It plays YouTube, SoundCloud, Bandcamp, Vimeo, Twitch (live channels, videos and clips) and Mixcloud links; Spotify, Apple Music, Deezer and Tidal links, matched on YouTube Music; internet radio with /station, podcasts with /podcast, and direct links to audio files, Icecast or SHOUTcast streams and M3U or PLS radios.",
+    },
+    {
+      id: "modules",
+      text: "Beyond music, optional modules add moderation with numbered cases and a mod log, an economy whose coins have no cash value, server ranks and leaderboards, tickets, giveaways, a starboard, invite counts, temporary voice rooms, AI characters and music games in a Discord Activity. Admins turn each one off with /settings modules or on the dashboard.",
+    },
     { id: "languages", text: `The bot speaks ${LANGUAGE_COUNT} languages.` },
     {
       id: "small",
-      text: "Bypass is new and small: about 25 servers in November 2026. Its code is public on GitHub under the MIT license.",
+      text: "Bypass is new and small: about 25 servers in November 2026, and its feature modules arrived in December 2026. Its code is public on GitHub under the MIT license.",
     },
   ],
 };
@@ -244,9 +265,10 @@ const jockie: Bot = {
         "Spotify, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud, Newgrounds, 20,000+ radio stations, direct audio links",
       source: SRC.jockieFaq,
     },
+    beyondMusic: { value: "Guess the song, a music game", source: SRC.jockieFaq },
     servers: { value: JOCKIE_SERVERS, source: SRC.jockieDirectory },
   },
-  fit: `The largest bot in this table, in about ${JOCKIE_SERVERS} servers on Discord's App Directory, with the longest source list: Tidal, Bandcamp, Twitch and over 20,000 radio stations among them.`,
+  fit: `The largest bot in this table, in about ${JOCKIE_SERVERS} servers on Discord's App Directory, with a long source list: Tidal, Bandcamp, Twitch and over 20,000 radio stations among them.`,
   notes: [
     {
       id: "fourBots",
@@ -264,6 +286,11 @@ const jockie: Bot = {
       source: SRC.jockieFaq,
     },
     { id: "permissions", text: "Permissions such as a DJ role are set with its permission commands.", source: SRC.jockieFaq },
+    {
+      id: "game",
+      text: "Its FAQ describes guess the song: 30 seconds of a song, points for the title, the artist and the collaborators, 20 rounds a game.",
+      source: SRC.jockieFaq,
+    },
     { id: "dashboard", text: "The site links a dashboard; the Patreon tiers describe listening statistics on it.", source: SRC.jockieSite },
     { id: "servers", text: `Discord's App Directory lists it in ${JOCKIE_SERVERS} servers.`, source: SRC.jockieDirectory },
   ],
@@ -275,11 +302,12 @@ const uzox: Bot = {
   isBypass: false,
   cells: {
     freeBots: { value: "4 (Pro bots with server plans)", source: SRC.uzoxBots },
-    paidFrom: { value: "USD 3.99/month (Pro User)", source: SRC.uzoxPremium },
+    paidFrom: { value: "USD 3.99/month (Pro)", source: SRC.uzoxPremium },
     web: { value: "Web dashboard", source: SRC.uzoxPremium },
     audio: { value: null },
-    alwaysOn: { value: "Needs a server plan", source: SRC.uzox247 },
+    alwaysOn: { value: "Needs a server plan; free for a new server's first 24 hours", source: SRC.uzox247 },
     sources: { value: "Spotify, Apple Music, Deezer, Tidal, YouTube", source: SRC.uzoxHome },
+    beyondMusic: { value: "A song quiz; text-to-speech with Pro", source: SRC.uzoxHome },
     servers: { value: UZOX_SERVERS, source: SRC.uzoxDirectory },
   },
   fit: `Also four free bots, plus free radio stations and a song quiz, in about ${UZOX_SERVERS} servers.`,
@@ -296,7 +324,7 @@ const uzox: Bot = {
     },
     {
       id: "pro",
-      text: "Pro User, from USD 3.99 a month, adds audio filters, a 14-band EQ, lyrics and text-to-speech. Server plans add 24/7 and Pro bots, and lift the 300-track queue limit.",
+      text: "Pro starts at USD 3.99 a month. Pro User adds audio filters, a 14-band EQ, lyrics and text-to-speech. Server plans add 24/7 and Pro bots, and lift the 300-track queue limit.",
       source: SRC.uzoxPremium,
     },
     { id: "plans", text: "Its FAQ says plans are managed and cancelled from the web dashboard.", source: SRC.uzoxPremium },
@@ -314,28 +342,33 @@ const greenBot: Bot = {
   isBypass: false,
   cells: {
     freeBots: { value: null },
-    paidFrom: { value: "USD 2/month (Pro); USD 3.50/month per server", source: SRC.greenPremium },
-    web: { value: "Web dashboard, web player and Discord Activity, all free", source: SRC.greenPremium },
-    audio: { value: "Pro lists “better audio quality”; no bitrate given", source: SRC.greenPremium },
-    alwaysOn: { value: "Needs Pro Server or a Custom Bot", source: SRC.greenMusic },
+    paidFrom: { value: "USD 2.99/month (Premium); USD 4.99/month per server", source: SRC.greenPremium },
+    web: { value: "Web dashboard; web player and Discord Activity on the free plan", source: SRC.greenPremium },
+    audio: { value: "Premium lists 320 kbps", source: SRC.greenPremium },
+    alwaysOn: { value: "Needs Premium Server or a Custom Bot", source: SRC.greenPremium },
     sources: { value: null },
+    beyondMusic: {
+      value:
+        "Welcome messages, levels, music games in the call, tickets, giveaways, temporary voice rooms, live alerts, role menus, custom commands, logs, quests, server stats and AI images or songs with /imagine",
+      source: SRC.greenHome,
+    },
     servers: { value: GREEN_SERVERS, source: SRC.greenDirectory },
   },
-  fit: "A free web player and Discord Activity for everyone, levels, tickets and giveaways in the same bot, and the lowest paid plan in this table.",
+  fit: "A free web player and Discord Activity for everyone, many server tools in the same bot (levels, tickets, giveaways, live alerts and more), and the lowest paid plan in this table.",
   notes: [
     {
       id: "allInOne",
-      text: "An all-in-one bot: music plus levels, tickets, giveaways and welcome messages, set up from a web dashboard.",
+      text: "It calls itself an all-in-one bot: music plus welcome messages, levels, games, tickets, giveaways, temporary voice rooms, live alerts for YouTube, Twitch, Kick and Reddit, role menus, custom commands, logs and more.",
       source: SRC.greenHome,
     },
     {
       id: "webPlayer",
-      text: "The web player and the Discord Activity are the same player, free, with synced lyrics; everyone in the voice channel sees changes at once.",
+      text: "The web player and the Discord Activity are the same player, with lyrics that follow the song line by line.",
       source: SRC.greenMusic,
     },
     {
       id: "plans",
-      text: "Pro (USD 2 a month) adds audio filters and lists better audio quality; Pro Server (USD 3.50 a month) adds 24/7 for the whole server; a Custom Bot with your own name and picture is USD 7.50 a month.",
+      text: "Premium (USD 2.99 a month) adds the Beat AI DJ, audio filters and 320 kbps audio; Premium Server (USD 4.99 a month) adds 24/7 and AI characters for one server; a Custom Bot with your own name and picture is USD 7.50 a month.",
       source: SRC.greenPremium,
     },
     {
