@@ -42,6 +42,7 @@ import { buildQueueView } from "./queueView";
 import { TelemetryService } from "./telemetry";
 import { panelErrorEvent } from "./telemetry/events";
 import { clearVoiceStatus, nowPlayingStatus, setVoiceStatus } from "./voiceStatus";
+import { voteInsteadOfSkip } from "./voteSkip";
 
 const DEFAULT_ACCENT = 0xf8aa2a;
 const V2 = MessageFlags.IsComponentsV2;
@@ -733,7 +734,11 @@ export class PlayerPanelService {
     if (action === "save") return this.saveToDm(interaction, track);
 
     const refusal = await this.controlRefusal(interaction, action, track);
-    if (refusal) return interaction.reply({ content: refusal, flags: ephemeral });
+    if (refusal) {
+      // ⏭ works like /skip: a member the skip rule keeps out votes instead, when the server allows votes.
+      const vote = action === "skip" ? await voteInsteadOfSkip(member, queue) : null;
+      return interaction.reply(vote ? (vote as any) : { content: refusal, flags: ephemeral });
+    }
 
     const metadata = (queue.metadata || {}) as QueueMetadata;
     const update = async () =>

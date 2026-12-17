@@ -77,6 +77,18 @@ export async function castSkipVote(member: GuildMember, queue: GuildQueue): Prom
   return { kind: "passed", track };
 }
 
+/**
+ * /skip and the panel's ⏭ for a member the server's skip rule keeps out: they
+ * vote instead. The reply to send, or null when they get no vote either
+ * (votes off, denied by name or role, nothing playing) and the refusal stands.
+ */
+export async function voteInsteadOfSkip(member: GuildMember, queue: GuildQueue): Promise<InteractionReplyOptions | null> {
+  if (!queue.currentTrack) return null;
+  const vote = await castSkipVote(member, queue);
+  if (vote.kind === "off" || vote.kind === "denied") return null;
+  return skipVoteReply(vote, member.user.username);
+}
+
 const VOTE_COLOR = "#F8AA2A";
 
 /** The answer to a vote: the running count and a pass are public, refusals private. */

@@ -22,7 +22,7 @@ vi.mock("../../services/discordPlayer", () => ({
 vi.mock("../../utils/actionLog", () => ({ logAction: vi.fn(async () => undefined) }));
 
 import skip from "../../commands/skip";
-import { castSkipVote, clearSkipVotes, countedVotes, votesNeeded } from "../../services/voteSkip";
+import { castSkipVote, clearSkipVotes, countedVotes, voteInsteadOfSkip, votesNeeded } from "../../services/voteSkip";
 
 const CHANNEL = "900000000000000000";
 
@@ -36,7 +36,7 @@ function channelWith(ids: string[]) {
 }
 
 function memberOf(id: string) {
-  return { id, guild: { id: "g1", members: { me: { voice: { channelId: CHANNEL } } } }, voice: { channelId: CHANNEL } } as any;
+  return { id, user: { id, username: `user-${id}` }, guild: { id: "g1", members: { me: { voice: { channelId: CHANNEL } } } }, voice: { channelId: CHANNEL } } as any;
 }
 
 function queueWith(listeners: string[], track = { id: "t1", title: "Song", requestedBy: { id: "someone" } }) {
@@ -176,5 +176,27 @@ describe("/skip", () => {
     expect(editReply.mock.calls[0][0].content).toContain("loop");
     // The vote b opened is gone: c's vote starts a fresh count.
     expect(await castSkipVote(memberOf("c"), player.queue)).toEqual({ kind: "voted", current: 1, required: 2 });
+  });
+});
+
+describe("voteInsteadOfSkip (/skip and the panel's ⏭)", () => {
+  it("casts the vote and answers with the public count", async () => {
+    const queue = queueWith(["a", "b", "c"]);
+    const reply = await voteInsteadOfSkip(memberOf("a"), queue as any);
+    expect(reply?.embeds).toHaveLength(1);
+    expect(queue.node.skip).not.toHaveBeenCalled();
+  });
+
+  it("leaves the refusal standing when votes are off or the member is denied", async () => {
+    permissions.config.options.voteSkip = { enabled: false, percentage: 50 };
+    expect(await voteInsteadOfSkip(memberOf("a"), queueWith(["a", "b"]) as any)).toBeNull();
+    permissions.config.options.voteSkip = { enabled: true, percentage: 50 };
+    permissions.voteDenial.mockResolvedValueOnce("🚫 denied");
+    expect(await voteInsteadOfSkip(memberOf("a"), queueWith(["a", "b"]) as any)).toBeNull();
+  });
+
+  it("gives no vote when nothing is playing", async () => {
+    const queue = { ...queueWith(["a"]), currentTrack: null };
+    expect(await voteInsteadOfSkip(memberOf("a"), queue as any)).toBeNull();
   });
 });

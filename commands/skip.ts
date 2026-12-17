@@ -1,7 +1,7 @@
 import { QueueRepeatMode } from "discord-player";
 import { ChatInputCommandInteraction, GuildMember, MessageFlags, SlashCommandBuilder } from "discord.js";
 import { DiscordPlayerService } from "../services/discordPlayer";
-import { castSkipVote, clearSkipVotes, skipVoteReply } from "../services/voteSkip";
+import { clearSkipVotes, voteInsteadOfSkip } from "../services/voteSkip";
 import { logAction } from "../utils/actionLog";
 import { i18n } from "../utils/i18n";
 import { canUse, denialMessage, djVerdict, isRequesterOf } from "../utils/permissions";
@@ -44,11 +44,9 @@ export default {
       const verdict = await canUse(interaction, "skip", { isRequester: isRequesterOf(currentTrack, interaction.user.id) });
       if (!verdict.ok) {
         // Not allowed to skip: this counts as a vote, unless votes are off or the member is denied by name or role.
-        const vote = currentTrack ? await castSkipVote(member, queue) : null;
-        if (!vote || vote.kind === "off" || vote.kind === "denied") {
-          return interaction.reply({ content: denialMessage(verdict), flags: ephemeral, allowedMentions: { parse: [] } });
-        }
-        return interaction.reply(skipVoteReply(vote, interaction.user.username) as any);
+        const vote = await voteInsteadOfSkip(member, queue);
+        if (!vote) return interaction.reply({ content: denialMessage(verdict), flags: ephemeral, allowedMentions: { parse: [] } });
+        return interaction.reply(vote as any);
       }
     }
 
