@@ -102,7 +102,8 @@ export default {
             { name: i18n.__("faq.q1.question"), value: i18n.__("faq.q1.answer") },
             { name: i18n.__("faq.q2.question"), value: i18n.__("faq.q2.answer") },
             { name: i18n.__("faq.q3.question"), value: i18n.__("faq.q3.answer") },
-            { name: i18n.__("faq.q4.question"), value: i18n.__("faq.q4.answer") }
+            { name: i18n.__("faq.q4.question"), value: i18n.__("faq.q4.answer") },
+            { name: i18n.__("faq.modules.question"), value: i18n.__("faq.modules.answer") }
           )
           .setFooter({ text: i18n.__("faq.footer") });
 

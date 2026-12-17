@@ -410,7 +410,7 @@
   "Invite": "Invite",
   "about": {
     "description": "Show information about the bot",
-    "embedDescription": "A powerful Discord music bot with high-quality audio playback",
+    "embedDescription": "A hi-fi Discord music bot, with optional moderation, economy, tickets, games and more",
     "footer": "Thanks for using the bot!"
   },
   "support": {
@@ -659,6 +659,10 @@
     "q6": {
       "question": "How do I enable 24/7 mode?",
       "answer": "24/7 mode is a premium feature. Use `/premium` for more information."
+    },
+    "modules": {
+      "question": "Does Bypass do more than music?",
+      "answer": "Yes, if you want it. Optional modules add moderation, an economy, ranks and leaderboards, tickets, giveaways, a starboard, invite counts, temporary voice rooms, AI characters and music games (`/game`). Admins turn each one off with `/settings modules` or on the dashboard."
     },
     "footer": "Need more help? Join our support server with /support"
   },
@@ -1496,8 +1500,8 @@
   },
   "welcome": {
     "title": "Thanks for adding {bot}!",
-    "body": "Join a voice channel and type **/play** with a song name or a link from YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp or Twitch. Buttons under each song let anyone in the channel pause, skip, loop and more.",
-    "tips": "**/help** lists every command · **/settings** sets a DJ role, language and limits · **/autoplay** keeps related songs going",
+    "body": "Join a voice channel and type **/play** with a song name or a link from YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp or Twitch. Buttons under each song let anyone in the channel pause, skip, loop and more. Moderation, an economy, tickets, games and more come in the same bot, if your server wants them.",
+    "tips": "**/help** lists every command · **/settings** sets a DJ role, language, limits and which modules are on · **/autoplay** keeps related songs going",
     "commands": "Commands",
     "setup": "Quick setup",
     "dashboard": "Dashboard",
@@ -1520,7 +1524,7 @@
   },
   "helpMenu": {
     "title": "{bot} — commands",
-    "intro": "Join a voice channel and use </play:{playId}> with a song name or link. Pick a category below to see everything else.",
+    "intro": "Join a voice channel and use </play:{playId}> with a song name or link. Pick a category below for everything else, from queue tools to moderation, the economy and AI.",
     "pick": "Pick a category",
     "category": {
       "music": "Playback",
@@ -1542,7 +1546,7 @@
       "effects": "Bass boost, nightcore, 8D, volume…",
       "playlists": "Save and load your own playlists",
       "info": "Lyrics, now playing, stats",
-      "community": "Ranks, tickets, giveaways, starboard, rooms",
+      "community": "Ranks, tickets, giveaways, starboard, invites, rooms",
       "economy": "Coins, fishing, mining, shop, market, games",
       "moderation": "Ban, kick, timeout, warnings, cases, lockdown",
       "ai": "AI DJ, characters and images",
