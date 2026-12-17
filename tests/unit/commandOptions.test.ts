@@ -36,8 +36,21 @@ function optionsOf(file: string): { defined: Set<string>; read: Array<{ name: st
 }
 
 describe("the options a slash command reads", () => {
-  const files = fs.readdirSync(COMMANDS).filter((name) => name.endsWith(".ts"));
-  const commands = files.map((name) => ({ name, ...optionsOf(path.join(COMMANDS, name)) }));
+  // commands/*.ts and every feature module's modules/<name>/commands/*.ts.
+  const MODULES_DIR = path.join(COMMANDS, "..", "modules");
+  const dirs = [
+    COMMANDS,
+    ...fs
+      .readdirSync(MODULES_DIR, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory() && fs.existsSync(path.join(MODULES_DIR, entry.name, "commands")))
+      .map((entry) => path.join(MODULES_DIR, entry.name, "commands"))
+  ];
+  const commands = dirs.flatMap((dir) =>
+    fs
+      .readdirSync(dir)
+      .filter((name) => name.endsWith(".ts"))
+      .map((name) => ({ name: path.relative(path.join(COMMANDS, ".."), path.join(dir, name)).replace(/\\/g, "/"), ...optionsOf(path.join(dir, name)) }))
+  );
 
   it("are found in the command files", () => {
     expect(commands.flatMap((command) => command.read).length).toBeGreaterThan(80);
@@ -45,7 +58,7 @@ describe("the options a slash command reads", () => {
 
   it("are all defined by the command's own builder", () => {
     const unknown = commands.flatMap(({ name, defined, read }) =>
-      read.filter((option) => !defined.has(option.name)).map((option) => `commands/${name}:${option.line}: "${option.name}" is not an option of this command`)
+      read.filter((option) => !defined.has(option.name)).map((option) => `${name}:${option.line}: "${option.name}" is not an option of this command`)
     );
 
     expect(unknown).toEqual([]);

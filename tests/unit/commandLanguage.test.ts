@@ -38,8 +38,14 @@ describe("command language", () => {
     const dir = join(__dirname, "..", "..", "commands");
     const hits: string[] = [];
     let commands = 0;
+    const loaded: any[] = [];
     for (const file of readdirSync(dir).filter((f) => f.endsWith(".ts") && !f.endsWith(".d.ts"))) {
-      const command = (await import(join(dir, file))).default;
+      loaded.push((await import(join(dir, file))).default);
+    }
+    // Feature modules' commands (modules/registry.ts) are registered too.
+    const { MODULES } = await import("../../modules/registry");
+    for (const manifest of MODULES) loaded.push(...(await manifest.load()).default.commands);
+    for (const command of loaded) {
       if (!command?.data) continue;
       commands++;
       const json = localizeCommandJson(command.data.toJSON());
