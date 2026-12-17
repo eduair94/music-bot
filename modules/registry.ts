@@ -2,6 +2,7 @@ import type { ModuleManifest } from "../interfaces/Module";
 import characters from "./characters/manifest";
 import community from "./community/manifest";
 import economy from "./economy/manifest";
+import games from "./games/manifest";
 import giveaways from "./giveaways/manifest";
 import invites from "./invites/manifest";
 import moderation from "./moderation/manifest";
@@ -20,6 +21,8 @@ export const MODULES: readonly ModuleManifest[] = [
   community,
   // Economy
   economy,
+  // Games
+  games,
   // Moderation
   moderation,
   // Server tools

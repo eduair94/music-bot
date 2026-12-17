@@ -1194,7 +1194,40 @@
       "title": "Guess The Song",
       "description": "Try to guess songs from your listening history!"
     },
-    "footer": "Use the command shown to start a game"
+    "footer": "Use the command shown to start a game",
+    "commandDescription": "Play music games together in a Discord Activity: quiz, Higher or Lower, lyrics",
+    "optionWhich": "The game to open on (you can switch in the lobby)",
+    "name": {
+      "quiz": "Music quiz",
+      "higherlower": "Higher or Lower",
+      "lyrics": "Finish the lyric"
+    },
+    "launch": {
+      "noPermission": "You need the Use Activities permission in this channel to open the games.",
+      "notEnabled": "The games Activity isn’t switched on yet.",
+      "cannotHost": "Discord couldn’t open the games Activity in this channel. Try a voice channel or a text channel where Activities are allowed.",
+      "meanwhile": "Meanwhile, play guess-the-song in voice with {guess}.",
+      "links": "[Bypass in the App Directory]({directory}) · [Support server]({support})"
+    },
+    "card": {
+      "title": "{game} · results",
+      "points": "{points} pts",
+      "correct": "{correct}/{rounds} right",
+      "nobody": "No one scored this time.",
+      "more": "…and {count} more on the Activity’s ranking",
+      "again": "Play again with {game}",
+      "chart": "Spotify chart · {market}",
+      "rounds": "{rounds, plural, one {# round} other {# rounds}}",
+      "ask": {
+        "song": "Song titles",
+        "artist": "Artists",
+        "mixed": "Songs and artists"
+      }
+    },
+    "board": {
+      "name": "Music games",
+      "unit": "{value} pts"
+    }
   },
   "guesssong": {
     "description": "Play the Guess The Song game",
@@ -3032,6 +3065,10 @@
     "economy": {
       "name": "Economy",
       "description": "Coins, fishing, hunting, mining, crafting, quests, seasons, blackjack, duels, a global market and a role shop."
+    },
+    "games": {
+      "name": "Games",
+      "description": "Music quiz, Higher or Lower and Finish the lyric in a Discord Activity, with results cards and a server ranking"
     }
   },
   "moderation": {

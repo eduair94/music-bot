@@ -8,6 +8,7 @@
 export const FEATURE_MODULES = [
   "community",
   "economy",
+  "games",
   "moderation",
   "tickets",
   "giveaways",

@@ -72,6 +72,7 @@ export const commands: Command[] = [
   { id: "guessStart", name: "/guess start", description: "Guess-the-song game in your voice channel, from 30-second previews", usage: "/guess start [rounds] [genre]", category: "Music", isNew: true },
   { id: "guessStop", name: "/guess stop", description: "Stop the guess-the-song game", usage: "/guess stop", category: "Music" },
   { id: "guessLeaderboard", name: "/guess leaderboard", description: "This server's guess-the-song ranking, this month or all time", usage: "/guess leaderboard [period]", category: "Music", isNew: true },
+  { id: "game", name: "/game", description: "Music games for the whole channel in a Discord Activity: music quiz, higher or lower, finish the lyric", usage: "/game [which]", category: "Music", isNew: true },
 
   // Playlists: your collections, the server's playlists, release alerts
   { id: "collectionsList", name: "/collections list", description: "View all your collections", usage: "/collections list", category: "Playlists" },

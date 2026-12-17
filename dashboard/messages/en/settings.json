@@ -303,6 +303,10 @@
       "name": "Economy",
       "description": "Coins, fishing, hunting, mining, crafting, quests, seasons, blackjack, duels, a global market and a role shop."
     },
+    "games": {
+      "name": "Games",
+      "description": "Music quiz, Higher or Lower and Finish the lyric in a Discord Activity, with results cards and a server ranking."
+    },
     "moderation": {
       "name": "Moderation",
       "description": "Ban, kick, timeout and warn with numbered cases, a mod log, warning escalation and raid lockdown."
