@@ -1,18 +1,18 @@
 # Bypass
 
-> Bypass (Bypass Hi-Fi Music Bot) is a free Discord music bot. Members join a voice channel, type /play, and control playback from a button player card in Discord or from the web dashboard. Premium is optional.
+> Bypass (Bypass Hi-Fi Music Bot) is a free Discord music bot. Members join a voice channel, type /play, and control playback from a button player card in Discord or from the web dashboard. Optional modules add moderation, an economy, ranks, tickets, giveaways, AI characters and music games. Premium is optional.
 
 - Slash commands only (no message prefix). `/help` lists every command.
 - Built with discord.js (TypeScript). Source code is public on GitHub.
-- Asks for 10 permissions, none of them Administrator or moderation. Each one is explained on the install guide.
+- Asks for 10 permissions, none of them Administrator or moderation. Each one is explained on the install guide. A module that needs more (Ban Members for `/ban`, Manage Channels for voice rooms) says which permission is missing.
 
 ## What it does
 
-- Plays YouTube and YouTube Music (songs, live streams, whole playlists), Spotify tracks, albums and playlists, and SoundCloud, Apple Music and Deezer links. Audio files play through right-click → Apps → Play in voice channel.
+- Plays YouTube and YouTube Music (songs, live streams, whole playlists); Spotify, Apple Music, Deezer and Tidal tracks, albums, playlists and artists (their top 10 songs), matched on YouTube Music; SoundCloud; Bandcamp tracks and albums; Vimeo; Twitch live channels, videos and clips; and Mixcloud. Direct links to audio files, Icecast or SHOUTcast streams and M3U or PLS radios play too. Tidal mixes, DRM-protected Vimeo videos and Newgrounds do not. Audio files also play through right-click → Apps → Play in voice channel.
 - Search results appear while you type in `/play`, so you pick the exact song before it plays.
 - Every song gets a player card with buttons (previous, pause, skip, stop, loop, shuffle, volume, autoplay, queue, lyrics, save to DMs) that keep working for the whole session. The voice channel status shows what is playing.
 - Autoplay queues related songs when the queue ends; `/radio <song>` starts an endless station from one song; 24/7 mode keeps the bot in the channel.
-- Live internet radio: `/station` plays any of thousands of stations from radio-browser.info, found by name, country or genre, with the song on air shown on the player card.
+- Live internet radio: `/station` plays any of thousands of stations from radio-browser.info, found by name, country, state or genre, or a random one, with the song on air shown on the player card.
 - Podcasts: `/podcast` plays a show's latest episode or any episode you pick, and can queue up to 10 episodes after it.
 - Party: `/party vote` lets the voice channel vote on the next song, and party mode opens a vote on every song while 2 or more people listen.
 - Queue tools: `/queue`, `/move`, `/remove`, `/shuffle`, `/jump`, `/clear`, `/playnext`, `/playnow`, vote-skip.
@@ -21,9 +21,22 @@
 - Listener levels: everyone listening in the voice channel earns XP each minute and for the songs they request. `/user profile` shows a listening card (level, top artists, hours, songs, day streak) and `/user leaderboard` ranks the server's top listeners.
 - AI DJ: `/ai playlist <description>` builds a playlist from a mood or occasion and `/ai radio <description>` keeps an endless station on that theme. A few free requests a day.
 - Up to four Bypass bots per server for free (Bypass, Bypass 2, 3 and 4), so different voice channels can play different music at the same time.
-- Server settings: DJ role, allowed channels, volume limits, max queue size, max song length, duplicate blocking, auto-leave timer.
+- DJ mode: `/dj` limits skip, stop, queue edits and other controls to DJs (members or roles); DJs can `/skip force`, and a refused skip casts a vote.
+- Server settings: DJ role, allowed channels, volume limits, max queue size, max song length, duplicate blocking, auto-leave timer, crossfade, a pinned player channel.
+- Scrobbling to ListenBrainz with `/lastfm listenbrainz link`.
 - 28 languages: each member sees the bot in their Discord language, or a server sets one with `/language`.
 - Web dashboard (sign in with Discord): live player and queue, who may control the music, and every server setting without typing commands.
+
+## Feature modules
+
+Optional and free. Admins turn each one off with `/settings modules` or on the dashboard.
+
+- Moderation: `/ban`, `/kick`, `/timeout`, `/warn` and `/mod` with numbered cases, a mod log, warning escalation and raid lockdown.
+- Economy: `/daily`, `/fish`, `/hunt`, `/mine`, `/craft`, `/quests`, `/blackjack`, `/duel`, `/rob`, a `/roles` shop and `/eco` (profile, inventory, market, seasons, vault). Coins have no cash value and are never sold.
+- Community: `/rank` cards, `/leaderboard` with server stats, `/match` for music taste.
+- Tickets (`/ticket`), giveaways (`/giveaway`), a starboard (`/starboard`), invite counts (`/invites`) and Join to create voice rooms (`/room`).
+- Games: `/game` opens a Discord Activity with a music quiz, Higher or Lower and Finish the lyric.
+- AI characters: `/talk`, `/character`, and `/imagine song` for a song idea in text.
 
 ## Free and Premium
 

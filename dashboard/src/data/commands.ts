@@ -57,7 +57,7 @@ export interface Command {
 
 export const commands: Command[] = [
   // Music
-  { id: "play", name: "/play", description: "Play from YouTube, Spotify, SoundCloud, Apple Music or Deezer; results appear as you type", usage: "/play <song or URL> [next] [source]", category: "Music" },
+  { id: "play", name: "/play", description: "Play from YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Twitch and more; results appear as you type", usage: "/play <song or URL> [next] [source]", category: "Music" },
   { id: "playSpotify", name: "/play_spotify", description: "Search and play music from Spotify", usage: "/play_spotify <song or URL>", category: "Music" },
   { id: "playFile", name: "/play_file", description: "Play an uploaded audio file", usage: "/play_file <file> [title]", category: "Music" },
   { id: "search", name: "/search", description: "Search and pick from multiple results", usage: "/search <query>", category: "Music" },

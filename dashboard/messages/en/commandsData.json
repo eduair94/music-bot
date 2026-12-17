@@ -59,7 +59,7 @@
       }
     },
     "commands": {
-      "play": "Play from YouTube, Spotify, SoundCloud, Apple Music or Deezer; results appear as you type",
+      "play": "Play from YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Twitch and more; results appear as you type",
       "playSpotify": "Search and play music from Spotify",
       "playFile": "Play an uploaded audio file",
       "search": "Search and pick from multiple results",
@@ -386,12 +386,12 @@
     },
     "play": {
       "title": "/play command: play music in a Discord voice channel",
-      "description": "How the Bypass /play command works: search by name or paste a YouTube, Spotify, SoundCloud, Apple Music or Deezer link, play next, and server limits.",
+      "description": "How the Bypass /play command works: search by name or paste a link from YouTube, Spotify, Tidal, Bandcamp, Twitch and more, play next, and server limits.",
       "summary": "Play a song, a link or a playlist in your voice channel.",
       "intro": {
         "0": "`/play` is the main way to start music with Bypass. Join a voice channel, type `/play`, and give it a song name or a link. If nothing is playing, the song starts right away. If something is, the song goes to the end of the queue and the reply tells you its position.",
         "1": "Names are searched on YouTube unless you pick SoundCloud as the source. While you type, Discord shows up to nine YouTube results with the channel and length of each, so you can choose the exact video instead of trusting the top hit. The first suggestion is always your own text as a plain search. With the box empty, the suggestions are the song playing now and the ones played before it in this session.",
-        "2": "Links from YouTube, YouTube Music, Spotify, SoundCloud, Apple Music and Deezer are played as pasted. `/playnext` is `/play` with next:True, and `/playnow` plays a song at once by skipping the current one."
+        "2": "Links from YouTube, YouTube Music, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch (live channels, videos and clips) and Mixcloud are played as pasted, and so are direct links to audio files, radio streams and M3U or PLS playlists. An artist link from Spotify, Apple Music, Deezer or Tidal queues the artist’s top 10 songs. `/playnext` is `/play` with next:True, and `/playnow` plays a song at once by skipping the current one."
       },
       "options": {
         "song": "A song name to search for, or a link. Suggestions appear as you type; a link is played as it is.",
