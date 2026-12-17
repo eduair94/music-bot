@@ -34,7 +34,8 @@ export type CommandCategory =
   | "Info"
   | "Utility"
   | "Settings"
-  | "Premium";
+  | "Premium"
+  | "Economy";
 
 export interface Command {
   /** Catalog key of its copy (commandsData.client.commands.<id>). */
@@ -219,6 +220,34 @@ export const commands: Command[] = [
   { id: "patreonInfo", name: "/patreon info", description: "How Patreon benefits and linking work", usage: "/patreon info", category: "Premium" },
   { id: "perksView", name: "/perks view", description: "What the Free and Founder tiers include", usage: "/perks view", category: "Premium" },
   { id: "perksUser", name: "/perks user", description: "The premium perks on your account", usage: "/perks user", category: "Premium" },
+
+  // Economy: one global wallet; the role shop is per server
+  { id: "daily", name: "/daily", description: "Claim your daily coins; every day in a row pays more, and every seventh day brings a treasure chest", usage: "/daily", category: "Economy", isNew: true },
+  { id: "fish", name: "/fish", description: "Fish for coins and collectibles in six rarities; better rods catch rarer fish", usage: "/fish", category: "Economy", isNew: true },
+  { id: "hunt", name: "/hunt", description: "Hunt for game, wood and leather; better bows find rarer animals", usage: "/hunt", category: "Economy", isNew: true },
+  { id: "mine", name: "/mine", description: "Mine ores, gems and stone; better pickaxes dig deeper", usage: "/mine", category: "Economy", isNew: true },
+  { id: "craft", name: "/craft", description: "Craft rods, bows, pickaxes and supplies from the materials you gather", usage: "/craft [item] [amount]", category: "Economy", isNew: true },
+  { id: "blackjack", name: "/blackjack", description: "Blackjack against the dealer with Hit, Stand and Double buttons", usage: "/blackjack <bet>", category: "Economy", isNew: true },
+  { id: "duel", name: "/duel", description: "Challenge a member to a dice duel; both stakes are held until it ends", usage: "/duel <user> <bet>", category: "Economy", isNew: true },
+  { id: "rob", name: "/rob", description: "Try to steal from a member's wallet; get caught and you pay a fine. Vaults are safe", usage: "/rob <user>", category: "Economy", isNew: true },
+  { id: "quests", name: "/quests", description: "Daily and weekly quests, some for listening with Bypass, paid in coins, XP and chests", usage: "/quests", category: "Economy", isNew: true },
+  { id: "rolesList", name: "/roles list", description: "The roles this server sells for coins", usage: "/roles list", category: "Economy", isNew: true },
+  { id: "rolesBuy", name: "/roles buy", description: "Buy a role from this server's role shop", usage: "/roles buy <role>", category: "Economy", isNew: true },
+  { id: "rolesAdd", name: "/roles add", description: "Put a role up for sale in this server's role shop", usage: "/roles add <role> <price>", category: "Economy", isNew: true, adminOnly: true },
+  { id: "rolesRemove", name: "/roles remove", description: "Take a role off this server's role shop", usage: "/roles remove <role>", category: "Economy", isNew: true, adminOnly: true },
+  { id: "ecoProfile", name: "/eco profile", description: "Level, wallet, vault, daily streak and season of you or another member", usage: "/eco profile [user]", category: "Economy", isNew: true },
+  { id: "ecoInventory", name: "/eco inventory", description: "Your items, tools and catches; sell fish and game in one tap", usage: "/eco inventory [user]", category: "Economy", isNew: true },
+  { id: "ecoCollection", name: "/eco collection", description: "Every fish, animal and ore found so far, by rarity", usage: "/eco collection [user]", category: "Economy", isNew: true },
+  { id: "ecoUse", name: "/eco use", description: "Use a luck charm, bait, energy drink, repair kit or chest, or equip a tool", usage: "/eco use <item>", category: "Economy", isNew: true },
+  { id: "ecoSell", name: "/eco sell", description: "Sell items to the shop for coins", usage: "/eco sell <item> [amount]", category: "Economy", isNew: true },
+  { id: "ecoShop", name: "/eco shop", description: "Starter tools, supplies and vault expansions", usage: "/eco shop", category: "Economy", isNew: true },
+  { id: "ecoBuy", name: "/eco buy", description: "Buy tools, supplies or a vault expansion from the shop", usage: "/eco buy <item> [amount]", category: "Economy", isNew: true },
+  { id: "ecoMarket", name: "/eco market", description: "Browse the items other players sell, from every server", usage: "/eco market [item]", category: "Economy", isNew: true },
+  { id: "ecoList", name: "/eco list", description: "Sell items to other players on the global market", usage: "/eco list <item> <quantity> <price>", category: "Economy", isNew: true },
+  { id: "ecoListings", name: "/eco listings", description: "Your market listings and recent sales", usage: "/eco listings", category: "Economy", isNew: true },
+  { id: "ecoSeason", name: "/eco season", description: "This month's season: your tier, your points and the rewards at the end", usage: "/eco season", category: "Economy", isNew: true },
+  { id: "ecoDeposit", name: "/eco deposit", description: "Move coins into your vault, where nobody can rob them", usage: "/eco deposit [amount]", category: "Economy", isNew: true },
+  { id: "ecoWithdraw", name: "/eco withdraw", description: "Take coins out of your vault", usage: "/eco withdraw [amount]", category: "Economy", isNew: true },
 ];
 
 export const COMMAND_COUNT = commands.length;
@@ -239,6 +268,7 @@ export const categories: Array<CommandCategory | "All"> = [
   "Utility",
   "Settings",
   "Premium",
+  "Economy",
 ];
 
 export const categoryDescriptions: Record<CommandCategory | "All", string> = {
@@ -252,6 +282,7 @@ export const categoryDescriptions: Record<CommandCategory | "All", string> = {
   Utility: "Help, latency, and invite links",
   Settings: "Server configuration for admins",
   Premium: "Patreon linking and premium configuration",
+  Economy: "Coins, gathering, crafting, games, quests, seasons and a role shop",
 };
 
 export type UsageArg = keyof (typeof commandsCopy)["client"]["args"];

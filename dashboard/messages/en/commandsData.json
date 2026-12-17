@@ -40,6 +40,10 @@
       "Premium": {
         "name": "Premium",
         "description": "Patreon linking and premium configuration"
+      },
+      "Economy": {
+        "name": "Economy",
+        "description": "Coins, gathering, crafting, games, quests, seasons and a role shop"
       }
     },
     "commands": {
@@ -192,7 +196,33 @@
       "releasefeedUnfollow": "Remove an artist from this server's release feed",
       "releasefeedList": "See this server's release feed",
       "releasefeedTest": "Post a test card in the feed channel",
-      "releasefeedOff": "Pause this server's release feed"
+      "releasefeedOff": "Pause this server's release feed",
+      "daily": "Claim your daily coins; every day in a row pays more, and every seventh day brings a treasure chest",
+      "fish": "Fish for coins and collectibles in six rarities; better rods catch rarer fish",
+      "hunt": "Hunt for game, wood and leather; better bows find rarer animals",
+      "mine": "Mine ores, gems and stone; better pickaxes dig deeper",
+      "craft": "Craft rods, bows, pickaxes and supplies from the materials you gather",
+      "blackjack": "Blackjack against the dealer with Hit, Stand and Double buttons",
+      "duel": "Challenge a member to a dice duel; both stakes are held until it ends",
+      "rob": "Try to steal from a member's wallet; get caught and you pay a fine. Vaults are safe",
+      "quests": "Daily and weekly quests, some for listening with Bypass, paid in coins, XP and chests",
+      "rolesList": "The roles this server sells for coins",
+      "rolesBuy": "Buy a role from this server's role shop",
+      "rolesAdd": "Put a role up for sale in this server's role shop",
+      "rolesRemove": "Take a role off this server's role shop",
+      "ecoProfile": "Level, wallet, vault, daily streak and season of you or another member",
+      "ecoInventory": "Your items, tools and catches; sell fish and game in one tap",
+      "ecoCollection": "Every fish, animal and ore found so far, by rarity",
+      "ecoUse": "Use a luck charm, bait, energy drink, repair kit or chest, or equip a tool",
+      "ecoSell": "Sell items to the shop for coins",
+      "ecoShop": "Starter tools, supplies and vault expansions",
+      "ecoBuy": "Buy tools, supplies or a vault expansion from the shop",
+      "ecoMarket": "Browse the items other players sell, from every server",
+      "ecoList": "Sell items to other players on the global market",
+      "ecoListings": "Your market listings and recent sales",
+      "ecoSeason": "This month's season: your tier, your points and the rewards at the end",
+      "ecoDeposit": "Move coins into your vault, where nobody can rob them",
+      "ecoWithdraw": "Take coins out of your vault"
     },
     "args": {
       "songOrUrl": "song or URL",
