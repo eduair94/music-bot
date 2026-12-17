@@ -26,10 +26,13 @@ describe("feature module registry", () => {
     }
   });
 
+  // Imports every module's whole graph (services, models, settings, i18n):
+  // five server-tool modules took ~8 s cold on the dev PC (2026-12-17), past
+  // vitest's 5 s default.
   it("loads every module with commands that carry a name", async () => {
     for (const manifest of MODULES) {
       const { default: definition } = await manifest.load();
       for (const command of definition.commands) expect(command.data.name).toBeTruthy();
     }
-  });
+  }, 60_000);
 });

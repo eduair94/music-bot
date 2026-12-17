@@ -1,4 +1,4 @@
-import type { Client, GatewayIntentBits } from "discord.js";
+import type { Client, GatewayIntentBits, Partials } from "discord.js";
 import type { Command } from "./Command";
 
 /**
@@ -55,6 +55,12 @@ export interface ModuleManifest {
    * need Discord's review.
    */
   intents?: GatewayIntentBits[];
+  /**
+   * Structures its listeners must also get when they are not cached (e.g.
+   * Message and Reaction for the starboard, which reacts to stars on old
+   * messages). Joined to the primary's client options like `intents`.
+   */
+  partials?: Partials[];
   load(): Promise<{ default: ModuleDefinition }>;
 }
 

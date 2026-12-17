@@ -2,7 +2,7 @@ import { Client } from "discord.js";
 import { TelemetryService } from "./services/telemetry";
 import { errorEvent } from "./services/telemetry/events";
 import { Bot } from "./structs/Bot";
-import { moduleIntents } from "./structs/moduleLoader";
+import { moduleIntents, modulePartials } from "./structs/moduleLoader";
 import { clientOptions, presenceWorthKeeping } from "./utils/gateway";
 import { hasPresenceIntent, isPrimary } from "./utils/instance";
 
@@ -142,5 +142,5 @@ export const bot = new Bot(
   // Guild and voice state events, plus what feature modules listen to on the
   // primary; presences too on an instance listed in PRESENCE_INTENT_INSTANCES
   // (listen along). See utils/gateway.ts.
-  new Client(clientOptions(hasPresenceIntent, presenceWorthKeeping, isPrimary ? moduleIntents() : []))
+  new Client(clientOptions(hasPresenceIntent, presenceWorthKeeping, isPrimary ? moduleIntents() : [], isPrimary ? modulePartials() : []))
 );
