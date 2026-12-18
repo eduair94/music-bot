@@ -1011,3 +1011,115 @@ describe("what the session log hears from the player (ended card: feedback ask, 
     expect(takeSession("g1")).toBeNull();
   });
 });
+
+// The player waits `connectionTimeout` for the voice connection and gives up
+// with an AbortError. The song it was about to play stays loaded, so the queue
+// counts as playing while nothing sounds, and every later /play only queues
+// behind it (prod 12-15 and 12-18: two servers silent for 18 h and for good).
+describe("a voice connection that never gets ready", () => {
+  beforeEach(() => record.mockClear());
+
+  const aborted = () => Object.assign(new Error("The operation was aborted"), { name: "AbortError", code: "ABORT_ERR" });
+  /** A queue whose song is loaded but was never handed to the audio player, voice in `status`. */
+  const stuck = (metadata: Record<string, unknown> = {}, status: string | null = "signalling") => {
+    const queue = fakeQueue(metadata, { state: "idle" });
+    queue.connection = status === null ? null : { state: { status } };
+    queue.dispatcher.audioResource = { ended: false };
+    queue.delete = vi.fn(() => {
+      queue.deleted = true;
+    });
+    return queue;
+  };
+  const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+  it("ends the session, so the next /play joins the channel again", async () => {
+    const queue = stuck();
+
+    events.emit("error", queue, aborted());
+    await settle();
+
+    expect(queue.delete).toHaveBeenCalledTimes(1);
+  });
+
+  it("ends it after the player is done raising the error, not from inside it", () => {
+    const queue = stuck();
+
+    events.emit("error", queue, aborted());
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  it("ends it once when the player reports the failure twice", async () => {
+    const queue = stuck();
+
+    events.emit("error", queue, new Error("Cannot perform IP discovery - socket closed"));
+    events.emit("error", queue, aborted());
+    await settle();
+
+    expect(queue.delete).toHaveBeenCalledTimes(1);
+  });
+
+  it("does the same when the connection itself failed before the timeout", async () => {
+    const queue = stuck();
+
+    events.emit("error", queue, new Error("Cannot perform IP discovery - socket closed"));
+    await settle();
+
+    expect(queue.delete).toHaveBeenCalledTimes(1);
+  });
+
+  it("is still recorded as a player error", async () => {
+    events.emit("error", stuck(), aborted());
+    await settle();
+
+    expect(recorded().filter((e) => e.kind === "error").map((e) => e.message)).toEqual(["The operation was aborted"]);
+  });
+
+  it("leaves a queue alone once its voice is ready", async () => {
+    const queue = stuck({}, "ready");
+
+    events.emit("error", queue, aborted());
+    await settle();
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  it("leaves a queue with no voice connection alone", async () => {
+    const queue = stuck({}, null);
+
+    events.emit("error", queue, aborted());
+    await settle();
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  it("leaves a song that is playing alone (an error while voice reconnects)", async () => {
+    const queue = stuck({}, "connecting");
+    queue.dispatcher.audioPlayer.state = { status: "autopaused" };
+
+    events.emit("error", queue, new Error("Unexpected server response: 521"));
+    await settle();
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  it("leaves a dead song to the usual handling (its stream already ended)", async () => {
+    const queue = stuck();
+    queue.dispatcher.audioResource = { ended: true };
+    queue.dispatcher.playStream = vi.fn(async () => undefined);
+
+    events.emit("error", queue, new Error("Video unavailable"));
+    await settle();
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+
+  it("leaves a guess-the-song game's queue to the game", async () => {
+    const queue = stuck({ guessGame: true });
+
+    events.emit("error", queue, aborted());
+    await settle();
+
+    expect(queue.delete).not.toHaveBeenCalled();
+  });
+});

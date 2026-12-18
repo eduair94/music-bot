@@ -284,6 +284,26 @@ function moveOnFromDeadSong(queue: GuildQueue): void {
 }
 
 /**
+ * Whether the queue is stuck on a voice connection that never got ready: the
+ * player gave up waiting for it (after `connectionTimeout`, with an
+ * AbortError, or earlier when the connection itself errored) and kept the song
+ * it was about to play loaded, never handed to the audio player. The queue
+ * then counts as playing while nothing sounds, and every later /play only
+ * queues behind it (prod 12-15 and 12-18: two servers silent for 18 h and for
+ * good, after 8 and 26 commands, /stop and /clear included).
+ */
+export function isVoiceNeverReady(queue: GuildQueue): boolean {
+  const dispatcher = queue.dispatcher as { audioResource?: { ended?: boolean } | null; audioPlayer?: { state?: { status?: string } } } | null | undefined;
+  const status = (queue.connection as { state?: { status?: string } } | null | undefined)?.state?.status;
+  return (
+    Boolean(dispatcher?.audioResource && !dispatcher.audioResource.ended) &&
+    dispatcher?.audioPlayer?.state?.status === "idle" &&
+    status !== undefined &&
+    status !== "ready"
+  );
+}
+
+/**
  * Call off a seek or effect change whose new download failed. Those play the
  * song again through a new stream, and until that stream plays the player
  * ignores the end of a song: left with a dead stream it goes idle and stays
@@ -752,6 +772,22 @@ export class DiscordPlayerService {
         console.error("[DiscordPlayer] ❌ Error stack:", error.stack);
         TelemetryService.getInstance().noteError("player", error);
         TelemetryService.getInstance().record(errorEvent({ scope: "player", error, guildId: queue.guild?.id }));
+      }
+      if (isVoiceNeverReady(queue) && !isGuessGameQueue(queue)) {
+        // Ending the session lets go of the dead connection, so the next /play
+        // joins the channel again from scratch. Later, not from inside this
+        // error: the player may still emit its own error on the dispatcher,
+        // and a deleted queue no longer listens to it.
+        setImmediate(() => {
+          if (queue.deleted || !isVoiceNeverReady(queue)) return;
+          console.error(`[DiscordPlayer] 🔇 Voice never got ready in ${queue.guild?.id}: ending the session so the next play joins again`);
+          try {
+            queue.delete();
+          } catch (e) {
+            console.error("[DiscordPlayer] ❌ Could not end the session:", e);
+          }
+        });
+        return;
       }
       moveOnFromDeadSong(queue);
     });
