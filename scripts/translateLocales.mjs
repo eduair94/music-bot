@@ -12,7 +12,7 @@
  * a quality pass.
  *
  * API keys come from C:\Users\airau\.secrets\claude-credit-keys.env (plan
- * credit keys, rotated on "credit balance too low"), or ANTHROPIC_API_KEY.
+ * credit keys, rotated on "credit balance too low" or a key's own usage limit), or ANTHROPIC_API_KEY.
  * Keys are read into memory only and never printed.
  */
 import Anthropic from "@anthropic-ai/sdk";
@@ -94,7 +94,7 @@ async function callClaude(params) {
       const message = String(error?.error?.error?.message ?? error?.message ?? "");
       const creditProblem =
         error?.status === 402 ||
-        (error instanceof Anthropic.BadRequestError && /credit balance/i.test(message)) ||
+        (error instanceof Anthropic.BadRequestError && /credit balance|usage limits/i.test(message)) ||
         error instanceof Anthropic.AuthenticationError ||
         error instanceof Anthropic.PermissionDeniedError;
       if (creditProblem) {
