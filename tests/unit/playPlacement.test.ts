@@ -197,6 +197,19 @@ describe("a playlist that does not all fit", () => {
   });
 });
 
+describe("a link the service refused to show", () => {
+  it("is refused with the service's reason, before any search or join (a private Spotify playlist)", async () => {
+    const play = usePlayer(null, fakeResult([song("unrelated")]));
+    bridge.link.mockResolvedValue({ kind: "refused", reason: "spotifyPrivate" });
+
+    await expect(service.play(voice, "https://open.spotify.com/playlist/46A0f1BwLuFXxsoNRe49sO", text, 128, 100, { requestedBy: founder })).rejects.toMatchObject({
+      code: "noResults",
+      detail: { reason: "spotifyPrivate" }
+    });
+    expect(play).not.toHaveBeenCalled();
+  });
+});
+
 describe("the player's query cache", () => {
   it("is off: a cached link hands every request the same Track, so one add's marks and requester would show on another's", () => {
     expect(PLAYER_OPTIONS).toMatchObject({ queryCache: null, skipFFmpeg: false });

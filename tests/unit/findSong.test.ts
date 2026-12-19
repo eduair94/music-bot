@@ -24,9 +24,10 @@ vi.mock("../../utils/premiumCheck", () => ({
   hasPremiumFeature: vi.fn(async () => rules.longer),
   premiumFeaturesOf: vi.fn(async () => new Set(rules.longer ? ["longer_songs"] : []))
 }));
+const bridge = vi.hoisted(() => ({ result: null as unknown }));
 vi.mock("../../services/linkBridge", async (original) => ({
   ...(await original<typeof import("../../services/linkBridge")>()),
-  bridgeLink: async () => null
+  bridgeLink: async () => bridge.result
 }));
 
 import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
@@ -114,6 +115,20 @@ describe("DiscordPlayerService.findSong", () => {
     usePlayer([{ ...queued, id: "other" }]);
 
     await expect(service.findSong(queueOf([queued]), "queued", {})).rejects.toMatchObject({ code: "duplicate" });
+  });
+
+  it("says why a link gives nothing when the service told the bridge (a private Spotify playlist)", async () => {
+    const search = usePlayer([track("Unrelated")]);
+    bridge.result = { kind: "refused", reason: "spotifyPrivate" };
+    try {
+      await expect(service.findSong(queueOf(), "https://open.spotify.com/playlist/46A0f1BwLuFXxsoNRe49sO", {})).rejects.toMatchObject({
+        code: "noResults",
+        detail: { reason: "spotifyPrivate" }
+      });
+      expect(search).not.toHaveBeenCalled();
+    } finally {
+      bridge.result = null;
+    }
   });
 
   it("says nothing was found", async () => {

@@ -65,6 +65,10 @@ async function main() {
     const took = () => String(Date.now() - started).padStart(5);
     try {
       const bridged = await bridgeLink(query, 100);
+      if (bridged?.kind === "refused") {
+        console.log(`✗ ${label.padEnd(17)} ${took()}ms refused by the service: ${bridged.reason}`);
+        continue;
+      }
       if (bridged) {
         const songs = bridged.kind === "song" ? [bridged.song] : bridged.songs;
         const title = bridged.kind === "collection" ? `(${bridged.type ?? "playlist"} "${bridged.title}") ` : "";

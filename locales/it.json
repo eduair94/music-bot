@@ -154,7 +154,8 @@
       "unreachable": "Quel link non risponde. Controlla che si apra nel browser e riprova.",
       "empty": "Quel file di playlist non elenca alcun audio.",
       "tidalMix": "I mix di Tidal sono creati per ogni ascoltatore e non possono essere letti senza un account Tidal. Incolla invece un link di un brano, album, playlist o artista Tidal.",
-      "browserCheck": "{site} sottopone ogni visitatore a un controllo del browser che i bot non riescono a superare, quindi i link di {site} non possono essere riprodotti. Scrivi invece il nome della canzone e Bypass la troverà altrove."
+      "browserCheck": "{site} sottopone ogni visitatore a un controllo del browser che i bot non riescono a superare, quindi i link di {site} non possono essere riprodotti. Scrivi invece il nome della canzone e Bypass la troverà altrove.",
+      "spotifyPrivate": "Spotify non mostra quella playlist a nessuno tranne che al proprietario: è privata (o è stata eliminata). In Spotify, apri la playlist, tocca ⋯ e scegli Rendi pubblica, poi invia di nuovo il link."
     }
   },
   "playlist": {

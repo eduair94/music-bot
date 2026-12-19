@@ -129,3 +129,23 @@ describe("artist links", () => {
     expect(artistKey("Blank & Jones")).not.toBe(artistKey("Afterhour Chillout"));
   });
 });
+
+describe("Spotify playlists Spotify will not show (private or deleted)", () => {
+  // What open.spotify.com/embed answers for a playlist that is private or gone (12-19, prod probe).
+  const notFoundPage = `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { status: 404, title: "Page not found" } } })}</script>`;
+
+  it("refuse with their reason instead of coming back empty", async () => {
+    routes.set("https://open.spotify.com/embed/playlist/46A0f1BwLuFXxsoNRe49sO", notFoundPage);
+    await expect(bridgeLink("https://open.spotify.com/playlist/46A0f1BwLuFXxsoNRe49sO?si=abc", 100)).resolves.toEqual({ kind: "refused", reason: "spotifyPrivate" });
+  });
+
+  it("leave a missing track or album as nothing found", async () => {
+    routes.set("https://open.spotify.com/embed/album/4aawyAB9vmqN3uQ7FjRGTy", notFoundPage);
+    expect(await bridgeLink("https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy", 10)).toBeNull();
+  });
+
+  it("do not mistake an embed page without its data for a private playlist", async () => {
+    routes.set("https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M", "<html><body>Something went wrong</body></html>");
+    expect(await bridgeLink("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M", 10)).toBeNull();
+  });
+});

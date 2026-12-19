@@ -154,7 +154,8 @@
       "unreachable": "Liên kết đó không phản hồi. Hãy kiểm tra xem nó có mở được trên trình duyệt không rồi thử lại.",
       "empty": "Tệp danh sách phát đó không liệt kê âm thanh nào.",
       "tidalMix": "Mix Tidal được tạo riêng cho từng người nghe và không thể đọc nếu không có tài khoản Tidal. Hãy dán thay vào đó liên kết bài hát, album, danh sách phát hoặc nghệ sĩ trên Tidal.",
-      "browserCheck": "{site} yêu cầu mọi khách truy cập phải vượt qua bước kiểm tra trình duyệt mà bot không thể qua được, nên các liên kết {site} sẽ không phát được. Bạn hãy nhập tên bài hát thay thế, Bypass sẽ tìm nó ở nơi khác."
+      "browserCheck": "{site} yêu cầu mọi khách truy cập phải vượt qua bước kiểm tra trình duyệt mà bot không thể qua được, nên các liên kết {site} sẽ không phát được. Bạn hãy nhập tên bài hát thay thế, Bypass sẽ tìm nó ở nơi khác.",
+      "spotifyPrivate": "Spotify không hiển thị playlist này cho ai ngoài chủ sở hữu: nó đang ở chế độ riêng tư (hoặc đã bị xóa). Trong Spotify, hãy mở playlist, chạm ⋯ rồi chọn Chuyển sang công khai, sau đó gửi lại liên kết."
     }
   },
   "playlist": {

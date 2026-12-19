@@ -147,6 +147,7 @@ export async function resolvePlaylist(input: string, requestedBy: User | null, l
   // Spotify, Apple Music, Deezer and Tidal: their metadata, same as /play.
   const bridged = await bridgeLink(query, limit);
   if (bridged) {
+    if (bridged.kind === "refused") throw new ImportError("notFound");
     const platform = platformOf(query);
     if (bridged.kind === "song") {
       const track = fromBridgedSong(bridged.song);

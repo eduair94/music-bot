@@ -42,9 +42,17 @@ export interface BridgedSong {
   thumbnail: string | null;
 }
 
+/**
+ * Why a bridged link gives nothing, when the service itself says so:
+ * `spotifyPrivate` = Spotify answers "not found" for a playlist, which is
+ * what it shows anyone but the owner of a private (or deleted) playlist.
+ */
+export type BridgeRefusal = "spotifyPrivate";
+
 export type BridgeResult =
   | { kind: "song"; song: BridgedSong; query: string }
-  | { kind: "collection"; title: string; url: string; thumbnail: string | null; songs: BridgedSong[]; type?: "album" | "playlist" };
+  | { kind: "collection"; title: string; url: string; thumbnail: string | null; songs: BridgedSong[]; type?: "album" | "playlist" }
+  | { kind: "refused"; reason: BridgeRefusal };
 
 export type BridgeService = "spotify" | "apple" | "deezer" | "tidal";
 
@@ -220,14 +228,24 @@ function spotifyImage(entity: any): string | null {
 }
 
 /** The page data of an open.spotify.com/embed page: { type, name, artists?, trackList?, ... }. */
-export function parseSpotifyEmbed(html: string): any | null {
+function spotifyEmbedProps(html: string): any | null {
   const match = html.match(/<script id="__NEXT_DATA__" type="application\/json">([\s\S]*?)<\/script>/);
   if (!match) return null;
   try {
-    return JSON.parse(match[1])?.props?.pageProps?.state?.data?.entity ?? null;
+    return JSON.parse(match[1])?.props?.pageProps ?? null;
   } catch {
     return null;
   }
+}
+
+export function parseSpotifyEmbed(html: string): any | null {
+  return spotifyEmbedProps(html)?.state?.data?.entity ?? null;
+}
+
+/** The embed page says Spotify has no such entity to show (its own "not found" page, status 404). */
+function spotifyEmbedNotFound(html: string): boolean {
+  const props = spotifyEmbedProps(html);
+  return Boolean(props) && !props.state?.data?.entity && Number(props.status) === 404;
 }
 
 /** An embed page's entity → songs; an artist's page lists their most played (ARTIST_TOP_SONGS). */
@@ -336,7 +354,10 @@ async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
     console.warn(`[LinkBridge] Spotify data API failed for ${canonical}, using the embed page:`, (error as Error)?.message ?? error);
   }
   const { data } = await http.get(`https://open.spotify.com/embed/${parsed.type}/${parsed.id}`, { responseType: "text" });
-  return spotifyEntityToBridge(parseSpotifyEmbed(String(data)), parsed.type, canonical, limit);
+  const html = String(data);
+  // A playlist Spotify will not show is private (or deleted): say so instead of "nothing found".
+  if (parsed.type === "playlist" && spotifyEmbedNotFound(html)) return { kind: "refused", reason: "spotifyPrivate" };
+  return spotifyEntityToBridge(parseSpotifyEmbed(html), parsed.type, canonical, limit);
 }
 
 /** Follow a short link (spotify.link, deezer.page.link, tidal.link) to where it points; null when it goes nowhere. */
@@ -408,7 +429,10 @@ export function bridgeServiceOf(query: string): BridgeService | null {
   return null;
 }
 
-/** Bridge a Spotify / Apple Music / Deezer / Tidal link; null for anything else (or on failure). */
+/**
+ * Bridge a Spotify / Apple Music / Deezer / Tidal link; null for anything
+ * else (or on failure), `refused` when the service says why it has nothing.
+ */
 export async function bridgeLink(query: string, limit = 100): Promise<BridgeResult | null> {
   let url: URL;
   try {

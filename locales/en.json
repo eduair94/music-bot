@@ -169,7 +169,8 @@
       "hls": "That link is an HLS video stream playlist, which Bypass can't play. Paste a direct link to the audio stream, or the page's own link.",
       "unreachable": "That link didn't answer. Check that it opens in a browser and try again.",
       "empty": "That playlist file doesn't list any audio.",
-      "tidalMix": "Tidal mixes are made for each listener and can't be read without a Tidal account. Paste a Tidal track, album, playlist or artist link instead."
+      "tidalMix": "Tidal mixes are made for each listener and can't be read without a Tidal account. Paste a Tidal track, album, playlist or artist link instead.",
+      "spotifyPrivate": "Spotify doesn't show that playlist to anyone but its owner: it's private (or was deleted). In Spotify, open the playlist, tap ⋯ and choose Make public, then send the link again."
     },
     "initializing": "The player is starting up, try again in a few seconds.",
     "ageRestricted": "That video is age-restricted.",

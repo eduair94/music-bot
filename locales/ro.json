@@ -154,7 +154,8 @@
       "unreachable": "Linkul nu a răspuns. Verifică dacă se deschide într-un browser și încearcă din nou.",
       "empty": "Fișierul de listă nu conține niciun fișier audio.",
       "tidalMix": "Mixurile Tidal sunt făcute pentru fiecare ascultător și nu pot fi citite fără un cont Tidal. Lipește în schimb un link Tidal către o piesă, un album, o listă sau un artist.",
-      "browserCheck": "{site} le cere fiecărui vizitator să treacă o verificare de browser pe care boții nu o pot trece, așa că linkurile de la {site} nu pot fi redate. Scrie în schimb numele melodiei și Bypass o găsește în altă parte."
+      "browserCheck": "{site} le cere fiecărui vizitator să treacă o verificare de browser pe care boții nu o pot trece, așa că linkurile de la {site} nu pot fi redate. Scrie în schimb numele melodiei și Bypass o găsește în altă parte.",
+      "spotifyPrivate": "Spotify nu afișează lista aceea de redare decât proprietarului: este privată (sau a fost ștearsă). În Spotify, deschide lista, apasă ⋯ și alege Fă publică, apoi trimite din nou linkul."
     }
   },
   "playlist": {

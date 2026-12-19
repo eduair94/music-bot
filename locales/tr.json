@@ -154,7 +154,8 @@
       "unreachable": "Bu bağlantı yanıt vermedi. Bir tarayıcıda açılıp açılmadığını kontrol edip tekrar dene.",
       "empty": "Bu çalma listesi dosyasında hiçbir ses listelenmemiş.",
       "tidalMix": "Tidal mixleri her dinleyici için özel hazırlanır ve Tidal hesabı olmadan okunamaz. Bunun yerine bir Tidal parça, albüm, çalma listesi veya sanatçı bağlantısı yapıştır.",
-      "browserCheck": "{site}, ziyaretçilerin bot olarak çalışamayan bir tarayıcı doğrulamasından geçmesini zorunlu kılıyor, bu yüzden {site} bağlantıları çalınamaz. Bunun yerine şarkının adını yaz, Bypass onu başka yerlerde bulsun."
+      "browserCheck": "{site}, ziyaretçilerin bot olarak çalışamayan bir tarayıcı doğrulamasından geçmesini zorunlu kılıyor, bu yüzden {site} bağlantıları çalınamaz. Bunun yerine şarkının adını yaz, Bypass onu başka yerlerde bulsun.",
+      "spotifyPrivate": "Spotify bu çalma listesini sahibi dışında kimseye göstermez: özel (ya da silinmiş) olabilir. Spotify’da çalma listesini aç, ⋯ öğesine dokun ve Herkese açık yap seçeneğini seç, sonra bağlantıyı tekrar gönder."
     }
   },
   "playlist": {

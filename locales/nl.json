@@ -154,7 +154,8 @@
       "unreachable": "Die link reageerde niet. Controleer of hij in een browser opent en probeer het opnieuw.",
       "empty": "Dat afspeellijstbestand bevat geen audio.",
       "tidalMix": "Tidal-mixen worden per luisteraar gemaakt en kunnen niet worden gelezen zonder Tidal-account. Plak in plaats daarvan een link naar een Tidal-nummer, -album, -afspeellijst of -artiest.",
-      "browserCheck": "{site} laat elke bezoeker een browsercontrole doorlopen die bots niet aankunnen, dus links van {site} spelen niet af. Typ in plaats daarvan de naam van het nummer en Bypass vindt het elders."
+      "browserCheck": "{site} laat elke bezoeker een browsercontrole doorlopen die bots niet aankunnen, dus links van {site} spelen niet af. Typ in plaats daarvan de naam van het nummer en Bypass vindt het elders.",
+      "spotifyPrivate": "Spotify laat die afspeellijst alleen aan de eigenaar zien: hij is privé (of verwijderd). Open in Spotify de afspeellijst, tik op ⋯ en kies Openbaar maken, en stuur dan de link opnieuw."
     }
   },
   "playlist": {

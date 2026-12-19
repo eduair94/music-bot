@@ -154,7 +154,8 @@
       "unreachable": "Kāore i whakautu taua hononga. Tirohia mēnā ka whakatuwhera ki tētahi kaitirotiro, ka whakamātau anō.",
       "empty": "Kāore he ororongo kei roto i taua kōnae rārangi waiata.",
       "tidalMix": "Ko ngā whakakōtahitanga Tidal i hangaia mō ia kaiwhakarongo, ā, kāore e taea te pānui me te kore he kaute Tidal. Whakapiri he hononga waiata, pukaemi, rārangi waiata, kaiwaiata Tidal rānei hei utu.",
-      "browserCheck": "Ka whakahaua te {site} i ia manuhiri kia whakatau i tētahi tirotiro kaiirirangi e kore ai ngā pōti e taea te whakatutuki, na reira ehara i te mea ka tākaro ngā hononga {site}. Tuhia te ingoa o te waiata hei utu, ā, ka rapua e Bypass i wāhi kē."
+      "browserCheck": "Ka whakahaua te {site} i ia manuhiri kia whakatau i tētahi tirotiro kaiirirangi e kore ai ngā pōti e taea te whakatutuki, na reira ehara i te mea ka tākaro ngā hononga {site}. Tuhia te ingoa o te waiata hei utu, ā, ka rapua e Bypass i wāhi kē.",
+      "spotifyPrivate": "Kāore a Spotify e whakaatu i taua rārangipāpāho ki tētahi atu i tōna rangatira anake: he tūmataiti (kua mukua rānei). I Spotify, whakatuwheratia te rārangipāpāho, pāwhiritia ⋯ ka kōwhiri Hanga tūmatanui, kātahi ka tuku anō i te hono."
     }
   },
   "playlist": {

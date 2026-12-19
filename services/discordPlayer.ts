@@ -1,7 +1,7 @@
 import { AttachmentExtractor, SoundCloudExtractor, SpotifyExtractor } from "@discord-player/extractor";
 import { ytdlpJson } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
-import { bridgeLink, BridgedSong, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
+import { bridgeLink, BridgedSong, BridgeResult, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
@@ -322,6 +322,11 @@ export class PlayError extends Error {
     super(code);
     this.name = "PlayError";
   }
+}
+
+/** A link whose service said why it has nothing (a private Spotify playlist) is refused with that reason. */
+function refuseBridged(bridged: BridgeResult | null, query: string): void {
+  if (bridged?.kind === "refused") throw new PlayError("noResults", { query, reason: bridged.reason });
 }
 
 export interface PlayOptions {
@@ -1617,6 +1622,7 @@ export class DiscordPlayerService {
     if (!this.player) throw new PlayError("noResults", { query });
     const normalized = normalizeYouTubeQuery(query.trim());
     const bridged = await bridgeLink(normalized, 1);
+    refuseBridged(bridged, normalized);
     const bridgedSong = bridged?.kind === "song" ? bridged.song : bridged?.kind === "collection" ? bridged.songs[0] ?? null : null;
     const requestedBy = options.requestedBy ?? null;
     const result = await this.lookUp(normalized, bridgedSong, searchEngineFor(normalized, QueryType.YOUTUBE_SEARCH), requestedBy);
@@ -1665,6 +1671,7 @@ export class DiscordPlayerService {
     const room = Math.max(1, playlistLimit);
     // Spotify / Apple Music / Deezer / Tidal: read real metadata and match on YouTube.
     const bridged = options.song ? { kind: "song" as const, song: options.song, query } : await bridgeLink(query, room + 1);
+    refuseBridged(bridged, query);
 
     // A local audio file (e.g. generated TTS) goes to LocalFileExtractor.
     const isLocalFile = isLocalFileQuery(query, options);
