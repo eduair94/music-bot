@@ -1907,20 +1907,20 @@
       },
       "play-spotify": {
         "title": "/play_spotify 指令：在 Discord 中播放 Spotify 歌曲和播放列表",
-        "description": "在 Discord 语音频道播放 Spotify：按歌名搜索，或粘贴 Spotify 曲目、专辑、播放列表或艺人链接。无需 Spotify 账号。",
+        "description": "在你的 Discord 语音频道里播放 Spotify：按歌名搜索歌曲，或者直接贴入 Spotify 的曲目、专辑、播放列表或播客链接。不需要 Spotify 账号。",
         "summary": "按歌名在 Spotify 上找歌，或者在你的语音频道里播放 Spotify 链接。",
         "intro": {
           "0": "`/play_spotify` 会在你的语音频道里播放 Spotify 音乐。输入歌名、艺人名，或者两者都输：Bypass 会去 Spotify 上查找这首歌，所以你拿到的是 Spotify 会给你的那条准确曲目，然后从 YouTube 播放。不需要服务器里任何人有 Spotify 账号或 Spotify Premium。",
-          "1": "改粘贴 Spotify 链接也行，播放方式和 `/play` 一样：单曲、整张专辑、播放列表（能放多少算多少），或者艺人最常播放的 10 首歌。Spotify 上设为私密的播放列表会被拒绝，并提示你到 Spotify 的 ⋯ 菜单里把它设为公开，因为 Spotify 不会把它显示给别人。"
+          "1": "也可以直接贴 Spotify 链接，它会像 `/play` 那样播放：单曲、整张专辑、播放列表（尽量按队列剩余空间加入尽可能多的歌曲）、某位艺人播放次数最多的前十首歌，或者播客单集/节目；后者会从该节目的原始 feed 播放。Spotify 上设为私密的播放列表会被拒绝，并提示你去 Spotify 的 ⋯ 菜单里把它改为公开，因为 Spotify 不会把它展示给其他人。"
         },
         "options": {
-          "query": "歌曲名、艺人，或 Spotify 链接（曲目、专辑、播放列表或艺人）。"
+          "query": "歌名、艺人名，或 Spotify 链接（曲目、专辑、播放列表、艺人、单集或节目）。"
         },
         "examples": {
           "0": "会在 Spotify 上找到这首歌并播放。",
           "1": "把播放列表里的歌曲加入队列，能放多少放多少。",
           "2": "按顺序加入整张专辑到队列。",
-          "3": "将艺人最常播放的 10 首歌加入队列。"
+          "3": "从该节目的原始 feed 播放那个播客单集。"
         },
         "permissions": {
           "0": "与 `/play` 一样，遵循服务器的“添加歌曲”规则（默认所有人可用）。",

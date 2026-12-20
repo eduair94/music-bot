@@ -1907,20 +1907,20 @@
       },
       "play-spotify": {
         "title": "Perintah /play_spotify: putar lagu dan playlist Spotify di Discord",
-        "description": "Putar Spotify di channel suara Discord kamu: cari lagu dengan nama, atau tempel link track, album, playlist, atau artis Spotify. Tanpa akun Spotify.",
+        "description": "Putar Spotify di saluran suara Discord-mu: cari lagu atau tempel tautan track, album, playlist, atau podcast. Tidak perlu akun Spotify.",
         "summary": "Cari lagu di Spotify berdasarkan nama, atau putar tautan Spotify, di saluran suara kamu.",
         "intro": {
           "0": "`/play_spotify` memutar musik Spotify di saluran suara kamu. Ketik nama lagu, artis, atau keduanya: Bypass mencari lagunya di Spotify, jadi kamu dapat track persis yang akan diberikan Spotify, lalu memutarnya dari YouTube. Tidak ada orang di server yang perlu akun Spotify atau Spotify Premium.",
-          "1": "Tempel link Spotify sebagai gantinya, dan lagu akan diputar seperti `/play`: satu track, satu album penuh, sebuah playlist (sebanyak lagu yang muat di antrean), atau sepuluh lagu paling sering diputar dari artis. Playlist yang privat di Spotify akan ditolak dengan catatan untuk menjadikannya publik dari menu ⋯ Spotify, karena Spotify tidak menampilkannya ke siapa pun selain kamu."
+          "1": "Atau tempel tautan Spotify, lalu itu diputar seperti cara `/play` memutarnya: satu track, satu album penuh, satu playlist (sebanyak lagu yang muat di antrean), sepuluh lagu artis yang paling banyak diputar, atau satu episode atau acara podcast, yang diputar dari feed milik acaranya sendiri. Playlist yang privat di Spotify ditolak dengan catatan untuk menjadikannya publik dari menu ⋯ Spotify, karena Spotify tidak menampilkannya ke orang lain."
         },
         "options": {
-          "query": "Nama lagu, artis, atau link Spotify (track, album, playlist, atau artis)."
+          "query": "Nama lagu, artis, atau tautan Spotify (track, album, playlist, artis, episode, atau acara)."
         },
         "examples": {
           "0": "Mencari lagu di Spotify dan memutarnya.",
           "1": "Mengantre lagu-lagu dari playlist, sebanyak yang muat di antrean.",
           "2": "Mengantre seluruh album secara berurutan.",
-          "3": "Menambahkan sepuluh lagu paling sering diputar dari artis ke antrean."
+          "3": "Memutar episode podcast itu dari feed acaranya sendiri."
         },
         "permissions": {
           "0": "Mengikuti aturan \"Tambah lagu\" server (semua anggota secara default), seperti `/play`.",

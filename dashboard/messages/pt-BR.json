@@ -1907,20 +1907,20 @@
       },
       "play-spotify": {
         "title": "Comando /play_spotify: toque músicas e playlists do Spotify no Discord",
-        "description": "Toque Spotify no seu canal de voz no Discord: pesquise por nome ou cole um link de faixa, álbum, playlist ou artista. Sem conta Spotify.",
+        "description": "Toque Spotify no seu canal de voz do Discord: pesquise por nome ou cole um link de faixa, álbum, playlist ou podcast. Não precisa de conta Spotify.",
         "summary": "Encontre uma música no Spotify pelo nome ou toque um link do Spotify no seu canal de voz.",
         "intro": {
           "0": "`/play_spotify` toca músicas do Spotify no seu canal de voz. Digite o nome de uma música, de um artista ou os dois: o Bypass procura a música no Spotify, então você recebe a faixa exata que o Spotify mostraria e ela toca pelo YouTube. Ninguém no servidor precisa de conta Spotify nem de Spotify Premium.",
-          "1": "Cole um link do Spotify e ele será reproduzido como o `/play` toca: uma faixa, um álbum inteiro, uma playlist (tantas músicas quanto couberem na fila) ou as dez músicas mais tocadas de um artista. Uma playlist privada no Spotify é recusada com uma nota para torná-la pública no menu ⋯ do Spotify, já que o Spotify não a mostra para mais ninguém."
+          "1": "Cole um link do Spotify e ele toca como o `/play` toca: uma faixa, um álbum inteiro, uma playlist (tantas músicas quanto couberem na fila), as dez músicas mais tocadas de um artista, ou um episódio ou programa de podcast, que toca pelo próprio feed do programa. Uma playlist privada no Spotify é recusada com uma observação para torná-la pública no menu ⋯ do Spotify, já que o Spotify não a mostra para mais ninguém."
         },
         "options": {
-          "query": "O nome de uma música, um artista ou um link do Spotify (faixa, álbum, playlist ou artista)."
+          "query": "O nome de uma música, um artista ou um link do Spotify (faixa, álbum, playlist, artista, episódio ou programa)."
         },
         "examples": {
           "0": "Encontra a música no Spotify e a toca.",
           "1": "Coloca as músicas da playlist na fila, tantas quantas couberem.",
           "2": "Coloca o álbum inteiro na fila, em ordem.",
-          "3": "Coloca na fila as dez músicas mais tocadas do artista."
+          "3": "Toca aquele episódio do podcast pelo próprio feed do programa."
         },
         "permissions": {
           "0": "Segue a regra \"Adicionar músicas\" do servidor (todos por padrão), como o `/play`.",

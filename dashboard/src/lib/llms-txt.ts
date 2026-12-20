@@ -89,7 +89,7 @@ const WHAT_IT_DOES = [
   "Every song gets a player card with buttons (previous, pause, skip, stop, loop, shuffle, volume, autoplay, queue, lyrics, save to DMs) that keep working for the whole session. The voice channel status shows what is playing.",
   "Autoplay queues related songs when the queue ends; `/radio <song>` starts an endless station from one song; 24/7 mode keeps the bot in the channel.",
   "Live internet radio: `/station` plays any of thousands of stations from radio-browser.info, found by name, country, state or genre, or a random one, with the song on air shown on the player card.",
-  "Podcasts: `/podcast` plays a show's latest episode or any episode you pick, and can queue up to 10 episodes after it.",
+  "Podcasts: `/podcast` plays a show's latest episode or any episode you pick, and can queue up to 10 episodes after it. Spotify podcast episode and show links play too, from the show's own feed.",
   "Charts: `/charts` plays today's Spotify Top 50 (up to 100 songs) or Viral 50 of any of 72 countries, or Global.",
   "Party: `/party vote` lets the voice channel vote on the next song, and party mode opens a vote on every song while 2 or more people listen.",
   "Queue tools: `/queue`, `/move`, `/remove`, `/shuffle`, `/jump`, `/clear`, `/playnext`, `/playnow`, vote-skip.",

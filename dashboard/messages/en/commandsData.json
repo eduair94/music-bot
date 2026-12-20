@@ -545,20 +545,20 @@
     },
     "play-spotify": {
       "title": "/play_spotify command: play Spotify songs and playlists in Discord",
-      "description": "Play Spotify in your Discord voice channel: search a song by name, or paste a Spotify track, album, playlist or artist link. No Spotify account needed.",
+      "description": "Play Spotify in your Discord voice channel: search a song by name, or paste a Spotify track, album, playlist or podcast link. No Spotify account needed.",
       "summary": "Find a song on Spotify by name, or play a Spotify link, in your voice channel.",
       "intro": {
         "0": "`/play_spotify` plays Spotify music in your voice channel. Type a song name, an artist or both: Bypass looks the song up on Spotify, so you get the exact track Spotify would give you, and plays it from YouTube. Nobody in the server needs a Spotify account or Spotify Premium.",
-        "1": "Paste a Spotify link instead and it is played like `/play` plays it: a track, a whole album, a playlist (as many songs as the queue has room for), or an artist's ten most played songs. A playlist that is private on Spotify is refused with a note to make it public from Spotify's ⋯ menu, since Spotify shows it to nobody else."
+        "1": "Paste a Spotify link instead and it is played like `/play` plays it: a track, a whole album, a playlist (as many songs as the queue has room for), an artist's ten most played songs, or a podcast episode or show, which plays from the show's own feed. A playlist that is private on Spotify is refused with a note to make it public from Spotify's ⋯ menu, since Spotify shows it to nobody else."
       },
       "options": {
-        "query": "A song name, an artist, or a Spotify link (track, album, playlist or artist)."
+        "query": "A song name, an artist, or a Spotify link (track, album, playlist, artist, episode or show)."
       },
       "examples": {
         "0": "Finds the song on Spotify and plays it.",
         "1": "Queues the playlist's songs, as many as fit in the queue.",
         "2": "Queues the whole album in order.",
-        "3": "Queues the artist's ten most played songs."
+        "3": "Plays that podcast episode from the show's own feed."
       },
       "permissions": {
         "0": "It follows the server’s \"Add songs\" rule (everyone by default), like `/play`.",
