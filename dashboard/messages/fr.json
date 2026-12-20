@@ -1907,20 +1907,20 @@
       },
       "play-spotify": {
         "title": "Commande /play_spotify : joue des chansons et des playlists Spotify dans Discord",
-        "description": "Joue Spotify dans ton salon vocal Discord : cherche un titre ou colle un lien Spotify vers un morceau, album, playlist ou podcast. Aucun compte requis.",
+        "description": "Lance Spotify dans ton salon vocal Discord : cherche un titre ou colle un lien Spotify. Pas besoin de compte Spotify.",
         "summary": "Trouve une chanson sur Spotify par son nom, ou lance un lien Spotify, dans ton salon vocal.",
         "intro": {
           "0": "`/play_spotify` lance la musique Spotify dans ton salon vocal. Tape le nom d’une chanson, d’un artiste, ou les deux : Bypass cherche la chanson sur Spotify, pour te donner exactement le morceau que Spotify proposerait, puis la joue depuis YouTube. Personne sur le serveur n’a besoin d’un compte Spotify ni de Spotify Premium.",
-          "1": "Colle plutôt un lien Spotify, et il est joué comme `/play` le ferait : un morceau, un album entier, une playlist (autant de chansons que la file d’attente peut en contenir), les dix chansons les plus écoutées d’un artiste, ou un épisode ou une émission de podcast, qui sera lu depuis le flux du podcast. Une playlist privée sur Spotify est refusée avec une note te demandant de la rendre publique depuis le menu ⋯ de Spotify, puisque Spotify ne l’affiche à personne d’autre."
+          "1": "Colle plutôt un lien Spotify et il est lu comme avec `/play` : un titre, un album entier, une playlist (autant de morceaux que la file peut contenir), ou les dix morceaux les plus écoutés d’un artiste. Une playlist privée sur Spotify est refusée avec une note pour la rendre publique depuis le menu ⋯ de Spotify, car Spotify ne la montre à personne d’autre."
         },
         "options": {
-          "query": "Le nom d’une chanson, d’un artiste, ou un lien Spotify (morceau, album, playlist, artiste, épisode ou émission)."
+          "query": "Le nom d’une chanson, un artiste, ou un lien Spotify (titre, album, playlist ou artiste)."
         },
         "examples": {
           "0": "Trouve la chanson sur Spotify et la lit.",
           "1": "Ajoute les chansons de la playlist à la file d’attente, autant que possible.",
           "2": "Ajoute tout l’album à la file d’attente, dans l’ordre.",
-          "3": "Lit cet épisode de podcast depuis le flux du podcast."
+          "3": "Ajoute les dix morceaux les plus écoutés de l’artiste à la file."
         },
         "permissions": {
           "0": "Elle suit la règle « Ajouter des morceaux » du serveur (tout le monde par défaut), comme `/play`.",

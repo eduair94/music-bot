@@ -1907,20 +1907,20 @@
       },
       "play-spotify": {
         "title": "/play_spotify-Befehl: Spotify-Songs und -Playlists in Discord abspielen",
-        "description": "Spotify in deinem Discord-Sprachkanal abspielen: Songnamen suchen oder Spotify-Link zu Track, Album, Playlist oder Podcast einfügen. Kein Konto nötig.",
+        "description": "Spotify in deinem Discord-Sprachkanal: Song suchen oder Spotify-Link zu Track, Album, Playlist oder Künstler einfügen. Kein Spotify-Konto nötig.",
         "summary": "Finde einen Song auf Spotify nach Namen oder spiele einen Spotify-Link in deinem Sprachkanal ab.",
         "intro": {
           "0": "`/play_spotify` spielt Spotify-Musik in deinem Sprachkanal ab. Gib einen Songnamen, einen Interpreten oder beides ein: Bypass sucht den Song auf Spotify, damit du genau den Track bekommst, den Spotify liefern würde, und spielt ihn von YouTube ab. Niemand im Server braucht ein Spotify-Konto oder Spotify Premium.",
-          "1": "Füge stattdessen einen Spotify-Link ein, und er wird wie bei `/play` abgespielt: ein Track, ein ganzes Album, eine Playlist (so viele Songs, wie in die Warteschlange passen), die zehn meistgespielten Songs eines Künstlers oder eine Podcast-Folge oder -Show, die aus dem eigenen Feed der Show abgespielt wird. Eine auf Spotify private Playlist wird abgelehnt mit dem Hinweis, sie im Spotify-⋯-Menü öffentlich zu machen, da Spotify sie sonst niemand anderem zeigt."
+          "1": "Füg stattdessen einen Spotify-Link ein, und er wird wie bei `/play` abgespielt: ein Track, ein ganzes Album, eine Playlist (so viele Songs, wie die Queue Platz hat), oder die zehn meistgehörten Songs eines Künstlers. Eine private Playlist auf Spotify wird abgelehnt, mit dem Hinweis, sie in Spotify über das ⋯-Menü öffentlich zu machen, weil Spotify sie sonst niemandem anzeigt."
         },
         "options": {
-          "query": "Ein Songname, ein Interpret oder ein Spotify-Link (Track, Album, Playlist, Interpret, Folge oder Show)."
+          "query": "Ein Songname, ein Künstler oder ein Spotify-Link (Track, Album, Playlist oder Künstler)."
         },
         "examples": {
           "0": "Findet den Song auf Spotify und spielt ihn ab.",
           "1": "Stellt die Songs der Playlist in die Warteschlange, so viele wie hinein passen.",
           "2": "Stellt das ganze Album in der richtigen Reihenfolge in die Warteschlange.",
-          "3": "Spielt diese Podcast-Folge aus dem eigenen Feed der Show ab."
+          "3": "Fügt die zehn meistgehörten Songs des Künstlers zur Queue hinzu."
         },
         "permissions": {
           "0": "Es gilt die Regel „Songs hinzufügen“ des Servers (standardmäßig für alle), wie bei `/play`.",

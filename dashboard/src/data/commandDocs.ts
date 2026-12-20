@@ -195,7 +195,7 @@ const shapes: DocShape[] = [
       "/play_spotify query:Blinding Lights The Weeknd",
       "/play_spotify query:https://open.spotify.com/playlist/…",
       "/play_spotify query:https://open.spotify.com/album/…",
-      "/play_spotify query:https://open.spotify.com/episode/…",
+      "/play_spotify query:https://open.spotify.com/artist/…",
     ],
     related: ["play", "podcast", "queue", "autoplay", "radio"],
   },
