@@ -13,7 +13,7 @@
 - Every song gets a player card with buttons (previous, pause, skip, stop, loop, shuffle, volume, autoplay, queue, lyrics, save to DMs) that keep working for the whole session. The voice channel status shows what is playing.
 - Autoplay queues related songs when the queue ends; `/radio <song>` starts an endless station from one song; 24/7 mode keeps the bot in the channel.
 - Live internet radio: `/station` plays any of thousands of stations from radio-browser.info, found by name, country, state or genre, or a random one, with the song on air shown on the player card.
-- Podcasts: `/podcast` plays a show's latest episode or any episode you pick, and can queue up to 10 episodes after it.
+- Podcasts: `/podcast` plays a show's latest episode or any episode you pick, and can queue up to 10 episodes after it Spotify podcast episode and show links play too, from the show's own feed.
 - Party: `/party vote` lets the voice channel vote on the next song, and party mode opens a vote on every song while 2 or more people listen.
 - Queue tools: `/queue`, `/move`, `/remove`, `/shuffle`, `/jump`, `/clear`, `/playnext`, `/playnow`, vote-skip.
 - Effects: bass boost (3 levels), nightcore, vaporwave, 8D, karaoke and more.
@@ -69,6 +69,7 @@ One page per command with every option, examples, who can use it and its limits:
 - [/radio](https://bypassmusicbot.com/commands/radio)
 - [/station](https://bypassmusicbot.com/commands/station)
 - [/podcast](https://bypassmusicbot.com/commands/podcast)
+- [/play_spotify](https://bypassmusicbot.com/commands/play-spotify)
 - [/lyrics](https://bypassmusicbot.com/commands/lyrics)
 - [/effects](https://bypassmusicbot.com/commands/effects)
 - [/247](https://bypassmusicbot.com/commands/247)
