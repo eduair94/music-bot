@@ -11,7 +11,7 @@ The `characters` feature module (`modules/characters/`): Green-bot's `/talk`, `/
 | `/character create` / `edit` / `delete` | A form (name, short description, personality, emoji, colour). Claude reviews every new or edited character and refuses real people, sexual, hateful, harassing or dangerous ones; when the review can't run, nothing is saved. Delete asks to confirm and erases the character's memories. | Manage Server |
 | `/character forget [character]` | Erases what one character, or all of them, remember of you in this server. | Anyone |
 | `/imagine song prompt: [genre]` | A song idea in text: title, key, tempo, sections with lyrics and chords. No audio is made (there is no music-generation API), and the card says so. | Anyone (counts as a chat use) |
-| `/imagine image prompt: [style] [size]` | One image through `services/ai/images.ts` (Venice, then OpenAI). Registered only when `VENICE_API_KEY` or `OPENAI_API_KEY` is set; left out of the site catalogue until then. | Anyone (daily limit) |
+| `/imagine image prompt: [style] [size]` | One image through `services/ai/images.ts` (OpenAI, then Venice last). Registered only when `OPENAI_API_KEY` or `VENICE_API_KEY` is set; left out of the site catalogue until then. | Anyone (daily limit) |
 
 ## Memory
 
@@ -21,7 +21,7 @@ Per member × character × server (Mongo `charactermemories`): the last 12 messa
 
 - Every persona is wrapped in the same rules (`services/prompts.ts` `CHARACTER_RULES`): fictional AI character that never claims to be a real person, safe for work, never anything sexual involving minors, no harassment, no copied lyrics, no personal data, no mentions, short replies. The member's text is passed inside `<message>` tags as data.
 - A cheap word screen (`services/safety.ts`) refuses sexual content involving minors before any call, and any sexual or nude image prompt (NSFW is off everywhere).
-- Images ask for safe-for-work art with no real, identifiable people; Venice runs in `safe_mode` and its flagged or blurred images fall through to OpenAI's own moderation.
+- Images ask for safe-for-work art with no real, identifiable people; OpenAI applies its own moderation, and when it blocks or fails the request goes to Venice in `safe_mode`, whose flagged or blurred images count as a failure.
 - Answers never ping (`allowedMentions: none`, mentions stripped). Logs carry ids, model and cost, never what members wrote; Claude calls are recorded in `claudeusage` like the AI DJ's (`characters_chat`, `characters_review`, `characters_song`).
 
 ## Limits and cost

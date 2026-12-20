@@ -25,7 +25,7 @@ import {
 /**
  * The module's calls to Claude (on the plan-credit keys, services/ai/claudeCredits.ts,
  * which records every call in ClaudeUsage) and to the image models
- * (services/ai/images.ts: Venice first, OpenAI as the fallback).
+ * (services/ai/images.ts: OpenAI first, Venice as the last fallback).
  *
  * Env:
  *   CHARACTERS_MODEL   Claude model for chat, song ideas and reviews (default claude-haiku-5-5)

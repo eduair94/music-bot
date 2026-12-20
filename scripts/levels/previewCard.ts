@@ -1,7 +1,7 @@
 /**
  * Renders sample listening cards to ./tmp-cards (or the folder given) so the
  * layout can be checked without Discord: npx ts-node scripts/levels/previewCard.ts [dir]
- * With --poster (and VENICE_API_KEY or OPENAI_API_KEY set) the first sample also gets a real
+ * With --poster (and OPENAI_API_KEY or VENICE_API_KEY set) the first sample also gets a real
  * personal poster, made through the same call /user poster uses (~$0.07).
  */
 import { mkdirSync, writeFileSync } from "node:fs";

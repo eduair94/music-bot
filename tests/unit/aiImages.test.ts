@@ -32,12 +32,18 @@ afterEach(() => {
 const request = { prompt: "a poster", width: 1024, height: 1536, quality: "medium" as const, format: "jpeg" as const };
 
 describe("image providers", () => {
-  it("tries Venice before OpenAI and skips providers without a key", () => {
+  it("tries OpenAI before Venice and skips providers without a key", () => {
     expect(imagesConfigured()).toBe(false);
-    process.env.OPENAI_API_KEY = "sk";
-    expect(imageProviders().map((p) => p.name)).toEqual(["openai"]);
     process.env.VENICE_API_KEY = "vk";
-    expect(imageProviders().map((p) => p.name)).toEqual(["venice", "openai"]);
+    expect(imageProviders().map((p) => p.name)).toEqual(["venice"]);
+    process.env.OPENAI_API_KEY = "sk";
+    expect(imageProviders().map((p) => p.name)).toEqual(["openai", "venice"]);
+  });
+
+  it("keeps Venice last whichever keys are set", () => {
+    process.env.OPENAI_API_KEY = "sk";
+    process.env.VENICE_API_KEY = "vk";
+    expect(imageProviders().at(-1)?.name).toBe("venice");
   });
 
   it("turns pixel sizes into Venice aspect ratios", () => {
@@ -48,37 +54,44 @@ describe("image providers", () => {
 });
 
 describe("generateImage", () => {
-  it("uses Venice when it answers", async () => {
+  it("uses OpenAI when it answers and never calls Venice", async () => {
     process.env.VENICE_API_KEY = "vk";
     process.env.OPENAI_API_KEY = "sk";
+    fetchMock.mockResolvedValueOnce(openaiOk());
+    const result = await generateImage(request);
+    expect(result).toMatchObject({ provider: "openai", model: "gpt-image-2.6-sunburst" });
+    expect(result.image.equals(PNG)).toBe(true);
+    expect(calledHosts()).toEqual(["api.openai.com"]);
+    expect(bodyOf(0)).toMatchObject({ size: "1024x1536", quality: "medium", output_format: "jpeg" });
+  });
+
+  it("falls back to Venice when OpenAI errors", async () => {
+    process.env.VENICE_API_KEY = "vk";
+    process.env.OPENAI_API_KEY = "sk";
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: "credit_balance_exhausted" } }), { status: 429 }));
     fetchMock.mockResolvedValueOnce(veniceOk());
     const result = await generateImage(request);
     expect(result).toMatchObject({ provider: "venice", model: "gpt-image-2-6-sunburst" });
-    expect(result.image.equals(PNG)).toBe(true);
+    expect(calledHosts()).toEqual(["api.openai.com", "api.venice.ai"]);
+    expect(bodyOf(1)).toMatchObject({ aspect_ratio: "2:3", resolution: "1K", quality: "medium", format: "jpeg", safe_mode: true });
+  });
+
+  it("uses Venice alone when it is the only key", async () => {
+    process.env.VENICE_API_KEY = "vk";
+    fetchMock.mockResolvedValueOnce(veniceOk());
+    expect((await generateImage(request)).provider).toBe("venice");
     expect(calledHosts()).toEqual(["api.venice.ai"]);
-    expect(bodyOf(0)).toMatchObject({ aspect_ratio: "2:3", resolution: "1K", quality: "medium", format: "jpeg", safe_mode: true });
   });
 
-  it("falls back to OpenAI when Venice errors", async () => {
+  it("treats a blurred or flagged Venice image as a failure", async () => {
     process.env.VENICE_API_KEY = "vk";
     process.env.OPENAI_API_KEY = "sk";
-    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: "Insufficient balance" }), { status: 402 }));
-    fetchMock.mockResolvedValueOnce(openaiOk());
-    const result = await generateImage(request);
-    expect(result.provider).toBe("openai");
-    expect(calledHosts()).toEqual(["api.venice.ai", "api.openai.com"]);
-    expect(bodyOf(1)).toMatchObject({ size: "1024x1536", quality: "medium", output_format: "jpeg" });
-  });
-
-  it("falls back when Venice blurs or flags the image", async () => {
-    process.env.VENICE_API_KEY = "vk";
-    process.env.OPENAI_API_KEY = "sk";
+    fetchMock.mockResolvedValueOnce(new Response("{}", { status: 500 }));
     fetchMock.mockResolvedValueOnce(veniceOk({ "x-venice-is-blurred": "true" }));
-    fetchMock.mockResolvedValueOnce(openaiOk());
-    expect((await generateImage(request)).provider).toBe("openai");
+    await expect(generateImage(request)).rejects.toThrow(/venice: Venice returned a blurred or flagged image/);
   });
 
-  it("falls back when Venice hangs past the timeout", async () => {
+  it("falls back when OpenAI hangs past the timeout", async () => {
     process.env.VENICE_API_KEY = "vk";
     process.env.OPENAI_API_KEY = "sk";
     fetchMock.mockImplementationOnce(
@@ -87,26 +100,26 @@ describe("generateImage", () => {
           init?.signal?.addEventListener("abort", () => reject(new Error("aborted")));
         })
     );
-    fetchMock.mockResolvedValueOnce(openaiOk());
-    expect((await generateImage({ ...request, timeoutMs: 20 })).provider).toBe("openai");
+    fetchMock.mockResolvedValueOnce(veniceOk());
+    expect((await generateImage({ ...request, timeoutMs: 20 })).provider).toBe("venice");
   });
 
   it("asks both providers for a transparent background", async () => {
     process.env.VENICE_API_KEY = "vk";
     process.env.OPENAI_API_KEY = "sk";
     fetchMock.mockResolvedValueOnce(new Response("{}", { status: 500 }));
-    fetchMock.mockResolvedValueOnce(openaiOk());
+    fetchMock.mockResolvedValueOnce(veniceOk());
     await generateImage({ ...request, format: "png", transparent: true });
-    expect(bodyOf(0)).toMatchObject({ transparent_background: true, format: "png" });
-    expect(bodyOf(1)).toMatchObject({ background: "transparent", output_format: "png" });
+    expect(bodyOf(0)).toMatchObject({ background: "transparent", output_format: "png" });
+    expect(bodyOf(1)).toMatchObject({ transparent_background: true, format: "png" });
   });
 
   it("reports every provider's error when none answers", async () => {
     process.env.VENICE_API_KEY = "vk";
     process.env.OPENAI_API_KEY = "sk";
-    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: "down" }), { status: 503 }));
     fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: { message: "credit_balance_exhausted" } }), { status: 429 }));
-    await expect(generateImage(request)).rejects.toThrow(/venice: Venice 503: down; openai: OpenAI 429: credit_balance_exhausted/);
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ error: "down" }), { status: 503 }));
+    await expect(generateImage(request)).rejects.toThrow(/openai: OpenAI 429: credit_balance_exhausted; venice: Venice 503: down/);
   });
 
   it("refuses without any key", async () => {

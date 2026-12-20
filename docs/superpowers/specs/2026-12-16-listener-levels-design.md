@@ -58,7 +58,7 @@ gives them one.
 - **Poster:** `services/ai/images.ts` from the bot: Venice first (`VENICE_API_KEY`, model
   `VENICE_IMAGE_MODEL`, default gpt-image-2-6-sunburst, ~$0.07 at medium), OpenAI as the
   fallback (`OPENAI_API_KEY`, `OPENAI_IMAGE_MODEL`). Owner's call (2026-12-16): Venice for
-  images from now on. Off until one key is in box83 .env (owner adds it), one per user per
+  images from now on (reversed 2026-12-20: OpenAI first, Venice always last). Off until one key is in box83 .env (owner adds it), one per user per
   14 days, fleet cap per month (`LEVELS_POSTER_MONTHLY_CAP`, default 60).
 - Private (linked) bots earn XP too: same database, same person.
 

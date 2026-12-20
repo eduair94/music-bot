@@ -1,11 +1,14 @@
 /**
- * Image generation for the bot and its scripts: Venice first, OpenAI as the
- * fallback. A provider is used only when its key is set:
- *   VENICE_API_KEY  (model: VENICE_IMAGE_MODEL, default gpt-image-2-6-sunburst)
+ * Image generation for the bot and its scripts: OpenAI first, Venice last
+ * (owner rule 2026-12-20: Venice is always the last provider tried). A
+ * provider is used only when its key is set:
  *   OPENAI_API_KEY  (model: OPENAI_IMAGE_MODEL, default gpt-image-2.6-sunburst)
+ *   VENICE_API_KEY  (model: VENICE_IMAGE_MODEL, default gpt-image-2-6-sunburst)
  * Venice serves the same GPT Image model the asset pack was made with, so both
- * routes print the same look. Any Venice failure (HTTP error, timeout, no
- * image, an image Venice blurred or flagged) moves on to OpenAI.
+ * routes print the same look. Any OpenAI failure (HTTP error, moderation
+ * block, timeout, no image) moves on to Venice; a Venice image that Venice
+ * blurred or flagged counts as a failure too. Higgsfield (second in the
+ * owner's image order) has no server-side key, so it is not wired.
  */
 
 export type ImageQuality = "low" | "medium" | "high";
@@ -100,11 +103,11 @@ const openai: () => Provider = () => ({
   }
 });
 
-/** Providers with a key, in the order they are tried. */
+/** Providers with a key, in the order they are tried. Venice always last. */
 export function imageProviders(): Provider[] {
   const list: Provider[] = [];
-  if (env("VENICE_API_KEY")) list.push(venice());
   if (env("OPENAI_API_KEY")) list.push(openai());
+  if (env("VENICE_API_KEY")) list.push(venice());
   return list;
 }
 
@@ -113,7 +116,7 @@ export const imagesConfigured = (): boolean => imageProviders().length > 0;
 /** One image from the first provider that answers; throws with every provider's error when none does. */
 export async function generateImage(req: ImageRequest): Promise<ImageResult> {
   const providers = imageProviders();
-  if (providers.length === 0) throw new Error("No image provider configured (VENICE_API_KEY or OPENAI_API_KEY)");
+  if (providers.length === 0) throw new Error("No image provider configured (OPENAI_API_KEY or VENICE_API_KEY)");
   const errors: string[] = [];
   for (const provider of providers) {
     const controller = new AbortController();

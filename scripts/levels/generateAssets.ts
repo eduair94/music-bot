@@ -1,12 +1,12 @@
 /**
  * Regenerates the listening-card asset pack (assets/profile/genres/*.webp and
- * tiers/*.webp) through services/ai/images (Venice, then OpenAI), from the
+ * tiers/*.webp) through services/ai/images (OpenAI, then Venice last), from the
  * prompts in services/levels/art.ts. Raw PNGs go to --raw (kept outside the repo).
  *
- *   set -a; . ~/.secrets/venice.env; . ~/.secrets/openai.env; set +a
+ *   set -a; . ~/.secrets/openai.env; . ~/.secrets/venice.env; set +a
  *   npx ts-node --transpile-only scripts/levels/generateAssets.ts --raw ../music-bot-assets-src/profile/raw [--only genre:rock,tier:backstage] [--quality high] [--force]
  *
- * Existing raw files are reused unless --force. ~$0.09 per image at high on Venice.
+ * Existing raw files are reused unless --force. ~$0.09 per image at high on Venice (the fallback).
  * The 2026-12-16 pack was made with gpt-image-2.6-sunburst at high quality (OpenAI).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -97,7 +97,7 @@ async function run(job: Job): Promise<void> {
 
 (async () => {
   if (!imagesConfigured() && jobs.some((job) => FORCE || !existsSync(join(RAW, `${job.id.replace(":", "-")}.png`)))) {
-    throw new Error("Neither VENICE_API_KEY nor OPENAI_API_KEY is set (see the header of this file).");
+    throw new Error("Neither OPENAI_API_KEY nor VENICE_API_KEY is set (see the header of this file).");
   }
   mkdirSync(RAW, { recursive: true });
   mkdirSync(join(OUT, "genres"), { recursive: true });

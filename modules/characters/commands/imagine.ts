@@ -13,8 +13,8 @@ import { described, EPHEMERAL, failureLine, imageCard, refusalReply, songCard, V
 
 /**
  * /imagine — create with AI.
- *   image <prompt> [style] [size]  an image (services/ai/images.ts: Venice, then OpenAI).
- *     Registered only when an image key is set (VENICE_API_KEY or OPENAI_API_KEY).
+ *   image <prompt> [style] [size]  an image (services/ai/images.ts: OpenAI, then Venice last).
+ *     Registered only when an image key is set (OPENAI_API_KEY or VENICE_API_KEY).
  *   song <prompt> [genre]          a song idea: title, lyrics and chords, as text.
  *     No music-generation API is configured, so no audio is made and none is promised.
  */

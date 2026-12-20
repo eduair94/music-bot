@@ -176,7 +176,7 @@ XP for every minute listened in a voice channel where a Bypass bot plays (deafen
 | Status | Command | Description | Notes |
 |--------|---------|-------------|-------|
 | [x] | `user profile [target]` | Listening card image: level, tier stamp, XP bar, top artists as a festival lineup, hours, songs, day streak, top genre | Genre panel from an AI-made pack (`assets/profile`); artists sorted into genres by Claude Haiku, cached in `artistgenres`. Server and global rank, streak reminder and premium tier under the card |
-| [x] | `user poster` | Personal AI poster on the card, from level 10 | Venice image API, OpenAI as fallback (`services/ai/images.ts`); off until `VENICE_API_KEY` or `OPENAI_API_KEY` is set. One per 14 days or per new tier; `LEVELS_POSTER_MONTHLY_CAP` (default 60) |
+| [x] | `user poster` | Personal AI poster on the card, from level 10 | OpenAI image API, Venice as the last fallback (`services/ai/images.ts`); off until `OPENAI_API_KEY` or `VENICE_API_KEY` is set. One per 14 days or per new tier; `LEVELS_POSTER_MONTHLY_CAP` (default 60) |
 | [x] | `user leaderboard` | This server's top 10 listeners by XP | `listenerguildxp` |
 | [x] | `rank [member]` | Server rank card: level and tier from XP earned in this server, place among its listeners, lineup and genre panel from the last 30 days here | Module `community` (`modules/community`). Lineup = minutes listened per artist here (`communitylisteningdays`) + requests (`playhistory`) |
 | [x] | `leaderboard [board] [page]` | Every module's board (listening XP, guess-the-song points, coins…), 10 a page up to the top 100, the caller's own place at the bottom; board `server` = the last 30 days: hours, listeners, top listeners/songs/artists, busiest day and hour, voice channels | Boards register in `structs/leaderboards.ts`; picker = autocomplete + menu in the reply. Others pressing get their own private copy |
@@ -731,7 +731,7 @@ Optional modules (`modules/`, see [modules/README.md](modules/README.md)). Each 
 | [x] | `character edit <character>` | Change one of your server's AI characters | Claude credit keys; daily limits per server and member, higher with premium |
 | [x] | `character delete <character>` | Delete one of your server's AI characters and what it remembers | Claude credit keys; daily limits per server and member, higher with premium |
 | [x] | `character forget [character]` | Erase what one AI character, or all of them, remember of you | Claude credit keys; daily limits per server and member, higher with premium |
-| [x] | `imagine song <prompt> [genre]` | A song idea written by AI: title, lyrics and chords (text, no audio) | Text only, no audio. `/imagine image` registers only when `VENICE_API_KEY` or `OPENAI_API_KEY` is set |
+| [x] | `imagine song <prompt> [genre]` | A song idea written by AI: title, lyrics and chords (text, no audio) | Text only, no audio. `/imagine image` registers only when `OPENAI_API_KEY` or `VENICE_API_KEY` is set |
 
 ---
 

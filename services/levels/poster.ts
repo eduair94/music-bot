@@ -7,8 +7,8 @@ import { type GenrePanel, levelForXp, POSTER_LEVEL, tierForLevel } from "./logic
 
 /**
  * Personal poster (level POSTER_LEVEL and up): a one-off artwork from the
- * person's genres, made by services/ai/images (Venice, then OpenAI). Off
- * unless VENICE_API_KEY or OPENAI_API_KEY is set. One per person per cooldown, or sooner when they
+ * person's genres, made by services/ai/images (OpenAI, then Venice last). Off
+ * unless OPENAI_API_KEY or VENICE_API_KEY is set. One per person per cooldown, or sooner when they
  * reach a new tier; the fleet makes at most LEVELS_POSTER_MONTHLY_CAP a month.
  */
 
