@@ -1904,6 +1904,35 @@
           "7": "Cooldown : 3 secondes par membre."
         },
         "dashboard": "Le tableau de bord web propose la même configuration rapide à /servers/'<'id du serveur>/setup : les mêmes trois préréglages, le même récapitulatif avant Appliquer et la même annulation pendant 7 jours."
+      },
+      "play-spotify": {
+        "title": "Commande /play_spotify : joue des chansons et des playlists Spotify dans Discord",
+        "description": "Joue Spotify dans ton salon vocal Discord : cherche un titre ou colle un lien Spotify vers un morceau, album, playlist ou podcast. Aucun compte requis.",
+        "summary": "Trouve une chanson sur Spotify par son nom, ou lance un lien Spotify, dans ton salon vocal.",
+        "intro": {
+          "0": "`/play_spotify` lance la musique Spotify dans ton salon vocal. Tape le nom d’une chanson, d’un artiste, ou les deux : Bypass cherche la chanson sur Spotify, pour te donner exactement le morceau que Spotify proposerait, puis la joue depuis YouTube. Personne sur le serveur n’a besoin d’un compte Spotify ni de Spotify Premium.",
+          "1": "Colle plutôt un lien Spotify, et il est joué comme `/play` le ferait : un morceau, un album entier, une playlist (autant de chansons que la file d’attente peut en contenir), les dix chansons les plus écoutées d’un artiste, ou un épisode ou une émission de podcast, qui sera lu depuis le flux du podcast. Une playlist privée sur Spotify est refusée avec une note te demandant de la rendre publique depuis le menu ⋯ de Spotify, puisque Spotify ne l’affiche à personne d’autre."
+        },
+        "options": {
+          "query": "Le nom d’une chanson, d’un artiste, ou un lien Spotify (morceau, album, playlist, artiste, épisode ou émission)."
+        },
+        "examples": {
+          "0": "Trouve la chanson sur Spotify et la lit.",
+          "1": "Ajoute les chansons de la playlist à la file d’attente, autant que possible.",
+          "2": "Ajoute tout l’album à la file d’attente, dans l’ordre.",
+          "3": "Lit cet épisode de podcast depuis le flux du podcast."
+        },
+        "permissions": {
+          "0": "Elle suit la règle « Ajouter des morceaux » du serveur (tout le monde par défaut), comme `/play`.",
+          "1": "Tu dois être dans un salon vocal, et Bypass a besoin des permissions Voir le salon, Se connecter et Parler dans ce salon."
+        },
+        "premium": "Gratuit pour tous les serveurs. Aucun vote ni Premium requis.",
+        "limits": {
+          "0": "La limite de taille de la file d’attente du serveur s’applique : une playlist ou un album ne remplit que l’espace restant.",
+          "1": "La limite de durée des chansons du serveur s’applique, comme avec `/play`.",
+          "2": "Elle ne fonctionne pas pendant qu'un jeu de devinette de chanson est en cours sur le serveur.",
+          "3": "Temps de recharge : 1 seconde par membre."
+        }
       }
     }
   },

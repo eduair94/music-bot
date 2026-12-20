@@ -129,7 +129,7 @@ const shapes: DocShape[] = [
       "/play song:https://deezer.com/album/… next:True",
       "/play song:lofi beats source:SoundCloud",
     ],
-    related: ["search", "play-file", "queue", "radio", "nowplaying", "skip"],
+    related: ["search", "play-spotify", "play-file", "queue", "radio", "nowplaying", "skip"],
   },
   {
     slug: "search",
@@ -184,7 +184,20 @@ const shapes: DocShape[] = [
       { name: "more", type: "whole number", required: false },
     ],
     examples: ["/podcast show:The Daily", "/podcast show:The Daily episode:election", "/podcast show:Hardcore History more:3"],
-    related: ["play", "queue", "seek", "skip"],
+    related: ["play", "queue", "seek", "skip", "play-spotify"],
+  },
+  {
+    slug: "play-spotify",
+    command: "/play_spotify",
+    usage: "/play_spotify query:<song, artist or Spotify link>",
+    options: [{ name: "query", type: "text", required: true }],
+    examples: [
+      "/play_spotify query:Blinding Lights The Weeknd",
+      "/play_spotify query:https://open.spotify.com/playlist/…",
+      "/play_spotify query:https://open.spotify.com/album/…",
+      "/play_spotify query:https://open.spotify.com/episode/…",
+    ],
+    related: ["play", "podcast", "queue", "autoplay", "radio"],
   },
   {
     slug: "lyrics",

@@ -1904,6 +1904,35 @@
           "7": "Cooldown: 3 Sekunden pro Mitglied."
         },
         "dashboard": "Das Web-Dashboard bietet dieselbe schnelle Einrichtung unter /servers/'<'server id>/setup: dieselben drei Voreinstellungen, dieselbe Zusammenfassung vor dem Übernehmen und dasselbe 7-Tage-Rückgängig."
+      },
+      "play-spotify": {
+        "title": "/play_spotify-Befehl: Spotify-Songs und -Playlists in Discord abspielen",
+        "description": "Spotify in deinem Discord-Sprachkanal abspielen: Songnamen suchen oder Spotify-Link zu Track, Album, Playlist oder Podcast einfügen. Kein Konto nötig.",
+        "summary": "Finde einen Song auf Spotify nach Namen oder spiele einen Spotify-Link in deinem Sprachkanal ab.",
+        "intro": {
+          "0": "`/play_spotify` spielt Spotify-Musik in deinem Sprachkanal ab. Gib einen Songnamen, einen Interpreten oder beides ein: Bypass sucht den Song auf Spotify, damit du genau den Track bekommst, den Spotify liefern würde, und spielt ihn von YouTube ab. Niemand im Server braucht ein Spotify-Konto oder Spotify Premium.",
+          "1": "Füge stattdessen einen Spotify-Link ein, und er wird wie bei `/play` abgespielt: ein Track, ein ganzes Album, eine Playlist (so viele Songs, wie in die Warteschlange passen), die zehn meistgespielten Songs eines Künstlers oder eine Podcast-Folge oder -Show, die aus dem eigenen Feed der Show abgespielt wird. Eine auf Spotify private Playlist wird abgelehnt mit dem Hinweis, sie im Spotify-⋯-Menü öffentlich zu machen, da Spotify sie sonst niemand anderem zeigt."
+        },
+        "options": {
+          "query": "Ein Songname, ein Interpret oder ein Spotify-Link (Track, Album, Playlist, Interpret, Folge oder Show)."
+        },
+        "examples": {
+          "0": "Findet den Song auf Spotify und spielt ihn ab.",
+          "1": "Stellt die Songs der Playlist in die Warteschlange, so viele wie hinein passen.",
+          "2": "Stellt das ganze Album in der richtigen Reihenfolge in die Warteschlange.",
+          "3": "Spielt diese Podcast-Folge aus dem eigenen Feed der Show ab."
+        },
+        "permissions": {
+          "0": "Es gilt die Regel „Songs hinzufügen“ des Servers (standardmäßig für alle), wie bei `/play`.",
+          "1": "Du musst in einem Sprachkanal sein, und Bypass braucht dort die Berechtigungen Kanal anzeigen, Verbinden und Sprechen."
+        },
+        "premium": "Für jeden Server kostenlos. Kein Voting und kein Premium nötig.",
+        "limits": {
+          "0": "Das Warteschlangenlimit des Servers gilt: Eine Playlist oder ein Album füllt nur den verbleibenden Platz.",
+          "1": "Das Songlängenlimit des Servers gilt, wie bei `/play`.",
+          "2": "Es funktioniert nicht, während auf dem Server ein Ratespiel mit Songs läuft.",
+          "3": "Cooldown: 1 Sekunde pro Mitglied."
+        }
       }
     }
   },

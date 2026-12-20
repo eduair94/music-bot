@@ -1904,6 +1904,35 @@
           "7": "Tiempo de espera: 3 segundos por miembro."
         },
         "dashboard": "El panel web tiene la misma configuración rápida en /servers/'<'server id>/setup: los mismos tres ajustes preestablecidos, el mismo resumen antes de Aplicar y el mismo deshacer de 7 días."
+      },
+      "play-spotify": {
+        "title": "Comando /play_spotify: reproduce canciones y listas de Spotify en Discord",
+        "description": "Reproduce Spotify en tu canal de voz de Discord: busca canciones o pega enlaces a canciones, álbumes, listas o podcasts. Sin cuenta.",
+        "summary": "Encuentra una canción en Spotify por nombre, o reproduce un enlace de Spotify, en tu canal de voz.",
+        "intro": {
+          "0": "`/play_spotify` reproduce música de Spotify en tu canal de voz. Escribe el nombre de una canción, un artista o ambos: Bypass busca la canción en Spotify, así te da la pista exacta que te devolvería Spotify, y la reproduce desde YouTube. Nadie en el servidor necesita una cuenta de Spotify ni Spotify Premium.",
+          "1": "Pega un enlace de Spotify y se reproduce igual que lo reproduce `/play`: una canción, un álbum completo, una lista de reproducción (tantas canciones como quepan en la cola), las diez canciones más reproducidas de un artista, o un episodio o programa de podcast, que se reproduce desde el propio feed del programa. Una lista de reproducción privada en Spotify se rechaza con una nota para hacerla pública desde el menú ⋯ de Spotify, ya que Spotify no se la muestra a nadie más."
+        },
+        "options": {
+          "query": "Un nombre de canción, un artista o un enlace de Spotify (canción, álbum, lista de reproducción, artista, episodio o programa)."
+        },
+        "examples": {
+          "0": "Encuentra la canción en Spotify y la reproduce.",
+          "1": "Añade a la cola las canciones de la lista de reproducción, tantas como quepan.",
+          "2": "Añade a la cola el álbum completo en orden.",
+          "3": "Reproduce ese episodio del podcast desde el propio feed del programa."
+        },
+        "permissions": {
+          "0": "Sigue la regla \"Añadir canciones\" del servidor (para todos por defecto), igual que `/play`.",
+          "1": "Debes estar en un canal de voz, y Bypass necesita los permisos Ver canal, Conectar y Hablar en ese canal."
+        },
+        "premium": "Gratis para todos los servidores. No se necesita voto ni Premium.",
+        "limits": {
+          "0": "Se aplica el límite de tamaño de la cola del servidor: una lista de reproducción o un álbum solo llena el espacio que quede libre.",
+          "1": "Se aplica el límite de duración de las canciones del servidor, igual que con `/play`.",
+          "2": "No funciona mientras haya un juego de adivinar la canción en curso en el servidor.",
+          "3": "Tiempo de espera: 1 segundo por miembro."
+        }
       }
     }
   },

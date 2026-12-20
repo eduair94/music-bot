@@ -1904,6 +1904,35 @@
           "7": "Cooldown: 3 segundos por membro."
         },
         "dashboard": "O painel web tem a mesma configuração rápida em /servers/'<'server id>/setup: os mesmos três predefinidos, o mesmo resumo antes de Aplicar e o mesmo desfazer de 7 dias."
+      },
+      "play-spotify": {
+        "title": "Comando /play_spotify: toque músicas e playlists do Spotify no Discord",
+        "description": "Toque Spotify no seu canal de voz do Discord: pesquise por nome ou cole um link de faixa, álbum, playlist ou podcast. Não precisa de conta Spotify.",
+        "summary": "Encontre uma música no Spotify pelo nome ou toque um link do Spotify no seu canal de voz.",
+        "intro": {
+          "0": "`/play_spotify` toca músicas do Spotify no seu canal de voz. Digite o nome de uma música, de um artista ou os dois: o Bypass procura a música no Spotify, então você recebe a faixa exata que o Spotify mostraria e ela toca pelo YouTube. Ninguém no servidor precisa de conta Spotify nem de Spotify Premium.",
+          "1": "Cole um link do Spotify e ele toca como o `/play` toca: uma faixa, um álbum inteiro, uma playlist (tantas músicas quanto couberem na fila), as dez músicas mais tocadas de um artista, ou um episódio ou programa de podcast, que toca pelo próprio feed do programa. Uma playlist privada no Spotify é recusada com uma observação para torná-la pública no menu ⋯ do Spotify, já que o Spotify não a mostra para mais ninguém."
+        },
+        "options": {
+          "query": "O nome de uma música, um artista ou um link do Spotify (faixa, álbum, playlist, artista, episódio ou programa)."
+        },
+        "examples": {
+          "0": "Encontra a música no Spotify e a toca.",
+          "1": "Coloca as músicas da playlist na fila, tantas quantas couberem.",
+          "2": "Coloca o álbum inteiro na fila, em ordem.",
+          "3": "Toca aquele episódio do podcast pelo próprio feed do programa."
+        },
+        "permissions": {
+          "0": "Segue a regra \"Adicionar músicas\" do servidor (todos por padrão), como o `/play`.",
+          "1": "Você precisa estar em um canal de voz, e o Bypass precisa das permissões Ver canal, Conectar e Falar nele."
+        },
+        "premium": "Gratuito para todos os servidores. Não é necessário voto nem Premium.",
+        "limits": {
+          "0": "O limite de tamanho da fila do servidor se aplica: uma playlist ou álbum só preenche o espaço que sobrar.",
+          "1": "O limite de duração das músicas do servidor se aplica, assim como em `/play`.",
+          "2": "Não funciona enquanto um jogo de adivinhar a música estiver em andamento no servidor.",
+          "3": "Tempo de espera: 1 segundo por membro."
+        }
       }
     }
   },
