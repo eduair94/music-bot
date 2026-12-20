@@ -1,7 +1,7 @@
 import { AttachmentExtractor, SoundCloudExtractor, SpotifyExtractor } from "@discord-player/extractor";
 import { ytdlpJson } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
-import { bridgeLink, BridgedSong, BridgeResult, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
+import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcastQuery, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
@@ -1620,7 +1620,8 @@ export class DiscordPlayerService {
    */
   public async findSong(queue: GuildQueue, query: string, options: { requestedBy?: User | null; ignoreDurationLimit?: boolean }): Promise<Track> {
     if (!this.player) throw new PlayError("noResults", { query });
-    const normalized = normalizeYouTubeQuery(query.trim());
+    const trimmed = normalizeYouTubeQuery(query.trim());
+    const normalized = (await spotifyPodcastQuery(trimmed)) ?? trimmed;
     const bridged = await bridgeLink(normalized, 1);
     refuseBridged(bridged, normalized);
     const bridgedSong = bridged?.kind === "song" ? bridged.song : bridged?.kind === "collection" ? bridged.songs[0] ?? null : null;
@@ -1663,6 +1664,8 @@ export class DiscordPlayerService {
     // QueryResolver rebuilds any multi-param YouTube link as /watch, which
     // without a video id resolves to nothing — playlists silently vanish.
     query = normalizeYouTubeQuery(query.trim());
+    // A Spotify episode or show link plays from the show's own feed (as /podcast does).
+    if (!options.song) query = (await spotifyPodcastQuery(query)) ?? query;
 
     console.log(`[DiscordPlayer] 🔍 Searching: ${query}`);
     const startTime = Date.now();

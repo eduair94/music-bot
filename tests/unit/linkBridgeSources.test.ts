@@ -149,3 +149,51 @@ describe("Spotify playlists Spotify will not show (private or deleted)", () => {
     expect(await bridgeLink("https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M", 10)).toBeNull();
   });
 });
+
+describe("Spotify podcast links (episodes and shows) play from the show's own feed", () => {
+  // What open.spotify.com/embed answers for an episode and for a show (12-20, prod probe: a show's page shows its latest episode).
+  const embed = (entity: unknown) => `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { state: { data: { entity } } } } })}</script>`;
+  const episode = { type: "episode", name: "John Kiriakou UNLOADS on Hunting Terrorists", title: "John Kiriakou UNLOADS on Hunting Terrorists", subtitle: "Julian Dorey Daily" };
+
+  it("an episode link becomes a podcast query for that episode of its show", async () => {
+    const { parsePodcastQuery } = await import("../../services/sourceQueries");
+    const { spotifyPodcastQuery } = await import("../../services/linkBridge");
+    routes.set("https://open.spotify.com/embed/episode/6k2SjpWqUd9Fy9XOLCdjHk", embed(episode));
+    const query = await spotifyPodcastQuery("https://open.spotify.com/episode/6k2SjpWqUd9Fy9XOLCdjHk?si=1e55fb574f3e4e48");
+    expect(query).toMatch(/^bypass-podcast:show=/);
+    expect(parsePodcastQuery(query!)).toEqual({ show: "Julian Dorey Daily", episode: "John Kiriakou UNLOADS on Hunting Terrorists" });
+  });
+
+  it("the same link given as /podcast's show (with more:) keeps the episodes to queue after it", async () => {
+    const { parsePodcastQuery, podcastQuery } = await import("../../services/sourceQueries");
+    const { spotifyPodcastQuery } = await import("../../services/linkBridge");
+    routes.set("https://open.spotify.com/embed/episode/6k2SjpWqUd9Fy9XOLCdjHk", embed(episode));
+    const query = await spotifyPodcastQuery(podcastQuery({ show: "https://open.spotify.com/intl-es/episode/6k2SjpWqUd9Fy9XOLCdjHk?si=x", more: 2 }));
+    expect(parsePodcastQuery(query!)).toEqual({ show: "Julian Dorey Daily", episode: "John Kiriakou UNLOADS on Hunting Terrorists", more: 2 });
+  });
+
+  it("a show link plays the show's latest episode", async () => {
+    const { parsePodcastQuery } = await import("../../services/sourceQueries");
+    const { spotifyPodcastQuery } = await import("../../services/linkBridge");
+    routes.set("https://open.spotify.com/embed/show/6CVBBgbtybzUrC7wcSVsuR", embed({ ...episode, name: "Latest", title: "Latest" }));
+    expect(parsePodcastQuery((await spotifyPodcastQuery("https://open.spotify.com/show/6CVBBgbtybzUrC7wcSVsuR"))!)).toEqual({ show: "Julian Dorey Daily", episode: undefined });
+    routes.set("https://open.spotify.com/embed/show/0gxyHStUsqpMadRV0Di1Qt", embed({ type: "show", name: "The Daily" }));
+    expect(parsePodcastQuery((await spotifyPodcastQuery("https://open.spotify.com/show/0gxyHStUsqpMadRV0Di1Qt"))!)).toEqual({ show: "The Daily", episode: undefined });
+  });
+
+  it("leaves every other query alone, without asking Spotify", async () => {
+    const { podcastQuery } = await import("../../services/sourceQueries");
+    const { spotifyPodcastQuery } = await import("../../services/linkBridge");
+    for (const query of ["never gonna give you up", "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC", "https://youtube.com/watch?v=x", podcastQuery({ show: "The Daily" })]) {
+      expect(await spotifyPodcastQuery(query)).toBeNull();
+    }
+    expect(get).not.toHaveBeenCalled();
+  });
+
+  it("goes on with the link as it was when Spotify does not say (page without data, or down)", async () => {
+    const { spotifyPodcastQuery } = await import("../../services/linkBridge");
+    routes.set("https://open.spotify.com/embed/episode/6k2SjpWqUd9Fy9XOLCdjHk", "<html>Something went wrong</html>");
+    expect(await spotifyPodcastQuery("https://open.spotify.com/episode/6k2SjpWqUd9Fy9XOLCdjHk")).toBeNull();
+    expect(await spotifyPodcastQuery("https://open.spotify.com/episode/0000000000AAAAAAAAAAaa")).toBeNull();
+  });
+});

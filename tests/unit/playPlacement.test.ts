@@ -11,10 +11,11 @@ vi.mock("../../services/guildSettings", () => ({
 }));
 vi.mock("../../services/fleet/dispatcher", () => ({ servedByOtherInstance: async () => null }));
 vi.mock("../../utils/playFlow", () => ({ listenersElsewhere: () => null }));
-const bridge = vi.hoisted(() => ({ link: vi.fn(async () => null as unknown) }));
+const bridge = vi.hoisted(() => ({ link: vi.fn(async () => null as unknown), podcast: vi.fn(async () => null as string | null) }));
 vi.mock("../../services/linkBridge", async (original) => ({
   ...(await original<typeof import("../../services/linkBridge")>()),
-  bridgeLink: (...args: unknown[]) => bridge.link(...args)
+  bridgeLink: (...args: unknown[]) => bridge.link(...args),
+  spotifyPodcastQuery: (...args: unknown[]) => bridge.podcast(...args)
 }));
 
 import { DiscordPlayerService, PLAYER_OPTIONS } from "../../services/discordPlayer";
@@ -98,6 +99,7 @@ function usePlayer(queue: ReturnType<typeof fakeQueue> | null, found: ReturnType
 beforeEach(() => {
   settings.maxSongDuration = 0;
   bridge.link.mockResolvedValue(null);
+  bridge.podcast.mockResolvedValue(null);
 });
 
 afterEach(() => {
@@ -213,5 +215,21 @@ describe("a link the service refused to show", () => {
 describe("the player's query cache", () => {
   it("is off: a cached link hands every request the same Track, so one add's marks and requester would show on another's", () => {
     expect(PLAYER_OPTIONS).toMatchObject({ queryCache: null, skipFFmpeg: false });
+  });
+});
+
+describe("a Spotify podcast link", () => {
+  it("is played from the show's own feed by the podcast extractor, not searched for on YouTube", async () => {
+    usePlayer(null, fakeResult([song("episode")]));
+    const { PODCAST_EXTRACTOR_ID, podcastQuery } = await import("../../services/sourceQueries");
+    const feedQuery = podcastQuery({ show: "Julian Dorey Daily", episode: "John Kiriakou UNLOADS on Hunting Terrorists" });
+    bridge.podcast.mockResolvedValue(feedQuery);
+
+    await service.play(voice, "https://open.spotify.com/episode/6k2SjpWqUd9Fy9XOLCdjHk?si=1e55fb574f3e4e48", text, 128, 100, { requestedBy: founder });
+
+    expect(bridge.podcast).toHaveBeenCalledWith("https://open.spotify.com/episode/6k2SjpWqUd9Fy9XOLCdjHk?si=1e55fb574f3e4e48");
+    expect(bridge.link).toHaveBeenCalledWith(feedQuery, expect.any(Number));
+    const search = (service.player as { search: ReturnType<typeof vi.fn> }).search;
+    expect(search).toHaveBeenCalledWith(feedQuery, expect.objectContaining({ searchEngine: `ext:${PODCAST_EXTRACTOR_ID}` }));
   });
 });

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { fetchChart, parseChartUrl } from "./charts";
+import { parsePodcastQuery, PODCAST_PROTOCOL, podcastQuery, sourceProtocolOf } from "./sourceQueries";
 import { spotifyData, SPOTIFY_DATA_SITE } from "./spotifyData";
 import { isTidalHost, parseTidalArtistName, parseTidalEmbed, parseTidalTrackPage, parseTidalUrl, TIDAL_SHORT_HOST, tidalEmbedUrl } from "./tidal";
 
@@ -328,6 +329,55 @@ async function spotifyFromDataApi(type: SpotifyType, id: string, url: string, li
     songs,
     type: "playlist"
   };
+}
+
+/** open.spotify.com/(intl-xx/)(episode|show)/<id>: a podcast, which Spotify has no songs for. */
+export function parseSpotifyPodcastUrl(text: string): { type: "episode" | "show"; id: string } | null {
+  let url: URL;
+  try {
+    url = new URL(text.trim());
+  } catch {
+    return null;
+  }
+  if (url.hostname !== "open.spotify.com") return null;
+  const match = url.pathname.match(/^\/(?:intl-[a-z-]+\/)?(?:embed\/)?(episode|show)\/([A-Za-z0-9]{10,40})/i);
+  return match ? { type: match[1].toLowerCase() as "episode" | "show", id: match[2] } : null;
+}
+
+const text = (value: unknown): string => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "");
+
+/**
+ * A Spotify podcast link (an episode or a show), pasted into /play or as
+ * /podcast's show, → the podcast query that plays it from the show's own RSS
+ * feed (services/podcasts): Spotify streams no podcast audio to anyone else,
+ * but nearly every show also publishes its feed. The embed page names the
+ * episode and its show (a show's page shows its latest episode). Null for
+ * any other text, or when Spotify does not say; the query then goes on as it was.
+ */
+export async function spotifyPodcastQuery(query: string): Promise<string | null> {
+  let link = query.trim();
+  let more = 0;
+  let episode: string | undefined;
+  if (sourceProtocolOf(link) === PODCAST_PROTOCOL) {
+    const asked = parsePodcastQuery(link);
+    if (!asked) return null;
+    ({ show: link, episode, more = 0 } = asked);
+  }
+  const parsed = parseSpotifyPodcastUrl(link);
+  if (!parsed) return null;
+  try {
+    const { data } = await http.get(`https://open.spotify.com/embed/${parsed.type}/${parsed.id}`, { responseType: "text" });
+    const entity = parseSpotifyEmbed(String(data));
+    const show = text(entity?.type === "show" ? entity?.name : entity?.subtitle);
+    // An episode link names its episode; a show link plays the latest (or the one /podcast picked).
+    const wanted = parsed.type === "episode" ? text(entity?.title ?? entity?.name) : episode;
+    if (!show || (parsed.type === "episode" && !wanted)) return null;
+    console.log(`[LinkBridge] Spotify ${parsed.type} → podcast feed of "${show}"${wanted ? `: "${wanted}"` : ""}`);
+    return podcastQuery({ show, episode: wanted, more });
+  } catch (error) {
+    console.warn(`[LinkBridge] Spotify ${parsed.type} ${parsed.id} lookup failed:`, (error as Error)?.message ?? error);
+    return null;
+  }
 }
 
 async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
