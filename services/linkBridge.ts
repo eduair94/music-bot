@@ -344,10 +344,13 @@ export function parseSpotifyPodcastUrl(text: string): { type: "episode" | "show"
   return match ? { type: match[1].toLowerCase() as "episode" | "show", id: match[2] } : null;
 }
 
+const SPOTIFY_SHORT_LINK = /^https?:\/\/spotify\.link\/[A-Za-z0-9]+/i;
+
 const text = (value: unknown): string => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "");
 
 /**
- * A Spotify podcast link (an episode or a show), pasted into /play or as
+ * A Spotify podcast link (an episode or a show, or a spotify.link short link
+ * to one: a short link to a song costs one extra redirect), pasted into /play or as
  * /podcast's show, → the podcast query that plays it from the show's own RSS
  * feed (services/podcasts): Spotify streams no podcast audio to anyone else,
  * but nearly every show also publishes its feed. The embed page names the
@@ -363,9 +366,12 @@ export async function spotifyPodcastQuery(query: string): Promise<string | null>
     if (!asked) return null;
     ({ show: link, episode, more = 0 } = asked);
   }
-  const parsed = parseSpotifyPodcastUrl(link);
-  if (!parsed) return null;
+  if (!parseSpotifyPodcastUrl(link) && !SPOTIFY_SHORT_LINK.test(link)) return null;
   try {
+    // The app's Share button gives spotify.link short links; only where one points says whether it is a podcast.
+    const target = SPOTIFY_SHORT_LINK.test(link) ? await followShortLink(new URL(link)) : null;
+    const parsed = parseSpotifyPodcastUrl(target ? target.toString() : link);
+    if (!parsed) return null;
     const { data } = await http.get(`https://open.spotify.com/embed/${parsed.type}/${parsed.id}`, { responseType: "text" });
     const entity = parseSpotifyEmbed(String(data));
     const show = text(entity?.type === "show" ? entity?.name : entity?.subtitle);
@@ -375,7 +381,7 @@ export async function spotifyPodcastQuery(query: string): Promise<string | null>
     console.log(`[LinkBridge] Spotify ${parsed.type} → podcast feed of "${show}"${wanted ? `: "${wanted}"` : ""}`);
     return podcastQuery({ show, episode: wanted, more });
   } catch (error) {
-    console.warn(`[LinkBridge] Spotify ${parsed.type} ${parsed.id} lookup failed:`, (error as Error)?.message ?? error);
+    console.warn(`[LinkBridge] Spotify podcast lookup failed for ${link}:`, (error as Error)?.message ?? error);
     return null;
   }
 }

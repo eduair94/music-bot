@@ -8,11 +8,13 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const tidal = (name: string) => readFileSync(join(__dirname, "../fixtures/tidal", name), "utf8");
 
 const routes = new Map<string, unknown>();
+/** Where a short link ends up after its redirects (the final URL axios reports). */
+const redirects = new Map<string, string>();
 const get = vi.fn(async (url: string, options?: { params?: Record<string, unknown> }) => {
   const query = options?.params ? `?${new URLSearchParams(Object.entries(options.params).map(([k, v]) => [k, String(v)])).toString()}` : "";
   const key = `${url}${query}`;
   if (!routes.has(key)) throw new Error(`no recorded answer for ${key}`);
-  return { data: routes.get(key), request: { res: { responseUrl: url } } };
+  return { data: routes.get(key), request: { res: { responseUrl: redirects.get(key) ?? url } } };
 });
 
 vi.mock("axios", () => {
@@ -28,6 +30,7 @@ const deezerTop = (n: number, artist: string) => ({
 
 beforeEach(() => {
   routes.clear();
+  redirects.clear();
   get.mockClear();
 });
 
@@ -195,5 +198,24 @@ describe("Spotify podcast links (episodes and shows) play from the show's own fe
     routes.set("https://open.spotify.com/embed/episode/6k2SjpWqUd9Fy9XOLCdjHk", "<html>Something went wrong</html>");
     expect(await spotifyPodcastQuery("https://open.spotify.com/episode/6k2SjpWqUd9Fy9XOLCdjHk")).toBeNull();
     expect(await spotifyPodcastQuery("https://open.spotify.com/episode/0000000000AAAAAAAAAAaa")).toBeNull();
+  });
+});
+
+describe("Spotify short links (the app's Share button) to a podcast", () => {
+  it("are followed: an episode behind a spotify.link plays from its show's feed", async () => {
+    const { parsePodcastQuery } = await import("../../services/sourceQueries");
+    const { spotifyPodcastQuery } = await import("../../services/linkBridge");
+    routes.set("https://spotify.link/AbCdEf123", "<html></html>");
+    redirects.set("https://spotify.link/AbCdEf123", "https://open.spotify.com/episode/6k2SjpWqUd9Fy9XOLCdjHk?si=x");
+    const entity = { type: "episode", title: "John Kiriakou UNLOADS", subtitle: "Julian Dorey Daily" };
+    routes.set("https://open.spotify.com/embed/episode/6k2SjpWqUd9Fy9XOLCdjHk", `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { state: { data: { entity } } } } })}</script>`);
+    expect(parsePodcastQuery((await spotifyPodcastQuery("https://spotify.link/AbCdEf123"))!)).toEqual({ show: "Julian Dorey Daily", episode: "John Kiriakou UNLOADS" });
+  });
+
+  it("leave a short link to a song to the bridge", async () => {
+    const { spotifyPodcastQuery } = await import("../../services/linkBridge");
+    routes.set("https://spotify.link/Song123", "<html></html>");
+    redirects.set("https://spotify.link/Song123", "https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC");
+    expect(await spotifyPodcastQuery("https://spotify.link/Song123")).toBeNull();
   });
 });
