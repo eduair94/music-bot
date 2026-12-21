@@ -57,6 +57,7 @@ export const REF_LABELS: Record<string, string> = {
   site: "Website (no campaign)",
   "site-header": "Website header",
   "site-hero": "Website hero",
+  "site-gate-step": "Website hero: step 1 sign",
   "site-pricing": "Website pricing",
   "site-install": "Install guide",
   "site-footer": "Website footer",
@@ -322,6 +323,19 @@ export function refForHost(host: string): string {
 }
 
 /**
+ * A `utm_source` as a ref code. Some sources put their own host there
+ * (ChatGPT tags every link it cites `?utm_source=chatgpt.com`): a value shaped
+ * like a host maps like that referrer, so it lands in the same channel
+ * ("chatgpt", not "chatgpt-com"). Anything else is normalized as before.
+ */
+export function sourceRef(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const value = raw.trim().toLowerCase();
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(value)) return refForHost(value);
+  return normalizeRef(value);
+}
+
+/**
  * The visit's source from its URL and referrer, normalized like refs:
  * ?ref= wins, then utm_source, then the referrer's host (known hosts map to
  * their code, "top.gg" → "topgg"; others become "example-com"), then "direct".
@@ -329,7 +343,7 @@ export function refForHost(host: string): string {
  */
 export function sourceFromVisit(search: URLSearchParams, referrer: string, ownHost: string): Omit<FirstTouch, "t" | "l"> {
   const ref = normalizeRef(search.get("ref"));
-  const utmSource = normalizeRef(search.get("utm_source"));
+  const utmSource = sourceRef(search.get("utm_source"));
   const medium = normalizeRef(search.get("utm_medium")) ?? undefined;
   const campaign = normalizeRef(search.get("utm_campaign")) ?? undefined;
   if (ref) return { s: ref, m: medium ?? "ref", c: campaign };
