@@ -26,7 +26,7 @@ What was built on 2026-11-28 to measure and grow Bypass, what the owner has to s
 | Command guides | `/commands/<name>` (16 pages, `data/commandDocs.ts`) | Search entry points for "discord bot play/lyrics/24/7 command"; CTA `ref=site-command`. |
 | Comparison | `/compare` + home table (`data/comparison.ts`) | Bypass vs Jockie Music, Uzox, Green-bot; every claim sourced, checked 2026-11-28. Re-check every few months. CTA `ref=site-compare`. |
 | Alternative pages | `/alternatives` + `/alternatives/<slug>` (`data/alternatives.ts`) | Search entry points for people replacing Rythm, Groovy, FredBoat, Hydra (shut down or dropped music) and comparing Jockie Music. Every claim about the other bot sourced (checked 2026-11-29); CTA `ref=site-alternative`. Re-check sources every few months. |
-| SEO extras | root metadata, `public/llms.txt` | Search Console / Bing verification tags; a factual summary for AI assistants, now linking the command guides and `/compare`. |
+| SEO extras | root metadata, `/llms.txt` + `/llms-full.txt` (`src/lib/llms-txt.ts`) | Search Console / Bing verification tags; a factual summary for AI assistants linking the command guides and `/compare`, and the full reference (every command, manuals, plans, limits, languages, FAQ), both generated from the site's data at build time. |
 | Outreach drafts | [OUTREACH.md](OUTREACH.md) | Reddit post, partner-server DM, review ask, each with its own `ref`. |
 
 **Known cost:** gtag.js itself costs about 7 Lighthouse mobile performance points on `/` (blocking time +330 ms under Lighthouse's CPU throttle; CLS stays 0). The alternative is loading GA on the visitor's first interaction, which stops counting visitors who leave without clicking. Kept accurate counting for now.
