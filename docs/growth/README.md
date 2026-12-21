@@ -10,6 +10,7 @@ What was built on 2026-11-28 to measure and grow Bypass, what the owner has to s
 | Microsoft Clarity | same | Session replays, heatmaps, rage/dead clicks on landing and dashboard. |
 | Click tracking | delegated listener, `data-track-*` | `add_bot_click`, `support_click`, `premium_click`, `vote_click`… with the button's location. |
 | Invite attribution | `/invite?ref=<code>` + bot `services/growth/acquisition.ts` | Which source brought each server, server-side `bot_added` conversion in GA4. |
+| AI-assistant attribution | `sourceRef()` in `shared/growth.ts` | A host-shaped `utm_source` maps like that referrer: ChatGPT tags every cited link `?utm_source=chatgpt.com`, credited `chatgpt` (was `chatgpt-com` before 2026-12-21). 2026-12-21: 8 of 17 joins in a day came from ChatGPT; GA4 channel "AI Assistant". The hero's step-1 sign links `ref=site-gate-step`. |
 | Activation + churn | same | `first_play` and `bot_removed` per server and per source. |
 | Usage | bot `services/usage/`, `/admin` → Usage | Daily/weekly/monthly active servers and users (listeners included), voice channels live and peak, hours listened. See TRACKING_PLAN → Usage. |
 | Referral loop | `/invite` command | Each user's Invite button is a personal link (`ref=u-<id>`); a referred server that plays music gives the referrer 12 h of vote perks (max 5 a week). |
