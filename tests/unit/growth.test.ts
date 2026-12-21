@@ -14,6 +14,7 @@ import {
   pickAttribution,
   serializeFirstTouch,
   sourceFromVisit,
+  sourceRef,
   refLabel,
   trackedInviteUrl,
   type InviteClick
@@ -144,6 +145,18 @@ describe("first touch", () => {
     expect(sourceFromVisit(q(""), "https://some-blog.example.org/post", "bp.test").s).toBe("some-blog-example-org");
     expect(sourceFromVisit(q(""), "https://bp.test/commands", "bp.test").s).toBe("direct");
     expect(sourceFromVisit(q(""), "", "bp.test").s).toBe("direct");
+  });
+  it("reads a host-shaped utm_source like the referrer it names", () => {
+    const q = (s: string) => new URLSearchParams(s);
+    // ChatGPT appends ?utm_source=chatgpt.com to every link it cites: that is the ChatGPT channel, not "chatgpt-com".
+    expect(sourceFromVisit(q("utm_source=chatgpt.com"), "", "bp.test").s).toBe("chatgpt");
+    expect(sourceFromVisit(q("utm_source=perplexity.ai"), "", "bp.test").s).toBe("perplexity");
+    expect(sourceFromVisit(q("utm_source=www.top.gg&utm_medium=listing"), "", "bp.test")).toEqual({ s: "topgg", m: "listing", c: undefined });
+    // Plain codes and unknown hosts keep their old spelling.
+    expect(sourceFromVisit(q("utm_source=discordplace"), "", "bp.test").s).toBe("discordplace");
+    expect(sourceFromVisit(q("utm_source=some-blog.example.org"), "", "bp.test").s).toBe("some-blog-example-org");
+    expect(sourceRef("Not A Host.")).toBe("not-a-host");
+    expect(sourceRef(undefined)).toBeNull();
   });
 });
 

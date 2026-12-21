@@ -35,6 +35,12 @@ describe("buildInviteClick", () => {
     expect(plain).toMatchObject({ ref: "site-hero", placement: "site-hero" });
   });
 
+  it("credits an AI assistant's utm_source=<host> to its channel", () => {
+    // ChatGPT tags every cited link ?utm_source=chatgpt.com (12-21: 5 joins came that way as "chatgpt-com").
+    const c = buildInviteClick(req({ searchParams: { ref: "site-hero", utm_source: "chatgpt.com" } }), "ai", NOW);
+    expect(c).toMatchObject({ ref: "chatgpt", placement: "site-hero", utmSource: "chatgpt-com" });
+  });
+
   it("falls back to utm_source, then first touch, then site", () => {
     expect(buildInviteClick(req({ searchParams: { utm_source: "Reddit" } }), "a", NOW).ref).toBe("reddit");
     const ft = encodeURIComponent(JSON.stringify({ s: "top-gg", m: "referral", c: "launch", t: NOW - 1000 }));

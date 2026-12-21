@@ -11,6 +11,7 @@ import {
   isPlacementRef,
   isRedirectStateRef,
   normalizeRef,
+  sourceRef,
   parseFirstTouch,
   parseGaClientId,
   parseGaSessionId,
@@ -143,7 +144,7 @@ export function buildInviteClick(req: InviteRequest, id: string, now: number, in
 
   const rawRef = normalizeRef(first(sp.ref));
   const placement = isPlacementRef(rawRef) ? rawRef! : undefined;
-  const explicit = (placement ? null : rawRef) ?? utmSource ?? null;
+  const explicit = (placement ? null : rawRef) ?? sourceRef(first(sp.utm_source)) ?? null;
   const ref = explicit ?? touchRef ?? placement ?? "site";
   const fromTouch = !explicit && Boolean(touchRef);
 
