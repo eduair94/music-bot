@@ -69,6 +69,10 @@ function guildLabel(e: IBotEventRecord): string {
       return `Quick setup undone${e.preset ? ` (${e.preset})` : ""}`;
     case "voice_lost":
       return `Lost its voice channel: ${VOICE_LOSS[e.reason ?? ""] ?? (e.reason || "?")}`;
+    case "voice_slow":
+      return `Slow voice connection (stuck ${e.stuck || "?"}, ${e.rejoins ?? 0} rejoin${e.rejoins === 1 ? "" : "s"}): ${
+        typeof e.readyMs === "number" ? `ready after ${Math.round(e.readyMs / 1000)} s` : "never ready"
+      }`;
     default:
       return `${e.event === "join" ? "Bot joined" : "Bot left"} (${e.memberCount ?? "?"} members)`;
   }

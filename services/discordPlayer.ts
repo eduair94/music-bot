@@ -34,6 +34,7 @@ import { WebAudioExtractor } from "./webAudio/extractor";
 import { replayStationsLive } from "./stations/liveReplay";
 import { errorEvent, guildEvent, playedMs, trackEvent } from "./telemetry/events";
 import { judgeVoiceLoss, watchVoiceConnection } from "./voiceLoss";
+import { guardVoiceReady } from "./voiceReady";
 import type { TrackEventType } from "../shared/types";
 
 /**
@@ -821,6 +822,7 @@ export class DiscordPlayerService {
     this.player.events.on("connection", (queue: GuildQueue) => {
       console.log("[DiscordPlayer] 🔊 Connected to voice channel");
       if (queue.guild) watchVoiceConnection(queue.guild.id, queue.connection);
+      if (queue.guild && queue.connection) this.guardFirstConnect(queue);
     });
 
     this.player.events.on("disconnect", (queue: GuildQueue) => {
@@ -925,6 +927,21 @@ export class DiscordPlayerService {
     const played = playedSoFar(open);
     this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
     this.creditPlayed(queue, played);
+  }
+
+  /**
+   * A new voice connection that is not ready within seconds is asked for
+   * again instead of letting the song wait out the 120 s connectionTimeout
+   * (services/voiceReady); a slow one is recorded as a `voice_slow` event.
+   */
+  private guardFirstConnect(queue: GuildQueue): void {
+    const guild = queue.guild;
+    guardVoiceReady(queue.connection as unknown as Parameters<typeof guardVoiceReady>[0], (slow) => {
+      console.log(`[DiscordPlayer] 🐢 Slow voice connection in ${guild.id}: stuck ${slow.stuck}, ${slow.rejoins} rejoin(s), ready ${slow.readyMs === null ? "never" : `after ${slow.readyMs} ms`}`);
+      TelemetryService.getInstance().record(
+        guildEvent({ guildId: guild.id, event: "voice_slow", name: guild.name, memberCount: guild.memberCount, slow })
+      );
+    });
   }
 
   /**

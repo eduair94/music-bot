@@ -96,6 +96,20 @@ describe("judgeVoiceLoss", () => {
   });
 });
 
+describe("voice_slow event", () => {
+  it("carries where the connection was stuck, the rejoins and the time to ready", () => {
+    expect(
+      guildEvent({ guildId: "g", event: "voice_slow", name: "N", memberCount: 4, slow: { stuck: "connecting:2", rejoins: 1, readyMs: 16_400.4 } })
+    ).toMatchObject({ kind: "guild", event: "voice_slow", stuck: "connecting:2", rejoins: 1, readyMs: 16_400 });
+  });
+
+  it("leaves readyMs out when the connection never got ready", () => {
+    const ev = guildEvent({ guildId: "g", event: "voice_slow", name: "N", memberCount: 4, slow: { stuck: "signalling", rejoins: 2, readyMs: null } });
+    expect(ev).toMatchObject({ stuck: "signalling", rejoins: 2 });
+    expect(ev).not.toHaveProperty("readyMs");
+  });
+});
+
 describe("voice_lost event", () => {
   it("carries the cause as its reason", () => {
     expect(guildEvent({ guildId: "g", event: "voice_lost", name: "N", memberCount: 83, reason: "member" })).toMatchObject({

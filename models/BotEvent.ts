@@ -49,6 +49,10 @@ const botEventSchema = new Schema<IBotEventRecord>(
     feature: String,
     // guild tip_followed: when the tip was shown
     shownAt: Date,
+    // guild voice_slow: where a new voice connection was stuck, rejoins sent, ms until ready (absent = never)
+    stuck: String,
+    rejoins: Number,
+    readyMs: Number,
     // game start (source above: command | panel | again | stop)
     game: String,
     rounds: Number,

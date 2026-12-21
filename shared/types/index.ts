@@ -882,7 +882,7 @@ export type BotEventKind = "command" | "track" | "guild" | "error" | "game" | "f
  * "resume": the song a restart cut is back (services/resume): the same play going on, not a new "start".
  */
 export type TrackEventType = "start" | "resume" | "finish" | "skip" | "error" | "stop";
-export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed" | "voice_lost";
+export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed" | "voice_lost" | "voice_slow";
 /** Why the bot left its voice channel without being told to (services/voiceLoss): a `voice_lost` event's `reason`. */
 export type VoiceLossCause = "member" | "channelDeleted" | "connectionLost" | "removed";
 /** "lastfm": a scrobble or now-playing call Last.fm refused (services/lastfm). */
@@ -942,6 +942,12 @@ export interface GuildBotEvent {
   shownAt?: Date;
   /** `voice_lost` only: why the bot left its voice channel (a member disconnected it, the channel went, the connection failed, the bot was removed). */
   reason?: VoiceLossCause;
+  /** `voice_slow` only: where a new voice connection was stuck ("signalling", "connecting:2"; services/voiceReady). */
+  stuck?: string;
+  /** `voice_slow` only: how many times the channel was asked for again. */
+  rejoins?: number;
+  /** `voice_slow` only: ms from joining until the connection was ready; absent = it never was. */
+  readyMs?: number;
 }
 
 export interface ErrorBotEvent {
@@ -1021,6 +1027,9 @@ export interface IBotEventRecord {
   preset?: string;
   feature?: string;
   shownAt?: Date;
+  stuck?: string;
+  rejoins?: number;
+  readyMs?: number;
   game?: string;
   rounds?: number;
   genre?: string;
