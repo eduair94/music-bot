@@ -76,7 +76,19 @@ export default function Hero() {
                   <span className="h-14 w-0.5 shrink-0 bg-ink md:h-24" aria-hidden="true" />
                   <p className="bill ink-print text-[26px] leading-[0.95] md:text-[clamp(2rem,3.2vw,2.9rem)]">
                     <span className="sr-only">{t("stepLabel", { n: i + 1 })} </span>
-                    {t(`steps.${step}`)}
+                    {step === "add" ? (
+                      // Visitors click this sign expecting the invite (Clarity dead clicks 12-14 and 12-20).
+                      <Link
+                        href="/invite?ref=site-gate-step"
+                        prefetch={false}
+                        data-track-location="gate-step"
+                        className="decoration-2 underline-offset-[6px] hover:underline"
+                      >
+                        {t(`steps.${step}`)}
+                      </Link>
+                    ) : (
+                      t(`steps.${step}`)
+                    )}
                   </p>
                 </div>
                 <div className="ink-print ms-auto flex flex-col items-center gap-3 md:mt-3 md:gap-3">
