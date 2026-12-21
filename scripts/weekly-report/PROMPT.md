@@ -115,6 +115,12 @@ Inputs (paths are given in the first lines of the user message):
 
 ## 1. Gather
 
+**Stale clone first.** `git fetch origin`. Nothing pulls the clone this task
+runs in (it was 145 commits behind on 2026-12-21, so W51 started from an old
+copy of this file): when `git rev-list --count HEAD..origin/music` is above 0,
+follow `git show origin/music:scripts/weekly-report/PROMPT.md` instead and
+build code in a worktree off `origin/music`, never in that clone.
+
 Read `DATA_JSON`. Then collect, for the last 7 days and the 7 before:
 
 - **GA4** (Composio, `GOOGLE_ANALYTICS_RUN_REPORT`, property `properties/566149987`):
@@ -203,18 +209,11 @@ Load the `artifact-design` skill, then write one HTML page: title
 7. Tendencia: a small table or chart from the `summary-*.json` history.
 8. Fuentes y huecos de datos.
 
-Save it as `STATE_DIR/report-<WEEK>.html`. Publish it with the Artifact tool:
-if `STATE_DIR/artifact-url.txt` exists, publish to that `url` (same link every
-week); otherwise publish a new one with icon `chart` and write the returned
-link to `artifact-url.txt`.
-
-Which publishing tool a session has depends on where it runs. With no
-`Artifact` tool, look for the `mcp__claude-artifacts__*` tools instead: read
-`guide` (topic `pages`), then `get_artifact` with the id at the end of the
-saved link for the current version, and `publish_version` with that `slug`
-and `base_version`. With neither, keep the HTML, write `"published": false`
-in the summary and say so in the #growth message. Headless runs W48-W50 had
-neither: one ToolSearch for them is enough, then move on.
+Save it as `STATE_DIR/report-<WEEK>.html`. Publish it to the link in
+`STATE_DIR/artifact-url.txt` with the `Artifact` tool, or with
+`mcp__claude-artifacts__*` (`get_artifact`, then `publish_version`). Headless
+runs W48-W51 had neither: one ToolSearch, then write `"published": false` in
+the summary and say so in the #growth message.
 
 ## 4. Notify
 
