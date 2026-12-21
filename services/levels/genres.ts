@@ -10,7 +10,7 @@ import { type ArtistMinutes, GENRES, type Genre, isGenre } from "./logic";
  * means the card shows fewer genres this time.
  */
 
-const MODEL = () => (process.env.LEVELS_GENRE_MODEL || "claude-haiku-5-5").trim();
+const MODEL = () => (process.env.LEVELS_GENRE_MODEL || "haiku").trim();
 /** Artists sorted per card: the top of the person's list is what decides the genre. */
 const ARTISTS_PER_CARD = 25;
 const CLAUDE_TIMEOUT_MS = 15_000;

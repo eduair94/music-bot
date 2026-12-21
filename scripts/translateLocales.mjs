@@ -6,9 +6,9 @@
  *   node scripts/translateLocales.mjs es pt_br   # some locales
  *   node scripts/translateLocales.mjs --dry      # count what's missing, no API calls
  *
- * Model: Claude Haiku 5.5 by default ($0.10 / $0.50 per MTok, thinking off) —
+ * Model: the newest Claude Haiku by default (5.5: $0.10 / $0.50 per MTok, thinking off) —
  * UI strings don't need a bigger model, and every result is checked for lost
- * placeholders. Override with TRANSLATE_MODEL=claude-sonnet-5-5 (or opus) for
+ * placeholders. Override with TRANSLATE_MODEL=sonnet (or opus, or a full id) for
  * a quality pass.
  *
  * API keys come from C:\Users\airau\.secrets\claude-credit-keys.env (plan
@@ -19,12 +19,12 @@ import Anthropic from "@anthropic-ai/sdk";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { withClaudeModel } from "../shared/ai/claudeModels.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const LOCALES_DIR = path.join(here, "..", "locales");
 const KEYS_FILE = "C:\\Users\\airau\\.secrets\\claude-credit-keys.env";
-const MODEL = process.env.TRANSLATE_MODEL || "claude-haiku-5-5";
-const IS_HAIKU = MODEL.startsWith("claude-haiku");
+const MODEL = process.env.TRANSLATE_MODEL || "haiku";
 const CHUNK = 90;
 
 const LANGUAGE_NAMES = {
@@ -80,7 +80,8 @@ let keyIndex = 0;
 const keys = loadKeys();
 const deadKeys = new Set();
 
-async function callClaude(params) {
+/** `buildParams(model)` gets the id to send. */
+async function callClaude(buildParams) {
   for (let attempt = 0; attempt < keys.length * 2; attempt++) {
     const entry = keys[keyIndex % keys.length];
     if (deadKeys.has(entry.label)) {
@@ -89,7 +90,7 @@ async function callClaude(params) {
     }
     const client = new Anthropic({ apiKey: entry.key, maxRetries: 3, timeout: 10 * 60 * 1000 });
     try {
-      return await client.beta.messages.create(params);
+      return await withClaudeModel(client, MODEL, (model) => client.beta.messages.create(buildParams(model)));
     } catch (error) {
       const message = String(error?.error?.error?.message ?? error?.message ?? "");
       const creditProblem =
@@ -135,11 +136,11 @@ Rules:
 - Return one translation for every input key, with the same key.`;
 
 async function translateChunk(locale, entries) {
-  const response = await callClaude({
-    model: MODEL,
+  const response = await callClaude((model) => ({
+    model,
     max_tokens: 16000,
     // Haiku has no server-side refusal fallback; the bigger models keep it.
-    ...(IS_HAIKU
+    ...(model.startsWith("claude-haiku")
       ? { betas: [], thinking: { type: "disabled" }, output_config: { format: { type: "json_schema", schema: SCHEMA } } }
       : {
           betas: ["server-side-fallback-2026-07-01"],
@@ -153,9 +154,13 @@ async function translateChunk(locale, entries) {
         content: `Target language: ${LANGUAGE_NAMES[locale] ?? locale} (locale "${locale}").\n\nStrings (JSON, key → English):\n${JSON.stringify(Object.fromEntries(entries), null, 1)}`
       }
     ]
-  });
+  }));
   if (response.stop_reason === "refusal") {
     console.warn(`  refusal (${response.stop_details?.category ?? "unknown"}); skipping chunk`);
+    return {};
+  }
+  if (response.stop_reason === "schema_enforcement_failed") {
+    console.warn("  answer did not match the schema; skipping chunk");
     return {};
   }
   if (response.stop_reason === "max_tokens") console.warn("  hit max_tokens; partial chunk");

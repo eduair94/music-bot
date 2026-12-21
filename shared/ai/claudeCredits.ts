@@ -23,6 +23,7 @@
  * class in services/ai/claudeCredits.ts with a Mongo-backed one).
  */
 import Anthropic from "@anthropic-ai/sdk";
+import { currentClaudeModel, testedClaudeModelBehind, withClaudeModel, type ClaudeModelsClient } from "./claudeModels";
 
 export interface CreditKey {
   label: string;
@@ -34,6 +35,7 @@ export type ClaudeEffort = "low" | "medium" | "high" | "xhigh" | "max";
 export interface ClaudeJsonRequest {
   /** Stored with the usage row ("ai_playlist"). */
   feature: string;
+  /** `opus`, `sonnet` or `haiku` for the newest one of that tier, or a full id. */
   model: string;
   system: string;
   prompt: string;
@@ -56,7 +58,7 @@ export interface ClaudeJsonResult<T> {
 export interface ClaudeStreamRequest {
   /** Stored with the usage row ("site_assistant"). */
   feature: string;
-  /** Messages body; the SDK sets `stream`. */
+  /** Messages body; the SDK sets `stream`. `model` may be a tier, as in ClaudeJsonRequest. */
   body: Record<string, unknown>;
   signal?: AbortSignal;
   timeoutMs?: number;
@@ -86,13 +88,29 @@ export class ClaudeCallError extends Error {
 }
 
 /** Models that take `fallbacks: "default"` (a refusal is retried server-side on another model). */
-const SERVER_FALLBACK_MODELS = new Set(["claude-fable-5-2", "claude-fable-5-1", "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5"]);
+const SERVER_FALLBACK_MODELS = new Set([
+  "claude-fable-5-2",
+  "claude-fable-5-1",
+  "claude-opus-5-6",
+  "claude-opus-5-5",
+  "claude-opus-5",
+  "claude-sonnet-5-6",
+  "claude-sonnet-5-5"
+]);
+
+/** A model released after this code was tested is treated like the tested one of its tier. */
+const knownModel = (model: string): string => {
+  const id = currentClaudeModel(model);
+  return testedClaudeModelBehind(id) ?? id;
+};
 
 /** USD per token. Unknown models are priced as Opus so the cap errs high. */
 const PRICING: Record<string, { input: number; output: number }> = {
   "claude-haiku-5-5": { input: 0.1 / 1e6, output: 0.5 / 1e6 },
+  "claude-sonnet-5-6": { input: 2 / 1e6, output: 10 / 1e6 },
   "claude-sonnet-5-5": { input: 2 / 1e6, output: 10 / 1e6 },
   "claude-sonnet-5": { input: 2 / 1e6, output: 10 / 1e6 },
+  "claude-opus-5-6": { input: 4 / 1e6, output: 20 / 1e6 },
   "claude-opus-5-5": { input: 4 / 1e6, output: 20 / 1e6 },
   "claude-opus-5": { input: 5 / 1e6, output: 25 / 1e6 },
   "claude-opus-4-8": { input: 5 / 1e6, output: 25 / 1e6 }
@@ -100,7 +118,7 @@ const PRICING: Record<string, { input: number; output: number }> = {
 const DEFAULT_PRICING = { input: 5 / 1e6, output: 25 / 1e6 };
 
 export function estimateClaudeCost(model: string, inputTokens: number, outputTokens: number): number {
-  const p = PRICING[model] || DEFAULT_PRICING;
+  const p = PRICING[knownModel(model)] || DEFAULT_PRICING;
   return inputTokens * p.input + outputTokens * p.output;
 }
 
@@ -161,7 +179,7 @@ function retryAfterMs(err: any): number | undefined {
 
 /**
  * Pure: the Messages request body. Thinking is left at the model's default
- * (Claude Opus 5.5 can't turn it off; effort is the lever).
+ * (the current Opus and Sonnet can't turn it off; effort is the lever).
  */
 export function buildClaudeParams(req: ClaudeJsonRequest): Record<string, unknown> {
   return {
@@ -173,7 +191,7 @@ export function buildClaudeParams(req: ClaudeJsonRequest): Record<string, unknow
       ...(req.effort ? { effort: req.effort } : {}),
       format: { type: "json_schema", schema: req.schema }
     },
-    ...(SERVER_FALLBACK_MODELS.has(req.model) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {})
+    ...(SERVER_FALLBACK_MODELS.has(knownModel(req.model)) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } : {})
   };
 }
 
@@ -200,9 +218,11 @@ export function sumUsage(u: any): { inputTokens: number; outputTokens: number } 
   );
 }
 
+type CreditClient = Pick<Anthropic, "beta"> & ClaudeModelsClient;
+
 interface KeyState {
   key: CreditKey;
-  client: Pick<Anthropic, "beta"> | null;
+  client: CreditClient | null;
   restUntil: number;
   restReason: string;
 }
@@ -217,7 +237,7 @@ export interface ClaudeCreditsOptions {
   monthlyCapUsd?: number;
   exhaustedRetryMs?: number;
   store: UsageStore;
-  makeClient?: (apiKey: string) => Pick<Anthropic, "beta">;
+  makeClient?: (apiKey: string) => CreditClient;
   now?: () => number;
 }
 
@@ -237,7 +257,7 @@ export class ClaudeCredits {
   private readonly monthlyCapUsd: number;
   private readonly exhaustedRetryMs: number;
   private readonly store: UsageStore;
-  private readonly makeClient: (apiKey: string) => Pick<Anthropic, "beta">;
+  private readonly makeClient: (apiKey: string) => CreditClient;
   private readonly now: () => number;
   private cursor = 0;
   private spendMonth = "";
@@ -349,8 +369,10 @@ export class ClaudeCredits {
     for (const state of this.candidates(spend)) {
       let response: any;
       try {
-        state.client ??= this.makeClient(state.key.apiKey);
-        response = await state.client.beta.messages.create(buildClaudeParams(req) as any, req.timeoutMs ? { timeout: req.timeoutMs } : undefined);
+        const client = (state.client ??= this.makeClient(state.key.apiKey));
+        response = await withClaudeModel(client, req.model, (model) =>
+          client.beta.messages.create(buildClaudeParams({ ...req, model }) as any, req.timeoutMs ? { timeout: req.timeoutMs } : undefined)
+        );
       } catch (error: any) {
         if (this.restForError(state, error)) continue;
         console.warn(`[ClaudeCredits] ${req.feature} failed on ${state.key.label} (${classifyClaudeError(error)}):`, String(error?.message || error).slice(0, 300));
@@ -358,12 +380,13 @@ export class ClaudeCredits {
       }
 
       const usage = sumUsage(response.usage);
-      const model: string = response.model || req.model;
+      const model: string = response.model || currentClaudeModel(req.model);
       // Billed whatever came back: record before any early exit.
       const costUsd = this.recordUsage(state, req.feature, model, usage);
 
       if (response.stop_reason === "refusal") throw new ClaudeCallError("refused");
       if (response.stop_reason === "max_tokens") throw new ClaudeCallError("truncated");
+      if (response.stop_reason === "schema_enforcement_failed") throw new ClaudeCallError("invalid", "answer did not match the schema");
       const text = (response.content || [])
         .filter((b: any) => b?.type === "text")
         .map((b: any) => b.text)
@@ -396,19 +419,21 @@ export class ClaudeCredits {
       let started = false;
       let message: any;
       try {
-        state.client ??= this.makeClient(state.key.apiKey);
+        const client = (state.client ??= this.makeClient(state.key.apiKey));
         // The SDK validates `timeout` whenever the key is present, so leave it out rather than pass undefined.
         const options = req.timeoutMs ? { signal: req.signal, timeout: req.timeoutMs } : { signal: req.signal };
-        stream = state.client.beta.messages.stream(req.body as any, options);
-        stream.on("streamEvent", () => {
-          started = true;
+        message = await withClaudeModel(client, String(req.body.model), (model) => {
+          stream = client.beta.messages.stream({ ...req.body, model } as any, options);
+          stream.on("streamEvent", () => {
+            started = true;
+          });
+          stream.on("text", (delta: string) => req.onText?.(delta));
+          return stream.finalMessage();
         });
-        stream.on("text", (delta: string) => req.onText?.(delta));
-        message = await stream.finalMessage();
       } catch (error: any) {
         const partial = sumUsage(stream?.currentMessage?.usage);
         const recordPartial = () => {
-          if (partial.inputTokens || partial.outputTokens) this.recordUsage(state, req.feature, stream?.currentMessage?.model || String(req.body.model), partial);
+          if (partial.inputTokens || partial.outputTokens) this.recordUsage(state, req.feature, stream?.currentMessage?.model || currentClaudeModel(String(req.body.model)), partial);
         };
         if (req.signal?.aborted || error?.name === "APIUserAbortError") {
           recordPartial();
@@ -421,7 +446,7 @@ export class ClaudeCredits {
       }
 
       const usage = sumUsage(message.usage);
-      const model: string = message.model || String(req.body.model);
+      const model: string = message.model || currentClaudeModel(String(req.body.model));
       const costUsd = this.recordUsage(state, req.feature, model, usage);
       return { message, key: state.key.label, model, ...usage, cacheReadTokens: message.usage?.cache_read_input_tokens || 0, costUsd };
     }

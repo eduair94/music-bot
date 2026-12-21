@@ -136,7 +136,7 @@ describe("ClaudeCredits.streamMessage", () => {
     const ctl = new AbortController();
     const { credits, streamCalls } = setup({ ka: { message: message("hi") }, kb: { message: message("hi") } });
     await credits.streamMessage({ ...req, signal: ctl.signal, timeoutMs: 45_000 });
-    expect(streamCalls[0].body).toBe(req.body);
+    expect(streamCalls[0].body).toEqual(req.body);
     expect(streamCalls[0].opts).toEqual({ signal: ctl.signal, timeout: 45_000 });
   });
 

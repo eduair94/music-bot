@@ -33,7 +33,7 @@ export const MIN_AI_TRACKS = 5;
 export const MAX_AI_TRACKS = 50;
 export const MAX_PROMPT_LENGTH = 300;
 
-const MODEL = () => (process.env.AI_MODEL || "claude-opus-5-5").trim();
+const MODEL = () => (process.env.AI_MODEL || "opus").trim();
 const EFFORT = () => ((process.env.AI_EFFORT || "low").trim() as ClaudeEffort);
 
 const SCHEMA = {

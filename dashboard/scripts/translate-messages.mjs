@@ -8,10 +8,10 @@
  *   node scripts/translate-messages.mjs --dry        # count what would be translated
  *   node scripts/translate-messages.mjs --sync       # plain requests instead of a batch
  *
- * Cost: Claude Haiku 5.5 ($0.10 / $0.50 per MTok) through the Message Batches
+ * Cost: the newest Claude Haiku (5.5: $0.10 / $0.50 per MTok) through the Message Batches
  * API (−50 %), thinking off, structured JSON output. A translation that breaks
  * the ICU message (lost {argument}, renamed <tag>, unparsable plural) is
- * retried once on Claude Sonnet 5.5; if that also fails the key stays on the
+ * retried once on the newest Claude Sonnet; if that also fails the key stays on the
  * English fallback (src/i18n/request.ts) and is retried on the next run.
  *
  * API keys: C:\Users\airau\.secrets\claude-credit-keys.env (plan-credit keys,
@@ -22,13 +22,14 @@ import { parse, TYPE } from "@formatjs/icu-messageformat-parser";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { withClaudeModel } from "../../shared/ai/claudeModels.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(here, "..", "messages");
 const SNAPSHOT = path.join(DIR, ".en-snapshot.json");
 const KEYS_FILE = "C:\\Users\\airau\\.secrets\\claude-credit-keys.env";
-const MODEL = "claude-haiku-5-5";
-const RETRY_MODEL = "claude-sonnet-5-5";
+const MODEL = "haiku";
+const RETRY_MODEL = "sonnet";
 const CHUNK = 60;
 
 const LANGUAGES = {
@@ -201,8 +202,12 @@ function requestParams(locale, entries, model) {
   return {
     model,
     max_tokens: 16000,
-    thinking: { type: "disabled" },
-    output_config: { format: { type: "json_schema", schema: SCHEMA } },
+    // Haiku takes thinking off; Sonnet always thinks, so it gets the lowest effort.
+    ...(model.startsWith("claude-haiku") ? { thinking: { type: "disabled" } } : {}),
+    output_config: {
+      ...(model.startsWith("claude-haiku") ? {} : { effort: "low" }),
+      format: { type: "json_schema", schema: SCHEMA },
+    },
     system: SYSTEM,
     messages: [
       {
@@ -218,7 +223,7 @@ function requestParams(locale, entries, model) {
 }
 
 function readTranslations(message) {
-  if (message.stop_reason === "refusal") return {};
+  if (message.stop_reason === "refusal" || message.stop_reason === "schema_enforcement_failed") return {};
   const text = message.content.filter((b) => b.type === "text").map((b) => b.text).join("");
   try {
     return Object.fromEntries(JSON.parse(text).translations.map((t) => [t.key, t.text]));
@@ -229,9 +234,11 @@ function readTranslations(message) {
 
 async function runBatch(jobs) {
   return withClient(async (client) => {
-    const batch = await client.messages.batches.create({
-      requests: jobs.map((job) => ({ custom_id: job.id, params: requestParams(job.locale, job.entries, MODEL) })),
-    });
+    const batch = await withClaudeModel(client, MODEL, (model) =>
+      client.messages.batches.create({
+        requests: jobs.map((job) => ({ custom_id: job.id, params: requestParams(job.locale, job.entries, model) })),
+      }),
+    );
     console.log(`batch ${batch.id}: ${jobs.length} requests`);
     let status = batch;
     while (status.processing_status !== "ended") {
@@ -248,8 +255,10 @@ async function runBatch(jobs) {
   });
 }
 
-async function runSync(job, model) {
-  return withClient(async (client) => readTranslations(await client.messages.create(requestParams(job.locale, job.entries, model))));
+async function runSync(job, tier) {
+  return withClient(async (client) =>
+    readTranslations(await withClaudeModel(client, tier, (model) => client.messages.create(requestParams(job.locale, job.entries, model)))),
+  );
 }
 
 /** Run promises at most `limit` at a time. */

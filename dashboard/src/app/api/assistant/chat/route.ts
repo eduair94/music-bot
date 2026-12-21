@@ -13,6 +13,7 @@ import { getTool, runTool } from "@/lib/assistant/tools/registry";
 import type { ToolDeps, ToolKind } from "@/lib/assistant/tools/types";
 import { parseChatRequest } from "@/lib/assistant/validate";
 import { NextResponse } from "next/server";
+import { currentClaudeModel } from "../../../../../../shared/ai/claudeModels";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -84,7 +85,7 @@ export async function POST(request: Request) {
     let result: AgentResult | null = null;
     let error: ErrorCode | null = null;
     try {
-      emit({ type: "meta", model: config.model });
+      emit({ type: "meta", model: currentClaudeModel(config.model) });
       const turn = await turnContext(session, context.path, baseDeps);
       if (signal.aborted) {
         error = "aborted";

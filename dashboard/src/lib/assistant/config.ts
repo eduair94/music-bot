@@ -35,7 +35,8 @@ export interface AssistantConfig {
 
 type Env = Record<string, string | undefined>;
 
-const DEFAULT_MODEL = "claude-haiku-5-5";
+/** The newest Haiku (shared/ai/claudeModels.ts). */
+const DEFAULT_MODEL = "haiku";
 const EFFORTS = ["low", "medium", "high"] as const;
 
 /** A plain non-negative decimal such as `5`, `0` or `1.5`; no sign, exponent, hex or whitespace. */

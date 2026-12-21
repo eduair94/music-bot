@@ -28,14 +28,14 @@ import {
  * (services/ai/images.ts: OpenAI first, Venice as the last fallback).
  *
  * Env:
- *   CHARACTERS_MODEL   Claude model for chat, song ideas and reviews (default claude-haiku-5-5)
+ *   CHARACTERS_MODEL   Claude model for chat, song ideas and reviews (default haiku, the newest one)
  *   CHARACTERS_EFFORT  its effort (default low: chat needs speed, not depth)
  *   IMAGINE_QUALITY    low | medium | high (default medium)
  *
  * Logs carry ids, models and cost only, never what members wrote.
  */
 
-const MODEL = () => (process.env.CHARACTERS_MODEL || "claude-haiku-5-5").trim();
+const MODEL = () => (process.env.CHARACTERS_MODEL || "haiku").trim();
 const EFFORT = (): ClaudeEffort => {
   const value = process.env.CHARACTERS_EFFORT?.trim();
   return value === "medium" || value === "high" ? value : "low";
