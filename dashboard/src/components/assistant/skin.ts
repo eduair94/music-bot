@@ -43,7 +43,7 @@ const fest: Skin = {
   floating: "md:rounded-[4px] md:border-2 md:border-ink md:shadow-[0_18px_44px_-18px_rgb(21_21_21/0.5)]",
   page: "rounded-[4px] border-2 border-ink",
   header: "border-b-2 border-ink",
-  title: "bill text-[24px]",
+  title: "bill text-[20px] leading-none sm:text-[24px]",
   radius: "rounded-[4px]",
   iconButton: "rounded-[4px] text-ink-3 hover:bg-ink/[0.06] hover:text-ink",
   textButton: "rounded-[4px] text-[13px] font-semibold text-ink hover:bg-ink/[0.06] disabled:pointer-events-none disabled:opacity-40",

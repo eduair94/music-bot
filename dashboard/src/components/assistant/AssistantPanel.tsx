@@ -393,11 +393,11 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
               <MessagesSquare aria-hidden className="size-[18px]" />
             </button>
           ) : null}
-          <h2 id={titleId} className={cx("min-w-0 flex-1 truncate", skin.title)}>
+          <h2 id={titleId} className={cx("line-clamp-2 min-w-0 flex-1", skin.title)}>
             {t("title")}
           </h2>
           {!offline ? (
-            <button type="button" onClick={newChat} disabled={!hasChat} className={cx("h-9 cursor-pointer px-3 transition-colors", skin.textButton)}>
+            <button type="button" onClick={newChat} disabled={!hasChat} className={cx("h-9 shrink-0 cursor-pointer whitespace-nowrap px-3 transition-colors", skin.textButton)}>
               {t("newChat")}
             </button>
           ) : null}
