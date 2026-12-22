@@ -67,6 +67,15 @@ const FAILED_RESULT: ToolResult = { ok: false, error: "failed", summary: "Someth
 
 const ABORTED = Symbol("aborted");
 
+/** A history message as the API takes it: a question's images first, then its text. */
+function toApiMessage({ role, content, images }: ChatMessage): ApiMessage {
+  if (!images?.length) return { role, content };
+  return {
+    role,
+    content: [...images.map(({ type, data }) => ({ type: "image", source: { type: "base64", media_type: type, data } })), { type: "text", text: content }],
+  };
+}
+
 /**
  * `work`, or `ABORTED` as soon as `signal` aborts, whichever comes first, so a
  * model or tool that ignores its signal cannot hold the turn past the deadline.
@@ -127,7 +136,7 @@ export async function runAgentTurn(opts: {
   // The validator accepts blank assistant turns but the API rejects empty text
   // blocks; dropping them is safe because the API merges consecutive same-role turns.
   const messages: ApiMessage[] = [
-    ...opts.history.filter((m) => m.content.trim() !== "").map((m): ApiMessage => ({ role: m.role, content: m.content })),
+    ...opts.history.filter((m) => m.content.trim() !== "").map(toApiMessage),
     { role: "system", content: opts.context },
   ];
 

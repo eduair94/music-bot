@@ -60,7 +60,7 @@ export function readAssistantConfig(env: Env = process.env): AssistantConfig {
     enabled: env.ASSISTANT_ENABLED !== "false",
     model: env.ASSISTANT_MODEL?.trim() || DEFAULT_MODEL,
     effort,
-    maxTokens: 1024,
+    maxTokens: 2048,
     limits: {
       maxRounds: int(env.ASSISTANT_MAX_ROUNDS, 5),
       maxToolCallsPerChat: int(env.ASSISTANT_MAX_TOOL_CALLS, 8),

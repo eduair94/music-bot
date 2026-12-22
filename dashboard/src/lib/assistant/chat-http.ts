@@ -7,6 +7,7 @@
 
 import { NextResponse } from "next/server";
 import { isSameOrigin, RateLimiter } from "../admin/guards";
+import { readJson } from "./body";
 import { deleteAllChats, deleteChat, listChats, readChat, saveChat, type ChatRepo } from "./chat-service";
 
 /** A 40 000 character chat with its ids and labels, in a script of three bytes per letter, is under 200 KB. */
@@ -30,17 +31,6 @@ interface Context {
 
 function answer(body: unknown, status = 200, headers: Record<string, string> = {}) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store", ...headers } });
-}
-
-/** The request's JSON, or undefined when it is too large or not JSON. */
-async function readBody(request: Request): Promise<unknown> {
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_CHAT_BODY_BYTES) return undefined;
-  try {
-    const text = await request.text();
-    return Buffer.byteLength(text) > MAX_CHAT_BODY_BYTES ? undefined : JSON.parse(text);
-  } catch {
-    return undefined;
-  }
 }
 
 export function chatRoutes({ repo, userId, now = Date.now }: ChatRouteDeps) {
@@ -82,7 +72,7 @@ export function chatRoutes({ repo, userId, now = Date.now }: ChatRouteDeps) {
     /** Saves a chat by merging it into the account's copy; answers with the result. */
     save: (request: Request, { params }: Context) =>
       asOwner(request, "write", async (owner) => {
-        const saved = await saveChat(repo, owner, (await params).chatId, await readBody(request), now());
+        const saved = await saveChat(repo, owner, (await params).chatId, await readJson(request, MAX_CHAT_BODY_BYTES), now());
         return saved.ok ? answer({ rev: saved.rev, chat: saved.chat }) : answer({ error: saved.reason }, SAVE_STATUS[saved.reason]);
       }),
 

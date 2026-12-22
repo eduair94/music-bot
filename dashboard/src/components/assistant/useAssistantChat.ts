@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { newId } from "./chatState";
+import { browserImageBox } from "./imageBox";
+import type { NewImage } from "./prepareImage";
 import { ChatStore, EMPTY_SNAPSHOT, type ChatEnv, type ChatFailure, type PanelHandlers } from "./chatStore";
 import { errorWait } from "./strings";
 
@@ -39,6 +41,7 @@ function chatStore(): ChatStore {
   const created = new ChatStore({
     local: storageOf("localStorage"),
     session: storageOf("sessionStorage"),
+    images: browserImageBox,
     origin: window.location.origin,
     fetch: (input, init) => fetch(input, init),
     now: () => Date.now(),
@@ -92,7 +95,8 @@ export function useAssistantChat(opts: PanelHandlers) {
     ...state,
     error,
     confirm,
-    send: useCallback((text: string) => chatStore().send(text), []),
+    send: useCallback((text: string, images?: NewImage[]) => chatStore().send(text, images), []),
+    loadImage: useCallback((id: string) => chatStore().image(id), []),
     stop: useCallback(() => chatStore().stop(), []),
     retry: useCallback(() => chatStore().retry(), []),
     cancel: useCallback((messageId: string, cardId: string) => chatStore().cancel(messageId, cardId), []),

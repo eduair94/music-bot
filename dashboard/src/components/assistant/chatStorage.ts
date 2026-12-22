@@ -150,6 +150,12 @@ export class ChatStorage {
     return chats;
   }
 
+  /** Every image a saved chat refers to, in any scope. */
+  imageIds(now: number): Set<string> {
+    const chats = this.keys().map((key) => (parseKey(key) ? decodeChat(this.get(key), now) : null));
+    return new Set(chats.flatMap((chat) => (chat?.messages ?? []).flatMap((m) => (m.images ?? []).map((image) => image.id))));
+  }
+
   write(scope: string, chat: LocalChat, now: number): boolean {
     const value = encodeChat(chat, now);
     return value !== null && this.set(chatKey(scope, chat.id), value);

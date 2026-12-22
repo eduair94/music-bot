@@ -63,6 +63,19 @@ describe("ChatStorage", () => {
     expect([...local.data.keys()]).toEqual([chatKey(LOCAL_SCOPE, "chat-0001")]);
   });
 
+  it("lists the images its chats refer to, in every scope", () => {
+    const storage = new ChatStorage(fakeStorage());
+    const withImage = (id: string, image: string) => chat(id, { messages: [{ ...messages[0], images: [{ id: image, w: 10, h: 10 }] }, messages[1]] });
+    storage.write(LOCAL_SCOPE, withImage("chat-0001", "image-001"), NOW);
+    storage.write("a-aaaaaaaaaaaaaaaa", withImage("chat-000a", "image-00a"), NOW);
+    storage.write(LOCAL_SCOPE, chat("chat-0002"), NOW);
+    expect([...storage.imageIds(NOW)].sort()).toEqual(["image-001", "image-00a"]);
+    storage.forgetAccounts();
+    storage.delete(LOCAL_SCOPE, "chat-0001");
+    expect(storage.imageIds(NOW).size).toBe(0);
+    expect(new ChatStorage(null).imageIds(NOW).size).toBe(0);
+  });
+
   it("remembers deletions the account has not confirmed", () => {
     const storage = new ChatStorage(fakeStorage());
     storage.setPendingDeletes("a-1", ["chat-0001", "chat-0002"]);

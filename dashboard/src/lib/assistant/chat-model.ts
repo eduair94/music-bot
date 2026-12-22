@@ -13,6 +13,7 @@
  * comes first, so tabs and devices can save in any order.
  */
 
+import { MAX_IMAGE_SIDE, MAX_IMAGES_PER_MESSAGE, type ImageRef } from "./images";
 import { MAX_USER_CHARS } from "./validate";
 
 export interface ToolChip {
@@ -43,6 +44,8 @@ export interface UiMessage {
   id: string;
   role: "user" | "assistant";
   text: string;
+  /** What the visitor attached to a question. Only the references: the pictures stay in the browser they were sent from. */
+  images?: ImageRef[];
   tools?: ToolChip[];
   confirms?: ConfirmCard[];
   signin?: boolean;
@@ -188,6 +191,12 @@ function cleanCard(v: unknown): ConfirmCard | null {
   };
 }
 
+function cleanImage(v: unknown): ImageRef | null {
+  if (!isRecord(v) || !isChatId(v.id)) return null;
+  const side = (n: unknown): n is number => typeof n === "number" && Number.isInteger(n) && n >= 1 && n <= MAX_IMAGE_SIDE;
+  return side(v.w) && side(v.h) ? { id: v.id, w: v.w, h: v.h } : null;
+}
+
 /** One message from an untrusted copy: known fields only, every text bounded; null when it is not a message. */
 export function cleanMessage(v: unknown, now: number): UiMessage | null {
   if (!isRecord(v)) return null;
@@ -195,7 +204,11 @@ export function cleanMessage(v: unknown, now: number): UiMessage | null {
   if (!isId(id) || (role !== "user" && role !== "assistant") || typeof text !== "string") return null;
   const at = time(v.at, now);
   const message: UiMessage = { id, role, text: cutEnd(text, role === "user" ? MAX_USER_CHARS : MAX_ANSWER_CHARS), ...(at !== undefined ? { at } : {}) };
-  if (role === "user") return message.text.trim() === "" ? null : message;
+  if (role === "user") {
+    if (message.text.trim() === "") return null;
+    const images = Array.isArray(v.images) ? v.images.slice(0, MAX_IMAGES_PER_MESSAGE).map(cleanImage).filter((i): i is ImageRef => i !== null) : [];
+    return images.length ? { ...message, images } : message;
+  }
   if (Array.isArray(tools)) {
     const kept = tools.slice(0, MAX_TOOLS).map(cleanTool).filter((t): t is ToolChip => t !== null);
     if (kept.length) message.tools = kept;

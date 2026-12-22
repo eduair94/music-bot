@@ -60,8 +60,28 @@
     "syncFailed": "Your account can’t be reached. Changes stay in this browser and are saved when it answers.",
     "kept": {
       "browser": "Kept in this browser only. Sign in to have your chats on every device.",
-      "account": "Kept in your account, on every device where you sign in.",
+      "account": "Kept in your account, on every device where you sign in. Images stay in the browser you sent them from.",
       "nowhere": "This browser blocks storage: chats last until you close the page."
+    }
+  },
+  "images": {
+    "attach": "Add an image",
+    "attachHint": "Add an image: JPEG, PNG, WebP or GIF, up to {max} per message",
+    "added": "{count, plural, one {Image added} other {# images added}}",
+    "preparing": "Preparing the image",
+    "preview": "Images to send",
+    "number": "Image {n}",
+    "remove": "Remove image {n}",
+    "drop": "Drop the image to add it",
+    "question": "{count, plural, one {Can you help me with this image?} other {Can you help me with these images?}}",
+    "sent": "Image you sent",
+    "missing": "This image is not in this browser.",
+    "notKept": "This browser has no room to keep the image. It will be gone when you close the page.",
+    "errors": {
+      "type": "That file is not a JPEG, PNG, WebP or GIF image.",
+      "size": "That image is larger than {max} MB.",
+      "unreadable": "That image could not be opened. Try another one.",
+      "count": "You can send up to {max} images per message."
     }
   },
   "suggestions": {

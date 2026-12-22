@@ -127,6 +127,8 @@ export async function checkTurnLimits(
   who: { userId: string | null; ip: string },
   rate: RateConfig,
   now: number = Date.now(),
+  /** How many messages this turn counts as: one, plus one per image it carries (they cost about the same). */
+  weight = 1,
 ): Promise<LimitVerdict> {
   const counters: Counter[] = who.userId
     ? [
@@ -142,7 +144,8 @@ export async function checkTurnLimits(
   for (const c of counters) {
     const windowMs = c.windowSec * 1000;
     const window = Math.floor(now / windowMs);
-    const count = await store.incr(`siteai:rl:${c.scope}:${c.id}:${window}`, c.windowSec);
+    const key = `siteai:rl:${c.scope}:${c.id}:${window}`;
+    const count = Math.max(...(await Promise.all(Array.from({ length: weight }, () => store.incr(key, c.windowSec)))));
     if (count > c.cap) {
       const retryAfterSec = Math.max(1, Math.ceil(((window + 1) * windowMs - now) / 1000));
       return { ok: false, code: "rate_limited", retryAfterSec };

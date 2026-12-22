@@ -21,6 +21,8 @@ export interface Skin {
   faint: string;
   link: string;
   userMessage: string;
+  /** Edge and ground of an image. */
+  picture: string;
   answer: string;
   chip: string;
   chipRunning: string;
@@ -49,6 +51,7 @@ const fest: Skin = {
   faint: "text-ink-3",
   link: "font-semibold text-ink underline decoration-ink/40 underline-offset-2 hover:decoration-ink",
   userMessage: "rounded-[4px] bg-stock-deep text-ink",
+  picture: "rounded-[4px] border border-ink/25 bg-stock",
   answer: "text-ink [&_a]:font-semibold [&_a]:decoration-ink/40 [&_a:hover]:decoration-ink",
   chip: "rounded-[3px] border border-ink/25 bg-stock text-ink-2",
   chipRunning: "text-ink-3",

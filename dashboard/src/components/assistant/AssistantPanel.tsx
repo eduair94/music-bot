@@ -1,18 +1,22 @@
 "use client";
 
 import { track } from "@/lib/analytics/track";
-import { ArrowUp, MessagesSquare, Square, X } from "lucide-react";
+import { ArrowUp, ImagePlus, MessagesSquare, Square, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type DragEvent, type KeyboardEvent } from "react";
+import { MAX_IMAGES_PER_MESSAGE } from "../../lib/assistant/images";
 import { MAX_USER_CHARS } from "../../lib/assistant/validate";
 import { ChatList } from "./ChatList";
+import { AttachmentStrip } from "./Images";
 import { MessageList, SignInButton } from "./MessageList";
 import { inLocale } from "./localePath";
+import { IMAGE_ACCEPT } from "./prepareImage";
 import { SKIN as skin } from "./skin";
 import { isDashboardPath, suggestionsFor } from "./suggestions";
 import { useAssistantChat } from "./useAssistantChat";
+import { filesOf, useAttachments } from "./useAttachments";
 import { createEventTracker, parseStatus, type AssistantStatus } from "./widget";
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
@@ -84,6 +88,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const listButtonRef = useRef<HTMLButtonElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
   const trackerRef = useRef<ReturnType<typeof createEventTracker> | null>(null);
   const pendingNav = useRef<string | null>(null);
   const callbacks = useRef({ onClose, onUnread, onOffline });
@@ -94,6 +99,8 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   const [status, setStatus] = useState<AssistantStatus | null>(null);
   const [origin, setOrigin] = useState("");
   const [draft, setDraft] = useState("");
+  const attachments = useAttachments();
+  const [dropping, setDropping] = useState(false);
   const [sheet, setSheet] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -224,11 +231,43 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   // The question needs the chat's earlier messages, which are still in the account.
   const waiting = chat.loading || chat.loadFailed;
 
+  const images = attachments.items;
+  const canSend = !waiting && !attachments.preparing && (draft.trim() !== "" || images.length > 0);
+
   const submit = (text: string) => {
-    if (chat.streaming || waiting || !text.trim()) return;
-    chat.send(text);
+    // An image on its own asks the obvious question, in the page's language and in sight.
+    const question = text.trim() || (images.length ? t("images.question", { count: images.length }) : "");
+    if (chat.streaming || waiting || attachments.preparing || !question) return;
+    chat.send(question, images);
+    attachments.clear();
     track("assistant_message_sent", { location: onDashboard ? "dashboard" : "site", mode });
     setDraft("");
+  };
+
+  const attach = async (files: File[]) => {
+    if (files.length === 0) return;
+    const added = await attachments.add(files);
+    if (added > 0) setAnnouncement(t("images.added", { count: added }));
+  };
+
+  // Anywhere on the window; without this the browser would open a dropped file in place of the page.
+  const dropZone = {
+    onDragOver: (e: DragEvent) => {
+      if (offline || !e.dataTransfer.types.includes("Files")) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = "copy";
+      setDropping(true);
+    },
+    onDragLeave: (e: DragEvent<HTMLElement>) => {
+      if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false);
+    },
+    onDrop: (e: DragEvent) => {
+      if (offline || !e.dataTransfer.types.includes("Files")) return;
+      e.preventDefault();
+      setDropping(false);
+      showConversation();
+      void attach(filesOf(e.dataTransfer));
+    },
   };
 
   // A page the stopped or discarded answer asked for must not open once streaming ends.
@@ -257,6 +296,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
     pendingNav.current = null;
     chat.newChat();
     setDraft("");
+    attachments.clear();
     focusAfterList.current = "composer";
     setListOpen(false);
   };
@@ -328,6 +368,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
         inert={floating && !open}
         data-compact={offline || undefined}
         onKeyDown={onKeyDown}
+        {...dropZone}
         className={cx(
           "flex flex-col overflow-hidden",
           skin.frame,
@@ -409,6 +450,8 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                 messages={chat.messages}
                 loading={chat.loading}
                 loadFailed={chat.loadFailed}
+                imageNotKept={chat.imageNotKept}
+                loadImage={chat.loadImage}
                 onReload={chat.reload}
                 streaming={chat.streaming}
                 error={chat.error}
@@ -433,8 +476,17 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                   e.preventDefault();
                   submit(draft);
                 }}
-                className={cx("shrink-0 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3", skin.composer)}
+                className={cx("shrink-0 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3", dropping && "bg-stock-deep", skin.composer)}
               >
+                {dropping ? <p className="mb-2 text-sm font-semibold">{t("images.drop")}</p> : null}
+                <AttachmentStrip
+                  attachments={attachments}
+                  skin={skin}
+                  onRemove={(id) => {
+                    attachments.remove(id);
+                    inputRef.current?.focus();
+                  }}
+                />
                 <div className="flex items-end gap-2">
                   <textarea
                     ref={inputRef}
@@ -443,6 +495,13 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                     maxLength={MAX_USER_CHARS}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={onComposerKey}
+                    onPaste={(e) => {
+                      const files = filesOf(e.clipboardData);
+                      // Text copied from a document can bring a picture of itself along: the text wins.
+                      if (files.length === 0 || e.clipboardData.types.includes("text/plain")) return;
+                      e.preventDefault();
+                      void attach(files);
+                    }}
                     placeholder={t("placeholder")}
                     aria-label={t("composerLabel")}
                     enterKeyHint="send"
@@ -461,7 +520,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                   ) : (
                     <button
                       type="submit"
-                      disabled={!draft.trim() || waiting}
+                      disabled={!canSend}
                       aria-label={t("send")}
                       title={t("send")}
                       className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors disabled:cursor-default", skin.primary)}
@@ -470,7 +529,29 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
                     </button>
                   )}
                 </div>
-                <div className="mt-2 flex items-baseline gap-3 px-0.5 text-[11.5px] leading-snug">
+                <div className="mt-1.5 flex items-center gap-2 pe-0.5 text-[11.5px] leading-snug">
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept={IMAGE_ACCEPT}
+                    multiple
+                    hidden
+                    onChange={(e) => {
+                      void attach([...(e.target.files ?? [])]);
+                      // The same file can be picked again after it was removed.
+                      e.target.value = "";
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileRef.current?.click()}
+                    disabled={images.length >= MAX_IMAGES_PER_MESSAGE}
+                    aria-label={t("images.attach")}
+                    title={t("images.attachHint", { max: MAX_IMAGES_PER_MESSAGE })}
+                    className={cx("inline-flex size-10 shrink-0 cursor-pointer items-center justify-center transition-colors disabled:cursor-default disabled:opacity-40", skin.iconButton)}
+                  >
+                    <ImagePlus aria-hidden className="size-[18px]" />
+                  </button>
                   <p className={cx("flex-1", skin.faint)}>{t("footerNote")}</p>
                   {draft.length >= COUNT_FROM ? (
                     <span className={cx("tabular-nums", draft.length >= MAX_USER_CHARS ? skin.error : skin.faint)}>

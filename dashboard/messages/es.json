@@ -754,8 +754,28 @@
       "syncFailed": "No se puede conectar con tu cuenta. Los cambios se quedan en este navegador y se guardan cuando responda.",
       "kept": {
         "browser": "Guardados solo en este navegador. Inicia sesión para tener tus chats en todos los dispositivos.",
-        "account": "Guardados en tu cuenta, en todos los dispositivos donde inicies sesión.",
+        "account": "Guardados en tu cuenta, en todos los dispositivos donde inicies sesión. Las imágenes se quedan en el navegador desde el que las enviaste.",
         "nowhere": "Este navegador bloquea el almacenamiento: los chats duran hasta que cierres la página."
+      }
+    },
+    "images": {
+      "attach": "Añadir una imagen",
+      "attachHint": "Añade una imagen: JPEG, PNG, WebP o GIF, hasta {max} por mensaje",
+      "added": "{count, plural, one {Imagen añadida} other {# imágenes añadidas}}",
+      "preparing": "Preparando la imagen",
+      "preview": "Imágenes para enviar",
+      "number": "Imagen {n}",
+      "remove": "Quitar la imagen {n}",
+      "drop": "Suelta la imagen para añadirla",
+      "question": "{count, plural, one {¿Puedes ayudarme con esta imagen?} other {¿Puedes ayudarme con estas imágenes?}}",
+      "sent": "Imagen que enviaste",
+      "missing": "Esta imagen no está en este navegador.",
+      "notKept": "Este navegador no tiene espacio para guardar la imagen. Se perderá cuando cierres la página.",
+      "errors": {
+        "type": "Ese archivo no es una imagen JPEG, PNG, WebP o GIF.",
+        "size": "Esa imagen supera los {max} MB.",
+        "unreadable": "No se pudo abrir esa imagen. Prueba con otra.",
+        "count": "Puedes enviar hasta {max} imágenes por mensaje."
       }
     },
     "suggestions": {
@@ -3350,10 +3370,11 @@
       },
       "assistant": {
         "heading": "11. Asistente del sitio",
-        "intro": "El sitio web tiene un asistente de IA (el botón de chat en la esquina y la <page>página del asistente</page>). Cuando le escribes, tus mensajes recientes en esa conversación y la página en la que estás se envían a Anthropic, cuyos modelos Claude redactan las respuestas. Consulta la <link>política de privacidad de Anthropic</link>.",
+        "intro": "El sitio web tiene un asistente de IA (el botón de chat en la esquina y la <page>página del asistente</page>). Cuando le escribes, tus mensajes recientes de esa conversación, las imágenes que adjuntaste y la página en la que estás se envían a Anthropic, cuyos modelos Claude redactan las respuestas. Consulta la <link>política de privacidad de Anthropic</link>.",
         "signedIn": "Cuando has iniciado sesión, el asistente puede consultar tus servidores, su reproductor, la configuración y las reglas de permisos, y tus listas de reproducción para responderte. Todo lo que hace se ejecuta con tus propios permisos de Discord: solo puede hacer lo que tú podrías hacer en el panel. Los controles del reproductor, como saltar o el volumen, se ejecutan al instante; los cambios en la configuración o en las reglas de permisos, renombrar o eliminar una lista de reproducción, quitar canciones de una y detener o vaciar la cola esperan a que pulses Confirmar.",
         "records": "Por cada respuesta guardamos un registro de la hora, si habías iniciado sesión, un código derivado de tu cuenta de Discord (nunca tu ID de Discord), la página, qué acciones se ejecutaron y si funcionaron, el servidor al que iba dirigida una acción y cuánto costó la respuesta. Estos registros se eliminan a los 30 días. No contienen lo que escribes. Solo mientras un ajuste de depuración esté activado para investigar un problema, incluyen también el último mensaje que enviaste, recortado a 500 caracteres y sin direcciones de correo ni números largos; esos registros también se eliminan a los 30 días.",
-        "browser": "Tus chats (tus mensajes, las respuestas y lo que hizo cada acción) se guardan en tu navegador para que puedas volver a ellos. Cuando has iniciado sesión, también se guardan en tu cuenta en nuestro servidor, para que los veas en tus otros dispositivos; los chats que empezaste antes de iniciar sesión se añaden a ella, y al cerrar sesión los chats de la cuenta se eliminan de ese navegador. Conservamos hasta 50 chats, cada uno hasta 180 días después de su último mensaje. Puedes eliminar un chat o todos en cualquier momento desde la lista de chats: eso borra el texto del navegador y de nuestro servidor, y solo conservamos el ID aleatorio del chat eliminado durante hasta 180 días, para que otro dispositivo no lo vuelva a traer."
+        "browser": "Tus chats (tus mensajes, las respuestas y lo que hizo cada acción) se guardan en tu navegador para que puedas volver a ellos. Cuando has iniciado sesión, también se guardan en tu cuenta en nuestro servidor, para que los veas en tus otros dispositivos; los chats que empezaste antes de iniciar sesión se añaden a ella, y al cerrar sesión los chats de la cuenta se eliminan de ese navegador. Conservamos hasta 50 chats, cada uno hasta 180 días después de su último mensaje. Puedes eliminar un chat o todos en cualquier momento desde la lista de chats: eso borra el texto del navegador y de nuestro servidor, y solo conservamos el ID aleatorio del chat eliminado durante hasta 180 días, para que otro dispositivo no lo vuelva a traer.",
+        "images": "Las imágenes son opcionales. Antes de enviarse, tu navegador crea una copia más pequeña sin la información que las cámaras añaden a una foto, como el lugar donde se tomó. Esa copia solo se guarda en el navegador desde el que la enviaste, nunca en tu cuenta ni en nuestros registros, y se elimina de allí junto con su chat y al cerrar sesión. Nuestro servidor la pasa a Anthropic junto con tu pregunta y no la almacena."
       },
       "rights": {
         "heading": "12. Tus derechos",

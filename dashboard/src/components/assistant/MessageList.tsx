@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { FaDiscord } from "react-icons/fa";
 import type { ConfirmCard, ToolChip, UiMessage } from "./history";
+import { MessageImages, type LoadImage } from "./Images";
 import { Markdown } from "./MarkdownView";
 import type { Skin } from "./skin";
 import { inLocale } from "./localePath";
@@ -29,6 +30,9 @@ interface MessageListProps {
   /** The chat's messages are still in the account: being fetched, or that failed. */
   loading: boolean;
   loadFailed: boolean;
+  /** An image of the open chat could not be saved in this browser. */
+  imageNotKept: boolean;
+  loadImage: LoadImage;
   onReload: () => void;
   onRetry: () => void;
   onConfirm: (messageId: string, cardId: string) => void;
@@ -44,7 +48,7 @@ interface MessageListProps {
  * connection dropped, the visitor stopped it) says so and can be asked again.
  * Keeps itself scrolled to the newest message unless the visitor scrolled up.
  */
-export function MessageList({ messages, streaming, error, skin, origin, path, active, empty, loading, loadFailed, onReload, onRetry, onConfirm, onCancel, onLinkNavigate }: MessageListProps) {
+export function MessageList({ messages, streaming, error, skin, origin, path, active, empty, loading, loadFailed, imageNotKept, loadImage, onReload, onRetry, onConfirm, onCancel, onLinkNavigate }: MessageListProps) {
   const t = useTranslations("assistant");
   const scrollRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -89,7 +93,8 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
         <div className="flex flex-col gap-5">
           {messages.map((m) =>
             m.role === "user" ? (
-              <div key={m.id} className="flex justify-end pl-10">
+              <div key={m.id} className="flex flex-col items-end gap-2 ps-10">
+                {m.images?.length ? <MessageImages images={m.images} load={loadImage} skin={skin} /> : null}
                 <p className={cx("max-w-full whitespace-pre-wrap px-3 py-2 text-[15px] leading-relaxed [overflow-wrap:anywhere]", skin.userMessage)}>
                   <span className="sr-only">{t("you")}: </span>
                   {m.text}
@@ -116,6 +121,11 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
           )}
         </div>
       )}
+      {imageNotKept ? (
+        <p role="status" className={cx("mt-3 text-sm", skin.muted)}>
+          {t("images.notKept")}
+        </p>
+      ) : null}
       {error ? (
         <div role="alert" className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
           <span className={skin.error}>{error.message}</span>

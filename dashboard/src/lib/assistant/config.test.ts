@@ -4,7 +4,7 @@ import { readAssistantConfig } from "./config";
 describe("readAssistantConfig", () => {
   it("uses the spec defaults and honours overrides", () => {
     const c = readAssistantConfig({});
-    expect(c).toMatchObject({ enabled: true, model: "haiku", effort: "low", maxTokens: 1024, maxConcurrent: 6, dailyBudgetUsd: 3 });
+    expect(c).toMatchObject({ enabled: true, model: "haiku", effort: "low", maxTokens: 2048, maxConcurrent: 6, dailyBudgetUsd: 3 });
     expect(c.limits).toEqual({ maxRounds: 5, maxToolCallsPerChat: 8, maxCallsPerRound: 4, deadlineMs: 45000 });
     expect(c.rate).toEqual({ anonPer10Min: 10, userPer10Min: 30, userPerDay: 150, globalPerHour: 600 });
     expect(readAssistantConfig({ ASSISTANT_ENABLED: "false", ASSISTANT_ANON_RATE: "abc", ASSISTANT_EFFORT: "max" })).toMatchObject({ enabled: false, rate: { anonPer10Min: 10 }, effort: "low" });

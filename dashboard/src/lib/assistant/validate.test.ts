@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { MAX_IMAGE_BYTES } from "./images";
 import { parseChatRequest } from "./validate";
 
 const ok = { messages: [{ role: "user", content: "hola" }], context: { path: "/" } };
@@ -36,6 +37,30 @@ describe("parseChatRequest", () => {
     for (const path of ["/", "/commands", "/dashboard/123/settings", "/es/guias/ai-dj", "/docs/a.b-c_d%20e"]) {
       expect(parseChatRequest({ ...ok, context: { path } }).ok, path).toBe(true);
     }
+  });
+
+  it("accepts images on a question, up to three each and four in all, and finds out their type itself", () => {
+    const jpeg = btoa("\xff\xd8\xff\xe0 a photo");
+    const ask = (...images: unknown[]) => ({ role: "user", content: "what is this?", images });
+    const r = parseChatRequest({ ...ok, messages: [ask(jpeg)] });
+    expect(r).toMatchObject({ ok: true, value: { messages: [{ role: "user", content: "what is this?", images: [{ type: "image/jpeg", data: jpeg }] }] } });
+    const accepts = (...messages: unknown[]) => parseChatRequest({ ...ok, messages }).ok;
+    const reply = { role: "assistant", content: "ok" };
+    expect(accepts(ask(jpeg, jpeg, jpeg), reply, ask(jpeg))).toBe(true);
+    expect(accepts(ask(jpeg, jpeg, jpeg), reply, ask(jpeg, jpeg))).toBe(false);
+    expect(accepts(ask(jpeg, jpeg, jpeg, jpeg))).toBe(false);
+    expect(accepts({ ...ask(jpeg), content: "" })).toBe(false);
+    expect(accepts(ask(jpeg), { ...reply, images: [jpeg] }, ask())).toBe(false);
+  });
+
+  it("refuses the whole request for one bad image, so none is dropped in silence", () => {
+    const jpeg = btoa("\xff\xd8\xff\xe0 a photo");
+    const svg = btoa('<svg xmlns="http://www.w3.org/2000/svg"/>');
+    const big = btoa("\xff\xd8\xff\xe0".padEnd(MAX_IMAGE_BYTES + 3, "x"));
+    for (const bad of [svg, big, "data:image/jpeg;base64,/9j/", { type: "url", url: "http://169.254.169.254/" }, null]) {
+      expect(parseChatRequest({ ...ok, messages: [{ role: "user", content: "look", images: [jpeg, bad] }] }).ok).toBe(false);
+    }
+    expect(parseChatRequest({ ...ok, messages: [{ role: "user", content: "look", images: "x" }] }).ok).toBe(false);
   });
 
   it.each([

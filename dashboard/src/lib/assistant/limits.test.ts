@@ -31,6 +31,14 @@ describe("checkTurnLimits", () => {
     expect((await checkTurnLimits(store, { userId: null, ip: "1.1.1.1" }, rate, 600_000)).ok).toBe(true);
   });
 
+  it("counts a turn once more for each image it carries", async () => {
+    const store = memoryCounterStore(() => 0);
+    const who = { userId: "42", ip: "3.3.3.3" };
+    expect((await checkTurnLimits(store, who, rate, 0, 3)).ok).toBe(true);
+    expect((await checkTurnLimits(store, who, rate, 0)).ok).toBe(false);
+    expect((await checkTurnLimits(store, { userId: "43", ip: "3.3.3.3" }, rate, 0, 4)).ok).toBe(false);
+  });
+
   it("applies the 10-minute cap to signed-in members", async () => {
     const store = memoryCounterStore(() => 0);
     const who = { userId: "42", ip: "3.3.3.3" };

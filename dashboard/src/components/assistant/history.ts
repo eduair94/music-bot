@@ -10,7 +10,9 @@
  */
 
 import { answerId, cleanMessage, cutEnd, type ConfirmCard, type UiMessage } from "../../lib/assistant/chat-model";
-import { MAX_ASSISTANT_CHARS, MAX_TOTAL_CHARS, MAX_USER_CHARS, type ChatMessage } from "../../lib/assistant/validate";
+import type { ImageRef } from "../../lib/assistant/images";
+import { MAX_ASSISTANT_CHARS, MAX_TOTAL_CHARS, MAX_USER_CHARS } from "../../lib/assistant/validate";
+import { IMAGE_NOTES_CHARS, type OutgoingMessage } from "./outgoingImages";
 
 export { cutEnd, isBlankAssistant } from "../../lib/assistant/chat-model";
 export type { ConfirmCard, ToolChip, UiMessage } from "../../lib/assistant/chat-model";
@@ -107,6 +109,7 @@ interface Entry {
   role: "user" | "assistant";
   text: string;
   notes: string;
+  images: ImageRef[];
 }
 
 /**
@@ -116,18 +119,20 @@ interface Entry {
  * the last 10 messages and starts and ends with a user message. Every text is
  * cut to the server's caps, so the result always passes `parseChatRequest`.
  * `note` is added to the question being asked (chatState's `alreadyRanNote`).
+ * Images are still references here; outgoingImages.ts loads them.
  */
-export function buildOutgoing(messages: UiMessage[], note = ""): ChatMessage[] {
+export function buildOutgoing(messages: UiMessage[], note = ""): OutgoingMessage[] {
   const entries: Entry[] = [];
   for (const m of messages) {
     const text = m.text.trim();
     const notes = notesOf(m);
     if (m.role === "user" ? text === "" : text === "" && notes === "") continue;
-    const entry: Entry = { role: m.role, text, notes: m.role === "assistant" ? notes : "" };
+    const entry: Entry = { role: m.role, text, notes: m.role === "assistant" ? notes : "", images: m.images ?? [] };
     const prev = entries[entries.length - 1];
     if (prev && prev.role === entry.role) {
       const sep = entry.role === "user" ? "\n" : " ";
       prev.text = prev.text && entry.text ? `${prev.text}${sep}${entry.text}` : prev.text || entry.text;
+      prev.images = [...prev.images, ...entry.images];
       prev.notes = prev.notes && entry.notes ? `${prev.notes} ${entry.notes}` : prev.notes || entry.notes;
     } else {
       entries.push(entry);
@@ -141,17 +146,18 @@ export function buildOutgoing(messages: UiMessage[], note = ""): ChatMessage[] {
   // Roles alternate, so a window of 10 that ends on a user message starts on an assistant one.
   while (windowed.length && windowed[0].role === "assistant") windowed.shift();
 
-  const out: ChatMessage[] = windowed.map((e) =>
+  const out: OutgoingMessage[] = windowed.map((e) =>
     e.role === "user"
-      ? { role: "user", content: e.text.length > MAX_USER_CHARS ? `…${cutStart(e.text, MAX_USER_CHARS - 1)}` : e.text }
+      ? { role: "user", content: e.text.length > MAX_USER_CHARS ? `…${cutStart(e.text, MAX_USER_CHARS - 1)}` : e.text, ...(e.images.length ? { images: e.images } : {}) }
       : { role: "assistant", content: composeAssistant(e.text, e.notes, MAX_ASSISTANT_CHARS) },
   );
 
   const question = out[out.length - 1];
   if (question && note) question.content = `${cutEnd(question.content, MAX_USER_CHARS - note.length - 1)} ${note}`;
 
+  const limit = MAX_TOTAL_CHARS - (out.some((m) => m.images) ? IMAGE_NOTES_CHARS : 0);
   const total = () => out.reduce((n, m) => n + m.content.length, 0);
   // Drop the oldest user/assistant pair, so the window still starts with a user message.
-  while (out.length > 1 && total() > MAX_TOTAL_CHARS) out.splice(0, 2);
+  while (out.length > 1 && total() > limit) out.splice(0, 2);
   return out;
 }

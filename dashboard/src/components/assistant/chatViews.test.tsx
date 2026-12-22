@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import assistant from "../../../messages/en/assistant.json";
 import type { ConfirmCard, UiMessage } from "../../lib/assistant/chat-model";
 import { ChatList, type ChatListProps } from "./ChatList";
+import { AttachmentStrip } from "./Images";
 import { MessageList } from "./MessageList";
 import { SKIN } from "./skin";
 
@@ -68,9 +69,9 @@ describe("MessageList", () => {
   const ask: UiMessage = { id: "q", role: "user", text: "Clear the queue" };
   const reply = (extra: Partial<UiMessage>): UiMessage => ({ id: "q:a", role: "assistant", text: "", ...extra });
   const card = (over: Partial<ConfirmCard>): ConfirmCard => ({ id: "c", title: "Clear the queue", lines: [], expiresAt: Date.now() + 300_000, state: "pending", ...over });
-  const show = (messages: UiMessage[], over: { streaming?: boolean; loading?: boolean; loadFailed?: boolean } = {}) =>
+  const show = (messages: UiMessage[], over: { streaming?: boolean; loading?: boolean; loadFailed?: boolean; imageNotKept?: boolean } = {}) =>
     render(
-      <MessageList messages={messages} streaming={false} loading={false} loadFailed={false} error={null} skin={SKIN} origin="" path="/" active empty={<p>EMPTY</p>} onReload={noop} onRetry={noop} onConfirm={noop} onCancel={noop} {...over} />,
+      <MessageList messages={messages} streaming={false} loading={false} loadFailed={false} imageNotKept={false} loadImage={async () => null} error={null} skin={SKIN} origin="" path="/" active empty={<p>EMPTY</p>} onReload={noop} onRetry={noop} onConfirm={noop} onCancel={noop} {...over} />,
     );
 
   it("marks a question without an answer, and a cut answer, and offers to ask again", () => {
@@ -88,10 +89,39 @@ describe("MessageList", () => {
     expect(show([ask, reply({ confirms: [card({ state: "unknown" })] })])).toContain(assistant.confirmUnknown);
   });
 
+  it("keeps the place of a question's image before it loads, and says when it could not be saved", () => {
+    const withImage = [{ ...ask, images: [{ id: "image-001", w: 1568, h: 1176 }] }, reply({ text: "A cat." })];
+    expect(show(withImage)).toContain("aspect-ratio:1568 / 1176");
+    expect(show(withImage)).not.toContain(assistant.images.notKept);
+    expect(show(withImage, { imageNotKept: true })).toContain(assistant.images.notKept);
+  });
+
   it("says when a chat is loading or could not be loaded, not that it is empty", () => {
     expect(show([])).toContain("EMPTY");
     expect(show([], { loading: true })).toContain(assistant.chats.loading);
     expect(show([], { loadFailed: true })).toContain(assistant.chats.loadFailed);
     expect(show([], { loading: true })).not.toContain("EMPTY");
+  });
+});
+
+describe("AttachmentStrip", () => {
+  const strip = (over: Partial<Parameters<typeof AttachmentStrip>[0]["attachments"]>) =>
+    render(<AttachmentStrip skin={SKIN} onRemove={noop} attachments={{ items: [], preparing: false, problem: null, add: async () => 0, remove: noop, clear: noop, ...over }} />);
+  const item = (id: string) => ({ id, url: `blob:${id}`, blob: new Blob(), w: 10, h: 10 });
+
+  it("shows each image with a remove button of its own, and that one is on its way", () => {
+    const html = strip({ items: [item("a"), item("b")], preparing: true });
+    for (const n of [1, 2]) expect(html).toContain(`aria-label="Remove image ${n}"`);
+    expect(html).toContain('src="blob:b"');
+    expect(html).toContain(assistant.images.preparing);
+    expect(strip({})).toBe("");
+  });
+
+  it("says why an image was refused", () => {
+    for (const [problem, text] of [["type", "JPEG, PNG, WebP or GIF"], ["size", "20 MB"], ["unreadable", "could not be opened"], ["count", "up to 3 images"]] as const) {
+      const html = strip({ problem });
+      expect(html).toContain('role="alert"');
+      expect(html).toContain(text);
+    }
   });
 });

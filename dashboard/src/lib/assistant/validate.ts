@@ -6,11 +6,14 @@
  * no `@/` imports. Unknown keys are dropped; text is kept exactly as sent.
  */
 
+import { MAX_IMAGES_PER_MESSAGE, MAX_IMAGES_PER_REQUEST, readImage, type ChatImage } from "./images";
 import { isLocale, type Locale } from "../../i18n/locales";
 
 export interface ChatMessage {
   role: "user" | "assistant";
   content: string;
+  /** Only on a question: what the visitor attached to it. */
+  images?: ChatImage[];
 }
 
 export interface ChatRequest {
@@ -46,6 +49,7 @@ export function parseChatRequest(body: unknown): Result {
 
   const messages: ChatMessage[] = [];
   let total = 0;
+  let imageCount = 0;
   for (let i = 0; i < rawMessages.length; i++) {
     const m = rawMessages[i];
     if (!isRecord(m)) return fail(`Message ${i + 1} must be an object.`);
@@ -61,7 +65,19 @@ export function parseChatRequest(body: unknown): Result {
     }
     total += content.length;
     if (total > MAX_TOTAL_CHARS) return fail(`The conversation is longer than ${MAX_TOTAL_CHARS} characters.`);
-    messages.push({ role, content });
+
+    if (m.images === undefined) {
+      messages.push({ role, content });
+      continue;
+    }
+    if (role !== "user" || !Array.isArray(m.images) || m.images.length > MAX_IMAGES_PER_MESSAGE) {
+      return fail(`Message ${i + 1} may carry up to ${MAX_IMAGES_PER_MESSAGE} images, from the user only.`);
+    }
+    imageCount += m.images.length;
+    if (imageCount > MAX_IMAGES_PER_REQUEST) return fail(`The conversation may carry up to ${MAX_IMAGES_PER_REQUEST} images.`);
+    const images = m.images.map(readImage);
+    if (!images.every((image) => image !== null)) return fail(`Message ${i + 1} has an image that is too large or is not a JPEG, PNG, WebP or GIF.`);
+    messages.push(images.length ? { role, content, images } : { role, content });
   }
 
   // Roles alternate starting with `user`, so a history that ends on `user` has an odd length.

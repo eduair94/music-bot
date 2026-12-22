@@ -754,8 +754,28 @@
       "syncFailed": "Dein Konto ist nicht erreichbar. Änderungen bleiben in diesem Browser und werden gespeichert, sobald es antwortet.",
       "kept": {
         "browser": "Nur in diesem Browser gespeichert. Melde dich an, damit deine Chats auf allen Geräten verfügbar sind.",
-        "account": "In deinem Konto gespeichert, auf jedem Gerät, auf dem du dich anmeldest.",
+        "account": "In deinem Konto gespeichert, auf jedem Gerät, auf dem du dich anmeldest. Bilder bleiben im Browser, aus dem du sie gesendet hast.",
         "nowhere": "Dieser Browser blockiert die Speicherung: Chats bleiben nur bis du die Seite schließt."
+      }
+    },
+    "images": {
+      "attach": "Bild hinzufügen",
+      "attachHint": "Bild hinzufügen: JPEG, PNG, WebP oder GIF, bis zu {max} pro Nachricht",
+      "added": "{count, plural, one {Bild hinzugefügt} other {# Bilder hinzugefügt}}",
+      "preparing": "Bild wird vorbereitet",
+      "preview": "Zu sendende Bilder",
+      "number": "Bild {n}",
+      "remove": "Bild {n} entfernen",
+      "drop": "Lass das Bild los, um es hinzuzufügen",
+      "question": "{count, plural, one {Kannst du mir bei diesem Bild helfen?} other {Kannst du mir bei diesen Bildern helfen?}}",
+      "sent": "Von dir gesendetes Bild",
+      "missing": "Dieses Bild ist nicht in diesem Browser gespeichert.",
+      "notKept": "In diesem Browser ist kein Platz, um das Bild zu speichern. Es wird gelöscht, wenn du die Seite schließt.",
+      "errors": {
+        "type": "Diese Datei ist kein JPEG-, PNG-, WebP- oder GIF-Bild.",
+        "size": "Dieses Bild ist größer als {max} MB.",
+        "unreadable": "Dieses Bild konnte nicht geöffnet werden. Probiere ein anderes aus.",
+        "count": "Du kannst pro Nachricht bis zu {max} Bilder senden."
       }
     },
     "suggestions": {
@@ -3350,10 +3370,11 @@
       },
       "assistant": {
         "heading": "11. Website-Assistent",
-        "intro": "Die Website hat einen KI-Assistenten (der Chat-Button in der Ecke und die <page>Assistenten-Seite</page>). Wenn du ihm schreibst, werden deine letzten Nachrichten in dieser Unterhaltung und die Seite, auf der du dich gerade befindest, an Anthropic gesendet, dessen Claude-Modelle die Antworten erstellen. Siehe <link>Datenschutzerklärung von Anthropic</link>.",
+        "intro": "Die Website hat einen KI-Assistenten (der Chat-Button in der Ecke und die <page>Assistenten-Seite</page>). Wenn du ihm schreibst, werden deine letzten Nachrichten in diesem Gespräch, die Bilder, die du angehängt hast, und die Seite, auf der du dich gerade befindest, an Anthropic gesendet, dessen Claude-Modelle die Antworten erstellen. Siehe <link>Datenschutzerklärung von Anthropic</link>.",
         "signedIn": "Wenn du angemeldet bist, kann der Assistent deine Server, deren Player, Einstellungen und Berechtigungsregeln sowie deine Playlists nachschlagen, um dir zu antworten. Alles, was er tut, läuft mit deinen eigenen Discord-Berechtigungen: Er kann nur das tun, was du selbst im Dashboard tun könntest. Player-Steuerungen wie Überspringen oder Lautstärke werden sofort ausgeführt; Änderungen an Einstellungen oder Berechtigungsregeln, das Umbenennen oder Löschen einer Playlist, das Entfernen von Songs daraus sowie das Stoppen oder Leeren der Warteschlange warten, bis du auf „Bestätigen“ drückst.",
         "records": "Zu jeder Antwort speichern wir einen Eintrag mit Zeitpunkt, ob du angemeldet warst, einem aus deinem Discord-Konto abgeleiteten Code (niemals deine Discord-ID), der Seite, den ausgeführten Aktionen und ob sie funktioniert haben, dem Server, für den eine Aktion war, und den Kosten der Antwort. Diese Einträge werden nach 30 Tagen gelöscht. Sie enthalten nicht, was du schreibst. Nur wenn zur Fehlersuche eine Debug-Einstellung aktiviert ist, enthalten sie auch deine letzte gesendete Nachricht, gekürzt auf 500 Zeichen und ohne E-Mail-Adressen und lange Zahlenfolgen; auch diese Einträge werden nach 30 Tagen gelöscht.",
-        "browser": "Deine Chats (deine Nachrichten, die Antworten und was jede Aktion bewirkt hat) werden in deinem Browser gespeichert, damit du jederzeit dorthin zurückkehren kannst. Wenn du angemeldet bist, werden sie außerdem in deinem Konto auf unserem Server gespeichert, damit du sie auf deinen anderen Geräten siehst; Chats, die du vor der Anmeldung begonnen hast, werden hinzugefügt, und bei der Abmeldung werden die Chats des Kontos aus diesem Browser entfernt. Wir bewahren bis zu 50 Chats auf, jeder bis 180 Tage nach seiner letzten Nachricht. Du kannst jederzeit einen oder alle Chats aus der Chatliste löschen: Dadurch wird der Text aus dem Browser und von unserem Server entfernt; wir behalten nur die zufällige ID des gelöschten Chats bis zu 180 Tage, damit ein anderes Gerät ihn nicht wieder hervorholt."
+        "browser": "Deine Chats (deine Nachrichten, die Antworten und was jede Aktion bewirkt hat) werden in deinem Browser gespeichert, damit du jederzeit dorthin zurückkehren kannst. Wenn du angemeldet bist, werden sie außerdem in deinem Konto auf unserem Server gespeichert, damit du sie auf deinen anderen Geräten siehst; Chats, die du vor der Anmeldung begonnen hast, werden hinzugefügt, und bei der Abmeldung werden die Chats des Kontos aus diesem Browser entfernt. Wir bewahren bis zu 50 Chats auf, jeder bis 180 Tage nach seiner letzten Nachricht. Du kannst jederzeit einen oder alle Chats aus der Chatliste löschen: Dadurch wird der Text aus dem Browser und von unserem Server entfernt; wir behalten nur die zufällige ID des gelöschten Chats bis zu 180 Tage, damit ein anderes Gerät ihn nicht wieder hervorholt.",
+        "images": "Bilder sind optional. Bevor ein Bild gesendet wird, erstellt dein Browser eine kleinere Kopie ohne die Informationen, die Kameras einem Foto hinzufügen, etwa wo es aufgenommen wurde. Diese Kopie wird nur im Browser gespeichert, aus dem du sie gesendet hast, niemals in deinem Konto oder in unseren Aufzeichnungen, und sie wird dort zusammen mit dem Chat gelöscht und wenn du dich abmeldest. Unser Server leitet sie zusammen mit deiner Frage an Anthropic weiter und speichert sie nicht."
       },
       "rights": {
         "heading": "12. Deine Rechte",

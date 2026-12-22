@@ -754,8 +754,28 @@
       "syncFailed": "Ton compte est injoignable. Les modifications restent dans ce navigateur et seront enregistrées dès qu’il répondra.",
       "kept": {
         "browser": "Conservées uniquement dans ce navigateur. Connecte-toi pour retrouver tes conversations sur chaque appareil.",
-        "account": "Conservées dans ton compte, sur chaque appareil où tu te connectes.",
+        "account": "Conservées dans ton compte, sur chaque appareil où tu te connectes. Les images restent dans le navigateur depuis lequel tu les as envoyées.",
         "nowhere": "Ce navigateur bloque le stockage : les conversations durent jusqu’à la fermeture de la page."
+      }
+    },
+    "images": {
+      "attach": "Ajouter une image",
+      "attachHint": "Ajoute une image : JPEG, PNG, WebP ou GIF, jusqu'à {max} par message",
+      "added": "{count, plural, one {Image ajoutée} other {# images ajoutées}}",
+      "preparing": "Préparation de l'image",
+      "preview": "Images à envoyer",
+      "number": "Image {n}",
+      "remove": "Retirer l'image {n}",
+      "drop": "Dépose l'image pour l'ajouter",
+      "question": "{count, plural, one {Tu peux m'aider avec cette image ?} other {Tu peux m'aider avec ces images ?}}",
+      "sent": "Image que tu as envoyée",
+      "missing": "Cette image n'est pas dans ce navigateur.",
+      "notKept": "Ce navigateur n'a pas la place de conserver l'image. Elle disparaîtra quand tu fermeras la page.",
+      "errors": {
+        "type": "Ce fichier n'est pas une image JPEG, PNG, WebP ou GIF.",
+        "size": "Cette image dépasse {max} Mo.",
+        "unreadable": "Cette image n'a pas pu être ouverte. Essaie une autre image.",
+        "count": "Tu peux envoyer jusqu'à {max} images par message."
       }
     },
     "suggestions": {
@@ -3350,10 +3370,11 @@
       },
       "assistant": {
         "heading": "11. Assistant du site",
-        "intro": "Le site dispose d’un assistant IA (le bouton de chat dans le coin et la <page>page assistant</page>). Lorsque tu lui écris, tes messages récents dans cette conversation et la page sur laquelle tu te trouves sont envoyés à Anthropic, dont les modèles Claude rédigent les réponses. Voir la <link>politique de confidentialité d’Anthropic</link>.",
+        "intro": "Le site propose un assistant IA (le bouton de discussion dans le coin et la <page>page de l'assistant</page>). Quand tu lui écris, tes messages récents de cette conversation, les images que tu y as jointes et la page sur laquelle tu te trouves sont envoyés à Anthropic, dont les modèles Claude rédigent les réponses. Voir la <link>politique de confidentialité d'Anthropic</link>.",
         "signedIn": "Lorsque tu es connecté, l’assistant peut consulter tes serveurs, leur lecteur, leurs paramètres et règles de permissions, ainsi que tes playlists pour te répondre. Tout ce qu’il fait s’exécute avec tes propres permissions Discord : il ne peut faire que ce que tu pourrais faire toi-même dans le tableau de bord. Les commandes du lecteur, comme passer ou le volume, s’appliquent immédiatement ; les modifications des paramètres ou des règles de permissions, le renommage ou la suppression d’une playlist, la suppression de morceaux de celle-ci, ainsi que l’arrêt ou le vidage de la file d’attente attendent que tu appuies sur Confirmer.",
         "records": "Pour chaque réponse, nous conservons un enregistrement de l’heure, si tu étais connecté, un code dérivé de ton compte Discord (jamais ton identifiant Discord), la page, les actions exécutées et leur réussite, le serveur concerné par une action, et le coût de la réponse. Ces enregistrements sont supprimés après 30 jours. Ils ne contiennent pas ce que tu écris. Seulement lorsqu’un paramètre de débogage est activé pour enquêter sur un problème, ils incluent aussi ton dernier message, tronqué à 500 caractères, avec les adresses e-mail et les longs numéros retirés ; ces enregistrements sont également supprimés après 30 jours.",
-        "browser": "Tes conversations (tes messages, les réponses et ce que chaque action a fait) sont enregistrées dans ton navigateur pour que tu puisses y revenir. Lorsque tu es connecté, elles sont aussi enregistrées dans ton compte sur notre serveur, afin que tu les retrouves sur tes autres appareils ; les conversations commencées avant ta connexion y sont ajoutées, et la déconnexion retire les conversations du compte de ce navigateur. Nous conservons jusqu’à 50 conversations, chacune jusqu’à 180 jours après son dernier message. Tu peux supprimer une conversation ou toutes à tout moment depuis la liste : cela efface le texte du navigateur et de notre serveur, et nous ne gardons que l’identifiant aléatoire de la conversation supprimée pendant 180 jours, pour qu’un autre appareil ne la fasse pas réapparaître."
+        "browser": "Tes conversations (tes messages, les réponses et ce que chaque action a fait) sont enregistrées dans ton navigateur pour que tu puisses y revenir. Lorsque tu es connecté, elles sont aussi enregistrées dans ton compte sur notre serveur, afin que tu les retrouves sur tes autres appareils ; les conversations commencées avant ta connexion y sont ajoutées, et la déconnexion retire les conversations du compte de ce navigateur. Nous conservons jusqu’à 50 conversations, chacune jusqu’à 180 jours après son dernier message. Tu peux supprimer une conversation ou toutes à tout moment depuis la liste : cela efface le texte du navigateur et de notre serveur, et nous ne gardons que l’identifiant aléatoire de la conversation supprimée pendant 180 jours, pour qu’un autre appareil ne la fasse pas réapparaître.",
+        "images": "Les images sont facultatives. Avant l'envoi, ton navigateur crée une copie plus petite, sans les informations que les appareils photo ajoutent à une photo, comme le lieu de prise de vue. Cette copie n'est conservée que dans le navigateur depuis lequel tu l'as envoyée, jamais dans ton compte ni dans nos registres, et elle y est supprimée avec sa discussion et lorsque tu te déconnectes. Notre serveur la transmet à Anthropic avec ta question et ne la stocke pas."
       },
       "rights": {
         "heading": "12. Tes droits",

@@ -187,7 +187,7 @@ export function httpFailure(status: number, body: unknown, retryAfterHeader: str
   if (typeof raw === "string" && Object.hasOwn(KNOWN_CODES, raw)) code = raw as ErrorCode;
   else if (status === 429) code = "rate_limited";
   else if (status === 503 || status === 403) code = "unavailable";
-  else if (status === 400) code = "invalid";
+  else if (status === 400 || status === 413) code = "invalid";
   else code = "upstream";
 
   let retryAfterSec: number | undefined;

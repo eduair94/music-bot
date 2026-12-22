@@ -254,6 +254,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
               <p>{t("assistant.signedIn")}</p>
               <p>{t("assistant.records")}</p>
               <p>{t("assistant.browser")}</p>
+              <p>{t("assistant.images")}</p>
             </section>
 
             <section aria-labelledby="p12">

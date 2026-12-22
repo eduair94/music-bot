@@ -754,8 +754,28 @@
       "syncFailed": "Akun kamu tidak dapat dihubungi. Perubahan tetap tersimpan di browser ini dan akan disimpan saat akun kembali merespons.",
       "kept": {
         "browser": "Hanya disimpan di browser ini. Masuk agar obrolan kamu tersedia di setiap perangkat.",
-        "account": "Disimpan di akun kamu, di setiap perangkat tempat kamu masuk.",
+        "account": "Disimpan di akun kamu, di setiap perangkat tempat kamu masuk. Gambar tetap berada di browser tempat kamu mengirimkannya.",
         "nowhere": "Browser ini memblokir penyimpanan: obrolan hanya bertahan sampai halaman ditutup."
+      }
+    },
+    "images": {
+      "attach": "Tambahkan gambar",
+      "attachHint": "Tambahkan gambar: JPEG, PNG, WebP, atau GIF, hingga {max} per pesan",
+      "added": "{count, plural, other {# gambar ditambahkan}}",
+      "preparing": "Menyiapkan gambar",
+      "preview": "Gambar yang akan dikirim",
+      "number": "Gambar {n}",
+      "remove": "Hapus gambar {n}",
+      "drop": "Lepaskan gambar untuk menambahkannya",
+      "question": "Bisakah kamu membantuku dengan gambar ini?",
+      "sent": "Gambar yang kamu kirim",
+      "missing": "Gambar ini tidak ada di browser ini.",
+      "notKept": "Browser ini tidak memiliki ruang untuk menyimpan gambar. Gambar akan hilang saat kamu menutup halaman.",
+      "errors": {
+        "type": "File tersebut bukan gambar JPEG, PNG, WebP, atau GIF.",
+        "size": "Gambar tersebut lebih besar dari {max} MB.",
+        "unreadable": "Gambar tersebut tidak dapat dibuka. Coba gambar lain.",
+        "count": "Kamu dapat mengirim hingga {max} gambar per pesan."
       }
     },
     "suggestions": {
@@ -3350,10 +3370,11 @@
       },
       "assistant": {
         "heading": "11. Asisten Situs",
-        "intro": "Situs web memiliki asisten AI (tombol chat di sudut dan <page>halaman asisten</page>). Saat Anda menulis kepadanya, pesan terbaru Anda dalam percakapan tersebut dan halaman yang sedang Anda buka dikirim ke Anthropic, yang model Claude-nya menulis jawabannya. Lihat <link>kebijakan privasi Anthropic</link>.",
+        "intro": "Situs web ini memiliki asisten AI (tombol chat di sudut dan <page>halaman asisten</page>). Saat Anda menulis kepadanya, pesan terbaru Anda dalam percakapan tersebut, gambar yang Anda lampirkan, dan halaman yang sedang Anda buka akan dikirim ke Anthropic, yang model Claude-nya menyusun jawabannya. Lihat <link>kebijakan privasi Anthropic</link>.",
         "signedIn": "Saat Anda masuk, asisten dapat mencari server Anda, pemutarnya, pengaturan dan aturan izin, serta playlist Anda untuk menjawab Anda. Setiap tindakan yang dilakukannya berjalan dengan izin Discord Anda sendiri: asisten hanya dapat melakukan apa yang bisa Anda lakukan sendiri di dashboard. Kontrol pemutar seperti lewati atau volume langsung berjalan; perubahan pengaturan atau aturan izin, mengganti nama atau menghapus playlist, menghapus lagu darinya, serta menghentikan atau mengosongkan antrean menunggu hingga Anda menekan Konfirmasi.",
         "records": "Untuk setiap jawaban, kami menyimpan catatan waktu, apakah kamu sedang masuk, kode yang berasal dari akun Discord kamu (bukan ID Discord kamu), halaman, tindakan yang dijalankan dan apakah berhasil, server tempat tindakan dilakukan, serta biaya jawaban tersebut. Catatan ini dihapus setelah 30 hari dan tidak berisi apa yang kamu tulis. Hanya saat pengaturan debugging diaktifkan untuk menyelidiki masalah, catatan juga menyertakan pesan terakhir yang kamu kirim, dipotong hingga 500 karakter dan dengan alamat email serta angka panjang dihapus; catatan tersebut juga dihapus setelah 30 hari.",
-        "browser": "Obrolan kamu (pesan kamu, jawaban, dan hasil setiap tindakan) disimpan di browser agar bisa kamu buka kembali. Saat kamu masuk, obrolan juga disimpan di akunmu di server kami sehingga bisa kamu lihat di perangkat lain; obrolan yang kamu mulai sebelum masuk akan ditambahkan ke sana, dan keluar akun akan menghapus obrolan akun tersebut dari browser itu. Kami menyimpan hingga 50 obrolan, masing-masing sampai 180 hari setelah pesan terakhirnya. Kamu dapat menghapus satu atau semua obrolan dari daftar kapan saja: teks akan dihapus dari browser dan server kami, dan kami hanya menyimpan ID acak obrolan yang dihapus selama hingga 180 hari agar perangkat lain tidak memunculkannya kembali."
+        "browser": "Obrolan kamu (pesan kamu, jawaban, dan hasil setiap tindakan) disimpan di browser agar bisa kamu buka kembali. Saat kamu masuk, obrolan juga disimpan di akunmu di server kami sehingga bisa kamu lihat di perangkat lain; obrolan yang kamu mulai sebelum masuk akan ditambahkan ke sana, dan keluar akun akan menghapus obrolan akun tersebut dari browser itu. Kami menyimpan hingga 50 obrolan, masing-masing sampai 180 hari setelah pesan terakhirnya. Kamu dapat menghapus satu atau semua obrolan dari daftar kapan saja: teks akan dihapus dari browser dan server kami, dan kami hanya menyimpan ID acak obrolan yang dihapus selama hingga 180 hari agar perangkat lain tidak memunculkannya kembali.",
+        "images": "Gambar bersifat opsional. Sebelum dikirim, browser Anda membuat salinan yang lebih kecil tanpa informasi yang ditambahkan kamera pada foto, seperti lokasi pengambilan gambar. Salinan itu hanya disimpan di browser tempat Anda mengirimkannya, tidak pernah di akun atau catatan kami, dan akan dihapus dari sana bersama chat-nya dan saat Anda keluar. Server kami meneruskannya ke Anthropic bersama pertanyaan Anda dan tidak menyimpannya."
       },
       "rights": {
         "heading": "12. Hak Anda",

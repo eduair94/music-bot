@@ -8,13 +8,15 @@ import { chatKey, LOCAL_SCOPE, SCOPE_KEY } from "./chatStorage";
 import { ChatStore, IDLE_TIMEOUT_MS, TURN_TIMEOUT_MS } from "./chatStore";
 import { fakeStorage } from "./fakeStorage";
 import { LEGACY_KEY } from "./history";
+import type { ImageBox } from "./imageBox";
+import type { NewImage } from "./prepareImage";
 
 const START = 1_800_000_000_000;
 const ALICE = { discordId: "100000000000000001", code: "aaaaaaaaaaaaaaaa" };
 const BOB = { discordId: "200000000000000002", code: "bbbbbbbbbbbbbbbb" };
 const COPY = { done: "Done.", failed: "Failed.", network: "No network." };
 
-type Reply = (body: { messages: { role: string; content: string }[] }, signal: AbortSignal) => Response | Promise<Response>;
+type Reply = (body: { messages: { role: string; content: string; images?: string[] }[] }, signal: AbortSignal) => Response | Promise<Response>;
 
 const stream = (...events: AssistantEvent[]) => new Response(events.map(encodeEvent).join(""), { status: 200 });
 const says = (text: string) => stream({ type: "text", delta: text }, { type: "done" } as AssistantEvent);
@@ -63,6 +65,25 @@ function site() {
   return { db, server, calls, actions, fetch: fetch as typeof globalThis.fetch };
 }
 
+/** A browser's picture box; `full` refuses new ones, as a browser without room does. */
+function fakeImages() {
+  const kept = new Map<string, Blob>();
+  const box: ImageBox & { full: boolean; kept: typeof kept } = {
+    kept,
+    full: false,
+    async put(id, blob) {
+      if (box.full) return false;
+      kept.set(id, blob);
+      return true;
+    },
+    get: async (id) => kept.get(id) ?? null,
+    async keepOnly(wanted) {
+      for (const id of [...kept.keys()]) if (!wanted().has(id)) kept.delete(id);
+    },
+  };
+  return box;
+}
+
 /** Ids are unique across browsers, as random ones are. */
 let ids = 0;
 
@@ -72,6 +93,7 @@ function browser(web = site(), quota?: number) {
   let writing: ChatStore | null = null;
   const local = fakeStorage({ quota, onChange: (k, v) => tabs.forEach((t) => t.store !== writing && t.store.onStorage(k, v)) });
   const locks = new Set<string>();
+  const images = fakeImages();
   const tab = (session = fakeStorage()) => {
     // Changes are announced to the other tabs only: every write goes through a view that knows who is writing.
     const self: { store: ChatStore | null } = { store: null };
@@ -88,6 +110,7 @@ function browser(web = site(), quota?: number) {
     const store = new ChatStore({
       local: view,
       session,
+      images,
       origin: "https://site.test",
       fetch: web.fetch,
       now: () => Date.now(),
@@ -114,7 +137,7 @@ function browser(web = site(), quota?: number) {
     locks.clear();
     return tab(session);
   };
-  return { web, local, tab, reload };
+  return { web, local, images, tab, reload };
 }
 
 const settle = async (ms = 0) => {
@@ -211,7 +234,7 @@ describe("a chat in the browser", () => {
 
   it("works without storage, and says so", async () => {
     const web = site();
-    const store = new ChatStore({ local: null, session: null, origin: "", fetch: web.fetch, now: () => Date.now(), newId: () => crypto.randomUUID(), withLock: async (_n, work) => (await work(), true) });
+    const store = new ChatStore({ local: null, session: null, images: fakeImages(), origin: "", fetch: web.fetch, now: () => Date.now(), newId: () => crypto.randomUUID(), withLock: async (_n, work) => (await work(), true) });
     await ask(store, "one");
     store.newChat();
     await ask(store, "two");
@@ -311,6 +334,7 @@ describe("a turn that was cut", () => {
     let answer!: ReturnType<typeof slow>;
     b.web.server.reply = (_body, signal) => (answer = slow(signal)).response;
     store.retry();
+    await settle();
     for (let t = 0; t < TURN_TIMEOUT_MS && store.getSnapshot().streaming; t += 10_000) {
       answer.write({ type: "text", delta: "." });
       await settle(10_000);
@@ -595,5 +619,110 @@ describe("the account", () => {
     two.open(two.getSnapshot().currentId);
     await settle(10);
     expect(texts(two)).toEqual(["hello", "ok"]);
+  });
+});
+
+describe("images", () => {
+  const photo = (n: number): NewImage => ({ id: `photo-000${n}`, w: 1568, h: 1176, blob: new Blob([new Uint8Array([0xff, 0xd8, 0xff, 0xe0]), `photo ${n}`], { type: "image/jpeg" }) });
+  const showing = async (store: ChatStore, text: string, ...images: NewImage[]) => {
+    store.send(text, images);
+    await settle(10);
+  };
+  /** How many images each message of the last request carried. */
+  const carried = (b: ReturnType<typeof browser>) => JSON.parse(b.web.actions().at(-1)!.body).messages.map((m: { images?: string[] }) => m.images?.length ?? 0);
+
+  it("reach the model, stay in the question after a reload and go along with the next one", async () => {
+    const b = browser();
+    const one = b.tab();
+    await showing(one, "what is this?", photo(1), photo(2));
+    expect(carried(b)).toEqual([2]);
+    const two = b.reload(one);
+    expect(two.getSnapshot().messages[0].images).toEqual([{ id: "photo-0001", w: 1568, h: 1176 }, { id: "photo-0002", w: 1568, h: 1176 }]);
+    expect(await (await two.image("photo-0001"))?.text()).toContain("photo 1");
+    await ask(two, "are you sure?");
+    expect(carried(b)).toEqual([2, 0, 0]);
+  });
+
+  it("go with their chat: deleted with it, and with all of them, while another chat keeps its own", async () => {
+    const b = browser();
+    const store = b.tab();
+    await showing(store, "first", photo(1));
+    store.newChat();
+    await showing(store, "second", photo(2));
+    expect([...b.images.kept.keys()]).toEqual(["photo-0001", "photo-0002"]);
+    store.remove(store.getSnapshot().currentId);
+    await settle(10);
+    expect([...b.images.kept.keys()]).toEqual(["photo-0001"]);
+    expect(await store.image("photo-0002")).toBeNull();
+    await store.removeAll();
+    await settle(10);
+    expect(b.images.kept.size).toBe(0);
+  });
+
+  it("without room to save them, the question and its answer are kept and the page says what is not", async () => {
+    const b = browser();
+    b.images.full = true;
+    const store = b.tab();
+    await showing(store, "what is this?", photo(1));
+    expect(texts(store)).toEqual(["what is this?", "ok"]);
+    expect(store.getSnapshot().imageNotKept).toBe(true);
+    expect(await store.image("photo-0001")).not.toBeNull();
+    const again = b.reload(store);
+    expect(texts(again)).toEqual(["what is this?", "ok"]);
+    expect(await again.image("photo-0001")).toBeNull();
+    await ask(again, "and now?");
+    expect(b.web.actions().at(-1)!.body).toContain("You saw it when you answered");
+  });
+
+  it("go again with a retry", async () => {
+    const b = browser();
+    const store = b.tab();
+    b.web.server.down = true;
+    await showing(store, "what is this?", photo(1));
+    expect(store.getSnapshot().error?.code).toBe("network");
+    b.web.server.down = false;
+    store.retry();
+    await settle(10);
+    expect(carried(b)).toEqual([1]);
+    expect(texts(store)).toEqual(["what is this?", "ok"]);
+  });
+
+  it("never go to the account, only their place does: another device shows the chat without them", async () => {
+    const web = site();
+    const phone = browser(web);
+    const laptop = browser(web);
+    web.server.user = ALICE.discordId;
+    const store = phone.tab();
+    store.setAccount(ALICE.code);
+    await settle(3_000);
+    await showing(store, "what is this?", photo(1));
+    await settle(3_000);
+    const saves = web.calls.filter((c) => c.method === "PUT");
+    expect(saves.length).toBeGreaterThan(0);
+    for (const save of saves) expect(save.body).not.toContain(btoa("photo 1").slice(0, 8));
+
+    const other = laptop.tab();
+    other.setAccount(ALICE.code);
+    await settle(3_000);
+    other.open(other.getSnapshot().chats[0].id);
+    await settle(3_000);
+    expect(other.getSnapshot().messages[0].images).toEqual([{ id: "photo-0001", w: 1568, h: 1176 }]);
+    expect(await other.image("photo-0001")).toBeNull();
+    await ask(other, "and now?");
+    expect(carried(laptop)).toEqual([0, 0, 0]);
+  });
+
+  it("leave the browser when the account signs out", async () => {
+    const b = browser();
+    b.web.server.user = ALICE.discordId;
+    const store = b.tab();
+    store.setAccount(ALICE.code);
+    await settle(3_000);
+    await showing(store, "what is this?", photo(1));
+    expect(b.images.kept.size).toBe(1);
+    b.web.server.user = null;
+    store.setAccount(null);
+    await settle(10);
+    expect(b.images.kept.size).toBe(0);
   });
 });

@@ -116,6 +116,22 @@ function run(model: StreamModel, opts: RunOptions = {}) {
 }
 
 describe("runAgentTurn", () => {
+  it("sends a question's images before its text, and plain messages as before", async () => {
+    const model = script([{ text: ["A cat."] }]);
+    await run(model, {
+      history: [
+        { role: "user", content: "what is this?", images: [{ type: "image/jpeg", data: "/9j/AAAA" }] },
+        { role: "assistant", content: "A dog." },
+        { role: "user", content: "sure?" },
+      ],
+    });
+    expect(model.calls[0].messages.slice(0, 3)).toEqual([
+      { role: "user", content: [{ type: "image", source: { type: "base64", media_type: "image/jpeg", data: "/9j/AAAA" } }, { type: "text", text: "what is this?" }] },
+      { role: "assistant", content: "A dog." },
+      { role: "user", content: "sure?" },
+    ]);
+  });
+
   it("streams a text-only answer", async () => {
     const model = script([{ text: ["Ho", "la"] }]);
     const r = await run(model);

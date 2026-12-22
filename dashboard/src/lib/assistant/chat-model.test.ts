@@ -53,6 +53,17 @@ describe("parseChat", () => {
     expect(Object.keys(out?.messages[0] ?? {}).sort()).toEqual(["at", "id", "role", "text"]);
   });
 
+  it("keeps references to a question's images and never a picture or an address", () => {
+    const image = { id: "img-00001", w: 1568, h: 1176 };
+    const messages = [
+      { ...q("q1", 1), images: [{ ...image, data: "/9j/AAAA", url: "javascript:alert(1)" }, { id: "$ne", w: 1, h: 1 }, { id: "img-00002", w: 0, h: 9 }, image, image] },
+      { ...a("q1", 2), images: [image] },
+      { ...q("q2", 3), images: "x" },
+    ];
+    const out = parseChat({ ...chat([]), messages }, NOW);
+    expect(out?.messages.map((m) => m.images)).toEqual([[image], undefined, undefined]);
+  });
+
   it("never lets a confirm token through, and leaves no card that could be pressed", () => {
     const card = { id: "c1", title: "Clear the queue", lines: ["12 songs"], token: "secret-token", expiresAt: NOW + 60_000, state: "pending" as const };
     const out = toSaved(chat([q("q1", 1), a("q1", 2, "", { confirms: [card, { ...card, id: "c2", state: "running" }, { ...card, id: "c3", state: "done", outcome: "Cleared." }] })]), NOW);

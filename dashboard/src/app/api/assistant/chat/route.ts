@@ -2,6 +2,8 @@ import { auth } from "@/auth";
 import { LOCALE_INFO } from "@/i18n/locales";
 import { isSameOrigin } from "@/lib/admin/guards";
 import { runAgentTurn, type AgentResult } from "@/lib/assistant/agent";
+import { readJson } from "@/lib/assistant/body";
+import { MAX_IMAGE_CHARS, MAX_IMAGES_PER_REQUEST } from "@/lib/assistant/images";
 import { checkTurnLimits, clientIp } from "@/lib/assistant/limits";
 import { contextMessage } from "@/lib/assistant/prompt";
 import { assistantRuntime, streamModelFor, toolDepsFor, turnContext, writeTurnLog } from "@/lib/assistant/server-deps";
@@ -18,8 +20,8 @@ import { currentClaudeModel } from "../../../../../../shared/ai/claudeModels";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-/** Far above any valid chat (12 000 characters of text); a bigger body is not read at all. */
-const MAX_BODY_BYTES = 64 * 1024;
+/** Far above any valid chat (12 000 characters of text and its images, ~2.7 MB); a bigger body is not read at all. The proxy in front takes 3 MB at least. */
+const MAX_BODY_BYTES = 64 * 1024 + MAX_IMAGES_PER_REQUEST * MAX_IMAGE_CHARS;
 const UPSTREAM_MESSAGE = "Something went wrong on our side. Try again.";
 
 function refused(status: number, error: ErrorCode | "forbidden", message: string, extra: Record<string, unknown> = {}, headers: Record<string, string> = {}) {
@@ -45,23 +47,19 @@ export async function POST(request: Request) {
   if (!config.enabled || !credits.configured) return refused(503, "disabled", "The assistant is turned off right now.");
   if (!isSameOrigin(request.headers, request.headers.get("host"))) return refused(403, "forbidden", "Cross-origin request rejected");
 
-  const length = Number(request.headers.get("content-length") ?? 0);
-  if (length > MAX_BODY_BYTES) return refused(400, "invalid", "The conversation is too long.");
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return refused(400, "invalid", "The request body must be JSON.");
-  }
+  const body = await readJson(request, MAX_BODY_BYTES);
+  if (body === undefined) return refused(400, "invalid", "The conversation is too long, or it is not JSON.");
   const parsed = parseChatRequest(body);
   if (!parsed.ok) return refused(400, "invalid", parsed.error);
   const { messages, context } = parsed.value;
+
+  const imageCount = messages.reduce((n, m) => n + (m.images?.length ?? 0), 0);
 
   const session = await auth();
   const discordId = session?.user?.discordId;
   const user = discordId ? { id: discordId, name: session.user.name ?? "" } : null;
 
-  const verdict = await checkTurnLimits(rt.counters, { userId: user?.id ?? null, ip: clientIp(request.headers) }, config.rate);
+  const verdict = await checkTurnLimits(rt.counters, { userId: user?.id ?? null, ip: clientIp(request.headers) }, config.rate, Date.now(), 1 + imageCount);
   if (!verdict.ok) {
     return refused(
       429,

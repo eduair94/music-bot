@@ -28,6 +28,7 @@ import {
   type ConfirmCard,
   type UiMessage,
 } from "../../lib/assistant/chat-model";
+import type { ImageRef } from "../../lib/assistant/images";
 import { createSseParser, type AssistantEvent, type ErrorCode } from "../../lib/assistant/sse";
 import { MAX_USER_CHARS } from "../../lib/assistant/validate";
 import { addNote, alreadyRanNote, applyEvent, confirmOutcome, contextPath, dropBlankTail, findCard, httpFailure, patchCard, prepareRetry, retryAnswer, settleRunning } from "./chatState";
@@ -47,7 +48,10 @@ import {
   type StorageLike,
 } from "./chatStorage";
 import { buildOutgoing, confirmNote, cutEnd, LEGACY_KEY, loadLegacyHistory } from "./history";
+import type { ImageBox } from "./imageBox";
 import { safeHref } from "./markdown";
+import { attachImages } from "./outgoingImages";
+import type { NewImage } from "./prepareImage";
 
 export interface ChatFailure {
   code: ErrorCode | "network" | "other_tab";
@@ -76,11 +80,14 @@ export interface ChatSnapshot {
   loadFailed: boolean;
   /** The account could not be reached: changes wait in this browser. */
   syncFailed: boolean;
+  /** An image of the open chat could not be saved: it lasts until the page closes. */
+  imageNotKept: boolean;
 }
 
 export interface ChatEnv {
   local: StorageLike | null;
   session: StorageLike | null;
+  images: ImageBox;
   origin: string;
   fetch: typeof fetch;
   now(): number;
@@ -105,6 +112,8 @@ export interface PanelHandlers {
 /** The server ends a turn after 45 s and pings every 15 s: this much silence, or a turn this long, is a dead connection. */
 export const IDLE_TIMEOUT_MS = 40_000;
 export const TURN_TIMEOUT_MS = 90_000;
+/** Images can take a phone most of this to upload; the silence rule starts once they have arrived. */
+const UPLOAD_TIMEOUT_MS = 75_000;
 export const CONFIRM_TIMEOUT_MS = 30_000;
 const ACCOUNT_TIMEOUT_MS = 12_000;
 /** Text still arriving is saved this often; tool results and cards at once. */
@@ -120,9 +129,11 @@ const CHATS_URL = "/api/assistant/chats";
 const JSON_HEADERS = { "Content-Type": "application/json" };
 const ACCOUNT_SCOPE = /^a-[0-9a-f]{8,64}$/;
 
-export const EMPTY_SNAPSHOT: ChatSnapshot = { chats: [], currentId: "", messages: [], streaming: false, error: null, kept: "browser", loading: false, loadFailed: false, syncFailed: false };
+export const EMPTY_SNAPSHOT: ChatSnapshot = { chats: [], currentId: "", messages: [], streaming: false, error: null, kept: "browser", loading: false, loadFailed: false, syncFailed: false, imageNotKept: false };
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+const imagesOf = (messages: UiMessage[] = []): ImageRef[] => messages.flatMap((m) => m.images ?? []);
 
 interface RemoteSummary {
   id: string;
@@ -147,6 +158,10 @@ export class ChatStore {
   private readonly savedAt = new Map<string, number>();
   private readonly loading = new Set<string>();
   private readonly loadFailed = new Set<string>();
+  /** Pictures sent from this page that the browser has not saved (yet, or at all). */
+  private readonly pictures = new Map<string, Blob>();
+  private readonly notKept = new Set<string>();
+  private sweeping = false;
   private syncFailed = false;
   private lastSync = 0;
   private retryDelay = RETRY_FIRST_MS;
@@ -166,6 +181,7 @@ export class ChatStore {
     this.adoptLegacy();
     if (!this.chats.has(this.currentId)) this.currentId = env.newId();
     this.rebuild();
+    this.sweepImages();
   }
 
   // --- React's side ---------------------------------------------------------
@@ -194,6 +210,7 @@ export class ChatStore {
       loading: current !== undefined && isBehind(current) && !this.loadFailed.has(this.currentId),
       loadFailed: this.loadFailed.has(this.currentId),
       syncFailed: this.syncFailed,
+      imageNotKept: imagesOf(current?.messages).some((image) => this.notKept.has(image.id)),
     };
   }
 
@@ -308,6 +325,7 @@ export class ChatStore {
     this.storage.delete(this.scope, id);
     this.stored.delete(id);
     this.chats.delete(id);
+    this.sweepImages();
   }
 
   /** Takes a chat off this page (deleted here, in another tab or on another device). */
@@ -419,9 +437,44 @@ export class ChatStore {
     return true;
   }
 
+  // --- images -----------------------------------------------------------------------
+
+  /** A picture of a chat; null when it is not in this browser. */
+  async image(id: string): Promise<Blob | null> {
+    return this.pictures.get(id) ?? (await this.env.images.get(id));
+  }
+
+  /** Saves pictures whose chat is already saved. One that finds no room stays usable until the page closes. */
+  private keepImages(images: NewImage[]): void {
+    for (const { id, blob } of images) {
+      this.pictures.set(id, blob);
+      void this.env.images.put(id, blob).then((kept) => {
+        if (kept) {
+          this.pictures.delete(id);
+          return;
+        }
+        this.notKept.add(id);
+        this.emit();
+      });
+    }
+  }
+
+  /** Deletes the pictures no chat refers to any more. Without a readable list of chats, nothing can be called unused. */
+  private sweepImages(): void {
+    if (this.sweeping || !this.keepsLocally) return;
+    this.sweeping = true;
+    // Once the change that asked for it is over: the chats are then all in their place.
+    void Promise.resolve().then(async () => {
+      this.sweeping = false;
+      const wanted = () => new Set([...this.storage.imageIds(this.env.now()), ...[...this.chats.values()].flatMap((c) => imagesOf(c.messages)).map((image) => image.id)]);
+      for (const id of [...this.pictures.keys()]) if (!wanted().has(id)) this.pictures.delete(id);
+      await this.env.images.keepOnly(wanted);
+    });
+  }
+
   // --- turns ----------------------------------------------------------------------
 
-  send(text: string): void {
+  send(text: string, images: NewImage[] = []): void {
     const id = this.currentId;
     const chat = this.chats.get(id);
     // Without the chat's earlier messages the answer would ignore them.
@@ -430,12 +483,12 @@ export class ChatStore {
     if (!clean) return;
     const last = chat?.messages[chat.messages.length - 1];
     const at = Math.max(this.env.now(), (last?.at ?? 0) + 1);
-    const question: UiMessage = { id: this.env.newId(), role: "user", text: clean, at };
+    const question: UiMessage = { id: this.env.newId(), role: "user", text: clean, at, ...(images.length ? { images: images.map(({ id: image, w, h }) => ({ id: image, w, h })) } : {}) };
     const answer: UiMessage = { id: answerId(question.id), role: "assistant", text: "", at, cut: true };
     if (chat) this.edit(id, (m) => [...m, question, answer]);
     else this.chats.set(id, this.blank(id, [question, answer]));
     this.rememberCurrent();
-    void this.run(id, "");
+    void this.run(id, "", images);
   }
 
   /** Asks the last question again. What the cut attempt already ran stays visible, and the model is told not to run it again. */
@@ -454,13 +507,15 @@ export class ChatStore {
     this.live.get(this.currentId)?.abort();
   }
 
-  private async run(id: string, note: string): Promise<void> {
+  private async run(id: string, note: string, images: NewImage[] = []): Promise<void> {
     const controller = new AbortController();
     this.live.set(id, controller);
     this.failures.delete(id);
     // Saved before anything is asked: a reload from here on keeps the question.
     this.touch(id);
     this.save(id);
+    // After the chat, so no other tab takes them for unused.
+    this.keepImages(images);
     this.emit();
     // One answer at a time per chat, in the whole browser.
     const ran = await this.env.withLock(`bypass-chat:${id}`, () => this.turn(id, controller, note));
@@ -478,7 +533,7 @@ export class ChatStore {
       controller.abort();
     };
     const total = setTimeout(giveUp, TURN_TIMEOUT_MS);
-    let idle = setTimeout(giveUp, IDLE_TIMEOUT_MS);
+    let idle: ReturnType<typeof setTimeout> | undefined;
     const alive = () => {
       clearTimeout(idle);
       idle = setTimeout(giveUp, IDLE_TIMEOUT_MS);
@@ -512,11 +567,12 @@ export class ChatStore {
     };
 
     try {
-      const messages = this.chats.get(id)?.messages ?? [];
+      const messages = await attachImages(buildOutgoing(this.chats.get(id)?.messages ?? [], note), (image) => this.image(image));
+      idle = setTimeout(giveUp, messages.some((m) => m.images) ? UPLOAD_TIMEOUT_MS : IDLE_TIMEOUT_MS);
       const res = await this.env.fetch("/api/assistant/chat", {
         method: "POST",
         headers: JSON_HEADERS,
-        body: JSON.stringify({ messages: buildOutgoing(messages, note), context: { path: contextPath(this.handlers?.path ?? "/"), ...(this.handlers ? { locale: this.handlers.locale } : {}) } }),
+        body: JSON.stringify({ messages, context: { path: contextPath(this.handlers?.path ?? "/"), ...(this.handlers ? { locale: this.handlers.locale } : {}) } }),
         signal: controller.signal,
       });
       alive();
@@ -653,6 +709,7 @@ export class ChatStore {
       this.storage.forgetAccounts();
       this.scope = next;
       this.load();
+      this.sweepImages();
       this.syncFailed = false;
       this.stopRetrying();
     } else {
@@ -668,6 +725,7 @@ export class ChatStore {
         this.save(chat.id);
         if (this.stored.has(chat.id)) this.storage.delete(LOCAL_SCOPE, chat.id);
       }
+      this.sweepImages();
       this.lastSync = 0;
     }
     if (!this.chats.has(this.currentId)) this.currentId = this.env.newId();
