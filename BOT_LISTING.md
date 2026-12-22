@@ -25,46 +25,45 @@ Everything needed to list **Bypass Hi-Fi Music Bot** on bot directories. Every c
 ## Short descriptions
 
 - **≤ 140 chars (top.gg):** Hi-fi music with a button player: YouTube, Spotify, Apple Music, Deezer. Spotify charts of 72 countries, lyrics, 24/7.
-- **≤ 191 chars (discordbotlist.com, botlist.me):** Hi-fi music bot with a button player. YouTube, Spotify, SoundCloud, Apple Music, Deezer; today's Spotify Top 50 of 72 countries; song stats, lyrics, 24/7.
+- **≤ 191 chars (discordbotlist.com, botlist.me):** Hi-fi music with a button player: YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal. Live radio, podcasts, lyrics, Spotify charts of 72 countries, 24/7. No setup.
 - **≤ 200 chars (discords.com):** Same as above.
 
 ## Long description (Markdown)
 
 ```markdown
-# 🎶 Bypass — hi-fi music for your server
+# 🎶 Bypass: hi-fi music for your server
 
-Join a voice channel and type **/play**. Results show up while you type, so you pick the exact song before it plays.
+Join a voice channel and type **/play** with a song name or a link. Results show up while you type, so you pick the exact song before it plays. No setup.
 
-## Play anything
-- **YouTube & YouTube Music**: songs, live streams and whole playlists
-- **Spotify**: tracks, albums and playlists, played as the official album audio (matched on YouTube Music, same length)
-- **SoundCloud**, **Apple Music** and **Deezer** links, with their cover art on the player
-- Audio files: right-click any message with a link or file → *Apps → Play in voice channel*
+It plays **YouTube, Spotify, SoundCloud, Apple Music, Deezer, Tidal, Bandcamp, Vimeo, Twitch, Mixcloud** links and playlists, plus internet radio and direct audio links.
 
-## A player you can actually use
-Every song gets a live player card with buttons: previous, pause, skip, stop, loop, shuffle, volume, autoplay, queue, lyrics and save-to-DMs. The buttons keep working for as long as the music plays, with no timeouts. The voice channel's status shows what's playing.
+## What you get
+- **Button player**: previous, pause, skip, loop, shuffle, volume and autoplay without typing commands. The buttons keep working for as long as the music plays
+- **Live lyrics** that follow the song, or full lyrics with /lyrics
+- **Autoplay**: when the queue ends, it keeps playing similar songs. **/radio <song>** starts an endless station from one song
+- **/station**: thousands of live internet radio stations, found by name, country or genre
+- **/podcast**: any podcast's latest episode, or the one you pick
+- **/party**: your voice channel votes on the next song
+- **/dj**: DJ-only mode, DJ roles and forced skips; everyone else's skip becomes a vote
+- **/charts**: today's Spotify Top 50 or Viral 50 of 72 countries, one command
+- **/songinfo**: plays, BPM, key and credits of the current track
+- **/guess** and **/game**: a music quiz and music games you play together in voice
+- **Listener levels**: everyone listening earns XP; **/user profile** shows your listening card
+- **Effects**: bass boost, nightcore, vaporwave, 8D, karaoke and more
+- **24/7 mode** (free on your first day) and studio-quality audio (vote or Premium)
+- **Server playlists** and a web dashboard to control the queue
+- **28 languages**: each member sees the bot in their own Discord language
 
-## Spotify charts and song stats
-- **/charts** plays today's Spotify **Top 50** (up to 100) or **Viral 50** of any of 72 countries, or Global. It picks your country from your Discord language
-- **/songinfo** shows a song's Spotify plays, the artist's monthly listeners and world rank, BPM, key, writers, producers and next concert
+## Optional modules
+Music comes first. Optional modules add moderation, an economy, ranks, tickets, giveaways, a starboard and AI characters. Admins switch off any of them with /settings modules or on the dashboard.
 
-## Never runs out
-- **Autoplay** queues related songs when your queue ends (from the YouTube mix of the last song)
-- **/radio <song>** starts an endless station from one song
-- **24/7 mode** keeps the bot in your channel and brings it back after restarts
-
-## Everything else
-- **Queue** of up to 500 songs: /queue with pages, /move, /remove, /shuffle, /jump, /clear, /playnext, /playnow, vote-skip
-- **Effects**: bass boost (3 levels), nightcore, vaporwave, 8D, karaoke, and more
-- **Lyrics** for what's playing or any song (also works in DMs if you install the app to your account)
-- **Saved playlists** with /collections (50 per person, up to 1,000 songs each)
-- **Server settings**: DJ role, allowed channels, volume limits, max queue size, max song length, duplicate blocking, auto-leave timer
-- **28 languages**: each member sees the bot in their Discord language, or set one for the server with /language
+## Permissions
+It installs with only the 10 permissions music needs. No Administrator.
 
 ## Free, with optional perks
-Everything above is free. Voting unlocks 24/7 mode and studio quality for 12 hours. Founder supporters ($3/month on Patreon) keep them permanently, and also get a priority queue (up to 10 of their songs at a time play before other listeners' waiting songs), a 1,000-song queue, up to 500 saved playlists and no song-length limit.
+Voting unlocks 24/7 mode and studio quality for 12 hours. Founder supporters ($3/month on Patreon) keep them permanently.
 
-Support: https://discord.gg/KwKwtasGZE · Website: https://bypassmusicbot.com
+Support: https://discord.gg/KwKwtasGZE · Website and command guide: https://bypassmusicbot.com
 ```
 
 ## Plain-sentence description (bots.ondiscord.xyz forbids lists and pipes)
@@ -170,6 +169,14 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | Discord App Directory | 4.0.0 "all in one" (live 12-17) missing: new sources and the optional modules; 46 servers | Summary: "Hi-fi music first", Tidal/Bandcamp/Twitch/radio, "Optional games, economy, moderation and tickets". Description: the 10 sources + radio and direct links, /dj, /game, an "Optional modules" section (moderation, economy, ranks, tickets, giveaways, starboard, AI characters; off with /settings modules) and the permission line now says modules ask for what they need (portal, servidor Chrome; public API es-ES at once, en-US cached) | Not claimed: Newgrounds, Tidal mixes, Last.fm |
 | DEL, radarcord API, discordforge, SaaSHub, botlist.me API, justdiscord, thediscordlist | 200, 200, 200, 200, 200, 404, 404 | — | No new lists (0 joins from lists in 6 weeks) |
 
+
+### Check of 2026-12-22
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| discordbotlist.com | **First joins from a bot list in 7 weeks: 2 servers on 12-22 (9 and 7 members, both played).** Its listing still had the November text and the old domain (website, invite `redirect_uri`, vote webhook; all three work through the old domain) | Edit form filled in the servidor Chrome with the texts above and the new domain; saving asks for a captcha, so nothing was saved | Owner: https://discordbotlist.com/bots/1315125264786653225/edit → paste the short and long description above, website `https://bypassmusicbot.com/?utm_source=discordbotlist&utm_medium=botlist`, replace `music-bot.checkleaked.com` with `bypassmusicbot.com` in the invite and webhook fields, captcha, Edit |
+| Discord App Directory | 66 servers (50 on 12-20), 4.0.0 text | — | — |
+| DEL, SaaSHub, botlist.me API, discordforge, justdiscord, thediscordlist | 200, 200, 200, 308, 404, 404 | — | — |
 
 The OMEN 15 Chrome's Discord session (deadair3729) had **logged out** on 12-11 ("Please log in again"
 on discord.com and the Developer Portal). **The servidor Chrome is signed in to Discord as deadair3729**
