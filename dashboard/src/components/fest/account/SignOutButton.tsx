@@ -1,7 +1,7 @@
 "use client";
 
 import { LogOut } from "lucide-react";
-import { signOut } from "next-auth/react";
+import { signOut } from "@/lib/sign-out";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Locale } from "@/i18n/locales";
@@ -32,7 +32,7 @@ export function SignOutButton({
       busy={busy}
       onClick={() => {
         setBusy(true);
-        void signOut({ callbackUrl: localizedPath(locale, callbackUrl) });
+        signOut({ callbackUrl: localizedPath(locale, callbackUrl) });
       }}
     >
       {icon ? <LogOut size={16} /> : null} {label ?? t("signOut")}

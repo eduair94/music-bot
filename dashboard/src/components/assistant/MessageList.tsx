@@ -26,6 +26,10 @@ interface MessageListProps {
   active: boolean;
   /** Shown instead of the conversation when there is none yet. */
   empty: ReactNode;
+  /** The chat's messages are still in the account: being fetched, or that failed. */
+  loading: boolean;
+  loadFailed: boolean;
+  onReload: () => void;
   onRetry: () => void;
   onConfirm: (messageId: string, cardId: string) => void;
   onCancel: (messageId: string, cardId: string) => void;
@@ -36,9 +40,11 @@ interface MessageListProps {
 /**
  * The conversation: the visitor's messages on the right, answers on the left
  * with their tool chips, Confirm cards and sign-in prompt, then the error line.
+ * A last question without a complete answer (the page was reloaded, the
+ * connection dropped, the visitor stopped it) says so and can be asked again.
  * Keeps itself scrolled to the newest message unless the visitor scrolled up.
  */
-export function MessageList({ messages, streaming, error, skin, origin, path, active, empty, onRetry, onConfirm, onCancel, onLinkNavigate }: MessageListProps) {
+export function MessageList({ messages, streaming, error, skin, origin, path, active, empty, loading, loadFailed, onReload, onRetry, onConfirm, onCancel, onLinkNavigate }: MessageListProps) {
   const t = useTranslations("assistant");
   const scrollRef = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
@@ -65,6 +71,7 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
   }, [active]);
 
   const last = messages[messages.length - 1];
+  const unfinished = streaming || error || !last ? null : last.role === "user" ? "unanswered" : last.cut ? "cutAnswer" : null;
 
   return (
     <div
@@ -72,11 +79,12 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
       onScroll={onScroll}
       role="log"
       aria-label={t("messagesLabel")}
-      aria-busy={streaming}
+      aria-busy={streaming || loading}
+      data-clarity-mask="True"
       className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-4 py-4 [scrollbar-gutter:stable]"
     >
       {messages.length === 0 ? (
-        empty
+        loading || loadFailed ? null : empty
       ) : (
         <div className="flex flex-col gap-5">
           {messages.map((m) =>
@@ -98,7 +106,7 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
                   </ul>
                 ) : null}
                 {m.text ? <Markdown text={m.text} origin={origin} onNavigate={onLinkNavigate} className={cx("w-full text-[15px] leading-relaxed", skin.answer)} /> : null}
-                {streaming && m === last && !m.text && !m.confirms?.length ? <Thinking skin={skin} /> : null}
+                {streaming && m === last && !m.text && !m.confirms?.length ? <Working text={t("thinking")} skin={skin} /> : null}
                 {m.confirms?.map((c) => (
                   <ConfirmCardView key={c.id} card={c} skin={skin} onConfirm={() => onConfirm(m.id, c.id)} onCancel={() => onCancel(m.id, c.id)} />
                 ))}
@@ -118,16 +126,34 @@ export function MessageList({ messages, streaming, error, skin, origin, path, ac
           ) : null}
         </div>
       ) : null}
+      {unfinished ? <Notice text={t(unfinished)} action={t("retry")} onAction={onRetry} skin={skin} /> : null}
+      {loading ? (
+        <div className={messages.length ? "mt-5" : undefined}>
+          <Working text={t("chats.loading")} skin={skin} />
+        </div>
+      ) : null}
+      {loadFailed ? <Notice text={t("chats.loadFailed")} action={t("retry")} onAction={onReload} skin={skin} /> : null}
     </div>
   );
 }
 
-function Thinking({ skin }: { skin: Skin }) {
-  const t = useTranslations("assistant");
+/** A quiet line about the conversation with the one thing to do about it. */
+function Notice({ text, action, onAction, skin }: { text: string; action: string; onAction: () => void; skin: Skin }) {
+  return (
+    <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+      <span className={skin.muted}>{text}</span>
+      <button type="button" onClick={onAction} className={cx("cursor-pointer text-sm", skin.link)}>
+        {action}
+      </button>
+    </div>
+  );
+}
+
+function Working({ text, skin }: { text: string; skin: Skin }) {
   return (
     <p className={cx("flex items-center gap-2 text-sm", skin.faint)}>
       <Loader2 aria-hidden className={cx("size-3.5 motion-safe:animate-spin", skin.chipRunning)} />
-      {t("thinking")}
+      {text}
     </p>
   );
 }
@@ -179,7 +205,8 @@ function ConfirmCardView({ card, skin, onConfirm, onCancel }: { card: ConfirmCar
   const t = useTranslations("assistant");
   const pending = card.state === "pending";
   const now = useNow(pending);
-  const expired = card.state === "expired" || (pending && now >= card.expiresAt);
+  // Without its token (a chat that was reloaded) the button would do nothing.
+  const expired = card.state === "expired" || (pending && (!card.token || now >= card.expiresAt));
   const open = pending && !expired;
   const running = card.state === "running";
 
@@ -188,6 +215,8 @@ function ConfirmCardView({ card, skin, onConfirm, onCancel }: { card: ConfirmCar
   else if (card.state === "cancelled") verdict = <span className={skin.faint}>{t("cancelled")}</span>;
   // Used before (another tab, a double click): neutral, since this press ran nothing.
   else if (card.state === "handled") verdict = <span className={skin.faint}>{t("confirmHandled")}</span>;
+  // Confirm was sent and the page went away before the answer: it may have run.
+  else if (card.state === "unknown") verdict = <span className={skin.muted}>{t("confirmUnknown")}</span>;
   else if (card.state === "done")
     verdict = (
       <span className="inline-flex items-start gap-1.5">

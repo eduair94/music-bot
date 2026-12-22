@@ -702,6 +702,8 @@
     "send": "Enviar",
     "stop": "Parar",
     "retry": "Tentar de novo",
+    "unanswered": "Esta pergunta ainda não tem resposta.",
+    "cutAnswer": "A resposta foi cortada.",
     "thinking": "Pensando",
     "messagesLabel": "Conversa",
     "suggestionsLabel": "Perguntas sugeridas",
@@ -723,12 +725,39 @@
     "confirmFailed": "Não deu certo. Pergunte de novo.",
     "confirmNetwork": "Não foi possível acessar o servidor. Pergunte de novo.",
     "confirmHandled": "Já foi tratado",
+    "confirmUnknown": "Enviado, mas o resultado nunca chegou. Verifique antes de perguntar de novo.",
     "cancelled": "Cancelado",
     "toolOk": "Concluído",
     "toolError": "Falhou",
     "toolSignIn": "É preciso entrar",
     "toolErrorChip": "{label}: falhou",
     "toolSignInChip": "{label}: é preciso entrar",
+    "chats": {
+      "title": "Seus chats",
+      "empty": "Nenhum chat ainda. Pergunte algo e ele será salvo aqui.",
+      "answering": "Respondendo",
+      "rename": "Renomear “{title}”",
+      "deleteOne": "Excluir “{title}”",
+      "nameLabel": "Nome do chat",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "confirmDelete": "Excluir “{title}”?",
+      "delete": "Excluir",
+      "keep": "Manter",
+      "deleteAll": "Excluir todos os chats",
+      "confirmDeleteAll": "{count, plural, one {Excluir # chat?} other {Excluir todos os # chats?}} Isso não pode ser desfeito.",
+      "deleteAllFailed": "Sua conta não respondeu, então nada foi excluído. Tente de novo.",
+      "opened": "“{title}” aberto",
+      "deleted": "Excluído",
+      "loading": "Carregando este chat",
+      "loadFailed": "Não foi possível carregar este chat.",
+      "syncFailed": "Não foi possível acessar sua conta. As alterações ficam neste navegador e são salvas quando ela responder.",
+      "kept": {
+        "browser": "Salvos apenas neste navegador. Entre na sua conta para ter seus chats em todos os dispositivos.",
+        "account": "Salvos na sua conta, em todos os dispositivos onde você entrar.",
+        "nowhere": "Este navegador bloqueia o armazenamento: os chats duram até você fechar a página."
+      }
+    },
     "suggestions": {
       "add": "Como eu adiciono o Bypass?",
       "premium": "O que o premium inclui?",
@@ -748,7 +777,8 @@
       "invalid": "Não foi possível enviar essa mensagem. Encurte-a ou comece uma nova conversa.",
       "upstream": "Algo deu errado do nosso lado. Tente de novo.",
       "aborted": "A resposta foi interrompida. Tente de novo.",
-      "network": "Não foi possível acessar o servidor. Verifique sua conexão e tente de novo."
+      "network": "Não foi possível acessar o servidor. Verifique sua conexão e tente de novo.",
+      "other_tab": "Este chat está sendo respondido em outra aba. Aguarde até terminar."
     },
     "retryIn": "{message} Tente de novo em {wait}.",
     "wait": {
@@ -1328,6 +1358,35 @@
           "3": "Cooldown: 3 segundos por membro."
         }
       },
+      "play-spotify": {
+        "title": "Comando /play_spotify: toque músicas e playlists do Spotify no Discord",
+        "description": "Toque Spotify no seu canal de voz do Discord: pesquise por nome ou cole um link de faixa, álbum, playlist ou podcast. Não precisa de conta Spotify.",
+        "summary": "Encontre uma música no Spotify pelo nome ou toque um link do Spotify no seu canal de voz.",
+        "intro": {
+          "0": "`/play_spotify` toca músicas do Spotify no seu canal de voz. Digite o nome de uma música, de um artista ou os dois: o Bypass procura a música no Spotify, então você recebe a faixa exata que o Spotify mostraria e ela toca pelo YouTube. Ninguém no servidor precisa de conta Spotify nem de Spotify Premium.",
+          "1": "Cole um link do Spotify e ele toca como o `/play` toca: uma faixa, um álbum inteiro, uma playlist (tantas músicas quanto couberem na fila), as dez músicas mais tocadas de um artista, ou um episódio ou programa de podcast, que toca pelo próprio feed do programa. Uma playlist privada no Spotify é recusada com uma observação para torná-la pública no menu ⋯ do Spotify, já que o Spotify não a mostra para mais ninguém."
+        },
+        "options": {
+          "query": "O nome de uma música, um artista ou um link do Spotify (faixa, álbum, playlist, artista, episódio ou programa)."
+        },
+        "examples": {
+          "0": "Encontra a música no Spotify e a toca.",
+          "1": "Coloca as músicas da playlist na fila, tantas quantas couberem.",
+          "2": "Coloca o álbum inteiro na fila, em ordem.",
+          "3": "Toca aquele episódio do podcast pelo próprio feed do programa."
+        },
+        "permissions": {
+          "0": "Segue a regra \"Adicionar músicas\" do servidor (todos por padrão), como o `/play`.",
+          "1": "Você precisa estar em um canal de voz, e o Bypass precisa das permissões Ver canal, Conectar e Falar nele."
+        },
+        "premium": "Gratuito para todos os servidores. Não é necessário voto nem Premium.",
+        "limits": {
+          "0": "O limite de tamanho da fila do servidor se aplica: uma playlist ou álbum só preenche o espaço que sobrar.",
+          "1": "O limite de duração das músicas do servidor se aplica, assim como em `/play`.",
+          "2": "Não funciona enquanto um jogo de adivinhar a música estiver em andamento no servidor.",
+          "3": "Tempo de espera: 1 segundo por membro."
+        }
+      },
       "lyrics": {
         "title": "Comando /lyrics: letras de músicas no Discord, sincronizadas ao vivo",
         "description": "Use /lyrics para mostrar a letra da música que o Bypass está tocando, ou de qualquer música pelo nome. Músicas com letra sincronizada ganham uma visualização ao vivo que acompanha linha por linha.",
@@ -1904,35 +1963,6 @@
           "7": "Cooldown: 3 segundos por membro."
         },
         "dashboard": "O painel web tem a mesma configuração rápida em /servers/'<'server id>/setup: os mesmos três predefinidos, o mesmo resumo antes de Aplicar e o mesmo desfazer de 7 dias."
-      },
-      "play-spotify": {
-        "title": "Comando /play_spotify: toque músicas e playlists do Spotify no Discord",
-        "description": "Toque Spotify no seu canal de voz do Discord: pesquise por nome ou cole um link de faixa, álbum, playlist ou podcast. Não precisa de conta Spotify.",
-        "summary": "Encontre uma música no Spotify pelo nome ou toque um link do Spotify no seu canal de voz.",
-        "intro": {
-          "0": "`/play_spotify` toca músicas do Spotify no seu canal de voz. Digite o nome de uma música, de um artista ou os dois: o Bypass procura a música no Spotify, então você recebe a faixa exata que o Spotify mostraria e ela toca pelo YouTube. Ninguém no servidor precisa de conta Spotify nem de Spotify Premium.",
-          "1": "Cole um link do Spotify e ele toca como o `/play` toca: uma faixa, um álbum inteiro, uma playlist (tantas músicas quanto couberem na fila), as dez músicas mais tocadas de um artista, ou um episódio ou programa de podcast, que toca pelo próprio feed do programa. Uma playlist privada no Spotify é recusada com uma observação para torná-la pública no menu ⋯ do Spotify, já que o Spotify não a mostra para mais ninguém."
-        },
-        "options": {
-          "query": "O nome de uma música, um artista ou um link do Spotify (faixa, álbum, playlist, artista, episódio ou programa)."
-        },
-        "examples": {
-          "0": "Encontra a música no Spotify e a toca.",
-          "1": "Coloca as músicas da playlist na fila, tantas quantas couberem.",
-          "2": "Coloca o álbum inteiro na fila, em ordem.",
-          "3": "Toca aquele episódio do podcast pelo próprio feed do programa."
-        },
-        "permissions": {
-          "0": "Segue a regra \"Adicionar músicas\" do servidor (todos por padrão), como o `/play`.",
-          "1": "Você precisa estar em um canal de voz, e o Bypass precisa das permissões Ver canal, Conectar e Falar nele."
-        },
-        "premium": "Gratuito para todos os servidores. Não é necessário voto nem Premium.",
-        "limits": {
-          "0": "O limite de tamanho da fila do servidor se aplica: uma playlist ou álbum só preenche o espaço que sobrar.",
-          "1": "O limite de duração das músicas do servidor se aplica, assim como em `/play`.",
-          "2": "Não funciona enquanto um jogo de adivinhar a música estiver em andamento no servidor.",
-          "3": "Tempo de espera: 1 segundo por membro."
-        }
       }
     }
   },
@@ -3257,7 +3287,7 @@
       },
       "retention": {
         "heading": "5. Retenção de Dados",
-        "body": "Mantemos seus dados pelo tempo necessário para oferecer nossos serviços. O histórico de reprodução é mantido por um período limitado (normalmente 30 dias). Playlists criadas por você e configurações são mantidas até você excluí-las ou pedir a exclusão dos dados. As contas conectadas do YouTube, Spotify, Last.fm e ListenBrainz são mantidas até você desconectá-las (seção 7). Os registros das respostas do assistente do site são excluídos após 30 dias (seção 11). As estatísticas de escuta de um servidor são excluídas após 32 dias. Os registros de transações da economia são excluídos após 30 dias; a conta da economia em si permanece enquanto você a usa. O que um personagem de IA lembra de você é excluído após 30 dias sem mensagens, ou imediatamente com <code>/character forget</code> ou quando o personagem é excluído. Casos de moderação, registros de tickets e outros dados de módulos permanecem enquanto o servidor usar o Bypass, até que seus administradores peçam a exclusão. Se você remover o bot do seu servidor, os dados específicos do servidor podem ser mantidos por até 90 dias antes da exclusão automática."
+        "body": "Mantemos seus dados pelo tempo necessário para oferecer nossos serviços. O histórico de reprodução fica guardado por um período limitado (normalmente 30 dias). Playlists e configurações criadas por você são mantidas até você excluí-las ou pedir a exclusão dos dados. Contas conectadas do YouTube, Spotify, Last.fm e ListenBrainz são mantidas até você desconectá-las (seção 7). Os chats com o assistente do site são excluídos quando você os apaga, ou 180 dias após a última mensagem; os registros das respostas do assistente são excluídos após 30 dias (seção 11). As estatísticas de escuta de um servidor são excluídas após 32 dias. Os registros de transações da economia são excluídos após 30 dias; a conta de economia em si continua enquanto você a usar. O que um personagem de IA lembra de você é excluído após 30 dias sem mensagens, ou imediatamente com <code>/character forget</code> ou quando o personagem é excluído. Casos de moderação, registros de tickets e outros dados de módulos permanecem enquanto o servidor usar o Bypass, até que os administradores peçam a exclusão. Se você remover o bot do seu servidor, os dados específicos do servidor podem ser mantidos por até 90 dias antes da exclusão automática."
       },
       "thirdParty": {
         "heading": "6. Serviços de Terceiros",
@@ -3322,8 +3352,8 @@
         "heading": "11. Assistente do site",
         "intro": "O site tem um assistente de IA (o botão de chat no canto e a <page>página do assistente</page>). Quando você escreve para ele, suas mensagens recentes nessa conversa e a página em que você está são enviadas à Anthropic, cujos modelos Claude escrevem as respostas. Veja a <link>política de privacidade da Anthropic</link>.",
         "signedIn": "Quando você está conectado, o assistente pode consultar seus servidores, o player deles, configurações e regras de permissão, e suas playlists para responder. Tudo o que ele faz roda com as suas próprias permissões do Discord: ele só pode fazer o que você mesmo poderia fazer no painel. Controles do player, como pular ou ajustar o volume, são executados na hora; mudanças em configurações ou regras de permissão, renomear ou excluir uma playlist, remover músicas dela, e parar ou limpar a fila aguardam você pressionar Confirmar.",
-        "records": "Para cada resposta, guardamos um registro do horário, se você estava conectado, um código derivado da sua conta do Discord (nunca seu ID do Discord), a página, quais ações foram executadas e se funcionaram, o servidor ao qual uma ação se destinou e quanto a resposta custou. Esses registros são excluídos após 30 dias. Não armazenamos o que você escreve. Somente enquanto uma configuração de depuração estiver ativada para investigar um problema, também guardamos a última mensagem que você enviou, cortada em 500 caracteres e sem endereços de e-mail ou números longos; esses registros também são excluídos após 30 dias.",
-        "browser": "A conversa em si fica no seu navegador (armazenamento da sessão, apagado quando você fecha a aba), para acompanhar você de página em página; “Novo chat” a limpa."
+        "records": "Para cada resposta, guardamos um registro do horário, se você estava conectado, um código derivado da sua conta do Discord (nunca o seu ID do Discord), a página, quais ações foram executadas e se funcionaram, o servidor ao qual uma ação se referia e quanto a resposta custou. Esses registros são excluídos após 30 dias. Eles não contêm o que você escreve. Somente enquanto uma configuração de depuração estiver ativada para investigar um problema, eles também incluem a última mensagem que você enviou, cortada em 500 caracteres e sem endereços de e-mail nem números longos; esses registros também são excluídos após 30 dias.",
+        "browser": "Seus chats (suas mensagens, as respostas e o resultado de cada ação) são salvos no seu navegador para que você possa voltar a eles. Quando você está conectado, eles também são salvos na sua conta no nosso servidor, para que você os veja nos seus outros dispositivos; os chats que você começou antes de entrar são adicionados a ela, e sair da conta remove os chats dela desse navegador. Mantemos até 50 chats, cada um por até 180 dias após a última mensagem. Você pode excluir um chat ou todos a qualquer momento na lista de chats: isso apaga o texto do navegador e do nosso servidor, e guardamos apenas o ID aleatório do chat excluído por até 180 dias, para que outro dispositivo não o traga de volta."
       },
       "rights": {
         "heading": "12. Seus direitos",

@@ -38,14 +38,16 @@ export function isBubbleHidden(path: string): boolean {
 export interface AssistantStatus {
   enabled: boolean;
   signedIn: boolean;
+  /** Signed in: a code for the account (a keyed hash, never the Discord id), so its chats are told apart from another's. */
+  account?: string;
 }
 
 /** `GET /api/assistant/status`'s body, or null when it is not the expected shape (then nothing is assumed). */
 export function parseStatus(body: unknown): AssistantStatus | null {
   if (typeof body !== "object" || body === null || Array.isArray(body)) return null;
-  const { enabled, signedIn } = body as Record<string, unknown>;
+  const { enabled, signedIn, account } = body as Record<string, unknown>;
   if (typeof enabled !== "boolean" || typeof signedIn !== "boolean") return null;
-  return { enabled, signedIn };
+  return { enabled, signedIn, ...(signedIn && typeof account === "string" && /^[0-9a-f]{8,64}$/.test(account) ? { account } : {}) };
 }
 
 /** The login page with a way back to where the visitor was (the login page re-checks the callback). */

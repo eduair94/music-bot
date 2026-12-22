@@ -8,6 +8,8 @@
   "send": "Send",
   "stop": "Stop",
   "retry": "Try again",
+  "unanswered": "This question has no answer yet.",
+  "cutAnswer": "The answer was cut off.",
   "thinking": "Thinking",
   "messagesLabel": "Conversation",
   "suggestionsLabel": "Suggested questions",
@@ -29,12 +31,39 @@
   "confirmFailed": "That did not go through. Ask again.",
   "confirmNetwork": "Could not reach the server. Ask again.",
   "confirmHandled": "Already handled",
+  "confirmUnknown": "Sent, but the result never arrived. Check before you ask again.",
   "cancelled": "Cancelled",
   "toolOk": "Done",
   "toolError": "Failed",
   "toolSignIn": "Sign in needed",
   "toolErrorChip": "{label}: Failed",
   "toolSignInChip": "{label}: Sign in needed",
+  "chats": {
+    "title": "Your chats",
+    "empty": "No chats yet. Ask something and it is saved here.",
+    "answering": "Answering",
+    "rename": "Rename “{title}”",
+    "deleteOne": "Delete “{title}”",
+    "nameLabel": "Chat name",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete “{title}”?",
+    "delete": "Delete",
+    "keep": "Keep",
+    "deleteAll": "Delete all chats",
+    "confirmDeleteAll": "{count, plural, one {Delete # chat?} other {Delete all # chats?}} This can’t be undone.",
+    "deleteAllFailed": "Your account did not answer, so nothing was deleted. Try again.",
+    "opened": "Opened “{title}”",
+    "deleted": "Deleted",
+    "loading": "Loading this chat",
+    "loadFailed": "This chat could not be loaded.",
+    "syncFailed": "Your account can’t be reached. Changes stay in this browser and are saved when it answers.",
+    "kept": {
+      "browser": "Kept in this browser only. Sign in to have your chats on every device.",
+      "account": "Kept in your account, on every device where you sign in.",
+      "nowhere": "This browser blocks storage: chats last until you close the page."
+    }
+  },
   "suggestions": {
     "add": "How do I add Bypass?",
     "premium": "What does premium include?",
@@ -54,7 +83,8 @@
     "invalid": "That message could not be sent. Shorten it or start a new chat.",
     "upstream": "Something went wrong on our side. Try again.",
     "aborted": "The answer was interrupted. Try again.",
-    "network": "Could not reach the server. Check your connection and try again."
+    "network": "Could not reach the server. Check your connection and try again.",
+    "other_tab": "This chat is being answered in another tab. Wait for it to finish."
   },
   "retryIn": "{message} Try again in {wait}.",
   "wait": {

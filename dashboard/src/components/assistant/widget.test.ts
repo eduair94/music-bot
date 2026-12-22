@@ -25,6 +25,12 @@ describe("parseStatus", () => {
       expect(parseStatus(body)).toBeNull();
     }
   });
+
+  it("takes the account's code only for someone signed in, and only when it looks like one", () => {
+    expect(parseStatus({ enabled: true, signedIn: true, account: "0123456789abcdef" })).toEqual({ enabled: true, signedIn: true, account: "0123456789abcdef" });
+    expect(parseStatus({ enabled: true, signedIn: false, account: "0123456789abcdef" })).toEqual({ enabled: true, signedIn: false });
+    expect(parseStatus({ enabled: true, signedIn: true, account: "../x" })).toEqual({ enabled: true, signedIn: true });
+  });
 });
 
 describe("signInHref", () => {

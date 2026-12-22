@@ -702,6 +702,8 @@
     "send": "Envoyer",
     "stop": "Stop",
     "retry": "Réessayer",
+    "unanswered": "Cette question n’a pas encore de réponse.",
+    "cutAnswer": "La réponse a été coupée.",
     "thinking": "Réflexion",
     "messagesLabel": "Conversation",
     "suggestionsLabel": "Questions suggérées",
@@ -723,12 +725,39 @@
     "confirmFailed": "Ça n’a pas abouti. Repose la question.",
     "confirmNetwork": "Impossible de joindre le serveur. Repose la question.",
     "confirmHandled": "Déjà traité",
+    "confirmUnknown": "Envoyé, mais le résultat n’est jamais arrivé. Vérifie avant de reposer la question.",
     "cancelled": "Annulé",
     "toolOk": "Terminé",
     "toolError": "Échec",
     "toolSignIn": "Connexion requise",
     "toolErrorChip": "{label} : échec",
     "toolSignInChip": "{label} : connexion requise",
+    "chats": {
+      "title": "Tes conversations",
+      "empty": "Aucune conversation pour l’instant. Pose une question et elle sera enregistrée ici.",
+      "answering": "Réponse en cours",
+      "rename": "Renommer « {title} »",
+      "deleteOne": "Supprimer « {title} »",
+      "nameLabel": "Nom de la conversation",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "confirmDelete": "Supprimer « {title} » ?",
+      "delete": "Supprimer",
+      "keep": "Garder",
+      "deleteAll": "Supprimer toutes les conversations",
+      "confirmDeleteAll": "{count, plural, one {Supprimer # conversation ?} other {Supprimer les # conversations ?}} Cette action est irréversible.",
+      "deleteAllFailed": "Ton compte n’a pas répondu, rien n’a été supprimé. Réessaie.",
+      "opened": "« {title} » ouverte",
+      "deleted": "Supprimée",
+      "loading": "Chargement de cette conversation",
+      "loadFailed": "Impossible de charger cette conversation.",
+      "syncFailed": "Ton compte est injoignable. Les modifications restent dans ce navigateur et seront enregistrées dès qu’il répondra.",
+      "kept": {
+        "browser": "Conservées uniquement dans ce navigateur. Connecte-toi pour retrouver tes conversations sur chaque appareil.",
+        "account": "Conservées dans ton compte, sur chaque appareil où tu te connectes.",
+        "nowhere": "Ce navigateur bloque le stockage : les conversations durent jusqu’à la fermeture de la page."
+      }
+    },
     "suggestions": {
       "add": "Comment j’ajoute Bypass ?",
       "premium": "Qu’est-ce que Premium inclut ?",
@@ -748,7 +777,8 @@
       "invalid": "Ce message n’a pas pu être envoyé. Raccourcis-le ou commence une nouvelle discussion.",
       "upstream": "Un problème est survenu de notre côté. Réessaie.",
       "aborted": "La réponse a été interrompue. Réessaie.",
-      "network": "Impossible de joindre le serveur. Vérifie ta connexion et réessaie."
+      "network": "Impossible de joindre le serveur. Vérifie ta connexion et réessaie.",
+      "other_tab": "Cette conversation est en cours de réponse dans un autre onglet. Attends qu’elle se termine."
     },
     "retryIn": "{message} Réessaie dans {wait}.",
     "wait": {
@@ -1328,6 +1358,35 @@
           "3": "Délai d'attente : 3 secondes par membre."
         }
       },
+      "play-spotify": {
+        "title": "Commande /play_spotify : joue des chansons et des playlists Spotify dans Discord",
+        "description": "Joue Spotify dans ton salon vocal Discord : cherche un titre ou colle un lien Spotify vers un morceau, album, playlist ou podcast. Aucun compte requis.",
+        "summary": "Trouve une chanson sur Spotify par son nom, ou lance un lien Spotify, dans ton salon vocal.",
+        "intro": {
+          "0": "`/play_spotify` lance la musique Spotify dans ton salon vocal. Tape le nom d’une chanson, d’un artiste, ou les deux : Bypass cherche la chanson sur Spotify, pour te donner exactement le morceau que Spotify proposerait, puis la joue depuis YouTube. Personne sur le serveur n’a besoin d’un compte Spotify ni de Spotify Premium.",
+          "1": "Colle plutôt un lien Spotify, et il est joué comme `/play` le ferait : un morceau, un album entier, une playlist (autant de chansons que la file d’attente peut en contenir), les dix chansons les plus écoutées d’un artiste, ou un épisode ou une émission de podcast, qui sera lu depuis le flux du podcast. Une playlist privée sur Spotify est refusée avec une note te demandant de la rendre publique depuis le menu ⋯ de Spotify, puisque Spotify ne l’affiche à personne d’autre."
+        },
+        "options": {
+          "query": "Le nom d’une chanson, d’un artiste, ou un lien Spotify (morceau, album, playlist, artiste, épisode ou émission)."
+        },
+        "examples": {
+          "0": "Trouve la chanson sur Spotify et la lit.",
+          "1": "Ajoute les chansons de la playlist à la file d’attente, autant que possible.",
+          "2": "Ajoute tout l’album à la file d’attente, dans l’ordre.",
+          "3": "Lit cet épisode de podcast depuis le flux du podcast."
+        },
+        "permissions": {
+          "0": "Elle suit la règle « Ajouter des morceaux » du serveur (tout le monde par défaut), comme `/play`.",
+          "1": "Tu dois être dans un salon vocal, et Bypass a besoin des permissions Voir le salon, Se connecter et Parler dans ce salon."
+        },
+        "premium": "Gratuit pour tous les serveurs. Aucun vote ni Premium requis.",
+        "limits": {
+          "0": "La limite de taille de la file d’attente du serveur s’applique : une playlist ou un album ne remplit que l’espace restant.",
+          "1": "La limite de durée des chansons du serveur s’applique, comme avec `/play`.",
+          "2": "Elle ne fonctionne pas pendant qu'un jeu de devinette de chanson est en cours sur le serveur.",
+          "3": "Temps de recharge : 1 seconde par membre."
+        }
+      },
       "lyrics": {
         "title": "Commande /lyrics : paroles de chansons dans Discord, synchronisées en direct",
         "description": "Utilise /lyrics pour afficher les paroles du morceau que Bypass joue, ou de n’importe quel morceau par son nom. Les morceaux synchronisés ont une vue en direct qui suit ligne par ligne.",
@@ -1904,35 +1963,6 @@
           "7": "Cooldown : 3 secondes par membre."
         },
         "dashboard": "Le tableau de bord web propose la même configuration rapide à /servers/'<'id du serveur>/setup : les mêmes trois préréglages, le même récapitulatif avant Appliquer et la même annulation pendant 7 jours."
-      },
-      "play-spotify": {
-        "title": "Commande /play_spotify : joue des chansons et des playlists Spotify dans Discord",
-        "description": "Joue Spotify dans ton salon vocal Discord : cherche un titre ou colle un lien Spotify vers un morceau, album, playlist ou podcast. Aucun compte requis.",
-        "summary": "Trouve une chanson sur Spotify par son nom, ou lance un lien Spotify, dans ton salon vocal.",
-        "intro": {
-          "0": "`/play_spotify` lance la musique Spotify dans ton salon vocal. Tape le nom d’une chanson, d’un artiste, ou les deux : Bypass cherche la chanson sur Spotify, pour te donner exactement le morceau que Spotify proposerait, puis la joue depuis YouTube. Personne sur le serveur n’a besoin d’un compte Spotify ni de Spotify Premium.",
-          "1": "Colle plutôt un lien Spotify, et il est joué comme `/play` le ferait : un morceau, un album entier, une playlist (autant de chansons que la file d’attente peut en contenir), les dix chansons les plus écoutées d’un artiste, ou un épisode ou une émission de podcast, qui sera lu depuis le flux du podcast. Une playlist privée sur Spotify est refusée avec une note te demandant de la rendre publique depuis le menu ⋯ de Spotify, puisque Spotify ne l’affiche à personne d’autre."
-        },
-        "options": {
-          "query": "Le nom d’une chanson, d’un artiste, ou un lien Spotify (morceau, album, playlist, artiste, épisode ou émission)."
-        },
-        "examples": {
-          "0": "Trouve la chanson sur Spotify et la lit.",
-          "1": "Ajoute les chansons de la playlist à la file d’attente, autant que possible.",
-          "2": "Ajoute tout l’album à la file d’attente, dans l’ordre.",
-          "3": "Lit cet épisode de podcast depuis le flux du podcast."
-        },
-        "permissions": {
-          "0": "Elle suit la règle « Ajouter des morceaux » du serveur (tout le monde par défaut), comme `/play`.",
-          "1": "Tu dois être dans un salon vocal, et Bypass a besoin des permissions Voir le salon, Se connecter et Parler dans ce salon."
-        },
-        "premium": "Gratuit pour tous les serveurs. Aucun vote ni Premium requis.",
-        "limits": {
-          "0": "La limite de taille de la file d’attente du serveur s’applique : une playlist ou un album ne remplit que l’espace restant.",
-          "1": "La limite de durée des chansons du serveur s’applique, comme avec `/play`.",
-          "2": "Elle ne fonctionne pas pendant qu'un jeu de devinette de chanson est en cours sur le serveur.",
-          "3": "Temps de recharge : 1 seconde par membre."
-        }
       }
     }
   },
@@ -3257,7 +3287,7 @@
       },
       "retention": {
         "heading": "5. Conservation des données",
-        "body": "Nous conservons tes données aussi longtemps que nécessaire pour fournir nos services. L’historique de lecture est conservé pendant une durée limitée (généralement 30 jours). Les playlists créées par les utilisateurs et les paramètres sont conservés jusqu’à ce que tu les supprimes ou demandes l’effacement de tes données. Les comptes YouTube, Spotify, Last.fm et ListenBrainz connectés sont conservés jusqu’à ce que tu les déconnectes (section 7). Les traces des réponses de l’assistant du site sont supprimées après 30 jours (section 11). Les statistiques d’écoute d’un serveur sont supprimées après 32 jours. Les enregistrements de transactions d’économie sont supprimés après 30 jours ; le compte d’économie lui-même reste tant que tu l’utilises. Ce qu’un personnage IA retient de toi est supprimé après 30 jours sans message, ou immédiatement avec <code>/character forget</code> ou lorsque le personnage est supprimé. Les sanctions de modération, les données des tickets et les autres données de modules restent tant que le serveur utilise Bypass, jusqu’à ce que ses admins nous demandent de les supprimer. Si tu retires le bot de ton serveur, les données propres à ce serveur peuvent être conservées jusqu’à 90 jours avant suppression automatique."
+        "body": "Nous conservons tes données aussi longtemps que nécessaire pour fournir nos services. L’historique de lecture est conservé pendant une durée limitée (en général 30 jours). Les playlists et paramètres créés par l’utilisateur sont conservés jusqu’à ce que tu les supprimes ou demandes l’effacement de tes données. Les comptes YouTube, Spotify, Last.fm et ListenBrainz connectés sont conservés jusqu’à ce que tu les déconnectes (section 7). Les conversations avec l’assistant du site sont supprimées lorsque tu les effaces, ou 180 jours après leur dernier message ; les traces des réponses de l’assistant sont supprimées après 30 jours (section 11). Les statistiques d’écoute d’un serveur sont supprimées après 32 jours. Les journaux de transactions de l’économie sont supprimés après 30 jours ; le compte économique lui-même reste tant que tu l’utilises. Ce qu’un personnage IA retient de toi est supprimé après 30 jours sans message, ou immédiatement avec <code>/character forget</code> ou lorsque le personnage est supprimé. Les dossiers de modération, les tickets et les autres données des modules restent tant que le serveur utilise Bypass, jusqu’à ce que ses administrateurs nous demandent de les supprimer. Si tu retires le bot de ton serveur, les données propres à ce serveur peuvent être conservées jusqu’à 90 jours avant leur suppression automatique."
       },
       "thirdParty": {
         "heading": "6. Services tiers",
@@ -3322,8 +3352,8 @@
         "heading": "11. Assistant du site",
         "intro": "Le site dispose d’un assistant IA (le bouton de chat dans le coin et la <page>page assistant</page>). Lorsque tu lui écris, tes messages récents dans cette conversation et la page sur laquelle tu te trouves sont envoyés à Anthropic, dont les modèles Claude rédigent les réponses. Voir la <link>politique de confidentialité d’Anthropic</link>.",
         "signedIn": "Lorsque tu es connecté, l’assistant peut consulter tes serveurs, leur lecteur, leurs paramètres et règles de permissions, ainsi que tes playlists pour te répondre. Tout ce qu’il fait s’exécute avec tes propres permissions Discord : il ne peut faire que ce que tu pourrais faire toi-même dans le tableau de bord. Les commandes du lecteur, comme passer ou le volume, s’appliquent immédiatement ; les modifications des paramètres ou des règles de permissions, le renommage ou la suppression d’une playlist, la suppression de morceaux de celle-ci, ainsi que l’arrêt ou le vidage de la file d’attente attendent que tu appuies sur Confirmer.",
-        "records": "Pour chaque réponse, nous conservons un enregistrement de l’heure, si tu étais connecté, un code dérivé de ton compte Discord (jamais ton identifiant Discord), la page, les actions exécutées et si elles ont réussi, le serveur concerné par une action et le coût de la réponse. Ces enregistrements sont supprimés après 30 jours. Nous ne stockons pas ce que tu écris. Seulement lorsqu’un paramètre de débogage est activé pour examiner un problème, nous conservons aussi ton dernier message, limité à 500 caractères et débarrassé des adresses e-mail et des longs nombres ; ces enregistrements sont également supprimés après 30 jours.",
-        "browser": "La conversation elle-même reste dans ton navigateur (stockage de session, effacé à la fermeture de l’onglet) afin de te suivre d’une page à l’autre ; « Nouveau chat » l’efface."
+        "records": "Pour chaque réponse, nous conservons un enregistrement de l’heure, si tu étais connecté, un code dérivé de ton compte Discord (jamais ton identifiant Discord), la page, les actions exécutées et leur réussite, le serveur concerné par une action, et le coût de la réponse. Ces enregistrements sont supprimés après 30 jours. Ils ne contiennent pas ce que tu écris. Seulement lorsqu’un paramètre de débogage est activé pour enquêter sur un problème, ils incluent aussi ton dernier message, tronqué à 500 caractères, avec les adresses e-mail et les longs numéros retirés ; ces enregistrements sont également supprimés après 30 jours.",
+        "browser": "Tes conversations (tes messages, les réponses et ce que chaque action a fait) sont enregistrées dans ton navigateur pour que tu puisses y revenir. Lorsque tu es connecté, elles sont aussi enregistrées dans ton compte sur notre serveur, afin que tu les retrouves sur tes autres appareils ; les conversations commencées avant ta connexion y sont ajoutées, et la déconnexion retire les conversations du compte de ce navigateur. Nous conservons jusqu’à 50 conversations, chacune jusqu’à 180 jours après son dernier message. Tu peux supprimer une conversation ou toutes à tout moment depuis la liste : cela efface le texte du navigateur et de notre serveur, et nous ne gardons que l’identifiant aléatoire de la conversation supprimée pendant 180 jours, pour qu’un autre appareil ne la fasse pas réapparaître."
       },
       "rights": {
         "heading": "12. Tes droits",

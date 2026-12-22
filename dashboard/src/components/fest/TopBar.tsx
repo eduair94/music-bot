@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
-import { signOut } from "next-auth/react";
+import { signOut } from "@/lib/sign-out";
 import {
   Activity,
   BellRing,
@@ -264,7 +264,7 @@ export function TopBar({
                 <div className="my-1 border-t border-rule" />
                 <MenuLanguage />
                 <div className="my-1 border-t border-rule" />
-                <MenuItem onSelect={() => void signOut({ callbackUrl: "/" })}>
+                <MenuItem onSelect={() => signOut({ callbackUrl: "/" })}>
                   <LogOut size={16} /> {t("menu.signOut")}
                 </MenuItem>
               </>

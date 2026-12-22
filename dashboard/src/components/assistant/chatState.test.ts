@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSseParser, encodeEvent, type AssistantEvent } from "../../lib/assistant/sse";
-import { addNote, applyEvent, confirmOutcome, contextPath, dropBlankTail, findCard, httpFailure, newId, patchCard, prepareRetry, settleRunning } from "./chatState";
+import { addNote, alreadyRanNote, applyEvent, confirmOutcome, contextPath, dropBlankTail, findCard, httpFailure, newId, patchCard, prepareRetry, retryAnswer, settleRunning } from "./chatState";
 import type { ConfirmCard, UiMessage } from "./history";
 
 const user = (text: string): UiMessage => ({ id: `u-${text}`, role: "user", text });
@@ -107,6 +107,30 @@ describe("prepareRetry", () => {
   it("has nothing to retry without a user message", () => {
     expect(prepareRetry([])).toBeNull();
     expect(prepareRetry([bot("x")])).toBeNull();
+  });
+});
+
+describe("retryAnswer and alreadyRanNote", () => {
+  const cut = bot("half an ans", {
+    notes: ["[confirmed: Clear]"],
+    tools: [
+      { id: "t1", name: "player", label: "Skipping", state: "ok" },
+      { id: "t2", name: "player", label: "Volume", state: "error" },
+    ],
+    confirms: [card({ id: "c1", title: "Clear", state: "done" }), card({ id: "c2", title: "Delete", state: "expired" })],
+  });
+
+  it("starts over from what already happened, without the cut text", () => {
+    const next = retryAnswer(cut, "q:a", 5);
+    expect(next).toMatchObject({ id: "q:a", text: "", at: 5, notes: ["[confirmed: Clear]"] });
+    expect(next.tools?.map((t) => t.id)).toEqual(["t1"]);
+    expect(next.confirms?.map((c) => c.id)).toEqual(["c1"]);
+    expect(retryAnswer(undefined, "q:a", 5)).toEqual({ id: "q:a", role: "assistant", text: "", at: 5 });
+  });
+
+  it("tells the model what not to run again, and nothing when nothing ran", () => {
+    expect(alreadyRanNote(retryAnswer(cut, "q:a", 5))).toMatch(/after these ran: Skipping; Clear\. Do not run/);
+    expect(alreadyRanNote(retryAnswer(bot("x"), "q:a", 5))).toBe("");
   });
 });
 

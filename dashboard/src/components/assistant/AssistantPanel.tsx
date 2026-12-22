@@ -1,12 +1,13 @@
 "use client";
 
 import { track } from "@/lib/analytics/track";
-import { ArrowUp, Square, X } from "lucide-react";
+import { ArrowUp, MessagesSquare, Square, X } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MAX_USER_CHARS } from "../../lib/assistant/validate";
+import { ChatList } from "./ChatList";
 import { MessageList, SignInButton } from "./MessageList";
 import { inLocale } from "./localePath";
 import { SKIN as skin } from "./skin";
@@ -18,6 +19,9 @@ const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boo
 
 /** Same breakpoint as the card/sheet switch in globals.css (`.assistant-sheet`). */
 const WIDE = "(min-width: 48rem)";
+
+/** The status check gives up after this long; what the browser has is shown either way. */
+const STATUS_TIMEOUT_MS = 10_000;
 
 /** Show the character count once the draft is this close to the cap. */
 const COUNT_FROM = MAX_USER_CHARS - 200;
@@ -59,7 +63,9 @@ function lockPage(root: HTMLElement | null): () => void {
 }
 
 /**
- * The chat window: header, conversation, composer. One component for both
+ * The chat window: header, the visitor's chats, conversation, composer. The
+ * list of chats takes the conversation's place while it is open; on the
+ * /assistant page, from tablet width up, it stands beside it. One component for both
  * places it appears (floating, and the /assistant page), printed on the bill
  * everywhere; its faces come from the root layout's <html> variables.
  */
@@ -72,10 +78,12 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   const router = useRouter();
   const onDashboard = isDashboardPath(pathname);
   const titleId = useId();
+  const listId = useId();
 
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const listButtonRef = useRef<HTMLButtonElement>(null);
   const trackerRef = useRef<ReturnType<typeof createEventTracker> | null>(null);
   const pendingNav = useRef<string | null>(null);
   const callbacks = useRef({ onClose, onUnread, onOffline });
@@ -87,6 +95,8 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
   const [origin, setOrigin] = useState("");
   const [draft, setDraft] = useState("");
   const [sheet, setSheet] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
 
   const isSheet = () => floating && !window.matchMedia(WIDE).matches;
 
@@ -96,7 +106,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
     onNavigate: (path) => {
       // The assistant names site-map paths; open the page in this page's language.
       const target = inLocale(locale, path);
-      // Leaving /assistant unmounts this panel and would cut the answer off: go once it is complete.
+      // Leaving /assistant takes the chat off the screen: go once the answer is complete.
       if (!floating) {
         pendingNav.current = target;
         return;
@@ -119,23 +129,33 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
     setOrigin(window.location.origin);
   }, []);
 
-  // Asked on every open: whether the assistant is on, and whether the visitor is signed in.
+  // Asked on every open: whether the assistant is on, and who is signed in (whose chats to show).
+  const { setAccount, sync } = chat;
   useEffect(() => {
     if (!open) return;
     const controller = new AbortController();
+    let gone = false;
+    const timer = setTimeout(() => controller.abort(), STATUS_TIMEOUT_MS);
     fetch("/api/assistant/status", { cache: "no-store", signal: controller.signal })
       .then((res) => (res.ok ? res.json() : null))
       .then((body: unknown) => {
         const next = parseStatus(body);
-        if (!next) return;
+        if (!next) return sync();
         setStatus(next);
+        setAccount(next.account ?? null);
         if (!next.enabled) callbacks.current.onOffline?.();
       })
       .catch(() => {
-        // Unknown: the chat route says what is wrong if the visitor writes.
-      });
-    return () => controller.abort();
-  }, [open]);
+        // Unknown: the chat route says what is wrong if the visitor writes, and the account's chats say if they cannot load.
+        if (!gone) sync();
+      })
+      .finally(() => clearTimeout(timer));
+    return () => {
+      gone = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [open, setAccount, sync]);
 
   const offline = status?.enabled === false;
 
@@ -201,8 +221,11 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
     el.style.height = `${el.scrollHeight + (el.offsetHeight - el.clientHeight)}px`;
   }, [draft]);
 
+  // The question needs the chat's earlier messages, which are still in the account.
+  const waiting = chat.loading || chat.loadFailed;
+
   const submit = (text: string) => {
-    if (chat.streaming || !text.trim()) return;
+    if (chat.streaming || waiting || !text.trim()) return;
     chat.send(text);
     track("assistant_message_sent", { location: onDashboard ? "dashboard" : "site", mode });
     setDraft("");
@@ -214,17 +237,46 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
     chat.stop();
   };
 
+  // Where the focus goes once the conversation is back in the list's place.
+  const focusAfterList = useRef<"composer" | "button" | null>(null);
+  useEffect(() => {
+    const target = focusAfterList.current;
+    if (!target || listOpen) return;
+    focusAfterList.current = null;
+    (target === "composer" ? inputRef : listButtonRef).current?.focus();
+  });
+
+  /** Shows the conversation; on a touch screen the composer is not focused, so the keyboard does not cover it. */
+  const showConversation = (focus: "composer" | "button" = "composer") => {
+    const touch = window.matchMedia("(pointer: coarse)").matches;
+    focusAfterList.current = focus === "composer" && touch && listOpen ? "button" : focus;
+    setListOpen(false);
+  };
+
   const newChat = () => {
     pendingNav.current = null;
-    chat.reset();
+    chat.newChat();
     setDraft("");
-    inputRef.current?.focus();
+    focusAfterList.current = "composer";
+    setListOpen(false);
+  };
+
+  const openChat = (id: string) => {
+    pendingNav.current = null;
+    chat.openChat(id);
+    setAnnouncement(t("chats.opened", { title: chat.chats.find((c) => c.id === id)?.title ?? "" }));
+    showConversation();
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "Escape" || !floating || e.nativeEvent.isComposing) return;
-    e.stopPropagation();
-    onClose?.();
+    if (e.key !== "Escape" || e.nativeEvent.isComposing) return;
+    if (listOpen) {
+      e.stopPropagation();
+      showConversation("button");
+    } else if (floating) {
+      e.stopPropagation();
+      onClose?.();
+    }
   };
 
   const onComposerKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -237,7 +289,7 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
     if (isSheet()) callbacks.current.onClose?.();
   };
 
-  const hasChat = chat.messages.length > 0 || chat.error !== null || chat.streaming;
+  const hasChat = chat.messages.length > 0 || chat.error !== null || chat.streaming || waiting;
   const suggestions = suggestionsFor(pathname, status ? status.signedIn : null);
 
   const empty = (
@@ -282,7 +334,24 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
           floating ? cx("assistant-sheet", skin.floating) : cx("h-[min(38rem,calc(100dvh_-_var(--header-h)_-_15rem))] min-h-[26rem]", skin.page),
         )}
       >
-        <header className={cx("flex h-14 shrink-0 items-center gap-1 pl-4 pr-2", skin.header)}>
+        <p aria-live="polite" className="sr-only">
+          {announcement}
+        </p>
+        <header className={cx("flex h-14 shrink-0 items-center gap-1.5 ps-2 pe-2", offline && "ps-4", !floating && "md:ps-4", skin.header)}>
+          {!offline ? (
+            <button
+              ref={listButtonRef}
+              type="button"
+              onClick={() => (listOpen ? showConversation("button") : setListOpen(true))}
+              aria-expanded={listOpen}
+              aria-controls={listId}
+              aria-label={t("chats.title")}
+              title={t("chats.title")}
+              className={cx("inline-flex size-10 shrink-0 cursor-pointer items-center justify-center transition-colors", listOpen && "bg-ink/[0.06]", !floating && "md:hidden", skin.iconButton)}
+            >
+              <MessagesSquare aria-hidden className="size-[18px]" />
+            </button>
+          ) : null}
           <h2 id={titleId} className={cx("min-w-0 flex-1 truncate", skin.title)}>
             {t("title")}
           </h2>
@@ -313,81 +382,106 @@ export default function AssistantPanel({ mode, open = true, onClose, onUnread, o
             </Link>
           </div>
         ) : (
-          <MessageList
-            messages={chat.messages}
-            streaming={chat.streaming}
-            error={chat.error}
-            skin={skin}
-            origin={origin}
-            path={pathname}
-            active={open}
-            empty={empty}
-            onRetry={chat.retry}
-            onConfirm={(m, c) => {
-              track("assistant_confirm", { result: "confirmed" });
-              void chat.confirm(m, c);
-            }}
-            onCancel={(m, c) => {
-              track("assistant_confirm", { result: "cancelled" });
-              chat.cancel(m, c);
-            }}
-            onLinkNavigate={onLinkNavigate}
-          />
-        )}
-
-        {!offline ? (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              submit(draft);
-            }}
-            className={cx("shrink-0 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3", skin.composer)}
-          >
-            <div className="flex items-end gap-2">
-              <textarea
-                ref={inputRef}
-                rows={1}
-                value={draft}
-                maxLength={MAX_USER_CHARS}
-                onChange={(e) => setDraft(e.target.value)}
-                onKeyDown={onComposerKey}
-                placeholder={t("placeholder")}
-                aria-label={t("composerLabel")}
-                enterKeyHint="send"
-                className={cx("assistant-field block max-h-40 min-h-11 w-full resize-none px-3 py-2.5 text-base leading-snug transition-colors md:text-[15px]", skin.field)}
+          <div className="flex min-h-0 flex-1">
+            <ChatList
+              id={listId}
+              state={chat}
+              skin={skin}
+              active={open && (listOpen || !floating)}
+              className={cx(listOpen ? "flex min-w-0 flex-1" : "hidden", !floating && "md:flex md:w-64 md:flex-none md:border-e md:border-rule")}
+              onOpen={openChat}
+              onRename={chat.renameChat}
+              onRemove={(id) => {
+                if (id === chat.currentId) pendingNav.current = null;
+                chat.removeChat(id);
+                setAnnouncement(t("chats.deleted"));
+              }}
+              onRemoveAll={async () => {
+                const ok = await chat.removeAllChats();
+                if (ok) setAnnouncement(t("chats.deleted"));
+                return ok;
+              }}
+              onEmptied={() => showConversation()}
+            />
+            <div className={cx("min-w-0 flex-1 flex-col", listOpen ? cx("hidden", !floating && "md:flex") : "flex")}>
+              <MessageList
+                key={chat.currentId}
+                messages={chat.messages}
+                loading={chat.loading}
+                loadFailed={chat.loadFailed}
+                onReload={chat.reload}
+                streaming={chat.streaming}
+                error={chat.error}
+                skin={skin}
+                origin={origin}
+                path={pathname}
+                active={open}
+                empty={empty}
+                onRetry={chat.retry}
+                onConfirm={(m, c) => {
+                  track("assistant_confirm", { result: "confirmed" });
+                  void chat.confirm(m, c);
+                }}
+                onCancel={(m, c) => {
+                  track("assistant_confirm", { result: "cancelled" });
+                  chat.cancel(m, c);
+                }}
+                onLinkNavigate={onLinkNavigate}
               />
-              {chat.streaming ? (
-                <button
-                  type="button"
-                  onClick={stop}
-                  aria-label={t("stop")}
-                  title={t("stop")}
-                  className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors", skin.secondary)}
-                >
-                  <Square aria-hidden className="size-3.5 fill-current" />
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={!draft.trim()}
-                  aria-label={t("send")}
-                  title={t("send")}
-                  className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors disabled:cursor-default", skin.primary)}
-                >
-                  <ArrowUp aria-hidden strokeWidth={2.25} className="size-[18px]" />
-                </button>
-              )}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submit(draft);
+                }}
+                className={cx("shrink-0 px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] pt-3", skin.composer)}
+              >
+                <div className="flex items-end gap-2">
+                  <textarea
+                    ref={inputRef}
+                    rows={1}
+                    value={draft}
+                    maxLength={MAX_USER_CHARS}
+                    onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={onComposerKey}
+                    placeholder={t("placeholder")}
+                    aria-label={t("composerLabel")}
+                    enterKeyHint="send"
+                    className={cx("assistant-field block max-h-40 min-h-11 w-full resize-none px-3 py-2.5 text-base leading-snug transition-colors md:text-[15px]", skin.field)}
+                  />
+                  {chat.streaming ? (
+                    <button
+                      type="button"
+                      onClick={stop}
+                      aria-label={t("stop")}
+                      title={t("stop")}
+                      className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors", skin.secondary)}
+                    >
+                      <Square aria-hidden className="size-3.5 fill-current" />
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      disabled={!draft.trim() || waiting}
+                      aria-label={t("send")}
+                      title={t("send")}
+                      className={cx("inline-flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors disabled:cursor-default", skin.primary)}
+                    >
+                      <ArrowUp aria-hidden strokeWidth={2.25} className="size-[18px]" />
+                    </button>
+                  )}
+                </div>
+                <div className="mt-2 flex items-baseline gap-3 px-0.5 text-[11.5px] leading-snug">
+                  <p className={cx("flex-1", skin.faint)}>{t("footerNote")}</p>
+                  {draft.length >= COUNT_FROM ? (
+                    <span className={cx("tabular-nums", draft.length >= MAX_USER_CHARS ? skin.error : skin.faint)}>
+                      {draft.length}/{MAX_USER_CHARS}
+                    </span>
+                  ) : null}
+                </div>
+              </form>
             </div>
-            <div className="mt-2 flex items-baseline gap-3 px-0.5 text-[11.5px] leading-snug">
-              <p className={cx("flex-1", skin.faint)}>{t("footerNote")}</p>
-              {draft.length >= COUNT_FROM ? (
-                <span className={cx("tabular-nums", draft.length >= MAX_USER_CHARS ? skin.error : skin.faint)}>
-                  {draft.length}/{MAX_USER_CHARS}
-                </span>
-              ) : null}
-            </div>
-          </form>
-        ) : null}
+          </div>
+        )}
       </div>
     </div>
   );

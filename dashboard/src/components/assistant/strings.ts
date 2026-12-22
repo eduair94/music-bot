@@ -19,7 +19,8 @@ export const ERROR_CODES = [
   "upstream",
   "aborted",
   "network",
-] as const satisfies readonly (ErrorCode | "network")[];
+  "other_tab",
+] as const satisfies readonly (ErrorCode | "network" | "other_tab")[];
 
 export interface Wait {
   unit: "second" | "minute" | "hour";
@@ -36,7 +37,7 @@ export function waitFor(seconds: number): Wait | null {
 }
 
 /** The wait to add to a failed turn's line: only a rate limit with a known delay says how long. */
-export function errorWait(code: ErrorCode | "network", retryAfterSec?: number): Wait | null {
+export function errorWait(code: (typeof ERROR_CODES)[number], retryAfterSec?: number): Wait | null {
   if (code !== "rate_limited" || retryAfterSec === undefined) return null;
   return waitFor(retryAfterSec);
 }

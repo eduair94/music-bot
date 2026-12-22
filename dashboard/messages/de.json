@@ -702,6 +702,8 @@
     "send": "Senden",
     "stop": "Stopp",
     "retry": "Erneut versuchen",
+    "unanswered": "Auf diese Frage gibt es noch keine Antwort.",
+    "cutAnswer": "Die Antwort wurde abgeschnitten.",
     "thinking": "Denkt nach",
     "messagesLabel": "Unterhaltung",
     "suggestionsLabel": "Vorgeschlagene Fragen",
@@ -723,12 +725,39 @@
     "confirmFailed": "Das hat nicht geklappt. Frag noch einmal.",
     "confirmNetwork": "Der Server ist nicht erreichbar. Frag noch einmal.",
     "confirmHandled": "Bereits erledigt",
+    "confirmUnknown": "Gesendet, aber das Ergebnis ist nicht angekommen. Prüfe das, bevor du erneut fragst.",
     "cancelled": "Abgebrochen",
     "toolOk": "Fertig",
     "toolError": "Fehlgeschlagen",
     "toolSignIn": "Anmeldung nötig",
     "toolErrorChip": "{label}: Fehlgeschlagen",
     "toolSignInChip": "{label}: Anmeldung nötig",
+    "chats": {
+      "title": "Deine Chats",
+      "empty": "Noch keine Chats. Stell eine Frage, dann wird sie hier gespeichert.",
+      "answering": "Antwortet gerade",
+      "rename": "„{title}“ umbenennen",
+      "deleteOne": "„{title}“ löschen",
+      "nameLabel": "Chatname",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "confirmDelete": "„{title}“ löschen?",
+      "delete": "Löschen",
+      "keep": "Behalten",
+      "deleteAll": "Alle Chats löschen",
+      "confirmDeleteAll": "{count, plural, one {# Chat löschen?} other {Alle # Chats löschen?}} Das kann nicht rückgängig gemacht werden.",
+      "deleteAllFailed": "Dein Konto hat nicht geantwortet, daher wurde nichts gelöscht. Versuch es erneut.",
+      "opened": "„{title}“ geöffnet",
+      "deleted": "Gelöscht",
+      "loading": "Chat wird geladen",
+      "loadFailed": "Dieser Chat konnte nicht geladen werden.",
+      "syncFailed": "Dein Konto ist nicht erreichbar. Änderungen bleiben in diesem Browser und werden gespeichert, sobald es antwortet.",
+      "kept": {
+        "browser": "Nur in diesem Browser gespeichert. Melde dich an, damit deine Chats auf allen Geräten verfügbar sind.",
+        "account": "In deinem Konto gespeichert, auf jedem Gerät, auf dem du dich anmeldest.",
+        "nowhere": "Dieser Browser blockiert die Speicherung: Chats bleiben nur bis du die Seite schließt."
+      }
+    },
     "suggestions": {
       "add": "Wie füge ich Bypass hinzu?",
       "premium": "Was ist in Premium enthalten?",
@@ -748,7 +777,8 @@
       "invalid": "Diese Nachricht konnte nicht gesendet werden. Kürze sie oder starte einen neuen Chat.",
       "upstream": "Auf unserer Seite ist etwas schiefgelaufen. Versuch es noch einmal.",
       "aborted": "Die Antwort wurde unterbrochen. Versuch es noch einmal.",
-      "network": "Der Server ist nicht erreichbar. Prüf deine Verbindung und versuch es noch einmal."
+      "network": "Der Server ist nicht erreichbar. Prüf deine Verbindung und versuch es noch einmal.",
+      "other_tab": "Dieser Chat wird gerade in einem anderen Tab beantwortet. Warte, bis er fertig ist."
     },
     "retryIn": "{message} Versuch es in {wait} noch einmal.",
     "wait": {
@@ -1328,6 +1358,35 @@
           "3": "Abklingzeit: 3 Sekunden pro Mitglied."
         }
       },
+      "play-spotify": {
+        "title": "/play_spotify-Befehl: Spotify-Songs und -Playlists in Discord abspielen",
+        "description": "Spotify in deinem Discord-Sprachkanal abspielen: Songnamen suchen oder Spotify-Link zu Track, Album, Playlist oder Podcast einfügen. Kein Konto nötig.",
+        "summary": "Finde einen Song auf Spotify nach Namen oder spiele einen Spotify-Link in deinem Sprachkanal ab.",
+        "intro": {
+          "0": "`/play_spotify` spielt Spotify-Musik in deinem Sprachkanal ab. Gib einen Songnamen, einen Interpreten oder beides ein: Bypass sucht den Song auf Spotify, damit du genau den Track bekommst, den Spotify liefern würde, und spielt ihn von YouTube ab. Niemand im Server braucht ein Spotify-Konto oder Spotify Premium.",
+          "1": "Füge stattdessen einen Spotify-Link ein, und er wird wie bei `/play` abgespielt: ein Track, ein ganzes Album, eine Playlist (so viele Songs, wie in die Warteschlange passen), die zehn meistgespielten Songs eines Künstlers oder eine Podcast-Folge oder -Show, die aus dem eigenen Feed der Show abgespielt wird. Eine auf Spotify private Playlist wird abgelehnt mit dem Hinweis, sie im Spotify-⋯-Menü öffentlich zu machen, da Spotify sie sonst niemand anderem zeigt."
+        },
+        "options": {
+          "query": "Ein Songname, ein Interpret oder ein Spotify-Link (Track, Album, Playlist, Interpret, Folge oder Show)."
+        },
+        "examples": {
+          "0": "Findet den Song auf Spotify und spielt ihn ab.",
+          "1": "Stellt die Songs der Playlist in die Warteschlange, so viele wie hinein passen.",
+          "2": "Stellt das ganze Album in der richtigen Reihenfolge in die Warteschlange.",
+          "3": "Spielt diese Podcast-Folge aus dem eigenen Feed der Show ab."
+        },
+        "permissions": {
+          "0": "Es gilt die Regel „Songs hinzufügen“ des Servers (standardmäßig für alle), wie bei `/play`.",
+          "1": "Du musst in einem Sprachkanal sein, und Bypass braucht dort die Berechtigungen Kanal anzeigen, Verbinden und Sprechen."
+        },
+        "premium": "Für jeden Server kostenlos. Kein Voting und kein Premium nötig.",
+        "limits": {
+          "0": "Das Warteschlangenlimit des Servers gilt: Eine Playlist oder ein Album füllt nur den verbleibenden Platz.",
+          "1": "Das Songlängenlimit des Servers gilt, wie bei `/play`.",
+          "2": "Es funktioniert nicht, während auf dem Server ein Ratespiel mit Songs läuft.",
+          "3": "Cooldown: 1 Sekunde pro Mitglied."
+        }
+      },
       "lyrics": {
         "title": "/lyrics-Befehl: Songtexte in Discord, live synchronisiert",
         "description": "Mit /lyrics zeigst du den Songtext des Songs, den Bypass gerade spielt, oder eines beliebigen Songs nach Namen. Synchronisierte Songs erhalten eine Live-Ansicht, die Zeile für Zeile mitläuft.",
@@ -1904,35 +1963,6 @@
           "7": "Cooldown: 3 Sekunden pro Mitglied."
         },
         "dashboard": "Das Web-Dashboard bietet dieselbe schnelle Einrichtung unter /servers/'<'server id>/setup: dieselben drei Voreinstellungen, dieselbe Zusammenfassung vor dem Übernehmen und dasselbe 7-Tage-Rückgängig."
-      },
-      "play-spotify": {
-        "title": "/play_spotify-Befehl: Spotify-Songs und -Playlists in Discord abspielen",
-        "description": "Spotify in deinem Discord-Sprachkanal abspielen: Songnamen suchen oder Spotify-Link zu Track, Album, Playlist oder Podcast einfügen. Kein Konto nötig.",
-        "summary": "Finde einen Song auf Spotify nach Namen oder spiele einen Spotify-Link in deinem Sprachkanal ab.",
-        "intro": {
-          "0": "`/play_spotify` spielt Spotify-Musik in deinem Sprachkanal ab. Gib einen Songnamen, einen Interpreten oder beides ein: Bypass sucht den Song auf Spotify, damit du genau den Track bekommst, den Spotify liefern würde, und spielt ihn von YouTube ab. Niemand im Server braucht ein Spotify-Konto oder Spotify Premium.",
-          "1": "Füge stattdessen einen Spotify-Link ein, und er wird wie bei `/play` abgespielt: ein Track, ein ganzes Album, eine Playlist (so viele Songs, wie in die Warteschlange passen), die zehn meistgespielten Songs eines Künstlers oder eine Podcast-Folge oder -Show, die aus dem eigenen Feed der Show abgespielt wird. Eine auf Spotify private Playlist wird abgelehnt mit dem Hinweis, sie im Spotify-⋯-Menü öffentlich zu machen, da Spotify sie sonst niemand anderem zeigt."
-        },
-        "options": {
-          "query": "Ein Songname, ein Interpret oder ein Spotify-Link (Track, Album, Playlist, Interpret, Folge oder Show)."
-        },
-        "examples": {
-          "0": "Findet den Song auf Spotify und spielt ihn ab.",
-          "1": "Stellt die Songs der Playlist in die Warteschlange, so viele wie hinein passen.",
-          "2": "Stellt das ganze Album in der richtigen Reihenfolge in die Warteschlange.",
-          "3": "Spielt diese Podcast-Folge aus dem eigenen Feed der Show ab."
-        },
-        "permissions": {
-          "0": "Es gilt die Regel „Songs hinzufügen“ des Servers (standardmäßig für alle), wie bei `/play`.",
-          "1": "Du musst in einem Sprachkanal sein, und Bypass braucht dort die Berechtigungen Kanal anzeigen, Verbinden und Sprechen."
-        },
-        "premium": "Für jeden Server kostenlos. Kein Voting und kein Premium nötig.",
-        "limits": {
-          "0": "Das Warteschlangenlimit des Servers gilt: Eine Playlist oder ein Album füllt nur den verbleibenden Platz.",
-          "1": "Das Songlängenlimit des Servers gilt, wie bei `/play`.",
-          "2": "Es funktioniert nicht, während auf dem Server ein Ratespiel mit Songs läuft.",
-          "3": "Cooldown: 1 Sekunde pro Mitglied."
-        }
       }
     }
   },
@@ -3257,7 +3287,7 @@
       },
       "retention": {
         "heading": "5. Speicherdauer",
-        "body": "Wir speichern deine Daten so lange, wie es für die Bereitstellung unserer Dienste nötig ist. Der Wiedergabeverlauf wird für einen begrenzten Zeitraum gespeichert (in der Regel 30 Tage). Von dir erstellte Playlists und Einstellungen bleiben erhalten, bis du sie löschst oder die Löschung deiner Daten beantragst. Verbundene YouTube-, Spotify-, Last.fm- und ListenBrainz-Konten bleiben bestehen, bis du sie trennst (Abschnitt 7). Protokolle der Antworten des Website-Assistenten werden nach 30 Tagen gelöscht (Abschnitt 11). Die Hörstatistiken eines Servers werden nach 32 Tagen gelöscht. Wirtschafts-Transaktionsprotokolle werden nach 30 Tagen gelöscht; das Wirtschaftskonto selbst bleibt erhalten, solange du es nutzt. Was sich ein KI-Charakter über dich merkt, wird nach 30 Tagen ohne Nachricht gelöscht, sofort mit <code>/character forget</code> oder wenn der Charakter gelöscht wird. Moderationsfälle, Ticket-Einträge und andere Moduldaten bleiben erhalten, solange der Server Bypass nutzt, bis seine Admins deren Löschung verlangen. Wenn du den Bot von deinem Server entfernst, können serverspezifische Daten bis zu 90 Tage vor der automatischen Löschung aufbewahrt werden."
+        "body": "Wir speichern deine Daten so lange, wie es für die Bereitstellung unserer Dienste nötig ist. Der Wiedergabeverlauf wird für einen begrenzten Zeitraum aufbewahrt (in der Regel 30 Tage). Von dir erstellte Playlists und Einstellungen bleiben erhalten, bis du sie löschst oder die Löschung deiner Daten beantragst. Verbundene YouTube-, Spotify-, Last.fm- und ListenBrainz-Konten bleiben bestehen, bis du sie trennst (Abschnitt 7). Chats mit dem Website-Assistenten werden gelöscht, wenn du sie löschst, oder 180 Tage nach ihrer letzten Nachricht; Aufzeichnungen der Antworten des Assistenten werden nach 30 Tagen gelöscht (Abschnitt 11). Die Hörstatistiken eines Servers werden nach 32 Tagen gelöscht. Datensätze zu Wirtschaftstransaktionen werden nach 30 Tagen gelöscht; das Wirtschaftskonto selbst bleibt bestehen, solange du es nutzt. Was ein KI-Charakter sich über dich merkt, wird nach 30 Tagen ohne Nachricht gelöscht, sofort mit <code>/character forget</code> oder wenn der Charakter gelöscht wird. Moderationsfälle, Ticketdaten und andere Moduldaten bleiben erhalten, solange der Server Bypass nutzt, bis seine Admins uns um Löschung bitten. Wenn du den Bot von deinem Server entfernst, können serverspezifische Daten bis zu 90 Tage vor der automatischen Löschung aufbewahrt werden."
       },
       "thirdParty": {
         "heading": "6. Drittanbieter-Dienste",
@@ -3322,8 +3352,8 @@
         "heading": "11. Website-Assistent",
         "intro": "Die Website hat einen KI-Assistenten (der Chat-Button in der Ecke und die <page>Assistenten-Seite</page>). Wenn du ihm schreibst, werden deine letzten Nachrichten in dieser Unterhaltung und die Seite, auf der du dich gerade befindest, an Anthropic gesendet, dessen Claude-Modelle die Antworten erstellen. Siehe <link>Datenschutzerklärung von Anthropic</link>.",
         "signedIn": "Wenn du angemeldet bist, kann der Assistent deine Server, deren Player, Einstellungen und Berechtigungsregeln sowie deine Playlists nachschlagen, um dir zu antworten. Alles, was er tut, läuft mit deinen eigenen Discord-Berechtigungen: Er kann nur das tun, was du selbst im Dashboard tun könntest. Player-Steuerungen wie Überspringen oder Lautstärke werden sofort ausgeführt; Änderungen an Einstellungen oder Berechtigungsregeln, das Umbenennen oder Löschen einer Playlist, das Entfernen von Songs daraus sowie das Stoppen oder Leeren der Warteschlange warten, bis du auf „Bestätigen“ drückst.",
-        "records": "Zu jeder Antwort speichern wir Zeitpunkt, ob du angemeldet warst, einen aus deinem Discord-Konto abgeleiteten Code (niemals deine Discord-ID), die Seite, welche Aktionen ausgeführt wurden und ob sie funktioniert haben, den Server, für den eine Aktion gedacht war, und wie viel die Antwort gekostet hat. Diese Einträge werden nach 30 Tagen gelöscht. Was du schreibst, speichern wir nicht. Nur solange eine Debugging-Einstellung zur Untersuchung eines Problems aktiviert ist, speichern wir zusätzlich deine letzte gesendete Nachricht, gekürzt auf 500 Zeichen und ohne E-Mail-Adressen und lange Zahlen; auch diese Einträge werden nach 30 Tagen gelöscht.",
-        "browser": "Die Unterhaltung selbst bleibt in deinem Browser (Sitzungsspeicher, wird beim Schließen des Tabs gelöscht), damit sie dir von Seite zu Seite folgt; „Neuer Chat“ löscht sie."
+        "records": "Zu jeder Antwort speichern wir einen Eintrag mit Zeitpunkt, ob du angemeldet warst, einem aus deinem Discord-Konto abgeleiteten Code (niemals deine Discord-ID), der Seite, den ausgeführten Aktionen und ob sie funktioniert haben, dem Server, für den eine Aktion war, und den Kosten der Antwort. Diese Einträge werden nach 30 Tagen gelöscht. Sie enthalten nicht, was du schreibst. Nur wenn zur Fehlersuche eine Debug-Einstellung aktiviert ist, enthalten sie auch deine letzte gesendete Nachricht, gekürzt auf 500 Zeichen und ohne E-Mail-Adressen und lange Zahlenfolgen; auch diese Einträge werden nach 30 Tagen gelöscht.",
+        "browser": "Deine Chats (deine Nachrichten, die Antworten und was jede Aktion bewirkt hat) werden in deinem Browser gespeichert, damit du jederzeit dorthin zurückkehren kannst. Wenn du angemeldet bist, werden sie außerdem in deinem Konto auf unserem Server gespeichert, damit du sie auf deinen anderen Geräten siehst; Chats, die du vor der Anmeldung begonnen hast, werden hinzugefügt, und bei der Abmeldung werden die Chats des Kontos aus diesem Browser entfernt. Wir bewahren bis zu 50 Chats auf, jeder bis 180 Tage nach seiner letzten Nachricht. Du kannst jederzeit einen oder alle Chats aus der Chatliste löschen: Dadurch wird der Text aus dem Browser und von unserem Server entfernt; wir behalten nur die zufällige ID des gelöschten Chats bis zu 180 Tage, damit ein anderes Gerät ihn nicht wieder hervorholt."
       },
       "rights": {
         "heading": "12. Deine Rechte",

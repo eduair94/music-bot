@@ -89,6 +89,34 @@ export function prepareRetry(messages: UiMessage[]): UiMessage[] | null {
   return null;
 }
 
+/**
+ * The answer a retry starts from. What the cut attempt already did stays on
+ * it: tools that ran and cards that were pressed are facts, and dropping them
+ * would hide from the visitor, and from the model, that they happened.
+ */
+export function retryAnswer(previous: UiMessage | undefined, id: string, at: number): UiMessage {
+  const tools = previous?.tools?.filter((t) => t.state === "ok") ?? [];
+  const confirms = previous?.confirms?.filter((c) => c.state !== "pending" && c.state !== "expired") ?? [];
+  return {
+    id,
+    role: "assistant",
+    text: "",
+    at,
+    ...(tools.length ? { tools } : {}),
+    ...(confirms.length ? { confirms, notes: previous?.notes } : {}),
+  };
+}
+
+/** What the model is told when a question is asked again after its answer was cut: which tools already ran, so no action runs twice. */
+export function alreadyRanNote(answer: UiMessage | undefined): string {
+  const done = [
+    ...(answer?.tools ?? []).filter((t) => t.state === "ok").map((t) => t.label),
+    ...(answer?.confirms ?? []).filter((c) => c.state === "done" || c.state === "unknown").map((c) => c.title),
+  ];
+  if (done.length === 0) return "";
+  return cutEnd(`[An earlier attempt at this was cut off after these ran: ${done.join("; ")}. Do not run those actions again; looking things up again is fine.]`, 400);
+}
+
 // --- Confirm cards ---------------------------------------------------------
 
 export function findCard(messages: UiMessage[], messageId: string, cardId: string): ConfirmCard | null {

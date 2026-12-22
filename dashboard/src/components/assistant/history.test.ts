@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseChatRequest } from "../../lib/assistant/validate";
-import { buildOutgoing, confirmNote, loadHistory, saveHistory, STORAGE_KEY, type ConfirmCard, type UiMessage } from "./history";
+import { buildOutgoing, confirmNote, loadLegacyHistory, type ConfirmCard, type UiMessage } from "./history";
 
 const card = (over: Partial<ConfirmCard> = {}): ConfirmCard => ({ id: "c", title: "Max volume 100 → 80", lines: [], token: "t", expiresAt: 0, state: "done", outcome: "done", ...over });
 const user = (text: string, id = text): UiMessage => ({ id, role: "user", text });
@@ -93,40 +93,54 @@ describe("buildOutgoing", () => {
   });
 });
 
-describe("loadHistory and saveHistory", () => {
-  it("survives broken or blocked storage", () => {
-    expect(loadHistory({ getItem: () => "{not json" })).toEqual([]);
-    expect(loadHistory({ getItem: () => { throw new Error("blocked"); } })).toEqual([]);
-    expect(() => saveHistory({ setItem: () => { throw new Error("quota"); } }, [])).not.toThrow();
+describe("buildOutgoing with chats that were cut and reopened", () => {
+  it("adds the note to the question being asked, inside the server's cap", () => {
+    expect(buildOutgoing([user("skip it")], "[ran: Skipped]")).toEqual([{ role: "user", content: "skip it [ran: Skipped]" }]);
+    const long = buildOutgoing([user("x".repeat(1000))], "[ran: Skipped]");
+    expect(long[0].content).toHaveLength(1000);
+    expect(long[0].content.endsWith("[ran: Skipped]")).toBe(true);
+    expect(parseChatRequest({ messages: long, context: { path: "/" } }).ok).toBe(true);
   });
 
-  it("handles missing storage and an empty key", () => {
-    expect(loadHistory(null)).toEqual([]);
-    expect(loadHistory({ getItem: () => null })).toEqual([]);
-    expect(() => saveHistory(null, [user("x")])).not.toThrow();
+  it("tells the model about cards nobody pressed in time and cards whose result was lost", () => {
+    const out = buildOutgoing([user("a"), bot("ok", { confirms: [card({ id: "c1", title: "Volume 80", state: "expired" }), card({ id: "c2", title: "Delete Gym", state: "unknown" })] }), user("b")]);
+    expect(out[1].content).toContain("[expired: Volume 80");
+    expect(out[1].content).toContain("[confirm sent, result unknown: Delete Gym]");
   });
 
-  it("round-trips through the right key and keeps the last 30", () => {
-    const store = new Map<string, string>();
-    const storage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => void store.set(k, v) };
-    const msgs: UiMessage[] = Array.from({ length: 45 }, (_, i) => (i % 2 ? bot(`a${i}`) : user(`u${i}`)));
-    saveHistory(storage, msgs);
-    expect([...store.keys()]).toEqual([STORAGE_KEY]);
-    expect(STORAGE_KEY).toBe("bypass_assistant_v1");
-    const back = loadHistory(storage);
-    expect(back).toHaveLength(30);
-    expect(back[0].text).toBe("a15");
-    expect(back[29].text).toBe("u44");
+  it("says each card's outcome once", () => {
+    const out = buildOutgoing([user("a"), bot("ok", { confirms: [card({ title: "Volume 80", state: "expired" })], notes: ["[expired: Volume 80]"] }), user("b")]);
+    expect(out[1].content.match(/Volume 80/g)).toHaveLength(1);
+  });
+});
+
+describe("loadLegacyHistory (the one conversation older versions kept)", () => {
+  const load = (messages: unknown, now?: number) => loadLegacyHistory({ getItem: () => (typeof messages === "string" ? messages : JSON.stringify(messages)) }, now);
+
+  it("survives broken, blocked, missing and empty storage", () => {
+    expect(load("{not json")).toEqual([]);
+    expect(load({ not: "a list" })).toEqual([]);
+    expect(loadLegacyHistory({ getItem: () => { throw new Error("blocked"); } })).toEqual([]);
+    expect(loadLegacyHistory(null)).toEqual([]);
+    expect(loadLegacyHistory({ getItem: () => null })).toEqual([]);
   });
 
-  it("does not save a blank assistant placeholder", () => {
-    let saved = "";
-    saveHistory({ setItem: (_k, v) => void (saved = v) }, [user("hi"), bot("")]);
-    expect(JSON.parse(saved)).toHaveLength(1);
+  it("reads the key they wrote", () => {
+    const asked: string[] = [];
+    loadLegacyHistory({ getItem: (k) => { asked.push(k); return null; } });
+    expect(asked).toEqual(["bypass_assistant_v1"]);
+  });
+
+  it("gives every answer its question's id and every message a time, in order", () => {
+    const out = load([bot("no question before it"), user("q1", "u1"), bot("a1", { id: "x" }), user("q2", "u2"), bot("a2", { id: "y" })], 1000);
+    expect(out.map((m) => m.id)).toEqual(["u1", "u1:a", "u2", "u2:a"]);
+    const times = out.map((m) => m.at ?? 0);
+    expect(times).toEqual([...times].sort((x, y) => x - y));
+    expect(times[3]).toBeLessThan(1000);
   });
 
   it("ignores anything that is not a well-formed message", () => {
-    const raw = JSON.stringify([
+    const out = load([
       user("ok"),
       null,
       42,
@@ -134,24 +148,27 @@ describe("loadHistory and saveHistory", () => {
       { id: "y", role: "user", text: 7 },
       { role: "user", text: "no id" },
       { id: "z", role: "assistant", text: "fine", tools: [{ id: "t1", name: "player", label: "Skipping", state: "ok" }, { nope: 1 }], notes: ["n", 3] },
+      bot(""),
     ]);
-    const out = loadHistory({ getItem: () => raw });
-    expect(out.map((m) => m.id)).toEqual(["ok", "z"]);
+    expect(out.map((m) => m.id)).toEqual(["ok", "ok:a"]);
     expect(out[1].tools).toEqual([{ id: "t1", name: "player", label: "Skipping", state: "ok" }]);
     expect(out[1].notes).toEqual(["n"]);
   });
 
-  it("settles what was in flight when the page went away", () => {
-    const raw = JSON.stringify([
-      user("go"),
-      bot("working", {
-        tools: [{ id: "t", name: "player", label: "Playing", state: "running" }],
-        confirms: [card({ id: "c1", state: "running", expiresAt: 5000 }), card({ id: "c2", state: "pending", expiresAt: 500 }), card({ id: "c3", state: "pending", expiresAt: 5000 })],
-      }),
-    ]);
-    const out = loadHistory({ getItem: () => raw }, 1000);
+  it("settles what was in flight, so no old card can be pressed", () => {
+    const out = load(
+      [
+        user("go"),
+        bot("working", {
+          tools: [{ id: "t", name: "player", label: "Playing", state: "running" }],
+          confirms: [card({ id: "c1", state: "running", expiresAt: 5000 }), card({ id: "c2", state: "pending", expiresAt: 500 }), card({ id: "c3", state: "pending", expiresAt: 5000 }), card({ id: "c4", state: "handled" })],
+        }),
+      ],
+      1000,
+    );
     expect(out[1].tools?.[0].state).toBe("error");
-    expect(out[1].confirms?.map((c) => c.state)).toEqual(["failed", "expired", "pending"]);
+    expect(out[1].confirms?.map((c) => c.state)).toEqual(["unknown", "expired", "expired", "handled"]);
+    expect(out[1].confirms?.some((c) => c.token)).toBe(false);
   });
 });
 
@@ -165,6 +182,7 @@ describe("confirmNote", () => {
     expect(confirmNote(card({ outcome: undefined }))).toBe("[confirmed: Max volume 100 → 80]");
     expect(confirmNote(card({ state: "failed", outcome: "Not allowed" }))).toBe("[failed: Max volume 100 → 80 — Not allowed]");
     expect(confirmNote(card({ state: "expired", outcome: undefined }))).toBe("[expired: Max volume 100 → 80]");
+    expect(confirmNote(card({ state: "unknown", outcome: undefined }))).toBe("[confirm sent, result unknown: Max volume 100 → 80]");
   });
 
   it("writes nothing for a card that has not been decided", () => {
@@ -177,18 +195,5 @@ describe("already-handled cards (final review I)", () => {
   it("notes a card used before as already handled, never as confirmed", () => {
     expect(confirmNote(card({ state: "handled", outcome: undefined }))).toBe("[already handled: Max volume 100 → 80]");
     expect(confirmNote(card({ state: "handled", outcome: "Already confirmed." }))).toBe("[already handled: Max volume 100 → 80]");
-  });
-
-  it("keeps a handled card and a sign-in chip across page loads", () => {
-    const raw = JSON.stringify([
-      user("go"),
-      bot("ok", {
-        tools: [{ id: "t", name: "player", label: "Skipping", state: "signin", summary: "Sign in first." }],
-        confirms: [card({ id: "c1", state: "handled", outcome: undefined })],
-      }),
-    ]);
-    const out = loadHistory({ getItem: () => raw }, 1000);
-    expect(out[1].confirms?.[0].state).toBe("handled");
-    expect(out[1].tools?.[0].state).toBe("signin");
   });
 });

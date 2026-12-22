@@ -51,11 +51,11 @@ export default async function AssistantPage({ params }: Props) {
           <div className="max-w-3xl">
             <h1 className="font-display text-4xl font-bold tracking-tight text-balance md:text-5xl">{t("title")}</h1>
             <p className="mt-3 max-w-[60ch] text-dune">{t("lede")}</p>
-            <div className="mt-8">
-              <WidgetBoundary fallback={<Unavailable />}>
-                <AssistantPanel mode="page" />
-              </WidgetBoundary>
-            </div>
+          </div>
+          <div className="mt-8 max-w-5xl">
+            <WidgetBoundary fallback={<Unavailable />}>
+              <AssistantPanel mode="page" />
+            </WidgetBoundary>
           </div>
         </div>
       </section>

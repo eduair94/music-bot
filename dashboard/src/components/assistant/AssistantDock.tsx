@@ -5,8 +5,8 @@
  * idle and kept mounted from then on (it lives under the root layout), so a
  * conversation, and an answer still arriving, survives moving between the
  * landing and the dashboard. The panel's code loads on the first open and
- * then stays mounted, hidden while closed: the chat hook aborts its turn on
- * unmount.
+ * then stays mounted, hidden while closed, so it can say when an answer has
+ * finished. The chats themselves outlive it (chatStore.ts).
  */
 
 import { track } from "@/lib/analytics/track";
