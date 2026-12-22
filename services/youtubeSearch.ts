@@ -41,7 +41,21 @@ export async function youtubeClient(): Promise<Innertube> {
   return client;
 }
 
-function toSeconds(text: string | null | undefined): number | null {
+/** `task`'s result, or null when it takes longer than `ms`. */
+export async function withTimeout<T>(task: Promise<T>, ms: number): Promise<T | null> {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<null>((resolve) => {
+    timer = setTimeout(() => resolve(null), ms);
+  });
+  try {
+    return await Promise.race([task, timeout]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** "3:28" / "1:02:03" in seconds; null when it is no time. */
+export function toSeconds(text: string | null | undefined): number | null {
   if (!text) return null;
   const parts = text.split(":").map(Number);
   if (parts.some(Number.isNaN)) return null;

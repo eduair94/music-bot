@@ -14,7 +14,7 @@
  * 2026-11-30); results are cached so a replayed or prefetched song costs
  * nothing.
  */
-import { youtubeClient, searchYouTubeWithin } from "./youtubeSearch";
+import { youtubeClient, searchYouTubeWithin, withTimeout } from "./youtubeSearch";
 
 export interface SongQuery {
   title: string;
@@ -139,22 +139,10 @@ function largest(thumbnails: Array<{ url?: string; width?: number }> | undefined
 
 const SEARCH_TIMEOUT_MS = 4000;
 
-async function withTimeout<T>(task: Promise<T>, ms: number): Promise<T | null> {
-  let timer: NodeJS.Timeout | undefined;
-  const timeout = new Promise<null>((resolve) => {
-    timer = setTimeout(() => resolve(null), ms);
-  });
-  try {
-    return await Promise.race([task, timeout]);
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function searchYouTubeMusic(query: string): Promise<Candidate[]> {
+async function searchYouTubeMusic(query: string, type: "song" | "video" = "song"): Promise<Candidate[]> {
   const yt = await youtubeClient();
-  const result: any = await yt.music.search(query, { type: "song" });
-  const items: any[] = result?.songs?.contents ?? result?.contents?.flatMap((s: any) => s?.contents ?? []) ?? [];
+  const result: any = await yt.music.search(query, { type });
+  const items: any[] = (type === "song" ? result?.songs : result?.videos)?.contents ?? result?.contents?.flatMap((s: any) => s?.contents ?? []) ?? [];
   return items
     .filter((s) => s?.id && s?.title)
     .slice(0, 10)
@@ -223,6 +211,34 @@ export async function resolveSong(song: SongQuery): Promise<SongMatch | null> {
   } finally {
     inflight.delete(key);
   }
+}
+
+/** Share of the words typed that a candidate's title and artists carry. */
+export function wordsFound(query: string, candidate: Candidate): number {
+  const typed = tokens(normalize(query));
+  if (typed.length === 0) return 0;
+  const theirs = new Set(tokens(normalize([candidate.title, ...candidate.artists].join(" "))));
+  return typed.filter((word) => theirs.has(word)).length / typed.length;
+}
+
+/**
+ * A song for the words somebody typed when YouTube's own search has nothing:
+ * it answers some titles with an empty page ("S.E.X. Narcissist", names with
+ * a "|") that YouTube Music finds at once, typos included. The first hit that
+ * carries at least half of the words, songs before videos; null when none
+ * does. Never throws.
+ */
+export async function songForWords(query: string): Promise<Candidate | null> {
+  for (const type of ["song", "video"] as const) {
+    try {
+      const found = (await withTimeout(searchYouTubeMusic(query, type), SEARCH_TIMEOUT_MS)) ?? [];
+      const hit = found.find((candidate) => wordsFound(query, candidate) >= 0.5);
+      if (hit) return hit;
+    } catch (error) {
+      console.warn(`[SongMatch] YouTube Music ${type} search failed for "${query}":`, (error as Error)?.message ?? error);
+    }
+  }
+  return null;
 }
 
 /**

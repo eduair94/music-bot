@@ -31,6 +31,7 @@ vi.mock("../../services/linkBridge", async (original) => ({
 }));
 
 import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
+import * as songMatch from "../../services/songMatch";
 import { findSongFor, PlayRejection } from "../../utils/playFlow";
 
 const service = DiscordPlayerService.getInstance() as unknown as { player: unknown; findSong: DiscordPlayerService["findSong"] };
@@ -134,6 +135,7 @@ describe("DiscordPlayerService.findSong", () => {
   it("says nothing was found", async () => {
     usePlayer([]);
     vi.spyOn(DiscordPlayerService.getInstance(), "listYouTubePlaylist").mockResolvedValue(null);
+    vi.spyOn(songMatch, "songForWords").mockResolvedValue(null);
 
     await expect(service.findSong(queueOf(), "nothing", {})).rejects.toBeInstanceOf(PlayError);
   });

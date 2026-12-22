@@ -22,8 +22,9 @@ import { noteSessionListen, noteSessionStart } from "./session/log";
 import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
-import { resolveAlternative, resolveSong, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
+import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
+import { listMix } from "./youtubeMix";
 import { findYouTubeVideo } from "./youtubeSearch";
 import { fitsLengthLimit, hasOwnExtractor, lengthRefusal, sourceSearchEngine, unknownLengthKind } from "./sourceQueries";
 import { StationExtractor } from "./stations/extractor";
@@ -1192,17 +1193,27 @@ export class DiscordPlayerService {
    * understands YouTube playlist pages - it returns the playlist title with
    * zero tracks, which reaches the user as "No results found". yt-dlp already
    * streams every track we play and now self-updates on boot, so it is the
-   * more durable source for the track list too.
+   * more durable source for the track list too. The Mixes it cannot list come
+   * from YouTube Music (services/youtubeMix).
    */
   public async listYouTubePlaylist(
     url: string,
     limit: number
   ): Promise<{ title: string; entries: PlaylistEntry[] } | null> {
+    const listed = await this.listWithYtDlp(url, limit);
+    if (listed?.entries.length) return listed;
+    const entries = await listMix(url, limit);
+    if (entries.length === 0) return listed;
+    console.log(`[DiscordPlayer] ↪️ yt-dlp could not list this Mix, YouTube Music gave ${entries.length} songs: ${url}`);
+    return { title: `YouTube Mix: ${entries[0].title}`, entries };
+  }
+
+  private async listWithYtDlp(url: string, limit: number): Promise<{ title: string; entries: PlaylistEntry[] } | null> {
     try {
       // Listing pages 100 entries at a time; a 1,000-song list on a busy box can take minutes,
       // and it never had a limit before yt-dlp metadata got its 45 s default.
       const json = await ytdlpJson(url, { flat: true, limit, timeoutMs: 45_000 + limit * 150 });
-      const entries: PlaylistEntry[] = (json.entries || [])
+      const entries: PlaylistEntry[] = (json?.entries || [])
         .filter((entry: any) => entry && entry.id)
         .map((entry: any) => ({
           id: String(entry.id),
@@ -1210,7 +1221,7 @@ export class DiscordPlayerService {
           duration: typeof entry.duration === "number" ? entry.duration : null,
           uploader: entry.uploader || entry.channel || null,
         }));
-      return { title: json.title || "YouTube Playlist", entries };
+      return { title: json?.title || "YouTube Playlist", entries };
     } catch (error) {
       console.error(`[DiscordPlayer] ❌ Playlist expansion failed: ${(error as Error).message}`);
       return null;
@@ -1577,6 +1588,14 @@ export class DiscordPlayerService {
         });
         // yt-dlp's listing already names the video: no second lookup.
         if (searchResult.isEmpty()) searchResult = this.searchResultOf(link, this.buildYouTubeTrack(entry, requestedBy, this.getYouTubeExtractor()), requestedBy);
+      } else if (!isHttpUrl(query)) {
+        // YouTube itself has an empty page for these words; YouTube Music may still know the song.
+        const song = await songForWords(query);
+        if (song) {
+          console.log(`[DiscordPlayer] ↪️ YouTube had nothing, YouTube Music found "${song.title}" (${song.id}) for: ${query}`);
+          const listing: PlaylistEntry = { id: song.id, title: song.title, duration: song.durationSec, uploader: song.artists.join(", ") || null };
+          searchResult = this.searchResultOf(`https://www.youtube.com/watch?v=${song.id}`, this.buildYouTubeTrack(listing, requestedBy, this.getYouTubeExtractor()), requestedBy);
+        }
       }
     }
 
