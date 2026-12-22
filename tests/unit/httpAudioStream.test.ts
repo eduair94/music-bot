@@ -308,6 +308,25 @@ describe("openHttpAudioStream", () => {
     expect(new Headers(fetch.mock.calls[1][1].headers).get("range")).toBe("bytes=3-");
   });
 
+  it("resumes as often as a long episode needs, and gives up once resuming brings no audio", async () => {
+    const part = "x".repeat(64 * 1024);
+    let served = 0;
+    const fetch = vi.fn(async (_url: string, init: RequestInit) => {
+      const body = controlledBody();
+      setImmediate(() => {
+        if (served++ < 6) body.write(part);
+        body.error(new Error("connection reset"));
+      });
+      const range = Boolean(new Headers(init.headers).get("range"));
+      return response(body.stream, { "content-type": "audio/mpeg", "accept-ranges": "bytes", "content-length": String(part.length * 100) }, range ? 206 : 200);
+    });
+    const result = await collect(openHttpAudioStream("https://cdn.example/episode.mp3", options({ fetch, resumes: 2 })));
+    expect(result.data.length).toBe(part.length * 6);
+    expect(result.error?.message).toMatch(/connection reset/);
+    // Six connections with audio, then the two resumes allowed in a row and nothing more.
+    expect(fetch).toHaveBeenCalledTimes(8);
+  });
+
   it("fails a broken download when the server answers a resume with the whole file", async () => {
     const first = controlledBody();
     const fetch = vi.fn(async (_url: string, init: RequestInit) => {

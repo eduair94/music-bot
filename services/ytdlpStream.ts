@@ -54,6 +54,22 @@ export interface YtDlpStreamOptions {
 /** YouTube's audio-only formats, Opus first; anything with sound as a last resort. */
 export const YOUTUBE_AUDIO_FORMAT = "bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio[ext=opus]/bestaudio*/bestaudio/best";
 
+/**
+ * How many times in a row a download may lose its connection without getting
+ * any audio before it is given up.
+ *
+ * yt-dlp counts its `--retries` over the whole download and never starts
+ * over. A song longer than the memory buffer is downloaded in bursts, and the
+ * connection dies in each pause (about every 17 min at 130 kbps), so with
+ * `--retries 3` the fourth loss ended every song at minute 66-88, however
+ * well it was going. yt-dlp therefore gets a budget no song uses up
+ * (LONG_DOWNLOAD_RETRIES), and the losses in a row are counted here.
+ */
+export const RETRIES_IN_A_ROW = 3;
+const LONG_DOWNLOAD_RETRIES = "100";
+/** What yt-dlp says when it lost the connection and connects again. */
+const LOST_CONNECTION = /^\[download\] Got error: (.*?)\.? Retrying \(/;
+
 export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: string, format: string = YOUTUBE_AUDIO_FORMAT): string[] {
   return [
     "--format", format,
@@ -61,7 +77,7 @@ export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: st
     "--no-check-certificates",
     "--no-warnings",
     "--extractor-retries", "3",
-    "--retries", "3",
+    "--retries", LONG_DOWNLOAD_RETRIES,
     "--fragment-retries", "3",
     ...YTDLP_NETWORK_ARGS,
     ...(playerClient ? ["--extractor-args", `youtube:player_client=${playerClient}`] : []),
@@ -256,6 +272,8 @@ export function openYtDlpStream(
     }
     stop = () => proc.kill();
     let stderr = "";
+    let unfinishedLine = "";
+    let lossesInARow = 0;
     let failed = false;
     const fail = (err: Error): void => {
       if (failed || closed) return;
@@ -264,6 +282,8 @@ export function openYtDlpStream(
     };
 
     proc.stdout!.on("data", (chunk: Buffer) => {
+      if (failed) return;
+      lossesInARow = 0;
       if (!take(chunk, index)) {
         // Only reached when the buffer's headroom is full: let FFmpeg catch up.
         proc.stdout!.pause();
@@ -272,8 +292,18 @@ export function openYtDlpStream(
     });
     proc.stdout!.on("error", (err) => fail(err));
     proc.stderr!.on("data", (data: Buffer) => {
-      const msg = data.toString().trim();
+      const text = data.toString();
+      const msg = text.trim();
       stderr += msg + "\n";
+      const lines = (unfinishedLine + text).split(/\r?\n/);
+      unfinishedLine = lines.pop() ?? "";
+      for (const line of lines) {
+        const lost = LOST_CONNECTION.exec(line);
+        if (!lost || ++lossesInARow <= RETRIES_IN_A_ROW) continue;
+        fail(new Error(`ERROR: [download] Got error: ${lost[1]}. Giving up after ${RETRIES_IN_A_ROW} retries`));
+        proc.kill();
+        return;
+      }
       if (msg.includes("ERROR")) console.error(`[DiscordPlayer] ⚠️ yt-dlp stderr: ${msg}`);
     });
     proc.on("error", (err) => {

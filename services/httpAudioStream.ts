@@ -78,13 +78,21 @@ export interface HttpAudioOptions {
   maxBytesPerSecond?: number;
   /** Live: a station nobody has read for this long is hung up until reading resumes (default 60 s). */
   parkAfterMs?: number;
-  /** File: times a broken download is resumed where it stopped, when the server takes ranges (default 2). */
+  /** File: times in a row a broken download is resumed where it stopped, when the server takes ranges (default 2; RESUMED_BYTES of audio reset the count). */
   resumes?: number;
   fetch?: typeof fetch;
 }
 
 /** A connection that gave audio this long counts as working: the reconnect count starts over. */
 const HEALTHY_MS = 60_000;
+
+/**
+ * A resumed file download that gave this much counts as working: the resume
+ * count starts over. An episode longer than the buffer loses its connection
+ * in every pause of the download, so a count for the whole file ended a
+ * two-hour episode at minute 27.
+ */
+const RESUMED_BYTES = 64 * 1024;
 
 /** Why a response's content type is not playable audio, or null when it may be. */
 export function audioContentProblem(contentType: string | null | undefined): string | null {
@@ -252,6 +260,7 @@ export function openHttpAudioStream(source: string | (() => Promise<string>), op
     /** File audio: the download waits while FFmpeg is behind; that wait is not the server going quiet. */
     const writeFile = (audio: Buffer, stream: Readable): void => {
       received += audio.length;
+      if (received - offset >= RESUMED_BYTES) resumesUsed = 0;
       if (buffered.write(audio)) return;
       stream.pause();
       if (idle) clearTimeout(idle);

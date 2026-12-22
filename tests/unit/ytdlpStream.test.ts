@@ -5,7 +5,7 @@ import { existsSync, writeFileSync } from "fs";
 import { isAbsolute } from "path";
 import { PassThrough, Writable } from "stream";
 import { describe, expect, it, vi } from "vitest";
-import { FAST_PLAYER_CLIENTS, fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "../../services/ytdlpStream";
+import { FAST_PLAYER_CLIENTS, fastPlayerClients, openYtDlpStream, RETRIES_IN_A_ROW, ytdlpAttempts } from "../../services/ytdlpStream";
 
 const URL = "https://youtube.com/watch?v=abc";
 
@@ -138,6 +138,52 @@ describe("openYtDlpStream", () => {
     const { error } = await result;
     expect(error?.message).toContain("403");
     expect(calls).toHaveLength(1);
+  });
+
+  describe("a download that loses its connection", () => {
+    const lost = (n: number) => `[download] Got error: HTTPSConnectionPool(host='rr4.googlevideo.com', port=443): Read timed out.. Retrying (${n}/100)...\n`;
+    const settle = () => new Promise((r) => setTimeout(r, 2));
+
+    it("goes on for as long as each new connection gives audio (prod 12-22: every song past 66 min broke off at the 4th)", async () => {
+      const { procs, spawn } = setup();
+      const result = collect(openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn));
+      for (let n = 1; n <= RETRIES_IN_A_ROW * 3; n++) {
+        procs[0].stdout.write("a");
+        await settle();
+        procs[0].stderr.write(lost(n));
+        await settle();
+      }
+      expect(procs[0].killed).toBe(false);
+      finish(procs[0], 0);
+      expect(await result).toEqual({ data: "a".repeat(RETRIES_IN_A_ROW * 3), error: null });
+    });
+
+    it("is given up after RETRIES_IN_A_ROW losses without audio in between, also when lines arrive in pieces", async () => {
+      const { procs, spawn } = setup();
+      const result = collect(openYtDlpStream(URL, { cookies: false, playerClient: "", highWaterMark: 1024 }, spawn));
+      procs[0].stdout.write("a");
+      await settle();
+      const lines = Array.from({ length: RETRIES_IN_A_ROW }, (_, i) => lost(i + 1)).join("");
+      procs[0].stderr.write(lines.slice(0, 50));
+      procs[0].stderr.write(lines.slice(50));
+      await settle();
+      expect(procs[0].killed).toBe(false);
+      procs[0].stderr.write(lost(RETRIES_IN_A_ROW + 1));
+      const { data, error } = await result;
+      expect(data).toBe("a");
+      expect(error?.message).toMatch(/^ERROR: .*Read timed out.*Giving up after 3 retries$/);
+      expect(procs[0].killed).toBe(true);
+    });
+
+    it("moves on to the next way of fetching the song when it never gave audio", async () => {
+      const { procs, calls, spawn } = setup();
+      const result = collect(openYtDlpStream(URL, { cookies: false, playerClient: FAST_PLAYER_CLIENTS, highWaterMark: 1024 }, spawn));
+      for (let n = 1; n <= RETRIES_IN_A_ROW + 1; n++) procs[0].stderr.write(lost(n));
+      await vi.waitFor(() => expect(calls).toHaveLength(2));
+      procs[1].stdout.write("audio");
+      finish(procs[1], 0);
+      expect(await result).toEqual({ data: "audio", error: null });
+    });
   });
 
   it("treats a clean exit with no audio as a failure and retries with the defaults", async () => {
