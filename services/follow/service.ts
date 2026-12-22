@@ -9,6 +9,7 @@ import { enqueue, playErrorMessage, playRejectionMessage, PlayRejection, type En
 import { safeText } from "../../utils/format";
 import { DiscordPlayerService, type QueueMetadata } from "../discordPlayer";
 import { PlayerPanelService } from "../playerPanel";
+import { isLeavingToRejoin } from "../voiceReady";
 import { driftSeekMs, FOLLOW_IDLE_MS, followSong, seekTargetMs, spotifyNow, type ActivityLike, type SpotifyNow } from "./logic";
 import { claimFollowMarker, readFollowMarker, refreshFollowMarker, releaseFollowMarker, type FollowMarker } from "./marker";
 import { markFollowed, unmarkFollowed } from "./registry";
@@ -253,6 +254,8 @@ export class FollowService {
   private onVoice(state: VoiceState): void {
     if (state.id === state.client.user?.id) {
       const session = this.sessions.get(state.guild.id);
+      // Out only to join again (a hung voice connection): the session goes on.
+      if (!state.channelId && isLeavingToRejoin(state.guild.id)) return;
       if (session && state.channelId !== session.voiceChannelId) void this.end(session, "stopped");
       return;
     }

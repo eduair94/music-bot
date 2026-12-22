@@ -944,7 +944,9 @@ export interface GuildBotEvent {
   reason?: VoiceLossCause;
   /** `voice_slow` only: where a new voice connection was stuck ("signalling", "connecting:2"; services/voiceReady). */
   stuck?: string;
-  /** `voice_slow` only: how many times the channel was asked for again. */
+  /** `voice_slow` only: how many times the UDP handshake's datagram was sent again. */
+  resends?: number;
+  /** `voice_slow` only: how many times the bot left the channel and joined it again. */
   rejoins?: number;
   /** `voice_slow` only: ms from joining until the connection was ready; absent = it never was. */
   readyMs?: number;
@@ -1028,6 +1030,7 @@ export interface IBotEventRecord {
   feature?: string;
   shownAt?: Date;
   stuck?: string;
+  resends?: number;
   rejoins?: number;
   readyMs?: number;
   game?: string;

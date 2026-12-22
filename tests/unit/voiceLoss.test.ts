@@ -99,12 +99,12 @@ describe("judgeVoiceLoss", () => {
 describe("voice_slow event", () => {
   it("carries where the connection was stuck, the rejoins and the time to ready", () => {
     expect(
-      guildEvent({ guildId: "g", event: "voice_slow", name: "N", memberCount: 4, slow: { stuck: "connecting:2", rejoins: 1, readyMs: 16_400.4 } })
+      guildEvent({ guildId: "g", event: "voice_slow", name: "N", memberCount: 4, slow: { stuck: "connecting:2", resends: 2, rejoins: 1, readyMs: 16_400.4 } })
     ).toMatchObject({ kind: "guild", event: "voice_slow", stuck: "connecting:2", rejoins: 1, readyMs: 16_400 });
   });
 
   it("leaves readyMs out when the connection never got ready", () => {
-    const ev = guildEvent({ guildId: "g", event: "voice_slow", name: "N", memberCount: 4, slow: { stuck: "signalling", rejoins: 2, readyMs: null } });
+    const ev = guildEvent({ guildId: "g", event: "voice_slow", name: "N", memberCount: 4, slow: { stuck: "signalling", resends: 0, rejoins: 2, readyMs: null } });
     expect(ev).toMatchObject({ stuck: "signalling", rejoins: 2 });
     expect(ev).not.toHaveProperty("readyMs");
   });

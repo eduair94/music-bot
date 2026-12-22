@@ -1,3 +1,4 @@
+import type { SlowVoice } from "../voiceReady";
 import type {
   CommandBotEvent,
   ErrorBotEvent,
@@ -176,8 +177,8 @@ export function guildEvent(p: {
   shownAt?: Date;
   /** `voice_lost` only: why the bot left its voice channel (services/voiceLoss). */
   reason?: VoiceLossCause;
-  /** `voice_slow` only (services/voiceReady): where the connection was stuck, rejoins sent, time to ready (null = never). */
-  slow?: { stuck: string; rejoins: number; readyMs: number | null };
+  /** `voice_slow` only (services/voiceReady): where the connection was stuck, what was tried, time to ready (null = never). */
+  slow?: SlowVoice;
   now?: Date;
 }): GuildBotEvent {
   const ev: GuildBotEvent = {
@@ -194,6 +195,7 @@ export function guildEvent(p: {
   if (p.reason) ev.reason = p.reason;
   if (p.slow) {
     ev.stuck = truncate(p.slow.stuck, 40) ?? "";
+    ev.resends = Math.max(0, Math.round(p.slow.resends));
     ev.rejoins = Math.max(0, Math.round(p.slow.rejoins));
     if (p.slow.readyMs !== null) ev.readyMs = Math.max(0, Math.round(p.slow.readyMs));
   }

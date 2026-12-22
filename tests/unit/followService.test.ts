@@ -1,8 +1,15 @@
+import { EventEmitter } from "node:events";
 import { Collection } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { isFollowed } from "../../services/follow/registry";
 import { FollowService, type FollowDeps } from "../../services/follow/service";
+import { isLeavingToRejoin } from "../../services/voiceReady";
 import { PlayRejection } from "../../utils/playFlow";
+
+vi.mock("../../services/voiceReady", async (original) => ({
+  ...(await original<typeof import("../../services/voiceReady")>()),
+  isLeavingToRejoin: vi.fn(() => false)
+}));
 
 const GUILD = "100000000000000001";
 const VOICE = "200000000000000001";
@@ -235,6 +242,21 @@ describe("FollowService", () => {
     expect(t.deps.stopMusic).toHaveBeenCalled();
     expect(t.posts.at(-1)).toContain("left the voice channel");
     expect(isFollowed(GUILD, ALICE)).toBe(false);
+  });
+
+  it("goes on while the bot leaves only to join again, and ends when it is really out", async () => {
+    const t = setup();
+    const client: any = Object.assign(new EventEmitter(), { user: { id: "bot" } });
+    t.service.attach(client);
+    t.listening(ALICE, spotify("trackA", "Song A"));
+    await t.start();
+    const out = { id: "bot", client, guild: t.guild, channelId: null };
+    vi.mocked(isLeavingToRejoin).mockReturnValueOnce(true);
+    client.emit("voiceStateUpdate", {}, out);
+    await vi.advanceTimersByTimeAsync(10);
+    expect(t.service.followedIn(GUILD)).toBe(ALICE);
+    client.emit("voiceStateUpdate", {}, out);
+    await vi.waitFor(() => expect(t.service.followedIn(GUILD)).toBeNull());
   });
 
   it("ends when someone else queues music, keeping their music", async () => {

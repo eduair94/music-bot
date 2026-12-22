@@ -34,7 +34,7 @@ import { WebAudioExtractor } from "./webAudio/extractor";
 import { replayStationsLive } from "./stations/liveReplay";
 import { errorEvent, guildEvent, playedMs, trackEvent } from "./telemetry/events";
 import { judgeVoiceLoss, watchVoiceConnection } from "./voiceLoss";
-import { guardVoiceReady } from "./voiceReady";
+import { guardVoiceReady, keepQueueOnFreshJoin } from "./voiceReady";
 import type { TrackEventType } from "../shared/types";
 
 /**
@@ -468,6 +468,7 @@ export class DiscordPlayerService {
 
     // Create the player instance
     this.player = new Player(client, PLAYER_OPTIONS);
+    keepQueueOnFreshJoin(this.player as unknown as Parameters<typeof keepQueueOnFreshJoin>[0]);
 
     // Check if cookies file exists and is a real non-empty file
     const hasCookies = fs.existsSync("./cookies.txt") 
@@ -930,14 +931,14 @@ export class DiscordPlayerService {
   }
 
   /**
-   * A new voice connection that is not ready within seconds is asked for
-   * again instead of letting the song wait out the 120 s connectionTimeout
-   * (services/voiceReady); a slow one is recorded as a `voice_slow` event.
+   * A new voice connection that hangs is helped within seconds instead of
+   * letting the song wait out the 120 s connectionTimeout
+   * (services/voiceReady); each one is recorded as a `voice_slow` event.
    */
   private guardFirstConnect(queue: GuildQueue): void {
     const guild = queue.guild;
     guardVoiceReady(queue.connection as unknown as Parameters<typeof guardVoiceReady>[0], (slow) => {
-      console.log(`[DiscordPlayer] 🐢 Slow voice connection in ${guild.id}: stuck ${slow.stuck}, ${slow.rejoins} rejoin(s), ready ${slow.readyMs === null ? "never" : `after ${slow.readyMs} ms`}`);
+      console.log(`[DiscordPlayer] 🐢 Slow voice connection in ${guild.id}: stuck ${slow.stuck}, ${slow.resends} resent, ${slow.rejoins} fresh join(s), ready ${slow.readyMs === null ? "never" : `after ${slow.readyMs} ms`}`);
       TelemetryService.getInstance().record(
         guildEvent({ guildId: guild.id, event: "voice_slow", name: guild.name, memberCount: guild.memberCount, slow })
       );

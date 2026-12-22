@@ -35,6 +35,9 @@ describe("summarize: lost voice channel", () => {
     expect(summarize({ kind: "guild", ts, event: "voice_slow", stuck: "connecting:2", rejoins: 1, readyMs: 16_400 } as any).summary).toBe(
       "Slow voice connection (stuck connecting:2, 1 rejoin): ready after 16 s"
     );
+    expect(summarize({ kind: "guild", ts, event: "voice_slow", stuck: "connecting:2", resends: 1, rejoins: 0, readyMs: 2_100 } as any).summary).toBe(
+      "Slow voice connection (stuck connecting:2, 1 resent, 0 rejoins): ready after 2 s"
+    );
     expect(summarize({ kind: "guild", ts, event: "voice_slow", stuck: "signalling", rejoins: 2 } as any).summary).toBe(
       "Slow voice connection (stuck signalling, 2 rejoins): never ready"
     );
