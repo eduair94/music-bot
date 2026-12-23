@@ -5,9 +5,10 @@
  * linked to a Claude plan, so its calls draw that plan's monthly included API
  * credits (they expire every billing cycle). Calls rotate across the keys and
  * skip any key that is out of credits, rejected, rate limited or over its
- * monthly cap; when none can answer, the caller gets null and tells the user
- * the AI is unavailable. ANTHROPIC_API_KEY is used only when no credit key is
- * configured.
+ * monthly cap. ANTHROPIC_API_KEY is used only when no credit key is configured.
+ * When none can answer, the Claude subscription gateway is tried next. Its
+ * tokens stay in the usage ledger with zero estimated cost and do not count
+ * against the paid-credit monthly caps.
  *
  * Env:
  *   CLAUDE_CREDIT_KEYS                 "label=sk-ant-...,label2=sk-ant-..." (or bare keys)
@@ -15,6 +16,8 @@
  *                                      skipped (default 90; 0 = no cap). Keeps purchased
  *                                      credits on the same organization from being spent.
  *   CLAUDE_CREDIT_EXHAUSTED_RETRY_MIN  rest for a key that ran out (default 360)
+ *   CLAUDE_CLI_API_KEY                 api-only key for https://claude-api.checkleaked.com,
+ *                                      used after every eligible credit key
  *
  * Ported from shop-search-engine/api/classes/ClaudeCredits.ts.
  *
@@ -234,10 +237,12 @@ export interface UsageStore {
 
 export interface ClaudeCreditsOptions {
   keys?: CreditKey[];
+  /** Key of the Claude subscription gateway; "" for none. */
+  subscriptionApiKey?: string;
   monthlyCapUsd?: number;
   exhaustedRetryMs?: number;
   store: UsageStore;
-  makeClient?: (apiKey: string) => CreditClient;
+  makeClient?: (apiKey: string, baseURL?: string) => CreditClient;
   now?: () => number;
 }
 
@@ -254,10 +259,11 @@ function defaultKeys(): CreditKey[] {
 
 export class ClaudeCredits {
   private readonly states: KeyState[];
+  private readonly subscription: KeyState | null;
   private readonly monthlyCapUsd: number;
   private readonly exhaustedRetryMs: number;
   private readonly store: UsageStore;
-  private readonly makeClient: (apiKey: string) => CreditClient;
+  private readonly makeClient: (apiKey: string, baseURL?: string) => CreditClient;
   private readonly now: () => number;
   private cursor = 0;
   private spendMonth = "";
@@ -268,17 +274,23 @@ export class ClaudeCredits {
   constructor(opts: ClaudeCreditsOptions) {
     const keys = opts.keys ?? defaultKeys();
     this.states = keys.map((key) => ({ key, client: null, restUntil: 0, restReason: "" }));
+    const subscriptionApiKey = opts.subscriptionApiKey ?? (process.env.CLAUDE_CLI_API_KEY || "").trim();
+    this.subscription = subscriptionApiKey
+      ? { key: { label: "subscription", apiKey: subscriptionApiKey }, client: null, restUntil: 0, restReason: "" }
+      : null;
     this.monthlyCapUsd = opts.monthlyCapUsd ?? envNumber("CLAUDE_CREDIT_KEY_MONTHLY_CAP_USD", 90);
     this.exhaustedRetryMs = opts.exhaustedRetryMs ?? envNumber("CLAUDE_CREDIT_EXHAUSTED_RETRY_MIN", 360) * 60_000;
     this.store = opts.store;
     this.now = opts.now ?? Date.now;
-    // Rotation is the retry strategy: one attempt per key.
-    this.makeClient = opts.makeClient ?? ((apiKey) => new Anthropic({ apiKey, maxRetries: 0 }));
+    // Rotation is the retry strategy: one attempt per key and no subscription retry.
+    this.makeClient =
+      opts.makeClient ??
+      ((apiKey, baseURL) => new Anthropic({ apiKey, ...(baseURL ? { baseURL, authToken: null } : {}), maxRetries: 0 }));
   }
 
-  /** Whether any key is configured (keys may still be resting). */
+  /** Whether any credit key or the subscription is configured (credit keys may still be resting). */
   get configured(): boolean {
-    return this.states.length > 0;
+    return this.states.length > 0 || this.subscription !== null;
   }
 
   private month(): string {
@@ -347,14 +359,66 @@ export class ClaudeCredits {
     return false;
   }
 
-  /** Counts the call against the key's monthly cap and stores the usage row (fire and forget). */
-  private recordUsage(state: KeyState, feature: string, model: string, usage: { inputTokens: number; outputTokens: number }): number {
-    const costUsd = estimateClaudeCost(model, usage.inputTokens, usage.outputTokens);
-    this.spend[state.key.label] = (this.spend[state.key.label] || 0) + costUsd;
+  /** Counts paid calls against the key's monthly cap and stores every usage row (fire and forget). */
+  private recordUsage(
+    state: KeyState,
+    feature: string,
+    model: string,
+    usage: { inputTokens: number; outputTokens: number }
+  ): number {
+    const subscription = state === this.subscription;
+    const costUsd = subscription ? 0 : estimateClaudeCost(model, usage.inputTokens, usage.outputTokens);
+    if (!subscription) this.spend[state.key.label] = (this.spend[state.key.label] || 0) + costUsd;
     this.store
       .record({ month: this.month(), key: state.key.label, feature, model, ...usage, costUsd })
       .catch((error: any) => console.warn("[ClaudeCredits] usage write failed:", error?.message || error));
     return costUsd;
+  }
+
+  private clientOf(state: KeyState): CreditClient {
+    return (state.client ??= this.makeClient(
+      state.key.apiKey,
+      state === this.subscription ? "https://claude-api.checkleaked.com" : undefined
+    ));
+  }
+
+  /**
+   * Runs one call on the eligible credit keys, then once on the subscription.
+   * Response verdicts (refusal, truncation, an answer already streaming) keep
+   * their existing meaning and are never replayed on another provider.
+   */
+  private async onFirstAble<T>(feature: string, call: (state: KeyState) => Promise<T>): Promise<T> {
+    if (!this.configured) throw new ClaudeCallError("unconfigured");
+    let failure = new ClaudeCallError("unavailable", "no key available");
+    const spend = this.states.length ? await this.monthSpend() : {};
+    if (spend) {
+      for (const state of this.candidates(spend)) {
+        try {
+          return await call(state);
+        } catch (error: any) {
+          if (error instanceof ClaudeCallError) throw error;
+          if (this.restForError(state, error)) continue;
+          const kind = classifyClaudeError(error);
+          const message = String(error?.message || error);
+          console.warn(`[ClaudeCredits] ${feature} failed on ${state.key.label} (${kind}):`, message.slice(0, 300));
+          failure = new ClaudeCallError("error", message.slice(0, 200));
+          if (kind === "fatal") throw failure;
+          break;
+        }
+      }
+    }
+    if (this.subscription) {
+      try {
+        return await call(this.subscription);
+      } catch (error: any) {
+        if (error instanceof ClaudeCallError) throw error;
+        console.warn(
+          `[ClaudeCredits] ${feature} failed on subscription:`,
+          String(error?.message || error).slice(0, 300)
+        );
+      }
+    }
+    throw failure;
   }
 
   /**
@@ -362,22 +426,14 @@ export class ClaudeCredits {
    * ClaudeCallError when no answer comes back.
    */
   async generateJson<T>(req: ClaudeJsonRequest): Promise<ClaudeJsonResult<T>> {
-    if (!this.configured) throw new ClaudeCallError("unconfigured");
-    const spend = await this.monthSpend();
-    if (!spend) throw new ClaudeCallError("unavailable", "usage store unreadable");
-
-    for (const state of this.candidates(spend)) {
-      let response: any;
-      try {
-        const client = (state.client ??= this.makeClient(state.key.apiKey));
-        response = await withClaudeModel(client, req.model, (model) =>
-          client.beta.messages.create(buildClaudeParams({ ...req, model }) as any, req.timeoutMs ? { timeout: req.timeoutMs } : undefined)
-        );
-      } catch (error: any) {
-        if (this.restForError(state, error)) continue;
-        console.warn(`[ClaudeCredits] ${req.feature} failed on ${state.key.label} (${classifyClaudeError(error)}):`, String(error?.message || error).slice(0, 300));
-        throw new ClaudeCallError("error", String(error?.message || error).slice(0, 200));
-      }
+    return this.onFirstAble(req.feature, async (state) => {
+      const client = this.clientOf(state);
+      const response: any = await withClaudeModel(client, req.model, (model) =>
+        client.beta.messages.create(
+          buildClaudeParams({ ...req, model }) as any,
+          req.timeoutMs ? { timeout: req.timeoutMs } : undefined
+        )
+      );
 
       const usage = sumUsage(response.usage);
       const model: string = response.model || currentClaudeModel(req.model);
@@ -397,8 +453,7 @@ export class ClaudeCredits {
       } catch {
         throw new ClaudeCallError("invalid", "answer was not JSON");
       }
-    }
-    throw new ClaudeCallError("unavailable", "no key available");
+    });
   }
 
   /**
@@ -410,16 +465,12 @@ export class ClaudeCredits {
    * `message.stop_reason`.
    */
   async streamMessage(req: ClaudeStreamRequest): Promise<ClaudeStreamResult> {
-    if (!this.configured) throw new ClaudeCallError("unconfigured");
-    const spend = await this.monthSpend();
-    if (!spend) throw new ClaudeCallError("unavailable", "usage store unreadable");
-
-    for (const state of this.candidates(spend)) {
+    return this.onFirstAble(req.feature, async (state) => {
       let stream: any;
       let started = false;
       let message: any;
       try {
-        const client = (state.client ??= this.makeClient(state.key.apiKey));
+        const client = this.clientOf(state);
         // The SDK validates `timeout` whenever the key is present, so leave it out rather than pass undefined.
         const options = req.timeoutMs ? { signal: req.signal, timeout: req.timeoutMs } : { signal: req.signal };
         message = await withClaudeModel(client, String(req.body.model), (model) => {
@@ -439,9 +490,12 @@ export class ClaudeCredits {
           recordPartial();
           throw new ClaudeCallError("aborted");
         }
-        if (!started && this.restForError(state, error)) continue;
         recordPartial();
-        console.warn(`[ClaudeCredits] ${req.feature} failed on ${state.key.label}:`, String(error?.message || error).slice(0, 300));
+        if (!started) throw error;
+        console.warn(
+          `[ClaudeCredits] ${req.feature} failed on ${state.key.label}:`,
+          String(error?.message || error).slice(0, 300)
+        );
         throw new ClaudeCallError("error", String(error?.message || error).slice(0, 200));
       }
 
@@ -449,7 +503,6 @@ export class ClaudeCredits {
       const model: string = message.model || currentClaudeModel(String(req.body.model));
       const costUsd = this.recordUsage(state, req.feature, model, usage);
       return { message, key: state.key.label, model, ...usage, cacheReadTokens: message.usage?.cache_read_input_tokens || 0, costUsd };
-    }
-    throw new ClaudeCallError("unavailable", "no key available");
+    });
   }
 }

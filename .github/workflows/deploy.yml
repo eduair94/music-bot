@@ -5,7 +5,8 @@ name: Deploy to production
 # scripts/deploy/music-bot-deploy, which fast-forwards the checkout and
 # rebuilds the services whose image inputs changed (scripts/deploy/remote-deploy.sh).
 #
-# Secrets: BOX83_SSH_KEY (private deploy key), BOX83_HOST, BOX83_KNOWN_HOSTS.
+# Secrets: BOX83_SSH_KEY (private deploy key), BOX83_HOST, BOX83_KNOWN_HOSTS,
+# CLAUDE_CLI_API_KEY (the Claude subscription fallback, written in box83's env files).
 # GitHub-hosted runner on purpose: the repository is public, and a self-hosted
 # runner on the production host would run code from forks' pull requests.
 on:
@@ -79,14 +80,16 @@ jobs:
           HOST: ${{ secrets.BOX83_HOST }}
           KNOWN_HOSTS: ${{ secrets.BOX83_KNOWN_HOSTS }}
           MODE: ${{ inputs.rebuild_all && 'all' || '' }}
+          CLAUDE_CLI_API_KEY: ${{ secrets.CLAUDE_CLI_API_KEY }}
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          # The key's forced command reads "<sha> [all]" from the requested command.
-          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+          # The key's forced command reads "<sha> [all]" from the requested command, and
+          # remote-deploy.sh reads the subscription key from stdin (empty = keep the server's).
+          printf '%s\n' "$CLAUDE_CLI_API_KEY" | ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
             -o ServerAliveInterval=30 "root@${HOST}" "${GITHUB_SHA} ${MODE}"
 
       - name: Remove the key

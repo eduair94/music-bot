@@ -32,6 +32,7 @@ Plain autoplay seeds each pick from the current song, so a station drifts. A rad
 | `CLAUDE_CREDIT_KEYS` | — | `label=sk-ant-…,label2=…`: plan credit keys, rotated; a key that runs out, is rejected or rate limited rests and the next one answers. Falls back to `ANTHROPIC_API_KEY` when unset. Without any key `/ai` is hidden and `/radio prompt:` says the AI DJ isn't set up. |
 | `CLAUDE_CREDIT_KEY_MONTHLY_CAP_USD` | 90 | Estimated spend per key per month before it is skipped (Mongo `claudeusage`), so purchased credits are never spent. 0 = no cap. |
 | `CLAUDE_CREDIT_EXHAUSTED_RETRY_MIN` | 360 | Rest for a key that ran out of credits. |
+| `CLAUDE_CLI_API_KEY` | — | Unique music-bot key for the Claude subscription gateway, tried after every eligible credit key. Its usage has zero estimated cost. |
 | `AI_MODEL` | `claude-opus-5-5` | Model for playlists and radio. |
 | `AI_EFFORT` | `low` | `output_config.effort`. |
 | `AI_FREE_DAILY`, `AI_PREMIUM_DAILY`, `AI_REFILLS_DAILY`, `AI_RADIO_BATCHES_FREE`, `AI_RADIO_BATCHES_PREMIUM` | 3, 50, 150, 3, 40 | Limits above. |

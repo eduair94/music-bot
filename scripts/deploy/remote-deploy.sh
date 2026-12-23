@@ -11,10 +11,12 @@
 # Usage (by the wrapper): remote-deploy.sh [<sha>] [all]
 #   <sha>  the commit CI tested; must be origin/music or an ancestor of it.
 #   all    rebuild every service, not only the ones whose inputs changed.
+#   stdin  first line: the Claude subscription key; empty = keep the current one.
 #
 # What it does:
-#   1. fast-forwards /root/music-bot to origin/music (refuses on local edits);
-#   2. picks the services whose image inputs changed since the last good deploy;
+#   1. fast-forwards /root/music-bot to origin/music (refuses on local edits)
+#      and writes the subscription key in the env files when CI sent a new one;
+#   2. picks the services whose image inputs (or key) changed since the last good deploy;
 #   3. builds them first (a failed build leaves the running containers alone),
 #      then recreates them;
 #   4. checks they are healthy, records the deployed commit, prunes images.
@@ -24,6 +26,8 @@ set -euo pipefail
 REPO=/root/music-bot
 STATE_DIR=/var/lib/music-bot-deploy
 LAST_OK="$STATE_DIR/last-ok"
+# Present while a new key in the env files has not reached every container yet.
+ENV_PENDING="$STATE_DIR/env-pending"
 BOTS=(bot bot-2 bot-3 bot-4)
 
 WANT="${1:-}"
@@ -34,6 +38,10 @@ fail() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
 
 [[ -z "$WANT" || "$WANT" =~ ^[0-9a-f]{40}$ ]] || fail "expected a 40-char commit sha, got '$WANT'"
 [[ -z "$MODE" || "$MODE" == all ]] || fail "unknown mode '$MODE'"
+
+CLAUDE_CLI_KEY=""
+if [[ ! -t 0 ]]; then IFS= read -r -t 10 CLAUDE_CLI_KEY || true; fi
+[[ -z "$CLAUDE_CLI_KEY" || "$CLAUDE_CLI_KEY" =~ ^[A-Za-z0-9._-]{20,200}$ ]] || fail "the Claude subscription key CI sent does not look like a key"
 
 # One deploy at a time; a second push waits for the first instead of racing it.
 mkdir -p "$STATE_DIR"
@@ -58,6 +66,12 @@ BEFORE="$(git rev-parse HEAD)"
 git merge -q --ff-only "$TARGET" || fail "cannot fast-forward $BEFORE to $TARGET"
 NOW="$(git rev-parse HEAD)"
 
+for file in .env dashboard/.env; do
+  outcome="$(printf '%s\n' "$CLAUDE_CLI_KEY" | bash scripts/deploy/set-env-line.sh CLAUDE_CLI_API_KEY "$file")" || fail "could not update $file"
+  log "Claude subscription key in $file: $outcome"
+  if [[ "$outcome" == changed ]]; then touch "$ENV_PENDING"; fi
+done
+
 # Compare against the last commit that deployed cleanly, so a deploy that failed
 # half-way is retried in full by the next run.
 BASE="$BEFORE"
@@ -71,6 +85,9 @@ CHANGED="$(git diff --name-only "$BASE" "$NOW" || true)"
 # Image inputs, from Dockerfile and Dockerfile.dashboard (plus compose, which both use).
 BOT_INPUTS='^(package(-lock)?\.json|tsconfig\.json|index\.ts|Dockerfile|docker-compose\.yml|docker-entrypoint\.sh|update-ytdlp\.sh|assets/profile/|(commands|contextMenus|interfaces|locales|models|modules|services|shared|structs|utils)/)'
 DASH_INPUTS='^(dashboard/|shared/|Dockerfile\.dashboard|docker-compose\.yml)'
+
+# Containers read their env file only when they are created.
+if [[ -e "$ENV_PENDING" ]]; then MODE=all; fi
 
 SERVICES=()
 if [[ "$MODE" == all ]] || grep -qE "$BOT_INPUTS" <<<"$CHANGED"; then SERVICES+=("${BOTS[@]}"); fi
@@ -148,6 +165,7 @@ fi
 [[ $healthy == 1 ]] || fail "deployed $NOW but a service is unhealthy; see the logs above"
 
 echo "$NOW" >"$LAST_OK"
+rm -f "$ENV_PENDING"
 # Repeated builds filled the disk once (2026-11-28): keep only what runs.
 docker image prune -f >/dev/null
 docker builder prune -f --filter until=72h >/dev/null || true
