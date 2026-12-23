@@ -154,6 +154,9 @@ describe("first touch", () => {
     expect(sourceFromVisit(q("utm_source=www.top.gg&utm_medium=listing"), "", "bp.test")).toEqual({ s: "topgg", m: "listing", c: undefined });
     // Plain codes and unknown hosts keep their old spelling.
     expect(sourceFromVisit(q("utm_source=discordplace"), "", "bp.test").s).toBe("discordplace");
+    expect(sourceFromVisit(q(""), "https://thediscordlist.com/bots/1", "bp.test").s).toBe("thediscordlist");
+    // Its "Add to server" goes straight to Discord: the join is credited through the OAuth state, for known codes only.
+    expect(isRedirectStateRef("thediscordlist")).toBe(true);
     expect(sourceFromVisit(q("utm_source=some-blog.example.org"), "", "bp.test").s).toBe("some-blog-example-org");
     expect(sourceRef("Not A Host.")).toBe("not-a-host");
     expect(sourceRef(undefined)).toBeNull();

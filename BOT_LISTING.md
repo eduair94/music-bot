@@ -11,7 +11,7 @@ Everything needed to list **Bypass Hi-Fi Music Bot** on bot directories. Every c
 | Prefix | `/` (slash commands only; no message prefix) |
 | Help command | `/help` |
 | Library | discord.js (TypeScript) |
-| Invite URL | `https://bypassmusicbot.com/invite?ref=<site code>` — one code per site so joins are attributed (top.gg `topgg`, discordbotlist.com `discordbotlist`, discord.bots.gg `discordbotsgg`, botlist.me `botlistme`, voidbots.net `voidbots`, discordlist.gg `discordlistgg`, discord.place `discordplace`, radarcord.net `radarcord`). See docs/growth/README.md. Lists that only accept a discord.com link: add `&integration_type=0&response_type=code&redirect_uri=https%3A%2F%2Fbypassmusicbot.com%2Finvite%2Fadded&state=<code>` (code must be in REF_LABELS). |
+| Invite URL | `https://bypassmusicbot.com/invite?ref=<site code>` — one code per site so joins are attributed (top.gg `topgg`, discordbotlist.com `discordbotlist`, discord.bots.gg `discordbotsgg`, botlist.me `botlistme`, voidbots.net `voidbots`, discordlist.gg `discordlistgg`, discord.place `discordplace`, radarcord.net `radarcord`, thediscordlist.com `thediscordlist`). See docs/growth/README.md. Lists that only accept a discord.com link: add `&integration_type=0&response_type=code&redirect_uri=https%3A%2F%2Fbypassmusicbot.com%2Finvite%2Fadded&state=<code>` (code must be in REF_LABELS). |
 | Website | https://bypassmusicbot.com |
 | Support server | https://discord.gg/KwKwtasGZE (permanent invite) |
 | Privacy policy | https://bypassmusicbot.com/privacy |
@@ -169,6 +169,15 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | Discord App Directory | 4.0.0 "all in one" (live 12-17) missing: new sources and the optional modules; 46 servers | Summary: "Hi-fi music first", Tidal/Bandcamp/Twitch/radio, "Optional games, economy, moderation and tickets". Description: the 10 sources + radio and direct links, /dj, /game, an "Optional modules" section (moderation, economy, ranks, tickets, giveaways, starboard, AI characters; off with /settings modules) and the permission line now says modules ask for what they need (portal, servidor Chrome; public API es-ES at once, en-US cached) | Not claimed: Newgrounds, Tidal mixes, Last.fm |
 | DEL, radarcord API, discordforge, SaaSHub, botlist.me API, justdiscord, thediscordlist | 200, 200, 200, 200, 200, 404, 404 | — | No new lists (0 joins from lists in 6 weeks) |
 
+
+### Check of 2026-12-23
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| thediscordlist.com | **Approved and live** (404 until 12-22). Last 7 days on its dashboard: 1.2K impressions, 87 page views, 21 "add" clicks (about 78 the week before, when 10 servers joined in all: most are programs). Its invite had no code, so its joins counted as "direct" | Signed in with Discord (servidor Chrome) and saved: short and long description above, website `?utm_source=thediscordlist`, invite with `state=thediscordlist`, Freemium, 94 servers, library. Checked on the public page | Add screenshots and a banner; its stats API needs a token (owner) |
+| Discord App Directory | 79 servers (66 on 12-22), 4.0.0 text | — | — |
+| discordbotlist.com | Still the November text and the old domain | — | Owner: same as 12-22 (captcha on save) |
+| DEL, SaaSHub, botlist.me, discord.place, radarcord, discordforge, justdiscord | 200 (not approved), 200, 200 (96 servers), 200 (92), 200, 200, 404 | — | — |
 
 ### Check of 2026-12-22
 
