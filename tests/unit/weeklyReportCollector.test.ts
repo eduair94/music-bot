@@ -269,7 +269,7 @@ describe("music asked for from outside voice, in the weekly report", () => {
       waited(2, 20_000, "g1"),
       waited(1, 20_000, "g2"),
       waited(1, 40_000, "g2", true, "noResults"),
-      waited(2, 180_004, "g3", true, "notInVoice"),
+      waited(2, JOIN_WAIT_MS + 4, "g3", true, "notInVoice"),
       waited(1, 9_000, "g1", true, "askedAgain")
     );
 
@@ -279,7 +279,7 @@ describe("music asked for from outside voice, in the weekly report", () => {
 
   it("counts a member who joined and left before the song was found as joined, not as a wait that ran out", () => {
     // Both are refused "notInVoice"; only the length of the wait tells them apart.
-    const week = report(waited(1, 30_000, "g1", true, "notInVoice"), waited(1, 180_000, "g2", true, "notInVoice"));
+    const week = report(waited(1, 30_000, "g1", true, "notInVoice"), waited(1, JOIN_WAIT_MS, "g2", true, "notInVoice"));
 
     expect(week).toMatchObject({ joinedNotPlayed: 1, timedOut: 1, avgJoinS: 30 });
   });
@@ -289,7 +289,7 @@ describe("music asked for from outside voice, in the weekly report", () => {
   });
 
   it("has no joining time when nobody joined", () => {
-    expect(report(waited(1, 180_000, "g1", true, "notInVoice"))).toEqual({
+    expect(report(waited(1, JOIN_WAIT_MS, "g1", true, "notInVoice"))).toEqual({
       played: 0,
       joinedNotPlayed: 0,
       timedOut: 1,

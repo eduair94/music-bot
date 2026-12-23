@@ -147,7 +147,7 @@ describe.each([
     // Told what to do, in private; the player has not been asked for anything.
     expect(interaction.reply).toHaveBeenCalledTimes(1);
     expect(interaction.reply.mock.calls[0][0]).toMatchObject({ flags: MessageFlags.Ephemeral });
-    expect(interaction.reply.mock.calls[0][0].content).toContain("3 minutes");
+    expect(interaction.reply.mock.calls[0][0].content).toContain(`${JOIN_WAIT_MS / 60_000} minutes`);
     expect(play).not.toHaveBeenCalled();
 
     interaction.joinVoice();
@@ -161,6 +161,21 @@ describe.each([
     expect(replyOf(interaction)).toMatchObject({ content: null });
     expect(takeRefusal(interaction)).toBeUndefined();
     expect(takeWait(interaction)).toBe(40_000);
+  });
+
+  // 7 of 18 waits ran out at the 3 minutes it used to be; three of those servers had music 1 to 4 minutes later.
+  it("still plays for a member who takes minutes to join", async () => {
+    vi.useFakeTimers();
+    const interaction = slash({ song: "bohemian rhapsody", file: FILE, query: "bohemian rhapsody" }, false);
+
+    const running = run(interaction);
+    await vi.advanceTimersByTimeAsync(6 * 60_000);
+    expect(play).not.toHaveBeenCalled();
+    interaction.joinVoice();
+    await running;
+
+    expect(play).toHaveBeenCalledOnce();
+    expect(takeRefusal(interaction)).toBeUndefined();
   });
 
   it("gives up on a member who does not join in time, and notes the refusal", async () => {

@@ -135,7 +135,7 @@ function feedbackAnswers(rows) {
 }
 
 /** How long the bot waits for a member to join (JOIN_WAIT_MS in utils/playFlow.ts; a test keeps them equal). */
-const JOIN_WAIT_MS = 3 * 60_000;
+const JOIN_WAIT_MS = 10 * 60_000;
 
 /**
  * Music asked for from outside a voice channel waits for its member to join

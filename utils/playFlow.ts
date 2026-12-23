@@ -34,9 +34,10 @@ const V2 = MessageFlags.IsComponentsV2;
  * channel. The notice names it in minutes (`play.joinToPlay`), and the
  * translations are worded for this number (Arabic says "minutes" one way
  * for 3 to 10 and another above; most languages differ for 1): read them
- * again when it changes.
+ * again when it changes. Discord takes answers for 15 minutes, and finding
+ * the song needs some of them.
  */
-export const JOIN_WAIT_MS = 3 * 60_000;
+export const JOIN_WAIT_MS = 10 * 60_000;
 
 export interface PlayRequest {
   interaction: RepliableInteraction<"cached">;
