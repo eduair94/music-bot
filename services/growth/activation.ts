@@ -14,6 +14,7 @@ import { getRedis } from "../../shared/services/redis";
 import { addClip, sendWithClipFallback } from "../clipMedia";
 import { DatabaseService } from "../database";
 import { scheduleDelete } from "../expiringPosts";
+import { stationMenuRow } from "../stationMenu";
 import { GuildSettingsService } from "../guildSettings";
 import { TelemetryService } from "../telemetry";
 import { feedbackEvent } from "../telemetry/events";
@@ -74,7 +75,7 @@ export function buildActivationNudge(withClip = true): ContainerBuilder {
   ].join("\n");
   const container = new ContainerBuilder().setAccentColor(0xf8aa2a).addTextDisplayComponents((t) => t.setContent(text));
   if (withClip) addClip(container, "first-song");
-  return container.addActionRowComponents((row) =>
+  return container.addActionRowComponents(stationMenuRow("nudge")).addActionRowComponents((row) =>
       row.setComponents(
         new ButtonBuilder().setCustomId("setup:open").setEmoji("⚡").setLabel(i18n.__("welcome.setup")).setStyle(ButtonStyle.Success),
         new ButtonBuilder().setCustomId("help:open").setEmoji("📖").setLabel(i18n.__("welcome.commands")).setStyle(ButtonStyle.Primary),
@@ -95,7 +96,7 @@ export function buildReturnNudge(song: string | null, withClip = true): Containe
   ].join("\n");
   const container = new ContainerBuilder().setAccentColor(0xf8aa2a).addTextDisplayComponents((t) => t.setContent(text));
   if (withClip) addClip(container, "guess");
-  return container.addActionRowComponents((row) =>
+  return container.addActionRowComponents(stationMenuRow("return")).addActionRowComponents((row) =>
     row.setComponents(
       new ButtonBuilder().setCustomId("help:open").setEmoji("📖").setLabel(i18n.__("welcome.commands")).setStyle(ButtonStyle.Primary),
       new ButtonBuilder().setURL(SUPPORT_INVITE_URL).setEmoji("💬").setLabel(i18n.__("welcome.support")).setStyle(ButtonStyle.Link)

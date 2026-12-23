@@ -730,6 +730,8 @@
     "panelAi": "AI DJ радио",
     "panelStation": "Радио {station}",
     "panelSong": "Радио",
+    "menuPlaceholder": "Избери стил и музиката започва",
+    "menuHint": "Избери стил отдолу и музиката започва, или напиши {play} с име на песен или линк.",
     "station": {
       "pop": "Поп",
       "rock": "Рок",

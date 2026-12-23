@@ -26,7 +26,7 @@ describe("buildWelcome", () => {
   });
 
   it("keeps the Commands, dashboard and support buttons next to it", () => {
-    const [first] = rows(buildWelcome("Bypass"));
+    const first = rows(buildWelcome("Bypass")).find((r) => r.components.some((c) => c.custom_id === "setup:open"))!;
     const ids = first.components.map((c) => c.custom_id ?? c.url);
     expect(ids).toContain("setup:open");
     expect(ids).toContain("help:open");

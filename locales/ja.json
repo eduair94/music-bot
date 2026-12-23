@@ -730,6 +730,8 @@
     "panelAi": "AI DJラジオ",
     "panelStation": "{station} ラジオ",
     "panelSong": "ラジオ",
+    "menuPlaceholder": "ジャンルを選ぶと音楽が始まります",
+    "menuHint": "下からジャンルを選ぶと音楽が始まります。{play} に曲名かリンクを入力してもOKです。",
     "station": {
       "pop": "ポップ",
       "rock": "ロック",

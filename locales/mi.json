@@ -730,6 +730,8 @@
     "panelAi": "Reo irirangi AI DJ",
     "panelStation": "Reo irirangi {station}",
     "panelSong": "Reo irirangi",
+    "menuPlaceholder": "Kōwhiria he momo, ka tīmata te puoro",
+    "menuHint": "Kōwhiria he momo i raro nei, ka tīmata te puoro, patopato rānei i {play} me te ingoa waiata, te hononga rānei.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

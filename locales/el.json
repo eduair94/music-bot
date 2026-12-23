@@ -730,6 +730,8 @@
     "panelAi": "Ραδιόφωνο AI DJ",
     "panelStation": "Ραδιόφωνο {station}",
     "panelSong": "Ραδιόφωνο",
+    "menuPlaceholder": "Διάλεξε στυλ και η μουσική ξεκινά",
+    "menuHint": "Διάλεξε στυλ παρακάτω και η μουσική ξεκινά, ή γράψε {play} με όνομα τραγουδιού ή σύνδεσμο.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

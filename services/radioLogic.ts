@@ -70,7 +70,7 @@ export type StationId = keyof typeof RADIO_STATIONS;
 export const STATION_IDS = Object.keys(RADIO_STATIONS) as StationId[];
 
 export function isStationId(value: unknown): value is StationId {
-  return typeof value === "string" && value in RADIO_STATIONS;
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(RADIO_STATIONS, value);
 }
 
 /** Pure: a station's seeds in a random order (the first one is played). */

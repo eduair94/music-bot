@@ -731,6 +731,8 @@
     "panelAi": "Radio AI DJ",
     "panelStation": "Radio {station}",
     "panelSong": "Radio",
+    "menuPlaceholder": "Alege un stil și muzica pornește",
+    "menuHint": "Alege un stil mai jos și muzica pornește, sau scrie {play} cu numele unei melodii ori un link.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

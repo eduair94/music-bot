@@ -730,6 +730,8 @@
     "panelAi": "KI-DJ-Radio",
     "panelStation": "{station}-Radio",
     "panelSong": "Radio",
+    "menuPlaceholder": "Wähle einen Stil und die Musik startet",
+    "menuHint": "Wähle unten einen Stil und die Musik startet, oder gib {play} mit einem Songnamen oder Link ein.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

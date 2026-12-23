@@ -730,6 +730,8 @@
     "panelAi": "AI DJ-radio",
     "panelStation": "{station}-radio",
     "panelSong": "Radio",
+    "menuPlaceholder": "Kies een stijl en de muziek begint",
+    "menuHint": "Kies hieronder een stijl en de muziek begint, of typ {play} met de naam van een nummer of een link.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

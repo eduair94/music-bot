@@ -730,6 +730,8 @@
     "panelAi": "AI DJ 電台",
     "panelStation": "{station} 電台",
     "panelSong": "電台",
+    "menuPlaceholder": "選擇一種曲風，音樂馬上開始",
+    "menuHint": "在下方選擇一種曲風，音樂馬上開始；也可以輸入 {play} 加歌名或連結。",
     "station": {
       "pop": "流行",
       "rock": "搖滾",

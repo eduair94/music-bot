@@ -13,6 +13,7 @@ import { addClip, sendWithClipFallback } from "./clipMedia";
 import { botSiteLink } from "../shared/growth";
 import { botInviteUrl, SITE_URL, SUPPORT_INVITE_URL } from "../shared/links";
 import { mention } from "../structs/commandRegistry";
+import { stationMenuRow } from "./stationMenu";
 import { localeForGuild } from "../utils/guildLocale";
 import { currentLocale, i18n, runWithLocale } from "../utils/i18n";
 
@@ -89,6 +90,8 @@ export function buildWelcome(botName: string, options: WelcomeOptions = {}, with
   // What /play looks like, right under the line that tells them to use it.
   if (withClip) addClip(container, "first-song");
   container
+    // No song in mind: a style starts the music in one tap.
+    .addActionRowComponents(stationMenuRow("welcome"))
     .addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small))
     .addTextDisplayComponents((t) => t.setContent(tips.join("\n")))
     .addActionRowComponents((row) =>

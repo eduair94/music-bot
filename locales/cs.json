@@ -730,6 +730,8 @@
     "panelAi": "Rádio AI DJ",
     "panelStation": "Rádio {station}",
     "panelSong": "Rádio",
+    "menuPlaceholder": "Vyber styl a hudba začne hrát",
+    "menuHint": "Vyber níže styl a hudba začne hrát, nebo napiš {play} s názvem skladby či odkazem.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

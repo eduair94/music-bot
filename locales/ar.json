@@ -730,6 +730,8 @@
     "panelAi": "راديو AI DJ",
     "panelStation": "راديو {station}",
     "panelSong": "راديو",
+    "menuPlaceholder": "اختر نمطًا وستبدأ الموسيقى",
+    "menuHint": "اختر نمطًا من القائمة أدناه لتبدأ الموسيقى، أو اكتب {play} مع اسم أغنية أو رابط.",
     "station": {
       "pop": "بوب",
       "rock": "روك",

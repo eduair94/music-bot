@@ -730,6 +730,8 @@
     "panelAi": "Radio AI DJ",
     "panelStation": "Radio {station}",
     "panelSong": "Radio",
+    "menuPlaceholder": "Chọn một phong cách là nhạc bắt đầu",
+    "menuHint": "Chọn một phong cách bên dưới là nhạc bắt đầu, hoặc gõ {play} kèm tên bài hát hay liên kết.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

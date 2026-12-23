@@ -1,16 +1,61 @@
-import { ChatInputCommandInteraction, GuildMember, MessageFlags, PermissionsBitField, SlashCommandBuilder } from "discord.js";
+import { ChatInputCommandInteraction, GuildMember, MessageFlags, PermissionsBitField, RepliableInteraction, SlashCommandBuilder } from "discord.js";
 import { aiAccess, AI_RADIO_BATCH, consumeQuota, genBucket, refundQuota } from "../services/ai/aiAccess";
 import { ClaudeCallError } from "../services/ai/claudeCredits";
 import { generatePlaylist, MAX_PROMPT_LENGTH, songLine } from "../services/ai/playlistGenerator";
 import { ensureAutoplayNext } from "../services/autoplay";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { PlayerPanelService } from "../services/playerPanel";
-import { noteRefusal } from "../services/telemetry/events";
+import { TelemetryService } from "../services/telemetry";
+import { commandEvent, noteRefusal, takeRefusal, takeRefusalQuery, takeWait } from "../services/telemetry/events";
 import { isStationId, RADIO_STATIONS, RadioRequest, shuffledSeeds, startRadio, STATION_IDS } from "../services/radio";
+import { noteFeatureUse } from "../services/tips/featureUse";
+import { registerComponentHandler } from "../structs/componentRouter";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
 import { currentLocale, i18n } from "../utils/i18n";
 import { awaitVoiceJoin, runPlay } from "../utils/playFlow";
+import { serverRuleMessage } from "../utils/serverRules";
 import play from "./play";
+
+/** A pick in a station menu (services/stationMenu.ts): the same as `/radio station`, under the same server rules. */
+registerComponentHandler("radio", async (interaction, [action, place]) => {
+  if (action !== "station" || !interaction.isStringSelectMenu() || !interaction.inCachedGuild()) return;
+  const id = interaction.values[0];
+  if (!isStationId(id)) return interaction.reply({ content: i18n.__("router.expired"), flags: MessageFlags.Ephemeral });
+
+  const startedAt = Date.now();
+  const record = (error?: unknown) => {
+    const refused = takeRefusal(interaction);
+    if (error === undefined && !refused) void noteFeatureUse(interaction.guild, "radio");
+    TelemetryService.getInstance().record(
+      commandEvent({
+        guildId: interaction.guildId,
+        userId: interaction.user.id,
+        command: "radio",
+        subcommand: `menu:${place}`,
+        ok: error === undefined,
+        error,
+        durationMs: Date.now() - startedAt,
+        refused,
+        waitedMs: takeWait(interaction),
+        query: takeRefusalQuery(interaction)
+      })
+    );
+  };
+  try {
+    // Blacklist, allowed channels, disabled command; the play path checks the DJ rule and a running game.
+    const refused = await serverRuleMessage(interaction, "radio");
+    if (refused) {
+      noteRefusal(interaction, "serverRule");
+      await interaction.reply({ content: refused, flags: MessageFlags.Ephemeral });
+    } else {
+      await startStation(interaction, id);
+    }
+  } catch (error) {
+    record(error ?? "unknown");
+    throw error;
+  }
+  record();
+});
 
 /**
  * /radio — endless music that keeps going after the queue runs out.
@@ -59,12 +104,12 @@ export default {
   }
 };
 
-async function confirm(interaction: ChatInputCommandInteraction<"cached">, line: string) {
+async function confirm(interaction: RepliableInteraction<"cached">, line: string) {
   await interaction.followUp({ content: line, allowedMentions: { parse: [] } }).catch(() => undefined);
 }
 
 async function begin(
-  interaction: ChatInputCommandInteraction<"cached">,
+  interaction: RepliableInteraction<"cached">,
   query: string,
   request: RadioRequest,
   outcome?: { handedOff: boolean }
@@ -82,7 +127,7 @@ async function startSongRadio(interaction: ChatInputCommandInteraction<"cached">
   if (result) await confirm(interaction, `📻 ${i18n.__mf("radio.started", { title: result.track.title })}`);
 }
 
-async function startStation(interaction: ChatInputCommandInteraction<"cached">, id: (typeof STATION_IDS)[number]) {
+async function startStation(interaction: RepliableInteraction<"cached">, id: (typeof STATION_IDS)[number]) {
   const [first, ...more] = shuffledSeeds(id);
   const name = i18n.__(`radio.station.${id}`);
   const result = await begin(interaction, first, { kind: "station", label: id, anchorQueries: more, startedBy: interaction.user.id });

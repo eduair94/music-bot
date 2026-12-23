@@ -730,6 +730,8 @@
     "panelAi": "AI DJ 라디오",
     "panelStation": "{station} 라디오",
     "panelSong": "라디오",
+    "menuPlaceholder": "스타일을 고르면 음악이 시작돼요",
+    "menuHint": "아래에서 스타일을 고르면 음악이 시작돼요. {play}에 곡 이름이나 링크를 입력해도 돼요.",
     "station": {
       "pop": "팝",
       "rock": "록",

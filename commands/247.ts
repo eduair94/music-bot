@@ -9,6 +9,7 @@ import {
 } from "discord.js";
 import { GuildSettingsService } from "../services/guildSettings";
 import { PlayerPanelService } from "../services/playerPanel";
+import { joinedReply } from "../services/stationMenu";
 import { Stay247Service } from "../services/stay247";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { i18n } from "../utils/i18n";
@@ -77,7 +78,7 @@ export default {
     if (queue && !queue.deleted) PlayerPanelService.getInstance().refresh(queue, true);
     const lines = [`🌙 ${i18n.__mf("stay247.enabledHere", { channel: `<#${voice.id}>` })}`];
     if (access !== true) lines.push(`-# 🎁 ${i18n.__mf("stay247.trialOn", { time: `<t:${Math.floor(+access / 1000)}:R>` })}`);
-    return interaction.editReply({ content: lines.join("\n") });
+    return interaction.editReply(joinedReply(lines.join("\n"), queue, "247"));
   }
 };
 

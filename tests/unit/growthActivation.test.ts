@@ -52,9 +52,9 @@ describe("buildActivationNudge", () => {
     expect(text).not.toContain("{play}");
   });
 
-  it("offers Quick setup, the command list and the support server", () => {
-    expect(buttons.map((b: any) => b.custom_id ?? "link")).toEqual(["setup:open", "help:open", "link"]);
-    expect(buttons[2].url).toMatch(/^https:\/\/discord\.gg\//);
+  it("offers a genre station in one pick, Quick setup, the command list and the support server", () => {
+    expect(buttons.map((b: any) => b.custom_id ?? "link")).toEqual(["radio:station:nudge", "setup:open", "help:open", "link"]);
+    expect(buttons[3].url).toMatch(/^https:\/\/discord\.gg\//);
   });
 });
 

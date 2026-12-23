@@ -730,6 +730,8 @@
     "panelAi": "AI DJ radyosu",
     "panelStation": "{station} radyosu",
     "panelSong": "Radyo",
+    "menuPlaceholder": "Bir tarz seç, müzik başlasın",
+    "menuHint": "Aşağıdan bir tarz seç, müzik başlasın; ya da {play} yazıp şarkı adı veya bağlantı ekle.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

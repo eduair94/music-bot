@@ -101,7 +101,7 @@ describe("buildReturnNudge", () => {
   it("shows the guess game clip when it may, and offers the command list and support", () => {
     const withClip = JSON.stringify(buildReturnNudge("a", true).toJSON());
     expect(withClip).toContain(clipUrl("guess"));
-    expect(card("a").buttons.map((b: any) => b.custom_id ?? "link")).toEqual(["help:open", "link"]);
+    expect(card("a").buttons.map((b: any) => b.custom_id ?? "link")).toEqual(["radio:station:return", "help:open", "link"]);
   });
 });
 

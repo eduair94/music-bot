@@ -1,6 +1,7 @@
 import { ChatInputCommandInteraction, GuildMember, SlashCommandBuilder, TextChannel } from "discord.js";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { servedByOtherInstance } from "../services/fleet/dispatcher";
+import { joinedReply } from "../services/stationMenu";
 import { i18n } from "../utils/i18n";
 
 export default {
@@ -48,9 +49,9 @@ export default {
         await queue.connect(voiceChannel);
       }
       
-      return interaction.editReply({ 
-        content: i18n.__mf("join.result", { channel: voiceChannel.name })
-      }).catch(console.error);
+      return interaction
+        .editReply(joinedReply(i18n.__mf("join.result", { channel: voiceChannel.name }), queue, "join"))
+        .catch(console.error);
     } catch (error) {
       console.error("[join] Error:", error);
       return interaction.editReply({ 

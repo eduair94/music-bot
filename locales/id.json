@@ -730,6 +730,8 @@
     "panelAi": "Radio AI DJ",
     "panelStation": "Radio {station}",
     "panelSong": "Radio",
+    "menuPlaceholder": "Pilih gaya dan musik langsung mulai",
+    "menuHint": "Pilih gaya di bawah dan musik langsung mulai, atau ketik {play} dengan nama lagu atau tautan.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",

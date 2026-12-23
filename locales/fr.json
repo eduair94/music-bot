@@ -732,6 +732,8 @@
     "panelAi": "Radio DJ IA",
     "panelStation": "Radio {station}",
     "panelSong": "Radio",
+    "menuPlaceholder": "Choisis un style et la musique démarre",
+    "menuHint": "Choisis un style ci-dessous et la musique démarre, ou tape {play} avec un titre ou un lien.",
     "station": {
       "pop": "Pop",
       "rock": "Rock",
