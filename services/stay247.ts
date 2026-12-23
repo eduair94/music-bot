@@ -1,5 +1,5 @@
 import { GuildQueue } from "discord-player";
-import { ChannelType, Client, Guild, TextChannel, VoiceBasedChannel } from "discord.js";
+import { Client, Guild, TextChannel, VoiceBasedChannel } from "discord.js";
 import { GuildSettings, IGuildSettings } from "../models/GuildSettings";
 import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
@@ -69,6 +69,11 @@ export class Stay247Service {
         bufferingTimeout: 3_000,
         connectionTimeout: 120_000
       });
+    } else if (text) {
+      // A session with no text channel (restored, or started from the dashboard) shows its player where /247 was used.
+      const metadata = (queue.metadata || {}) as QueueMetadata;
+      metadata.channel ??= text;
+      queue.metadata = metadata;
     }
     this.applyToQueue(queue, true);
     if (!queue.connection) await queue.connect(voice, { deaf: true });
@@ -142,7 +147,7 @@ export class Stay247Service {
       const voice = guild.channels.cache.get(stay.voiceChannelId);
       if (!voice || !voice.isVoiceBased()) continue;
       const textRaw = stay.textChannelId ? guild.channels.cache.get(stay.textChannelId) : null;
-      const text = textRaw && textRaw.type === ChannelType.GuildText ? (textRaw as TextChannel) : null;
+      const text = textRaw?.isTextBased() ? (textRaw as TextChannel) : null;
       try {
         await this.connect(guild, voice, text);
         restored++;

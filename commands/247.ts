@@ -1,5 +1,4 @@
 import {
-  ChannelType,
   ChatInputCommandInteraction,
   GuildMember,
   MessageFlags,
@@ -71,7 +70,8 @@ export default {
     }
 
     const channel = interaction.channel;
-    const text = channel && channel.type === ChannelType.GuildText ? (channel as TextChannel) : null;
+    // A voice channel's own chat counts: the player goes there when /247 was used in it.
+    const text = channel && !channel.isThread() ? (channel as TextChannel) : null;
     await interaction.deferReply();
     await service.enable(interaction.guild, voice, text, interaction.user.id);
     const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);

@@ -1,6 +1,5 @@
 import { GuildQueue, Player, QueryType, QueueRepeatMode, SearchQueryType, Track } from "discord-player";
 import {
-    ChannelType,
     Client,
     Guild,
     GuildMember,
@@ -711,7 +710,7 @@ export class DashboardSyncService {
     const voice = params.voiceChannelId ? guild.channels.cache.get(params.voiceChannelId) : null;
     if (!voice || !voice.isVoiceBased()) return { ok: false, message: i18n.__("dashboardPlay.channelGone") };
     const textRaw = params.textChannelId ? guild.channels.cache.get(params.textChannelId) : null;
-    const text = textRaw && textRaw.type === ChannelType.GuildText ? (textRaw as TextChannel) : null;
+    const text = textRaw?.isTextBased() ? (textRaw as TextChannel) : null;
     await service.enable(guild, voice, text, member.id);
     const queue = this.playerService?.getQueue(guild.id);
     if (queue && !queue.deleted) PlayerPanelService.getInstance().refresh(queue, true);
@@ -897,7 +896,7 @@ export class DashboardSyncService {
     const me = guild.members.me;
     const usable = (id: string | null | undefined): TextChannel | null => {
       const channel = id ? guild.channels.cache.get(id) : null;
-      if (!channel || (channel.type !== ChannelType.GuildText && channel.type !== ChannelType.GuildAnnouncement)) return null;
+      if (!channel?.isTextBased() || channel.isThread()) return null;
       if (me && !channel.permissionsFor(me).has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages])) return null;
       return channel as TextChannel;
     };

@@ -3,7 +3,6 @@ import {
   ActionRowBuilder,
   ButtonBuilder,
   ButtonStyle,
-  ChannelType,
   ChatInputCommandInteraction,
   CommandInteraction,
   Guild,
@@ -413,7 +412,7 @@ export async function handStay247(
     params: {
       enabled,
       voiceChannelId: (interaction.member as GuildMember).voice.channelId ?? undefined,
-      textChannelId: channel && channel.type === ChannelType.GuildText ? channel.id : undefined,
+      textChannelId: channel && !channel.isThread() ? channel.id : undefined,
       locale: currentLocale()
     },
     user: { id: interaction.user.id, username: interaction.user.username }

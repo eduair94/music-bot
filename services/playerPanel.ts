@@ -9,6 +9,7 @@ import {
   Message,
   MessageFlags,
   PermissionFlagsBits,
+  RESTJSONErrorCodes,
   SeparatorSpacingSize,
   TextBasedChannel
 } from "discord.js";
@@ -127,6 +128,11 @@ function postable(queue: GuildQueue, channel: TextBasedChannel | undefined): Tex
     if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages])) return null;
   }
   return channel;
+}
+
+/** Whether Discord refused an edit because the message is not there any more (a member or a clean-up bot deleted it). */
+function messageGone(error: unknown): boolean {
+  return (error as { code?: unknown } | null)?.code === RESTJSONErrorCodes.UnknownMessage;
 }
 
 function currentTrackOf(queue: GuildQueue): Track | null {
@@ -359,9 +365,15 @@ export class PlayerPanelService {
 
   // ------------------------------------------------------------ lifecycle
 
-  /** The session's text channel, when the bot may post there (the panel, party mode's ballots). */
+  /**
+   * The session's text channel, when the bot may post there (the panel, party
+   * mode's ballots). When that channel was deleted while the music plays, it
+   * is the chat of the voice channel: else the listeners lose the controls.
+   */
   public async channelFor(queue: GuildQueue): Promise<TextBasedChannel | null> {
-    return postable(queue, ((queue.metadata || {}) as QueueMetadata).channel as TextBasedChannel | undefined);
+    const channel = ((queue.metadata || {}) as QueueMetadata).channel;
+    const deleted = channel && queue.guild.channels?.cache.has(channel.id) === false && !channel.isThread?.();
+    return postable(queue, (deleted ? queue.channel ?? undefined : channel) as TextBasedChannel | undefined);
   }
 
   /** The server's pinned player channel (/settings player), when it is set and the bot may post there. */
@@ -409,10 +421,13 @@ export class PlayerPanelService {
 
       if (placement === "edit") {
         const message = await this.fetchPanel(queue);
-        if (message) {
-          await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS });
-          return;
-        }
+        // A deleted panel can still be in the cache: then the song gets a new one.
+        const edited = await message?.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch((error: unknown) => {
+          if (!messageGone(error)) throw error;
+          return null;
+        });
+        // The session may have ended meanwhile: no player for it then.
+        if (edited || queue.deleted) return;
       }
 
       if (existing) {
@@ -475,7 +490,11 @@ export class PlayerPanelService {
         if (queue.deleted) return;
         const message = await this.fetchPanel(queue);
         if (!message) return;
-        await message.edit({ components: [await this.render(queue)], flags: V2, allowedMentions: NO_MENTIONS });
+        await message.edit({ components: [await this.render(queue)], flags: V2, allowedMentions: NO_MENTIONS }).catch((error: unknown) => {
+          if (!messageGone(error)) throw error;
+          // Deleted by a member: leave it at that until the next song posts its own.
+          if (this.panels.get(guildId)?.messageId === message.id) this.panels.delete(guildId);
+        });
       });
     };
     if (immediate) return run();
