@@ -142,7 +142,7 @@ export async function startGiveaway(interaction: ChatInputCommandInteraction<"ca
 
 // ---------------------------------------------------------- enter, leave
 
-const REFUSAL_TEXT: Record<EntryRefusal, (g: IGiveaway, member: GuildMember) => string> = {
+const REFUSAL_TEXT: Record<EntryRefusal, (g: Pick<IGiveaway, "requiredRoleId" | "minAccountAgeDays">, member: GuildMember) => string> = {
   bot: () => `🤖 ${i18n.__("giveaways.enter.bot")}`,
   role: (g) => `🔒 ${i18n.__mf("giveaways.enter.needsRole", { role: `<@&${g.requiredRoleId}>` })}`,
   accountAge: (g, member) =>
