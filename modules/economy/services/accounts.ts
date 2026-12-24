@@ -160,7 +160,7 @@ export async function change(step: LedgerStep, extra: { push?: Record<string, un
   const { filter, update } = accountChange(step);
   if (extra.push) update.$push = extra.push;
   if (extra.unset?.length) update.$unset = Object.fromEntries(extra.unset.map((path) => [path, ""]));
-  const doc = await EconomyAccount.findOneAndUpdate(filter, update, { new: true }).lean<Account>().exec();
+  const doc = await EconomyAccount.findOneAndUpdate(filter, update, { returnDocument: "after" }).lean<Account>().exec();
   return doc ? normalize(doc) : null;
 }
 

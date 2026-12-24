@@ -177,12 +177,12 @@ export async function publishPlayback(queue: GuildQueue, persist = true): Promis
     // insert; the loser hits E11000 and just updates the winner's document.
     const filter = { guildId, instance: INSTANCE };
     try {
-      await PlaybackState.findOneAndUpdate(filter, legacy, { upsert: true, new: true });
+      await PlaybackState.findOneAndUpdate(filter, legacy, { upsert: true, returnDocument: "after" });
     } catch (error: any) {
       if (error?.code !== 11000) {
         console.error("[PlaybackState] ❌ Mongo write failed:", error?.message ?? error);
       } else {
-        await PlaybackState.findOneAndUpdate(filter, legacy, { new: true }).catch(() => undefined);
+        await PlaybackState.findOneAndUpdate(filter, legacy, { returnDocument: "after" }).catch(() => undefined);
       }
     }
   }

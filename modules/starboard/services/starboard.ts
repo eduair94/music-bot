@@ -243,7 +243,7 @@ export async function setupCommand(interaction: ChatInputCommandInteraction<"cac
   const config = await StarboardConfig.findOneAndUpdate(
     { guildId: interaction.guildId },
     { $set: { enabled: true, channelId: channel.id, ...set }, $setOnInsert: onInsert },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   ).lean<IStarboardConfig>();
   forgetConfig(interaction.guildId);
   const shown = displayEmoji(config!.emoji);

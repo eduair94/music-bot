@@ -57,7 +57,7 @@ export async function postResult(client: Client, matchId: string, now = new Date
     const claimed = await ActivityGame.findOneAndUpdate(
       { matchId, "post.state": "pending", finishedAt: { $gte: new Date(now.getTime() - RESULT_POST_WINDOW_MS) } },
       { $set: { "post.state": "posting", "post.at": now } },
-      { new: true }
+      { returnDocument: "after" }
     ).lean<GameResult>();
     if (!claimed) return;
 

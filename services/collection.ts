@@ -166,7 +166,7 @@ export class CollectionService {
     return await Collection.findOneAndUpdate(
       { userId, name: oldName },
       { name: newName },
-      { new: true }
+      { returnDocument: "after" }
     );
   }
 
@@ -258,7 +258,7 @@ export class CollectionService {
     const collection = await Collection.findOneAndUpdate(
       { userId, name },
       { shareCode, isPublic: true },
-      { new: true }
+      { returnDocument: "after" }
     );
     return collection ? shareCode : null;
   }
@@ -273,7 +273,7 @@ export class CollectionService {
     return await Collection.findOneAndUpdate(
       { userId, name },
       { $unset: { shareCode: 1 }, isPublic: false },
-      { new: true }
+      { returnDocument: "after" }
     );
   }
 

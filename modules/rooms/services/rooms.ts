@@ -339,7 +339,7 @@ export async function saveSetup(guild: Guild, options: SetupOptions): Promise<Co
 
 /** Turn "Join to create" off; rooms open now stay until they empty. */
 export async function disableSetup(guildId: string): Promise<string> {
-  const updated = await RoomConfig.findOneAndUpdate({ guildId }, { $set: { enabled: false } }, { new: true }).lean();
+  const updated = await RoomConfig.findOneAndUpdate({ guildId }, { $set: { enabled: false } }, { returnDocument: "after" }).lean();
   configs.set(guildId, updated ?? null);
   return updated ? `🔇 ${i18n.__("rooms.disabled")}` : `ℹ️ ${i18n.__mf("rooms.notSetUp", { command: mention("room", "setup") })}`;
 }

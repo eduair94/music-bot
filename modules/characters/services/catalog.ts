@@ -104,7 +104,7 @@ export async function createCustomCharacter(guildId: string, value: CleanCharact
 export async function updateCustomCharacter(guildId: string, key: string, value: CleanCharacter): Promise<SaveResult> {
   if (value.key !== key && BUILTIN_PERSONAS.some((p) => p.name.toLowerCase() === value.name.toLowerCase())) return { ok: false, reason: "taken" };
   try {
-    const doc = await CustomCharacter.findOneAndUpdate({ guildId, key }, { $set: { ...value } }, { new: true }).lean<ICustomCharacter>().exec();
+    const doc = await CustomCharacter.findOneAndUpdate({ guildId, key }, { $set: { ...value } }, { returnDocument: "after" }).lean<ICustomCharacter>().exec();
     if (!doc) return { ok: false, reason: "missing" };
     if (value.key !== key) await CharacterMemory.updateMany({ guildId, characterKey: key }, { $set: { characterKey: value.key } }).exec();
     customCache.delete(guildId);

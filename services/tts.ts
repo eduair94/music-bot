@@ -144,7 +144,7 @@ class TTSService {
       const result = await TTSConfig.findOneAndUpdate(
         filter,
         { $set: update },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: "after" }
       );
       
       console.log(`[TTS] ✅ Config saved for user ${userId}${guildId ? ` in guild ${guildId}` : ' (global)'}`);

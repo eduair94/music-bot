@@ -107,7 +107,7 @@ export function createMongoReleaseStore(): ReleaseStore {
       const doc = await TrackedArtistModel.findOneAndUpdate(
         { artistId: artist.id },
         { $setOnInsert: fresh },
-        { upsert: true, new: true }
+        { upsert: true, returnDocument: "after" }
       ).lean();
       return toTracked(doc);
     },
@@ -128,7 +128,7 @@ export function createMongoReleaseStore(): ReleaseStore {
         const doc = await TrackedArtistModel.findOneAndUpdate(
           { nextCheckAt: { $lte: now } },
           { $set: { nextCheckAt: new Date(now.getTime() + LEASE_MS) } },
-          { sort: { nextCheckAt: 1 }, new: true }
+          { sort: { nextCheckAt: 1 }, returnDocument: "after" }
         ).lean();
         if (!doc) break;
         out.push(toTracked(doc));
@@ -225,7 +225,7 @@ export function createMongoReleaseStore(): ReleaseStore {
       const doc = await ReleasePrefsModel.findOneAndUpdate(
         { userId },
         { $set: patch, $setOnInsert: { userId } },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
+        { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
       ).lean();
       return { ...defaultPrefs(userId), ...strip<PrefsRecord>(doc) };
     },
@@ -239,7 +239,7 @@ export function createMongoReleaseStore(): ReleaseStore {
       const doc = await ReleaseFeedModel.findOneAndUpdate(
         { guildId },
         { $set: patch, $setOnInsert: { guildId } },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
+        { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
       ).lean();
       return { ...defaultFeed(guildId), ...strip<FeedRecord>(doc) };
     },

@@ -165,7 +165,7 @@ export async function setupCommand(interaction: ChatInputCommandInteraction<"cac
         ...(maxOpen ? { maxOpen } : {})
       }
     },
-    { upsert: true, new: true, setDefaultsOnInsert: true }
+    { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
   ).lean();
   if (!config) return;
 
@@ -339,7 +339,7 @@ export async function openTicket(interaction: Cached, reasonLabel: string | null
     return interaction.editReply({ content: `📬 ${i18n.__mf("tickets.alreadyOpen", { channel: `<#${open[0].channelId}>`, count: config.maxOpen })}` });
   }
 
-  const counted = await TicketConfig.findOneAndUpdate({ guildId: guild.id }, { $inc: { counter: 1 } }, { new: true }).lean();
+  const counted = await TicketConfig.findOneAndUpdate({ guildId: guild.id }, { $inc: { counter: 1 } }, { returnDocument: "after" }).lean();
   const number = counted?.counter ?? 1;
   let channel: TextChannel | ThreadChannel;
   try {

@@ -24,7 +24,7 @@ export function createMongoJobQueue(): JobQueue {
     async claimPending(limit) {
       const out: ReleaseJob[] = [];
       for (let i = 0; i < limit; i++) {
-        const doc = await ReleaseJobModel.findOneAndUpdate({ status: "pending" }, { $set: { status: "processing" } }, { sort: { createdAt: 1 }, new: true }).lean<any>();
+        const doc = await ReleaseJobModel.findOneAndUpdate({ status: "pending" }, { $set: { status: "processing" } }, { sort: { createdAt: 1 }, returnDocument: "after" }).lean<any>();
         if (!doc) break;
         out.push({ id: String(doc._id), kind: doc.kind, guildId: doc.guildId ?? null, userId: doc.userId });
       }
