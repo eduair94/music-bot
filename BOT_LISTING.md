@@ -170,6 +170,15 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | DEL, radarcord API, discordforge, SaaSHub, botlist.me API, justdiscord, thediscordlist | 200, 200, 200, 200, 200, 404, 404 | — | No new lists (0 joins from lists in 6 weeks) |
 
 
+### Check of 2026-12-24
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| thediscordlist.com | Live; 1.2K impressions, 22 "add" clicks on its dashboard | Five captures of the live bot (`assets/directory`), tags `#radio` and `#247` added, short address https://thediscordlist.com/bypass, 104 servers. Saved and seen on the public page; its moderators check new screenshots | Banner and "features" tiles (free); stats API token (owner) |
+| Discord App Directory | 95 servers (79 on 12-23), 4.0.0 text | — | — |
+| discordbotlist.com | Page 200, still the November text | — | Owner: same as 12-22 (captcha on save) |
+| DEL, SaaSHub, discordforge, radarcord, justdiscord | 200 (`approved: false`), 200, 200, 200, 404 | — | — |
+
 ### Check of 2026-12-23
 
 | Site | Seen | Done | Next |
