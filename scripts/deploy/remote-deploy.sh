@@ -104,7 +104,17 @@ df -h / | tail -1 | awk '{ print "[deploy] disk / " $5 " used, " $4 " free" }'
 
 # Build first: if it fails, the old containers keep serving.
 export COMPOSE_BAKE=false
-docker compose --profile fleet build "${SERVICES[@]}"
+# One service at a time: the box has 10 GB of RAM and no swap, and on 2026-12-24
+# it stopped answering while the bot and dashboard images were built together
+# (`tsc` and `next build` at once). The four bots share their layers, so after the
+# first one the others come from the cache.
+MIN_BUILD_MB="${MIN_BUILD_MB:-3000}"
+for service in "${SERVICES[@]}"; do
+  available="$(awk '/^MemAvailable:/ { print int($2 / 1024) }' /proc/meminfo)"
+  [[ "$available" -ge "$MIN_BUILD_MB" ]] || fail "only ${available} MB of memory available, $MIN_BUILD_MB needed to build $service; nothing was recreated"
+  log "building $service (${available} MB of memory available)"
+  docker compose --profile fleet build "$service"
+done
 
 # Recreating a bot cuts the music it is playing. The session comes back, but on
 # 2026-12-15 an 83-member server lost its voice channel 10 s after the resume
