@@ -85,6 +85,13 @@ function fakeQueue(metadata: Record<string, unknown> = {}, { state = "playing", 
   return queue;
 }
 
+/** The song starts, plays for `ms` of the (faked) clock and the player reports it finished. */
+function playThrough(queue: any, track: any, ms: number = track.durationMS): void {
+  events.emit("playerStart", queue, track);
+  vi.advanceTimersByTime(ms);
+  events.emit("playerFinish", queue, track);
+}
+
 const recorded = () => record.mock.calls.map(([event]) => event as any);
 
 describe("a song coming back after a restart", () => {
@@ -92,7 +99,9 @@ describe("a song coming back after a restart", () => {
     record.mockClear();
     songPlayed.mockClear();
     playtime.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
   });
+  afterEach(() => vi.useRealTimers());
 
   it("is a resume, not another play", () => {
     const track = song();
@@ -118,8 +127,7 @@ describe("a song coming back after a restart", () => {
     const track = song();
     const queue = fakeQueue({ resumed: { track, fromMs: 97_000 } });
 
-    events.emit("playerStart", queue, track);
-    events.emit("playerFinish", queue, track);
+    playThrough(queue, track, 143_000);
 
     expect(playtime).toHaveBeenCalledWith("g1", 143);
     expect(queue.metadata.resumed).toBeUndefined();
@@ -135,8 +143,7 @@ describe("a song coming back after a restart", () => {
     const track = song();
     const queue = fakeQueue({ resumed: { track, fromMs: 97_000 } });
 
-    events.emit("playerStart", queue, track);
-    events.emit("playerFinish", queue, track);
+    playThrough(queue, track, 143_000);
 
     expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
       ["resume", undefined],
@@ -146,8 +153,7 @@ describe("a song coming back after a restart", () => {
     // Any other "finish" stands for the whole song.
     record.mockClear();
     const other = song();
-    events.emit("playerStart", queue, other);
-    events.emit("playerFinish", queue, other);
+    playThrough(queue, other);
     expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
       ["start", undefined],
       ["finish", undefined]
@@ -159,8 +165,7 @@ describe("a song coming back after a restart", () => {
     const other = song();
     const queue = fakeQueue({ resumed: { track: other, fromMs: 97_000, paused: true } });
 
-    events.emit("playerStart", queue, track);
-    events.emit("playerFinish", queue, track);
+    playThrough(queue, track);
 
     expect(recorded().map((e) => e.event)).toEqual(["start", "finish"]);
     expect(songPlayed).toHaveBeenCalledWith("g1");
@@ -335,6 +340,7 @@ describe("a song another one is played over", () => {
     events.emit("playerStart", queue, before);
     record.mockClear();
     playtime.mockClear();
+    vi.advanceTimersByTime(240_000);
 
     events.emit("playerFinish", queue, before);
 
@@ -479,8 +485,7 @@ describe("skipping a song", () => {
     record.mockClear();
     playtime.mockClear();
 
-    events.emit("playerStart", queue, track);
-    events.emit("playerFinish", queue, track);
+    playThrough(queue, track);
 
     expect(recorded().map((e) => e.event)).toEqual(["start", "finish"]);
     expect(playtime.mock.calls).toEqual([["g1", 240]]);
@@ -493,8 +498,7 @@ describe("skipping a song", () => {
     events.emit("playerSkip", queue, track, "MANUAL", "");
     record.mockClear();
 
-    events.emit("playerStart", queue, track);
-    events.emit("playerFinish", queue, track);
+    playThrough(queue, track);
 
     expect(recorded().map((e) => e.event)).toEqual(["start", "finish"]);
   });
@@ -512,8 +516,7 @@ describe("skipping a song", () => {
     expect(playtime).not.toHaveBeenCalled();
 
     // Queued again later, it loads and plays through: a finished song like any other.
-    events.emit("playerStart", queue, failed);
-    events.emit("playerFinish", queue, failed);
+    playThrough(queue, failed);
     expect(playtime.mock.calls).toEqual([["g1", 240]]);
   });
 
@@ -911,8 +914,7 @@ describe("a song whose stream failed", () => {
     events.emit("playerError", queue, failure(), track);
     record.mockClear();
 
-    events.emit("playerStart", queue, track);
-    events.emit("playerFinish", queue, track);
+    playThrough(queue, track);
 
     expect(tracks().map(([event]) => event)).toEqual(["start", "finish"]);
     expect(playtime.mock.calls).toEqual([["g1", 240]]);
@@ -1121,5 +1123,71 @@ describe("a voice connection that never gets ready", () => {
     await settle();
 
     expect(queue.delete).not.toHaveBeenCalled();
+  });
+});
+
+// FFmpeg crashing on a song's address, or finding no audio in it, reaches the
+// player as a stream that ends at once: it reports the song finished.
+describe("a song that ends without a sound", () => {
+  let told: ReturnType<typeof vi.spyOn>;
+
+  beforeEach(() => {
+    record.mockClear();
+    playtime.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
+    told = vi.spyOn(service, "notifyTrackFailed").mockResolvedValue(undefined);
+  });
+  afterEach(() => {
+    told.mockRestore();
+    vi.useRealTimers();
+  });
+
+  it("is a failure in the records, not a song listened to, and the channel is told", () => {
+    const queue = fakeQueue();
+    const track = song();
+
+    playThrough(queue, track, 400);
+
+    expect(recorded().map((e) => [e.event, e.playedMs])).toEqual([
+      ["start", undefined],
+      ["error", 400]
+    ]);
+    expect(recorded()[1].error ?? recorded()[1].reason ?? recorded()[1].message).toMatch(/no sound/);
+    expect(playtime).not.toHaveBeenCalled();
+    expect(told).toHaveBeenCalledWith(queue, track);
+  });
+
+  it("is told once for a whole list of them, and again for one much later", () => {
+    const queue = fakeQueue();
+
+    for (let i = 0; i < 40; i++) playThrough(queue, song(), 300);
+    expect(told).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(60_000);
+    playThrough(queue, song(), 300);
+    expect(told).toHaveBeenCalledTimes(2);
+  });
+
+  it("does not take a short sound, or the last seconds after a restart, for a failure", () => {
+    const jingle = { ...song(), durationMS: 900 };
+    playThrough(fakeQueue(), jingle);
+
+    const track = song();
+    playThrough(fakeQueue({ resumed: { track, fromMs: 239_500 } }), track, 500);
+
+    expect(recorded().map((e) => e.event)).toEqual(["start", "finish", "resume", "finish"]);
+    expect(told).not.toHaveBeenCalled();
+  });
+
+  it("does not take a song someone skipped at once for a failure", () => {
+    const queue = fakeQueue();
+    const track = song();
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(300);
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    events.emit("playerFinish", queue, track);
+
+    expect(recorded().map((e) => e.event)).toEqual(["start", "skip"]);
+    expect(told).not.toHaveBeenCalled();
   });
 });

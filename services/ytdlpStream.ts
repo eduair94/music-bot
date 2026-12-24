@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync } from "fs";
 import { tmpdir } from "os";
 import { join, resolve } from "path";
 import { PassThrough, Readable } from "stream";
+import { isSoundCloudUrl } from "./soundcloud";
 import { YTDLP_NETWORK_ARGS } from "./ytdlpJson";
 
 /**
@@ -32,7 +33,7 @@ export interface YtDlpStreamOptions {
   cookies: boolean;
   /** youtube player_client list for the first attempt; empty = yt-dlp defaults only. */
   playerClient?: string;
-  /** yt-dlp's format selector (default: YOUTUBE_AUDIO_FORMAT). */
+  /** yt-dlp's format selector for `source` (default: YOUTUBE_AUDIO_FORMAT, which its `alternate` always gets). */
   format?: string;
   /** Memory between yt-dlp and FFmpeg (see YTDLP_BUFFER_BYTES in discordPlayer). */
   highWaterMark: number;
@@ -88,10 +89,14 @@ export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: st
   ];
 }
 
-/** Arg lists to try in order: the fast client set first (when set), then yt-dlp's defaults. */
+/**
+ * Arg lists to try in order: the fast client set first (when set), then
+ * yt-dlp's defaults. The client set only means something to YouTube: a
+ * SoundCloud song has one way, and a second run would fail the same way.
+ */
 export function ytdlpAttempts(url: string, cookies: boolean, playerClient?: string, format?: string): string[][] {
   const plain = ytdlpStreamArgs(url, cookies, undefined, format);
-  return playerClient ? [ytdlpStreamArgs(url, cookies, playerClient, format), plain] : [plain];
+  return playerClient && !isSoundCloudUrl(url) ? [ytdlpStreamArgs(url, cookies, playerClient, format), plain] : [plain];
 }
 
 /** One way to get a song's audio. */
@@ -118,12 +123,13 @@ export function planAttempts(source: string, opts: Pick<YtDlpStreamOptions, "coo
 
 /**
  * A failure no other local run can fix: YouTube refuses the video itself
- * (age gate, removed, private, blocked by its owner). The remaining local
+ * (age gate, removed, private, blocked by its owner), or SoundCloud only has
+ * the song copy-protected. The remaining local
  * yt-dlp runs are skipped; the data API (signed-in accounts) and another
  * upload still get their turn.
  */
 export function isVideoUnplayable(message: string): boolean {
-  return /confirm your age|age[- ]restricted|AGE_RESTRICTED|inappropriate for some users|private video|video unavailable|has been removed|no longer available|account associated with this video has been terminated|copyright claim|members-only|join this channel/i.test(
+  return /confirm your age|age[- ]restricted|AGE_RESTRICTED|inappropriate for some users|private video|video unavailable|has been removed|no longer available|account associated with this video has been terminated|copyright claim|members-only|join this channel|DRM protected/i.test(
     message
   );
 }
@@ -374,8 +380,9 @@ export function openYtDlpStream(
           return;
         }
         console.log(`[DiscordPlayer] 🔁 Playing another upload of: ${label} → ${url}`);
-        // The other upload gets every way of fetching it, but no further search.
-        attempts = [...attempts.slice(0, index + 1), ...planAttempts(url, { ...opts, alternate: undefined })];
+        // The other upload (a YouTube video, whatever the first source was) gets
+        // every way of fetching it, but no further search.
+        attempts = [...attempts.slice(0, index + 1), ...planAttempts(url, { ...opts, format: undefined, alternate: undefined })];
         run(index + 1);
       },
       (err: Error) => next(index, err)

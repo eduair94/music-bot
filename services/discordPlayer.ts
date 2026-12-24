@@ -1,4 +1,4 @@
-import { AttachmentExtractor, SoundCloudExtractor, SpotifyExtractor } from "@discord-player/extractor";
+import { AttachmentExtractor, SpotifyExtractor } from "@discord-player/extractor";
 import { ytdlpJson } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
 import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcastQuery, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
@@ -31,6 +31,7 @@ import { StationExtractor } from "./stations/extractor";
 import { PodcastExtractor } from "./podcasts/extractor";
 import { SiteExtractor } from "./sites/extractor";
 import { classifySiteUrl, SITE_LABELS } from "./sites/sites";
+import { isSoundCloudUrl, PipedSoundCloudExtractor, plainSoundCloudLink, SOUNDCLOUD_AUDIO_FORMAT, soundCloudSong } from "./soundcloud";
 import { WebAudioExtractor } from "./webAudio/extractor";
 import { replayStationsLive } from "./stations/liveReplay";
 import { errorEvent, guildEvent, playedMs, trackEvent } from "./telemetry/events";
@@ -74,6 +75,11 @@ class LocalFileExtractor extends AttachmentExtractor {
  */
 function searchEngineFor(query: string, fallback: SearchQueryType): SearchQueryType {
   return (sourceSearchEngine(query) as SearchQueryType | null) ?? (isHttpUrl(query) ? QueryType.AUTO : fallback);
+}
+
+/** A pasted link without its share parameters, in the form its extractor reads; other text unchanged. */
+function plainLink(query: string): Promise<string> {
+  return plainSoundCloudLink(normalizeYouTubeQuery(query));
 }
 
 /** One entry of a yt-dlp --flat-playlist listing. */
@@ -173,6 +179,22 @@ function playedSoFar(open: OpenTrack): number {
   const now = Date.now();
   const paused = (open.pausedMs ?? 0) + (open.pausedAt ? now - open.pausedAt : 0);
   return playedMs(open.startedAt + paused, new Date(now), open.track.durationMS);
+}
+
+/** A song over sooner than this gave no sound… */
+const SILENT_END_MS = 1000;
+/** …unless there was hardly more of it to play (a jingle, the last seconds after a restart). */
+const SILENT_MIN_SONG_MS = 10_000;
+/** One notice per session in this long: a list of songs without sound runs through several a second. */
+const SILENT_NOTICE_EVERY_MS = 30_000;
+
+/**
+ * Whether a song the player reports as finished never sounded: its audio
+ * ended as it started, with `expectedMs` of it to play. FFmpeg crashing or
+ * finding no audio looks like that to the player, which reports no error.
+ */
+export function endedInSilence(listenedMs: number, expectedMs: number): boolean {
+  return listenedMs < SILENT_END_MS && expectedMs > SILENT_MIN_SONG_MS;
 }
 
 /** Whether `track` starting now is the song a restart cut coming back (see QueueMetadata.resumed). */
@@ -440,6 +462,8 @@ export class DiscordPlayerService {
   private initialized = false;
   /** The stream failure last reported for a queue (see the "error" listener). */
   private readonly reportedFailures = new WeakMap<GuildQueue, string>();
+  /** When a queue was last told of a song without sound (see noteSilentSong). */
+  private readonly silentNotices = new WeakMap<GuildQueue, number>();
   /** Who hears of every song's start and end (see onTrackEvent). */
   private readonly trackListeners = new Set<TrackLifecycleListener>();
 
@@ -501,11 +525,15 @@ export class DiscordPlayerService {
       return openYtDlpStream(DiscordPlayerService.needsMatch(track) ? () => this.matchTrack(track) : track.url, {
         cookies: hasCookies,
         playerClient,
+        format: isSoundCloudUrl(track.url) ? SOUNDCLOUD_AUDIO_FORMAT : undefined,
         highWaterMark: YTDLP_BUFFER_BYTES,
         label: track.title,
         // Our data API fetches with its own signed-in accounts, PO tokens and
-        // proxies: the way through when YouTube blocks this box's requests.
-        remote: remoteEnabled() ? (source) => remoteAudioUrl(source) : undefined,
+        // proxies: the way through when YouTube blocks this box's requests. It
+        // only knows YouTube, where a SoundCloud song's other upload is too.
+        remote: remoteEnabled()
+          ? (source) => (isSoundCloudUrl(source) ? Promise.reject(new Error("the data API has no SoundCloud")) : remoteAudioUrl(source))
+          : undefined,
         alternate: (failedUrl) => this.alternateFor(track, failedUrl),
       }) as unknown as Readable;
     };
@@ -531,8 +559,8 @@ export class DiscordPlayerService {
 
     // Register SoundCloud extractor
     try {
-      await this.player.extractors.register(SoundCloudExtractor, {});
-      console.log("[DiscordPlayer] ✅ SoundCloudExtractor registered");
+      await this.player.extractors.register(PipedSoundCloudExtractor.withStream(createYtDlpStream), {});
+      console.log("[DiscordPlayer] ✅ SoundCloudExtractor registered (with yt-dlp streaming)");
     } catch (error) {
       console.error("[DiscordPlayer] ⚠️ SoundCloudExtractor registration failed:", error);
     }
@@ -710,6 +738,12 @@ export class DiscordPlayerService {
       const open = metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
       const listenedMs = open ? Math.min(played, playedSoFar(open)) : undefined;
       this.closeTrack(queue);
+      if (listenedMs !== undefined && endedInSilence(listenedMs, played)) {
+        console.error(`[DiscordPlayer] 🔇 Ended after ${listenedMs} ms without sound: ${track.title} (${track.source})`);
+        this.recordTrack(queue, track, "error", { error: new Error(`no sound: ended after ${listenedMs} ms`), playedMs: listenedMs });
+        this.noteSilentSong(queue, track);
+        return;
+      }
       // A "finish" stands for the whole song unless it says how much played.
       this.recordTrack(queue, track, "finish", { ...(resumedFromMs ? { playedMs: played } : {}), listenedMs });
       if (queue.guild?.id && played > 0) {
@@ -900,6 +934,14 @@ export class DiscordPlayerService {
     } catch {
       /* no permission to post: nothing else to do */
     }
+  }
+
+  /** Tell the channel a song gave no sound, at most once per SILENT_NOTICE_EVERY_MS. */
+  private noteSilentSong(queue: GuildQueue, track: Track): void {
+    const now = Date.now();
+    if (now - (this.silentNotices.get(queue) ?? 0) < SILENT_NOTICE_EVERY_MS) return;
+    this.silentNotices.set(queue, now);
+    void this.notifyTrackFailed(queue, track);
   }
 
   /** The open song ended on its own terms (finish, failure): nothing to stop. */
@@ -1145,7 +1187,7 @@ export class DiscordPlayerService {
       return null;
     }
 
-    const normalized = normalizeYouTubeQuery(query);
+    const normalized = await plainLink(query);
     const requestedBy = options.requestedBy ?? null;
     // A link one of our own extractors plays goes to it whatever the caller asked for.
     const searchEngine = (sourceSearchEngine(normalized) as SearchQueryType | null) ?? options.searchEngine;
@@ -1605,6 +1647,11 @@ export class DiscordPlayerService {
     if ((!searchResult || searchResult.isEmpty()) && isHttpUrl(query)) {
       searchResult = (await this.trackForVideoLink(query, requestedBy)) ?? searchResult;
     }
+    // Likewise a SoundCloud song it could not read: matched on YouTube by its name.
+    if (!searchResult || searchResult.isEmpty()) {
+      const song = await soundCloudSong(query);
+      if (song) searchResult = this.searchResultOf(query, this.buildBridgedTrack(song, requestedBy), requestedBy);
+    }
 
     if (!searchResult || searchResult.isEmpty()) {
       throw new PlayError("noResults", { query, ...this.linkRefusal(query) });
@@ -1657,7 +1704,7 @@ export class DiscordPlayerService {
    */
   public async findSong(queue: GuildQueue, query: string, options: { requestedBy?: User | null; ignoreDurationLimit?: boolean }): Promise<Track> {
     if (!this.player) throw new PlayError("noResults", { query });
-    const trimmed = normalizeYouTubeQuery(query.trim());
+    const trimmed = await plainLink(query.trim());
     const normalized = (await spotifyPodcastQuery(trimmed)) ?? trimmed;
     const bridged = await bridgeLink(normalized, 1);
     refuseBridged(bridged, normalized);
@@ -1700,7 +1747,7 @@ export class DiscordPlayerService {
     // Drop share/tracking params (YouTube Music always adds &si=).
     // QueryResolver rebuilds any multi-param YouTube link as /watch, which
     // without a video id resolves to nothing — playlists silently vanish.
-    query = normalizeYouTubeQuery(query.trim());
+    query = await plainLink(query.trim());
     // A Spotify episode or show link plays from the show's own feed (as /podcast does).
     if (!options.song) query = (await spotifyPodcastQuery(query)) ?? query;
 

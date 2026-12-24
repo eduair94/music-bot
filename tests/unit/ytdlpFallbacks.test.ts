@@ -1,7 +1,7 @@
 import { EventEmitter } from "events";
 import { PassThrough, Readable } from "stream";
 import { describe, expect, it, vi } from "vitest";
-import { FAST_PLAYER_CLIENTS, isVideoUnplayable, openYtDlpStream, planAttempts } from "../../services/ytdlpStream";
+import { FAST_PLAYER_CLIENTS, isVideoUnplayable, openYtDlpStream, planAttempts, YOUTUBE_AUDIO_FORMAT } from "../../services/ytdlpStream";
 import { downloadUrlOf, remoteFailure, remoteQuery } from "../../services/youtubeRemote";
 
 const URL = "https://www.youtube.com/watch?v=aaaaaaaaaaa";
@@ -135,6 +135,27 @@ describe("openYtDlpStream fallbacks", () => {
     procs[1].stdout.write("other-upload");
     finish(procs[1], 0);
     expect(await result).toEqual({ data: "other-upload", error: null });
+  });
+
+  it("asks YouTube's formats of the other upload, not those of the service the song came from", async () => {
+    const { procs, calls, spawn } = setup();
+    const song = "https://soundcloud.com/edsheeran/shape-of-you";
+    const remote = vi.fn(async (source: string) => {
+      if (source === song) throw new Error("the data API has no SoundCloud");
+      return "https://files.example/other.m4a";
+    });
+    const fetchAudio = vi.fn(async () => Readable.from([Buffer.from("remote")]));
+    const out = openYtDlpStream(song, { ...base, format: "bestaudio[format_id!*=preview]", remote, alternate: async () => OTHER }, spawn, fetchAudio);
+    const result = collect(out);
+    finish(procs[0], 1, "ERROR: [soundcloud] 1: This video is DRM protected");
+    await tick();
+    const formatOf = (args: string[]) => args[args.indexOf("--format") + 1];
+    expect(formatOf(calls[0])).toBe("bestaudio[format_id!*=preview]");
+    expect(formatOf(calls[1])).toBe(YOUTUBE_AUDIO_FORMAT);
+    // YouTube blocks this server: the data API plays the other upload.
+    finish(procs[1], 1, "ERROR: [youtube] bbbbbbbbbbb: Sign in to confirm you're not a bot");
+    expect(await result).toEqual({ data: "remote", error: null });
+    expect(remote).toHaveBeenLastCalledWith(OTHER);
   });
 
   it("does not search a third upload when the other one fails as well", async () => {
