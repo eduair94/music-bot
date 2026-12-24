@@ -142,6 +142,13 @@ describe("Spotify playlists Spotify will not show (private or deleted)", () => {
     await expect(bridgeLink("https://open.spotify.com/playlist/46A0f1BwLuFXxsoNRe49sO?si=abc", 100)).resolves.toEqual({ kind: "refused", reason: "spotifyPrivate" });
   });
 
+  it("tell a mix Spotify made for one listener, and Liked Songs, from a private playlist", async () => {
+    routes.set("https://open.spotify.com/embed/playlist/37i9dQZF1F5p3rmiWPIYgZ", notFoundPage);
+    for (const link of ["https://open.spotify.com/playlist/37i9dQZF1F5p3rmiWPIYgZ", "https://open.spotify.com/collection/tracks", "https://open.spotify.com/intl-es/collection"]) {
+      await expect(bridgeLink(link, 100)).resolves.toEqual({ kind: "refused", reason: "spotifyPersonal" });
+    }
+  });
+
   it("leave a missing track or album as nothing found", async () => {
     routes.set("https://open.spotify.com/embed/album/4aawyAB9vmqN3uQ7FjRGTy", notFoundPage);
     expect(await bridgeLink("https://open.spotify.com/album/4aawyAB9vmqN3uQ7FjRGTy", 10)).toBeNull();

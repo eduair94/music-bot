@@ -19,6 +19,15 @@ describe("playErrorMessage for a link the service refused", () => {
     expect(text).not.toContain("Nothing found");
   });
 
+  it("says how to play Liked Songs or a personal mix, which nobody can make public", () => {
+    const link = "https://open.spotify.com/collection/tracks";
+    const text = playErrorMessage(new PlayError("noResults", { query: link, reason: "spotifyPersonal" }), link);
+
+    expect(text).toContain("public playlist");
+    expect(text).not.toContain("Make public");
+    expect(text).not.toContain("Nothing found");
+  });
+
   it("keeps the plain 'Nothing found' when the lookup has no reason", () => {
     expect(playErrorMessage(new PlayError("noResults", { query: "x" }), "zzzz")).toContain("Nothing found");
   });

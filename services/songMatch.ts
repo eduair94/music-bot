@@ -241,6 +241,17 @@ export async function songForWords(query: string): Promise<Candidate | null> {
   return null;
 }
 
+/** An artist's best-known songs on YouTube Music (at most ten); empty when it has none under that name. Never throws. */
+export async function songsByArtist(artist: string): Promise<Candidate[]> {
+  try {
+    const found = (await withTimeout(searchYouTubeMusic(artist), SEARCH_TIMEOUT_MS)) ?? [];
+    return found.filter((song) => song.artists.some((name) => normalize(name) === normalize(artist)));
+  } catch (error) {
+    console.warn(`[SongMatch] YouTube Music has no songs by "${artist}":`, (error as Error)?.message ?? error);
+    return [];
+  }
+}
+
 /**
  * The song a YouTube video carries, read from its title and channel: "Artist
  * - Title" uploads split on the dash, others take the channel's name without

@@ -155,7 +155,8 @@
       "empty": "Dat afspeellijstbestand bevat geen audio.",
       "tidalMix": "Tidal-mixen worden per luisteraar gemaakt en kunnen niet worden gelezen zonder Tidal-account. Plak in plaats daarvan een link naar een Tidal-nummer, -album, -afspeellijst of -artiest.",
       "browserCheck": "{site} laat elke bezoeker een browsercontrole doorlopen die bots niet aankunnen, dus links van {site} spelen niet af. Typ in plaats daarvan de naam van het nummer en Bypass vindt het elders.",
-      "spotifyPrivate": "Spotify laat die afspeellijst alleen aan de eigenaar zien: hij is privé (of verwijderd). Open in Spotify de afspeellijst, tik op ⋯ en kies Openbaar maken, en stuur dan de link opnieuw."
+      "spotifyPrivate": "Spotify laat die afspeellijst alleen aan de eigenaar zien: hij is privé (of verwijderd). Open in Spotify de afspeellijst, tik op ⋯ en kies Openbaar maken, en stuur dan de link opnieuw.",
+      "spotifyPersonal": "Dat is je eigen Spotify-pagina (Gelikete nummers of een mix die voor jou is gemaakt), en Spotify opent die alleen voor jou. Zet de nummers in Spotify in een openbare afspeellijst en stuur die link."
     }
   },
   "playlist": {

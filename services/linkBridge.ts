@@ -47,8 +47,10 @@ export interface BridgedSong {
  * Why a bridged link gives nothing, when the service itself says so:
  * `spotifyPrivate` = Spotify answers "not found" for a playlist, which is
  * what it shows anyone but the owner of a private (or deleted) playlist.
+ * `spotifyPersonal` = a page Spotify makes for one listener (Liked Songs, a
+ * Daily Mix): nobody can make it public, only copy its songs.
  */
-export type BridgeRefusal = "spotifyPrivate";
+export type BridgeRefusal = "spotifyPrivate" | "spotifyPersonal";
 
 export type BridgeResult =
   | { kind: "song"; song: BridgedSong; query: string }
@@ -386,6 +388,23 @@ export async function spotifyPodcastQuery(query: string): Promise<string | null>
   }
 }
 
+/** Ids of the playlists Spotify itself makes: its editors' are public, a listener's own mixes answer "not found". */
+const SPOTIFY_MADE_PLAYLIST = /^37i9dQZF1/;
+/** open.spotify.com/(intl-xx/)collection/…: the listener's own library (Liked Songs). */
+const SPOTIFY_LIBRARY_PATH = /^\/(?:intl-[a-z-]+\/)?collection(?:\/|$)/i;
+
+/** open.spotify.com/search/<words>(/<tab>) → the words; null for any other text. */
+export function spotifySearchWords(text: string): string | null {
+  try {
+    const url = new URL(text.trim());
+    if (url.hostname !== "open.spotify.com") return null;
+    const words = /^\/(?:intl-[a-z-]+\/)?search\/([^/]+)/i.exec(url.pathname)?.[1];
+    return words ? decodeURIComponent(words).trim() || null : null;
+  } catch {
+    return null;
+  }
+}
+
 async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
   // Our API's site: charts, and track/album stat pages (same ids as open.spotify.com).
   if (url.hostname === SPOTIFY_SITE_HOST) {
@@ -400,6 +419,7 @@ async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
     const target = await followShortLink(url);
     return target ? spotify(target, limit) : null;
   }
+  if (SPOTIFY_LIBRARY_PATH.test(url.pathname)) return { kind: "refused", reason: "spotifyPersonal" };
   const parsed = parseSpotifyUrl(url);
   if (!parsed) return null;
   const canonical = `https://open.spotify.com/${parsed.type}/${parsed.id}`;
@@ -412,7 +432,9 @@ async function spotify(url: URL, limit: number): Promise<BridgeResult | null> {
   const { data } = await http.get(`https://open.spotify.com/embed/${parsed.type}/${parsed.id}`, { responseType: "text" });
   const html = String(data);
   // A playlist Spotify will not show is private (or deleted): say so instead of "nothing found".
-  if (parsed.type === "playlist" && spotifyEmbedNotFound(html)) return { kind: "refused", reason: "spotifyPrivate" };
+  if (parsed.type === "playlist" && spotifyEmbedNotFound(html)) {
+    return { kind: "refused", reason: SPOTIFY_MADE_PLAYLIST.test(parsed.id) ? "spotifyPersonal" : "spotifyPrivate" };
+  }
   return spotifyEntityToBridge(parseSpotifyEmbed(html), parsed.type, canonical, limit);
 }
 

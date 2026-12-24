@@ -155,7 +155,8 @@
       "empty": "Ce fichier de playlist ne contient aucun audio.",
       "tidalMix": "Les mixes Tidal sont générés pour chaque auditeur et ne peuvent pas être lus sans compte Tidal. Colle plutôt un lien de morceau, d'album, de playlist ou d'artiste Tidal.",
       "browserCheck": "{site} oblige chaque visiteur à passer une vérification du navigateur que les bots ne peuvent pas franchir, donc les liens {site} ne peuvent pas être lus. Tape plutôt le nom de la chanson et Bypass la trouvera ailleurs.",
-      "spotifyPrivate": "Spotify n’affiche cette playlist à personne d’autre qu’à son propriétaire : elle est privée (ou a été supprimée). Dans Spotify, ouvre la playlist, appuie sur ⋯ puis choisis Rendre publique, puis renvoie le lien."
+      "spotifyPrivate": "Spotify n’affiche cette playlist à personne d’autre qu’à son propriétaire : elle est privée (ou a été supprimée). Dans Spotify, ouvre la playlist, appuie sur ⋯ puis choisis Rendre publique, puis renvoie le lien.",
+      "spotifyPersonal": "C’est ta page Spotify personnelle (Titres likés ou un mix créé pour toi), et Spotify ne l’ouvre que pour toi. Dans Spotify, ajoute ses titres à une playlist publique et envoie ce lien."
     }
   },
   "playlist": {

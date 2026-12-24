@@ -155,7 +155,8 @@
       "empty": "Tenhle soubor playlistu neobsahuje žádný zvuk.",
       "tidalMix": "Mixy Tidalu se vytvářejí pro každého posluchače zvlášť a bez účtu Tidal se nedají načíst. Vlož místo toho odkaz na skladbu, album, playlist nebo interpreta z Tidalu.",
       "browserCheck": "{site} vyžaduje, aby každý návštěvník prošel kontrolou prohlížeče, kterou boti nezvládnou, takže odkazy z {site} nepůjdou přehrát. Napiš místo toho název písničky a Bypass ji najde jinde.",
-      "spotifyPrivate": "Spotify tenhle playlist nikomu kromě jeho vlastníka nezobrazuje: je soukromý (nebo byl smazán). Ve Spotify otevři playlist, klepni na ⋯ a zvol Zveřejnit, pak pošli odkaz znovu."
+      "spotifyPrivate": "Spotify tenhle playlist nikomu kromě jeho vlastníka nezobrazuje: je soukromý (nebo byl smazán). Ve Spotify otevři playlist, klepni na ⋯ a zvol Zveřejnit, pak pošli odkaz znovu.",
+      "spotifyPersonal": "Tohle je tvoje osobní stránka na Spotify (Oblíbené skladby nebo mix vytvořený pro tebe) a Spotify ji otevře jen tobě. Ve Spotify přidej její skladby do veřejného playlistu a pošli odkaz na něj."
     }
   },
   "playlist": {

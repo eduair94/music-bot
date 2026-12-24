@@ -155,7 +155,8 @@
       "empty": "Diese Playlist-Datei enthält keine Audiotitel.",
       "tidalMix": "Tidal-Mixe sind für jeden Hörer persönlich erstellt und können ohne Tidal-Konto nicht gelesen werden. Füge stattdessen einen Tidal-Track-, Album-, Playlist- oder Künstlerlink ein.",
       "browserCheck": "{site} verlangt von jedem Besucher eine Browserprüfung, die Bots nicht bestehen können. Deshalb funktionieren {site}-Links hier nicht. Gib stattdessen einfach den Namen des Songs ein, dann findet Bypass ihn woanders.",
-      "spotifyPrivate": "Spotify zeigt diese Playlist niemandem außer dem Besitzer: Sie ist privat (oder wurde gelöscht). Öffne in Spotify die Playlist, tippe auf ⋯ und wähle Öffentlich machen, dann schick den Link nochmal."
+      "spotifyPrivate": "Spotify zeigt diese Playlist niemandem außer dem Besitzer: Sie ist privat (oder wurde gelöscht). Öffne in Spotify die Playlist, tippe auf ⋯ und wähle Öffentlich machen, dann schick den Link nochmal.",
+      "spotifyPersonal": "Das ist deine persönliche Spotify-Seite (Lieblingssongs oder ein Mix für dich), und Spotify öffnet sie nur für dich. Füge die Songs in Spotify zu einer öffentlichen Playlist hinzu und schick deren Link."
     }
   },
   "playlist": {

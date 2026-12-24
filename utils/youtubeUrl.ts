@@ -8,6 +8,9 @@
  * Share links from YouTube Music always carry `&si=…`, which is why they all
  * failed; plain youtube.com playlist links with `&si=` failed the same way.
  *
+ * It also only knows /watch, /shorts and /embed as videos, so the links of
+ * a stream's Share button (/live/<id>) and of an embedded player found nothing.
+ *
  * Normalising here keeps the fix in our code rather than patching the library.
  */
 
@@ -18,14 +21,20 @@ const YOUTUBE_HOSTS = new Set([
   "music.youtube.com",
   "gaming.youtube.com",
   "youtu.be",
+  "youtube-nocookie.com",
+  "www.youtube-nocookie.com",
 ]);
 
 /** Parameters that affect playback; everything else is share/tracking noise. */
 const PLAYBACK_PARAMS = new Set(["v", "list", "index", "t", "start"]);
 
+/** Paths that name a video. "/embed/videoseries?list=…" is an embedded playlist, not one. */
+const VIDEO_PATH = /^\/(?:live|embed|shorts|v|watch)\/(?!videoseries)([\w-]{11})\/?$/;
+
 /**
  * Rewrite a YouTube/YouTube Music link into the plain form discord-player
- * resolves correctly.  Non-YouTube queries and free-text searches are returned
+ * resolves correctly; a link to YouTube's search page becomes the words
+ * searched for.  Non-YouTube queries and free-text searches are returned
  * untouched.
  */
 export function normalizeYouTubeQuery(query: string): string {
@@ -38,14 +47,19 @@ export function normalizeYouTubeQuery(query: string): string {
 
   if (!YOUTUBE_HOSTS.has(url.host.toLowerCase())) return query;
 
-  // youtu.be/<id> carries the video id in the path
-  if (url.host.toLowerCase() === "youtu.be") {
-    const id = url.pathname.slice(1).split("/")[0];
-    if (id) {
-      url.pathname = "/watch";
-      url.searchParams.set("v", id);
-    }
+  const words = searchedWords(url);
+  if (words) return words;
+
+  // youtu.be/<id> carries the video id in the path, and so do /live, /embed, /shorts…
+  const id = url.host.toLowerCase() === "youtu.be" ? url.pathname.slice(1).split("/")[0] : VIDEO_PATH.exec(url.pathname)?.[1];
+  if (id) {
+    url.pathname = "/watch";
+    url.searchParams.set("v", id);
   }
+
+  // music.youtube.com/browse/VL<list> is that playlist's page.
+  const browsed = /^\/browse\/VL([\w-]+)$/.exec(url.pathname)?.[1];
+  if (browsed) url.searchParams.set("list", browsed);
 
   url.protocol = "https:";
   url.host = "www.youtube.com";
@@ -65,4 +79,10 @@ export function normalizeYouTubeQuery(query: string): string {
   }
 
   return url.toString();
+}
+
+/** What a link to YouTube's (or YouTube Music's) search page searches for. */
+function searchedWords(url: URL): string | null {
+  const param = url.pathname === "/results" ? "search_query" : url.pathname === "/search" ? "q" : null;
+  return (param && url.searchParams.get(param)?.trim()) || null;
 }

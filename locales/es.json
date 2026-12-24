@@ -155,7 +155,8 @@
       "empty": "Ese archivo de lista de reproducción no incluye ningún audio.",
       "tidalMix": "Los mixes de Tidal se crean para cada oyente y no se pueden leer sin una cuenta de Tidal. Pega en su lugar un enlace de una canción, álbum, lista de reproducción o artista de Tidal.",
       "browserCheck": "{site} obliga a cada visitante a pasar una verificación del navegador que los bots no pueden superar, así que los enlaces de {site} no se pueden reproducir. Escribe el nombre de la canción y Bypass la encuentra en otro lugar.",
-      "spotifyPrivate": "Spotify no muestra esa lista de reproducción a nadie más que a su dueño: es privada (o se borró). En Spotify, abre la lista, toca ⋯ y elige Hacer pública, luego envía otra vez el enlace."
+      "spotifyPrivate": "Spotify no muestra esa lista de reproducción a nadie más que a su dueño: es privada (o se borró). En Spotify, abre la lista, toca ⋯ y elige Hacer pública, luego envía otra vez el enlace.",
+      "spotifyPersonal": "Esa es tu página personal de Spotify (Canciones que te gustan o un mix hecho para ti) y Spotify solo te la abre a ti. En Spotify, añade sus canciones a una lista pública y envía ese enlace."
     }
   },
   "playlist": {

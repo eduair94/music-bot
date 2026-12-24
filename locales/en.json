@@ -170,7 +170,8 @@
       "unreachable": "That link didn't answer. Check that it opens in a browser and try again.",
       "empty": "That playlist file doesn't list any audio.",
       "tidalMix": "Tidal mixes are made for each listener and can't be read without a Tidal account. Paste a Tidal track, album, playlist or artist link instead.",
-      "spotifyPrivate": "Spotify doesn't show that playlist to anyone but its owner: it's private (or was deleted). In Spotify, open the playlist, tap ⋯ and choose Make public, then send the link again."
+      "spotifyPrivate": "Spotify doesn't show that playlist to anyone but its owner: it's private (or was deleted). In Spotify, open the playlist, tap ⋯ and choose Make public, then send the link again.",
+      "spotifyPersonal": "That's your own Spotify page (Liked Songs or a mix made for you), and Spotify only opens it for you. In Spotify, add its songs to a public playlist and send that link."
     },
     "initializing": "The player is starting up, try again in a few seconds.",
     "ageRestricted": "That video is age-restricted.",

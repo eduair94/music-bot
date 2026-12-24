@@ -155,7 +155,8 @@
       "empty": "Spellistfilen innehåller inget ljud.",
       "tidalMix": "Tidal-mixar skapas för varje lyssnare och kan inte läsas utan ett Tidal-konto. Klistra in en Tidal-låt-, album-, spellist- eller artistlänk i stället.",
       "browserCheck": "{site} kräver att alla besökare klarar en webbläsarkontroll som bottar inte klarar, så länkar från {site} spelas inte. Skriv in låtens namn istället så hittar Bypass den någon annanstans.",
-      "spotifyPrivate": "Spotify visar inte den här spellistan för någon annan än ägaren: den är privat (eller har raderats). I Spotify öppnar du spellistan, trycker på ⋯ och väljer Gör offentlig, och skickar sedan länken igen."
+      "spotifyPrivate": "Spotify visar inte den här spellistan för någon annan än ägaren: den är privat (eller har raderats). I Spotify öppnar du spellistan, trycker på ⋯ och väljer Gör offentlig, och skickar sedan länken igen.",
+      "spotifyPersonal": "Det där är din egen Spotify-sida (Gillade låtar eller en mix gjord för dig), och Spotify öppnar den bara för dig. Lägg låtarna i en offentlig spellista i Spotify och skicka den länken."
     }
   },
   "playlist": {

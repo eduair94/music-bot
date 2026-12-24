@@ -1,7 +1,7 @@
 import { AttachmentExtractor, SpotifyExtractor } from "@discord-player/extractor";
 import { ytdlpJson } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
-import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcastQuery, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
+import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcastQuery, spotifySearchWords, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
@@ -22,8 +22,9 @@ import { noteSessionListen, noteSessionStart } from "./session/log";
 import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
-import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, SongQuery, videoIdOf } from "./songMatch";
+import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, songsByArtist, SongQuery, videoIdOf } from "./songMatch";
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
+import { CHANNEL_SONGS, listingEntries, topicArtist, youTubePageOf, type YouTubePage } from "./youtubeChannel";
 import { listMix } from "./youtubeMix";
 import { findYouTubeVideo } from "./youtubeSearch";
 import { fitsLengthLimit, hasOwnExtractor, lengthRefusal, sourceSearchEngine, unknownLengthKind } from "./sourceQueries";
@@ -77,9 +78,23 @@ function searchEngineFor(query: string, fallback: SearchQueryType): SearchQueryT
   return (sourceSearchEngine(query) as SearchQueryType | null) ?? (isHttpUrl(query) ? QueryType.AUTO : fallback);
 }
 
-/** A pasted link without its share parameters, in the form its extractor reads; other text unchanged. */
-function plainLink(query: string): Promise<string> {
-  return plainSoundCloudLink(normalizeYouTubeQuery(query));
+/**
+ * A pasted link without its share parameters, in the form its extractor
+ * reads; a link to a service's search page becomes the words searched for.
+ * Other text unchanged.
+ */
+async function plainLink(query: string): Promise<string> {
+  return spotifySearchWords(query) ?? plainSoundCloudLink(normalizeYouTubeQuery(query));
+}
+
+/**
+ * What the player does with text its resolver does not recognise: it searches
+ * YouTube for it. Right for words; a link to a page nobody can play (Spotify's
+ * home, a SoundCloud profile) got a random song that way, so a link goes to
+ * the extractors as it is.
+ */
+function unknownQueryType(query: string): typeof QueryType.ARBITRARY | undefined {
+  return isHttpUrl(query) ? QueryType.ARBITRARY : undefined;
 }
 
 /** One entry of a yt-dlp --flat-playlist listing. */
@@ -88,6 +103,8 @@ export interface PlaylistEntry {
   title: string;
   duration: number | null;
   uploader: string | null;
+  /** Streaming right now. */
+  live?: boolean;
 }
 
 export interface QueueMetadata {
@@ -180,6 +197,9 @@ function playedSoFar(open: OpenTrack): number {
   const paused = (open.pausedMs ?? 0) + (open.pausedAt ? now - open.pausedAt : 0);
   return playedMs(open.startedAt + paused, new Date(now), open.track.durationMS);
 }
+
+/** Streams to look through for the one a channel has live: it is listed first, after any still to come. */
+const LIVE_LOOKUP = 10;
 
 /** A song over sooner than this gave no sound… */
 const SILENT_END_MS = 1000;
@@ -1196,6 +1216,7 @@ export class DiscordPlayerService {
       result = await this.player.search(normalized, {
         requestedBy: requestedBy ?? undefined,
         ...(searchEngine ? { searchEngine } : {}),
+        fallbackSearchEngine: unknownQueryType(normalized),
       });
     } catch (error) {
       console.error("[DiscordPlayer] Search error:", error);
@@ -1207,9 +1228,11 @@ export class DiscordPlayerService {
   }
 
   /**
-   * Is this a bare YouTube playlist page (post-normalisation)?
+   * Is this a page of YouTube songs yt-dlp lists (post-normalisation): a
+   * playlist, a channel, a YouTube Music album?
    */
-  private static isYouTubePlaylistUrl(query: string): boolean {
+  private static isYouTubeListing(query: string): boolean {
+    if (youTubePageOf(query)) return true;
     try {
       const url = new URL(query);
       return url.host === "www.youtube.com" && url.pathname === "/playlist" && url.searchParams.has("list");
@@ -1242,6 +1265,8 @@ export class DiscordPlayerService {
     url: string,
     limit: number
   ): Promise<{ title: string; entries: PlaylistEntry[] } | null> {
+    const page = youTubePageOf(url);
+    if (page) return this.listYouTubePage(page, limit);
     const listed = await this.listWithYtDlp(url, limit);
     if (listed?.entries.length) return listed;
     const entries = await listMix(url, limit);
@@ -1250,20 +1275,40 @@ export class DiscordPlayerService {
     return { title: `YouTube Mix: ${entries[0].title}`, entries };
   }
 
+  /**
+   * The newest uploads of a channel, or the songs of a YouTube Music album
+   * page. An artist's "Topic" channel lists no videos: their songs come from
+   * YouTube Music.
+   */
+  private async listYouTubePage(page: YouTubePage, limit: number): Promise<{ title: string; entries: PlaylistEntry[] } | null> {
+    const wanted = page.channel ? Math.min(limit, CHANNEL_SONGS) : limit;
+    let listed: { title: string; entries: PlaylistEntry[] } | null = null;
+    for (const url of page.urls) {
+      listed = await this.listWithYtDlp(url, wanted);
+      // A channel's own page gives that many of each of its tabs.
+      if (listed?.entries.length) return { ...listed, entries: listed.entries.slice(0, wanted) };
+    }
+    const artist = listed && topicArtist(listed.title);
+    if (!artist) return listed;
+    const songs = await songsByArtist(artist);
+    return { title: artist, entries: songs.map((song) => ({ id: song.id, title: song.title, duration: song.durationSec, uploader: song.artists.join(", ") })) };
+  }
+
+  /** A channel's "/live" link → the video it is streaming now, or the channel itself when it is not live. Other text unchanged. */
+  private async followLiveLink(query: string): Promise<string> {
+    const page = youTubePageOf(query);
+    if (!page?.live || !page.channel) return query;
+    const streams = await this.listWithYtDlp(`${page.channel}/streams`, LIVE_LOOKUP);
+    const live = streams?.entries.find((entry) => entry.live);
+    return live ? `https://www.youtube.com/watch?v=${live.id}` : page.channel;
+  }
+
   private async listWithYtDlp(url: string, limit: number): Promise<{ title: string; entries: PlaylistEntry[] } | null> {
     try {
       // Listing pages 100 entries at a time; a 1,000-song list on a busy box can take minutes,
       // and it never had a limit before yt-dlp metadata got its 45 s default.
       const json = await ytdlpJson(url, { flat: true, limit, timeoutMs: 45_000 + limit * 150 });
-      const entries: PlaylistEntry[] = (json?.entries || [])
-        .filter((entry: any) => entry && entry.id)
-        .map((entry: any) => ({
-          id: String(entry.id),
-          title: entry.title || "Unknown title",
-          duration: typeof entry.duration === "number" ? entry.duration : null,
-          uploader: entry.uploader || entry.channel || null,
-        }));
-      return { title: json?.title || "YouTube Playlist", entries };
+      return { title: json?.title || "YouTube Playlist", entries: listingEntries(json) };
     } catch (error) {
       console.error(`[DiscordPlayer] ❌ Playlist expansion failed: ${(error as Error).message}`);
       return null;
@@ -1613,6 +1658,7 @@ export class DiscordPlayerService {
             requestedBy: requestedBy ?? undefined,
             // Local files go to AttachmentExtractor; non-URL queries are YouTube searches
             searchEngine,
+            fallbackSearchEngine: unknownQueryType(query),
           });
 
     // youtubei.js sometimes cannot parse the search page YouTube serves (the
@@ -1704,7 +1750,7 @@ export class DiscordPlayerService {
    */
   public async findSong(queue: GuildQueue, query: string, options: { requestedBy?: User | null; ignoreDurationLimit?: boolean }): Promise<Track> {
     if (!this.player) throw new PlayError("noResults", { query });
-    const trimmed = await plainLink(query.trim());
+    const trimmed = await this.followLiveLink(await plainLink(query.trim()));
     const normalized = (await spotifyPodcastQuery(trimmed)) ?? trimmed;
     const bridged = await bridgeLink(normalized, 1);
     refuseBridged(bridged, normalized);
@@ -1747,7 +1793,7 @@ export class DiscordPlayerService {
     // Drop share/tracking params (YouTube Music always adds &si=).
     // QueryResolver rebuilds any multi-param YouTube link as /watch, which
     // without a video id resolves to nothing — playlists silently vanish.
-    query = await plainLink(query.trim());
+    query = await this.followLiveLink(await plainLink(query.trim()));
     // A Spotify episode or show link plays from the show's own feed (as /podcast does).
     if (!options.song) query = (await spotifyPodcastQuery(query)) ?? query;
 
@@ -1803,9 +1849,9 @@ export class DiscordPlayerService {
       },
     };
 
-    // YouTube playlists never reach the extractor: youtubei.js can no longer
-    // parse them, so yt-dlp supplies the track list instead.
-    if (DiscordPlayerService.isYouTubePlaylistUrl(query)) {
+    // YouTube playlists (and channels) never reach the extractor: youtubei.js
+    // can no longer parse them, so yt-dlp supplies the track list instead.
+    if (DiscordPlayerService.isYouTubeListing(query)) {
       const expanded = await this.listYouTubePlaylist(query, room + 1);
       if (expanded && expanded.entries.length > 0) {
         if (maxDurationMs > 0) {
