@@ -170,6 +170,15 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | DEL, radarcord API, discordforge, SaaSHub, botlist.me API, justdiscord, thediscordlist | 200, 200, 200, 200, 200, 404, 404 | — | No new lists (0 joins from lists in 6 weeks) |
 
 
+### Check of 2026-12-25
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| thediscordlist.com | Live, 104 servers, 0 upvotes | Banner (1200x240, the site's festival bill; its form keeps showing "No custom banner" after saving, the public page shows it) and three "See it in action" tiles: `/radio station:Lo-fi`, `/ai radio`, `/party`, with the bot's own replies | Commands and server count through its API: token (owner) |
+| Discord App Directory | 103 servers (95 on 12-24), 4.0.0 text | - | - |
+| discordbotlist.com | Same as 12-22 | - | Owner: captcha on save |
+| SaaSHub, botlist.me API, justdiscord | 200, 200, 404 | - | - |
+
 ### Check of 2026-12-24
 
 | Site | Seen | Done | Next |
