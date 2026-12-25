@@ -11,11 +11,12 @@
 # Usage (by the wrapper): remote-deploy.sh [<sha>] [all]
 #   <sha>  the commit CI tested; must be origin/music or an ancestor of it.
 #   all    rebuild every service, not only the ones whose inputs changed.
-#   stdin  first line: the Claude subscription key; empty = keep the current one.
+#   stdin  first line: the Claude subscription key; second: the Gemini key.
+#          Empty = keep the current one.
 #
 # What it does:
 #   1. fast-forwards /root/music-bot to origin/music (refuses on local edits)
-#      and writes the subscription key in the env files when CI sent a new one;
+#      and writes those keys in the env files when CI sent a new one;
 #   2. picks the services whose image inputs (or key) changed since the last good deploy;
 #   3. builds them first (a failed build leaves the running containers alone),
 #      then recreates them;
@@ -40,8 +41,14 @@ fail() { printf '[deploy] ERROR: %s\n' "$*" >&2; exit 1; }
 [[ -z "$MODE" || "$MODE" == all ]] || fail "unknown mode '$MODE'"
 
 CLAUDE_CLI_KEY=""
-if [[ ! -t 0 ]]; then IFS= read -r -t 10 CLAUDE_CLI_KEY || true; fi
-[[ -z "$CLAUDE_CLI_KEY" || "$CLAUDE_CLI_KEY" =~ ^[A-Za-z0-9._-]{20,200}$ ]] || fail "the Claude subscription key CI sent does not look like a key"
+GEMINI_KEY=""
+if [[ ! -t 0 ]]; then
+  IFS= read -r -t 10 CLAUDE_CLI_KEY || true
+  IFS= read -r -t 10 GEMINI_KEY || true
+fi
+for key in "$CLAUDE_CLI_KEY" "$GEMINI_KEY"; do
+  [[ -z "$key" || "$key" =~ ^[A-Za-z0-9._-]{20,200}$ ]] || fail "an AI key CI sent does not look like a key"
+done
 
 # One deploy at a time; a second push waits for the first instead of racing it.
 mkdir -p "$STATE_DIR"
@@ -66,11 +73,17 @@ BEFORE="$(git rev-parse HEAD)"
 git merge -q --ff-only "$TARGET" || fail "cannot fast-forward $BEFORE to $TARGET"
 NOW="$(git rev-parse HEAD)"
 
-for file in .env dashboard/.env; do
-  outcome="$(printf '%s\n' "$CLAUDE_CLI_KEY" | bash scripts/deploy/set-env-line.sh CLAUDE_CLI_API_KEY "$file")" || fail "could not update $file"
-  log "Claude subscription key in $file: $outcome"
-  if [[ "$outcome" == changed ]]; then touch "$ENV_PENDING"; fi
-done
+write_key() { # <name> <value>
+  local file outcome
+  for file in .env dashboard/.env; do
+    outcome="$(printf '%s\n' "$2" | bash scripts/deploy/set-env-line.sh "$1" "$file")" || fail "could not update $file"
+    log "$1 in $file: $outcome"
+    if [[ "$outcome" == changed ]]; then touch "$ENV_PENDING"; fi
+  done
+}
+write_key CLAUDE_CLI_API_KEY "$CLAUDE_CLI_KEY"
+# Not GEMINI_API_KEY: that name turns on /say (services/tts.ts), which has no spending cap.
+write_key GEMINI_FALLBACK_API_KEY "$GEMINI_KEY"
 
 # Compare against the last commit that deployed cleanly, so a deploy that failed
 # half-way is retried in full by the next run.

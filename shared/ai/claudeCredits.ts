@@ -10,6 +10,11 @@
  * tokens stay in the usage ledger with zero estimated cost and do not count
  * against the paid-credit monthly caps.
  *
+ * When the subscription can't answer either, Gemini does (shared/ai/gemini.ts),
+ * with its own cap and its usage under the key label "gemini". A request Claude
+ * rejects as malformed, a refusal and an answer already under way never go to
+ * Gemini. When it can't answer, the caller gets the error it always got.
+ *
  * Env:
  *   CLAUDE_CREDIT_KEYS                 "label=sk-ant-...,label2=sk-ant-..." (or bare keys)
  *   CLAUDE_CREDIT_KEY_MONTHLY_CAP_USD  estimated spend per key per month before it is
@@ -18,6 +23,10 @@
  *   CLAUDE_CREDIT_EXHAUSTED_RETRY_MIN  rest for a key that ran out (default 360)
  *   CLAUDE_CLI_API_KEY                 api-only key for https://claude-api.checkleaked.com,
  *                                      used after every eligible credit key
+ *   GEMINI_FALLBACK_API_KEY            Gemini key, used after the subscription (unset = no
+ *                                      Gemini). Not GEMINI_API_KEY: that one turns on /say
+ *                                      (services/tts.ts).
+ *   GEMINI_MONTHLY_CAP_USD             estimated Gemini spend per month (default 10; 0 = no cap)
  *
  * Ported from shop-search-engine/api/classes/ClaudeCredits.ts.
  *
@@ -27,6 +36,7 @@
  */
 import Anthropic from "@anthropic-ai/sdk";
 import { currentClaudeModel, testedClaudeModelBehind, withClaudeModel, type ClaudeModelsClient } from "./claudeModels";
+import { GEMINI_PRICING, geminiClient } from "./gemini";
 
 export interface CreditKey {
   label: string;
@@ -116,7 +126,8 @@ const PRICING: Record<string, { input: number; output: number }> = {
   "claude-opus-5-6": { input: 4 / 1e6, output: 20 / 1e6 },
   "claude-opus-5-5": { input: 4 / 1e6, output: 20 / 1e6 },
   "claude-opus-5": { input: 5 / 1e6, output: 25 / 1e6 },
-  "claude-opus-4-8": { input: 5 / 1e6, output: 25 / 1e6 }
+  "claude-opus-4-8": { input: 5 / 1e6, output: 25 / 1e6 },
+  ...GEMINI_PRICING
 };
 const DEFAULT_PRICING = { input: 5 / 1e6, output: 25 / 1e6 };
 
@@ -243,8 +254,16 @@ export interface ClaudeCreditsOptions {
   exhaustedRetryMs?: number;
   store: UsageStore;
   makeClient?: (apiKey: string, baseURL?: string) => CreditClient;
+  /** Key of the Gemini fallback; "" for none. */
+  geminiApiKey?: string;
+  geminiMonthlyCapUsd?: number;
   now?: () => number;
 }
+
+/** The key label of Gemini's usage rows. */
+const GEMINI_LABEL = "gemini";
+
+const newKeyState = (label: string, apiKey: string): KeyState => ({ key: { label, apiKey }, client: null, restUntil: 0, restReason: "" });
 
 function envNumber(name: string, fallback: number): number {
   const n = parseFloat(process.env[name] || "");
@@ -260,7 +279,9 @@ function defaultKeys(): CreditKey[] {
 export class ClaudeCredits {
   private readonly states: KeyState[];
   private readonly subscription: KeyState | null;
+  private readonly gemini: KeyState | null;
   private readonly monthlyCapUsd: number;
+  private readonly geminiMonthlyCapUsd: number;
   private readonly exhaustedRetryMs: number;
   private readonly store: UsageStore;
   private readonly makeClient: (apiKey: string, baseURL?: string) => CreditClient;
@@ -273,11 +294,12 @@ export class ClaudeCredits {
 
   constructor(opts: ClaudeCreditsOptions) {
     const keys = opts.keys ?? defaultKeys();
-    this.states = keys.map((key) => ({ key, client: null, restUntil: 0, restReason: "" }));
+    this.states = keys.map(({ label, apiKey }) => newKeyState(label, apiKey));
     const subscriptionApiKey = opts.subscriptionApiKey ?? (process.env.CLAUDE_CLI_API_KEY || "").trim();
-    this.subscription = subscriptionApiKey
-      ? { key: { label: "subscription", apiKey: subscriptionApiKey }, client: null, restUntil: 0, restReason: "" }
-      : null;
+    this.subscription = subscriptionApiKey ? newKeyState("subscription", subscriptionApiKey) : null;
+    const geminiApiKey = opts.geminiApiKey ?? (process.env.GEMINI_FALLBACK_API_KEY || "").trim();
+    this.gemini = geminiApiKey ? newKeyState(GEMINI_LABEL, geminiApiKey) : null;
+    this.geminiMonthlyCapUsd = opts.geminiMonthlyCapUsd ?? envNumber("GEMINI_MONTHLY_CAP_USD", 10);
     this.monthlyCapUsd = opts.monthlyCapUsd ?? envNumber("CLAUDE_CREDIT_KEY_MONTHLY_CAP_USD", 90);
     this.exhaustedRetryMs = opts.exhaustedRetryMs ?? envNumber("CLAUDE_CREDIT_EXHAUSTED_RETRY_MIN", 360) * 60_000;
     this.store = opts.store;
@@ -288,9 +310,9 @@ export class ClaudeCredits {
       ((apiKey, baseURL) => new Anthropic({ apiKey, ...(baseURL ? { baseURL, authToken: null } : {}), maxRetries: 0 }));
   }
 
-  /** Whether any credit key or the subscription is configured (credit keys may still be resting). */
+  /** Whether any provider is configured (its keys may still be resting). */
   get configured(): boolean {
-    return this.states.length > 0 || this.subscription !== null;
+    return this.states.length > 0 || this.subscription !== null || this.gemini !== null;
   }
 
   private month(): string {
@@ -299,7 +321,6 @@ export class ClaudeCredits {
 
   /** Spend per key this month, or null when it can't be read (fail closed). */
   private async monthSpend(): Promise<Record<string, number> | null> {
-    if (this.monthlyCapUsd <= 0) return {};
     const month = this.month();
     if (month === this.spendMonth && this.now() < this.spendExpiry) return this.spend;
     if (this.now() < this.spendFailUntil) return null;
@@ -375,7 +396,22 @@ export class ClaudeCredits {
     return costUsd;
   }
 
+  /** Bills what a call that failed half-way had already used. */
+  private recordPartial(state: KeyState, feature: string, askedModel: string, partial: any): void {
+    const usage = sumUsage(partial?.usage);
+    if (usage.inputTokens || usage.outputTokens) this.recordUsage(state, feature, partial.model || currentClaudeModel(askedModel), usage);
+  }
+
+  /** Whether Gemini is neither resting nor over its monthly cap. Unreadable spend counts as over it. */
+  private async geminiCanServe(state: KeyState): Promise<boolean> {
+    if (state.restUntil > this.now()) return false;
+    if (this.geminiMonthlyCapUsd <= 0) return true;
+    const spend = await this.monthSpend();
+    return spend !== null && (spend[GEMINI_LABEL] || 0) < this.geminiMonthlyCapUsd;
+  }
+
   private clientOf(state: KeyState): CreditClient {
+    if (state === this.gemini) return (state.client ??= geminiClient(state.key.apiKey) as unknown as CreditClient);
     return (state.client ??= this.makeClient(
       state.key.apiKey,
       state === this.subscription ? "https://claude-api.checkleaked.com" : undefined
@@ -383,14 +419,15 @@ export class ClaudeCredits {
   }
 
   /**
-   * Runs one call on the eligible credit keys, then once on the subscription.
+   * Runs one call on the eligible credit keys, then once on the subscription,
+   * then once on Gemini.
    * Response verdicts (refusal, truncation, an answer already streaming) keep
    * their existing meaning and are never replayed on another provider.
    */
   private async onFirstAble<T>(feature: string, call: (state: KeyState) => Promise<T>): Promise<T> {
     if (!this.configured) throw new ClaudeCallError("unconfigured");
     let failure = new ClaudeCallError("unavailable", "no key available");
-    const spend = this.states.length ? await this.monthSpend() : {};
+    const spend = this.states.length && this.monthlyCapUsd > 0 ? await this.monthSpend() : {};
     if (spend) {
       for (const state of this.candidates(spend)) {
         try {
@@ -416,6 +453,16 @@ export class ClaudeCredits {
           `[ClaudeCredits] ${feature} failed on subscription:`,
           String(error?.message || error).slice(0, 300)
         );
+        if (classifyClaudeError(error) === "fatal") throw failure;
+      }
+    }
+    if (this.gemini && (await this.geminiCanServe(this.gemini))) {
+      try {
+        return await call(this.gemini);
+      } catch (error: any) {
+        if (error instanceof ClaudeCallError) throw error;
+        this.restForError(this.gemini, error);
+        console.warn(`[ClaudeCredits] ${feature} failed on Gemini:`, String(error?.message || error).slice(0, 300));
       }
     }
     throw failure;
@@ -433,7 +480,10 @@ export class ClaudeCredits {
           buildClaudeParams({ ...req, model }) as any,
           req.timeoutMs ? { timeout: req.timeoutMs } : undefined
         )
-      );
+      ).catch((error: any) => {
+        this.recordPartial(state, req.feature, req.model, error?.partialMessage);
+        throw error;
+      });
 
       const usage = sumUsage(response.usage);
       const model: string = response.model || currentClaudeModel(req.model);
@@ -482,15 +532,8 @@ export class ClaudeCredits {
           return stream.finalMessage();
         });
       } catch (error: any) {
-        const partial = sumUsage(stream?.currentMessage?.usage);
-        const recordPartial = () => {
-          if (partial.inputTokens || partial.outputTokens) this.recordUsage(state, req.feature, stream?.currentMessage?.model || currentClaudeModel(String(req.body.model)), partial);
-        };
-        if (req.signal?.aborted || error?.name === "APIUserAbortError") {
-          recordPartial();
-          throw new ClaudeCallError("aborted");
-        }
-        recordPartial();
+        this.recordPartial(state, req.feature, String(req.body.model), stream?.currentMessage);
+        if (req.signal?.aborted || error?.name === "APIUserAbortError") throw new ClaudeCallError("aborted");
         if (!started) throw error;
         console.warn(
           `[ClaudeCredits] ${req.feature} failed on ${state.key.label}:`,
