@@ -5,15 +5,13 @@ import { generatePlaylist, MAX_PROMPT_LENGTH, songLine } from "../services/ai/pl
 import { ensureAutoplayNext } from "../services/autoplay";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { PlayerPanelService } from "../services/playerPanel";
-import { TelemetryService } from "../services/telemetry";
-import { commandEvent, noteRefusal, takeRefusal, takeRefusalQuery, takeWait } from "../services/telemetry/events";
+import { noteRefusal } from "../services/telemetry/events";
 import { isStationId, RADIO_STATIONS, RadioRequest, shuffledSeeds, startRadio, STATION_IDS } from "../services/radio";
-import { noteFeatureUse } from "../services/tips/featureUse";
 import { registerComponentHandler } from "../structs/componentRouter";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
 import { currentLocale, i18n } from "../utils/i18n";
 import { awaitVoiceJoin, runPlay } from "../utils/playFlow";
-import { serverRuleMessage } from "../utils/serverRules";
+import { pressAsCommand } from "../utils/pressAsCommand";
 import play from "./play";
 
 /** A pick in a station menu (services/stationMenu.ts): the same as `/radio station`, under the same server rules. */
@@ -22,39 +20,8 @@ registerComponentHandler("radio", async (interaction, [action, place]) => {
   const id = interaction.values[0];
   if (!isStationId(id)) return interaction.reply({ content: i18n.__("router.expired"), flags: MessageFlags.Ephemeral });
 
-  const startedAt = Date.now();
-  const record = (error?: unknown) => {
-    const refused = takeRefusal(interaction);
-    if (error === undefined && !refused) void noteFeatureUse(interaction.guild, "radio");
-    TelemetryService.getInstance().record(
-      commandEvent({
-        guildId: interaction.guildId,
-        userId: interaction.user.id,
-        command: "radio",
-        subcommand: `menu:${place}`,
-        ok: error === undefined,
-        error,
-        durationMs: Date.now() - startedAt,
-        refused,
-        waitedMs: takeWait(interaction),
-        query: takeRefusalQuery(interaction)
-      })
-    );
-  };
-  try {
-    // Blacklist, allowed channels, disabled command; the play path checks the DJ rule and a running game.
-    const refused = await serverRuleMessage(interaction, "radio");
-    if (refused) {
-      noteRefusal(interaction, "serverRule");
-      await interaction.reply({ content: refused, flags: MessageFlags.Ephemeral });
-    } else {
-      await startStation(interaction, id);
-    }
-  } catch (error) {
-    record(error ?? "unknown");
-    throw error;
-  }
-  record();
+  // The play path checks the DJ rule and a running game.
+  return pressAsCommand(interaction, { command: "radio", subcommand: `menu:${place}`, feature: "radio" }, () => startStation(interaction, id));
 });
 
 /**

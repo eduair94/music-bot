@@ -667,6 +667,11 @@ export class PlayerPanelService {
     return this.controlRefusal(interaction, "stop", currentTrackOf(queue));
   }
 
+  /** Why the member may not cut off the song playing, by the rules of the panel's ⏭; null when they may. */
+  public skipRefusal(interaction: ControlUser, queue: GuildQueue): Promise<string | null> {
+    return this.controlRefusal(interaction, "skip", currentTrackOf(queue));
+  }
+
   // -------------------------------------------------------------- buttons
 
   /**

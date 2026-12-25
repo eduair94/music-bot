@@ -2264,6 +2264,7 @@
       "prompt": "Prompt: {prompt}",
       "more": "…und {count} weitere",
       "play": "Abspielen",
+      "playNow": "Jetzt abspielen",
       "save": "In meinen Sammlungen speichern",
       "saveServer": "Als Server-Playlist speichern"
     }

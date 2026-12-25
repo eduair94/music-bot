@@ -2264,6 +2264,7 @@
       "prompt": "Prompt: {prompt}",
       "more": "…och {count} till",
       "play": "Spela",
+      "playNow": "Spela nu",
       "save": "Spara i mina samlingar",
       "saveServer": "Spara som serverspellista"
     }

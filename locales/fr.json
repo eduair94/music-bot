@@ -2266,6 +2266,7 @@
       "prompt": "Prompt : {prompt}",
       "more": "…et {count} de plus",
       "play": "Lire",
+      "playNow": "Lire maintenant",
       "save": "Enregistrer dans mes collections",
       "saveServer": "Enregistrer comme playlist du serveur"
     }

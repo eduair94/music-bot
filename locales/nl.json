@@ -2264,6 +2264,7 @@
       "prompt": "Prompt: {prompt}",
       "more": "…en nog {count}",
       "play": "Afspelen",
+      "playNow": "Nu afspelen",
       "save": "Opslaan in mijn collecties",
       "saveServer": "Opslaan als serverafspeellijst"
     }

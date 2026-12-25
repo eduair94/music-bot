@@ -2271,6 +2271,7 @@
       "prompt": "Opis: {prompt}",
       "more": "…i {count} więcej",
       "play": "Odtwórz",
+      "playNow": "Odtwórz teraz",
       "save": "Zapisz w moich kolekcjach",
       "saveServer": "Zapisz jako playlistę serwera"
     }

@@ -2264,6 +2264,7 @@
       "prompt": "Petición: {prompt}",
       "more": "…y {count} más",
       "play": "Reproducir",
+      "playNow": "Reproducir ahora",
       "save": "Guardar en mis colecciones",
       "saveServer": "Guardar como playlist del servidor"
     }

@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import {
   ButtonBuilder,
+  type ButtonInteraction,
   ButtonStyle,
   ChatInputCommandInteraction,
   ContainerBuilder,
@@ -13,18 +14,24 @@ import {
 import type { ICollection, ICollectionTrack } from "../models/Collection";
 import { aiAccess, consumeQuota, genBucket, refundQuota } from "../services/ai/aiAccess";
 import { ClaudeCallError, claudeCredits } from "../services/ai/claudeCredits";
+import { aiListOf, bringAheadOfOwnLists, bringListForward, markAiList } from "../services/ai/listQueue";
 import { AiPlaylist, generatePlaylist, MAX_AI_TRACKS, MAX_PROMPT_LENGTH, MIN_AI_TRACKS, songLine } from "../services/ai/playlistGenerator";
 import { collectionService } from "../services/collection";
 import { collectionLimitRefusal } from "../services/collectionLimits";
 import { loadCollection } from "../services/collectionPlayback";
 import { DatabaseService } from "../services/database";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue } from "../services/discordPlayer";
+import { PlayerPanelService } from "../services/playerPanel";
 import { noteRefusal } from "../services/telemetry/events";
 import { canManageServerPlaylists, serverOwnerKey } from "../services/serverPlaylists";
 import { registerComponentHandler } from "../structs/componentRouter";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
+import { cutOffSong } from "../utils/cutOff";
 import { safeText, truncate } from "../utils/format";
 import { currentLocale, descriptionLocalizations, i18n } from "../utils/i18n";
+import { gate } from "../utils/permissions";
 import { awaitVoiceJoin } from "../utils/playFlow";
+import { pressAsCommand } from "../utils/pressAsCommand";
 import { startAiRadio } from "./radio";
 
 /**
@@ -32,7 +39,9 @@ import { startAiRadio } from "./radio";
  *
  *   /ai playlist <prompt> [count] [play] [next] — a playlist for a
  *     description, queued right away (or just shown), with buttons to save
- *     it to your collections or as a server playlist.
+ *     it to your collections or as a server playlist. One that waits behind
+ *     a song also has "Play now", and goes ahead of the member's own earlier
+ *     AI playlists when nothing else waits.
  *   /ai radio <prompt> — endless AI radio (same as /radio prompt:).
  *
  * Premium servers and members get AI_PREMIUM_DAILY uses per server per day;
@@ -44,13 +53,15 @@ const EPHEMERAL = MessageFlags.Ephemeral;
 const ACCENT = 0x8b5cf6;
 const SHOWN_TRACKS = 20;
 
-/** Generated playlists kept for the Save / Play buttons (in memory; lost on restart). */
+/** Generated playlists kept for the card's buttons (in memory; lost on restart). */
 interface Pending {
   playlist: AiPlaylist;
   prompt: string;
   userId: string;
   guildId: string;
   at: number;
+  /** The card's small line (daily uses left). */
+  notice?: string;
 }
 const pending = new Map<string, Pending>();
 const PENDING_TTL_MS = 6 * 60 * 60 * 1000;
@@ -90,7 +101,11 @@ function asCollection(id: string, entry: Pending): ICollection {
   } as unknown as ICollection;
 }
 
-function buildCard(id: string, entry: Pending, options: { notice?: string; showPlay: boolean }): ContainerBuilder {
+/**
+ * `start`: the button that starts the list: "play" queues one only shown so
+ * far, "now" brings a waiting one to the front. `place`: where it waits.
+ */
+function buildCard(id: string, entry: Pending, start: "play" | "now" | null, place?: string): ContainerBuilder {
   const { playlist } = entry;
   const container = new ContainerBuilder().setAccentColor(ACCENT);
   const head = [`### 🤖 ${safeText(playlist.title, 80)}`];
@@ -104,11 +119,12 @@ function buildCard(id: string, entry: Pending, options: { notice?: string; showP
     .map((t, i) => `\`${String(i + 1).padStart(2, " ")}.\` ${safeText(t.title, 60)} · ${safeText(t.artist, 40)}`);
   if (playlist.tracks.length > SHOWN_TRACKS) lines.push(i18n.__mf("ai.card.more", { count: playlist.tracks.length - SHOWN_TRACKS }));
   container.addTextDisplayComponents((t) => t.setContent(lines.join("\n")));
-  if (options.notice) container.addTextDisplayComponents((t) => t.setContent(`-# ${options.notice}`));
+  for (const line of [place, entry.notice]) if (line) container.addTextDisplayComponents((t) => t.setContent(`-# ${line}`));
 
   const buttons: ButtonBuilder[] = [];
-  if (options.showPlay) {
-    buttons.push(new ButtonBuilder().setCustomId(`ai:play:${id}`).setLabel(i18n.__("ai.card.play")).setEmoji("▶️").setStyle(ButtonStyle.Primary));
+  if (start) {
+    const label = i18n.__(start === "now" ? "ai.card.playNow" : "ai.card.play");
+    buttons.push(new ButtonBuilder().setCustomId(`ai:${start}:${id}`).setLabel(label).setEmoji("▶️").setStyle(ButtonStyle.Primary));
   }
   buttons.push(
     new ButtonBuilder().setCustomId(`ai:save:${id}`).setLabel(i18n.__("ai.card.save")).setEmoji("💾").setStyle(ButtonStyle.Secondary),
@@ -129,15 +145,59 @@ async function freeName(owner: string, base: string): Promise<string> {
   return `${name} ${Date.now().toString(36)}`;
 }
 
+/** Queue the list and remember which waiting songs are its own. */
+async function loadList(interaction: ButtonInteraction<"cached"> | ChatInputCommandInteraction<"cached">, id: string, entry: Pending, mode: "next" | "end") {
+  const loaded = await loadCollection(interaction, asCollection(id, entry), mode, false);
+  if (loaded) markAiList(loaded.tracks, id);
+  return loaded;
+}
+
+/**
+ * "Play now": the list's waiting songs go first and the song playing is cut
+ * off, which takes what skipping it takes.
+ */
+async function playListNow(interaction: ButtonInteraction<"cached">, id: string, entry: Pending): Promise<unknown> {
+  // Its songs go ahead of what waits: the server's rule for adding songs, which /ai itself passes in the router.
+  if (!(await gate(interaction, "play"))) return noteRefusal(interaction, "playRule");
+  const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
+  // No song to cut off (or a game, which the loader refuses): the list is simply played.
+  if (!queue || queue.deleted || isGuessGameQueue(queue) || !hasSongOn(queue)) return loadList(interaction, id, entry, "next");
+
+  const refusal = await PlayerPanelService.getInstance().skipRefusal(interaction, queue);
+  if (refusal) {
+    noteRefusal(interaction, "skipRule");
+    return interaction.reply({ content: refusal, flags: EPHEMERAL });
+  }
+  const started = () => interaction.update({ components: [buildCard(id, entry, null)], allowedMentions: { parse: [] } } as any);
+  // Its turn came already, or a second press: what plays is the list.
+  if (aiListOf(queue.currentTrack) === id) return started();
+  if (bringListForward(queue, id)) {
+    cutOffSong(queue);
+    return started();
+  }
+  // Heard to the end or cleared: queued again, first in line.
+  const cutOff = queue.currentTrack;
+  const loaded = await loadList(interaction, id, entry, "next");
+  if (loaded?.behind && queue.currentTrack === cutOff) cutOffSong(queue);
+}
+
+/** Lists a press is starting right now: until their songs are in the queue, a second press would add them again. */
+const starting = new Set<string>();
+
+function startFromCard(interaction: ButtonInteraction<"cached">, id: string, subcommand: string, start: () => Promise<unknown>): Promise<unknown> {
+  if (starting.has(id)) return interaction.deferUpdate();
+  starting.add(id);
+  return pressAsCommand(interaction, { command: "ai", subcommand }, start).finally(() => starting.delete(id));
+}
+
 registerComponentHandler("ai", async (interaction, args) => {
   if (!interaction.inCachedGuild() || !interaction.isButton()) return;
   const [action, id] = args;
   const entry = pending.get(id);
   if (!entry) return interaction.reply({ content: `⌛ ${i18n.__("ai.expired")}`, flags: EPHEMERAL });
 
-  if (action === "play") {
-    return loadCollection(interaction, asCollection(id, entry), "end", false);
-  }
+  if (action === "play") return startFromCard(interaction, id, "card:play", () => loadList(interaction, id, entry, "end"));
+  if (action === "now") return startFromCard(interaction, id, "card:now", () => playListNow(interaction, id, entry));
   if (!DatabaseService.getInstance().isReady()) return interaction.reply({ content: `⚠️ ${i18n.__("collections.error")}`, flags: EPHEMERAL });
 
   if (action === "save" || action === "server") {
@@ -235,14 +295,20 @@ async function makePlaylist(interaction: ChatInputCommandInteraction<"cached">, 
 
   const entry: Pending = { playlist, prompt, userId: interaction.user.id, guildId: interaction.guildId, at: Date.now() };
   const id = remember(entry);
-  const notice = await aiTrialNote(access, interaction.guildId);
-  const card = buildCard(id, entry, { notice: notice ?? undefined, showPlay: !play });
+  entry.notice = (await aiTrialNote(access, interaction.guildId)) ?? undefined;
 
   if (!play) {
-    return interaction.editReply({ components: [card], flags: V2, allowedMentions: { parse: [] } } as any);
+    return interaction.editReply({ components: [buildCard(id, entry, "play")], flags: V2, allowedMentions: { parse: [] } } as any);
   }
   // The loader answers in the deferred reply (queued / why not); the card follows it.
-  await loadCollection(interaction, asCollection(id, entry), next ? "next" : "end", false);
+  const loaded = await loadList(interaction, id, entry, next ? "next" : "end");
+  // A second list is asked for because the first was not it: it does not wait
+  // for the first one's 19 songs (prod 2026-12-20..25: 4 members asked again
+  // within 2 minutes and heard none of it; 3 of the 9 servers sent the bot away).
+  // Decided once it is in: whoever added a song in the meantime keeps their place.
+  const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
+  const ahead = Boolean(loaded?.behind && !next && queue && bringAheadOfOwnLists(queue, id, interaction.user.id));
+  const card = buildCard(id, entry, loaded?.behind ? "now" : null, ahead ? i18n.__("collections.load.queuedNext") : undefined);
   await interaction.followUp({ components: [card], flags: V2, allowedMentions: { parse: [] } } as any).catch((error) => {
     console.error("[ai] Could not send the playlist card:", (error as Error)?.message ?? error);
   });

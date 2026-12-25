@@ -2456,6 +2456,7 @@
       "prompt": "Prompt: {prompt}",
       "more": "…and {count} more",
       "play": "Play",
+      "playNow": "Play now",
       "save": "Save to my collections",
       "saveServer": "Save as server playlist"
     }

@@ -2264,6 +2264,7 @@
       "prompt": "Prompt: {prompt}",
       "more": "…dan {count} lagi",
       "play": "Putar",
+      "playNow": "Putar sekarang",
       "save": "Simpan ke koleksiku",
       "saveServer": "Simpan sebagai playlist server"
     }

@@ -2265,6 +2265,7 @@
       "prompt": "Prompt: {prompt}",
       "more": "…și încă {count}",
       "play": "Redă",
+      "playNow": "Redă acum",
       "save": "Salvează în colecțiile mele",
       "saveServer": "Salvează ca playlist de server"
     }

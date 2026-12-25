@@ -2264,6 +2264,7 @@
       "prompt": "Zadání: {prompt}",
       "more": "…a dalších {count}",
       "play": "Přehrát",
+      "playNow": "Přehrát hned",
       "save": "Uložit do mých kolekcí",
       "saveServer": "Uložit jako serverový playlist"
     }

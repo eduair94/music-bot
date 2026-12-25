@@ -2264,6 +2264,7 @@
       "prompt": "Tono: {prompt}",
       "more": "…me ētahi atu {count}",
       "play": "Whakatangihia",
+      "playNow": "Whakatangihia ināianei",
       "save": "Tiakina ki ōku kohinga",
       "saveServer": "Tiakina hei rārangi waiata tūmau"
     }

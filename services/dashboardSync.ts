@@ -36,6 +36,7 @@ import { PlayerPanelService } from "./playerPanel";
 import { searchYouTube } from "./youtubeSearch";
 import { TelemetryService } from "./telemetry";
 import { commandEvent } from "./telemetry/events";
+import { cutOffSong } from "../utils/cutOff";
 
 /** Outcome of a bus command, already in the requester's (or server's) language. */
 export interface BusOutcome {
@@ -792,7 +793,7 @@ export class DashboardSyncService {
 
       const result = await play(query);
 
-      if (replacing && result.position === 1) result.queue.node.skip();
+      if (replacing && result.position === 1) cutOffSong(result.queue);
       if (params.radio && typeof params.radio === "object") {
         // /radio station or AI DJ handed over by the primary: start the same session here.
         startRadio(result.queue, params.radio as unknown as RadioRequest, result.track, member.user);

@@ -1,5 +1,6 @@
 import { ChatInputCommandInteraction, PermissionsBitField, SlashCommandBuilder } from "discord.js";
 import { DiscordPlayerService } from "../services/discordPlayer";
+import { cutOffSong } from "../utils/cutOff";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import { gate, isRequesterOf } from "../utils/permissions";
 import { awaitVoiceJoin, runPlay } from "../utils/playFlow";
@@ -37,7 +38,7 @@ export default {
 
     const result = await runPlay({ interaction, query: interaction.options.getString("song", true), next: true, now: true });
     if (result && replacing && result.position === 1) {
-      result.queue.node.skip();
+      cutOffSong(result.queue);
     }
   }
 };

@@ -2264,6 +2264,7 @@
       "prompt": "프롬프트: {prompt}",
       "more": "…외 {count}곡",
       "play": "재생",
+      "playNow": "지금 재생",
       "save": "내 컬렉션에 저장",
       "saveServer": "서버 플레이리스트로 저장"
     }

@@ -1,3 +1,4 @@
+import { QueueRepeatMode } from "discord-player";
 import { MessageFlags } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -416,7 +417,10 @@ describe("/playnow", () => {
       size: 0,
       channel: null,
       currentTrack: { requestedBy: null },
-      node: { skip }
+      // Its song is on repeat: it would start over instead of making way.
+      repeatMode: QueueRepeatMode.TRACK,
+      setRepeatMode: vi.fn(),
+      node: { skip, isPaused: () => false }
     };
     getQueue.mockReturnValue(live as never);
     play.mockResolvedValue({ ...started(), queue: live, position: 1 } as never);
@@ -424,6 +428,7 @@ describe("/playnow", () => {
     await running;
 
     expect(play).toHaveBeenCalledTimes(1);
+    expect(live.setRepeatMode).toHaveBeenCalledWith(QueueRepeatMode.OFF);
     expect(skip).toHaveBeenCalledTimes(1);
   });
 });

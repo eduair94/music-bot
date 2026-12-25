@@ -2264,6 +2264,7 @@
       "prompt": "Mô tả: {prompt}",
       "more": "…và {count} bài nữa",
       "play": "Phát",
+      "playNow": "Phát ngay",
       "save": "Lưu vào bộ sưu tập của tôi",
       "saveServer": "Lưu thành playlist server"
     }

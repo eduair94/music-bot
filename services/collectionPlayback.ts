@@ -206,20 +206,32 @@ async function blockedReason(interaction: RepliableInteraction<"cached">): Promi
   return null;
 }
 
+/** What loading a collection put in this instance's queue. */
+export interface LoadedCollection {
+  /** Its songs, in order (the first may be playing already). */
+  tracks: Track[];
+  /** A song was on: the collection waits behind it. */
+  behind: boolean;
+}
+
 /**
  * Queue a collection for the user behind `interaction`. `next` puts it right
  * after the current song (or starts it when nothing plays); `end` appends.
+ * Null when nothing was queued here: refused (the member was told why), or
+ * handed to another Bypass instance.
  */
 export async function loadCollection(
   interaction: RepliableInteraction<"cached">,
   collection: ICollection,
   mode: LoadMode,
   ephemeral: boolean
-): Promise<void> {
-  if (collection.tracks.length === 0) {
-    noteRefusal(interaction, "empty");
-    return respond(interaction, `📭 ${i18n.__("collections.load.empty")}`);
-  }
+): Promise<LoadedCollection | null> {
+  const refuse = async (code: string, message: string) => {
+    noteRefusal(interaction, code);
+    await respond(interaction, message);
+    return null;
+  };
+  if (collection.tracks.length === 0) return refuse("empty", `📭 ${i18n.__("collections.load.empty")}`);
 
   const guildId = interaction.guildId;
   const settings = await GuildSettingsService.getInstance().getSettings(guildId);
@@ -229,12 +241,11 @@ export async function loadCollection(
   const playable = collection.tracks.filter((t) => fitsLengthLimit(timed(t), maxSeconds * 1000));
   if (playable.length === 0) {
     const code = lengthRefusal(collection.tracks.map(timed));
-    noteRefusal(interaction, code);
     const message =
       code === "unknownLength"
         ? unknownLengthMessage(maxSeconds * 1000, unknownLengthKind(collection.tracks.map(timed)))
         : `⏱️ ${i18n.__mf("play.tooLong", { max: formatDuration(maxSeconds * 1000) })}`;
-    return respond(interaction, message);
+    return refuse(code, message);
   }
 
   // Fleet: when another Bypass instance serves (or should serve) the member's
@@ -247,13 +258,10 @@ export async function loadCollection(
     ephemeral,
     collection: { name: collection.name, tracks: playable.slice(1) }
   });
-  if (handedOff) return;
+  if (handedOff) return null;
 
   const blocked = await blockedReason(interaction);
-  if (blocked) {
-    noteRefusal(interaction, blocked.code);
-    return respond(interaction, blocked.message);
-  }
+  if (blocked) return refuse(blocked.code, blocked.message);
 
   if (!interaction.deferred && !interaction.replied) {
     await interaction.deferReply(ephemeral ? { flags: MessageFlags.Ephemeral } : {});
@@ -271,11 +279,13 @@ export async function loadCollection(
     result = await runPlay({ interaction, query: playQueryFor(playable[index]), next: mode === "next", ephemeral, local: true });
     if (result) break;
     // runPlay already told the user why; only a song-specific failure is worth another try.
-    if (await blockedReason(interaction)) return;
+    if (await blockedReason(interaction)) return null;
   }
-  if (!result) return;
+  if (!result) return null;
 
+  const waiting = new Set(result.queue.tracks.toArray());
   const { queued, leftOut } = queueCollectionRest(result, playable.slice(index + 1), interaction.user);
+  const tracks = [result.track, ...result.queue.tracks.toArray().filter((track) => !waiting.has(track))];
   const added = 1 + queued;
   const skipped = collection.tracks.length - added - leftOut;
   const lines = [i18n.__mf("collections.load.success", { name: safeText(collection.name, 80), count: added })];
@@ -294,4 +304,5 @@ export async function loadCollection(
       .editReply({ content: lines.join("\n"), components: [], allowedMentions: { parse: [] } })
       .catch((error) => console.error("[collections] Could not confirm load:", (error as Error)?.message ?? error));
   }
+  return { tracks, behind: wasActive };
 }

@@ -2264,6 +2264,7 @@
       "prompt": "İstem: {prompt}",
       "more": "…ve {count} tane daha",
       "play": "Çal",
+      "playNow": "Şimdi çal",
       "save": "Koleksiyonlarıma kaydet",
       "saveServer": "Sunucu çalma listesi olarak kaydet"
     }

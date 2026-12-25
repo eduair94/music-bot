@@ -2264,6 +2264,7 @@
       "prompt": "プロンプト：{prompt}",
       "more": "…ほか{count}曲",
       "play": "再生",
+      "playNow": "今すぐ再生",
       "save": "マイコレクションに保存",
       "saveServer": "サーバープレイリストとして保存"
     }

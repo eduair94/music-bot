@@ -2264,6 +2264,7 @@
       "prompt": "提示：{prompt}",
       "more": "…還有 {count} 首",
       "play": "播放",
+      "playNow": "立即播放",
       "save": "儲存到我的收藏",
       "saveServer": "儲存為伺服器播放清單"
     }
