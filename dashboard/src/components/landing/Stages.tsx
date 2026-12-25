@@ -99,11 +99,12 @@ export default function Stages({ stats }: { stats?: PublicStats | null }) {
               <h3 className="bill ink-print text-[clamp(2rem,4vw,3.5rem)]">{instanceName(n)}</h3>
               <StageState player={live?.players.find((p) => p.instance === n)} />
               <p className="mt-3 hidden text-[15px] leading-relaxed text-ink-2 sm:block">{t(n === 1 ? "first" : "extra")}</p>
+              {/* The whole stage is the link: a visitor from ChatGPT clicked "Bypass" twice and nothing happened (Clarity 2026-12-25). */}
               <Link
                 href={n === 1 ? "/invite?ref=site-stages" : `/invite?bot=${n}&ref=site-stages`}
                 prefetch={false}
                 data-track-location="stages"
-                className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-4 text-[15px] font-semibold text-ink underline decoration-2 underline-offset-4 hover:decoration-[3px]"
+                className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-4 text-[15px] font-semibold text-ink underline decoration-2 underline-offset-4 after:absolute after:inset-0 hover:decoration-[3px]"
               >
                 {t("add", { name: instanceName(n) })}
               </Link>
