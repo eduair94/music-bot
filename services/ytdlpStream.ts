@@ -1,10 +1,10 @@
 import { spawn as nodeSpawn, type ChildProcess } from "child_process";
 import { mkdtempSync, rmSync } from "fs";
 import { tmpdir } from "os";
-import { join, resolve } from "path";
+import { join } from "path";
 import { PassThrough, Readable } from "stream";
 import { isSoundCloudUrl } from "./soundcloud";
-import { YTDLP_NETWORK_ARGS } from "./ytdlpJson";
+import { youTubeAccessArgs, YTDLP_NETWORK_ARGS } from "./ytdlpJson";
 
 /**
  * yt-dlp audio streaming for the player.
@@ -81,10 +81,9 @@ export function ytdlpStreamArgs(url: string, cookies: boolean, playerClient?: st
     "--retries", LONG_DOWNLOAD_RETRIES,
     "--fragment-retries", "3",
     ...YTDLP_NETWORK_ARGS,
-    ...(playerClient ? ["--extractor-args", `youtube:player_client=${playerClient}`] : []),
+    // Its cookies.txt path is absolute: each run's working directory is a temp directory of its own (runYtDlp).
+    ...youTubeAccessArgs({ cookies, playerClient }),
     "--output", "-",
-    // Absolute: each run's working directory is a temp directory of its own (runYtDlp).
-    ...(cookies ? ["--cookies", resolve("cookies.txt")] : []),
     url,
   ];
 }

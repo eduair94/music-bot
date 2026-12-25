@@ -11,7 +11,8 @@ vi.mock("../../services/linkBridge", async (original) => ({
 const findYouTubeVideo = vi.fn();
 vi.mock("../../services/youtubeSearch", async (original) => ({
   ...(await original<typeof import("../../services/youtubeSearch")>()),
-  findYouTubeVideo: (id: string) => findYouTubeVideo(id)
+  findYouTubeVideo: (id: string) => findYouTubeVideo(id),
+  askYtDlpForVideo: async () => ({ video: null, refused: "unavailable" })
 }));
 
 import { DiscordPlayerService } from "../../services/discordPlayer";

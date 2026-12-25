@@ -98,7 +98,7 @@ const RESUMED_BYTES = 64 * 1024;
 export function audioContentProblem(contentType: string | null | undefined): string | null {
   const type = (contentType ?? "").split(";")[0].trim().toLowerCase();
   if (/mpegurl|x-scpls|pls\+xml|xspf/.test(type)) return `a playlist (${type}), not audio`;
-  if (type.startsWith("text/") || /json|xml|html/.test(type)) return `not audio (${type})`;
+  if (/^(text|image|font)\//.test(type) || /json|xml|html|pdf|zip|msword|rtf|ms-excel|ms-powerpoint|opendocument|7z|rar/.test(type)) return `not audio (${type})`;
   return null;
 }
 

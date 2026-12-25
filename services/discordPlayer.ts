@@ -1,5 +1,5 @@
 import { AttachmentExtractor, SpotifyExtractor } from "@discord-player/extractor";
-import { ytdlpJson } from "./ytdlpJson";
+import { ytdlpJson, type YouTubeAccess } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
 import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcastQuery, spotifySearchWords, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
@@ -26,7 +26,7 @@ import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, song
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { CHANNEL_SONGS, listingEntries, topicArtist, youTubePageOf, type YouTubePage } from "./youtubeChannel";
 import { listMix } from "./youtubeMix";
-import { findYouTubeVideo } from "./youtubeSearch";
+import { askYtDlpForVideo, findYouTubeVideo, type YouTubeRefusal } from "./youtubeSearch";
 import { fitsLengthLimit, hasOwnExtractor, lengthRefusal, sourceSearchEngine, unknownLengthKind } from "./sourceQueries";
 import { StationExtractor } from "./stations/extractor";
 import { PodcastExtractor } from "./podcasts/extractor";
@@ -480,6 +480,8 @@ export class DiscordPlayerService {
   private static instance: DiscordPlayerService;
   private player: Player | null = null;
   private initialized = false;
+  /** How this server's yt-dlp runs reach YouTube (set in initialize()). */
+  private youTubeAccess: YouTubeAccess = { cookies: false };
   /** The stream failure last reported for a queue (see the "error" listener). */
   private readonly reportedFailures = new WeakMap<GuildQueue, string>();
   /** When a queue was last told of a song without sound (see noteSilentSong). */
@@ -531,6 +533,7 @@ export class DiscordPlayerService {
     // discord-player pipes it into FFmpeg while the voice connection is being
     // established, so any wait here lets connectionTimeout fire first.
     const playerClient = fastPlayerClients();
+    this.youTubeAccess = { cookies: hasCookies, playerClient };
     const createYtDlpStream = async (track: Track): Promise<Readable> => {
       console.log(`[DiscordPlayer] 🎧 Creating yt-dlp stream for: ${track.title}`);
       console.log(`[DiscordPlayer] 🔗 Track URL: ${track.url}`);
@@ -1222,7 +1225,7 @@ export class DiscordPlayerService {
       console.error("[DiscordPlayer] Search error:", error);
     }
     if ((!result || result.isEmpty()) && isHttpUrl(normalized)) {
-      result = (await this.trackForVideoLink(normalized, requestedBy).catch(() => null)) ?? result;
+      result = (await this.trackForVideoLink(normalized, requestedBy).catch(() => null))?.result ?? result;
     }
     return result;
   }
@@ -1339,21 +1342,28 @@ export class DiscordPlayerService {
 
   /**
    * A one-track result for a YouTube video link whose lookup came back empty,
-   * from the search listing / oEmbed (findYouTubeVideo). Null = not a video
-   * link, or YouTube has no such public video.
+   * from the search listing / oEmbed (findYouTubeVideo), else from yt-dlp's
+   * signed-in lookup, which also says why YouTube keeps a video from us
+   * (`refused`: private, removed…). Null = not a video link.
    */
-  private async trackForVideoLink(link: string, requestedBy: User | null): Promise<SearchResult | null> {
+  private async trackForVideoLink(link: string, requestedBy: User | null): Promise<{ result: SearchResult | null; refused?: YouTubeRefusal | null } | null> {
     const id = youTubeVideoId(link);
     if (!id || !this.player) return null;
-    const video = await findYouTubeVideo(id);
-    if (!video) return null;
-    console.warn(`[DiscordPlayer] ↪️ YouTube would not describe ${id} to this server; using its listing: ${video.title}`);
+    let video = await findYouTubeVideo(id);
+    if (video) {
+      console.warn(`[DiscordPlayer] ↪️ YouTube would not describe ${id} to this server; using its listing: ${video.title}`);
+    } else {
+      const answer = await askYtDlpForVideo(id, this.youTubeAccess);
+      if (!answer.video) return { result: null, refused: answer.refused };
+      video = answer.video;
+      console.log(`[DiscordPlayer] ↪️ No public listing names ${id}, yt-dlp does: ${video.title}`);
+    }
     const track = this.buildYouTubeTrack(
       { id, title: video.title, duration: video.durationSec, uploader: video.author },
       requestedBy,
       this.getYouTubeExtractor()
     );
-    return this.searchResultOf(link, track, requestedBy);
+    return { result: this.searchResultOf(link, track, requestedBy) };
   }
 
   /** A one-track search result for a YouTube track we built ourselves. */
@@ -1690,8 +1700,11 @@ export class DiscordPlayerService {
     // A YouTube video link the extractor could not describe (bot check on
     // the server's IP): build the track from the search listing; it streams
     // through the yt-dlp chain like any other.
+    let videoRefused: YouTubeRefusal | null | undefined;
     if ((!searchResult || searchResult.isEmpty()) && isHttpUrl(query)) {
-      searchResult = (await this.trackForVideoLink(query, requestedBy)) ?? searchResult;
+      const video = await this.trackForVideoLink(query, requestedBy);
+      searchResult = video?.result ?? searchResult;
+      videoRefused = video?.refused;
     }
     // Likewise a SoundCloud song it could not read: matched on YouTube by its name.
     if (!searchResult || searchResult.isEmpty()) {
@@ -1700,7 +1713,7 @@ export class DiscordPlayerService {
     }
 
     if (!searchResult || searchResult.isEmpty()) {
-      throw new PlayError("noResults", { query, ...this.linkRefusal(query) });
+      throw new PlayError("noResults", { query, ...(videoRefused ? { reason: videoRefused, site: "YouTube" } : this.linkRefusal(query)) });
     }
     return searchResult;
   }

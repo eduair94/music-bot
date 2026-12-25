@@ -1,4 +1,5 @@
 import { spawn as nodeSpawn } from "child_process";
+import { resolve as resolvePath } from "path";
 
 /**
  * Metadata from yt-dlp (`--dump-single-json`): YouTube playlists and searches
@@ -10,6 +11,26 @@ import { spawn as nodeSpawn } from "child_process";
 /** Network flags every yt-dlp run of the bot shares (the stream's too: services/ytdlpStream.ts). */
 export const YTDLP_NETWORK_ARGS: readonly string[] = ["--socket-timeout", "15", "--force-ipv4", "--geo-bypass", "--js-runtimes", "node"];
 
+/**
+ * How the bot's yt-dlp runs reach YouTube: signed in with the server's
+ * cookies.txt when it has one, through the player clients that answer
+ * fastest (services/ytdlpStream.ts FAST_PLAYER_CLIENTS). Without them YouTube
+ * asks a datacenter address to "confirm you're not a bot".
+ */
+export interface YouTubeAccess {
+  cookies: boolean;
+  /** youtube player_client list; empty = yt-dlp's defaults. */
+  playerClient?: string;
+}
+
+/** yt-dlp's arguments for `access`, the same for a song's audio and for what it is called. */
+export function youTubeAccessArgs({ cookies, playerClient }: YouTubeAccess): string[] {
+  return [
+    ...(playerClient ? ["--extractor-args", `youtube:player_client=${playerClient}`] : []),
+    ...(cookies ? ["--cookies", resolvePath("cookies.txt")] : [])
+  ];
+}
+
 export interface YtDlpJsonOptions {
   /**
    * List a playlist's entries without opening each one (fast: one request
@@ -18,6 +39,8 @@ export interface YtDlpJsonOptions {
   flat?: boolean;
   /** Most playlist entries to list. */
   limit?: number;
+  /** For a YouTube video, whose details YouTube keeps from anonymous servers. */
+  youtube?: YouTubeAccess;
   /** Give up after this long (default 45 s). */
   timeoutMs?: number;
   /** For tests: what starts yt-dlp. */
@@ -27,7 +50,7 @@ export interface YtDlpJsonOptions {
 const DEFAULT_TIMEOUT_MS = 45_000;
 
 /** The arguments for one metadata run (pure, for tests). */
-export function ytdlpJsonArgs(url: string, options: Pick<YtDlpJsonOptions, "flat" | "limit"> = {}): string[] {
+export function ytdlpJsonArgs(url: string, options: Pick<YtDlpJsonOptions, "flat" | "limit" | "youtube"> = {}): string[] {
   return [
     ...(options.flat ? ["--flat-playlist"] : []),
     "--dump-single-json",
@@ -35,6 +58,7 @@ export function ytdlpJsonArgs(url: string, options: Pick<YtDlpJsonOptions, "flat
     "--ignore-errors",
     ...(options.limit ? ["--playlist-end", String(Math.max(1, Math.floor(options.limit)))] : []),
     ...YTDLP_NETWORK_ARGS,
+    ...(options.youtube ? youTubeAccessArgs(options.youtube) : []),
     url
   ];
 }
@@ -79,11 +103,15 @@ export function ytdlpJson<T = any>(url: string, options: YtDlpJsonOptions = {}):
     proc.on("close", (code) => {
       // --ignore-errors: a playlist with a broken entry still exits 0 with its JSON.
       if (!stdout.trim()) return settle(new Error(ytdlpErrorLine(stderr, code)));
+      let json: T | null;
       try {
-        settle(null, JSON.parse(stdout) as T);
+        json = JSON.parse(stdout) as T | null;
       } catch (error) {
-        settle(new Error(`yt-dlp printed no JSON: ${(error as Error).message}`));
+        return settle(new Error(`yt-dlp printed no JSON: ${(error as Error).message}`));
       }
+      // It also prints "null" for a video it was refused: the reason is on stderr.
+      if (json === null) return settle(new Error(ytdlpErrorLine(stderr, code)));
+      settle(null, json);
     });
   });
 }

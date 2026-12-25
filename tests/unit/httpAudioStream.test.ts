@@ -54,6 +54,9 @@ describe("audioContentProblem", () => {
     expect(audioContentProblem("audio/aacp")).toBeNull();
     expect(audioContentProblem("application/ogg")).toBeNull();
     expect(audioContentProblem("application/octet-stream")).toBeNull();
+    expect(audioContentProblem("video/mp4")).toBeNull();
+    // A pasted picture was queued as a song that never sounded.
+    for (const type of ["image/jpeg", "image/webp", "application/pdf", "application/zip", "application/msword", "application/vnd.rar"]) expect(audioContentProblem(type)).toMatch(/not audio/);
     expect(audioContentProblem(null)).toBeNull();
     expect(audioContentProblem("text/html; charset=utf-8")).toMatch(/text\/html/);
     expect(audioContentProblem("application/vnd.apple.mpegurl")).toMatch(/playlist/);

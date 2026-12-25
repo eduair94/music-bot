@@ -34,8 +34,22 @@ describe("normalizeYouTubeQuery", () => {
     "https://www.youtube.com/embed/dQw4w9WgXcQ",
     "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0",
     "https://m.youtube.com/shorts/dQw4w9WgXcQ",
-    "https://youtu.be/dQw4w9WgXcQ?si=x"
+    "https://youtu.be/dQw4w9WgXcQ?si=x",
+    "https://studio.youtube.com/video/dQw4w9WgXcQ/edit",
+    "https://studio.youtube.com/video/dQw4w9WgXcQ",
+    "https://www.youtube.com/e/dQw4w9WgXcQ",
+    "https://www.youtubekids.com/watch?v=dQw4w9WgXcQ",
+    "https://www.youtube.com/attribution_link?a=x&u=%2Fwatch%3Fv%3DdQw4w9WgXcQ%26feature%3Dshare",
+    "https://www.youtube.com/redirect?event=video_description&q=https%3A%2F%2Fyoutu.be%2FdQw4w9WgXcQ"
   ])("%s is that video", (link) => expect(normalizeYouTubeQuery(link)).toBe(WATCH));
+
+  it("follows a wrapped link out of YouTube, and only one wrapper deep", () => {
+    const spotify = "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT";
+    expect(normalizeYouTubeQuery(`https://www.youtube.com/redirect?q=${encodeURIComponent(spotify)}`)).toBe(spotify);
+    for (const bad of ["javascript:alert(1)", "file:///etc/passwd", "https://www.youtube.com/redirect?q=https%3A%2F%2Fa.com", ""]) {
+      expect(normalizeYouTubeQuery(`https://www.youtube.com/redirect?q=${encodeURIComponent(bad)}`)).toBe("https://www.youtube.com/redirect");
+    }
+  });
 
   it("reads a search page as the words searched for", () => {
     expect(normalizeYouTubeQuery("https://www.youtube.com/results?search_query=never+gonna+give")).toBe("never gonna give");

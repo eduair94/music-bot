@@ -16,9 +16,11 @@ vi.mock("../../services/linkBridge", async (original) => ({
   bridgeLink: async () => null
 }));
 const findYouTubeVideo = vi.fn();
+const askYtDlpForVideo = vi.fn();
 vi.mock("../../services/youtubeSearch", async (original) => ({
   ...(await original<typeof import("../../services/youtubeSearch")>()),
-  findYouTubeVideo: (id: string) => findYouTubeVideo(id)
+  findYouTubeVideo: (id: string) => findYouTubeVideo(id),
+  askYtDlpForVideo: (id: string) => askYtDlpForVideo(id)
 }));
 
 import { PlayError, DiscordPlayerService } from "../../services/discordPlayer";
@@ -63,6 +65,7 @@ describe("a YouTube link the extractor cannot describe", () => {
   afterEach(() => {
     service.player = null;
     findYouTubeVideo.mockReset();
+    askYtDlpForVideo.mockReset();
     vi.restoreAllMocks();
   });
 
@@ -100,11 +103,47 @@ describe("a YouTube link the extractor cannot describe", () => {
     expect(played!.tracks[0].url).toBe(`https://www.youtube.com/watch?v=${ID}`);
   });
 
-  it("still says nothing was found for a video YouTube does not have", async () => {
+  it("plays a video no public listing names (embedding off), as yt-dlp describes it", async () => {
     usePlayer();
     findYouTubeVideo.mockResolvedValue(null);
+    askYtDlpForVideo.mockResolvedValue({ video: { id: ID, title: "Woof", author: "Epicleptic", durationSec: 12 } });
 
-    await expect(service.play(voice, `https://www.youtube.com/watch?v=${ID}`, text, 128, 100)).rejects.toBeInstanceOf(PlayError);
+    await service.play(voice, `https://www.youtube.com/watch?v=${ID}`, text, 128, 100);
+
+    expect(played!.tracks[0]).toMatchObject({ url: `https://www.youtube.com/watch?v=${ID}`, title: "Woof", durationMS: 12_000 });
+  });
+
+  it("does not ask yt-dlp about a video its listing names", async () => {
+    usePlayer();
+    findYouTubeVideo.mockResolvedValue(LISTED);
+
+    await service.play(voice, `https://www.youtube.com/watch?v=${ID}`, text, 128, 100);
+
+    expect(askYtDlpForVideo).not.toHaveBeenCalled();
+  });
+
+  it("says why YouTube keeps a video from the bot", async () => {
+    usePlayer();
+    findYouTubeVideo.mockResolvedValue(null);
+    askYtDlpForVideo.mockResolvedValue({ video: null, refused: "signIn" });
+
+    const refusal = await service.play(voice, `https://studio.youtube.com/video/${ID}/edit`, text, 128, 100).catch((error) => error);
+
+    expect(askYtDlpForVideo).toHaveBeenCalledWith(ID);
+    expect(refusal).toBeInstanceOf(PlayError);
+    expect(refusal.detail).toMatchObject({ reason: "signIn", site: "YouTube" });
+    expect(played).toBeNull();
+  });
+
+  it("still says nothing was found when nobody knows why", async () => {
+    usePlayer();
+    findYouTubeVideo.mockResolvedValue(null);
+    askYtDlpForVideo.mockResolvedValue({ video: null, refused: null });
+
+    const refusal = await service.play(voice, `https://www.youtube.com/watch?v=${ID}`, text, 128, 100).catch((error) => error);
+
+    expect(refusal).toBeInstanceOf(PlayError);
+    expect(refusal.detail.reason).toBeUndefined();
     expect(played).toBeNull();
   });
 
@@ -175,6 +214,7 @@ describe("looking a YouTube link up without playing it", () => {
   afterEach(() => {
     service.player = null;
     findYouTubeVideo.mockReset();
+    askYtDlpForVideo.mockReset();
     vi.restoreAllMocks();
   });
 
@@ -222,6 +262,8 @@ describe("looking a YouTube link up without playing it", () => {
   it("keeps the empty answer when YouTube has no such video", async () => {
     usePlayer();
     findYouTubeVideo.mockResolvedValue(null);
+
+    askYtDlpForVideo.mockResolvedValue({ video: null, refused: "unavailable" });
 
     expect((await service.search(`https://www.youtube.com/watch?v=${ID}`))?.isEmpty()).toBe(true);
   });

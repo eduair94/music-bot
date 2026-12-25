@@ -17,6 +17,7 @@ export interface VideoResult {
 }
 
 import { spawn } from "child_process";
+import { ytdlpJson, type YouTubeAccess } from "./ytdlpJson";
 
 type Innertube = any;
 
@@ -169,8 +170,8 @@ export interface YouTubeVideo {
  * throws on it, and every pasted link answered "Nothing found" (prod
  * 2026-12-12: 4 of 4 links). The search listing still names the video, and
  * oEmbed (no length) covers what search misses (live streams). The audio
- * itself comes from the yt-dlp chain, not from here. Null = YouTube has no
- * such public video.
+ * itself comes from the yt-dlp chain, not from here. Null = no public listing
+ * names it (askYtDlpForVideo then asks signed in).
  */
 export async function findYouTubeVideo(
   id: string,
@@ -187,6 +188,51 @@ export async function findYouTubeVideo(
     return { id, title: body.title, author: typeof body.author_name === "string" ? body.author_name : null, durationSec: null };
   } catch {
     return null;
+  }
+}
+
+/** Why YouTube keeps a video from the bot: the texts of play.linkRefused (utils/playFlow.ts). */
+export type YouTubeRefusal = "signIn" | "blocked" | "unavailable";
+
+/** The reason behind yt-dlp's error line for a YouTube video; null when it says nothing about the video. Pure. */
+export function youTubeRefusal(message: string): YouTubeRefusal | null {
+  if (/private video/i.test(message)) return "signIn";
+  // "Sign in to confirm you're not a bot": about this server, not about the video.
+  // The same for a bare "Please sign in", and for YouTube being down.
+  if (/not a bot|please sign in|needs to be reloaded|HTTP Error (403|429|5\d\d)|rate-limited|try again later/i.test(message)) return "blocked";
+  // No format to pick from: yt-dlp's trouble with a video that exists.
+  if (/format is not available|no video formats/i.test(message)) return null;
+  if (/video is private|members[- ]only|join this channel|confirm your age|sign in/i.test(message)) return "signIn";
+  if (/unavailable|not available|not made this video available|removed|terminated|does not exist|no longer|premieres in|will begin in/i.test(message)) return "unavailable";
+  return null;
+}
+
+/** The signed-in answer about a video: what it is, or why it cannot be played (null = not known). */
+export type YouTubeAnswer = { video: YouTubeVideo; refused?: undefined } | { video: null; refused: YouTubeRefusal | null };
+
+/**
+ * One video as yt-dlp sees it with the bot's YouTube session: what streams
+ * its audio knows it even when no public listing does. A video whose owner
+ * turned embedding off answers oEmbed 401 and may miss the search too, so a
+ * public link that plays fine read "Nothing found" (prod 2026-12-24: pasted 4
+ * times, then uploaded as a file). ~2 s, so it is asked last.
+ */
+export async function askYtDlpForVideo(
+  id: string,
+  access: YouTubeAccess,
+  { timeoutMs = 12_000, json = ytdlpJson }: { timeoutMs?: number; json?: typeof ytdlpJson } = {}
+): Promise<YouTubeAnswer> {
+  try {
+    const info = await json(`https://www.youtube.com/watch?v=${id}`, { youtube: access, timeoutMs });
+    if (typeof info?.title !== "string" || !info.title) return { video: null, refused: null };
+    const durationSec = typeof info.duration === "number" && info.duration > 0 ? Math.round(info.duration) : null;
+    return { video: { id, title: info.title, author: info.channel || info.uploader || null, durationSec } };
+  } catch (error) {
+    const message = (error as Error)?.message ?? "";
+    const refused = youTubeRefusal(message);
+    // YouTube's "no" is the answer; anything else (a timeout, a broken yt-dlp) is ours to look into.
+    if (refused !== "signIn" && refused !== "unavailable") console.warn(`[YouTubeSearch] yt-dlp could not describe ${id}: ${message.slice(0, 200)}`);
+    return { video: null, refused };
   }
 }
 
