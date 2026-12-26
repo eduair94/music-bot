@@ -9,10 +9,16 @@
  * the visitor typed), not from the URL the app server built.
  */
 export function httpsRedirectUrl(url: URL, headers: Headers): string | null {
+  const host = publicHost(url, headers);
+  if (!host || visitorScheme(headers) !== "http") return null;
+  return `https://${host}${url.pathname}${url.search}`;
+}
+
+/** The site's name as the visitor typed it, without a port; null on localhost or an IP. */
+export function publicHost(url: URL, headers: Headers): string | null {
   const host = (headers.get("x-forwarded-host") ?? headers.get("host") ?? url.host).split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
   if (!host.includes(".") || /^\d+\.\d+\.\d+\.\d+$/.test(host) || host.endsWith(".localhost")) return null;
-  if (visitorScheme(headers) !== "http") return null;
-  return `https://${host}${url.pathname}${url.search}`;
+  return host;
 }
 
 function visitorScheme(headers: Headers): string | null {

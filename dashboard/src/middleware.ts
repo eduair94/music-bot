@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { LOCALES } from "@/i18n/locales";
 import { ACTIVITY_PATH, isActivityLaunch } from "@/lib/activity/launch";
 import { httpsRedirectUrl } from "@/lib/https-redirect";
+import { languageRedirectUrl } from "@/lib/language-redirect";
 import { routing } from "@/i18n/routing";
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
@@ -26,6 +27,8 @@ const PUBLIC_PAGE = new RegExp(
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
   const secure = httpsRedirectUrl(req.nextUrl, req.headers);
   if (secure) return NextResponse.redirect(secure, 301);
+  const language = languageRedirectUrl(req.nextUrl, req.headers);
+  if (language) return NextResponse.redirect(language, 308);
   const { pathname } = req.nextUrl;
   // Discord launching the games Activity at the proxy's root (lib/activity/launch.ts).
   if (isActivityLaunch(pathname, req.nextUrl.searchParams)) {
