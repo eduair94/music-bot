@@ -128,7 +128,15 @@
     "genericError": "Kāore i taea te tākaro: {error}",
     "searchSuggestion": "Rapu: {query}",
     "botNotInChannel": "Kei te tākaro kē au i {channel}. Hono atu ki reira kia tāpiri waiata.",
-    "cantJoin": "Kāore e taea e au te hono ki {channel}: me whai au i ngā mana Connect me Speak ki reira.",
+    "cantJoinMissing": "Kāore e taea e au te uru ki {channel}: kei te ngaro i a au ēnei mana ki reira: {permissions}.",
+    "cantJoinMove": "Uru ki tētahi o ēnei hongere: {channels}, ā, ka tīmata noa te puoro.",
+    "cantJoinAllow": "Kia uru ai au: ngā tautuhinga o tēnei hongere → Whakaaetanga → tāpiria a {bot}, ka whakaae ki {permissions}. Ka tīmata te puoro ina tiaki koe.",
+    "cantJoinWait": "Ka tatari au mō ngā meneti {minutes}.",
+    "voicePermission": {
+      "view": "Tirohia te Hongere",
+      "connect": "Hono",
+      "speak": "Kōrero"
+    },
     "contextName": "Tākaro i te hongere reo",
     "contextNextName": "Tākaro ā muri",
     "contextNoQuery": "Kāore he hono, kōnae ororongo, kupu rānei i taua karere e taea ana e au te tākaro.",

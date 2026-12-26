@@ -27,6 +27,11 @@ const botEventSchema = new Schema<IBotEventRecord>(
     refused: String,
     // time the command waited for its member to join voice; not in durationMs
     waitedMs: Number,
+    // "channel": the wait was for a voice channel the bot may enter, the member's being closed to it
+    waitedFor: String,
+    // ms until Discord took the command's first answer; autoAck: the ack guard's, not the command's
+    ackMs: Number,
+    autoAck: Boolean,
     // what was searched for, on a "noResults" refusal only
     query: String,
     // track / guild

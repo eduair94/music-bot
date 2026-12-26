@@ -326,7 +326,7 @@ async function main() {
       { projection: { _id: 0, ts: 1, command: 1, query: 1 } }
     ).sort({ ts: -1 }).limit(15).toArray();
     out.events.joinWaits = joinWaits(await ev.find(
-      { kind: "command", waitedMs: { $gt: 0 }, ts: range(start, end) },
+      { kind: "command", waitedMs: { $gt: 0 }, waitedFor: { $ne: "channel" }, ts: range(start, end) },
       { projection: { _id: 0, ok: 1, refused: 1, waitedMs: 1, guildId: 1 } }
     ).toArray());
     out.events.silentPlays = silentPlays(

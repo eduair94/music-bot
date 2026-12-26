@@ -128,7 +128,15 @@
     "genericError": "Bu çalınamadı: {error}",
     "searchSuggestion": "Ara: {query}",
     "botNotInChannel": "Zaten {channel} kanalında çalıyorum. Şarkı eklemek için oraya katıl.",
-    "cantJoin": "{channel} kanalına katılamıyorum: Orada Bağlan ve Konuş izinlerine ihtiyacım var.",
+    "cantJoinMissing": "{channel} kanalına giremiyorum: Orada şu izinlerim eksik: {permissions}.",
+    "cantJoinMove": "Şu kanallardan birine katıl: {channels}. Müzik kendiliğinden başlar.",
+    "cantJoinAllow": "Beni içeri almak için: bu kanalın ayarları → İzinler → {bot} ekle ve şu izinleri ver: {permissions}. Kaydettiğin anda müzik başlar.",
+    "cantJoinWait": "{minutes} dakika bekleyeceğim.",
+    "voicePermission": {
+      "view": "Kanalı Görüntüle",
+      "connect": "Bağlan",
+      "speak": "Konuş"
+    },
     "contextName": "Ses kanalında çal",
     "contextNextName": "Sıradaki olarak çal",
     "contextNoQuery": "Bu mesajda çalabileceğim bir link, ses dosyası veya metin yok.",

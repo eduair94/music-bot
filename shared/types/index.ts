@@ -883,6 +883,8 @@ export type BotEventKind = "command" | "track" | "guild" | "error" | "game" | "f
  */
 export type TrackEventType = "start" | "resume" | "finish" | "skip" | "error" | "stop";
 export type GuildEventType = "join" | "leave" | "setup_applied" | "setup_undone" | "tip_shown" | "tip_followed" | "voice_lost" | "voice_slow";
+/** What a command waited for when not for its member to join voice: a voice channel the bot may enter. */
+export type WaitReason = "channel";
 /** Why the bot left its voice channel without being told to (services/voiceLoss): a `voice_lost` event's `reason`. */
 export type VoiceLossCause = "member" | "channelDeleted" | "connectionLost" | "removed";
 /** "lastfm": a scrobble or now-playing call Last.fm refused (services/lastfm). */
@@ -902,6 +904,12 @@ export interface CommandBotEvent {
   refused?: string;
   /** How long the command waited for its member to join a voice channel; not part of `durationMs`. */
   waitedMs?: number;
+  /** What the wait was for, when not for joining voice. */
+  waitedFor?: WaitReason;
+  /** Commands that ask for music: ms from the member sending it to Discord taking the first answer (3000 = too late). */
+  ackMs?: number;
+  /** That answer was "thinking…", given by utils/ackGuard because the command took too long. */
+  autoAck?: boolean;
   /** What was searched for, on a "noResults" refusal only (max 100 chars). */
   query?: string;
 }
@@ -1014,6 +1022,9 @@ export interface IBotEventRecord {
   error?: string;
   refused?: string;
   waitedMs?: number;
+  waitedFor?: string;
+  ackMs?: number;
+  autoAck?: boolean;
   query?: string;
   event?: string;
   title?: string;

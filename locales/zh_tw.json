@@ -128,7 +128,15 @@
     "genericError": "無法播放：{error}",
     "searchSuggestion": "搜尋：{query}",
     "botNotInChannel": "我已經在 {channel} 播放中，加入該頻道才能新增歌曲。",
-    "cantJoin": "我無法加入 {channel}：我需要該頻道的「連接」和「說話」權限。",
+    "cantJoinMissing": "我無法加入 {channel}：我在該頻道缺少 {permissions} 權限。",
+    "cantJoinMove": "加入 {channels}，音樂就會自動開始播放。",
+    "cantJoinAllow": "讓我加入的方法：此頻道的設定 → 權限 → 新增 {bot} 並允許 {permissions}。儲存後音樂就會立即開始。",
+    "cantJoinWait": "我會等 {minutes} 分鐘。",
+    "voicePermission": {
+      "view": "檢視頻道",
+      "connect": "連線",
+      "speak": "說話"
+    },
     "contextName": "在語音頻道播放",
     "contextNextName": "下一首播放",
     "contextNoQuery": "這則訊息沒有我能播放的連結、音訊檔或文字。",

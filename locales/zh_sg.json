@@ -128,7 +128,15 @@
     "genericError": "无法播放：{error}",
     "searchSuggestion": "搜索：{query}",
     "botNotInChannel": "我已经在 {channel} 播放中。加入该频道即可添加歌曲。",
-    "cantJoin": "我无法加入 {channel}：我需要在那里拥有“连接”和“说话”权限。",
+    "cantJoinMissing": "我无法加入 {channel}：我在那里缺少{permissions}权限。",
+    "cantJoinMove": "加入 {channels} 中的任意一个频道，音乐就会自动开始播放。",
+    "cantJoinAllow": "让我进入的方法：此语音频道的设置 → 权限 → 添加 {bot} 并允许{permissions}。保存后音乐会立即开始播放。",
+    "cantJoinWait": "我会等 {minutes} 分钟。",
+    "voicePermission": {
+      "view": "查看频道",
+      "connect": "连接",
+      "speak": "说话"
+    },
     "contextName": "在语音频道播放",
     "contextNextName": "下一首播放",
     "contextNoQuery": "这条消息里没有可播放的链接、音频文件或文字。",

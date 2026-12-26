@@ -1,5 +1,5 @@
 import { QueueRepeatMode } from "discord-player";
-import { MessageFlags } from "discord.js";
+import { ChannelType, MessageFlags } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // /play, /play_file and /play_spotify go through one pipeline
@@ -35,9 +35,10 @@ import playSpotify from "../../commands/play_spotify";
 import playNow from "../../commands/playnow";
 import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
 import { dispatchPlay } from "../../services/fleet/dispatcher";
-import { takeRefusal, takeRefusalQuery, takeWait } from "../../services/telemetry/events";
-import { memberJoinedVoice } from "../../services/voiceJoin";
-import { JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
+import { takeRefusal, takeRefusalQuery, takeWait, takeWaitReason } from "../../services/telemetry/events";
+import { memberJoinedVoice, voiceAccessChanged } from "../../services/voiceJoin";
+import { dispatchAfterWait, JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
+import { gate } from "../../utils/permissions";
 import { hasPremiumFeature, premiumFeaturesOf } from "../../utils/premiumCheck";
 
 const FILE = { name: "Demo.MP3", url: "https://cdn.discordapp.com/attachments/1/2/Demo.MP3", size: 3 * 1024 * 1024 };
@@ -56,6 +57,7 @@ function slash(options: Record<string, unknown>, inVoice = true): any {
   const interaction: any = {
     guild,
     guildId: guild.id,
+    createdTimestamp: Date.now(),
     user,
     member: { id: user.id, user, voice: { channel: inVoice ? voiceChannel : null } },
     channel: { id: "t1", client: { user: { id: "bot", bot: true } } },
@@ -244,18 +246,271 @@ describe("/play", () => {
   // 12-13/12-14: two of the three newest servers were refused `cantJoin` on their
   // first /play and had to find the fix themselves; the reply now says how.
   it("says how to let the bot in when it can't join the channel, and notes what it lacked", async () => {
+    vi.useFakeTimers();
     const interaction = slash({ song: "bohemian rhapsody" });
     const granted = new Set([1024n]); // View Channel only
     interaction.member.voice.channel.permissionsFor = () => ({ has: (flag: bigint) => granted.has(flag) });
 
-    await playCommand.execute(interaction);
+    const running = playCommand.execute(interaction);
+    await vi.advanceTimersByTimeAsync(JOIN_WAIT_MS);
+    await running;
 
     const { content } = replyOf(interaction);
     expect(play).not.toHaveBeenCalled();
-    expect(content).toContain("I can't join <#vc1>");
+    expect(content).toContain("I can't get into <#vc1>: I'm missing Connect, Speak there.");
     expect(content).toContain("\n-# 💡 To fix it: open the voice channel's settings → Permissions");
     expect(takeRefusal(interaction)).toBe("cantJoin");
     expect(takeRefusalQuery(interaction)).toBe("Connect,Speak");
+  });
+
+  // 12-26: a 199-member server came back for a second session, was refused three times in a
+  // private channel ("I need Connect and Speak": it was View Channel) and had played nothing two hours later.
+  describe("in a voice channel the bot can't see", () => {
+    const VIEW = 1024n;
+    const flagsOf = (flags: bigint | bigint[]) => [flags].flat();
+    /** A voice channel of the server; `bot` / `members` = whether they may enter it, `people` = how many are in it. */
+    const channelIn = (guild: any, id: string, rawPosition: number, { bot = true, members = true, userLimit = 0, people = 0 } = {}) => {
+      const channel: any = {
+        id, name: id, guild, bitrate: 64_000, rawPosition, type: ChannelType.GuildVoice, userLimit, members: { size: people }, bot,
+        permissionsFor: (who: any) => ({ has: (flags: any) => (who.id === "bot" ? channel.bot : members) || !flagsOf(flags).includes(VIEW) })
+      };
+      guild.channels.cache.set(id, channel);
+      return channel;
+    };
+    function inPrivateChannel() {
+      vi.useFakeTimers();
+      const interaction = slash({ song: "bohemian rhapsody" });
+      const { guild, member } = interaction;
+      guild.channels = { cache: new Map() };
+      guild.afkChannelId = "afk";
+      const closed = (member.voice.channel = channelIn(guild, "private", 0, { bot: false }));
+      return { interaction, guild, member, closed };
+    }
+
+    it("names what is missing and the channels to go to, in private", async () => {
+      const { interaction, guild } = inPrivateChannel();
+      channelIn(guild, "late", 9);
+      channelIn(guild, "music", 2);
+      channelIn(guild, "general", 1);
+      channelIn(guild, "chill", 3);
+      channelIn(guild, "afk", 1);
+      channelIn(guild, "staff", 1, { members: false });
+      channelIn(guild, "alsoPrivate", 1, { bot: false });
+      channelIn(guild, "full", 1, { userLimit: 2, people: 2 });
+
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(0);
+
+      const [notice] = interaction.reply.mock.calls[0];
+      expect(notice.flags).toBe(MessageFlags.Ephemeral);
+      expect(notice.content).toContain("I can't get into <#private>: I'm missing View Channel there.");
+      expect(notice.content).toContain("Join <#general> · <#music> · <#chill> and the music starts by itself.");
+      expect(notice.content).toContain("add <@bot> and allow View Channel.");
+      expect(play).not.toHaveBeenCalled();
+      await vi.advanceTimersByTimeAsync(JOIN_WAIT_MS);
+      await running;
+    });
+
+    it("plays by itself once the member moves to a channel it can enter", async () => {
+      const { interaction, guild, member } = inPrivateChannel();
+      const music = channelIn(guild, "music", 1);
+      const other = channelIn(guild, "alsoPrivate", 2, { bot: false });
+
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(5_000);
+      member.voice.channel = other;
+      memberJoinedVoice("g1", "u1");
+      await vi.advanceTimersByTimeAsync(0);
+      expect(play).not.toHaveBeenCalled();
+
+      member.voice.channel = music;
+      memberJoinedVoice("g1", "u1");
+      await running;
+
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(play.mock.calls[0][0]).toBe(music);
+      expect(replyOf(interaction)).toMatchObject({ content: null });
+      expect(takeRefusal(interaction)).toBeUndefined();
+      expect(takeWait(interaction)).toBe(5_000);
+      expect(takeWaitReason(interaction)).toBe("channel");
+    });
+
+    it("plays by itself once the channel lets the bot in", async () => {
+      const { interaction, closed } = inPrivateChannel();
+
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(60_000);
+      closed.bot = true;
+      voiceAccessChanged("g1");
+      await running;
+
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(play.mock.calls[0][0]).toBe(closed);
+    });
+
+    it("/playnow asks about the song that plays when they get there, not when they typed", async () => {
+      const { interaction, guild, member } = inPrivateChannel();
+      const music = channelIn(guild, "music", 1);
+      const running = playNow.execute(interaction);
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(gate).not.toHaveBeenCalled();
+
+      // Others started music there meanwhile, and the member may not skip it.
+      getQueue.mockReturnValue({ deleted: false, metadata: {}, tracks: { size: 0 }, size: 0, currentTrack: { requestedBy: null } } as never);
+      vi.mocked(gate).mockResolvedValueOnce(false);
+      interaction.deleteReply = vi.fn(async () => undefined);
+      member.voice.channel = music;
+      memberJoinedVoice("g1", "u1");
+      await running;
+
+      expect(gate).toHaveBeenCalledTimes(1);
+      expect(play).not.toHaveBeenCalled();
+      expect(interaction.deleteReply).toHaveBeenCalledTimes(1); // the "starts by itself" notice
+    });
+
+    it("does not follow them into the AFK channel", async () => {
+      const { interaction, guild, member } = inPrivateChannel();
+      const afk = channelIn(guild, "afk", 5);
+
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(60_000);
+      member.voice.channel = afk;
+      memberJoinedVoice("g1", "u1");
+      await vi.advanceTimersByTimeAsync(JOIN_WAIT_MS);
+      await running;
+
+      expect(play).not.toHaveBeenCalled();
+      expect(takeRefusal(interaction)).toBe("cantJoin");
+    });
+
+    it("forgets the song when they ask for another one that never waits", async () => {
+      const { interaction, closed } = inPrivateChannel();
+      const newer = slash({ song: "another one" });
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(20_000);
+      vi.mocked(dispatchPlay).mockResolvedValueOnce(true); // another bot of the fleet plays it
+
+      await playCommand.execute(newer);
+      closed.bot = true;
+      voiceAccessChanged("g1");
+      await running;
+
+      expect(play).not.toHaveBeenCalled();
+      expect(takeRefusal(interaction)).toBe("askedAgain");
+    });
+
+    // An AI list takes a while to write; meanwhile the member asks for a song.
+    it("keeps the newest request waiting when an older one gets to the fleet late", async () => {
+      const { interaction: newer, closed } = inPrivateChannel();
+      const older = slash({ prompt: "rock" });
+      older.createdTimestamp = newer.createdTimestamp - 10_000;
+
+      const running = playCommand.execute(newer);
+      await vi.advanceTimersByTimeAsync(5_000);
+      await dispatchAfterWait({ interaction: older, query: "first song of the list" });
+      closed.bot = true;
+      voiceAccessChanged("g1");
+      await running;
+
+      expect(play).toHaveBeenCalledTimes(1);
+      expect(takeRefusal(newer)).toBeUndefined();
+    });
+
+    it("stops waiting while Discord still takes the answer", async () => {
+      const { interaction, member, closed } = inPrivateChannel();
+      member.voice.channel = null;
+
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(9 * 60_000);
+      member.voice.channel = closed;
+      memberJoinedVoice("g1", "u1");
+      await vi.advanceTimersByTimeAsync(0);
+      expect(replyOf(interaction).content).toContain("5 minutes");
+      await vi.advanceTimersByTimeAsync(5 * 60_000);
+      await running;
+
+      expect(replyOf(interaction).content).toContain("I can't get into <#private>");
+      expect(takeRefusal(interaction)).toBe("cantJoin");
+    });
+
+    it.each(["they moved", "the channel lets the bot in"])("asks the fleet again once %s", async (how) => {
+      const { interaction, guild, member, closed } = inPrivateChannel();
+      const music = channelIn(guild, "music", 1);
+      vi.mocked(dispatchPlay).mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(0);
+      if (how === "they moved") {
+        member.voice.channel = music;
+        memberJoinedVoice("g1", "u1");
+      } else {
+        closed.bot = true;
+        voiceAccessChanged("g1");
+      }
+      await running;
+
+      expect(dispatchPlay).toHaveBeenCalledTimes(2);
+      expect(play).not.toHaveBeenCalled();
+    });
+
+    it("plays once a song asked for twice", async () => {
+      const { interaction, closed } = inPrivateChannel();
+      const again = slash({ song: "bohemian rhapsody" });
+      again.guild = interaction.guild;
+      again.member = interaction.member;
+
+      const first = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(20_000);
+      const second = playCommand.execute(again);
+      await first;
+      expect(takeRefusal(interaction)).toBe("askedAgain");
+
+      closed.bot = true;
+      voiceAccessChanged("g1");
+      await second;
+      expect(play).toHaveBeenCalledTimes(1);
+    });
+
+    it("tells a member who joins one from outside voice the same way", async () => {
+      const { interaction, guild, member, closed } = inPrivateChannel();
+      channelIn(guild, "music", 1);
+      member.voice.channel = null;
+
+      const running = playCommand.execute(interaction);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(interaction.reply.mock.calls[0][0].content).toContain("You're not in a voice channel yet");
+      member.voice.channel = closed;
+      memberJoinedVoice("g1", "u1");
+      await vi.advanceTimersByTimeAsync(0);
+      expect(replyOf(interaction).content).toContain("Join <#music> and the music starts by itself.");
+
+      closed.bot = true;
+      voiceAccessChanged("g1");
+      await running;
+      expect(play).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  // 12-25: answered at 3.3 and 3.5 s; "The application did not respond", so the member typed
+  // both again, and the song and a 16-song playlist were queued twice.
+  it("does not play a request Discord already told the member had failed", async () => {
+    const interaction = slash({ song: "bohemian rhapsody" });
+    interaction.deferReply.mockRejectedValue(Object.assign(new Error("Unknown interaction"), { code: 10062 }));
+
+    await playCommand.execute(interaction);
+
+    expect(play).not.toHaveBeenCalled();
+    expect(takeRefusal(interaction)).toBe("late");
+  });
+
+  it("still plays when the answer fails for another reason", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const interaction = slash({ song: "bohemian rhapsody" });
+    interaction.deferReply.mockRejectedValue(new Error("socket hang up"));
+
+    await playCommand.execute(interaction);
+
+    expect(play).toHaveBeenCalledTimes(1);
   });
 
   it("says what went wrong when the player fails", async () => {

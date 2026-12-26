@@ -34,6 +34,7 @@ import {
 } from "../../shared/services/redis";
 import type { BotCommandParams, BusCollectionTrack, BusCommand } from "../../shared/types";
 import { ActionType, logAction } from "../../utils/actionLog";
+import { isExpiredInteraction } from "../../utils/ackGuard";
 import { djVerdict, forwardedCommandGate } from "../../utils/permissions";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "../../utils/format";
 import { isLiveTrack } from "../sourceQueries";
@@ -356,7 +357,12 @@ async function handOff(request: DispatchRequest, instance: number, voice: VoiceB
   const followUp = Boolean(request.followUp);
   if (!followUp) {
     if (!interaction.deferred && !interaction.replied) {
-      await interaction.deferReply(ephemeral ? { flags: EPHEMERAL } : {}).catch(console.error);
+      const late = await interaction.deferReply(ephemeral ? { flags: EPHEMERAL } : {}).then(
+        () => false,
+        (error) => (console.error(error), isExpiredInteraction(error))
+      );
+      // The member was told the command failed and types it again (as in utils/playFlow `enqueueFor`).
+      if (late) return noteRefusal(interaction, "late");
     }
     await reply(interaction, { content: `🔊 ${i18n.__mf("fleet.dispatch.joining", { bot: `**${name}**`, channel: `<#${voice.id}>` })}` }, ephemeral);
   }

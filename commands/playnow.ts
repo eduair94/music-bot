@@ -3,7 +3,7 @@ import { DiscordPlayerService } from "../services/discordPlayer";
 import { cutOffSong } from "../utils/cutOff";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
 import { gate, isRequesterOf } from "../utils/permissions";
-import { awaitVoiceJoin, runPlay } from "../utils/playFlow";
+import { runPlay } from "../utils/playFlow";
 import play from "./play";
 
 /** /playnow — play a song immediately, skipping the current one (needs the "skip" permission). */
@@ -25,18 +25,16 @@ export default {
   autocomplete: play.autocomplete,
 
   async execute(interaction: ChatInputCommandInteraction<"cached">) {
-    // What this cuts off is what plays once the member is in a voice channel, not what played when they typed.
-    if (!(await awaitVoiceJoin(interaction))) return;
-
-    const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
-    const replacing = Boolean(queue && !queue.deleted && queue.currentTrack);
-
+    // What this cuts off is what plays once the member is where the bot can play, not what played when they typed.
     // Cutting off the current song is a skip ("play" itself is checked by the router).
-    if (replacing && !(await gate(interaction, "skip", { isRequester: isRequesterOf(queue!.currentTrack, interaction.user.id) }))) {
-      return;
-    }
+    let replacing = false;
+    const maySkip = async () => {
+      const queue = DiscordPlayerService.getInstance().getQueue(interaction.guildId);
+      replacing = Boolean(queue && !queue.deleted && queue.currentTrack);
+      return !replacing || gate(interaction, "skip", { isRequester: isRequesterOf(queue!.currentTrack, interaction.user.id) });
+    };
 
-    const result = await runPlay({ interaction, query: interaction.options.getString("song", true), next: true, now: true });
+    const result = await runPlay({ interaction, query: interaction.options.getString("song", true), next: true, now: true, confirm: maySkip });
     if (result && replacing && result.position === 1) {
       cutOffSong(result.queue);
     }

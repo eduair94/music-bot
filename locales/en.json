@@ -180,7 +180,15 @@
     "genericError": "Couldn't play that: {error}",
     "searchSuggestion": "Search: {query}",
     "botNotInChannel": "I'm already playing in {channel}. Join it to add songs.",
-    "cantJoin": "I can't join {channel}: I need the Connect and Speak permissions there.",
+    "cantJoinMissing": "I can't get into {channel}: I'm missing {permissions} there.",
+    "cantJoinMove": "Join {channels} and the music starts by itself.",
+    "cantJoinAllow": "To let me in: this channel's settings → Permissions → add {bot} and allow {permissions}. The music starts as soon as you save.",
+    "cantJoinWait": "I'll wait {minutes} minutes.",
+    "voicePermission": {
+      "view": "View Channel",
+      "connect": "Connect",
+      "speak": "Speak"
+    },
     "cantJoinHint": "To fix it: open the voice channel's settings → Permissions, add Bypass (or its role) and allow View Channel, Connect and Speak. Or join another voice channel and ask again.",
     "contextName": "Play in voice channel",
     "contextNextName": "Play next",

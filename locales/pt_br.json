@@ -128,7 +128,15 @@
     "genericError": "Não consegui tocar isso: {error}",
     "searchSuggestion": "Pesquisar: {query}",
     "botNotInChannel": "Já estou tocando em {channel}. Entre lá pra adicionar músicas.",
-    "cantJoin": "Não consigo entrar em {channel}: preciso das permissões Conectar e Falar lá.",
+    "cantJoinMissing": "Não consigo entrar em {channel}: está faltando {permissions} para mim lá.",
+    "cantJoinMove": "Entre em um destes canais: {channels}, e a música começa sozinha.",
+    "cantJoinAllow": "Para me deixar entrar: configurações deste canal de voz → Permissões → adicione {bot} e permita {permissions}. A música começa assim que você salvar.",
+    "cantJoinWait": "Vou esperar {minutes} minutos.",
+    "voicePermission": {
+      "view": "Ver Canal",
+      "connect": "Conectar",
+      "speak": "Falar"
+    },
     "contextName": "Tocar no canal de voz",
     "contextNextName": "Tocar em seguida",
     "contextNoQuery": "Essa mensagem não tem link, arquivo de áudio ou texto que eu possa tocar.",

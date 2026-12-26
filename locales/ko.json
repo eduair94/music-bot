@@ -128,7 +128,15 @@
     "genericError": "재생할 수 없어요: {error}",
     "searchSuggestion": "검색: {query}",
     "botNotInChannel": "이미 {channel}에서 재생 중이에요. 곡을 추가하려면 해당 채널에 들어와 주세요.",
-    "cantJoin": "{channel}에 들어갈 수 없어요: 해당 채널에서 연결 및 말하기 권한이 필요해요.",
+    "cantJoinMissing": "{channel}에 들어갈 수 없어요: 해당 채널에서 {permissions} 권한이 없어요.",
+    "cantJoinMove": "{channels} 채널에 들어오시면 음악이 자동으로 시작돼요.",
+    "cantJoinAllow": "저를 들여보내려면: 이 채널의 설정 → 권한 → {bot} 추가 후 {permissions} 권한을 허용하세요. 저장하는 즉시 음악이 시작돼요.",
+    "cantJoinWait": "{minutes}분 동안 기다릴게요.",
+    "voicePermission": {
+      "view": "채널 보기",
+      "connect": "연결",
+      "speak": "말하기"
+    },
     "contextName": "음성 채널에서 재생",
     "contextNextName": "다음에 재생",
     "contextNoQuery": "이 메시지에는 재생할 수 있는 링크, 오디오 파일 또는 텍스트가 없어요.",

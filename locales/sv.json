@@ -128,7 +128,15 @@
     "genericError": "Kunde inte spela det: {error}",
     "searchSuggestion": "Sök: {query}",
     "botNotInChannel": "Jag spelar redan i {channel}. Gå med där för att lägga till låtar.",
-    "cantJoin": "Jag kan inte gå med i {channel}: jag behöver behörigheterna Anslut och Tala där.",
+    "cantJoinMissing": "Jag kan inte gå med i {channel}: jag saknar {permissions} där.",
+    "cantJoinMove": "Gå med i någon av de här kanalerna: {channels}, så startar musiken av sig själv.",
+    "cantJoinAllow": "Så här släpper du in mig: den här röstkanalens inställningar → Behörigheter → lägg till {bot} och tillåt {permissions}. Musiken startar så fort du sparar.",
+    "cantJoinWait": "Jag väntar i {minutes} minuter.",
+    "voicePermission": {
+      "view": "Visa kanal",
+      "connect": "Anslut",
+      "speak": "Tala"
+    },
     "contextName": "Spela i röstkanal",
     "contextNextName": "Spela härnäst",
     "contextNoQuery": "Meddelandet har ingen länk, ljudfil eller text som jag kan spela.",

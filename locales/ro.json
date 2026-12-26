@@ -128,7 +128,15 @@
     "genericError": "Nu am putut reda: {error}",
     "searchSuggestion": "Caută: {query}",
     "botNotInChannel": "Deja redau în {channel}. Intră acolo ca să adaugi piese.",
-    "cantJoin": "Nu pot intra în {channel}: am nevoie de permisiunile Conectare și Vorbire acolo.",
+    "cantJoinMissing": "Nu pot intra în {channel}: îmi lipsesc permisiunile {permissions} acolo.",
+    "cantJoinMove": "Intră în {channels} și muzica pornește singură.",
+    "cantJoinAllow": "Ca să mă lași să intru: setările acestui canal → Permisiuni → adaugă {bot} și permite {permissions}. Muzica pornește imediat ce salvezi.",
+    "cantJoinWait": "Voi aștepta {minutes} minute.",
+    "voicePermission": {
+      "view": "Vizualizare canal",
+      "connect": "Conectare",
+      "speak": "Vorbire"
+    },
     "contextName": "Redă în canalul vocal",
     "contextNextName": "Redă următoarea",
     "contextNoQuery": "Mesajul nu are niciun link, fișier audio sau text pe care să-l pot reda.",

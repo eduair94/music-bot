@@ -16,9 +16,11 @@ import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale, toBotLocale } from "../utils/i18n";
 import { hasPresenceIntent, INSTANCE, INSTANCE_NAME, isPrimary, stay247Of } from "../utils/instance";
 import {
+    cantJoinMessage,
     ChannelLabel,
     enqueue,
     EnqueueResult,
+    missingVoicePermissions,
     playErrorMessage,
     playGate,
     PlayRejection,
@@ -668,9 +670,8 @@ export class DashboardSyncService {
     if (typeof target === "string") return fail(target);
 
     const me = guild.members.me;
-    if (!me || !target.permissionsFor(me).has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak])) {
-      return fail(i18n.__mf("play.cantJoin", { channel: channelName(target.id, target.name) }));
-    }
+    const missing = missingVoicePermissions(me ? target.permissionsFor(me) : null);
+    if (missing.length) return fail(cantJoinMessage(channelName(target.id, target.name), missing));
 
     const playerService = this.playerService!;
     const existing = playerService.getQueue(guild.id);

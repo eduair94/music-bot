@@ -128,7 +128,15 @@
     "genericError": "Không thể phát: {error}",
     "searchSuggestion": "Tìm kiếm: {query}",
     "botNotInChannel": "Mình đang phát ở {channel}. Vào kênh đó để thêm bài nhé.",
-    "cantJoin": "Mình không thể vào {channel}: cần quyền Kết nối và Nói ở đó.",
+    "cantJoinMissing": "Mình không thể vào {channel}: mình đang thiếu quyền {permissions} ở đó.",
+    "cantJoinMove": "Bạn vào {channels} là nhạc sẽ tự phát.",
+    "cantJoinAllow": "Để cho mình vào: cài đặt của kênh này → Quyền (Permissions) → thêm {bot} và cho phép {permissions}. Nhạc sẽ phát ngay khi bạn lưu.",
+    "cantJoinWait": "Mình sẽ đợi {minutes} phút.",
+    "voicePermission": {
+      "view": "Xem kênh",
+      "connect": "Kết nối",
+      "speak": "Nói"
+    },
     "contextName": "Phát trong kênh thoại",
     "contextNextName": "Phát tiếp theo",
     "contextNoQuery": "Tin nhắn này không có link, file âm thanh hay nội dung nào để phát.",

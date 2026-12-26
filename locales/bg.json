@@ -128,7 +128,15 @@
     "genericError": "Не успях да го пусна: {error}",
     "searchSuggestion": "Търсене: {query}",
     "botNotInChannel": "Вече свиря в {channel}. Влез там, за да добавяш песни.",
-    "cantJoin": "Не мога да вляза в {channel}: трябват ми правата Свързване и Говорене там.",
+    "cantJoinMissing": "Не мога да вляза в {channel}: там ми липсват {permissions}.",
+    "cantJoinMove": "Влез в някой от тези канали: {channels}, и музиката ще тръгне сама.",
+    "cantJoinAllow": "За да ме пуснеш: настройките на този гласов канал → Permissions → добави {bot} и разреши {permissions}. Музиката тръгва веднага щом запазиш.",
+    "cantJoinWait": "Ще чакам {minutes} минути.",
+    "voicePermission": {
+      "view": "View Channel",
+      "connect": "Connect",
+      "speak": "Speak"
+    },
     "contextName": "Пусни в гласов канал",
     "contextNextName": "Пусни следваща",
     "contextNoQuery": "Това съобщение няма линк, аудио файл или текст, който да пусна.",

@@ -1,7 +1,7 @@
 import { type MessageComponentInteraction, MessageFlags } from "discord.js";
 import type { TipFeature } from "../shared/clips";
 import { TelemetryService } from "../services/telemetry";
-import { commandEvent, noteRefusal, takeRefusal, takeRefusalQuery, takeWait } from "../services/telemetry/events";
+import { commandEvent, noteRefusal, takeRefusal, takeRefusalQuery, takeWait, takeWaitReason } from "../services/telemetry/events";
 import { noteFeatureUse } from "../services/tips/featureUse";
 import { serverRuleMessage } from "./serverRules";
 
@@ -31,6 +31,7 @@ export async function pressAsCommand(
         durationMs: Date.now() - startedAt,
         refused,
         waitedMs: takeWait(interaction),
+        waitedFor: takeWaitReason(interaction),
         query: takeRefusalQuery(interaction)
       })
     );

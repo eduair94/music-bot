@@ -1,7 +1,7 @@
 import { EventEmitter } from "node:events";
 import { Events } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { JoinWait, memberJoinedVoice, startVoiceJoinWatch, waitForVoiceJoin } from "../../services/voiceJoin";
+import { JoinWait, memberJoinedVoice, startVoiceJoinWatch, voiceAccessChanged, waitForVoiceJoin } from "../../services/voiceJoin";
 
 const THREE_MINUTES = 180_000;
 
@@ -83,6 +83,16 @@ describe("waiting for a member to join a voice channel", () => {
     expect(newer.outcome).toBe("joined");
   });
 
+  it("does not let an older request that arrives late push the newer one out", async () => {
+    const newer = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES, undefined, Date.now()));
+    const older = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES, undefined, Date.now() - 10_000));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(older.outcome).toBe("replaced");
+    memberJoinedVoice("g1", "ana");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(newer.outcome).toBe("joined");
+  });
+
   it("keeps the requests of two members apart", async () => {
     const ana = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES));
     const bea = watch(waitForVoiceJoin("g1", "bea", THREE_MINUTES));
@@ -94,8 +104,36 @@ describe("waiting for a member to join a voice channel", () => {
   });
 });
 
+describe("waiting for a channel the bot may enter", () => {
+  it("goes on only when the member is in one", async () => {
+    let open = false;
+    const wait = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES, () => open));
+
+    memberJoinedVoice("g1", "ana"); // another private channel
+    await vi.advanceTimersByTimeAsync(0);
+    expect(wait.outcome).toBe("waiting");
+
+    open = true;
+    memberJoinedVoice("g1", "ana");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(wait.outcome).toBe("joined");
+  });
+
+  it("goes on when the server lets the bot in, for that server's members alone", async () => {
+    const here = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES, () => true));
+    const elsewhere = watch(waitForVoiceJoin("g2", "ana", THREE_MINUTES, () => true));
+    const outside = watch(waitForVoiceJoin("g1", "bea", THREE_MINUTES)); // not in voice: permissions change nothing
+
+    voiceAccessChanged("g1");
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect([here.outcome, elsewhere.outcome, outside.outcome]).toEqual(["joined", "waiting", "waiting"]);
+  });
+});
+
 describe("watching the server's voice channels", () => {
-  const client = new EventEmitter();
+  const client: EventEmitter & { user?: { id: string } } = new EventEmitter();
+  client.user = { id: "bot" };
   startVoiceJoinWatch(client as never);
   const voice = (channelId: string | null) => ({ channelId, id: "ana", guild: { id: "g1" } });
 
@@ -113,6 +151,36 @@ describe("watching the server's voice channels", () => {
 
     client.emit(Events.VoiceStateUpdate, voice("vc1"), voice(null));
     client.emit(Events.VoiceStateUpdate, voice("vc1"), voice("vc1"));
+    await vi.advanceTimersByTimeAsync(0);
+
+    expect(wait.outcome).toBe("waiting");
+  });
+
+  const guild = { id: "g1" };
+  it.each([
+    ["the channel's permissions", Events.ChannelUpdate, [{}, { guild, isDMBased: () => false }]],
+    ["a hidden channel showing up", Events.ChannelCreate, [{ guild }]],
+    ["a role's permissions", Events.GuildRoleUpdate, [{}, { guild }]],
+    ["a role given to the bot", Events.GuildMemberUpdate, [{}, { id: "bot", guild }]]
+  ])("looks again after a change to %s", async (_what, event, args) => {
+    let open = false;
+    const wait = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES, () => open));
+
+    client.emit(event, ...args);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(wait.outcome).toBe("waiting");
+
+    open = true;
+    client.emit(event, ...args);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(wait.outcome).toBe("joined");
+  });
+
+  it("does not look again for another member's roles or a direct message", async () => {
+    const wait = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES, () => true));
+
+    client.emit(Events.GuildMemberUpdate, {}, { id: "bea", guild });
+    client.emit(Events.ChannelUpdate, {}, { isDMBased: () => true });
     await vi.advanceTimersByTimeAsync(0);
 
     expect(wait.outcome).toBe("waiting");

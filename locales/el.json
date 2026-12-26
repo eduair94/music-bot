@@ -128,7 +128,15 @@
     "genericError": "Δεν ήταν δυνατή η αναπαραγωγή: {error}",
     "searchSuggestion": "Αναζήτηση: {query}",
     "botNotInChannel": "Παίζω ήδη στο {channel}. Μπες εκεί για να προσθέσεις τραγούδια.",
-    "cantJoin": "Δεν μπορώ να μπω στο {channel}: χρειάζομαι τα δικαιώματα Σύνδεσης και Ομιλίας εκεί.",
+    "cantJoinMissing": "Δεν μπορώ να μπω στο {channel}: μου λείπουν εκεί τα εξής δικαιώματα: {permissions}.",
+    "cantJoinMove": "Μπες σε ένα από αυτά τα κανάλια: {channels}, και η μουσική θα ξεκινήσει μόνη της.",
+    "cantJoinAllow": "Για να με αφήσεις να μπω: ρυθμίσεις αυτού του voice channel → Permissions → πρόσθεσε το {bot} και επίτρεψε τα {permissions}. Η μουσική ξεκινά μόλις αποθηκεύσεις.",
+    "cantJoinWait": "Θα περιμένω {minutes} λεπτά.",
+    "voicePermission": {
+      "view": "View Channel",
+      "connect": "Connect",
+      "speak": "Speak"
+    },
     "contextName": "Αναπαραγωγή σε φωνητικό κανάλι",
     "contextNextName": "Αναπαραγωγή επόμενο",
     "contextNoQuery": "Αυτό το μήνυμα δεν έχει σύνδεσμο, αρχείο ήχου ή κείμενο που μπορώ να παίξω.",

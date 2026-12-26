@@ -128,7 +128,15 @@
     "genericError": "เล่นไม่ได้: {error}",
     "searchSuggestion": "ค้นหา: {query}",
     "botNotInChannel": "ฉันกำลังเล่นอยู่ใน {channel} เข้าห้องนั้นเพื่อเพิ่มเพลงนะ",
-    "cantJoin": "ฉันเข้า {channel} ไม่ได้: ต้องมีสิทธิ์ Connect และ Speak ในห้องนั้น",
+    "cantJoinMissing": "ฉันเข้า {channel} ไม่ได้: ฉันยังไม่มีสิทธิ์ {permissions} ในห้องนั้น",
+    "cantJoinMove": "เข้าห้อง {channels} แล้วเพลงจะเริ่มเล่นเอง",
+    "cantJoinAllow": "วิธีให้ฉันเข้าห้อง: การตั้งค่าของช่องนี้ → สิทธิ์ (Permissions) → เพิ่ม {bot} และอนุญาต {permissions} เพลงจะเริ่มทันทีที่คุณบันทึก",
+    "cantJoinWait": "ฉันจะรอ {minutes} นาที",
+    "voicePermission": {
+      "view": "View Channel",
+      "connect": "Connect",
+      "speak": "Speak"
+    },
     "contextName": "เล่นในห้องเสียง",
     "contextNextName": "เล่นถัดไป",
     "contextNoQuery": "ข้อความนี้ไม่มีลิงก์ ไฟล์เสียง หรือข้อความที่ฉันเล่นได้",

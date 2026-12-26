@@ -3,7 +3,6 @@ import {
   ContainerBuilder,
   GuildMember,
   MessageFlags,
-  PermissionFlagsBits,
   RepliableInteraction,
   User
 } from "discord.js";
@@ -12,8 +11,11 @@ import type { BusCollectionTrack } from "../shared/types";
 import { formatDuration, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
 import {
+  cantJoinHint,
+  cantJoinMessage,
   dispatchAfterWait,
   EnqueueResult,
+  missingVoicePermissions,
   playErrorMessage,
   PlayRejection,
   playRejectionMessage,
@@ -188,10 +190,8 @@ async function blockedReason(interaction: RepliableInteraction<"cached">): Promi
   }
 
   const me = guild.members.me;
-  const perms = me ? voiceChannel.permissionsFor(me) : null;
-  if (!perms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak])) {
-    return refused("cantJoin", `🔒 ${i18n.__mf("play.cantJoin", { channel: `<#${voiceChannel.id}>` })}`);
-  }
+  const missing = missingVoicePermissions(me ? voiceChannel.permissionsFor(me) : null);
+  if (missing.length) return refused("cantJoin", `${cantJoinMessage(`<#${voiceChannel.id}>`, missing)}\n${cantJoinHint()}`);
 
   const settingsService = GuildSettingsService.getInstance();
   if (!(await settingsService.isVoiceChannelAllowed(guild.id, voiceChannel.id))) {

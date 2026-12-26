@@ -128,7 +128,15 @@
     "genericError": "Impossibile riprodurlo: {error}",
     "searchSuggestion": "Cerca: {query}",
     "botNotInChannel": "Sto già suonando in {channel}. Entra lì per aggiungere canzoni.",
-    "cantJoin": "Non posso entrare in {channel}: mi servono i permessi Connettiti e Parla.",
+    "cantJoinMissing": "Non riesco a entrare in {channel}: lì mi mancano i permessi {permissions}.",
+    "cantJoinMove": "Entra in uno di questi canali: {channels}, e la musica parte da sola.",
+    "cantJoinAllow": "Per farmi entrare: impostazioni di questo canale → Permessi → aggiungi {bot} e consenti {permissions}. La musica parte appena salvi.",
+    "cantJoinWait": "Aspetterò {minutes} minuti.",
+    "voicePermission": {
+      "view": "Visualizza canale",
+      "connect": "Connetti",
+      "speak": "Parla"
+    },
     "contextName": "Riproduci nel canale vocale",
     "contextNextName": "Riproduci dopo",
     "contextNoQuery": "Questo messaggio non contiene link, file audio o testo che io possa riprodurre.",

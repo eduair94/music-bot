@@ -128,7 +128,15 @@
     "genericError": "Impossible de lire ça : {error}",
     "searchSuggestion": "Rechercher : {query}",
     "botNotInChannel": "Je joue déjà dans {channel}. Rejoins-le pour ajouter des titres.",
-    "cantJoin": "Je ne peux pas rejoindre {channel} : j'ai besoin des permissions Se connecter et Parler.",
+    "cantJoinMissing": "Je ne peux pas rejoindre {channel} : il me manque les permissions suivantes : {permissions}.",
+    "cantJoinMove": "Rejoins l'un de ces salons : {channels}, et la musique démarre toute seule.",
+    "cantJoinAllow": "Pour me laisser entrer : paramètres de ce salon vocal → Permissions → ajoute {bot} et autorise {permissions}. La musique démarre dès que tu enregistres.",
+    "cantJoinWait": "J'attends {minutes} minutes.",
+    "voicePermission": {
+      "view": "Voir le salon",
+      "connect": "Se connecter",
+      "speak": "Parler"
+    },
     "contextName": "Jouer dans le salon vocal",
     "contextNextName": "Jouer ensuite",
     "contextNoQuery": "Ce message ne contient aucun lien, fichier audio ou texte que je peux jouer.",

@@ -1,3 +1,4 @@
+import { guardAck, takeAck } from "../utils/ackGuard";
 import {
   ActivityType,
   ApplicationIntegrationType,
@@ -32,7 +33,7 @@ import { isGuessGameRunning } from "../services/guessGame";
 import { logBuffer } from "../services/logBuffer";
 import { PatreonService } from "../services/patreon";
 import { syncGuildPresence, TelemetryService } from "../services/telemetry";
-import { commandEvent, errorEvent, guildEvent, takeRefusal, takeRefusalQuery, takeWait } from "../services/telemetry/events";
+import { commandEvent, errorEvent, guildEvent, takeRefusal, takeRefusalQuery, takeWait, takeWaitReason } from "../services/telemetry/events";
 import { startVoiceJoinWatch } from "../services/voiceJoin";
 import { startYtDlpUpdates } from "../services/ytdlpUpdater";
 import { featureForCommand, featureForComponent, noteFeatureUse } from "../services/tips/featureUse";
@@ -669,6 +670,7 @@ export class Bot {
   // ------------------------------------------------------------ interactions
 
   private async handleInteraction(interaction: Interaction): Promise<void> {
+    if (interaction.isChatInputCommand()) guardAck(interaction);
     await this.loaded;
     // A private bot limited to some servers (dashboard setting) stays quiet elsewhere.
     if (isLinked && LINKED_ALLOWED_GUILDS.size > 0 && interaction.guildId && !LINKED_ALLOWED_GUILDS.has(interaction.guildId)) {
@@ -799,6 +801,8 @@ export class Bot {
           durationMs: Date.now() - startedAt,
           refused,
           waitedMs: takeWait(interaction),
+          waitedFor: takeWaitReason(interaction),
+          ...takeAck(interaction),
           query: takeRefusalQuery(interaction)
         })
       );
@@ -817,7 +821,9 @@ export class Bot {
           ok: false,
           durationMs: Date.now() - startedAt,
           error,
-          waitedMs: takeWait(interaction)
+          waitedMs: takeWait(interaction),
+          waitedFor: takeWaitReason(interaction),
+          ...takeAck(interaction)
         })
       );
 

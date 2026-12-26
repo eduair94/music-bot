@@ -128,7 +128,15 @@
     "genericError": "Nepodařilo se to přehrát: {error}",
     "searchSuggestion": "Hledat: {query}",
     "botNotInChannel": "Už hraju v {channel}. Připoj se tam, abys mohl přidávat skladby.",
-    "cantJoin": "Nemůžu se připojit do {channel}: potřebuju tam oprávnění Připojit a Mluvit.",
+    "cantJoinMissing": "Nemůžu se připojit do {channel}: chybí mi tam oprávnění {permissions}.",
+    "cantJoinMove": "Připoj se do některého z kanálů {channels} a hudba se spustí sama.",
+    "cantJoinAllow": "Jak mě pustit dovnitř: nastavení tohoto kanálu → Oprávnění → přidej {bot} a povol {permissions}. Hudba se spustí, jakmile změny uložíš.",
+    "cantJoinWait": "Počkám {minutes} min.",
+    "voicePermission": {
+      "view": "Zobrazit kanál",
+      "connect": "Připojit se",
+      "speak": "Mluvit"
+    },
     "contextName": "Přehrát v hlasovém kanálu",
     "contextNextName": "Přehrát jako další",
     "contextNoQuery": "Ta zpráva neobsahuje odkaz, zvukový soubor ani text, který bych mohl přehrát.",

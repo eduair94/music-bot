@@ -128,7 +128,15 @@
     "genericError": "No se pudo reproducir: {error}",
     "searchSuggestion": "Buscar: {query}",
     "botNotInChannel": "Ya estoy reproduciendo en {channel}. Únete para añadir canciones.",
-    "cantJoin": "No puedo unirme a {channel}: necesito los permisos de Conectar y Hablar ahí.",
+    "cantJoinMissing": "No puedo unirme a {channel}: me faltan los permisos de {permissions} ahí.",
+    "cantJoinMove": "Únete a {channels} y la música empieza sola.",
+    "cantJoinAllow": "Para dejarme entrar: ajustes de este canal → Permisos → añade a {bot} y permite {permissions}. La música empieza en cuanto guardes.",
+    "cantJoinWait": "Esperaré {minutes} minutos.",
+    "voicePermission": {
+      "view": "Ver canal",
+      "connect": "Conectar",
+      "speak": "Hablar"
+    },
     "contextName": "Reproducir en canal de voz",
     "contextNextName": "Reproducir a continuación",
     "contextNoQuery": "Ese mensaje no tiene ningún enlace, archivo de audio ni texto que pueda reproducir.",

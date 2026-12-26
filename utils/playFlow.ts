@@ -1,5 +1,6 @@
 import { GuildQueue, SearchQueryType, Track } from "discord-player";
 import {
+  ChannelType,
   ContainerBuilder,
   Guild,
   GuildMember,
@@ -7,7 +8,8 @@ import {
   PermissionFlagsBits,
   RepliableInteraction,
   TextChannel,
-  VoiceBasedChannel
+  VoiceBasedChannel,
+  VoiceChannel
 } from "discord.js";
 import { DiscordPlayerService, isGuessGameQueue, PlayError, PlayResult, QueueMetadata } from "../services/discordPlayer";
 import { DispatchRequest, dispatchPlay } from "../services/fleet/dispatcher";
@@ -15,6 +17,7 @@ import { mention } from "../structs/commandRegistry";
 import { GuildSettingsService } from "../services/guildSettings";
 import { targetKbps } from "../services/audioEncoder";
 import { getPlaybackSettings, getQualityBadge } from "./audioSettings";
+import { isExpiredInteraction, wasAutoAcked } from "./ackGuard";
 import { formatDuration, isHttpUrl, linkLabel, safeText } from "./format";
 import { isLiveTrack } from "../services/sourceQueries";
 import { i18n } from "./i18n";
@@ -23,7 +26,7 @@ import { listenersIn } from "./queue";
 import { isChannelAllowedForInstance } from "../shared/permissions";
 import { canUse, denialMessage, permissionConfigFor } from "./permissions";
 import { noteRefusal, noteWait } from "../services/telemetry/events";
-import { waitForVoiceJoin } from "../services/voiceJoin";
+import { replaceVoiceWait, waitForVoiceJoin } from "../services/voiceJoin";
 import { MAX_QUEUE_SIZE_SETTING, queueCapFor } from "../shared/queueLimits";
 import { isPriorityTrack, QueuePlacement } from "./queueOrder";
 
@@ -38,6 +41,9 @@ const V2 = MessageFlags.IsComponentsV2;
  * the song needs some of them.
  */
 export const JOIN_WAIT_MS = 10 * 60_000;
+
+/** How long after a command its answer may still change (Discord: 15 minutes), less the time the song needs. */
+const LAST_WAIT_ENDS_MS = 14 * 60_000;
 
 export interface PlayRequest {
   interaction: RepliableInteraction<"cached">;
@@ -54,6 +60,13 @@ export interface PlayRequest {
    * handed to as well.
    */
   radio?: boolean | import("../services/radio").RadioRequest;
+  /**
+   * Called once this bot is to play the request and the member is where it
+   * will play, right before anything is queued; false ends it (it has said
+   * why). What a command checks about the current session goes here: before
+   * a wait, that session may be another one.
+   */
+  confirm?: () => Promise<boolean>;
   /** Play here, skipping fleet routing: the caller already routed the request. */
   local?: boolean;
   /** A fleet instance's answer comes as a private follow-up (the reply is no place for it: see DispatchRequest). */
@@ -238,6 +251,23 @@ export function missingVoicePermissions(perms: { has(flag: bigint): boolean } | 
   return VOICE_PERMISSIONS.filter(([, flag]) => !perms?.has(flag)).map(([name]) => name);
 }
 
+/** The names of `VOICE_PERMISSIONS` as Discord's channel settings show them in each language. */
+const VOICE_PERMISSION_KEYS: Record<string, string> = {
+  "View Channel": "play.voicePermission.view",
+  Connect: "play.voicePermission.connect",
+  Speak: "play.voicePermission.speak"
+};
+
+/** Missing voice permissions (`missingVoicePermissions`) as people read them: "View Channel, Connect". */
+function permissionNames(missing: readonly string[]): string {
+  return missing.map((name) => i18n.__(VOICE_PERMISSION_KEYS[name])).join(", ");
+}
+
+/** "I can't get into <channel>", naming the permissions it lacks (`missingVoicePermissions`). */
+export function cantJoinMessage(channel: string, missing: readonly string[]): string {
+  return `🔒 ${i18n.__mf("play.cantJoinMissing", { channel, permissions: permissionNames(missing) })}`;
+}
+
 /**
  * How a server fixes a `cantJoin`, as a Discord subtext line: most servers
  * that met it (12-13, 12-14) were new and got their first song only after
@@ -260,7 +290,7 @@ export function playRejectionMessage(rejection: PlayRejection, query: string, ch
     case "botBusy":
       return `🎧 ${i18n.__mf("play.botNotInChannel", { channel: channel(detail.channelId, detail.channelName) })}`;
     case "cantJoin":
-      return `🔒 ${i18n.__mf("play.cantJoin", { channel: channel(detail.channelId, detail.channelName) })}`;
+      return cantJoinMessage(channel(detail.channelId, detail.channelName), detail.missing.split(","));
     case "channelNotAllowed":
       return `🚫 ${i18n.__("play.notAllowedChannel")}`;
     case "noResults":
@@ -345,6 +375,12 @@ export async function answer(interaction: RepliableInteraction, payload: Record<
     .catch(console.error);
 }
 
+/** Nothing has been said to the member yet (but "thinking…", by utils/ackGuard), or only a notice another may replace. */
+function takesNotice(interaction: RepliableInteraction): boolean {
+  if (joinNotices.has(interaction)) return true;
+  return !interaction.replied && (!interaction.deferred || wasAutoAcked(interaction));
+}
+
 /**
  * Gives a member who asked for music from outside voice the time to join a
  * channel: they are told so in private, and the request goes on by itself
@@ -361,13 +397,14 @@ export async function answer(interaction: RepliableInteraction, payload: Record<
  * `giveUp` replaces the usual refusal when the member does not join.
  */
 export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">, giveUp?: string): Promise<boolean> {
+  replaceVoiceWait(interaction.guildId, interaction.user.id, interaction.createdTimestamp);
   const inVoice = () => Boolean((interaction.member as GuildMember | null)?.voice?.channel);
-  if (inVoice() || interaction.deferred || interaction.replied) return true;
+  if (inVoice() || !takesNotice(interaction)) return true;
 
   const askedAt = Date.now();
   // The wait starts before the notice goes out: a join while it is on its way counts, and
   // an older request of the member stops waiting now (the command typed again plays once).
-  const waited = waitForVoiceJoin(interaction.guildId, interaction.user.id, JOIN_WAIT_MS);
+  const waited = waitForVoiceJoin(interaction.guildId, interaction.user.id, JOIN_WAIT_MS, undefined, interaction.createdTimestamp);
   await answer(interaction, { content: `🔊 ${i18n.__mf("play.joinToPlay", { minutes: JOIN_WAIT_MS / 60_000 })}` }, true);
   // The notice did not get through: there is nobody to wait for, nor to tell.
   if (!interaction.replied) {
@@ -387,6 +424,88 @@ export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">
   return false;
 }
 
+/** How many channels to go to the notice of `awaitOpenChannel` names. */
+const MAX_OPEN_CHANNELS = 3;
+
+/** Voice channels the bot can play in and the member can walk into, in the server's order. */
+async function openChannelsFor(guild: Guild, member: GuildMember, except: string): Promise<VoiceBasedChannel[]> {
+  const me = guild.members.me;
+  const candidates = [...guild.channels.cache.values()]
+    .filter((channel): channel is VoiceChannel => channel.type === ChannelType.GuildVoice)
+    .filter((channel) => {
+      if (channel.id === except || channel.id === guild.afkChannelId) return false;
+      if (missingVoicePermissions(me ? channel.permissionsFor(me) : null).length) return false;
+      if (!channel.permissionsFor(member)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect])) return false;
+      return !channel.userLimit || channel.members.size < channel.userLimit;
+    })
+    .sort((a, b) => a.rawPosition - b.rawPosition);
+
+  const open: VoiceBasedChannel[] = [];
+  for (const channel of candidates) {
+    if (open.length === MAX_OPEN_CHANNELS) break;
+    const allowed = await assertChannelAllowed(guild.id, channel.id).then(() => true, () => false);
+    if (allowed) open.push(channel);
+  }
+  return open;
+}
+
+/** The private notice of `awaitOpenChannel`: what is missing, and the ways on that need no second command. */
+async function closedChannelNotice(guild: Guild, member: GuildMember, closed: PlayRejection, waitMs: number): Promise<string> {
+  const open = await openChannelsFor(guild, member, closed.detail.channelId).catch(() => []);
+  const lines = [playRejectionMessage(closed, "")];
+  if (open.length) lines.push(`▶️ ${i18n.__mf("play.cantJoinMove", { channels: open.map((c) => `<#${c.id}>`).join(" · ") })}`);
+  lines.push(
+    `🔧 ${i18n.__mf("play.cantJoinAllow", {
+      bot: `<@${guild.members.me?.id}>`,
+      permissions: permissionNames(closed.detail.missing.split(","))
+    })}`,
+    `-# ⏳ ${i18n.__mf("play.cantJoinWait", { minutes: Math.floor(waitMs / 60_000) })}`
+  );
+  return lines.join("\n");
+}
+
+/**
+ * Gives a member whose voice channel the bot may not enter (a private one,
+ * nearly always: the bot lacks View Channel) the time to move to another or
+ * to let the bot in: the request goes on by itself once either happens.
+ * Before, it was a refusal and the command had to be typed again; of 6
+ * servers that met it with /play in a week (2026-12-19..26), 2 had played
+ * nothing since, one of them a server back for its second session.
+ *
+ * "noWait" when there is nothing to wait for (another refusal, which
+ * `enqueue` words, or an answer already given that no notice may replace),
+ * "opened" when the wait paid off, "refused" when it did not: the member
+ * has been told, and the refusal is noted.
+ */
+async function awaitOpenChannel(interaction: RepliableInteraction<"cached">, query: string): Promise<"noWait" | "opened" | "refused"> {
+  const member = interaction.member as GuildMember;
+  if (!takesNotice(interaction)) return "noWait";
+  const { guild } = interaction;
+  const closed = await startRefusal({ guild, member, voiceChannel: member.voice?.channel ?? null, query });
+  if (closed?.code !== "cantJoin") return "noWait";
+
+  const me = guild.members.me;
+  // Discord moves an idle member to the AFK channel by itself: nobody listens there.
+  const canEnter = () => {
+    const channel = member.voice?.channel;
+    return Boolean(channel) && channel!.id !== guild.afkChannelId && !missingVoicePermissions(me ? channel!.permissionsFor(me) : null).length;
+  };
+  const askedAt = Date.now();
+  // The wait for the member to join voice, if there was one, took part of the time Discord gives.
+  const waitMs = Math.min(JOIN_WAIT_MS, interaction.createdTimestamp + LAST_WAIT_ENDS_MS - askedAt);
+  const waited = waitForVoiceJoin(interaction.guildId, interaction.user.id, waitMs, canEnter, interaction.createdTimestamp);
+  await answer(interaction, { content: await closedChannelNotice(guild, member, closed, waitMs) }, true);
+  if (interaction.replied) joinNotices.add(interaction);
+  // The notice did not get through: nobody knows there is something to wait for.
+  const outcome = interaction.replied ? await waited : "timedOut";
+  noteWait(interaction, Date.now() - askedAt, "channel");
+  if (outcome === "joined" || (outcome === "timedOut" && canEnter())) return "opened";
+
+  noteRefusal(interaction, outcome === "replaced" ? "askedAgain" : "cantJoin", closed.detail.missing);
+  await answer(interaction, { content: `${playRejectionMessage(closed, "")}\n${cantJoinHint()}` }, true);
+  return "refused";
+}
+
 /**
  * `dispatchPlay` for a request that may have waited for its member: an
  * answer from the fleet (handed over, or no bot free) takes the notice's
@@ -394,6 +513,7 @@ export async function awaitVoiceJoin(interaction: RepliableInteraction<"cached">
  */
 export async function dispatchAfterWait(request: DispatchRequest): Promise<boolean> {
   const { interaction } = request;
+  replaceVoiceWait(interaction.guildId, interaction.user.id, interaction.createdTimestamp);
   const answeredThere = await dispatchPlay({ ...request, overNotice: joinNotices.has(interaction) });
   if (answeredThere) joinNotices.delete(interaction);
   return answeredThere;
@@ -401,15 +521,20 @@ export async function dispatchAfterWait(request: DispatchRequest): Promise<boole
 
 /**
  * Whether this instance goes on with a play request. The member is given
- * the time to join a voice channel (`awaitVoiceJoin`); with a fleet, another
- * Bypass instance may serve that channel, and then the request is handed
- * over (or refused) and answered there. A `local` request was routed by its
+ * the time to join a voice channel (`awaitVoiceJoin`), and one this bot may
+ * enter (`awaitOpenChannel`); with a fleet, another Bypass instance may
+ * serve that channel, and then the request is handed over (or refused) and
+ * answered there. A `local` request was routed by its
  * caller.
  */
 export async function playsHere(request: PlayRequest): Promise<boolean> {
   if (request.local) return true;
   const { interaction } = request;
   if (!(await awaitVoiceJoin(interaction))) return false;
+  if (await dispatchAfterWait(request)) return false;
+  const wait = await awaitOpenChannel(interaction, request.query);
+  if (wait !== "opened") return wait === "noWait";
+  // Minutes may have passed: another instance may serve the channel they are in now, or this one play elsewhere.
   return !(await dispatchAfterWait(request));
 }
 
@@ -514,27 +639,8 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
   const playerService = DiscordPlayerService.getInstance();
 
   if (!voiceChannel) throw new PlayRejection("notInVoice");
-  if (!query) throw new PlayRejection("emptyQuery");
-  if (!playerService.isInitialized()) throw new PlayRejection("initializing");
-  // Buttons, history, collections, search picks and the dashboard all land
-  // here; queueing music would end (or break) a guess-the-song round.
-  if (isGuessGameQueue(playerService.getQueue(guild.id))) throw new PlayRejection("gameRunning");
-  // Every way of adding songs (slash, context menu, search, history,
-  // collections, dashboard) answers to the server's "play" rule.
-  await assertMayPlay(member);
-
-  // Already playing for people in another channel: don't hijack it.
+  await assertCanStart({ guild, member, voiceChannel, query });
   const existing = playerService.getQueue(guild.id);
-  const botChannel = guild.members.me?.voice.channel;
-  if (botChannel && botChannel.id !== voiceChannel.id && existing && !existing.deleted && existing.currentTrack) {
-    if (listenersIn(botChannel) > 0) throw new PlayRejection("botBusy", { channelId: botChannel.id, channelName: botChannel.name });
-  }
-
-  const me = guild.members.me;
-  const missing = missingVoicePermissions(me ? voiceChannel.permissionsFor(me) : null);
-  if (missing.length) {
-    throw new PlayRejection("cantJoin", { channelId: voiceChannel.id, channelName: voiceChannel.name, missing: missing.join(",") });
-  }
 
   await hooks.onAccepted?.();
 
@@ -583,6 +689,48 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     queueCap: limit.cap,
     placement: { priority, playNext: Boolean(next) }
   };
+}
+
+/**
+ * The checks that need no lookup of the song: whether this bot may play
+ * `query` for the member in `voiceChannel` now. Throws a PlayRejection.
+ */
+async function assertCanStart({ guild, member, voiceChannel, query }: Pick<EnqueueRequest, "guild" | "member" | "query"> & { voiceChannel: VoiceBasedChannel }): Promise<void> {
+  const playerService = DiscordPlayerService.getInstance();
+  if (!query) throw new PlayRejection("emptyQuery");
+  if (!playerService.isInitialized()) throw new PlayRejection("initializing");
+  // Buttons, history, collections, search picks and the dashboard all land
+  // here; queueing music would end (or break) a guess-the-song round.
+  if (isGuessGameQueue(playerService.getQueue(guild.id))) throw new PlayRejection("gameRunning");
+  // Every way of adding songs (slash, context menu, search, history,
+  // collections, dashboard) answers to the server's "play" rule.
+  await assertMayPlay(member);
+
+  // Already playing for people in another channel: don't hijack it.
+  const existing = playerService.getQueue(guild.id);
+  const botChannel = guild.members.me?.voice.channel;
+  if (botChannel && botChannel.id !== voiceChannel.id && existing && !existing.deleted && existing.currentTrack) {
+    if (listenersIn(botChannel) > 0) throw new PlayRejection("botBusy", { channelId: botChannel.id, channelName: botChannel.name });
+  }
+
+  const me = guild.members.me;
+  const missing = missingVoicePermissions(me ? voiceChannel.permissionsFor(me) : null);
+  if (missing.length) {
+    throw new PlayRejection("cantJoin", { channelId: voiceChannel.id, channelName: voiceChannel.name, missing: missing.join(",") });
+  }
+}
+
+/** What `assertCanStart` would refuse the member with, or null when the request can start. */
+async function startRefusal(request: Pick<EnqueueRequest, "guild" | "member" | "voiceChannel" | "query">): Promise<PlayRejection | null> {
+  const { voiceChannel, query } = request;
+  if (!voiceChannel) return new PlayRejection("notInVoice");
+  try {
+    await assertCanStart({ ...request, voiceChannel, query: query.trim() });
+    return null;
+  } catch (error) {
+    if (error instanceof PlayRejection) return error;
+    throw error;
+  }
 }
 
 /** The server's "play" rule: every way of adding songs answers to it. Throws a PlayRejection. */
@@ -665,12 +813,21 @@ export async function enqueueFor(
         onAccepted: async () => {
           accepted = true;
           if (!interaction.deferred && !interaction.replied) {
-            await interaction.deferReply(ephemeral ? { flags: MessageFlags.Ephemeral } : {}).catch(console.error);
+            await interaction.deferReply(ephemeral ? { flags: MessageFlags.Ephemeral } : {}).catch((error) => {
+              if (isExpiredInteraction(error)) throw error;
+              console.error(error);
+            });
           }
         }
       }
     );
   } catch (error) {
+    // Discord told the member the command failed, and nothing sent here reaches them: they type
+    // it again. Playing this one as well would queue the song (or the playlist) twice.
+    if (isExpiredInteraction(error)) {
+      noteRefusal(interaction, "late");
+      return null;
+    }
     const code = error instanceof PlayRejection || error instanceof PlayError ? error.code : "error";
     // `named` = what the member typed (a file's name, never its signed address);
     // for `cantJoin`, which permissions the bot lacked.
@@ -716,6 +873,11 @@ export async function runPlay(request: PlayRequest): Promise<EnqueueResult | nul
   const query = request.query.trim();
 
   if (!(await playsHere(request))) return null;
+  if (request.confirm && !(await request.confirm())) {
+    // The reason came as a message of its own: the notice must not go on promising the song.
+    if (joinNotices.delete(interaction)) await interaction.deleteReply().catch(console.error);
+    return null;
+  }
 
   const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral, label: request.label, hint: request.hint });
   if (!result) return null;

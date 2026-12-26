@@ -131,7 +131,15 @@
     "genericError": "Nie udało się tego odtworzyć: {error}",
     "searchSuggestion": "Szukaj: {query}",
     "botNotInChannel": "Gram już na kanale {channel}. Dołącz tam, żeby dodawać utwory.",
-    "cantJoin": "Nie mogę dołączyć do {channel}: potrzebuję tam uprawnień Połącz i Mów.",
+    "cantJoinMissing": "Nie mogę wejść na {channel}: brakuje mi tam uprawnień: {permissions}.",
+    "cantJoinMove": "Dołącz do jednego z tych kanałów: {channels}, a muzyka włączy się sama.",
+    "cantJoinAllow": "Aby mnie wpuścić: ustawienia tego kanału → Uprawnienia → dodaj {bot} i zezwól na {permissions}. Muzyka ruszy, gdy tylko zapiszesz zmiany.",
+    "cantJoinWait": "Poczekam {minutes} min.",
+    "voicePermission": {
+      "view": "Wyświetlanie kanału",
+      "connect": "Łączenie",
+      "speak": "Mówienie"
+    },
     "contextName": "Odtwórz na kanale głosowym",
     "contextNextName": "Odtwórz jako następny",
     "contextNoQuery": "Ta wiadomość nie zawiera linku, pliku audio ani tekstu, który mogę odtworzyć.",

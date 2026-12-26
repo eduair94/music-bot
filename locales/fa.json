@@ -128,7 +128,15 @@
     "genericError": "پخش آن ممکن نشد: {error}",
     "searchSuggestion": "جستجو: {query}",
     "botNotInChannel": "من الان در {channel} در حال پخشم. برای اضافه کردن آهنگ به آن بپیوند.",
-    "cantJoin": "نمی‌توانم به {channel} وارد شوم: آنجا به مجوزهای Connect و Speak نیاز دارم.",
+    "cantJoinMissing": "نمی‌توانم به {channel} وارد شوم: آنجا این مجوزها را ندارم: {permissions}.",
+    "cantJoinMove": "وارد یکی از این کانال‌ها شو: {channels}، و موسیقی خودش شروع می‌شه.",
+    "cantJoinAllow": "برای اینکه بتونم وارد شم: تنظیمات همین کانال ← Permissions ← {bot} را اضافه کن و {permissions} را مجاز کن. به محض اینکه ذخیره کنی، موسیقی شروع می‌شه.",
+    "cantJoinWait": "{minutes} دقیقه منتظر می‌مونم.",
+    "voicePermission": {
+      "view": "View Channel",
+      "connect": "Connect",
+      "speak": "Speak"
+    },
     "contextName": "پخش در کانال صوتی",
     "contextNextName": "پخش بعدی",
     "contextNoQuery": "این پیام هیچ لینک، فایل صوتی یا متنی برای پخش ندارد.",

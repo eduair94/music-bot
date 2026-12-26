@@ -9,7 +9,8 @@ import type {
   GuildEventType,
   TrackBotEvent,
   TrackEventType,
-  VoiceLossCause
+  VoiceLossCause,
+  WaitReason
 } from "../../shared/types";
 
 export const MAX_STACK = 2000;
@@ -47,6 +48,11 @@ export function commandEvent(p: {
   refused?: string;
   /** How much of that time went waiting for the member (see noteWait); recorded apart. */
   waitedMs?: number;
+  /** What it waited for, when not for the member to join voice (see noteWait). */
+  waitedFor?: WaitReason;
+  /** Time until Discord took the first answer, and whether utils/ackGuard gave it (guarded commands only). */
+  ackMs?: number;
+  autoAck?: boolean;
   /** What was asked for; kept only for a search that found nothing (`noResults`), a refused upload's type (`invalidFile`) or the voice permissions the bot lacked (`cantJoin`). */
   query?: string;
   now?: Date;
@@ -68,7 +74,12 @@ export function commandEvent(p: {
   if (refused) ev.refused = refused;
   const query = refused && QUERY_REFUSALS.has(refused) ? truncate(p.query, MAX_QUERY) : undefined;
   if (query) ev.query = query;
-  if (waitedMs > 0) ev.waitedMs = waitedMs;
+  if (waitedMs > 0) {
+    ev.waitedMs = waitedMs;
+    if (p.waitedFor) ev.waitedFor = p.waitedFor;
+  }
+  if (p.ackMs !== undefined) ev.ackMs = Math.round(p.ackMs);
+  if (p.autoAck) ev.autoAck = true;
   return ev;
 }
 
@@ -107,11 +118,21 @@ export function takeRefusal(interaction: object): string | undefined {
  * asked for from outside voice waits for the member to join a channel. The
  * command notes it on its interaction; the router hands it to `commandEvent`,
  * which leaves it out of the command's duration and records it apart.
+ * `reason` "channel" = they were in a voice channel the bot may not enter,
+ * and it waited for them to move or for the channel to let it in.
  */
 const waits = new WeakMap<object, number>();
+const waitReasons = new WeakMap<object, WaitReason>();
 
-export function noteWait(interaction: object, ms: number): void {
+export function noteWait(interaction: object, ms: number, reason?: WaitReason): void {
   waits.set(interaction, (waits.get(interaction) ?? 0) + ms);
+  if (reason) waitReasons.set(interaction, reason);
+}
+
+export function takeWaitReason(interaction: object): WaitReason | undefined {
+  const reason = waitReasons.get(interaction);
+  waitReasons.delete(interaction);
+  return reason;
 }
 
 export function takeWait(interaction: object): number {
