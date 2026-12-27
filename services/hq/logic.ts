@@ -130,21 +130,12 @@ export function fallbackPoll(recentQuestions: readonly string[], random: () => n
 
 // ── AI answers ────────────────────────────────────────────────────────────────
 
-const ALLOWED_HOSTS = ["bypassmusicbot.com", "patreon.com", "top.gg"];
+/** A link to our own pages and nothing else: no user name, no port, and no second link glued to its end. */
+const ALLOWED_LINK = /^(?:https?:\/\/)?(?:[a-z0-9-]+\.)*(?:bypassmusicbot\.com|patreon\.com|top\.gg)(?:[/?#][\w\-./?=&%#~+]*)?$/i;
 /** Anything that Discord could turn into a link, with or without a scheme, up to the next space. */
 const LINK = /(?:https?:\/\/|www\.)[^\s<>]+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s<>]*/gi;
 /** What a sentence puts after a link. */
-const TAIL = /[).,;:!?'"*_\]]*$/;
-
-function allowedLink(link: string): boolean {
-  try {
-    const url = new URL(/^https?:/i.test(link) ? link : `https://${link}`);
-    if (url.username || url.password) return false;
-    return ALLOWED_HOSTS.some((host) => url.hostname === host || url.hostname.endsWith(`.${host}`));
-  } catch {
-    return false;
-  }
-}
+const TAIL = /[).,;:!?'"*_\]|~`]*$/;
 
 /** Text without mentions or links to anywhere but our own pages: people can talk a model into writing either. */
 export function stripLinks(text: string): string {
@@ -155,10 +146,10 @@ export function stripLinks(text: string): string {
     clean = clean.replace(/<[@#][!&]?\d*>/g, "");
   }
   return clean
-    .replace(/\[([^\]]*)\]\(\s*<?([^)>\s]+)>?[^)]*\)/g, (all, label, url) => (allowedLink(url) ? all : label))
+    .replace(/\[([^\]]*)\]\(\s*<?([^)>\s]+)>?[^)]*\)/g, (all, label, url) => (ALLOWED_LINK.test(url) ? all : label))
     .replace(LINK, (link) => {
       const tail = TAIL.exec(link)![0];
-      return allowedLink(link.slice(0, link.length - tail.length)) ? link : `(link removed)${tail}`;
+      return ALLOWED_LINK.test(link.slice(0, link.length - tail.length)) ? link : `(link removed)${tail}`;
     })
     .replace(/@(everyone|here)/gi, "@\u200b$1")
     .trim();

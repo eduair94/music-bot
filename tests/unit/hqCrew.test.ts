@@ -15,8 +15,10 @@ const db = vi.hoisted(() => {
     passes,
     state,
     CrewMember: {
-      findOne: (q: any) => ({ lean: async () => crew.get(q.userId) ?? null }),
-      countDocuments: async () => crew.size,
+      findOne: (q: any) => ({
+        lean: async () => crew.get(q.userId) ?? null,
+        sort: () => ({ lean: async () => [...crew.values()].sort((a, b) => b.number - a.number)[0] ?? null })
+      }),
       create: async (doc: any) => {
         if ([...crew.values()].some((r) => r.number === doc.number)) throw Object.assign(new Error("dup"), { code: 11000 });
         crew.set(doc.userId, { giftsAt: null, arrivalId: null, leftAt: null, ...doc });
@@ -87,11 +89,22 @@ function member(id: string) {
 
 let lines: any[] = [];
 const sent: any[] = [];
+const posted: any[] = [];
 const arrivals: any = {
   id: "arrivals",
   guildId: "g",
-  messages: { fetch: async () => new Map(lines.map((l) => [l.id, l])) },
-  send: async (payload: any) => void sent.push(payload)
+  // Newest first, a page at a time, as Discord does; `posted` are the cards, newer than every line.
+  messages: {
+    fetch: async ({ limit, before }: { limit: number; before?: string }) => {
+      const all = [...posted, ...[...lines].reverse()];
+      const from = before ? all.findIndex((m) => m.id === before) + 1 : 0;
+      return new Map(all.slice(from, from + limit).map((m) => [m.id, m]));
+    }
+  },
+  send: async (payload: any) => {
+    sent.push(payload);
+    posted.unshift({ id: `card${sent.length}`, type: MessageType.Default, author: { id: "bot", bot: true } });
+  }
 };
 const guild: any = {
   systemChannelId: "arrivals",
@@ -125,6 +138,7 @@ beforeEach(() => {
   db.state.passFails = false;
   db.state.xpFails = false;
   sent.length = 0;
+  posted.length = 0;
   lines = [];
   guild.systemChannelId = "arrivals";
   setCrewContext(hq);
@@ -140,6 +154,12 @@ describe("joining the crew", () => {
     expect(db.passes).toEqual([{ userId: "1", hours: 24 }, { userId: "2", hours: 24 }]);
     expect(db.profiles.get("1")).toMatchObject({ xp: 60, crewSince: first.joinedAt });
     expect([...held.get("1")!]).toEqual(["Crew"]);
+  });
+
+  it("keeps numbering after a row was deleted by hand", async () => {
+    for (const id of ["1", "2", "3"]) await enroll(member(id));
+    db.crew.delete("2");
+    expect((await enroll(member("4"))).number).toBe(4);
   });
 
   it("offers the gifts again when they could not be stored", async () => {
@@ -226,6 +246,19 @@ describe("arrivals", () => {
     await welcomeArrivals(hq);
     await welcomeArrivals(hq);
     expect(sent).toHaveLength(1);
+  });
+
+  it("reaches the first of a rush larger than one page, oldest first", async () => {
+    for (let i = 1; i <= 60; i++) {
+      member(String(i));
+      line(`l${i}`, String(i));
+    }
+    await welcomeArrivals(hq);
+    expect(sent).toHaveLength(5);
+    expect(sent[0].allowedMentions).toEqual({ users: ["1"] });
+    for (let round = 0; round < 11; round++) await welcomeArrivals(hq);
+    expect(lines).toEqual([]);
+    expect(new Set(sent.map((s) => s.allowedMentions.users[0])).size).toBe(60);
   });
 
   it("does not promise the gifts twice to someone who comes back", async () => {

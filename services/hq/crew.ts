@@ -54,8 +54,9 @@ async function rowFor(userId: string, joinedAt: Date): Promise<ICrewMember> {
     const row = await CrewMember.findOne({ userId }).lean<ICrewMember>();
     if (row) return row;
     try {
-      const number = (await CrewMember.countDocuments({})) + 1;
-      await CrewMember.create({ userId, number, joinedAt, checkedAt: new Date() });
+      // After the highest one, not the count: a row deleted by hand would make the count a taken number for good.
+      const last = await CrewMember.findOne({}).sort({ number: -1 }).lean<ICrewMember>();
+      await CrewMember.create({ userId, number: (last?.number ?? 0) + 1, joinedAt, checkedAt: new Date() });
     } catch (error) {
       // Two arrivals at once: the same person, or the same number.
       if ((error as { code?: number })?.code !== 11000 || attempt >= NUMBER_TRIES) throw error;

@@ -105,11 +105,16 @@ describe("AI answers", () => {
       "https://bypassmusicbot.com)@evil.example",
       "htt<@1>ps://evil.example",
       "htt<@<@1>2>ps://evil.example",
-      "[ok](https://bypassmusicbot.com)@evil.example"
+      "[ok](https://bypassmusicbot.com)@evil.example",
+      "[Claim [free] top.gg/gift](https://evil.example)",
+      "||https://bypassmusicbot.com/||https://evil.example",
+      "**https://bypassmusicbot.com/**https://evil.example"
     ]) {
       expect(stripLinks(trick), trick).not.toContain("evil.example");
     }
-    expect(stripLinks("(see https://bypassmusicbot.com).")).toBe("(see https://bypassmusicbot.com).");
+    for (const fine of ["(see https://bypassmusicbot.com).", "**https://bypassmusicbot.com/faq#play**", "||top.gg/bot/1?ref=a&b=2||", "`www.patreon.com/x`"]) {
+      expect(stripLinks(fine)).toBe(fine);
+    }
   });
 
   it("pings nobody", () => {

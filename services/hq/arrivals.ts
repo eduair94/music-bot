@@ -27,6 +27,11 @@ import { enroll, isCrew, isGone } from "./crew";
 
 /** Cards drawn per round (every 20 s): a raid must not hold the process that sends the music. */
 const PER_ROUND = 5;
+/** Messages read at a time, and how many times at most in one round. */
+const PAGE = 50;
+const MAX_PAGES = 10;
+
+const isJoinLine = (m: Message): boolean => m.type === MessageType.UserJoin && !m.author.bot;
 
 const channelUrl = (channel: GuildTextBasedChannel) => `https://discord.com/channels/${channel.guildId}/${channel.id}`;
 
@@ -80,12 +85,29 @@ async function answer(hq: HqContext, line: Message, channel: GuildTextBasedChann
   await line.delete();
 }
 
+/** Whether lines may be waiting under the newest page: at start, and while a rush is worked off (its cards pile up on top). */
+let backlog = true;
+
+/** The join lines waiting, newest first. Reads one page, and further back in a rush. */
+async function joinLines(channel: GuildTextBasedChannel): Promise<Message[]> {
+  const lines: Message[] = [];
+  let before: string | undefined;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const messages = [...(await channel.messages.fetch({ limit: PAGE, before, cache: false })).values()];
+    lines.push(...messages.filter(isJoinLine));
+    const oldest = messages.at(-1);
+    if (messages.length < PAGE || !oldest || !(backlog || isJoinLine(oldest))) break;
+    before = oldest.id;
+  }
+  return lines;
+}
+
 export async function welcomeArrivals(hq: HqContext): Promise<void> {
   const channel = hq.channel("arrivals");
   // Only the system channel: anywhere else a join line is somebody's history.
   if (!channel || hq.guild()?.systemChannelId !== channel.id || !DatabaseService.getInstance().isReady()) return;
-  const recent = await channel.messages.fetch({ limit: 50, cache: false });
-  const lines = [...recent.values()].filter((m) => m.type === MessageType.UserJoin && !m.author.bot).reverse();
+  const lines = (await joinLines(channel)).reverse();
+  backlog = lines.length > PER_ROUND;
   for (const line of lines.slice(0, PER_ROUND)) {
     await answer(hq, line, channel).catch((error) => console.warn(`[HQ] Welcome of ${line.author.id} failed:`, error?.message ?? error));
   }
