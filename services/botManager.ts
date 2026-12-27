@@ -280,7 +280,8 @@ export class BotManagerService {
   /** Start a crashed bot again, unless its owner stopped (or removed) it while it waited. */
   private async restartCrashed(botId: string): Promise<void> {
     const bot = await LinkedBot.findOne({ botId }, { status: 1 }).lean<Pick<ILinkedBot, "status">>();
-    if (bot?.status === "starting") await this.startBot(botId);
+    // "online" too: the crash itself may not have been written.
+    if (bot?.status === "starting" || bot?.status === "online") await this.startBot(botId);
   }
 
   /**
