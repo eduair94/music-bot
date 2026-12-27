@@ -1330,7 +1330,9 @@
     "setup": "Hurtigoppsett",
     "guessTip": "🎮 {command} spiller gjett sangen med alle i talekanalen din",
     "body": "Bli med i en talekanal og skriv **/play** med et sangnavn eller en lenke fra YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp eller Twitch. Knapper under hver sang lar alle i kanalen pause, hoppe over, repetere og mer. Moderering, økonomi, billetter, spill og mer kommer i samme bot, hvis serveren din ønsker det.",
-    "tips": "**/help** viser alle kommandoene · **/settings** setter en DJ-rolle, språk, grenser og hvilke moduler som er på · **/autoplay** holder relaterte sanger i gang"
+    "tips": "**/help** viser alle kommandoene · **/settings** setter en DJ-rolle, språk, grenser og hvilke moduler som er på · **/autoplay** holder relaterte sanger i gang",
+    "join": "Bli med",
+    "community": "Kom og heng i Discord-serveren vår. Blir du med, får du 24 timer med 24/7-modus og studiokvalitet, en crew-utgave av lyttekortet ditt og 20 % mer lytte-XP."
   },
   "router": {
     "guildOnly": "Denne kommandoen fungerer bare i en server.",
@@ -3025,7 +3027,8 @@
       "hours": "Timer",
       "songs": "Låter",
       "streak": "Dagers streak",
-      "topGenre": "Toppsjanger"
+      "topGenre": "Toppsjanger",
+      "crew": "Bypass-gjengen"
     },
     "profile": {
       "bot": "Boter har ikke lytterkort.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Lytt i dag for å beholde {days}-dagers streaken din.",
       "posterAt": "Din personlige plakat låses opp på nivå {level}.",
       "posterReady": "Din personlige plakat er klar: {command}",
-      "howToEarn": "Du får XP for hvert minutt du lytter med Bypass i en talekanal, pluss en bonus for hver dag på rad."
+      "howToEarn": "Du får XP for hvert minutt du lytter med Bypass i en talekanal, pluss en bonus for hver dag på rad.",
+      "joinCrew": "Bli med i Discord-serveren vår og få crew-utgaven av dette kortet og 20 % mer lytte-XP."
     },
     "poster": {
       "working": "Skriver ut plakaten din fra musikken du lytter til… dette tar omtrent ett minutt.",

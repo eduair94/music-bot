@@ -1330,7 +1330,9 @@
     "setup": "Configuração rápida",
     "guessTip": "🎮 {command} toca adivinhe a música com todo mundo no seu canal de voz",
     "body": "Entre em um canal de voz e digite **/play** com o nome de uma música ou um link do YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp ou Twitch. Os botões abaixo de cada música permitem que qualquer pessoa no canal pause, pule, ative o loop e mais. Moderação, economia, tickets, jogos e outros recursos vêm no mesmo bot, se o seu servidor quiser.",
-    "tips": "**/help** lista todos os comandos · **/settings** define um cargo de DJ, idioma, limites e quais módulos estão ativos · **/autoplay** mantém músicas relacionadas tocando"
+    "tips": "**/help** lista todos os comandos · **/settings** define um cargo de DJ, idioma, limites e quais módulos estão ativos · **/autoplay** mantém músicas relacionadas tocando",
+    "join": "Entre no servidor",
+    "community": "Vem curtir com a gente no nosso servidor do Discord. Ao entrar, você ganha 24 horas de modo 24/7 e qualidade de estúdio, uma edição da galera do seu cartão de ouvinte e 20% mais XP por ouvir música."
   },
   "router": {
     "guildOnly": "Este comando só funciona em um servidor.",
@@ -3025,7 +3027,8 @@
       "hours": "Horas",
       "songs": "Músicas",
       "streak": "Sequência de dias",
-      "topGenre": "Gênero favorito"
+      "topGenre": "Gênero favorito",
+      "crew": "Galera Bypass"
     },
     "profile": {
       "bot": "Bots não têm cartões de escuta.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Ouça hoje para manter sua sequência de {days} dias.",
       "posterAt": "Seu pôster pessoal é desbloqueado no nível {level}.",
       "posterReady": "Seu pôster pessoal está pronto: {command}",
-      "howToEarn": "Você ganha XP a cada minuto que ouvir com a Bypass em um canal de voz, mais um bônus por cada dia seguido."
+      "howToEarn": "Você ganha XP a cada minuto que ouvir com a Bypass em um canal de voz, mais um bônus por cada dia seguido.",
+      "joinCrew": "Entre no nosso servidor do Discord para ganhar a edição da galera deste cartão e 20% mais XP por ouvir música."
     },
     "poster": {
       "working": "Imprimindo seu pôster com base na música que você ouve… isso leva cerca de um minuto.",

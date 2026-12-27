@@ -1331,7 +1331,9 @@
     "setup": "Configurare rapidă",
     "guessTip": "🎮 {command} redă ghicește melodia cu toți cei din canalul tău vocal",
     "body": "Intră într-un canal vocal și scrie **/play** cu numele unei melodii sau un link de pe YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp sau Twitch. Butoanele de sub fiecare melodie îi lasă pe toți din canal să pună pauză, să treacă peste, să pună pe buclă și altele. Moderarea, economia, tichetele, jocurile și multe altele vin în același bot, dacă serverul tău le vrea.",
-    "tips": "**/help** listează fiecare comandă · **/settings** setează un rol de DJ, limba, limitele și ce module sunt active · **/autoplay** ține melodiile similare pornite"
+    "tips": "**/help** listează fiecare comandă · **/settings** setează un rol de DJ, limba, limitele și ce module sunt active · **/autoplay** ține melodiile similare pornite",
+    "join": "Intră pe server",
+    "community": "Hai să stăm împreună pe serverul nostru de Discord. Dacă intri, primești 24 de ore de mod 24/7 și calitate de studio, o ediție de gașcă a cardului tău de ascultare și cu 20% mai mult XP din ascultat."
   },
   "router": {
     "guildOnly": "Această comandă funcționează doar pe un server.",
@@ -3026,7 +3028,8 @@
       "hours": "Ore",
       "songs": "Melodii",
       "streak": "Serie de zile",
-      "topGenre": "Gen preferat"
+      "topGenre": "Gen preferat",
+      "crew": "Gașca Bypass"
     },
     "profile": {
       "bot": "Boții nu au carduri de ascultare.",
@@ -3035,7 +3038,8 @@
       "keepStreak": "Ascultă azi ca să îți menții seria de {days} zile.",
       "posterAt": "Posterul tău personal se deblochează la nivelul {level}.",
       "posterReady": "Posterul tău personal este gata: {command}",
-      "howToEarn": "Câștigi XP pentru fiecare minut în care asculți cu Bypass într-un canal vocal, plus un bonus pentru fiecare zi consecutivă."
+      "howToEarn": "Câștigi XP pentru fiecare minut în care asculți cu Bypass într-un canal vocal, plus un bonus pentru fiecare zi consecutivă.",
+      "joinCrew": "Intră pe serverul nostru de Discord ca să primești ediția de gașcă a acestui card și cu 20% mai mult XP din ascultat."
     },
     "poster": {
       "working": "Se tipărește posterul tău din muzica pe care o asculți… durează aproximativ un minut.",

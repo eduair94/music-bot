@@ -2,7 +2,9 @@ import { model, models, Schema } from "mongoose";
 
 /**
  * One vote on a bot listing site. Written by the dashboard's vote webhook
- * (`/api/webhooks/vote/[site]`), read by the bot to grant vote perks.
+ * (`/api/webhooks/vote/[site]`), read by the bot to grant vote perks. Two
+ * `site` values are perks without a vote: "referral" (brought a server) and
+ * "welcome" (joined the official server).
  * Documents expire 30 days after the perks do.
  */
 export interface IVote {

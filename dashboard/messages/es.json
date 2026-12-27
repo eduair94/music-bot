@@ -3122,7 +3122,16 @@
           "body": "Rol de DJ, límites de volumen, idioma y más."
         }
       },
-      "supportServer": "Servidor de soporte"
+      "community": {
+        "title": "Ven a pasar el rato con nosotros",
+        "body": "Únete al servidor de Discord de Bypass para recibir ayuda, novedades y música. Los miembros tienen esto en todos los servidores con Bypass:",
+        "perks": {
+          "pass": "{hours} horas de modo 24/7 y calidad de estudio, una sola vez, al unirte",
+          "card": "Una edición de la banda de tu tarjeta de escucha en /user profile",
+          "xp": "20% más de XP por escuchar"
+        },
+        "join": "Únete"
+      }
     },
     "status": {
       "meta": {

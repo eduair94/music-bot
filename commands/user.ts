@@ -1,11 +1,15 @@
 import {
+  ActionRowBuilder,
   AttachmentBuilder,
+  ButtonBuilder,
+  ButtonStyle,
   ChatInputCommandInteraction,
   EmbedBuilder,
   MessageFlags,
   SlashCommandBuilder,
   type User
 } from "discord.js";
+import { isCrew } from "../services/hq/crew";
 import { PatreonService } from "../services/patreon";
 import { makePoster, posterBlock, posterEnabled, type PosterRefusal } from "../services/levels/poster";
 import { genresFor } from "../services/levels/genres";
@@ -13,6 +17,7 @@ import { globalRank, guildLeaderboard, guildRank, readProfile } from "../service
 import { buildListenerCard, formatHours, formatNumber } from "../services/levels/view";
 import { genreMinutes, levelForXp, POSTER_LEVEL, tierForLevel } from "../services/levels/logic";
 import { DatabaseService } from "../services/database";
+import { SUPPORT_INVITE_URL } from "../shared/links";
 import { mention } from "../structs/commandRegistry";
 import { i18n } from "../utils/i18n";
 
@@ -42,6 +47,8 @@ async function showProfile(interaction: ChatInputCommandInteraction) {
   }
   await interaction.deferReply();
   const self = target.id === interaction.user.id;
+  // Asked first: someone it notices now gets the crew edition on this very card.
+  const crew = self && (await isCrew(target));
   const card = await buildListenerCard(target, displayNameOf(interaction, target));
 
   const facts: string[] = [];
@@ -71,14 +78,23 @@ async function showProfile(interaction: ChatInputCommandInteraction) {
     }
     if (xp === 0) facts.push(i18n.__("levels.profile.howToEarn"));
   }
+  if (self && !crew) facts.push(`🎟️ ${i18n.__("levels.profile.joinCrew")}`);
   const premium = await premiumLine(target.id);
   if (premium) facts.push(premium);
 
   return interaction.editReply({
     content: facts.join("\n") || undefined,
     files: [new AttachmentBuilder(card.png, { name: CARD_FILE })],
+    components: self && !crew ? [joinRow()] : [],
     allowedMentions: { parse: [] }
   });
+}
+
+/** The way into the official server, for people who are not crew yet. */
+function joinRow(): ActionRowBuilder<ButtonBuilder> {
+  return new ActionRowBuilder<ButtonBuilder>().addComponents(
+    new ButtonBuilder().setURL(SUPPORT_INVITE_URL).setEmoji("💜").setLabel(i18n.__("welcome.join")).setStyle(ButtonStyle.Link)
+  );
 }
 
 function refusalText(reason: PosterRefusal, readyAt?: Date): string {

@@ -58,9 +58,10 @@ export async function aiAccess(userId: string, guildId: string): Promise<AiAcces
  * The characters module (modules/characters) counts in its own buckets:
  * "chat" / "chatu" (character replies and song ideas, per server / per member),
  * "image" / "imageu" (images, per server / per member) and "imagefleet"
- * (images across every server: a cost ceiling).
+ * (images across every server: a cost ceiling). The official server's AI
+ * (services/hq/ask.ts) uses "ask" (answers in total) and "asku" (per member).
  */
-export type QuotaBucket = "gen" | "genp" | "refill" | "chat" | "chatu" | "image" | "imageu" | "imagefleet";
+export type QuotaBucket = "gen" | "genp" | "refill" | "chat" | "chatu" | "image" | "imageu" | "imagefleet" | "ask" | "asku";
 
 /** The generation bucket for someone with this access (free trials don't share premium's counter). */
 export function genBucket(access: AiAccess): QuotaBucket {

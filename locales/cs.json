@@ -1330,7 +1330,9 @@
     "setup": "Rychlé nastavení",
     "guessTip": "🎮 {command} spustí hádání písniček se všemi ve tvém hlasovém kanálu",
     "body": "Připoj se do hlasového kanálu a napiš **/play** s názvem skladby nebo odkazem z YouTube, Spotify, SoundCloud, Apple Music, Tidalu, Bandcampu nebo Twitche. Tlačítka pod každou skladbou umožní komukoli v kanálu pozastavit, přeskočit, zapnout smyčku a další. Moderace, ekonomika, tickety, hry a další funkce jsou ve stejném botovi, pokud je server chce.",
-    "tips": "**/help** ukáže všechny příkazy · **/settings** nastaví DJ roli, jazyk, limity a zapnuté moduly · **/autoplay** nechá hrát podobné skladby"
+    "tips": "**/help** ukáže všechny příkazy · **/settings** nastaví DJ roli, jazyk, limity a zapnuté moduly · **/autoplay** nechá hrát podobné skladby",
+    "join": "Přidej se k nám",
+    "community": "Přijď si s námi pokecat na náš Discord server. Když se připojíš, dostaneš 24 hodin režimu 24/7 a studiové kvality, partyáckou edici své poslechové karty a o 20% víc XP za poslech."
   },
   "router": {
     "guildOnly": "Tento příkaz funguje jen na serveru.",
@@ -3025,7 +3027,8 @@
       "hours": "Hodiny",
       "songs": "Skladby",
       "streak": "Série dní",
-      "topGenre": "Nejoblíbenější žánr"
+      "topGenre": "Nejoblíbenější žánr",
+      "crew": "Parta Bypass"
     },
     "profile": {
       "bot": "Boti nemají poslechové karty.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Poslechni si dnes, ať udržíš svou {days}denní sérii.",
       "posterAt": "Tvůj osobní plakát se odemkne na úrovni {level}.",
       "posterReady": "Tvůj osobní plakát je připravený: {command}",
-      "howToEarn": "XP získáváš za každou minutu, kterou posloucháš s Bypassem v hlasovém kanálu, plus bonus za každý den v řadě."
+      "howToEarn": "XP získáváš za každou minutu, kterou posloucháš s Bypassem v hlasovém kanálu, plus bonus za každý den v řadě.",
+      "joinCrew": "Připoj se na náš Discord server a získej partyáckou edici téhle karty a o 20% víc XP za poslech."
     },
     "poster": {
       "working": "Tisknu tvůj plakát podle hudby, kterou posloucháš… to zabere asi minutu.",

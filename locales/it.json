@@ -1330,7 +1330,9 @@
     "setup": "Configurazione rapida",
     "guessTip": "🎮 {command} avvia l'indovina la canzone con tutti nel tuo canale vocale",
     "body": "Entra in un canale vocale e scrivi **/play** con il nome di una canzone o un link da YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp o Twitch. I pulsanti sotto ogni canzone permettono a chiunque nel canale di mettere in pausa, saltare, ripetere e altro. Moderazione, economia, ticket, giochi e altro arrivano nello stesso bot, se il tuo server li vuole.",
-    "tips": "**/help** elenca tutti i comandi · **/settings** imposta un ruolo DJ, la lingua, i limiti e quali moduli sono attivi · **/autoplay** mantiene in riproduzione canzoni affini"
+    "tips": "**/help** elenca tutti i comandi · **/settings** imposta un ruolo DJ, la lingua, i limiti e quali moduli sono attivi · **/autoplay** mantiene in riproduzione canzoni affini",
+    "join": "Entra nel server",
+    "community": "Vieni a farti un giro nel nostro server Discord. Se entri, hai 24 ore di modalità 24/7 e qualità studio, un'edizione crew della tua card degli ascolti e il 20% di XP ascolto in più."
   },
   "router": {
     "guildOnly": "Questo comando funziona solo in un server.",
@@ -3025,7 +3027,8 @@
       "hours": "Ore",
       "songs": "Brani",
       "streak": "Giorni di fila",
-      "topGenre": "Genere preferito"
+      "topGenre": "Genere preferito",
+      "crew": "Crew Bypass"
     },
     "profile": {
       "bot": "I bot non hanno schede di ascolto.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Ascolta oggi per mantenere la tua serie di {days} giorni.",
       "posterAt": "Il tuo poster personale si sblocca al livello {level}.",
       "posterReady": "Il tuo poster personale è pronto: {command}",
-      "howToEarn": "Guadagni XP per ogni minuto che ascolti con Bypass in un canale vocale, più un bonus per ogni giorno consecutivo."
+      "howToEarn": "Guadagni XP per ogni minuto che ascolti con Bypass in un canale vocale, più un bonus per ogni giorno consecutivo.",
+      "joinCrew": "Entra nel nostro server Discord per avere l'edizione crew di questa card e il 20% di XP ascolto in più."
     },
     "poster": {
       "working": "Stampa del tuo poster con la musica che ascolti… ci vuole circa un minuto.",

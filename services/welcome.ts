@@ -19,7 +19,8 @@ import { currentLocale, i18n, runWithLocale } from "../utils/i18n";
 
 /**
  * First-run message when the bot joins a server: how to start, where the
- * controls are, a Quick setup button (admins) and where to get help. Posted
+ * controls are, a Quick setup button (admins) and an invitation to the
+ * official server with what its members get. Posted
  * once, in the system channel or the first channel the bot may write in.
  * Never pings anyone.
  */
@@ -94,13 +95,14 @@ export function buildWelcome(botName: string, options: WelcomeOptions = {}, with
     .addActionRowComponents(stationMenuRow("welcome"))
     .addSeparatorComponents((s) => s.setDivider(true).setSpacing(SeparatorSpacingSize.Small))
     .addTextDisplayComponents((t) => t.setContent(tips.join("\n")))
+    .addTextDisplayComponents((t) => t.setContent(`💜 ${i18n.__("welcome.community")}`))
     .addActionRowComponents((row) =>
       row.setComponents(
         // Opens the quick-setup flow (services/setupFlow.ts): admins get it, anyone else a private "ask an admin" line.
         new ButtonBuilder().setCustomId("setup:open").setEmoji("⚡").setLabel(i18n.__("welcome.setup")).setStyle(ButtonStyle.Success),
         new ButtonBuilder().setCustomId("help:open").setEmoji("📖").setLabel(i18n.__("welcome.commands")).setStyle(ButtonStyle.Primary),
         new ButtonBuilder().setURL(botSiteLink(SITE_URL, "/", "welcome")).setEmoji("🎛️").setLabel(i18n.__("welcome.dashboard")).setStyle(ButtonStyle.Link),
-        new ButtonBuilder().setURL(SUPPORT_INVITE_URL).setEmoji("💬").setLabel(i18n.__("welcome.support")).setStyle(ButtonStyle.Link)
+        new ButtonBuilder().setURL(SUPPORT_INVITE_URL).setEmoji("💜").setLabel(i18n.__("welcome.join")).setStyle(ButtonStyle.Link)
       )
     );
 

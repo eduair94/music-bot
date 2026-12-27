@@ -1330,7 +1330,9 @@
     "setup": "빠른 설정",
     "guessTip": "🎮 {command}으로 음성 채널에 있는 모두와 노래 맞히기를 해보세요",
     "body": "음성 채널에 들어가서 **/play**를 입력하고 곡 이름이나 YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp 또는 Twitch의 링크를 입력하세요. 각 곡 아래의 버튼으로 채널의 누구나 일시정지, 건너뛰기, 반복 등을 할 수 있어요. 서버에서 원하면 관리, 경제, 티켓, 게임 등의 기능도 같은 봇에서 사용할 수 있어요.",
-    "tips": "**/help**에서 모든 명령어를 볼 수 있어요 · **/settings**에서 DJ 역할, 언어, 제한, 켜진 모듈을 설정해요 · **/autoplay**로 관련 곡을 계속 재생해요"
+    "tips": "**/help**에서 모든 명령어를 볼 수 있어요 · **/settings**에서 DJ 역할, 언어, 제한, 켜진 모듈을 설정해요 · **/autoplay**로 관련 곡을 계속 재생해요",
+    "join": "서버 참여하기",
+    "community": "우리 Discord 서버에 놀러 와. 참여하면 24시간 동안 24/7 모드와 스튜디오 음질을 쓸 수 있고, 크루 에디션 리스닝 카드와 리스닝 XP 20% 추가 혜택도 받을 수 있어."
   },
   "router": {
     "guildOnly": "이 명령어는 서버에서만 사용할 수 있어요.",
@@ -3025,7 +3027,8 @@
       "hours": "시간",
       "songs": "곡",
       "streak": "연속 일수",
-      "topGenre": "최애 장르"
+      "topGenre": "최애 장르",
+      "crew": "Bypass 크루"
     },
     "profile": {
       "bot": "봇은 리스닝 카드가 없어요.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "오늘 들어서 {days}일 연속 기록을 이어가세요.",
       "posterAt": "나만의 포스터는 레벨 {level}에서 열려요.",
       "posterReady": "나만의 포스터가 준비됐어요: {command}",
-      "howToEarn": "음성 채널에서 Bypass로 듣는 매 분마다 XP를 얻고, 연속으로 들을수록 보너스를 받아요."
+      "howToEarn": "음성 채널에서 Bypass로 듣는 매 분마다 XP를 얻고, 연속으로 들을수록 보너스를 받아요.",
+      "joinCrew": "우리 Discord 서버에 참여하고 이 카드의 크루 에디션과 리스닝 XP 20% 추가 혜택을 받아 봐."
     },
     "poster": {
       "working": "들으신 음악으로 포스터를 인쇄하고 있어요… 약 1분 정도 걸려요.",

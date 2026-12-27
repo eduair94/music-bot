@@ -1330,7 +1330,9 @@
     "setup": "Pengaturan cepat",
     "guessTip": "🎮 {command} memainkan tebak lagu bersama semua orang di voice channel kamu",
     "body": "Masuk ke channel suara lalu ketik **/play** dengan nama lagu atau tautan dari YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp, atau Twitch. Tombol di bawah setiap lagu memungkinkan siapa pun di channel untuk jeda, lewati, loop, dan lainnya. Moderasi, ekonomi, tiket, game, dan fitur lain tersedia di bot yang sama, jika server kamu menginginkannya.",
-    "tips": "**/help** menampilkan semua perintah · **/settings** mengatur role DJ, bahasa, batas, dan modul yang aktif · **/autoplay** menjaga lagu serupa tetap diputar"
+    "tips": "**/help** menampilkan semua perintah · **/settings** mengatur role DJ, bahasa, batas, dan modul yang aktif · **/autoplay** menjaga lagu serupa tetap diputar",
+    "join": "Gabung server",
+    "community": "Yuk, nongkrong di server Discord kami. Dengan bergabung, kamu dapat mode 24/7 dan kualitas studio selama 24 jam, kartu dengar edisi geng, dan XP mendengarkan 20% lebih banyak."
   },
   "router": {
     "guildOnly": "Perintah ini hanya bisa digunakan di server.",
@@ -3025,7 +3027,8 @@
       "hours": "Jam",
       "songs": "Lagu",
       "streak": "Rentetan hari",
-      "topGenre": "Genre teratas"
+      "topGenre": "Genre teratas",
+      "crew": "Geng Bypass"
     },
     "profile": {
       "bot": "Bot tidak memiliki kartu dengar.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Dengarkan hari ini untuk mempertahankan rentetan {days} harimu.",
       "posterAt": "Poster pribadimu terbuka di level {level}.",
       "posterReady": "Poster pribadimu sudah siap: {command}",
-      "howToEarn": "Kamu mendapat XP untuk setiap menit mendengarkan bersama Bypass di channel suara, ditambah bonus untuk setiap hari berturut-turut."
+      "howToEarn": "Kamu mendapat XP untuk setiap menit mendengarkan bersama Bypass di channel suara, ditambah bonus untuk setiap hari berturut-turut.",
+      "joinCrew": "Gabung server Discord kami untuk dapat kartu ini dalam edisi geng dan XP mendengarkan 20% lebih banyak."
     },
     "poster": {
       "working": "Sedang mencetak poster dari musik yang kamu dengarkan… ini butuh sekitar satu menit.",

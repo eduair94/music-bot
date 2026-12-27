@@ -651,7 +651,16 @@
         "body": "DJ role, volume limits, language and more."
       }
     },
-    "supportServer": "Support server"
+    "community": {
+      "title": "Come hang out with us",
+      "body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+      "perks": {
+        "pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+        "card": "A crew edition of your listening card in /user profile",
+        "xp": "20% more listening XP"
+      },
+      "join": "Join our server"
+    }
   },
   "status": {
     "meta": {

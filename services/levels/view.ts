@@ -102,6 +102,7 @@ export async function buildListenerCard(user: User, displayName: string): Promis
     artists: stats.artists.slice(0, 6).map((a) => a.name),
     panel,
     poster,
+    crew: profile?.crewSince ? i18n.__("levels.card.crew") : null,
     labels: {
       presents: i18n.__("levels.card.presents"),
       level: i18n.__mf("levels.card.level", { level: progress.level }),

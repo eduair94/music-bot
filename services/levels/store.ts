@@ -31,14 +31,15 @@ export interface ProfileWrite {
   username: string;
   guildId: string | null;
   day: string;
-  update: (stats: ProfileStats) => { stats: ProfileStats; award: Award };
+  /** `who.crew`: the person is in the official server (services/hq/crew.ts). */
+  update: (stats: ProfileStats, who: { crew: boolean }) => { stats: ProfileStats; award: Award };
 }
 
 /** Applies `update` to the person's profile. Returns the award, or null when it could not be stored. */
 export async function writeProfile(write: ProfileWrite): Promise<Award | null> {
   for (let attempt = 0; attempt < RETRIES; attempt++) {
     const doc = await ListenerProfile.findOne({ userId: write.userId }).lean<IListenerProfile>().exec();
-    const { stats, award } = write.update(statsOf(doc, write.day));
+    const { stats, award } = write.update(statsOf(doc, write.day), { crew: Boolean(doc?.crewSince) });
     const fields = { ...stats, username: write.username };
     try {
       if (!doc) {

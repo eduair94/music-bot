@@ -28,6 +28,8 @@ export interface IListenerProfile {
   /** When the personal poster was last made, and at which level. */
   posterAt: Date | null;
   posterLevel: number;
+  /** Member of the official server since; null when not (services/hq/crew.ts keeps it). */
+  crewSince?: Date | null;
   /** Optimistic-concurrency counter: every write bumps it. */
   rev: number;
   createdAt?: Date;
@@ -56,6 +58,7 @@ const listenerProfileSchema = new Schema<IListenerProfile>(
     artists: { type: [artistSchema], default: [] },
     posterAt: { type: Date, default: null },
     posterLevel: { type: Number, default: 0 },
+    crewSince: { type: Date, default: null },
     rev: { type: Number, default: 0 }
   },
   { timestamps: true, collection: "listenerprofiles", versionKey: false }

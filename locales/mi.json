@@ -1330,7 +1330,9 @@
     "setup": "Tatūnga tere",
     "guessTip": "🎮 {command} ka tākaro i te waiata tahi me te katoa kei roto i tō rūma kōrero",
     "body": "Uru ki tētahi hongere waea, ka tuhi **/play** me te ingoa waiata, me te hononga rānei mai i YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp, Twitch. Ka taea e te katoa i te hongere te whakatārewa, te whakapeke, te lūpu me ētahi atu pātene kei raro i ia waiata. Ka whai whakahaere, ohaoha, tīkiti, tākaro me ētahi atu i te pōti kotahi, mēnā e hiahia ana tō tūmau.",
-    "tips": "Ka whakarārangi **/help** i ia whakahau · Ka whakarite **/settings** i te tūranga DJ, te reo, ngā rohe me ngā kōwae kua whakahohe · Ka whakaroa **/autoplay** i ngā waiata e pā ana"
+    "tips": "Ka whakarārangi **/help** i ia whakahau · Ka whakarite **/settings** i te tūranga DJ, te reo, ngā rohe me ngā kōwae kua whakahohe · Ka whakaroa **/autoplay** i ngā waiata e pā ana",
+    "join": "Hono mai",
+    "community": "Haere mai ki te noho tahi i tō mātou tūmau Discord. Ki te hono mai koe, ka whiwhi koe i te aratau 24/7 me te kounga taupuni hopu oro mō te 24 hāora, i tētahi putanga rōpū o tō kāri whakarongo, me te 20% XP whakarongo anō."
   },
   "router": {
     "guildOnly": "Ka mahi noa tēnei tono i roto i tētahi tūmau.",
@@ -3025,7 +3027,8 @@
       "hours": "Hāora",
       "songs": "Waiata",
       "streak": "Rarangi rā",
-      "topGenre": "Momo tino pai"
+      "topGenre": "Momo tino pai",
+      "crew": "Rōpū Bypass"
     },
     "profile": {
       "bot": "Kāore he kāri whakarongo ā ngā pෙpe.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Whakarongo i tēnei rā kia mau tonu tō rarangi {days}-rā.",
       "posterAt": "Ka wātea tō pēpa whaiaro i te taumata {level}.",
       "posterReady": "Kua rite tō pēpa whaiaro: {command}",
-      "howToEarn": "Ka whiwhi XP koe mō ia meneti e whakarongo ana koe ki a Bypass i tētahi rūma kōrero, me tētahi utu pīkau mō ia rā e whai ana."
+      "howToEarn": "Ka whiwhi XP koe mō ia meneti e whakarongo ana koe ki a Bypass i tētahi rūma kōrero, me tētahi utu pīkau mō ia rā e whai ana.",
+      "joinCrew": "Hono mai ki tō mātou tūmau Discord kia whiwhi ai koe i te putanga rōpū o tēnei kāri me te 20% XP whakarongo anō."
     },
     "poster": {
       "working": "Kei te tā i tō pēpa mai i ngā waiata e whakarongo ana koe… tata ki te meneti kotahi tēnei.",

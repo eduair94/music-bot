@@ -1337,7 +1337,9 @@
     "setup": "Szybka konfiguracja",
     "guessTip": "🎮 {command} odtwarza zgadnij piosenkę z wszystkimi na twoim kanale głosowym",
     "body": "Dołącz do kanału głosowego i wpisz **/play** z nazwą utworu lub linkiem z YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp albo Twitch. Przyciski pod każdym utworem pozwalają każdemu na kanale wstrzymać, pominąć, zapętlić i nie tylko. Moderacja, ekonomia, zgłoszenia, gry i inne funkcje są w tym samym bocie, jeśli twój serwer ich chce.",
-    "tips": "**/help** wyświetla wszystkie komendy · **/settings** ustawia rolę DJ-a, język, limity i to, które moduły są włączone · **/autoplay** dba o to, by grały podobne utwory"
+    "tips": "**/help** wyświetla wszystkie komendy · **/settings** ustawia rolę DJ-a, język, limity i to, które moduły są włączone · **/autoplay** dba o to, by grały podobne utwory",
+    "join": "Dołącz do nas",
+    "community": "Wpadnij na nasz serwer Discord. Po dołączeniu dostajesz na 24 godziny tryb 24/7 i jakość studyjną, a do tego ekipową wersję swojej karty słuchania i 20% więcej XP za słuchanie."
   },
   "router": {
     "guildOnly": "Ta komenda działa tylko na serwerze.",
@@ -3032,7 +3034,8 @@
       "hours": "Godziny",
       "songs": "Utwory",
       "streak": "Seria dni",
-      "topGenre": "Ulubiony gatunek"
+      "topGenre": "Ulubiony gatunek",
+      "crew": "Ekipa Bypass"
     },
     "profile": {
       "bot": "Boty nie mają kart słuchacza.",
@@ -3041,7 +3044,8 @@
       "keepStreak": "Posłuchaj dziś, aby utrzymać serię {days} dni.",
       "posterAt": "Twój osobisty plakat odblokuje się na poziomie {level}.",
       "posterReady": "Twój osobisty plakat jest gotowy: {command}",
-      "howToEarn": "Zdobywasz XP za każdą minutę słuchania z Bypassem na kanale głosowym, plus bonus za każdy kolejny dzień."
+      "howToEarn": "Zdobywasz XP za każdą minutę słuchania z Bypassem na kanale głosowym, plus bonus za każdy kolejny dzień.",
+      "joinCrew": "Dołącz do naszego serwera Discord, żeby zgarnąć ekipową wersję tej karty i 20% więcej XP za słuchanie."
     },
     "poster": {
       "working": "Drukuję Twój plakat na podstawie muzyki, której słuchasz… to potrwa około minuty.",

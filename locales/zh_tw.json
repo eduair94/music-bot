@@ -1330,7 +1330,9 @@
     "setup": "快速設定",
     "guessTip": "🎮 {command} 會和語音頻道裡的大家一起玩猜歌遊戲",
     "body": "加入語音頻道，輸入 **/play** 並附上歌名，或來自 YouTube、Spotify、SoundCloud、Apple Music、Tidal、Bandcamp 或 Twitch 的連結。每首歌下方的按鈕讓頻道中的任何人都能暫停、跳過、循環等。如果伺服器需要，管理、經濟、客服單、遊戲等功能也都在同一個機器人中。",
-    "tips": "**/help** 列出所有指令 · **/settings** 設定 DJ 身分組、語言、限制以及開啟哪些模組 · **/autoplay** 讓相關歌曲持續播放"
+    "tips": "**/help** 列出所有指令 · **/settings** 設定 DJ 身分組、語言、限制以及開啟哪些模組 · **/autoplay** 讓相關歌曲持續播放",
+    "join": "加入伺服器",
+    "community": "來我們的 Discord 伺服器一起玩吧。加入就能獲得 24 小時的 24/7 模式和錄音室音質、戰隊版聽歌卡片，聽歌 XP 還會多 20%。"
   },
   "router": {
     "guildOnly": "這個指令只能在伺服器中使用。",
@@ -3025,7 +3027,8 @@
       "hours": "時數",
       "songs": "歌曲",
       "streak": "連續天數",
-      "topGenre": "最愛類型"
+      "topGenre": "最愛類型",
+      "crew": "Bypass 戰隊"
     },
     "profile": {
       "bot": "機器人沒有聆聽卡。",
@@ -3034,7 +3037,8 @@
       "keepStreak": "今天聽歌就能維持你的 {days} 天連續紀錄。",
       "posterAt": "達到 {level} 級即可解鎖你的個人海報。",
       "posterReady": "你的個人海報已準備好：{command}",
-      "howToEarn": "你每在語音頻道中使用 Bypass 聆聽一分鐘就能獲得 XP，連續每天聽歌還有額外獎勵。"
+      "howToEarn": "你每在語音頻道中使用 Bypass 聆聽一分鐘就能獲得 XP，連續每天聽歌還有額外獎勵。",
+      "joinCrew": "加入我們的 Discord 伺服器，就能拿到這張卡片的戰隊版，聽歌 XP 還會多 20%。"
     },
     "poster": {
       "working": "正在根據你聽的音樂印製海報……大約需要一分鐘。",

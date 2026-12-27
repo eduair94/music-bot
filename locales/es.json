@@ -1330,7 +1330,9 @@
     "setup": "Configuración rápida",
     "guessTip": "🎮 {command} reproduce adivina la canción con todos en tu canal de voz",
     "body": "Únete a un canal de voz y escribe **/play** con el nombre de una canción o un enlace de YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp o Twitch. Los botones debajo de cada canción permiten a cualquiera del canal pausar, saltar, poner en bucle y más. Moderación, economía, tickets, juegos y más llegan en el mismo bot, si tu servidor los quiere.",
-    "tips": "**/help** muestra todos los comandos · **/settings** define un rol de DJ, idioma, límites y qué módulos están activos · **/autoplay** mantiene canciones relacionadas en reproducción"
+    "tips": "**/help** muestra todos los comandos · **/settings** define un rol de DJ, idioma, límites y qué módulos están activos · **/autoplay** mantiene canciones relacionadas en reproducción",
+    "join": "Únete al server",
+    "community": "Ven a pasar el rato en nuestro servidor de Discord. Al unirte consigues 24 horas de modo 24/7 y calidad de estudio, una edición crew de tu tarjeta de escucha y un 20% más de XP por escuchar."
   },
   "router": {
     "guildOnly": "Este comando solo funciona en un servidor.",
@@ -3025,7 +3027,8 @@
       "hours": "Horas",
       "songs": "Canciones",
       "streak": "Racha de días",
-      "topGenre": "Género top"
+      "topGenre": "Género top",
+      "crew": "Crew de Bypass"
     },
     "profile": {
       "bot": "Los bots no tienen tarjetas de escucha.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Escucha hoy para mantener tu racha de {days} días.",
       "posterAt": "Tu póster personal se desbloquea en el nivel {level}.",
       "posterReady": "Tu póster personal está listo: {command}",
-      "howToEarn": "Ganas XP por cada minuto que escuchas con Bypass en un canal de voz, más un bonus por cada día seguido."
+      "howToEarn": "Ganas XP por cada minuto que escuchas con Bypass en un canal de voz, más un bonus por cada día seguido.",
+      "joinCrew": "Únete a nuestro servidor de Discord para conseguir la edición crew de esta tarjeta y un 20% más de XP por escuchar."
     },
     "poster": {
       "working": "Imprimiendo tu póster con la música que escuchas… esto tarda cerca de un minuto.",

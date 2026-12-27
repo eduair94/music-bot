@@ -4,7 +4,10 @@ import setupCommand from "../../commands/setup";
 import en from "../../locales/en.json";
 import { buildWelcome } from "../../services/welcome";
 import { buildHelp } from "../../services/helpMenu";
+import { CREW_BONUS_EVERY } from "../../services/levels/logic";
 import { clipUrl } from "../../shared/clips";
+import { JOIN_PASS_HOURS } from "../../shared/crew";
+import { SUPPORT_INVITE_URL } from "../../shared/links";
 import { categoryOf, commands } from "../../structs/commandRegistry";
 
 /** The ordered action rows of a built welcome container, as Discord receives them. */
@@ -31,6 +34,18 @@ describe("buildWelcome", () => {
     expect(ids).toContain("setup:open");
     expect(ids).toContain("help:open");
     expect(first.components.filter((c) => c.url).length).toBe(2);
+  });
+
+  it("invites to the official server and says what joining gives", () => {
+    const json = JSON.stringify(buildWelcome("Bypass").toJSON());
+    expect(json).toContain(en.welcome.community);
+    const join = rows(buildWelcome("Bypass")).flatMap((r) => r.components).find((c) => c.url === SUPPORT_INVITE_URL);
+    expect(join?.label).toBe(en.welcome.join);
+  });
+
+  it("states the perks the server really gives", () => {
+    expect(en.welcome.community).toContain(`${JOIN_PASS_HOURS} hours`);
+    expect(en.welcome.community).toContain(`${100 / CREW_BONUS_EVERY}%`);
   });
 
   it("never puts more than 5 buttons in an action row", () => {

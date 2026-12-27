@@ -1330,7 +1330,9 @@
     "setup": "Hızlı kurulum",
     "guessTip": "🎮 {command} ile sesli kanalındaki herkesle şarkı tahmin oyunu oynayabilirsin",
     "body": "Bir ses kanalına katıl ve **/play** yazıp bir şarkı adı veya YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp ya da Twitch bağlantısı gir. Her şarkının altındaki düğmelerle kanaldaki herkes duraklatabilir, atlayabilir, döngüye alabilir ve daha fazlasını yapabilir. Sunucunuz isterse moderasyon, ekonomi, biletler, oyunlar ve daha fazlası aynı botta gelir.",
-    "tips": "**/help** tüm komutları listeler · **/settings** bir DJ rolü, dil, sınırlar ve hangi modüllerin açık olduğunu ayarlar · **/autoplay** ilgili şarkıları çalmaya devam ettirir"
+    "tips": "**/help** tüm komutları listeler · **/settings** bir DJ rolü, dil, sınırlar ve hangi modüllerin açık olduğunu ayarlar · **/autoplay** ilgili şarkıları çalmaya devam ettirir",
+    "join": "Sunucumuza katıl",
+    "community": "Gel, Discord sunucumuzda takıl. Katılınca 24 saat boyunca 24/7 modu ve stüdyo kalitesi, dinleme kartının ekip sürümü ve %20 daha fazla dinleme XP'si senin olur."
   },
   "router": {
     "guildOnly": "Bu komut yalnızca bir sunucuda çalışır.",
@@ -3025,7 +3027,8 @@
       "hours": "Saat",
       "songs": "Şarkı",
       "streak": "Günlük seri",
-      "topGenre": "En çok dinlenen tür"
+      "topGenre": "En çok dinlenen tür",
+      "crew": "Bypass ekibi"
     },
     "profile": {
       "bot": "Botların dinleme kartı yok.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "{days} günlük serini sürdürmek için bugün dinle.",
       "posterAt": "Kişisel posterin {level}. seviyede açılır.",
       "posterReady": "Kişisel posterin hazır: {command}",
-      "howToEarn": "Bir ses kanalında Bypass ile dinlediğin her dakika için XP kazanırsın; ayrıca üst üste her gün için bonus alırsın."
+      "howToEarn": "Bir ses kanalında Bypass ile dinlediğin her dakika için XP kazanırsın; ayrıca üst üste her gün için bonus alırsın.",
+      "joinCrew": "Bu kartın ekip sürümü ve %20 daha fazla dinleme XP'si için Discord sunucumuza katıl."
     },
     "poster": {
       "working": "Posterin, dinlediğin müziklerden hazırlanıyor… Bu yaklaşık bir dakika sürer.",

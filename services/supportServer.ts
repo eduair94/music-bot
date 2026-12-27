@@ -25,7 +25,10 @@ import { ComponentInteraction, isButton, isStringSelect, registerComponentHandle
 import { formatDuration, truncate } from "../utils/format";
 import { SUPPORT_GUILD_ID, setBoosterClient } from "./boosters";
 import { DatabaseService } from "./database";
+import { startHq } from "./hq";
+import { answerHelpPost, askButton } from "./hq/ask";
 import { TelemetryService } from "./telemetry";
+import { JOIN_PASS_SITE } from "./votes";
 
 /**
  * Ties the official support server to the bot:
@@ -34,12 +37,14 @@ import { TelemetryService } from "./telemetry";
  *  - #votes: a thank-you per vote, plus the Voter role for the 12 h perk window
  *  - Founders role for active patrons, Server Owners role for owners of servers using the bot
  *  - staff #guild-join / #guild-leave / #bot-errors logs
- *  - an automatic first reply on every new #help post
+ *  - an automatic first reply on every new #help post, and an AI answer when it has one
  *  - private tickets: the #tickets panel (posted by scripts/setupSupportServer.ts)
  *    opens a private thread per member, closed with a button; boosters get priority
  *  - boosts: Discord creates the "Server Booster" role on the first boost; the bot
  *    then styles it and opens the private booster lounge (Bypass perks for
  *    boosters live in services/boosters.ts)
+ *  - everything that keeps the server moving on its own (arrival cards, videos,
+ *    weekly numbers, daily poll, AI answers, lounge music): services/hq
  * Channels and roles are found by name, so the server layout can change
  * without a deploy. Every action is best-effort and never throws.
  */
@@ -103,6 +108,7 @@ export class SupportServerService {
       if (newlyCreated) void this.welcomeHelpPost(thread).catch(() => undefined);
     });
     registerComponentHandler("ticket", (interaction, args) => this.handleTicket(interaction, args));
+    startHq({ client, guild: () => this.guild(), channel: (name) => this.channel(name), role: (name) => this.role(name) });
     setTimeout(safe("boosters", () => this.ensureBoosterSetup()), 30_000).unref();
     const onBoosterRole = (role: Role) => {
       if (role.guild.id === SUPPORT_GUILD_ID && role.tags?.premiumSubscriberRole) void safe("boosters", () => this.ensureBoosterSetup())();
@@ -206,7 +212,8 @@ export class SupportServerService {
     const voter = this.role("Voter");
     const channel = this.channel("votes");
 
-    const votes = (await Vote.find({ votedAt: { $gt: since } }).sort({ votedAt: 1 }).limit(50).lean()) as any[];
+    // The joining pass is told in #arrivals, not here.
+    const votes = (await Vote.find({ votedAt: { $gt: since }, site: { $ne: JOIN_PASS_SITE } }).sort({ votedAt: 1 }).limit(50).lean()) as any[];
     for (const vote of votes) {
       const until = new Date(vote.perksUntil).getTime();
       // Referral rewards (services/growth/acquisition.ts) reuse vote perks but are not votes: no Voter role.
@@ -323,8 +330,10 @@ export class SupportServerService {
             `${faq ? `Many problems are already answered in <#${faq.id}>. ` : ""}When it's fixed, add the ${solved ? "**✅ Solved**" : "Solved"} tag so others can find the answer.`
           ].join("\n")
         )
-      );
+      )
+      .addActionRowComponents((row) => row.setComponents(askButton()));
     await thread.send({ components: [container], flags: MessageFlags.IsComponentsV2, allowedMentions: { parse: [] } } as any);
+    await answerHelpPost(thread);
   }
 
   // ----------------------------------------------------------- boosters

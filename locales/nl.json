@@ -1330,7 +1330,9 @@
     "setup": "Snelle setup",
     "guessTip": "🎮 {command} speelt raad het liedje af met iedereen in je spraakkanaal",
     "body": "Ga naar een spraakkanaal en typ **/play** met een nummernaam of een link van YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp of Twitch. Knoppen onder elk nummer laten iedereen in het kanaal pauzeren, overslaan, herhalen en meer. Moderatie, een economie, tickets, games en meer komen in dezelfde bot, als je server dat wil.",
-    "tips": "**/help** toont elk commando · **/settings** stelt een DJ-rol, taal, limieten in en welke modules aan staan · **/autoplay** houdt gerelateerde nummers doorlopen"
+    "tips": "**/help** toont elk commando · **/settings** stelt een DJ-rol, taal, limieten in en welke modules aan staan · **/autoplay** houdt gerelateerde nummers doorlopen",
+    "join": "Join onze server",
+    "community": "Kom gezellig chillen in onze Discord-server. Als je joint, krijg je 24 uur lang 24/7-modus en studiokwaliteit, een crew-editie van je luisterkaart en 20% meer luister-XP."
   },
   "router": {
     "guildOnly": "Dit commando werkt alleen in een server.",
@@ -3025,7 +3027,8 @@
       "hours": "Uren",
       "songs": "Nummers",
       "streak": "Dagen op rij",
-      "topGenre": "Topgenre"
+      "topGenre": "Topgenre",
+      "crew": "Bypass-crew"
     },
     "profile": {
       "bot": "Bots hebben geen luisterkaarten.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Luister vandaag om je reeks van {days} dagen vol te houden.",
       "posterAt": "Je persoonlijke poster wordt vrijgespeeld bij level {level}.",
       "posterReady": "Je persoonlijke poster is klaar: {command}",
-      "howToEarn": "Je verdient XP voor elke minuut die je luistert met Bypass in een spraakkanaal, plus een bonus voor elke dag op rij."
+      "howToEarn": "Je verdient XP voor elke minuut die je luistert met Bypass in een spraakkanaal, plus een bonus voor elke dag op rij.",
+      "joinCrew": "Join onze Discord-server voor de crew-editie van deze kaart en 20% meer luister-XP."
     },
     "poster": {
       "working": "Je poster wordt gemaakt op basis van de muziek die je luistert… dit duurt ongeveer een minuut.",

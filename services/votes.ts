@@ -87,6 +87,15 @@ export async function recordVote(userId: string, site: string, votedAt: Date, is
   cache.delete(userId);
 }
 
+/** `votes` rows with this site are the pass for joining the official server, not a vote. */
+export const JOIN_PASS_SITE = "welcome";
+
+/** Vote perks for `hours`, given for something other than a vote. Throws when it cannot be stored. */
+export async function grantPerkPass(userId: string, hours: number, now = new Date()): Promise<void> {
+  await Vote.create({ userId, site: JOIN_PASS_SITE, votedAt: now, perksUntil: new Date(now.getTime() + hours * 3_600_000), isWeekend: false });
+  cache.delete(userId);
+}
+
 export function isVotePerk(feature: string): boolean {
   return (VOTE_PERK_FEATURES as readonly string[]).includes(feature);
 }

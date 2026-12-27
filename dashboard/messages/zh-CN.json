@@ -3122,7 +3122,16 @@
           "body": "DJ 身份组、音量限制、语言等更多设置。"
         }
       },
-      "supportServer": "支持服务器"
+      "community": {
+        "title": "来和我们一起玩吧",
+        "body": "加入 Bypass 的 Discord 服务器，获取帮助、消息和音乐。成员在所有有 Bypass 的服务器里都能享受这些福利：",
+        "perks": {
+          "pass": "加入时一次性获得 {hours} 小时的 24/7 模式和录音室音质",
+          "card": "在 /user profile 里解锁你的听歌卡片死党版",
+          "xp": "听歌 XP 多拿 20%"
+        },
+        "join": "加入服务器"
+      }
     },
     "status": {
       "meta": {

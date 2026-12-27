@@ -10,6 +10,10 @@
 export const XP_PER_MINUTE = 1;
 /** Listening XP a person can earn per UTC day (4 hours): stops 24/7 AFK farming. */
 export const LISTEN_XP_DAILY_CAP = 240;
+/** Crew (members of the official server) earn one extra XP every this many minutes: +20%. */
+export const CREW_BONUS_EVERY = 5;
+/** Their daily listening cap grows by the same share. */
+export const CREW_LISTEN_XP_DAILY_CAP = LISTEN_XP_DAILY_CAP + LISTEN_XP_DAILY_CAP / CREW_BONUS_EVERY;
 /** XP when a song the person requested starts playing. */
 export const XP_PER_REQUEST = 3;
 export const REQUEST_XP_DAILY_CAP = 60;
@@ -134,8 +138,8 @@ function award(before: XpState, after: XpState, streakBonus: number): Award {
   };
 }
 
-/** One or more minutes listened on `day`. */
-export function awardListening(before: XpState, minutes: number, day: string): Award {
+/** One or more minutes listened on `day`. `crewBonus`: the extra XP crew get for them (null = not crew). */
+export function awardListening(before: XpState, minutes: number, day: string, crewBonus: number | null = null): Award {
   const state = rollDay(before, day);
   let streakBonus = 0;
   if (minutes > 0 && state.lastListenDay !== day) {
@@ -144,7 +148,8 @@ export function awardListening(before: XpState, minutes: number, day: string): A
     state.lastListenDay = day;
     streakBonus = STREAK_BONUS_PER_DAY * Math.min(state.streak, STREAK_BONUS_MAX_DAYS);
   }
-  const listenXp = Math.max(0, Math.min(minutes * XP_PER_MINUTE, LISTEN_XP_DAILY_CAP - state.listenXpToday));
+  const cap = crewBonus === null ? LISTEN_XP_DAILY_CAP : CREW_LISTEN_XP_DAILY_CAP;
+  const listenXp = Math.max(0, Math.min(minutes * XP_PER_MINUTE + (crewBonus ?? 0), cap - state.listenXpToday));
   state.listenXpToday += listenXp;
   state.xp += listenXp + streakBonus;
   return award(before, state, streakBonus);
@@ -277,9 +282,10 @@ export interface MinuteHeard {
   newSong: boolean;
 }
 
-/** One listening minute. */
-export function applyListenMinute(before: ProfileStats, heard: MinuteHeard, day: string): { stats: ProfileStats; award: Award } {
-  const result = awardListening(before, 1, day);
+/** One listening minute. Crew get an extra XP on every CREW_BONUS_EVERY-th minute. */
+export function applyListenMinute(before: ProfileStats, heard: MinuteHeard, day: string, crew = false): { stats: ProfileStats; award: Award } {
+  const bonus = (before.minutes + 1) % CREW_BONUS_EVERY === 0 ? 1 : 0;
+  const result = awardListening(before, 1, day, crew ? bonus : null);
   const stats: ProfileStats = {
     ...before,
     ...result.state,
@@ -294,4 +300,10 @@ export function applyListenMinute(before: ProfileStats, heard: MinuteHeard, day:
 export function applyRequest(before: ProfileStats, day: string): { stats: ProfileStats; award: Award } {
   const result = awardRequest(before, day);
   return { stats: { ...before, ...result.state, requests: before.requests + 1 }, award: result };
+}
+
+/** XP given at once, outside the daily limits (joining the official server). */
+export function awardBonus(before: ProfileStats, xp: number): { stats: ProfileStats; award: Award } {
+  const stats: ProfileStats = { ...before, xp: before.xp + Math.max(0, xp) };
+  return { stats, award: award(before, stats, 0) };
 }

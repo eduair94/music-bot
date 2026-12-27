@@ -848,7 +848,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -3289,7 +3288,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "pt-BR": {
     "account.signOut": "Sign out",
@@ -4140,7 +4145,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -6581,7 +6585,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "fr": {
     "account.signOut": "Sign out",
@@ -7432,7 +7442,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -9873,7 +9882,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "de": {
     "account.signOut": "Sign out",
@@ -10724,7 +10739,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -13165,7 +13179,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "ru": {
     "account.signOut": "Sign out",
@@ -14016,7 +14036,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -16457,7 +16476,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "zh-CN": {
     "account.signOut": "Sign out",
@@ -17308,7 +17333,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -19749,7 +19773,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "ja": {
     "account.signOut": "Sign out",
@@ -20600,7 +20630,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -23041,7 +23070,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "ar": {
     "account.signOut": "Sign out",
@@ -23892,7 +23927,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -26333,7 +26367,13 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   },
   "id": {
     "account.signOut": "Sign out",
@@ -27184,7 +27224,6 @@
     "landing.install.helpBody": "The support server answers setup questions and playback issues fast. Bug reports go to GitHub.",
     "landing.inviteAdded.cancelled.tryAgain": "Try again",
     "landing.inviteAdded.steps.tune.title": "Tune it for your server",
-    "landing.inviteAdded.supportServer": "Support server",
     "landing.status.columns.player": "Player",
     "landing.status.columns.servers": "Servers",
     "landing.status.states.online": "Online",
@@ -29625,6 +29664,12 @@
     "assistant.images.errors.size": "That image is larger than {max} MB.",
     "assistant.images.errors.unreadable": "That image could not be opened. Try another one.",
     "assistant.images.errors.count": "You can send up to {max} images per message.",
-    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it."
+    "legal.privacy.assistant.images": "Images are optional. Before one is sent, your browser makes a smaller copy without the information cameras add to a photo, such as where it was taken. That copy is kept only in the browser you sent it from, never in your account or in our records, and it is deleted there with its chat and when you sign out. Our server passes it to Anthropic, or to Google when Google answers, with your question and does not store it.",
+    "landing.inviteAdded.community.title": "Come hang out with us",
+    "landing.inviteAdded.community.body": "Join the Bypass Discord server for help, news and music. Members get these in every server with Bypass:",
+    "landing.inviteAdded.community.perks.pass": "{hours} hours of 24/7 mode and studio quality, once, when you join",
+    "landing.inviteAdded.community.perks.card": "A crew edition of your listening card in /user profile",
+    "landing.inviteAdded.community.perks.xp": "20% more listening XP",
+    "landing.inviteAdded.community.join": "Join our server"
   }
 }

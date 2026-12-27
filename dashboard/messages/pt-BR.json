@@ -3122,7 +3122,16 @@
           "body": "Cargo de DJ, limites de volume, idioma e muito mais."
         }
       },
-      "supportServer": "Servidor de suporte"
+      "community": {
+        "title": "Vem curtir com a gente",
+        "body": "Entre no servidor do Bypass no Discord para ter ajuda, novidades e música. Membros ganham isto em todos os servidores com o Bypass:",
+        "perks": {
+          "pass": "{hours} horas de modo 24/7 e qualidade de estúdio, uma única vez, quando você entra",
+          "card": "Uma edição da galera do seu cartão musical em /user profile",
+          "xp": "20% a mais de XP por ouvir música"
+        },
+        "join": "Entrar no servidor"
+      }
     },
     "status": {
       "meta": {

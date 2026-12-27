@@ -3122,7 +3122,16 @@
           "body": "DJ-Rolle, Lautstärkelimits, Sprache und mehr."
         }
       },
-      "supportServer": "Support-Server"
+      "community": {
+        "title": "Häng mit uns ab",
+        "body": "Komm auf den Discord-Server von Bypass für Hilfe, Neuigkeiten und Musik. Mitglieder bekommen das auf jedem Server mit Bypass:",
+        "perks": {
+          "pass": "{hours} Stunden 24/7-Modus und Studioqualität, einmalig, wenn du beitrittst",
+          "card": "Eine Crew-Edition deiner Hörkarte in /user profile",
+          "xp": "20% mehr XP fürs Musikhören"
+        },
+        "join": "Server beitreten"
+      }
     },
     "status": {
       "meta": {

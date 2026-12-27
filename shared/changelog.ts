@@ -106,5 +106,18 @@ export const CHANGELOG: ChangelogEntry[] = [
       "**AI characters:** `/talk` to one, make your own with `/character`, and get a song idea with `/imagine song`.",
       "Every module is optional: admins turn each one off with `/settings modules` or on the dashboard."
     ]
+  },
+  {
+    version: "4.1.0",
+    date: "2026-12-27",
+    title: "Crew perks and a livelier server",
+    items: [
+      "**Members of this server are now crew:** a crew edition of the `/user profile` card and 20% more listening XP in every server with Bypass, plus 60 XP and 24 hours of 24/7 mode and studio quality when you arrive. Already here? Run `/user profile` once, or press the button on any ticket in #arrivals.",
+      "**Tickets at the door:** whoever joins gets a drawn welcome ticket in #arrivals.",
+      "**Listening level roles**, from Front Row to Headliner, follow your `/user profile` level.",
+      "**Bypass AI** answers questions about the bot and about music in #ask-bypass, and gives a first answer to new #help posts.",
+      "**A music poll every day** in #general, our videos in #videos, and the week in numbers in #stats.",
+      "**Music Lounge** starts playing on its own when you walk in."
+    ]
   }
 ];

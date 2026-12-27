@@ -1,9 +1,10 @@
 /**
- * Where Discord sends someone after they add the bot from a listing's raw
- * OAuth link (`redirect_uri=<site>/invite/added&state=<listing ref>`).
+ * Where Discord sends someone after they add the bot, from /invite or from a
+ * listing's raw OAuth link (`redirect_uri=<site>/invite/added&state=<listing ref>`).
  *
- * Logs an attribution click for exactly that guild (see shared/growth.ts),
- * then shows the next steps. `?error=access_denied` means they cancelled.
+ * With a listing's state, logs an attribution click for exactly that guild
+ * (see shared/growth.ts; /invite logged its own). Then shows the next steps
+ * and the way into our server. `?error=access_denied` means they cancelled.
  * The OAuth `code` in the query is ignored, never exchanged.
  */
 
@@ -15,6 +16,7 @@ import { buildRedirectClick } from "@/lib/invite-click";
 import { humanInviteRequest, recordClick } from "@/lib/invite-record";
 import { DISCORD_INVITE } from "@/lib/site";
 import { randomUUID } from "crypto";
+import { JOIN_PASS_HOURS } from "../../../../../../../shared/crew";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { FaDiscord } from "react-icons/fa";
@@ -55,6 +57,9 @@ const STEPS = [
   { id: "play", cmd: "/play" },
   { id: "tune", cmd: "/settings" },
 ] as const;
+
+/** What joining our server gives (services/hq/crew.ts in the bot). */
+const PERKS = ["pass", "card", "xp"] as const;
 
 export default async function InviteAddedPage({
   params: routeParams,
@@ -122,13 +127,23 @@ export default async function InviteAddedPage({
               </li>
             ))}
           </ol>
-          <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-            <Link prefetch={false} href="/commands" className={outlineButton}>
-              {tl("browseCommands")}
-            </Link>
-            <a href={DISCORD_INVITE} className={outlineButton} rel="noopener">
-              {t("supportServer")}
-            </a>
+          <div className="mt-14 border-t border-line pt-8">
+            <h2 className="font-display text-2xl font-semibold text-cream">{t("community.title")}</h2>
+            <p className="mt-2 max-w-2xl text-dune leading-relaxed text-pretty">{t("community.body")}</p>
+            <ul className="mt-4 max-w-2xl list-disc space-y-2 pl-5 text-dune leading-relaxed" role="list">
+              {PERKS.map((perk) => (
+                <li key={perk}>{t(`community.perks.${perk}`, { hours: JOIN_PASS_HOURS })}</li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={DISCORD_INVITE} className={primaryButton} rel="noopener" data-track-location="invite-added">
+                <FaDiscord className="h-5 w-5" aria-hidden="true" />
+                {t("community.join")}
+              </a>
+              <Link prefetch={false} href="/commands" className={outlineButton}>
+                {tl("browseCommands")}
+              </Link>
+            </div>
           </div>
         </div>
       </section>

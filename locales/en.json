@@ -1522,7 +1522,9 @@
     "vote": "Vote",
     "voiceStatusHint": "Want the song that's playing shown under the voice channel name? [Re-authorize me]({url}) to grant the Set Voice Channel Status permission.",
     "fleet": "Want music in more than one voice channel at once? Add {bots} too. They are free and take over /play when Bypass is busy in another channel.",
-    "guessTip": "🎮 {command} plays guess the song with everyone in your voice channel"
+    "guessTip": "🎮 {command} plays guess the song with everyone in your voice channel",
+    "join": "Join our server",
+    "community": "Come hang out in our Discord server. Joining gives you 24 hours of 24/7 mode and studio quality, a crew edition of your listening card and 20% more listening XP."
   },
   "router": {
     "guildOnly": "This command only works in a server.",
@@ -3025,7 +3027,8 @@
       "hours": "Hours",
       "songs": "Songs",
       "streak": "Day streak",
-      "topGenre": "Top genre"
+      "topGenre": "Top genre",
+      "crew": "Bypass crew"
     },
     "profile": {
       "bot": "Bots don't have listening cards.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Listen today to keep your {days}-day streak.",
       "posterAt": "Your personal poster unlocks at level {level}.",
       "posterReady": "Your personal poster is ready: {command}",
-      "howToEarn": "You earn XP for every minute you listen with Bypass in a voice channel, plus a bonus for each day in a row."
+      "howToEarn": "You earn XP for every minute you listen with Bypass in a voice channel, plus a bonus for each day in a row.",
+      "joinCrew": "Join our Discord server for the crew edition of this card and 20% more listening XP."
     },
     "poster": {
       "working": "Printing your poster from the music you listen to… this takes about a minute.",

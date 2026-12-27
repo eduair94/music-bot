@@ -1332,7 +1332,9 @@
     "setup": "Configuration rapide",
     "guessTip": "🎮 {command} lance le jeu « devine la chanson » avec tous ceux qui sont dans ton salon vocal",
     "body": "Rejoins un salon vocal et tape **/play** avec le nom d'un morceau ou un lien YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp ou Twitch. Les boutons sous chaque morceau permettent à tout le monde du salon de mettre en pause, passer, mettre en boucle, et plus encore. Modération, économie, tickets, jeux et plus sont dans le même bot, si ton serveur les souhaite.",
-    "tips": "**/help** liste toutes les commandes · **/settings** définit un rôle DJ, la langue, les limites et les modules activés · **/autoplay** enchaîne des morceaux similaires"
+    "tips": "**/help** liste toutes les commandes · **/settings** définit un rôle DJ, la langue, les limites et les modules activés · **/autoplay** enchaîne des morceaux similaires",
+    "join": "Rejoins le serveur",
+    "community": "Viens traîner sur notre serveur Discord. En le rejoignant, tu as 24 heures de mode 24/7 et de qualité studio, une édition crew de ta carte d'écoute et 20 % d'XP d'écoute en plus."
   },
   "router": {
     "guildOnly": "Cette commande ne fonctionne que dans un serveur.",
@@ -3027,7 +3029,8 @@
       "hours": "Heures",
       "songs": "Titres",
       "streak": "Série de jours",
-      "topGenre": "Genre favori"
+      "topGenre": "Genre favori",
+      "crew": "Crew Bypass"
     },
     "profile": {
       "bot": "Les bots n'ont pas de cartes d'écoute.",
@@ -3036,7 +3039,8 @@
       "keepStreak": "Écoute aujourd'hui pour garder ta série de {days} jours.",
       "posterAt": "Ton affiche personnelle se débloque au niveau {level}.",
       "posterReady": "Ton affiche personnelle est prête : {command}",
-      "howToEarn": "Tu gagnes de l'XP pour chaque minute d'écoute avec Bypass dans un salon vocal, plus un bonus pour chaque jour consécutif."
+      "howToEarn": "Tu gagnes de l'XP pour chaque minute d'écoute avec Bypass dans un salon vocal, plus un bonus pour chaque jour consécutif.",
+      "joinCrew": "Rejoins notre serveur Discord pour avoir l'édition crew de cette carte et 20 % d'XP d'écoute en plus."
     },
     "poster": {
       "working": "Impression de ton affiche à partir de la musique que tu écoutes… cela prend environ une minute.",

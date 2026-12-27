@@ -136,7 +136,7 @@ export class LevelTracker {
             username: member.user.username,
             guildId: queue.guild.id,
             day,
-            update: (stats) => applyListenMinute(stats, { artist, newSong }, day)
+            update: (stats, who) => applyListenMinute(stats, { artist, newSong }, day, who?.crew)
           }).catch((error: unknown) => (warn("listening minute", error), null));
           if (award && award.levelAfter > award.levelBefore) {
             ups.push({ userId: member.id, name: member.displayName, from: award.levelBefore, to: award.levelAfter });

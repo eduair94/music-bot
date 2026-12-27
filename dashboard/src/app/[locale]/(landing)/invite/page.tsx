@@ -15,16 +15,11 @@
 import { randomUUID } from "crypto";
 import { redirect } from "next/navigation";
 import { inviteUrl } from "../../../../../../shared/fleet";
-import { INVITE_PERMISSIONS } from "../../../../../../shared/links";
+import { siteInviteUrl } from "../../../../../../shared/links";
 import { buildInviteClick, requestedInstance } from "@/lib/invite-click";
 import { humanInviteRequest, recordClick } from "@/lib/invite-record";
 
 export const dynamic = "force-dynamic";
-
-// View/send in text channels (player panel), connect + speak in voice and
-// stage channels, and set the voice channel status. See shared/links.ts.
-const PERMISSIONS = INVITE_PERMISSIONS;
-const SCOPES = "bot applications.commands";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -63,12 +58,5 @@ export default async function InvitePage({ searchParams }: { searchParams: Promi
     redirect("/support");
   }
 
-  const oauth = new URLSearchParams({
-    client_id: clientId,
-    permissions: PERMISSIONS,
-    scope: SCOPES,
-    integration_type: "0",
-  });
-
-  redirect(`https://discord.com/api/oauth2/authorize?${oauth.toString()}`);
+  redirect(siteInviteUrl(clientId));
 }

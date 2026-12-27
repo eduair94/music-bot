@@ -9,6 +9,9 @@
  * Without --apply it prints the plan. --assets also uploads the server icon and
  * the :bypass: emoji from assets/brand. The bot must be an administrator there.
  *
+ * Bypass finds its channels here by the name after "・" and its roles by name
+ * (services/supportServer.ts, services/hq): rename them in both places.
+ *
  * Role model (least privilege):
  *   Administrators  Administrator
  *   Developers      channel/webhook/message management, timeouts, no bans, no Administrator
@@ -34,6 +37,9 @@ import {
   StringSelectMenuBuilder
 } from "discord.js";
 import { configuredInstances } from "../shared/fleet";
+import { askButton } from "../services/hq/ask";
+import { CREW_ROLE, TIER_ROLES } from "../services/hq/logic";
+import { JOIN_PASS_HOURS, JOIN_XP } from "../shared/crew";
 import { botInviteUrl, PATREON_URL, SITE_URL, SUPPORT_INVITE_URL, TOPGG_VOTE_URL } from "../shared/links";
 import { TICKET_TOPICS } from "../shared/tickets";
 
@@ -161,6 +167,34 @@ async function main() {
     await api("patch", Routes.guildRole(GUILD, patreons.id), { name: "Founders" });
     patreons.name = "Founders";
   }
+  const members = roleByName("Members");
+  if (members && !roleByName(CREW_ROLE)) {
+    log(`rename role Members → ${CREW_ROLE}`);
+    await api("patch", Routes.guildRole(GUILD, members.id), { name: CREW_ROLE });
+    members.name = CREW_ROLE;
+  }
+  const CREW_STYLE = { color: 0x8b5cf6, hoist: true, mentionable: false, permissions: "0" };
+  const crewRole = await ensureRole(CREW_ROLE, CREW_STYLE);
+  if (crewRole.color !== CREW_STYLE.color || !crewRole.hoist) {
+    log(`style role ${CREW_ROLE}`);
+    await api("patch", Routes.guildRole(GUILD, crewRole.id), CREW_STYLE);
+  }
+  const tierRoles: Json[] = [];
+  for (const tier of Object.values(TIER_ROLES)) {
+    tierRoles.push(await ensureRole(`${tier.emoji} ${tier.name}`, { color: tier.color, mentionable: false, hoist: false, permissions: "0" }));
+  }
+  // Listener tiers sit right above Crew, so the name shows the tier's colour. New roles
+  // are born at the bottom, so nothing above Crew moves.
+  if (APPLY) {
+    const now = ((await rest.get(Routes.guildRoles(GUILD))) as Json[]).filter((r) => r.id !== everyone).sort((a, b) => a.position - b.position);
+    const ids = now.map((r) => r.id as string).filter((id) => !tierRoles.some((t) => t.id === id));
+    ids.splice(ids.indexOf(crewRole.id) + 1, 0, ...tierRoles.map((t) => t.id as string));
+    const moved = ids.map((id, i) => ({ id, position: i + 1 })).filter((m) => now.find((r) => r.id === m.id)!.position !== m.position);
+    if (moved.length) {
+      log(`reorder ${moved.length} roles (tiers above ${CREW_ROLE})`);
+      await api("patch", Routes.guildRoles(GUILD), moved).catch((e) => warn("role order", e));
+    }
+  }
   const updatesRole = await ensureRole("📣 Updates", { color: 0x5865f2, mentionable: false, hoist: false, permissions: "0" });
   const statusRole = await ensureRole("📡 Status Alerts", { color: 0xed4245, mentionable: false, hoist: false, permissions: "0" });
   await ensureRole("Server Owners", { color: 0xf8aa2a, mentionable: false, hoist: true, permissions: "0" });
@@ -185,7 +219,7 @@ async function main() {
     ),
     Support: bits(V.ManageThreads, V.PinMessages, V.BypassSlowmode)
   };
-  const COSMETIC = ["Bots", "Founders", "Partners", "Server Owners", "Voter", "Members", "📣 Updates", "📡 Status Alerts"];
+  const COSMETIC = ["Bots", "Founders", "Partners", "Server Owners", "Voter", CREW_ROLE, ...Object.values(TIER_ROLES).map((t) => `${t.emoji} ${t.name}`), "📣 Updates", "📡 Status Alerts"];
 
   log("@everyone safe permission baseline");
   await api("patch", Routes.guildRole(GUILD, everyone), { permissions: everyoneBaseline });
@@ -283,6 +317,19 @@ async function main() {
     const updated = await api<Json>("patch", Routes.channel(id), data).catch((e) => warn(label, e));
     if (updated) channels = channels.map((c) => (c.id === id ? updated : c));
   };
+  /** A channel without a fixed ID: found by the name after "・", created when missing. */
+  const ensureChannel = async (data: Json, label: string): Promise<string> => {
+    const key = (name: string) => name.split("・").pop();
+    const found = channels.find((c) => key(c.name) === key(data.name));
+    if (found) {
+      await editChannel(found.id, data, label);
+      return found.id;
+    }
+    log(`create ${label}`);
+    const created = await api<Json>("post", Routes.guildChannels(GUILD), data);
+    if (created) channels.push(created);
+    return created?.id ?? `<${label}>`;
+  };
   const mention = (id: string) => `<#${id}>`;
 
   // ========================================================= START HERE
@@ -325,6 +372,22 @@ async function main() {
 
   // ========================================================== COMMUNITY
   await editChannel(ID.catCommunity, { name: "💬 COMMUNITY", permission_overwrites: community }, "category COMMUNITY");
+  const arrivals = await ensureChannel(
+    { name: "👋・arrivals", type: ChannelType.GuildText, parent_id: ID.catCommunity, permission_overwrites: readOnly(true), topic: "Everyone who joins gets their crew ticket here. Say hi with a reaction!" },
+    "#arrivals"
+  );
+  const videos = await ensureChannel(
+    { name: "🎬・videos", type: ChannelType.GuildAnnouncement, parent_id: ID.catCommunity, permission_overwrites: readOnly(true), topic: "New videos from youtube.com/@bypassmusicbot, posted on their own. Press Follow to get them in your server." },
+    "#videos"
+  );
+  const stats = await ensureChannel(
+    { name: "📊・stats", type: ChannelType.GuildText, parent_id: ID.catCommunity, permission_overwrites: readOnly(true), topic: "What Bypass played in the last seven days, redrawn every hour. Totals only, never who listened to what." },
+    "#stats"
+  );
+  const askChannel = await ensureChannel(
+    { name: "🤖・ask-bypass", type: ChannelType.GuildText, parent_id: ID.catCommunity, permission_overwrites: readOnly(true), topic: "Press the button and ask Bypass AI about the bot or about music, in any language." },
+    "#ask-bypass"
+  );
   await editChannel(ID.general, { name: "💬・general", parent_id: ID.catCommunity, permission_overwrites: community, rate_limit_per_user: 3, topic: `Chat about anything. Bot problems go in ${mention(ID.help)}, commands in ${mention(ID.botCommands)}.` }, "#general");
   await editChannel(
     ID.suggestions,
@@ -373,8 +436,8 @@ async function main() {
   // =========================================================== ordering
   const order = [
     ID.catStart, ID.welcome, ID.rules, ID.announcements, ID.changelog, ID.status, ID.votes, ID.github,
+    ID.catCommunity, arrivals, ID.general, videos, stats, askChannel, ID.suggestions,
     ID.catSupport, ID.faq, ID.help, ID.tickets,
-    ID.catCommunity, ID.general, ID.suggestions,
     ID.catTry, ID.botCommands, ID.musicLounge, ID.hangout, ID.afk,
     ID.catStaff, ID.staffNews, ID.staffChat, ID.staffCommands, ID.discordUpdates, ID.modLogs, ID.messageLogs, ID.memberLogs, ID.serverLogs, ID.staffVoice,
     ID.catBotLogs, ID.guildJoin, ID.guildLeave, ID.botErrors, ID.feedback, ID.growth
@@ -406,13 +469,14 @@ async function main() {
     rules_channel_id: ID.rules,
     public_updates_channel_id: ID.discordUpdates,
     safety_alerts_channel_id: ID.modLogs,
-    system_channel_id: ID.general,
+    // Discord writes "X joined" here and Bypass answers it with a card (services/hq/arrivals.ts).
+    ...(channels.some((c) => c.id === arrivals) ? { system_channel_id: arrivals } : {}),
     // keep "X joined" messages; drop the wave-sticker reply prompt and setup tips
     system_channel_flags: (1 << 2) | (1 << 3),
     afk_channel_id: ID.afk,
     afk_timeout: 300,
     premium_progress_bar_enabled: true,
-    description: "Official home of Bypass, the hi-fi Discord music bot. Get help, report bugs, suggest features and try the bot.",
+    description: "Official home of Bypass, the hi-fi Discord music bot. Hang out with other listeners, get help, suggest features and try the bot.",
     preferred_locale: "en-US"
   });
 
@@ -442,10 +506,10 @@ async function main() {
     description: "Home of Bypass, the hi-fi music bot. Start here:",
     welcome_channels: [
       { channel_id: ID.rules, description: "Read the rules", emoji_name: "📜" },
-      { channel_id: ID.faq, description: "Quick answers to common questions", emoji_name: "❓" },
-      { channel_id: ID.help, description: "Get help with the bot", emoji_name: "🙋" },
-      { channel_id: ID.botCommands, description: "Try the bot yourself", emoji_name: "🎛️" },
-      { channel_id: ID.announcements, description: "News and releases", emoji_name: "📣" }
+      { channel_id: ID.general, description: "Say hi and vote in today's poll", emoji_name: "💬" },
+      { channel_id: askChannel, description: "Ask Bypass AI anything", emoji_name: "🤖" },
+      { channel_id: ID.help, description: "Get help from people", emoji_name: "🙋" },
+      { channel_id: ID.botCommands, description: "Try the bot yourself", emoji_name: "🎛️" }
     ]
   });
 
@@ -469,7 +533,7 @@ async function main() {
     // Every public channel: with onboarding on, channels left out are hidden from new members.
     default_channel_ids: [
       ID.welcome, ID.rules, ID.announcements, ID.changelog, ID.status, ID.votes, ID.github,
-      ID.faq, ID.help, ID.tickets, ID.general, ID.suggestions, ID.botCommands, ID.musicLounge, ID.hangout
+      ID.faq, ID.help, ID.tickets, arrivals, ID.general, videos, stats, askChannel, ID.suggestions, ID.botCommands, ID.musicLounge, ID.hangout
     ],
     prompts: withIds([
       {
@@ -479,10 +543,10 @@ async function main() {
         required: false,
         in_onboarding: true,
         options: [
-          { title: "I need help with the bot", description: "Show me #help and #faq", emoji: { name: "🙋" }, channel_ids: [ID.help, ID.faq], role_ids: [] },
+          { title: "I need help with the bot", description: "Show me #help, #faq and Bypass AI", emoji: { name: "🙋" }, channel_ids: [ID.help, ID.faq, askChannel], role_ids: [] },
           { title: "I run a server with Bypass", description: "Show me the playground and updates", emoji: { name: "🎛️" }, channel_ids: [ID.botCommands, ID.changelog], role_ids: [] },
           { title: "I want to suggest features", description: "Show me #suggestions", emoji: { name: "💡" }, channel_ids: [ID.suggestions], role_ids: [] },
-          { title: "Just hanging out", description: "Chat and music", emoji: { name: "💬" }, channel_ids: [ID.general, ID.musicLounge], role_ids: [] }
+          { title: "Just hanging out", description: "Chat, polls and music", emoji: { name: "💬" }, channel_ids: [ID.general, ID.musicLounge, videos], role_ids: [] }
         ]
       },
       {
@@ -585,13 +649,22 @@ async function main() {
     .addTextDisplayComponents((t) =>
       t.setContent(
         [
+          "**🎟️ You're crew now**",
+          "Members of this server get, in every server where they use Bypass:",
+          "• a crew edition of the `/user profile` card and 20% more listening XP, for as long as they stay",
+          `• ${JOIN_XP} XP and ${JOIN_PASS_HOURS} hours of 24/7 mode and studio quality, once, when they arrive`,
+          "",
           "**Find your way**",
+          `${ch(ID.general)} — chat, and a music poll every day`,
+          `${ch(arrivals)} — your ticket is there`,
+          `${ch(askChannel)} — ask Bypass AI about the bot or about music`,
+          `${ch(videos)} · ${ch(stats)} — our videos and what the week sounded like`,
           `${ch(ID.rules)} — read before chatting`,
           `${ch(ID.faq)} — quick answers`,
           `${ch(ID.help)} — one post per problem`,
           `${ch(ID.tickets)} — private help for billing and Patreon`,
           `${ch(ID.suggestions)} — ideas and votes`,
-          `${ch(ID.botCommands)} + ${ch(ID.musicLounge)} — try Bypass here`,
+          `${ch(ID.botCommands)} + ${ch(ID.musicLounge)} — try Bypass here; music starts on its own when you walk into the lounge`,
           `${ch(ID.announcements)} · ${ch(ID.changelog)} · ${ch(ID.status)} — news, updates and status`,
           "",
           "-# Pick your pings anytime in **Channels & Roles** at the top of the channel list. Hablamos español también."
@@ -627,6 +700,8 @@ async function main() {
           `${boosterMention} — boosts this server (Discord adds the role)`,
           `${roleMention("Partners")} — communities we work with`,
           `${roleMention("Server Owners")} — you own a server that uses Bypass (synced every hour)`,
+          `${roleMention(CREW_ROLE)} — everyone who joined, with the crew perks`,
+          `${Object.values(TIER_ROLES).map((t) => roleMention(`${t.emoji} ${t.name}`)).join(" ")} — your listening level, from \`/user profile\``,
           `${roleMention("Voter")} — voted on top.gg in the last 12 hours`,
           `${roleMention("📣 Updates")} ${roleMention("📡 Status Alerts")} — optional pings, pick them in Channels & Roles`
         ].join("\n")
@@ -742,6 +817,14 @@ async function main() {
       )
     );
 
+  const askCard = new ContainerBuilder()
+    .setAccentColor(accent)
+    .addTextDisplayComponents((t) =>
+      t.setContent("# 🤖 Ask Bypass AI\nHow do I keep the music going all night? What should I play for a rainy Sunday? Press the button and ask, in any language. The answer is posted here for everyone.")
+    )
+    .addTextDisplayComponents((t) => t.setContent(`-# It is an AI and can be wrong. For a person, open a post in ${ch(ID.help)}.`))
+    .addActionRowComponents((row) => row.setComponents(askButton()));
+
   // Tickets are handled by Bypass now; clear the old Ticket Tool setup output.
   if (APPLY) {
     const msgs: Json[] = (await rest.get(Routes.channelMessages(ID.tickets), { query: new URLSearchParams({ limit: "50" }) })) as Json[];
@@ -755,6 +838,19 @@ async function main() {
   await replaceBotMessages(ID.tickets, [ticketsCard], "#tickets panel");
   await replaceBotMessages(ID.rules, [rulesCard], "#rules card");
   await replaceBotMessages(ID.faq, [faqCard], "#faq card");
+
+  // Members' answers live in #ask-bypass too, so its panel is edited in place.
+  log("post #ask-bypass panel");
+  if (APPLY) {
+    const pins = (await rest.get(Routes.channelPins(askChannel))) as Json[];
+    const panel = pins.find((m) => m.author.id === me.id);
+    const body = { components: [askCard.toJSON()], flags: MessageFlags.IsComponentsV2, allowed_mentions: { parse: [] } };
+    if (panel) await rest.patch(Routes.channelMessage(askChannel, panel.id), { body });
+    else {
+      const posted = (await rest.post(Routes.channelMessages(askChannel), { body })) as Json;
+      await rest.put(Routes.channelPin(askChannel, posted.id)).catch((e) => warn("pin", e));
+    }
+  }
 
   console.log(APPLY ? "\nDone." : "\nDry run. Pass --apply to make these changes.");
 }

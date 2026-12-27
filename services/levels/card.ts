@@ -1,7 +1,7 @@
-import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { type Canvas, createCanvas, GlobalFonts, type Image, loadImage, type SKRSContext2D } from "@napi-rs/canvas";
+import { type Canvas, createCanvas, type Image, loadImage, type SKRSContext2D } from "@napi-rs/canvas";
 import type { GenrePanel, LevelProgress, Tier } from "./logic";
+import { assetDir, C, cachedImage, condensed, drawGrain, fit, label, registerFonts, rule, sans } from "./print";
 
 /**
  * The listening card: a 1200x675 (drawn at SCALE) festival-bill print. Genre
@@ -16,54 +16,13 @@ const H = 675;
 /** Pixel density: 1920x1080 output stays sharp in Discord's full view. */
 export const SCALE = 1.6;
 
-const C = {
-  stock: "#f2ede4",
-  stockDeep: "#e8e1d4",
-  ink: "#151515",
-  ink2: "#3d3a35",
-  ink3: "#6b665d",
-  rule: "#cfc6b8"
-};
+/** The crew edition's ink: the logo's violet, dark enough for stock-coloured type. */
+const CREW_INK = "#6d3fd1";
 
 const PANEL_W = 450;
 const X0 = 500;
 const X1 = 1160;
 const COL_W = X1 - X0;
-
-/** Non-Latin names fall through to Noto (Docker image) or the OS fonts (dev). */
-const FALLBACK = `"Noto Sans", "Noto Sans CJK JP", "Noto Sans Arabic", "Noto Sans Thai", "Noto Color Emoji", "Segoe UI", "Segoe UI Emoji", sans-serif`;
-const CONDENSED = `BillCondensed, ${FALLBACK}`;
-const SANS = `BillSans, ${FALLBACK}`;
-
-function assetDir(): string {
-  const candidates = [
-    join(process.cwd(), "assets", "profile"),
-    join(__dirname, "..", "..", "assets", "profile"),
-    join(__dirname, "..", "..", "..", "assets", "profile")
-  ];
-  return candidates.find((dir) => existsSync(join(dir, "grain.png"))) ?? candidates[0];
-}
-
-let fontsReady = false;
-function registerFonts(dir: string): void {
-  if (fontsReady) return;
-  fontsReady = true;
-  const fonts = join(dir, "fonts");
-  GlobalFonts.registerFromPath(join(fonts, "Anybody-ExtraBold.ttf"), "BillCondensed");
-  GlobalFonts.registerFromPath(join(fonts, "PublicSans-Regular.ttf"), "BillSans");
-  GlobalFonts.registerFromPath(join(fonts, "PublicSans-Bold.ttf"), "BillSans");
-}
-
-const imageCache = new Map<string, Promise<Image>>();
-function cachedImage(path: string): Promise<Image> {
-  let image = imageCache.get(path);
-  if (!image) {
-    image = loadImage(path);
-    image.catch(() => imageCache.delete(path));
-    imageCache.set(path, image);
-  }
-  return image;
-}
 
 export interface CardLabels {
   presents: string;
@@ -89,38 +48,9 @@ export interface CardInput {
   panel: GenrePanel;
   /** Personal poster bytes; replaces the genre panel. */
   poster: Buffer | null;
+  /** Crew edition (members of the official server): the words on its ribbon. */
+  crew?: string | null;
   labels: CardLabels;
-}
-
-/** Largest size in [min, max] at which `text` fits `width`; ellipsised at min. */
-function fit(ctx: SKRSContext2D, text: string, font: (size: number) => string, max: number, min: number, width: number): { text: string; size: number } {
-  for (let size = max; size >= min; size -= 2) {
-    ctx.font = font(size);
-    if (ctx.measureText(text).width <= width) return { text, size };
-  }
-  ctx.font = font(min);
-  let cut = text;
-  while (cut.length > 1 && ctx.measureText(`${cut}…`).width > width) cut = cut.slice(0, -1);
-  return { text: `${cut.trimEnd()}…`, size: min };
-}
-
-const condensed = (size: number) => `800 ${size}px ${CONDENSED}`;
-const sans = (weight: 400 | 700) => (size: number) => `${weight} ${size}px ${SANS}`;
-
-/** Letter-spaced small caps label. */
-function label(ctx: SKRSContext2D, text: string, x: number, y: number, color = C.ink3, size = 13, align: CanvasTextAlign = "left"): void {
-  ctx.font = sans(700)(size);
-  ctx.fillStyle = color;
-  ctx.textAlign = align;
-  ctx.letterSpacing = "1.6px";
-  ctx.fillText(text.toLocaleUpperCase(), x, y);
-  ctx.letterSpacing = "0px";
-  ctx.textAlign = "left";
-}
-
-function rule(ctx: SKRSContext2D, x0: number, x1: number, y: number, color = C.ink, width = 2): void {
-  ctx.fillStyle = color;
-  ctx.fillRect(x0, y - width / 2, x1 - x0, width);
 }
 
 async function drawPanel(ctx: SKRSContext2D, input: CardInput, dir: string): Promise<void> {
@@ -173,6 +103,30 @@ async function drawAvatar(ctx: SKRSContext2D, avatar: Buffer | null, color: stri
   ctx.clip();
   ctx.drawImage(image, x, y, size, size);
   ctx.restore();
+}
+
+/** The crew edition: a violet ribbon across the panel's corner and a frame in the same ink. */
+function drawCrew(ctx: SKRSContext2D, text: string): void {
+  const band = 46;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, PANEL_W, H);
+  ctx.clip();
+  ctx.translate(118, 118);
+  ctx.rotate(-Math.PI / 4);
+  ctx.fillStyle = CREW_INK;
+  ctx.fillRect(-240, -band / 2, 480, band);
+  ctx.fillStyle = C.stock;
+  ctx.fillRect(-240, -band / 2 + 4, 480, 1.5);
+  ctx.fillRect(-240, band / 2 - 5.5, 480, 1.5);
+  const line = fit(ctx, text.toLocaleUpperCase(), condensed, 24, 14, 250);
+  ctx.font = condensed(line.size);
+  ctx.textAlign = "center";
+  ctx.fillText(line.text, 0, line.size * 0.36);
+  ctx.restore();
+  ctx.strokeStyle = CREW_INK;
+  ctx.lineWidth = 8;
+  ctx.strokeRect(4, 4, W - 8, H - 8);
 }
 
 async function drawStamp(ctx: SKRSContext2D, tier: Tier, dir: string): Promise<void> {
@@ -295,6 +249,7 @@ export async function renderCard(input: CardInput): Promise<Buffer> {
   ctx.fillStyle = C.stock;
   ctx.fillRect(0, 0, W, H);
   await drawPanel(ctx, input, dir);
+  if (input.crew) drawCrew(ctx, input.crew);
   await drawAvatar(ctx, input.avatar, input.tier.color);
   await drawStamp(ctx, input.tier, dir);
   const levelY = drawHeader(ctx, input);
@@ -302,18 +257,7 @@ export async function renderCard(input: CardInput): Promise<Buffer> {
   drawLineup(ctx, input, progressY, H - 128 - 18);
   drawStats(ctx, input);
 
-  // Paper grain over everything, so ink and art sit in the same print.
-  const grain = await cachedImage(join(dir, "grain.png")).catch(() => null);
-  if (grain) {
-    ctx.save();
-    ctx.globalAlpha = 0.55;
-    const pattern = ctx.createPattern(grain, "repeat");
-    if (pattern) {
-      ctx.fillStyle = pattern;
-      ctx.fillRect(0, 0, W, H);
-    }
-    ctx.restore();
-  }
+  await drawGrain(ctx, dir, W, H);
   // Async encode: the sync one holds the thread every server's audio is sent from.
   return canvas.encode("png");
 }

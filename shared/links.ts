@@ -16,6 +16,9 @@ export const FOUNDER_PRICE_USD = 3;
 /** Member limit set on the Patreon tier. */
 export const FOUNDER_SPOTS = 50;
 
+/** The Bypass YouTube channel (@bypassmusicbot). */
+export const YOUTUBE_CHANNEL_ID = "UCUoI74Q25j1vh9Z3OK2e4-A";
+
 /** Public website (landing + dashboard). */
 export const SITE_URL = "https://bypassmusicbot.com";
 
@@ -56,4 +59,19 @@ export function botInviteUrl(clientId: string = BOT_APPLICATION_ID, guildId?: st
     params.set("disable_guild_select", "true");
   }
   return `https://discord.com/oauth2/authorize?${params.toString()}`;
+}
+
+/**
+ * Where the site's /invite sends a visitor. For the public application Discord
+ * then returns them to /invite/added (a redirect registered in the application),
+ * which shows the first steps and invites them to our server. Another application
+ * does not have that address, and Discord refuses an unregistered one.
+ */
+export function siteInviteUrl(clientId: string): string {
+  const url = new URL(botInviteUrl(clientId));
+  if (clientId === BOT_APPLICATION_ID) {
+    url.searchParams.set("response_type", "code");
+    url.searchParams.set("redirect_uri", `${SITE_URL}/invite/added`);
+  }
+  return url.toString();
 }

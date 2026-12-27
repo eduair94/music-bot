@@ -1330,7 +1330,9 @@
     "setup": "Thiết lập nhanh",
     "guessTip": "🎮 {command} phát trò đoán bài hát cùng mọi người trong kênh thoại của bạn",
     "body": "Vào một kênh thoại và gõ **/play** kèm tên bài hát hoặc liên kết từ YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp hoặc Twitch. Các nút dưới mỗi bài hát cho phép mọi người trong kênh tạm dừng, bỏ qua, lặp lại và hơn thế nữa. Kiểm duyệt, kinh tế, vé hỗ trợ, trò chơi và nhiều tính năng khác đều có trong cùng bot này, nếu máy chủ của bạn muốn.",
-    "tips": "**/help** liệt kê mọi lệnh · **/settings** đặt vai trò DJ, ngôn ngữ, giới hạn và các module được bật · **/autoplay** giữ cho các bài hát liên quan tiếp tục phát"
+    "tips": "**/help** liệt kê mọi lệnh · **/settings** đặt vai trò DJ, ngôn ngữ, giới hạn và các module được bật · **/autoplay** giữ cho các bài hát liên quan tiếp tục phát",
+    "join": "Vào server",
+    "community": "Vào server Discord của tụi mình chơi nhé. Tham gia là bạn có 24 giờ dùng chế độ 24/7 và chất lượng phòng thu, thẻ nghe nhạc phiên bản hội và thêm 20% XP nghe nhạc."
   },
   "router": {
     "guildOnly": "Lệnh này chỉ dùng được trong server.",
@@ -3025,7 +3027,8 @@
       "hours": "Giờ",
       "songs": "Bài hát",
       "streak": "Chuỗi ngày",
-      "topGenre": "Thể loại hàng đầu"
+      "topGenre": "Thể loại hàng đầu",
+      "crew": "Hội Bypass"
     },
     "profile": {
       "bot": "Bot không có thẻ nghe nhạc.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Nghe hôm nay để giữ chuỗi {days} ngày của bạn.",
       "posterAt": "Poster cá nhân của bạn mở khóa ở cấp {level}.",
       "posterReady": "Poster cá nhân của bạn đã sẵn sàng: {command}",
-      "howToEarn": "Bạn nhận XP cho mỗi phút nghe nhạc cùng Bypass trong kênh thoại, cộng thêm thưởng cho mỗi ngày liên tiếp."
+      "howToEarn": "Bạn nhận XP cho mỗi phút nghe nhạc cùng Bypass trong kênh thoại, cộng thêm thưởng cho mỗi ngày liên tiếp.",
+      "joinCrew": "Tham gia server Discord của tụi mình để nhận thẻ này phiên bản hội và thêm 20% XP nghe nhạc."
     },
     "poster": {
       "working": "Đang in poster của bạn từ những bài bạn nghe… việc này mất khoảng một phút.",

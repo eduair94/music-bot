@@ -1330,7 +1330,9 @@
     "setup": "Schnelleinrichtung",
     "guessTip": "🎮 {command} spielt Errate den Song mit allen in deinem Sprachkanal",
     "body": "Tritt einem Sprachkanal bei und tippe **/play** mit einem Songnamen oder einem Link von YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp oder Twitch. Die Buttons unter jedem Song erlauben allen im Kanal, zu pausieren, zu überspringen, in Schleife abzuspielen und mehr. Moderation, Wirtschaft, Tickets, Spiele und mehr gibt es im selben Bot, falls dein Server das möchte.",
-    "tips": "**/help** zeigt alle Befehle · **/settings** legt eine DJ-Rolle, Sprache, Limits und die aktiven Module fest · **/autoplay** hält ähnliche Songs am Laufen"
+    "tips": "**/help** zeigt alle Befehle · **/settings** legt eine DJ-Rolle, Sprache, Limits und die aktiven Module fest · **/autoplay** hält ähnliche Songs am Laufen",
+    "join": "Komm auf den Server",
+    "community": "Häng mit uns auf unserem Discord-Server ab. Wenn du beitrittst, bekommst du 24 Stunden 24/7-Modus und Studioqualität, eine Crew-Edition deiner Hörkarte und 20% mehr Hör-XP."
   },
   "router": {
     "guildOnly": "Dieser Befehl funktioniert nur auf einem Server.",
@@ -3025,7 +3027,8 @@
       "hours": "Stunden",
       "songs": "Songs",
       "streak": "Tage in Folge",
-      "topGenre": "Top-Genre"
+      "topGenre": "Top-Genre",
+      "crew": "Bypass-Crew"
     },
     "profile": {
       "bot": "Bots haben keine Hörerkarten.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Hör heute rein, um deine {days}-Tage-Serie zu halten.",
       "posterAt": "Dein persönliches Poster wird ab Level {level} freigeschaltet.",
       "posterReady": "Dein persönliches Poster ist bereit: {command}",
-      "howToEarn": "Du sammelst XP für jede Minute, die du mit Bypass in einem Sprachkanal hörst, plus einen Bonus für jeden Tag in Folge."
+      "howToEarn": "Du sammelst XP für jede Minute, die du mit Bypass in einem Sprachkanal hörst, plus einen Bonus für jeden Tag in Folge.",
+      "joinCrew": "Tritt unserem Discord-Server bei und hol dir die Crew-Edition dieser Karte und 20% mehr Hör-XP."
     },
     "poster": {
       "working": "Dein Poster wird aus der Musik gedruckt, die du hörst… das dauert etwa eine Minute.",

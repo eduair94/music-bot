@@ -24,7 +24,8 @@ import { PRICING_TIERS, type PricingTier } from "../data/pricing";
 import { FLEET_FREE_INSTANCES } from "../../../shared/fleet";
 import { INVITE_PERMISSION_LIST, NEVER_REQUESTED } from "../../../shared/invitePermissions";
 import { FOUNDER_PRICE_USD, PATREON_URL, SITE_URL, SUPPORT_INVITE_URL, TOPGG_VOTE_URL } from "../../../shared/links";
-import { DO_NOT_CLAIM, KNOWLEDGE_FACTS } from "./assistant/knowledge";
+import { KNOWLEDGE_FACTS } from "../../../shared/knowledge";
+import { DO_NOT_CLAIM } from "./assistant/knowledge";
 import { LOCALE_INFO, LOCALES } from "../i18n/locales";
 import { GITHUB_URL, LANGUAGE_COUNT } from "./site";
 
@@ -222,6 +223,7 @@ function plans(): string {
     "### Studio\n\nFuture premium tiers, waitlist only; nothing to buy yet.",
     `### Other ways to get the premium perks\n\n${bullets([
       KNOWLEDGE_FACTS.unlocks,
+      KNOWLEDGE_FACTS.crew,
       `Vote for Bypass on top.gg: ${TOPGG_VOTE_URL}`,
       "A server that adds Bypass for the first time gets 24/7 mode free for its first day.",
     ])}`,

@@ -1330,7 +1330,9 @@
     "setup": "Snabbinställning",
     "guessTip": "🎮 {command} spelar gissa låten med alla i din röstkanal",
     "body": "Gå med i en röstkanal och skriv **/play** med ett låtnamn eller en länk från YouTube, Spotify, SoundCloud, Apple Music, Tidal, Bandcamp eller Twitch. Knappar under varje låt låter vem som helst i kanalen pausa, hoppa över, loopa och mer. Moderering, ekonomi, biljetter, spel och mer finns i samma bot, om din server vill ha det.",
-    "tips": "**/help** listar alla kommandon · **/settings** väljer en DJ-roll, språk, gränser och vilka moduler som är på · **/autoplay** håller igång relaterade låtar"
+    "tips": "**/help** listar alla kommandon · **/settings** väljer en DJ-roll, språk, gränser och vilka moduler som är på · **/autoplay** håller igång relaterade låtar",
+    "join": "Gå med i servern",
+    "community": "Kom och häng i vår Discord-server. Går du med får du 24 timmar med 24/7-läge och studiokvalitet, en gängutgåva av ditt lyssnarkort och 20% mer XP för ditt lyssnande."
   },
   "router": {
     "guildOnly": "Det här kommandot fungerar bara på en server.",
@@ -3025,7 +3027,8 @@
       "hours": "Timmar",
       "songs": "Låtar",
       "streak": "Dagar i rad",
-      "topGenre": "Topgenre"
+      "topGenre": "Topgenre",
+      "crew": "Bypass-gänget"
     },
     "profile": {
       "bot": "Bottar har inga lyssningskort.",
@@ -3034,7 +3037,8 @@
       "keepStreak": "Lyssna idag för att behålla din {days}-dagarsserie.",
       "posterAt": "Din personliga affisch låses upp på nivå {level}.",
       "posterReady": "Din personliga affisch är klar: {command}",
-      "howToEarn": "Du får XP för varje minut du lyssnar med Bypass i en röstkanal, plus en bonus för varje dag i rad."
+      "howToEarn": "Du får XP för varje minut du lyssnar med Bypass i en röstkanal, plus en bonus för varje dag i rad.",
+      "joinCrew": "Gå med i vår Discord-server för att få gängutgåvan av det här kortet och 20% mer XP för ditt lyssnande."
     },
     "poster": {
       "working": "Skriver ut din affisch utifrån musiken du lyssnar på… det tar ungefär en minut.",
