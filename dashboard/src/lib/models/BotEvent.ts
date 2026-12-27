@@ -20,6 +20,7 @@ const botEventSchema = new Schema<IBotEventRecord>(
     waitedMs: Number,
     waitedFor: String,
     ackMs: Number,
+    ackSentMs: Number,
     autoAck: Boolean,
     event: String,
     title: String,

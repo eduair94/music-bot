@@ -31,6 +31,8 @@ const botEventSchema = new Schema<IBotEventRecord>(
     waitedFor: String,
     // ms until Discord took the command's first answer; autoAck: the ack guard's, not the command's
     ackMs: Number,
+    // ms until that answer left the bot: the rest of ackMs is Discord's
+    ackSentMs: Number,
     autoAck: Boolean,
     // what was searched for, on a "noResults" refusal only
     query: String,

@@ -52,6 +52,7 @@ export function commandEvent(p: {
   waitedFor?: WaitReason;
   /** Time until Discord took the first answer, and whether utils/ackGuard gave it (guarded commands only). */
   ackMs?: number;
+  ackSentMs?: number;
   autoAck?: boolean;
   /** What was asked for; kept only for a search that found nothing (`noResults`), a refused upload's type (`invalidFile`) or the voice permissions the bot lacked (`cantJoin`). */
   query?: string;
@@ -79,6 +80,7 @@ export function commandEvent(p: {
     if (p.waitedFor) ev.waitedFor = p.waitedFor;
   }
   if (p.ackMs !== undefined) ev.ackMs = Math.round(p.ackMs);
+  if (p.ackSentMs !== undefined) ev.ackSentMs = Math.round(p.ackSentMs);
   if (p.autoAck) ev.autoAck = true;
   return ev;
 }

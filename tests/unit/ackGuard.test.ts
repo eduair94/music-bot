@@ -45,7 +45,7 @@ describe("a command that asks for music", () => {
 
     expect(sent).toEqual(["defer"]);
     expect(wasAutoAcked(interaction)).toBe(false);
-    expect(takeAck(interaction)).toEqual({ ackMs: LATENCY, autoAck: undefined });
+    expect(takeAck(interaction)).toEqual({ ackMs: LATENCY, ackSentMs: 0, autoAck: undefined });
   });
 
   it("is answered for when a lookup hangs, well inside Discord's 3 seconds", async () => {
@@ -60,7 +60,7 @@ describe("a command that asks for music", () => {
     await vi.advanceTimersByTimeAsync(LATENCY);
 
     expect(sent).toEqual(["defer", "edit: Now playing"]);
-    expect(takeAck(interaction)).toEqual({ ackMs: ACK_AFTER_MS + LATENCY, autoAck: true });
+    expect(takeAck(interaction)).toEqual({ ackMs: ACK_AFTER_MS + LATENCY, ackSentMs: ACK_AFTER_MS, autoAck: true });
   });
 
   it("counts the time the command took to arrive", async () => {
@@ -130,7 +130,7 @@ describe("a command that asks for music", () => {
     await vi.advanceTimersByTimeAsync(LATENCY);
 
     expect(sent).toEqual(["defer"]);
-    expect(takeAck(interaction)).toEqual({ ackMs: ACK_AFTER_MS + 2 * LATENCY, autoAck: undefined });
+    expect(takeAck(interaction)).toEqual({ ackMs: ACK_AFTER_MS + 2 * LATENCY, ackSentMs: ACK_AFTER_MS + LATENCY, autoAck: undefined });
   });
 });
 

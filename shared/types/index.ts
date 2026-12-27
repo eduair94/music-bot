@@ -908,6 +908,8 @@ export interface CommandBotEvent {
   waitedFor?: WaitReason;
   /** Commands that ask for music: ms from the member sending it to Discord taking the first answer (3000 = too late). */
   ackMs?: number;
+  /** The part of `ackMs` until the answer left the bot; the rest is Discord taking it. */
+  ackSentMs?: number;
   /** That answer was "thinking…", given by utils/ackGuard because the command took too long. */
   autoAck?: boolean;
   /** What was searched for, on a "noResults" refusal only (max 100 chars). */
@@ -1024,6 +1026,7 @@ export interface IBotEventRecord {
   waitedMs?: number;
   waitedFor?: string;
   ackMs?: number;
+  ackSentMs?: number;
   autoAck?: boolean;
   query?: string;
   event?: string;

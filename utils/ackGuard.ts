@@ -26,7 +26,9 @@ export const GUARDED_COMMANDS = new Set(["play", "playnext", "playnow", "play_fi
 interface AckState {
   /** The guard answered before the command did. */
   auto: boolean;
-  /** Time from the member sending the command to Discord taking the first answer. */
+  /** Time from the member sending the command to the first answer leaving here. */
+  sentMs?: number;
+  /** The same, to Discord having taken it. The difference is Discord's (and the network's). */
   ackMs?: number;
 }
 
@@ -38,10 +40,10 @@ export function wasAutoAcked(interaction: object): boolean {
 }
 
 /** How long the member waited for a first sign of life, and whether it was the guard's. For the command's event. */
-export function takeAck(interaction: object): { ackMs?: number; autoAck?: boolean } {
+export function takeAck(interaction: object): { ackMs?: number; ackSentMs?: number; autoAck?: boolean } {
   const state = states.get(interaction);
   states.delete(interaction);
-  return { ackMs: state?.ackMs, autoAck: state?.auto || undefined };
+  return { ackMs: state?.ackMs, ackSentMs: state?.sentMs, autoAck: state?.auto || undefined };
 }
 
 /** Discord no longer knows the interaction: it was answered too late, and the member was told it failed. */
@@ -71,8 +73,10 @@ export function guardAck(interaction: ChatInputCommandInteraction): void {
   const reply = interaction.reply.bind(interaction) as (options: unknown) => Promise<unknown>;
   const followUp = interaction.followUp.bind(interaction) as (options: unknown) => Promise<unknown>;
   const age = () => Date.now() - interaction.createdTimestamp;
-  const timed = async (answer: Promise<unknown>) => {
-    const result = await answer;
+  const timed = async (send: () => Promise<unknown>) => {
+    const sentMs = Math.max(0, age());
+    const result = await send();
+    state.sentMs ??= sentMs;
     state.ackMs ??= Math.max(0, age());
     return result;
   };
@@ -82,7 +86,7 @@ export function guardAck(interaction: ChatInputCommandInteraction): void {
   const timer = setTimeout(
     () => {
       privately = startsPrivately(interaction);
-      pending = timed(deferReply(privately ? { flags: MessageFlags.Ephemeral } : {})).then(
+      pending = timed(() => deferReply(privately ? { flags: MessageFlags.Ephemeral } : {})).then(
         () => void (state.auto = true),
         (error) => console.warn(`[Bot] /${interaction.commandName}: could not answer in time:`, (error as Error)?.message ?? error)
       );
@@ -112,11 +116,11 @@ export function guardAck(interaction: ChatInputCommandInteraction): void {
     await answering();
     // The command defers once; discord.js refuses a second time, as it would without the guard.
     if (state.auto && interaction.deferred && !interaction.replied) return undefined;
-    return timed(deferReply(options));
+    return timed(() => deferReply(options));
   };
   guarded.reply = async (options) => {
     await answering();
-    return state.auto && !interaction.replied ? fillIn(options) : timed(reply(options));
+    return state.auto && !interaction.replied ? fillIn(options) : timed(() => reply(options));
   };
   guarded.followUp = async (options) => {
     await answering();
