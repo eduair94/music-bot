@@ -1,4 +1,6 @@
 import { type Message, MessageType, PollLayoutType } from "discord.js";
+import { getRedis } from "../../shared/services/redis";
+import { utcDay } from "../../shared/usage";
 import { claudeCredits } from "../ai/claudeCredits";
 import type { HqContext } from "./context";
 import { cleanPoll, type DailyPoll, dailyDue, fallbackPoll } from "./logic";
@@ -10,6 +12,9 @@ import { cleanPoll, type DailyPoll, dailyDue, fallbackPoll } from "./logic";
  */
 
 const MODEL = () => (process.env.HQ_AI_MODEL || "haiku").trim();
+/** The day's poll is claimed in Redis: in a busy channel the last one is soon out of the messages read here. */
+const dayKey = (now: Date) => `hq:poll:${utcDay(now.getTime())}`;
+const CLAIM_TTL_S = 2 * 86_400;
 /** Closes before the next one is due. */
 const POLL_HOURS = 23;
 
@@ -69,18 +74,24 @@ export async function postDailyPoll(hq: HqContext, now = new Date()): Promise<bo
   const mine = recent.filter((m) => m.author.id === hq.client.user!.id);
   const polls = mine.filter((m) => m.poll).sort((a, b) => b.createdTimestamp - a.createdTimestamp);
   if (!dailyDue(now, polls[0]?.createdTimestamp ?? null)) return false;
+  if ((await getRedis().set(dayKey(now), "1", "EX", CLAIM_TTL_S, "NX")) !== "OK") return false;
 
   const earlier = polls.map((m) => m.poll!.question.text).filter((q): q is string => Boolean(q));
   const poll = await writePoll(earlier.slice(0, 20), now.toISOString().slice(0, 10));
-  await channel.send({
-    poll: {
-      question: { text: poll.question },
-      answers: poll.answers,
-      duration: POLL_HOURS,
-      allowMultiselect: false,
-      layoutType: PollLayoutType.Default
-    }
-  });
+  try {
+    await channel.send({
+      poll: {
+        question: { text: poll.question },
+        answers: poll.answers,
+        duration: POLL_HOURS,
+        allowMultiselect: false,
+        layoutType: PollLayoutType.Default
+      }
+    });
+  } catch (error) {
+    await getRedis().del(dayKey(now));
+    throw error;
+  }
   const last = polls[0];
   if (last && unanswered(last, recent)) {
     // With it goes Discord's "the poll has closed" line.

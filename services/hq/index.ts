@@ -2,7 +2,7 @@ import { registerComponentHandler } from "../../structs/componentRouter";
 import { showOwnCard, welcomeArrivals } from "./arrivals";
 import { answerQuestion, buildAskModal } from "./ask";
 import { type HqContext, repeat } from "./context";
-import { checkCrew, setCrewContext } from "./crew";
+import { checkCrew, checkPending, setCrewContext } from "./crew";
 import { postDailyPoll } from "./daily";
 import { onLoungeVoice } from "./lounge";
 import { updateStats } from "./stats";
@@ -27,6 +27,7 @@ export function startHq(hq: HqContext): void {
   repeat("videos", 40 * SECOND, 10 * MINUTE, () => postVideos(hq));
   repeat("stats", 90 * SECOND, 60 * MINUTE, () => updateStats(hq));
   repeat("daily poll", 2 * MINUTE, 15 * MINUTE, () => postDailyPoll(hq));
+  repeat("rules accepted", 60 * SECOND, 60 * SECOND, () => checkPending());
   repeat("crew check", 5 * MINUTE, 60 * MINUTE, () => checkCrew());
   hq.client.on("voiceStateUpdate", (before, after) => void onLoungeVoice(hq, before, after));
 }

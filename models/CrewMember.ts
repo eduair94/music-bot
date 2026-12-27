@@ -15,6 +15,8 @@ export interface ICrewMember {
   /** The joining gifts (XP and the 24 h pass) were given. */
   giftsAt?: Date | null;
   leftAt?: Date | null;
+  /** Has not accepted the rules yet, so has no roles: Discord drops the rules screen for whoever has one. */
+  pending?: boolean;
   /** Last time the membership and the level role were checked. */
   checkedAt: Date;
 }
@@ -22,11 +24,12 @@ export interface ICrewMember {
 const crewMemberSchema = new Schema<ICrewMember>(
   {
     userId: { type: String, required: true, unique: true },
-    number: { type: Number, required: true },
+    number: { type: Number, required: true, unique: true },
     joinedAt: { type: Date, required: true },
     arrivalId: { type: String, default: null },
     giftsAt: { type: Date, default: null },
     leftAt: { type: Date, default: null },
+    pending: { type: Boolean, default: false },
     checkedAt: { type: Date, required: true }
   },
   { timestamps: false, collection: "crewmembers", versionKey: false }

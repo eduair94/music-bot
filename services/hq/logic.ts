@@ -131,8 +131,10 @@ export function fallbackPoll(recentQuestions: readonly string[], random: () => n
 // ── AI answers ────────────────────────────────────────────────────────────────
 
 const ALLOWED_HOSTS = ["bypassmusicbot.com", "patreon.com", "top.gg"];
-/** Anything that Discord could turn into a link, with or without a scheme. */
-const LINK = /(?:https?:\/\/|www\.)[^\s<>()]+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s<>()]*/gi;
+/** Anything that Discord could turn into a link, with or without a scheme, up to the next space. */
+const LINK = /(?:https?:\/\/|www\.)[^\s<>]+|\b(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s<>]*/gi;
+/** What a sentence puts after a link. */
+const TAIL = /[).,;:!?'"*_\]]*$/;
 
 function allowedLink(link: string): boolean {
   try {
@@ -146,11 +148,19 @@ function allowedLink(link: string): boolean {
 
 /** Text without mentions or links to anywhere but our own pages: people can talk a model into writing either. */
 export function stripLinks(text: string): string {
-  return text
+  // Mentions go first, until none is left: taking one out can join the halves of a link or of another mention.
+  let clean = text;
+  for (let before = ""; before !== clean; ) {
+    before = clean;
+    clean = clean.replace(/<[@#][!&]?\d*>/g, "");
+  }
+  return clean
     .replace(/\[([^\]]*)\]\(\s*<?([^)>\s]+)>?[^)]*\)/g, (all, label, url) => (allowedLink(url) ? all : label))
-    .replace(LINK, (link) => (allowedLink(link) ? link : "(link removed)"))
+    .replace(LINK, (link) => {
+      const tail = TAIL.exec(link)![0];
+      return allowedLink(link.slice(0, link.length - tail.length)) ? link : `(link removed)${tail}`;
+    })
     .replace(/@(everyone|here)/gi, "@\u200b$1")
-    .replace(/<@[!&]?\d+>/g, "")
     .trim();
 }
 

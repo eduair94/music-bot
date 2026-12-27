@@ -189,7 +189,9 @@ async function main() {
     const now = ((await rest.get(Routes.guildRoles(GUILD))) as Json[]).filter((r) => r.id !== everyone).sort((a, b) => a.position - b.position);
     const ids = now.map((r) => r.id as string).filter((id) => !tierRoles.some((t) => t.id === id));
     ids.splice(ids.indexOf(crewRole.id) + 1, 0, ...tierRoles.map((t) => t.id as string));
-    const moved = ids.map((id, i) => ({ id, position: i + 1 })).filter((m) => now.find((r) => r.id === m.id)!.position !== m.position);
+    // Only up to the tiers: the bot may not touch roles above its own.
+    const top = ids.indexOf(crewRole.id) + 1 + tierRoles.length;
+    const moved = ids.slice(0, top).map((id, i) => ({ id, position: i + 1 })).filter((m) => now.find((r) => r.id === m.id)!.position !== m.position);
     if (moved.length) {
       log(`reorder ${moved.length} roles (tiers above ${CREW_ROLE})`);
       await api("patch", Routes.guildRoles(GUILD), moved).catch((e) => warn("role order", e));

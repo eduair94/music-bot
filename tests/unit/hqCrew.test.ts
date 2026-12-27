@@ -6,7 +6,7 @@ const db = vi.hoisted(() => {
   const crew = new Map<string, Record<string, any>>();
   const profiles = new Map<string, Record<string, any>>();
   const passes: Array<{ userId: string; hours: number }> = [];
-  const state = { passFails: false };
+  const state = { passFails: false, xpFails: false };
   const matches = (row: Record<string, any>, q: Record<string, any>) =>
     Object.entries(q).every(([k, v]) => (v && typeof v === "object" && "$ne" in v ? row[k] !== v.$ne : v && typeof v === "object" && "$lt" in v ? row[k] < v.$lt : (row[k] ?? null) === v));
   return {
@@ -17,7 +17,10 @@ const db = vi.hoisted(() => {
     CrewMember: {
       findOne: (q: any) => ({ lean: async () => crew.get(q.userId) ?? null }),
       countDocuments: async () => crew.size,
-      create: async (doc: any) => void crew.set(doc.userId, { giftsAt: null, arrivalId: null, leftAt: null, ...doc }),
+      create: async (doc: any) => {
+        if ([...crew.values()].some((r) => r.number === doc.number)) throw Object.assign(new Error("dup"), { code: 11000 });
+        crew.set(doc.userId, { giftsAt: null, arrivalId: null, leftAt: null, ...doc });
+      },
       updateOne: async (q: any, u: any) => {
         const row = crew.get(q.userId);
         if (!row || !matches(row, q)) return { modifiedCount: 0 };
@@ -38,14 +41,15 @@ vi.mock("../../models/CrewMember", () => ({ CrewMember: db.CrewMember }));
 vi.mock("../../models/ListenerProfile", () => ({ ListenerProfile: db.ListenerProfile }));
 vi.mock("../../services/database", () => ({ DatabaseService: { getInstance: () => ({ isReady: () => true, isConnected: () => true }) } }));
 vi.mock("../../services/votes", () => ({
-  grantPerkPass: async (userId: string, hours: number) => {
+  grantJoinPass: async (userId: string, hours: number) => {
     if (db.state.passFails) throw new Error("mongo down");
-    db.passes.push({ userId, hours });
+    if (!db.passes.some((p) => p.userId === userId)) db.passes.push({ userId, hours });
   }
 }));
 vi.mock("../../services/levels/store", () => ({
   readProfile: async (id: string) => db.profiles.get(id) ?? null,
   writeProfile: async (w: any) => {
+    if (db.state.xpFails) return null;
     const row = db.profiles.get(w.userId) ?? { xp: 0 };
     const { stats, award } = w.update({ xp: row.xp });
     db.profiles.set(w.userId, { ...row, xp: stats.xp });
@@ -56,7 +60,7 @@ vi.mock("../../services/levels/view", () => ({ fetchAvatar: async () => null, bu
 vi.mock("../../services/hq/cards", () => ({ renderArrivalCard: async () => Buffer.from("png") }));
 
 import { welcomeArrivals } from "../../services/hq/arrivals";
-import { checkCrew, enroll, isCrew, setCrewContext } from "../../services/hq/crew";
+import { checkCrew, checkPending, enroll, isCrew, setCrewContext } from "../../services/hq/crew";
 
 const members = new Map<string, any>();
 const held = new Map<string, Set<string>>();
@@ -68,7 +72,8 @@ function member(id: string) {
   const m = {
     id,
     displayName: `Name ${id}`,
-    joinedAt: new Date("2026-12-27T10:00:00Z"),
+    joinedAt: new Date("2020-01-01T10:00:00Z"),
+    pending: false,
     user: { id, username: `user${id}`, bot: false },
     roles: {
       cache: { map: (f: (r: any) => string) => [...names].map((n) => f({ name: n })) },
@@ -118,6 +123,7 @@ beforeEach(() => {
   for (const map of [db.crew, db.profiles, members, held]) map.clear();
   db.passes.length = 0;
   db.state.passFails = false;
+  db.state.xpFails = false;
   sent.length = 0;
   lines = [];
   guild.systemChannelId = "arrivals";
@@ -129,6 +135,7 @@ describe("joining the crew", () => {
     const first = member("1");
     expect(await enroll(first)).toEqual({ number: 1, gifts: true });
     expect(await enroll(member("2"))).toEqual({ number: 2, gifts: true });
+    first.joinedAt = new Date(Date.now() + 60_000);
     expect(await enroll(first)).toEqual({ number: 1, gifts: false });
     expect(db.passes).toEqual([{ userId: "1", hours: 24 }, { userId: "2", hours: 24 }]);
     expect(db.profiles.get("1")).toMatchObject({ xp: 60, crewSince: first.joinedAt });
@@ -140,6 +147,31 @@ describe("joining the crew", () => {
     db.state.passFails = true;
     await expect(enroll(m)).rejects.toThrow("mongo down");
     expect(db.crew.get("1")?.giftsAt).toBeNull();
+    expect(db.profiles.get("1")?.xp).toBe(0);
+    db.state.passFails = false;
+    db.state.xpFails = true;
+    await expect(enroll(m)).rejects.toThrow("XP");
+    db.state.xpFails = false;
+    expect((await enroll(m)).gifts).toBe(true);
+    expect(db.profiles.get("1")?.xp).toBe(60);
+    expect(db.passes).toHaveLength(1);
+  });
+
+  it("gives two people arriving at once different numbers", async () => {
+    const [a, b] = await Promise.all([enroll(member("1")), enroll(member("2"))]);
+    expect([a.number, b.number].sort()).toEqual([1, 2]);
+  });
+
+  it("waits for the rules to be accepted before giving a role", async () => {
+    const m = member("1");
+    m.pending = true;
+    await enroll(m);
+    await checkPending();
+    expect([...held.get("1")!]).toEqual([]);
+    m.pending = false;
+    await checkPending();
+    expect([...held.get("1")!]).toEqual(["Crew"]);
+    expect(db.crew.get("1")?.pending).toBe(false);
   });
 
   it("notices a member who opens their card, and nobody else", async () => {
@@ -200,10 +232,25 @@ describe("arrivals", () => {
     member("1");
     line("a", "1");
     await welcomeArrivals(hq);
+    members.get("1").joinedAt = new Date(Date.now() + 60_000);
     line("b", "1");
     await welcomeArrivals(hq);
     expect(sent).toHaveLength(2);
     expect(sent[1].content).not.toContain("60 XP");
+  });
+
+  it("still tells about the gifts when the first post failed", async () => {
+    member("1");
+    line("a", "1");
+    const send = arrivals.send;
+    arrivals.send = async () => {
+      throw new Error("Service Unavailable");
+    };
+    await welcomeArrivals(hq);
+    arrivals.send = send;
+    await welcomeArrivals(hq);
+    expect(sent).toHaveLength(1);
+    expect(sent[0].content).toContain("60 XP");
   });
 
   it("welcomes nobody who already left, and only works in the system channel", async () => {

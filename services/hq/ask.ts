@@ -82,7 +82,8 @@ async function generate(question: string): Promise<Answer | null> {
     model: MODEL(),
     effort: "low",
     system: `${SYSTEM_RULES}\n\nFacts:\n${Object.values(KNOWLEDGE_FACTS).join("\n")}\n\nCommands:\n${commandList()}`,
-    prompt: `<question>\n${question.slice(0, QUESTION_MAX).replace(/<\/?question>/gi, "")}\n</question>`,
+    // No "<" of theirs, so nobody can close the tag.
+    prompt: `<question>\n${question.slice(0, QUESTION_MAX).replace(/</g, "‹")}\n</question>`,
     schema: SCHEMA,
     maxTokens: 1500,
     timeoutMs: 40_000

@@ -17,13 +17,16 @@ import { DatabaseService } from "../database";
 import { buildListenerCard, fetchAvatar } from "../levels/view";
 import { renderArrivalCard } from "./cards";
 import type { HqContext } from "./context";
-import { enroll, isCrew } from "./crew";
+import { enroll, isCrew, isGone } from "./crew";
 
 /**
  * #arrivals is the server's system channel: Discord writes "X joined" there.
  * Each of those lines is answered with a drawn card and then removed, so a
  * line that is still there is one to do (also after a restart).
  */
+
+/** Cards drawn per round (every 20 s): a raid must not hold the process that sends the music. */
+const PER_ROUND = 5;
 
 const channelUrl = (channel: GuildTextBasedChannel) => `https://discord.com/channels/${channel.guildId}/${channel.id}`;
 
@@ -55,7 +58,7 @@ async function answer(hq: HqContext, line: Message, channel: GuildTextBasedChann
   const guild = hq.guild()!;
   const member = await guild.members.fetch({ user: line.author.id, cache: false, force: true }).catch((error) => {
     // Gone again before the card: nobody to welcome.
-    if (Number(error?.code) === 10007) return null;
+    if (isGone(error)) return null;
     throw error;
   });
   if (!member) return void (await line.delete());
@@ -82,9 +85,8 @@ export async function welcomeArrivals(hq: HqContext): Promise<void> {
   // Only the system channel: anywhere else a join line is somebody's history.
   if (!channel || hq.guild()?.systemChannelId !== channel.id || !DatabaseService.getInstance().isReady()) return;
   const recent = await channel.messages.fetch({ limit: 50, cache: false });
-  const lines = [...recent.values()].filter((m) => m.type === MessageType.UserJoin).reverse();
-  for (const line of lines) {
-    if (line.author.bot) continue;
+  const lines = [...recent.values()].filter((m) => m.type === MessageType.UserJoin && !m.author.bot).reverse();
+  for (const line of lines.slice(0, PER_ROUND)) {
     await answer(hq, line, channel).catch((error) => console.warn(`[HQ] Welcome of ${line.author.id} failed:`, error?.message ?? error));
   }
 }

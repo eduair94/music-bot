@@ -16,6 +16,7 @@ import { topArtists } from "./logic";
 const MARKER = "Bypass, live numbers";
 const DAY_MS = 86_400_000;
 const AUTHORS_MAX = 500;
+const UNKNOWN_MESSAGE = 10008;
 
 export async function readWeek(servers: number, now = Date.now()): Promise<StatsCardInput | null> {
   if (!DatabaseService.getInstance().isReady()) return null;
@@ -66,6 +67,14 @@ export async function updateStats(hq: HqContext, now = Date.now()): Promise<void
     message = recent.find((m) => m.author.id === hq.client.user!.id && m.content.includes(MARKER)) ?? null;
   }
   // The old picture goes with the edit; a message somebody deleted is posted again.
-  message = message ? await message.edit({ ...payload, attachments: [] }).catch(() => null) : null;
-  message ??= await channel.send(payload);
+  if (message) {
+    try {
+      message = await message.edit({ ...payload, attachments: [] });
+      return;
+    } catch (error) {
+      // Any other failure keeps the message for the next round, or there would be two.
+      if (Number((error as { code?: unknown })?.code) !== UNKNOWN_MESSAGE) throw error;
+    }
+  }
+  message = await channel.send(payload);
 }

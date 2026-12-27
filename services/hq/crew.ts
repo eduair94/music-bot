@@ -7,7 +7,7 @@ import { DatabaseService } from "../database";
 import { withTimeout } from "../growth/logic";
 import { awardBonus, levelForXp, tierForLevel } from "../levels/logic";
 import { readProfile, writeProfile } from "../levels/store";
-import { grantPerkPass } from "../votes";
+import { grantJoinPass } from "../votes";
 import type { HqContext } from "./context";
 import { CREW_ROLE, tierRoleChanges } from "./logic";
 
@@ -24,8 +24,13 @@ import { CREW_ROLE, tierRoleChanges } from "./logic";
 const CHECK_AFTER_MS = 6 * 3_600_000;
 const CHECK_BATCH = 50;
 const NOTICE_TIMEOUT_MS = 1_500;
-/** Discord: Unknown Member, Unknown User. */
-const NOT_A_MEMBER = new Set([10007, 10013]);
+const PENDING_BATCH = 10;
+const NUMBER_TRIES = 5;
+
+/** Discord's "Unknown Member" and "Unknown User": the person is not in the server (any more). */
+export function isGone(error: unknown): boolean {
+  return [10007, 10013].includes(Number((error as { code?: unknown })?.code));
+}
 
 let hq: HqContext | null = null;
 export function setCrewContext(context: HqContext): void {
@@ -39,7 +44,7 @@ async function memberOf(userId: string): Promise<GuildMember | null | undefined>
   try {
     return await guild.members.fetch({ user: userId, cache: false, force: true });
   } catch (error) {
-    return NOT_A_MEMBER.has(Number((error as { code?: unknown })?.code)) ? null : undefined;
+    return isGone(error) ? null : undefined;
   }
 }
 
@@ -52,20 +57,22 @@ async function rowFor(userId: string, joinedAt: Date): Promise<ICrewMember> {
       const number = (await CrewMember.countDocuments({})) + 1;
       await CrewMember.create({ userId, number, joinedAt, checkedAt: new Date() });
     } catch (error) {
-      if ((error as { code?: number })?.code !== 11000 || attempt >= 2) throw error;
+      // Two arrivals at once: the same person, or the same number.
+      if ((error as { code?: number })?.code !== 11000 || attempt >= NUMBER_TRIES) throw error;
     }
   }
 }
 
 /** The joining gifts, once per person ever: XP and a pass with the vote perks. */
-async function giveGifts(user: User): Promise<boolean> {
+async function giveGifts(user: User): Promise<void> {
   const claim = await CrewMember.updateOne({ userId: user.id, giftsAt: null }, { $set: { giftsAt: new Date() } });
-  if (claim.modifiedCount !== 1) return false;
+  if (claim.modifiedCount !== 1) return;
   try {
+    // The XP goes last: a repeated pass changes nothing, repeated XP would add up.
+    await grantJoinPass(user.id, JOIN_PASS_HOURS);
     const day = utcDay(Date.now());
-    await writeProfile({ userId: user.id, username: user.username, guildId: null, day, update: (stats) => awardBonus(stats, JOIN_XP) });
-    await grantPerkPass(user.id, JOIN_PASS_HOURS);
-    return true;
+    const award = await writeProfile({ userId: user.id, username: user.username, guildId: null, day, update: (stats) => awardBonus(stats, JOIN_XP) });
+    if (!award) throw new Error("the joining XP could not be stored");
   } catch (error) {
     // Given back, so the next arrival or card tries again.
     await CrewMember.updateOne({ userId: user.id }, { $set: { giftsAt: null } }).catch(() => undefined);
@@ -73,23 +80,25 @@ async function giveGifts(user: User): Promise<boolean> {
   }
 }
 
-/** Marks a member as crew everywhere. `gifts`: whether this call gave them the joining gifts. */
+/** Marks a member as crew everywhere. `gifts`: whether they got the joining gifts with this stay, not an earlier one. */
 export async function enroll(member: GuildMember): Promise<{ number: number; gifts: boolean }> {
   const joinedAt = member.joinedAt ?? new Date();
   const row = await rowFor(member.id, joinedAt);
-  await CrewMember.updateOne({ userId: member.id }, { $set: { leftAt: null, checkedAt: new Date() } });
+  await CrewMember.updateOne({ userId: member.id }, { $set: { leftAt: null, pending: member.pending, checkedAt: new Date() } });
   await ListenerProfile.updateOne(
     { userId: member.id },
     { $set: { crewSince: joinedAt }, $inc: { rev: 1 }, $setOnInsert: { username: member.user.username } },
     { upsert: true }
   );
-  const gifts = await giveGifts(member.user);
+  await giveGifts(member.user);
+  const giftsAt = (await CrewMember.findOne({ userId: member.id }).lean<ICrewMember>())?.giftsAt;
   await syncRoles(member).catch((error) => console.warn(`[HQ] Roles of ${member.id} failed:`, (error as Error)?.message ?? error));
-  return { number: row.number, gifts };
+  return { number: row.number, gifts: Boolean(giftsAt && new Date(giftsAt) >= joinedAt) };
 }
 
-/** The Crew role and the one of their listener tier. */
+/** The Crew role and the one of their listener tier, once they accepted the rules. */
 async function syncRoles(member: GuildMember): Promise<void> {
+  if (member.pending) return;
   const profile = await readProfile(member.id);
   const held = member.roles.cache.map((r) => r.name.replace(/^[^\p{L}\p{N}]+/u, "").trim());
   const { add, remove } = tierRoleChanges(tierForLevel(levelForXp(profile?.xp ?? 0)).id, held);
@@ -104,25 +113,29 @@ async function syncRoles(member: GuildMember): Promise<void> {
   }
 }
 
-/** Hourly: who left, and whose level changed. A few people at a time, longest unchecked first. */
-export async function checkCrew(now = Date.now()): Promise<void> {
+async function checkMembers(filter: Record<string, unknown>, limit: number, now: number): Promise<void> {
   if (!DatabaseService.getInstance().isReady()) return;
-  const rows = await CrewMember.find({ leftAt: null, checkedAt: { $lt: new Date(now - CHECK_AFTER_MS) } })
-    .sort({ checkedAt: 1 })
-    .limit(CHECK_BATCH)
-    .lean<ICrewMember[]>();
+  // Longest unchecked first, so nobody waits behind people who never change.
+  const rows = await CrewMember.find({ leftAt: null, ...filter }).sort({ checkedAt: 1 }).limit(limit).lean<ICrewMember[]>();
+  const checkedAt = new Date(now);
   for (const { userId } of rows) {
     const member = await memberOf(userId);
     if (member === undefined) continue;
     if (member === null) {
       await ListenerProfile.updateOne({ userId }, { $set: { crewSince: null }, $inc: { rev: 1 } });
-      await CrewMember.updateOne({ userId }, { $set: { leftAt: new Date(now), checkedAt: new Date(now) } });
+      await CrewMember.updateOne({ userId }, { $set: { leftAt: checkedAt, pending: false, checkedAt } });
       continue;
     }
-    await syncRoles(member).catch(() => undefined);
-    await CrewMember.updateOne({ userId }, { $set: { checkedAt: new Date(now) } });
+    await syncRoles(member).catch((error) => console.warn(`[HQ] Roles of ${userId} failed:`, (error as Error)?.message ?? error));
+    await CrewMember.updateOne({ userId }, { $set: { pending: member.pending, checkedAt } });
   }
 }
+
+/** Hourly: who left, and whose level changed. */
+export const checkCrew = (now = Date.now()): Promise<void> => checkMembers({ checkedAt: { $lt: new Date(now - CHECK_AFTER_MS) } }, CHECK_BATCH, now);
+
+/** Every minute: who accepted the rules and can have their roles now. */
+export const checkPending = (now = Date.now()): Promise<void> => checkMembers({ pending: true }, PENDING_BATCH, now);
 
 /**
  * Whether someone looking at their own card is crew. Members who joined

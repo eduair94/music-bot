@@ -99,6 +99,19 @@ describe("AI answers", () => {
     expect(stripLinks("https://bypassmusicbot.com@evil.example/x")).toBe("(link removed)");
   });
 
+  it("is not fooled by brackets or mentions inside a link", () => {
+    for (const trick of [
+      "https://bypassmusicbot.com(@evil.example",
+      "https://bypassmusicbot.com)@evil.example",
+      "htt<@1>ps://evil.example",
+      "htt<@<@1>2>ps://evil.example",
+      "[ok](https://bypassmusicbot.com)@evil.example"
+    ]) {
+      expect(stripLinks(trick), trick).not.toContain("evil.example");
+    }
+    expect(stripLinks("(see https://bypassmusicbot.com).")).toBe("(see https://bypassmusicbot.com).");
+  });
+
   it("pings nobody", () => {
     expect(stripLinks("@everyone <@123456789012345678> <@&123> hi")).toBe("@\u200beveryone   hi");
   });

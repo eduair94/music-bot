@@ -90,9 +90,14 @@ export async function recordVote(userId: string, site: string, votedAt: Date, is
 /** `votes` rows with this site are the pass for joining the official server, not a vote. */
 export const JOIN_PASS_SITE = "welcome";
 
-/** Vote perks for `hours`, given for something other than a vote. Throws when it cannot be stored. */
-export async function grantPerkPass(userId: string, hours: number, now = new Date()): Promise<void> {
-  await Vote.create({ userId, site: JOIN_PASS_SITE, votedAt: now, perksUntil: new Date(now.getTime() + hours * 3_600_000), isWeekend: false });
+/** The joining pass: vote perks for `hours`. A second call changes nothing; throws when it cannot be stored. */
+export async function grantJoinPass(userId: string, hours: number, now = new Date()): Promise<void> {
+  const perksUntil = new Date(now.getTime() + hours * 3_600_000);
+  await Vote.updateOne(
+    { userId, site: JOIN_PASS_SITE },
+    { $setOnInsert: { userId, site: JOIN_PASS_SITE, votedAt: now, perksUntil, isWeekend: false } },
+    { upsert: true }
+  );
   cache.delete(userId);
 }
 
