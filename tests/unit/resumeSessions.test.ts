@@ -401,7 +401,7 @@ describe("reviveSession", () => {
     return connection;
   }
 
-  function world(options: { members?: string[]; joinable?: boolean; readyAfterMs?: number | null; existing?: Record<string, unknown> | null } = {}) {
+  function world(options: { members?: string[]; joinable?: boolean; botIn?: string; readyAfterMs?: number | null; existing?: Record<string, unknown> | null } = {}) {
     const calls: string[] = [];
     const voice: any = {
       id: "voice-1",
@@ -415,7 +415,7 @@ describe("reviveSession", () => {
       id: "g1",
       name: "Server",
       channels: { cache: new Map<string, unknown>([["voice-1", voice], ["text-1", text]]) },
-      members: { me: { id: "bot-1" } }
+      members: { me: { id: "bot-1", voice: { channelId: options.botIn ?? null } } }
     };
     const queue: any = {
       deleted: false,
@@ -558,6 +558,10 @@ describe("reviveSession", () => {
     const full = world({ joinable: false });
     expect(await reviveSession(full.bot, snapshot(), full.deps)).toBe("cannotJoin");
     expect(full.player.createQueue).not.toHaveBeenCalled();
+
+    // Full because Discord still counts the bot that crashed.
+    const itself = world({ joinable: false, botIn: "voice-1" });
+    expect(await reviveSession(itself.bot, snapshot({ checkpoint: true }), itself.deps)).toBe("resumed");
   });
 
   it("leaves the channel to another bot of the fleet that got there first", async () => {

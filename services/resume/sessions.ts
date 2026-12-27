@@ -50,11 +50,16 @@ export const mongoResumeStore: ResumeStore = {
   },
   async update(botId, { saved, moved, ended }) {
     if (!DatabaseService.getInstance().isConnected()) throw new Error("database not connected");
-    await ResumeSnapshotModel.bulkWrite([
-      ...saved.map((replacement) => ({ replaceOne: { filter: { botId, guildId: replacement.guildId }, replacement, upsert: true } })),
-      ...moved.map(({ guildId, ...at }) => ({ updateOne: { filter: { botId, guildId }, update: { $set: at } } })),
-      ...(ended.length ? [{ deleteMany: { filter: { botId, guildId: { $in: ended } } } }] : [])
-    ]);
+    // The driver itself: this runs while music plays, and mongoose's casting of ten
+    // 500-song queues held the process, audio included, for 250-370 ms (16 ms this way).
+    await ResumeSnapshotModel.collection.bulkWrite(
+      [
+        ...saved.map((snapshot) => ({ replaceOne: { filter: { botId, guildId: snapshot.guildId }, replacement: { ...snapshot }, upsert: true } })),
+        ...moved.map(({ guildId, ...at }) => ({ updateOne: { filter: { botId, guildId }, update: { $set: at } } })),
+        ...(ended.length ? [{ deleteMany: { filter: { botId, guildId: { $in: ended } } } }] : [])
+      ],
+      { ignoreUndefined: true }
+    );
   },
   async take(botId) {
     if (!DatabaseService.getInstance().isConnected()) return [];
@@ -270,9 +275,13 @@ export async function reviveSession(client: Client, snapshot: ResumeSnapshot, de
   const voice = channel?.isVoiceBased() ? channel : null;
   const existing = guild ? service.getQueue(guild.id) : null;
   const live = existing && !existing.deleted ? existing : null;
-  // Joinable: visible, open to the bot and not full. Speaking is what /play asks for on top (utils/playFlow.ts enqueue).
+  // Joinable: visible, open to the bot and not full. Right after a crash Discord may still count the bot
+  // among those in the channel, which makes a small one look full. Speaking is what /play asks for on
+  // top (utils/playFlow.ts enqueue).
   const me = guild?.members.me;
-  const allowed = Boolean(voice && me && voice.joinable && voice.permissionsFor(me)?.has(PermissionFlagsBits.Speak));
+  const allowed = Boolean(
+    voice && me && (voice.joinable || me.voice.channelId === voice.id) && voice.permissionsFor(me)?.has(PermissionFlagsBits.Speak)
+  );
 
   const reason = skipReason(snapshot, {
     now: new Date(),

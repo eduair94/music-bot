@@ -5,9 +5,10 @@ import { INSTANCE } from "../utils/instance";
 /**
  * Keeps yt-dlp current while the bot runs. YouTube starts rejecting a build
  * within weeks (HTTP 403 on every song). Each deploy bakes the newest one into
- * the image; this refreshes it with the same script soon after a start and
- * then on a timer, for a container that is restarted or simply left running.
- * Never before the bot starts: that kept the music of every restart waiting
+ * the image; this refreshes it with the same script soon after a start (at
+ * once when the build is old: a container can be made from an image of weeks
+ * ago) and then on a timer, for one that is simply left running. The start of
+ * the bot never waits for it: that kept the music of every restart waiting
  * 12 s (2026-12-27). yt-dlp runs once per song, so the next song uses the new
  * build.
  */
@@ -17,6 +18,8 @@ const HOUR_MS = 60 * 60 * 1000;
 const LONGEST_WAIT_MS = 7 * 24 * HOUR_MS;
 /** After a start: the sessions coming back need the processor first. */
 const FIRST_UPDATE_MS = 10 * 60 * 1000;
+/** A build this old may already be refused. Nightlies are often some days apart. */
+const OLD_BUILD_MS = 7 * 24 * HOUR_MS;
 /** Between two bots of the fleet: each container builds its own copy, on the same host. */
 const STAGGER_MS = 10 * 60 * 1000;
 const VERSION_TIMEOUT_MS = 10_000;
@@ -46,6 +49,12 @@ let installed: string | null = null;
 /** The yt-dlp build found by the last check (heartbeat, admin console). */
 export function installedYtDlp(): string | null {
   return installed;
+}
+
+/** Whether a build (its version is its date, 2026.12.22.232701) is old, or cannot be told to be recent. */
+export function isOldBuild(version: string | null, now = Date.now()): boolean {
+  const [, year, month, day] = /^(\d{4})\.(\d{2})\.(\d{2})/.exec(version ?? "") ?? [];
+  return !year || now - Date.UTC(Number(year), Number(month) - 1, Number(day)) > OLD_BUILD_MS;
 }
 
 /** Ask yt-dlp which build it is; null when it cannot be run. */
@@ -79,7 +88,8 @@ export async function updateYtDlp(run: Run = runInBackground): Promise<{ before:
 }
 
 /**
- * Start updating yt-dlp: once soon after the start, then every updateEveryMs.
+ * Start updating yt-dlp: at once when the build is old, soon after the start
+ * in any case, then every updateEveryMs.
  * Returns what stops it, or null when there is nothing to do here.
  */
 export function startYtDlpUpdates(
@@ -110,6 +120,9 @@ export function startYtDlpUpdates(
     FIRST_UPDATE_MS + Math.max(0, instance - 1) * STAGGER_MS
   );
   timer.unref();
+  void checkYtDlpVersion(run).then((version) => {
+    if (isOldBuild(version)) void update();
+  });
   // Clears either kind of timer.
   return () => clearTimeout(timer);
 }

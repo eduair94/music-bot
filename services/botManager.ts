@@ -274,7 +274,13 @@ export class BotManagerService {
     recent.push(now);
     this.restarts.set(entry.botId, recent);
     await this.setStatus(entry.botId, "starting", { processId: null });
-    setTimeout(() => void this.startBot(entry.botId), Math.min(60_000, 2_000 * 2 ** recent.length)).unref();
+    setTimeout(() => void this.restartCrashed(entry.botId), Math.min(60_000, 2_000 * 2 ** recent.length)).unref();
+  }
+
+  /** Start a crashed bot again, unless its owner stopped (or removed) it while it waited. */
+  private async restartCrashed(botId: string): Promise<void> {
+    const bot = await LinkedBot.findOne({ botId }, { status: 1 }).lean<Pick<ILinkedBot, "status">>();
+    if (bot?.status === "starting") await this.startBot(botId);
   }
 
   /**
@@ -285,7 +291,11 @@ export class BotManagerService {
   public async stopBot(botId: string, status: BotStatus = "stopped", lastError: string | null = null): Promise<{ success: boolean; error?: string }> {
     const entry = this.running.get(botId);
     if (status !== "offline") await this.setStatus(botId, status, { processId: null, lastError });
-    if (!entry) return { success: true };
+    if (!entry) {
+      // It may have crashed: what it was playing then must not come back at a later start.
+      if (status !== "offline") await this.forgetMusic(botId);
+      return { success: true };
+    }
 
     entry.stopping = true;
     const exited = new Promise<void>((resolve) => entry.child.once("exit", () => resolve()));
@@ -301,8 +311,15 @@ export class BotManagerService {
     await exited;
     clearTimeout(timer);
     this.running.delete(botId);
+    if (status !== "offline") await this.forgetMusic(botId);
     console.log(`[BotManager] ⏹️ Private bot ${entry.name} stopped`);
     return { success: true };
+  }
+
+  /** Remove the sessions a bot stored to continue after a restart (services/resume). */
+  private async forgetMusic(botId: string): Promise<void> {
+    const { mongoResumeStore } = await import("./resume/sessions");
+    await mongoResumeStore.replace(botId, []).catch((error) => console.warn(`[BotManager] Could not clear the sessions of ${botId}:`, (error as Error)?.message ?? error));
   }
 
   public async restartBot(botId: string): Promise<{ success: boolean; error?: string }> {
