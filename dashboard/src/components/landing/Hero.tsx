@@ -49,11 +49,12 @@ export default function Hero() {
             href="/invite?ref=site-hero"
             prefetch={false}
             data-track-location="hero"
-            className="group inline-flex min-h-16 w-full max-w-[34rem] items-center justify-center gap-4 rounded-[6px] bg-blurple px-5 text-white transition-colors hover:bg-blurple-deep sm:min-h-[5.25rem] sm:w-auto sm:gap-5 sm:px-12"
+            className="group inline-flex min-h-16 w-full max-w-[34rem] items-center justify-center gap-3 rounded-[6px] bg-blurple px-3 py-1.5 text-white transition-colors hover:bg-blurple-deep sm:min-h-[5.25rem] sm:w-auto sm:gap-5 sm:px-12 lg:max-w-none"
           >
             <FaDiscord className="h-9 w-9 shrink-0 sm:h-11 sm:w-11" aria-hidden="true" />
             <span className="h-9 w-px bg-white/60 sm:h-11" aria-hidden="true" />
-            <span className="bill-cta whitespace-nowrap text-[1.625rem] sm:text-[2.375rem]">{t("cta")}</span>
+            {/* Two lines where the longer languages do not fit in one; a wide screen gives the button the room. */}
+            <span className="bill-cta min-w-0 text-balance text-start text-[1.625rem] sm:text-[2.375rem] lg:whitespace-nowrap">{t("cta")}</span>
           </Link>
           <Link
             href="/commands"

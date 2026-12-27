@@ -4,6 +4,7 @@
  * Marketing home page for the Bypass Discord Music Bot
  */
 
+import { JsonLd } from "@/components/JsonLd";
 import CommandIndex from "@/components/landing/CommandIndex";
 import Comparison from "@/components/landing/Comparison";
 import FAQ from "@/components/landing/FAQ";
@@ -42,55 +43,57 @@ async function structuredData(locale: Locale) {
   const url = (path: string) => `${SITE_URL}${localizedPath(locale, path)}`;
   const home = locale === "en" ? `${SITE_URL}/` : url("/");
   const description = meta("description");
-  return [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: SITE_NAME,
-      url: home,
-      description,
-      inLanguage: locale,
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: SITE_NAME,
-      alternateName: `${SITE_NAME} — ${meta("tagline")}`,
-      url: home,
-      description,
-      applicationCategory: "MultimediaApplication",
-      applicationSubCategory: t("home.structuredData.subCategory"),
-      operatingSystem: "Discord",
-      installUrl: url("/invite"),
-      softwareHelp: url("/commands"),
-      featureList: FEATURE_LIST.map((key) => t(`home.structuredData.features.${key}`, { count: LANGUAGE_COUNT })),
-      offers: [
-        {
-          "@type": "Offer",
-          name: t("pricing.tiers.free.name"),
-          price: "0",
-          priceCurrency: "USD",
-        },
-        {
-          "@type": "Offer",
-          name: "Founder",
-          price: FOUNDER_PRICE_USD.toFixed(2),
-          priceCurrency: "USD",
-          url: `${home}#pricing`,
-        },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      inLanguage: locale,
-      mainEntity: FAQ_IDS.map((id) => ({
-        "@type": "Question",
-        name: t(`client.faq.items.${id}.question`),
-        acceptedAnswer: { "@type": "Answer", text: t(`client.faq.items.${id}.answer`) },
-      })),
-    },
-  ];
+  // One object with its @context at the top: a browser helper that reads a page's JSON-LD (Safari 26.4, Sentry
+  // BYPASS-WEB-2) breaks on a list of them.
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: home,
+        description,
+        inLanguage: locale,
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: SITE_NAME,
+        alternateName: `${SITE_NAME} — ${meta("tagline")}`,
+        url: home,
+        description,
+        applicationCategory: "MultimediaApplication",
+        applicationSubCategory: t("home.structuredData.subCategory"),
+        operatingSystem: "Discord",
+        installUrl: url("/invite"),
+        softwareHelp: url("/commands"),
+        featureList: FEATURE_LIST.map((key) => t(`home.structuredData.features.${key}`, { count: LANGUAGE_COUNT })),
+        offers: [
+          {
+            "@type": "Offer",
+            name: t("pricing.tiers.free.name"),
+            price: "0",
+            priceCurrency: "USD",
+          },
+          {
+            "@type": "Offer",
+            name: "Founder",
+            price: FOUNDER_PRICE_USD.toFixed(2),
+            priceCurrency: "USD",
+            url: `${home}#pricing`,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        inLanguage: locale,
+        mainEntity: FAQ_IDS.map((id) => ({
+          "@type": "Question",
+          name: t(`client.faq.items.${id}.question`),
+          acceptedAnswer: { "@type": "Answer", text: t(`client.faq.items.${id}.answer`) },
+        })),
+      },
+    ],
+  };
 }
 
 export default async function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -104,13 +107,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
   ]);
   return (
     <>
-      <script
-        type="application/ld+json"
-        // JSON is escaped so a "<" in copy can never close the script tag.
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <JsonLd data={jsonLd} />
       <Hero />
       <Stages stats={stats} />
       {/*

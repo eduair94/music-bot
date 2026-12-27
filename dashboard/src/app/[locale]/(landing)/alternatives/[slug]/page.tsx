@@ -12,6 +12,7 @@ import {
   localizeAlternatives,
   type Alternative,
 } from "@/data/alternatives";
+import { JsonLd } from "@/components/JsonLd";
 import type { Source } from "@/data/comparison";
 import { asTranslate } from "@/data/translate";
 import { Link } from "@/i18n/navigation";
@@ -128,11 +129,7 @@ export default async function AlternativePage({ params }: PageProps) {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        // JSON is escaped so a "<" in copy can never close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={breadcrumbs} />
 
       <section className="page-intro" aria-labelledby="alt-title">
         <div className="shell-wide">

@@ -790,6 +790,13 @@ body:has(.fest) {
   letter-spacing: 0;
 }
 
+/* The narrowest phones: a long word in a title ("бесплатный") breaks instead of widening the page. */
+@media (max-width: 359px) {
+  .site :is(h1, h2, h3, .gate-sign .bill) {
+    overflow-wrap: anywhere;
+  }
+}
+
 /*
  * Screen-print wear: large bill lettering and the signs' pictograms are inked,
  * not drawn, so a few voids and a faint mottle show (scripts/make-ink-grit.py

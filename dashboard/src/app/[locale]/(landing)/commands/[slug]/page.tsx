@@ -4,6 +4,7 @@
  * against the bot's source.
  */
 
+import { JsonLd } from "@/components/JsonLd";
 import CommandText from "@/components/landing/CommandText";
 import DocText from "@/components/landing/DocText";
 import {
@@ -243,11 +244,7 @@ export default async function CommandPage({ params }: PageProps) {
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        // JSON is escaped so a "<" in copy can never close the script tag.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }}
-      />
+      <JsonLd data={breadcrumbs} />
 
       <section className="page-intro" aria-labelledby="command-title">
         <div className="shell-wide">

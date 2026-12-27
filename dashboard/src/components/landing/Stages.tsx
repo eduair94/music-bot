@@ -35,7 +35,10 @@ function LiveStrip({ stats }: { stats: PublicStats }) {
   const t = useTranslations("landing.hero.live");
   const tv = useTranslations("landing.hero.voice");
   const format = useFormatter();
-  const num = (chunks: React.ReactNode) => <span className="clock block text-[2.75rem] leading-none text-stock sm:text-[3.25rem]">{chunks}</span>;
+  const num = (chunks: React.ReactNode) => (
+    // Sized to the phone: half its width holds "103,7 тыс."
+    <span className="clock block text-[clamp(1.75rem,9vw,2.75rem)] leading-none text-stock sm:text-[3.25rem]">{chunks}</span>
+  );
   const figureOf = (n: number) => ({ count: n, value: compactNumber(format, n), num });
   const voice = voicePromo(stats);
   const allDown = stats.online === 0;
