@@ -3,6 +3,8 @@ import { DiscordPlayerService, hasSongOn, PlaylistEntry, QueueMetadata, youTubeV
 import { radioSeedId, refillAiRadio } from "./radio";
 import { isLiveStream, isPodcastTrack } from "./sourceQueries";
 
+export { isAutoplayTrack } from "../utils/queueOrder";
+
 /**
  * Autoplay: when the queue is about to run out, queue a related song.
  *
@@ -125,10 +127,6 @@ export async function findRelatedTracks(queue: GuildQueue, seed: Track, count: n
   return freshEntries(queue, seed, listing.entries, seen)
     .slice(0, count)
     .map((entry) => trackFor(queue, seed, entry));
-}
-
-export function isAutoplayTrack(track: Track | null | undefined): boolean {
-  return Boolean((track?.metadata as { autoplay?: boolean } | null)?.autoplay);
 }
 
 /**

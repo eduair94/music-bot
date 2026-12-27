@@ -19,9 +19,10 @@ import { BotLocale, i18n, runWithLocale } from "../utils/i18n";
 import { voteDenial } from "../utils/permissions";
 import { findSongFor, playErrorMessage, PlayRejection, playRejectionMessage } from "../utils/playFlow";
 import { listenersIn } from "../utils/queue";
+import { isAutoplayTrack } from "../utils/queueOrder";
 import { serverRuleMessage } from "../utils/serverRules";
 import { ensureAutoplayNext, findRelatedTracks } from "./autoplay";
-import { DiscordPlayerService, hasSongOn, isGuessGameQueue, isResumedStart } from "./discordPlayer";
+import { DiscordPlayerService, hasSongOn, isGuessGameQueue, isResumedStart, QueueMetadata } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
 import { withTimeout } from "./growth/logic";
 import { GuildSettingsService } from "./guildSettings";
@@ -314,11 +315,25 @@ function arm(round: Round, ms: number): void {
   round.timer.unref?.();
 }
 
+/** While a vote is open, a song someone asks for neither removes autoplay's candidate nor ends the song (utils/playFlow `enqueue`). */
+function setVoting(queue: GuildQueue, voting: boolean): void {
+  const metadata = queue.metadata as QueueMetadata | null | undefined;
+  if (metadata) metadata.voting = voting;
+}
+
+/** The room chose this song: no longer one autoplay picked by itself, which would make way for the next /play. */
+function markVoted(track: Track | null | undefined): void {
+  if (track && isAutoplayTrack(track)) track.setMetadata({ partyVote: true });
+}
+
 function forget(round: Round): void {
   round.over = true;
   if (round.timer) clearTimeout(round.timer);
   round.timer = null;
-  if (rounds.get(round.guildId) === round) rounds.delete(round.guildId);
+  if (rounds.get(round.guildId) === round) {
+    rounds.delete(round.guildId);
+    setVoting(round.queue, false);
+  }
   byId.delete(round.id);
 }
 
@@ -384,6 +399,7 @@ async function startRound(
   }
   rounds.set(round.guildId, round);
   byId.set(round.id, round);
+  setVoting(queue, true);
   arm(round, round.closesAt - Date.now());
   // Should the bot die before the round closes, the card still goes (services/expiringPosts).
   void scheduleDelete(round.message, round.hardDeadline - Date.now() + RESULT_TTL_MS);
@@ -453,6 +469,7 @@ async function finish(round: Round, how: "closed" | "songChanged" | "queueEnded"
   if (winner !== null) {
     const track = round.candidates[winner].track;
     if (playingNow(track)) {
+      markVoted(queue.currentTrack);
       outcome = { kind: "now", winner };
     } else {
       const at = queuedAt(track);
@@ -462,6 +479,7 @@ async function finish(round: Round, how: "closed" | "songChanged" | "queueEnded"
         if (round.candidates[winner].source === "related") track.setMetadata({ partyVote: true });
         queue.insertTrack(track, 0);
       }
+      markVoted(queue.tracks.toArray()[0]);
       outcome = { kind: "next", winner };
       if (how === "queueEnded" && !hasSongOn(queue)) await startWinner(queue);
     }

@@ -38,7 +38,7 @@ import { dispatchPlay } from "../../services/fleet/dispatcher";
 import { takeRefusal, takeRefusalQuery, takeWait, takeWaitReason } from "../../services/telemetry/events";
 import { memberJoinedVoice, voiceAccessChanged } from "../../services/voiceJoin";
 import { dispatchAfterWait, JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
-import { gate } from "../../utils/permissions";
+import { canUse, gate } from "../../utils/permissions";
 import { hasPremiumFeature, premiumFeaturesOf } from "../../utils/premiumCheck";
 
 const FILE = { name: "Demo.MP3", url: "https://cdn.discordapp.com/attachments/1/2/Demo.MP3", size: 3 * 1024 * 1024 };
@@ -986,5 +986,86 @@ describe("queue room and the Founder perks", () => {
     await playCommand.execute(interaction);
 
     expect(JSON.stringify(replyOf(interaction).components[0].toJSON())).toContain("Added 5 songs; the rest didn't fit: the queue is full (50 songs).");
+  });
+});
+
+describe("a song asked for while autoplay plays one nobody asked for", () => {
+  /** What the player answers for one song placed next, behind the song playing. */
+  function placedNext(over: { playing?: unknown; repeatMode?: number; radio?: unknown; voting?: boolean; next?: string; behind?: unknown[] } = {}) {
+    const answer: any = started();
+    answer.position = 1;
+    const waiting = [{ id: over.next ?? "t" }, ...(over.behind ?? [])];
+    answer.queue = {
+      deleted: false,
+      currentTrack: { id: "auto", metadata: over.playing ?? { autoplay: true } },
+      repeatMode: over.repeatMode ?? QueueRepeatMode.OFF,
+      size: 1,
+      tracks: { size: waiting.length, at: (i: number) => waiting[i], filter: (keep: (t: unknown) => boolean) => waiting.filter(keep) },
+      metadata: { audioBitrate: 128, radio: over.radio, voting: over.voting },
+      node: { isPaused: () => false, skip: vi.fn() },
+      setRepeatMode: vi.fn()
+    };
+    play.mockResolvedValue(answer as never);
+    return answer.queue;
+  }
+  const ask = async (command = playCommand as any, options: Record<string, unknown> = { song: "bohemian rhapsody" }) => {
+    const interaction = slash(options);
+    await command.execute(interaction);
+    return JSON.stringify(replyOf(interaction).components?.[0]?.toJSON?.() ?? replyOf(interaction).embeds?.[0]?.toJSON?.());
+  };
+
+  it("starts at once, and the reply says it is playing", async () => {
+    const queue = placedNext();
+    const reply = await ask();
+    expect(queue.node.skip).toHaveBeenCalledTimes(1);
+    expect(reply).toContain("Now playing");
+  });
+
+  it("does so for an uploaded file too", async () => {
+    const queue = placedNext();
+    const reply = await ask(playFile, { file: FILE });
+    expect(queue.node.skip).toHaveBeenCalledTimes(1);
+    expect(reply).not.toContain("Position");
+  });
+
+  it.each([
+    ["the song playing was asked for by a member", { playing: { priority: true } }],
+    ["a member put the song on repeat", { repeatMode: QueueRepeatMode.TRACK }],
+    ["the queue loops", { repeatMode: QueueRepeatMode.QUEUE }],
+    ["a station chosen with /radio plays", { radio: { kind: "station" } }],
+    ["an AI radio plays", { playing: { autoplay: true, aiRadio: true } }],
+    ["another song is next", { next: "other" }],
+    ["a song someone else asked for waits behind it", { behind: [{ id: "s", metadata: null }] }],
+    ["the listeners are voting the next song", { voting: true }]
+  ])("waits its turn when %s", async (_why, over) => {
+    const queue = placedNext(over);
+    const reply = await ask();
+    expect(queue.node.skip).not.toHaveBeenCalled();
+    expect(reply).not.toContain("Now playing");
+  });
+
+  it("waits its turn when the member may not skip", async () => {
+    const queue = placedNext();
+    vi.mocked(canUse).mockImplementation(async (_member: unknown, group: unknown) => ({ ok: group !== "skip" }) as never);
+    try {
+      await ask();
+    } finally {
+      vi.mocked(canUse).mockImplementation(async () => ({ ok: true }) as never);
+    }
+    expect(queue.node.skip).not.toHaveBeenCalled();
+  });
+
+  it("does not cut the next song when the autoplay one ends while the skip rule is read", async () => {
+    const queue = placedNext();
+    vi.mocked(canUse).mockImplementation(async (_member: unknown, group: unknown) => {
+      if (group === "skip") queue.currentTrack = { id: "t", metadata: null };
+      return { ok: true } as never;
+    });
+    try {
+      await ask();
+    } finally {
+      vi.mocked(canUse).mockImplementation(async () => ({ ok: true }) as never);
+    }
+    expect(queue.node.skip).not.toHaveBeenCalled();
   });
 });

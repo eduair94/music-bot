@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // as it was before the search: a lookup can take seconds, and the song
 // playing then may have ended.
 
-const settings = vi.hoisted(() => ({ maxSongDuration: 0 }));
+const settings = vi.hoisted(() => ({ maxSongDuration: 0, preventDuplicates: false }));
 vi.mock("../../services/guildSettings", () => ({
   GuildSettingsService: { getInstance: () => ({ getSettings: async () => settings, isVoiceChannelAllowed: async () => true }) }
 }));
@@ -37,22 +37,28 @@ const song = (title: string, by = "founder", seconds = 200): Song => {
 /** A guild queue that records where songs go; `playing` is whether a song is on. */
 function fakeQueue(waiting: Song[], playing = true) {
   const tracks = [...waiting];
-  const state = { playing };
+  const state = { playing, loading: false };
+  const now = song("now", "other");
   return {
     state,
     deleted: false,
     metadata: { audioBitrate: 999 },
     get currentTrack() {
-      return state.playing ? song("now", "other") : null;
+      return state.playing ? now : null;
     },
     node: { isPlaying: () => state.playing },
+    // Between two songs the queue names the next one while its stream loads, and nothing plays yet.
+    isPlaying: () => state.playing && !state.loading,
     tracks: {
       toArray: () => tracks,
+      some: (test: (t: Song) => boolean) => tracks.some(test),
       get size() {
         return tracks.length;
       }
     },
     titles: () => tracks.map((t) => t.title),
+    repeatMode: 0,
+    removeTrack: vi.fn((track: Song) => void tracks.splice(tracks.indexOf(track), 1)),
     insertTrack: vi.fn((track: Song, index: number) => void tracks.splice(index, 0, track)),
     addTrack: vi.fn((list: Song | Song[]) => void tracks.push(...(Array.isArray(list) ? list : [list])))
   };
@@ -98,6 +104,7 @@ function usePlayer(queue: ReturnType<typeof fakeQueue> | null, found: ReturnType
 
 beforeEach(() => {
   settings.maxSongDuration = 0;
+  settings.preventDuplicates = false;
   bridge.link.mockResolvedValue(null);
   bridge.podcast.mockResolvedValue(null);
 });
@@ -231,5 +238,116 @@ describe("a Spotify podcast link", () => {
     expect(bridge.link).toHaveBeenCalledWith(feedQuery, expect.any(Number));
     const search = (service.player as { search: ReturnType<typeof vi.fn> }).search;
     expect(search).toHaveBeenCalledWith(feedQuery, expect.objectContaining({ searchEngine: `ext:${PODCAST_EXTRACTOR_ID}` }));
+  });
+});
+
+describe("a song asked for while autoplay's next pick waits", () => {
+  const PICK = "aaaaaaaaaaa";
+  const pick = (metadata: unknown = { autoplay: true }) => {
+    const t = song(PICK, "bot");
+    t.metadata = metadata;
+    return t;
+  };
+  const ask = { requestedBy: { id: "ana" } as never };
+
+  it("is next: the pick goes away, and may be picked again later", async () => {
+    const queue = fakeQueue([pick()]);
+    const seen = new Set([PICK]);
+    Object.assign(queue.metadata, { autoplaySeen: seen });
+    const play = usePlayer(queue, fakeResult([song("s1", "ana")]));
+
+    const result = await service.play(voice, "some song", text, 128, 100, ask);
+
+    expect(queue.titles()).toEqual([]);
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(result!.position).toBe(1);
+    expect(seen.has(PICK)).toBe(false);
+  });
+
+  it("keeps its place behind the songs other members asked for", async () => {
+    const queue = fakeQueue([song("a", "other"), pick()]);
+    usePlayer(queue, fakeResult([song("s1", "ana")]));
+
+    const result = await service.play(voice, "some song", text, 128, 100, ask);
+
+    expect(queue.titles()).toEqual(["a"]);
+    expect(result!.position).toBe(2);
+  });
+
+  it("goes ahead of an AI radio's batch, which stays", async () => {
+    const queue = fakeQueue([pick({ autoplay: true, aiRadio: true })]);
+    const play = usePlayer(queue, fakeResult([song("s1", "ana")]));
+
+    const result = await service.play(voice, "some song", text, 128, 100, ask);
+
+    expect(play).not.toHaveBeenCalled();
+    expect(queue.titles()).toEqual(["s1", PICK]);
+    expect(result!.position).toBe(1);
+  });
+
+  it("leaves a looped queue whole: its songs are what the members chose to hear again", async () => {
+    const queue = fakeQueue([pick()]);
+    queue.repeatMode = 2; // QueueRepeatMode.QUEUE
+    usePlayer(queue, fakeResult([song("s1", "ana")]));
+
+    await service.play(voice, "some song", text, 128, 100, ask);
+
+    expect(queue.removeTrack).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["on repeat", { repeatMode: 1 }], // QueueRepeatMode.TRACK
+    ["being voted on", { metadata: { audioBitrate: 999, voting: true } }]
+  ])("leaves the pick of a queue %s, behind the song asked for", async (_why, over) => {
+    const queue = Object.assign(fakeQueue([pick()]), over);
+    usePlayer(queue as never, fakeResult([song("s1", "ana")]));
+
+    await service.play(voice, "some song", text, 128, 100, ask);
+
+    expect(queue.titles()).toEqual(["s1", PICK]);
+  });
+
+  it("is a duplicate of a pick that stays because the queue loops", async () => {
+    settings.preventDuplicates = true;
+    const queue = fakeQueue([pick()]);
+    queue.repeatMode = 2; // QueueRepeatMode.QUEUE
+    usePlayer(queue, fakeResult([song(PICK, "ana")]));
+
+    await expect(service.play(voice, "some song", text, 128, 100, ask)).rejects.toMatchObject({ code: "duplicate" });
+    expect(queue.titles()).toEqual([PICK]);
+  });
+
+  it("is no duplicate of that pick", async () => {
+    settings.preventDuplicates = true;
+    const queue = fakeQueue([pick()]);
+    usePlayer(queue, fakeResult([song(PICK, "ana")]));
+
+    await expect(service.play(voice, "some song", text, 128, 100, ask)).resolves.toMatchObject({ position: 1 });
+  });
+});
+
+describe("a song asked for while the one before it still loads", () => {
+  it("waits behind it: the player would start both at once, and the last to load cuts the other off", async () => {
+    const queue = fakeQueue([]);
+    queue.state.loading = true;
+    const play = usePlayer(queue, fakeResult([song("s1", "ana")]));
+
+    const result = await service.play(voice, "some song", text, 128, 100, { requestedBy: { id: "ana" } as never });
+
+    expect(play).not.toHaveBeenCalled();
+    expect(queue.titles()).toEqual(["s1"]);
+    expect(result!.position).toBe(1);
+  });
+
+  it.each([{}, { next: true }])("starts after a move to another channel, where the queue still names the song it left (%o)", async (options) => {
+    const queue = fakeQueue([]);
+    queue.state.loading = true; // nothing plays...
+    Object.assign(queue.metadata, { currentTrack: queue.currentTrack }); // ...and its song had started already
+    const play = usePlayer(queue, fakeResult([song("s1", "ana")]));
+
+    const result = await service.play(voice, "some song", text, 128, 100, { requestedBy: { id: "ana" } as never, ...options });
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(result!.position).toBe(0);
   });
 });

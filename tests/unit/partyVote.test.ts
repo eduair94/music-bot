@@ -33,6 +33,7 @@ import {
   voteFromInteraction,
   voteBar
 } from "../../services/partyVote";
+import { autoplayMakesWay, isAutoplayPick } from "../../utils/queueOrder";
 import { CLOSE_BEFORE_END_MS } from "../../services/partyVoteLogic";
 import { PlayerPanelService } from "../../services/playerPanel";
 import { getComponentHandler } from "../../structs/componentRouter";
@@ -467,6 +468,23 @@ describe("closing", () => {
     expect(textOf(result)).toContain("plays next");
     expect(buttonsOf(result)).toEqual([]);
     expect(scheduleDelete).toHaveBeenLastCalledWith(interaction.card, 3 * 60_000);
+  });
+
+  it("keeps the ballot whole while it is open, and a winner autoplay had picked is the room's song from then on", async () => {
+    const pick = song("Autoplay's pick", 200_000, { metadata: { autoplay: true } });
+    const queue = fakeQueue({ queued: [pick, song("Next B")] });
+    const { round } = await open(queue);
+    expect(autoplayMakesWay(queue)).toBe(false);
+    await press(round, 0);
+
+    const wait = closeIn(queue);
+    queue.position += wait;
+    await vi.advanceTimersByTimeAsync(wait);
+
+    expect(autoplayMakesWay(queue)).toBe(true);
+    expect(queue.list[0]).toBe(pick);
+    expect(isAutoplayPick(pick)).toBe(false);
+    expect(pick.metadata).toEqual({ partyVote: true });
   });
 
   it("breaks a tie by queue order", async () => {

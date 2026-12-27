@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  addAsked,
   clearPlacement,
   isPriorityTrack,
   markPlacement,
@@ -97,13 +98,13 @@ describe("planFollowing", () => {
   const mine = (n: number) => Array.from({ length: n }, () => ({ metadata: { priority: true }, requestedBy: { id: "f" } }));
 
   it("keeps a play-next collection together and plain ones plain", () => {
-    expect(planFollowing([], 40, { playNext: true }, "f")).toEqual({ marked: 40, placement: { playNext: true } });
-    expect(planFollowing([], 40, {}, "f")).toEqual({ marked: 0, placement: {} });
+    expect(planFollowing([], 40, { playNext: true }, "f")).toEqual({ index: 0, marked: 40, placement: { playNext: true } });
+    expect(planFollowing([], 40, {}, "f")).toEqual({ index: null, marked: 0, placement: {} });
   });
 
   it("gives a Founder's collection priority up to the songs left of their 10", () => {
-    expect(planFollowing(mine(1), 40, { priority: true }, "f")).toEqual({ marked: 9, placement: { priority: true } });
-    expect(planFollowing(mine(10), 40, { priority: true }, "f")).toEqual({ marked: 0, placement: {} });
+    expect(planFollowing(mine(1), 40, { priority: true }, "f")).toEqual({ index: 1, marked: 9, placement: { priority: true } });
+    expect(planFollowing(mine(10), 40, { priority: true }, "f")).toEqual({ index: null, marked: 0, placement: {} });
   });
 });
 
@@ -132,5 +133,40 @@ describe("track marks", () => {
     clearPlacement(t);
     expect(t.metadata).toEqual({ autoplay: true });
     expect(isPriorityTrack(t)).toBe(false);
+  });
+});
+
+describe("songs the bot chose by itself", () => {
+  /** "-" asked for by a person, "A" autoplay's pick, "R" a song of an AI radio's batch. */
+  const bots = (spec: string) => [...spec].map((c) => ({ metadata: c === "A" ? { autoplay: true } : c === "R" ? { autoplay: true, aiRadio: true } : null }));
+
+  it("wait behind a song a person asks for, and behind the ones asked for before", () => {
+    expect(planPlacement(bots("RR"), 1, {})).toEqual({ index: 0, marked: 1, placement: {} });
+    expect(planPlacement(bots("--RR"), 2, {})).toEqual({ index: 2, marked: 2, placement: {} });
+  });
+
+  it("leave an add at the end when none wait at the back", () => {
+    expect(planPlacement(bots("--"), 1, {}).index).toBeNull();
+    // Somebody moved the bot's song ahead: it stays there.
+    expect(planPlacement(bots("R-"), 1, {}).index).toBeNull();
+  });
+
+  it("wait behind the songs a Founder adds past their 10 priority ones", () => {
+    const mine = Array.from({ length: PRIORITY_SONGS_WAITING }, () => ({ metadata: { priority: true }, requestedBy: { id: "founder" } }));
+    expect(planPlacement([...mine, ...bots("-R")], 1, { priority: true, requesterId: "founder" })).toEqual({ index: 11, marked: 1, placement: {} });
+  });
+
+  it("wait behind the rest of a playlist too", () => {
+    const tracks: { id: string; metadata: unknown }[] = [
+      { id: "asked", metadata: null },
+      { id: "radio", metadata: { autoplay: true, aiRadio: true } }
+    ];
+    const queue = {
+      tracks: { toArray: () => [...tracks] },
+      insertTrack: (track: never, index: number) => tracks.splice(index, 0, track),
+      addTrack: (list: never[]) => tracks.push(...list)
+    };
+    addAsked(queue as never, [{ id: "s2" }, { id: "s3" }] as never);
+    expect(tracks.map((t) => t.id)).toEqual(["asked", "s2", "s3", "radio"]);
   });
 });

@@ -31,6 +31,7 @@ export {
   type RadioSession,
   type StationId
 } from "./radioLogic";
+import { addAsked, isAutoplayPick } from "../utils/queueOrder";
 import type { RadioRequest, RadioSession } from "./radioLogic";
 
 export function radioSession(queue: GuildQueue | null | undefined): RadioSession | undefined {
@@ -111,14 +112,14 @@ export function startRadio(queue: GuildQueue, request: RadioRequest, firstTrack:
     // A server with autoplay on by default may have queued a YouTube-mix song when the
     // first song started; the AI batch replaces it.
     for (const t of queue.tracks.toArray()) {
-      const meta = t.metadata as { autoplay?: boolean; aiRadio?: boolean } | null;
-      if (meta?.autoplay && !meta.aiRadio) queue.removeTrack(t);
+      if (isAutoplayPick(t)) queue.removeTrack(t);
     }
   }
 
   if (request.pending?.length) {
     const tracks = request.pending.map((song) => aiQueueTrack(song, requestedBy)).filter((t): t is Track => t !== null);
-    if (tracks.length) queue.addTrack(tracks);
+    // Right behind the radio's first song, ahead of what an earlier radio left waiting.
+    addAsked(queue, tracks);
   }
 
   if (request.anchorQueries?.length) {

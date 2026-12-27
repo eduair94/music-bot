@@ -49,6 +49,16 @@ describe("queueCollectionRest", () => {
     expect(queue.tracks.toArray()[2].metadata).toMatchObject({ priority: true });
   });
 
+  it.each([
+    ["a Founder's", { priority: true }, { title: "p0", metadata: { priority: true } }, ["p0", "a", "b", "old1"]],
+    ["a play-next", { playNext: true }, { title: "p0", metadata: { priority: true } }, ["a", "b", "p0", "old1"]]
+  ])("keeps the place of %s collection whose first song started already", (_whose, placement, ahead, order) => {
+    const queue = fakeQueue(["old1"]);
+    queue.insertTrack(ahead, 0);
+    queueCollectionRest(firstOf(queue, null, placement), [song("a"), song("b")], user);
+    expect(queue.titles()).toEqual(order);
+  });
+
   it("lets only 10 of a Founder's songs wait ahead: the collection's first ones, the rest go in at the end", () => {
     const founder = { id: "f1", username: "f" } as any;
     const queue = fakeQueue(["first", "old1"]);

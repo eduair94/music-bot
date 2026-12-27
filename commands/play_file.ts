@@ -102,10 +102,10 @@ export default {
       getPlaybackSettings(interaction.user.id, guildId)
     ]);
     const loadTime = Date.now() - startTime;
-    const { track, queue } = result;
+    const { track } = result;
 
     const embedColor = parseInt(settings.embedColor.replace("#", ""), 16);
-    const isFirstTrack = queue.size === 0;
+    const isFirstTrack = result.position === 0;
 
     // Format file size
     const fileSizeMB = (attachment.size / 1024 / 1024).toFixed(2);
@@ -125,7 +125,7 @@ export default {
       .setFooter({ text: `${quality.qualityBadge} • ${identity.displayName} • ${i18n.__mf("common.requestedBy", { user: interaction.user.username })}` });
 
     if (!isFirstTrack) {
-      embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${queue.size}`, inline: true });
+      embed.addFields({ name: i18n.__("common.field.positionInQueue"), value: `#${result.position}`, inline: true });
     }
 
     // Add load time

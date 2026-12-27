@@ -25,7 +25,7 @@ import {
   unknownLengthMessage
 } from "../utils/playFlow";
 import { hasPremiumFeature } from "../utils/premiumCheck";
-import { markPlacement, planFollowing } from "../utils/queueOrder";
+import { addAsked, markPlacement, planFollowing } from "../utils/queueOrder";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
 import { musicServiceOf } from "./musicServices";
@@ -116,7 +116,7 @@ export function toQueueTrack(track: BusCollectionTrack, requestedBy: User): Trac
  * the play pipeline): right behind it while it waits in the queue (queued
  * next, or ahead as a Founder's priority song), else at the end, with the
  * same place in the line; a Founder's priority stops at 10 songs waiting
- * (utils/queueOrder planFollowing) and the rest go in at the end. At most the
+ * (utils/queueOrder planFollowing) and the rest go in behind the songs people asked for. At most the
  * room left under the member's queue limit. Used by the primary and by a fleet instance the collection was
  * handed to.
  */
@@ -134,14 +134,14 @@ export function queueCollectionRest(
   const leftOut = Math.max(0, tracks.length - room);
   if (rest.length === 0) return { queued: 0, leftOut };
   const waiting = queue.tracks.toArray();
-  const { marked, placement } = planFollowing(waiting, rest.length, first.placement, requestedBy.id);
+  const { index, marked, placement } = planFollowing(waiting, rest.length, first.placement, requestedBy.id);
   const ahead = rest.slice(0, marked);
   const behind = rest.slice(marked);
   markPlacement(ahead, placement);
   const at = waiting.indexOf(first.track);
-  if (at >= 0) ahead.forEach((track, i) => queue.insertTrack(track, at + 1 + i));
-  else if (ahead.length > 0) queue.addTrack(ahead);
-  if (behind.length > 0) queue.addTrack(behind);
+  const from = at >= 0 ? at + 1 : index ?? waiting.length;
+  ahead.forEach((track, i) => queue.insertTrack(track, from + i));
+  addAsked(queue, behind);
   return { queued: rest.length, leftOut };
 }
 
@@ -304,5 +304,5 @@ export async function loadCollection(
       .editReply({ content: lines.join("\n"), components: [], allowedMentions: { parse: [] } })
       .catch((error) => console.error("[collections] Could not confirm load:", (error as Error)?.message ?? error));
   }
-  return { tracks, behind: wasActive };
+  return { tracks, behind: wasActive && result.position > 0 };
 }

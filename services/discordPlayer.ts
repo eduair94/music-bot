@@ -13,7 +13,7 @@ import { isHttpUrl } from "../utils/format";
 import { linkedStats, stay247Of } from "../utils/instance";
 import { listenersIn } from "../utils/queue";
 import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
-import { clearPlacement, markPlacement, planPlacement } from "../utils/queueOrder";
+import { addAsked, autoplayMakesWay, clearPlacement, isAutoplayPick, markPlacement, planPlacement } from "../utils/queueOrder";
 import { applyAudioProfile } from "./audioEncoder";
 import { GuildSettingsService } from "./guildSettings";
 import { onFirstPlay } from "./growth/acquisition";
@@ -168,6 +168,8 @@ export interface QueueMetadata {
    * ends: the next song comes from Spotify.
    */
   follow?: { userId: string };
+  /** The listeners are voting the next song (services/partyVote): autoplay's pick may be on the ballot. */
+  voting?: boolean;
 }
 
 /** See DiscordPlayerService.onTrackEvent. */
@@ -1751,7 +1753,9 @@ export class DiscordPlayerService {
     const queue = rules.duplicatesIn;
     if (queue) {
       const url = allowed[0].url;
-      const already = queue.currentTrack?.url === url || queue.tracks.some((t) => t.url === url);
+      // Autoplay's waiting pick makes way for the song asked for, also when it is that very song.
+      const makesWay = autoplayMakesWay(queue);
+      const already = queue.currentTrack?.url === url || queue.tracks.some((t) => t.url === url && !(makesWay && isAutoplayPick(t)));
       if (already) throw new PlayError("duplicate", { title: allowed[0].title });
     }
     return allowed;
@@ -1839,15 +1843,22 @@ export class DiscordPlayerService {
      */
     const place = (tracks: Track[]): Placed => {
       const running = this.runningQueue(guildId);
+      if (running) this.dropAutoplayPicks(running);
       const waiting = running?.tracks.toArray() ?? [];
       const plan = planPlacement(waiting, tracks.length, { next: options.next, priority: options.priority, requesterId: requestedBy?.id });
       markPlacement(tracks.slice(0, plan.marked), plan.placement);
       if (!running) return { queue: null, position: 0 };
-      if (plan.index === null) return { queue: null, position: waiting.length + 1 };
+      if (plan.index === null) {
+        const position = waiting.length + 1;
+        if (running.isPlaying()) return { queue: null, position };
+        // Its next song is still loading. player.play would take the queue for a stopped one
+        // and start ours at the same time: the one that loads last cuts the other off.
+        running.addTrack(tracks);
+        return { queue: running, position };
+      }
       const index = plan.index;
       tracks.slice(0, plan.marked).forEach((track, i) => running.insertTrack(track, index + i));
-      const rest = tracks.slice(plan.marked);
-      if (rest.length > 0) running.addTrack(rest);
+      addAsked(running, tracks.slice(plan.marked));
       return { queue: running, position: index + 1 };
     };
 
@@ -1936,10 +1947,32 @@ export class DiscordPlayerService {
     };
   }
 
-  /** The guild's queue while a song is on (playing or paused), else null. */
+  /**
+   * Autoplay looks its next song up as soon as one starts, for when nobody
+   * asks for anything. Somebody did: that pick would play before their song,
+   * and it goes with the music from before it. Autoplay finds a new one when
+   * the songs asked for run out.
+   */
+  private dropAutoplayPicks(queue: GuildQueue): void {
+    if (!autoplayMakesWay(queue)) return;
+    const seen = (queue.metadata as QueueMetadata | undefined)?.autoplaySeen;
+    for (const track of queue.tracks.toArray().filter(isAutoplayPick)) {
+      queue.removeTrack(track);
+      const id = youTubeVideoId(track.url);
+      if (id) seen?.delete(id); // not heard: it may be picked again
+    }
+  }
+
+  /**
+   * The guild's queue while a song is on (playing or paused) or the next one
+   * loads, else null. A bot moved to another channel leaves its song behind,
+   * and the queue still names it though nothing is on its way.
+   */
   private runningQueue(guildId: string): GuildQueue | null {
     const queue = this.getQueue(guildId);
-    return queue && !queue.deleted && hasSongOn(queue) ? queue : null;
+    if (!queue || queue.deleted || !hasSongOn(queue)) return null;
+    const lastStarted = (queue.metadata as QueueMetadata | null | undefined)?.currentTrack;
+    return queue.isPlaying() || queue.currentTrack !== lastStarted ? queue : null;
   }
 
   /**

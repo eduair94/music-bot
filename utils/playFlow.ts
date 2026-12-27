@@ -28,7 +28,8 @@ import { canUse, denialMessage, permissionConfigFor } from "./permissions";
 import { noteRefusal, noteWait } from "../services/telemetry/events";
 import { replaceVoiceWait, waitForVoiceJoin } from "../services/voiceJoin";
 import { MAX_QUEUE_SIZE_SETTING, queueCapFor } from "../shared/queueLimits";
-import { isPriorityTrack, QueuePlacement } from "./queueOrder";
+import { cutOffSong } from "./cutOff";
+import { autoplayMakesWay, isAutoplayPick, isAutoplayTrack, isPriorityTrack, QueuePlacement } from "./queueOrder";
 
 const V2 = MessageFlags.IsComponentsV2;
 
@@ -680,6 +681,7 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     song: request.song
   });
   if (!result) throw new PlayRejection("noResults");
+  if (!next && (await takeOverFromAutoplay(member, result))) result.position = 0;
 
   // The badge names what the encoder will send in this channel, not the tier's ceiling.
   const sendKbps = targetKbps(Math.max(quality.bitrate, (result.queue?.metadata as QueueMetadata | undefined)?.audioBitrate ?? 0), voiceChannel.bitrate);
@@ -689,6 +691,31 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     queueCap: limit.cap,
     placement: { priority, playNext: Boolean(next) }
   };
+}
+
+/**
+ * Autoplay is playing a song nobody asked for, and now somebody asked for
+ * one: theirs starts at once instead of waiting for it to end. (Of 239 songs
+ * asked for over an autoplay song, 125 had it skipped within 30 seconds;
+ * 2026-12-27.) Only for a member who may skip, and only when nobody else's
+ * song is waiting. A station or AI radio keeps its song, since a member
+ * started it. Whether the song was cut off.
+ */
+async function takeOverFromAutoplay(member: GuildMember, { queue, track, position, added }: PlayResult): Promise<boolean> {
+  const playing = queue.currentTrack;
+  const canTakeOver = () =>
+    !queue.deleted &&
+    queue.currentTrack === playing &&
+    isAutoplayPick(playing) &&
+    autoplayMakesWay(queue) &&
+    !(queue.metadata as QueueMetadata | undefined)?.radio &&
+    queue.tracks.at(0)?.id === track.id &&
+    queue.tracks.filter((waiting) => !isAutoplayTrack(waiting)).length <= added;
+  if (position !== 1 || !canTakeOver()) return false;
+  // The rule is read from the settings: the song may have ended by itself meanwhile.
+  if (!(await canUse(member, "skip")).ok || !canTakeOver()) return false;
+  cutOffSong(queue);
+  return true;
 }
 
 /**

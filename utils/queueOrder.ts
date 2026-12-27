@@ -11,6 +11,8 @@
  *   wait ahead at once: a long playlist puts its first songs ahead and the
  *   rest in at the end like anyone's, so one Founder can't hold the line.
  * - Anything else is appended.
+ * - Songs the bot chose by itself (autoplay's next pick, an AI radio's batch)
+ *   wait behind every song a person asked for, however that song was added.
  *
  * A song's place is kept on its track's metadata (beside `autoplay` and
  * `aiRadio`). Every add builds its own Track objects (the player's query
@@ -30,6 +32,7 @@ export interface QueuePlacement {
   playNext?: boolean;
 }
 
+import { type GuildQueue, QueueRepeatMode, type Track } from "discord-player";
 import { PRIORITY_SONGS_WAITING } from "../shared/queueLimits";
 
 export { PRIORITY_SONGS_WAITING };
@@ -69,6 +72,50 @@ export interface PlacementPlan {
 
 const APPEND: PlacementPlan = { index: null, marked: 0, placement: {} };
 
+/** A song the bot chose by itself: autoplay's (or a station's) next pick, or one of an AI radio's batch. */
+export function isAutoplayTrack(track: { metadata?: unknown } | null | undefined): boolean {
+  return Boolean(track && metadataOf(track).autoplay);
+}
+
+/**
+ * Autoplay's own pick: found in seconds, any time. An AI radio's batch is
+ * not one: a member started that radio, and asking for it again costs a use.
+ */
+export function isAutoplayPick(track: { metadata?: unknown } | null | undefined): boolean {
+  return Boolean(track && isAutoplayTrack(track) && !metadataOf(track).aiRadio);
+}
+
+/**
+ * Whether autoplay's own songs give way to one a member asks for. Not on
+ * repeat, which is what the members chose to hear again, and not while they
+ * vote the next song (services/partyVote): a pick may be on the ballot.
+ */
+export function autoplayMakesWay(queue: GuildQueue): boolean {
+  return queue.repeatMode === QueueRepeatMode.OFF && !metadataOf(queue).voting;
+}
+
+/** Where the songs people asked for end: the start of the run of bot-chosen songs at the back (the length when there is none). Pure. */
+export function endOfAskedSongs(waiting: ReadonlyArray<WaitingSong>): number {
+  let end = waiting.length;
+  while (end > 0 && isAutoplayTrack(waiting[end - 1])) end--;
+  return end;
+}
+
+/** Add songs behind every song people asked for, ahead of the bot's own. */
+export function addAsked(queue: GuildQueue, tracks: Track[]): void {
+  if (tracks.length === 0) return;
+  const waiting = queue.tracks.toArray();
+  const end = endOfAskedSongs(waiting);
+  if (end === waiting.length) queue.addTrack(tracks);
+  else tracks.forEach((track, i) => queue.insertTrack(track, end + i));
+}
+
+/** A plain add: appended, or in front of the bot's own songs at the back. */
+function planPlain(waiting: ReadonlyArray<WaitingSong>, count: number): PlacementPlan {
+  const end = endOfAskedSongs(waiting);
+  return end === waiting.length ? APPEND : { index: end, marked: count, placement: {} };
+}
+
 export function planPlacement(
   waiting: ReadonlyArray<WaitingSong>,
   count: number,
@@ -76,17 +123,18 @@ export function planPlacement(
 ): PlacementPlan {
   // Play next is everyone's and goes first anyway: no priority mark, so it does not count toward the 10.
   if (options.next) return { index: 0, marked: count, placement: { playNext: true } };
-  if (!options.priority) return APPEND;
+  if (!options.priority) return planPlain(waiting, count);
   const ahead = waiting.filter((song) => placementOf(song).priority && song.requestedBy?.id === options.requesterId).length;
   const marked = Math.min(count, Math.max(0, PRIORITY_SONGS_WAITING - ahead));
-  if (marked === 0) return APPEND;
+  if (marked === 0) return planPlain(waiting, count);
   return { index: priorityInsertIndex(waiting.map((song) => placementOf(song))), marked, placement: { priority: true } };
 }
 
 /**
  * How the songs that follow a first one added with `requested` (a
  * collection's rest) are placed: the first `marked` of them take the same
- * mark and go right behind it, the rest are appended as plain adds. Play
+ * mark and go right behind it (at `index` once it has started), the rest are
+ * appended as plain adds. Play
  * next keeps the whole collection together; priority stops at the member's
  * PRIORITY_SONGS_WAITING (the first song, already waiting, counts). Pure.
  */
@@ -95,9 +143,10 @@ export function planFollowing(
   count: number,
   requested: QueuePlacement,
   requesterId: string | null | undefined
-): Pick<PlacementPlan, "marked" | "placement"> {
-  const { marked, placement } = planPlacement(waiting, count, { next: requested.playNext, priority: requested.priority, requesterId });
-  return { marked, placement };
+): PlacementPlan {
+  const plan = planPlacement(waiting, count, { next: requested.playNext, priority: requested.priority, requesterId });
+  // Plain songs do not follow the first one: they go behind what others asked for (addAsked).
+  return plan.placement.playNext || plan.placement.priority ? plan : APPEND;
 }
 
 function metadataOf(track: { metadata?: unknown }): Record<string, unknown> {
