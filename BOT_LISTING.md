@@ -170,6 +170,15 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | DEL, radarcord API, discordforge, SaaSHub, botlist.me API, justdiscord, thediscordlist | 200, 200, 200, 200, 200, 404, 404 | — | No new lists (0 joins from lists in 6 weeks) |
 
 
+### Check of 2026-12-27
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| Discord App Directory | 121 servers (114 on 12-26), 4.0.0 text | - | - |
+| DEL, SaaSHub, botlist.me API, discord.place API, discordforge, radarcord, thediscordlist /bypass | 200 | - | thediscordlist and radarcord: API token (owner) |
+| justdiscord | 404 | - | - |
+| discordbotlist.com | Not opened again | - | Owner: captcha on save, as on 12-22 |
+
 ### Check of 2026-12-26
 
 | Site | Seen | Done | Next |
