@@ -3,7 +3,7 @@ import { ytdlpJson, type YouTubeAccess } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
 import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcastQuery, spotifySearchWords, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
-import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
+import { ChannelType, Client, GuildMember, TextChannel, User, VoiceBasedChannel } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
 import fs from "fs";
 import { Readable } from "stream";
@@ -396,6 +396,8 @@ export interface PlayOptions {
    * looking the query up. Extra fields (artists, album) stay on `track.raw`.
    */
   song?: BridgedSong;
+  /** The bot was just taken to this channel (`moveTo`): nothing is on, and the songs that waited start again. */
+  moved?: boolean;
 }
 
 /**
@@ -1842,12 +1844,22 @@ export class DiscordPlayerService {
      * running queue, the normal path starts them.
      */
     const place = (tracks: Track[]): Placed => {
-      const running = this.runningQueue(guildId);
+      const on = this.runningQueue(guildId);
+      // Just moved here: nothing is on, and the songs that waited came along.
+      const moved = !on && options.moved && live && !live.deleted && live.tracks.size > 0 ? live : null;
+      const running = on ?? moved;
       if (running) this.dropAutoplayPicks(running);
       const waiting = running?.tracks.toArray() ?? [];
       const plan = planPlacement(waiting, tracks.length, { next: options.next, priority: options.priority, requesterId: requestedBy?.id });
       markPlacement(tracks.slice(0, plan.marked), plan.placement);
       if (!running) return { queue: null, position: 0 };
+      if (moved) {
+        const index = plan.index ?? waiting.length;
+        tracks.slice(0, plan.marked || tracks.length).forEach((track, i) => moved.insertTrack(track, index + i));
+        if (plan.marked) addAsked(moved, tracks.slice(plan.marked));
+        void moved.node.play().catch((error) => console.error("[DiscordPlayer] Could not start after a move:", error));
+        return { queue: moved, position: index }; // the first in line starts now
+      }
       if (plan.index === null) {
         const position = waiting.length + 1;
         if (running.isPlaying()) return { queue: null, position };
@@ -1963,16 +1975,20 @@ export class DiscordPlayerService {
     }
   }
 
-  /**
-   * The guild's queue while a song is on (playing or paused) or the next one
-   * loads, else null. A bot moved to another channel leaves its song behind,
-   * and the queue still names it though nothing is on its way.
-   */
+  /** The guild's queue while a song is on (playing, paused or loading), else null. */
   private runningQueue(guildId: string): GuildQueue | null {
     const queue = this.getQueue(guildId);
-    if (!queue || queue.deleted || !hasSongOn(queue)) return null;
-    const lastStarted = (queue.metadata as QueueMetadata | null | undefined)?.currentTrack;
-    return queue.isPlaying() || queue.currentTrack !== lastStarted ? queue : null;
+    return queue && !queue.deleted && hasSongOn(queue) ? queue : null;
+  }
+
+  /**
+   * Take a queue to another voice channel. Its song ends with the connection
+   * it played on, but the library goes on naming it, and new songs would wait
+   * for the end of a song that is not there. The songs waiting stay.
+   */
+  public async moveTo(queue: GuildQueue, channel: VoiceBasedChannel): Promise<void> {
+    await queue.connect(channel);
+    (queue as unknown as { __current: Track | null }).__current = null;
   }
 
   /**

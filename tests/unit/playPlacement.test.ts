@@ -67,6 +67,7 @@ function fakeQueue(waiting: Song[], playing = true) {
 const service = DiscordPlayerService.getInstance() as unknown as {
   player: unknown;
   play: DiscordPlayerService["play"];
+  moveTo: DiscordPlayerService["moveTo"];
   listYouTubePlaylist: DiscordPlayerService["listYouTubePlaylist"];
 };
 const voice = { id: "vc1", guild: { id: "g1" } } as never;
@@ -339,15 +340,42 @@ describe("a song asked for while the one before it still loads", () => {
     expect(result!.position).toBe(1);
   });
 
-  it.each([{}, { next: true }])("starts after a move to another channel, where the queue still names the song it left (%o)", async (options) => {
-    const queue = fakeQueue([]);
-    queue.state.loading = true; // nothing plays...
-    Object.assign(queue.metadata, { currentTrack: queue.currentTrack }); // ...and its song had started already
+  it.each([
+    ["at the end", {}, ["w1", "w2", "s1"], 2],
+    ["first", { next: true }, ["s1", "w1", "w2"], 0]
+  ])("after a move to another channel, the songs that waited start again and the new one goes %s", async (_where, options, order, position) => {
+    const queue = Object.assign(fakeQueue([song("w1", "ana"), song("w2", "ana")]), { connect: vi.fn(async () => {}), __current: song("left", "ana") });
+    await service.moveTo(queue as never, voice);
+    expect(queue.connect).toHaveBeenCalledWith(voice);
+    expect(queue.__current).toBeNull();
+    queue.state.playing = false;
+    const start = vi.fn(async () => {});
+    Object.assign(queue.node, { play: start });
     const play = usePlayer(queue, fakeResult([song("s1", "ana")]));
 
-    const result = await service.play(voice, "some song", text, 128, 100, { requestedBy: { id: "ana" } as never, ...options });
+    const result = await service.play(voice, "some song", text, 128, 100, { requestedBy: { id: "ana" } as never, moved: true, ...options });
 
+    expect(queue.titles()).toEqual(order);
+    expect(result!.position).toBe(position);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(play).not.toHaveBeenCalled(); // it would start a second song over the first in line
+  });
+
+  it("after a move with nothing waiting, the new song starts the normal way", async () => {
+    const queue = fakeQueue([], false);
+    const play = usePlayer(queue, fakeResult([song("s1", "ana")]));
+    const result = await service.play(voice, "some song", text, 128, 100, { requestedBy: { id: "ana" } as never, moved: true });
     expect(play).toHaveBeenCalledTimes(1);
     expect(result!.position).toBe(0);
+  });
+
+  it("a song played next goes in the line while the same song loads again on repeat", async () => {
+    const queue = fakeQueue([song("w1", "ana")]);
+    queue.state.loading = true;
+    Object.assign(queue.metadata, { currentTrack: queue.currentTrack }); // it started before, and is loading once more
+    const play = usePlayer(queue, fakeResult([song("s1", "ana")]));
+    await service.play(voice, "some song", text, 128, 100, { requestedBy: { id: "ana" } as never, next: true });
+    expect(queue.titles()).toEqual(["s1", "w1"]);
+    expect(play).not.toHaveBeenCalled();
   });
 });

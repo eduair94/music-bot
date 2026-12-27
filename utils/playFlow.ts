@@ -654,9 +654,11 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
   const playable = request.resolve ? await request.resolve(query) : query;
 
   // Idle bot in another (empty) channel: follow the requester.
+  let moved = false;
   if (live?.channel && live.channel.id !== voiceChannel.id) {
     try {
-      await live.connect(voiceChannel);
+      await playerService.moveTo(live, voiceChannel);
+      moved = true;
     } catch {
       try {
         live.delete();
@@ -678,7 +680,8 @@ export async function enqueue(request: EnqueueRequest, hooks: EnqueueHooks = {})
     searchEngine,
     ignoreDurationLimit: longer,
     priority,
-    song: request.song
+    song: request.song,
+    moved
   });
   if (!result) throw new PlayRejection("noResults");
   if (!next && (await takeOverFromAutoplay(member, result))) result.position = 0;

@@ -681,7 +681,7 @@ export class DashboardSyncService {
       if (live.currentTrack && listeners > 0) {
         return fail(i18n.__mf("play.botNotInChannel", { channel: channelName(live.channel.id, live.channel.name) }));
       }
-      await live.connect(target);
+      await playerService.moveTo(live, target);
       return { ok: true, message: i18n.__mf("fleet.bus.joined", { channel: channelName(target.id, target.name) }), queue: live };
     }
 
