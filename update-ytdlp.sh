@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs the newest yt-dlp nightly over the one in place; the exit status is
 # pip's. The one place that names the build: the image runs it when it is
-# built, docker-entrypoint.sh at each start, and the bot on a timer
+# built, and the bot soon after it starts and then on a timer
 # (services/ytdlpUpdater.ts). A running song keeps the yt-dlp it started with.
 # curl-cffi: Bandcamp (and other sites behind TLS fingerprinting) refuse
 # plain requests (checked 2026-12-17).

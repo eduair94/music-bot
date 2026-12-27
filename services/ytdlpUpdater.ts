@@ -4,15 +4,19 @@ import { INSTANCE } from "../utils/instance";
 
 /**
  * Keeps yt-dlp current while the bot runs. YouTube starts rejecting a build
- * within weeks (HTTP 403 on every song). The image refreshes yt-dlp when a
- * container starts (docker-entrypoint.sh), which does nothing for a container
- * that is simply left running: this refreshes it on a timer as well, with the
- * same script. yt-dlp runs once per song, so the next song uses the new build.
+ * within weeks (HTTP 403 on every song). Each deploy bakes the newest one into
+ * the image; this refreshes it with the same script soon after a start and
+ * then on a timer, for a container that is restarted or simply left running.
+ * Never before the bot starts: that kept the music of every restart waiting
+ * 12 s (2026-12-27). yt-dlp runs once per song, so the next song uses the new
+ * build.
  */
 
 const HOUR_MS = 60 * 60 * 1000;
 /** setInterval cannot wait longer than 24.8 days; a build that old is the problem anyway. */
 const LONGEST_WAIT_MS = 7 * 24 * HOUR_MS;
+/** After a start: the sessions coming back need the processor first. */
+const FIRST_UPDATE_MS = 10 * 60 * 1000;
 /** Between two bots of the fleet: each container builds its own copy, on the same host. */
 const STAGGER_MS = 10 * 60 * 1000;
 const VERSION_TIMEOUT_MS = 10_000;
@@ -75,12 +79,12 @@ export async function updateYtDlp(run: Run = runInBackground): Promise<{ before:
 }
 
 /**
- * Start updating yt-dlp on a timer (see updateEveryMs). Returns the timer,
- * or null when there is nothing to do here.
+ * Start updating yt-dlp: once soon after the start, then every updateEveryMs.
+ * Returns what stops it, or null when there is nothing to do here.
  */
 export function startYtDlpUpdates(
   { env = process.env, run = runInBackground, instance = INSTANCE }: { env?: NodeJS.ProcessEnv; run?: Run; instance?: number } = {}
-): NodeJS.Timeout | null {
+): (() => void) | null {
   const every = updateEveryMs(env);
   if (every === null) return null;
 
@@ -97,7 +101,15 @@ export function startYtDlpUpdates(
       updating = false;
     }
   };
-  const timer = setInterval(() => void update(), every + Math.max(0, instance - 1) * STAGGER_MS);
+  let timer: NodeJS.Timeout = setTimeout(
+    () => {
+      void update();
+      timer = setInterval(() => void update(), every);
+      timer.unref();
+    },
+    FIRST_UPDATE_MS + Math.max(0, instance - 1) * STAGGER_MS
+  );
   timer.unref();
-  return timer;
+  // Clears either kind of timer.
+  return () => clearTimeout(timer);
 }

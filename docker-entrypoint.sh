@@ -21,23 +21,9 @@ else
   echo "[entrypoint] ℹ️  No cookies.txt mounted"
 fi
 
-# ── yt-dlp freshness ───────────────────────────────────────────
-# The image bakes whichever nightly was current at build time, and
-# YouTube starts rejecting old builds within weeks (HTTP 403 on every
-# media URL).  Refresh on each start, but never block startup if
-# PyPI/GitHub is unreachable.  A container that is left running is kept
-# current by the bot itself (services/ytdlpUpdater.ts, YTDLP_UPDATE_HOURS).
-# Set YTDLP_SKIP_UPDATE=1 to keep the baked version (offline hosts).
-if [ "${YTDLP_SKIP_UPDATE:-0}" = "1" ]; then
-  echo "[entrypoint] ⏭️  yt-dlp update skipped ($(yt-dlp --version 2>/dev/null || echo 'not installed'))"
-else
-  echo "[entrypoint] ⬆️  Updating yt-dlp (baked: $(yt-dlp --version 2>/dev/null || echo 'not installed'))"
-  if update-ytdlp 2>/dev/null; then
-    echo "[entrypoint] ✅ yt-dlp now $(yt-dlp --version 2>/dev/null)"
-  else
-    echo "[entrypoint] ⚠️  yt-dlp update failed, continuing with $(yt-dlp --version 2>/dev/null || echo 'no yt-dlp')"
-  fi
-fi
+# yt-dlp is refreshed when the image is built and by the bot while it runs
+# (services/ytdlpUpdater.ts), never here: music cut by a restart waits for
+# this script to end.
 
 # Hand off to the main process
 exec "$@"

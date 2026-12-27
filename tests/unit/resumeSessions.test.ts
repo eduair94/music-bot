@@ -1,7 +1,7 @@
 import { Collection } from "discord.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ResumeSnapshot } from "../../services/resume/logic";
-import { ResumePanels, ResumeStore, restoreSessions, reviveSession, saveSessions } from "../../services/resume/sessions";
+import { forgetSessions, keepSessions, ResumePanels, ResumeStore, restoreSessions, reviveSession, saveSessions } from "../../services/resume/sessions";
 
 const client = { user: { id: "bot-1" } } as any;
 
@@ -44,6 +44,10 @@ function memoryStore(initial: ResumeSnapshot[] = []) {
     replace: vi.fn(async (_botId, snapshots) => {
       state.saved = snapshots;
       state.replaced++;
+    }),
+    update: vi.fn(async (_botId, { saved, moved, ended }) => {
+      const rest = state.saved.filter((s) => !ended.includes(s.guildId) && !saved.some((n) => n.guildId === s.guildId));
+      state.saved = [...rest.map((s) => ({ ...s, ...moved.find((m) => m.guildId === s.guildId) })), ...saved];
     }),
     take: vi.fn(async () => {
       const taken = state.saved;
@@ -147,7 +151,7 @@ describe("saveSessions", () => {
   it("promises nothing on the panel, and keeps playing, when the save failed", async () => {
     const panels = fakePanels();
     const queue = fakeQueue("g1");
-    const store: ResumeStore = { replace: vi.fn().mockRejectedValue(new Error("database not connected")), take: vi.fn() };
+    const store: ResumeStore = { replace: vi.fn().mockRejectedValue(new Error("database not connected")), update: vi.fn(), take: vi.fn() };
 
     expect(await saveSessions(client, { store, panels, queues: () => [queue] })).toBe(0);
 
@@ -178,6 +182,115 @@ describe("saveSessions", () => {
   });
 });
 
+describe("sessions kept while they play", () => {
+  const MINUTE = 60_000;
+  const ROUND = 15_000;
+  const quiet = async () => {
+    // Stops the timers of the test before.
+    await forgetSessions(client, memoryStore().store);
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  };
+  afterEach(quiet);
+
+  const start = (queues: any[], store: ResumeStore) => {
+    vi.useFakeTimers();
+    keepSessions(client, { store, panels: fakePanels(), queues: () => queues });
+  };
+
+  it("stores what plays, from a minute after the start, and leaves the music alone", async () => {
+    const { store, state } = memoryStore();
+    const queue = fakeQueue("g1");
+    start([queue], store);
+
+    await vi.advanceTimersByTimeAsync(MINUTE - 1);
+    expect(store.update).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+
+    expect(state.saved).toEqual([expect.objectContaining({ guildId: "g1", positionMs: 61_000, checkpoint: true, crashes: 0 })]);
+    expect(queue.delete).not.toHaveBeenCalled();
+    expect(queue.metadata.restarting).toBeUndefined();
+  });
+
+  it("then writes only the position, until something else changes or the session ends", async () => {
+    const { store, state } = memoryStore();
+    const queue = fakeQueue("g1");
+    const queues = [queue];
+    start(queues, store);
+    const last = () => vi.mocked(store.update).mock.calls.at(-1)![1];
+
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    queue.node.getTimestamp = () => ({ current: { value: 76_000 } });
+    await vi.advanceTimersByTimeAsync(ROUND);
+    expect(last()).toEqual({ saved: [], moved: [{ guildId: "g1", savedAt: expect.any(Date), positionMs: 76_000, streamMs: 76_000 }], ended: [] });
+    expect(state.saved[0].positionMs).toBe(76_000);
+
+    queue.repeatMode = 0;
+    await vi.advanceTimersByTimeAsync(ROUND);
+    expect(last().saved).toHaveLength(1);
+
+    queues.pop();
+    await vi.advanceTimersByTimeAsync(ROUND);
+    expect(last()).toEqual({ saved: [], moved: [], ended: ["g1"] });
+    expect(state.saved).toEqual([]);
+
+    // Nothing plays, nothing stored: nothing to write.
+    const writes = vi.mocked(store.update).mock.calls.length;
+    await vi.advanceTimersByTimeAsync(4 * ROUND);
+    expect(store.update).toHaveBeenCalledTimes(writes);
+  });
+
+  it("writes everything again after a write that failed", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { store, state } = memoryStore();
+    vi.mocked(store.update).mockRejectedValueOnce(new Error("database not connected"));
+    start([fakeQueue("g1")], store);
+
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(state.saved).toEqual([]);
+    await vi.advanceTimersByTimeAsync(ROUND);
+    expect(state.saved.map((s) => s.guildId)).toEqual(["g1"]);
+  });
+
+  it("does not wipe what a shutdown saved once it stopped the music", async () => {
+    const { store, state } = memoryStore();
+    const queues = [fakeQueue("g1")];
+    start(queues, store);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+
+    expect(await saveSessions(client, { store, panels: fakePanels(), queues: () => queues })).toBe(1);
+    const writes = vi.mocked(store.update).mock.calls.length;
+    await vi.advanceTimersByTimeAsync(4 * ROUND);
+
+    expect(store.update).toHaveBeenCalledTimes(writes);
+    expect(state.saved).toEqual([expect.objectContaining({ guildId: "g1" })]);
+    expect(state.saved[0].checkpoint).toBeUndefined();
+  });
+
+  it("are forgotten when the bot is stopped for good", async () => {
+    const { store, state } = memoryStore();
+    start([fakeQueue("g1")], store);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+
+    await forgetSessions(client, store);
+    await vi.advanceTimersByTimeAsync(4 * ROUND);
+
+    expect(state.saved).toEqual([]);
+  });
+
+  it("carry how many crashes in a row they came back from, for ten minutes", async () => {
+    const { store, state } = memoryStore();
+    vi.useFakeTimers();
+    const queue = fakeQueue("g1", {}, { crashed: { times: 2, at: Date.now() } });
+    keepSessions(client, { store, panels: fakePanels(), queues: () => [queue] });
+
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    expect(state.saved[0].crashes).toBe(2);
+    await vi.advanceTimersByTimeAsync(10 * MINUTE);
+    expect(state.saved[0].crashes).toBe(0);
+  });
+});
+
 describe("restoreSessions", () => {
   const saved = (guildId: string) => ({ guildId, botId: "bot-1" }) as ResumeSnapshot;
 
@@ -205,8 +318,24 @@ describe("restoreSessions", () => {
     expect(await restoreSessions(client, { store, revive, staggerMs: 0 })).toBe(1);
   });
 
+  it("does not keep the others waiting for a voice channel that never connects", async () => {
+    const { store } = memoryStore([saved("stuck"), saved("g2")]);
+    const back: string[] = [];
+    let giveUp = () => {};
+    const revive = vi.fn(async (_client: unknown, snapshot: ResumeSnapshot) => {
+      if (snapshot.guildId === "stuck") await new Promise<void>((_resolve, reject) => (giveUp = () => reject(new Error("not ready after 30 s"))));
+      back.push(snapshot.guildId);
+      return "resumed" as const;
+    });
+
+    const restoring = restoreSessions(client, { store, revive, staggerMs: 0 });
+    await vi.waitFor(() => expect(back).toEqual(["g2"]));
+    giveUp();
+    expect(await restoring).toBe(1);
+  });
+
   it("resumes nothing when the store cannot be read", async () => {
-    const store: ResumeStore = { replace: vi.fn(), take: vi.fn().mockRejectedValue(new Error("timeout")) };
+    const store: ResumeStore = { replace: vi.fn(), update: vi.fn(), take: vi.fn().mockRejectedValue(new Error("timeout")) };
     const revive = vi.fn();
 
     expect(await restoreSessions(client, { store, revive, staggerMs: 0 })).toBe(0);
@@ -383,6 +512,21 @@ describe("reviveSession", () => {
     expect(how).toEqual({ queue: false, seek: 0 });
     expect(w.queue.metadata.resumed).toBeUndefined();
     expect(w.queue.addTrack).not.toHaveBeenCalled();
+  });
+
+  it("counts the crash it comes back from, and gives up on a session that keeps crashing", async () => {
+    const back = world();
+    expect(await reviveSession(back.bot, snapshot({ checkpoint: true, crashes: 1 }), back.deps)).toBe("resumed");
+    expect(back.queue.metadata.crashed).toEqual({ times: 2, at: expect.any(Number) });
+
+    const again = world();
+    expect(await reviveSession(again.bot, snapshot({ checkpoint: true, crashes: 2 }), again.deps)).toBe("keepsCrashing");
+    expect(again.player.createQueue).not.toHaveBeenCalled();
+
+    // A deploy is not a crash.
+    const deploy = world();
+    expect(await reviveSession(deploy.bot, snapshot({ crashes: 2 }), deploy.deps)).toBe("resumed");
+    expect(deploy.queue.metadata.crashed).toBeUndefined();
   });
 
   it("waits for the voice connection before playing", async () => {

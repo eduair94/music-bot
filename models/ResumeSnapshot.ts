@@ -2,7 +2,8 @@ import { Schema, model } from "mongoose";
 import type { ResumeSnapshot as IResumeSnapshot, SavedTrack } from "../services/resume/logic";
 
 /**
- * Sessions saved at shutdown so the bot picks them up after a restart
+ * Sessions saved at shutdown, and every few seconds while they play, so the
+ * bot picks them up after a restart or a crash
  * (services/resume). One document per bot account and server; each bot only
  * reads its own. Documents are consumed at startup; the TTL index removes
  * what a bot that never came back left behind.
@@ -16,7 +17,10 @@ const savedTrackSchema = new Schema<SavedTrack>(
     durationSec: { type: Number, default: 0 },
     requestedById: { type: String, default: null },
     autoplay: { type: Boolean, default: false },
-    aiRadio: { type: Boolean, default: false }
+    aiRadio: { type: Boolean, default: false },
+    // Absent unless set.
+    priority: Boolean,
+    playNext: Boolean
   },
   { _id: false }
 );
@@ -40,7 +44,9 @@ const resumeSnapshotSchema = new Schema<IResumeSnapshot>(
     autoplaySeen: { type: [String], default: [] },
     radio: { type: Schema.Types.Mixed, default: null },
     audioBitrate: { type: Number, default: 128 },
-    filters: { type: [String], default: [] }
+    filters: { type: [String], default: [] },
+    checkpoint: { type: Boolean, default: false },
+    crashes: { type: Number, default: 0 }
   },
   { versionKey: false, minimize: false }
 );

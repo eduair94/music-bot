@@ -158,6 +158,8 @@ export interface QueueMetadata {
    * `paused`: someone had paused it, so it is paused again as soon as it starts.
    */
   resumed?: { track: Track; fromMs: number; paused?: boolean };
+  /** This session came back after the bot crashed: how many times in a row, and when (services/resume). */
+  crashed?: { times: number; at: number };
   /** The bot is shutting down and this session is saved to come back (services/resume). */
   restarting?: boolean;
   /**

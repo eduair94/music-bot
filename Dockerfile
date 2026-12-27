@@ -49,8 +49,8 @@ RUN chmod +x /usr/local/bin/update-ytdlp && \
     apt-get purge -y curl && apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/* /root/.cache/pip
 
-# The bot runs update-ytdlp again every this many hours (services/ytdlpUpdater.ts).
-# 0 = only when the container starts.
+# The bot runs update-ytdlp again soon after it starts and then every this many
+# hours (services/ytdlpUpdater.ts). 0 = never.
 ENV YTDLP_UPDATE_HOURS=24
 
 COPY --from=build /app/dist ./dist
@@ -62,6 +62,12 @@ COPY assets/profile ./assets/profile
 
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+# The yt-dlp above comes from Docker's layer cache and can be weeks old. This is
+# the last layer, so any change to the bot runs it again: the image starts with
+# the newest build and no restart waits for a download. Without network the
+# older one stays and the bot updates it later.
+RUN update-ytdlp || echo "yt-dlp not refreshed, keeping $(yt-dlp --version)"
 
 ENTRYPOINT ["docker-entrypoint.sh"]
 CMD ["node", "dist/index.js"]

@@ -3,7 +3,7 @@ import { placementOf } from "../../utils/queueOrder";
 import { hasOwnExtractor } from "../sourceQueries";
 
 /**
- * Resuming sessions across a restart (deploys, crashes of the container):
+ * Resuming sessions across a restart (deploys, crashes):
  * what to keep of a live queue, and whether and where to pick it up again.
  * Pure logic; services/resume/sessions.ts does the Discord and database work.
  */
@@ -14,6 +14,10 @@ export const RESUME_MAX_AGE_MS = 10 * 60 * 1000;
 export const RESUME_MAX_TRACKS = 500;
 /** Start this far before the cut, so no part of the song is lost to it. */
 export const RESUME_REWIND_MS = 3_000;
+/** A session that was playing at this many crashes in a row is taken for their cause. */
+export const RESUME_MAX_CRASHES = 3;
+/** Crashes further apart than this are not in a row. */
+export const CRASH_STREAK_MS = 10 * 60 * 1000;
 /** A song with less than this left is not worth coming back to. */
 export const RESUME_MIN_REMAINING_MS = 10_000;
 
@@ -87,6 +91,8 @@ export interface SessionState {
   radio: RadioSession | null;
   audioBitrate: number;
   filters: string[];
+  /** Crashes in a row it has already come back from. */
+  crashes?: number;
 }
 
 export interface ResumeSnapshot {
@@ -109,6 +115,10 @@ export interface ResumeSnapshot {
   radio: RadioSession | null;
   audioBitrate: number;
   filters: string[];
+  /** Stored while it played (./checkpoints.ts), not at a shutdown: found at a start, the bot had crashed. */
+  checkpoint?: boolean;
+  /** Crashes in a row it had come back from by then. */
+  crashes?: number;
 }
 
 const finite = (value: number, fallback: number): number => (Number.isFinite(value) ? value : fallback);
@@ -183,7 +193,8 @@ export function buildSnapshot(state: SessionState): ResumeSnapshot | null {
     autoplaySeen: state.autoplaySeen,
     radio: state.radio,
     audioBitrate: finite(state.audioBitrate, 128),
-    filters: state.filters
+    filters: state.filters,
+    crashes: state.crashes ?? 0
   };
 }
 
@@ -230,7 +241,7 @@ function fromTheTop(tracks: SavedTrack[]): ResumePlan {
   return { first: tracks[0], seekMs: 0, fromMs: 0, rest: tracks.slice(1), continues: false };
 }
 
-export type ResumeSkip = "expired" | "nothingToPlay" | "noVoiceChannel" | "cannotJoin" | "nobodyListening" | "busy";
+export type ResumeSkip = "expired" | "nothingToPlay" | "noVoiceChannel" | "cannotJoin" | "nobodyListening" | "busy" | "keepsCrashing";
 
 export interface ResumeContext {
   now: Date;
@@ -242,10 +253,14 @@ export interface ResumeContext {
   busy: boolean;
 }
 
+/** Crashes in a row this session was playing at, the one that left it included. */
+export const crashesOf = (snapshot: ResumeSnapshot): number => (snapshot.checkpoint ? (snapshot.crashes ?? 0) + 1 : 0);
+
 /** Why a saved session should stay ended, or null to resume it. */
 export function skipReason(snapshot: ResumeSnapshot, context: ResumeContext): ResumeSkip | null {
   if (context.now.getTime() - snapshot.savedAt.getTime() > RESUME_MAX_AGE_MS) return "expired";
   if (!resumePlan(snapshot)) return "nothingToPlay";
+  if (crashesOf(snapshot) >= RESUME_MAX_CRASHES) return "keepsCrashing";
   if (context.voice === "missing") return "noVoiceChannel";
   if (context.voice === "unjoinable") return "cannotJoin";
   if (context.busy) return "busy";

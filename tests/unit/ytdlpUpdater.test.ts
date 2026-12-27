@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { checkYtDlpVersion, installedYtDlp, startYtDlpUpdates, updateEveryMs, updateYtDlp } from "../../services/ytdlpUpdater";
 
 const HOUR = 60 * 60 * 1000;
+/** From the start of the bot to the first update. */
+const FIRST = 10 * 60 * 1000;
 
 /** A container whose yt-dlp reports `versions` in turn, and whose updater ends as `update` says. */
 function container(versions: (string | Error)[], update: () => Promise<string> = async () => "") {
@@ -82,16 +84,20 @@ describe("the bot keeping yt-dlp current", () => {
     vi.useFakeTimers();
     const run = container(["2026.12.06.003813", "2026.12.07.232410", "2026.12.07.232410", "2026.12.08.231907"]);
 
-    const timer = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "24" }, run });
-    await vi.advanceTimersByTimeAsync(24 * HOUR - 1);
+    const stop = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "24" }, run });
+    // The first one leaves the start of the bot, and the music coming back, alone.
+    await vi.advanceTimersByTimeAsync(FIRST - 1);
     expect(run).not.toHaveBeenCalled();
-
     await vi.advanceTimersByTimeAsync(1);
     expect(installedYtDlp()).toBe("2026.12.07.232410");
 
-    await vi.advanceTimersByTimeAsync(24 * HOUR);
+    await vi.advanceTimersByTimeAsync(24 * HOUR - 1);
+    expect(installedYtDlp()).toBe("2026.12.07.232410");
+    await vi.advanceTimersByTimeAsync(1);
     expect(installedYtDlp()).toBe("2026.12.08.231907");
-    clearInterval(timer!);
+
+    stop!();
+    expect(vi.getTimerCount()).toBe(0);
   });
 
   it("carries on after an update that failed", async () => {
@@ -102,8 +108,8 @@ describe("the bot keeping yt-dlp current", () => {
       return "";
     });
 
-    const timer = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "24" }, run });
-    await vi.advanceTimersByTimeAsync(24 * HOUR);
+    const stop = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "24" }, run });
+    await vi.advanceTimersByTimeAsync(FIRST);
     expect(console.warn).toHaveBeenCalledWith(expect.stringContaining("Could not fetch URL"));
     // pip prints each retry before the reason: only the reason is logged.
     expect(console.warn).not.toHaveBeenCalledWith(expect.stringContaining("Retrying"));
@@ -111,20 +117,20 @@ describe("the bot keeping yt-dlp current", () => {
     online = true;
     await vi.advanceTimersByTimeAsync(24 * HOUR);
     expect(installedYtDlp()).toBe("2026.12.08.231907");
-    clearInterval(timer!);
+    stop!();
   });
 
   it("gives each bot of the fleet its own moment, so they do not all build at once", async () => {
     vi.useFakeTimers();
     const run = container(["2026.12.06.003813"]);
 
-    const timer = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "24" }, run, instance: 3 });
-    await vi.advanceTimersByTimeAsync(24 * HOUR);
+    const stop = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "24" }, run, instance: 3 });
+    await vi.advanceTimersByTimeAsync(FIRST);
     expect(run).not.toHaveBeenCalled();
 
     await vi.advanceTimersByTimeAsync(20 * 60 * 1000);
     expect(run).toHaveBeenCalledWith("update-ytdlp");
-    clearInterval(timer!);
+    stop!();
   });
 
   it("does nothing where yt-dlp is not the bot's to update", () => {
@@ -150,10 +156,10 @@ describe("an update that is taking long", () => {
     vi.useFakeTimers();
     const run = container(["2026.12.06.003813"], () => new Promise<string>(() => undefined));
 
-    const timer = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "1" }, run });
+    const stop = startYtDlpUpdates({ env: { YTDLP_UPDATE_HOURS: "1" }, run });
     await vi.advanceTimersByTimeAsync(3 * HOUR);
 
     expect(run.mock.calls.filter(([file]) => file === "update-ytdlp")).toHaveLength(1);
-    clearInterval(timer!);
+    stop!();
   });
 });

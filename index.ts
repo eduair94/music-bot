@@ -45,56 +45,48 @@ async function shutdown(signal: string, { resume = true }: { resume?: boolean } 
   // Sessions in progress are saved first, while there is time: the next start
   // picks them up where the music was cut (services/resume). Not when this bot
   // is being stopped for good: its panels must not promise a return.
-  if (resume) {
-    try {
-      const { saveSessions } = await import("./services/resume/sessions");
+  try {
+    const { forgetSessions, saveSessions } = await import("./services/resume/sessions");
+    if (resume) {
       const saved = await saveSessions(bot.client);
       if (saved) console.log(`[Process] 💾 Saved ${saved} session(s) to resume after the restart`);
-    } catch (error) {
-      console.error("[Process] Saving sessions failed:", error);
+    } else {
+      await forgetSessions(bot.client);
     }
+  } catch (error) {
+    console.error("[Process] Saving sessions failed:", error);
   }
 
+  // Goodbyes, side by side and each within its time: the music comes back only after the last one.
   const { INSTANCE, isLinked, isPrimary } = await import("./utils/instance");
-  if (isPrimary) {
-    try {
+  const atMost = (ms: number, task: () => Promise<unknown>) =>
+    Promise.race([task().catch(() => undefined), new Promise((resolve) => setTimeout(resolve, ms).unref())]);
+  await Promise.all([
+    atMost(2000, async () => {
+      if (!isPrimary) return;
       const { SupportServerService } = await import("./services/supportServer");
       await SupportServerService.getInstance().markRestarting();
-    } catch {
-      // best effort
-    }
+    }),
     // Private bots are this process's children: end them cleanly (they start again with the primary).
-    try {
+    atMost(5000, async () => {
+      if (!isPrimary) return;
       const { BotManagerService } = await import("./services/botManager");
-      await Promise.race([BotManagerService.getInstance().shutdown(), new Promise((resolve) => setTimeout(resolve, 5000).unref())]);
-    } catch {
-      // best effort
-    }
-  }
-
-  // Live dashboards: this instance is going away in each of its servers.
-  try {
-    const { isRedisAvailable, publishGuildEvent } = await import("./shared/services/redis");
-    const publish = (async () => {
+      await BotManagerService.getInstance().shutdown();
+    }),
+    // Live dashboards: this instance is going away in each of its servers.
+    atMost(2000, async () => {
+      const { isRedisAvailable, publishGuildEvent } = await import("./shared/services/redis");
       if (isLinked || !(await isRedisAvailable())) return;
       await Promise.allSettled(
-        bot.client.guilds.cache.map((guild) =>
-          publishGuildEvent(guild.id, { type: "fleet", instance: INSTANCE, online: false, inGuild: true })
-        )
+        bot.client.guilds.cache.map((guild) => publishGuildEvent(guild.id, { type: "fleet", instance: INSTANCE, online: false, inGuild: true }))
       );
-    })();
-    await Promise.race([publish, new Promise((resolve) => setTimeout(resolve, 2000).unref())]);
-  } catch {
-    // best effort
-  }
-
-  // Open "vote the next song" ballots say they closed, while the connection is still up.
-  try {
-    const { closeAllRounds } = await import("./services/partyVote");
-    await Promise.race([closeAllRounds(), new Promise((resolve) => setTimeout(resolve, 2000).unref())]);
-  } catch {
-    // best effort
-  }
+    }),
+    // Open "vote the next song" ballots say they closed, while the connection is still up.
+    atMost(2000, async () => {
+      const { closeAllRounds } = await import("./services/partyVote");
+      await closeAllRounds();
+    })
+  ]);
 
   try {
     const { DiscordPlayerService } = await import("./services/discordPlayer");

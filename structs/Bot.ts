@@ -314,11 +314,14 @@ export class Bot {
       warmYouTubeSearch();
 
       // Sessions a restart cut come back first; 24/7 then rejoins the channels still without a queue.
-      const { restoreSessions } = await import("../services/resume/sessions");
+      const { keepSessions, restoreSessions } = await import("../services/resume/sessions");
       const { Stay247Service } = await import("../services/stay247");
       void restoreSessions(this.client)
         .catch((error) => console.error("[Resume] ❌ Restore failed:", error))
-        .then(() => Stay247Service.getInstance().start(this.client));
+        .then(() => {
+          keepSessions(this.client);
+          return Stay247Service.getInstance().start(this.client);
+        });
     } catch (error) {
       console.error("❌ Failed to initialize Discord Player service:", error);
     }

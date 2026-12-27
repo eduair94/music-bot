@@ -9,7 +9,8 @@ import { enabledFilters } from "../effects";
 import { withTimeout } from "../growth/logic";
 import { listenersIn } from "../../utils/queue";
 import { PlayerPanelService } from "../playerPanel";
-import { buildSnapshot, PanelRef, resumePlan, ResumeSkip, ResumeSnapshot, SavedTrack, SessionState, skipReason } from "./logic";
+import { type CheckpointStore, startCheckpoints, stopCheckpoints } from "./checkpoints";
+import { buildSnapshot, CRASH_STREAK_MS, crashesOf, PanelRef, resumePlan, ResumeSkip, ResumeSnapshot, SavedTrack, SessionState, skipReason } from "./logic";
 import { markPlacement } from "../../utils/queueOrder";
 
 /**
@@ -17,8 +18,9 @@ import { markPlacement } from "../../utils/queueOrder";
  * position, queue, volume, loop, effects, autoplay/radio), its panel says the
  * bot is restarting and the music stops there; at startup each bot takes its
  * own saved sessions and, where people are still in the voice channel,
- * rejoins and continues from where the music was cut. Rules and limits:
- * ./logic.ts.
+ * rejoins and continues from where the music was cut. A crash saves nothing,
+ * so sessions are also stored while they play (./checkpoints.ts). Rules and
+ * limits: ./logic.ts.
  */
 
 const SAVE_TIMEOUT_MS = 3_000;
@@ -27,11 +29,11 @@ const USER_TIMEOUT_MS = 3_000;
 /** A rejoined voice connection that is not usable by then is given up. */
 const VOICE_READY_TIMEOUT_MS = 30_000;
 /** Between voice joins, so a restart with several sessions doesn't burst the gateway. */
-const STAGGER_MS = 1_500;
+const STAGGER_MS = 500;
 /** Autoplay's no-repeat memory kept across the restart. */
 const MAX_SEEN = 200;
 
-export interface ResumeStore {
+export interface ResumeStore extends CheckpointStore {
   /** Replace this bot's saved sessions with `snapshots`. */
   replace(botId: string, snapshots: ResumeSnapshot[]): Promise<void>;
   /** Read and remove this bot's saved sessions. */
@@ -44,6 +46,14 @@ export const mongoResumeStore: ResumeStore = {
     await ResumeSnapshotModel.bulkWrite([
       { deleteMany: { filter: { botId } } },
       ...snapshots.map((document) => ({ insertOne: { document } }))
+    ]);
+  },
+  async update(botId, { saved, moved, ended }) {
+    if (!DatabaseService.getInstance().isConnected()) throw new Error("database not connected");
+    await ResumeSnapshotModel.bulkWrite([
+      ...saved.map((replacement) => ({ replaceOne: { filter: { botId, guildId: replacement.guildId }, replacement, upsert: true } })),
+      ...moved.map(({ guildId, ...at }) => ({ updateOne: { filter: { botId, guildId }, update: { $set: at } } })),
+      ...(ended.length ? [{ deleteMany: { filter: { botId, guildId: { $in: ended } } } }] : [])
     ]);
   },
   async take(botId) {
@@ -75,10 +85,12 @@ function sessionVolume(queue: GuildQueue): number {
 function readSession(queue: GuildQueue, botId: string, panel: PanelRef | null): SessionState {
   const metadata = (queue.metadata || {}) as QueueMetadata;
   const current = queue.currentTrack ?? null;
+  const now = new Date();
+  const { crashed } = metadata;
   return {
     botId,
     guildId: queue.guild.id,
-    now: new Date(),
+    now,
     guessGame: isGuessGameQueue(queue),
     voiceChannelId: queue.channel?.id ?? null,
     textChannelId: metadata.channel?.id ?? null,
@@ -96,8 +108,42 @@ function readSession(queue: GuildQueue, botId: string, panel: PanelRef | null): 
     autoplaySeen: [...(metadata.autoplaySeen ?? [])].slice(-MAX_SEEN),
     radio: metadata.radio ?? null,
     audioBitrate: metadata.audioBitrate ?? 128,
-    filters: enabledFilters(queue)
+    filters: enabledFilters(queue),
+    crashes: crashed && now.getTime() - crashed.at < CRASH_STREAK_MS ? crashed.times : 0
   };
+}
+
+/** Every live session worth coming back to, with its queue. One that cannot be read is left out. */
+function readSessions(queues: GuildQueue[], botId: string, panels: Pick<ResumePanels, "panelRef">): { queue: GuildQueue; snapshot: ResumeSnapshot }[] {
+  const sessions: { queue: GuildQueue; snapshot: ResumeSnapshot }[] = [];
+  for (const queue of queues) {
+    if (queue.deleted) continue;
+    try {
+      const snapshot = buildSnapshot(readSession(queue, botId, panels.panelRef(queue.guild.id)));
+      if (snapshot) sessions.push({ queue, snapshot });
+    } catch (error) {
+      console.warn(`[Resume] Could not read the session in ${queue.guild?.id}:`, (error as Error)?.message ?? error);
+    }
+  }
+  return sessions;
+}
+
+/** From now on, keep what is playing stored in case the process dies. Call it once the last run's sessions were taken. */
+export function keepSessions(client: Client, deps: { store?: ResumeStore; panels?: ResumePanels; queues?: () => GuildQueue[] } = {}): void {
+  const botId = client.user?.id;
+  if (!botId) return;
+  const panels = deps.panels ?? PlayerPanelService.getInstance();
+  const queues = deps.queues ?? liveQueues;
+  startCheckpoints(botId, deps.store ?? mongoResumeStore, () =>
+    readSessions(queues(), botId, panels).map(({ snapshot }) => ({ ...snapshot, checkpoint: true }))
+  );
+}
+
+/** This bot is stopped for good: nothing of it comes back at a later start. Never throws. */
+export async function forgetSessions(client: Client, store: ResumeStore = mongoResumeStore): Promise<void> {
+  await stopCheckpoints();
+  const botId = client.user?.id;
+  if (botId) await withTimeout(store.replace(botId, []), SAVE_TIMEOUT_MS, undefined);
 }
 
 /**
@@ -115,16 +161,9 @@ export async function saveSessions(
   const store = deps.store ?? mongoResumeStore;
   const panels = deps.panels ?? PlayerPanelService.getInstance();
 
-  const sessions: { queue: GuildQueue; snapshot: ResumeSnapshot }[] = [];
-  for (const queue of (deps.queues ?? liveQueues)()) {
-    if (queue.deleted) continue;
-    try {
-      const snapshot = buildSnapshot(readSession(queue, botId, panels.panelRef(queue.guild.id)));
-      if (snapshot) sessions.push({ queue, snapshot });
-    } catch (error) {
-      console.warn(`[Resume] Could not read the session in ${queue.guild?.id}:`, (error as Error)?.message ?? error);
-    }
-  }
+  // First, or a late one would find the queues stopped below and wipe what is saved here.
+  await stopCheckpoints();
+  const sessions = readSessions((deps.queues ?? liveQueues)(), botId, panels);
 
   // Written even when empty: it clears whatever an earlier shutdown left unclaimed.
   const saved = await withTimeout(
@@ -277,6 +316,8 @@ export async function reviveSession(client: Client, snapshot: ResumeSnapshot, de
     metadata.autoplay = snapshot.autoplay;
     metadata.autoplaySeen = new Set(snapshot.autoplaySeen);
     metadata.radio = snapshot.radio ?? undefined;
+    const crashes = crashesOf(snapshot);
+    if (crashes) metadata.crashed = { times: crashes, at: Date.now() };
     // A pause is put back when the song starts (services/discordPlayer.ts): before that there is no audio to pause.
     if (plan.continues) metadata.resumed = { track: first, fromMs: plan.fromMs, paused: snapshot.paused };
     queue.metadata = metadata;
@@ -304,7 +345,8 @@ export async function reviveSession(client: Client, snapshot: ResumeSnapshot, de
 
 /**
  * Startup: take this bot's saved sessions and bring back the ones that still
- * have listeners. Never throws. Returns how many resumed.
+ * have listeners, side by side: a voice channel that never connects must not
+ * keep the others silent. Never throws. Returns how many resumed.
  */
 export async function restoreSessions(
   client: Client,
@@ -322,22 +364,19 @@ export async function restoreSessions(
     return 0;
   }
 
-  let resumed = 0;
-  for (const snapshot of snapshots) {
-    let outcome: ResumeOutcome;
-    try {
-      outcome = await revive(client, snapshot);
-    } catch (error) {
-      console.warn(`[Resume] Could not resume in ${snapshot.guildId}:`, (error as Error)?.message ?? error);
-      outcome = "failed";
-    }
-    if (outcome !== "resumed") {
-      console.log(`[Resume] ⏭️ ${snapshot.guildId} stays ended: ${outcome}`);
-      continue;
-    }
-    resumed++;
-    await new Promise((resolve) => setTimeout(resolve, deps.staggerMs ?? STAGGER_MS));
-  }
+  const staggerMs = deps.staggerMs ?? STAGGER_MS;
+  const outcomes = await Promise.all(
+    snapshots.map(async (snapshot, i): Promise<ResumeOutcome> => {
+      if (i) await new Promise((resolve) => setTimeout(resolve, i * staggerMs));
+      const outcome = await revive(client, snapshot).catch((error): ResumeOutcome => {
+        console.warn(`[Resume] Could not resume in ${snapshot.guildId}:`, (error as Error)?.message ?? error);
+        return "failed";
+      });
+      if (outcome !== "resumed") console.log(`[Resume] ⏭️ ${snapshot.guildId} stays ended: ${outcome}`);
+      return outcome;
+    })
+  );
+  const resumed = outcomes.filter((outcome) => outcome === "resumed").length;
   if (snapshots.length) console.log(`[Resume] ✅ Resumed ${resumed}/${snapshots.length} sessions after the restart`);
   return resumed;
 }
