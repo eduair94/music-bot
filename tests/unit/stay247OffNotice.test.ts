@@ -33,6 +33,8 @@ async function sweep() {
   return send;
 }
 
+const urls = (message: any): string[] => message.components[0].toJSON().components.map((button: any) => button.url);
+
 describe("the notice when 24/7 goes off", () => {
   beforeEach(() => {
     vi.stubEnv("TOPGG_TOKEN", "token");
@@ -47,7 +49,7 @@ describe("the notice when 24/7 goes off", () => {
     expect(message.content).toContain("Puse 9 h de música aquí.");
     expect(message.content).toContain("primer día gratuito");
     expect(message.allowedMentions).toEqual({ parse: [] });
-    expect(message.components[0].toJSON().components.map((button: any) => button.url)).toEqual([TOPGG_VOTE_URL, PATREON_URL]);
+    expect(urls(message)).toEqual([TOPGG_VOTE_URL, PATREON_URL]);
   });
 
   it("counts the station that is still on", async () => {
@@ -55,12 +57,12 @@ describe("the notice when 24/7 goes off", () => {
     expect((await sweep()).mock.calls[0][0].content).toContain("Puse 23 h de música aquí.");
   });
 
-  it("stays one line when a member's vote or Founder ran out", async () => {
+  it("offers both too when a member's vote or Founder ran out, without the first day's hours", async () => {
     state.trial = null;
     const message = (await sweep()).mock.calls[0][0];
     expect(message.content).toContain("ya no tiene Founder");
     expect(message.content).not.toContain("Puse");
-    expect(message.components).toBeUndefined();
+    expect(urls(message)).toEqual([TOPGG_VOTE_URL, PATREON_URL]);
   });
 
   it("says nothing while 24/7 is still paid for", async () => {

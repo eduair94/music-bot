@@ -5,7 +5,7 @@ import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { STAY247_SLOT, stay247Of, stay247Update } from "../utils/instance";
 import { hasPremiumFeature } from "../utils/premiumCheck";
-import { trialOverNotice } from "../utils/upsell";
+import { stay247LostNotice, trialOverNotice } from "../utils/upsell";
 import { DatabaseService } from "./database";
 import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
@@ -187,7 +187,7 @@ export class Stay247Service {
       // The song on now is not in it yet, and a station can be on all day.
       const trialOver = enabledInTrial(await stay247Trial(guild.id), stay?.enabledAt);
       const { totalPlaytime = 0 } = await GuildSettingsService.getInstance().getSettings(guild.id);
-      const notice = runWithLocale(locale, () => (trialOver ? trialOverNotice(totalPlaytime + playingMs / 1000) : { content: `🌙 ${i18n.__("stay247.lost")}` }));
+      const notice = runWithLocale(locale, () => (trialOver ? trialOverNotice(totalPlaytime + playingMs / 1000) : stay247LostNotice()));
       await channel.send({ ...notice, allowedMentions: { parse: [] } }).catch(() => undefined);
     }
   }

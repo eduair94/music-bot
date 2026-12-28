@@ -9,18 +9,26 @@ const founderButton = () => linkButton(i18n.__("upsell.becomeFounder"), PATREON_
 /** Null until the top.gg listing is wired: a vote gives nothing before that. */
 const voteButton = () => (process.env.TOPGG_TOKEN ? linkButton(i18n.__("upsell.voteButton"), TOPGG_VOTE_URL) : null);
 
+/** The two ways to turn 24/7 back on, for the channel notices that it went off. */
+function stay247Offer() {
+  const vote = voteButton();
+  return new ActionRowBuilder<ButtonBuilder>().addComponents(...(vote ? [vote] : []), founderButton());
+}
+
+/** The channel notice when the vote or Founder behind 24/7 ran out. */
+export function stay247LostNotice() {
+  return { content: `🌙 ${i18n.__("stay247.lost")}`, components: [stay247Offer()] };
+}
+
 /**
  * The channel notice when a server's free first day of 24/7 ends: what the day
- * gave (`playedSec` of music, said from two hours up) and the two ways to
- * turn it back on.
+ * gave (`playedSec` of music, said from two hours up).
  */
 export function trialOverNotice(playedSec: number) {
   const hours = Math.floor(playedSec / 3600);
   const lines = [`🌙 ${i18n.__("stay247.trialOver")}`];
   if (hours >= 2) lines.unshift(`🎶 ${i18n.__mf("stay247.trialPlayed", { hours })}`);
-  const vote = voteButton();
-  const row = new ActionRowBuilder<ButtonBuilder>().addComponents(...(vote ? [vote] : []), founderButton());
-  return { content: lines.join("\n"), components: [row] };
+  return { content: lines.join("\n"), components: [stay247Offer()] };
 }
 
 /**
