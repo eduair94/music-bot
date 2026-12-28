@@ -5,6 +5,7 @@ import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { STAY247_SLOT, stay247Of, stay247Update } from "../utils/instance";
 import { hasPremiumFeature } from "../utils/premiumCheck";
+import { premiumOfferRow } from "../utils/upsell";
 import { DatabaseService } from "./database";
 import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
@@ -181,7 +182,9 @@ export class Stay247Service {
     if (channel && channel.isTextBased() && "send" in channel) {
       const locale = await localeForGuild(guild);
       const key = enabledInTrial(await stay247Trial(guild.id), stay?.enabledAt) ? "stay247.trialOver" : "stay247.lost";
-      await channel.send({ content: `🌙 ${runWithLocale(locale, () => i18n.__(key))}`, allowedMentions: { parse: [] } }).catch(() => undefined);
+      // The buttons of the /247 paywall: what turns it back on is one press away, not a name in a sentence.
+      const notice = runWithLocale(locale, () => ({ content: `🌙 ${i18n.__(key)}`, components: [premiumOfferRow("stay_24_7")] }));
+      await channel.send({ ...notice, allowedMentions: { parse: [] } }).catch(() => undefined);
     }
   }
 }
