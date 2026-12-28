@@ -3967,7 +3967,7 @@
       "listen": "Höre {n} Minuten lang Musik",
       "together": "Höre {n} Minuten lang mit jemand anderem",
       "artists": "Höre {n} verschiedene Artists",
-      "request": "Füge selbst {n} Songs hinzu",
+      "request": "Hör {n} Songs, die du hinzugefügt hast",
       "days": "Höre an {n} verschiedenen Tagen Musik"
     },
     "badges": {
@@ -3989,7 +3989,7 @@
     "invite": {
       "title": "Bring Bypass auf einen anderen Server",
       "about": "Teile deinen Link. Server, auf die du Bypass bringst, zählen für zwei Abzeichen und ein Kartendesign.",
-      "rules": "Ein Server zählt, sobald er mindestens 3 Mitglieder hat und dort der erste Song gelaufen ist, und zwar so lange, wie er Bypass behält.",
+      "rules": "Ein Server zählt, sobald 2 andere Personen außer dir dort 10 Minuten lang zugehört haben – solange er Bypass behält.",
       "copy": "Link kopieren",
       "copied": "Link kopiert",
       "blocked": "Dein Browser hat das Kopieren blockiert. Markiere den Link und kopiere ihn.",
@@ -4036,11 +4036,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Füge selbst 50 Songs hinzu"
+        "how": "Hör 50 Songs, die du hinzugefügt hast"
       },
       "requests_250": {
         "name": "Resident DJ",
-        "how": "Füge selbst 250 Songs hinzu"
+        "how": "Hör 250 Songs, die du hinzugefügt hast"
       },
       "artists_25": {
         "name": "Plattenwühler",

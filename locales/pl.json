@@ -4574,8 +4574,8 @@
       "listen": "Słuchaj przez {n} min",
       "together": "Słuchaj z kimś przez {n} min",
       "artists": "Posłuchaj różnych wykonawców: {n}",
-      "request": "Dodaj samodzielnie utwory: {n}",
-      "days": "Słuchaj w różne dni: {n}"
+      "days": "Słuchaj w różne dni: {n}",
+      "request": "Posłuchaj dodanych przez siebie utworów: {n}"
     },
     "event": {
       "encore": {
@@ -4618,11 +4618,11 @@
       },
       "requests_50": {
         "name": "Szafa grająca",
-        "how": "Dodaj samodzielnie 50 utworów"
+        "how": "Posłuchaj 50 dodanych przez siebie utworów"
       },
       "requests_250": {
         "name": "Rezydent DJ",
-        "how": "Dodaj samodzielnie 250 utworów"
+        "how": "Posłuchaj 250 dodanych przez siebie utworów"
       },
       "artists_25": {
         "name": "Łowca winyli",
@@ -4710,8 +4710,8 @@
       "title": "Dodaj Bypass na inny serwer",
       "about": "Serwery, na które dodasz bota, liczą się do dwóch odznak i skórki karty.",
       "link": "Twój link z zaproszeniem:",
-      "rules": "Serwer liczy się, gdy ma co najmniej 3 członków i zagrał pierwszy utwór, tak długo, jak Bypass na nim zostaje.",
-      "add": "Dodaj na serwer"
+      "add": "Dodaj na serwer",
+      "rules": "Serwer się liczy, gdy 2 osoby poza tobą słuchają tam przez 10 minut, i tak długo, jak Bypass na nim zostaje."
     },
     "news": {
       "badges": "{who} zdobywa {badges}",

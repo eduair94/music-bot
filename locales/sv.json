@@ -4567,8 +4567,8 @@
       "listen": "Lyssna i {n} minuter",
       "together": "Lyssna med någon annan i {n} minuter",
       "artists": "Hör {n} olika artister",
-      "request": "Lägg till {n} låtar själv",
-      "days": "Lyssna {n} olika dagar"
+      "days": "Lyssna {n} olika dagar",
+      "request": "Hör {n} låtar som du lagt till"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Lägg till 50 låtar själv"
+        "how": "Hör 50 låtar som du lagt till"
       },
       "requests_250": {
         "name": "Husets DJ",
-        "how": "Lägg till 250 låtar själv"
+        "how": "Hör 250 låtar som du lagt till"
       },
       "artists_25": {
         "name": "Skivletaren",
@@ -4703,8 +4703,8 @@
       "title": "Ta med Bypass till en annan server",
       "about": "Servrar du tar med den till räknas mot två märken och ett kortskin.",
       "link": "Din inbjudningslänk:",
-      "rules": "En server räknas när den har minst 3 medlemmar och har spelat sin första låt, så länge den har kvar Bypass.",
-      "add": "Lägg till på en server"
+      "add": "Lägg till på en server",
+      "rules": "En server räknas när 2 andra än du har lyssnat där i 10 minuter, så länge den har kvar Bypass."
     },
     "news": {
       "badges": "{who} fick {badges}",

@@ -4567,8 +4567,8 @@
       "listen": "Höre {n} Minuten lang Musik",
       "together": "Höre {n} Minuten lang mit jemand anderem",
       "artists": "Höre {n} verschiedene Artists",
-      "request": "Füge selbst {n} Songs hinzu",
-      "days": "Höre an {n} verschiedenen Tagen Musik"
+      "days": "Höre an {n} verschiedenen Tagen Musik",
+      "request": "Hör {n} Songs, die du hinzugefügt hast"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Füge selbst 50 Songs hinzu"
+        "how": "Hör 50 Songs, die du hinzugefügt hast"
       },
       "requests_250": {
         "name": "Resident DJ",
-        "how": "Füge selbst 250 Songs hinzu"
+        "how": "Hör 250 Songs, die du hinzugefügt hast"
       },
       "artists_25": {
         "name": "Plattenwühler",
@@ -4703,8 +4703,8 @@
       "title": "Bring Bypass auf einen anderen Server",
       "about": "Server, die du mitbringst, zählen für zwei Abzeichen und einen Karten-Skin.",
       "link": "Dein Einladungslink:",
-      "rules": "Ein Server zählt, sobald er mindestens 3 Mitglieder hat und dort der erste Song lief, und zwar so lange, wie er Bypass behält.",
-      "add": "Zu einem Server hinzufügen"
+      "add": "Zu einem Server hinzufügen",
+      "rules": "Ein Server zählt, sobald 2 andere Personen außer dir dort 10 Minuten lang zugehört haben – solange er Bypass behält."
     },
     "news": {
       "badges": "{who} hat {badges} erhalten",

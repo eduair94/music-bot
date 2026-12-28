@@ -4567,8 +4567,8 @@
       "listen": "Whakarongo mō te {n} meneti",
       "together": "Whakarongo tahi me tētahi atu mō te {n} meneti",
       "artists": "Rangona ngā ringatoi rerekē e {n}",
-      "request": "Tāpirihia e koe ngā waiata e {n}",
-      "days": "Whakarongo i ngā rā rerekē e {n}"
+      "days": "Whakarongo i ngā rā rerekē e {n}",
+      "request": "Whakarongo ki ngā waiata {n} nāu i tāpiri"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Pouaka Waiata",
-        "how": "Tāpirihia e koe ngā waiata e 50"
+        "how": "Whakarongo ki ngā waiata 50 nāu i tāpiri"
       },
       "requests_250": {
         "name": "DJ Tūturu",
-        "how": "Tāpirihia e koe ngā waiata e 250"
+        "how": "Whakarongo ki ngā waiata 250 nāu i tāpiri"
       },
       "artists_25": {
         "name": "Kaikeri Pakopae",
@@ -4703,8 +4703,8 @@
       "title": "Kawea a Bypass ki tētahi atu tūmau",
       "about": "Ka tatau ngā tūmau e kawea mai ana e koe ki ngā tohu e rua me tētahi kiri kāri.",
       "link": "Tō hononga pōwhiri:",
-      "rules": "Ka tatauria tētahi tūmau ina 3 neke atu ōna mema, ā, kua purei i tana waiata tuatahi, mō te roa e pupuri ana i a Bypass.",
-      "add": "Tāpiri ki tētahi tūmau"
+      "add": "Tāpiri ki tētahi tūmau",
+      "rules": "Ka tatauria tētahi tūmau ina kua whakarongo ētahi tāngata 2, hāunga koe, ki reira mō te 10 meneti, i te wā katoa e pupuri ana i a Bypass."
     },
     "news": {
       "badges": "Kua whiwhi a {who} i {badges}",

@@ -47,7 +47,7 @@ export interface IRewardAccount {
   badges: { id: string; at: Date }[];
   /** Chosen card skin; null = the genre panel or the personal poster. */
   skin: string | null;
-  /** The week whose podiums were last counted (the one before it). */
+  /** The podiums of every week before this one are counted. */
   settledWeek: string | null;
   /** When they last looked at their badges: later ones are marked new. */
   seenAt: Date | null;

@@ -27,7 +27,7 @@
     "listen": "Listen for {n} minutes",
     "together": "Listen with someone else for {n} minutes",
     "artists": "Hear {n} different artists",
-    "request": "Add {n} songs yourself",
+    "request": "Hear {n} songs you added",
     "days": "Listen on {n} different days"
   },
   "badges": {
@@ -49,7 +49,7 @@
   "invite": {
     "title": "Bring Bypass to another server",
     "about": "Share your link. Servers you bring count towards two badges and a card skin.",
-    "rules": "A server counts once it has 3 members or more and has played its first song, for as long as it keeps Bypass.",
+    "rules": "A server counts once 2 people other than you have listened there for 10 minutes, for as long as it keeps Bypass.",
     "copy": "Copy your link",
     "copied": "Link copied",
     "blocked": "Your browser blocked copying. Select the link and copy it.",
@@ -96,11 +96,11 @@
     },
     "requests_50": {
       "name": "Jukebox",
-      "how": "Add 50 songs yourself"
+      "how": "Hear 50 songs you added"
     },
     "requests_250": {
       "name": "Resident DJ",
-      "how": "Add 250 songs yourself"
+      "how": "Hear 250 songs you added"
     },
     "artists_25": {
       "name": "Crate Digger",

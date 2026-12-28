@@ -4568,8 +4568,8 @@
       "listen": "Ascultă muzică {n} min",
       "together": "Ascultă cu altcineva {n} min",
       "artists": "Ascultă artiști diferiți: {n}",
-      "request": "Adaugă chiar tu piese: {n}",
-      "days": "Ascultă în zile diferite: {n}"
+      "days": "Ascultă în zile diferite: {n}",
+      "request": "Ascultă {n} piese adăugate de tine"
     },
     "event": {
       "encore": {
@@ -4612,11 +4612,11 @@
       },
       "requests_50": {
         "name": "Tonomat",
-        "how": "Adaugă chiar tu 50 de piese"
+        "how": "Ascultă 50 de piese adăugate de tine"
       },
       "requests_250": {
         "name": "DJ rezident",
-        "how": "Adaugă chiar tu 250 de piese"
+        "how": "Ascultă 250 de piese adăugate de tine"
       },
       "artists_25": {
         "name": "Vânător de viniluri",
@@ -4704,8 +4704,8 @@
       "title": "Adu Bypass pe alt server",
       "about": "Serverele aduse de tine contează pentru două insigne și un skin de card.",
       "link": "Linkul tău de invitație:",
-      "rules": "Un server contează după ce are cel puțin 3 membri și a redat prima melodie, atât timp cât păstrează Bypass.",
-      "add": "Adaugă pe un server"
+      "add": "Adaugă pe un server",
+      "rules": "Un server se pune după ce 2 persoane, în afară de tine, au ascultat acolo timp de 10 minute și contează atât timp cât păstrează Bypass."
     },
     "news": {
       "badges": "{who} a obținut {badges}",

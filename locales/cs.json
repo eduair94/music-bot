@@ -4567,8 +4567,8 @@
       "listen": "Poslouchej {n} min",
       "together": "Poslouchej s někým dalším {n} min",
       "artists": "Poslechni si různé interprety: {n}",
-      "request": "Sám přidej skladby: {n}",
-      "days": "Poslouchej v různé dny: {n}"
+      "days": "Poslouchej v různé dny: {n}",
+      "request": "Poslechni si {n} skladeb, které přidáš"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Sám přidej 50 skladeb"
+        "how": "Poslechni si 50 skladeb, které přidáš"
       },
       "requests_250": {
         "name": "Rezidentní DJ",
-        "how": "Sám přidej 250 skladeb"
+        "how": "Poslechni si 250 skladeb, které přidáš"
       },
       "artists_25": {
         "name": "Lovec desek",
@@ -4703,8 +4703,8 @@
       "title": "Přiveď Bypass na další server",
       "about": "Servery, které přivedeš, se počítají do dvou odznaků a jednoho vzhledu karty.",
       "link": "Tvůj zvací odkaz:",
-      "rules": "Server se počítá, jakmile má aspoň 3 členy a zahrál první skladbu, a to po dobu, kdy na něm Bypass zůstane.",
-      "add": "Přidat na server"
+      "add": "Přidat na server",
+      "rules": "Server se počítá, jakmile tam 2 lidé kromě tebe poslouchají aspoň 10 minut, a to po dobu, co si Bypass nechá."
     },
     "news": {
       "badges": "{who} získává {badges}",

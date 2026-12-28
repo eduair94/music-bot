@@ -60,15 +60,25 @@ export async function writeProfile(write: ProfileWrite): Promise<Award | null> {
     // Minutes past the daily XP cap still count as hours on the server board.
     const minutes = stats.minutes - (doc?.minutes ?? 0);
     if (write.guildId && (award.gained > 0 || minutes > 0)) {
-      await ListenerGuildXp.updateOne(
-        { guildId: write.guildId, userId: write.userId },
-        { $inc: { xp: award.gained, minutes } },
-        { upsert: true }
-      ).exec();
+      await addGuildXp(write.guildId, write.userId, award.gained, minutes);
     }
     return award;
   }
   return null;
+}
+
+/**
+ * The server's share of an award. Never throws: the profile already has the
+ * XP, and a caller told "not stored" would pay it again.
+ */
+async function addGuildXp(guildId: string, userId: string, xp: number, minutes: number): Promise<void> {
+  const add = () => ListenerGuildXp.updateOne({ guildId, userId }, { $inc: { xp, minutes } }, { upsert: true }).exec();
+  try {
+    // Two first writes at once: the other one created the row, so the second try finds it.
+    await add().catch((error) => ((error as { code?: number })?.code === 11000 ? add() : Promise.reject(error)));
+  } catch (error) {
+    console.warn("[Levels] Server XP not stored:", (error as Error)?.message ?? error);
+  }
 }
 
 export async function readProfile(userId: string): Promise<IListenerProfile | null> {

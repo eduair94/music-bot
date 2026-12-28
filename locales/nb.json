@@ -4567,8 +4567,8 @@
       "listen": "Hør på i {n} minutter",
       "together": "Hør på sammen med noen i {n} minutter",
       "artists": "Hør {n} forskjellige artister",
-      "request": "Legg til {n} låter selv",
-      "days": "Hør på {n} forskjellige dager"
+      "days": "Hør på {n} forskjellige dager",
+      "request": "Hør {n} sanger du har lagt til"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Jukeboks",
-        "how": "Legg til 50 låter selv"
+        "how": "Hør 50 sanger du har lagt til"
       },
       "requests_250": {
         "name": "Husets DJ",
-        "how": "Legg til 250 låter selv"
+        "how": "Hør 250 sanger du har lagt til"
       },
       "artists_25": {
         "name": "Platejeger",
@@ -4703,8 +4703,8 @@
       "title": "Ta med Bypass til en annen server",
       "about": "Servere du tar den med til, teller mot to merker og et kortdesign.",
       "link": "Invitasjonslenken din:",
-      "rules": "En server teller når den har minst 3 medlemmer og har spilt sin første låt, så lenge den beholder Bypass.",
-      "add": "Legg til på en server"
+      "add": "Legg til på en server",
+      "rules": "En server teller når 2 andre enn deg har lyttet der i 10 minutter, så lenge den beholder Bypass."
     },
     "news": {
       "badges": "{who} fikk {badges}",

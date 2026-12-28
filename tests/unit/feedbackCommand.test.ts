@@ -47,7 +47,7 @@ describe("/feedback", () => {
 
   it("opens with the kind picked from a button, and the form remembers where", async () => {
     const showModal = vi.fn();
-    const press = { isButton: () => true, isModalSubmit: () => false, showModal } as any;
+    const press = { user: { id: "u1" }, isButton: () => true, isModalSubmit: () => false, showModal } as any;
     const open = (id: string) => {
       const { handler, args } = getComponentHandler(id)!;
       return handler(press, args);

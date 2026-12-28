@@ -33,7 +33,21 @@ async function showOff(interaction: ComponentInteraction): Promise<unknown> {
   return interaction.editReply({ ...(await publicSheet(interaction.user, nameOf(interaction))), flags: V2_FLAGS, allowedMentions: NO_MENTIONS });
 }
 
+/** People whose press is being answered. Their next one waits its turn: every tab may draw a picture on the process that plays the music. */
+const answering = new Set<string>();
+
 export async function handleRewardsComponent(interaction: ComponentInteraction, args: string[]): Promise<unknown> {
+  const userId = interaction.user.id;
+  if (answering.has(userId)) return interaction.isModalSubmit() ? undefined : interaction.deferUpdate();
+  answering.add(userId);
+  try {
+    return await answer(interaction, args);
+  } finally {
+    answering.delete(userId);
+  }
+}
+
+async function answer(interaction: ComponentInteraction, args: string[]): Promise<unknown> {
   const [action, value] = args;
   if (!DatabaseService.getInstance().isReady()) {
     return interaction.reply({ content: `⚠️ ${i18n.__("rewards.unavailable")}`, flags: MessageFlags.Ephemeral });
@@ -60,7 +74,7 @@ export async function handleRewardsComponent(interaction: ComponentInteraction, 
   } catch (error) {
     console.warn("[Rewards] Pass view failed:", (error as Error)?.message ?? error);
     const content = `⚠️ ${i18n.__("rewards.unavailable")}`;
-    const answer = { content, flags: MessageFlags.Ephemeral } as const;
-    return (interaction.deferred || interaction.replied ? interaction.followUp(answer) : interaction.reply(answer)).catch(() => undefined);
+    const sorry = { content, flags: MessageFlags.Ephemeral } as const;
+    return (interaction.deferred || interaction.replied ? interaction.followUp(sorry) : interaction.reply(sorry)).catch(() => undefined);
   }
 }

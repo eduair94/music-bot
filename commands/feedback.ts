@@ -91,6 +91,10 @@ function selectedKind(interaction: ModalSubmitInteraction): FeedbackKind {
   }
 }
 
+/** People who sent something a moment ago. The buttons are public, and each message reaches the staff channel. */
+const justSent = new Set<string>();
+const SENT_GAP_S = 20;
+
 async function handleSubmit(interaction: ModalSubmitInteraction, place?: string): Promise<void> {
   const message = interaction.fields.getTextInputValue("message").trim().slice(0, FEEDBACK_MESSAGE_MAX);
   const record: FeedbackRecord = {
@@ -107,6 +111,9 @@ async function handleSubmit(interaction: ModalSubmitInteraction, place?: string)
     createdAt: new Date()
   };
 
+  justSent.add(record.userId!);
+  setTimeout(() => justSent.delete(record.userId!), SENT_GAP_S * 1000).unref();
+
   // Thank first (modal submits must be answered within 3 s), then save.
   await interaction
     .reply({ components: [buildFeedbackThanks()], flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2 })
@@ -119,6 +126,9 @@ async function handleSubmit(interaction: ModalSubmitInteraction, place?: string)
 registerComponentHandler("feedback", async (interaction, args) => {
   if (args[0] === "submit" && interaction.isModalSubmit()) return handleSubmit(interaction, args[1]);
   if (args[0] === "open" && interaction.isButton() && isKind(args[1])) {
+    if (justSent.has(interaction.user.id)) {
+      return interaction.reply({ content: `⏳ ${i18n.__mf("router.cooldown", { name: "feedback", time: String(SENT_GAP_S) })}`, flags: MessageFlags.Ephemeral });
+    }
     return interaction.showModal(buildFeedbackModal(args[1], isFeedbackPlace(args[2]) ? args[2] : undefined));
   }
 });
@@ -126,7 +136,7 @@ registerComponentHandler("feedback", async (interaction, args) => {
 export default {
   data: new SlashCommandBuilder().setName("feedback").setDescription(i18n.__("feedback.description")),
   category: "other",
-  cooldown: 20,
+  cooldown: SENT_GAP_S,
   userInstallable: true,
   execute(interaction: ChatInputCommandInteraction) {
     return interaction.showModal(buildFeedbackModal());

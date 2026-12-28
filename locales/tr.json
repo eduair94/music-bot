@@ -4567,8 +4567,8 @@
       "listen": "{n} dakika müzik dinle",
       "together": "Başka biriyle {n} dakika müzik dinle",
       "artists": "{n} farklı sanatçı dinle",
-      "request": "Kendin {n} şarkı ekle",
-      "days": "{n} farklı günde müzik dinle"
+      "days": "{n} farklı günde müzik dinle",
+      "request": "Eklediğin {n} şarkıyı dinle"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Müzik Kutusu",
-        "how": "Kendin 50 şarkı ekle"
+        "how": "Eklediğin 50 şarkıyı dinle"
       },
       "requests_250": {
         "name": "Daimi DJ",
-        "how": "Kendin 250 şarkı ekle"
+        "how": "Eklediğin 250 şarkıyı dinle"
       },
       "artists_25": {
         "name": "Plak Avcısı",
@@ -4703,8 +4703,8 @@
       "title": "Bypass'ı başka bir sunucuya götür",
       "about": "Getirdiğin sunucular iki rozet ve bir kart görünümü için sayılır.",
       "link": "Davet bağlantın:",
-      "rules": "Bir sunucu, en az 3 üyesi olup ilk şarkısını çaldıktan sonra, Bypass'ı tuttuğu sürece sayılır.",
-      "add": "Sunucuya ekle"
+      "add": "Sunucuya ekle",
+      "rules": "Bir sunucu, senden başka 2 kişi orada 10 dakika dinleme yaptığında sayılır ve Bypass'i tuttuğu sürece sayılmaya devam eder."
     },
     "news": {
       "badges": "{who} şunu kazandı: {badges}",

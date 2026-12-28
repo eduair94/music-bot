@@ -4567,7 +4567,7 @@
       "listen": "Escucha durante {n} minutos",
       "together": "Escucha con alguien más durante {n} minutos",
       "artists": "Escucha {n} artistas diferentes",
-      "request": "Pide {n} canciones",
+      "request": "Escucha {n} canciones que hayas pedido",
       "days": "Escucha en {n} días diferentes"
     },
     "event": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Rocola",
-        "how": "Pide 50 canciones"
+        "how": "Escucha 50 canciones que hayas pedido"
       },
       "requests_250": {
         "name": "DJ residente",
-        "how": "Pide 250 canciones"
+        "how": "Escucha 250 canciones que hayas pedido"
       },
       "artists_25": {
         "name": "Buscajoyas",
@@ -4703,7 +4703,7 @@
       "title": "Lleva Bypass a otro servidor",
       "about": "Los servidores que traigas cuentan para dos insignias y un diseño de tarjeta.",
       "link": "Tu enlace de invitación:",
-      "rules": "Un servidor cuenta cuando tiene 3 miembros o más y ya ha puesto su primera canción, mientras conserve a Bypass.",
+      "rules": "Un servidor cuenta cuando 2 personas además de ti hayan escuchado ahí 10 minutos, mientras conserve a Bypass.",
       "add": "Añadir a un servidor"
     },
     "news": {

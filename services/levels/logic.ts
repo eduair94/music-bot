@@ -14,7 +14,7 @@ export const LISTEN_XP_DAILY_CAP = 240;
 export const CREW_BONUS_EVERY = 5;
 /** Their daily listening cap grows by the same share. */
 export const CREW_LISTEN_XP_DAILY_CAP = LISTEN_XP_DAILY_CAP + LISTEN_XP_DAILY_CAP / CREW_BONUS_EVERY;
-/** XP when a song the person requested starts playing. */
+/** XP when the person hears a song they asked for (once per song and day). */
 export const XP_PER_REQUEST = 3;
 export const REQUEST_XP_DAILY_CAP = 60;
 /** Streak bonus = this x the streak length, up to STREAK_BONUS_MAX_DAYS. */

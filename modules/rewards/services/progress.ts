@@ -31,8 +31,10 @@ import { RewardAccount, RewardProgress, RewardWeek } from "../models";
  */
 
 const DAY_MS = 86_400_000;
-/** Rows are kept this long after their period, for the podiums and for support questions. */
-const KEEP_MS = 28 * DAY_MS;
+/** Closed weeks whose podiums can still be counted for someone who comes back. */
+const KEPT_WEEKS = 4;
+/** Rows are kept this long after their period, for those podiums and for support questions. */
+const KEEP_MS = KEPT_WEEKS * 7 * DAY_MS;
 /** Badges are checked on the first minute of a day and every this many minutes after. */
 const BADGE_CHECK_MINUTES = 5;
 
@@ -117,9 +119,10 @@ async function finishTask(who: Person, task: Task, period: string, at: number): 
   }
   const fullWeek = task.period === "weekly" && row.done.length === tasksFor("weekly", at).length;
   const event = task.period === "event" ? activeEvent(at) : null;
+  // The task is done and paid: a write lost here is only logged (readFacts also reads what the rows say).
   await Promise.all([
-    addToAccount(userId, { tasks: 1, ...(fullWeek ? { fullWeeks: 1 } : {}), ...(event ? { [event.kind]: 1 } : {}) }),
-    addPoints(userId, guildId, task.xp, at)
+    addToAccount(userId, { tasks: 1, ...(fullWeek ? { fullWeeks: 1 } : {}), ...(event ? { [event.kind]: 1 } : {}) }).catch(warn),
+    addPoints(userId, guildId, task.xp, at).catch(warn)
   ]);
   return { from: award.levelBefore, to: award.levelAfter };
 }
@@ -181,7 +184,7 @@ export async function recordMinute(minute: ListeningMinute, usernameOf: (userId:
   return results.filter((r): r is NonNullable<typeof r> => Boolean(r && (r.tasks.length || r.badges.length)));
 }
 
-/** A song this person asked for started. */
+/** This person heard a song they asked for. */
 export async function recordRequest(who: Person, at: number): Promise<Earned | null> {
   try {
     const earned = await record(who, at, () => ({ $inc: { request: 1 } }), () => 0);
@@ -194,18 +197,19 @@ export async function recordRequest(who: Person, at: number): Promise<Earned | n
   }
 }
 
-/** Counts last week's podiums once, on the person's first check of a new week. */
+/** Counts the podiums of the weeks closed since the last count, once, on the person's first check of a new week. */
 async function settleWeek(userId: string, settledWeek: string | null | undefined, now: number): Promise<number> {
   const week = periodKeyOf("weekly", now);
   if (settledWeek === week) return 0;
-  const last = periodKeyOf("weekly", now - 7 * DAY_MS);
-  const rows = await RewardWeek.find({ userId, week: last }).lean<Array<{ guildId: string; points: number }>>().exec();
+  const closed = Array.from({ length: KEPT_WEEKS }, (_, i) => periodKeyOf("weekly", now - (i + 1) * 7 * DAY_MS)).filter((w) => !settledWeek || w >= settledWeek);
+  const rows = await RewardWeek.find({ userId, week: { $in: closed }, points: { $gte: PODIUM_MIN_POINTS } })
+    .lean<Array<{ week: string; guildId: string; points: number }>>()
+    .exec();
   let podiums = 0;
-  for (const { guildId, points } of rows) {
-    if (points < PODIUM_MIN_POINTS) continue;
+  for (const { week: of, guildId, points } of rows) {
     const [ahead, people] = await Promise.all([
-      RewardWeek.countDocuments({ guildId, week: last, points: { $gt: points } }).exec(),
-      RewardWeek.countDocuments({ guildId, week: last, points: { $gte: PODIUM_MIN_POINTS } }).exec()
+      RewardWeek.countDocuments({ guildId, week: of, points: { $gt: points } }).exec(),
+      RewardWeek.countDocuments({ guildId, week: of, points: { $gte: PODIUM_MIN_POINTS } }).exec()
     ]);
     if (earnsPodium(ahead + 1, people)) podiums++;
   }

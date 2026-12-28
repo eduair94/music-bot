@@ -4567,8 +4567,8 @@
       "listen": "Ouça por {n} minutos",
       "together": "Ouça com mais alguém por {n} minutos",
       "artists": "Ouça {n} artistas diferentes",
-      "request": "Adicione {n} músicas por conta própria",
-      "days": "Ouça em {n} dias diferentes"
+      "days": "Ouça em {n} dias diferentes",
+      "request": "Ouça {n} músicas que você adicionou"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Adicione 50 músicas por conta própria"
+        "how": "Ouça 50 músicas que você adicionou"
       },
       "requests_250": {
         "name": "DJ Residente",
-        "how": "Adicione 250 músicas por conta própria"
+        "how": "Ouça 250 músicas que você adicionou"
       },
       "artists_25": {
         "name": "Garimpeiro de Discos",
@@ -4703,8 +4703,8 @@
       "title": "Leve o Bypass para outro servidor",
       "about": "Os servidores que você trouxer contam para duas insígnias e um visual de cartão.",
       "link": "Seu link de convite:",
-      "rules": "Um servidor conta quando tiver 3 membros ou mais e já tiver tocado a primeira música, enquanto mantiver o Bypass.",
-      "add": "Adicionar a um servidor"
+      "add": "Adicionar a um servidor",
+      "rules": "Um servidor conta quando 2 pessoas além de você tiverem ouvido lá por 10 minutos, enquanto ele mantiver o Bypass."
     },
     "news": {
       "badges": "{who} ganhou {badges}",

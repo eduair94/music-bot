@@ -396,9 +396,6 @@ export function referralRef(userId: string): string {
   return `u-${userId}`;
 }
 
-/** A referred server must have at least this many members to count. */
-export const REFERRAL_MIN_MEMBERS = 3;
-
 // ── Feedback ────────────────────────────────────────────────────────────────
 
 export const FEEDBACK_KINDS = ["idea", "bug", "praise", "other", "nps"] as const;

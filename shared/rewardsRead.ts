@@ -3,7 +3,7 @@
  * function that names a collection (`mongoose.connection.collection`), so each
  * side uses its own mongoose. Server-only.
  */
-import { REFERRAL_MIN_MEMBERS, referralRef } from "./growth";
+import { referralRef } from "./growth";
 import { type IRewardAccount, type IRewardProgress, REWARD_COLLECTIONS } from "./rewardModels";
 import {
   activeEvent,
@@ -15,12 +15,15 @@ import {
   nextEvent,
   periodEndOf,
   periodKeyOf,
+  REFERRAL_LISTEN_MINUTES,
+  REFERRAL_LISTENERS,
   type RewardEvent,
   type SkinId,
   skinUnlocked,
   taskStates,
   type TaskState,
-  tasksFor
+  tasksFor,
+  WEEKLY_TASKS
 } from "./rewards";
 
 interface Cursor {
@@ -54,23 +57,59 @@ export function readAccount(db: RewardDb, userId: string): Promise<IRewardAccoun
   return db(REWARD_COLLECTIONS.accounts).findOne({ userId }, TIMEOUT);
 }
 
+/** Servers looked at per person: far more than any badge asks for, and a limit on the reads. */
+const REFERRALS_READ = 25;
+
+/** Servers the person brought where enough other people have listened. */
+async function countReferrals(db: RewardDb, userId: string): Promise<number> {
+  const brought = await db("guildacquisitions")
+    .find({ ref: referralRef(userId), firstPlayAt: { $exists: true }, leftAt: { $exists: false } }, { ...TIMEOUT, projection: { guildId: 1 } })
+    .limit(REFERRALS_READ)
+    .toArray();
+  const listeners = await Promise.all(
+    brought.map(({ guildId }) =>
+      db("listenerguildxp").countDocuments(
+        { guildId, userId: { $ne: userId }, minutes: { $gte: REFERRAL_LISTEN_MINUTES } },
+        { ...TIMEOUT, limit: REFERRAL_LISTENERS }
+      )
+    )
+  );
+  return listeners.filter((n) => n >= REFERRAL_LISTENERS).length;
+}
+
+/**
+ * What the period rows still kept say about tasks done. The account's own
+ * counters go on for good but are written after the task is marked done, so
+ * one lost write must not cost a badge that comes back a year later.
+ */
+async function doneInRows(db: RewardDb, userId: string): Promise<Pick<BadgeFacts, "tasks" | "fullWeeks" | "encore" | "weekend">> {
+  const rows: Array<Pick<IRewardProgress, "period" | "done">> = await db(REWARD_COLLECTIONS.progress)
+    .find({ userId, "done.0": { $exists: true } }, { ...TIMEOUT, projection: { period: 1, done: 1 } })
+    .toArray();
+  const of = (prefix: string) => rows.filter((r) => r.period.startsWith(prefix));
+  return {
+    tasks: rows.reduce((n, r) => n + r.done.length, 0),
+    fullWeeks: of("w").filter((r) => r.done.length >= WEEKLY_TASKS).length,
+    encore: of("e:encore").length,
+    weekend: of("e:weekend").length
+  };
+}
+
 /** Everything the badges are read from. */
 export async function readFacts(db: RewardDb, userId: string, account: Partial<IRewardAccount> | null): Promise<BadgeFacts> {
-  const [profile, referrals, reports] = await Promise.all([
+  const [profile, referrals, reports, rows] = await Promise.all([
     db("listenerprofiles").findOne(
       { userId },
       { ...TIMEOUT, projection: { bestStreak: 1, minutes: 1, requests: 1, createdAt: 1, "artists.key": 1 } }
     ),
-    db("guildacquisitions").countDocuments(
-      { ref: referralRef(userId), firstPlayAt: { $exists: true }, leftAt: { $exists: false }, memberCount: { $gte: REFERRAL_MIN_MEMBERS } },
-      TIMEOUT
-    ),
-    db("feedbacks").countDocuments({ userId, status: "done", kind: { $in: ["bug", "idea"] } }, TIMEOUT)
+    countReferrals(db, userId),
+    db("feedbacks").countDocuments({ userId, status: "done", kind: { $in: ["bug", "idea"] } }, TIMEOUT),
+    doneInRows(db, userId)
   ]);
   const since = profile?.createdAt ? new Date(profile.createdAt).getTime() : Infinity;
   return {
-    tasks: account?.tasks ?? 0,
-    fullWeeks: account?.fullWeeks ?? 0,
+    tasks: Math.max(account?.tasks ?? 0, rows.tasks),
+    fullWeeks: Math.max(account?.fullWeeks ?? 0, rows.fullWeeks),
     bestStreak: profile?.bestStreak ?? 0,
     minutes: profile?.minutes ?? 0,
     together: account?.together ?? 0,
@@ -80,8 +119,8 @@ export async function readFacts(db: RewardDb, userId: string, account: Partial<I
     referrals,
     reports,
     early: since < Date.parse(`${EARLY_UNTIL}T00:00:00Z`) ? 1 : 0,
-    encore: account?.encore ?? 0,
-    weekend: account?.weekend ?? 0
+    encore: Math.max(account?.encore ?? 0, rows.encore),
+    weekend: Math.max(account?.weekend ?? 0, rows.weekend)
   };
 }
 

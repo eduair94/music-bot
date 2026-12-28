@@ -4,7 +4,7 @@
  * eligibility. Unit tested in tests/unit/growthBot.test.ts, growthActivation.test.ts,
  * growthReturnNudge.test.ts and growthCheckin.test.ts.
  */
-import { type InviteClick, pickAttribution, REDIRECT_ATTRIBUTION_WAIT_MS, REFERRAL_MIN_MEMBERS, referralRef } from "../../shared/growth";
+import { type InviteClick, pickAttribution, REDIRECT_ATTRIBUTION_WAIT_MS, referralRef } from "../../shared/growth";
 
 /** Ref of servers that were already in the bot when tracking started. */
 export const PRE_TRACKING_REF = "pre-tracking";
@@ -86,7 +86,9 @@ export function daysInstalled(joinedAt: Date | number | undefined, now = Date.no
 
 // ── Referrals ───────────────────────────────────────────────────────────────
 
-export { REFERRAL_MIN_MEMBERS, referralRef };
+export { referralRef };
+/** A referred server must have at least this many members to earn a reward. */
+export const REFERRAL_MIN_MEMBERS = 3;
 /** Rewards per referrer per rolling window. */
 export const REFERRAL_MAX_REWARDS = 5;
 export const REFERRAL_WINDOW_MS = 7 * 86_400_000;

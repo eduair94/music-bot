@@ -4567,8 +4567,8 @@
       "listen": "Luister {n} minuten",
       "together": "Luister {n} minuten samen met iemand anders",
       "artists": "Hoor {n} verschillende artiesten",
-      "request": "Voeg zelf {n} nummers toe",
-      "days": "Luister op {n} verschillende dagen"
+      "days": "Luister op {n} verschillende dagen",
+      "request": "Luister naar {n} nummers die jij hebt toegevoegd"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Voeg zelf 50 nummers toe"
+        "how": "Luister naar 50 nummers die jij hebt toegevoegd"
       },
       "requests_250": {
         "name": "Vaste dj",
-        "how": "Voeg zelf 250 nummers toe"
+        "how": "Luister naar 250 nummers die jij hebt toegevoegd"
       },
       "artists_25": {
         "name": "Platenjager",
@@ -4703,8 +4703,8 @@
       "title": "Neem Bypass mee naar een andere server",
       "about": "Servers die je aanbrengt tellen mee voor twee badges en een kaartskin.",
       "link": "Jouw uitnodigingslink:",
-      "rules": "Een server telt mee zodra hij 3 of meer leden heeft en het eerste nummer is afgespeeld, zolang Bypass er blijft.",
-      "add": "Toevoegen aan server"
+      "add": "Toevoegen aan server",
+      "rules": "Een server telt mee zodra 2 anderen dan jij er 10 minuten hebben geluisterd, zolang Bypass op die server blijft."
     },
     "news": {
       "badges": "{who} heeft {badges} verdiend",

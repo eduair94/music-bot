@@ -3967,7 +3967,7 @@
       "listen": "Dengarkan selama {n} menit",
       "together": "Dengarkan bareng orang lain selama {n} menit",
       "artists": "Dengarkan {n} artis berbeda",
-      "request": "Tambahkan {n} lagu sendiri",
+      "request": "Dengar {n} lagu yang kamu tambahkan",
       "days": "Dengarkan di {n} hari berbeda"
     },
     "badges": {
@@ -3989,7 +3989,7 @@
     "invite": {
       "title": "Ajak Bypass ke server lain",
       "about": "Bagikan link-mu. Server yang kamu ajak dihitung untuk dua badge dan satu skin kartu.",
-      "rules": "Server dihitung setelah punya 3 anggota atau lebih dan sudah memutar lagu pertamanya, selama server itu masih memakai Bypass.",
+      "rules": "Server dihitung setelah 2 orang selain kamu mendengarkan di sana selama 10 menit, selama server itu masih memakai Bypass.",
       "copy": "Salin link-mu",
       "copied": "Link disalin",
       "blocked": "Browser-mu memblokir penyalinan. Pilih link-nya, lalu salin.",
@@ -4036,11 +4036,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Tambahkan 50 lagu sendiri"
+        "how": "Dengar 50 lagu yang kamu tambahkan"
       },
       "requests_250": {
         "name": "DJ Tetap",
-        "how": "Tambahkan 250 lagu sendiri"
+        "how": "Dengar 250 lagu yang kamu tambahkan"
       },
       "artists_25": {
         "name": "Pemburu Piringan",

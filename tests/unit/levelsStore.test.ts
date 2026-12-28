@@ -5,7 +5,7 @@ const db = vi.hoisted(() => {
   const profiles = new Map<string, Record<string, any>>();
   const guildXp = new Map<string, { xp: number; minutes: number }>();
   /** Runs once between a read and the write that follows it (a concurrent writer). */
-  const hooks: { beforeWrite: (() => void) | null } = { beforeWrite: null };
+  const hooks: { beforeWrite: (() => void) | null; guildErrors: unknown[] } = { beforeWrite: null, guildErrors: [] };
   const take = () => {
     const hook = hooks.beforeWrite;
     hooks.beforeWrite = null;
@@ -38,6 +38,7 @@ const db = vi.hoisted(() => {
     ListenerGuildXp: {
       updateOne: (q: { guildId: string; userId: string }, u: { $inc: { xp: number; minutes: number } }) => ({
         exec: async () => {
+          if (hooks.guildErrors.length) throw hooks.guildErrors.shift();
           const key = `${q.guildId}:${q.userId}`;
           const row = guildXp.get(key) ?? { xp: 0, minutes: 0 };
           row.xp += u.$inc.xp;
@@ -123,4 +124,21 @@ it("keeps the stored name when the writer does not know it", async () => {
   await write("rook");
   await write("");
   expect(db.profiles.get("named")!.username).toBe("rook");
+});
+
+describe("the server's share of an award", () => {
+  const minute = () => writeProfile({ userId: "a", username: "a", guildId: "g1", day: DAY, update: (s) => applyListenMinute(s, { artist: null, newSong: false }, DAY) });
+
+  it("failing never says the XP was not stored, or the caller would pay it again", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    db.hooks.guildErrors = [new Error("down")];
+    expect(await minute()).toMatchObject({ gained: 11 });
+    expect(db.profiles.get("a")!.xp).toBe(11);
+  });
+
+  it("is tried again when another bot created the row first", async () => {
+    db.hooks.guildErrors = [Object.assign(new Error("dup"), { code: 11000 })];
+    await minute();
+    expect(db.guildXp.get("g1:a")).toEqual({ xp: 11, minutes: 1 });
+  });
 });

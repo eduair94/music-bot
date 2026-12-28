@@ -4569,8 +4569,8 @@
       "listen": "Écoute pendant {n} minutes",
       "together": "Écoute avec quelqu'un pendant {n} minutes",
       "artists": "Écoute {n} artistes différents",
-      "request": "Ajoute {n} morceaux toi-même",
-      "days": "Écoute pendant {n} jours différents"
+      "days": "Écoute pendant {n} jours différents",
+      "request": "Écoute {n} morceaux que tu as ajoutés"
     },
     "event": {
       "encore": {
@@ -4613,11 +4613,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Ajoute 50 morceaux toi-même"
+        "how": "Écoute 50 morceaux que tu as ajoutés"
       },
       "requests_250": {
         "name": "DJ résident",
-        "how": "Ajoute 250 morceaux toi-même"
+        "how": "Écoute 250 morceaux que tu as ajoutés"
       },
       "artists_25": {
         "name": "Chasseur de vinyles",
@@ -4705,8 +4705,8 @@
       "title": "Ajoute Bypass à un autre serveur",
       "about": "Les serveurs que tu amènes comptent pour deux badges et un style de carte.",
       "link": "Ton lien d'invitation :",
-      "rules": "Un serveur compte dès qu'il a au moins 3 membres et qu'il a lancé son premier morceau, tant qu'il garde Bypass.",
-      "add": "Ajouter à un serveur"
+      "add": "Ajouter à un serveur",
+      "rules": "Un serveur compte dès que 2 personnes autres que toi y ont écouté pendant 10 minutes, tant qu’il garde Bypass."
     },
     "news": {
       "badges": "{who} a obtenu {badges}",

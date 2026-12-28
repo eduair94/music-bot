@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const h = vi.hoisted(() => {
   /** Redis SET NX across "bots": a key set once refuses the next caller. */
@@ -21,6 +21,15 @@ const h = vi.hoisted(() => {
             const old = strings.get(key) ?? null;
             strings.set(key, value);
             return old;
+          });
+          return p;
+        },
+        sadd: (key: string, member: string) => {
+          ops.push(() => {
+            const id = `${key} ${member}`;
+            if (taken.has(id)) return 0;
+            taken.add(id);
+            return 1;
           });
           return p;
         },
@@ -188,27 +197,99 @@ describe("songs heard across bots", () => {
   });
 });
 
-describe("request XP", () => {
-  async function startSong(t: LevelTracker, q: any, track: any) {
-    await (t as any).onSongStart(q, track);
-  }
-
-  it("pays a requested song once, not on every loop", async () => {
-    const t = tracker();
+describe("silence pays nothing", () => {
+  const silent: Array<[string, (q: any) => void]> = [
+    ["the bot is muted by the server", (q) => (q.guild.members = { me: { voice: { serverMute: true } } })],
+    ["the bot sits in a stage's audience", (q) => (q.guild.members = { me: { voice: { suppress: true } } })],
+    ["the volume is 0", (q) => (q.node.volume = 0)],
+    ["it plays in the server's AFK channel, where nobody hears anything", (q) => Object.assign(q.guild, { afkChannelId: "afk" }) && (q.channel.id = "afk")]
+  ];
+  it.each(silent)("%s", async (_name, silence) => {
     const q = queue("g1", [member("a")]);
-    const track = { id: "t1", url: "u", author: "Muse", title: "x", requestedBy: { id: "a", bot: false, username: "a" } };
-    await startSong(t, q, track);
-    await startSong(t, q, track);
-    expect(h.writes).toHaveLength(1);
-    await startSong(t, q, { ...track, id: "t2" });
-    expect(h.writes).toHaveLength(2);
+    h.queues.push(q);
+    silence(q);
+    await tracker().sample(NOW);
+    expect(h.writes).toEqual([]);
   });
 
-  it("pays nothing for autoplay picks or bots", async () => {
+  it("still pays when the bot can be heard", async () => {
+    const q = queue("g1", [member("a")]) as any;
+    q.guild.members = { me: { voice: { serverMute: false, suppress: false } } };
+    q.node.volume = 1;
+    h.queues.push(q);
+    await tracker().sample(NOW);
+    expect(h.writes).toHaveLength(1);
+  });
+});
+
+describe("songs a person asked for", () => {
+  const MIN = 60_000;
+  let asked: string[];
+  let off: () => void;
+  beforeEach(() => {
+    asked = [];
+    off = onActivity("songRequested", ({ userId }) => void asked.push(userId));
+  });
+  afterEach(() => off());
+
+  function play(q: any, id: string, by: string, extra: object = {}) {
+    q.currentTrack = { id, url: id, title: id, author: "Muse", requestedBy: { id: by, bot: false, username: by }, ...extra };
+  }
+  const requests = () => h.writes.reduce((n, w) => n + w.stats.requests, 0);
+
+  it("count when the person hears them, once however long they last", async () => {
     const t = tracker();
     const q = queue("g1", [member("a")]);
-    await startSong(t, q, { id: "t1", metadata: { autoplay: true }, requestedBy: { id: "a", bot: false } });
-    await startSong(t, q, { id: "t2", requestedBy: { id: "b", bot: true } });
-    expect(h.writes).toEqual([]);
+    h.queues.push(q);
+    play(q, "t1", "a");
+    await t.sample(NOW);
+    await t.sample(NOW + MIN);
+    expect(asked).toEqual(["a"]);
+    expect(requests()).toBe(1);
+    play(q, "t2", "a");
+    await t.sample(NOW + 2 * MIN);
+    expect(asked).toEqual(["a", "a"]);
+  });
+
+  it("queueing a hundred songs and skipping through them earns one a minute at most", async () => {
+    const t = tracker();
+    const q = queue("g1", [member("a")]);
+    h.queues.push(q);
+    (t as any).start({ isReady: () => true });
+    const started = h.on.mock.calls.filter(([event]) => event === "playerStart").map(([, run]) => run);
+    for (let i = 0; i < 100; i++) {
+      play(q, `s${i}`, "a");
+      for (const run of started) await run(q, q.currentTrack);
+    }
+    await t.sample(NOW);
+    t.stop();
+    expect(asked).toEqual(["a"]);
+    expect(requests()).toBe(1);
+  });
+
+  it("two songs on loop count once each in a day, whichever bot plays them, and again the next day", async () => {
+    const q = queue("g1", [member("a")]);
+    h.queues.push(q);
+    for (let i = 0; i < 6; i++) {
+      play(q, i % 2 ? "t1" : "t2", "a");
+      await tracker().sample(NOW + i * MIN);
+    }
+    expect(asked).toHaveLength(2);
+    play(q, "t1", "a");
+    await tracker().sample(NOW + 24 * 60 * MIN);
+    expect(asked).toHaveLength(3);
+  });
+
+  it("don't count for someone who isn't there to hear them, nor for autoplay picks or bots", async () => {
+    const t = tracker();
+    const q = queue("g1", [member("a"), member("d", { selfDeaf: true })]);
+    h.queues.push(q);
+    play(q, "t1", "gone");
+    await t.sample(NOW);
+    play(q, "t2", "d");
+    await t.sample(NOW + MIN);
+    play(q, "t3", "a", { metadata: { autoplay: true } });
+    await t.sample(NOW + 2 * MIN);
+    expect(asked).toEqual([]);
   });
 });

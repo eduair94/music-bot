@@ -67,6 +67,9 @@ const WEEKLY_SLOTS: ReadonlyArray<readonly TaskTemplate[]> = [
   ]
 ];
 
+/** Tasks in a week: with all of them done it is a full week. */
+export const WEEKLY_TASKS = WEEKLY_SLOTS.length;
+
 export function utcDayKey(nowMs: number): string {
   return new Date(nowMs).toISOString().slice(0, 10);
 }
@@ -203,7 +206,7 @@ export interface BadgeFacts {
   artists: number;
   /** Top-3 finishes in a server's week. */
   podiums: number;
-  /** Servers brought with the personal invite link that played music and still have the bot. */
+  /** Servers brought with the personal invite link where other people listen and that still have the bot. */
   referrals: number;
   /** Problems reported or ideas sent that the team marked as done. */
   reports: number;
@@ -335,6 +338,16 @@ export function skinUnlocked(skin: SkinId, owned: readonly string[]): boolean {
 export function skinOfBadge(badge: BadgeId): SkinId | null {
   return SKIN_IDS.find((skin) => SKIN_BADGES[skin] === badge) ?? null;
 }
+
+// ── Servers brought ───────────────────────────────────────────────────────────
+
+/**
+ * A server someone brought counts once this many OTHER people have listened
+ * there for this long. Its size says nothing: an empty server filled with bots
+ * has members too.
+ */
+export const REFERRAL_LISTENERS = 2;
+export const REFERRAL_LISTEN_MINUTES = 10;
 
 // ── Weekly ranking ────────────────────────────────────────────────────────────
 

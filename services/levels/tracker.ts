@@ -12,14 +12,28 @@ import { writeProfile } from "./store";
 
 /**
  * Listener levels: once a minute every bot (private ones too) pays 1 XP to
- * each person listening in a channel where it is playing, and a little when a
- * song someone requested starts. A Redis key per person and minute makes sure
+ * each person listening in a channel where it is playing, and a little when
+ * they hear a song they asked for. A Redis key per person and minute makes sure
  * two bots in one channel pay once. Never throws into bot code.
  */
 
 const MINUTE_KEY_TTL_S = 180;
 /** How long the last song heard is remembered (a short break keeps the same song from counting twice). */
 const TRACK_KEY_TTL_S = 15 * 60;
+/** The songs a person asked for and heard on a UTC day, kept until that day is surely over. */
+const ASKED_KEY_TTL_S = 25 * 3600;
+
+/**
+ * Whether what the bot plays reaches the channel. Muted by the server, in a
+ * stage's audience, at volume 0 or in the AFK channel (where Discord lets
+ * nobody be heard) it plays to silence, and sitting in silence is not listening.
+ */
+function audible(queue: GuildQueue): boolean {
+  const voice = queue.guild.members?.me?.voice;
+  if (voice?.serverMute || voice?.suppress || queue.node.volume === 0) return false;
+  return !queue.guild.afkChannelId || queue.channel?.id !== queue.guild.afkChannelId;
+}
+
 /** A member in the channel counts only if they can hear it. */
 function listeners(channel: VoiceBasedChannel | null | undefined) {
   if (!channel) return [];
@@ -42,8 +56,6 @@ export class LevelTracker {
   private client: Client | null = null;
   private timer: NodeJS.Timeout | null = null;
   private startTimer: NodeJS.Timeout | null = null;
-  /** The last song start that paid request XP per server, so a looped song pays once. */
-  private lastStart = new Map<string, string>();
 
   public static getInstance(): LevelTracker {
     if (!this.instance) this.instance = new LevelTracker();
@@ -59,8 +71,6 @@ export class LevelTracker {
       this.timer.unref?.();
     }, msUntilNextSample(Date.now()) + 2_000);
     this.startTimer.unref?.();
-    const player = DiscordPlayerService.getInstance().getPlayer();
-    player?.events.on("playerStart", (queue, track) => void this.onSongStart(queue, track));
     console.log("[Levels] ✅ Listening XP started");
   }
 
@@ -104,7 +114,7 @@ export class LevelTracker {
       const day = utcDay(now);
       const sessions: Array<{ queue: GuildQueue; members: ReturnType<typeof listeners> }> = [];
       for (const queue of player.nodes.cache.values()) {
-        if (!queue || queue.deleted || !queue.connection || !queue.node.isPlaying()) continue;
+        if (!queue || queue.deleted || !queue.connection || !queue.node.isPlaying() || !audible(queue)) continue;
         const members = listeners(queue.channel);
         if (members.length) sessions.push({ queue, members });
       }
@@ -119,6 +129,20 @@ export class LevelTracker {
           const key = trackKey(songOf(queue));
           return key ? members.filter((m) => claimed.has(m.id)).map((m) => ({ id: m.id, key })) : [];
         })
+      );
+
+      /** Who asked for the song playing, if a person did (autoplay and radio picks keep a requester too). */
+      const askerOf = (queue: GuildQueue) => {
+        const track = songOf(queue);
+        return track && !isAutoplayTrack(track) && !track.requestedBy?.bot ? track.requestedBy?.id : undefined;
+      };
+      const asked = await this.askedAndHeard(
+        sessions.flatMap(({ queue, members }) => {
+          const id = askerOf(queue);
+          const key = trackKey(songOf(queue));
+          return id && key && claimed.has(id) && members.some((m) => m.id === id) ? [{ id, key }] : [];
+        }),
+        day
       );
 
       for (const { queue, members } of sessions) {
@@ -142,6 +166,9 @@ export class LevelTracker {
             ups.push({ userId: member.id, name: member.displayName, from: award.levelBefore, to: award.levelAfter });
           }
         }
+        const asker = paid.find((m) => m.id === askerOf(queue) && asked.has(m.id));
+        const up = asker ? await this.payRequest(queue, asker, day) : null;
+        if (up) ups.push(up);
         if (ups.length) {
           console.log(`[Levels] ${queue.guild.id}: ${ups.map((u) => `${u.userId} ${u.from}->${u.to}`).join(", ")}`);
           void announceLevelUps(queue, ups);
@@ -152,32 +179,34 @@ export class LevelTracker {
     }
   }
 
-  private async onSongStart(queue: GuildQueue, track: Track): Promise<void> {
-    try {
-      const requester = track.requestedBy;
-      // Autoplay and radio picks keep a requester but nobody asked for them.
-      if (!requester || requester.bot || isAutoplayTrack(track) || isGuessGameQueue(queue) || !DatabaseService.getInstance().isReady()) return;
-      // Loop mode starts the same song again and again: it pays once.
-      const key = trackKey(track) ?? "";
-      if (this.lastStart.get(queue.guild.id) === key) return;
-      this.lastStart.set(queue.guild.id, key);
-      emitActivity("songRequested", { userId: requester.id, guildId: queue.guild.id });
-      const day = utcDay(Date.now());
-      const award = await writeProfile({
-        userId: requester.id,
-        username: requester.username,
-        guildId: queue.guild.id,
-        day,
-        update: (stats) => applyRequest(stats, day)
-      });
-      if (award && award.levelAfter > award.levelBefore) {
-        const member = queue.guild.members.cache.get(requester.id);
-        void announceLevelUps(queue, [
-          { userId: requester.id, name: member?.displayName ?? requester.username, from: award.levelBefore, to: award.levelAfter }
-        ]);
-      }
-    } catch (error) {
-      warn("song request", error);
+  /**
+   * Which people hear a song they asked for that has not counted for them
+   * today. Asking pays when the song is heard, not when it starts: a queue
+   * skipped through, or two songs on loop all night, would earn the day's XP,
+   * the request tasks and the request badges in minutes.
+   */
+  private async askedAndHeard(asked: Array<{ id: string; key: string }>, day: string): Promise<Set<string>> {
+    if (asked.length === 0) return new Set();
+    const p = getRedis().pipeline();
+    for (const { id, key } of asked) {
+      p.sadd(`levels:asked:${id}:${day}`, key);
+      p.expire(`levels:asked:${id}:${day}`, ASKED_KEY_TTL_S);
     }
+    const results = (await p.exec()) ?? [];
+    return new Set(asked.filter((_, i) => results[i * 2]?.[1] === 1).map((a) => a.id));
+  }
+
+  /** Pays the song to the person who asked for it, `member`, who is hearing it. */
+  private async payRequest(queue: GuildQueue, member: { id: string; displayName: string; user: { username: string } }, day: string): Promise<LevelUp | null> {
+    emitActivity("songRequested", { userId: member.id, guildId: queue.guild.id });
+    const award = await writeProfile({
+      userId: member.id,
+      username: member.user.username,
+      guildId: queue.guild.id,
+      day,
+      update: (stats) => applyRequest(stats, day)
+    }).catch((error: unknown) => (warn("song request", error), null));
+    if (!award || award.levelAfter <= award.levelBefore) return null;
+    return { userId: member.id, name: member.displayName, from: award.levelBefore, to: award.levelAfter };
   }
 }

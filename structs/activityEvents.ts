@@ -27,7 +27,7 @@ export interface ListeningMinute {
 export interface ActivityEventMap {
   /** A minute heard with Bypass in a voice channel (server stats, listening quests). */
   listenMinute: ListeningMinute;
-  /** A song a person asked for started (autoplay, radio picks and loops do not count). */
+  /** A person heard a song they asked for, once per song and day (autoplay and radio picks do not count). */
   songRequested: { userId: string; guildId: string };
 }
 

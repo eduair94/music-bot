@@ -21,12 +21,16 @@ import { NAMESPACE } from "./services/views";
 let started = false;
 let counting = false;
 
-/** Says it in the server the music plays in, unless the server turned the module off. */
+/** Whether this server's listening counts for the Pass: not while it has the module off, nor while nobody knows. */
+async function countsIn(guildId: string): Promise<boolean> {
+  if (!DatabaseService.getInstance().isReady()) return false;
+  const settings = await GuildSettingsService.getInstance().getSettings(guildId).catch(() => null);
+  return Boolean(settings && !settings.disabledModules?.includes("rewards"));
+}
+
+/** Says it in the server the music plays in. */
 async function tell(guildId: string, earned: Earned[]): Promise<void> {
   if (!earned.length) return;
-  const settings = await GuildSettingsService.getInstance().getSettings(guildId).catch(() => null);
-  // Unknown settings stay quiet too: the server may have turned the Pass off.
-  if (!settings || settings.disabledModules?.includes("rewards")) return;
   const queue = DiscordPlayerService.getInstance().getPlayer()?.nodes.get(guildId);
   if (queue) await announceEarned(queue, earned);
 }
@@ -34,10 +38,10 @@ async function tell(guildId: string, earned: Earned[]): Promise<void> {
 function countListening(client: Client): void {
   const usernameOf = (userId: string) => client.users.cache.get(userId)?.username ?? "";
   onActivity("listenMinute", async (minute) => {
-    if (DatabaseService.getInstance().isReady()) await tell(minute.guildId, await recordMinute(minute, usernameOf));
+    if (await countsIn(minute.guildId)) await tell(minute.guildId, await recordMinute(minute, usernameOf));
   });
   onActivity("songRequested", async ({ userId, guildId }) => {
-    if (!DatabaseService.getInstance().isReady()) return;
+    if (!(await countsIn(guildId))) return;
     const earned = await recordRequest({ userId, guildId, username: usernameOf(userId) }, Date.now());
     if (earned) await tell(guildId, [earned]);
   });

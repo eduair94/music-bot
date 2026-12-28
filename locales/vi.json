@@ -4567,8 +4567,8 @@
       "listen": "Nghe nhạc {n} phút",
       "together": "Nghe cùng người khác {n} phút",
       "artists": "Nghe {n} nghệ sĩ khác nhau",
-      "request": "Tự thêm {n} bài hát",
-      "days": "Nghe nhạc vào {n} ngày khác nhau"
+      "days": "Nghe nhạc vào {n} ngày khác nhau",
+      "request": "Nghe {n} bài hát do bạn thêm"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Máy Hát",
-        "how": "Tự thêm 50 bài hát"
+        "how": "Nghe 50 bài hát do bạn thêm"
       },
       "requests_250": {
         "name": "DJ Ruột",
-        "how": "Tự thêm 250 bài hát"
+        "how": "Nghe 250 bài hát do bạn thêm"
       },
       "artists_25": {
         "name": "Thợ Săn Đĩa",
@@ -4703,8 +4703,8 @@
       "title": "Đưa Bypass đến máy chủ khác",
       "about": "Những máy chủ bạn mời Bypass vào được tính cho hai huy hiệu và một giao diện thẻ.",
       "link": "Link mời của bạn:",
-      "rules": "Máy chủ được tính khi có từ 3 thành viên trở lên và đã phát bài hát đầu tiên, miễn là vẫn còn giữ Bypass.",
-      "add": "Thêm vào máy chủ"
+      "add": "Thêm vào máy chủ",
+      "rules": "Một máy chủ được tính khi có 2 người không phải bạn đã nghe nhạc ở đó trong 10 phút, và vẫn được tính chừng nào máy chủ còn giữ Bypass."
     },
     "news": {
       "badges": "{who} đã nhận được {badges}",

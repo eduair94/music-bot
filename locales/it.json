@@ -4567,8 +4567,8 @@
       "listen": "Ascolta per {n} minuti",
       "together": "Ascolta in compagnia per {n} minuti",
       "artists": "Ascolta {n} artisti diversi",
-      "request": "Aggiungi {n} brani di persona",
-      "days": "Ascolta in {n} giorni diversi"
+      "days": "Ascolta in {n} giorni diversi",
+      "request": "Ascolta {n} brani aggiunti da te"
     },
     "event": {
       "encore": {
@@ -4611,11 +4611,11 @@
       },
       "requests_50": {
         "name": "Jukebox",
-        "how": "Aggiungi 50 brani di persona"
+        "how": "Ascolta 50 brani aggiunti da te"
       },
       "requests_250": {
         "name": "DJ resident",
-        "how": "Aggiungi 250 brani di persona"
+        "how": "Ascolta 250 brani aggiunti da te"
       },
       "artists_25": {
         "name": "Cacciatore di vinili",
@@ -4703,8 +4703,8 @@
       "title": "Porta Bypass in un altro server",
       "about": "I server che porti contano per due badge e una skin per la card.",
       "link": "Il tuo link di invito:",
-      "rules": "Un server conta quando ha almeno 3 membri e ha riprodotto il suo primo brano, finché tiene Bypass.",
-      "add": "Aggiungi a un server"
+      "add": "Aggiungi a un server",
+      "rules": "Un server conta quando 2 persone oltre a te ci hanno ascoltato musica per 10 minuti, e finché tiene Bypass."
     },
     "news": {
       "badges": "{who} ha ottenuto {badges}",
