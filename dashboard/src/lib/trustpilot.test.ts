@@ -68,4 +68,17 @@ describe("getTrustpilotPage", () => {
     reply(200, empty);
     expect(await get()).not.toBeNull();
   });
+
+  it("does not hold the page for a slow read, whose answer serves the next render", async () => {
+    const get = await load();
+    let answer = (_: Response) => {};
+    fetchMock.mockReturnValueOnce(new Promise<Response>((resolve) => (answer = resolve)));
+    const started = performance.now();
+    expect(await get()).toBeNull();
+    expect(performance.now() - started).toBeLessThan(2500);
+    answer(new Response(JSON.stringify(empty)));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    fetchMock.mockRejectedValueOnce(new Error("down"));
+    expect(await get()).not.toBeNull();
+  });
 });

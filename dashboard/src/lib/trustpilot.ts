@@ -1,6 +1,7 @@
 import "server-only";
 import { unstable_cache } from "next/cache";
 import { toTrustpilotPage, TRUSTPILOT_DOMAIN, type TrustpilotPage } from "./trustpilot-shape";
+import { withTimeout } from "./with-timeout";
 
 /*
  * This site's page on Trustpilot, through the owner's reader. Same rules as
@@ -13,6 +14,8 @@ import { toTrustpilotPage, TRUSTPILOT_DOMAIN, type TrustpilotPage } from "./trus
 
 const READER = process.env.TRUSTPILOT_READER_URL || "https://trustpilot.digitalshopuy.com";
 const TIMEOUT_MS = 4000;
+/** A render waits less than the read may take: a slower answer goes to the cache and serves the next one. */
+const PATIENCE_MS = 1500;
 const FRESH_SECONDS = 6 * 60 * 60;
 /** After a failure with nothing cached, renders (one a minute per language) don't ask again for this long. */
 const RETRY_MS = 10 * 60_000;
@@ -36,11 +39,10 @@ let retryAt = 0;
 /** The page and its latest reviews; null while the domain has none or nothing could be read yet. */
 export async function getTrustpilotPage(): Promise<TrustpilotPage | null> {
   if (Date.now() < retryAt) return null;
-  try {
-    return await cached();
-  } catch (error) {
+  const reading = cached().catch((error: unknown) => {
     retryAt = Date.now() + RETRY_MS;
     console.warn("[trustpilot] read failed:", error instanceof Error ? error.message : error);
     return null;
-  }
+  });
+  return withTimeout(reading, PATIENCE_MS);
 }
