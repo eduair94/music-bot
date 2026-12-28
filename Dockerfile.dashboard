@@ -58,6 +58,7 @@ COPY --from=build /app/dashboard/.next ./.next
 COPY --from=build /app/dashboard/public ./public
 COPY --from=build /app/dashboard/package.json ./package.json
 COPY --from=build /app/dashboard/next.config.mjs ./next.config.mjs
+COPY dashboard/scripts/keep-static.mjs ./scripts/keep-static.mjs
 COPY --from=prod-deps /app/dashboard/node_modules ./node_modules
 
 # Same resolution shim as the build stage, for any server code under
@@ -66,4 +67,7 @@ RUN ln -s dashboard/node_modules /app/node_modules
 
 EXPOSE 4123
 
-CMD ["npm", "run", "start"]
+# keep-static brings back the CSS and JS of recent builds (volume in
+# docker-compose.yml). It runs first because Next lists its static files once,
+# when it starts; the site starts whether or not it worked.
+CMD ["sh", "-c", "node scripts/keep-static.mjs; exec npm run start"]

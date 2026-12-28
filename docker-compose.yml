@@ -88,3 +88,10 @@ services:
     ports:
       # Bound to loopback: public traffic arrives through cloudflared on the host
       - "127.0.0.1:4123:4123"
+    volumes:
+      # CSS and JS of recent builds, for pages opened or cached before a deploy
+      # (dashboard/scripts/keep-static.mjs).
+      - dashboard-static:/app/dashboard/static-keep
+
+volumes:
+  dashboard-static:
