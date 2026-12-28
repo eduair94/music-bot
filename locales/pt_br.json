@@ -1387,6 +1387,7 @@
     "lost": "O modo 24/7 foi desativado porque o membro que o ativou não tem mais Founder nem um voto ativo.",
     "needVoice": "Entre no canal de voz onde devo ficar e use /247 de novo.",
     "trialOver": "O modo 24/7 foi desativado: o primeiro dia grátis para novos servidores acabou. Ser Founder, ou votar em uma lista de bots, ativa ele de novo com /247.",
+    "trialPlayed": "Toquei {hours} h de música aqui.",
     "trialOn": "Grátis no primeiro dia do seu servidor. O 24/7 grátis termina {time}; depois disso ele precisa de Founder ou de um voto em uma lista de bots."
   },
   "language": {

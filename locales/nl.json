@@ -1387,6 +1387,7 @@
     "lost": "24/7-modus is uitgezet omdat het lid dat hem aanzette geen Founder of actieve stem meer heeft.",
     "needVoice": "Join het spraakkanaal waarin ik moet blijven en gebruik dan /247 opnieuw.",
     "trialOver": "24/7-modus is uitgeschakeld: de gratis eerste dag voor nieuwe servers is voorbij. Founder, of een stem op een botlijst, zet het weer aan met /247.",
+    "trialPlayed": "Ik heb hier {hours} uur muziek gespeeld.",
     "trialOn": "Gratis op de eerste dag van je server. De gratis 24/7 eindigt {time}; daarna heb je Founder nodig of een stem op een botlijst."
   },
   "language": {

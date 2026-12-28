@@ -1387,6 +1387,7 @@
     "lost": "Der 24/7-Modus wurde deaktiviert, weil das Mitglied, das ihn aktiviert hat, kein Founder mehr ist oder keinen aktiven Vote mehr hat.",
     "needVoice": "Tritt dem Sprachkanal bei, in dem ich bleiben soll, und führe dann /247 erneut aus.",
     "trialOver": "Der 24/7-Modus wurde ausgeschaltet: Der kostenlose erste Tag für neue Server ist vorbei. Mit Founder oder einer Stimme auf einer Bot-Liste schaltest du ihn mit /247 wieder ein.",
+    "trialPlayed": "Ich habe hier {hours} Std. Musik gespielt.",
     "trialOn": "Auf deinem Server ist es am ersten Tag kostenlos. Das kostenlose 24/7 endet {time}; danach braucht es Founder oder eine Stimme auf einer Bot-Liste."
   },
   "language": {

@@ -1387,6 +1387,7 @@
     "lost": "24/7 modu kapatıldı çünkü onu açan üyenin artık Founder'ı veya aktif bir oyu yok.",
     "needVoice": "Kalmamı istediğin ses kanalına katıl, sonra /247 komutunu tekrar çalıştır.",
     "trialOver": "24/7 modu kapatıldı: yeni sunucular için ücretsiz ilk gün sona erdi. Founder olmak ya da bir bot listesinde oy vermek, /247 komutuyla modu yeniden açar.",
+    "trialPlayed": "Burada {hours} saat müzik çaldım.",
     "trialOn": "Sunucunun ilk gününde ücretsiz. Ücretsiz 7/24 süresi {time} sona erer; bundan sonra Founder veya bir bot listesinde oy vermen gerekir."
   },
   "language": {

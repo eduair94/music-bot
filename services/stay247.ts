@@ -5,6 +5,7 @@ import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { STAY247_SLOT, stay247Of, stay247Update } from "../utils/instance";
 import { hasPremiumFeature } from "../utils/premiumCheck";
+import { trialOverNotice } from "../utils/upsell";
 import { DatabaseService } from "./database";
 import { DiscordPlayerService, QueueMetadata } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
@@ -180,8 +181,11 @@ export class Stay247Service {
     const channel = textChannelId ? guild.channels.cache.get(textChannelId) : null;
     if (channel && channel.isTextBased() && "send" in channel) {
       const locale = await localeForGuild(guild);
-      const key = enabledInTrial(await stay247Trial(guild.id), stay?.enabledAt) ? "stay247.trialOver" : "stay247.lost";
-      await channel.send({ content: `🌙 ${runWithLocale(locale, () => i18n.__(key))}`, allowedMentions: { parse: [] } }).catch(() => undefined);
+      // The server's whole playtime is its first day's: only a first join has a trial.
+      const trialOver = enabledInTrial(await stay247Trial(guild.id), stay?.enabledAt);
+      const playedSec = trialOver ? (await GuildSettingsService.getInstance().getSettings(guild.id)).totalPlaytime ?? 0 : 0;
+      const notice = runWithLocale(locale, () => (trialOver ? trialOverNotice(playedSec) : { content: `🌙 ${i18n.__("stay247.lost")}` }));
+      await channel.send({ ...notice, allowedMentions: { parse: [] } }).catch(() => undefined);
     }
   }
 }

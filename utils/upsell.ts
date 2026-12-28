@@ -4,6 +4,25 @@ import { FOUNDER_PRICE_USD, FOUNDER_SPOTS, PATREON_URL, SUPPORT_INVITE_URL, TOPG
 import { i18n } from "./i18n";
 import { PremiumFeature, premiumFeatureName } from "./premiumFeatures";
 
+const linkButton = (label: string, url: string) => new ButtonBuilder().setLabel(label).setStyle(ButtonStyle.Link).setURL(url);
+const founderButton = () => linkButton(i18n.__("upsell.becomeFounder"), PATREON_URL);
+/** Null until the top.gg listing is wired: a vote gives nothing before that. */
+const voteButton = () => (process.env.TOPGG_TOKEN ? linkButton(i18n.__("upsell.voteButton"), TOPGG_VOTE_URL) : null);
+
+/**
+ * The channel notice when a server's free first day of 24/7 ends: what the day
+ * gave (`playedSec` of music, said from two hours up) and the two ways to
+ * turn it back on.
+ */
+export function trialOverNotice(playedSec: number) {
+  const hours = Math.floor(playedSec / 3600);
+  const lines = [`🌙 ${i18n.__("stay247.trialOver")}`];
+  if (hours >= 2) lines.unshift(`🎶 ${i18n.__mf("stay247.trialPlayed", { hours })}`);
+  const vote = voteButton();
+  const row = new ActionRowBuilder<ButtonBuilder>().addComponents(...(vote ? [vote] : []), founderButton());
+  return { content: lines.join("\n"), components: [row] };
+}
+
 /**
  * One reply for every premium wall: what the user just hit, what Founder
  * costs, and the two steps that turn a pledge into working perks. Before this,
@@ -19,20 +38,19 @@ export function premiumUpsell(feature: PremiumFeature) {
       value: i18n.__("upsell.afterJoinSteps"),
     });
 
-  const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
-    new ButtonBuilder().setLabel(i18n.__("upsell.becomeFounder")).setStyle(ButtonStyle.Link).setURL(PATREON_URL)
-  );
+  const row = new ActionRowBuilder<ButtonBuilder>().addComponents(founderButton());
 
   // Vote perks cover 24/7 and quality for 12 h, once the top.gg listing is live.
-  if (process.env.TOPGG_TOKEN && (feature === "stay_24_7" || feature === "max_quality")) {
+  const vote = voteButton();
+  if (vote && (feature === "stay_24_7" || feature === "max_quality")) {
     embed.addFields({ name: i18n.__("upsell.voteTitle"), value: i18n.__("upsell.voteBody") });
-    row.addComponents(new ButtonBuilder().setLabel(i18n.__("upsell.voteButton")).setStyle(ButtonStyle.Link).setURL(TOPGG_VOTE_URL));
+    row.addComponents(vote);
   }
 
   // Boosting the support server unlocks Founder perks while the boost lasts.
   if ((BOOSTER_PERK_FEATURES as readonly string[]).includes(feature)) {
     embed.addFields({ name: i18n.__("upsell.boostTitle"), value: i18n.__("upsell.boostBody") });
-    row.addComponents(new ButtonBuilder().setLabel(i18n.__("upsell.boostButton")).setStyle(ButtonStyle.Link).setURL(SUPPORT_INVITE_URL));
+    row.addComponents(linkButton(i18n.__("upsell.boostButton"), SUPPORT_INVITE_URL));
   }
 
   return { embeds: [embed], components: [row], ephemeral: true as const };

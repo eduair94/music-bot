@@ -1387,6 +1387,7 @@
     "lost": "24/7-modus ble slått av fordi medlemmet som slo den på ikke lenger har Founder eller en aktiv stemme.",
     "needVoice": "Bli med i talekanalen jeg skal bli i, og kjør /247 igjen.",
     "trialOver": "24/7-modus ble slått av: den gratis første dagen for nye servere er over. Founder, eller en stemme på en botliste, slår den på igjen med /247.",
+    "trialPlayed": "Jeg har spilt {hours} t musikk her.",
     "trialOn": "Gratis på serverens første dag. Gratis 24/7 avsluttes {time}; etter det krever det Founder eller en stemme på en botliste."
   },
   "language": {
