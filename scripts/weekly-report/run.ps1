@@ -41,7 +41,25 @@ if ($p.ExitCode -ne 0 -or -not (Test-Path $data) -or (Get-Item $data).Length -lt
 }
 Log "bot data: $((Get-Item $data).Length) bytes"
 
-# 2. Headless Claude.
+# 2. Headless Claude, on the plan account with the most headroom: the rotation the daily run uses
+# (~/.claude/tools/claude-accounts). W52 died in seconds because the default account was at its weekly limit.
+$accounts = Join-Path $env:USERPROFILE '.claude\tools\claude-accounts'
+# Points the next claude run at an account not in $tried and returns its label; '' when none has headroom.
+function Select-ClaudeAccount([string[]]$tried) {
+  $picker = Join-Path $accounts 'pick.mjs'
+  if (-not (Test-Path $picker)) { if ($tried) { return '' } else { return 'default' } }
+  $pickArgs = @($picker)
+  if ($tried) { $pickArgs += @('--exclude', ($tried -join ',')) }
+  $pick = & node @pickArgs
+  if ($LASTEXITCODE -ne 0 -or -not $pick) { return '' }
+  $label, $dir = (@($pick)[0] -split "`t")[0, 1]
+  if ($dir -eq 'default') { Remove-Item Env:CLAUDE_CONFIG_DIR -ErrorAction SilentlyContinue }
+  else {
+    & node (Join-Path $accounts 'sync-account.mjs') $dir | Out-Null
+    $env:CLAUDE_CONFIG_DIR = $dir
+  }
+  return $label
+}
 $prompt = @"
 DATA_JSON: $data
 STATE_DIR: $state
@@ -51,10 +69,20 @@ REPO: $repo
 Follow the instructions in $repo\scripts\weekly-report\PROMPT.md exactly.
 "@
 $claudeLog = Join-Path $state "claude-$week.log"
+# Windows PowerShell makes a program's first stderr line a terminating error under 'Stop': a sign-in
+# warning from claude ended the W52 run with an empty log and no line here.
+$ErrorActionPreference = 'Continue'
 Push-Location $repo
 try {
-  $prompt | & claude -p --permission-mode bypassPermissions --output-format text 2>&1 | Out-File -FilePath $claudeLog -Encoding utf8
-  $code = $LASTEXITCODE
+  $tried = @()
+  while ($true) {
+    $label = Select-ClaudeAccount $tried
+    if (-not $label) { Log 'no Claude account with headroom'; break }
+    $tried += $label
+    $prompt | & claude -p --permission-mode bypassPermissions --output-format text 2>&1 | Out-File -FilePath $claudeLog -Encoding utf8
+    $code = $LASTEXITCODE
+    Log "claude exit $code on account $label; summary exists: $(Test-Path $summary)"
+    if ((Test-Path $summary) -or -not (Select-String -Path $claudeLog -Pattern 'hit your [a-z0-9 -]*limit|limit reached' -Quiet)) { break }
+  }
 } finally { Pop-Location }
-Log "claude exit $code; summary exists: $(Test-Path $summary)"
 if (-not (Test-Path $summary)) { exit 1 }
