@@ -52,9 +52,8 @@ Inputs (paths are given in the first lines of the user message):
   while nothing was playing there. The member saw a confirmation, then
   silence, and usually typed again. `silent` of `accepted`, `servers`,
   `byCommand`, `examples` (time, command, last 5 digits of the server).
-  Baseline 12-04..12-10 (bot before the 12-11 deploy): 11 of 45 in 5
-  servers. Since 12-11 a failed song is a track `error`, so what is left
-  here is a request that hung (voice never connected, an AI playlist whose
+  Baseline 12-04..12-10: 11 of 45. A failed song is a track `error`, so this
+  is a request that hung (voice never connected, an AI playlist whose
   songs never resolved): worth a look in the logs at those times. An
   `/ai playlist play:False` looks the same and is a false positive.
   `events.games` counts guess-the-song starts by where they came from
@@ -144,8 +143,9 @@ Read `DATA_JSON`. Then collect, for the last 7 days and the 7 before:
 
 - **First sessions**: pipe `~/.claude/tools/scheduled-agents/bypass/scripts/new-servers.js`
   (`-e SINCE_DAYS=7`, read-only, recipe in that folder's NOTES.md) for each new
-  server's first commands and refusals: W50's top finding (`cantJoin` on the
-  first /play) showed only there.
+  server's first commands and refusals, and `weekly-cohort.js` beside it for who
+  came back by source, by songs in the first session and by nudge. Before
+  "N servers did X then Y", list those servers' events one by one.
 
 A source that fails is not a reason to stop: write "sin datos: <reason>" for
 it and continue.
