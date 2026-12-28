@@ -812,6 +812,17 @@ body:has(.fest) {
   mask-repeat: repeat;
 }
 
+/*
+ * A mask also cuts whatever leaves the box, and the bill's tight lines leave
+ * Japanese, Chinese and Arabic letters taller than theirs: every title lost
+ * its top edge. Room for them, taken back by the margin so nothing moves.
+ */
+.site .bill.ink-print,
+.site .bill .ink-print {
+  padding-block: 0.15em;
+  margin-block: -0.15em;
+}
+
 /* The gate's signs light in order once, on load: the stage rule draws across,
    then the arrow drops. Without motion they are simply printed. */
 @media (prefers-reduced-motion: no-preference) {
