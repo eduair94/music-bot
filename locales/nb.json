@@ -1305,7 +1305,8 @@
     "restarting": "Starter på nytt for en oppdatering. Musikken fortsetter der den slapp om et øyeblikk.",
     "keepPlaying": "Fortsett å spille",
     "keepPlayingNothing": "Fant ikke en relatert sang denne gangen. Legg til en med /play, så fortsetter autoavspilling derfra.",
-    "pinnedIn": "Den live spilleren er festet i {channel}. Knappene på denne private kopien fungerer også."
+    "pinnedIn": "Den live spilleren er festet i {channel}. Knappene på denne private kopien fungerer også.",
+    "todaysTasks": "Dagens oppgaver"
   },
   "queueView": {
     "title": "Kø",
@@ -2396,7 +2397,9 @@
     "supportButton": "Supportserver",
     "helpHint": "Ideer, feil eller hyggelige ord? Send dem med {command}.",
     "quoteLabel": "Kan vi sitere dette på nettsiden til Bypass?",
-    "quoteDescription": "Vi viser bare meldingen, aldri brukernavnet ditt eller navnet på serveren."
+    "quoteDescription": "Vi viser bare meldingen, aldri brukernavnet ditt eller navnet på serveren.",
+    "reportButton": "Meld fra om et problem",
+    "ideaButton": "Foreslå en idé"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Spill",
       "description": "Musikkquiz, Higher or Lower og Fullfør teksten i en Discord-aktivitet, med resultatkort og en serverrangering"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Daglige og ukentlige musikkoppgaver, merker, kortdesign og ukens toppliste"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "Bare DJ-er og serveradministratorer kan hoppe over eller styre musikken når DJ-only-modus er på.",
     "howTo": "Serveradministratorer: {mode} slår DJ-only-modus av eller på, {give} gjør noen til DJ, {options} angir hvem andre som kan hoppe over."
+  },
+  "rewards": {
+    "description": "Musikkoppgavene dine for i dag og denne uka, merker, kortdesign, toppliste og invitasjonslenke",
+    "title": "Passet ditt",
+    "open": "Se passet mitt",
+    "unavailable": "Passet er ikke tilgjengelig akkurat nå. Prøv igjen om et minutt.",
+    "tab": {
+      "tasks": "Oppgaver",
+      "badges": "Merker",
+      "skins": "Design",
+      "ranking": "Toppliste",
+      "invite": "Inviter"
+    },
+    "today": "I dag",
+    "thisWeek": "Denne uka",
+    "changes": "Nye oppgaver {when}",
+    "sameForAll": "Alle får de samme oppgavene. De telles automatisk mens du hører på med Bypass i en talekanal.",
+    "closest": "Nærmeste merke: **{badge}**. {how}.",
+    "task": {
+      "listen": "Hør på i {n} minutter",
+      "together": "Hør på sammen med noen i {n} minutter",
+      "artists": "Hør {n} forskjellige artister",
+      "request": "Legg til {n} låter selv",
+      "days": "Hør på {n} forskjellige dager"
+    },
+    "event": {
+      "encore": {
+        "name": "Nyttårsencore"
+      },
+      "weekend": {
+        "name": "Festivalhelg"
+      },
+      "ends": "Slutter {when}",
+      "next": "Neste arrangement: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Dørene åpner",
+        "how": "Fullfør din første oppgave"
+      },
+      "streak_3": {
+        "name": "Gnist",
+        "how": "Hør på 3 dager på rad"
+      },
+      "streak_7": {
+        "name": "I fyr og flamme",
+        "how": "Hør på 7 dager på rad"
+      },
+      "streak_30": {
+        "name": "Døgnet rundt",
+        "how": "Hør på 30 dager på rad"
+      },
+      "hours_10": {
+        "name": "Hodetelefonene på",
+        "how": "Hør på i 10 timer"
+      },
+      "hours_50": {
+        "name": "Tiden flyr",
+        "how": "Hør på i 50 timer"
+      },
+      "hours_200": {
+        "name": "Fyrtårn",
+        "how": "Hør på i 200 timer"
+      },
+      "requests_50": {
+        "name": "Jukeboks",
+        "how": "Legg til 50 låter selv"
+      },
+      "requests_250": {
+        "name": "Husets DJ",
+        "how": "Legg til 250 låter selv"
+      },
+      "artists_25": {
+        "name": "Platejeger",
+        "how": "Hør 25 forskjellige artister"
+      },
+      "artists_100": {
+        "name": "Verdensturné",
+        "how": "Hør 100 forskjellige artister"
+      },
+      "together_300": {
+        "name": "Leirbål",
+        "how": "Hør på sammen med noen i 5 timer"
+      },
+      "full_week": {
+        "name": "Rent bord",
+        "how": "Fullfør alle ukesoppgavene i løpet av én uke"
+      },
+      "podium": {
+        "name": "Pallplass",
+        "how": "Avslutt en uke blant topp 3 på serveren din"
+      },
+      "promoter_1": {
+        "name": "Promotør",
+        "how": "Få Bypass inn på 1 server med invitasjonslenken din"
+      },
+      "promoter_5": {
+        "name": "Turnésjef",
+        "how": "Få Bypass inn på 5 servere med invitasjonslenken din"
+      },
+      "soundcheck": {
+        "name": "Lydsjekk",
+        "how": "Meld fra om et problem eller foreslå en idé som vi lanserer"
+      },
+      "early": {
+        "name": "Tidlig ute",
+        "how": "Hør på med Bypass før februar 2027"
+      },
+      "encore": {
+        "name": "Nyttårsencore",
+        "how": "Fullfør Nyttårsencore-oppgaven"
+      },
+      "weekend": {
+        "name": "Festivalhelg",
+        "how": "Fullfør en Festivalhelg-oppgave"
+      }
+    },
+    "badges": {
+      "count": "{have} av {all}",
+      "alt": "Merkesamling: de du har fått vises i farger, de som mangler er svake",
+      "fresh": "Nytt: {badges}",
+      "upNext": "Neste på lista",
+      "show": "Vis dem frem",
+      "shown": "{user} viser frem merkene sine",
+      "showWait": "Du har nettopp vist dem frem. Prøv igjen om et par minutter."
+    },
+    "skin": {
+      "booth": "Billettluka",
+      "radio": "Radiotårnet",
+      "crates": "Platekassene",
+      "rooftop": "Takkonsert",
+      "tourbus": "Turnébussen",
+      "fireworks": "Fyrverkeri",
+      "campground": "Teltplassen"
+    },
+    "skins": {
+      "title": "Kortdesign",
+      "about": "Hvert design følger med et merke og endrer bildet på lyttekortet ditt: {command}",
+      "alt": "Kortdesign: de opplåste vises i farger, de låste er svake",
+      "inUse": "På kortet ditt",
+      "yours": "Låst opp",
+      "pick": "Velg bildet til kortet ditt",
+      "usual": "Det vanlige bildet",
+      "usualAbout": "Toppsjangeren din, eller din personlige plakat"
+    },
+    "ranking": {
+      "title": "Ukens rangering",
+      "about": "1 poeng per minutt du lytter, pluss XP fra oppdragene dine. Starter på nytt {when}.",
+      "points": "{n} p",
+      "empty": "Ingen på denne serveren har poeng ennå denne uka. Start med {command}.",
+      "you": "Du er #{rank} med {n} p",
+      "gap": "{n} p til neste plass",
+      "global": "#{rank} av alle på Bypass denne uka, med {n} p"
+    },
+    "invite": {
+      "title": "Ta med Bypass til en annen server",
+      "about": "Servere du tar den med til, teller mot to merker og et kortdesign.",
+      "link": "Invitasjonslenken din:",
+      "rules": "En server teller når den har minst 3 medlemmer og har spilt sin første låt, så lenge den beholder Bypass.",
+      "add": "Legg til på en server"
+    },
+    "news": {
+      "badges": "{who} fikk {badges}",
+      "badgesMore": "{who} fikk {badges} og {more} til",
+      "skins": "Nytt kortdesign: {skins}"
+    },
+    "board": {
+      "name": "Denne uka",
+      "unit": "{value} p"
+    }
   }
 }

@@ -1305,7 +1305,8 @@
     "restarting": "Kei te tīmata anō mō te whakahou. Ka haere tonu te waiata i te wāhi i mutu ai i roto i te wā poto.",
     "keepPlaying": "Haere tonu te purei",
     "keepPlayingNothing": "Kare i kitea he waiata e rite ana i tenei wa. Tāpirihia tētahi mā /play, ā, ka haere tonu te autoplay mai i reira.",
-    "pinnedIn": "Kua whakapiritia te kaiwhakatangi ora ki {channel}. Ka mahi ngā pātene o tēnei kape motuhake hoki."
+    "pinnedIn": "Kua whakapiritia te kaiwhakatangi ora ki {channel}. Ka mahi ngā pātene o tēnei kape motuhake hoki.",
+    "todaysTasks": "Ngā mahi o te rā"
   },
   "queueView": {
     "title": "Rārangi",
@@ -2396,7 +2397,9 @@
     "supportButton": "Tūmau tautoko",
     "helpHint": "He whakaaro, he hapa, he kupu atawhai rānei? Tukuna mā {command}.",
     "quoteLabel": "Ka āhei rānei mātou ki te whakahua i tēnei ki te paetukutuku o Bypass?",
-    "quoteDescription": "Ko te karere anake ka whakaaturia e mātou, kāore rawa tō ingoa kaiwhakamahi, tō ingoa tūmau rānei."
+    "quoteDescription": "Ko te karere anake ka whakaaturia e mātou, kāore rawa tō ingoa kaiwhakamahi, tō ingoa tūmau rānei.",
+    "reportButton": "Pūrongotia he raru",
+    "ideaButton": "Tukuna he whakaaro"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Tākaro",
       "description": "Whakataetae waiata, Teitei iho rānei, me Whakaoti i te waiata i tētahi Mahi Discord, me ngā kāri hua me tētahi tūranga kaupapa"
+    },
+    "rewards": {
+      "name": "Pāhi",
+      "description": "Ngā mahi puoro o ia rā, o ia wiki, ngā tohu, ngā kiri kāri me te tūranga o te wiki"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "Ko ngā DJ me ngā kaiwhakahaere tūmau anake ka taea te whakahoki atu, te whakahaere rānei i te waiata i te wā e whakahohe ana te aratau DJ-anake.",
     "howTo": "Ngā kaiwhakahaere tūmau: {mode} ka whakahohe, ka whakakore rānei i te aratau DJ-anake, {give} ka hanga i tētahi hei DJ, {options} ka whakatakoto ko wai atu ka taea te whakahoki."
+  },
+  "rewards": {
+    "description": "Ō mahi puoro mō tēnei rā me tēnei wiki, ō tohu, kiri kāri, tūranga me tō hono pōwhiri",
+    "title": "Tō pāhi",
+    "open": "Tirohia taku pāhi",
+    "unavailable": "Kāore te pāhi e wātea ināianei. Whakamātauria anō ā tētahi meneti.",
+    "tab": {
+      "tasks": "Mahi",
+      "badges": "Tohu",
+      "skins": "Kiri",
+      "ranking": "Tūranga",
+      "invite": "Pōwhiri"
+    },
+    "today": "Tēnei rā",
+    "thisWeek": "Tēnei wiki",
+    "changes": "Ka puta he mahi hou {when}",
+    "sameForAll": "He ōrite ngā mahi mā te katoa. Ka tatau aunoa i a koe e whakarongo ana me Bypass i tētahi hongere reo.",
+    "closest": "Te tohu tata rawa: **{badge}**. {how}.",
+    "task": {
+      "listen": "Whakarongo mō te {n} meneti",
+      "together": "Whakarongo tahi me tētahi atu mō te {n} meneti",
+      "artists": "Rangona ngā ringatoi rerekē e {n}",
+      "request": "Tāpirihia e koe ngā waiata e {n}",
+      "days": "Whakarongo i ngā rā rerekē e {n}"
+    },
+    "event": {
+      "encore": {
+        "name": "Te Waiata Anō o te Tau Hou"
+      },
+      "weekend": {
+        "name": "Wiki Whakataa Ahurei"
+      },
+      "ends": "Ka mutu {when}",
+      "next": "Te kaupapa e whai ake nei: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Kua Tuwhera ngā Tatau",
+        "how": "Whakaotia tō mahi tuatahi"
+      },
+      "streak_3": {
+        "name": "Korakora",
+        "how": "Whakarongo mō ngā rā e 3 whai muri i tētahi"
+      },
+      "streak_7": {
+        "name": "Kei te Muramura",
+        "how": "Whakarongo mō ngā rā e 7 whai muri i tētahi"
+      },
+      "streak_30": {
+        "name": "Ao me te Pō",
+        "how": "Whakarongo mō ngā rā e 30 whai muri i tētahi"
+      },
+      "hours_10": {
+        "name": "Kua Mau ngā Pūtaringa",
+        "how": "Whakarongo mō te 10 hāora"
+      },
+      "hours_50": {
+        "name": "Rere ana te Wā",
+        "how": "Whakarongo mō te 50 hāora"
+      },
+      "hours_200": {
+        "name": "Whare Rama",
+        "how": "Whakarongo mō te 200 hāora"
+      },
+      "requests_50": {
+        "name": "Pouaka Waiata",
+        "how": "Tāpirihia e koe ngā waiata e 50"
+      },
+      "requests_250": {
+        "name": "DJ Tūturu",
+        "how": "Tāpirihia e koe ngā waiata e 250"
+      },
+      "artists_25": {
+        "name": "Kaikeri Pakopae",
+        "how": "Rangona ngā ringatoi rerekē e 25"
+      },
+      "artists_100": {
+        "name": "Haerenga o te Ao",
+        "how": "Rangona ngā ringatoi rerekē e 100"
+      },
+      "together_300": {
+        "name": "Ahi Puni",
+        "how": "Whakarongo tahi me tētahi atu mō te 5 hāora"
+      },
+      "full_week": {
+        "name": "Oti Katoa",
+        "how": "Whakaotia ngā mahi ā-wiki katoa o tētahi wiki"
+      },
+      "podium": {
+        "name": "Atamira Toa",
+        "how": "Whakamutua tētahi wiki i roto i te 3 o runga o tō tūmau"
+      },
+      "promoter_1": {
+        "name": "Kaiwhakatairanga",
+        "how": "Kawea a Bypass ki te tūmau 1 mā tō hono pōwhiri"
+      },
+      "promoter_5": {
+        "name": "Kaiwhakahaere Haerenga",
+        "how": "Kawea a Bypass ki ngā tūmau e 5 mā tō hono pōwhiri"
+      },
+      "soundcheck": {
+        "name": "Arowhai Oro",
+        "how": "Pūrongotia he raru, tukuna rānei he whakaaro ka whakatinanahia e mātou"
+      },
+      "early": {
+        "name": "Te Ope Tōmua",
+        "how": "Whakarongo me Bypass i mua i Pēpuere 2027"
+      },
+      "encore": {
+        "name": "Te Waiata Anō o te Tau Hou",
+        "how": "Whakaotia te mahi o Te Waiata Anō o te Tau Hou"
+      },
+      "weekend": {
+        "name": "Wiki Whakataa Ahurei",
+        "how": "Whakaotia tētahi mahi o te Wiki Whakataa Ahurei"
+      }
+    },
+    "badges": {
+      "count": "{have} o te {all}",
+      "alt": "Kohinga tohu: he tae ō ngā mea kua riro, he hāura ngā mea kāore anō kia riro",
+      "fresh": "Hou: {badges}",
+      "upNext": "Ka whai ake",
+      "show": "Whakaaturia",
+      "shown": "Kei te whakaatu a {user} i ana tohu",
+      "showWait": "Kātahi anō koe ka whakaatu. Whakamātauria anō ā ētahi meneti."
+    },
+    "skin": {
+      "booth": "Whare Tīkiti",
+      "radio": "Pourewa Reo Irirangi",
+      "crates": "Pouaka Pakopae",
+      "rooftop": "Waiata i te Tuanui",
+      "tourbus": "Pahi Haerenga",
+      "fireworks": "Pahū Ahi",
+      "campground": "Papa Puni"
+    },
+    "skins": {
+      "title": "Kiri kāri",
+      "about": "Ka riro mai ia kiri me tētahi tohu, ā, ka huri i te toi o tō kāri whakarongo: {command}",
+      "alt": "Kiri kāri: he tae ō ngā mea kua huakina, he hāura ngā mea kei te raka",
+      "inUse": "Kei tō kāri",
+      "yours": "Kua huakina",
+      "pick": "Kōwhiria te toi mō tō kāri",
+      "usual": "Te toi o ia wā",
+      "usualAbout": "Tō momo puoro matua, tō pānui whaiaro rānei"
+    },
+    "ranking": {
+      "title": "Ngā tūranga o tēnei wiki",
+      "about": "1 piro mō ia meneti e whakarongo ana koe, tāpiri atu ngā XP o āu mahi. Ka tīmata anō {when}.",
+      "points": "{n} piro",
+      "empty": "Kāore anō tētahi kia whiwhi piro i tēnei tūmau i tēnei wiki. Tīmata ki {command}.",
+      "you": "Kei te tūranga #{rank} koe, {n} piro",
+      "gap": "{n} piro ki te tūranga o runga ake",
+      "global": "#{rank} o te katoa i runga Bypass i tēnei wiki, {n} piro"
+    },
+    "invite": {
+      "title": "Kawea a Bypass ki tētahi atu tūmau",
+      "about": "Ka tatau ngā tūmau e kawea mai ana e koe ki ngā tohu e rua me tētahi kiri kāri.",
+      "link": "Tō hononga pōwhiri:",
+      "rules": "Ka tatauria tētahi tūmau ina 3 neke atu ōna mema, ā, kua purei i tana waiata tuatahi, mō te roa e pupuri ana i a Bypass.",
+      "add": "Tāpiri ki tētahi tūmau"
+    },
+    "news": {
+      "badges": "Kua whiwhi a {who} i {badges}",
+      "badgesMore": "Kua whiwhi a {who} i {badges} me ētahi atu e {more}",
+      "skins": "Kiri kāri hou: {skins}"
+    },
+    "board": {
+      "name": "Tēnei wiki",
+      "unit": "{value} piro"
+    }
   }
 }

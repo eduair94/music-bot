@@ -1305,7 +1305,8 @@
     "restarting": "Bezig met herstarten voor een update. De muziek gaat zo weer verder waar hij gebleven was.",
     "keepPlaying": "Blijf afspelen",
     "keepPlayingNothing": "Ik kon deze keer geen gerelateerd nummer vinden. Voeg er een toe met /play en autoplay gaat vanaf daar verder.",
-    "pinnedIn": "De live-speler is vastgezet in {channel}. De knoppen van deze privékopie werken ook."
+    "pinnedIn": "De live-speler is vastgezet in {channel}. De knoppen van deze privékopie werken ook.",
+    "todaysTasks": "Taken van vandaag"
   },
   "queueView": {
     "title": "Wachtrij",
@@ -2396,7 +2397,9 @@
     "supportButton": "Supportserver",
     "helpHint": "Ideeën, bugs of iets liefs? Stuur ze met {command}.",
     "quoteLabel": "Mogen we dit citeren op de Bypass-website?",
-    "quoteDescription": "We tonen alleen het bericht, nooit je gebruikersnaam of servernaam."
+    "quoteDescription": "We tonen alleen het bericht, nooit je gebruikersnaam of servernaam.",
+    "reportButton": "Probleem melden",
+    "ideaButton": "Idee voorstellen"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Spellen",
       "description": "Muziekquiz, Higher or Lower en Finish the lyric in een Discord Activity, met resultaatkaarten en een serverranglijst"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Dagelijkse en wekelijkse muziektaken, badges, kaartskins en de ranglijst van de week"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "Alleen DJ's en serverbeheerders kunnen overslaan of de muziek bedienen zolang de DJ-modus aan staat.",
     "howTo": "Serverbeheerders: {mode} zet de DJ-modus aan of uit, {give} maakt iemand DJ, {options} bepaalt wie er verder kan overslaan."
+  },
+  "rewards": {
+    "description": "Je muziektaken voor vandaag en deze week, je badges, kaartskins, ranglijst en uitnodigingslink",
+    "title": "Je pass",
+    "open": "Bekijk mijn pass",
+    "unavailable": "De pass is nu even niet beschikbaar. Probeer het over een minuutje opnieuw.",
+    "tab": {
+      "tasks": "Taken",
+      "badges": "Badges",
+      "skins": "Skins",
+      "ranking": "Ranglijst",
+      "invite": "Uitnodigen"
+    },
+    "today": "Vandaag",
+    "thisWeek": "Deze week",
+    "changes": "Nieuwe taken {when}",
+    "sameForAll": "Iedereen krijgt dezelfde taken. Ze tellen vanzelf mee terwijl je met Bypass luistert in een spraakkanaal.",
+    "closest": "Dichtstbijzijnde badge: **{badge}**. {how}.",
+    "task": {
+      "listen": "Luister {n} minuten",
+      "together": "Luister {n} minuten samen met iemand anders",
+      "artists": "Hoor {n} verschillende artiesten",
+      "request": "Voeg zelf {n} nummers toe",
+      "days": "Luister op {n} verschillende dagen"
+    },
+    "event": {
+      "encore": {
+        "name": "Nieuwjaarstoegift"
+      },
+      "weekend": {
+        "name": "Festivalweekend"
+      },
+      "ends": "Eindigt {when}",
+      "next": "Volgend event: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Deuren open",
+        "how": "Voltooi je eerste taak"
+      },
+      "streak_3": {
+        "name": "Vonk",
+        "how": "Luister 3 dagen op rij"
+      },
+      "streak_7": {
+        "name": "In vuur en vlam",
+        "how": "Luister 7 dagen op rij"
+      },
+      "streak_30": {
+        "name": "Dag en nacht",
+        "how": "Luister 30 dagen op rij"
+      },
+      "hours_10": {
+        "name": "Koptelefoon op",
+        "how": "Luister 10 uur"
+      },
+      "hours_50": {
+        "name": "De tijd vliegt",
+        "how": "Luister 50 uur"
+      },
+      "hours_200": {
+        "name": "Vuurtoren",
+        "how": "Luister 200 uur"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Voeg zelf 50 nummers toe"
+      },
+      "requests_250": {
+        "name": "Vaste dj",
+        "how": "Voeg zelf 250 nummers toe"
+      },
+      "artists_25": {
+        "name": "Platenjager",
+        "how": "Hoor 25 verschillende artiesten"
+      },
+      "artists_100": {
+        "name": "Wereldtournee",
+        "how": "Hoor 100 verschillende artiesten"
+      },
+      "together_300": {
+        "name": "Kampvuur",
+        "how": "Luister 5 uur samen met iemand anders"
+      },
+      "full_week": {
+        "name": "Alles afgevinkt",
+        "how": "Voltooi alle weektaken van één week"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "Eindig een week in de top 3 van je server"
+      },
+      "promoter_1": {
+        "name": "Promotor",
+        "how": "Breng Bypass naar 1 server met je uitnodigingslink"
+      },
+      "promoter_5": {
+        "name": "Tourmanager",
+        "how": "Breng Bypass naar 5 servers met je uitnodigingslink"
+      },
+      "soundcheck": {
+        "name": "Soundcheck",
+        "how": "Meld een probleem of stel een idee voor dat we doorvoeren"
+      },
+      "early": {
+        "name": "Vroege vogels",
+        "how": "Luister vóór februari 2027 met Bypass"
+      },
+      "encore": {
+        "name": "Nieuwjaarstoegift",
+        "how": "Voltooi de Nieuwjaarstoegift-taak"
+      },
+      "weekend": {
+        "name": "Festivalweekend",
+        "how": "Voltooi een Festivalweekend-taak"
+      }
+    },
+    "badges": {
+      "count": "{have} van {all}",
+      "alt": "Badgeverzameling: de verdiende in kleur, de ontbrekende vaag",
+      "fresh": "Nieuw: {badges}",
+      "upNext": "Hierna",
+      "show": "Laat ze zien",
+      "shown": "{user} laat hun badges zien",
+      "showWait": "Je hebt ze net laten zien. Probeer het over een paar minuten opnieuw."
+    },
+    "skin": {
+      "booth": "Kaartverkoop",
+      "radio": "Radiotoren",
+      "crates": "Platenkratten",
+      "rooftop": "Daksessie",
+      "tourbus": "Tourbus",
+      "fireworks": "Vuurwerk",
+      "campground": "Camping"
+    },
+    "skins": {
+      "title": "Kaartskins",
+      "about": "Elke skin hoort bij een badge en verandert de afbeelding op je luisterkaart: {command}",
+      "alt": "Kaartskins: de ontgrendelde in kleur, de vergrendelde vaag",
+      "inUse": "Op je kaart",
+      "yours": "Ontgrendeld",
+      "pick": "Kies de afbeelding voor je kaart",
+      "usual": "De gewone afbeelding",
+      "usualAbout": "Je topgenre, of je persoonlijke poster"
+    },
+    "ranking": {
+      "title": "De ranglijst van deze week",
+      "about": "1 punt per geluisterde minuut, plus de XP van je taken. Begint {when} opnieuw.",
+      "points": "{n} ptn",
+      "empty": "Niemand in deze server heeft deze week al punten. Begin met {command}.",
+      "you": "Je staat #{rank} met {n} ptn",
+      "gap": "Nog {n} ptn tot de volgende plek",
+      "global": "#{rank} van iedereen op Bypass deze week, met {n} ptn"
+    },
+    "invite": {
+      "title": "Neem Bypass mee naar een andere server",
+      "about": "Servers die je aanbrengt tellen mee voor twee badges en een kaartskin.",
+      "link": "Jouw uitnodigingslink:",
+      "rules": "Een server telt mee zodra hij 3 of meer leden heeft en het eerste nummer is afgespeeld, zolang Bypass er blijft.",
+      "add": "Toevoegen aan server"
+    },
+    "news": {
+      "badges": "{who} heeft {badges} verdiend",
+      "badgesMore": "{who} heeft {badges} en nog {more} verdiend",
+      "skins": "Nieuwe kaartskin: {skins}"
+    },
+    "board": {
+      "name": "Deze week",
+      "unit": "{value} ptn"
+    }
   }
 }

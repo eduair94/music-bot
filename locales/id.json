@@ -1305,7 +1305,8 @@
     "restarting": "Sedang dimulai ulang untuk pembaruan. Musiknya akan dilanjutkan dari posisi terakhir sebentar lagi.",
     "keepPlaying": "Lanjutkan memutar",
     "keepPlayingNothing": "Kali ini tidak menemukan lagu yang terkait. Tambahkan satu dengan /play dan autoplay akan lanjut dari sana.",
-    "pinnedIn": "Pemutar langsung disematkan di {channel}. Tombol di salinan privat ini juga berfungsi."
+    "pinnedIn": "Pemutar langsung disematkan di {channel}. Tombol di salinan privat ini juga berfungsi.",
+    "todaysTasks": "Tugas hari ini"
   },
   "queueView": {
     "title": "Antrean",
@@ -2396,7 +2397,9 @@
     "supportButton": "Server support",
     "helpHint": "Punya ide, bug, atau kata-kata baik? Kirim lewat {command}.",
     "quoteLabel": "Boleh kami kutip ini di situs web Bypass?",
-    "quoteDescription": "Kami hanya akan menampilkan pesannya, tidak pernah nama pengguna atau nama servermu."
+    "quoteDescription": "Kami hanya akan menampilkan pesannya, tidak pernah nama pengguna atau nama servermu.",
+    "reportButton": "Laporkan masalah",
+    "ideaButton": "Usulkan ide"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Permainan",
       "description": "Kuis musik, Higher or Lower, dan Lengkapi liriknya di Discord Activity, dengan kartu hasil dan papan peringkat server"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Tugas musik harian dan mingguan, lencana, skin kartu, dan peringkat minggu ini"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "Hanya DJ dan admin server yang bisa melewati atau mengontrol musik selama mode khusus DJ aktif.",
     "howTo": "Admin server: {mode} mengaktifkan atau menonaktifkan mode khusus DJ, {give} menjadikan seseorang DJ, {options} mengatur siapa lagi yang bisa melewati lagu."
+  },
+  "rewards": {
+    "description": "Tugas musikmu untuk hari ini dan minggu ini, lencana, skin kartu, peringkat, dan link undanganmu",
+    "title": "Pass kamu",
+    "open": "Lihat pass-ku",
+    "unavailable": "Pass sedang tidak tersedia. Coba lagi sebentar lagi.",
+    "tab": {
+      "tasks": "Tugas",
+      "badges": "Lencana",
+      "skins": "Skin",
+      "ranking": "Peringkat",
+      "invite": "Undang"
+    },
+    "today": "Hari ini",
+    "thisWeek": "Minggu ini",
+    "changes": "Tugas baru {when}",
+    "sameForAll": "Semua orang dapat tugas yang sama. Tugas dihitung otomatis selagi kamu mendengarkan bareng Bypass di voice channel.",
+    "closest": "Lencana terdekat: **{badge}**. {how}.",
+    "task": {
+      "listen": "Dengarkan selama {n} menit",
+      "together": "Dengarkan bareng orang lain selama {n} menit",
+      "artists": "Dengarkan {n} artis berbeda",
+      "request": "Tambahkan {n} lagu sendiri",
+      "days": "Dengarkan di {n} hari berbeda"
+    },
+    "event": {
+      "encore": {
+        "name": "Encore Tahun Baru"
+      },
+      "weekend": {
+        "name": "Akhir Pekan Festival"
+      },
+      "ends": "Berakhir {when}",
+      "next": "Event berikutnya: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Pintu Dibuka",
+        "how": "Selesaikan tugas pertamamu"
+      },
+      "streak_3": {
+        "name": "Percikan",
+        "how": "Dengarkan 3 hari berturut-turut"
+      },
+      "streak_7": {
+        "name": "Membara",
+        "how": "Dengarkan 7 hari berturut-turut"
+      },
+      "streak_30": {
+        "name": "Siang dan Malam",
+        "how": "Dengarkan 30 hari berturut-turut"
+      },
+      "hours_10": {
+        "name": "Headphone Terpasang",
+        "how": "Dengarkan selama 10 jam"
+      },
+      "hours_50": {
+        "name": "Waktu Berlalu",
+        "how": "Dengarkan selama 50 jam"
+      },
+      "hours_200": {
+        "name": "Mercusuar",
+        "how": "Dengarkan selama 200 jam"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Tambahkan 50 lagu sendiri"
+      },
+      "requests_250": {
+        "name": "DJ Tetap",
+        "how": "Tambahkan 250 lagu sendiri"
+      },
+      "artists_25": {
+        "name": "Pemburu Piringan",
+        "how": "Dengarkan 25 artis berbeda"
+      },
+      "artists_100": {
+        "name": "Tur Dunia",
+        "how": "Dengarkan 100 artis berbeda"
+      },
+      "together_300": {
+        "name": "Api Unggun",
+        "how": "Dengarkan bareng orang lain selama 5 jam"
+      },
+      "full_week": {
+        "name": "Sapu Bersih",
+        "how": "Selesaikan semua tugas mingguan dalam satu minggu"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "Akhiri minggu di 3 besar server-mu"
+      },
+      "promoter_1": {
+        "name": "Promotor",
+        "how": "Bawa Bypass ke 1 server lewat link undanganmu"
+      },
+      "promoter_5": {
+        "name": "Manajer Tur",
+        "how": "Bawa Bypass ke 5 server lewat link undanganmu"
+      },
+      "soundcheck": {
+        "name": "Cek Suara",
+        "how": "Laporkan masalah atau usulkan ide yang kami wujudkan"
+      },
+      "early": {
+        "name": "Penonton Awal",
+        "how": "Dengarkan bareng Bypass sebelum Februari 2027"
+      },
+      "encore": {
+        "name": "Encore Tahun Baru",
+        "how": "Selesaikan tugas Encore Tahun Baru"
+      },
+      "weekend": {
+        "name": "Akhir Pekan Festival",
+        "how": "Selesaikan satu tugas Akhir Pekan Festival"
+      }
+    },
+    "badges": {
+      "count": "{have} dari {all}",
+      "alt": "Koleksi lencana: yang sudah didapat berwarna, yang belum tampak pudar",
+      "fresh": "Baru: {badges}",
+      "upNext": "Selanjutnya",
+      "show": "Pamerkan",
+      "shown": "{user} sedang memamerkan lencananya",
+      "showWait": "Kamu baru saja memamerkannya. Coba lagi beberapa menit lagi."
+    },
+    "skin": {
+      "booth": "Loket Tiket",
+      "radio": "Menara Radio",
+      "crates": "Peti Piringan",
+      "rooftop": "Sesi Rooftop",
+      "tourbus": "Bus Tur",
+      "fireworks": "Kembang Api",
+      "campground": "Area Kemah"
+    },
+    "skins": {
+      "title": "Skin kartu",
+      "about": "Setiap skin didapat lewat lencana dan mengubah gambar di kartu dengarmu: {command}",
+      "alt": "Skin kartu: yang sudah terbuka berwarna, yang terkunci tampak pudar",
+      "inUse": "Ada di kartumu",
+      "yours": "Terbuka",
+      "pick": "Pilih gambar untuk kartumu",
+      "usual": "Gambar biasa",
+      "usualAbout": "Genre teratasmu, atau poster pribadimu"
+    },
+    "ranking": {
+      "title": "Peringkat minggu ini",
+      "about": "1 poin per menit mendengarkan, plus XP dari tugasmu. Mulai dari awal lagi {when}.",
+      "points": "{n} poin",
+      "empty": "Belum ada yang punya poin di server ini minggu ini. Mulai dengan {command}.",
+      "you": "Kamu #{rank} dengan {n} poin",
+      "gap": "{n} poin lagi ke posisi berikutnya",
+      "global": "#{rank} dari semua pengguna Bypass minggu ini, dengan {n} poin"
+    },
+    "invite": {
+      "title": "Ajak Bypass ke server lain",
+      "about": "Server yang kamu ajak dihitung untuk dua lencana dan satu skin kartu.",
+      "link": "Link undanganmu:",
+      "rules": "Server dihitung setelah punya 3 anggota atau lebih dan sudah memutar lagu pertamanya, selama Bypass masih ada di sana.",
+      "add": "Tambahkan ke server"
+    },
+    "news": {
+      "badges": "{who} mendapatkan {badges}",
+      "badgesMore": "{who} mendapatkan {badges} dan {more} lainnya",
+      "skins": "Skin kartu baru: {skins}"
+    },
+    "board": {
+      "name": "Minggu ini",
+      "unit": "{value} poin"
+    }
   }
 }

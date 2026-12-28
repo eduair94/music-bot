@@ -25,7 +25,8 @@ let counting = false;
 async function tell(guildId: string, earned: Earned[]): Promise<void> {
   if (!earned.length) return;
   const settings = await GuildSettingsService.getInstance().getSettings(guildId).catch(() => null);
-  if (settings?.disabledModules?.includes("rewards")) return;
+  // Unknown settings stay quiet too: the server may have turned the Pass off.
+  if (!settings || settings.disabledModules?.includes("rewards")) return;
   const queue = DiscordPlayerService.getInstance().getPlayer()?.nodes.get(guildId);
   if (queue) await announceEarned(queue, earned);
 }

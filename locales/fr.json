@@ -1307,7 +1307,8 @@
     "restarting": "Redémarrage pour une mise à jour. La musique reprendra là où elle s'était arrêtée dans un instant.",
     "keepPlaying": "Continuer la lecture",
     "keepPlayingNothing": "Impossible de trouver un titre similaire cette fois. Ajoute-en un avec /play et la lecture automatique reprendra à partir de là.",
-    "pinnedIn": "Le lecteur en direct est épinglé dans {channel}. Les boutons de cette copie privée fonctionnent aussi."
+    "pinnedIn": "Le lecteur en direct est épinglé dans {channel}. Les boutons de cette copie privée fonctionnent aussi.",
+    "todaysTasks": "Missions du jour"
   },
   "queueView": {
     "title": "File d'attente",
@@ -2398,7 +2399,9 @@
     "supportButton": "Serveur d'assistance",
     "helpHint": "Des idées, des bugs ou un petit mot sympa ? Envoie-les avec {command}.",
     "quoteLabel": "Pouvons-nous citer ce message sur le site de Bypass ?",
-    "quoteDescription": "Nous afficherons uniquement le message, jamais ton pseudo ni le nom de ton serveur."
+    "quoteDescription": "Nous afficherons uniquement le message, jamais ton pseudo ni le nom de ton serveur.",
+    "reportButton": "Signaler un problème",
+    "ideaButton": "Proposer une idée"
   },
   "growth": {
     "nudge": {
@@ -3111,6 +3114,10 @@
     "games": {
       "name": "Jeux",
       "description": "Quiz musical, Plus ou Moins et Finis la parole dans une Activité Discord, avec cartes de résultats et classement du serveur"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Missions musicales du jour et de la semaine, badges, skins de carte et classement hebdo"
     }
   },
   "moderation": {
@@ -4540,5 +4547,175 @@
     },
     "noWays": "Seuls les DJ et les administrateurs du serveur peuvent passer ou contrôler la musique tant que le mode réservé aux DJ est activé.",
     "howTo": "Administrateurs du serveur : {mode} active ou désactive le mode réservé aux DJ, {give} donne le rôle de DJ à quelqu'un, {options} définit qui d'autre peut passer."
+  },
+  "rewards": {
+    "description": "Tes missions musicales du jour et de la semaine, badges, skins, classement et lien d'invitation",
+    "title": "Ton pass",
+    "open": "Voir mon pass",
+    "unavailable": "Le pass est indisponible pour le moment. Réessaie dans une minute.",
+    "tab": {
+      "tasks": "Missions",
+      "badges": "Badges",
+      "skins": "Skins",
+      "ranking": "Classement",
+      "invite": "Inviter"
+    },
+    "today": "Aujourd'hui",
+    "thisWeek": "Cette semaine",
+    "changes": "Nouvelles missions {when}",
+    "sameForAll": "Tout le monde a les mêmes missions. Elles avancent toutes seules quand tu écoutes avec Bypass dans un salon vocal.",
+    "closest": "Badge le plus proche : **{badge}**. {how}.",
+    "task": {
+      "listen": "Écoute pendant {n} minutes",
+      "together": "Écoute avec quelqu'un pendant {n} minutes",
+      "artists": "Écoute {n} artistes différents",
+      "request": "Ajoute {n} morceaux toi-même",
+      "days": "Écoute pendant {n} jours différents"
+    },
+    "event": {
+      "encore": {
+        "name": "Rappel du Nouvel An"
+      },
+      "weekend": {
+        "name": "Week-end Festival"
+      },
+      "ends": "Se termine {when}",
+      "next": "Prochain événement : **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Ouverture des portes",
+        "how": "Termine ta première mission"
+      },
+      "streak_3": {
+        "name": "Étincelle",
+        "how": "Écoute 3 jours de suite"
+      },
+      "streak_7": {
+        "name": "En feu",
+        "how": "Écoute 7 jours de suite"
+      },
+      "streak_30": {
+        "name": "Jour et nuit",
+        "how": "Écoute 30 jours de suite"
+      },
+      "hours_10": {
+        "name": "Casque sur les oreilles",
+        "how": "Écoute pendant 10 heures"
+      },
+      "hours_50": {
+        "name": "Le temps file",
+        "how": "Écoute pendant 50 heures"
+      },
+      "hours_200": {
+        "name": "Phare",
+        "how": "Écoute pendant 200 heures"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Ajoute 50 morceaux toi-même"
+      },
+      "requests_250": {
+        "name": "DJ résident",
+        "how": "Ajoute 250 morceaux toi-même"
+      },
+      "artists_25": {
+        "name": "Chasseur de vinyles",
+        "how": "Écoute 25 artistes différents"
+      },
+      "artists_100": {
+        "name": "Tour du monde",
+        "how": "Écoute 100 artistes différents"
+      },
+      "together_300": {
+        "name": "Feu de camp",
+        "how": "Écoute avec quelqu'un pendant 5 heures"
+      },
+      "full_week": {
+        "name": "Sans-faute",
+        "how": "Termine toutes les missions hebdo d'une même semaine"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "Finis une semaine dans le top 3 de ton serveur"
+      },
+      "promoter_1": {
+        "name": "Promoteur",
+        "how": "Fais venir Bypass sur 1 serveur avec ton lien d'invitation"
+      },
+      "promoter_5": {
+        "name": "Manager de tournée",
+        "how": "Fais venir Bypass sur 5 serveurs avec ton lien d'invitation"
+      },
+      "soundcheck": {
+        "name": "Balance son",
+        "how": "Signale un problème ou propose une idée qu'on met en place"
+      },
+      "early": {
+        "name": "Public de la première heure",
+        "how": "Écoute avec Bypass avant février 2027"
+      },
+      "encore": {
+        "name": "Rappel du Nouvel An",
+        "how": "Termine la mission Rappel du Nouvel An"
+      },
+      "weekend": {
+        "name": "Week-end Festival",
+        "how": "Termine une mission Week-end Festival"
+      }
+    },
+    "badges": {
+      "count": "{have} sur {all}",
+      "alt": "Collection de badges : ceux déjà obtenus en couleur, les manquants estompés",
+      "fresh": "Nouveau : {badges}",
+      "upNext": "À suivre",
+      "show": "Frimer un peu",
+      "shown": "{user} montre ses badges",
+      "showWait": "Tu viens de les montrer. Réessaie dans quelques minutes."
+    },
+    "skin": {
+      "booth": "Billetterie",
+      "radio": "Tour radio",
+      "crates": "Bacs à vinyles",
+      "rooftop": "Session sur les toits",
+      "tourbus": "Bus de tournée",
+      "fireworks": "Feux d'artifice",
+      "campground": "Camping"
+    },
+    "skins": {
+      "title": "Skins de carte",
+      "about": "Chaque skin est lié à un badge et change l'illustration de ta carte d'écoute : {command}",
+      "alt": "Skins de carte : les débloqués en couleur, les verrouillés estompés",
+      "inUse": "Sur ta carte",
+      "yours": "Débloqué",
+      "pick": "Choisis l'illustration de ta carte",
+      "usual": "L'illustration habituelle",
+      "usualAbout": "Ton genre préféré, ou ton affiche perso"
+    },
+    "ranking": {
+      "title": "Classement de la semaine",
+      "about": "1 point par minute d'écoute, plus l'XP de tes tâches. Repart à zéro {when}.",
+      "points": "{n} pts",
+      "empty": "Personne n'a encore de points sur ce serveur cette semaine. Commence avec {command}.",
+      "you": "Tu es #{rank} avec {n} pts",
+      "gap": "{n} pts pour gagner une place",
+      "global": "#{rank} sur l'ensemble de Bypass cette semaine, avec {n} pts"
+    },
+    "invite": {
+      "title": "Ajoute Bypass à un autre serveur",
+      "about": "Les serveurs que tu amènes comptent pour deux badges et un style de carte.",
+      "link": "Ton lien d'invitation :",
+      "rules": "Un serveur compte dès qu'il a au moins 3 membres et qu'il a lancé son premier morceau, tant qu'il garde Bypass.",
+      "add": "Ajouter à un serveur"
+    },
+    "news": {
+      "badges": "{who} a obtenu {badges}",
+      "badgesMore": "{who} a obtenu {badges} et {more} de plus",
+      "skins": "Nouveau style de carte : {skins}"
+    },
+    "board": {
+      "name": "Cette semaine",
+      "unit": "{value} pts"
+    }
   }
 }

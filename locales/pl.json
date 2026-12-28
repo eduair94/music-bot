@@ -1312,7 +1312,8 @@
     "restarting": "Restart po aktualizacji. Muzyka wznowi odtwarzanie za chwilę, w miejscu, w którym się zatrzymała.",
     "keepPlaying": "Graj dalej",
     "keepPlayingNothing": "Tym razem nie udało się znaleźć podobnego utworu. Dodaj jakiś przez /play, a autoodtwarzanie będzie kontynuowane od tego miejsca.",
-    "pinnedIn": "Odtwarzacz na żywo jest przypięty w {channel}. Przyciski tej prywatnej kopii również działają."
+    "pinnedIn": "Odtwarzacz na żywo jest przypięty w {channel}. Przyciski tej prywatnej kopii również działają.",
+    "todaysTasks": "Dzisiejsze zadania"
   },
   "queueView": {
     "title": "Kolejka",
@@ -2403,7 +2404,9 @@
     "supportButton": "Serwer wsparcia",
     "helpHint": "Pomysły, błędy lub miłe słowa? Wyślij je przez {command}.",
     "quoteLabel": "Czy możemy zacytować to na stronie Bypass?",
-    "quoteDescription": "Pokażemy tylko samą wiadomość, nigdy Twoją nazwę użytkownika ani nazwę serwera."
+    "quoteDescription": "Pokażemy tylko samą wiadomość, nigdy Twoją nazwę użytkownika ani nazwę serwera.",
+    "reportButton": "Zgłoś problem",
+    "ideaButton": "Zaproponuj pomysł"
   },
   "growth": {
     "nudge": {
@@ -3116,6 +3119,10 @@
     "games": {
       "name": "Gry",
       "description": "Quiz muzyczny, Wyżej czy niżej i Dokończ tekst w Aktywności Discorda, z kartami wyników i rankingiem serwera"
+    },
+    "rewards": {
+      "name": "Karnet",
+      "description": "Dzienne i tygodniowe zadania muzyczne, odznaki, skórki karty i ranking tygodnia"
     }
   },
   "moderation": {
@@ -4545,5 +4552,175 @@
     },
     "noWays": "Tylko DJ-e i administratorzy serwera mogą pomijać lub sterować muzyką, gdy tryb DJ jest włączony.",
     "howTo": "Administratorzy serwera: {mode} włącza lub wyłącza tryb DJ, {give} nadaje komuś rolę DJ-a, {options} ustawia, kto jeszcze może pomijać."
+  },
+  "rewards": {
+    "description": "Twoje zadania muzyczne na dziś i ten tydzień, odznaki, skórki karty, ranking i link z zaproszeniem",
+    "title": "Twój karnet",
+    "open": "Zobacz mój karnet",
+    "unavailable": "Karnet jest teraz niedostępny. Spróbuj ponownie za minutę.",
+    "tab": {
+      "tasks": "Zadania",
+      "badges": "Odznaki",
+      "skins": "Skórki",
+      "ranking": "Ranking",
+      "invite": "Zaproś"
+    },
+    "today": "Dzisiaj",
+    "thisWeek": "Ten tydzień",
+    "changes": "Nowe zadania {when}",
+    "sameForAll": "Wszyscy dostają te same zadania. Zaliczają się same, gdy słuchasz z Bypass na kanale głosowym.",
+    "closest": "Najbliższa odznaka: **{badge}**. {how}.",
+    "task": {
+      "listen": "Słuchaj przez {n} min",
+      "together": "Słuchaj z kimś przez {n} min",
+      "artists": "Posłuchaj różnych wykonawców: {n}",
+      "request": "Dodaj samodzielnie utwory: {n}",
+      "days": "Słuchaj w różne dni: {n}"
+    },
+    "event": {
+      "encore": {
+        "name": "Noworoczny bis"
+      },
+      "weekend": {
+        "name": "Festiwalowy weekend"
+      },
+      "ends": "Koniec {when}",
+      "next": "Następne wydarzenie: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Otwarte bramy",
+        "how": "Ukończ swoje pierwsze zadanie"
+      },
+      "streak_3": {
+        "name": "Iskra",
+        "how": "Słuchaj 3 dni z rzędu"
+      },
+      "streak_7": {
+        "name": "W ogniu",
+        "how": "Słuchaj 7 dni z rzędu"
+      },
+      "streak_30": {
+        "name": "Dniem i nocą",
+        "how": "Słuchaj 30 dni z rzędu"
+      },
+      "hours_10": {
+        "name": "Słuchawki na uszach",
+        "how": "Słuchaj przez 10 godzin"
+      },
+      "hours_50": {
+        "name": "Czas leci",
+        "how": "Słuchaj przez 50 godzin"
+      },
+      "hours_200": {
+        "name": "Latarnia morska",
+        "how": "Słuchaj przez 200 godzin"
+      },
+      "requests_50": {
+        "name": "Szafa grająca",
+        "how": "Dodaj samodzielnie 50 utworów"
+      },
+      "requests_250": {
+        "name": "Rezydent DJ",
+        "how": "Dodaj samodzielnie 250 utworów"
+      },
+      "artists_25": {
+        "name": "Łowca winyli",
+        "how": "Posłuchaj 25 różnych wykonawców"
+      },
+      "artists_100": {
+        "name": "Światowa trasa",
+        "how": "Posłuchaj 100 różnych wykonawców"
+      },
+      "together_300": {
+        "name": "Ognisko",
+        "how": "Słuchaj z kimś przez 5 godzin"
+      },
+      "full_week": {
+        "name": "Komplet",
+        "how": "Ukończ wszystkie tygodniowe zadania z jednego tygodnia"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "Zakończ tydzień w top 3 swojego serwera"
+      },
+      "promoter_1": {
+        "name": "Promotor",
+        "how": "Sprowadź Bypass na 1 serwer swoim linkiem z zaproszeniem"
+      },
+      "promoter_5": {
+        "name": "Menedżer trasy",
+        "how": "Sprowadź Bypass na 5 serwerów swoim linkiem z zaproszeniem"
+      },
+      "soundcheck": {
+        "name": "Próba dźwięku",
+        "how": "Zgłoś problem lub zaproponuj pomysł, który wdrożymy"
+      },
+      "early": {
+        "name": "Pierwsi pod sceną",
+        "how": "Słuchaj z Bypass przed lutym 2027"
+      },
+      "encore": {
+        "name": "Noworoczny bis",
+        "how": "Ukończ zadanie Noworocznego bisu"
+      },
+      "weekend": {
+        "name": "Festiwalowy weekend",
+        "how": "Ukończ zadanie Festiwalowego weekendu"
+      }
+    },
+    "badges": {
+      "count": "{have} z {all}",
+      "alt": "Kolekcja odznak: zdobyte w kolorze, brakujące wyblakłe",
+      "fresh": "Nowe: {badges}",
+      "upNext": "Następne w kolejce",
+      "show": "Pochwal się",
+      "shown": "{user} pokazuje swoje odznaki",
+      "showWait": "Odznaki były pokazane przed chwilą. Spróbuj ponownie za parę minut."
+    },
+    "skin": {
+      "booth": "Kasa biletowa",
+      "radio": "Wieża radiowa",
+      "crates": "Skrzynki z płytami",
+      "rooftop": "Granie na dachu",
+      "tourbus": "Autobus koncertowy",
+      "fireworks": "Fajerwerki",
+      "campground": "Pole namiotowe"
+    },
+    "skins": {
+      "title": "Skórki karty",
+      "about": "Każda skórka jest dodawana z odznaką i zmienia grafikę na Twojej karcie słuchania: {command}",
+      "alt": "Skórki karty: odblokowane w kolorze, zablokowane wyblakłe",
+      "inUse": "Na Twojej karcie",
+      "yours": "Odblokowane",
+      "pick": "Wybierz grafikę na swoją kartę",
+      "usual": "Zwykła grafika",
+      "usualAbout": "Twój ulubiony gatunek lub Twój osobisty plakat"
+    },
+    "ranking": {
+      "title": "Ranking tego tygodnia",
+      "about": "1 punkt za każdą minutę słuchania plus XP z Twoich zadań. Nowy start {when}.",
+      "points": "{n} pkt",
+      "empty": "W tym tygodniu nikt na tym serwerze nie ma jeszcze punktów. Zacznij od {command}.",
+      "you": "Twoje miejsce: #{rank}, punkty: {n}",
+      "gap": "Do następnego miejsca: {n} pkt",
+      "global": "#{rank} miejsce wśród wszystkich na Bypass w tym tygodniu, punkty: {n}"
+    },
+    "invite": {
+      "title": "Dodaj Bypass na inny serwer",
+      "about": "Serwery, na które dodasz bota, liczą się do dwóch odznak i skórki karty.",
+      "link": "Twój link z zaproszeniem:",
+      "rules": "Serwer liczy się, gdy ma co najmniej 3 członków i zagrał pierwszy utwór, tak długo, jak Bypass na nim zostaje.",
+      "add": "Dodaj na serwer"
+    },
+    "news": {
+      "badges": "{who} zdobywa {badges}",
+      "badgesMore": "{who} zdobywa {badges} i jeszcze {more}",
+      "skins": "Nowa skórka karty: {skins}"
+    },
+    "board": {
+      "name": "Ten tydzień",
+      "unit": "{value} pkt"
+    }
   }
 }

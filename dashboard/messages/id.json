@@ -342,6 +342,10 @@
         "help": {
           "title": "Bantuan",
           "body": "Memulai, perintah utama, dan jawaban untuk pertanyaan umum."
+        },
+        "pass": {
+          "title": "Pass",
+          "body": "Tugas musik hari ini, badge, skin kartu, dan link undanganmu."
         }
       }
     },
@@ -972,6 +976,7 @@
         "infoAbout": "Tentang Bypass: server, waktu aktif, dan versi",
         "infoChangelogs": "Pembaruan dan perubahan terbaru",
         "rank": "Level mendengarkan dan posisi Anda di server ini sebagai kartu, atau milik anggota lain",
+        "pass": "Tugas musikmu untuk hari ini dan minggu ini, badge, skin kartu, peringkat minggu ini, dan link undanganmu",
         "leaderboard": "Papan peringkat server (XP mendengarkan, poin tebak lagu, dan lainnya) serta 30 hari terakhir server: lagu, artis, pendengar, dan jam tersibuk teratas",
         "match": "Seberapa mirip selera musik Anda dengan anggota lain, berdasarkan aktivitas mendengarkan di server ini",
         "help": "Tampilkan semua perintah beserta deskripsinya",
@@ -2032,7 +2037,8 @@
         "activity": "Aktivitas",
         "servers": "Server",
         "collections": "Koleksi",
-        "premium": "Premium"
+        "premium": "Premium",
+        "pass": "Pass"
       },
       "hints": {
         "fleet": "Setiap bot, apa yang diputar dan di mana",
@@ -2049,7 +2055,8 @@
         "premium": "Premium",
         "ownBots": "Bot milikmu",
         "help": "Bantuan",
-        "signOut": "Keluar"
+        "signOut": "Keluar",
+        "pass": "Pass"
       }
     },
     "servers": {
@@ -3305,7 +3312,7 @@
           "supportJoin": "<b>Bergabung ke server dukungan:</b> saat Anda masuk ke dasbor, izin Discord “Bergabung ke server atas namamu” memungkinkan kami menambahkan Anda ke server dukungan Bypass sekali saja; kami mencatat bahwa hal itu sudah dilakukan sehingga Anda tidak akan ditambahkan lagi setelah keluar",
           "privateBotTokens": "<b>Token bot pribadi:</b> jika Anda menautkan bot Anda sendiri (Premium), tokennya disimpan terenkripsi dan hanya digunakan untuk menjalankan bot tersebut; memutus tautan akan menghapusnya",
           "connectedAccounts": "<b>Akun YouTube, Spotify, Last.fm, dan ListenBrainz yang terhubung, serta dengarkan bersama:</b> hanya jika kamu memilih untuk menghubungkan akun atau meminta bot memutar bersama Spotify-mu; dijelaskan di bagian 7",
-          "modules": "<b>Fitur server opsional (modul):</b> hanya di server yang menggunakannya, Bypass menyimpan data yang dibutuhkan agar setiap fitur berfungsi: kasus moderasi (anggota, moderator, tindakan, alasan, dan tanggal), catatan tiket (siapa yang membuka, mengklaim, dan menutup setiap tiket, serta kapan; bukan pesan di dalamnya), entri dan pemenang giveaway, referensi starboard dan jumlah bintang, berapa kali tautan undangan setiap anggota digunakan, siapa pemilik ruang suara sementara, akun ekonomi (koin, item, quest, dan musim; satu per orang di seluruh server), statistik mendengarkan setiap server (menit, lagu, artis, dan jam), hasil dan skor permainan Activity, serta karakter AI yang dibuat server. Admin server dapat mematikan modul apa pun dengan <code>/settings modules</code> atau di dasbor",
+          "modules": "<b>Fitur server opsional (modul):</b> hanya di server yang memakainya, Bypass menyimpan data yang dibutuhkan tiap fitur agar bisa berfungsi: kasus moderasi (anggota, moderator, tindakan, alasan, dan tanggal), catatan tiket (siapa yang membuka, mengambil, dan menutup setiap tiket, serta kapan; bukan pesan yang ditulis di dalamnya), peserta dan pemenang giveaway, referensi starboard dan jumlah bintang, berapa kali link undangan tiap anggota dipakai, pemilik ruang suara sementara, akun ekonomi (koin, item, quest, dan season, satu per orang di semua server), statistik mendengarkan tiap server (menit, lagu, artis, dan jam), pass milikmu (progres tugas musik, poin mingguan, badge, dan skin kartu, satu per orang di semua server; anggota lain di suatu server bisa melihat posisimu di peringkat mingguan server tersebut), hasil dan skor game Activity, serta karakter AI yang dibuat server. Admin server bisa menonaktifkan modul apa pun dengan <code>/settings modules</code> atau lewat dashboard",
           "aiCharacters": "<b>Percakapan dengan karakter AI:</b> saat kamu berbicara dengan karakter AI, karakter tersebut menyimpan beberapa pesan terakhirmu dan ringkasan singkat percakapan denganmu di server itu, agar bisa melanjutkan obrolan; dijelaskan di bagian 5",
           "analytics": "<b>Analitik situs web, atribusi undangan, dan masukan:</b> dijelaskan di bagian 8, 9, dan 10",
           "assistant": "<b>Percakapan asisten situs:</b> dijelaskan di bagian 11"
@@ -3329,7 +3336,7 @@
       },
       "retention": {
         "heading": "5. Retensi Data",
-        "body": "Kami menyimpan data kamu selama diperlukan untuk menyediakan layanan kami. Riwayat pemutaran disimpan untuk jangka waktu terbatas (biasanya 30 hari). Playlist dan pengaturan yang kamu buat disimpan sampai kamu menghapusnya atau meminta penghapusan data. Akun YouTube, Spotify, Last.fm, dan ListenBrainz yang terhubung disimpan sampai kamu memutuskannya (bagian 7). Obrolan asisten situs dihapus saat kamu menghapusnya, atau 180 hari setelah pesan terakhir; catatan jawaban asisten dihapus setelah 30 hari (bagian 11). Statistik pendengaran sebuah server dihapus setelah 32 hari. Catatan transaksi ekonomi dihapus setelah 30 hari; akun ekonomi tetap ada selama kamu menggunakannya. Apa yang diingat karakter AI tentang kamu dihapus setelah 30 hari tanpa pesan, atau langsung dengan <code>/character forget</code> atau saat karakter dihapus. Kasus moderasi, catatan tiket, dan data modul lainnya tetap disimpan selama server menggunakan Bypass, sampai admin servernya meminta kami menghapusnya. Jika kamu mengeluarkan bot dari servermu, data khusus server dapat disimpan hingga 90 hari sebelum dihapus otomatis."
+        "body": "Kami menyimpan datamu selama diperlukan untuk menyediakan layanan kami. Riwayat pemutaran disimpan untuk jangka waktu terbatas (biasanya 30 hari). Playlist dan pengaturan buatan pengguna disimpan sampai kamu menghapusnya atau meminta penghapusan data. Akun YouTube, Spotify, Last.fm, dan ListenBrainz yang terhubung disimpan sampai kamu memutuskan sambungannya (bagian 7). Chat dengan asisten situs dihapus saat kamu menghapusnya, atau 180 hari setelah pesan terakhirnya; catatan jawaban asisten dihapus setelah 30 hari (bagian 11). Statistik mendengarkan server dihapus setelah 32 hari. Progres tugas dan poin mingguan di pass milikmu dihapus 28 hari setelah hari, minggu, atau event terkait; badge tetap disimpan sampai kamu meminta kami menghapusnya. Catatan transaksi ekonomi dihapus setelah 30 hari; akun ekonominya tetap ada selama kamu menggunakannya. Apa yang diingat karakter AI tentangmu dihapus setelah 30 hari tanpa pesan, atau seketika dengan <code>/character forget</code> atau saat karakter tersebut dihapus. Kasus moderasi, catatan tiket, dan data modul lainnya tetap disimpan selama server memakai Bypass, sampai adminnya meminta kami menghapusnya. Jika kamu mengeluarkan bot dari server, data khusus server tersebut bisa disimpan hingga 90 hari sebelum dihapus otomatis."
       },
       "thirdParty": {
         "heading": "6. Layanan Pihak Ketiga",
@@ -3929,6 +3936,165 @@
           "body": "Diputar baru-baru ini mencatat setiap lagu saat diputar, dan Perubahan dashboard menampilkan siapa yang mengubah pengaturan di situs web ini."
         }
       }
+    }
+  },
+  "pass": {
+    "title": "Pass",
+    "status": {
+      "points": "{points, plural, other {# poin}} minggu ini · #{rank} dari semua pengguna Bypass",
+      "none": "Dengarkan musik bareng Bypass untuk memulai peringkat minggu ini",
+      "demo": "Pass demo · masuk untuk melihat milikmu"
+    },
+    "event": {
+      "now": "Sedang berlangsung",
+      "ends": "Berakhir {when}",
+      "next": "Event berikutnya: {name}, {when}",
+      "encore": {
+        "name": "Encore Tahun Baru"
+      },
+      "weekend": {
+        "name": "Akhir Pekan Festival"
+      },
+      "prize": "Hadiah: badge {badge} dan skin kartu {skin}"
+    },
+    "tasks": {
+      "today": "Hari ini",
+      "week": "Minggu ini",
+      "changes": "Tugas baru {when}",
+      "same": "Semua orang dapat tugas yang sama. Tugas terhitung otomatis saat kamu mendengarkan bareng Bypass di channel suara.",
+      "done": "Selesai",
+      "xp": "+{xp} XP",
+      "listen": "Dengarkan selama {n} menit",
+      "together": "Dengarkan bareng orang lain selama {n} menit",
+      "artists": "Dengarkan {n} artis berbeda",
+      "request": "Tambahkan {n} lagu sendiri",
+      "days": "Dengarkan di {n} hari berbeda"
+    },
+    "badges": {
+      "title": "Badge",
+      "count": "{have} dari {all}",
+      "owned": "Didapat",
+      "ready": "Sudah siap. Buka /pass di Discord untuk mengambilnya."
+    },
+    "skins": {
+      "title": "Skin kartu",
+      "about": "Setiap skin didapat bersama sebuah badge dan mengubah gambar di kartu mendengarkanmu. Lihat dengan /user profile di Discord.",
+      "usual": "Gambar biasa",
+      "usualAbout": "Genre teratasmu, atau poster pribadimu",
+      "use": "Pakai di kartuku",
+      "inUse": "Dipakai di kartumu",
+      "saved": "Kartumu punya gambar baru",
+      "failed": "Skin gagal disimpan. Coba lagi."
+    },
+    "invite": {
+      "title": "Ajak Bypass ke server lain",
+      "about": "Bagikan link-mu. Server yang kamu ajak dihitung untuk dua badge dan satu skin kartu.",
+      "rules": "Server dihitung setelah punya 3 anggota atau lebih dan sudah memutar lagu pertamanya, selama server itu masih memakai Bypass.",
+      "copy": "Salin link-mu",
+      "copied": "Link disalin",
+      "blocked": "Browser-mu memblokir penyalinan. Pilih link-nya, lalu salin.",
+      "label": "Link undanganmu"
+    },
+    "feedback": {
+      "title": "Bikin Bypass makin bagus",
+      "about": "Menemukan sesuatu yang rusak, atau punya ide? Kalau kirimanmu kami wujudkan, kamu dapat badge Cek Suara.",
+      "idea": "Sarankan ide",
+      "bug": "Laporkan masalah"
+    },
+    "unavailable": {
+      "title": "Pass-mu gagal dimuat",
+      "body": "Kami belum bisa membacanya saat ini. Muat ulang halaman sebentar lagi."
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Pintu Dibuka",
+        "how": "Selesaikan tugas pertamamu"
+      },
+      "streak_3": {
+        "name": "Percikan",
+        "how": "Dengarkan 3 hari berturut-turut"
+      },
+      "streak_7": {
+        "name": "Membara",
+        "how": "Dengarkan 7 hari berturut-turut"
+      },
+      "streak_30": {
+        "name": "Siang dan Malam",
+        "how": "Dengarkan 30 hari berturut-turut"
+      },
+      "hours_10": {
+        "name": "Headphone Terpasang",
+        "how": "Dengarkan selama 10 jam"
+      },
+      "hours_50": {
+        "name": "Waktu Berlalu",
+        "how": "Dengarkan selama 50 jam"
+      },
+      "hours_200": {
+        "name": "Mercusuar",
+        "how": "Dengarkan selama 200 jam"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Tambahkan 50 lagu sendiri"
+      },
+      "requests_250": {
+        "name": "DJ Tetap",
+        "how": "Tambahkan 250 lagu sendiri"
+      },
+      "artists_25": {
+        "name": "Pemburu Piringan",
+        "how": "Dengarkan 25 artis berbeda"
+      },
+      "artists_100": {
+        "name": "Tur Dunia",
+        "how": "Dengarkan 100 artis berbeda"
+      },
+      "together_300": {
+        "name": "Api Unggun",
+        "how": "Dengarkan bareng orang lain selama 5 jam"
+      },
+      "full_week": {
+        "name": "Sapu Bersih",
+        "how": "Selesaikan semua tugas mingguan dalam satu minggu"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "Akhiri minggu di 3 besar server-mu"
+      },
+      "promoter_1": {
+        "name": "Promotor",
+        "how": "Bawa Bypass ke 1 server lewat link undanganmu"
+      },
+      "promoter_5": {
+        "name": "Manajer Tur",
+        "how": "Bawa Bypass ke 5 server lewat link undanganmu"
+      },
+      "soundcheck": {
+        "name": "Cek Suara",
+        "how": "Laporkan masalah atau usulkan ide yang kami wujudkan"
+      },
+      "early": {
+        "name": "Penonton Awal",
+        "how": "Dengarkan bareng Bypass sebelum Februari 2027"
+      },
+      "encore": {
+        "name": "Encore Tahun Baru",
+        "how": "Selesaikan tugas Encore Tahun Baru"
+      },
+      "weekend": {
+        "name": "Akhir Pekan Festival",
+        "how": "Selesaikan satu tugas Akhir Pekan Festival"
+      }
+    },
+    "skin": {
+      "booth": "Loket Tiket",
+      "radio": "Menara Radio",
+      "crates": "Peti Piringan",
+      "rooftop": "Sesi Rooftop",
+      "tourbus": "Bus Tur",
+      "fireworks": "Kembang Api",
+      "campground": "Area Kemah"
     }
   },
   "permissions": {
@@ -4775,6 +4941,10 @@
       "community": {
         "name": "Komunitas",
         "description": "Peringkat server, papan peringkat, statistik server, dan kecocokan selera musik."
+      },
+      "rewards": {
+        "name": "Pass",
+        "description": "Tugas musik harian dan mingguan, lencana, skin kartu, dan peringkat minggu ini, dengan postingan singkat saat ada yang meraih lencana."
       },
       "economy": {
         "name": "Ekonomi",

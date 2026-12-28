@@ -1305,7 +1305,8 @@
     "restarting": "Bir güncelleme için yeniden başlatılıyor. Müzik birazdan kaldığı yerden devam edecek.",
     "keepPlaying": "Çalmaya devam et",
     "keepPlayingNothing": "Bu sefer ilgili bir şarkı bulamadık. /play ile bir tane ekle, otomatik oynatma oradan devam etsin.",
-    "pinnedIn": "Canlı oynatıcı {channel} kanalında sabitlendi. Bu özel kopyanın düğmeleri de çalışır."
+    "pinnedIn": "Canlı oynatıcı {channel} kanalında sabitlendi. Bu özel kopyanın düğmeleri de çalışır.",
+    "todaysTasks": "Bugünün görevleri"
   },
   "queueView": {
     "title": "Sıra",
@@ -2396,7 +2397,9 @@
     "supportButton": "Destek sunucusu",
     "helpHint": "Fikir, hata ya da güzel sözler mi? {command} ile gönder.",
     "quoteLabel": "Bunu Bypass web sitesinde alıntılayabilir miyiz?",
-    "quoteDescription": "Sadece mesajı gösteririz, kullanıcı adını veya sunucu adını asla göstermeyiz."
+    "quoteDescription": "Sadece mesajı gösteririz, kullanıcı adını veya sunucu adını asla göstermeyiz.",
+    "reportButton": "Sorun bildir",
+    "ideaButton": "Fikir öner"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Oyunlar",
       "description": "Discord Etkinliğinde müzik bilmecesi, Yüksek mi Düşük mü ve Şarkı sözünü tamamla; sonuç kartları ve sunucu sıralamasıyla"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Günlük ve haftalık müzik görevleri, rozetler, kart görünümleri ve haftanın sıralaması"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "DJ modu açıkken yalnızca DJ'ler ve sunucu yöneticileri müziği atlayabilir veya kontrol edebilir.",
     "howTo": "Sunucu yöneticileri: {mode} DJ modunu açıp kapatır, {give} birini DJ yapar, {options} diğer kimlerin atlayabileceğini belirler."
+  },
+  "rewards": {
+    "description": "Bugünkü ve bu haftaki müzik görevlerin, rozetlerin, kart görünümlerin, sıralaman ve davet bağlantın",
+    "title": "Pass'in",
+    "open": "Pass'ime bak",
+    "unavailable": "Pass şu an kullanılamıyor. Bir dakika sonra tekrar dene.",
+    "tab": {
+      "tasks": "Görevler",
+      "badges": "Rozetler",
+      "skins": "Görünümler",
+      "ranking": "Sıralama",
+      "invite": "Davet"
+    },
+    "today": "Bugün",
+    "thisWeek": "Bu hafta",
+    "changes": "Yeni görevler {when}",
+    "sameForAll": "Görevler herkes için aynı. Bir ses kanalında Bypass ile müzik dinlerken kendiliğinden sayılır.",
+    "closest": "En yakın rozet: **{badge}**. {how}.",
+    "task": {
+      "listen": "{n} dakika müzik dinle",
+      "together": "Başka biriyle {n} dakika müzik dinle",
+      "artists": "{n} farklı sanatçı dinle",
+      "request": "Kendin {n} şarkı ekle",
+      "days": "{n} farklı günde müzik dinle"
+    },
+    "event": {
+      "encore": {
+        "name": "Yılbaşı Bisi"
+      },
+      "weekend": {
+        "name": "Festival Hafta Sonu"
+      },
+      "ends": "Bitiş: {when}",
+      "next": "Sıradaki etkinlik: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Kapılar Açıldı",
+        "how": "İlk görevini tamamla"
+      },
+      "streak_3": {
+        "name": "Kıvılcım",
+        "how": "Üst üste 3 gün müzik dinle"
+      },
+      "streak_7": {
+        "name": "Alev Alev",
+        "how": "Üst üste 7 gün müzik dinle"
+      },
+      "streak_30": {
+        "name": "Gece Gündüz",
+        "how": "Üst üste 30 gün müzik dinle"
+      },
+      "hours_10": {
+        "name": "Kulaklıklar Takıldı",
+        "how": "10 saat müzik dinle"
+      },
+      "hours_50": {
+        "name": "Zaman Su Gibi",
+        "how": "50 saat müzik dinle"
+      },
+      "hours_200": {
+        "name": "Deniz Feneri",
+        "how": "200 saat müzik dinle"
+      },
+      "requests_50": {
+        "name": "Müzik Kutusu",
+        "how": "Kendin 50 şarkı ekle"
+      },
+      "requests_250": {
+        "name": "Daimi DJ",
+        "how": "Kendin 250 şarkı ekle"
+      },
+      "artists_25": {
+        "name": "Plak Avcısı",
+        "how": "25 farklı sanatçı dinle"
+      },
+      "artists_100": {
+        "name": "Dünya Turu",
+        "how": "100 farklı sanatçı dinle"
+      },
+      "together_300": {
+        "name": "Kamp Ateşi",
+        "how": "Başka biriyle 5 saat müzik dinle"
+      },
+      "full_week": {
+        "name": "Tam Temizlik",
+        "how": "Bir haftanın tüm haftalık görevlerini tamamla"
+      },
+      "podium": {
+        "name": "Podyum",
+        "how": "Bir haftayı sunucunda ilk 3'te bitir"
+      },
+      "promoter_1": {
+        "name": "Organizatör",
+        "how": "Davet bağlantınla Bypass'ı 1 sunucuya getir"
+      },
+      "promoter_5": {
+        "name": "Tur Menajeri",
+        "how": "Davet bağlantınla Bypass'ı 5 sunucuya getir"
+      },
+      "soundcheck": {
+        "name": "Ses Kontrolü",
+        "how": "Hayata geçirdiğimiz bir fikir öner ya da çözdüğümüz bir sorun bildir"
+      },
+      "early": {
+        "name": "Erken Gelenler",
+        "how": "Şubat 2027'den önce Bypass ile müzik dinle"
+      },
+      "encore": {
+        "name": "Yılbaşı Bisi",
+        "how": "Yılbaşı Bisi görevini tamamla"
+      },
+      "weekend": {
+        "name": "Festival Hafta Sonu",
+        "how": "Bir Festival Hafta Sonu görevi tamamla"
+      }
+    },
+    "badges": {
+      "count": "{have}/{all}",
+      "alt": "Rozet koleksiyonu: kazanılanlar renkli, eksik olanlar soluk",
+      "fresh": "Yeni: {badges}",
+      "upNext": "Sırada",
+      "show": "Hava at",
+      "shown": "{user} rozetlerini gösteriyor",
+      "showWait": "Az önce gösterdin. Birkaç dakika sonra tekrar dene."
+    },
+    "skin": {
+      "booth": "Bilet Gişesi",
+      "radio": "Radyo Kulesi",
+      "crates": "Plak Kasaları",
+      "rooftop": "Çatı Konseri",
+      "tourbus": "Tur Otobüsü",
+      "fireworks": "Havai Fişekler",
+      "campground": "Kamp Alanı"
+    },
+    "skins": {
+      "title": "Kart görünümleri",
+      "about": "Her görünüm bir rozetle gelir ve dinleme kartındaki görseli değiştirir: {command}",
+      "alt": "Kart görünümleri: açılanlar renkli, kilitli olanlar soluk",
+      "inUse": "Kartında",
+      "yours": "Açıldı",
+      "pick": "Kartın için görsel seç",
+      "usual": "Her zamanki görsel",
+      "usualAbout": "En çok dinlediğin tür ya da kişisel posterin"
+    },
+    "ranking": {
+      "title": "Bu haftanın sıralaması",
+      "about": "Dinlediğin her dakika 1 puan, üstüne görevlerinin XP'si. {when} yeniden başlar.",
+      "points": "{n} puan",
+      "empty": "Bu hafta bu sunucuda henüz kimsenin puanı yok. {command} ile başla.",
+      "you": "{n} puanla #{rank} sıradasın",
+      "gap": "Bir üst sıraya {n} puan kaldı",
+      "global": "Bu hafta {n} puanla tüm Bypass kullanıcıları arasında #{rank} sıradasın"
+    },
+    "invite": {
+      "title": "Bypass'ı başka bir sunucuya götür",
+      "about": "Getirdiğin sunucular iki rozet ve bir kart görünümü için sayılır.",
+      "link": "Davet bağlantın:",
+      "rules": "Bir sunucu, en az 3 üyesi olup ilk şarkısını çaldıktan sonra, Bypass'ı tuttuğu sürece sayılır.",
+      "add": "Sunucuya ekle"
+    },
+    "news": {
+      "badges": "{who} şunu kazandı: {badges}",
+      "badgesMore": "{who} şunları kazandı: {badges} ve {more} tane daha",
+      "skins": "Yeni kart görünümü: {skins}"
+    },
+    "board": {
+      "name": "Bu hafta",
+      "unit": "{value} puan"
+    }
   }
 }

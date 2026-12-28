@@ -1305,7 +1305,8 @@
     "restarting": "Startar om för en uppdatering. Musiken fortsätter där den slutade om en stund.",
     "keepPlaying": "Fortsätt spela",
     "keepPlayingNothing": "Hittade ingen relaterad låt den här gången. Lägg till en med /play så fortsätter autoplay därifrån.",
-    "pinnedIn": "Livespelaren är fäst i {channel}. Knapparna i den här privata kopian fungerar också."
+    "pinnedIn": "Livespelaren är fäst i {channel}. Knapparna i den här privata kopian fungerar också.",
+    "todaysTasks": "Dagens uppdrag"
   },
   "queueView": {
     "title": "Kö",
@@ -2396,7 +2397,9 @@
     "supportButton": "Supportserver",
     "helpHint": "Idéer, buggar eller snälla ord? Skicka dem med {command}.",
     "quoteLabel": "Får vi citera detta på Bypass-webbplatsen?",
-    "quoteDescription": "Vi visar bara meddelandet, aldrig ditt användarnamn eller servernamn."
+    "quoteDescription": "Vi visar bara meddelandet, aldrig ditt användarnamn eller servernamn.",
+    "reportButton": "Rapportera ett problem",
+    "ideaButton": "Föreslå en idé"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Spel",
       "description": "Musikquiz, Högre eller Lägre och Avsluta texten i en Discord-aktivitet, med resultatkort och en serverrankning"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Dagliga och veckovisa musikuppdrag, märken, kortskins och veckans topplista"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "Endast DJ:ar och serveradministratörer kan hoppa över eller styra musiken när DJ-läge är på.",
     "howTo": "Serveradministratörer: {mode} slår på eller av DJ-läge, {give} gör någon till DJ, {options} anger vem annars som kan hoppa över."
+  },
+  "rewards": {
+    "description": "Dina musikuppdrag för idag och veckan, dina märken, kortskins, topplistan och din inbjudningslänk",
+    "title": "Ditt pass",
+    "open": "Visa mitt pass",
+    "unavailable": "Passet är inte tillgängligt just nu. Testa igen om en minut.",
+    "tab": {
+      "tasks": "Uppdrag",
+      "badges": "Märken",
+      "skins": "Skins",
+      "ranking": "Topplista",
+      "invite": "Bjud in"
+    },
+    "today": "Idag",
+    "thisWeek": "Den här veckan",
+    "changes": "Nya uppdrag {when}",
+    "sameForAll": "Alla får samma uppdrag. De räknas av sig själva när du lyssnar med Bypass i en röstkanal.",
+    "closest": "Närmaste märke: **{badge}**. {how}.",
+    "task": {
+      "listen": "Lyssna i {n} minuter",
+      "together": "Lyssna med någon annan i {n} minuter",
+      "artists": "Hör {n} olika artister",
+      "request": "Lägg till {n} låtar själv",
+      "days": "Lyssna {n} olika dagar"
+    },
+    "event": {
+      "encore": {
+        "name": "Nyårsextranumret"
+      },
+      "weekend": {
+        "name": "Festivalhelgen"
+      },
+      "ends": "Stänger {when}",
+      "next": "Nästa event: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Insläppet",
+        "how": "Klara ditt första uppdrag"
+      },
+      "streak_3": {
+        "name": "Gnistan",
+        "how": "Lyssna 3 dagar i rad"
+      },
+      "streak_7": {
+        "name": "I lågor",
+        "how": "Lyssna 7 dagar i rad"
+      },
+      "streak_30": {
+        "name": "Dygnet runt",
+        "how": "Lyssna 30 dagar i rad"
+      },
+      "hours_10": {
+        "name": "Lurarna på",
+        "how": "Lyssna i 10 timmar"
+      },
+      "hours_50": {
+        "name": "Tiden flyger",
+        "how": "Lyssna i 50 timmar"
+      },
+      "hours_200": {
+        "name": "Fyrtornet",
+        "how": "Lyssna i 200 timmar"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Lägg till 50 låtar själv"
+      },
+      "requests_250": {
+        "name": "Husets DJ",
+        "how": "Lägg till 250 låtar själv"
+      },
+      "artists_25": {
+        "name": "Skivletaren",
+        "how": "Hör 25 olika artister"
+      },
+      "artists_100": {
+        "name": "Världsturné",
+        "how": "Hör 100 olika artister"
+      },
+      "together_300": {
+        "name": "Lägerelden",
+        "how": "Lyssna med någon annan i 5 timmar"
+      },
+      "full_week": {
+        "name": "Full pott",
+        "how": "Klara alla veckouppdrag under en och samma vecka"
+      },
+      "podium": {
+        "name": "Prispallen",
+        "how": "Ligg topp 3 på din server när veckan är över"
+      },
+      "promoter_1": {
+        "name": "Promotorn",
+        "how": "Få med Bypass till 1 server med din inbjudningslänk"
+      },
+      "promoter_5": {
+        "name": "Turnéledaren",
+        "how": "Få med Bypass till 5 servrar med din inbjudningslänk"
+      },
+      "soundcheck": {
+        "name": "Soundcheck",
+        "how": "Rapportera ett problem eller föreslå en idé som vi genomför"
+      },
+      "early": {
+        "name": "Först på plats",
+        "how": "Lyssna med Bypass före februari 2027"
+      },
+      "encore": {
+        "name": "Nyårsextranumret",
+        "how": "Klara uppdraget Nyårsextranumret"
+      },
+      "weekend": {
+        "name": "Festivalhelgen",
+        "how": "Klara ett uppdrag under Festivalhelgen"
+      }
+    },
+    "badges": {
+      "count": "{have} av {all}",
+      "alt": "Märkessamling: de du har fått i färg, de som saknas nedtonade",
+      "fresh": "Nytt: {badges}",
+      "upNext": "Näst på tur",
+      "show": "Visa upp",
+      "shown": "{user} visar upp sina märken",
+      "showWait": "Du visade dem nyss. Testa igen om ett par minuter."
+    },
+    "skin": {
+      "booth": "Biljettluckan",
+      "radio": "Radiomasten",
+      "crates": "Skivbackarna",
+      "rooftop": "Spelning på taket",
+      "tourbus": "Turnébussen",
+      "fireworks": "Fyrverkeri",
+      "campground": "Campingen"
+    },
+    "skins": {
+      "title": "Kortskins",
+      "about": "Varje skin följer med ett märke och byter bilden på ditt lyssnarkort: {command}",
+      "alt": "Kortskins: de upplåsta i färg, de låsta nedtonade",
+      "inUse": "På ditt kort",
+      "yours": "Upplåst",
+      "pick": "Välj bild till ditt kort",
+      "usual": "Den vanliga bilden",
+      "usualAbout": "Din toppgenre, eller din personliga affisch"
+    },
+    "ranking": {
+      "title": "Veckans topplista",
+      "about": "1 poäng per lyssnad minut, plus XP från dina uppdrag. Börjar om {when}.",
+      "points": "{n} p",
+      "empty": "Ingen på den här servern har poäng än den här veckan. Sätt igång med {command}.",
+      "you": "Du är #{rank} med {n} p",
+      "gap": "{n} p till nästa placering",
+      "global": "#{rank} av alla på Bypass den här veckan, med {n} p"
+    },
+    "invite": {
+      "title": "Ta med Bypass till en annan server",
+      "about": "Servrar du tar med den till räknas mot två märken och ett kortskin.",
+      "link": "Din inbjudningslänk:",
+      "rules": "En server räknas när den har minst 3 medlemmar och har spelat sin första låt, så länge den har kvar Bypass.",
+      "add": "Lägg till på en server"
+    },
+    "news": {
+      "badges": "{who} fick {badges}",
+      "badgesMore": "{who} fick {badges} och {more} till",
+      "skins": "Nytt kortskin: {skins}"
+    },
+    "board": {
+      "name": "Den här veckan",
+      "unit": "{value} p"
+    }
   }
 }

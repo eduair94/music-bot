@@ -1305,7 +1305,8 @@
     "restarting": "업데이트를 위해 재시작 중입니다. 곧 음악이 멈춘 지점부터 다시 재생됩니다.",
     "keepPlaying": "계속 재생",
     "keepPlayingNothing": "이번에는 관련된 곡을 찾지 못했어요. /play로 곡을 추가하면 그 곡을 바탕으로 자동 재생이 이어져요.",
-    "pinnedIn": "라이브 플레이어가 {channel}에 고정되어 있어요. 이 개인 복사본의 버튼도 작동해요."
+    "pinnedIn": "라이브 플레이어가 {channel}에 고정되어 있어요. 이 개인 복사본의 버튼도 작동해요.",
+    "todaysTasks": "오늘의 과제"
   },
   "queueView": {
     "title": "대기열",
@@ -2396,7 +2397,9 @@
     "supportButton": "지원 서버",
     "helpHint": "아이디어, 버그, 따뜻한 한마디가 있나요? {command}로 보내 주세요.",
     "quoteLabel": "이 내용을 Bypass 웹사이트에 인용해도 될까요?",
-    "quoteDescription": "메시지 내용만 표시되며, 사용자 이름이나 서버 이름은 절대 공개되지 않아요."
+    "quoteDescription": "메시지 내용만 표시되며, 사용자 이름이나 서버 이름은 절대 공개되지 않아요.",
+    "reportButton": "문제 신고",
+    "ideaButton": "아이디어 제안"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "게임",
       "description": "Discord 액티비티에서 즐기는 음악 퀴즈, 업 앤 다운, 가사 완성하기. 결과 카드와 서버 순위를 제공해요"
+    },
+    "rewards": {
+      "name": "패스",
+      "description": "일일·주간 음악 과제, 배지, 카드 스킨, 이번 주 랭킹"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "DJ 전용 모드가 켜져 있으면 DJ와 서버 관리자만 음악을 건너뛰거나 제어할 수 있어요.",
     "howTo": "서버 관리자: {mode}은 DJ 전용 모드를 켜거나 끄고, {give}은 누군가를 DJ로 지정하며, {options}은 다른 사람이 건너뛸 수 있는 조건을 설정해요."
+  },
+  "rewards": {
+    "description": "오늘과 이번 주의 음악 과제, 배지, 카드 스킨, 랭킹, 초대 링크",
+    "title": "내 패스",
+    "open": "내 패스 보기",
+    "unavailable": "지금은 패스를 사용할 수 없어요. 잠시 후 다시 시도해 주세요.",
+    "tab": {
+      "tasks": "과제",
+      "badges": "배지",
+      "skins": "스킨",
+      "ranking": "랭킹",
+      "invite": "초대"
+    },
+    "today": "오늘",
+    "thisWeek": "이번 주",
+    "changes": "새 과제: {when}",
+    "sameForAll": "과제는 모두에게 똑같아요. 음성 채널에서 Bypass와 함께 음악을 들으면 자동으로 기록돼요.",
+    "closest": "가장 가까운 배지: **{badge}**. {how}.",
+    "task": {
+      "listen": "{n}분 동안 듣기",
+      "together": "다른 사람과 함께 {n}분 동안 듣기",
+      "artists": "서로 다른 아티스트 {n}명의 음악 듣기",
+      "request": "직접 {n}곡 추가하기",
+      "days": "서로 다른 날 {n}일 동안 듣기"
+    },
+    "event": {
+      "encore": {
+        "name": "새해 앙코르"
+      },
+      "weekend": {
+        "name": "페스티벌 위켄드"
+      },
+      "ends": "종료: {when}",
+      "next": "다음 이벤트: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "입장 시작",
+        "how": "첫 과제 완료하기"
+      },
+      "streak_3": {
+        "name": "불꽃",
+        "how": "3일 연속 듣기"
+      },
+      "streak_7": {
+        "name": "활활",
+        "how": "7일 연속 듣기"
+      },
+      "streak_30": {
+        "name": "밤낮없이",
+        "how": "30일 연속 듣기"
+      },
+      "hours_10": {
+        "name": "헤드폰 장착",
+        "how": "10시간 동안 듣기"
+      },
+      "hours_50": {
+        "name": "시간 순삭",
+        "how": "50시간 동안 듣기"
+      },
+      "hours_200": {
+        "name": "등대",
+        "how": "200시간 동안 듣기"
+      },
+      "requests_50": {
+        "name": "주크박스",
+        "how": "직접 50곡 추가하기"
+      },
+      "requests_250": {
+        "name": "전속 DJ",
+        "how": "직접 250곡 추가하기"
+      },
+      "artists_25": {
+        "name": "디깅 장인",
+        "how": "서로 다른 아티스트 25명의 음악 듣기"
+      },
+      "artists_100": {
+        "name": "월드 투어",
+        "how": "서로 다른 아티스트 100명의 음악 듣기"
+      },
+      "together_300": {
+        "name": "캠프파이어",
+        "how": "다른 사람과 함께 5시간 동안 듣기"
+      },
+      "full_week": {
+        "name": "올 클리어",
+        "how": "한 주의 주간 과제 모두 완료하기"
+      },
+      "podium": {
+        "name": "시상대",
+        "how": "서버 TOP 3로 한 주 마치기"
+      },
+      "promoter_1": {
+        "name": "프로모터",
+        "how": "내 초대 링크로 서버 1곳에 Bypass 초대하기"
+      },
+      "promoter_5": {
+        "name": "투어 매니저",
+        "how": "내 초대 링크로 서버 5곳에 Bypass 초대하기"
+      },
+      "soundcheck": {
+        "name": "사운드 체크",
+        "how": "문제를 신고하거나 아이디어를 제안해서 실제로 반영되기"
+      },
+      "early": {
+        "name": "얼리 관객",
+        "how": "2027년 2월 전에 Bypass와 함께 음악 듣기"
+      },
+      "encore": {
+        "name": "새해 앙코르",
+        "how": "새해 앙코르 과제 완료하기"
+      },
+      "weekend": {
+        "name": "페스티벌 위켄드",
+        "how": "페스티벌 위켄드 과제 하나 완료하기"
+      }
+    },
+    "badges": {
+      "count": "{all}개 중 {have}개",
+      "alt": "배지 컬렉션: 획득한 배지는 컬러로, 아직 없는 배지는 흐리게 표시",
+      "fresh": "새 배지: {badges}",
+      "upNext": "다음 목표",
+      "show": "자랑하기",
+      "shown": "{user}님이 배지를 자랑하고 있어요",
+      "showWait": "방금 자랑했어요. 몇 분 후에 다시 시도해 주세요."
+    },
+    "skin": {
+      "booth": "매표소",
+      "radio": "라디오 타워",
+      "crates": "레코드 상자",
+      "rooftop": "루프탑 세션",
+      "tourbus": "투어 버스",
+      "fireworks": "불꽃놀이",
+      "campground": "캠핑장"
+    },
+    "skins": {
+      "title": "카드 스킨",
+      "about": "스킨은 배지마다 함께 제공되며, 감상 카드의 아트를 바꿔줘요: {command}",
+      "alt": "카드 스킨: 잠금 해제한 스킨은 컬러로, 잠긴 스킨은 흐리게 표시",
+      "inUse": "카드에 적용 중",
+      "yours": "잠금 해제됨",
+      "pick": "카드에 넣을 아트를 골라 보세요",
+      "usual": "기본 아트",
+      "usualAbout": "가장 많이 들은 장르 또는 나만의 포스터"
+    },
+    "ranking": {
+      "title": "이번 주 랭킹",
+      "about": "1분 들을 때마다 1점, 거기에 과제 XP까지 더해져. {when}에 다시 시작해.",
+      "points": "{n}점",
+      "empty": "이번 주에는 이 서버에서 아직 아무도 점수가 없어. {command}(으)로 시작해 봐.",
+      "you": "넌 {n}점으로 {rank}위야",
+      "gap": "다음 순위까지 {n}점",
+      "global": "이번 주 Bypass 전체에서 {n}점으로 {rank}위"
+    },
+    "invite": {
+      "title": "다른 서버에도 Bypass를 데려가 봐",
+      "about": "네가 데려간 서버는 배지 2개와 카드 스킨 1개 획득에 반영돼.",
+      "link": "내 초대 링크:",
+      "rules": "서버는 멤버가 3명 이상이고 첫 곡을 재생하면 인정되고, Bypass를 유지하는 동안 계속 인정돼.",
+      "add": "서버에 추가"
+    },
+    "news": {
+      "badges": "{who} 님이 {badges} 획득",
+      "badgesMore": "{who} 님이 {badges} 외 {more}개 획득",
+      "skins": "새 카드 스킨: {skins}"
+    },
+    "board": {
+      "name": "이번 주",
+      "unit": "{value}점"
+    }
   }
 }

@@ -1305,7 +1305,8 @@
     "restarting": "正在為更新重新啟動，音樂稍後會從原本的位置繼續播放。",
     "keepPlaying": "繼續播放",
     "keepPlayingNothing": "這次找不到相關的歌曲。用 /play 加入一首，自動播放就會從那裡繼續。",
-    "pinnedIn": "即時播放器已釘選在 {channel}。這個私人副本的按鈕也能使用。"
+    "pinnedIn": "即時播放器已釘選在 {channel}。這個私人副本的按鈕也能使用。",
+    "todaysTasks": "今日任務"
   },
   "queueView": {
     "title": "播放佇列",
@@ -2396,7 +2397,9 @@
     "supportButton": "支援伺服器",
     "helpHint": "有點子、發現錯誤或想說些鼓勵的話？用 {command} 告訴我們。",
     "quoteLabel": "我們可以在 Bypass 網站上引用這則回饋嗎？",
-    "quoteDescription": "我們只會顯示訊息內容，絕不會顯示你的使用者名稱或伺服器名稱。"
+    "quoteDescription": "我們只會顯示訊息內容，絕不會顯示你的使用者名稱或伺服器名稱。",
+    "reportButton": "回報問題",
+    "ideaButton": "提供點子"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "遊戲",
       "description": "在 Discord 活動中進行的音樂問答、猜大小和接歌詞，附有結果卡片與伺服器排名"
+    },
+    "rewards": {
+      "name": "通行證",
+      "description": "每日與每週音樂任務、徽章、卡片外觀和本週排行榜"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "開啟 DJ 限定模式時，只有 DJ 與伺服器管理員可以跳過或控制音樂。",
     "howTo": "伺服器管理員：{mode} 可開啟或關閉 DJ 限定模式，{give} 可將某人設為 DJ，{options} 可設定其他誰能跳過。"
+  },
+  "rewards": {
+    "description": "你今天和本週的音樂任務、徽章、卡片外觀、排名和邀請連結",
+    "title": "你的通行證",
+    "open": "查看我的通行證",
+    "unavailable": "通行證暫時無法使用，請一分鐘後再試。",
+    "tab": {
+      "tasks": "任務",
+      "badges": "徽章",
+      "skins": "外觀",
+      "ranking": "排行榜",
+      "invite": "邀請"
+    },
+    "today": "今天",
+    "thisWeek": "本週",
+    "changes": "新任務{when}推出",
+    "sameForAll": "每個人的任務都一樣。只要在語音頻道用 Bypass 聽歌，進度就會自動累積。",
+    "closest": "最接近的徽章：**{badge}**。{how}。",
+    "task": {
+      "listen": "聽歌 {n} 分鐘",
+      "together": "和別人一起聽 {n} 分鐘",
+      "artists": "聽 {n} 位不同的歌手",
+      "request": "自己點 {n} 首歌",
+      "days": "在 {n} 個不同的日子聽歌"
+    },
+    "event": {
+      "encore": {
+        "name": "新年安可"
+      },
+      "weekend": {
+        "name": "音樂祭週末"
+      },
+      "ends": "{when}結束",
+      "next": "下一個活動：**{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "開門入場",
+        "how": "完成你的第一個任務"
+      },
+      "streak_3": {
+        "name": "星星之火",
+        "how": "連續 3 天聽歌"
+      },
+      "streak_7": {
+        "name": "火力全開",
+        "how": "連續 7 天聽歌"
+      },
+      "streak_30": {
+        "name": "日日夜夜",
+        "how": "連續 30 天聽歌"
+      },
+      "hours_10": {
+        "name": "戴上耳機",
+        "how": "聽歌 10 小時"
+      },
+      "hours_50": {
+        "name": "時光飛逝",
+        "how": "聽歌 50 小時"
+      },
+      "hours_200": {
+        "name": "燈塔",
+        "how": "聽歌 200 小時"
+      },
+      "requests_50": {
+        "name": "點唱機",
+        "how": "自己點 50 首歌"
+      },
+      "requests_250": {
+        "name": "駐場 DJ",
+        "how": "自己點 250 首歌"
+      },
+      "artists_25": {
+        "name": "挖歌達人",
+        "how": "聽 25 位不同的歌手"
+      },
+      "artists_100": {
+        "name": "世界巡演",
+        "how": "聽 100 位不同的歌手"
+      },
+      "together_300": {
+        "name": "營火晚會",
+        "how": "和別人一起聽 5 小時"
+      },
+      "full_week": {
+        "name": "全部清空",
+        "how": "完成某一週的所有每週任務"
+      },
+      "podium": {
+        "name": "頒獎台",
+        "how": "一週結束時排進伺服器前 3 名"
+      },
+      "promoter_1": {
+        "name": "宣傳大使",
+        "how": "用你的邀請連結把 Bypass 帶到 1 個伺服器"
+      },
+      "promoter_5": {
+        "name": "巡演經理",
+        "how": "用你的邀請連結把 Bypass 帶到 5 個伺服器"
+      },
+      "soundcheck": {
+        "name": "試音",
+        "how": "回報的問題或提供的點子被我們採用並上線"
+      },
+      "early": {
+        "name": "早鳥觀眾",
+        "how": "在 2027 年 2 月前用 Bypass 聽歌"
+      },
+      "encore": {
+        "name": "新年安可",
+        "how": "完成新年安可任務"
+      },
+      "weekend": {
+        "name": "音樂祭週末",
+        "how": "完成一個音樂祭週末任務"
+      }
+    },
+    "badges": {
+      "count": "{have}/{all}",
+      "alt": "徽章收藏：已獲得的顯示彩色，尚未獲得的顯示淡色",
+      "fresh": "新徽章：{badges}",
+      "upNext": "下一個目標",
+      "show": "秀一下",
+      "shown": "{user} 正在展示自己的徽章",
+      "showWait": "你剛剛才展示過，請過幾分鐘再試。"
+    },
+    "skin": {
+      "booth": "售票亭",
+      "radio": "廣播塔",
+      "crates": "唱片箱",
+      "rooftop": "屋頂現場",
+      "tourbus": "巡演巴士",
+      "fireworks": "煙火",
+      "campground": "露營地"
+    },
+    "skins": {
+      "title": "卡片外觀",
+      "about": "每款外觀都隨一枚徽章解鎖，可以更換你聆聽卡片上的圖案：{command}",
+      "alt": "卡片外觀：已解鎖的顯示彩色，未解鎖的顯示淡色",
+      "inUse": "使用中",
+      "yours": "已解鎖",
+      "pick": "挑選你的卡片圖案",
+      "usual": "預設圖案",
+      "usualAbout": "你最常聽的曲風，或你的個人海報"
+    },
+    "ranking": {
+      "title": "本週排行榜",
+      "about": "每聽 1 分鐘得 1 點，再加上任務獲得的 XP。{when}重新開始。",
+      "points": "{n} 點",
+      "empty": "這個伺服器本週還沒有人拿到點數。用 {command} 開始吧。",
+      "you": "你目前是第 {rank} 名，有 {n} 點",
+      "gap": "距離前一名還差 {n} 點",
+      "global": "本週在所有 Bypass 使用者中排第 {rank} 名，有 {n} 點"
+    },
+    "invite": {
+      "title": "把 Bypass 帶到其他伺服器",
+      "about": "你帶進的伺服器會計入兩個徽章和一款卡片外觀的進度。",
+      "link": "你的邀請連結：",
+      "rules": "伺服器要有 3 位以上成員，並播放過第一首歌才會計入，且僅在保留 Bypass 期間有效。",
+      "add": "新增至伺服器"
+    },
+    "news": {
+      "badges": "{who} 獲得了 {badges}",
+      "badgesMore": "{who} 獲得了 {badges}，還有另外 {more} 個",
+      "skins": "新卡片外觀：{skins}"
+    },
+    "board": {
+      "name": "本週",
+      "unit": "{value} 點"
+    }
   }
 }

@@ -342,6 +342,10 @@
         "help": {
           "title": "Aide",
           "body": "Premiers pas, commandes principales et réponses aux questions fréquentes."
+        },
+        "pass": {
+          "title": "Pass",
+          "body": "Les missions musicales du jour, tes badges, tes skins de carte et ton lien d’invitation."
         }
       }
     },
@@ -972,6 +976,7 @@
         "infoAbout": "À propos de Bypass : serveurs, temps de fonctionnement et versions",
         "infoChangelogs": "Mises à jour et changements récents",
         "rank": "Ton niveau d'écoute et ta place sur ce serveur sous forme de carte, ou celle d'un autre membre",
+        "pass": "Tes missions musicales du jour et de la semaine, tes badges, tes skins de carte, le classement hebdomadaire et ton lien d’invitation",
         "leaderboard": "Classements du serveur (XP d'écoute, points du jeu devine la chanson et plus) et les 30 derniers jours du serveur : morceaux, artistes, auditeurs et heures les plus actives",
         "match": "À quel point tes goûts musicaux ressemblent à ceux d'un autre membre, d'après l'écoute sur ce serveur",
         "help": "Liste toutes les commandes avec une description",
@@ -2032,7 +2037,8 @@
         "activity": "Activité",
         "servers": "Serveurs",
         "collections": "Collections",
-        "premium": "Premium"
+        "premium": "Premium",
+        "pass": "Pass"
       },
       "hints": {
         "fleet": "Chaque bot, ce qu’il joue et où",
@@ -2049,7 +2055,8 @@
         "premium": "Premium",
         "ownBots": "Tes propres bots",
         "help": "Aide",
-        "signOut": "Se déconnecter"
+        "signOut": "Se déconnecter",
+        "pass": "Pass"
       }
     },
     "servers": {
@@ -3305,7 +3312,7 @@
           "supportJoin": "<b>Ajout au serveur d’assistance :</b> lorsque tu te connectes au tableau de bord, l’autorisation Discord « Rejoindre des serveurs pour toi » nous permet de t’ajouter une seule fois au serveur d’assistance Bypass ; nous enregistrons que nous l’avons fait, afin de ne jamais t’ajouter à nouveau après que tu l’as quitté",
           "privateBotTokens": "<b>Jetons de bot privés :</b> si tu relies ton propre bot (Premium), son jeton est stocké chiffré et utilisé uniquement pour faire fonctionner ce bot ; le dissocier supprime le jeton",
           "connectedAccounts": "<b>Comptes YouTube, Spotify, Last.fm et ListenBrainz connectés, et écoute partagée :</b> seulement si tu choisis d’en connecter un ou de faire suivre le bot sur ton Spotify ; décrit à la section 7",
-          "modules": "<b>Fonctionnalités optionnelles des serveurs (modules) :</b> seulement sur les serveurs qui les utilisent, Bypass conserve ce dont chacune a besoin pour fonctionner : les sanctions de modération (le membre, le modérateur, l’action, la raison et les dates), les données des tickets (qui a ouvert, pris en charge et fermé chaque ticket, et quand ; pas les messages écrits dedans), les participations et gagnants des giveaways, les références du starboard et le nombre d’étoiles, le nombre d’utilisations des liens d’invitation de chaque membre, qui possède un salon vocal temporaire, les comptes d’économie (pièces, objets, quêtes et saisons, un par personne sur l’ensemble des serveurs), les statistiques d’écoute de chaque serveur (minutes, titres, artistes et heures), les résultats et scores des jeux Activity, et les personnages IA créés par un serveur. Les admins d’un serveur peuvent désactiver n’importe quel module avec <code>/settings modules</code> ou dans le tableau de bord",
+          "modules": "<b>Fonctionnalités de serveur facultatives (modules) :</b> uniquement sur les serveurs qui les utilisent, Bypass conserve ce dont chacune a besoin pour fonctionner : les dossiers de modération (le membre, le modérateur, l’action, la raison et les dates), l’historique des tickets (qui a ouvert, pris en charge et fermé chaque ticket, et quand ; pas les messages qui y sont écrits), les participations et les gagnants des giveaways, les références du starboard et le nombre d’étoiles, le nombre d’utilisations des liens d’invitation de chaque membre, le propriétaire d’un salon vocal temporaire, les comptes d’économie (pièces, objets, quêtes et saisons, un par personne pour tous les serveurs), les statistiques d’écoute de chaque serveur (minutes, titres, artistes et heures), ton pass (progression des missions musicales, points hebdomadaires, badges et skin de carte, un par personne pour tous les serveurs ; les autres membres d’un serveur voient ta place dans son classement hebdomadaire), les résultats et scores des jeux d’Activité, ainsi que les personnages IA créés par un serveur. Les admins d’un serveur peuvent désactiver n’importe quel module avec <code>/settings modules</code> ou depuis le tableau de bord",
           "aiCharacters": "<b>Conversations avec les personnages IA :</b> quand tu parles à un personnage IA, il garde tes derniers messages et un court résumé de la conversation avec toi sur ce serveur, pour pouvoir la poursuivre ; décrit à la section 5",
           "analytics": "<b>Statistiques du site, attribution des invitations et retours :</b> décrits aux sections 8, 9 et 10",
           "assistant": "<b>Conversations avec l’assistant du site :</b> décrites à la section 11"
@@ -3329,7 +3336,7 @@
       },
       "retention": {
         "heading": "5. Conservation des données",
-        "body": "Nous conservons tes données aussi longtemps que nécessaire pour fournir nos services. L’historique de lecture est conservé pendant une durée limitée (en général 30 jours). Les playlists et paramètres créés par l’utilisateur sont conservés jusqu’à ce que tu les supprimes ou demandes l’effacement de tes données. Les comptes YouTube, Spotify, Last.fm et ListenBrainz connectés sont conservés jusqu’à ce que tu les déconnectes (section 7). Les conversations avec l’assistant du site sont supprimées lorsque tu les effaces, ou 180 jours après leur dernier message ; les traces des réponses de l’assistant sont supprimées après 30 jours (section 11). Les statistiques d’écoute d’un serveur sont supprimées après 32 jours. Les journaux de transactions de l’économie sont supprimés après 30 jours ; le compte économique lui-même reste tant que tu l’utilises. Ce qu’un personnage IA retient de toi est supprimé après 30 jours sans message, ou immédiatement avec <code>/character forget</code> ou lorsque le personnage est supprimé. Les dossiers de modération, les tickets et les autres données des modules restent tant que le serveur utilise Bypass, jusqu’à ce que ses administrateurs nous demandent de les supprimer. Si tu retires le bot de ton serveur, les données propres à ce serveur peuvent être conservées jusqu’à 90 jours avant leur suppression automatique."
+        "body": "Nous conservons tes données aussi longtemps que nécessaire pour fournir nos services. L’historique de lecture est conservé pendant une durée limitée (généralement 30 jours). Les playlists et les paramètres que tu crées sont conservés jusqu’à ce que tu les supprimes ou que tu demandes la suppression de tes données. Les comptes YouTube, Spotify, Last.fm et ListenBrainz associés sont conservés jusqu’à ce que tu les dissocies (section 7). Les conversations avec l’assistant du site sont supprimées quand tu les supprimes, ou 180 jours après leur dernier message ; les enregistrements des réponses de l’assistant sont supprimés au bout de 30 jours (section 11). Les statistiques d’écoute d’un serveur sont supprimées au bout de 32 jours. La progression des missions et les points hebdomadaires de ton pass sont supprimés 28 jours après le jour, la semaine ou l’événement auquel ils se rapportent ; les badges, eux, sont conservés jusqu’à ce que tu nous demandes de les supprimer. Les enregistrements des transactions d’économie sont supprimés au bout de 30 jours ; le compte d’économie lui-même est conservé tant que tu l’utilises. Ce qu’un personnage IA retient de toi est supprimé après 30 jours sans message, ou immédiatement avec <code>/character forget</code> ou lorsque le personnage est supprimé. Les dossiers de modération, l’historique des tickets et les autres données des modules sont conservés tant que le serveur utilise Bypass, jusqu’à ce que ses admins nous demandent de les supprimer. Si tu retires le bot de ton serveur, les données propres au serveur peuvent être conservées jusqu’à 90 jours avant leur suppression automatique."
       },
       "thirdParty": {
         "heading": "6. Services tiers",
@@ -3929,6 +3936,165 @@
           "body": "Lectures récentes liste chaque morceau au moment où il a été joué, et Modifications du tableau de bord montre qui a changé un réglage sur ce site."
         }
       }
+    }
+  },
+  "pass": {
+    "title": "Pass",
+    "status": {
+      "points": "{points, plural, one {# point} other {# points}} cette semaine · #{rank} sur tout Bypass",
+      "none": "Écoute avec Bypass pour entrer dans le classement de la semaine",
+      "demo": "Pass de démo · connecte-toi pour voir le tien"
+    },
+    "event": {
+      "now": "En ce moment",
+      "ends": "Se termine {when}",
+      "next": "Prochain événement : {name}, {when}",
+      "encore": {
+        "name": "Rappel du Nouvel An"
+      },
+      "weekend": {
+        "name": "Week-end Festival"
+      },
+      "prize": "À gagner : le badge {badge} et le skin de carte {skin}"
+    },
+    "tasks": {
+      "today": "Aujourd’hui",
+      "week": "Cette semaine",
+      "changes": "Nouvelles missions {when}",
+      "same": "Tout le monde a les mêmes missions. Elles se valident toutes seules quand tu écoutes avec Bypass dans un salon vocal.",
+      "done": "Terminé",
+      "xp": "+{xp} XP",
+      "listen": "Écoute pendant {n} minutes",
+      "together": "Écoute avec quelqu'un pendant {n} minutes",
+      "artists": "Écoute {n} artistes différents",
+      "request": "Ajoute {n} morceaux toi-même",
+      "days": "Écoute pendant {n} jours différents"
+    },
+    "badges": {
+      "title": "Badges",
+      "count": "{have} sur {all}",
+      "owned": "Obtenu",
+      "ready": "Il t’attend. Ouvre /pass dans Discord pour le récupérer."
+    },
+    "skins": {
+      "title": "Skins de carte",
+      "about": "Chaque skin est lié à un badge et change l’illustration de ta carte d’écoute. Vois-la avec /user profile dans Discord.",
+      "usual": "L’illustration habituelle",
+      "usualAbout": "Ton genre préféré, ou ton affiche personnelle",
+      "use": "Utiliser sur ma carte",
+      "inUse": "Sur ta carte",
+      "saved": "Ta carte a une nouvelle illustration",
+      "failed": "Le skin n’a pas été enregistré. Réessaie."
+    },
+    "invite": {
+      "title": "Fais découvrir Bypass à un autre serveur",
+      "about": "Partage ton lien. Les serveurs que tu amènes comptent pour deux badges et un skin de carte.",
+      "rules": "Un serveur compte dès qu’il a au moins 3 membres et a lancé son premier titre, et tant qu’il garde Bypass.",
+      "copy": "Copier ton lien",
+      "copied": "Lien copié",
+      "blocked": "Ton navigateur a bloqué la copie. Sélectionne le lien et copie-le.",
+      "label": "Ton lien d’invitation"
+    },
+    "feedback": {
+      "title": "Aide à améliorer Bypass",
+      "about": "Tu as trouvé un bug ou tu as une idée ? Quand on met en ligne ce que tu as envoyé, tu gagnes le badge Balance son.",
+      "idea": "Proposer une idée",
+      "bug": "Signaler un problème"
+    },
+    "unavailable": {
+      "title": "Ton pass ne s’est pas chargé",
+      "body": "Impossible de le lire pour le moment. Recharge la page dans un instant."
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Ouverture des portes",
+        "how": "Termine ta première mission"
+      },
+      "streak_3": {
+        "name": "Étincelle",
+        "how": "Écoute 3 jours de suite"
+      },
+      "streak_7": {
+        "name": "En feu",
+        "how": "Écoute 7 jours de suite"
+      },
+      "streak_30": {
+        "name": "Jour et nuit",
+        "how": "Écoute 30 jours de suite"
+      },
+      "hours_10": {
+        "name": "Casque sur les oreilles",
+        "how": "Écoute pendant 10 heures"
+      },
+      "hours_50": {
+        "name": "Le temps file",
+        "how": "Écoute pendant 50 heures"
+      },
+      "hours_200": {
+        "name": "Phare",
+        "how": "Écoute pendant 200 heures"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Ajoute 50 morceaux toi-même"
+      },
+      "requests_250": {
+        "name": "DJ résident",
+        "how": "Ajoute 250 morceaux toi-même"
+      },
+      "artists_25": {
+        "name": "Chasseur de vinyles",
+        "how": "Écoute 25 artistes différents"
+      },
+      "artists_100": {
+        "name": "Tour du monde",
+        "how": "Écoute 100 artistes différents"
+      },
+      "together_300": {
+        "name": "Feu de camp",
+        "how": "Écoute avec quelqu'un pendant 5 heures"
+      },
+      "full_week": {
+        "name": "Sans-faute",
+        "how": "Termine toutes les missions hebdo d'une même semaine"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "Finis une semaine dans le top 3 de ton serveur"
+      },
+      "promoter_1": {
+        "name": "Promoteur",
+        "how": "Fais venir Bypass sur 1 serveur avec ton lien d'invitation"
+      },
+      "promoter_5": {
+        "name": "Manager de tournée",
+        "how": "Fais venir Bypass sur 5 serveurs avec ton lien d'invitation"
+      },
+      "soundcheck": {
+        "name": "Balance son",
+        "how": "Signale un problème ou propose une idée qu'on met en place"
+      },
+      "early": {
+        "name": "Public de la première heure",
+        "how": "Écoute avec Bypass avant février 2027"
+      },
+      "encore": {
+        "name": "Rappel du Nouvel An",
+        "how": "Termine la mission Rappel du Nouvel An"
+      },
+      "weekend": {
+        "name": "Week-end Festival",
+        "how": "Termine une mission Week-end Festival"
+      }
+    },
+    "skin": {
+      "booth": "Billetterie",
+      "radio": "Tour radio",
+      "crates": "Bacs à vinyles",
+      "rooftop": "Session sur les toits",
+      "tourbus": "Bus de tournée",
+      "fireworks": "Feux d'artifice",
+      "campground": "Camping"
     }
   },
   "permissions": {
@@ -4775,6 +4941,10 @@
       "community": {
         "name": "Communauté",
         "description": "Rangs du serveur, classements, statistiques du serveur et compatibilité musicale."
+      },
+      "rewards": {
+        "name": "Pass",
+        "description": "Missions musicales quotidiennes et hebdo, badges, skins de carte et classement de la semaine, avec de courts messages quand quelqu'un gagne un badge."
       },
       "economy": {
         "name": "Économie",

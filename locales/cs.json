@@ -1305,7 +1305,8 @@
     "restarting": "Restartuji se kvůli aktualizaci. Hudba se za chvíli obnoví přesně tam, kde skončila.",
     "keepPlaying": "Pokračovat v přehrávání",
     "keepPlayingNothing": "Tentokrát jsem nenašel žádnou související skladbu. Přidej jednu pomocí /play a automatické přehrávání bude pokračovat odtud.",
-    "pinnedIn": "Živý přehrávač je připnutý v {channel}. Tlačítka v této soukromé kopii fungují také."
+    "pinnedIn": "Živý přehrávač je připnutý v {channel}. Tlačítka v této soukromé kopii fungují také.",
+    "todaysTasks": "Dnešní úkoly"
   },
   "queueView": {
     "title": "Fronta",
@@ -2396,7 +2397,9 @@
     "supportButton": "Support server",
     "helpHint": "Nápady, chyby nebo milá slova? Pošli je pomocí {command}.",
     "quoteLabel": "Můžeme tohle citovat na webu Bypass?",
-    "quoteDescription": "Zobrazili bychom jen samotnou zprávu, nikdy tvoje uživatelské jméno ani název serveru."
+    "quoteDescription": "Zobrazili bychom jen samotnou zprávu, nikdy tvoje uživatelské jméno ani název serveru.",
+    "reportButton": "Nahlásit problém",
+    "ideaButton": "Navrhnout nápad"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Hry",
       "description": "Hudební kvíz, Vyšší nebo nižší a Dokonči text v Discord Activity, s kartami výsledků a žebříčkem serveru"
+    },
+    "rewards": {
+      "name": "Permanentka",
+      "description": "Denní a týdenní hudební úkoly, odznaky, vzhledy karet a žebříček týdne"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "Dokud je zapnutý režim jen pro DJ, mohou hudbu přeskakovat a ovládat jen DJ a administrátoři serveru.",
     "howTo": "Administrátoři serveru: {mode} zapne nebo vypne režim jen pro DJ, {give} udělí roli DJ, {options} nastaví, kdo další může přeskakovat."
+  },
+  "rewards": {
+    "description": "Tvoje hudební úkoly na dnešek a týden, odznaky, vzhledy karet, žebříček a zvací odkaz",
+    "title": "Tvoje permanentka",
+    "open": "Moje permanentka",
+    "unavailable": "Permanentka teď není dostupná. Zkus to znovu za minutku.",
+    "tab": {
+      "tasks": "Úkoly",
+      "badges": "Odznaky",
+      "skins": "Vzhledy",
+      "ranking": "Žebříček",
+      "invite": "Pozvánka"
+    },
+    "today": "Dnes",
+    "thisWeek": "Tento týden",
+    "changes": "Nové úkoly {when}",
+    "sameForAll": "Všichni mají stejné úkoly. Počítají se samy, když posloucháš s Bypass v hlasovém kanálu.",
+    "closest": "Nejbližší odznak: **{badge}**. {how}.",
+    "task": {
+      "listen": "Poslouchej {n} min",
+      "together": "Poslouchej s někým dalším {n} min",
+      "artists": "Poslechni si různé interprety: {n}",
+      "request": "Sám přidej skladby: {n}",
+      "days": "Poslouchej v různé dny: {n}"
+    },
+    "event": {
+      "encore": {
+        "name": "Novoroční přídavek"
+      },
+      "weekend": {
+        "name": "Festivalový víkend"
+      },
+      "ends": "Končí {when}",
+      "next": "Další akce: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Otevřené dveře",
+        "how": "Dokonči svůj první úkol"
+      },
+      "streak_3": {
+        "name": "Jiskra",
+        "how": "Poslouchej 3 dny v řadě"
+      },
+      "streak_7": {
+        "name": "V plamenech",
+        "how": "Poslouchej 7 dní v řadě"
+      },
+      "streak_30": {
+        "name": "Ve dne v noci",
+        "how": "Poslouchej 30 dní v řadě"
+      },
+      "hours_10": {
+        "name": "Sluchátka na uších",
+        "how": "Poslouchej 10 hodin"
+      },
+      "hours_50": {
+        "name": "Čas letí",
+        "how": "Poslouchej 50 hodin"
+      },
+      "hours_200": {
+        "name": "Maják",
+        "how": "Poslouchej 200 hodin"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Sám přidej 50 skladeb"
+      },
+      "requests_250": {
+        "name": "Rezidentní DJ",
+        "how": "Sám přidej 250 skladeb"
+      },
+      "artists_25": {
+        "name": "Lovec desek",
+        "how": "Poslechni si 25 různých interpretů"
+      },
+      "artists_100": {
+        "name": "Světové turné",
+        "how": "Poslechni si 100 různých interpretů"
+      },
+      "together_300": {
+        "name": "Táborák",
+        "how": "Poslouchej s někým dalším 5 hodin"
+      },
+      "full_week": {
+        "name": "Čistý stůl",
+        "how": "Dokonči všechny týdenní úkoly jednoho týdne"
+      },
+      "podium": {
+        "name": "Stupně vítězů",
+        "how": "Zakonči týden v top 3 svého serveru"
+      },
+      "promoter_1": {
+        "name": "Promotér",
+        "how": "Přiveď Bypass na 1 server přes svůj zvací odkaz"
+      },
+      "promoter_5": {
+        "name": "Manažer turné",
+        "how": "Přiveď Bypass na 5 serverů přes svůj zvací odkaz"
+      },
+      "soundcheck": {
+        "name": "Zvuková zkouška",
+        "how": "Nahlas problém nebo navrhni nápad, který pak zavedeme"
+      },
+      "early": {
+        "name": "První v davu",
+        "how": "Poslouchej s Bypass před únorem 2027"
+      },
+      "encore": {
+        "name": "Novoroční přídavek",
+        "how": "Dokonči úkol Novoročního přídavku"
+      },
+      "weekend": {
+        "name": "Festivalový víkend",
+        "how": "Dokonči úkol Festivalového víkendu"
+      }
+    },
+    "badges": {
+      "count": "{have} z {all}",
+      "alt": "Sbírka odznaků: získané jsou barevné, chybějící vybledlé",
+      "fresh": "Nové: {badges}",
+      "upNext": "Na řadě",
+      "show": "Pochlubit se",
+      "shown": "{user} ukazuje své odznaky",
+      "showWait": "Tvoje odznaky tu byly před chvilkou. Zkus to znovu za pár minut."
+    },
+    "skin": {
+      "booth": "Pokladna",
+      "radio": "Rádiová věž",
+      "crates": "Bedny s deskami",
+      "rooftop": "Koncert na střeše",
+      "tourbus": "Turné autobus",
+      "fireworks": "Ohňostroj",
+      "campground": "Kemp"
+    },
+    "skins": {
+      "title": "Vzhledy karet",
+      "about": "Každý vzhled získáš s odznakem a změní obrázek na tvé poslechové kartě: {command}",
+      "alt": "Vzhledy karet: odemčené jsou barevné, zamčené vybledlé",
+      "inUse": "Na tvé kartě",
+      "yours": "Odemčeno",
+      "pick": "Vyber obrázek pro svou kartu",
+      "usual": "Obvyklý obrázek",
+      "usualAbout": "Tvůj top žánr nebo tvůj osobní plakát"
+    },
+    "ranking": {
+      "title": "Žebříček tohoto týdne",
+      "about": "1 bod za každou minutu poslechu plus XP za tvoje úkoly. Začíná znovu {when}.",
+      "points": "{n} b.",
+      "empty": "Tento týden na tomhle serveru ještě nikdo nemá body. Začni pomocí {command}.",
+      "you": "Jsi #{rank} s {n} b.",
+      "gap": "Do dalšího místa: {n} b.",
+      "global": "#{rank} ze všech na Bypass tento týden, s {n} b."
+    },
+    "invite": {
+      "title": "Přiveď Bypass na další server",
+      "about": "Servery, které přivedeš, se počítají do dvou odznaků a jednoho vzhledu karty.",
+      "link": "Tvůj zvací odkaz:",
+      "rules": "Server se počítá, jakmile má aspoň 3 členy a zahrál první skladbu, a to po dobu, kdy na něm Bypass zůstane.",
+      "add": "Přidat na server"
+    },
+    "news": {
+      "badges": "{who} získává {badges}",
+      "badgesMore": "{who} získává {badges} a další ({more})",
+      "skins": "Nový vzhled karty: {skins}"
+    },
+    "board": {
+      "name": "Tento týden",
+      "unit": "{value} b."
+    }
   }
 }

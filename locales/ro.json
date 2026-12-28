@@ -1306,7 +1306,8 @@
     "restarting": "Se repornește pentru o actualizare. Muzica va continua de unde a rămas în câteva clipe.",
     "keepPlaying": "Continuă să redai",
     "keepPlayingNothing": "Nu am găsit o melodie similară de data asta. Adaugă una cu /play și redarea automată continuă de acolo.",
-    "pinnedIn": "Player-ul live este fixat în {channel}. Butoanele acestei copii private funcționează și ele."
+    "pinnedIn": "Player-ul live este fixat în {channel}. Butoanele acestei copii private funcționează și ele.",
+    "todaysTasks": "Sarcinile de azi"
   },
   "queueView": {
     "title": "Coadă",
@@ -2397,7 +2398,9 @@
     "supportButton": "Server de suport",
     "helpHint": "Idei, bug-uri sau vorbe bune? Trimite-le cu {command}.",
     "quoteLabel": "Putem cita asta pe site-ul Bypass?",
-    "quoteDescription": "Am afișa doar mesajul, niciodată numele tău de utilizator sau numele serverului."
+    "quoteDescription": "Am afișa doar mesajul, niciodată numele tău de utilizator sau numele serverului.",
+    "reportButton": "Raportează o problemă",
+    "ideaButton": "Propune o idee"
   },
   "growth": {
     "nudge": {
@@ -3110,6 +3113,10 @@
     "games": {
       "name": "Jocuri",
       "description": "Quiz muzical, Higher or Lower și Finish the lyric într-o Activitate Discord, cu carduri de rezultate și un clasament pe server"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Sarcini muzicale zilnice și săptămânale, insigne, skinuri de card și clasamentul săptămânii"
     }
   },
   "moderation": {
@@ -4539,5 +4546,175 @@
     },
     "noWays": "Doar DJ-ii și adminii serverului pot da skip sau controla muzica cât timp modul doar-DJ este activ.",
     "howTo": "Adminii serverului: {mode} activează sau dezactivează modul doar-DJ, {give} face pe cineva DJ, {options} stabilește cine altcineva poate da skip."
+  },
+  "rewards": {
+    "description": "Sarcinile tale de azi și din săptămână, insigne, skinuri, clasament și linkul de invitație",
+    "title": "Pass-ul tău",
+    "open": "Vezi pass-ul meu",
+    "unavailable": "Pass-ul nu e disponibil acum. Încearcă din nou într-un minut.",
+    "tab": {
+      "tasks": "Sarcini",
+      "badges": "Insigne",
+      "skins": "Skinuri",
+      "ranking": "Clasament",
+      "invite": "Invită"
+    },
+    "today": "Azi",
+    "thisWeek": "Săptămâna asta",
+    "changes": "Sarcini noi {when}",
+    "sameForAll": "Toată lumea primește aceleași sarcini. Se contorizează singure cât timp asculți cu Bypass într-un canal vocal.",
+    "closest": "Cea mai apropiată insignă: **{badge}**. {how}.",
+    "task": {
+      "listen": "Ascultă muzică {n} min",
+      "together": "Ascultă cu altcineva {n} min",
+      "artists": "Ascultă artiști diferiți: {n}",
+      "request": "Adaugă chiar tu piese: {n}",
+      "days": "Ascultă în zile diferite: {n}"
+    },
+    "event": {
+      "encore": {
+        "name": "Bisul de Anul Nou"
+      },
+      "weekend": {
+        "name": "Weekend de festival"
+      },
+      "ends": "Se termină {when}",
+      "next": "Următorul eveniment: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Uși deschise",
+        "how": "Termină prima ta sarcină"
+      },
+      "streak_3": {
+        "name": "Scânteia",
+        "how": "Ascultă 3 zile la rând"
+      },
+      "streak_7": {
+        "name": "În flăcări",
+        "how": "Ascultă 7 zile la rând"
+      },
+      "streak_30": {
+        "name": "Zi și noapte",
+        "how": "Ascultă 30 de zile la rând"
+      },
+      "hours_10": {
+        "name": "Cu căștile pe urechi",
+        "how": "Ascultă 10 ore"
+      },
+      "hours_50": {
+        "name": "Timpul zboară",
+        "how": "Ascultă 50 de ore"
+      },
+      "hours_200": {
+        "name": "Farul",
+        "how": "Ascultă 200 de ore"
+      },
+      "requests_50": {
+        "name": "Tonomat",
+        "how": "Adaugă chiar tu 50 de piese"
+      },
+      "requests_250": {
+        "name": "DJ rezident",
+        "how": "Adaugă chiar tu 250 de piese"
+      },
+      "artists_25": {
+        "name": "Vânător de viniluri",
+        "how": "Ascultă 25 de artiști diferiți"
+      },
+      "artists_100": {
+        "name": "Turneu mondial",
+        "how": "Ascultă 100 de artiști diferiți"
+      },
+      "together_300": {
+        "name": "Foc de tabără",
+        "how": "Ascultă cu altcineva 5 ore"
+      },
+      "full_week": {
+        "name": "Totul bifat",
+        "how": "Termină toate sarcinile săptămânale dintr-o săptămână"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "Încheie o săptămână în top 3 pe serverul tău"
+      },
+      "promoter_1": {
+        "name": "Promotor",
+        "how": "Adu Bypass pe 1 server cu linkul tău de invitație"
+      },
+      "promoter_5": {
+        "name": "Manager de turneu",
+        "how": "Adu Bypass pe 5 servere cu linkul tău de invitație"
+      },
+      "soundcheck": {
+        "name": "Probă de sunet",
+        "how": "Raportează o problemă sau propune o idee pe care o implementăm"
+      },
+      "early": {
+        "name": "Primii veniți",
+        "how": "Ascultă cu Bypass înainte de februarie 2027"
+      },
+      "encore": {
+        "name": "Bisul de Anul Nou",
+        "how": "Termină sarcina Bisul de Anul Nou"
+      },
+      "weekend": {
+        "name": "Weekend de festival",
+        "how": "Termină o sarcină din Weekendul de festival"
+      }
+    },
+    "badges": {
+      "count": "{have} din {all}",
+      "alt": "Colecția de insigne: cele câștigate sunt color, cele lipsă sunt estompate",
+      "fresh": "Nou: {badges}",
+      "upNext": "Urmează",
+      "show": "Laudă-te",
+      "shown": "{user} își arată insignele",
+      "showWait": "Tocmai le-ai arătat. Încearcă din nou în câteva minute."
+    },
+    "skin": {
+      "booth": "Casa de bilete",
+      "radio": "Turnul radio",
+      "crates": "Lăzi cu viniluri",
+      "rooftop": "Sesiune pe acoperiș",
+      "tourbus": "Autocarul de turneu",
+      "fireworks": "Artificii",
+      "campground": "Camping"
+    },
+    "skins": {
+      "title": "Skinuri de card",
+      "about": "Fiecare skin vine cu o insignă și schimbă grafica de pe cardul tău de ascultare: {command}",
+      "alt": "Skinuri de card: cele deblocate sunt color, cele blocate sunt estompate",
+      "inUse": "Pe cardul tău",
+      "yours": "Deblocat",
+      "pick": "Alege grafica pentru cardul tău",
+      "usual": "Grafica obișnuită",
+      "usualAbout": "Genul tău preferat sau posterul tău personal"
+    },
+    "ranking": {
+      "title": "Clasamentul săptămânii",
+      "about": "1 punct pentru fiecare minut ascultat, plus XP-ul din misiunile tale. O ia de la capăt {when}.",
+      "points": "{n} pct.",
+      "empty": "Nimeni de pe serverul ăsta n-are puncte săptămâna asta. Începe cu {command}.",
+      "you": "Ești pe locul #{rank} cu {n} pct.",
+      "gap": "Încă {n} pct. până la locul următor",
+      "global": "Locul #{rank} din tot Bypass săptămâna asta, cu {n} pct."
+    },
+    "invite": {
+      "title": "Adu Bypass pe alt server",
+      "about": "Serverele aduse de tine contează pentru două insigne și un skin de card.",
+      "link": "Linkul tău de invitație:",
+      "rules": "Un server contează după ce are cel puțin 3 membri și a redat prima melodie, atât timp cât păstrează Bypass.",
+      "add": "Adaugă pe un server"
+    },
+    "news": {
+      "badges": "{who} a obținut {badges}",
+      "badgesMore": "{who} a obținut {badges} și încă {more}",
+      "skins": "Skin nou de card: {skins}"
+    },
+    "board": {
+      "name": "Săptămâna asta",
+      "unit": "{value} pct."
+    }
   }
 }

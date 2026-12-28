@@ -1305,7 +1305,8 @@
     "restarting": "Đang khởi động lại để cập nhật. Nhạc sẽ tiếp tục từ chỗ đang dừng trong giây lát.",
     "keepPlaying": "Tiếp tục phát",
     "keepPlayingNothing": "Lần này không tìm thấy bài hát liên quan. Thêm một bài bằng /play và tính năng tự động phát sẽ tiếp tục từ đó.",
-    "pinnedIn": "Trình phát trực tiếp được ghim trong {channel}. Các nút của bản sao riêng này cũng hoạt động."
+    "pinnedIn": "Trình phát trực tiếp được ghim trong {channel}. Các nút của bản sao riêng này cũng hoạt động.",
+    "todaysTasks": "Nhiệm vụ hôm nay"
   },
   "queueView": {
     "title": "Hàng chờ",
@@ -2396,7 +2397,9 @@
     "supportButton": "Server hỗ trợ",
     "helpHint": "Có ý tưởng, lỗi hay lời động viên? Gửi bằng {command}.",
     "quoteLabel": "Bọn mình có thể trích dẫn ý kiến này trên trang web Bypass không?",
-    "quoteDescription": "Bọn mình chỉ hiển thị nội dung tin nhắn, không bao giờ hiển thị tên người dùng hay tên server của bạn."
+    "quoteDescription": "Bọn mình chỉ hiển thị nội dung tin nhắn, không bao giờ hiển thị tên người dùng hay tên server của bạn.",
+    "reportButton": "Báo lỗi",
+    "ideaButton": "Góp ý tưởng"
   },
   "growth": {
     "nudge": {
@@ -3109,6 +3112,10 @@
     "games": {
       "name": "Trò chơi",
       "description": "Đố vui âm nhạc, Cao hơn hay Thấp hơn và Hoàn thành lời bài hát trong Hoạt động Discord, kèm thẻ kết quả và bảng xếp hạng máy chủ"
+    },
+    "rewards": {
+      "name": "Pass",
+      "description": "Nhiệm vụ âm nhạc ngày và tuần, huy hiệu, giao diện thẻ và bảng xếp hạng tuần"
     }
   },
   "moderation": {
@@ -4538,5 +4545,175 @@
     },
     "noWays": "Chỉ DJ và quản trị viên máy chủ mới có thể bỏ qua hoặc điều khiển nhạc khi chế độ chỉ DJ đang bật.",
     "howTo": "Quản trị viên máy chủ: {mode} bật hoặc tắt chế độ chỉ DJ, {give} để chỉ định một người làm DJ, {options} để đặt ai khác có thể bỏ qua."
+  },
+  "rewards": {
+    "description": "Nhiệm vụ hôm nay và tuần này, huy hiệu, giao diện thẻ, xếp hạng và link mời của bạn",
+    "title": "Pass của bạn",
+    "open": "Xem Pass của tôi",
+    "unavailable": "Hiện chưa mở được Pass. Thử lại sau một phút nhé.",
+    "tab": {
+      "tasks": "Nhiệm vụ",
+      "badges": "Huy hiệu",
+      "skins": "Giao diện",
+      "ranking": "Xếp hạng",
+      "invite": "Mời"
+    },
+    "today": "Hôm nay",
+    "thisWeek": "Tuần này",
+    "changes": "Có nhiệm vụ mới {when}",
+    "sameForAll": "Ai cũng nhận nhiệm vụ giống nhau. Tiến độ tự được tính khi bạn nghe cùng Bypass trong kênh thoại.",
+    "closest": "Huy hiệu sắp đạt nhất: **{badge}**. {how}.",
+    "task": {
+      "listen": "Nghe nhạc {n} phút",
+      "together": "Nghe cùng người khác {n} phút",
+      "artists": "Nghe {n} nghệ sĩ khác nhau",
+      "request": "Tự thêm {n} bài hát",
+      "days": "Nghe nhạc vào {n} ngày khác nhau"
+    },
+    "event": {
+      "encore": {
+        "name": "Encore Năm Mới"
+      },
+      "weekend": {
+        "name": "Cuối Tuần Lễ Hội"
+      },
+      "ends": "Kết thúc {when}",
+      "next": "Sự kiện tiếp theo: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Mở Cửa",
+        "how": "Hoàn thành nhiệm vụ đầu tiên"
+      },
+      "streak_3": {
+        "name": "Tia Lửa",
+        "how": "Nghe nhạc 3 ngày liên tiếp"
+      },
+      "streak_7": {
+        "name": "Bùng Cháy",
+        "how": "Nghe nhạc 7 ngày liên tiếp"
+      },
+      "streak_30": {
+        "name": "Ngày Và Đêm",
+        "how": "Nghe nhạc 30 ngày liên tiếp"
+      },
+      "hours_10": {
+        "name": "Đeo Tai Nghe",
+        "how": "Nghe nhạc 10 giờ"
+      },
+      "hours_50": {
+        "name": "Thời Gian Bay",
+        "how": "Nghe nhạc 50 giờ"
+      },
+      "hours_200": {
+        "name": "Hải Đăng",
+        "how": "Nghe nhạc 200 giờ"
+      },
+      "requests_50": {
+        "name": "Máy Hát",
+        "how": "Tự thêm 50 bài hát"
+      },
+      "requests_250": {
+        "name": "DJ Ruột",
+        "how": "Tự thêm 250 bài hát"
+      },
+      "artists_25": {
+        "name": "Thợ Săn Đĩa",
+        "how": "Nghe 25 nghệ sĩ khác nhau"
+      },
+      "artists_100": {
+        "name": "Lưu Diễn Thế Giới",
+        "how": "Nghe 100 nghệ sĩ khác nhau"
+      },
+      "together_300": {
+        "name": "Lửa Trại",
+        "how": "Nghe cùng người khác 5 giờ"
+      },
+      "full_week": {
+        "name": "Quét Sạch",
+        "how": "Hoàn thành tất cả nhiệm vụ tuần trong một tuần"
+      },
+      "podium": {
+        "name": "Bục Vinh Quang",
+        "how": "Kết thúc tuần trong top 3 của server"
+      },
+      "promoter_1": {
+        "name": "Người Quảng Bá",
+        "how": "Đưa Bypass vào 1 server bằng link mời của bạn"
+      },
+      "promoter_5": {
+        "name": "Quản Lý Tour",
+        "how": "Đưa Bypass vào 5 server bằng link mời của bạn"
+      },
+      "soundcheck": {
+        "name": "Thử Âm",
+        "how": "Báo lỗi hoặc góp ý tưởng được tụi mình áp dụng"
+      },
+      "early": {
+        "name": "Khán Giả Đến Sớm",
+        "how": "Nghe cùng Bypass trước tháng 2/2027"
+      },
+      "encore": {
+        "name": "Encore Năm Mới",
+        "how": "Hoàn thành nhiệm vụ Encore Năm Mới"
+      },
+      "weekend": {
+        "name": "Cuối Tuần Lễ Hội",
+        "how": "Hoàn thành một nhiệm vụ Cuối Tuần Lễ Hội"
+      }
+    },
+    "badges": {
+      "count": "{have}/{all}",
+      "alt": "Bộ sưu tập huy hiệu: cái đã đạt có màu, cái còn thiếu bị mờ",
+      "fresh": "Mới: {badges}",
+      "upNext": "Sắp đạt",
+      "show": "Khoe ngay",
+      "shown": "{user} đang khoe huy hiệu",
+      "showWait": "Bạn vừa khoe rồi. Thử lại sau vài phút nhé."
+    },
+    "skin": {
+      "booth": "Quầy Vé",
+      "radio": "Tháp Phát Sóng",
+      "crates": "Thùng Đĩa Than",
+      "rooftop": "Nhạc Trên Sân Thượng",
+      "tourbus": "Xe Lưu Diễn",
+      "fireworks": "Pháo Hoa",
+      "campground": "Khu Cắm Trại"
+    },
+    "skins": {
+      "title": "Giao diện thẻ",
+      "about": "Mỗi giao diện đi kèm một huy hiệu và đổi hình trên thẻ nghe nhạc của bạn: {command}",
+      "alt": "Giao diện thẻ: cái đã mở khóa có màu, cái còn khóa bị mờ",
+      "inUse": "Đang dùng",
+      "yours": "Đã mở khóa",
+      "pick": "Chọn hình cho thẻ của bạn",
+      "usual": "Hình mặc định",
+      "usualAbout": "Thể loại bạn nghe nhiều nhất, hoặc poster riêng của bạn"
+    },
+    "ranking": {
+      "title": "Bảng xếp hạng tuần này",
+      "about": "Mỗi phút nghe được 1 điểm, cộng thêm XP từ nhiệm vụ của bạn. Làm mới {when}.",
+      "points": "{n} điểm",
+      "empty": "Tuần này chưa ai trong máy chủ có điểm. Bắt đầu với {command} nhé.",
+      "you": "Bạn đang hạng #{rank} với {n} điểm",
+      "gap": "Còn {n} điểm nữa để lên hạng",
+      "global": "Hạng #{rank} trên toàn Bypass tuần này, với {n} điểm"
+    },
+    "invite": {
+      "title": "Đưa Bypass đến máy chủ khác",
+      "about": "Những máy chủ bạn mời Bypass vào được tính cho hai huy hiệu và một giao diện thẻ.",
+      "link": "Link mời của bạn:",
+      "rules": "Máy chủ được tính khi có từ 3 thành viên trở lên và đã phát bài hát đầu tiên, miễn là vẫn còn giữ Bypass.",
+      "add": "Thêm vào máy chủ"
+    },
+    "news": {
+      "badges": "{who} đã nhận được {badges}",
+      "badgesMore": "{who} đã nhận được {badges} và {more} huy hiệu khác",
+      "skins": "Giao diện thẻ mới: {skins}"
+    },
+    "board": {
+      "name": "Tuần này",
+      "unit": "{value} điểm"
+    }
   }
 }
