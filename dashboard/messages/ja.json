@@ -2604,6 +2604,7 @@
       "alternatives": "代替サービス",
       "support": "サポート",
       "discordServer": "Discordサーバー",
+      "email": "メール：",
       "status": "ステータス",
       "sendFeedback": "フィードバックを送る",
       "reportBug": "不具合を報告",
@@ -2898,6 +2899,18 @@
       "title": "お客様からのご感想",
       "lede": "フィードバックフォームまたはDiscordの /feedback からお送りいただいたもので、投稿者の許可を得て掲載しています。",
       "viaDiscord": "Discord 経由"
+    },
+    "reviews": {
+      "title": "Trustpilot での Bypass",
+      "empty": "Bypass についての投稿はまだありません。使ったことがあれば、良かった点も悪かった点も教えてください。",
+      "count": "レビュー {count, plural, other {# 件}}。",
+      "countWithScore": "レビュー {count, plural, other {# 件}}、スコアは 5 点中 {score} 点です。",
+      "latest": "良い評価も悪い評価も、新しい順に表示しています。",
+      "stars": "5 つ星中 {rating} つ星",
+      "anonymous": "匿名",
+      "read": "Trustpilot で読む",
+      "write": "レビューを書く",
+      "all": "すべてのレビューを見る"
     },
     "pricing": {
       "title": "基本は無料。追加機能はお好みで。",
@@ -3395,7 +3408,7 @@
           "export": "お客様のデータを移行可能な形式でエクスポート",
           "optOut": "該当する場合、ウェブサイトのアナリティクスを含むデータ収集からオプトアウトできます（「Cookie設定」）"
         },
-        "outro": "これらの権利を行使するには、Discord サポートサーバーからお問い合わせください。"
+        "outro": "これらの権利を行使するには、<mail>{email}</mail> 宛てのメールまたは Discord サポートサーバーからお問い合わせください。"
       },
       "children": {
         "heading": "13. 児童のプライバシー",
@@ -3407,7 +3420,7 @@
       },
       "contact": {
         "heading": "15. お問い合わせ",
-        "body": "本プライバシーポリシーや当社のデータの取り扱いについてご質問がある場合は、Discord サポートサーバーからご連絡いただくか、GitHub リポジトリで Issue を作成してください。"
+        "body": "本プライバシーポリシーや当社のデータの取り扱いについてご質問がある場合は、<mail>{email}</mail> 宛てのメールまたは Discord サポートサーバーからご連絡いただくか、GitHub リポジトリで Issue を作成してください。"
       }
     },
     "terms": {
@@ -3489,7 +3502,7 @@
       },
       "contact": {
         "heading": "15. お問い合わせ",
-        "body": "本利用規約についてご不明な点がある場合は、Discordのサポートサーバーからご連絡いただくか、GitHubリポジトリにIssueを作成してください。"
+        "body": "本利用規約についてご不明な点がある場合は、<mail>{email}</mail> 宛てのメールまたは Discord のサポートサーバーからご連絡いただくか、GitHub リポジトリに Issue を作成してください。"
       }
     }
   },

@@ -4,6 +4,7 @@
  * Displays the privacy policy for Bypass Discord Music Bot
  */
 
+import { mailLink } from "@/components/landing/MailLink";
 import CookieSettingsButton from "@/components/analytics/CookieSettingsButton";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
@@ -17,7 +18,7 @@ import { social } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string }> };
 
 /** Day the policy text below was last changed (UTC). */
-const UPDATED = "2026-12-23";
+const UPDATED = "2026-12-28";
 
 const linkClass = "text-amber underline underline-offset-2 transition-colors hover:text-amber-hot";
 
@@ -265,7 +266,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
                   <li key={id}>{t(`rights.items.${id}`)}</li>
                 ))}
               </ul>
-              <p>{t("rights.outro")}</p>
+              <p>{t.rich("rights.outro", mailLink)}</p>
             </section>
 
             <section aria-labelledby="p13">
@@ -280,7 +281,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
 
             <section aria-labelledby="p15">
               <h2 id="p15">{t("contact.heading")}</h2>
-              <p>{t("contact.body")}</p>
+              <p>{t.rich("contact.body", mailLink)}</p>
             </section>
           </article>
         </div>

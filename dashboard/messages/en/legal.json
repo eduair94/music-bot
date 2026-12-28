@@ -126,7 +126,7 @@
         "export": "Export your data in a portable format",
         "optOut": "Opt out of data collection where applicable, including website analytics (“Cookie settings”)"
       },
-      "outro": "To exercise these rights, contact us through our Discord support server."
+      "outro": "To exercise these rights, write to <mail>{email}</mail> or contact us through our Discord support server."
     },
     "children": {
       "heading": "13. Children’s Privacy",
@@ -138,7 +138,7 @@
     },
     "contact": {
       "heading": "15. Contact Us",
-      "body": "If you have any questions about this Privacy Policy or our data practices, contact us through our Discord support server or open an issue on our GitHub repository."
+      "body": "If you have any questions about this Privacy Policy or our data practices, write to <mail>{email}</mail>, contact us through our Discord support server or open an issue on our GitHub repository."
     }
   },
   "terms": {
@@ -220,7 +220,7 @@
     },
     "contact": {
       "heading": "15. Contact",
-      "body": "If you have any questions about these Terms of Service, contact us through our Discord support server or open an issue on our GitHub repository."
+      "body": "If you have any questions about these Terms of Service, write to <mail>{email}</mail>, contact us through our Discord support server or open an issue on our GitHub repository."
     }
   }
 }

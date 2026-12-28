@@ -2604,6 +2604,7 @@
       "alternatives": "Alternatif",
       "support": "Dukungan",
       "discordServer": "Server Discord",
+      "email": "Email:",
       "status": "Status",
       "sendFeedback": "Kirim masukan",
       "reportBug": "Laporkan bug",
@@ -2898,6 +2899,18 @@
       "title": "Apa yang orang tulis untuk kami",
       "lede": "Dikirim lewat formulir masukan atau /feedback di Discord, dan dikutip dengan izin dari penulisnya.",
       "viaDiscord": "via Discord"
+    },
+    "reviews": {
+      "title": "Bypass di Trustpilot",
+      "empty": "Belum ada yang menulis tentang Bypass di sana. Kalau kamu pernah memakainya, ceritakan pengalamanmu, baik atau buruk.",
+      "count": "{count, plural, other {# ulasan}}.",
+      "countWithScore": "{count, plural, other {# ulasan}}, dengan skor {score} dari 5.",
+      "latest": "Ini yang terbaru, baik maupun buruk.",
+      "stars": "{rating} dari 5 bintang",
+      "anonymous": "Anonim",
+      "read": "Baca di Trustpilot",
+      "write": "Tulis ulasan",
+      "all": "Lihat semua ulasan"
     },
     "pricing": {
       "title": "Masuk gratis. Bayar untuk tambahannya.",
@@ -3395,7 +3408,7 @@
           "export": "Mengekspor data Anda dalam format yang dapat dibawa",
           "optOut": "Berhenti dari pengumpulan data jika berlaku, termasuk analitik situs web (“Pengaturan cookie”)"
         },
-        "outro": "Untuk menggunakan hak-hak ini, hubungi kami melalui server dukungan Discord kami."
+        "outro": "Untuk menggunakan hak-hak ini, tulis ke <mail>{email}</mail> atau hubungi kami melalui server dukungan Discord kami."
       },
       "children": {
         "heading": "13. Privasi Anak",
@@ -3407,7 +3420,7 @@
       },
       "contact": {
         "heading": "15. Hubungi Kami",
-        "body": "Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini atau praktik data kami, hubungi kami melalui server dukungan Discord kami atau ajukan isu di repositori GitHub kami."
+        "body": "Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini atau praktik data kami, tulis ke <mail>{email}</mail>, hubungi kami melalui server dukungan Discord kami, atau ajukan isu di repositori GitHub kami."
       }
     },
     "terms": {
@@ -3489,7 +3502,7 @@
       },
       "contact": {
         "heading": "15. Kontak",
-        "body": "Jika Anda memiliki pertanyaan tentang Ketentuan Layanan ini, hubungi kami melalui server dukungan Discord kami atau ajukan isu di repositori GitHub kami."
+        "body": "Jika Anda memiliki pertanyaan tentang Ketentuan Layanan ini, tulis ke <mail>{email}</mail>, hubungi kami melalui server dukungan Discord kami, atau ajukan isu di repositori GitHub kami."
       }
     }
   },

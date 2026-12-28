@@ -11,6 +11,7 @@ import FAQ from "@/components/landing/FAQ";
 import Features from "@/components/landing/Features";
 import Hero from "@/components/landing/Hero";
 import Pricing from "@/components/landing/Pricing";
+import Reviews from "@/components/landing/Reviews";
 import Stages from "@/components/landing/Stages";
 import Trust from "@/components/landing/Trust";
 import { FAQ_IDS } from "@/data/faq";
@@ -18,6 +19,7 @@ import type { Locale } from "@/i18n/locales";
 import { localizedPath } from "@/i18n/seo";
 import { getPublicStats, getRepoPushedAt } from "@/lib/public-stats";
 import { getTestimonials } from "@/lib/testimonials";
+import { getTrustpilotPage } from "@/lib/trustpilot";
 import { FOUNDER_PRICE_USD, LANGUAGE_COUNT, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -34,7 +36,7 @@ const FEATURE_LIST = ["sources", "playlists", "queue", "filters", "lyrics", "vot
 /**
  * Structured data: site identity, the bot as a software product, and the FAQ,
  * in the page's language with URLs to the page's own language.
- * The featured feedback quotes are deliberately NOT marked up as Review or
+ * The featured feedback quotes and the Trustpilot reviews are deliberately NOT marked up as Review or
  * AggregateRating: Google's policy excludes self-serving reviews.
  */
 async function structuredData(locale: Locale) {
@@ -99,10 +101,11 @@ async function structuredData(locale: Locale) {
 export default async function LandingPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   setRequestLocale(locale);
-  const [stats, pushedAt, testimonials, jsonLd] = await Promise.all([
+  const [stats, pushedAt, testimonials, trustpilot, jsonLd] = await Promise.all([
     getPublicStats(),
     getRepoPushedAt(),
     getTestimonials(),
+    getTrustpilotPage(),
     structuredData(locale),
   ]);
   return (
@@ -126,6 +129,11 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
       <div className="below-fold [--fold-h:1080px] md:[--fold-h:780px] lg:[--fold-h:580px]">
         <Trust stats={stats} pushedAt={pushedAt} testimonials={testimonials} />
       </div>
+      {trustpilot ? (
+        <div className={`below-fold ${trustpilot.reviews.length > 0 ? "[--fold-h:1930px] md:[--fold-h:1160px] lg:[--fold-h:910px]" : "[--fold-h:420px] md:[--fold-h:360px] lg:[--fold-h:340px]"}`}>
+          <Reviews page={trustpilot} />
+        </div>
+      ) : null}
       <div className="below-fold [--fold-h:1880px] md:[--fold-h:1540px] lg:[--fold-h:910px]">
         <Pricing />
       </div>

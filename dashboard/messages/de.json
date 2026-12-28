@@ -2604,6 +2604,7 @@
       "alternatives": "Alternativen",
       "support": "Support",
       "discordServer": "Discord-Server",
+      "email": "E-Mail:",
       "status": "Status",
       "sendFeedback": "Feedback senden",
       "reportBug": "Fehler melden",
@@ -2898,6 +2899,18 @@
       "title": "Was uns Leute geschrieben haben",
       "lede": "Über das Feedback-Formular oder /feedback in Discord eingesendet und mit Erlaubnis der Autorin bzw. des Autors zitiert.",
       "viaDiscord": "über Discord"
+    },
+    "reviews": {
+      "title": "Bypass auf Trustpilot",
+      "empty": "Dort hat noch niemand über Bypass geschrieben. Wenn du es benutzt hast, erzähl, wie es lief, ob gut oder schlecht.",
+      "count": "{count, plural, one {# Bewertung} other {# Bewertungen}}.",
+      "countWithScore": "{count, plural, one {# Bewertung} other {# Bewertungen}}, mit {score} von 5 Punkten.",
+      "latest": "Das sind die neuesten, gute wie schlechte.",
+      "stars": "{rating} von 5 Sternen",
+      "anonymous": "Anonym",
+      "read": "Auf Trustpilot lesen",
+      "write": "Bewertung schreiben",
+      "all": "Alle Bewertungen ansehen"
     },
     "pricing": {
       "title": "Kostenloser Eintritt. Für Extras zahlst du.",
@@ -3395,7 +3408,7 @@
           "export": "deine Daten in einem übertragbaren Format zu exportieren",
           "optOut": "Widerspruch gegen die Datenerhebung, soweit anwendbar, einschließlich der Website-Analyse („Cookie-Einstellungen“)"
         },
-        "outro": "Um diese Rechte auszuüben, kontaktiere uns über unseren Discord-Support-Server."
+        "outro": "Um diese Rechte auszuüben, schreib an <mail>{email}</mail> oder kontaktiere uns über unseren Discord-Support-Server."
       },
       "children": {
         "heading": "13. Datenschutz für Kinder",
@@ -3407,7 +3420,7 @@
       },
       "contact": {
         "heading": "15. Kontakt",
-        "body": "Wenn du Fragen zu dieser Datenschutzrichtlinie oder zu unseren Datenpraktiken hast, kontaktiere uns über unseren Discord-Support-Server oder eröffne ein Issue in unserem GitHub-Repository."
+        "body": "Wenn du Fragen zu dieser Datenschutzrichtlinie oder zu unseren Datenpraktiken hast, schreib an <mail>{email}</mail>, kontaktiere uns über unseren Discord-Support-Server oder eröffne ein Issue in unserem GitHub-Repository."
       }
     },
     "terms": {
@@ -3489,7 +3502,7 @@
       },
       "contact": {
         "heading": "15. Kontakt",
-        "body": "Wenn du Fragen zu diesen Nutzungsbedingungen hast, kontaktiere uns über unseren Discord-Support-Server oder eröffne ein Issue in unserem GitHub-Repository."
+        "body": "Wenn du Fragen zu diesen Nutzungsbedingungen hast, schreib an <mail>{email}</mail>, kontaktiere uns über unseren Discord-Support-Server oder eröffne ein Issue in unserem GitHub-Repository."
       }
     }
   },

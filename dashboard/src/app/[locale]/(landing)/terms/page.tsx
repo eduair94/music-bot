@@ -4,6 +4,7 @@
  * Displays the terms of service for Bypass Discord Music Bot
  */
 
+import { mailLink } from "@/components/landing/MailLink";
 import type { Locale } from "@/i18n/locales";
 import { localizedPath, pageAlternates } from "@/i18n/seo";
 import { Metadata } from "next";
@@ -26,7 +27,6 @@ const PLAIN_SECTIONS = [
   "termination",
   "changes",
   "law",
-  "contact",
 ] as const;
 const ACCEPTABLE_USE_ITEMS = [
   "illegal",
@@ -121,6 +121,11 @@ export default async function TermsOfServicePage({ params }: Props) {
                 <p>{t(`${id}.body`)}</p>
               </section>
             ))}
+
+            <section aria-labelledby="t15">
+              <h2 id="t15">{t("contact.heading")}</h2>
+              <p>{t.rich("contact.body", mailLink)}</p>
+            </section>
           </article>
         </div>
       </section>

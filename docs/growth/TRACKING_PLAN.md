@@ -29,7 +29,7 @@ Names are lowercase snake_case. Params never carry PII (no usernames, emails, ra
 | `add_bot_click` | `location`, `ref` | Any link to `/invite` or Discord's OAuth authorize URL. **Key event.** |
 | `support_click` | `location` | Links to `/support` or discord.gg |
 | `premium_click` | `location` | Links to Patreon |
-| `vote_click` | `location`, `site` | Links to top.gg / discordbotlist.com |
+| `vote_click` | `location`, `site` | Links to top.gg / discordbotlist.com, and to write a review on Trustpilot |
 | `github_click` | `location` | Links to GitHub |
 | `login_start` | `location` | "Log in with Discord" |
 | `feedback_open` / `feedback_submit` | `kind`, `source` | Feedback dialog. `feedback_submit` is a **key event**. |

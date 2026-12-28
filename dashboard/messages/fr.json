@@ -2604,6 +2604,7 @@
       "alternatives": "Alternatives",
       "support": "Support",
       "discordServer": "Serveur Discord",
+      "email": "E-mail :",
       "status": "Statut",
       "sendFeedback": "Envoyer un avis",
       "reportBug": "Signaler un bug",
@@ -2898,6 +2899,18 @@
       "title": "Ce que les gens nous ont écrit",
       "lede": "Envoyés via le formulaire de retour ou /feedback dans Discord, et cités avec la permission de leur auteur.",
       "viaDiscord": "via Discord"
+    },
+    "reviews": {
+      "title": "Bypass sur Trustpilot",
+      "empty": "Personne n’y a encore parlé de Bypass. Si tu l’as utilisé, raconte comment ça s’est passé, en bien ou en mal.",
+      "count": "{count, plural, one {# avis} other {# avis}}.",
+      "countWithScore": "{count, plural, one {# avis} other {# avis}}, avec une note de {score} sur 5.",
+      "latest": "Voici les derniers, bons comme mauvais.",
+      "stars": "{rating} étoiles sur 5",
+      "anonymous": "Anonyme",
+      "read": "Lire sur Trustpilot",
+      "write": "Écrire un avis",
+      "all": "Voir tous les avis"
     },
     "pricing": {
       "title": "Entrée gratuite. Paie pour le reste.",
@@ -3395,7 +3408,7 @@
           "export": "Exporter tes données dans un format portable",
           "optOut": "Te désinscrire de la collecte de données lorsque cela s’applique, y compris les statistiques du site (« Paramètres des cookies »)"
         },
-        "outro": "Pour exercer ces droits, contacte-nous via notre serveur d’assistance Discord."
+        "outro": "Pour exercer ces droits, écris à <mail>{email}</mail> ou contacte-nous via notre serveur d’assistance Discord."
       },
       "children": {
         "heading": "13. Confidentialité des enfants",
@@ -3407,7 +3420,7 @@
       },
       "contact": {
         "heading": "15. Nous contacter",
-        "body": "Si tu as des questions sur cette politique de confidentialité ou sur nos pratiques en matière de données, contacte-nous via notre serveur d’assistance Discord ou ouvre un ticket sur notre dépôt GitHub."
+        "body": "Si tu as des questions sur cette politique de confidentialité ou sur nos pratiques en matière de données, écris à <mail>{email}</mail>, contacte-nous via notre serveur d’assistance Discord ou ouvre un ticket sur notre dépôt GitHub."
       }
     },
     "terms": {
@@ -3489,7 +3502,7 @@
       },
       "contact": {
         "heading": "15. Contact",
-        "body": "Si tu as des questions sur ces Conditions d’utilisation, contacte-nous via notre serveur de support Discord ou ouvre un ticket sur notre dépôt GitHub."
+        "body": "Si tu as des questions sur ces Conditions d’utilisation, écris à <mail>{email}</mail>, contacte-nous via notre serveur de support Discord ou ouvre un ticket sur notre dépôt GitHub."
       }
     }
   },

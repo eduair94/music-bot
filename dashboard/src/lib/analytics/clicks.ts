@@ -59,6 +59,8 @@ export function classifyUrl(url: URL, origin: string, fromPath = "/"): ClickHit 
   if (host === "discord.gg") return hit("support_click");
   if (host === "patreon.com" || host.endsWith(".patreon.com")) return hit("premium_click");
   if (VOTE_SITES[host]) return hit("vote_click", { site: VOTE_SITES[host] });
+  // Writing a review counts; reading the ones there does not.
+  if (host === "trustpilot.com" && path.startsWith("/evaluate/")) return hit("vote_click", { site: "trustpilot" });
   if (host === "github.com") return hit("github_click");
   return null;
 }

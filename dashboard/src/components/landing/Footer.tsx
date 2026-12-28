@@ -4,7 +4,7 @@ import FeedbackTrigger from "@/components/feedback/FeedbackTrigger";
 import { FestMark } from "@/components/fest/FestMark";
 import { Link } from "@/i18n/navigation";
 import { ANALYTICS_ENABLED } from "@/lib/analytics/config";
-import { GITHUB_ISSUES_URL, GITHUB_URL, PATREON_URL, SPOTIFY_PROVIDER_HOST, SPOTIFY_PROVIDER_URL } from "@/lib/site";
+import { CONTACT_EMAIL, GITHUB_ISSUES_URL, GITHUB_URL, PATREON_URL, SPOTIFY_PROVIDER_HOST, SPOTIFY_PROVIDER_URL } from "@/lib/site";
 import { Github } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { FaDiscord, FaPatreon } from "react-icons/fa";
@@ -94,6 +94,12 @@ export default function Footer() {
             <h2 id="footer-support" className="bill mb-3 text-[22px]">{t("support")}</h2>
             <ul className="space-y-1.5 text-sm">
               <li><Link href="/support" prefetch={false} className={linkClass}>{t("discordServer")}</Link></li>
+              <li>
+                <a href={`mailto:${CONTACT_EMAIL}`} className={`${linkClass} wrap-anywhere`}>
+                  <span className="sr-only">{t("email")} </span>
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
               <li><Link href="/status" prefetch={false} className={linkClass}>{t("status")}</Link></li>
               <li><FeedbackTrigger skin="studio" className={linkClass}>{t("sendFeedback")}</FeedbackTrigger></li>
               <li>

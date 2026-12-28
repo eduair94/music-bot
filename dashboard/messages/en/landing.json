@@ -133,6 +133,7 @@
     "alternatives": "Alternatives",
     "support": "Support",
     "discordServer": "Discord server",
+    "email": "Email:",
     "status": "Status",
     "sendFeedback": "Send feedback",
     "reportBug": "Report a bug",
@@ -427,6 +428,18 @@
     "title": "What people wrote to us",
     "lede": "Sent through the feedback form or /feedback in Discord, and quoted with the author’s permission.",
     "viaDiscord": "via Discord"
+  },
+  "reviews": {
+    "title": "Bypass on Trustpilot",
+    "empty": "Nobody has written about Bypass there yet. If you have used it, tell others how it went, good or bad.",
+    "count": "{count, plural, one {# review} other {# reviews}}.",
+    "countWithScore": "{count, plural, one {# review} other {# reviews}}, with a score of {score} out of 5.",
+    "latest": "These are the latest, good and bad alike.",
+    "stars": "{rating} out of 5 stars",
+    "anonymous": "Anonymous",
+    "read": "Read on Trustpilot",
+    "write": "Write a review",
+    "all": "See all reviews"
   },
   "pricing": {
     "title": "Free entry. Pay for the extras.",

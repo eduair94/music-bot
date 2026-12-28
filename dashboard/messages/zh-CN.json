@@ -2604,6 +2604,7 @@
       "alternatives": "替代方案",
       "support": "支持",
       "discordServer": "Discord 服务器",
+      "email": "邮箱：",
       "status": "状态",
       "sendFeedback": "发送反馈",
       "reportBug": "报告问题",
@@ -2898,6 +2899,18 @@
       "title": "用户对我们的评价",
       "lede": "通过反馈表单或 Discord 中的 /feedback 提交，经作者同意后引用。",
       "viaDiscord": "来自 Discord"
+    },
+    "reviews": {
+      "title": "Trustpilot 上的 Bypass",
+      "empty": "那里还没有人写过 Bypass。如果你用过，欢迎说说使用感受，好坏都可以。",
+      "count": "{count, plural, other {# 条评价}}。",
+      "countWithScore": "{count, plural, other {# 条评价}}，评分 {score}（满分 5 分）。",
+      "latest": "以下是最新的评价，好评差评都有。",
+      "stars": "{rating} 星（满分 5 星）",
+      "anonymous": "匿名用户",
+      "read": "在 Trustpilot 上阅读",
+      "write": "写评价",
+      "all": "查看全部评价"
     },
     "pricing": {
       "title": "免费入场，额外功能付费解锁。",
@@ -3395,7 +3408,7 @@
           "export": "以可移植格式导出您的数据",
           "optOut": "在适用的情况下选择退出数据收集，包括网站分析（“Cookie 设置”）"
         },
-        "outro": "如需行使上述权利，请通过我们的 Discord 支持服务器与我们联系。"
+        "outro": "如需行使上述权利，请发送邮件至 <mail>{email}</mail>，或通过我们的 Discord 支持服务器与我们联系。"
       },
       "children": {
         "heading": "13. 儿童隐私",
@@ -3407,7 +3420,7 @@
       },
       "contact": {
         "heading": "15. 联系我们",
-        "body": "如您对本隐私政策或我们的数据处理方式有任何疑问，请通过我们的 Discord 支持服务器与我们联系，或在我们的 GitHub 仓库中提交问题。"
+        "body": "如您对本隐私政策或我们的数据处理方式有任何疑问，请发送邮件至 <mail>{email}</mail>，通过我们的 Discord 支持服务器与我们联系，或在我们的 GitHub 仓库中提交问题。"
       }
     },
     "terms": {
@@ -3489,7 +3502,7 @@
       },
       "contact": {
         "heading": "15. 联系我们",
-        "body": "如您对本服务条款有任何疑问，请通过我们的 Discord 支持服务器联系我们，或在我们的 GitHub 仓库中提交 issue。"
+        "body": "如您对本服务条款有任何疑问，请发送邮件至 <mail>{email}</mail>，通过我们的 Discord 支持服务器联系我们，或在我们的 GitHub 仓库中提交 issue。"
       }
     }
   },

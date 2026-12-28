@@ -29,6 +29,8 @@ describe("classifyUrl", () => {
     expect(at("https://discordbotlist.com/bots/bypass")).toEqual({ event: "vote_click", params: { site: "discordbotlist" } });
     expect(at("https://github.com/eduair94/music-bot")?.event).toBe("github_click");
     expect(at("/login")?.event).toBe("login_start");
+    expect(at("https://www.trustpilot.com/evaluate/bypassmusicbot.com")).toEqual({ event: "vote_click", params: { site: "trustpilot" } });
+    expect(at("https://www.trustpilot.com/review/bypassmusicbot.com")).toBeNull();
   });
 
   it("counts walks to other pages of the site, without the language prefix or query", () => {
