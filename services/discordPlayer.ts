@@ -3,7 +3,7 @@ import { ytdlpJson, type YouTubeAccess } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
 import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcast, type SpotifyPodcast, spotifySearchWords, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
-import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
+import { ActionRowBuilder, type ButtonBuilder, ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
 import fs from "fs";
 import { Readable } from "stream";
@@ -15,6 +15,7 @@ import { listenersIn } from "../utils/queue";
 import { normalizeYouTubeQuery } from "../utils/youtubeUrl";
 import { clearPlacement, markPlacement, planPlacement } from "../utils/queueOrder";
 import { applyAudioProfile } from "./audioEncoder";
+import { reportButton } from "./feedback/open";
 import { GuildSettingsService } from "./guildSettings";
 import { onFirstPlay } from "./growth/acquisition";
 import { endSession } from "./growth/nudge";
@@ -957,6 +958,7 @@ export class DiscordPlayerService {
       const locale = await localeForGuild(queue.guild);
       const message = await channel.send({
         content: `⚠️ ${runWithLocale(locale, () => i18n.__mf("player.trackFailed", { title }))}`,
+        components: [runWithLocale(locale, () => new ActionRowBuilder<ButtonBuilder>().addComponents(reportButton("failed")))],
         allowedMentions: { parse: [] },
       });
       setTimeout(() => void message.delete().catch(() => undefined), 30_000).unref();

@@ -299,6 +299,10 @@
       "name": "Community",
       "description": "Server ranks, leaderboards, server stats and music taste match."
     },
+    "rewards": {
+      "name": "Pass",
+      "description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    },
     "economy": {
       "name": "Economy",
       "description": "Coins, fishing, hunting, mining, crafting, quests, seasons, blackjack, duels, a global market and a role shop."

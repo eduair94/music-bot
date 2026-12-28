@@ -1,0 +1,159 @@
+{
+  "title": "Pass",
+  "status": {
+    "points": "{points, plural, one {# point} other {# points}} this week · #{rank} of everyone on Bypass",
+    "none": "Listen with Bypass to start this week's ranking",
+    "demo": "Demo pass · sign in to see yours"
+  },
+  "event": {
+    "now": "On now",
+    "ends": "Ends {when}",
+    "next": "Next event: {name}, {when}",
+    "encore": {
+      "name": "New Year's Encore"
+    },
+    "weekend": {
+      "name": "Festival Weekend"
+    },
+    "prize": "Prize: the {badge} badge and the {skin} card skin"
+  },
+  "tasks": {
+    "today": "Today",
+    "week": "This week",
+    "changes": "New tasks {when}",
+    "same": "Everyone gets the same tasks. They count by themselves while you listen with Bypass in a voice channel.",
+    "done": "Done",
+    "xp": "+{xp} XP",
+    "listen": "Listen for {n} minutes",
+    "together": "Listen with someone else for {n} minutes",
+    "artists": "Hear {n} different artists",
+    "request": "Add {n} songs yourself",
+    "days": "Listen on {n} different days"
+  },
+  "badges": {
+    "title": "Badges",
+    "count": "{have} of {all}",
+    "owned": "Earned",
+    "ready": "Ready. Open /pass in Discord to collect it."
+  },
+  "skins": {
+    "title": "Card skins",
+    "about": "Each skin comes with a badge and changes the art on your listening card. See it with /user profile in Discord.",
+    "usual": "The usual art",
+    "usualAbout": "Your top genre, or your personal poster",
+    "use": "Use on my card",
+    "inUse": "On your card",
+    "saved": "Your card has new art",
+    "failed": "The skin wasn't saved. Try again."
+  },
+  "invite": {
+    "title": "Bring Bypass to another server",
+    "about": "Share your link. Servers you bring count towards two badges and a card skin.",
+    "rules": "A server counts once it has 3 members or more and has played its first song, for as long as it keeps Bypass.",
+    "copy": "Copy your link",
+    "copied": "Link copied",
+    "blocked": "Your browser blocked copying. Select the link and copy it.",
+    "label": "Your invite link"
+  },
+  "feedback": {
+    "title": "Make Bypass better",
+    "about": "Found something broken, or have an idea? When we ship what you sent, you earn the Soundcheck badge.",
+    "idea": "Suggest an idea",
+    "bug": "Report a problem"
+  },
+  "unavailable": {
+    "title": "Your pass didn't load",
+    "body": "We couldn't read it just now. Reload the page in a moment."
+  },
+  "badge": {
+    "doors_open": {
+      "name": "Doors Open",
+      "how": "Finish your first task"
+    },
+    "streak_3": {
+      "name": "Spark",
+      "how": "Listen 3 days in a row"
+    },
+    "streak_7": {
+      "name": "On Fire",
+      "how": "Listen 7 days in a row"
+    },
+    "streak_30": {
+      "name": "Day and Night",
+      "how": "Listen 30 days in a row"
+    },
+    "hours_10": {
+      "name": "Headphones On",
+      "how": "Listen for 10 hours"
+    },
+    "hours_50": {
+      "name": "Time Flies",
+      "how": "Listen for 50 hours"
+    },
+    "hours_200": {
+      "name": "Lighthouse",
+      "how": "Listen for 200 hours"
+    },
+    "requests_50": {
+      "name": "Jukebox",
+      "how": "Add 50 songs yourself"
+    },
+    "requests_250": {
+      "name": "Resident DJ",
+      "how": "Add 250 songs yourself"
+    },
+    "artists_25": {
+      "name": "Crate Digger",
+      "how": "Hear 25 different artists"
+    },
+    "artists_100": {
+      "name": "World Tour",
+      "how": "Hear 100 different artists"
+    },
+    "together_300": {
+      "name": "Campfire",
+      "how": "Listen with someone else for 5 hours"
+    },
+    "full_week": {
+      "name": "Clean Sweep",
+      "how": "Finish all the weekly tasks of one week"
+    },
+    "podium": {
+      "name": "Podium",
+      "how": "End a week in your server's top 3"
+    },
+    "promoter_1": {
+      "name": "Promoter",
+      "how": "Bring Bypass to 1 server with your invite link"
+    },
+    "promoter_5": {
+      "name": "Tour Manager",
+      "how": "Bring Bypass to 5 servers with your invite link"
+    },
+    "soundcheck": {
+      "name": "Soundcheck",
+      "how": "Report a problem or suggest an idea that we ship"
+    },
+    "early": {
+      "name": "Early Crowd",
+      "how": "Listen with Bypass before February 2027"
+    },
+    "encore": {
+      "name": "New Year's Encore",
+      "how": "Finish the New Year's Encore task"
+    },
+    "weekend": {
+      "name": "Festival Weekend",
+      "how": "Finish a Festival Weekend task"
+    }
+  },
+  "skin": {
+    "booth": "Ticket Booth",
+    "radio": "Radio Tower",
+    "crates": "Record Crates",
+    "rooftop": "Rooftop Session",
+    "tourbus": "Tour Bus",
+    "fireworks": "Fireworks",
+    "campground": "Campground"
+  }
+}

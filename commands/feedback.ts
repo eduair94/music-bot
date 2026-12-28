@@ -10,6 +10,7 @@ import {
   TextInputBuilder,
   TextInputStyle
 } from "discord.js";
+import { FEEDBACK_PLACES, isFeedbackPlace, lastSongOf, songOfFailedNote } from "../services/feedback/open";
 import { buildFeedbackThanks, submitFeedback } from "../services/feedback/submit";
 import { FEEDBACK_MESSAGE_MAX, type FeedbackKind, type FeedbackRecord } from "../shared/growth";
 import { registerComponentHandler } from "../structs/componentRouter";
@@ -27,7 +28,10 @@ const MODAL_ID = "feedback:submit";
 const KINDS = ["idea", "bug", "praise", "other"] as const satisfies readonly FeedbackKind[];
 const MESSAGE_MIN = 3;
 
-export function buildFeedbackModal(): ModalBuilder {
+const isKind = (value: unknown): value is (typeof KINDS)[number] => (KINDS as readonly unknown[]).includes(value);
+
+/** `picked`: the kind already selected; `place`: the button it was opened from (services/feedback/open.ts). */
+export function buildFeedbackModal(picked?: FeedbackKind, place?: string): ModalBuilder {
   const kind = new StringSelectMenuBuilder()
     .setCustomId("kind")
     .setPlaceholder(i18n.__("feedback.kindPlaceholder"))
@@ -38,7 +42,8 @@ export function buildFeedbackModal(): ModalBuilder {
       KINDS.map((k) => ({
         label: i18n.__(`feedback.kinds.${k}`),
         description: i18n.__(`feedback.kindDescriptions.${k}`),
-        value: k
+        value: k,
+        default: k === picked
       }))
     );
   const message = new TextInputBuilder()
@@ -53,7 +58,7 @@ export function buildFeedbackModal(): ModalBuilder {
   const quote = new CheckboxBuilder().setCustomId("quote").setDefault(false);
 
   return new ModalBuilder()
-    .setCustomId(MODAL_ID)
+    .setCustomId(place ? `${MODAL_ID}:${place}` : MODAL_ID)
     .setTitle(i18n.__("feedback.modalTitle"))
     .addLabelComponents(
       new LabelBuilder().setLabel(i18n.__("feedback.kindLabel")).setStringSelectMenuComponent(kind),
@@ -80,13 +85,13 @@ function quoteAllowed(interaction: ModalSubmitInteraction): boolean {
 function selectedKind(interaction: ModalSubmitInteraction): FeedbackKind {
   try {
     const value = interaction.fields.getStringSelectValues("kind")[0];
-    return (KINDS as readonly string[]).includes(value) ? (value as FeedbackKind) : "other";
+    return isKind(value) ? value : "other";
   } catch {
     return "other";
   }
 }
 
-async function handleSubmit(interaction: ModalSubmitInteraction): Promise<void> {
+async function handleSubmit(interaction: ModalSubmitInteraction, place?: string): Promise<void> {
   const message = interaction.fields.getTextInputValue("message").trim().slice(0, FEEDBACK_MESSAGE_MAX);
   const record: FeedbackRecord = {
     kind: selectedKind(interaction),
@@ -97,7 +102,7 @@ async function handleSubmit(interaction: ModalSubmitInteraction): Promise<void> 
     userName: interaction.user.username,
     guildId: interaction.guildId ?? undefined,
     locale: interaction.locale,
-    context: "/feedback",
+    context: isFeedbackPlace(place) ? FEEDBACK_PLACES[place] : "/feedback",
     status: "new",
     createdAt: new Date()
   };
@@ -106,11 +111,16 @@ async function handleSubmit(interaction: ModalSubmitInteraction): Promise<void> 
   await interaction
     .reply({ components: [buildFeedbackThanks()], flags: MessageFlags.Ephemeral | MessageFlags.IsComponentsV2 })
     .catch((error) => console.warn("[feedback] could not reply:", (error as Error)?.message ?? error));
-  await submitFeedback(record);
+  const failed = place === "failed" ? songOfFailedNote(interaction.message?.content) : null;
+  const track = failed ?? (interaction.guildId ? await lastSongOf(interaction.guildId, record.kind) : null);
+  await submitFeedback(track ? { ...record, track } : record);
 }
 
 registerComponentHandler("feedback", async (interaction, args) => {
-  if (args[0] === "submit" && interaction.isModalSubmit()) return handleSubmit(interaction);
+  if (args[0] === "submit" && interaction.isModalSubmit()) return handleSubmit(interaction, args[1]);
+  if (args[0] === "open" && interaction.isButton() && isKind(args[1])) {
+    return interaction.showModal(buildFeedbackModal(args[1], isFeedbackPlace(args[2]) ? args[2] : undefined));
+  }
 });
 
 export default {

@@ -188,6 +188,7 @@ export const commands: Command[] = [
 
   // Community: ranks, leaderboards, server stats and taste match (modules/community)
   { id: "rank", name: "/rank", description: "Your listening level and place in this server as a card, or another member’s", usage: "/rank [member]", category: "Community", isNew: true },
+  { id: "pass", name: "/pass", description: "Your music tasks for today and this week, badges, card skins, the week’s ranking and your invite link", usage: "/pass", category: "Community", isNew: true },
   { id: "leaderboard", name: "/leaderboard", description: "Server leaderboards (listening XP, guess-the-song points and more) and the server’s last 30 days: top songs, artists, listeners and busiest hours", usage: "/leaderboard [board] [page]", category: "Community", isNew: true },
   { id: "match", name: "/match", description: "How alike your music taste is to another member’s, from listening in this server", usage: "/match <member>", category: "Community", isNew: true },
   // Community: tickets, giveaways, starboard, invite counts, temporary voice rooms

@@ -13,6 +13,7 @@ export default function robots(): MetadataRoute.Robots {
           "/servers",
           "/collections",
           "/profile",
+          "/pass",
           "/premium",
           "/my-bots",
           "/help",

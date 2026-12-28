@@ -119,5 +119,20 @@ export const CHANGELOG: ChangelogEntry[] = [
       "**A music poll every day** in #general, our videos in #videos, and the week in numbers in #stats.",
       "**Music Lounge** starts playing on its own when you walk in."
     ]
+  },
+  {
+    version: "4.2.0",
+    date: "2026-12-28",
+    title: "The Pass: tasks, badges and card skins",
+    items: [
+      "**`/pass` gives you three music tasks a day and three a week.** They count by themselves while you listen in a voice channel, and pay listening XP. Everyone gets the same ones.",
+      "**20 badges** to collect. Your newest three show on your `/user profile` card.",
+      "**7 card skins** that come with badges and change the art on your card.",
+      "**A weekly ranking** in every server that starts again each Monday, so new listeners can win too.",
+      "**New Year's Encore** runs from 30 December to 4 January: one task, one badge and the Fireworks skin. After that, a Festival Weekend each month.",
+      "**Bring Bypass to another server** with your own invite link and earn the Promoter badge and the Tour Bus skin.",
+      "**Report a problem or suggest an idea** right from the player card when the music ends, from a song that failed, or from your pass. If we ship it, you earn the Soundcheck badge.",
+      "Your pass is on the website too: bypassmusicbot.com/pass"
+    ]
   }
 ];

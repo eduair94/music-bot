@@ -1,7 +1,7 @@
 import { join } from "node:path";
 import { type Canvas, createCanvas, type Image, loadImage, type SKRSContext2D } from "@napi-rs/canvas";
 import type { GenrePanel, LevelProgress, Tier } from "./logic";
-import { assetDir, C, cachedImage, condensed, drawGrain, fit, label, registerFonts, rule, sans } from "./print";
+import { assetDir, C, cachedImage, condensed, drawGrain, drawPaperStamp, fit, label, registerFonts, rule, sans } from "./print";
 
 /**
  * The listening card: a 1200x675 (drawn at SCALE) festival-bill print. Genre
@@ -20,6 +20,8 @@ export const SCALE = 1.6;
 const CREW_INK = "#6d3fd1";
 
 const PANEL_W = 450;
+/** As many as fit the panel beside the avatar. */
+export const MAX_BADGES = 3;
 const X0 = 500;
 const X1 = 1160;
 const COL_W = X1 - X0;
@@ -48,6 +50,10 @@ export interface CardInput {
   panel: GenrePanel;
   /** Personal poster bytes; replaces the genre panel. */
   poster: Buffer | null;
+  /** Chosen card skin (shared/rewards.ts); replaces the panel and the poster. */
+  skin?: string | null;
+  /** Badge ids stamped beside the avatar, newest first (up to MAX_BADGES are printed). */
+  badges?: string[];
   /** Crew edition (members of the official server): the words on its ribbon. */
   crew?: string | null;
   labels: CardLabels;
@@ -55,7 +61,8 @@ export interface CardInput {
 
 async function drawPanel(ctx: SKRSContext2D, input: CardInput, dir: string): Promise<void> {
   let art: Image | null = null;
-  if (input.poster) art = await loadImage(input.poster).catch(() => null);
+  if (input.skin) art = await cachedImage(join(dir, "skins", `${input.skin}.webp`)).catch(() => null);
+  if (!art && input.poster) art = await loadImage(input.poster).catch(() => null);
   art ??= await cachedImage(join(dir, "genres", `${input.panel}.webp`)).catch(() => null);
   if (art) {
     // Cover-fit into the panel.
@@ -103,6 +110,19 @@ async function drawAvatar(ctx: SKRSContext2D, avatar: Buffer | null, color: stri
   ctx.clip();
   ctx.drawImage(image, x, y, size, size);
   ctx.restore();
+}
+
+/** The newest badges, on paper discs beside the avatar. */
+async function drawBadges(ctx: SKRSContext2D, badges: string[], dir: string): Promise<void> {
+  const size = 78;
+  let x = 164;
+  const y = H - size - 32;
+  for (const id of badges.slice(0, MAX_BADGES)) {
+    const stamp = await cachedImage(join(dir, "badges", `${id}.webp`)).catch(() => null);
+    if (!stamp) continue;
+    drawPaperStamp(ctx, stamp, x, y, size);
+    x += size + 12;
+  }
 }
 
 /** The crew edition: a violet ribbon across the panel's corner and a frame in the same ink. */
@@ -251,6 +271,7 @@ export async function renderCard(input: CardInput): Promise<Buffer> {
   await drawPanel(ctx, input, dir);
   if (input.crew) drawCrew(ctx, input.crew);
   await drawAvatar(ctx, input.avatar, input.tier.color);
+  await drawBadges(ctx, input.badges ?? [], dir);
   await drawStamp(ctx, input.tier, dir);
   const levelY = drawHeader(ctx, input);
   const progressY = drawProgress(ctx, input, levelY);

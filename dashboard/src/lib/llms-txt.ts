@@ -97,6 +97,7 @@ const WHAT_IT_DOES = [
   "Effects (free): bass boost (3 levels), nightcore, vaporwave, 8D, karaoke and more with `/effects`.",
   "Synced lyrics for the current song or any song, `/history`, saved playlists with `/collections`, and a guess-the-song game.",
   "Listener levels: everyone listening in the voice channel earns XP each minute and for the songs they request. `/user profile` shows a listening card (level, top artists, hours, songs, day streak) and `/user leaderboard` ranks the server's top listeners.",
+  "The Pass: `/pass` (and /pass on the website) gives everyone three music tasks a day and three a week, monthly events, 20 badges, card skins, a weekly server ranking and a personal invite link.",
   "AI DJ: `/ai playlist <description>` builds a playlist from a mood or occasion and `/ai radio <description>` keeps an endless station on that theme. 3 requests a day per server free, 50 a day with premium.",
   `Up to ${FLEET_FREE_INSTANCES} Bypass bots per server for free (Bypass, Bypass 2, 3 and 4), so different voice channels can play different music at the same time.`,
   "DJ mode: `/dj` limits skip, stop, queue edits and other controls to DJs (members or roles); DJs can `/skip force`, and a refused skip casts a vote.",

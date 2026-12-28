@@ -32,7 +32,8 @@
       "activity": "Activity",
       "servers": "Servers",
       "collections": "Collections",
-      "premium": "Premium"
+      "premium": "Premium",
+      "pass": "Pass"
     },
     "hints": {
       "fleet": "Every bot, what it plays and where",
@@ -49,7 +50,8 @@
       "premium": "Premium",
       "ownBots": "Your own bots",
       "help": "Help",
-      "signOut": "Sign out"
+      "signOut": "Sign out",
+      "pass": "Pass"
     }
   },
   "servers": {

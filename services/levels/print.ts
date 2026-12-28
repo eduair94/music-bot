@@ -97,3 +97,15 @@ export async function drawGrain(ctx: SKRSContext2D, dir: string, width: number, 
   }
   ctx.restore();
 }
+
+/** A two-ink stamp on its own disc of card stock: readable over art and on Discord's dark theme. */
+export function drawPaperStamp(ctx: SKRSContext2D, stamp: Image, x: number, y: number, size: number): void {
+  ctx.save();
+  ctx.fillStyle = C.stock;
+  ctx.beginPath();
+  ctx.arc(x + size / 2, y + size / 2, size / 2, 0, Math.PI * 2);
+  ctx.fill();
+  const inset = size * 0.04;
+  ctx.drawImage(stamp, x + inset, y + inset, size - inset * 2, size - inset * 2);
+  ctx.restore();
+}

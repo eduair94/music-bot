@@ -1,8 +1,13 @@
 import { ComponentType } from "discord.js";
-import { describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it, vi } from "vitest";
 import feedback, { buildFeedbackModal } from "../../commands/feedback";
 import en from "../../locales/en.json";
+import { songOfFailedNote } from "../../services/feedback/open";
 import { getComponentHandler } from "../../structs/componentRouter";
+
+const LOCALES = join(__dirname, "..", "..", "locales");
 
 describe("/feedback", () => {
   it("is a user-installable command with an English description", () => {
@@ -38,5 +43,29 @@ describe("/feedback", () => {
 
   it("answers its modal through the persistent component router", () => {
     expect(getComponentHandler("feedback:submit")).not.toBeNull();
+  });
+
+  it("opens with the kind picked from a button, and the form remembers where", async () => {
+    const showModal = vi.fn();
+    const press = { isButton: () => true, isModalSubmit: () => false, showModal } as any;
+    const open = (id: string) => {
+      const { handler, args } = getComponentHandler(id)!;
+      return handler(press, args);
+    };
+    await open("feedback:open:bug:card");
+    const modal = showModal.mock.calls[0][0].toJSON();
+    expect(modal.custom_id).toBe("feedback:submit:card");
+    expect(modal.components[0].component.options.filter((o: any) => o.default).map((o: any) => o.value)).toEqual(["bug"]);
+    showModal.mockClear();
+    await open("feedback:open:nonsense:card");
+    expect(showModal).not.toHaveBeenCalled();
+  });
+
+  it("reads the failed song from its note in every language", () => {
+    for (const file of readdirSync(LOCALES)) {
+      const { player } = JSON.parse(readFileSync(join(LOCALES, file), "utf8"));
+      expect(songOfFailedNote(`⚠️ ${player.trackFailed.replace("{title}", "Song (Live)")}`), file).toEqual({ title: "Song (Live)" });
+    }
+    expect(songOfFailedNote(undefined)).toBeNull();
   });
 });

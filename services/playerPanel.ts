@@ -23,11 +23,12 @@ import { localeForGuild, localeForInteraction } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { isLinked } from "../utils/instance";
 import { canUse, denialMessage, isRequesterOf } from "../utils/permissions";
-import { isCommandDisabled } from "../utils/serverRules";
+import { isCommandDisabled, isModuleDisabled } from "../utils/serverRules";
 import { ensureAutoplayNext, isAutoplayTrack, playPrevious } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
+import { ideaButton, reportButton } from "./feedback/open";
 import { addSessionActions, prepareSessionOffer, recordSessionAsk, releaseSessionOffer, type SessionOffer } from "./sessionEnd";
 import { takeSession } from "./session/log";
 import { GuildSettingsService } from "./guildSettings";
@@ -77,10 +78,12 @@ export function endedSummary(autoplayOn: boolean): string {
  * carries on from the last song (PlayerPanelService.keepPlaying). `game`: 🎮
  * starts guess the song (services/guessGame.ts). `session`: "How did it
  * sound?" 👍/👎 and/or Save as server playlist (services/sessionEnd.ts).
+ * `pass`: 🎟️ today's tasks (modules/rewards). `feedback`: report a problem or
+ * suggest an idea (services/feedback/open.ts).
  */
 export function buildEndedPanel(
   text: string,
-  offer: { keepPlaying?: boolean; game?: boolean; session?: SessionOffer | null } = {}
+  offer: { keepPlaying?: boolean; game?: boolean; pass?: boolean; session?: SessionOffer | null; feedback?: boolean } = {}
 ): ContainerBuilder {
   const container = summaryContainer(text);
   const buttons: ButtonBuilder[] = [];
@@ -94,8 +97,14 @@ export function buildEndedPanel(
       new ButtonBuilder().setCustomId("guessplay:panel").setEmoji("🎮").setLabel(i18n.__("guess.panelButton")).setStyle(ButtonStyle.Success)
     );
   }
+  if (offer.pass) {
+    buttons.push(
+      new ButtonBuilder().setCustomId("rewards:open").setEmoji("🎟️").setLabel(i18n.__("player.todaysTasks")).setStyle(ButtonStyle.Secondary)
+    );
+  }
   if (buttons.length) container.addActionRowComponents((row) => row.setComponents(buttons));
   if (offer.session) addSessionActions(container, offer.session);
+  if (offer.feedback) container.addActionRowComponents((row) => row.setComponents(reportButton("card"), ideaButton("card")));
   return container;
 }
 
@@ -553,15 +562,26 @@ export class PlayerPanelService {
       // Queue ran out with people still around: offer a game, unless the server turned /guess off.
       const offerGame =
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
+      // The Pass answers on the main bot only, and a server can turn it off.
+      const offerPass =
+        (reason === "ended" || reason === "stopped") &&
+        commands.has("pass") &&
+        !(await withTimeout(Promise.all([isCommandDisabled(guildId, "pass"), isModuleDisabled(guildId, "rewards")]), SETTINGS_TIMEOUT_MS, [true])).some(Boolean);
       // With autoplay off the music stopped for lack of songs: one tap keeps it going.
       const autoplayOn = Boolean(((queue.metadata || {}) as QueueMetadata).autoplay);
       // The music ended or someone stopped it: "how did it sound?" and "save as server playlist".
       const sessionOffer = reason === "ended" || reason === "stopped" ? await prepareSessionOffer(guildId, session) : null;
       const container = runWithLocale(locale, () => {
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
-        if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { session: sessionOffer });
+        if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { pass: offerPass, session: sessionOffer, feedback: true });
         if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
-        return buildEndedPanel(endedSummary(autoplayOn), { keepPlaying: !autoplayOn, game: offerGame, session: sessionOffer });
+        return buildEndedPanel(endedSummary(autoplayOn), {
+          keepPlaying: !autoplayOn,
+          game: offerGame,
+          pass: offerPass,
+          session: sessionOffer,
+          feedback: true
+        });
       });
       const edited = await message.edit({ components: [container], flags: V2, allowedMentions: NO_MENTIONS }).catch(() => null);
       if (sessionOffer) {

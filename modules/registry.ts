@@ -6,6 +6,7 @@ import games from "./games/manifest";
 import giveaways from "./giveaways/manifest";
 import invites from "./invites/manifest";
 import moderation from "./moderation/manifest";
+import rewards from "./rewards/manifest";
 import rooms from "./rooms/manifest";
 import starboard from "./starboard/manifest";
 import tickets from "./tickets/manifest";
@@ -19,6 +20,7 @@ import tickets from "./tickets/manifest";
 export const MODULES: readonly ModuleManifest[] = [
   // Listening community
   community,
+  rewards,
   // Economy
   economy,
   // Games

@@ -6,7 +6,7 @@ import { SignOutButton } from "@/components/fest/account/SignOutButton";
 import { btn } from "@/components/fest/account/styles";
 import { Link, redirect } from "@/i18n/navigation";
 import { emptyConnections, isConnectErrorCode, isConnectionProvider, listConnections, type ConnectionView } from "@/lib/connections";
-import { ArrowRight, Bot, LayoutGrid, LifeBuoy, ListMusic } from "lucide-react";
+import { ArrowRight, Bot, LayoutGrid, LifeBuoy, ListMusic, Ticket } from "lucide-react";
 import type { Locale } from "@/i18n/locales";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
@@ -22,6 +22,7 @@ const DEMO = process.env.NEXT_PUBLIC_DASH_DEMO === "1";
 /** Copy: account.profile.shortcuts.<key>.title / .body. */
 const LINKS = [
   { href: "/servers", icon: LayoutGrid, key: "servers" },
+  { href: "/pass", icon: Ticket, key: "pass" },
   { href: "/collections", icon: ListMusic, key: "collections" },
   { href: "/my-bots", icon: Bot, key: "myBots" },
   { href: "/help", icon: LifeBuoy, key: "help" },

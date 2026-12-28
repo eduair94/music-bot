@@ -52,7 +52,9 @@
     "thanksTitle": "Thanks, we got it",
     "thanksBody": "The people who build Bypass read every message. Want a reply or help right now? Ask in the support server.",
     "supportButton": "Support server",
-    "helpHint": "Ideas, bugs or kind words? Send them with {command}."
+    "helpHint": "Ideas, bugs or kind words? Send them with {command}.",
+    "reportButton": "Report a problem",
+    "ideaButton": "Suggest an idea"
   },
   "loop": {
     "description": "Toggle music loop",
@@ -1497,7 +1499,8 @@
     "trackFailed": "Couldn't play **{title}**, skipping it. Try another link or search.",
     "guessRunning": "A guess-the-song game is running here. The player comes back when it ends.",
     "followButton": "Follow artist",
-    "pinnedIn": "The live player is pinned in {channel}. This private copy's buttons work too."
+    "pinnedIn": "The live player is pinned in {channel}. This private copy's buttons work too.",
+    "todaysTasks": "Today's tasks"
   },
   "queueView": {
     "title": "Queue",
@@ -3078,6 +3081,10 @@
       "name": "Community",
       "description": "Server ranks, leaderboards, server stats and music taste match"
     },
+    "rewards": {
+      "name": "Pass",
+      "description": "Daily and weekly music tasks, badges, card skins and the week's ranking"
+    },
     "giveaways": {
       "name": "Giveaways",
       "description": "Run giveaways members enter with a button; winners are drawn fairly when they end."
@@ -4538,5 +4545,175 @@
     "saveFailed": "Couldn't save that change. Please try again in a moment.",
     "logModeOn": "turned DJ-only mode on",
     "logModeOff": "turned DJ-only mode off"
+  },
+  "rewards": {
+    "description": "Your music tasks for today and this week, your badges, card skins, ranking and invite link",
+    "title": "Your pass",
+    "open": "See my pass",
+    "unavailable": "The pass is unavailable right now. Try again in a minute.",
+    "tab": {
+      "tasks": "Tasks",
+      "badges": "Badges",
+      "skins": "Skins",
+      "ranking": "Ranking",
+      "invite": "Invite"
+    },
+    "today": "Today",
+    "thisWeek": "This week",
+    "changes": "New tasks {when}",
+    "sameForAll": "Everyone gets the same tasks. They count by themselves while you listen with Bypass in a voice channel.",
+    "closest": "Closest badge: **{badge}**. {how}.",
+    "task": {
+      "listen": "Listen for {n} minutes",
+      "together": "Listen with someone else for {n} minutes",
+      "artists": "Hear {n} different artists",
+      "request": "Add {n} songs yourself",
+      "days": "Listen on {n} different days"
+    },
+    "event": {
+      "encore": {
+        "name": "New Year's Encore"
+      },
+      "weekend": {
+        "name": "Festival Weekend"
+      },
+      "ends": "Ends {when}",
+      "next": "Next event: **{name}** {when}"
+    },
+    "badge": {
+      "doors_open": {
+        "name": "Doors Open",
+        "how": "Finish your first task"
+      },
+      "streak_3": {
+        "name": "Spark",
+        "how": "Listen 3 days in a row"
+      },
+      "streak_7": {
+        "name": "On Fire",
+        "how": "Listen 7 days in a row"
+      },
+      "streak_30": {
+        "name": "Day and Night",
+        "how": "Listen 30 days in a row"
+      },
+      "hours_10": {
+        "name": "Headphones On",
+        "how": "Listen for 10 hours"
+      },
+      "hours_50": {
+        "name": "Time Flies",
+        "how": "Listen for 50 hours"
+      },
+      "hours_200": {
+        "name": "Lighthouse",
+        "how": "Listen for 200 hours"
+      },
+      "requests_50": {
+        "name": "Jukebox",
+        "how": "Add 50 songs yourself"
+      },
+      "requests_250": {
+        "name": "Resident DJ",
+        "how": "Add 250 songs yourself"
+      },
+      "artists_25": {
+        "name": "Crate Digger",
+        "how": "Hear 25 different artists"
+      },
+      "artists_100": {
+        "name": "World Tour",
+        "how": "Hear 100 different artists"
+      },
+      "together_300": {
+        "name": "Campfire",
+        "how": "Listen with someone else for 5 hours"
+      },
+      "full_week": {
+        "name": "Clean Sweep",
+        "how": "Finish all the weekly tasks of one week"
+      },
+      "podium": {
+        "name": "Podium",
+        "how": "End a week in your server's top 3"
+      },
+      "promoter_1": {
+        "name": "Promoter",
+        "how": "Bring Bypass to 1 server with your invite link"
+      },
+      "promoter_5": {
+        "name": "Tour Manager",
+        "how": "Bring Bypass to 5 servers with your invite link"
+      },
+      "soundcheck": {
+        "name": "Soundcheck",
+        "how": "Report a problem or suggest an idea that we ship"
+      },
+      "early": {
+        "name": "Early Crowd",
+        "how": "Listen with Bypass before February 2027"
+      },
+      "encore": {
+        "name": "New Year's Encore",
+        "how": "Finish the New Year's Encore task"
+      },
+      "weekend": {
+        "name": "Festival Weekend",
+        "how": "Finish a Festival Weekend task"
+      }
+    },
+    "badges": {
+      "count": "{have} of {all}",
+      "alt": "Badge collection: the ones already earned in colour, the missing ones faint",
+      "fresh": "New: {badges}",
+      "upNext": "Up next",
+      "show": "Show it off",
+      "shown": "{user} is showing their badges",
+      "showWait": "You just showed them. Try again in a couple of minutes."
+    },
+    "skin": {
+      "booth": "Ticket Booth",
+      "radio": "Radio Tower",
+      "crates": "Record Crates",
+      "rooftop": "Rooftop Session",
+      "tourbus": "Tour Bus",
+      "fireworks": "Fireworks",
+      "campground": "Campground"
+    },
+    "skins": {
+      "title": "Card skins",
+      "about": "Each skin comes with a badge and changes the art on your listening card: {command}",
+      "alt": "Card skins: the unlocked ones in colour, the locked ones faint",
+      "inUse": "On your card",
+      "yours": "Unlocked",
+      "pick": "Pick the art for your card",
+      "usual": "The usual art",
+      "usualAbout": "Your top genre, or your personal poster"
+    },
+    "ranking": {
+      "title": "This week's ranking",
+      "about": "1 point per minute listened, plus the XP of your tasks. Starts again {when}.",
+      "points": "{n} pts",
+      "empty": "Nobody has points in this server yet this week. Start with {command}.",
+      "you": "You're #{rank} with {n} pts",
+      "gap": "{n} pts to the next place",
+      "global": "#{rank} of everyone on Bypass this week, with {n} pts"
+    },
+    "invite": {
+      "title": "Bring Bypass to another server",
+      "about": "Servers you bring count towards two badges and a card skin.",
+      "link": "Your invite link:",
+      "rules": "A server counts once it has 3 members or more and has played its first song, for as long as it keeps Bypass.",
+      "add": "Add to a server"
+    },
+    "news": {
+      "badges": "{who} earned {badges}",
+      "badgesMore": "{who} earned {badges} and {more} more",
+      "skins": "New card skin: {skins}"
+    },
+    "board": {
+      "name": "This week",
+      "unit": "{value} pts"
+    }
   }
 }

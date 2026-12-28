@@ -391,6 +391,14 @@ export function trackedInviteUrl(siteUrl: string, ref: string): string {
   return `${siteUrl.replace(/\/+$/, "")}/invite?ref=${encodeURIComponent(code)}`;
 }
 
+/** Personal referral code for a Discord user, as `/invite` puts it in the link. */
+export function referralRef(userId: string): string {
+  return `u-${userId}`;
+}
+
+/** A referred server must have at least this many members to count. */
+export const REFERRAL_MIN_MEMBERS = 3;
+
 // ── Feedback ────────────────────────────────────────────────────────────────
 
 export const FEEDBACK_KINDS = ["idea", "bug", "praise", "other", "nps"] as const;

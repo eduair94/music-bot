@@ -1,5 +1,13 @@
 import type { GuildQueue } from "discord-player";
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags, PermissionFlagsBits, type SendableChannels } from "discord.js";
+import {
+  ActionRowBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  type MessageCreateOptions,
+  MessageFlags,
+  PermissionFlagsBits,
+  type SendableChannels
+} from "discord.js";
 import { getRedis } from "../../shared/services/redis";
 import type { IGuildSettings } from "../../shared/types";
 import { mention } from "../../structs/commandRegistry";
@@ -51,11 +59,14 @@ export function buildLevelUpPost(ups: LevelUp[]) {
     content: lines.join("\n"),
     allowedMentions: { parse: [] as never[] },
     components: [
-      new ActionRowBuilder<ButtonBuilder>().addComponents(
-        new ButtonBuilder().setCustomId("levels:off").setLabel(i18n.__("levels.up.off")).setStyle(ButtonStyle.Secondary)
-      )
+      new ActionRowBuilder<ButtonBuilder>().addComponents(levelsOffButton())
     ]
   };
+}
+
+/** Turns these posts off for the server (handleLevelsComponent). */
+export function levelsOffButton(): ButtonBuilder {
+  return new ButtonBuilder().setCustomId("levels:off").setLabel(i18n.__("levels.up.off")).setStyle(ButtonStyle.Secondary);
 }
 
 export interface AnnounceDeps {
@@ -75,9 +86,16 @@ function resolveDeps(o: Partial<AnnounceDeps>): AnnounceDeps {
   };
 }
 
-/** Posts the level-ups. Never throws; returns whether something was posted. */
-export async function announceLevelUps(queue: GuildQueue, ups: LevelUp[], overrides: Partial<AnnounceDeps> = {}): Promise<boolean> {
-  if (ups.length === 0) return false;
+/**
+ * Posts something about the people listening (level-ups, the Pass's badges) by
+ * the rules above. `build` runs in the server's language. Never throws;
+ * returns whether something was posted.
+ */
+export async function postListenerNews(
+  queue: GuildQueue,
+  build: () => MessageCreateOptions | Promise<MessageCreateOptions>,
+  overrides: Partial<AnnounceDeps> = {}
+): Promise<boolean> {
   try {
     const deps = resolveDeps(overrides);
     const settings = await withTimeout(deps.settings(queue.guild.id), TIMEOUT_MS, null);
@@ -85,13 +103,18 @@ export async function announceLevelUps(queue: GuildQueue, ups: LevelUp[], overri
     const channel = deps.channel(queue);
     if (!channel || !(await deps.claim(queue.guild.id))) return false;
     const locale = await localeForGuild(queue.guild);
-    const sent = await channel.send(runWithLocale(locale, () => buildLevelUpPost(ups)));
+    const sent = await channel.send(await runWithLocale(locale, build));
     void scheduleDelete(sent, ANNOUNCE_TTL_MS);
     return true;
   } catch (error) {
-    console.warn(`[Levels] Level-up post failed in ${queue.guild.id}:`, (error as Error)?.message ?? error);
+    console.warn(`[Levels] Listener post failed in ${queue.guild.id}:`, (error as Error)?.message ?? error);
     return false;
   }
+}
+
+/** Posts the level-ups; returns whether something was posted. */
+export async function announceLevelUps(queue: GuildQueue, ups: LevelUp[], overrides: Partial<AnnounceDeps> = {}): Promise<boolean> {
+  return ups.length > 0 && postListenerNews(queue, () => buildLevelUpPost(ups), overrides);
 }
 
 /** "Turn off level-ups": anyone sees the button, only Manage Server can use it. */

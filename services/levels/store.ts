@@ -28,6 +28,7 @@ export function statsOf(doc: Partial<IListenerProfile> | null, day: string): Pro
 
 export interface ProfileWrite {
   userId: string;
+  /** "" when the caller does not know it: the stored one stays. */
   username: string;
   guildId: string | null;
   day: string;
@@ -40,7 +41,7 @@ export async function writeProfile(write: ProfileWrite): Promise<Award | null> {
   for (let attempt = 0; attempt < RETRIES; attempt++) {
     const doc = await ListenerProfile.findOne({ userId: write.userId }).lean<IListenerProfile>().exec();
     const { stats, award } = write.update(statsOf(doc, write.day), { crew: Boolean(doc?.crewSince) });
-    const fields = { ...stats, username: write.username };
+    const fields = { ...stats, username: write.username || (doc?.username ?? "") };
     try {
       if (!doc) {
         await ListenerProfile.create({ userId: write.userId, ...fields, rev: 1 });

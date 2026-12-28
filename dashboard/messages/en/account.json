@@ -341,6 +341,10 @@
       "help": {
         "title": "Help",
         "body": "Getting started, the main commands, and answers to common questions."
+      },
+      "pass": {
+        "title": "Pass",
+        "body": "Today's music tasks, your badges, card skins and invite link."
       }
     }
   },

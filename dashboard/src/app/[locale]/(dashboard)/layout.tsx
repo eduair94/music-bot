@@ -20,7 +20,7 @@ import "../../dashboard.css";
 /** Everything the signed-in area's client components read (the dashboard is dynamic, not prerendered). */
 const CLIENT_NAMESPACES = [
   "common", "notFound", "assistant", "dash", "account", "player", "activity", "settings",
-  "permissions", "onboarding", "releases", "feedback", "auth",
+  "permissions", "onboarding", "releases", "feedback", "auth", "pass",
 ] as const;
 
 const OWNER_ID = process.env.OWNER_ID || process.env.DISCORD_OWNER_ID;

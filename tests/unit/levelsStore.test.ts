@@ -116,3 +116,11 @@ it("a request adds XP to the server but no minutes", async () => {
   await writeProfile({ userId: "u2", username: "r", guildId: "g1", day: DAY, update: (s) => applyRequest(s, DAY) });
   expect(db.guildXp.get("g1:u2")).toEqual({ xp: 3, minutes: 0 });
 });
+
+it("keeps the stored name when the writer does not know it", async () => {
+  const write = (username: string) =>
+    writeProfile({ userId: "named", username, guildId: null, day: DAY, update: (stats) => applyRequest(stats, DAY) });
+  await write("rook");
+  await write("");
+  expect(db.profiles.get("named")!.username).toBe("rook");
+});

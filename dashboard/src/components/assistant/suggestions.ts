@@ -13,7 +13,7 @@ const SIGN_IN = "signIn";
 export type SuggestionId = (typeof LANDING)[number] | (typeof SERVER)[number] | typeof SIGN_IN;
 
 /** The signed-in areas of the site (the `fest` skin); everything else is the public landing. */
-const DASHBOARD_ROOTS = ["/dashboard", "/servers", "/collections", "/premium", "/profile", "/my-bots", "/help"] as const;
+const DASHBOARD_ROOTS = ["/dashboard", "/servers", "/collections", "/premium", "/profile", "/pass", "/my-bots", "/help"] as const;
 
 export function isDashboardPath(path: string): boolean {
   return DASHBOARD_ROOTS.some((root) => path === root || path.startsWith(`${root}/`));

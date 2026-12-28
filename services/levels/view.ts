@@ -2,6 +2,7 @@ import type { User } from "discord.js";
 import { utcDay } from "../../shared/usage";
 import { currentLocale, DISCORD_LOCALES, i18n } from "../../utils/i18n";
 import { withTimeout } from "../growth/logic";
+import { cardAwards } from "./awards";
 import { renderCard } from "./card";
 import { genresFor } from "./genres";
 import {
@@ -70,10 +71,11 @@ export async function buildListenerCard(user: User, displayName: string): Promis
   const tier = tierForLevel(progress.level);
   const streak = liveStreak(stats, today);
 
-  const [genreMap, poster, avatar] = await Promise.all([
+  const [genreMap, poster, avatar, awards] = await Promise.all([
     genresFor(stats.artists).catch(() => new Map()),
     profile?.posterAt ? readPoster(user.id).catch(() => null) : Promise.resolve(null),
-    fetchAvatar(user).catch(() => null)
+    fetchAvatar(user).catch(() => null),
+    cardAwards(user.id).catch(() => null)
   ]);
   const byGenre = genreMinutes(stats.artists, (key) => genreMap.get(key));
   const panel = panelGenre(byGenre);
@@ -102,6 +104,8 @@ export async function buildListenerCard(user: User, displayName: string): Promis
     artists: stats.artists.slice(0, 6).map((a) => a.name),
     panel,
     poster,
+    skin: awards?.skin,
+    badges: awards?.badges,
     crew: profile?.crewSince ? i18n.__("levels.card.crew") : null,
     labels: {
       presents: i18n.__("levels.card.presents"),

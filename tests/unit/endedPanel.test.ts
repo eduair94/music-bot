@@ -37,6 +37,11 @@ describe("buildEndedPanel", () => {
     expect(game.custom_id).toBe("guessplay:panel");
   });
 
+  it("offers today's tasks after the ways to keep going, and a way to report or suggest at the end", () => {
+    const ids = buttons(buildEndedPanel("🏁 Queue ended", { keepPlaying: true, game: true, pass: true, feedback: true })).map((b) => b.custom_id);
+    expect(ids).toEqual(["player:keepplaying", "guessplay:panel", "rewards:open", "feedback:open:bug:card", "feedback:open:idea:card"]);
+  });
+
   it("is just the summary line otherwise", () => {
     expect(buttons(buildEndedPanel("🏁 Queue ended"))).toHaveLength(0);
     const json = JSON.stringify(buildEndedPanel("🏁 Queue ended", { keepPlaying: false, game: false }).toJSON());

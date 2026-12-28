@@ -23,6 +23,7 @@ import {
   Server,
   Shield,
   SlidersHorizontal,
+  Ticket,
   User,
   type LucideIcon,
 } from "lucide-react";
@@ -68,7 +69,7 @@ export function GuildBadge({ guild, size = 24 }: { guild: SwitcherGuild; size?: 
 }
 
 type GuildTabId = "fleet" | "player" | "permissions" | "settings" | "releases" | "activity";
-type RootTabId = "servers" | "collections" | "releases" | "premium";
+type RootTabId = "servers" | "pass" | "collections" | "releases" | "premium";
 
 interface TabDef {
   /** Label key under dash.shell.tabs (and, for a server's sections, the hint under dash.shell.hints). */
@@ -96,8 +97,9 @@ const GUILD_TABS: (TabDef & { id: GuildTabId })[] = [
 
 const ROOT_TABS: TabDef[] = [
   { id: "servers", href: "/servers", icon: Server },
-  { id: "collections", href: "/collections", icon: ListMusic },
+  { id: "pass", href: "/pass", icon: Ticket },
   { id: "releases", href: "/releases", icon: BellRing },
+  { id: "collections", href: "/collections", icon: ListMusic },
   { id: "premium", href: "/premium", icon: Crown },
 ];
 
@@ -254,6 +256,7 @@ export function TopBar({
             {(close) => (
               <>
                 <MenuLink href="/profile" onClick={close} icon={<User size={16} />}>{t("menu.profile")}</MenuLink>
+                <MenuLink href="/pass" onClick={close} icon={<Ticket size={16} />}>{t("menu.pass")}</MenuLink>
                 <MenuLink href="/collections" onClick={close} icon={<ListMusic size={16} />}>{t("menu.collections")}</MenuLink>
                 <MenuLink href="/releases" onClick={close} icon={<BellRing size={16} />}>{t("menu.releases")}</MenuLink>
                 <MenuLink href="/premium" onClick={close} icon={<Crown size={16} />}>{t("menu.premium")}</MenuLink>
@@ -273,12 +276,12 @@ export function TopBar({
         </div>
       </div>
 
-      {/* Below lg: the account tabs share the row in equal parts (2x2 on narrow phones); a
+      {/* Below lg: the account tabs share the row in equal parts (3 over 2 on narrow phones); a
           server's sections collapse into one row naming the current one. */}
       {guildId ? (
         <SectionSwitcher tabs={tabs} isActive={isActive} pathname={pathname} />
       ) : (
-        <nav aria-label={t("sections")} className="grid grid-cols-2 gap-1 border-t border-rule px-4 py-1.5 min-[440px]:grid-cols-4 lg:hidden">
+        <nav aria-label={t("sections")} className="grid grid-cols-6 gap-1 border-t border-rule px-4 py-1.5 min-[560px]:grid-cols-5 lg:hidden">
           {tabs.map((tab) => (
             <Link
               key={tab.href}
@@ -286,6 +289,7 @@ export function TopBar({
               aria-current={isActive(tab.href) ? "page" : undefined}
               className={cx(
                 "flex min-w-0 items-center justify-center rounded-[4px] px-2 py-1.5 text-sm font-semibold transition-colors",
+                "col-span-2 min-[560px]:col-span-1 max-[559px]:[&:nth-child(n+4)]:col-span-3",
                 isActive(tab.href) ? "bg-ink text-stock" : "text-ink hover:bg-ink/[0.07]",
               )}
             >

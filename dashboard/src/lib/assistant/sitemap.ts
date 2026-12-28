@@ -31,6 +31,7 @@ const SIGNED_IN_PAGES: Readonly<Record<string, string>> = {
   "/collections": "the visitor's saved playlists",
   "/premium": "premium perks and status",
   "/profile": "the visitor's profile",
+  "/pass": "the visitor's daily and weekly music tasks, badges, card skins, ranking and invite link",
   "/help": "dashboard help",
 };
 

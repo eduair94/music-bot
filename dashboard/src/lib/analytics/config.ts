@@ -67,7 +67,7 @@ export function stripLocale(path: string): string {
 
 export type PageGroup = "landing" | "dashboard" | "auth";
 
-const DASHBOARD_ROOTS = ["/servers", "/collections", "/premium", "/profile", "/my-bots", "/help", "/dashboard", "/admin"];
+const DASHBOARD_ROOTS = ["/servers", "/collections", "/premium", "/profile", "/pass", "/my-bots", "/help", "/dashboard", "/admin"];
 
 const under = (pathname: string, root: string) => pathname === root || pathname.startsWith(`${root}/`);
 
