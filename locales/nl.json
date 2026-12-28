@@ -4302,7 +4302,7 @@
         "sell": "Verkoop {target} items aan de winkel",
         "earn": "Verdien {target} munten",
         "listen": "Luister {target} minuten met Bypass",
-        "request": "Vraag {target} nummers aan die worden afgespeeld",
+        "request": "Luister naar {target} nummers die je hebt aangevraagd",
         "blackjack": "Speel {target} handen blackjack",
         "duel": "Vecht {target} dobbelsteenduels"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "De ranglijst van deze week",
-      "about": "1 punt per geluisterde minuut, plus de XP van je taken. Begint {when} opnieuw.",
+      "about": "1 punt per geluisterde minuut, plus de XP van je taken. Begint {when} opnieuw. Na 4 uur zonder enig teken van jou tellen minuten niet meer mee tot je meedoet, jezelf dempt of op een knop drukt.",
       "points": "{n} ptn",
       "empty": "Niemand in deze server heeft deze week al punten. Begin met {command}.",
       "you": "Je staat #{rank} met {n} ptn",
@@ -4704,7 +4704,7 @@
       "about": "Servers die je aanbrengt tellen mee voor twee badges en een kaartskin.",
       "link": "Jouw uitnodigingslink:",
       "add": "Toevoegen aan server",
-      "rules": "Een server telt mee zodra 2 anderen dan jij er 10 minuten hebben geluisterd, zolang Bypass op die server blijft."
+      "rules": "Een server telt mee zodra 2 anderen dan jij er 10 minuten hebben geluisterd, zolang Bypass op die server blijft. Iedereen telt voor maar één server."
     },
     "news": {
       "badges": "{who} heeft {badges} verdiend",

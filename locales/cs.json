@@ -4302,7 +4302,7 @@
         "sell": "Prodej obchodu {target} předmětů",
         "earn": "Vydělej {target} mincí",
         "listen": "Poslouchej s Bypassem {target} minut",
-        "request": "Vyžádej si {target} písní, které se přehrají",
+        "request": "Poslechni si {target} skladeb, o které jsi požádal(a)",
         "blackjack": "Zahraj {target} rund blackjacku",
         "duel": "Svedi {target} kostkových soubojů"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Žebříček tohoto týdne",
-      "about": "1 bod za každou minutu poslechu plus XP za tvoje úkoly. Začíná znovu {when}.",
+      "about": "1 bod za každou minutu poslechu plus XP za tvoje úkoly. Začíná znovu {when}. Po 4 hodinách bez jediné známky aktivity se minuty přestanou počítat, dokud se nepřipojíš, neztlumíš nebo nestiskneš tlačítko.",
       "points": "{n} b.",
       "empty": "Tento týden na tomhle serveru ještě nikdo nemá body. Začni pomocí {command}.",
       "you": "Jsi #{rank} s {n} b.",
@@ -4704,7 +4704,7 @@
       "about": "Servery, které přivedeš, se počítají do dvou odznaků a jednoho vzhledu karty.",
       "link": "Tvůj zvací odkaz:",
       "add": "Přidat na server",
-      "rules": "Server se počítá, jakmile tam 2 lidé kromě tebe poslouchají aspoň 10 minut, a to po dobu, co si Bypass nechá."
+      "rules": "Server se počítá, jakmile tam 2 lidé kromě tebe poslouchají aspoň 10 minut, a to po dobu, co si Bypass nechá. Každý člověk se počítá jen pro jeden server."
     },
     "news": {
       "badges": "{who} získává {badges}",

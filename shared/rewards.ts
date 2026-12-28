@@ -344,7 +344,8 @@ export function skinOfBadge(badge: BadgeId): SkinId | null {
 /**
  * A server someone brought counts once this many OTHER people have listened
  * there for this long. Its size says nothing: an empty server filled with bots
- * has members too.
+ * has members too. Each person counts for one server only: two spare accounts
+ * must not make every server count.
  */
 export const REFERRAL_LISTENERS = 2;
 export const REFERRAL_LISTEN_MINUTES = 10;
@@ -355,8 +356,8 @@ export const REFERRAL_LISTEN_MINUTES = 10;
 export const RANKED_MINUTES_PER_DAY = 240;
 /** A server's week has a podium only with this many people on it. */
 export const PODIUM_MIN_PEOPLE = 3;
-/** Points a person needs to be one of them (and to win): a minute in the channel does not make a podium. */
-export const PODIUM_MIN_POINTS = 30;
+/** Points a person needs to be one of them (and to win): an hour of listening, not a peek. */
+export const PODIUM_MIN_POINTS = 60;
 export const PODIUM_PLACES = 3;
 
 export function earnsPodium(rank: number, people: number): boolean {

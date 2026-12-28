@@ -3989,7 +3989,7 @@
     "invite": {
       "title": "Fais découvrir Bypass à un autre serveur",
       "about": "Partage ton lien. Les serveurs que tu amènes comptent pour deux badges et un skin de carte.",
-      "rules": "Un serveur compte dès que 2 personnes autres que toi y ont écouté pendant 10 minutes, tant qu’il garde Bypass.",
+      "rules": "Un serveur compte dès que 2 personnes autres que toi y ont écouté pendant 10 minutes, tant qu’il garde Bypass. Chaque personne compte pour un seul serveur.",
       "copy": "Copier ton lien",
       "copied": "Lien copié",
       "blocked": "Ton navigateur a bloqué la copie. Sélectionne le lien et copie-le.",

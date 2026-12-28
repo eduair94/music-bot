@@ -3989,7 +3989,7 @@
     "invite": {
       "title": "Bring Bypass auf einen anderen Server",
       "about": "Teile deinen Link. Server, auf die du Bypass bringst, zählen für zwei Abzeichen und ein Kartendesign.",
-      "rules": "Ein Server zählt, sobald 2 andere Personen außer dir dort 10 Minuten lang zugehört haben – solange er Bypass behält.",
+      "rules": "Ein Server zählt, sobald 2 andere Personen außer dir dort 10 Minuten lang zugehört haben – solange er Bypass behält. Jede Person zählt nur für einen Server.",
       "copy": "Link kopieren",
       "copied": "Link kopiert",
       "blocked": "Dein Browser hat das Kopieren blockiert. Markiere den Link und kopiere ihn.",

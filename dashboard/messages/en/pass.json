@@ -49,7 +49,7 @@
   "invite": {
     "title": "Bring Bypass to another server",
     "about": "Share your link. Servers you bring count towards two badges and a card skin.",
-    "rules": "A server counts once 2 people other than you have listened there for 10 minutes, for as long as it keeps Bypass.",
+    "rules": "A server counts once 2 people other than you have listened there for 10 minutes, for as long as it keeps Bypass. Each person counts for one server only.",
     "copy": "Copy your link",
     "copied": "Link copied",
     "blocked": "Your browser blocked copying. Select the link and copy it.",

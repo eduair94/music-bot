@@ -8,10 +8,11 @@ const h = vi.hoisted(() => {
     pipeline: () => {
       const ops: Array<() => unknown> = [];
       const p = {
-        set: (key: string) => {
+        set: (key: string, value: string) => {
           ops.push(() => {
-            if (taken.has(key)) return null;
-            taken.add(key);
+            if (taken.has(key) || strings.has(key)) return null;
+            if (key.startsWith("levels:seen:")) strings.set(key, value);
+            else taken.add(key);
             return "OK";
           });
           return p;
@@ -33,6 +34,10 @@ const h = vi.hoisted(() => {
           });
           return p;
         },
+        get: (key: string) => {
+          ops.push(() => strings.get(key) ?? null);
+          return p;
+        },
         expire: () => {
           ops.push(() => 1);
           return p;
@@ -40,7 +45,8 @@ const h = vi.hoisted(() => {
         exec: async () => ops.map((op) => [null, op()])
       };
       return p;
-    }
+    },
+    set: async (key: string, value: string) => void strings.set(key, value)
   };
   return {
     taken,
@@ -71,6 +77,7 @@ vi.mock("../../services/levels/store", () => ({
 }));
 
 import { type ListeningMinute, onActivity } from "../../structs/activityEvents";
+import { IDLE_AFTER_MS, noteSign, onInteraction, onVoiceState } from "../../services/levels/presence";
 import { LevelTracker } from "../../services/levels/tracker";
 
 function member(id: string, opts: { bot?: boolean; selfDeaf?: boolean; serverDeaf?: boolean } = {}) {
@@ -85,7 +92,7 @@ function queue(guildId: string, members: any[], opts: { playing?: boolean; guess
     metadata: { guessGame: Boolean(opts.guess) },
     node: { isPlaying: () => opts.playing !== false },
     channel: { members: new Map(members.map((m) => [m.id, m])) },
-    currentTrack: { id: opts.id ?? "t1", url: "u", title: "Song", author: opts.author ?? "Muse - Topic" }
+    currentTrack: { id: "x", url: opts.id ?? "t1", title: "Song", author: opts.author ?? "Muse - Topic" }
   };
 }
 
@@ -142,7 +149,7 @@ describe("LevelTracker.sample", () => {
     h.queues.push(q);
     await t.sample(NOW);
     await t.sample(NOW + 60_000);
-    q.currentTrack.id = "t2";
+    q.currentTrack.url = "t2";
     await t.sample(NOW + 120_000);
     expect(h.writes.map((w) => w.stats.songs)).toEqual([1, 0, 1]);
   });
@@ -225,6 +232,8 @@ describe("silence pays nothing", () => {
 describe("songs a person asked for", () => {
   const MIN = 60_000;
   let asked: string[];
+  /** The player gives every added song an id of its own, the same song too. */
+  let added = 0;
   let off: () => void;
   beforeEach(() => {
     asked = [];
@@ -233,7 +242,7 @@ describe("songs a person asked for", () => {
   afterEach(() => off());
 
   function play(q: any, id: string, by: string, extra: object = {}) {
-    q.currentTrack = { id, url: id, title: id, author: "Muse", requestedBy: { id: by, bot: false, username: by }, ...extra };
+    q.currentTrack = { id: `added-${++added}`, url: id, title: id, author: "Muse", requestedBy: { id: by, bot: false, username: by }, ...extra };
   }
   const requests = () => h.writes.reduce((n, w) => n + w.stats.requests, 0);
 
@@ -255,7 +264,8 @@ describe("songs a person asked for", () => {
     const t = tracker();
     const q = queue("g1", [member("a")]);
     h.queues.push(q);
-    (t as any).start({ isReady: () => true });
+    (t as any).client = null;
+    t.start({ isReady: () => true, on: () => undefined } as any);
     const started = h.on.mock.calls.filter(([event]) => event === "playerStart").map(([, run]) => run);
     for (let i = 0; i < 100; i++) {
       play(q, `s${i}`, "a");
@@ -275,9 +285,23 @@ describe("songs a person asked for", () => {
       await tracker().sample(NOW + i * MIN);
     }
     expect(asked).toHaveLength(2);
+    await noteSign("a", NOW + 24 * 60 * MIN);
     play(q, "t1", "a");
     await tracker().sample(NOW + 24 * 60 * MIN);
     expect(asked).toHaveLength(3);
+  });
+
+  it("the same song added again, with another id or a time in the link, is the same song", async () => {
+    const t = tracker();
+    const q = queue("g1", [member("a")]);
+    h.queues.push(q);
+    const links = ["https://www.youtube.com/watch?v=dQw4w9WgXcQ", "https://youtu.be/dQw4w9WgXcQ?t=5", "https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=9"];
+    for (const [i, url] of links.entries()) {
+      play(q, url, "a");
+      await t.sample(NOW + i * MIN);
+    }
+    expect(asked).toEqual(["a"]);
+    expect(h.writes.reduce((n, w) => n + w.stats.songs, 0)).toBe(1);
   });
 
   it("don't count for someone who isn't there to hear them, nor for autoplay picks or bots", async () => {
@@ -291,5 +315,47 @@ describe("songs a person asked for", () => {
     play(q, "t3", "a", { metadata: { autoplay: true } });
     await t.sample(NOW + 2 * MIN);
     expect(asked).toEqual([]);
+  });
+});
+
+describe("an account left in the channel", () => {
+  const voice = (over: object = {}) => ({ id: "a", channelId: "vc1", member: { user: { bot: false } }, selfMute: false, selfDeaf: false, selfVideo: false, streaming: false, serverMute: false, ...over }) as any;
+  const paidAt = async (t: LevelTracker, at: number) => {
+    const before = h.writes.length;
+    await t.sample(at);
+    return h.writes.length > before;
+  };
+
+  it("stops earning once nobody has shown up for hours, and goes on at the next sign", async () => {
+    const t = tracker();
+    h.queues.push(queue("g1", [member("a")]));
+    await noteSign("a", NOW);
+    expect(await paidAt(t, NOW + IDLE_AFTER_MS - 60_000)).toBe(true);
+    expect(await paidAt(t, NOW + IDLE_AFTER_MS)).toBe(false);
+    expect(await paidAt(t, NOW + 3 * 86_400_000)).toBe(false);
+    await noteSign("a", NOW + 3 * 86_400_000);
+    expect(await paidAt(t, NOW + 3 * 86_400_000 + 60_000)).toBe(true);
+  });
+
+  it("someone already there when the bot starts counts from then, not for ever", async () => {
+    const t = tracker();
+    h.queues.push(queue("g1", [member("a")]));
+    expect(await paidAt(t, NOW)).toBe(true);
+    expect(await paidAt(t, NOW + IDLE_AFTER_MS)).toBe(false);
+  });
+
+  it("joining, their own mute and any button are signs; a moderator's mute, leaving and bots are not", () => {
+    const seen = () => h.strings.delete("levels:seen:a");
+    onVoiceState(voice(), voice({ serverMute: true }));
+    onVoiceState(voice(), voice());
+    onVoiceState(voice(), voice({ channelId: null }));
+    onVoiceState(voice({ channelId: null }), voice({ member: { user: { bot: true } } }));
+    expect(seen()).toBe(false);
+    onVoiceState(voice({ channelId: null }), voice());
+    expect(seen()).toBe(true);
+    onVoiceState(voice(), voice({ selfMute: true }));
+    expect(seen()).toBe(true);
+    onInteraction({ user: { id: "a" } } as any);
+    expect(seen()).toBe(true);
   });
 });

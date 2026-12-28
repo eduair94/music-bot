@@ -4302,7 +4302,7 @@
         "sell": "Sell {target} items to the shop",
         "earn": "Earn {target} coins",
         "listen": "Listen with Bypass for {target} minutes",
-        "request": "Request {target} songs that play",
+        "request": "Hear {target} songs you requested",
         "blackjack": "Play {target} hands of blackjack",
         "duel": "Fight {target} dice duels"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "This week's ranking",
-      "about": "1 point per minute listened, plus the XP of your tasks. Starts again {when}.",
+      "about": "1 point per minute listened, plus the XP of your tasks. Starts again {when}. After 4 hours without any sign of you, minutes stop counting until you join, mute or press a button.",
       "points": "{n} pts",
       "empty": "Nobody has points in this server yet this week. Start with {command}.",
       "you": "You're #{rank} with {n} pts",
@@ -4703,7 +4703,7 @@
       "title": "Bring Bypass to another server",
       "about": "Servers you bring count towards two badges and a card skin.",
       "link": "Your invite link:",
-      "rules": "A server counts once 2 people other than you have listened there for 10 minutes, for as long as it keeps Bypass.",
+      "rules": "A server counts once 2 people other than you have listened there for 10 minutes, for as long as it keeps Bypass. Each person counts for one server only.",
       "add": "Add to a server"
     },
     "news": {

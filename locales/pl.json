@@ -4309,7 +4309,7 @@
         "sell": "Sprzedaj sklepowi {target} przedmiotów",
         "earn": "Zarób {target} monet",
         "listen": "Słuchaj z Bypass przez {target} minut",
-        "request": "Zamów {target} piosenek, które zostaną odtworzone",
+        "request": "Posłuchaj utworów na twoje życzenie: {target}",
         "blackjack": "Zagraj {target} rozdań w blackjacka",
         "duel": "Stocz {target} pojedynków w kości"
       }
@@ -4699,7 +4699,7 @@
     },
     "ranking": {
       "title": "Ranking tego tygodnia",
-      "about": "1 punkt za każdą minutę słuchania plus XP z Twoich zadań. Nowy start {when}.",
+      "about": "1 punkt za każdą minutę słuchania plus XP z Twoich zadań. Nowy start {when}. Po 4 godzinach bez żadnego znaku od ciebie minuty przestają się liczyć, dopóki nie dołączysz, nie wyciszysz się lub nie naciśniesz przycisku.",
       "points": "{n} pkt",
       "empty": "W tym tygodniu nikt na tym serwerze nie ma jeszcze punktów. Zacznij od {command}.",
       "you": "Twoje miejsce: #{rank}, punkty: {n}",
@@ -4711,7 +4711,7 @@
       "about": "Serwery, na które dodasz bota, liczą się do dwóch odznak i skórki karty.",
       "link": "Twój link z zaproszeniem:",
       "add": "Dodaj na serwer",
-      "rules": "Serwer się liczy, gdy 2 osoby poza tobą słuchają tam przez 10 minut, i tak długo, jak Bypass na nim zostaje."
+      "rules": "Serwer się liczy, gdy 2 osoby poza tobą słuchają tam przez 10 minut, i tak długo, jak Bypass na nim zostaje. Każda osoba liczy się tylko dla jednego serwera."
     },
     "news": {
       "badges": "{who} zdobywa {badges}",

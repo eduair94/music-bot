@@ -4302,7 +4302,7 @@
         "sell": "Hokona {target} ngā taonga ki te toa",
         "earn": "Whiwhi {target} coins",
         "listen": "Whakarongo ki a Bypass mō {target} meneti",
-        "request": "Tono {target} waiata ka whakatangihia",
+        "request": "Whakarongo ki ngā waiata {target} i tonoa e koe",
         "blackjack": "Tākaro {target} ringa blackjack",
         "duel": "Whawhai {target} tauwhāinga dice"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Ngā tūranga o tēnei wiki",
-      "about": "1 piro mō ia meneti e whakarongo ana koe, tāpiri atu ngā XP o āu mahi. Ka tīmata anō {when}.",
+      "about": "1 piro mō ia meneti e whakarongo ana koe, tāpiri atu ngā XP o āu mahi. Ka tīmata anō {when}. Ki te pau te 4 hāora kāore he tohu mōu, ka mutu te tatau meneti kia uru mai rā anō koe, kia whakangū rānei, kia pēhi rānei i tētahi pātene.",
       "points": "{n} piro",
       "empty": "Kāore anō tētahi kia whiwhi piro i tēnei tūmau i tēnei wiki. Tīmata ki {command}.",
       "you": "Kei te tūranga #{rank} koe, {n} piro",
@@ -4704,7 +4704,7 @@
       "about": "Ka tatau ngā tūmau e kawea mai ana e koe ki ngā tohu e rua me tētahi kiri kāri.",
       "link": "Tō hononga pōwhiri:",
       "add": "Tāpiri ki tētahi tūmau",
-      "rules": "Ka tatauria tētahi tūmau ina kua whakarongo ētahi tāngata 2, hāunga koe, ki reira mō te 10 meneti, i te wā katoa e pupuri ana i a Bypass."
+      "rules": "Ka tatauria tētahi tūmau ina kua whakarongo ētahi tāngata 2, hāunga koe, ki reira mō te 10 meneti, i te wā katoa e pupuri ana i a Bypass. Kotahi anake te tūmau ka tatauria mō ia tangata."
     },
     "news": {
       "badges": "Kua whiwhi a {who} i {badges}",

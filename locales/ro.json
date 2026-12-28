@@ -4303,7 +4303,7 @@
         "sell": "Vinde {target} obiecte la magazin",
         "earn": "Câștigă {target} monede",
         "listen": "Ascultă cu Bypass timp de {target} minute",
-        "request": "Cere {target} melodii care se redau",
+        "request": "Ascultă {target} melodii cerute de tine",
         "blackjack": "Joacă {target} mâini de blackjack",
         "duel": "Susține {target} dueluri cu zaruri"
       }
@@ -4693,7 +4693,7 @@
     },
     "ranking": {
       "title": "Clasamentul săptămânii",
-      "about": "1 punct pentru fiecare minut ascultat, plus XP-ul din misiunile tale. O ia de la capăt {when}.",
+      "about": "1 punct pentru fiecare minut ascultat, plus XP-ul din misiunile tale. O ia de la capăt {when}. După 4 ore fără niciun semn de la tine, minutele nu se mai contorizează până când intri, îți dezactivezi microfonul sau apeși un buton.",
       "points": "{n} pct.",
       "empty": "Nimeni de pe serverul ăsta n-are puncte săptămâna asta. Începe cu {command}.",
       "you": "Ești pe locul #{rank} cu {n} pct.",
@@ -4705,7 +4705,7 @@
       "about": "Serverele aduse de tine contează pentru două insigne și un skin de card.",
       "link": "Linkul tău de invitație:",
       "add": "Adaugă pe un server",
-      "rules": "Un server se pune după ce 2 persoane, în afară de tine, au ascultat acolo timp de 10 minute și contează atât timp cât păstrează Bypass."
+      "rules": "Un server se pune după ce 2 persoane, în afară de tine, au ascultat acolo timp de 10 minute și contează atât timp cât păstrează Bypass. Fiecare persoană contează pentru un singur server."
     },
     "news": {
       "badges": "{who} a obținut {badges}",

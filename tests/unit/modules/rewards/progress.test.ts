@@ -171,7 +171,7 @@ describe("podiums", () => {
   });
 
   it("need three people who really listened", async () => {
-    week({ a: 200, b: 5, c: 5 }, "w2027-W01");
+    week({ a: 200, b: 59, c: 59 }, "w2027-W01");
     expect(await grantBadges("a", AT)).not.toContain("podium");
   });
 });
@@ -205,5 +205,22 @@ describe("servers brought", () => {
     heard("real", "x", 10);
     heard("real", "y", 45);
     expect(await referrals()).toBe(1);
+  });
+
+  it("two spare accounts make one server count, not five", async () => {
+    for (const g of ["g1", "g2", "g3", "g4", "g5"]) {
+      bring(g);
+      heard(g, "spare1", 10);
+      heard(g, "spare2", 10);
+    }
+    expect(await referrals()).toBe(1);
+  });
+
+  it("a friend who is in several of the servers does not cost one of them its place", async () => {
+    bring("g1");
+    for (const who of ["friend", "b", "c"]) heard("g1", who, 20);
+    bring("g2");
+    for (const who of ["friend", "d"]) heard("g2", who, 20);
+    expect(await referrals()).toBe(2);
   });
 });

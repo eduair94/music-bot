@@ -4302,7 +4302,7 @@
         "sell": "Jual {target} barang ke toko",
         "earn": "Dapatkan {target} koin",
         "listen": "Dengarkan dengan Bypass selama {target} menit",
-        "request": "Minta {target} lagu yang diputar",
+        "request": "Dengarkan {target} lagu yang kamu minta",
         "blackjack": "Mainkan {target} ronde blackjack",
         "duel": "Lakukan {target} duel dadu"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Peringkat minggu ini",
-      "about": "1 poin per menit mendengarkan, plus XP dari tugasmu. Mulai dari awal lagi {when}.",
+      "about": "1 poin per menit mendengarkan, plus XP dari tugasmu. Mulai dari awal lagi {when}. Setelah 4 jam tanpa tanda apa pun darimu, menit berhenti dihitung sampai kamu bergabung, membisukan mikrofon, atau menekan tombol.",
       "points": "{n} poin",
       "empty": "Belum ada yang punya poin di server ini minggu ini. Mulai dengan {command}.",
       "you": "Kamu #{rank} dengan {n} poin",
@@ -4704,7 +4704,7 @@
       "about": "Server yang kamu ajak dihitung untuk dua lencana dan satu skin kartu.",
       "link": "Link undanganmu:",
       "add": "Tambahkan ke server",
-      "rules": "Server dihitung setelah 2 orang selain kamu mendengarkan di sana selama 10 menit, selama server itu masih memakai Bypass."
+      "rules": "Server dihitung setelah 2 orang selain kamu mendengarkan di sana selama 10 menit, selama server itu masih memakai Bypass. Setiap orang hanya dihitung untuk satu server."
     },
     "news": {
       "badges": "{who} mendapatkan {badges}",

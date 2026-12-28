@@ -4302,7 +4302,7 @@
         "sell": "Dükkana {target} eşya sat",
         "earn": "{target} coin kazan",
         "listen": "Bypass ile {target} dakika dinle",
-        "request": "Çalınan {target} şarkı iste",
+        "request": "İstediğin {target} şarkıyı dinle",
         "blackjack": "{target} el blackjack oyna",
         "duel": "{target} zar düellosu yap"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Bu haftanın sıralaması",
-      "about": "Dinlediğin her dakika 1 puan, üstüne görevlerinin XP'si. {when} yeniden başlar.",
+      "about": "Dinlediğin her dakika 1 puan, üstüne görevlerinin XP'si. {when} yeniden başlar. Senden 4 saat boyunca hiçbir hareket gelmezse, katılana, sesini kapatana ya da bir düğmeye basana kadar dakikalar sayılmaz.",
       "points": "{n} puan",
       "empty": "Bu hafta bu sunucuda henüz kimsenin puanı yok. {command} ile başla.",
       "you": "{n} puanla #{rank} sıradasın",
@@ -4704,7 +4704,7 @@
       "about": "Getirdiğin sunucular iki rozet ve bir kart görünümü için sayılır.",
       "link": "Davet bağlantın:",
       "add": "Sunucuya ekle",
-      "rules": "Bir sunucu, senden başka 2 kişi orada 10 dakika dinleme yaptığında sayılır ve Bypass'i tuttuğu sürece sayılmaya devam eder."
+      "rules": "Bir sunucu, senden başka 2 kişi orada 10 dakika dinleme yaptığında sayılır ve Bypass'i tuttuğu sürece sayılmaya devam eder. Her kişi yalnızca bir sunucu için sayılır."
     },
     "news": {
       "badges": "{who} şunu kazandı: {badges}",

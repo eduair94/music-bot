@@ -3989,7 +3989,7 @@
     "invite": {
       "title": "Lleva Bypass a otro servidor",
       "about": "Comparte tu enlace. Los servidores que traigas cuentan para dos insignias y un diseño de tarjeta.",
-      "rules": "Un servidor cuenta cuando 2 personas además de ti hayan escuchado ahí 10 minutos, mientras conserve a Bypass.",
+      "rules": "Un servidor cuenta cuando 2 personas además de ti hayan escuchado ahí 10 minutos, mientras conserve a Bypass. Cada persona cuenta para un solo servidor.",
       "copy": "Copiar tu enlace",
       "copied": "Enlace copiado",
       "blocked": "Tu navegador bloqueó la copia. Selecciona el enlace y cópialo.",

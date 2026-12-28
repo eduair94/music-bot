@@ -4302,7 +4302,7 @@
         "sell": "Sälj {target} föremål till butiken",
         "earn": "Tjäna {target} mynt",
         "listen": "Lyssna med Bypass i {target} minuter",
-        "request": "Begär {target} låtar som spelas",
+        "request": "Lyssna på {target} låtar du har önskat",
         "blackjack": "Spela {target} händer blackjack",
         "duel": "Utkämpa {target} tärningsduellar"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Veckans topplista",
-      "about": "1 poäng per lyssnad minut, plus XP från dina uppdrag. Börjar om {when}.",
+      "about": "1 poäng per lyssnad minut, plus XP från dina uppdrag. Börjar om {when}. Efter 4 timmar utan något tecken från dig slutar minuterna räknas tills du går med, stänger av mikrofonen eller trycker på en knapp.",
       "points": "{n} p",
       "empty": "Ingen på den här servern har poäng än den här veckan. Sätt igång med {command}.",
       "you": "Du är #{rank} med {n} p",
@@ -4704,7 +4704,7 @@
       "about": "Servrar du tar med den till räknas mot två märken och ett kortskin.",
       "link": "Din inbjudningslänk:",
       "add": "Lägg till på en server",
-      "rules": "En server räknas när 2 andra än du har lyssnat där i 10 minuter, så länge den har kvar Bypass."
+      "rules": "En server räknas när 2 andra än du har lyssnat där i 10 minuter, så länge den har kvar Bypass. Varje person räknas bara för en server."
     },
     "news": {
       "badges": "{who} fick {badges}",

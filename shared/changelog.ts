@@ -129,7 +129,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       "**20 badges** to collect. Your newest three show on your `/user profile` card.",
       "**7 card skins** that come with badges and change the art on your card.",
       "**A weekly ranking** in every server that starts again each Monday, so new listeners can win too.",
-      "**Fair play:** a song you add counts once you hear it, once a day. Skipped songs and a muted bot earn nothing.",
+      "**Fair play:** a song you add counts once you hear it, once a day. Skipped songs and a muted bot earn nothing, and minutes stop after 4 hours without any sign of you.",
       "**New Year's Encore** runs from 30 December to 4 January: one task, one badge and the Fireworks skin. After that, a Festival Weekend each month.",
       "**Bring Bypass to another server** with your own invite link and earn the Promoter badge and the Tour Bus skin.",
       "**Report a problem or suggest an idea** right from the player card when the music ends, from a song that failed, or from your pass. If we ship it, you earn the Soundcheck badge.",

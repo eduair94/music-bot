@@ -4302,7 +4302,7 @@
         "sell": "Vendi {target} oggetti al negozio",
         "earn": "Guadagna {target} monete",
         "listen": "Ascolta con Bypass per {target} minuti",
-        "request": "Richiedi {target} canzoni che vengono riprodotte",
+        "request": "Ascolta {target} brani che hai richiesto",
         "blackjack": "Gioca {target} mani di blackjack",
         "duel": "Affronta {target} duelli con i dadi"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Classifica della settimana",
-      "about": "1 punto per ogni minuto di ascolto, più gli XP delle tue missioni. Si riparte {when}.",
+      "about": "1 punto per ogni minuto di ascolto, più gli XP delle tue missioni. Si riparte {when}. Dopo 4 ore senza alcun segno da parte tua, i minuti smettono di contare finché non entri, ti silenzi o premi un pulsante.",
       "points": "{n} pt",
       "empty": "Questa settimana nessuno ha ancora punti in questo server. Inizia con {command}.",
       "you": "Sei #{rank} con {n} pt",
@@ -4704,7 +4704,7 @@
       "about": "I server che porti contano per due badge e una skin per la card.",
       "link": "Il tuo link di invito:",
       "add": "Aggiungi a un server",
-      "rules": "Un server conta quando 2 persone oltre a te ci hanno ascoltato musica per 10 minuti, e finché tiene Bypass."
+      "rules": "Un server conta quando 2 persone oltre a te ci hanno ascoltato musica per 10 minuti, e finché tiene Bypass. Ogni persona conta per un solo server."
     },
     "news": {
       "badges": "{who} ha ottenuto {badges}",

@@ -4302,7 +4302,7 @@
         "sell": "Selg {target} gjenstander til butikken",
         "earn": "Tjen {target} mynter",
         "listen": "Lytt med Bypass i {target} minutter",
-        "request": "Be om {target} sanger som spilles",
+        "request": "Hør {target} sanger du har ønsket deg",
         "blackjack": "Spill {target} runder med blackjack",
         "duel": "Kjemp {target} terningduell"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Ukens rangering",
-      "about": "1 poeng per minutt du lytter, pluss XP fra oppdragene dine. Starter på nytt {when}.",
+      "about": "1 poeng per minutt du lytter, pluss XP fra oppdragene dine. Starter på nytt {when}. Etter 4 timer uten noe tegn fra deg slutter minuttene å telle til du blir med, demper deg eller trykker på en knapp.",
       "points": "{n} p",
       "empty": "Ingen på denne serveren har poeng ennå denne uka. Start med {command}.",
       "you": "Du er #{rank} med {n} p",
@@ -4704,7 +4704,7 @@
       "about": "Servere du tar den med til, teller mot to merker og et kortdesign.",
       "link": "Invitasjonslenken din:",
       "add": "Legg til på en server",
-      "rules": "En server teller når 2 andre enn deg har lyttet der i 10 minutter, så lenge den beholder Bypass."
+      "rules": "En server teller når 2 andre enn deg har lyttet der i 10 minutter, så lenge den beholder Bypass. Hver person teller bare for én server."
     },
     "news": {
       "badges": "{who} fikk {badges}",

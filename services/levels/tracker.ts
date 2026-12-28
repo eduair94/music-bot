@@ -7,7 +7,9 @@ import { DatabaseService } from "../database";
 import { isAutoplayTrack } from "../autoplay";
 import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
 import { announceLevelUps, type LevelUp } from "./announce";
+import { videoIdOf } from "../songMatch";
 import { applyListenMinute, applyRequest, leadArtist } from "./logic";
+import { onInteraction, onVoiceState, present } from "./presence";
 import { writeProfile } from "./store";
 
 /**
@@ -40,8 +42,15 @@ function listeners(channel: VoiceBasedChannel | null | undefined) {
   return [...channel.members.values()].filter((m) => !m.user.bot && !m.voice.selfDeaf && !m.voice.serverDeaf);
 }
 
+/**
+ * What makes two plays the same song. Not the track's id: the player gives a
+ * new one each time a song is added. Nor the link as written: "&t=1" is not
+ * another song.
+ */
 function trackKey(track: Track | null | undefined): string | null {
-  return track ? track.id || track.url || `${track.author}:${track.title}` : null;
+  if (!track) return null;
+  if (!track.url) return `${track.author}:${track.title}`;
+  return videoIdOf(track.url) ?? track.url.replace(/[?#].*$/, "");
 }
 
 let lastWarn = 0;
@@ -65,6 +74,8 @@ export class LevelTracker {
   public start(client: Client): void {
     if (this.client) return;
     this.client = client;
+    client.on("voiceStateUpdate", onVoiceState);
+    client.on("interactionCreate", onInteraction);
     this.startTimer = setTimeout(() => {
       void this.sample();
       this.timer = setInterval(() => void this.sample(), USAGE_SAMPLE_MS);
@@ -118,10 +129,8 @@ export class LevelTracker {
         const members = listeners(queue.channel);
         if (members.length) sessions.push({ queue, members });
       }
-      const claimed = await this.claimMinute(
-        sessions.flatMap((s) => s.members.map((m) => m.id)),
-        now
-      );
+      const there = await present([...new Set(sessions.flatMap((s) => s.members.map((m) => m.id)))], now);
+      const claimed = await this.claimMinute([...there], now);
 
       const songOf = (queue: GuildQueue) => (isGuessGameQueue(queue) ? null : queue.currentTrack);
       const fresh = await this.newSongs(

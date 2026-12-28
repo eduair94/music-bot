@@ -59,22 +59,43 @@ export function readAccount(db: RewardDb, userId: string): Promise<IRewardAccoun
 
 /** Servers looked at per person: far more than any badge asks for, and a limit on the reads. */
 const REFERRALS_READ = 25;
+const LISTENERS_READ = 50;
 
-/** Servers the person brought where enough other people have listened. */
+/**
+ * How many servers have REFERRAL_LISTENERS people of their own. The people
+ * found in fewest servers are taken first, so a friend who is in all of them
+ * does not use up a server's place.
+ */
+export function serversWithOwnListeners(servers: string[][]): number {
+  const seenIn = new Map<string, number>();
+  for (const id of servers.flat()) seenIn.set(id, (seenIn.get(id) ?? 0) + 1);
+  const taken = new Set<string>();
+  let count = 0;
+  for (const people of servers) {
+    const free = people.filter((id) => !taken.has(id)).sort((a, b) => seenIn.get(a)! - seenIn.get(b)!);
+    if (free.length < REFERRAL_LISTENERS) continue;
+    for (const id of free.slice(0, REFERRAL_LISTENERS)) taken.add(id);
+    count++;
+  }
+  return count;
+}
+
+/** Servers the person brought where enough other people have listened, each person counting for one of them. */
 async function countReferrals(db: RewardDb, userId: string): Promise<number> {
   const brought = await db("guildacquisitions")
     .find({ ref: referralRef(userId), firstPlayAt: { $exists: true }, leftAt: { $exists: false } }, { ...TIMEOUT, projection: { guildId: 1 } })
+    .sort({ joinedAt: 1 })
     .limit(REFERRALS_READ)
     .toArray();
   const listeners = await Promise.all(
     brought.map(({ guildId }) =>
-      db("listenerguildxp").countDocuments(
-        { guildId, userId: { $ne: userId }, minutes: { $gte: REFERRAL_LISTEN_MINUTES } },
-        { ...TIMEOUT, limit: REFERRAL_LISTENERS }
-      )
+      db("listenerguildxp")
+        .find({ guildId, userId: { $ne: userId }, minutes: { $gte: REFERRAL_LISTEN_MINUTES } }, { ...TIMEOUT, projection: { userId: 1 } })
+        .limit(LISTENERS_READ)
+        .toArray()
     )
   );
-  return listeners.filter((n) => n >= REFERRAL_LISTENERS).length;
+  return serversWithOwnListeners(listeners.map((rows) => rows.map((r): string => r.userId)));
 }
 
 /**

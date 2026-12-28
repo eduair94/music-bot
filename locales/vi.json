@@ -4302,7 +4302,7 @@
         "sell": "Bán {target} món cho cửa hàng",
         "earn": "Kiếm {target} xu",
         "listen": "Nghe nhạc với Bypass trong {target} phút",
-        "request": "Yêu cầu {target} bài hát được phát",
+        "request": "Nghe {target} bài hát bạn đã yêu cầu",
         "blackjack": "Chơi {target} ván xì dách",
         "duel": "Đấu xúc xắc {target} trận"
       }
@@ -4692,7 +4692,7 @@
     },
     "ranking": {
       "title": "Bảng xếp hạng tuần này",
-      "about": "Mỗi phút nghe được 1 điểm, cộng thêm XP từ nhiệm vụ của bạn. Làm mới {when}.",
+      "about": "Mỗi phút nghe được 1 điểm, cộng thêm XP từ nhiệm vụ của bạn. Làm mới {when}. Sau 4 giờ không có dấu hiệu nào từ bạn, số phút sẽ ngừng tính cho đến khi bạn tham gia, tắt tiếng hoặc nhấn một nút.",
       "points": "{n} điểm",
       "empty": "Tuần này chưa ai trong máy chủ có điểm. Bắt đầu với {command} nhé.",
       "you": "Bạn đang hạng #{rank} với {n} điểm",
@@ -4704,7 +4704,7 @@
       "about": "Những máy chủ bạn mời Bypass vào được tính cho hai huy hiệu và một giao diện thẻ.",
       "link": "Link mời của bạn:",
       "add": "Thêm vào máy chủ",
-      "rules": "Một máy chủ được tính khi có 2 người không phải bạn đã nghe nhạc ở đó trong 10 phút, và vẫn được tính chừng nào máy chủ còn giữ Bypass."
+      "rules": "Một máy chủ được tính khi có 2 người không phải bạn đã nghe nhạc ở đó trong 10 phút, và vẫn được tính chừng nào máy chủ còn giữ Bypass. Mỗi người chỉ được tính cho một máy chủ."
     },
     "news": {
       "badges": "{who} đã nhận được {badges}",

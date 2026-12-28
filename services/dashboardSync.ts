@@ -33,6 +33,7 @@ import { DiscordPlayerService, isGuessGameQueue, PlayError, QueueMetadata } from
 import { clearEffects, effectLabel, resolveEffect, setBassBoost, setEffect } from "./effects";
 import { clearPlayback, ensurePlaybackIndexes, publishPlayback, startPlaybackRefresher, toLiveTrack } from "./fleet/playbackState";
 import { GuildSettingsService } from "./guildSettings";
+import { noteSign } from "./levels/presence";
 import { PlayerPanelService } from "./playerPanel";
 import { searchYouTube } from "./youtubeSearch";
 import { TelemetryService } from "./telemetry";
@@ -430,6 +431,8 @@ export class DashboardSyncService {
 
     if (!_id || !guildId || !cmd) return;
     if (!(await this.claim(_id))) return;
+    const by = command.userId ?? command.requestedBy?.id;
+    if (by) void noteSign(by);
 
     console.log(`[DashboardSync] 🎵 Executing command: ${cmd} for guild ${guildId}`);
 

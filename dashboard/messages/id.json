@@ -3989,7 +3989,7 @@
     "invite": {
       "title": "Ajak Bypass ke server lain",
       "about": "Bagikan link-mu. Server yang kamu ajak dihitung untuk dua badge dan satu skin kartu.",
-      "rules": "Server dihitung setelah 2 orang selain kamu mendengarkan di sana selama 10 menit, selama server itu masih memakai Bypass.",
+      "rules": "Server dihitung setelah 2 orang selain kamu mendengarkan di sana selama 10 menit, selama server itu masih memakai Bypass. Setiap orang hanya dihitung untuk satu server.",
       "copy": "Salin link-mu",
       "copied": "Link disalin",
       "blocked": "Browser-mu memblokir penyalinan. Pilih link-nya, lalu salin.",
