@@ -865,6 +865,10 @@ export interface IBotHeartbeat {
     rss: number;
     heapUsed: number;
     heapTotal: number;
+    /** Memory of C++ objects bound to JS, Buffers included. Missing before 2026-12-28. */
+    external?: number;
+    /** The Buffers' share of `external`. Missing before 2026-12-28. */
+    arrayBuffers?: number;
     cpuPercent: number;
     node: string;
     platform: string;

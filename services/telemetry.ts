@@ -7,11 +7,13 @@ import { DatabaseService } from "./database";
 import { DiscordPlayerService } from "./discordPlayer";
 import { PatreonService } from "./patreon";
 import { errorMessage } from "./telemetry/events";
-import { buildHeartbeat, cpuPercent } from "./telemetry/heartbeat";
+import { buildHeartbeat, cpuPercent, memoryLine } from "./telemetry/heartbeat";
 import { recordUsageEvent, UsageTracker } from "./usage/tracker";
 import { checkYtDlpVersion, installedYtDlp } from "./ytdlpUpdater";
 
 const HEARTBEAT_MS = 20_000;
+/** Redis keeps only the last heartbeat: the log line is what shows memory growing over a day. */
+const MEMORY_LOG_MS = 60 * 60_000;
 
 /**
  * Publish which servers this instance is in: every instance keeps its own
@@ -63,6 +65,7 @@ export class TelemetryService {
   private readonly startedAt = new Date();
   private lastCpu = process.cpuUsage();
   private lastTick = Date.now();
+  private lastMemoryLog = 0;
   private lastError: IBotHeartbeat["lastError"];
   private lastRecordFailureLog = 0;
   private readonly botVersion = readVersion(["../package.json", "../../package.json"]);
@@ -176,7 +179,7 @@ export class TelemetryService {
         wsPing: client.ws.ping,
         wsStatus: client.ws.status,
         queues: this.queueStats(),
-        memory: { rss: mem.rss, heapUsed: mem.heapUsed, heapTotal: mem.heapTotal },
+        memory: mem,
         cpuPercent: pct,
         node: process.version,
         platform: process.platform,
@@ -194,6 +197,10 @@ export class TelemetryService {
         },
         lastError: this.lastError
       });
+      if (now - this.lastMemoryLog >= MEMORY_LOG_MS) {
+        this.lastMemoryLog = now;
+        console.log(memoryLine(mem, hb.uptimeSec, hb.queues));
+      }
       await setBotStatus(hb, INSTANCE);
     } catch (error) {
       console.error("[Telemetry] Heartbeat failed:", errorMessage(error));

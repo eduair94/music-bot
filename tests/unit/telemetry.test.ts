@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildHeartbeat, cpuPercent, HeartbeatInput } from "../../services/telemetry/heartbeat";
+import { buildHeartbeat, cpuPercent, HeartbeatInput, memoryLine } from "../../services/telemetry/heartbeat";
 import {
   commandEvent,
   errorEvent,
@@ -26,7 +26,7 @@ const base: HeartbeatInput = {
   wsPing: 42,
   wsStatus: 0,
   queues: { total: 3, playing: 2, paused: 1, voiceConnections: 3, listeners: 4 },
-  memory: { rss: 100, heapUsed: 50, heapTotal: 80 },
+  memory: { rss: 100, heapUsed: 50, heapTotal: 80, external: 12, arrayBuffers: 9 },
   cpuPercent: 3.2,
   node: "v22.0.0",
   platform: "linux",
@@ -42,7 +42,7 @@ describe("buildHeartbeat", () => {
     expect(hb.uptimeSec).toBe(3600);
     expect(hb.ts).toBe("2026-09-14T01:00:00.000Z");
     expect(hb.queues.playing).toBe(2);
-    expect(hb.process.cpuPercent).toBe(3.2);
+    expect(hb.process).toMatchObject({ rss: 100, external: 12, arrayBuffers: 9, cpuPercent: 3.2 });
     expect(hb.lastError).toBeUndefined();
   });
 
@@ -54,6 +54,20 @@ describe("buildHeartbeat", () => {
   it("includes lastError when given", () => {
     const hb = buildHeartbeat({ ...base, lastError: { ts: "x", scope: "player", message: "boom" } });
     expect(hb.lastError?.message).toBe("boom");
+  });
+});
+
+describe("memoryLine", () => {
+  const MB = 1024 * 1024;
+  const queues = { total: 3, playing: 2, paused: 1, voiceConnections: 3, listeners: 4 };
+
+  it("tells the heap, the buffers and the rest of the process apart", () => {
+    const line = memoryLine({ rss: 1300 * MB, heapUsed: 200 * MB, heapTotal: 250 * MB, external: 50 * MB, arrayBuffers: 40 * MB }, 5400, queues);
+    expect(line).toBe("[Memory] up=1.5h rss=1300 heap=200/250 external=50 arrayBuffers=40 native=1000 MB queues=3 playing=2 paused=1");
+  });
+
+  it("never reports less than nothing outside the heap", () => {
+    expect(memoryLine({ rss: 10 * MB, heapUsed: 8 * MB, heapTotal: 12 * MB, external: 0, arrayBuffers: 0 }, 0, queues)).toContain("native=0 MB");
   });
 });
 

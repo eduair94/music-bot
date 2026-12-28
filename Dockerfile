@@ -53,6 +53,11 @@ RUN chmod +x /usr/local/bin/update-ytdlp && \
 # hours (services/ytdlpUpdater.ts). 0 = never.
 ENV YTDLP_UPDATE_HOURS=24
 
+# glibc keeps freed memory in up to 8 arenas per core, and audio buffers come
+# and go on many threads: two arenas give it back. The hourly [Memory] log line
+# (services/telemetry.ts) shows what the process holds.
+ENV MALLOC_ARENA_MAX=2
+
 COPY --from=build /app/dist ./dist
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/package*.json ./

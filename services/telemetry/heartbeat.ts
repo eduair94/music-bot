@@ -11,7 +11,7 @@ export interface HeartbeatInput {
   wsPing: number;
   wsStatus: number;
   queues: IBotHeartbeat["queues"];
-  memory: { rss: number; heapUsed: number; heapTotal: number };
+  memory: Pick<NodeJS.MemoryUsage, "rss" | "heapUsed" | "heapTotal" | "external" | "arrayBuffers">;
   cpuPercent: number;
   node: string;
   platform: string;
@@ -40,6 +40,8 @@ export function buildHeartbeat(i: HeartbeatInput): IBotHeartbeat {
       rss: i.memory.rss,
       heapUsed: i.memory.heapUsed,
       heapTotal: i.memory.heapTotal,
+      external: i.memory.external,
+      arrayBuffers: i.memory.arrayBuffers,
       cpuPercent: i.cpuPercent,
       node: i.node,
       platform: i.platform,
@@ -50,6 +52,17 @@ export function buildHeartbeat(i: HeartbeatInput): IBotHeartbeat {
   };
   if (i.lastError) hb.lastError = { ...i.lastError };
   return hb;
+}
+
+/**
+ * One log line of the process's memory, to read its growth between restarts:
+ * `native` is what neither V8's heap nor Node's buffers account for (the
+ * allocator, audio codecs). Pure.
+ */
+export function memoryLine(m: HeartbeatInput["memory"], uptimeSec: number, queues: IBotHeartbeat["queues"]): string {
+  const mb = (bytes: number) => Math.round(bytes / 1024 / 1024);
+  const native = Math.max(0, m.rss - m.heapTotal - m.external);
+  return `[Memory] up=${(uptimeSec / 3600).toFixed(1)}h rss=${mb(m.rss)} heap=${mb(m.heapUsed)}/${mb(m.heapTotal)} external=${mb(m.external)} arrayBuffers=${mb(m.arrayBuffers)} native=${mb(native)} MB queues=${queues.total} playing=${queues.playing} paused=${queues.paused}`;
 }
 
 /** CPU usage as percent of one core between two `process.cpuUsage()` samples (microseconds). */
