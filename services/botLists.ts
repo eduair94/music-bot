@@ -128,6 +128,13 @@ const SITES: ListSite[] = [
     stats: (id, servers, shards) => ({ method: "post", url: `https://radar.cpdv.net/api/bot/${id}/stats`, data: { guilds: servers, shards } })
   },
   {
+    name: "thediscordlist.com",
+    env: "THEDISCORDLIST_TOKEN",
+    stats: (id, servers, shards) => ({ method: "post", url: `https://thediscordlist.com/api/bots/${id}/stats`, data: { server_count: servers, shard_count: shards } }),
+    commands: (id, commands) => ({ method: "post", url: `https://thediscordlist.com/api/bots/${id}/commands`, data: { commands } }),
+    auth: (token) => `Bearer ${token}`
+  },
+  {
     name: "bots.ondiscord.xyz",
     env: "BOTSONDISCORD_TOKEN",
     stats: (id, servers) => ({ method: "post", url: `https://bots.ondiscord.xyz/bot-api/bots/${id}/guilds`, data: { guildCount: servers } })

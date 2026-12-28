@@ -97,3 +97,25 @@ describe("bot list stats across restarts", () => {
     expect(posted().some((u) => u.includes("discord.place"))).toBe(true);
   });
 });
+
+describe("thediscordlist.com", () => {
+  const env = { ...process.env };
+  beforeEach(() => {
+    request.mockClear();
+    process.env.THEDISCORDLIST_TOKEN = "t3";
+  });
+  afterEach(() => {
+    process.env = { ...env };
+  });
+  const sent = (path: string) => request.mock.calls.map((c: any) => c[0]).find((r: any) => r.url === `https://thediscordlist.com/api/bots/bot1/${path}`);
+
+  it("gets the server count and the commands as its API takes them", async () => {
+    const commands = [{ name: "play", description: "Play a song" }];
+    const service = new BotListService(memoryClock().clock);
+    await service.postStats(client);
+    await service.postCommands({ ...client, rest: { get: async () => commands } });
+
+    expect(sent("stats")).toMatchObject({ method: "post", data: { server_count: 42, shard_count: 1 }, headers: { Authorization: "Bearer t3" } });
+    expect(sent("commands")).toMatchObject({ method: "post", data: { commands }, headers: { Authorization: "Bearer t3" } });
+  });
+});
