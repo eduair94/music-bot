@@ -12,7 +12,7 @@ import CommandText from "@/components/landing/CommandText";
 import SectionHeader from "@/components/landing/SectionHeader";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
-import { buildRedirectClick } from "@/lib/invite-click";
+import { addedGuildId, buildRedirectClick } from "@/lib/invite-click";
 import { humanInviteRequest, recordClick } from "@/lib/invite-record";
 import { DISCORD_INVITE } from "@/lib/site";
 import { randomUUID } from "crypto";
@@ -101,6 +101,8 @@ export default async function InviteAddedPage({
     );
   }
 
+  const guildId = addedGuildId(params);
+
   return (
     <div>
       <section className="section-y" aria-labelledby="added-title">
@@ -127,6 +129,20 @@ export default async function InviteAddedPage({
               </li>
             ))}
           </ol>
+          {guildId ? (
+            <div className="mt-10 flex flex-col sm:flex-row">
+              <a
+                href={`https://discord.com/channels/${guildId}`}
+                className={primaryButton}
+                rel="noopener"
+                data-track="open_server_click"
+                data-track-location="invite-added"
+              >
+                <FaDiscord className="h-5 w-5" aria-hidden="true" />
+                {t("openServer")}
+              </a>
+            </div>
+          ) : null}
           <div className="mt-14 border-t border-line pt-8">
             <h2 className="font-display text-2xl font-semibold text-cream">{t("community.title")}</h2>
             <p className="mt-2 max-w-2xl text-dune leading-relaxed text-pretty">{t("community.body")}</p>

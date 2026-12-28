@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  addedGuildId,
   buildInviteClick,
   buildRedirectClick,
   countryFrom,
@@ -197,6 +198,19 @@ describe("inviteHeaders", () => {
       expect(isPersonsClick({ ref: "site-hero" }, headers), JSON.stringify(prefetch)).toBe(false);
     }
     expect(isPersonsClick({ ref: "topgg" }, request({}))).toBe(false);
+  });
+});
+
+describe("addedGuildId", () => {
+  it("reads the server Discord added the bot to, for the button that opens it", () => {
+    expect(addedGuildId({ guild_id: "1066182746399055993", code: "abc" })).toBe("1066182746399055993");
+    expect(addedGuildId({ guild_id: ["1066182746399055993", "2"] })).toBe("1066182746399055993");
+  });
+
+  it("is null for anything that is not a server id, so no link is built from it", () => {
+    for (const guild_id of [undefined, "", "12", "@me", "1066182746399055993/../x", "javascript:alert(1)"]) {
+      expect(addedGuildId({ guild_id })).toBeNull();
+    }
   });
 });
 

@@ -171,6 +171,12 @@ export function buildInviteClick(req: InviteRequest, id: string, now: number, in
   return click;
 }
 
+/** The server Discord says the bot was just added to (`guild_id` of its OAuth redirect), or null. */
+export function addedGuildId(searchParams: SearchParamsLike): string | null {
+  const guildId = first(searchParams.guild_id)?.trim() ?? "";
+  return /^\d{17,20}$/.test(guildId) ? guildId : null;
+}
+
 /**
  * `/invite/added` (Discord's OAuth redirect after adding the bot from a
  * listing's raw link): a click for exactly that guild, with the listing's
@@ -184,8 +190,8 @@ export function buildInviteClick(req: InviteRequest, id: string, now: number, in
 export function buildRedirectClick(req: InviteRequest, id: string, now: number): InviteClick | null {
   const sp = req.searchParams;
   if (first(sp.error) || isPressOnSite(req.headers)) return null;
-  const guildId = first(sp.guild_id)?.trim() ?? "";
-  if (!/^\d{17,20}$/.test(guildId)) return null;
+  const guildId = addedGuildId(sp);
+  if (!guildId) return null;
   const ref = normalizeRef(first(sp.state));
   if (!isRedirectStateRef(ref)) return null;
   return { ...buildInviteClick({ ...req, searchParams: { ref: ref! } }, id, now, 1), guildId };

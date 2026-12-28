@@ -3305,7 +3305,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "pt-BR": {
     "account.signOut": "Sign out",
@@ -6613,7 +6614,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "fr": {
     "account.signOut": "Sign out",
@@ -9921,7 +9923,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "de": {
     "account.signOut": "Sign out",
@@ -13229,7 +13232,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "ru": {
     "account.signOut": "Sign out",
@@ -16537,7 +16541,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "zh-CN": {
     "account.signOut": "Sign out",
@@ -19845,7 +19850,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "ja": {
     "account.signOut": "Sign out",
@@ -23153,7 +23159,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "ar": {
     "account.signOut": "Sign out",
@@ -26461,7 +26468,8 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "id": {
     "account.signOut": "Sign out",
@@ -29769,6 +29777,7 @@
     "landing.reviews.read": "Read on Trustpilot",
     "landing.reviews.write": "Write a review",
     "landing.reviews.all": "See all reviews",
-    "landing.footer.email": "Email:"
+    "landing.footer.email": "Email:",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   }
 }
