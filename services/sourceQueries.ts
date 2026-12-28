@@ -73,6 +73,10 @@ export interface PodcastQuery {
   episode?: string;
   /** Episodes to queue after it (see `followingEpisodes`). */
   more?: number;
+  /** `show` is the show's full name (from another service), not words to search: only a show called that will do. */
+  named?: boolean;
+  /** With `named`: the title of an episode that show has, to tell it from others of that name. */
+  known?: string;
 }
 
 function clean(value: string | null | undefined): string | undefined {
@@ -127,7 +131,7 @@ export function parseStationQuery(text: string): StationQuery | null {
 /** The play query for a podcast episode (the latest one when `episode` is left out). */
 export function podcastQuery(query: PodcastQuery): string {
   const more = Math.min(MAX_MORE_EPISODES, Math.max(0, Math.floor(query.more ?? 0)));
-  return encode(PODCAST_PROTOCOL, { show: clean(query.show), episode: clean(query.episode), more: more || undefined });
+  return encode(PODCAST_PROTOCOL, { show: clean(query.show), episode: clean(query.episode), more: more || undefined, named: query.named ? 1 : undefined, known: clean(query.known) });
 }
 
 /** What a podcast query asks for, or null without a show. Takes it with or without its prefix. */
@@ -136,7 +140,8 @@ export function parsePodcastQuery(text: string): PodcastQuery | null {
   const show = clean(params.get("show"));
   if (!show) return null;
   const more = Math.min(MAX_MORE_EPISODES, Math.max(0, Math.floor(Number(params.get("more")) || 0)));
-  return { show, episode: clean(params.get("episode")), ...(more ? { more } : {}) };
+  const known = clean(params.get("known"));
+  return { show, episode: clean(params.get("episode")), ...(more ? { more } : {}), ...(params.get("named") === "1" ? { named: true } : {}), ...(known ? { known } : {}) };
 }
 
 const STATION_QUERY = new RegExp(`^${STATION_PROTOCOL}:(id|name|country|state|tag|random)=`, "i");

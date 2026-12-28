@@ -28,6 +28,15 @@ describe("playErrorMessage for a link the service refused", () => {
     expect(text).not.toContain("Nothing found");
   });
 
+  it("says that a podcast is only on Spotify, and what would play", () => {
+    const link = "https://open.spotify.com/episode/2YgUPxftDbrrw6q0kaXEfy";
+    const text = playErrorMessage(new PlayError("noResults", { query: link, reason: "spotifyPodcast" }), link);
+
+    expect(text).toContain("only on Spotify");
+    expect(text).toContain("YouTube");
+    expect(text).not.toContain("Nothing found");
+  });
+
   it("keeps the plain 'Nothing found' when the lookup has no reason", () => {
     expect(playErrorMessage(new PlayError("noResults", { query: "x" }), "zzzz")).toContain("Nothing found");
   });

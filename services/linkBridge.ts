@@ -1,5 +1,6 @@
 import axios from "axios";
 import { fetchChart, parseChartUrl } from "./charts";
+import type { PodcastEpisode } from "./podcasts/youtubeEpisode";
 import { parsePodcastQuery, PODCAST_PROTOCOL, podcastQuery, sourceProtocolOf } from "./sourceQueries";
 import { spotifyData, SPOTIFY_DATA_SITE } from "./spotifyData";
 import { isTidalHost, parseTidalArtistName, parseTidalEmbed, parseTidalTrackPage, parseTidalUrl, TIDAL_SHORT_HOST, tidalEmbedUrl } from "./tidal";
@@ -49,6 +50,7 @@ export interface BridgedSong {
  * what it shows anyone but the owner of a private (or deleted) playlist.
  * `spotifyPersonal` = a page Spotify makes for one listener (Liked Songs, a
  * Daily Mix): nobody can make it public, only copy its songs.
+ * (`spotifyPodcast`, an episode found nowhere else, is refused by the player: services/discordPlayer.)
  */
 export type BridgeRefusal = "spotifyPrivate" | "spotifyPersonal";
 
@@ -350,6 +352,14 @@ const SPOTIFY_SHORT_LINK = /^https?:\/\/spotify\.link\/[A-Za-z0-9]+/i;
 
 const text = (value: unknown): string => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "");
 
+/** What a Spotify podcast link stands for. */
+export interface SpotifyPodcast {
+  /** Plays it from the show's own RSS feed (services/podcasts). */
+  query: string;
+  /** The episode as Spotify names it (a show link: its latest), to look for elsewhere; null when the page does not say. */
+  episode: PodcastEpisode | null;
+}
+
 /**
  * A Spotify podcast link (an episode or a show, or a spotify.link short link
  * to one: a short link to a song costs one extra redirect), pasted into /play or as
@@ -359,7 +369,7 @@ const text = (value: unknown): string => (typeof value === "string" ? value.repl
  * episode and its show (a show's page shows its latest episode). Null for
  * any other text, or when Spotify does not say; the query then goes on as it was.
  */
-export async function spotifyPodcastQuery(query: string): Promise<string | null> {
+export async function spotifyPodcast(query: string): Promise<SpotifyPodcast | null> {
   let link = query.trim();
   let more = 0;
   let episode: string | undefined;
@@ -381,7 +391,11 @@ export async function spotifyPodcastQuery(query: string): Promise<string | null>
     const wanted = parsed.type === "episode" ? text(entity?.title ?? entity?.name) : episode;
     if (!show || (parsed.type === "episode" && !wanted)) return null;
     console.log(`[LinkBridge] Spotify ${parsed.type} → podcast feed of "${show}"${wanted ? `: "${wanted}"` : ""}`);
-    return podcastQuery({ show, episode: wanted, more });
+    // A show's page names its latest episode: that tells which show of that name it is.
+    const latest = text(entity?.type === "show" ? "" : entity?.title ?? entity?.name);
+    const title = parsed.type === "show" && episode ? "" : latest;
+    const durationSec = typeof entity?.duration === "number" && entity.duration > 0 ? Math.round(entity.duration / 1000) : null;
+    return { query: podcastQuery({ show, episode: wanted, more, named: true, known: latest }), episode: title ? { title, show, durationSec } : null };
   } catch (error) {
     console.warn(`[LinkBridge] Spotify podcast lookup failed for ${link}:`, (error as Error)?.message ?? error);
     return null;

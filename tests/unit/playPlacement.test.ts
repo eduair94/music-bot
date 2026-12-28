@@ -11,11 +11,11 @@ vi.mock("../../services/guildSettings", () => ({
 }));
 vi.mock("../../services/fleet/dispatcher", () => ({ servedByOtherInstance: async () => null }));
 vi.mock("../../utils/playFlow", () => ({ listenersElsewhere: () => null }));
-const bridge = vi.hoisted(() => ({ link: vi.fn(async () => null as unknown), podcast: vi.fn(async () => null as string | null) }));
+const bridge = vi.hoisted(() => ({ link: vi.fn(async () => null as unknown), podcast: vi.fn(async () => null as { query: string; episode: null } | null) }));
 vi.mock("../../services/linkBridge", async (original) => ({
   ...(await original<typeof import("../../services/linkBridge")>()),
   bridgeLink: (...args: unknown[]) => bridge.link(...args),
-  spotifyPodcastQuery: (...args: unknown[]) => bridge.podcast(...args)
+  spotifyPodcast: (...args: unknown[]) => bridge.podcast(...args)
 }));
 
 import { DiscordPlayerService, PLAYER_OPTIONS } from "../../services/discordPlayer";
@@ -223,7 +223,7 @@ describe("a Spotify podcast link", () => {
     usePlayer(null, fakeResult([song("episode")]));
     const { PODCAST_EXTRACTOR_ID, podcastQuery } = await import("../../services/sourceQueries");
     const feedQuery = podcastQuery({ show: "Julian Dorey Daily", episode: "John Kiriakou UNLOADS on Hunting Terrorists" });
-    bridge.podcast.mockResolvedValue(feedQuery);
+    bridge.podcast.mockResolvedValue({ query: feedQuery, episode: null });
 
     await service.play(voice, "https://open.spotify.com/episode/6k2SjpWqUd9Fy9XOLCdjHk?si=1e55fb574f3e4e48", text, 128, 100, { requestedBy: founder });
 

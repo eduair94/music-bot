@@ -164,7 +164,8 @@
       "tidalMix": "Tidal-Mixe sind für jeden Hörer persönlich erstellt und können ohne Tidal-Konto nicht gelesen werden. Füge stattdessen einen Tidal-Track-, Album-, Playlist- oder Künstlerlink ein.",
       "browserCheck": "{site} verlangt von jedem Besucher eine Browserprüfung, die Bots nicht bestehen können. Deshalb funktionieren {site}-Links hier nicht. Gib stattdessen einfach den Namen des Songs ein, dann findet Bypass ihn woanders.",
       "spotifyPrivate": "Spotify zeigt diese Playlist niemandem außer dem Besitzer: Sie ist privat (oder wurde gelöscht). Öffne in Spotify die Playlist, tippe auf ⋯ und wähle Öffentlich machen, dann schick den Link nochmal.",
-      "spotifyPersonal": "Das ist deine persönliche Spotify-Seite (Lieblingssongs oder ein Mix für dich), und Spotify öffnet sie nur für dich. Füge die Songs in Spotify zu einer öffentlichen Playlist hinzu und schick deren Link."
+      "spotifyPersonal": "Das ist deine persönliche Spotify-Seite (Lieblingssongs oder ein Mix für dich), und Spotify öffnet sie nur für dich. Füge die Songs in Spotify zu einer öffentlichen Playlist hinzu und schick deren Link.",
+      "spotifyPodcast": "Soweit ich finden kann, gibt es diesen Podcast nur auf Spotify, und Spotify lässt Bots seine Podcasts nicht abspielen. Wenn die Sendung auch auf YouTube erscheint, schick mir diesen Link."
     }
   },
   "playlist": {

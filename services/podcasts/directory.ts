@@ -4,6 +4,8 @@ import { i18n } from "../../utils/i18n";
 import { safeFetch } from "../../utils/safeFetch";
 import { TokenBucket } from "../../utils/tokenBucket";
 import { TtlCache } from "../../utils/ttlCache";
+import { normalize, titleSimilarity } from "../songMatch";
+import { findEpisodeTitled, isAnybodysTitle } from "./episodeTitle";
 import { parseFeed, type Feed } from "./feed";
 
 /**
@@ -40,6 +42,13 @@ export interface PodcastDirectory {
   show(idOrWords: string, timeoutMs?: number): Promise<Show | null>;
   /** A show and its playable episodes, newest first; null when the show or its feed cannot be read. */
   episodes(idOrWords: string, timeoutMs?: number): Promise<ShowEpisodes | null>;
+  /**
+   * The show called `name` (its full name, as another service gives it) and
+   * its episodes. Several shows share a name and iTunes adds others like it:
+   * the one is that whose feed holds `known`, the title of an episode it is
+   * known to have. Null when that can't be told: another show is worse than none.
+   */
+  episodesOfNamed(name: string, known?: string, timeoutMs?: number): Promise<ShowEpisodes | null>;
 }
 
 const SEARCH_TTL_MS = 30 * 60_000;
@@ -52,6 +61,11 @@ const FEED_TTL_MS = 10 * 60_000;
 const TIMEOUT_MS = 8000;
 /** Big feeds hold every episode ever (some over 20 MB); the newest ones come first. */
 const MAX_FEED_BYTES = 4 * 1024 * 1024;
+
+/** Feeds read for one name: several shows share one ("Flow Podcast" has three). */
+const MAX_NAMESAKES = 4;
+/** How alike two names of one show must be when none is the same ("The Daily" / "The Daily | NYT"). */
+const SAME_SHOW = 0.6;
 
 const ID = /^\d{1,15}$/;
 
@@ -167,7 +181,26 @@ export function createPodcastDirectory(deps: PodcastDirectoryDeps = {}): Podcast
   async function episodes(idOrWords: string, timeoutMs = TIMEOUT_MS): Promise<ShowEpisodes | null> {
     const deadline = Date.now() + timeoutMs;
     const found = await show(idOrWords, timeoutMs);
-    if (!found) return null;
+    return found ? episodesOf(found, deadline) : null;
+  }
+
+  async function episodesOfNamed(name: string, known?: string, timeoutMs = TIMEOUT_MS): Promise<ShowEpisodes | null> {
+    const deadline = Date.now() + timeoutMs;
+    const found = await searchShows(name, 10, timeoutMs);
+    const same = found.filter((s) => normalize(s.title) === normalize(name));
+    // Another name for it only with an episode that is surely its own.
+    const alike = known && !isAnybodysTitle(known) ? found.filter((s) => !same.includes(s) && titleSimilarity(name, s.title) >= SAME_SHOW) : [];
+    const candidates = [...same, ...alike].slice(0, MAX_NAMESAKES);
+    const feeds = await Promise.all(candidates.map((s) => episodesOf(s, deadline)));
+    if (known) {
+      const holder = feeds.find((feed) => feed && findEpisodeTitled(feed.episodes, known) >= 0);
+      if (holder) return holder;
+    }
+    // The only show of that name, though its feed titles the episode otherwise or does not hold it yet.
+    return same.length === 1 ? feeds[0] : null;
+  }
+
+  async function episodesOf(found: Show, deadline: number): Promise<ShowEpisodes | null> {
     try {
       const feed = await feeds.remember(found.id, async () => {
         const response = await fetchImpl(found.feedUrl, {
@@ -184,7 +217,7 @@ export function createPodcastDirectory(deps: PodcastDirectoryDeps = {}): Podcast
     }
   }
 
-  return { searchShows, show, episodes };
+  return { searchShows, show, episodes, episodesOfNamed };
 }
 
 /** The bot's directory (one cache for the command, its autocomplete and the extractor). */

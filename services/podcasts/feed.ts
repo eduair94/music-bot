@@ -213,8 +213,9 @@ export function parseFeed(source: string, maxEpisodes = 300): Feed {
 const words = (value: string): string => value.toLowerCase().replace(/\s+/g, " ").trim();
 
 /**
- * Where `wanted` is among `episodes`: its key, else the first title holding
- * those words; with nothing wanted, the latest (0). -1 when nothing matches.
+ * Where `wanted` is among `episodes`: its key, else the title that is those
+ * words, else the first that holds them; with nothing wanted, the latest (0).
+ * -1 when nothing matches.
  */
 export function findEpisode(episodes: Episode[], wanted: string | undefined): number {
   if (!episodes.length) return -1;
@@ -222,7 +223,9 @@ export function findEpisode(episodes: Episode[], wanted: string | undefined): nu
   const byKey = episodes.findIndex((e) => e.key === wanted);
   if (byKey >= 0) return byKey;
   const target = words(wanted);
-  return episodes.findIndex((e) => words(e.title).includes(target));
+  // "Chapter I" is no search for "Chapter IV", which came out later.
+  const exact = episodes.findIndex((e) => words(e.title) === target);
+  return exact >= 0 ? exact : episodes.findIndex((e) => words(e.title).includes(target));
 }
 
 /** The episodes whose title holds `typed` (all of them for nothing typed), newest first, at most `limit`. */

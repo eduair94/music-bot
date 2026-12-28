@@ -143,6 +143,9 @@ describe("choosing episodes", () => {
     expect(findEpisode(episodes, undefined)).toBe(0);
     expect(findEpisode(episodes, "nothing like it")).toBe(-1);
     expect(findEpisode([], undefined)).toBe(-1);
+    // The later "Chapter IV" comes first and holds the words "Chapter I".
+    const chapters = [ep(9), ep(8), ep(7)].map((e, i) => ({ ...e, title: ["S-Town - Chapter IV", "S-Town - Chapter II", "S-Town - Chapter I"][i] }));
+    expect(findEpisode(chapters, "s-town - chapter i")).toBe(2);
   });
 
   it("lists the episodes whose title holds what was typed, newest first", () => {

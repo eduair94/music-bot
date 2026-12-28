@@ -164,7 +164,8 @@
       "tidalMix": "Tidal mixleri her dinleyici için özel hazırlanır ve Tidal hesabı olmadan okunamaz. Bunun yerine bir Tidal parça, albüm, çalma listesi veya sanatçı bağlantısı yapıştır.",
       "browserCheck": "{site}, ziyaretçilerin bot olarak çalışamayan bir tarayıcı doğrulamasından geçmesini zorunlu kılıyor, bu yüzden {site} bağlantıları çalınamaz. Bunun yerine şarkının adını yaz, Bypass onu başka yerlerde bulsun.",
       "spotifyPrivate": "Spotify bu çalma listesini sahibi dışında kimseye göstermez: özel (ya da silinmiş) olabilir. Spotify’da çalma listesini aç, ⋯ öğesine dokun ve Herkese açık yap seçeneğini seç, sonra bağlantıyı tekrar gönder.",
-      "spotifyPersonal": "Bu senin kişisel Spotify sayfan (Beğenilen Şarkılar ya da sana özel bir miks) ve Spotify onu yalnızca sana açar. Spotify’da şarkılarını herkese açık bir çalma listesine ekle ve o bağlantıyı gönder."
+      "spotifyPersonal": "Bu senin kişisel Spotify sayfan (Beğenilen Şarkılar ya da sana özel bir miks) ve Spotify onu yalnızca sana açar. Spotify’da şarkılarını herkese açık bir çalma listesine ekle ve o bağlantıyı gönder.",
+      "spotifyPodcast": "Bulabildiğim kadarıyla bu podcast yalnızca Spotify'da var ve Spotify, botların podcast'lerini çalmasına izin vermiyor. Program YouTube'da da yayınlanıyorsa bana o bağlantıyı gönder."
     }
   },
   "playlist": {

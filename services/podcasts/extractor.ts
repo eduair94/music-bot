@@ -11,6 +11,7 @@ import type { Readable } from "stream";
 import { formatDuration } from "../../utils/format";
 import { openHttpAudioStream } from "../httpAudioStream";
 import { isPodcastTrack, parsePodcastQuery, PODCAST_EXTRACTOR_ID, PODCAST_QUERY_TYPE, podcastQuery } from "../sourceQueries";
+import { findEpisodeTitled } from "./episodeTitle";
 import { findEpisode, followingEpisodes, type Episode } from "./feed";
 import { podcastDirectory, type PodcastDirectory, type Show } from "./directory";
 
@@ -51,9 +52,10 @@ export class PodcastExtractor extends BaseExtractor<PodcastExtractorOptions> {
   public async handle(query: string, context: ExtractorSearchContext): Promise<ExtractorInfo> {
     const wanted = parsePodcastQuery(query);
     if (!wanted) return this.createResponse();
-    const feed = await this.directory.episodes(wanted.show);
-    if (!feed) return this.createResponse();
-    const index = findEpisode(feed.episodes, wanted.episode);
+    const feed = await (wanted.named ? this.directory.episodesOfNamed(wanted.show, wanted.known) : this.directory.episodes(wanted.show));
+    if (!feed?.episodes.length) return this.createResponse();
+    // An episode another service named is that very one; words a member typed may be part of a title.
+    const index = wanted.episode && wanted.episode === wanted.known ? findEpisodeTitled(feed.episodes, wanted.episode) : findEpisode(feed.episodes, wanted.episode);
     if (index < 0) return this.createResponse();
 
     const chosen = [feed.episodes[index], ...followingEpisodes(feed.episodes, index, wanted.more ?? 0)];

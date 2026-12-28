@@ -1,7 +1,7 @@
 import { AttachmentExtractor, SpotifyExtractor } from "@discord-player/extractor";
 import { ytdlpJson, type YouTubeAccess } from "./ytdlpJson";
 import { type ExtractorInfo, type ExtractorSearchContext, GuildQueue, Player, Playlist, QueryType, QueueRepeatMode, SearchQueryType, SearchResult, Track, TrackSkipReason } from "discord-player";
-import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcastQuery, spotifySearchWords, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
+import { bridgeLink, BridgedSong, BridgeResult, spotifyPodcast, type SpotifyPodcast, spotifySearchWords, unplayableBridgeLink, ytSearchUrl } from "./linkBridge";
 import { YoutubeiExtractor } from "discord-player-youtubei";
 import { ChannelType, Client, GuildMember, TextChannel, User } from "discord.js";
 import type { IGuildSettings } from "../models/GuildSettings";
@@ -26,7 +26,8 @@ import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, song
 import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
 import { CHANNEL_SONGS, listingEntries, topicArtist, youTubePageOf, type YouTubePage } from "./youtubeChannel";
 import { listMix } from "./youtubeMix";
-import { askYtDlpForVideo, findYouTubeVideo, type YouTubeRefusal } from "./youtubeSearch";
+import { askYtDlpForVideo, findYouTubeVideo, searchYouTubeWithin, withTimeout, type YouTubeRefusal } from "./youtubeSearch";
+import { episodeSearchWords, pickEpisodeVideo, type PodcastEpisode } from "./podcasts/youtubeEpisode";
 import { fitsLengthLimit, hasOwnExtractor, lengthRefusal, sourceSearchEngine, unknownLengthKind } from "./sourceQueries";
 import { StationExtractor } from "./stations/extractor";
 import { PodcastExtractor } from "./podcasts/extractor";
@@ -361,6 +362,9 @@ function abandonDeadReplay(queue: GuildQueue): void {
 }
 
 export type PlayErrorCode = "noResults" | "tooLong" | "unknownLength" | "duplicate" | "queueFull";
+
+/** Longest wait for yt-dlp's search for a podcast episode: someone is waiting for an answer. */
+const EPISODE_SEARCH_MS = 10_000;
 
 /** A user-facing refusal from the play pipeline (mapped to a localized message). */
 export class PlayError extends Error {
@@ -1721,6 +1725,39 @@ export class DiscordPlayerService {
   }
 
   /**
+   * A Spotify podcast link's episode: from the show's own feed, else the same
+   * episode on YouTube (of 9 refused links in 10 days, 3 shows had no feed or
+   * an older one of the same name; 2026-12-28). Throws PlayError("noResults",
+   * reason "spotifyPodcast") when it is nowhere but on Spotify.
+   */
+  private async lookUpPodcast(podcast: SpotifyPodcast, requestedBy: User | null): Promise<SearchResult> {
+    try {
+      return await this.lookUp(podcast.query, null, searchEngineFor(podcast.query, QueryType.YOUTUBE_SEARCH), requestedBy);
+    } catch (error) {
+      if (!(error instanceof PlayError) || error.code !== "noResults") throw error;
+      const { episode } = podcast;
+      const video = episode && (await this.episodeOnYouTube(episode));
+      if (!video) throw new PlayError("noResults", { query: podcast.query, reason: "spotifyPodcast" });
+      console.log(`[DiscordPlayer] ↪️ No feed has "${episode.title}" (${episode.show}), YouTube does: ${video.id}`);
+      const track = this.buildYouTubeTrack(video, requestedBy, this.getYouTubeExtractor());
+      return this.searchResultOf(`https://www.youtube.com/watch?v=${video.id}`, track, requestedBy);
+    }
+  }
+
+  /** The YouTube video of a podcast episode: YouTube's own search first, then yt-dlp's when that page had nothing that fits. */
+  private async episodeOnYouTube(episode: PodcastEpisode): Promise<PlaylistEntry | null> {
+    const words = episodeSearchWords(episode);
+    const listed = (await searchYouTubeWithin(words, 4000, 10)).filter((video) => !video.isLive);
+    const video = pickEpisodeVideo(episode, listed);
+    if (video) return { id: video.id, title: video.title, duration: video.durationSec, uploader: video.author };
+    const entries = (await withTimeout(this.listYouTubePlaylist(`ytsearch5:${words}`, 5), EPISODE_SEARCH_MS))?.entries ?? [];
+    return pickEpisodeVideo(
+      episode,
+      entries.filter((entry) => !entry.live).map((entry) => ({ ...entry, author: entry.uploader, durationSec: entry.duration }))
+    );
+  }
+
+  /**
    * Why a link our own extractors read gave nothing (a Twitch channel that
    * is offline, a web page that is no audio…), for the reply: `reason` and,
    * for a yt-dlp site, `site` (its name). Empty when there is no reason.
@@ -1766,12 +1803,15 @@ export class DiscordPlayerService {
   public async findSong(queue: GuildQueue, query: string, options: { requestedBy?: User | null; ignoreDurationLimit?: boolean }): Promise<Track> {
     if (!this.player) throw new PlayError("noResults", { query });
     const trimmed = await this.followLiveLink(await plainLink(query.trim()));
-    const normalized = (await spotifyPodcastQuery(trimmed)) ?? trimmed;
+    const podcast = await spotifyPodcast(trimmed);
+    const normalized = podcast?.query ?? trimmed;
     const bridged = await bridgeLink(normalized, 1);
     refuseBridged(bridged, normalized);
     const bridgedSong = bridged?.kind === "song" ? bridged.song : bridged?.kind === "collection" ? bridged.songs[0] ?? null : null;
     const requestedBy = options.requestedBy ?? null;
-    const result = await this.lookUp(normalized, bridgedSong, searchEngineFor(normalized, QueryType.YOUTUBE_SEARCH), requestedBy);
+    const result = podcast
+      ? await this.lookUpPodcast(podcast, requestedBy)
+      : await this.lookUp(normalized, bridgedSong, searchEngineFor(normalized, QueryType.YOUTUBE_SEARCH), requestedBy);
     const settings = await this.settingsFor(queue.guild.id);
     const [track] = this.songRules([result.tracks[0]], {
       maxDurationMs: options.ignoreDurationLimit ? 0 : (settings?.maxSongDuration ?? 0) * 1000,
@@ -1810,7 +1850,8 @@ export class DiscordPlayerService {
     // without a video id resolves to nothing — playlists silently vanish.
     query = await this.followLiveLink(await plainLink(query.trim()));
     // A Spotify episode or show link plays from the show's own feed (as /podcast does).
-    if (!options.song) query = (await spotifyPodcastQuery(query)) ?? query;
+    const podcast = options.song ? null : await spotifyPodcast(query);
+    if (podcast) query = podcast.query;
 
     console.log(`[DiscordPlayer] 🔍 Searching: ${query}`);
     const startTime = Date.now();
@@ -1897,7 +1938,9 @@ export class DiscordPlayerService {
 
     // A station, an episode, a yt-dlp site's page or a direct link only ever goes to its own extractor: never searched for on YouTube.
     const searchEngine = isLocalFile ? QueryType.FILE : searchEngineFor(query, options.searchEngine ?? QueryType.YOUTUBE_SEARCH);
-    const searchResult = await this.lookUp(query, bridged?.kind === "song" ? bridged.song : null, searchEngine, requestedBy);
+    const searchResult = podcast
+      ? await this.lookUpPodcast(podcast, requestedBy)
+      : await this.lookUp(query, bridged?.kind === "song" ? bridged.song : null, searchEngine, requestedBy);
     const playlist = searchResult.playlist ?? null;
     let tracks = this.songRules(playlist ? [...searchResult.tracks] : [searchResult.tracks[0]], {
       maxDurationMs,
