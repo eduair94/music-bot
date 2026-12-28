@@ -20,7 +20,7 @@ vi.mock("../../services/autoplay", async (original) => ({
   ensureAutoplayNext: vi.fn(async () => null)
 }));
 
-import { ensureAutoplayNext, findRelatedTracks } from "../../services/autoplay";
+import { ensureAutoplayNext, findRelatedTracks, isUnchosenPick } from "../../services/autoplay";
 import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
 import { scheduleDelete } from "../../services/expiringPosts";
 import { GuildSettingsService } from "../../services/guildSettings";
@@ -479,6 +479,21 @@ describe("closing", () => {
     await vi.advanceTimersByTimeAsync(180_000);
 
     expect(queue.moveTrack).toHaveBeenCalledWith(1, 0);
+  });
+
+  it("makes the room's own a song autoplay had lined up, so a later /play waits behind it", async () => {
+    const lined = song("Autoplay pick", 200_000, { metadata: { autoplay: true } });
+    const queue = fakeQueue({ queued: [lined, song("Next B")] });
+    const { round } = await open(queue);
+    expect(isUnchosenPick(lined)).toBe(true);
+    await press(round, 0, member("u1"));
+
+    const wait = closeIn(queue);
+    queue.position += wait;
+    await vi.advanceTimersByTimeAsync(wait);
+
+    expect(queue.list[0]).toBe(lined);
+    expect(isUnchosenPick(lined)).toBe(false);
   });
 
   it("leaves the queue as it was when nobody voted", async () => {

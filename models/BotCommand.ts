@@ -84,6 +84,7 @@ const botCommandSchema = new Schema<IBotCommand>(
       positions: { type: [Number], default: undefined },
       next: { type: Boolean },
       now: { type: Boolean },
+      overAutoplay: { type: Boolean },
       autoplay: { type: Boolean },
       // play: /radio station or AI DJ session to start on the instance (services/radio.ts RadioRequest).
       radio: { type: Schema.Types.Mixed, default: undefined },

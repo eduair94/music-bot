@@ -24,7 +24,7 @@ import { i18n, runWithLocale } from "../utils/i18n";
 import { isLinked } from "../utils/instance";
 import { canUse, denialMessage, isRequesterOf } from "../utils/permissions";
 import { isCommandDisabled } from "../utils/serverRules";
-import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
+import { ensureAutoplayNext, isAutoplayTrack, playPrevious } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
@@ -780,7 +780,7 @@ export class PlayerPanelService {
           return interaction.reply({ content: `⏮️ ${i18n.__("player.noPrevious")}`, flags: ephemeral });
         }
         await interaction.deferUpdate();
-        return queue.history.previous().catch(() => undefined);
+        return playPrevious(queue).catch(() => undefined);
       case "stop":
         await interaction.deferUpdate();
         return this.stop(queue);

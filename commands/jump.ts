@@ -1,4 +1,5 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
+import { markChosen } from "../services/autoplay";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { logAction } from "../utils/actionLog";
 import { i18n } from "../utils/i18n";
@@ -50,6 +51,7 @@ export default {
     for (let i = 0; i < position - 1; i++) {
       queue.tracks.removeOne((t) => t === queue.tracks.at(0));
     }
+    markChosen(track);
     queue.node.skip();
     
     await logAction(interaction.guild!, interaction.user, "jump", track.title);

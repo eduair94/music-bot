@@ -486,6 +486,8 @@ export interface BotCommandParams {
   next?: boolean;
   /** play: skip the current song once queued next (/playnow) */
   now?: boolean;
+  /** play: start at once over a song autoplay picked by itself (a plain /play the primary handed over) */
+  overAutoplay?: boolean;
   /**
    * skip: /skip force forwarded by the primary, which already applied the DJ
    * rule. A song on loop is moved on from (its loop is turned off).

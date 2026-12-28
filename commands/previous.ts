@@ -1,4 +1,5 @@
 import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js";
+import { playPrevious } from "../services/autoplay";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { logAction } from "../utils/actionLog";
 import { i18n } from "../utils/i18n";
@@ -32,7 +33,7 @@ export default {
     }
 
     try {
-      await history.previous();
+      await playPrevious(queue);
       const previousTrack = queue.currentTrack;
       
       await logAction(interaction.guild!, interaction.user, "previous", () => previousTrack?.title || i18n.__("actionLog.detail.previousTrack"));

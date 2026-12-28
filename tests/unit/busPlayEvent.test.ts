@@ -87,6 +87,11 @@ describe("a bus command", () => {
     expect(await busPlay(command({ params: { query: "  " } }), { id: "g1" })).toMatchObject({ ok: false, refused: "emptyQuery" });
   });
 
+  it("carries to the other bot that the song goes before autoplay (the schema drops fields it does not know)", () => {
+    const sent = new BotCommand(command({ params: { query: QUERY, overAutoplay: true } }));
+    expect(sent.toObject().params).toMatchObject({ query: QUERY, overAutoplay: true });
+  });
+
   it("records nothing for other commands (the panel's skip, pause, search)", async () => {
     const record = await run(command({ command: "search" }), { ok: true, message: "10 results" });
     expect(record).not.toHaveBeenCalled();

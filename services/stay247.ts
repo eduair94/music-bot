@@ -176,15 +176,18 @@ export class Stay247Service {
 
   private async turnOffLost(guild: Guild, stay: { textChannelId?: string | null; enabledAt?: Date | null } | null | undefined): Promise<void> {
     const textChannelId = stay?.textChannelId;
+    const queue = DiscordPlayerService.getInstance().getQueue(guild.id);
+    const playingMs = (queue && DiscordPlayerService.getInstance().openTrackPlayedMs(queue)) ?? 0;
     await this.disable(guild);
     console.log(`[24/7] Turned off in ${guild.name}: entitlement ended`);
     const channel = textChannelId ? guild.channels.cache.get(textChannelId) : null;
     if (channel && channel.isTextBased() && "send" in channel) {
       const locale = await localeForGuild(guild);
       // The server's whole playtime is its first day's: only a first join has a trial.
+      // The song on now is not in it yet, and a station can be on all day.
       const trialOver = enabledInTrial(await stay247Trial(guild.id), stay?.enabledAt);
-      const playedSec = trialOver ? (await GuildSettingsService.getInstance().getSettings(guild.id)).totalPlaytime ?? 0 : 0;
-      const notice = runWithLocale(locale, () => (trialOver ? trialOverNotice(playedSec) : { content: `🌙 ${i18n.__("stay247.lost")}` }));
+      const { totalPlaytime = 0 } = await GuildSettingsService.getInstance().getSettings(guild.id);
+      const notice = runWithLocale(locale, () => (trialOver ? trialOverNotice(totalPlaytime + playingMs / 1000) : { content: `🌙 ${i18n.__("stay247.lost")}` }));
       await channel.send({ ...notice, allowedMentions: { parse: [] } }).catch(() => undefined);
     }
   }

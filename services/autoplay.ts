@@ -132,6 +132,26 @@ export function isAutoplayTrack(track: Track | null | undefined): boolean {
 }
 
 /**
+ * Somebody picked this song after autoplay lined it up (the winner of a vote,
+ * a jump to it, "previous"): from then on it counts as asked for, and a new
+ * request waits behind it (utils/playOverAutoplay.ts).
+ */
+export function markChosen(track: Track | null | undefined): void {
+  if (isAutoplayTrack(track)) track!.setMetadata({ ...(track!.metadata as object), chosen: true });
+}
+
+/** Autoplay's own choice, which nobody picked since. */
+export function isUnchosenPick(track: Track | null | undefined): boolean {
+  return isAutoplayTrack(track) && !(track!.metadata as { chosen?: boolean }).chosen;
+}
+
+/** Go back to the last song, for a member who asked to. */
+export async function playPrevious(queue: GuildQueue): Promise<void> {
+  markChosen(queue.history.previousTrack);
+  await queue.history.previous();
+}
+
+/**
  * If autoplay is on and nothing is queued after the current song, queue one
  * related song now. Returns that song, or null when there is none or it could
  * not be started. Safe to call repeatedly: one lookup per queue at a time,

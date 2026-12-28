@@ -5,12 +5,24 @@ const canUse = vi.hoisted(() => vi.fn());
 const hasRound = vi.hoisted(() => vi.fn());
 vi.mock("../../utils/permissions", () => ({ canUse }));
 vi.mock("../../services/partyVote", () => ({ hasRound }));
-vi.mock("../../services/autoplay", () => ({ isAutoplayTrack: (t: any) => Boolean(t?.metadata?.autoplay) }));
 
+import { markChosen, playPrevious } from "../../services/autoplay";
 import { playOverAutoplay } from "../../utils/playOverAutoplay";
 
 const member = { id: "u1" } as never;
-const pick = (id: string) => ({ id, metadata: { autoplay: true } });
+const pick = (id: string): any => ({
+  id,
+  metadata: { autoplay: true },
+  setMetadata(metadata: unknown) {
+    this.metadata = metadata;
+  }
+});
+/** An autoplay song somebody picked since: a vote's winner, a jump to it. */
+const chosen = (id: string) => {
+  const track = pick(id);
+  markChosen(track);
+  return track;
+};
 const asked = (id: string) => ({ id, metadata: {} });
 
 /** An autoplay song playing, with `waiting` behind it. */
@@ -64,6 +76,7 @@ describe("a song asked for while autoplay plays", () => {
 
   it.each([
     ["someone's song is playing", { currentTrack: asked("theirs") }],
+    ["the song the room voted for is playing", { currentTrack: chosen("winner") }],
     ["a radio plays", { metadata: { autoplay: true, radio: { kind: "ai" } } }],
     ["a guess-the-song game runs", { metadata: { guessGame: true } }],
     ["the bot plays along with someone", { metadata: { follow: { userId: "u2" } } }],
@@ -87,6 +100,26 @@ describe("a song asked for while autoplay plays", () => {
 
     expect(await ask(song)).toBe(false);
     expect(waiting).toHaveLength(3);
+    expect(queue.node.skip).not.toHaveBeenCalled();
+  });
+
+  it("waits behind the song the room voted to hear next", async () => {
+    const song = asked("song");
+    const { queue, waiting, ask } = session([chosen("winner"), song]);
+
+    expect(await ask(song)).toBe(false);
+    expect(waiting).toHaveLength(2);
+    expect(queue.node.skip).not.toHaveBeenCalled();
+  });
+
+  it("leaves alone an autoplay song somebody went back to", async () => {
+    const song = asked("song");
+    const { queue, ask } = session([song]);
+    const before = pick("before");
+    queue.history = { previousTrack: before, previous: async () => void (queue.currentTrack = before) };
+    await playPrevious(queue);
+
+    expect(await ask(song)).toBe(false);
     expect(queue.node.skip).not.toHaveBeenCalled();
   });
 

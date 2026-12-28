@@ -26,7 +26,7 @@ import {
     queueFullNote
 } from "../utils/playFlow";
 import { cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
-import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
+import { ensureAutoplayNext, isAutoplayTrack, markChosen, playPrevious } from "./autoplay";
 import { collectionFullNote, COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
 import { RadioRequest, startRadio } from "./radio";
 import { DiscordPlayerService, isGuessGameQueue, PlayError, QueueMetadata } from "./discordPlayer";
@@ -38,6 +38,7 @@ import { searchYouTube } from "./youtubeSearch";
 import { TelemetryService } from "./telemetry";
 import { commandEvent } from "./telemetry/events";
 import { cutOffSong } from "../utils/cutOff";
+import { playOverAutoplay } from "../utils/playOverAutoplay";
 
 /** Outcome of a bus command, already in the requester's (or server's) language. */
 export interface BusOutcome {
@@ -516,7 +517,7 @@ export class DashboardSyncService {
 
       case "previous":
         if (queue.history.isEmpty()) return fail(i18n.__("fleet.bus.noPrevious"));
-        await queue.history.previous();
+        await playPrevious(queue);
         return ok(i18n.__("fleet.bus.previous"), queue);
 
       case "stop":
@@ -601,6 +602,7 @@ export class DashboardSyncService {
       case "skipto": {
         if (!inRange(params.position)) return badPosition();
         const track = queue.tracks.at(params.position)!;
+        markChosen(track);
         queue.node.skipTo(params.position);
         return ok(i18n.__mf("fleet.bus.skippedTo", { title: truncate(track.title, 100) }), queue);
       }
@@ -795,6 +797,7 @@ export class DashboardSyncService {
       const result = await play(query);
 
       if (replacing && result.position === 1) cutOffSong(result.queue);
+      if (params.overAutoplay && (await playOverAutoplay(member, result))) result.position = 0;
       if (params.radio && typeof params.radio === "object") {
         // /radio station or AI DJ handed over by the primary: start the same session here.
         startRadio(result.queue, params.radio as unknown as RadioRequest, result.track, member.user);

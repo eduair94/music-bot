@@ -20,7 +20,7 @@ import { voteDenial } from "../utils/permissions";
 import { findSongFor, playErrorMessage, PlayRejection, playRejectionMessage } from "../utils/playFlow";
 import { listenersIn } from "../utils/queue";
 import { serverRuleMessage } from "../utils/serverRules";
-import { ensureAutoplayNext, findRelatedTracks } from "./autoplay";
+import { ensureAutoplayNext, findRelatedTracks, markChosen } from "./autoplay";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, isResumedStart } from "./discordPlayer";
 import { scheduleDelete } from "./expiringPosts";
 import { withTimeout } from "./growth/logic";
@@ -458,9 +458,12 @@ async function finish(round: Round, how: "closed" | "songChanged" | "queueEnded"
   if (winner !== null) {
     const track = round.candidates[winner].track;
     if (playingNow(track)) {
+      markChosen(queue.currentTrack);
       outcome = { kind: "now", winner };
     } else {
       const at = queuedAt(track);
+      // The song in the queue may be another Track object of the same song.
+      if (at >= 0) markChosen(queue.tracks.toArray()[at]);
       if (at > 0) queue.moveTrack(at, 0);
       else if (at < 0) {
         // A related song has no requester to name: the panel says the room picked it.
