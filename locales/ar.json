@@ -129,6 +129,7 @@
     "searchSuggestion": "بحث: {query}",
     "botNotInChannel": "أنا أشغّل بالفعل في {channel}. انضم إليها لإضافة أغاني.",
     "cantJoinMissing": "ما أقدر أدخل إلى {channel}: تنقصني هناك هذه الصلاحيات: {permissions}.",
+    "channelFull": "القناة {channel} ممتلئة ولا أستطيع الدخول. ارفع حد المستخدمين فيها، أو امنحني إذن نقل الأعضاء هناك.",
     "cantJoinMove": "انضم إلى إحدى هذه القنوات: {channels}، وبتبدأ الموسيقى من نفسها.",
     "cantJoinAllow": "عشان أقدر أدخل: إعدادات هذه القناة ← الصلاحيات ← أضف {bot} واسمح بـ {permissions}. تبدأ الموسيقى أول ما تحفظ.",
     "cantJoinWait": "بانتظر {minutes} دقائق.",

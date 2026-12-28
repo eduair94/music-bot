@@ -129,6 +129,7 @@
     "searchSuggestion": "Zoeken: {query}",
     "botNotInChannel": "Ik speel al in {channel}. Join daar om nummers toe te voegen.",
     "cantJoinMissing": "Ik kan {channel} niet joinen: ik mis daar de rechten {permissions}.",
+    "channelFull": "{channel} is vol en ik kan er niet in. Verhoog de gebruikerslimiet of geef me daar de machtiging Leden verplaatsen.",
     "cantJoinMove": "Join {channels} en de muziek start vanzelf.",
     "cantJoinAllow": "Zo laat je me binnen: instellingen van dit kanaal → Machtigingen → voeg {bot} toe en sta {permissions} toe. De muziek start zodra je opslaat.",
     "cantJoinWait": "Ik wacht {minutes} minuten.",

@@ -1,5 +1,6 @@
 import path from "node:path";
 import { QueryType } from "discord-player";
+import { PermissionFlagsBits } from "discord.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 // The player opens a path on the bot's own disk for speech it generated
@@ -72,15 +73,16 @@ describe("where the player looks for a request", () => {
 describe("/say", () => {
   afterEach(() => vi.restoreAllMocks());
 
-  it("tells the player its speech is a file the bot made", async () => {
+  async function speak(userLimit: number) {
     const player = DiscordPlayerService.getInstance();
     vi.spyOn(player, "isInitialized").mockReturnValue(true);
     const play = vi.spyOn(player, "play").mockResolvedValue({} as never);
+    const permissions = { has: (flag: bigint) => flag !== PermissionFlagsBits.MoveMembers };
     const interaction = {
       options: { getString: (name: string) => (name === "text" ? "hola" : null) },
-      member: { voice: { channel: { id: "vc1" } } },
+      member: { voice: { channel: { id: "vc1", userLimit, members: new Map([["u1", {}]]), permissionsFor: () => permissions } } },
       user: { id: "u1" },
-      guild: { id: "g1" },
+      guild: { id: "g1", members: { me: { id: "bot" } } },
       channel: {},
       reply: vi.fn(async () => undefined),
       deferReply: vi.fn(async () => undefined),
@@ -88,8 +90,19 @@ describe("/say", () => {
     };
 
     await say.execute(interaction as never);
+    return { play, interaction };
+  }
 
+  it("tells the player its speech is a file the bot made", async () => {
+    const { play } = await speak(0);
     expect(play.mock.calls[0][1]).toBe("/tmp/bypass-tts/speech.mp3");
     expect(play.mock.calls[0][5]).toMatchObject({ localFile: true });
+  });
+
+  it("makes no speech for a full channel, and says so", async () => {
+    const { play, interaction } = await speak(1);
+    expect(play).not.toHaveBeenCalled();
+    expect(interaction.deferReply).not.toHaveBeenCalled();
+    expect(interaction.reply).toHaveBeenCalledWith(expect.objectContaining({ content: expect.stringContaining("<#vc1> is full"), ephemeral: true }));
   });
 });

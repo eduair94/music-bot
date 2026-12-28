@@ -161,7 +161,8 @@ describe("watching the server's voice channels", () => {
     ["the channel's permissions", Events.ChannelUpdate, [{}, { guild, isDMBased: () => false }]],
     ["a hidden channel showing up", Events.ChannelCreate, [{ guild }]],
     ["a role's permissions", Events.GuildRoleUpdate, [{}, { guild }]],
-    ["a role given to the bot", Events.GuildMemberUpdate, [{}, { id: "bot", guild }]]
+    ["a role given to the bot", Events.GuildMemberUpdate, [{}, { id: "bot", guild }]],
+    ["who is in a full channel (somebody leaves)", Events.VoiceStateUpdate, [{ channelId: "vc1", id: "bea", guild }, { channelId: null, id: "bea", guild }]]
   ])("looks again after a change to %s", async (_what, event, args) => {
     let open = false;
     const wait = watch(waitForVoiceJoin("g1", "ana", THREE_MINUTES, () => open));

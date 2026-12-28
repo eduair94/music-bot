@@ -129,6 +129,7 @@
     "searchSuggestion": "جستجو: {query}",
     "botNotInChannel": "من الان در {channel} در حال پخشم. برای اضافه کردن آهنگ به آن بپیوند.",
     "cantJoinMissing": "نمی‌توانم به {channel} وارد شوم: آنجا این مجوزها را ندارم: {permissions}.",
+    "channelFull": "کانال {channel} پر است و نمی‌توانم وارد شوم. محدودیت تعداد کاربرانش را بالا ببر، یا مجوز Move Members را در آن به من بده.",
     "cantJoinMove": "وارد یکی از این کانال‌ها شو: {channels}، و موسیقی خودش شروع می‌شه.",
     "cantJoinAllow": "برای اینکه بتونم وارد شم: تنظیمات همین کانال ← Permissions ← {bot} را اضافه کن و {permissions} را مجاز کن. به محض اینکه ذخیره کنی، موسیقی شروع می‌شه.",
     "cantJoinWait": "{minutes} دقیقه منتظر می‌مونم.",

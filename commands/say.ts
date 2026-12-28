@@ -2,9 +2,11 @@ import { ChatInputCommandInteraction, GuildMember, PermissionsBitField, SlashCom
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { servedByOtherInstance } from "../services/fleet/dispatcher";
 import { GuildSettingsService } from "../services/guildSettings";
+import { noteRefusal } from "../services/telemetry/events";
 import { TTS_LANGUAGES, TTS_SPEAKERS, TTSLanguage, ttsService, TTSSpeaker } from "../services/tts";
 import { i18n } from "../utils/i18n";
 import { listenersElsewhere } from "../utils/playFlow";
+import { cantJoinHint, cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
 
 /**
  * /say command - Text-to-Speech using Replicate's Qwen3-TTS
@@ -90,6 +92,13 @@ export default {
     // Another Bypass instance plays in this channel: don't join on top of it.
     const servedBy = await servedByOtherInstance(interaction);
     if (servedBy) return interaction.reply({ content: servedBy, ephemeral: true }).catch(console.error);
+
+    // Before any speech is generated (and paid for).
+    const missing = voiceBarriers(voiceChannel, interaction.guild?.members.me);
+    if (missing.length) {
+      noteRefusal(interaction, "cantJoin", missing.join(","));
+      return interaction.reply({ content: cantJoinMessage(`<#${voiceChannel.id}>`, missing) + cantJoinHint(missing), ephemeral: true }).catch(console.error);
+    }
 
     await interaction.deferReply();
     const textChannel = interaction.channel as TextChannel;

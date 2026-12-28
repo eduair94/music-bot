@@ -129,6 +129,7 @@
     "searchSuggestion": "検索: {query}",
     "botNotInChannel": "すでに {channel} で再生中です。曲を追加するには参加してね。",
     "cantJoinMissing": "{channel} に参加できません：そこで {permissions} の権限が足りません。",
+    "channelFull": "{channel}は満員のため参加できません。ユーザー人数制限を増やすか、そのチャンネルで「メンバーを移動」の権限を付与してください。",
     "cantJoinMove": "{channels} のいずれかに参加すると、音楽が自動的に始まります。",
     "cantJoinAllow": "私が参加できるようにするには：このボイスチャンネルの設定 → 権限 → {bot} を追加して {permissions} を許可してください。保存するとすぐに音楽が始まります。",
     "cantJoinWait": "{minutes}分間お待ちします。",

@@ -15,18 +15,18 @@ vi.mock("../../services/discordPlayer", async (original) => ({
   DiscordPlayerService: { getInstance: () => ({ getQueue: () => null }) }
 }));
 
-import { ChannelType } from "discord.js";
+import { ChannelType, PermissionFlagsBits } from "discord.js";
 import stay247 from "../../commands/247";
 import { DashboardSyncService } from "../../services/dashboardSync";
 
-const voice = { id: "v1", type: ChannelType.GuildVoice, members: new Map(), isThread: () => false, isVoiceBased: () => true };
+const voice = { id: "v1", type: ChannelType.GuildVoice, userLimit: 0, members: new Map(), permissionsFor: () => ({ has: () => true }), isThread: () => false, isVoiceBased: () => true };
 
-function use(channel: object) {
+function use(channel: object, voiceChannel: object = voice) {
   const interaction: any = {
     guildId: "g1",
     guild: { id: "g1", members: { me: { voice: { channel: null } } } },
     user: { id: "u1" },
-    member: { id: "u1", voice: { channel: voice, channelId: "v1" } },
+    member: { id: "u1", voice: { channel: voiceChannel, channelId: "v1" } },
     options: { getBoolean: () => true },
     channel,
     inCachedGuild: () => true,
@@ -59,6 +59,25 @@ describe("where the player of /247 goes", () => {
   it("offers the stations, as the bot sits there in silence", async () => {
     const interaction = await use(voice);
     expect(interaction.editReply.mock.calls[0][0].components).toHaveLength(1);
+  });
+});
+
+describe("24/7 in a channel the bot can't get into", () => {
+  // Joining never fails: the member read "24/7 is on in #music" with the bot outside.
+  const full = { ...voice, name: "music", userLimit: 1, members: new Map([["u1", {}]]), permissionsFor: () => ({ has: (flag: bigint) => flag !== PermissionFlagsBits.MoveMembers }) };
+
+  it("is refused with the reason, and not saved", async () => {
+    const interaction = await use(voice, full);
+    expect(interaction.reply.mock.calls[0][0].content).toContain("<#v1> is full");
+    expect(m.enable).not.toHaveBeenCalled();
+  });
+
+  it("is refused from the website too", async () => {
+    const guild = { id: "g1", members: { me: { id: "bot" }, fetch: async () => ({ id: "123456789012345678" }) }, channels: { cache: { get: () => full } } };
+    const outcome = await (DashboardSyncService.getInstance() as any).busStay247({ userId: "123456789012345678", params: { enabled: true, voiceChannelId: "v1" } }, guild);
+    expect(outcome.ok).toBe(false);
+    expect(outcome.message).toContain("is full");
+    expect(m.enable).not.toHaveBeenCalled();
   });
 });
 

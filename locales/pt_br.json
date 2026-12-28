@@ -129,6 +129,7 @@
     "searchSuggestion": "Pesquisar: {query}",
     "botNotInChannel": "Já estou tocando em {channel}. Entre lá pra adicionar músicas.",
     "cantJoinMissing": "Não consigo entrar em {channel}: está faltando {permissions} para mim lá.",
+    "channelFull": "{channel} está cheio e não consigo entrar. Aumente o limite de usuários ou me dê ali a permissão Mover membros.",
     "cantJoinMove": "Entre em um destes canais: {channels}, e a música começa sozinha.",
     "cantJoinAllow": "Para me deixar entrar: configurações deste canal de voz → Permissões → adicione {bot} e permita {permissions}. A música começa assim que você salvar.",
     "cantJoinWait": "Vou esperar {minutes} minutos.",

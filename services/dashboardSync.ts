@@ -16,17 +16,16 @@ import { localeForGuild } from "../utils/guildLocale";
 import { i18n, runWithLocale, toBotLocale } from "../utils/i18n";
 import { hasPresenceIntent, INSTANCE, INSTANCE_NAME, isPrimary, stay247Of } from "../utils/instance";
 import {
-    cantJoinMessage,
     ChannelLabel,
     enqueue,
     EnqueueResult,
-    missingVoicePermissions,
     playErrorMessage,
     playGate,
     PlayRejection,
     playRejectionMessage,
     queueFullNote
 } from "../utils/playFlow";
+import { cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
 import { ensureAutoplayNext, isAutoplayTrack } from "./autoplay";
 import { collectionFullNote, COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
 import { RadioRequest, startRadio } from "./radio";
@@ -669,8 +668,7 @@ export class DashboardSyncService {
     const target = await this.dashboardVoiceChannel(guild, member, command.params?.voiceChannelId, !command.params?.voiceChannelId);
     if (typeof target === "string") return fail(target);
 
-    const me = guild.members.me;
-    const missing = missingVoicePermissions(me ? target.permissionsFor(me) : null);
+    const missing = voiceBarriers(target, guild.members.me);
     if (missing.length) return fail(cantJoinMessage(channelName(target.id, target.name), missing));
 
     const playerService = this.playerService!;
@@ -711,6 +709,8 @@ export class DashboardSyncService {
 
     const voice = params.voiceChannelId ? guild.channels.cache.get(params.voiceChannelId) : null;
     if (!voice || !voice.isVoiceBased()) return { ok: false, message: i18n.__("dashboardPlay.channelGone") };
+    const missing = voiceBarriers(voice, guild.members.me);
+    if (missing.length) return { ok: false, message: cantJoinMessage(channelName(voice.id, voice.name), missing) };
     const textRaw = params.textChannelId ? guild.channels.cache.get(params.textChannelId) : null;
     const text = textRaw?.isTextBased() ? (textRaw as TextChannel) : null;
     await service.enable(guild, voice, text, member.id);

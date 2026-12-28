@@ -1,5 +1,5 @@
 import { QueueRepeatMode } from "discord-player";
-import { ChannelType, MessageFlags } from "discord.js";
+import { ChannelType, MessageFlags, PermissionFlagsBits } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // /play, /play_file and /play_spotify go through one pipeline
@@ -271,7 +271,7 @@ describe("/play", () => {
     /** A voice channel of the server; `bot` / `members` = whether they may enter it, `people` = how many are in it. */
     const channelIn = (guild: any, id: string, rawPosition: number, { bot = true, members = true, userLimit = 0, people = 0 } = {}) => {
       const channel: any = {
-        id, name: id, guild, bitrate: 64_000, rawPosition, type: ChannelType.GuildVoice, userLimit, members: { size: people }, bot,
+        id, name: id, guild, bitrate: 64_000, rawPosition, type: ChannelType.GuildVoice, userLimit, members: { size: people, has: () => false }, bot,
         permissionsFor: (who: any) => ({ has: (flags: any) => (who.id === "bot" ? channel.bot : members) || !flagsOf(flags).includes(VIEW) })
       };
       guild.channels.cache.set(id, channel);
@@ -309,6 +309,60 @@ describe("/play", () => {
       expect(play).not.toHaveBeenCalled();
       await vi.advanceTimersByTimeAsync(JOIN_WAIT_MS);
       await running;
+    });
+
+    // 12-27: a 612-member server's /play hung 122 s with no music: Discord never answers a bot that joins a full channel.
+    describe("or that is full", () => {
+      function inFullChannel(moveMembers = false) {
+        const { interaction, guild, member } = inPrivateChannel();
+        const full = (member.voice.channel = channelIn(guild, "duo", 0, { userLimit: 2, people: 2 }));
+        full.permissionsFor = () => ({ has: (flags: any) => moveMembers || !flagsOf(flags).includes(PermissionFlagsBits.MoveMembers) });
+        return { interaction, guild, full };
+      }
+
+      it("says so at once, with a channel that has room, and plays when somebody leaves", async () => {
+        const { interaction, guild, full } = inFullChannel();
+        channelIn(guild, "music", 1);
+        const running = playCommand.execute(interaction);
+        await vi.advanceTimersByTimeAsync(0);
+
+        const { content } = interaction.reply.mock.calls[0][0];
+        expect(content).toContain("<#duo> is full and I can't get in.");
+        expect(content).toContain("Join <#music> and the music starts by itself.");
+        expect(content).not.toContain("Permissions →");
+        expect(play).not.toHaveBeenCalled();
+
+        await vi.advanceTimersByTimeAsync(8_000);
+        full.members.size = 1;
+        voiceAccessChanged("g1");
+        await running;
+        expect(play).toHaveBeenCalledTimes(1);
+        expect(play.mock.calls[0][0]).toBe(full);
+      });
+
+      it("gives up after the wait, and notes why", async () => {
+        const { interaction } = inFullChannel();
+        const running = playCommand.execute(interaction);
+        await vi.advanceTimersByTimeAsync(JOIN_WAIT_MS);
+        await running;
+
+        expect(play).not.toHaveBeenCalled();
+        expect(replyOf(interaction).content).toContain("is full");
+        expect(replyOf(interaction).content).not.toContain("💡");
+        expect(takeRefusal(interaction)).toBe("cantJoin");
+        expect(takeRefusalQuery(interaction)).toBe("Full");
+      });
+
+      it("is no obstacle with Move Members, or when the bot is one of the people in it", async () => {
+        const allowed = inFullChannel(true);
+        await playCommand.execute(allowed.interaction);
+        expect(play).toHaveBeenCalledTimes(1);
+
+        const inside = inFullChannel();
+        inside.full.members.has = (id: string) => id === "bot";
+        await playCommand.execute(inside.interaction);
+        expect(play).toHaveBeenCalledTimes(2);
+      });
     });
 
     it("plays by itself once the member moves to a channel it can enter", async () => {

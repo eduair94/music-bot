@@ -2,7 +2,9 @@ import { ChatInputCommandInteraction, GuildMember, SlashCommandBuilder, TextChan
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { servedByOtherInstance } from "../services/fleet/dispatcher";
 import { joinedReply } from "../services/stationMenu";
+import { noteRefusal } from "../services/telemetry/events";
 import { i18n } from "../utils/i18n";
+import { cantJoinHint, cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
 
 export default {
   data: new SlashCommandBuilder()
@@ -41,6 +43,12 @@ export default {
         }).catch(console.error);
       }
       
+      const missing = voiceBarriers(voiceChannel, interaction.guild!.members.me);
+      if (missing.length) {
+        noteRefusal(interaction, "cantJoin", missing.join(","));
+        return interaction.editReply({ content: cantJoinMessage(`<#${voiceChannel.id}>`, missing) + cantJoinHint(missing) }).catch(console.error);
+      }
+
       // Connect to the voice channel using the player
       // Server settings decide volume, leave timers and 24/7.
       const queue = await playerService.createQueue(interaction.guild!, interaction.channel as TextChannel);

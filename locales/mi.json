@@ -129,6 +129,7 @@
     "searchSuggestion": "Rapu: {query}",
     "botNotInChannel": "Kei te tākaro kē au i {channel}. Hono atu ki reira kia tāpiri waiata.",
     "cantJoinMissing": "Kāore e taea e au te uru ki {channel}: kei te ngaro i a au ēnei mana ki reira: {permissions}.",
+    "channelFull": "Kua kī a {channel}, ā, kāore au e taea te kuhu. Whakapikihia te tepe kaiwhakamahi, tukuna mai rānei te whakaaetanga Move Members ki reira.",
     "cantJoinMove": "Uru ki tētahi o ēnei hongere: {channels}, ā, ka tīmata noa te puoro.",
     "cantJoinAllow": "Kia uru ai au: ngā tautuhinga o tēnei hongere → Whakaaetanga → tāpiria a {bot}, ka whakaae ki {permissions}. Ka tīmata te puoro ina tiaki koe.",
     "cantJoinWait": "Ka tatari au mō ngā meneti {minutes}.",

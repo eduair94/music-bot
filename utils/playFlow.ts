@@ -29,6 +29,7 @@ import { noteRefusal, noteWait } from "../services/telemetry/events";
 import { replaceVoiceWait, waitForVoiceJoin } from "../services/voiceJoin";
 import { MAX_QUEUE_SIZE_SETTING, queueCapFor } from "../shared/queueLimits";
 import { isPriorityTrack, QueuePlacement } from "./queueOrder";
+import { cantJoinHint, cantJoinMessage, CHANNEL_FULL, permissionNames, voiceBarriers } from "./voiceAccess";
 
 const V2 = MessageFlags.IsComponentsV2;
 
@@ -93,7 +94,7 @@ export type PlayRejectCode =
   | "initializing"
   /** The bot is playing for listeners in another channel. detail: channelId, channelName */
   | "botBusy"
-  /** The bot lacks View/Connect/Speak in the target channel. detail: channelId, channelName, missing (see missingVoicePermissions) */
+  /** The bot lacks View/Connect/Speak in the target channel, or it is full. detail: channelId, channelName, missing (see voiceBarriers) */
   | "cantJoin"
   /** The server restricts music to other voice channels. */
   | "channelNotAllowed"
@@ -237,44 +238,6 @@ export function queueFullNote(result: Pick<PlayResult, "overflow" | "added">, ma
 export function noResultsHint(query: string): string {
   const key = isHttpUrl(query.trim()) ? "play.noResultsLinkHint" : "play.noResultsWordsHint";
   return `-# 💡 ${i18n.__(key)}`;
-}
-
-/** What the bot needs in a voice channel to play there, by the names Discord's channel settings use. */
-const VOICE_PERMISSIONS = [
-  ["View Channel", PermissionFlagsBits.ViewChannel],
-  ["Connect", PermissionFlagsBits.Connect],
-  ["Speak", PermissionFlagsBits.Speak]
-] as const;
-
-/** The voice permissions `perms` lacks (all of them when the bot's permissions there are unknown). */
-export function missingVoicePermissions(perms: { has(flag: bigint): boolean } | null | undefined): string[] {
-  return VOICE_PERMISSIONS.filter(([, flag]) => !perms?.has(flag)).map(([name]) => name);
-}
-
-/** The names of `VOICE_PERMISSIONS` as Discord's channel settings show them in each language. */
-const VOICE_PERMISSION_KEYS: Record<string, string> = {
-  "View Channel": "play.voicePermission.view",
-  Connect: "play.voicePermission.connect",
-  Speak: "play.voicePermission.speak"
-};
-
-/** Missing voice permissions (`missingVoicePermissions`) as people read them: "View Channel, Connect". */
-function permissionNames(missing: readonly string[]): string {
-  return missing.map((name) => i18n.__(VOICE_PERMISSION_KEYS[name])).join(", ");
-}
-
-/** "I can't get into <channel>", naming the permissions it lacks (`missingVoicePermissions`). */
-export function cantJoinMessage(channel: string, missing: readonly string[]): string {
-  return `🔒 ${i18n.__mf("play.cantJoinMissing", { channel, permissions: permissionNames(missing) })}`;
-}
-
-/**
- * How a server fixes a `cantJoin`, as a Discord subtext line: most servers
- * that met it (12-13, 12-14) were new and got their first song only after
- * finding the fix themselves. For answers in Discord only.
- */
-export function cantJoinHint(): string {
-  return `-# 💡 ${i18n.__("play.cantJoinHint")}`;
 }
 
 /** Localized message for a refusal from `enqueue` or `playGate`. */
@@ -434,7 +397,7 @@ async function openChannelsFor(guild: Guild, member: GuildMember, except: string
     .filter((channel): channel is VoiceChannel => channel.type === ChannelType.GuildVoice)
     .filter((channel) => {
       if (channel.id === except || channel.id === guild.afkChannelId) return false;
-      if (missingVoicePermissions(me ? channel.permissionsFor(me) : null).length) return false;
+      if (voiceBarriers(channel, me).length) return false;
       if (!channel.permissionsFor(member)?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect])) return false;
       return !channel.userLimit || channel.members.size < channel.userLimit;
     })
@@ -452,21 +415,19 @@ async function openChannelsFor(guild: Guild, member: GuildMember, except: string
 /** The private notice of `awaitOpenChannel`: what is missing, and the ways on that need no second command. */
 async function closedChannelNotice(guild: Guild, member: GuildMember, closed: PlayRejection, waitMs: number): Promise<string> {
   const open = await openChannelsFor(guild, member, closed.detail.channelId).catch(() => []);
+  const missing = closed.detail.missing.split(",");
   const lines = [playRejectionMessage(closed, "")];
   if (open.length) lines.push(`▶️ ${i18n.__mf("play.cantJoinMove", { channels: open.map((c) => `<#${c.id}>`).join(" · ") })}`);
-  lines.push(
-    `🔧 ${i18n.__mf("play.cantJoinAllow", {
-      bot: `<@${guild.members.me?.id}>`,
-      permissions: permissionNames(closed.detail.missing.split(","))
-    })}`,
-    `-# ⏳ ${i18n.__mf("play.cantJoinWait", { minutes: Math.floor(waitMs / 60_000) })}`
-  );
+  if (!missing.includes(CHANNEL_FULL)) {
+    lines.push(`🔧 ${i18n.__mf("play.cantJoinAllow", { bot: `<@${guild.members.me?.id}>`, permissions: permissionNames(missing) })}`);
+  }
+  lines.push(`-# ⏳ ${i18n.__mf("play.cantJoinWait", { minutes: Math.floor(waitMs / 60_000) })}`);
   return lines.join("\n");
 }
 
 /**
  * Gives a member whose voice channel the bot may not enter (a private one,
- * nearly always: the bot lacks View Channel) the time to move to another or
+ * nearly always: the bot lacks View Channel; or a full one) the time to move to another or
  * to let the bot in: the request goes on by itself once either happens.
  * Before, it was a refusal and the command had to be typed again; of 6
  * servers that met it with /play in a week (2026-12-19..26), 2 had played
@@ -488,7 +449,7 @@ async function awaitOpenChannel(interaction: RepliableInteraction<"cached">, que
   // Discord moves an idle member to the AFK channel by itself: nobody listens there.
   const canEnter = () => {
     const channel = member.voice?.channel;
-    return Boolean(channel) && channel!.id !== guild.afkChannelId && !missingVoicePermissions(me ? channel!.permissionsFor(me) : null).length;
+    return Boolean(channel) && channel!.id !== guild.afkChannelId && !voiceBarriers(channel!, me).length;
   };
   const askedAt = Date.now();
   // The wait for the member to join voice, if there was one, took part of the time Discord gives.
@@ -502,7 +463,7 @@ async function awaitOpenChannel(interaction: RepliableInteraction<"cached">, que
   if (outcome === "joined" || (outcome === "timedOut" && canEnter())) return "opened";
 
   noteRefusal(interaction, outcome === "replaced" ? "askedAgain" : "cantJoin", closed.detail.missing);
-  await answer(interaction, { content: `${playRejectionMessage(closed, "")}\n${cantJoinHint()}` }, true);
+  await answer(interaction, { content: playRejectionMessage(closed, "") + cantJoinHint(closed.detail.missing.split(",")) }, true);
   return "refused";
 }
 
@@ -713,8 +674,7 @@ async function assertCanStart({ guild, member, voiceChannel, query }: Pick<Enque
     if (listenersIn(botChannel) > 0) throw new PlayRejection("botBusy", { channelId: botChannel.id, channelName: botChannel.name });
   }
 
-  const me = guild.members.me;
-  const missing = missingVoicePermissions(me ? voiceChannel.permissionsFor(me) : null);
+  const missing = voiceBarriers(voiceChannel, guild.members.me);
   if (missing.length) {
     throw new PlayRejection("cantJoin", { channelId: voiceChannel.id, channelName: voiceChannel.name, missing: missing.join(",") });
   }
@@ -836,7 +796,7 @@ export async function enqueueFor(
     // Instant refusals are always private and come before the reply is deferred.
     if (!accepted) {
       if (error instanceof PlayRejection) {
-        const fix = code === "cantJoin" ? `\n${cantJoinHint()}` : "";
+        const fix = code === "cantJoin" ? cantJoinHint(error.detail.missing.split(",")) : "";
         await answer(interaction, { content: playRejectionMessage(error, named) + fix }, true);
         return null;
       }

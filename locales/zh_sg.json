@@ -129,6 +129,7 @@
     "searchSuggestion": "搜索：{query}",
     "botNotInChannel": "我已经在 {channel} 播放中。加入该频道即可添加歌曲。",
     "cantJoinMissing": "我无法加入 {channel}：我在那里缺少{permissions}权限。",
+    "channelFull": "{channel} 已满，我无法进入。请提高它的用户人数限制，或在该频道给我“移动成员”权限。",
     "cantJoinMove": "加入 {channels} 中的任意一个频道，音乐就会自动开始播放。",
     "cantJoinAllow": "让我进入的方法：此语音频道的设置 → 权限 → 添加 {bot} 并允许{permissions}。保存后音乐会立即开始播放。",
     "cantJoinWait": "我会等 {minutes} 分钟。",

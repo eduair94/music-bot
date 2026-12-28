@@ -11,12 +11,14 @@ import { PlayerPanelService } from "../services/playerPanel";
 import { joinedReply } from "../services/stationMenu";
 import { Stay247Service } from "../services/stay247";
 import { DiscordPlayerService } from "../services/discordPlayer";
+import { noteRefusal } from "../services/telemetry/events";
 import { i18n } from "../utils/i18n";
 import { hasPremiumFeature, requirePremiumFeature } from "../utils/premiumCheck";
 import { stay247Trial } from "../services/growth/stay247Trial";
 import { handStay247, servingInstance } from "../services/fleet/dispatcher";
 import { stay247Of } from "../utils/instance";
 import { listenersElsewhere } from "../utils/playFlow";
+import { cantJoinHint, cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
 
 /**
  * /247 — keep the bot in its voice channel (also through restarts).
@@ -67,6 +69,13 @@ export default {
     const busyIn = listenersElsewhere(interaction.guild, voice.id);
     if (busyIn) {
       return interaction.reply({ content: `🎧 ${i18n.__mf("play.botNotInChannel", { channel: `<#${busyIn.id}>` })}`, flags: MessageFlags.Ephemeral });
+    }
+
+    // Said now: joining does not fail, so 24/7 was saved for a channel the bot never got into.
+    const missing = voiceBarriers(voice, interaction.guild.members.me);
+    if (missing.length) {
+      noteRefusal(interaction, "cantJoin", missing.join(","));
+      return interaction.reply({ content: cantJoinMessage(`<#${voice.id}>`, missing) + cantJoinHint(missing), flags: MessageFlags.Ephemeral });
     }
 
     const channel = interaction.channel;

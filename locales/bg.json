@@ -129,6 +129,7 @@
     "searchSuggestion": "Търсене: {query}",
     "botNotInChannel": "Вече свиря в {channel}. Влез там, за да добавяш песни.",
     "cantJoinMissing": "Не мога да вляза в {channel}: там ми липсват {permissions}.",
+    "channelFull": "{channel} е пълен и не мога да вляза. Увеличи лимита на потребителите или ми дай там разрешението Преместване на членове.",
     "cantJoinMove": "Влез в някой от тези канали: {channels}, и музиката ще тръгне сама.",
     "cantJoinAllow": "За да ме пуснеш: настройките на този гласов канал → Permissions → добави {bot} и разреши {permissions}. Музиката тръгва веднага щом запазиш.",
     "cantJoinWait": "Ще чакам {minutes} минути.",

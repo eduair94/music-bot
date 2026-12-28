@@ -129,6 +129,7 @@
     "searchSuggestion": "Hledat: {query}",
     "botNotInChannel": "Už hraju v {channel}. Připoj se tam, abys mohl přidávat skladby.",
     "cantJoinMissing": "Nemůžu se připojit do {channel}: chybí mi tam oprávnění {permissions}.",
+    "channelFull": "Kanál {channel} je plný a nemůžu se připojit. Zvyš jeho limit uživatelů, nebo mi tam dej oprávnění Přesouvat členy.",
     "cantJoinMove": "Připoj se do některého z kanálů {channels} a hudba se spustí sama.",
     "cantJoinAllow": "Jak mě pustit dovnitř: nastavení tohoto kanálu → Oprávnění → přidej {bot} a povol {permissions}. Hudba se spustí, jakmile změny uložíš.",
     "cantJoinWait": "Počkám {minutes} min.",

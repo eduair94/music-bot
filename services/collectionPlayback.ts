@@ -11,11 +11,8 @@ import type { BusCollectionTrack } from "../shared/types";
 import { formatDuration, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
 import {
-  cantJoinHint,
-  cantJoinMessage,
   dispatchAfterWait,
   EnqueueResult,
-  missingVoicePermissions,
   playErrorMessage,
   PlayRejection,
   playRejectionMessage,
@@ -26,6 +23,7 @@ import {
 } from "../utils/playFlow";
 import { hasPremiumFeature } from "../utils/premiumCheck";
 import { markPlacement, planFollowing } from "../utils/queueOrder";
+import { cantJoinHint, cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, PlayError } from "./discordPlayer";
 import { GuildSettingsService } from "./guildSettings";
 import { musicServiceOf } from "./musicServices";
@@ -189,9 +187,8 @@ async function blockedReason(interaction: RepliableInteraction<"cached">): Promi
     }
   }
 
-  const me = guild.members.me;
-  const missing = missingVoicePermissions(me ? voiceChannel.permissionsFor(me) : null);
-  if (missing.length) return refused("cantJoin", `${cantJoinMessage(`<#${voiceChannel.id}>`, missing)}\n${cantJoinHint()}`);
+  const missing = voiceBarriers(voiceChannel, guild.members.me);
+  if (missing.length) return refused("cantJoin", cantJoinMessage(`<#${voiceChannel.id}>`, missing) + cantJoinHint(missing));
 
   const settingsService = GuildSettingsService.getInstance();
   if (!(await settingsService.isVoiceChannelAllowed(guild.id, voiceChannel.id))) {

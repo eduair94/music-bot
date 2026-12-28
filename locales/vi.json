@@ -129,6 +129,7 @@
     "searchSuggestion": "Tìm kiếm: {query}",
     "botNotInChannel": "Mình đang phát ở {channel}. Vào kênh đó để thêm bài nhé.",
     "cantJoinMissing": "Mình không thể vào {channel}: mình đang thiếu quyền {permissions} ở đó.",
+    "channelFull": "{channel} đã đầy và tôi không vào được. Hãy tăng giới hạn người dùng, hoặc cấp cho tôi quyền Di chuyển thành viên ở đó.",
     "cantJoinMove": "Bạn vào {channels} là nhạc sẽ tự phát.",
     "cantJoinAllow": "Để cho mình vào: cài đặt của kênh này → Quyền (Permissions) → thêm {bot} và cho phép {permissions}. Nhạc sẽ phát ngay khi bạn lưu.",
     "cantJoinWait": "Mình sẽ đợi {minutes} phút.",

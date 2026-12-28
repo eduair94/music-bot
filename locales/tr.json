@@ -129,6 +129,7 @@
     "searchSuggestion": "Ara: {query}",
     "botNotInChannel": "Zaten {channel} kanalında çalıyorum. Şarkı eklemek için oraya katıl.",
     "cantJoinMissing": "{channel} kanalına giremiyorum: Orada şu izinlerim eksik: {permissions}.",
+    "channelFull": "{channel} dolu ve giremiyorum. Kullanıcı sınırını yükselt ya da bana orada Üyeleri Taşı iznini ver.",
     "cantJoinMove": "Şu kanallardan birine katıl: {channels}. Müzik kendiliğinden başlar.",
     "cantJoinAllow": "Beni içeri almak için: bu kanalın ayarları → İzinler → {bot} ekle ve şu izinleri ver: {permissions}. Kaydettiğin anda müzik başlar.",
     "cantJoinWait": "{minutes} dakika bekleyeceğim.",

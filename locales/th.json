@@ -129,6 +129,7 @@
     "searchSuggestion": "ค้นหา: {query}",
     "botNotInChannel": "ฉันกำลังเล่นอยู่ใน {channel} เข้าห้องนั้นเพื่อเพิ่มเพลงนะ",
     "cantJoinMissing": "ฉันเข้า {channel} ไม่ได้: ฉันยังไม่มีสิทธิ์ {permissions} ในห้องนั้น",
+    "channelFull": "{channel} เต็มแล้วและฉันเข้าไม่ได้ เพิ่มจำนวนผู้ใช้สูงสุดของช่อง หรือให้สิทธิ์ย้ายสมาชิกแก่ฉันในช่องนั้น",
     "cantJoinMove": "เข้าห้อง {channels} แล้วเพลงจะเริ่มเล่นเอง",
     "cantJoinAllow": "วิธีให้ฉันเข้าห้อง: การตั้งค่าของช่องนี้ → สิทธิ์ (Permissions) → เพิ่ม {bot} และอนุญาต {permissions} เพลงจะเริ่มทันทีที่คุณบันทึก",
     "cantJoinWait": "ฉันจะรอ {minutes} นาที",

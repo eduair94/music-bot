@@ -1,4 +1,5 @@
-import { ChatInputCommandInteraction, GuildMember, MessageFlags, PermissionFlagsBits } from "discord.js";
+import { ChatInputCommandInteraction, GuildMember, MessageFlags } from "discord.js";
+import { voiceBarriers } from "./voiceAccess";
 
 /**
  * Discord drops a command that gets no answer within 3 seconds: the member
@@ -58,9 +59,7 @@ export function isExpiredInteraction(error: unknown): boolean {
  */
 function startsPrivately(interaction: ChatInputCommandInteraction<"cached">): boolean {
   const channel = (interaction.member as GuildMember).voice?.channel;
-  const me = interaction.guild.members.me;
-  const { ViewChannel, Connect, Speak } = PermissionFlagsBits;
-  return !channel || !me || !channel.permissionsFor(me).has([ViewChannel, Connect, Speak]);
+  return !channel || voiceBarriers(channel, interaction.guild.members.me).length > 0;
 }
 
 /** Call as soon as the command arrives. */

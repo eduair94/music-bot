@@ -129,6 +129,7 @@
     "searchSuggestion": "Cari: {query}",
     "botNotInChannel": "Aku sedang memutar di {channel}. Gabung ke sana untuk menambahkan lagu.",
     "cantJoinMissing": "Aku tidak bisa masuk ke {channel}: aku tidak punya izin {permissions} di sana.",
+    "channelFull": "{channel} penuh dan aku tidak bisa masuk. Naikkan batas penggunanya, atau beri aku izin Pindahkan Anggota di sana.",
     "cantJoinMove": "Gabung ke {channels} dan musiknya akan mulai sendiri.",
     "cantJoinAllow": "Supaya aku bisa masuk: pengaturan channel ini → Permissions → tambahkan {bot} dan izinkan {permissions}. Musiknya mulai begitu kamu menyimpan.",
     "cantJoinWait": "Aku akan menunggu {minutes} menit.",

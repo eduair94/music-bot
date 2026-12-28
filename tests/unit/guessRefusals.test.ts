@@ -16,6 +16,7 @@ vi.mock("../../services/previewSource", async (original) => ({
   loadPreviewPool: vi.fn(async () => [])
 }));
 
+import { PermissionFlagsBits } from "discord.js";
 import { DiscordPlayerService } from "../../services/discordPlayer";
 import { servedByOtherInstance } from "../../services/fleet/dispatcher";
 import { startGame } from "../../services/guessGame";
@@ -34,7 +35,7 @@ function start(guildId: string, botIn: string | null = null): any {
   return {
     guild: { id: guildId, members: { me } },
     user: { id: "u1" },
-    member: { id: "u1", voice: { channelId: "voice-1", channel: { id: "voice-1", joinable: true, permissionsFor: () => allowed } } },
+    member: { id: "u1", voice: { channelId: "voice-1", channel: { id: "voice-1", joinable: true, userLimit: 0, members: new Map(), permissionsFor: () => allowed } } },
     channel: { isThread: () => false, permissionsFor: () => allowed },
     reply: vi.fn(async () => undefined),
     deferReply: vi.fn(async () => undefined),
@@ -64,6 +65,16 @@ describe("startGame refusals", () => {
     await startGame(interaction, 5, "top", "command");
     expect(interaction.reply).toHaveBeenCalledTimes(1);
     expect(takeRefusal(interaction)).toBe("notInVoice");
+  });
+
+  it("says the channel is full instead of setting a game up that nobody will hear", async () => {
+    vi.spyOn(DiscordPlayerService.getInstance(), "getPlayer").mockReturnValue({} as any);
+    vi.spyOn(DiscordPlayerService.getInstance(), "getQueue").mockReturnValue(null);
+    const interaction = start("g1");
+    Object.assign(interaction.member.voice.channel, { userLimit: 1, members: new Map([["u1", {}]]), permissionsFor: () => ({ has: (flag: unknown) => flag !== PermissionFlagsBits.MoveMembers }) });
+    await startGame(interaction, 5, "top", "command");
+    expect(takeRefusal(interaction)).toBe("cantJoin");
+    expect(interaction.reply.mock.calls[0][0].content).toContain("<#voice-1> is full");
   });
 
   // Seen in prod: /guess start while a song played, then /stop, then /guess start again.

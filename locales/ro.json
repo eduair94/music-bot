@@ -129,6 +129,7 @@
     "searchSuggestion": "Caută: {query}",
     "botNotInChannel": "Deja redau în {channel}. Intră acolo ca să adaugi piese.",
     "cantJoinMissing": "Nu pot intra în {channel}: îmi lipsesc permisiunile {permissions} acolo.",
+    "channelFull": "{channel} este plin și nu pot intra. Mărește limita de utilizatori sau dă-mi acolo permisiunea Mută membri.",
     "cantJoinMove": "Intră în {channels} și muzica pornește singură.",
     "cantJoinAllow": "Ca să mă lași să intru: setările acestui canal → Permisiuni → adaugă {bot} și permite {permissions}. Muzica pornește imediat ce salvezi.",
     "cantJoinWait": "Voi aștepta {minutes} minute.",

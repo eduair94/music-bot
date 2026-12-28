@@ -129,6 +129,7 @@
     "searchSuggestion": "검색: {query}",
     "botNotInChannel": "이미 {channel}에서 재생 중이에요. 곡을 추가하려면 해당 채널에 들어와 주세요.",
     "cantJoinMissing": "{channel}에 들어갈 수 없어요: 해당 채널에서 {permissions} 권한이 없어요.",
+    "channelFull": "{channel} 채널이 가득 차서 들어갈 수 없습니다. 사용자 제한을 늘리거나 그 채널에서 저에게 멤버 이동 권한을 주세요.",
     "cantJoinMove": "{channels} 채널에 들어오시면 음악이 자동으로 시작돼요.",
     "cantJoinAllow": "저를 들여보내려면: 이 채널의 설정 → 권한 → {bot} 추가 후 {permissions} 권한을 허용하세요. 저장하는 즉시 음악이 시작돼요.",
     "cantJoinWait": "{minutes}분 동안 기다릴게요.",

@@ -87,7 +87,10 @@ export function voiceAccessChanged(guildId: string): void {
 /** Watch the server's voice channels for the members someone is waiting for. */
 export function startVoiceJoinWatch(client: Client): void {
   client.on(Events.VoiceStateUpdate, (oldState, newState) => {
-    if (newState.channelId && newState.channelId !== oldState.channelId) memberJoinedVoice(newState.guild.id, newState.id);
+    if (newState.channelId === oldState.channelId) return;
+    if (newState.channelId) memberJoinedVoice(newState.guild.id, newState.id);
+    // Someone left: a full channel may have room for the bot now.
+    if (oldState.channelId) voiceAccessChanged(newState.guild.id);
   });
   // The three ways a server lets the bot into a channel: the channel's own
   // permissions (a channel that was hidden may arrive as a new one), a role

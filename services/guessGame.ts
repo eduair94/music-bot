@@ -26,6 +26,7 @@ import { localeForGuild } from "../utils/guildLocale";
 import { BotLocale, i18n, runWithLocale } from "../utils/i18n";
 import { listenersIn } from "../utils/queue";
 import { isCommandDisabled, serverRuleMessage } from "../utils/serverRules";
+import { cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
 import { ensureAutoplayNext } from "./autoplay";
 import { DiscordPlayerService, hasSongOn, QueueMetadata } from "./discordPlayer";
 import { withTimeout } from "./growth/logic";
@@ -714,6 +715,8 @@ export async function startGame(interaction: GuessStartInteraction, rounds: numb
   if (!voicePerms?.has([PermissionFlagsBits.ViewChannel, PermissionFlagsBits.Connect, PermissionFlagsBits.Speak]) || (botChannelId !== voice.id && !voice.joinable)) {
     return refuse(interaction, "noVoicePermission", `🔒 ${i18n.__("guess.noVoicePermission")}`);
   }
+  const missing = voiceBarriers(voice, me);
+  if (missing.length) return refuse(interaction, "cantJoin", cantJoinMessage(`<#${voice.id}>`, missing));
   const text = interaction.channel;
   const textPerms = text && me ? text.permissionsFor(me) : null;
   const sendPerm = text?.isThread() ? PermissionFlagsBits.SendMessagesInThreads : PermissionFlagsBits.SendMessages;

@@ -129,6 +129,7 @@
     "searchSuggestion": "Søk: {query}",
     "botNotInChannel": "Jeg spiller allerede i {channel}. Bli med der for å legge til sanger.",
     "cantJoinMissing": "Jeg kan ikke bli med i {channel}: Jeg mangler {permissions} der.",
+    "channelFull": "{channel} er full, og jeg kommer ikke inn. Øk brukergrensen, eller gi meg tillatelsen Flytt medlemmer der.",
     "cantJoinMove": "Bli med i en av disse kanalene: {channels}, så starter musikken av seg selv.",
     "cantJoinAllow": "For å slippe meg inn: innstillingene for denne talekanalen → Tillatelser → legg til {bot} og tillat {permissions}. Musikken starter så snart du lagrer.",
     "cantJoinWait": "Jeg venter i {minutes} minutter.",

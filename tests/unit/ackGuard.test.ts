@@ -1,4 +1,4 @@
-import { MessageFlags } from "discord.js";
+import { MessageFlags, PermissionFlagsBits } from "discord.js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ACK_AFTER_MS, guardAck, takeAck, wasAutoAcked } from "../../utils/ackGuard";
 
@@ -6,7 +6,7 @@ const EPHEMERAL = MessageFlags.Ephemeral;
 const LATENCY = 100;
 
 /** A slash command as discord.js hands it over: `deferred` and `replied` turn true once Discord has taken the answer. */
-function command({ name = "play", inVoice = true, mayEnter = true, age = 0, firstDeferFails = false } = {}) {
+function command({ name = "play", inVoice = true, mayEnter = true, full = false, age = 0, firstDeferFails = false } = {}) {
   const sent: string[] = [];
   const send = (what: string, then: () => void) =>
     vi.fn(async (options?: any) => {
@@ -19,7 +19,7 @@ function command({ name = "play", inVoice = true, mayEnter = true, age = 0, firs
     createdTimestamp: Date.now() - age,
     inCachedGuild: () => true,
     guild: { members: { me: { id: "bot" } } },
-    member: { voice: { channel: inVoice ? { id: "vc1", permissionsFor: () => ({ has: () => mayEnter }) } : null } },
+    member: { voice: { channel: inVoice ? { id: "vc1", userLimit: full ? 1 : 0, members: new Map([["u1", {}]]), permissionsFor: () => ({ has: (flag: unknown) => mayEnter && !(full && flag === PermissionFlagsBits.MoveMembers) }) } : null } },
     deferred: false,
     replied: false,
     deferReply: send("defer", () => (interaction.deferred = true)),
@@ -87,7 +87,8 @@ describe("a command that asks for music", () => {
 
   it.each([
     ["outside voice", { inVoice: false }],
-    ["in a channel the bot can't enter", { mayEnter: false }]
+    ["in a channel the bot can't enter", { mayEnter: false }],
+    ["in a full channel", { full: true }]
   ])("keeps the notice for a member %s private", async (_where, options) => {
     const { interaction, sent } = command(options);
     await vi.advanceTimersByTimeAsync(ACK_AFTER_MS + LATENCY);
