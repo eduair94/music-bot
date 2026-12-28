@@ -63,15 +63,17 @@ const LISTENERS_READ = 50;
 
 /**
  * How many servers have REFERRAL_LISTENERS people of their own. The people
- * found in fewest servers are taken first, so a friend who is in all of them
- * does not use up a server's place.
+ * found in fewest servers are taken first, and so are the servers with such
+ * people, so a friend who is in all of them does not cost one its place.
  */
 export function serversWithOwnListeners(servers: string[][]): number {
   const seenIn = new Map<string, number>();
   for (const id of servers.flat()) seenIn.set(id, (seenIn.get(id) ?? 0) + 1);
   const taken = new Set<string>();
   let count = 0;
-  for (const people of servers) {
+  const shared = (people: string[]) => people.reduce((n, id) => n + seenIn.get(id)!, 0) / people.length;
+  const order = servers.filter((people) => people.length >= REFERRAL_LISTENERS).sort((a, b) => shared(a) - shared(b));
+  for (const people of order) {
     const free = people.filter((id) => !taken.has(id)).sort((a, b) => seenIn.get(a)! - seenIn.get(b)!);
     if (free.length < REFERRAL_LISTENERS) continue;
     for (const id of free.slice(0, REFERRAL_LISTENERS)) taken.add(id);

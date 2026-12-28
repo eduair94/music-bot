@@ -87,7 +87,7 @@ vi.mock("../../../../services/levels/store", () => ({
 }));
 
 import { grantBadges, recordMinute, recordRequest, weekTop } from "../../../../modules/rewards/services/progress";
-import { readFacts } from "../../../../shared/rewardsRead";
+import { readFacts, serversWithOwnListeners } from "../../../../shared/rewardsRead";
 import { type Task, tasksFor } from "../../../../shared/rewards";
 
 const MIN = 60_000;
@@ -222,5 +222,11 @@ describe("servers brought", () => {
     bring("g2");
     for (const who of ["friend", "d"]) heard("g2", who, 20);
     expect(await referrals()).toBe(2);
+  });
+
+  it("the order they were brought in does not change the count", () => {
+    const servers = [["a", "b"], ["a", "c"], ["b", "d"]];
+    expect(serversWithOwnListeners(servers)).toBe(2);
+    expect(serversWithOwnListeners([...servers].reverse())).toBe(2);
   });
 });

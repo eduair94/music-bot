@@ -356,7 +356,7 @@ export const REFERRAL_LISTEN_MINUTES = 10;
 export const RANKED_MINUTES_PER_DAY = 240;
 /** A server's week has a podium only with this many people on it. */
 export const PODIUM_MIN_PEOPLE = 3;
-/** Points a person needs to be one of them (and to win): an hour of listening, not a peek. */
+/** Points a person needs to be one of them (and to win): as many as an hour of listening gives (tasks add some), not a peek. */
 export const PODIUM_MIN_POINTS = 60;
 export const PODIUM_PLACES = 3;
 

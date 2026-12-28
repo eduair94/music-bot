@@ -42,15 +42,17 @@ function listeners(channel: VoiceBasedChannel | null | undefined) {
   return [...channel.members.values()].filter((m) => !m.user.bot && !m.voice.selfDeaf && !m.voice.serverDeaf);
 }
 
+const YOUTUBE = /^https?:\/\/([\w-]+\.)*(youtube\.com|youtu\.be)\//i;
+
 /**
  * What makes two plays the same song. Not the track's id: the player gives a
  * new one each time a song is added. Nor the link as written: "&t=1" is not
- * another song.
+ * another song, and "?v=" on any other site says nothing about one.
  */
 function trackKey(track: Track | null | undefined): string | null {
   if (!track) return null;
   if (!track.url) return `${track.author}:${track.title}`;
-  return videoIdOf(track.url) ?? track.url.replace(/[?#].*$/, "");
+  return (YOUTUBE.test(track.url) && videoIdOf(track.url)) || track.url.replace(/[?#].*$/, "");
 }
 
 let lastWarn = 0;

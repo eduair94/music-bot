@@ -304,6 +304,17 @@ describe("songs a person asked for", () => {
     expect(h.writes.reduce((n, w) => n + w.stats.songs, 0)).toBe(1);
   });
 
+  it("one file with something else after the ? each time is one song, also with a made-up video id", async () => {
+    const t = tracker();
+    const q = queue("g1", [member("a")]);
+    h.queues.push(q);
+    for (let i = 1; i <= 4; i++) {
+      play(q, `https://files.example/song.mp3?v=aaaaaaaaaa${i}`, "a");
+      await t.sample(NOW + i * MIN);
+    }
+    expect(asked).toEqual(["a"]);
+  });
+
   it("don't count for someone who isn't there to hear them, nor for autoplay picks or bots", async () => {
     const t = tracker();
     const q = queue("g1", [member("a"), member("d", { selfDeaf: true })]);
