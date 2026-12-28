@@ -710,6 +710,46 @@ describe("/play", () => {
   });
 });
 
+describe("/play over autoplay", () => {
+  /** An autoplay song playing, and the member's song just added behind it. */
+  const overAutoplay = () => {
+    const answer = started();
+    const skip = vi.fn();
+    const queue = {
+      deleted: false,
+      guild: { id: "g1" },
+      metadata: { audioBitrate: 128, autoplay: true },
+      tracks: { size: 1, at: () => answer.track, toArray: () => [answer.track] },
+      size: 1,
+      currentTrack: { id: "p", metadata: { autoplay: true } },
+      repeatMode: QueueRepeatMode.OFF,
+      isTransitioning: () => false,
+      node: { skip, isPlaying: () => true, isPaused: () => false, tasksQueue: { size: 0 } }
+    };
+    play.mockResolvedValue({ ...answer, queue, position: 1 } as never);
+    return skip;
+  };
+
+  it("starts the member's song at once and says it is playing", async () => {
+    const skip = overAutoplay();
+    const interaction = slash({ song: "bohemian rhapsody" });
+
+    await playCommand.execute(interaction);
+
+    expect(skip).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(replyOf(interaction).components[0].toJSON())).toContain("Now playing");
+  });
+
+  it.each([{ next: true }, { local: true }, { radio: true }])("leaves what plays to a request with its own rules: %o", async (own) => {
+    const skip = overAutoplay();
+
+    await runPlay({ interaction: slash({}), query: "bohemian rhapsody", ...own });
+
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(skip).not.toHaveBeenCalled();
+  });
+});
+
 describe("/playnow", () => {
   it("cuts off what plays when the member is in a voice channel, not what played when they typed", async () => {
     vi.useFakeTimers();

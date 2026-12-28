@@ -29,6 +29,7 @@ import { noteRefusal, noteWait } from "../services/telemetry/events";
 import { replaceVoiceWait, waitForVoiceJoin } from "../services/voiceJoin";
 import { MAX_QUEUE_SIZE_SETTING, queueCapFor } from "../shared/queueLimits";
 import { isPriorityTrack, QueuePlacement } from "./queueOrder";
+import { playOverAutoplay } from "./playOverAutoplay";
 import { cantJoinHint, cantJoinMessage, CHANNEL_FULL, permissionNames, voiceBarriers } from "./voiceAccess";
 
 const V2 = MessageFlags.IsComponentsV2;
@@ -841,6 +842,9 @@ export async function runPlay(request: PlayRequest): Promise<EnqueueResult | nul
 
   const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral, label: request.label, hint: request.hint });
   if (!result) return null;
+  // Songs that go in front (`next`), a radio, and a collection's first song (`local`) have their own rules for what plays.
+  const plain = !next && !request.now && !request.radio && !request.local;
+  if (plain && (await playOverAutoplay(interaction.member, result))) result.position = 0;
   await answer(
     interaction,
     { components: [buildPlayReply(result, query)], flags: V2, allowedMentions: { parse: [] } },

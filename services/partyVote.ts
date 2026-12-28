@@ -112,6 +112,11 @@ export function openRound(guildId: string): Round | null {
   return rounds.get(guildId) ?? null;
 }
 
+/** Whether the server has a round, open or being put together. */
+export function hasRound(guildId: string): boolean {
+  return rounds.has(guildId) || opening.has(guildId);
+}
+
 // ---------------------------------------------------------------- render
 
 /** Whether a member is still in the queue's voice channel (people only). */
@@ -676,7 +681,7 @@ async function maybeOpenPartyRound(queue: GuildQueue, track: Track): Promise<voi
     listeners: listenersIn(queue.channel),
     guessGame: isGuessGameQueue(queue),
     resumed: isResumedStart(queue, track),
-    roundOpen: rounds.has(guildId) || opening.has(guildId),
+    roundOpen: hasRound(guildId),
     looping: isLooping(queue)
   });
   if (!open) return;
