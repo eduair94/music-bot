@@ -487,17 +487,19 @@ export async function dispatchAfterWait(request: DispatchRequest): Promise<boole
  * enter (`awaitOpenChannel`); with a fleet, another Bypass instance may
  * serve that channel, and then the request is handed over (or refused) and
  * answered there. A `local` request was routed by its
- * caller.
+ * caller. `overAutoplay` goes with a request handed over: the caller does
+ * the same for one played here.
  */
-export async function playsHere(request: PlayRequest): Promise<boolean> {
+export async function playsHere(request: PlayRequest, overAutoplay = false): Promise<boolean> {
   if (request.local) return true;
   const { interaction } = request;
   if (!(await awaitVoiceJoin(interaction))) return false;
-  if (await dispatchAfterWait(request)) return false;
+  const routed: DispatchRequest = { ...request, overAutoplay };
+  if (await dispatchAfterWait(routed)) return false;
   const wait = await awaitOpenChannel(interaction, request.query);
   if (wait !== "opened") return wait === "noWait";
   // Minutes may have passed: another instance may serve the channel they are in now, or this one play elsewhere.
-  return !(await dispatchAfterWait(request));
+  return !(await dispatchAfterWait(routed));
 }
 
 /** The confirmation shown after a successful /play. */
@@ -833,7 +835,9 @@ export async function runPlay(request: PlayRequest): Promise<EnqueueResult | nul
   const ephemeral = Boolean(request.ephemeral);
   const query = request.query.trim();
 
-  if (!(await playsHere(request))) return null;
+  // Songs that go in front (`next`), a radio, and a collection's first song (`local`) have their own rules for what plays.
+  const plain = !next && !request.now && !request.radio && !request.local;
+  if (!(await playsHere(request, plain))) return null;
   if (request.confirm && !(await request.confirm())) {
     // The reason came as a message of its own: the notice must not go on promising the song.
     if (joinNotices.delete(interaction)) await interaction.deleteReply().catch(console.error);
@@ -842,8 +846,6 @@ export async function runPlay(request: PlayRequest): Promise<EnqueueResult | nul
 
   const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral, label: request.label, hint: request.hint });
   if (!result) return null;
-  // Songs that go in front (`next`), a radio, and a collection's first song (`local`) have their own rules for what plays.
-  const plain = !next && !request.now && !request.radio && !request.local;
   if (plain && (await playOverAutoplay(interaction.member, result))) result.position = 0;
   await answer(
     interaction,

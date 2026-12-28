@@ -2,6 +2,7 @@ import { GuildQueue, QueueFilters, QueueRepeatMode, Track } from "discord-player
 import { Client, PermissionFlagsBits, Routes, TextChannel, User, VoiceBasedChannel } from "discord.js";
 import { ResumeSnapshotModel } from "../../models/ResumeSnapshot";
 import { configuredInstances } from "../../shared/fleet";
+import { markChosen } from "../autoplay";
 import { toQueueTrack } from "../collectionPlayback";
 import { DatabaseService } from "../database";
 import { DiscordPlayerService, isGuessGameQueue, QueueMetadata } from "../discordPlayer";
@@ -302,6 +303,7 @@ export async function reviveSession(client: Client, snapshot: ResumeSnapshot, de
       requestedBy
     );
     if (track && saved.autoplay) track.setMetadata(saved.aiRadio ? { autoplay: true, aiRadio: true } : { autoplay: true });
+    if (saved.chosen) markChosen(track);
     if (track) markPlacement([track], saved);
     return track;
   };

@@ -37,7 +37,7 @@ import { DiscordPlayerService, PlayError } from "../../services/discordPlayer";
 import { dispatchPlay } from "../../services/fleet/dispatcher";
 import { takeRefusal, takeRefusalQuery, takeWait, takeWaitReason } from "../../services/telemetry/events";
 import { memberJoinedVoice, voiceAccessChanged } from "../../services/voiceJoin";
-import { dispatchAfterWait, JOIN_WAIT_MS, runPlay } from "../../utils/playFlow";
+import { dispatchAfterWait, JOIN_WAIT_MS, playsHere, runPlay } from "../../utils/playFlow";
 import { gate } from "../../utils/permissions";
 import { hasPremiumFeature, premiumFeaturesOf } from "../../utils/premiumCheck";
 
@@ -738,6 +738,16 @@ describe("/play over autoplay", () => {
 
     expect(skip).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(replyOf(interaction).components[0].toJSON())).toContain("Now playing");
+  });
+
+  it("asks the same of another bot of the fleet, for /play and not for what waits its turn here", async () => {
+    vi.mocked(dispatchPlay).mockClear().mockResolvedValueOnce(true).mockResolvedValueOnce(true).mockResolvedValueOnce(true);
+
+    await playCommand.execute(slash({ song: "bohemian rhapsody" }));
+    await runPlay({ interaction: slash({}), query: "bohemian rhapsody", next: true });
+    await playsHere({ interaction: slash({}), query: "https://cdn.discordapp.com/song.mp3" });
+
+    expect(vi.mocked(dispatchPlay).mock.calls.map(([request]) => request.overAutoplay)).toEqual([true, false, false]);
   });
 
   it.each([{ next: true }, { local: true }, { radio: true }])("leaves what plays to a request with its own rules: %o", async (own) => {

@@ -1,6 +1,7 @@
 import { Collection } from "discord.js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { ResumeSnapshot } from "../../services/resume/logic";
+import { isUnchosenPick } from "../../services/autoplay";
 import { forgetSessions, keepSessions, ResumePanels, ResumeStore, restoreSessions, reviveSession, saveSessions } from "../../services/resume/sessions";
 
 const client = { user: { id: "bot-1" } } as any;
@@ -491,6 +492,21 @@ describe("reviveSession", () => {
 
     const [restored] = w.queue.addTrack.mock.calls[0][0];
     expect(restored.setMetadata).toHaveBeenCalledWith({ priority: true });
+  });
+
+  it("keeps what somebody picked of autoplay's songs apart from its own picks", async () => {
+    const w = world();
+    const makeTrack = (saved: { url: string }) => {
+      const made: any = { url: saved.url, metadata: null };
+      made.setMetadata = (metadata: unknown) => (made.metadata = metadata);
+      return made;
+    };
+    const voted = { ...savedTrack("bbbbbbbbbbb"), autoplay: true, chosen: true as const };
+    const lined = { ...savedTrack("ccccccccccc"), autoplay: true };
+
+    expect(await reviveSession(w.bot, snapshot({ tracks: [voted, lined] }), { ...w.deps, makeTrack })).toBe("resumed");
+
+    expect(w.queue.addTrack.mock.calls[0][0].map(isUnchosenPick)).toEqual([false, true]);
   });
 
   it("leaves the pause to the moment the song starts, when there is audio to pause", async () => {

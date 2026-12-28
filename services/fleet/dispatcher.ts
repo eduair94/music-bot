@@ -305,6 +305,8 @@ export interface DispatchRequest {
   ephemeral?: boolean;
   /** /playnow: skip the current song once queued next. */
   now?: boolean;
+  /** /play: the song goes before what autoplay chose by itself (utils/playOverAutoplay.ts). */
+  overAutoplay?: boolean;
   /** /radio: turn autoplay on afterwards; a RadioRequest also starts that radio session. */
   radio?: boolean | import("../radio").RadioRequest;
   /** Several songs (a saved collection, history picks): `query` is the first, these follow it on the same instance. */
@@ -377,7 +379,7 @@ async function handOff(request: DispatchRequest, instance: number, voice: VoiceB
       textChannelId: interaction.channelId ?? undefined,
       next: request.next || undefined,
       now: request.now || undefined,
-      overAutoplay: !(request.next || request.now || request.radio || request.collection) || undefined,
+      overAutoplay: request.overAutoplay || undefined,
       autoplay: request.radio ? true : undefined,
       radio: typeof request.radio === "object" ? { ...request.radio } : undefined,
       source: request.searchEngine === QueryType.SOUNDCLOUD_SEARCH ? "soundcloud" : undefined,

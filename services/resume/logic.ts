@@ -50,6 +50,8 @@ export interface SavedTrack {
   autoplay: boolean;
   /** Picked by an AI radio batch. */
   aiRadio: boolean;
+  /** Autoplay's pick that somebody chose since (services/autoplay.ts `markChosen`); absent otherwise. */
+  chosen?: true;
   /** A Founder's priority song still waiting (utils/queueOrder); absent otherwise. */
   priority?: true;
   /** Asked to play next and still waiting; absent otherwise. */
@@ -149,7 +151,7 @@ export function canResume(track: TrackLike): boolean {
 }
 
 function toSavedTrack(track: TrackLike): SavedTrack {
-  const flags = (track.metadata ?? {}) as { autoplay?: boolean; aiRadio?: boolean };
+  const flags = (track.metadata ?? {}) as { autoplay?: boolean; aiRadio?: boolean; chosen?: boolean };
   const { priority, playNext } = placementOf(track);
   return {
     title: track.title || "Unknown",
@@ -160,6 +162,7 @@ function toSavedTrack(track: TrackLike): SavedTrack {
     requestedById: track.requestedBy?.id ?? null,
     autoplay: Boolean(flags.autoplay),
     aiRadio: Boolean(flags.aiRadio),
+    ...(flags.chosen ? { chosen: true as const } : {}),
     ...(priority ? { priority: true as const } : {}),
     ...(playNext ? { playNext: true as const } : {})
   };

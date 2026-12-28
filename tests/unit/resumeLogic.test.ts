@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ResumeSnapshotModel } from "../../models/ResumeSnapshot";
 import {
   buildSnapshot,
   canResume,
@@ -147,6 +148,16 @@ describe("buildSnapshot", () => {
       [true, false],
       [true, true]
     ]);
+  });
+
+  it("remembers that somebody picked one of autoplay's songs", () => {
+    const snap = snapshot({
+      current: song("aaaaaaaaaaa", { metadata: { autoplay: true, chosen: true } }),
+      tracks: [song("bbbbbbbbbbb", { metadata: { autoplay: true } })]
+    });
+    // As Mongo keeps it: a field the schema lacks would be dropped.
+    const stored = new ResumeSnapshotModel(snap).toObject();
+    expect([stored.current?.chosen, stored.tracks[0].chosen]).toEqual([true, undefined]);
   });
 
   it("remembers which waiting songs were a Founder's priority songs or asked to play next", () => {

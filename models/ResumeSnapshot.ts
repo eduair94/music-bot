@@ -19,6 +19,7 @@ const savedTrackSchema = new Schema<SavedTrack>(
     autoplay: { type: Boolean, default: false },
     aiRadio: { type: Boolean, default: false },
     // Absent unless set.
+    chosen: Boolean,
     priority: Boolean,
     playNext: Boolean
   },
