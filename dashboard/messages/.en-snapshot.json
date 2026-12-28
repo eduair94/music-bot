@@ -3405,7 +3405,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "pt-BR": {
     "account.signOut": "Sign out",
@@ -6813,7 +6814,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "fr": {
     "account.signOut": "Sign out",
@@ -10221,7 +10223,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "de": {
     "account.signOut": "Sign out",
@@ -13629,7 +13632,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "ru": {
     "account.signOut": "Sign out",
@@ -17037,7 +17041,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "zh-CN": {
     "account.signOut": "Sign out",
@@ -20445,7 +20450,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "ja": {
     "account.signOut": "Sign out",
@@ -23853,7 +23859,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "ar": {
     "account.signOut": "Sign out",
@@ -27261,7 +27268,8 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   },
   "id": {
     "account.signOut": "Sign out",
@@ -30669,6 +30677,7 @@
     "pass.skin.fireworks": "Fireworks",
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
-    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge."
+    "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
+    "landing.inviteAdded.openServer": "Open your server in Discord"
   }
 }
