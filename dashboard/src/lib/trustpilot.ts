@@ -35,14 +35,21 @@ async function read(): Promise<TrustpilotPage | null> {
 const cached = unstable_cache(read, ["trustpilot-page", TRUSTPILOT_DOMAIN], { revalidate: FRESH_SECONDS });
 
 let retryAt = 0;
+/** What the last read said, for the renders that stop waiting: Next gives its stale copy only once the new read fails. */
+let last: TrustpilotPage | null = null;
 
 /** The page and its latest reviews; null while the domain has none or nothing could be read yet. */
 export async function getTrustpilotPage(): Promise<TrustpilotPage | null> {
-  if (Date.now() < retryAt) return null;
-  const reading = cached().catch((error: unknown) => {
-    retryAt = Date.now() + RETRY_MS;
-    console.warn("[trustpilot] read failed:", error instanceof Error ? error.message : error);
-    return null;
-  });
-  return withTimeout(reading, PATIENCE_MS);
+  if (Date.now() < retryAt) return last;
+  const reading = cached().then(
+    (page) => {
+      last = page;
+    },
+    (error: unknown) => {
+      retryAt = Date.now() + RETRY_MS;
+      console.warn("[trustpilot] read failed:", error instanceof Error ? error.message : error);
+    },
+  );
+  await withTimeout(reading, PATIENCE_MS);
+  return last;
 }

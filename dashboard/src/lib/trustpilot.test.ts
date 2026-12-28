@@ -81,4 +81,12 @@ describe("getTrustpilotPage", () => {
     fetchMock.mockRejectedValueOnce(new Error("down"));
     expect(await get()).not.toBeNull();
   });
+
+  it("shows the last answer while a new read hangs", async () => {
+    const get = await load();
+    reply(200, empty);
+    expect(await get()).not.toBeNull();
+    fetchMock.mockReturnValueOnce(new Promise<Response>(() => {}));
+    expect(await get()).not.toBeNull();
+  });
 });
