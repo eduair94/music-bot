@@ -22,7 +22,7 @@ import { endSession } from "./growth/nudge";
 import { noteSessionListen, noteSessionStart } from "./session/log";
 import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
-import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
+import { fastPlayerClients, openYtDlpStream, ytdlpAttempts, type SongFetch } from "./ytdlpStream";
 import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, songsByArtist, SongQuery, videoIdOf } from "./songMatch";
 import { RemoteAhead, remoteEnabled } from "./youtubeRemote";
 import { CHANNEL_SONGS, listingEntries, topicArtist, youTubePageOf, type YouTubePage } from "./youtubeChannel";
@@ -189,6 +189,8 @@ export type TrackLifecycleListener = (
 interface OpenTrack {
   track: Track;
   startedAt: number;
+  /** Where it plays: the queue no longer says when it reports its end. */
+  channel?: GuildQueue["channel"];
   /** When the pause it is in began. */
   pausedAt?: number;
   /** The time it has sat paused, without the pause it is in. */
@@ -567,6 +569,7 @@ export class DiscordPlayerService {
           ? (source) => (isSoundCloudUrl(source) ? Promise.reject(new Error("the data API has no SoundCloud")) : this.remote.audioUrl(source))
           : undefined,
         onBotCheck: () => this.remote.noteBotCheck(),
+        onFirstAudio: (fetched) => this.fetched.set(track, fetched),
         alternate: (failedUrl) => this.alternateFor(track, failedUrl),
       }) as unknown as Readable;
     };
@@ -718,7 +721,7 @@ export class DiscordPlayerService {
       if (cut) this.recordCutShort(queue, cut.track, "skip", { reason: "replaced" });
 
       metadata.currentTrack = track;
-      metadata.openTrack = { track, startedAt: Date.now() };
+      metadata.openTrack = { track, startedAt: Date.now(), channel: queue.channel };
       // Its place in the line is used up: a looped queue re-adds it as a plain song.
       clearPlacement(track);
       metadata.endedEarly = undefined;
@@ -793,6 +796,11 @@ export class DiscordPlayerService {
       if (!open?.pausedAt) return;
       open.pausedMs = (open.pausedMs ?? 0) + Date.now() - open.pausedAt;
       open.pausedAt = undefined;
+    });
+    // Somebody moved the bot: the song goes on in the other channel.
+    this.player.events.on("voiceStateUpdate", (queue: GuildQueue, _old, now) => {
+      const open = (queue.metadata as QueueMetadata | null | undefined)?.openTrack;
+      if (open && now.channel && now.id === now.guild.client.user?.id) open.channel = now.channel;
     });
 
     // Player skip - track was skipped
@@ -1006,7 +1014,11 @@ export class DiscordPlayerService {
     if (!metadata || !open) return;
     metadata.openTrack = undefined;
     const played = playedSoFar(open);
-    this.recordTrack(queue, open.track, "stop", { reason: metadata.restarting ? "restart" : reason, playedMs: played });
+    this.recordTrack(queue, open.track, "stop", {
+      reason: metadata.restarting ? "restart" : reason,
+      playedMs: played,
+      heardBy: open.channel ? listenersIn(open.channel) : undefined
+    });
     this.creditPlayed(queue, played);
   }
 
@@ -1087,6 +1099,8 @@ export class DiscordPlayerService {
     endDroppedSong(queue, current);
   }
 
+  /** How the audio of each song was last got (openYtDlpStream), for its "start" event. */
+  private readonly fetched = new WeakMap<Track, SongFetch>();
   private readonly musicStopListeners = new Set<(queue: GuildQueue) => void>();
 
   /**
@@ -1145,7 +1159,7 @@ export class DiscordPlayerService {
     queue: GuildQueue,
     track: Track | undefined,
     event: TrackEventType,
-    extra?: { reason?: string; error?: unknown; playedMs?: number; listenedMs?: number }
+    extra?: { reason?: string; error?: unknown; playedMs?: number; listenedMs?: number; heardBy?: number }
   ): void {
     const guildId = queue.guild?.id;
     if (!guildId || !track) return;
@@ -1166,7 +1180,9 @@ export class DiscordPlayerService {
         requestedById: track.requestedBy?.id,
         reason: extra?.reason,
         error: extra?.error,
-        playedMs: extra?.playedMs
+        playedMs: extra?.playedMs,
+        fetched: event === "start" ? this.fetched.get(track) : undefined,
+        heardBy: extra?.heardBy
       })
     );
     for (const listener of this.trackListeners) {

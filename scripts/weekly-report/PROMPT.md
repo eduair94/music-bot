@@ -46,6 +46,8 @@ Inputs (paths are given in the first lines of the user message):
   because people found voice first. The "Play in voice channel" message
   menu waits too but records no command, so it is in none of these. All
   zero until that bot is deployed.
+  `events.songFetches` = how songs' audio was got (since 2026-12-29): `fast` is
+  normal (~2 s); `remote` with `why.botCheck` is YouTube refusing the server.
   `events.silentPlays` = play requests the bot accepted (/play, /playnow,
   /playnext, /play_spotify, /play_file, /radio, /ai) after which their
   server heard nothing: no song started, resumed or failed within 90 s

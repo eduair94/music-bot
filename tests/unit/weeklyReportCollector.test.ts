@@ -9,7 +9,7 @@ vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn() }));
 
 // The collector is a plain script the runner pipes into the prod container;
 // required here, it only hands over its pure parts.
-const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
   returningServers: (
     rows: { _id: string; plays: { t: Date | string; a?: boolean }[] }[],
     start: Date,
@@ -33,6 +33,11 @@ const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWait
     tracks: { ts: Date | string; guildId: string; event: string }[]
   ) => { accepted: number; silent: number; servers: number; byCommand: Record<string, number>; examples: { ts: string; command: string; server: string }[] };
   SILENT_PLAY_MS: number;
+  songFetches: (starts: { fetchMs: number; fetchedBy: string; fetchWhy?: string }[]) => {
+    songs: number;
+    by: Record<string, { n: number; p50s: number; p90s: number }>;
+    why: Record<string, number>;
+  };
 };
 
 // The report of Monday 2026-12-07: this week is 11-30..12-06, the one before 11-23..11-29.
@@ -52,6 +57,22 @@ function everyHours(hours: number, from: string, to: string, byAutoplay: boolean
   return plays;
 }
 const NOBODY = { visitedThisWeek: 0, visitedLastWeek: 0, both: 0, firstSeen: 0, cameBack: 0, visits: { "1": 0, "2": 0, "3+": 0 } };
+
+describe("how songs were fetched, in the weekly report", () => {
+  it("gives the wait of each way, and why the normal one failed", () => {
+    const fast = [1_500, 1_900, 2_300].map((fetchMs) => ({ fetchMs, fetchedBy: "fast" }));
+    const report = songFetches([...fast, { fetchMs: 14_820, fetchedBy: "remote", fetchWhy: "botCheck" }]);
+    expect(report).toEqual({
+      songs: 4,
+      by: { fast: { n: 3, p50s: 1.9, p90s: 1.9 }, remote: { n: 1, p50s: 14.8, p90s: 14.8 } },
+      why: { botCheck: 1 }
+    });
+  });
+
+  it("has nothing to say of a week without songs", () => {
+    expect(songFetches([])).toEqual({ songs: 0, by: {}, why: {} });
+  });
+});
 
 describe("servers that came back, in the weekly report", () => {
   it("tells a server that came back from one seen for the first time", () => {

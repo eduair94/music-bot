@@ -98,6 +98,27 @@ describe("openYtDlpStream fallbacks", () => {
     }
   });
 
+  it("tells how the song was got and why the first way failed", async () => {
+    const remote = async () => "https://files.example/a.m4a";
+    const fetchAudio = async () => Readable.from([Buffer.from("a"), Buffer.from("b")]);
+    for (const [message, why] of [["Sign in to confirm you’re not a bot", "botCheck"], [AGE, "refused"], ["HTTP Error 403: Forbidden", "other"]] as const) {
+      const { procs, spawn } = setup();
+      const onFirstAudio = vi.fn();
+      const result = collect(openYtDlpStream(URL, { ...base, remote, onFirstAudio }, spawn, fetchAudio));
+      finish(procs[0], 1, `ERROR: [youtube] aaaaaaaaaaa: ${message}`);
+      await result;
+      expect(onFirstAudio.mock.calls).toEqual([[{ ms: expect.any(Number), by: "remote", why }]]);
+    }
+
+    const { procs, spawn } = setup();
+    const onFirstAudio = vi.fn();
+    const result = collect(openYtDlpStream(URL, { ...base, remote, onFirstAudio }, spawn, fetchAudio));
+    procs[0].stdout.write("fast");
+    finish(procs[0], 0);
+    await result;
+    expect(onFirstAudio.mock.calls).toEqual([[{ ms: expect.any(Number), by: "fast" }]]);
+  });
+
   it("goes on to yt-dlp's defaults when the remote fails too", async () => {
     const { procs, calls, spawn } = setup();
     const remote = vi.fn(async () => {

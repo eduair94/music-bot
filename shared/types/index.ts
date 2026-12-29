@@ -943,6 +943,14 @@ export interface TrackBotEvent {
    * that came back after a restart, the part that played after it.
    */
   playedMs?: number;
+  /** "start" of a song fetched by services/ytdlpStream: ms from asking for its audio to the first of it. */
+  fetchMs?: number;
+  /** Which way that audio came: "fast" (normal), "remote", "slow" or "alternate". */
+  fetchedBy?: string;
+  /** Why the normal way failed: "botCheck", "refused" (the video itself) or "other". */
+  fetchWhy?: string;
+  /** "stop": people (not bots) in the voice channel then. */
+  heardBy?: number;
 }
 
 export interface GuildBotEvent {
@@ -1061,6 +1069,10 @@ export interface IBotEventRecord {
   source?: string;
   trackDurationMs?: number;
   playedMs?: number;
+  fetchMs?: number;
+  fetchedBy?: string;
+  fetchWhy?: string;
+  heardBy?: number;
   requestedById?: string;
   reason?: string;
   name?: string;

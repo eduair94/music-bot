@@ -263,6 +263,50 @@ describe("why a session ended", () => {
   });
 });
 
+describe("what a song's events say of how it was heard", () => {
+  beforeEach(() => record.mockClear());
+
+  it("says at the start how its audio was got", () => {
+    const track = song();
+    service.fetched.set(track, { ms: 14_820.4, by: "remote", why: "botCheck" });
+    const queue = fakeQueue();
+    events.emit("playerStart", queue, track);
+    events.emit("playerStart", fakeQueue(), song()); // a station: nothing was fetched
+
+    expect(recorded()).toMatchObject([{ event: "start", fetchMs: 14_820, fetchedBy: "remote", fetchWhy: "botCheck" }, { event: "start" }]);
+    expect(recorded()[1]).not.toHaveProperty("fetchMs");
+  });
+
+  it.each([
+    ["one person trying it out", 1],
+    ["a crowd", 7]
+  ])("says how many were listening when the bot was disconnected: %s", (_who, size) => {
+    const queue = fakeQueue();
+    queue.channel = { members: { filter: () => ({ size }) } };
+    events.emit("playerStart", queue, song());
+    // The queue has let go of its channel by the time it reports the end.
+    queue.channel = null;
+    queue.guild.members.me.voice = { channel: null };
+    events.emit("queueDelete", queue);
+
+    expect(recorded().filter((e) => e.event === "stop")).toMatchObject([{ reason: "disconnect", heardBy: size }]);
+  });
+
+  it("counts the channel the bot was moved to, not the one the song started in", () => {
+    const queue = fakeQueue();
+    queue.channel = { members: { filter: () => ({ size: 0 }) } };
+    events.emit("playerStart", queue, song());
+    const state = (id: string, size: number) => ({ id, guild: { client: { user: { id: "bot" } } }, channel: { members: { filter: () => ({ size }) } } });
+    events.emit("voiceStateUpdate", queue, {}, state("bot", 4));
+    events.emit("voiceStateUpdate", queue, {}, state("a member", 9));
+    events.emit("voiceStateUpdate", queue, {}, { ...state("bot", 0), channel: null });
+    queue.channel = null; // as the player leaves it by then
+    events.emit("queueDelete", queue);
+
+    expect(recorded().filter((e) => e.event === "stop")).toMatchObject([{ heardBy: 4 }]);
+  });
+});
+
 // discord.js tears the voice connection down when the bot is kicked, without
 // the voice state update the player goes by: the player hears of nothing.
 describe("the bot is removed from a server", () => {

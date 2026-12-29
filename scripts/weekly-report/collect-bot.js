@@ -225,6 +225,27 @@ function silentPlays(commands, tracks) {
   return out;
 }
 
+/**
+ * How songs' audio was got (`fetchMs`, `fetchedBy`, `fetchWhy` of their
+ * "start", recorded since 2026-12-29): per way, how many and the wait in
+ * seconds (median, worst tenth); and why the others were not "fast".
+ */
+function songFetches(starts) {
+  const ways = {};
+  const why = {};
+  for (const s of starts) {
+    (ways[s.fetchedBy] ??= []).push(s.fetchMs);
+    if (s.fetchWhy) why[s.fetchWhy] = (why[s.fetchWhy] ?? 0) + 1;
+  }
+  const seconds = (sorted, share) => Math.round(sorted[Math.floor(share * (sorted.length - 1))] / 100) / 10;
+  const by = {};
+  for (const [way, times] of Object.entries(ways)) {
+    times.sort((a, b) => a - b);
+    by[way] = { n: times.length, p50s: seconds(times, 0.5), p90s: seconds(times, 0.9) };
+  }
+  return { songs: starts.length, by, why };
+}
+
 async function main() {
   const now = new Date();
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -365,6 +386,9 @@ async function main() {
         avgPlayedSec: r.avgPlayedMs == null ? null : Math.round(r.avgPlayedMs / 1000)
       }));
     };
+    out.events.songFetches = songFetches(
+      await ev.find({ kind: "track", event: "start", fetchedBy: { $exists: true }, ts: range(start, end) }, { projection: { _id: 0, fetchMs: 1, fetchedBy: 1, fetchWhy: 1 } }).toArray()
+    );
     out.events.trackEnds = { current: await endsBy(start, end), previous: await endsBy(prevStart, start) };
   } catch (e) { out.errors.push("events: " + e.message); }
 
@@ -412,4 +436,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS };
+module.exports = { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches };

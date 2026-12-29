@@ -1,4 +1,5 @@
 import type { SlowVoice } from "../voiceReady";
+import type { SongFetch } from "../ytdlpStream";
 import type {
   CommandBotEvent,
   ErrorBotEvent,
@@ -156,6 +157,10 @@ export function trackEvent(p: {
   reason?: string;
   error?: unknown;
   playedMs?: number;
+  /** "start" only: how the song's audio was got (services/ytdlpStream). */
+  fetched?: SongFetch;
+  /** "stop" only: people in the voice channel when the music was stopped. */
+  heardBy?: number;
   now?: Date;
 }): TrackBotEvent {
   const ev: TrackBotEvent = {
@@ -174,6 +179,12 @@ export function trackEvent(p: {
   const msg = truncate(errorMessage(p.error), MAX_MESSAGE);
   if (msg) ev.error = msg;
   if (p.playedMs !== undefined) ev.playedMs = Math.max(0, Math.round(p.playedMs));
+  if (p.fetched) {
+    ev.fetchMs = Math.max(0, Math.round(p.fetched.ms));
+    ev.fetchedBy = p.fetched.by;
+    if (p.fetched.why) ev.fetchWhy = p.fetched.why;
+  }
+  if (p.heardBy !== undefined) ev.heardBy = p.heardBy;
   return ev;
 }
 

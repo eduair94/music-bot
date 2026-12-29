@@ -46,6 +46,8 @@ export interface YtDlpStreamOptions {
   remote?: (source: string) => Promise<string>;
   /** YouTube asked this server to "confirm you're not a bot": it does so for every song, for hours. */
   onBotCheck?: () => void;
+  /** The first audio of the song arrived (once): how long it took, and which way it came. */
+  onFirstAudio?: (fetched: SongFetch) => void;
   /**
    * Another upload of the same song when this one cannot be played at all
    * (age-restricted, removed, private) or every way to fetch it failed; null
@@ -138,6 +140,23 @@ export function isVideoUnplayable(message: string): boolean {
 /** YouTube refusing this server's address, whatever the video ("Sign in to confirm you’re not a bot"). */
 export function isBotCheck(message: string): boolean {
   return /confirm you.{1,3}re not a bot/i.test(message);
+}
+
+/**
+ * How a song's audio was got. `by`: "fast" = the first local yt-dlp run, what
+ * every song should be; "remote" = the data API; "slow" = a later yt-dlp run;
+ * "alternate" = another upload. `why` the first way failed: YouTube refused
+ * this server ("botCheck"), the video itself ("refused"), or anything else.
+ */
+export interface SongFetch {
+  ms: number;
+  by: "fast" | "remote" | "slow" | "alternate";
+  why?: "botCheck" | "refused" | "other";
+}
+
+function whyFailed(error: Error | null): Pick<SongFetch, "why"> {
+  if (!error) return {};
+  return { why: isBotCheck(error.message) ? "botCheck" : isVideoUnplayable(error.message) ? "refused" : "other" };
 }
 
 type SpawnFn = typeof nodeSpawn;
@@ -287,7 +306,10 @@ export function openYtDlpStream(
     if (!gotBytes) {
       gotBytes = true;
       const how = index === 0 && !alternated ? "" : ` (${alternated ? "alternate, " : ""}${describe(attempts[index])})`;
-      console.log(`[DiscordPlayer] ⏱️ First audio bytes in ${Date.now() - started}ms${how}: ${label}`);
+      const ms = Date.now() - started;
+      console.log(`[DiscordPlayer] ⏱️ First audio bytes in ${ms}ms${how}: ${label}`);
+      const by = alternated ? "alternate" : attempts[index].kind === "remote" ? "remote" : index === 0 ? "fast" : "slow";
+      opts.onFirstAudio?.({ ms, by, ...whyFailed(firstError) });
     }
     return closed || buffered.write(chunk);
   };
