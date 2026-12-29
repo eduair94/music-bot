@@ -10,6 +10,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { track } from "@/lib/analytics/track";
+import { matchesSearch } from "@/lib/search";
 import { Check, Copy } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
@@ -140,19 +141,15 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
     [tc]
   );
 
-  const filteredCommands = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return localized.filter((cmd) => {
-      const matchesCategory = activeCategory === "All" || cmd.category === activeCategory;
-      if (!matchesCategory) return false;
-      if (!q) return true;
-      return (
-        cmd.name.toLowerCase().includes(q) ||
-        cmd.description.toLowerCase().includes(q) ||
-        cmd.usage.toLowerCase().includes(q)
-      );
-    });
-  }, [localized, activeCategory, searchQuery]);
+  const filteredCommands = useMemo(
+    () =>
+      localized.filter(
+        (cmd) =>
+          (activeCategory === "All" || cmd.category === activeCategory) &&
+          matchesSearch([cmd.name, cmd.description, cmd.usage], searchQuery)
+      ),
+    [localized, activeCategory, searchQuery]
+  );
 
   // One command_search per pause in typing: how long the query was and whether it found anything.
   const resultCount = filteredCommands.length;
@@ -193,6 +190,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
               placeholder={t("searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
+              maxLength={100}
               autoComplete="off"
               spellCheck={false}
               aria-controls={listId}
@@ -244,7 +242,7 @@ export default function Commands({ headingLevel = "h2", pages = {} }: CommandsPr
 
           <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 text-sm">
             <p className="text-dune">{tc(`categories.${activeCategory}.description`)}</p>
-            <p className="font-mono text-dune" aria-live="polite" aria-atomic="true">
+            <p className="min-w-0 font-mono text-dune [overflow-wrap:anywhere]" aria-live="polite" aria-atomic="true">
               {searchQuery ? t("matches", { count: filteredCommands.length, query: searchQuery }) : null}
             </p>
           </div>
