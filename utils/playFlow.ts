@@ -30,6 +30,7 @@ import { replaceVoiceWait, waitForVoiceJoin } from "../services/voiceJoin";
 import { MAX_QUEUE_SIZE_SETTING, queueCapFor } from "../shared/queueLimits";
 import { isPriorityTrack, QueuePlacement } from "./queueOrder";
 import { playOverAutoplay } from "./playOverAutoplay";
+import { loadingSong, noteAnswer, noteSlowStart } from "./slowStart";
 import { cantJoinHint, cantJoinMessage, CHANNEL_FULL, permissionNames, voiceBarriers } from "./voiceAccess";
 
 const V2 = MessageFlags.IsComponentsV2;
@@ -305,8 +306,6 @@ const joinNotices = new WeakSet<object>();
  * there goes in a container.
  */
 const cardReplies = new WeakSet<object>();
-/** What `answer` last put in an interaction's reply. */
-const lastAnswer = new WeakMap<RepliableInteraction, Record<string, unknown>>();
 
 /** For a caller that made the reply a Components V2 message itself (a search pick's `update`). */
 export function markCardReply(interaction: object): void {
@@ -315,7 +314,7 @@ export function markCardReply(interaction: object): void {
 
 /** Answer a play request: the reply, or a change to the reply already there. Never throws. */
 export async function answer(interaction: RepliableInteraction, payload: Record<string, unknown>, ephemeral = false) {
-  lastAnswer.set(interaction, payload);
+  noteAnswer(interaction, payload);
   const flags = ((payload.flags as number) ?? 0) | (ephemeral ? MessageFlags.Ephemeral : 0);
   // An answer repeats what the member typed (a query, a file's name): it never pings anyone.
   const body: Record<string, unknown> = { allowedMentions: { parse: [] }, ...payload };
@@ -831,37 +830,6 @@ export async function enqueueFor(
   }
 }
 
-/** A song asked for that is still silent this long after its confirmation is said to be loading (most start within 2 s). */
-export const SLOW_START_MS = 5_000;
-/** How long the confirmation goes on saying it. */
-const SLOW_NOTE_MS = 55_000;
-
-/** Whether the song's turn came and it has made no sound yet. False once it plays, fails or is stopped. */
-function isLoading({ queue, track }: EnqueueResult): boolean {
-  const { openTrack, endedEarly } = (queue.metadata ?? {}) as QueueMetadata;
-  return !queue.deleted && queue.currentTrack?.id === track.id && openTrack?.track.id !== track.id && endedEarly?.id !== track.id;
-}
-
-/**
- * "Now playing" with no sound looks broken: when YouTube refuses this server
- * the song comes another way, in about 15 s. The confirmation then says so
- * for as long as the song loads. The player tells nobody about a song stopped
- * before its first sound, so it is asked every second.
- */
-function noteSlowStart(result: EnqueueResult, show: (loading: boolean) => unknown): void {
-  setTimeout(() => {
-    if (!isLoading(result)) return;
-    show(true);
-    const until = Date.now() + SLOW_NOTE_MS;
-    const check = setInterval(() => {
-      if (isLoading(result) && Date.now() < until) return;
-      clearInterval(check);
-      show(false);
-    }, 1000);
-    check.unref();
-  }, SLOW_START_MS).unref();
-}
-
 /**
  * The one play pipeline behind /play, /playnext, search picks and the
  * "Play in voice channel" context menu: `enqueueFor` plus the confirmation.
@@ -891,13 +859,8 @@ export async function runPlay(request: PlayRequest): Promise<EnqueueResult | nul
   await confirm(reply);
   // A radio and a collection put their own words over this reply.
   if (!request.radio && !request.local) {
-    let ours = lastAnswer.get(interaction);
-    noteSlowStart(result, (loading) => {
-      // Another song picked in the same /search answered since: the reply is about that one now.
-      if (lastAnswer.get(interaction) !== ours) return;
-      void confirm(loading ? loadingReply : reply);
-      ours = lastAnswer.get(interaction);
-    });
+    const isLoading = () => loadingSong(result.queue)?.id === result.track.id;
+    void noteSlowStart(interaction, isLoading, (loading) => confirm(loading ? loadingReply : reply));
   }
   return result;
 }

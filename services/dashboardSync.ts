@@ -244,6 +244,9 @@ export class DashboardSyncService {
 
   /** Publish this instance's state for the queue (Redis, live stream, Mongo mirror). */
   private async updatePlaybackState(queue: GuildQueue): Promise<void> {
+    // The player tells of a song's end just before it lets go of the song.
+    await Promise.resolve();
+    if (queue.deleted) return;
     await publishPlayback(queue, true);
   }
 
@@ -812,7 +815,7 @@ export class DashboardSyncService {
         result.queue.metadata = metadata;
         void ensureAutoplayNext(result.queue).then((added) => added && PlayerPanelService.getInstance().refresh(result.queue));
       }
-      return { ok: true, message: this.describePlay(result), queue: result.queue, data: { position: result.position, added: result.added } };
+      return { ok: true, message: this.describePlay(result), queue: result.queue, data: { track: result.track.id, position: result.position, added: result.added } };
     } catch (error) {
       if (error instanceof PlayRejection) return fail(playRejectionMessage(error, query, channelName), error.code);
       if (error instanceof PlayError) return fail(playErrorMessage(error, query), error.code);
@@ -858,7 +861,7 @@ export class DashboardSyncService {
 
     const message = i18n.__mf("dashboardPlay.playlist", { count: added, title: truncate(collection.name || "Collection", 80) });
     const full = collectionFullNote(added, leftOut, result.queueCap);
-    return { ok: true, message: full ? `${message} ${full}` : message, queue: result.queue, data: { position: result.position, added } };
+    return { ok: true, message: full ? `${message} ${full}` : message, queue: result.queue, data: { track: result.track.id, position: result.position, added } };
   }
 
   /**

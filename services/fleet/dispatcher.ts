@@ -40,6 +40,7 @@ import { formatDuration, isHttpUrl, linkLabel, safeText } from "../../utils/form
 import { isLiveTrack } from "../sourceQueries";
 import { currentLocale, i18n } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
+import { noteAnswer, noteSlowStart } from "../../utils/slowStart";
 import { listenersIn } from "../../utils/queue";
 import { DatabaseService } from "../database";
 import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
@@ -252,6 +253,7 @@ async function premiumActive(guildId: string): Promise<boolean> {
 
 async function reply(interaction: RepliableInteraction, payload: { content: string; components?: ActionRowBuilder<ButtonBuilder>[] }, ephemeral: boolean) {
   const body = { content: payload.content, components: payload.components ?? [], allowedMentions: NO_MENTIONS };
+  noteAnswer(interaction, body);
   try {
     if (interaction.deferred || interaction.replied) await interaction.editReply(body);
     else await interaction.reply({ ...body, flags: ephemeral ? EPHEMERAL : undefined });
@@ -399,8 +401,16 @@ async function handOff(request: DispatchRequest, instance: number, voice: VoiceB
   if (request.outcome) request.outcome.handedOff = result.status === "completed";
   let content = resultLine(name, result, "🎶");
   if (result.status === "completed" && request.radio) content += `\n-# 📻 ${i18n.__("player.autoplayEnabled")}`;
-  if (followUp) await privately(interaction, content);
-  else await reply(interaction, { content }, ephemeral);
+  // A private follow-up is a message of its own: its first text stays.
+  if (followUp) return void (await privately(interaction, content));
+  await reply(interaction, { content }, ephemeral);
+
+  const track = result.status === "completed" ? (result.data as { track?: string } | undefined)?.track : undefined;
+  if (!track) return;
+  const loadingContent = `${content}\n-# ⏳ ${i18n.__("play.slowStart")}`;
+  const isLoading = async () =>
+    (await getInstancePlaybackState(interaction.guildId, instance).catch(() => null))?.loading === track;
+  void noteSlowStart(interaction, isLoading, (loading) => reply(interaction, { content: loading ? loadingContent : content }, ephemeral));
 }
 
 /**

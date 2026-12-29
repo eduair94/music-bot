@@ -165,6 +165,8 @@ export interface LivePlaybackState {
   isPaused: boolean;
   volume: number;
   currentTrack?: LiveTrack;
+  /** The song whose turn came and that has made no sound yet: its id, as the answer to a "play" gives it (`data.track`). */
+  loading?: string;
   /** Position in ms, measured at `positionAt` (epoch ms). */
   currentPosition: number;
   positionAt: number;

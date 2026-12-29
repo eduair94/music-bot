@@ -21,7 +21,8 @@ vi.mock("../../utils/audioSettings", () => ({
 vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () => false), premiumFeaturesOf: vi.fn(async () => new Set()) }));
 
 import { DiscordPlayerService } from "../../services/discordPlayer";
-import { runPlay, SLOW_START_MS } from "../../utils/playFlow";
+import { runPlay } from "../../utils/playFlow";
+import { SLOW_START_MS } from "../../utils/slowStart";
 
 const service = DiscordPlayerService.getInstance();
 /** The song makes its first sound, as the player's own listener notes it. */

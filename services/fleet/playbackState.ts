@@ -8,6 +8,7 @@ import {
 } from "../../shared/services/redis";
 import type { ITrack, TrackSource } from "../../shared/types";
 import { INSTANCE, isLinked } from "../../utils/instance";
+import { loadingSong } from "../../utils/slowStart";
 import { DatabaseService } from "../database";
 import { isGuessGameQueue, QueueMetadata } from "../discordPlayer";
 import { targetKbps } from "../audioEncoder";
@@ -90,6 +91,7 @@ export function buildLiveState(queue: GuildQueue): LivePlaybackState {
     isPaused: queue.node.isPaused(),
     volume: queue.node.volume,
     currentTrack: current ? toLiveTrack(current, true) : undefined,
+    loading: hidden ? undefined : loadingSong(queue)?.id,
     currentPosition: position,
     positionAt: now,
     queue: hidden ? [] : queue.tracks.toArray().slice(0, 50).map((t) => toLiveTrack(t)),
