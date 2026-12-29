@@ -157,6 +157,8 @@ type SpawnFn = typeof nodeSpawn;
  *   FFmpeg stayed until the bot restarted.
  *
  * A song that ends by itself is not destroyed: its last seconds are still to be read.
+ * In those last seconds only discord-player's filter chain calls destroy(): with it turned off
+ * (disableFilterer, disableVolume and disableEqualizer) FFmpeg would be left running again.
  */
 function endWithStream(stream: { destroy?(error?: Error): unknown }, ffmpeg: ChildProcess): void {
   const destroy = stream.destroy?.bind(stream);
