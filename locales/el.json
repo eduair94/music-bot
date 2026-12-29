@@ -112,6 +112,7 @@
     "optionSource": "Πού να γίνει αναζήτηση όταν γράφεις ένα όνομα",
     "addedTitle": "Προστέθηκε στην ουρά",
     "nowPlayingTitle": "Παίζει τώρα",
+    "slowStart": "Αυτό το τραγούδι αργεί λίγο να φορτώσει. Θα ξεκινήσει μόνο του.",
     "playlistTitle": "Η playlist προστέθηκε",
     "playlistTracks": "{count} τραγούδια",
     "position": "Θέση #{position}",

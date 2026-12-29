@@ -112,6 +112,7 @@
     "optionSource": "Nơi tìm kiếm khi bạn nhập tên",
     "addedTitle": "Đã thêm vào hàng chờ",
     "nowPlayingTitle": "Đang phát",
+    "slowStart": "Bài này tải lâu hơn bình thường. Nhạc sẽ tự phát.",
     "playlistTitle": "Đã thêm playlist",
     "playlistTracks": "{count} bài hát",
     "position": "Vị trí #{position}",

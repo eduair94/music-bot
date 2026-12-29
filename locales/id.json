@@ -112,6 +112,7 @@
     "optionSource": "Tempat mencari saat kamu mengetik judul",
     "addedTitle": "Ditambahkan ke antrean",
     "nowPlayingTitle": "Sedang diputar",
+    "slowStart": "Lagu ini butuh waktu lebih lama untuk dimuat. Nanti mulai sendiri.",
     "playlistTitle": "Playlist ditambahkan",
     "playlistTracks": "{count} lagu",
     "position": "Posisi #{position}",

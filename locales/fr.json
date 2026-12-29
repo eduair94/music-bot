@@ -112,6 +112,7 @@
     "optionSource": "Où chercher quand tu tapes un nom",
     "addedTitle": "Ajouté à la file d'attente",
     "nowPlayingTitle": "En cours de lecture",
+    "slowStart": "Ce titre met plus de temps à charger. Il démarre tout seul.",
     "playlistTitle": "Playlist ajoutée",
     "playlistTracks": "{count} titres",
     "position": "Position n°{position}",

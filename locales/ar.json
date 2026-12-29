@@ -112,6 +112,7 @@
     "optionSource": "وين أبحث لما تكتب اسم",
     "addedTitle": "تمت الإضافة إلى القائمة",
     "nowPlayingTitle": "يتم التشغيل الآن",
+    "slowStart": "تستغرق هذه الأغنية وقتًا أطول في التحميل. ستبدأ تلقائيًا.",
     "playlistTitle": "تمت إضافة قائمة التشغيل",
     "playlistTracks": "{count} أغنية",
     "position": "الموضع #{position}",

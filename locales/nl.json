@@ -112,6 +112,7 @@
     "optionSource": "Waar zoeken als je een naam typt",
     "addedTitle": "Toegevoegd aan de wachtrij",
     "nowPlayingTitle": "Nu aan het spelen",
+    "slowStart": "Dit nummer laadt wat langer. Het start vanzelf.",
     "playlistTitle": "Afspeellijst toegevoegd",
     "playlistTracks": "{count} nummers",
     "position": "Positie #{position}",

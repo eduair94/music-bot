@@ -112,6 +112,7 @@
     "optionSource": "แหล่งที่จะค้นหาเมื่อพิมพ์ชื่อเพลง",
     "addedTitle": "เพิ่มลงคิวแล้ว",
     "nowPlayingTitle": "กำลังเล่น",
+    "slowStart": "เพลงนี้ใช้เวลาโหลดนานกว่าปกติ เดี๋ยวจะเริ่มเล่นเอง",
     "playlistTitle": "เพิ่มเพลย์ลิสต์แล้ว",
     "playlistTracks": "{count} เพลง",
     "position": "ลำดับที่ #{position}",

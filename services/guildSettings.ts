@@ -15,6 +15,7 @@ export class GuildSettingsService {
   private static instance: GuildSettingsService;
   private cache: Map<string, IGuildSettings> = new Map();
   private cacheTimeout = 5 * 60 * 1000; // 5 minutes cache
+  private readonly changeListeners = new Set<(guildId: string) => void>();
 
   private constructor() {}
 
@@ -124,6 +125,24 @@ export class GuildSettingsService {
   }
 
   /**
+   * Hear that a server's settings changed: here, on the dashboard or in
+   * another bot process. The new ones can already be read when it is called.
+   */
+  public onChange(listener: (guildId: string) => void): void {
+    this.changeListeners.add(listener);
+  }
+
+  private changed(guildId: string): void {
+    for (const listener of this.changeListeners) {
+      try {
+        listener(guildId);
+      } catch (error) {
+        console.error(`[GuildSettings] A change listener failed for ${guildId}:`, error);
+      }
+    }
+  }
+
+  /**
    * Update settings for a guild
    */
   public async updateSettings(
@@ -147,6 +166,7 @@ export class GuildSettingsService {
           // Update cache
           this.cache.set(guildId, settings as IGuildSettings);
           publishSettingsChanged(guildId, Object.keys(updates));
+          this.changed(guildId);
         }
 
         return settings as IGuildSettings;
@@ -160,6 +180,7 @@ export class GuildSettingsService {
     const cached = this.cache.get(guildId) || this.getDefaultSettings(guildId);
     const updated = { ...cached, ...updates, updatedAt: new Date() };
     this.cache.set(guildId, updated);
+    this.changed(guildId);
     return updated;
   }
 
@@ -293,6 +314,7 @@ export class GuildSettingsService {
         // Update cache
         this.cache.set(guildId, settings);
         publishSettingsChanged(guildId, ["*"]);
+        this.changed(guildId);
         return settings;
       } catch (error) {
         console.error(`[GuildSettings] Error resetting settings for ${guildId}:`, error);
@@ -301,6 +323,7 @@ export class GuildSettingsService {
 
     // Reset in-memory cache
     this.cache.set(guildId, defaults);
+    this.changed(guildId);
     return defaults;
   }
 
@@ -309,7 +332,10 @@ export class GuildSettingsService {
    * another bot instance) changes them. Call once Redis is reachable.
    */
   public async listenForChanges(): Promise<void> {
-    await startSettingsInvalidation((guildId) => this.clearCache(guildId));
+    await startSettingsInvalidation((guildId) => {
+      this.clearCache(guildId);
+      this.changed(guildId);
+    });
   }
 
   /**

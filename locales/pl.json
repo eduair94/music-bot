@@ -115,6 +115,7 @@
     "optionSource": "Gdzie szukać, gdy wpisujesz nazwę",
     "addedTitle": "Dodano do kolejki",
     "nowPlayingTitle": "Teraz gra",
+    "slowStart": "Ten utwór ładuje się dłużej. Zacznie się sam.",
     "playlistTitle": "Dodano playlistę",
     "playlistTracks": "Utwory: {count}",
     "position": "Pozycja #{position}",

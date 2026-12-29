@@ -112,6 +112,7 @@
     "optionSource": "輸入名稱時要搜尋的平台",
     "addedTitle": "已加入佇列",
     "nowPlayingTitle": "正在播放",
+    "slowStart": "這首歌載入時間較長，準備好後會自動播放。",
     "playlistTitle": "已加入播放清單",
     "playlistTracks": "{count} 首歌",
     "position": "第 #{position} 位",

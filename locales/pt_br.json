@@ -112,6 +112,7 @@
     "optionSource": "Onde pesquisar quando você digita um nome",
     "addedTitle": "Adicionada à fila",
     "nowPlayingTitle": "Tocando agora",
+    "slowStart": "Esta demora mais para carregar. Ela começa sozinha.",
     "playlistTitle": "Playlist adicionada",
     "playlistTracks": "{count} músicas",
     "position": "Posição #{position}",

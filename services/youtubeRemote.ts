@@ -64,7 +64,7 @@ export async function remoteAudioUrl(source: string, timeoutMs = REMOTE_TIMEOUT_
 
 /** How long after a bot check the next songs are still fetched ahead: longer than nearly every song, so a spell is followed to its end. */
 export const SPELL_MS = 10 * 60_000;
-/** How long a song fetched ahead is not asked for again. */
+/** How long the address of a song fetched ahead is good for, without asking again. */
 const PREPARED_MS = 30 * 60_000;
 
 /**
@@ -73,14 +73,15 @@ const PREPARED_MS = 30 * 60_000;
  * A bot check comes in spells: on 2026-12-29 it refused every song from 00:37
  * to 02:34 UTC. Each one then waited for the service to download it: 14.8 s of
  * silence between songs (median of 53, 20 s at p90) against 1.9 s normally.
- * The service keeps what it fetched and answers for it in under 0.5 s, so
- * asking for the next song while the current one plays takes that wait away.
+ * Asking for the next song while the current one plays takes that wait away.
+ * The address is kept for the song's turn: the service usually answers for what
+ * it fetched in under 0.5 s, but downloads it again when it could not write it down.
  * Outside a spell nothing is asked for: the local download is as fast.
  */
 export class RemoteAhead {
   private refusedAt = Number.NEGATIVE_INFINITY;
   private readonly inFlight = new Map<string, Promise<string>>();
-  private readonly prepared = new Map<string, number>();
+  private readonly prepared = new Map<string, { at: number; url?: string }>();
 
   constructor(private readonly ask: (source: string) => Promise<string> = remoteAudioUrl) {}
 
@@ -93,8 +94,15 @@ export class RemoteAhead {
     return Date.now() - this.refusedAt < SPELL_MS;
   }
 
-  /** The address of the song's audio, sharing a request already on its way. */
+  /** The address of the song's audio: fetched ahead, on its way already, or asked for now. */
   audioUrl(source: string): Promise<string> {
+    const ready = this.prepared.get(source);
+    if (ready?.url && Date.now() - ready.at < PREPARED_MS) {
+      const { url } = ready;
+      // Handed out once: a song that has to be fetched again may have had a bad file.
+      ready.url = undefined;
+      return Promise.resolve(url);
+    }
     const running = this.inFlight.get(source);
     if (running) return running;
     const asked = this.ask(source).finally(() => this.inFlight.delete(source));
@@ -106,11 +114,12 @@ export class RemoteAhead {
   async prepare(source: string): Promise<void> {
     if (!/^https?:\/\/([\w-]+\.)?(youtube\.com|youtu\.be)\//i.test(source)) return;
     const now = Date.now();
-    for (const [url, at] of this.prepared) if (now - at >= PREPARED_MS) this.prepared.delete(url);
+    for (const [url, { at }] of this.prepared) if (now - at >= PREPARED_MS) this.prepared.delete(url);
     if (!this.inSpell || this.prepared.has(source)) return;
-    this.prepared.set(source, now);
+    const entry: { at: number; url?: string } = { at: now };
+    this.prepared.set(source, entry);
     try {
-      await this.audioUrl(source);
+      entry.url = await this.audioUrl(source);
     } catch (error) {
       // Its own turn asks again, and has other ways to play it.
       this.prepared.delete(source);

@@ -112,6 +112,7 @@
     "optionSource": "Unde să caut când scrii un nume",
     "addedTitle": "Adăugată în coadă",
     "nowPlayingTitle": "Se redă acum",
+    "slowStart": "Melodia asta se încarcă mai greu. Pornește singură.",
     "playlistTitle": "Playlist adăugat",
     "playlistTracks": "{count} piese",
     "position": "Poziția #{position}",

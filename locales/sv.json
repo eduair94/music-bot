@@ -112,6 +112,7 @@
     "optionSource": "Var det ska sökas när du skriver ett namn",
     "addedTitle": "Tillagd i kön",
     "nowPlayingTitle": "Spelas nu",
+    "slowStart": "Den här låten tar längre tid att ladda. Den startar av sig själv.",
     "playlistTitle": "Spellista tillagd",
     "playlistTracks": "{count} låtar",
     "position": "Plats #{position}",

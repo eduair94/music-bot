@@ -112,6 +112,7 @@
     "optionSource": "Te wāhi hei rapu ina patohia e koe he ingoa",
     "addedTitle": "Kua tāpiritia ki te rārangi tatari",
     "nowPlayingTitle": "E tākaro ana ināianei",
+    "slowStart": "He roa ake te uta o tēnei waiata. Ka tīmata noa ia.",
     "playlistTitle": "Kua tāpiritia te rārangi waiata",
     "playlistTracks": "{count} waiata",
     "position": "Tūranga #{position}",

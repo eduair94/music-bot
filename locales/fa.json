@@ -112,6 +112,7 @@
     "optionSource": "وقتی نام را تایپ می‌کنی کجا جستجو شود",
     "addedTitle": "به صف اضافه شد",
     "nowPlayingTitle": "در حال پخش",
+    "slowStart": "بارگذاری این آهنگ کمی بیشتر طول می‌کشد. خودش شروع می‌شود.",
     "playlistTitle": "پلی‌لیست اضافه شد",
     "playlistTracks": "{count} آهنگ",
     "position": "جایگاه #{position}",

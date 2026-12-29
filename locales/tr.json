@@ -112,6 +112,7 @@
     "optionSource": "İsim yazdığında nerede aranacağı",
     "addedTitle": "Sıraya eklendi",
     "nowPlayingTitle": "Şimdi çalıyor",
+    "slowStart": "Bu şarkının yüklenmesi biraz uzun sürüyor. Kendiliğinden başlayacak.",
     "playlistTitle": "Çalma listesi eklendi",
     "playlistTracks": "{count} şarkı",
     "position": "Sıra #{position}",

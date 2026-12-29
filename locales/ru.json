@@ -112,6 +112,7 @@
     "optionSource": "Где искать, когда вводишь название",
     "addedTitle": "Добавлено в очередь",
     "nowPlayingTitle": "Сейчас играет",
+    "slowStart": "Эта песня загружается дольше обычного. Она начнётся сама.",
     "playlistTitle": "Плейлист добавлен",
     "playlistTracks": "Песен: {count}",
     "position": "Позиция #{position}",

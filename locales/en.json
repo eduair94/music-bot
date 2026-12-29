@@ -144,6 +144,7 @@
     "optionSource": "Where to search when you type a name",
     "addedTitle": "Added to the queue",
     "nowPlayingTitle": "Now playing",
+    "slowStart": "This one takes longer to load. It starts by itself.",
     "playlistTitle": "Playlist added",
     "playlistTracks": "{count} songs",
     "position": "Position #{position}",

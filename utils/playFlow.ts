@@ -305,6 +305,8 @@ const joinNotices = new WeakSet<object>();
  * there goes in a container.
  */
 const cardReplies = new WeakSet<object>();
+/** What `answer` last put in an interaction's reply. */
+const lastAnswer = new WeakMap<RepliableInteraction, Record<string, unknown>>();
 
 /** For a caller that made the reply a Components V2 message itself (a search pick's `update`). */
 export function markCardReply(interaction: object): void {
@@ -313,6 +315,7 @@ export function markCardReply(interaction: object): void {
 
 /** Answer a play request: the reply, or a change to the reply already there. Never throws. */
 export async function answer(interaction: RepliableInteraction, payload: Record<string, unknown>, ephemeral = false) {
+  lastAnswer.set(interaction, payload);
   const flags = ((payload.flags as number) ?? 0) | (ephemeral ? MessageFlags.Ephemeral : 0);
   // An answer repeats what the member typed (a query, a file's name): it never pings anyone.
   const body: Record<string, unknown> = { allowedMentions: { parse: [] }, ...payload };
@@ -502,8 +505,11 @@ export async function playsHere(request: PlayRequest, overAutoplay = false): Pro
   return !(await dispatchAfterWait(routed));
 }
 
-/** The confirmation shown after a successful /play. */
-export function buildPlayReply(result: EnqueueResult, query: string): ContainerBuilder {
+/**
+ * The confirmation shown after a successful /play. `loading` adds that the
+ * song takes longer than usual to load (see `noteSlowStart`).
+ */
+export function buildPlayReply(result: EnqueueResult, query: string, loading = false): ContainerBuilder {
   const { track, playlist, added, position, qualityBadge } = result;
   // A Founder's song that went ahead of the plain ones says so.
   const priority = position > 0 && isPriorityTrack(track) ? ` · ⚡ ${i18n.__("priorityQueue.badge")}` : "";
@@ -528,7 +534,7 @@ export function buildPlayReply(result: EnqueueResult, query: string): ContainerB
   }
 
   const full = queueFullNote(result, result.queueCap);
-  const text = `-# ${header}\n${body}` + (full ? `\n-# 📜 ${full}` : "") + (qualityBadge ? `\n-# ${qualityBadge}` : "");
+  const text = `-# ${header}\n${body}` + (full ? `\n-# 📜 ${full}` : "") + (qualityBadge ? `\n-# ${qualityBadge}` : "") + (loading ? `\n⏳ ${i18n.__("play.slowStart")}` : "");
   const thumb = playlist?.thumbnail || track.thumbnail;
   // A single song that starts now gets its cover in the player panel; an album or playlist shows its own here.
   if (isHttpUrl(thumb) && (position !== 0 || (playlist && added > 1))) {
@@ -825,6 +831,37 @@ export async function enqueueFor(
   }
 }
 
+/** A song asked for that is still silent this long after its confirmation is said to be loading (most start within 2 s). */
+export const SLOW_START_MS = 5_000;
+/** How long the confirmation goes on saying it. */
+const SLOW_NOTE_MS = 55_000;
+
+/** Whether the song's turn came and it has made no sound yet. False once it plays, fails or is stopped. */
+function isLoading({ queue, track }: EnqueueResult): boolean {
+  const { openTrack, endedEarly } = (queue.metadata ?? {}) as QueueMetadata;
+  return !queue.deleted && queue.currentTrack?.id === track.id && openTrack?.track.id !== track.id && endedEarly?.id !== track.id;
+}
+
+/**
+ * "Now playing" with no sound looks broken: when YouTube refuses this server
+ * the song comes another way, in about 15 s. The confirmation then says so
+ * for as long as the song loads. The player tells nobody about a song stopped
+ * before its first sound, so it is asked every second.
+ */
+function noteSlowStart(result: EnqueueResult, show: (loading: boolean) => unknown): void {
+  setTimeout(() => {
+    if (!isLoading(result)) return;
+    show(true);
+    const until = Date.now() + SLOW_NOTE_MS;
+    const check = setInterval(() => {
+      if (isLoading(result) && Date.now() < until) return;
+      clearInterval(check);
+      show(false);
+    }, 1000);
+    check.unref();
+  }, SLOW_START_MS).unref();
+}
+
 /**
  * The one play pipeline behind /play, /playnext, search picks and the
  * "Play in voice channel" context menu: `enqueueFor` plus the confirmation.
@@ -847,10 +884,20 @@ export async function runPlay(request: PlayRequest): Promise<EnqueueResult | nul
   const result = await enqueueFor(interaction, { query, next, searchEngine }, { ephemeral, label: request.label, hint: request.hint });
   if (!result) return null;
   if (plain && (await playOverAutoplay(interaction.member, result))) result.position = 0;
-  await answer(
-    interaction,
-    { components: [buildPlayReply(result, query)], flags: V2, allowedMentions: { parse: [] } },
-    ephemeral
-  );
+  // Both built now: the line moves on, and the reply goes on saying what it said.
+  const [reply, loadingReply] = [false, true].map((loading) => buildPlayReply(result, query, loading));
+  const confirm = (container: ContainerBuilder) =>
+    answer(interaction, { components: [container], flags: V2, allowedMentions: { parse: [] } }, ephemeral);
+  await confirm(reply);
+  // A radio and a collection put their own words over this reply.
+  if (!request.radio && !request.local) {
+    let ours = lastAnswer.get(interaction);
+    noteSlowStart(result, (loading) => {
+      // Another song picked in the same /search answered since: the reply is about that one now.
+      if (lastAnswer.get(interaction) !== ours) return;
+      void confirm(loading ? loadingReply : reply);
+      ours = lastAnswer.get(interaction);
+    });
+  }
   return result;
 }

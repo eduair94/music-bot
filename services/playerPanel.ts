@@ -4,6 +4,7 @@ import {
   ButtonInteraction,
   ButtonStyle,
   ChannelType,
+  ComponentType,
   ContainerBuilder,
   GuildMember,
   Message,
@@ -120,21 +121,26 @@ interface PassLine {
   news: boolean;
 }
 
+/** A server's settings, null while they are unknown. */
+async function knownSettings(guildId: string) {
+  try {
+    const settings = await withTimeout(GuildSettingsService.getInstance().getSettings(guildId), SETTINGS_TIMEOUT_MS, null);
+    return settings && !settings.unread ? settings : null;
+  } catch (error) {
+    console.warn(`[Panel] Settings of ${guildId} not read:`, (error as Error)?.message ?? error);
+    return null;
+  }
+}
+
 /**
  * The Pass answers on the main bot only, and a server can turn it off, or just
  * the names (/settings behavior levelups). Nothing while its settings are unknown.
  */
 async function passLineOf(guildId: string): Promise<PassLine> {
-  try {
-    const settings = await withTimeout(GuildSettingsService.getInstance().getSettings(guildId), SETTINGS_TIMEOUT_MS, null);
-    if (settings && !settings.unread) {
-      const off = settings.disabledCommands?.includes("pass") || settings.disabledModules?.includes("rewards");
-      return { button: commands.has("pass") && !off, news: settings.levelUps !== false };
-    }
-  } catch (error) {
-    console.warn(`[Panel] Settings of ${guildId} not read:`, (error as Error)?.message ?? error);
-  }
-  return { button: false, news: false };
+  const settings = await knownSettings(guildId);
+  if (!settings) return { button: false, news: false };
+  const off = settings.disabledCommands?.includes("pass") || settings.disabledModules?.includes("rewards");
+  return { button: commands.has("pass") && !off, news: settings.levelUps !== false };
 }
 
 function accentFrom(hex: string | undefined | null): number {
@@ -209,6 +215,8 @@ export class PlayerPanelService {
   private panels = new Map<string, PanelRef>();
   private chains = new Map<string, Promise<unknown>>();
   private refreshTimers = new Map<string, NodeJS.Timeout>();
+  /** Ended cards still up that name who earned something, with those words. */
+  private recaps = new Map<string, Set<{ message: Message; earned: string }>>();
 
   public static getInstance(): PlayerPanelService {
     if (!this.instance) this.instance = new PlayerPanelService();
@@ -610,8 +618,8 @@ export class PlayerPanelService {
       const autoplayOn = Boolean(((queue.metadata || {}) as QueueMetadata).autoplay);
       // The music ended or someone stopped it: "how did it sound?" and "save as server playlist".
       const sessionOffer = over ? await prepareSessionOffer(guildId, session) : null;
+      const earned = sayEarned && recap ? runWithLocale(locale, recap) : null;
       const container = runWithLocale(locale, () => {
-        const earned = sayEarned && recap ? recap() : null;
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
         if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { pass: offerPass, earned, session: sessionOffer, feedback: true });
         if (reason === "disconnected") return buildEndedPanel(`👋 ${i18n.__("player.disconnected")}`, { pass: offerPass && Boolean(earned), earned });
@@ -634,9 +642,47 @@ export class PlayerPanelService {
       const ttl = reason === "restarting" ? RESTARTING_PANEL_TTL_MS : withButtons ? FROZEN_PANEL_WITH_BUTTONS_TTL_MS : FROZEN_PANEL_TTL_MS;
       // Kept in Redis too: a restart before the timer fires must not leave the summary behind.
       if (edited) void scheduleDelete(edited, ttl);
+      if (edited && earned) {
+        const shown = { message: edited, earned };
+        const up = this.recaps.get(guildId) ?? new Set();
+        this.recaps.set(guildId, up.add(shown));
+        setTimeout(() => {
+          up.delete(shown);
+          if (!up.size && this.recaps.get(guildId) === up) this.recaps.delete(guildId);
+        }, ttl).unref();
+      }
       return Boolean(edited && sessionOffer?.ask);
     });
     return { tracksPlayed: session?.tracks.length ?? 0, asked: asked === true };
+  }
+
+  /** A server's settings changed: its cards show only what they still allow, also those finished sessions left. */
+  private async settingsChanged(guildId: string): Promise<void> {
+    const queue = DiscordPlayerService.getInstance().getQueue(guildId);
+    if (queue) this.refresh(queue);
+    // In line behind a card being ended right now.
+    await this.enqueue(guildId, async () => {
+      // Unknown settings say nothing about the names: only a clear "off" takes them away.
+      if (!this.recaps.has(guildId) || (await knownSettings(guildId))?.levelUps !== false) return;
+      const up = [...this.recaps.get(guildId)!];
+      this.recaps.delete(guildId);
+      await Promise.all(up.map((shown) => this.withoutNames(shown.message, shown.earned)));
+    });
+  }
+
+  /** Takes the line `earned` off a card left by a finished session. */
+  private async withoutNames(card: Message, earned: string): Promise<void> {
+    // As it is now: its buttons may have been used since. Deleted meanwhile: nothing to do.
+    const message = await card.fetch().catch(() => null);
+    if (!message) return;
+    const components = message.components.map((component) => {
+      const json = component.toJSON();
+      if (json.type !== ComponentType.Container) return json;
+      return { ...json, components: json.components.filter((part) => part.type !== ComponentType.TextDisplay || part.content.trim() !== earned.trim()) };
+    });
+    await message
+      .edit({ components, flags: V2, allowedMentions: NO_MENTIONS })
+      .catch((error: unknown) => console.warn("[Panel] Names not taken off an ended card:", (error as Error)?.message ?? error));
   }
 
   /** The queue ran out: freeze the card, then maybe the share nudge (which knows whether the card asked). */
@@ -695,6 +741,7 @@ export class PlayerPanelService {
     // because the bot was disconnected or left alone: the summary says which.
     player.events.on("queueDelete", (queue) => void this.end(queue, stopReason(queue) === "stopped" ? "stopped" : "disconnected"));
     player.events.on("disconnect", (queue) => void this.end(queue, "disconnected"));
+    GuildSettingsService.getInstance().onChange((guildId) => void this.settingsChanged(guildId));
     // A station's next song: the panel of the server playing it shows it.
     onOnAirChange((track) => {
       for (const queue of player.nodes.cache.values()) {

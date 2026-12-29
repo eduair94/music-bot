@@ -112,6 +112,7 @@
     "optionSource": "Dove cercare quando scrivi un nome",
     "addedTitle": "Aggiunta alla coda",
     "nowPlayingTitle": "In riproduzione",
+    "slowStart": "Questo brano ci mette di più a caricarsi. Parte da solo.",
     "playlistTitle": "Playlist aggiunta",
     "playlistTracks": "{count} canzoni",
     "position": "Posizione #{position}",

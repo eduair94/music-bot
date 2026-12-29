@@ -112,6 +112,7 @@
     "optionSource": "Де шукати, коли ти вводиш назву",
     "addedTitle": "Додано до черги",
     "nowPlayingTitle": "Зараз грає",
+    "slowStart": "Ця пісня завантажується довше, ніж зазвичай. Вона почнеться сама.",
     "playlistTitle": "Плейлист додано",
     "playlistTracks": "Пісень: {count}",
     "position": "Позиція #{position}",

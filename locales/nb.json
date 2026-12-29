@@ -112,6 +112,7 @@
     "optionSource": "Hvor det skal søkes når du skriver et navn",
     "addedTitle": "Lagt til i køen",
     "nowPlayingTitle": "Spilles nå",
+    "slowStart": "Denne sangen bruker lengre tid på å laste. Den starter av seg selv.",
     "playlistTitle": "Spilleliste lagt til",
     "playlistTracks": "{count} sanger",
     "position": "Posisjon #{position}",

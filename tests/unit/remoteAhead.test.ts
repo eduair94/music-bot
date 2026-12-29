@@ -52,7 +52,26 @@ describe("fetching the next song ahead", () => {
     expect(ask).toHaveBeenCalledTimes(1);
   });
 
-  it("asks again at the song's turn: the address may have changed, and a failed fetch gets another chance", async () => {
+  it("gives the song's turn the address already fetched, once and for half an hour", async () => {
+    // The service can fail to write down what it stored (2026-12-29): asked again, it downloads the song again.
+    const ask = vi.fn(async () => FILE);
+    const remote = new RemoteAhead(ask);
+    remote.noteBotCheck();
+    await remote.prepare(URL);
+    expect(await remote.audioUrl(URL)).toBe(FILE);
+    expect(ask).toHaveBeenCalledTimes(1);
+    await remote.audioUrl(URL);
+    expect(ask).toHaveBeenCalledTimes(2);
+
+    const late = URL.replace("aaa", "bbb");
+    await remote.prepare(late);
+    expect(ask).toHaveBeenCalledTimes(3);
+    vi.advanceTimersByTime(30 * 60_000);
+    await remote.audioUrl(late);
+    expect(ask).toHaveBeenCalledTimes(4);
+  });
+
+  it("asks again at the song's turn when fetching it ahead failed", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
     const ask = vi.fn<(source: string) => Promise<string>>().mockRejectedValueOnce(new Error("HTTP 502")).mockResolvedValue(FILE);
     const remote = new RemoteAhead(ask);

@@ -112,6 +112,7 @@
     "optionSource": "Wo gesucht wird, wenn du einen Namen eingibst",
     "addedTitle": "Zur Warteschlange hinzugefügt",
     "nowPlayingTitle": "Läuft gerade",
+    "slowStart": "Dieser Song braucht länger zum Laden. Er startet von selbst.",
     "playlistTitle": "Playlist hinzugefügt",
     "playlistTracks": "{count} Songs",
     "position": "Position #{position}",

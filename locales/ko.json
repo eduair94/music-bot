@@ -112,6 +112,7 @@
     "optionSource": "제목으로 검색할 때 사용할 곳",
     "addedTitle": "대기열에 추가됨",
     "nowPlayingTitle": "지금 재생 중",
+    "slowStart": "이 곡은 불러오는 데 시간이 더 걸려요. 준비되면 저절로 시작돼요.",
     "playlistTitle": "플레이리스트 추가됨",
     "playlistTracks": "{count}곡",
     "position": "#{position}번째",

@@ -1,10 +1,12 @@
+import { EventEmitter } from "events";
 import { QueueRepeatMode } from "discord-player";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../../locales/en.json";
 
 const settings = vi.fn(async () => ({}) as Record<string, unknown>);
+const change = vi.hoisted(() => ({ settings: (_guildId: string) => undefined as void }));
 vi.mock("../../services/guildSettings", () => ({
-  GuildSettingsService: { getInstance: () => ({ getSettings: settings, getCachedSettings: () => null }) }
+  GuildSettingsService: { getInstance: () => ({ getSettings: settings, getCachedSettings: () => null, onChange: (listener: (guildId: string) => void) => void (change.settings = listener) }) }
 }));
 vi.mock("../../services/sessionEnd", async (original) => ({
   ...(await original<object>()),
@@ -18,7 +20,7 @@ import { PlayerPanelService } from "../../services/playerPanel";
 import { commands } from "../../structs/commandRegistry";
 import { registerListenerNews } from "../../structs/listenerNews";
 
-vi.spyOn(DiscordPlayerService.getInstance(), "getPlayer").mockReturnValue(null as any);
+const getPlayer = vi.spyOn(DiscordPlayerService.getInstance(), "getPlayer").mockReturnValue(null as any);
 vi.spyOn(DiscordPlayerService.getInstance(), "openTrackPlayedMs").mockReturnValue(0 as any);
 const panel = PlayerPanelService.getInstance();
 const queue: any = {
@@ -126,5 +128,66 @@ describe("what the session earned, on the card at the end", () => {
   it("is left out where level-ups are off", async () => {
     settings.mockResolvedValue({ levelUps: false });
     expect(await ended("ended")).not.toContain("RECAP");
+  });
+});
+
+describe("the names, once a server turns them off", () => {
+  const getQueue = vi.spyOn(DiscordPlayerService.getInstance(), "getQueue");
+  beforeEach(() => {
+    getPlayer.mockReturnValueOnce({ events: new EventEmitter() } as any);
+    panel.attach();
+  });
+  afterEach(() => void getQueue.mockReset());
+
+  it("leave the playing card", () => {
+    const refresh = vi.spyOn(panel, "refresh").mockImplementation(() => undefined);
+    getQueue.mockReturnValue(queue);
+    change.settings("g1");
+    expect(refresh).toHaveBeenCalledWith(queue);
+    refresh.mockRestore();
+  });
+
+  /** The card a session left, as Discord holds it: `edit` gets each later change. */
+  async function leftBehind(): Promise<{ edit: ReturnType<typeof vi.fn>; parts: any[] }> {
+    getQueue.mockReturnValue(null);
+    takeRecap.mockReturnValue(() => "RECAP <@1>");
+    const card: any = { components: [] };
+    const edit = vi.fn(async (payload: any) => ((card.components = payload.components), card));
+    Object.assign(card, { edit, fetch: async () => card });
+    vi.spyOn(panel as any, "fetchPanel").mockResolvedValue(card);
+    await panel.end(queue, "ended");
+    const parts = card.components[0].toJSON().components;
+    edit.mockClear();
+    return { edit, parts };
+  }
+
+  it("leave the card of a session that ended, and nothing else does", async () => {
+    const { edit, parts } = await leftBehind();
+    settings.mockResolvedValue({ levelUps: false });
+    change.settings("g1");
+    await vi.waitFor(() => expect(edit).toHaveBeenCalledOnce());
+    const kept = edit.mock.calls[0][0].components[0].components;
+    expect(JSON.stringify(kept)).not.toContain("RECAP");
+    expect(kept).toEqual(parts.filter((part: any) => part.content !== "RECAP <@1>"));
+    expect(kept).toHaveLength(parts.length - 1);
+  });
+
+  it("leave every card still up, not just the last one", async () => {
+    const cards = [await leftBehind(), await leftBehind()];
+    settings.mockResolvedValue({ levelUps: false });
+    change.settings("g1");
+    await panel.idle("g1");
+    for (const { edit } of cards) expect(edit).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ["it was another setting that changed", { levelUps: true }],
+    ["the settings cannot be read", { unread: true }]
+  ])("stay when %s", async (_why, now) => {
+    const { edit } = await leftBehind();
+    settings.mockResolvedValue(now);
+    change.settings("g1");
+    await panel.idle("g1");
+    expect(edit).not.toHaveBeenCalled();
   });
 });

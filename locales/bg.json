@@ -112,6 +112,7 @@
     "optionSource": "Къде да се търси, когато въведеш име",
     "addedTitle": "Добавено в опашката",
     "nowPlayingTitle": "Сега свири",
+    "slowStart": "Тази песен се зарежда по-дълго. Ще започне сама.",
     "playlistTitle": "Плейлистът е добавен",
     "playlistTracks": "{count} песни",
     "position": "Позиция #{position}",

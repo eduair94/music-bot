@@ -112,6 +112,7 @@
     "optionSource": "曲名で検索するときの検索先",
     "addedTitle": "キューに追加しました",
     "nowPlayingTitle": "再生中",
+    "slowStart": "この曲は読み込みに時間がかかっています。準備ができると自動で始まります。",
     "playlistTitle": "プレイリストを追加しました",
     "playlistTracks": "{count} 曲",
     "position": "#{position} 番目",

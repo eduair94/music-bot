@@ -112,6 +112,7 @@
     "optionSource": "Kde hledat, když zadáš název",
     "addedTitle": "Přidáno do fronty",
     "nowPlayingTitle": "Právě hraje",
+    "slowStart": "Tenhle song se načítá déle. Spustí se sám.",
     "playlistTitle": "Playlist přidán",
     "playlistTracks": "Skladeb: {count}",
     "position": "Pozice #{position}",
