@@ -80,7 +80,7 @@ describe("showing it on the card", () => {
   beforeEach(() => void refresh.mockClear());
 
   it("draws the card again now, and once more when it is no longer new", () => {
-    const queue = { deleted: false };
+    const queue = { deleted: false, currentTrack: {} };
     nodes.set(g, queue);
     expect(showEarned(g, [got("1", { badges: ["doors_open"] })])).toBe(queue);
     expect(refresh).toHaveBeenCalledTimes(1);
@@ -90,8 +90,12 @@ describe("showing it on the card", () => {
   });
 
   it("does nothing for nothing earned, or where no music plays", () => {
-    nodes.set(g, { deleted: false });
+    nodes.set(g, { deleted: false, currentTrack: {} });
     showEarned(g, [got("1")]);
+    // The music ended and the bot is still there: a badge found from the last card is not the next session's.
+    nodes.set("over", { deleted: false, currentTrack: null, node: { isPlaying: () => false } });
+    showEarned("over", [got("1", { badges: ["doors_open"] })]);
+    expect(sessionNews.takeRecap("over")).toBeNull();
     expect(showEarned("silent", [got("1", { badges: ["doors_open"] })])).toBeNull();
     expect(refresh).not.toHaveBeenCalled();
     expect(sessionNews.latest("silent")).toBeNull();

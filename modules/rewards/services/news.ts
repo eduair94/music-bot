@@ -1,5 +1,5 @@
 import type { GuildQueue } from "discord-player";
-import { DiscordPlayerService } from "../../../services/discordPlayer";
+import { DiscordPlayerService, hasSongOn } from "../../../services/discordPlayer";
 import { PlayerPanelService } from "../../../services/playerPanel";
 import type { BadgeId, Task } from "../../../shared/rewards";
 import type { ListenerNews } from "../../../structs/listenerNews";
@@ -45,7 +45,8 @@ function keep(guildId: string, key: string, entry: Entry, userId: string, now: n
 /** Keeps what was just earned and shows it on the card of what plays there; it leaves the card when it is no longer new. */
 export function showEarned(guildId: string, earned: News): GuildQueue | null {
   const queue = DiscordPlayerService.getInstance().getPlayer()?.nodes.get(guildId);
-  if (!queue || !earned.some((e) => e.tasks.length || e.badges.length)) return queue ?? null;
+  // Between two sessions there is no card to show it on, and the next one did not earn it.
+  if (!queue || !hasSongOn(queue) || !earned.some((e) => e.tasks.length || e.badges.length)) return queue ?? null;
   const panel = PlayerPanelService.getInstance();
   noteEarned(guildId, earned);
   panel.refresh(queue);

@@ -143,16 +143,39 @@ export function isBotCheck(message: string): boolean {
 type SpawnFn = typeof nodeSpawn;
 
 /**
- * Closes what a killed FFmpeg leaves open. discord-player's FFmpeg stream uses
- * its process's stdin and stdout streams' state as its own, so destroying it
- * marks both as destroyed without closing them, and Node's own cleanup then
- * passes over them. Each skipped or stopped song left two sockets open, and
- * through their listeners its whole download in memory (production,
- * 2026-12-29: 189 sockets and 319 MB after 10 h). `destroy()` does nothing on
- * them any more; `_destroy` is the step it skips.
+ * Makes destroying discord-player's FFmpeg stream end its process and close
+ * the pipes to it. The stream uses its process's stdin and stdout streams'
+ * state as its own, and that goes wrong twice:
+ *
+ * - Destroying it marks both pipes as destroyed without closing them, and
+ *   Node's own cleanup then passes over them. Each skipped or stopped song
+ *   left two sockets open, and through their listeners its whole download in
+ *   memory (production, 2026-12-29: 189 sockets and 319 MB after 10 h).
+ *   `destroy()` does nothing on them any more; `_destroy` is the step it skips.
+ * - Once FFmpeg has the whole file (a song's last ~11 s) Node closes stdin,
+ *   and the stream counts as destroyed: destroying it did nothing at all, and
+ *   FFmpeg stayed until the bot restarted.
+ *
+ * A song that ends by itself is not destroyed: its last seconds are still to be read.
  */
-function closePipes({ stdin, stdout }: ChildProcess): void {
-  for (const pipe of [stdin, stdout]) pipe?._destroy(null, () => undefined);
+function endWithStream(stream: { destroy?(error?: Error): unknown }, ffmpeg: ChildProcess): void {
+  const destroy = stream.destroy?.bind(stream);
+  if (!destroy) return;
+  const closePipes = (): void => {
+    for (const pipe of [ffmpeg.stdin, ffmpeg.stdout]) pipe?._destroy(null, () => undefined);
+  };
+  let left = false;
+  stream.destroy = (error) => {
+    const result = destroy(error);
+    if (left) return result;
+    left = true;
+    if (ffmpeg.exitCode !== null || ffmpeg.signalCode !== null) closePipes();
+    else {
+      ffmpeg.once("exit", closePipes);
+      ffmpeg.kill("SIGKILL");
+    }
+    return result;
+  };
 }
 
 /**
@@ -175,14 +198,9 @@ export class DownloadBuffer extends PassThrough {
     // discord-player's FFmpeg stream never emits "close" (its stream state is
     // that of its child's stdio, which Node closes silently): the end of the
     // FFmpeg process is the only sign that it is gone.
-    const reader = destination as NodeJS.WritableStream & { process?: ChildProcess | null; destroyed?: boolean };
-    // Kept here: the stream forgets its process as soon as it is destroyed.
-    const ffmpeg = reader.process;
-    ffmpeg?.once("exit", () => {
-      release();
-      // A song that ended by itself still has its last seconds to be read.
-      if (reader.destroyed) closePipes(ffmpeg);
-    });
+    const { process: ffmpeg } = destination as { process?: ChildProcess | null };
+    ffmpeg?.once("exit", release);
+    if (ffmpeg) endWithStream(this.reader, ffmpeg);
     // The download failed before discord-player got to pipe it.
     if (this.errored) this.reader.destroy?.(this.errored);
     return super.pipe(destination, options);

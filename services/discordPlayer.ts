@@ -826,6 +826,9 @@ export class DiscordPlayerService {
       // Autoplay's pick, or a song put first, arrives while the current one plays.
       if (this.remote.inSpell) void this.prepareNext(queue);
     });
+    this.player.events.on("audioTracksAdd", (queue: GuildQueue) => {
+      if (!isGuessGameQueue(queue) && this.remote.inSpell) void this.prepareNext(queue);
+    });
 
     // Queue ended
     this.player.events.on("emptyQueue", (queue: GuildQueue) => {

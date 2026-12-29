@@ -29,6 +29,18 @@ describe("the pipes of a song's FFmpeg", () => {
     expect(open()).toBe(0);
   });
 
+  it("are closed when the song is skipped in its last seconds, when FFmpeg already has the whole file", async () => {
+    const { stream, open, exited } = ffmpegRunning("process.stdin.resume(); setInterval(() => {}, 1000)");
+    const download = new DownloadBuffer({ highWaterMark: 1024 });
+    download.pipe(stream as never);
+    download.end("audio");
+    await vi.waitFor(() => expect(open()).toBe(1), 4000);
+    stream.destroy();
+    await exited;
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(open()).toBe(0);
+  });
+
   it("still give the last of a song whose FFmpeg already ended", async () => {
     const { stream, exited } = ffmpegRunning("process.stdin.resume(); process.stdin.on('end', () => process.stdout.write('x'.repeat(100000)))");
     const download = new DownloadBuffer({ highWaterMark: 1024 });
