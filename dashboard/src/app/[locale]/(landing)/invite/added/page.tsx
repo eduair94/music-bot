@@ -5,13 +5,15 @@
  * With a listing's state, logs an attribution click for exactly that guild
  * (see shared/growth.ts; /invite logged its own). Then shows the next steps
  * and the way into our server. `?error=access_denied` means they cancelled.
- * The OAuth `code` in the query is ignored, never exchanged.
+ * The OAuth `code` in the query is never exchanged, and leaves the address
+ * before the analytics tags read it.
  */
 
 import CommandText from "@/components/landing/CommandText";
 import SectionHeader from "@/components/landing/SectionHeader";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/locales";
+import { DROP_OAUTH_CODE_SCRIPT } from "@/lib/analytics/scripts";
 import { addedGuildId, buildRedirectClick } from "@/lib/invite-click";
 import { humanInviteRequest, recordClick } from "@/lib/invite-record";
 import { DISCORD_INVITE } from "@/lib/site";
@@ -105,6 +107,7 @@ export default async function InviteAddedPage({
 
   return (
     <div>
+      <script dangerouslySetInnerHTML={{ __html: DROP_OAUTH_CODE_SCRIPT }} />
       <section className="section-y" aria-labelledby="added-title">
         <div className="shell-wide">
           <SectionHeader

@@ -113,3 +113,14 @@ export function clarityScript(id: string, group: PageGroup, mustAsk: boolean): s
     "})();",
   ].join("");
 }
+
+/**
+ * For the page Discord returns to after adding the bot: takes the OAuth `code`
+ * out of the address. Nothing here exchanges it, and GA4 and Clarity would keep
+ * it with the page's address. Runs while the page is parsed, before both read it.
+ */
+export const DROP_OAUTH_CODE_SCRIPT = [
+  "(function(){try{var u=new URL(location.href);if(!u.searchParams.has('code'))return;",
+  "u.searchParams.delete('code');history.replaceState(history.state,'',u.pathname+u.search+u.hash);",
+  "}catch(e){}})();",
+].join("");

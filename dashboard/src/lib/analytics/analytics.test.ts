@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { classifyUrl, paramsFromDataset } from "./clicks";
 import { stripLocale, CONSENT_COUNTRIES, countryRequiresConsent, isExcludedPath, pageGroup, timeZoneRequiresConsent } from "./config";
 import { analyticsUserHash } from "./identity";
-import { clarityScript, ENGAGE_FALLBACK_MS, gtagInitScript, whenEngaged } from "./scripts";
+import { clarityScript, DROP_OAUTH_CODE_SCRIPT, ENGAGE_FALLBACK_MS, gtagInitScript, whenEngaged } from "./scripts";
 
 const ORIGIN = "https://bypassmusicbot.com";
 const at = (href: string) => classifyUrl(new URL(href, `${ORIGIN}/`), ORIGIN);
@@ -219,5 +219,31 @@ describe("visits from automated browsers", () => {
   it("still count the owner's marked browsers as internal", () => {
     const owner = { bp_internal: "1" };
     expect(run(gtagInitScript("G-TEST000000", "landing"), { userAgent: CHROME }, owner).gaParams?.traffic_type).toBe("internal");
+  });
+});
+
+describe("the address after adding the bot", () => {
+  function addressAfter(href: string): string {
+    const location = new URL(href);
+    const history = {
+      state: { kept: true },
+      replaceState(state: unknown, _title: string, to: string) {
+        expect(state).toBe(history.state);
+        location.href = new URL(to, location).href;
+      },
+    };
+    new Function("location", "history", DROP_OAUTH_CODE_SCRIPT)(location, history);
+    return location.pathname + location.search + location.hash;
+  }
+
+  it("loses Discord's OAuth code and keeps the rest", () => {
+    expect(addressAfter("https://x.test/ja/invite/added?code=s3cret&state=site-hero&guild_id=1&permissions=8#a")).toBe(
+      "/ja/invite/added?state=site-hero&guild_id=1&permissions=8#a"
+    );
+    expect(addressAfter("https://x.test/invite/added?code=a&code=b")).toBe("/invite/added");
+  });
+
+  it("is left alone without one", () => {
+    expect(addressAfter("https://x.test/invite/added?state=a%20b&guild_id=1")).toBe("/invite/added?state=a%20b&guild_id=1");
   });
 });
