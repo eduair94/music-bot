@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import en from "../../../../locales/en.json";
-import { LATEST_MS, noteEarned, sessionNews } from "../../../../modules/rewards/services/news";
+import { LATEST_MS, noteEarned, sessionNews, showEarned } from "../../../../modules/rewards/services/news";
+import { DiscordPlayerService } from "../../../../services/discordPlayer";
+import { PlayerPanelService } from "../../../../services/playerPanel";
 import { badgeName, taskText } from "../../../../modules/rewards/services/views";
 import { tasksFor } from "../../../../shared/rewards";
 
@@ -44,11 +46,55 @@ describe("the latest thing earned", () => {
     expect(sessionNews.latest(g)).toBe(`🏅 **${badgeName("doors_open")}** · <@3>`);
   });
 
+  it("names the last to finish first, and nobody from before the last ten minutes", () => {
+    noteEarned(g, ["1", "2", "3"].map((id) => got(id, { tasks: [first] })));
+    vi.advanceTimersByTime(LATEST_MS);
+    noteEarned(g, [got("4", { tasks: [first] })]);
+    expect(sessionNews.latest(g)).toBe(`✅ ${taskText(first)} · <@4>`);
+    vi.advanceTimersByTime(1000);
+    noteEarned(g, [got("1", { tasks: [first] })]);
+    expect(sessionNews.latest(g)).toBe(`✅ ${taskText(first)} · <@1>, <@4>`);
+    expect(sessionNews.takeRecap(g)?.()).toContain("<@1>, <@4>, <@2> +1");
+  });
+
+  it("says today's amount in a session that outlasts the day", () => {
+    noteEarned(g, [got("1", { tasks: [first] })]);
+    vi.advanceTimersByTime(24 * 3600_000);
+    const today = { ...first, target: first.target + 5 };
+    noteEarned(g, [got("2", { tasks: [today] })]);
+    expect(sessionNews.latest(g)).toBe(`✅ ${taskText(today)} · <@2>`);
+  });
+
   it("goes away after ten minutes, and stays for the end of the session", () => {
     noteEarned(g, [got("1", { tasks: [first] })]);
     vi.advanceTimersByTime(LATEST_MS);
     expect(sessionNews.latest(g)).toBeNull();
     expect(sessionNews.takeRecap(g)?.()).toContain("<@1>");
+  });
+});
+
+describe("showing it on the card", () => {
+  const refresh = vi.spyOn(PlayerPanelService.getInstance(), "refresh").mockImplementation(() => undefined);
+  const nodes = new Map<string, any>();
+  vi.spyOn(DiscordPlayerService.getInstance(), "getPlayer").mockReturnValue({ nodes } as any);
+  beforeEach(() => void refresh.mockClear());
+
+  it("draws the card again now, and once more when it is no longer new", () => {
+    const queue = { deleted: false };
+    nodes.set(g, queue);
+    expect(showEarned(g, [got("1", { badges: ["doors_open"] })])).toBe(queue);
+    expect(refresh).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(LATEST_MS + 1000);
+    expect(refresh).toHaveBeenCalledTimes(2);
+    expect(sessionNews.latest(g)).toBeNull();
+  });
+
+  it("does nothing for nothing earned, or where no music plays", () => {
+    nodes.set(g, { deleted: false });
+    showEarned(g, [got("1")]);
+    expect(showEarned("silent", [got("1", { badges: ["doors_open"] })])).toBeNull();
+    expect(refresh).not.toHaveBeenCalled();
+    expect(sessionNews.latest("silent")).toBeNull();
   });
 });
 

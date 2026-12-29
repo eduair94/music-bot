@@ -3,6 +3,7 @@ import { DatabaseService } from "../../../services/database";
 import { TelemetryService } from "../../../services/telemetry";
 import { passEvent } from "../../../services/telemetry/events";
 import { descriptionLocalizations, i18n } from "../../../utils/i18n";
+import { showEarned } from "../services/news";
 import { grantBadges } from "../services/progress";
 import { buildTab, NO_MENTIONS, V2_FLAGS } from "../services/views";
 
@@ -24,7 +25,8 @@ export default {
       const { user, guildId, member } = interaction;
       const name = (member instanceof GuildMember ? member.displayName : null) ?? user.globalName ?? user.username;
       TelemetryService.getInstance().record(passEvent({ event: "open", guildId, userId: user.id, source: "command" }));
-      await grantBadges(user.id);
+      const badges = await grantBadges(user.id);
+      if (guildId) showEarned(guildId, [{ userId: user.id, tasks: [], badges }]);
       return await interaction.editReply({ ...(await buildTab("tasks", { user, name, guildId })), flags: V2_FLAGS, allowedMentions: NO_MENTIONS });
     } catch (error) {
       console.warn("[Rewards] /pass failed:", (error as Error)?.message ?? error);

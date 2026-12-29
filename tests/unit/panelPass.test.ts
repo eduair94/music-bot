@@ -82,11 +82,14 @@ describe("the Pass on the playing card", () => {
     expect(section.components[0].content).not.toContain("<@1>");
   });
 
-  it("names nobody when the server's settings cannot be read", async () => {
+  it.each([
+    ["answers with its defaults", async () => ({ unread: true })],
+    ["fails", async () => Promise.reject(new Error("down"))]
+  ])("shows nothing of it when the settings are unknown: the service %s", async (_how, answer) => {
     latest.mockReturnValue("🏅 **Doors Open** · <@1>");
     takeRecap.mockReturnValue(() => "RECAP <@1>");
-    settings.mockRejectedValue(new Error("down"));
-    expect(JSON.stringify(await foot())).not.toContain("<@1>");
+    settings.mockImplementation(answer);
+    expect(JSON.stringify(await foot())).not.toMatch(/<@1>|rewards:open/);
     expect(await ended("ended")).not.toContain("RECAP");
   });
 
@@ -106,13 +109,18 @@ describe("the Pass on the playing card", () => {
 describe("what the session earned, on the card at the end", () => {
   beforeEach(() => takeRecap.mockReturnValue(() => "RECAP <@1>"));
 
-  it.each(["ended", "stopped"] as const)("is listed when the music %s", async (reason) => {
+  it.each(["ended", "stopped", "disconnected"] as const)("is listed when the music %s", async (reason) => {
     expect(await ended(reason)).toContain("RECAP <@1>");
   });
 
-  it.each(["disconnected", "restarting"] as const)("is forgotten, not shown, when %s", async (reason) => {
-    expect(await ended(reason)).not.toContain("RECAP");
+  it("is forgotten, not shown, when the bot restarts", async () => {
+    expect(await ended("restarting")).not.toContain("RECAP");
     expect(takeRecap).toHaveBeenCalledWith("g1");
+  });
+
+  it("leaves the card of an empty channel as it was when nobody earned anything", async () => {
+    takeRecap.mockReturnValue(null);
+    expect(await ended("disconnected")).not.toMatch(/rewards:open|feedback:open/);
   });
 
   it("is left out where level-ups are off", async () => {

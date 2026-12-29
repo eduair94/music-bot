@@ -2,6 +2,7 @@ import { MessageFlags } from "discord.js";
 import { DatabaseService } from "../../../services/database";
 import { TelemetryService } from "../../../services/telemetry";
 import { passEvent } from "../../../services/telemetry/events";
+import { showEarned } from "./news";
 import { rewardDb } from "../../../services/levels/awards";
 import { getRedis } from "../../../shared/services/redis";
 import { isSkinId } from "../../../shared/rewards";
@@ -67,7 +68,8 @@ async function answer(interaction: ComponentInteraction, args: string[]): Promis
     if (action === "open" && isButton(interaction)) {
       await interaction.deferReply({ flags: MessageFlags.Ephemeral });
       noteUse(interaction, "open", OPEN_FROM.includes(value) ? value : undefined);
-      await grantBadges(interaction.user.id);
+      const badges = await grantBadges(interaction.user.id);
+      if (interaction.guildId) showEarned(interaction.guildId, [{ userId: interaction.user.id, tasks: [], badges }]);
       return await interaction.editReply({ ...(await buildTab("tasks", who(interaction))), flags: V2_FLAGS, allowedMentions: NO_MENTIONS });
     }
     if (action === "show" && isButton(interaction)) return await showOff(interaction);

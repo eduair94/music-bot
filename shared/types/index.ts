@@ -165,6 +165,8 @@ export interface IGuildSettings {
   tips?: boolean;
   /** Level-up posts in the music channel (services/levels; unset = on). */
   levelUps?: boolean;
+  /** Never stored: these are the defaults, because the server's own settings could not be read. */
+  unread?: boolean;
   /** Text channel the player panel lives in, edited in place (/settings player); unset = the channel the music was started from. */
   playerChannelId?: string | null;
   /** Seconds each song fades in and out (services/crossfade; 0 or unset = off, at most 12). */

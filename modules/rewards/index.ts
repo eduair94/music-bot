@@ -3,7 +3,6 @@ import { defineModule } from "../../interfaces/Module";
 import { DatabaseService } from "../../services/database";
 import { DiscordPlayerService } from "../../services/discordPlayer";
 import { GuildSettingsService } from "../../services/guildSettings";
-import { PlayerPanelService } from "../../services/playerPanel";
 import { onActivity } from "../../structs/activityEvents";
 import { registerComponentHandler } from "../../structs/componentRouter";
 import { registerListenerNews } from "../../structs/listenerNews";
@@ -11,7 +10,7 @@ import { leaderboard, registerLeaderboard } from "../../structs/leaderboards";
 import pass from "./commands/pass";
 import { announceEarned } from "./services/announce";
 import { handleRewardsComponent } from "./services/components";
-import { noteEarned, sessionNews } from "./services/news";
+import { sessionNews, showEarned } from "./services/news";
 import { type Earned, recordMinute, recordRequest, weekRankOf, weekTop } from "./services/progress";
 import { NAMESPACE } from "./services/views";
 
@@ -34,11 +33,8 @@ async function countsIn(guildId: string): Promise<boolean> {
 /** Says it in the server the music plays in: on the player card, and in a post when it is a badge or a level. */
 async function tell(guildId: string, earned: Earned[]): Promise<void> {
   if (!earned.length) return;
-  const queue = DiscordPlayerService.getInstance().getPlayer()?.nodes.get(guildId);
-  if (!queue) return;
-  noteEarned(guildId, earned);
-  PlayerPanelService.getInstance().refresh(queue);
-  await announceEarned(queue, earned);
+  const queue = showEarned(guildId, earned);
+  if (queue) await announceEarned(queue, earned);
 }
 
 function countListening(client: Client): void {

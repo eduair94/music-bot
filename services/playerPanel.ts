@@ -24,7 +24,7 @@ import { localeForGuild, localeForInteraction } from "../utils/guildLocale";
 import { i18n, runWithLocale } from "../utils/i18n";
 import { isLinked } from "../utils/instance";
 import { canUse, denialMessage, isRequesterOf } from "../utils/permissions";
-import { isCommandDisabled, isModuleDisabled } from "../utils/serverRules";
+import { isCommandDisabled } from "../utils/serverRules";
 import { ensureAutoplayNext, isAutoplayTrack, playPrevious } from "./autoplay";
 import { isStationId, RADIO_STATIONS, RadioSession } from "./radio";
 import { DiscordPlayerService, hasSongOn, isGuessGameQueue, QueueMetadata, stopReason } from "./discordPlayer";
@@ -114,27 +114,27 @@ function tasksButton(from: "panel" | "card"): ButtonBuilder {
   return new ButtonBuilder().setCustomId(`rewards:open:${from}`).setEmoji("🎟️").setLabel(i18n.__("player.todaysTasks")).setStyle(ButtonStyle.Secondary);
 }
 
-/** The Pass answers on the main bot only, and a server can turn it off. */
-async function passOffered(guildId: string): Promise<boolean> {
-  if (!commands.has("pass")) return false;
-  const off = await withTimeout(Promise.all([isCommandDisabled(guildId, "pass"), isModuleDisabled(guildId, "rewards")]), SETTINGS_TIMEOUT_MS, [true]);
-  return !off.some(Boolean);
-}
-
-/** Whether the server lets the bot say who earned what (/settings behavior levelups). Unknown counts as no. */
-async function levelUpsOn(guildId: string): Promise<boolean> {
-  try {
-    return (await GuildSettingsService.getInstance().getSettings(guildId)).levelUps !== false;
-  } catch (error) {
-    console.warn(`[Panel] Settings of ${guildId} not read:`, (error as Error)?.message ?? error);
-    return false;
-  }
-}
-
-/** The playing card's line about the Pass: the button, and what somebody just earned. */
+/** What a server's cards show of the Pass: the button to it, and the names of who earned something. */
 interface PassLine {
   button: boolean;
   news: boolean;
+}
+
+/**
+ * The Pass answers on the main bot only, and a server can turn it off, or just
+ * the names (/settings behavior levelups). Nothing while its settings are unknown.
+ */
+async function passLineOf(guildId: string): Promise<PassLine> {
+  try {
+    const settings = await withTimeout(GuildSettingsService.getInstance().getSettings(guildId), SETTINGS_TIMEOUT_MS, null);
+    if (settings && !settings.unread) {
+      const off = settings.disabledCommands?.includes("pass") || settings.disabledModules?.includes("rewards");
+      return { button: commands.has("pass") && !off, news: settings.levelUps !== false };
+    }
+  } catch (error) {
+    console.warn(`[Panel] Settings of ${guildId} not read:`, (error as Error)?.message ?? error);
+  }
+  return { button: false, news: false };
 }
 
 function accentFrom(hex: string | undefined | null): number {
@@ -253,16 +253,12 @@ export class PlayerPanelService {
   public async render(queue: GuildQueue): Promise<ContainerBuilder> {
     const locale = await localeForGuild(queue.guild);
     let accent = DEFAULT_ACCENT;
-    // Names stay off the card where the server turned level-ups off, or when that is not known.
-    let news = false;
     try {
-      const settings = await GuildSettingsService.getInstance().getSettings(queue.guild.id);
-      accent = accentFrom(settings.embedColor);
-      news = settings.levelUps !== false;
+      accent = accentFrom((await GuildSettingsService.getInstance().getSettings(queue.guild.id)).embedColor);
     } catch {
       /* default accent */
     }
-    const pass = { button: await passOffered(queue.guild.id), news };
+    const pass = await passLineOf(queue.guild.id);
     return runWithLocale(locale, () => this.buildContainer(queue, accent, pass));
   }
 
@@ -608,17 +604,17 @@ export class PlayerPanelService {
       const offerGame =
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
       const over = reason === "ended" || reason === "stopped";
-      const offerPass = over && (await passOffered(guildId));
-      const sayEarned = Boolean(over && recap && (await withTimeout(levelUpsOn(guildId), SETTINGS_TIMEOUT_MS, false)));
+      // After a restart the session comes back, and its card with it.
+      const { button: offerPass, news: sayEarned } = reason === "restarting" ? { button: false, news: false } : await passLineOf(guildId);
       // With autoplay off the music stopped for lack of songs: one tap keeps it going.
       const autoplayOn = Boolean(((queue.metadata || {}) as QueueMetadata).autoplay);
       // The music ended or someone stopped it: "how did it sound?" and "save as server playlist".
       const sessionOffer = over ? await prepareSessionOffer(guildId, session) : null;
       const container = runWithLocale(locale, () => {
-        const earned = sayEarned ? recap!() : null;
+        const earned = sayEarned && recap ? recap() : null;
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
         if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { pass: offerPass, earned, session: sessionOffer, feedback: true });
-        if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
+        if (reason === "disconnected") return buildEndedPanel(`👋 ${i18n.__("player.disconnected")}`, { pass: offerPass && Boolean(earned), earned });
         return buildEndedPanel(endedSummary(autoplayOn), {
           keepPlaying: !autoplayOn,
           game: offerGame,
