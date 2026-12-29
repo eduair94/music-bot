@@ -24,7 +24,7 @@ import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
 import { fastPlayerClients, openYtDlpStream, ytdlpAttempts } from "./ytdlpStream";
 import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, songsByArtist, SongQuery, videoIdOf } from "./songMatch";
-import { remoteAudioUrl, remoteEnabled } from "./youtubeRemote";
+import { RemoteAhead, remoteEnabled } from "./youtubeRemote";
 import { CHANNEL_SONGS, listingEntries, topicArtist, youTubePageOf, type YouTubePage } from "./youtubeChannel";
 import { listMix } from "./youtubeMix";
 import { askYtDlpForVideo, findYouTubeVideo, searchYouTubeWithin, withTimeout, type YouTubeRefusal } from "./youtubeSearch";
@@ -489,6 +489,8 @@ export class DiscordPlayerService {
   private initialized = false;
   /** How this server's yt-dlp runs reach YouTube (set in initialize()). */
   private youTubeAccess: YouTubeAccess = { cookies: false };
+  /** The data API's copies of songs, fetched before their turn while YouTube refuses this server. */
+  private readonly remote = new RemoteAhead();
   /** The stream failure last reported for a queue (see the "error" listener). */
   private readonly reportedFailures = new WeakMap<GuildQueue, string>();
   /** When a queue was last told of a song without sound (see noteSilentSong). */
@@ -562,8 +564,9 @@ export class DiscordPlayerService {
         // proxies: the way through when YouTube blocks this box's requests. It
         // only knows YouTube, where a SoundCloud song's other upload is too.
         remote: remoteEnabled()
-          ? (source) => (isSoundCloudUrl(source) ? Promise.reject(new Error("the data API has no SoundCloud")) : remoteAudioUrl(source))
+          ? (source) => (isSoundCloudUrl(source) ? Promise.reject(new Error("the data API has no SoundCloud")) : this.remote.audioUrl(source))
           : undefined,
+        onBotCheck: () => this.remote.noteBotCheck(),
         alternate: (failedUrl) => this.alternateFor(track, failedUrl),
       }) as unknown as Readable;
     };
@@ -745,9 +748,7 @@ export class DiscordPlayerService {
 
       console.log(`[DiscordPlayer] ▶️ Now playing: ${track.title} (${track.source}, ${track.duration})`);
       debug("url:", track.url);
-      // Look up the next song now so its turn starts without the search.
-      const next = queue.tracks.at(0);
-      if (next && DiscordPlayerService.needsMatch(next)) void this.matchTrack(next).catch(() => undefined);
+      void this.prepareNext(queue);
       // The player panel (services/playerPanel.ts) announces the song.
     });
 
@@ -822,6 +823,8 @@ export class DiscordPlayerService {
     this.player.events.on("audioTrackAdd", (queue: GuildQueue, track: Track) => {
       if (isGuessGameQueue(queue)) return;
       console.log(`[DiscordPlayer] ➕ Added to queue: ${track.title} (#${queue.tracks.size})`);
+      // Autoplay's pick, or a song put first, arrives while the current one plays.
+      if (this.remote.inSpell) void this.prepareNext(queue);
     });
 
     // Queue ended
@@ -1571,6 +1574,21 @@ export class DiscordPlayerService {
       `[SongMatch] 🎯 "${song.artist} - ${song.title}" → ${match.id} via ${match.via} (${match.durationSec ?? "?"}s vs ${song.durationSec ?? "?"}s) in ${Date.now() - started}ms`
     );
     return match.url;
+  }
+
+  /**
+   * Get the next song ready while this one plays, so its turn starts without
+   * the search, nor the slow download when YouTube refuses this server.
+   */
+  private async prepareNext(queue: GuildQueue): Promise<void> {
+    const next = queue.tracks.at(0);
+    if (!next) return;
+    try {
+      const url = await this.matchTrack(next);
+      if (remoteEnabled()) await this.remote.prepare(url);
+    } catch (error) {
+      console.warn(`[DiscordPlayer] Next song not prepared: ${(error as Error)?.message ?? error}`);
+    }
   }
 
   /**

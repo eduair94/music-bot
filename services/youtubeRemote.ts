@@ -61,3 +61,60 @@ export async function remoteAudioUrl(source: string, timeoutMs = REMOTE_TIMEOUT_
   if (!url) throw new Error(`remote download failed — ${remoteFailure(response.data, response.status)}`);
   return url;
 }
+
+/** How long after a bot check the next songs are still fetched ahead: longer than nearly every song, so a spell is followed to its end. */
+export const SPELL_MS = 10 * 60_000;
+/** How long a song fetched ahead is not asked for again. */
+const PREPARED_MS = 30 * 60_000;
+
+/**
+ * Songs fetched before their turn while YouTube refuses this server.
+ *
+ * A bot check comes in spells: on 2026-12-29 it refused every song from 00:37
+ * to 02:34 UTC. Each one then waited for the service to download it: 14.8 s of
+ * silence between songs (median of 53, 20 s at p90) against 1.9 s normally.
+ * The service keeps what it fetched and answers for it in under 0.5 s, so
+ * asking for the next song while the current one plays takes that wait away.
+ * Outside a spell nothing is asked for: the local download is as fast.
+ */
+export class RemoteAhead {
+  private refusedAt = Number.NEGATIVE_INFINITY;
+  private readonly inFlight = new Map<string, Promise<string>>();
+  private readonly prepared = new Map<string, number>();
+
+  constructor(private readonly ask: (source: string) => Promise<string> = remoteAudioUrl) {}
+
+  /** YouTube just refused this server. */
+  noteBotCheck(): void {
+    this.refusedAt = Date.now();
+  }
+
+  get inSpell(): boolean {
+    return Date.now() - this.refusedAt < SPELL_MS;
+  }
+
+  /** The address of the song's audio, sharing a request already on its way. */
+  audioUrl(source: string): Promise<string> {
+    const running = this.inFlight.get(source);
+    if (running) return running;
+    const asked = this.ask(source).finally(() => this.inFlight.delete(source));
+    this.inFlight.set(source, asked);
+    return asked;
+  }
+
+  /** Have the service fetch a YouTube song that plays next. Only during a spell, once per song; never throws. */
+  async prepare(source: string): Promise<void> {
+    if (!/^https?:\/\/([\w-]+\.)?(youtube\.com|youtu\.be)\//i.test(source)) return;
+    const now = Date.now();
+    for (const [url, at] of this.prepared) if (now - at >= PREPARED_MS) this.prepared.delete(url);
+    if (!this.inSpell || this.prepared.has(source)) return;
+    this.prepared.set(source, now);
+    try {
+      await this.audioUrl(source);
+    } catch (error) {
+      // Its own turn asks again, and has other ways to play it.
+      this.prepared.delete(source);
+      console.warn(`[DiscordPlayer] Next song not fetched ahead: ${(error as Error)?.message ?? error}`);
+    }
+  }
+}

@@ -87,6 +87,17 @@ describe("openYtDlpStream fallbacks", () => {
     expect(calls).toHaveLength(1);
   });
 
+  it("reports a bot check, and nothing for a refused video", async () => {
+    for (const [message, times] of [["Sign in to confirm you’re not a bot", 1], [AGE, 0]] as const) {
+      const { procs, spawn } = setup();
+      const onBotCheck = vi.fn();
+      const result = collect(openYtDlpStream(URL, { ...base, remote: async () => "https://files.example/a.m4a", onBotCheck }, spawn, async () => Readable.from([Buffer.from("a")])));
+      finish(procs[0], 1, `ERROR: [youtube] aaaaaaaaaaa: ${message}`);
+      expect((await result).data).toBe("a");
+      expect(onBotCheck).toHaveBeenCalledTimes(times);
+    }
+  });
+
   it("goes on to yt-dlp's defaults when the remote fails too", async () => {
     const { procs, calls, spawn } = setup();
     const remote = vi.fn(async () => {

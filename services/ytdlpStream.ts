@@ -44,6 +44,8 @@ export interface YtDlpStreamOptions {
    * local run fails, before yt-dlp's slow defaults.
    */
   remote?: (source: string) => Promise<string>;
+  /** YouTube asked this server to "confirm you're not a bot": it does so for every song, for hours. */
+  onBotCheck?: () => void;
   /**
    * Another upload of the same song when this one cannot be played at all
    * (age-restricted, removed, private) or every way to fetch it failed; null
@@ -133,6 +135,11 @@ export function isVideoUnplayable(message: string): boolean {
   );
 }
 
+/** YouTube refusing this server's address, whatever the video ("Sign in to confirm you’re not a bot"). */
+export function isBotCheck(message: string): boolean {
+  return /confirm you.{1,3}re not a bot/i.test(message);
+}
+
 type SpawnFn = typeof nodeSpawn;
 
 /**
@@ -219,6 +226,7 @@ export function openYtDlpStream(
       buffered.fail(err);
       return;
     }
+    if (isBotCheck(err.message)) opts.onBotCheck?.();
     let to = index + 1;
     // This box cannot play the video itself (age gate, removed, private): another
     // local run won't either. The data API still gets its turn, since its
