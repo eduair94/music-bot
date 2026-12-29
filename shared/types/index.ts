@@ -881,7 +881,7 @@ export interface IBotHeartbeat {
   lastError?: { ts: string; scope: string; message: string };
 }
 
-export type BotEventKind = "command" | "track" | "guild" | "error" | "game" | "feedback";
+export type BotEventKind = "command" | "track" | "guild" | "error" | "game" | "feedback" | "pass";
 /**
  * "finish": the song played to its end. A skipped song gets a "skip" and no "finish".
  * "stop": the queue was deleted mid-song (/stop, everyone left, kicked from voice, a restart).
@@ -1015,7 +1015,24 @@ export interface FeedbackBotEvent {
   reason?: string;
 }
 
-export type BotEvent = CommandBotEvent | TrackBotEvent | GuildBotEvent | ErrorBotEvent | GameBotEvent | FeedbackBotEvent;
+/** Where a Pass was opened from: /pass, the playing card, its last card, a badge post, or a badge sheet somebody showed. */
+export type PassSource = "command" | "panel" | "card" | "post" | "sheet";
+
+/**
+ * The Pass (modules/rewards): "open", a "tab" looked at, a "skin" put on, a
+ * badge sheet shown to everyone ("show"), or a badge post sent ("posted").
+ */
+export interface PassBotEvent {
+  kind: "pass";
+  ts: Date;
+  guildId?: string;
+  userId?: string;
+  event: "open" | "tab" | "skin" | "show" | "posted";
+  /** "open": where from. "tab": which one. "skin": which one, "usual" for none. */
+  source?: string;
+}
+
+export type BotEvent = CommandBotEvent | TrackBotEvent | GuildBotEvent | ErrorBotEvent | GameBotEvent | FeedbackBotEvent | PassBotEvent;
 
 /** Flat document shape stored in the `botevents` collection (every union field optional). */
 export interface IBotEventRecord {

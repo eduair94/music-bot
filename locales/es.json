@@ -1306,7 +1306,8 @@
     "keepPlaying": "Seguir reproduciendo",
     "keepPlayingNothing": "No encontré una canción relacionada esta vez. Agrega una con /play y la reproducción automática continuará desde ahí.",
     "pinnedIn": "El reproductor en vivo está fijado en {channel}. Los botones de esta copia privada también funcionan.",
-    "todaysTasks": "Tareas de hoy"
+    "todaysTasks": "Tareas de hoy",
+    "tasksLine": "Escuchar suma: completa las tareas de hoy y gana insignias"
   },
   "queueView": {
     "title": "Cola",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} consiguió {badges}",
       "badgesMore": "{who} consiguió {badges} y {more} más",
-      "skins": "Nuevo diseño de tarjeta: {skins}"
+      "skins": "Nuevo diseño de tarjeta: {skins}",
+      "session": "Ganado en esta sesión"
     },
     "board": {
       "name": "Esta semana",

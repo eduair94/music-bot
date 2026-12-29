@@ -1306,7 +1306,8 @@
     "keepPlaying": "Continua a riprodurre",
     "keepPlayingNothing": "Questa volta non ho trovato un brano correlato. Aggiungine uno con /play e la riproduzione automatica continuerà da lì.",
     "pinnedIn": "Il player dal vivo è fissato in {channel}. Anche i pulsanti di questa copia privata funzionano.",
-    "todaysTasks": "Missioni di oggi"
+    "todaysTasks": "Missioni di oggi",
+    "tasksLine": "Ascoltare conta: completa le missioni di oggi e ottieni badge"
   },
   "queueView": {
     "title": "Coda",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} ha ottenuto {badges}",
       "badgesMore": "{who} ha ottenuto {badges} e altri {more}",
-      "skins": "Nuova skin per la card: {skins}"
+      "skins": "Nuova skin per la card: {skins}",
+      "session": "Ottenuto in questa sessione"
     },
     "board": {
       "name": "Questa settimana",

@@ -1306,7 +1306,8 @@
     "keepPlaying": "繼續播放",
     "keepPlayingNothing": "這次找不到相關的歌曲。用 /play 加入一首，自動播放就會從那裡繼續。",
     "pinnedIn": "即時播放器已釘選在 {channel}。這個私人副本的按鈕也能使用。",
-    "todaysTasks": "今日任務"
+    "todaysTasks": "今日任務",
+    "tasksLine": "聽歌就算數：完成今日任務，贏得徽章"
   },
   "queueView": {
     "title": "播放佇列",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} 獲得了 {badges}",
       "badgesMore": "{who} 獲得了 {badges}，還有另外 {more} 個",
-      "skins": "新卡片外觀：{skins}"
+      "skins": "新卡片外觀：{skins}",
+      "session": "本次收聽的收穫"
     },
     "board": {
       "name": "本週",

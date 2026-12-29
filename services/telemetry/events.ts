@@ -7,6 +7,7 @@ import type {
   GameBotEvent,
   GuildBotEvent,
   GuildEventType,
+  PassBotEvent,
   TrackBotEvent,
   TrackEventType,
   VoiceLossCause,
@@ -271,6 +272,15 @@ export function gameEvent(p: Omit<GameBotEvent, "kind" | "ts" | "game" | "event"
     rounds: p.rounds,
     genre: p.genre
   };
+}
+
+/** Somebody used the Pass, or one of its badge posts went out. */
+export function passEvent(p: { event: PassBotEvent["event"]; guildId?: string | null; userId?: string; source?: string; now?: Date }): PassBotEvent {
+  const ev: PassBotEvent = { kind: "pass", ts: p.now ?? new Date(), event: p.event };
+  if (p.guildId) ev.guildId = p.guildId;
+  if (p.userId) ev.userId = p.userId;
+  if (p.source) ev.source = p.source;
+  return ev;
 }
 
 /** A one-tap feedback card was posted ("asked"), or someone answered it ("answered"). */

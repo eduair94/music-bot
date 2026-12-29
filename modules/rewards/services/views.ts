@@ -160,13 +160,13 @@ export async function publicSheet(user: User, name: string): Promise<Built> {
   const pass = await readPass(rewardDb, user.id);
   const container = text(card(), `🏅 ${i18n.__mf("rewards.badges.shown", { user: `<@${user.id}>` })}`)
     .addMediaGalleryComponents((g) => g.addItems((item) => item.setURL(`attachment://${SHEET}`).setDescription(i18n.__("rewards.badges.alt"))))
-    .addActionRowComponents((row) => row.setComponents(openButton()));
+    .addActionRowComponents((row) => row.setComponents(openButton("sheet")));
   return { components: [container], files: [new AttachmentBuilder(await sheetOf(pass, name), { name: SHEET })] };
 }
 
-/** "See my pass": opens the presser's own, privately. */
-export function openButton(): ButtonBuilder {
-  return new ButtonBuilder().setCustomId(`${NAMESPACE}:open`).setEmoji("🎟️").setLabel(i18n.__("rewards.open")).setStyle(ButtonStyle.Primary);
+/** "See my pass": opens the presser's own, privately. `from` says where it was pressed. */
+export function openButton(from: "post" | "sheet"): ButtonBuilder {
+  return new ButtonBuilder().setCustomId(`${NAMESPACE}:open:${from}`).setEmoji("🎟️").setLabel(i18n.__("rewards.open")).setStyle(ButtonStyle.Primary);
 }
 
 async function skinsTab(pass: Pass): Promise<Built> {

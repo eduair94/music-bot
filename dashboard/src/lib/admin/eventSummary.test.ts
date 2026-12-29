@@ -149,6 +149,23 @@ describe("summarize: one-tap feedback", () => {
   });
 });
 
+describe("summarize: the Pass", () => {
+  it("says where a Pass was opened from", () => {
+    expect(summarize({ kind: "pass", ts, event: "open", source: "panel" } as any)).toMatchObject({
+      kind: "pass:open",
+      summary: "Pass opened from the player card"
+    });
+    expect(summarize({ kind: "pass", ts, event: "open" } as any).summary).toBe("Pass opened from an older button");
+  });
+
+  it("says what was done with it", () => {
+    expect(summarize({ kind: "pass", ts, event: "tab", source: "badges" } as any).summary).toBe("Pass tab looked at: badges");
+    expect(summarize({ kind: "pass", ts, event: "skin", source: "usual" } as any).summary).toBe("Card skin put on: usual");
+    expect(summarize({ kind: "pass", ts, event: "show" } as any).summary).toBe("Badges shown to the channel");
+    expect(summarize({ kind: "pass", ts, event: "posted" } as any).summary).toBe("Badge post sent");
+  });
+});
+
 describe("summarize: games", () => {
   it("names the weekly Top 50 post as a game source", () => {
     expect(summarize({ kind: "game", ts, source: "weekly", rounds: 10, genre: "top" } as any).summary).toBe(

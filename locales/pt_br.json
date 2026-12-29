@@ -1306,7 +1306,8 @@
     "keepPlaying": "Continuar tocando",
     "keepPlayingNothing": "Não consegui encontrar uma música relacionada desta vez. Adicione uma com /play e a reprodução automática continua a partir daí.",
     "pinnedIn": "O player ao vivo está fixado em {channel}. Os botões desta cópia privada também funcionam.",
-    "todaysTasks": "Tarefas de hoje"
+    "todaysTasks": "Tarefas de hoje",
+    "tasksLine": "Ouvir conta: conclua as tarefas de hoje e ganhe emblemas"
   },
   "queueView": {
     "title": "Fila",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} ganhou {badges}",
       "badgesMore": "{who} ganhou {badges} e mais {more}",
-      "skins": "Novo visual de cartão: {skins}"
+      "skins": "Novo visual de cartão: {skins}",
+      "session": "Conquistado nesta sessão"
     },
     "board": {
       "name": "Nesta semana",

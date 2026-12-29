@@ -1306,7 +1306,8 @@
     "keepPlaying": "Lanjutkan memutar",
     "keepPlayingNothing": "Kali ini tidak menemukan lagu yang terkait. Tambahkan satu dengan /play dan autoplay akan lanjut dari sana.",
     "pinnedIn": "Pemutar langsung disematkan di {channel}. Tombol di salinan privat ini juga berfungsi.",
-    "todaysTasks": "Tugas hari ini"
+    "todaysTasks": "Tugas hari ini",
+    "tasksLine": "Mendengarkan dihitung: selesaikan tugas hari ini dan raih lencana"
   },
   "queueView": {
     "title": "Antrean",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} mendapatkan {badges}",
       "badgesMore": "{who} mendapatkan {badges} dan {more} lainnya",
-      "skins": "Skin kartu baru: {skins}"
+      "skins": "Skin kartu baru: {skins}",
+      "session": "Diraih di sesi ini"
     },
     "board": {
       "name": "Minggu ini",

@@ -1306,7 +1306,8 @@
     "keepPlaying": "Blijf afspelen",
     "keepPlayingNothing": "Ik kon deze keer geen gerelateerd nummer vinden. Voeg er een toe met /play en autoplay gaat vanaf daar verder.",
     "pinnedIn": "De live-speler is vastgezet in {channel}. De knoppen van deze privékopie werken ook.",
-    "todaysTasks": "Taken van vandaag"
+    "todaysTasks": "Taken van vandaag",
+    "tasksLine": "Luisteren telt: rond de taken van vandaag af en verdien badges"
   },
   "queueView": {
     "title": "Wachtrij",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} heeft {badges} verdiend",
       "badgesMore": "{who} heeft {badges} en nog {more} verdiend",
-      "skins": "Nieuwe kaartskin: {skins}"
+      "skins": "Nieuwe kaartskin: {skins}",
+      "session": "Verdiend in deze sessie"
     },
     "board": {
       "name": "Deze week",

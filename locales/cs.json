@@ -1306,7 +1306,8 @@
     "keepPlaying": "Pokračovat v přehrávání",
     "keepPlayingNothing": "Tentokrát jsem nenašel žádnou související skladbu. Přidej jednu pomocí /play a automatické přehrávání bude pokračovat odtud.",
     "pinnedIn": "Živý přehrávač je připnutý v {channel}. Tlačítka v této soukromé kopii fungují také.",
-    "todaysTasks": "Dnešní úkoly"
+    "todaysTasks": "Dnešní úkoly",
+    "tasksLine": "Poslech se počítá: splň dnešní úkoly a získej odznaky"
   },
   "queueView": {
     "title": "Fronta",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} získává {badges}",
       "badgesMore": "{who} získává {badges} a další ({more})",
-      "skins": "Nový vzhled karty: {skins}"
+      "skins": "Nový vzhled karty: {skins}",
+      "session": "Získáno během tohoto poslechu"
     },
     "board": {
       "name": "Tento týden",

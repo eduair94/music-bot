@@ -49,6 +49,31 @@ function feedbackLabel(e: IBotEventRecord): string {
   return `Feedback ${rating}${e.reason ? ` (${e.reason})` : ""} on ${where}`;
 }
 
+/** Where somebody opened their Pass (the bot's PassSource). */
+const PASS_SOURCES: Record<string, string> = {
+  command: "/pass",
+  panel: "the player card",
+  card: "the ended player",
+  post: "a badge post",
+  sheet: "somebody's badges"
+};
+
+/** "Pass opened from the player card", "Pass tab looked at: badges", "Card skin put on: neon"… */
+function passLabel(e: IBotEventRecord): string {
+  switch (e.event) {
+    case "open":
+      return `Pass opened from ${PASS_SOURCES[e.source ?? ""] ?? (e.source || "an older button")}`;
+    case "tab":
+      return `Pass tab looked at: ${e.source || "?"}`;
+    case "skin":
+      return `Card skin put on: ${e.source || "?"}`;
+    case "show":
+      return "Badges shown to the channel";
+    default:
+      return "Badge post sent";
+  }
+}
+
 /** Why the bot left its voice channel without a command (services/voiceLoss in the bot). */
 const VOICE_LOSS: Record<string, string> = {
   member: "a member disconnected it",
@@ -111,6 +136,8 @@ export function summarize(e: IBotEventRecord): GuildEventRow {
       };
     case "feedback":
       return { ts, kind: `feedback:${e.event}`, summary: feedbackLabel(e) };
+    case "pass":
+      return { ts, kind: `pass:${e.event}`, summary: passLabel(e) };
     default:
       return { ts, kind: `error:${e.scope}`, ok: false, summary: e.message || "Error" };
   }

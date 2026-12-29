@@ -20,6 +20,7 @@ vi.mock("../../../../services/database", () => ({ DatabaseService: { getInstance
 const redisSet = vi.fn(async () => "OK" as string | null);
 vi.mock("../../../../shared/services/redis", () => ({ getRedis: () => ({ set: redisSet }) }));
 
+import { TelemetryService } from "../../../../services/telemetry";
 import { buildBadgePost } from "../../../../modules/rewards/services/announce";
 import { handleRewardsComponent } from "../../../../modules/rewards/services/components";
 import { buildTab, type Tab, TABS } from "../../../../modules/rewards/services/views";
@@ -93,18 +94,19 @@ describe("the Pass", () => {
   });
 });
 
-describe("presses", () => {
-  const press = (over: object = {}) => {
-    const i: any = {
-      user, guildId: "g1", deferred: false, replied: false,
-      inCachedGuild: () => false, isButton: () => true, isStringSelectMenu: () => false, isModalSubmit: () => false,
-      deferReply: vi.fn(async () => void (i.deferred = true)), deferUpdate: vi.fn(async () => void (i.deferred = true)),
-      editReply: vi.fn(async () => undefined), reply: vi.fn(async () => undefined), followUp: vi.fn(async () => undefined),
-      ...over
-    };
-    return i;
+/** A press by `user` in server g1. */
+const press = (over: object = {}) => {
+  const i: any = {
+    user, guildId: "g1", deferred: false, replied: false,
+    inCachedGuild: () => false, isButton: () => true, isStringSelectMenu: () => false, isModalSubmit: () => false,
+    deferReply: vi.fn(async () => void (i.deferred = true)), deferUpdate: vi.fn(async () => void (i.deferred = true)),
+    editReply: vi.fn(async () => undefined), reply: vi.fn(async () => undefined), followUp: vi.fn(async () => undefined),
+    ...over
   };
+  return i;
+};
 
+describe("presses", () => {
   it("open answers privately", async () => {
     const i = press();
     await handleRewardsComponent(i, ["open"]);
@@ -134,6 +136,25 @@ describe("presses", () => {
     await handleRewardsComponent(i, ["tab", "ranking"]);
     expect(i.followUp).toHaveBeenCalledWith(expect.objectContaining({ flags: 64 }));
   });
+});
+
+describe("counting what people use of the Pass", () => {
+  const record = vi.spyOn(TelemetryService.getInstance(), "record").mockImplementation(() => undefined);
+  const used = () => record.mock.calls.map(([e]) => { const { ts: _ts, ...rest } = e as any; return rest; });
+  const by = { kind: "pass", guildId: "g1", userId: user.id };
+
+  it("notes where it was opened, and opens from a button that does not say", async () => {
+    await handleRewardsComponent(press(), ["open", "panel"]);
+    await handleRewardsComponent(press(), ["open"]);
+    await handleRewardsComponent(press(), ["open", "made-up"]);
+    expect(used()).toEqual([{ ...by, event: "open", source: "panel" }, { ...by, event: "open" }, { ...by, event: "open" }]);
+  });
+
+  it("notes the tab looked at and the skin put on", async () => {
+    await handleRewardsComponent(press(), ["tab", "ranking"]);
+    await handleRewardsComponent(press({ isButton: () => false, isStringSelectMenu: () => true, values: ["booth"] }), ["skin"]);
+    expect(used()).toEqual([{ ...by, event: "tab", source: "ranking" }, { ...by, event: "skin", source: "booth" }]);
+  }, 30_000);
 });
 
 describe("the badge post", () => {

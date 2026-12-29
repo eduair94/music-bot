@@ -15,6 +15,7 @@ import {
 } from "discord.js";
 import { commands } from "../structs/commandRegistry";
 import { registerComponentHandler } from "../structs/componentRouter";
+import { listenerNews } from "../structs/listenerNews";
 import { commandGroup } from "../shared/permissions";
 import { trackedInviteUrl } from "../shared/growth";
 import { SITE_URL, SPOTIFY_PROVIDER_HOST, SPOTIFY_PROVIDER_URL } from "../shared/links";
@@ -78,14 +79,16 @@ export function endedSummary(autoplayOn: boolean): string {
  * carries on from the last song (PlayerPanelService.keepPlaying). `game`: 🎮
  * starts guess the song (services/guessGame.ts). `session`: "How did it
  * sound?" 👍/👎 and/or Save as server playlist (services/sessionEnd.ts).
- * `pass`: 🎟️ today's tasks (modules/rewards). `feedback`: report a problem or
+ * `pass`: 🎟️ today's tasks (modules/rewards). `earned`: what the listeners
+ * earned in the session (structs/listenerNews.ts). `feedback`: report a problem or
  * suggest an idea (services/feedback/open.ts).
  */
 export function buildEndedPanel(
   text: string,
-  offer: { keepPlaying?: boolean; game?: boolean; pass?: boolean; session?: SessionOffer | null; feedback?: boolean } = {}
+  offer: { keepPlaying?: boolean; game?: boolean; pass?: boolean; earned?: string | null; session?: SessionOffer | null; feedback?: boolean } = {}
 ): ContainerBuilder {
   const container = summaryContainer(text);
+  if (offer.earned) container.addTextDisplayComponents((t) => t.setContent(offer.earned!));
   const buttons: ButtonBuilder[] = [];
   if (offer.keepPlaying) {
     buttons.push(
@@ -98,14 +101,36 @@ export function buildEndedPanel(
     );
   }
   if (offer.pass) {
-    buttons.push(
-      new ButtonBuilder().setCustomId("rewards:open").setEmoji("🎟️").setLabel(i18n.__("player.todaysTasks")).setStyle(ButtonStyle.Secondary)
-    );
+    buttons.push(tasksButton("card"));
   }
   if (buttons.length) container.addActionRowComponents((row) => row.setComponents(buttons));
   if (offer.session) addSessionActions(container, offer.session);
   if (offer.feedback) container.addActionRowComponents((row) => row.setComponents(reportButton("card"), ideaButton("card")));
   return container;
+}
+
+/** "Today's tasks": opens the presser's own Pass, privately (modules/rewards). `from` says where it was pressed. */
+function tasksButton(from: "panel" | "card"): ButtonBuilder {
+  return new ButtonBuilder().setCustomId(`rewards:open:${from}`).setEmoji("🎟️").setLabel(i18n.__("player.todaysTasks")).setStyle(ButtonStyle.Secondary);
+}
+
+/** The Pass answers on the main bot only, and a server can turn it off. */
+async function passOffered(guildId: string): Promise<boolean> {
+  if (!commands.has("pass")) return false;
+  const off = await withTimeout(Promise.all([isCommandDisabled(guildId, "pass"), isModuleDisabled(guildId, "rewards")]), SETTINGS_TIMEOUT_MS, [true]);
+  return !off.some(Boolean);
+}
+
+/** Whether the server lets the bot say who earned what (/settings behavior levelups). */
+async function levelUpsOn(guildId: string): Promise<boolean> {
+  const settings = await GuildSettingsService.getInstance().getSettings(guildId).catch(() => null);
+  return settings?.levelUps !== false;
+}
+
+/** The playing card's line about the Pass: the button, and what somebody just earned. */
+interface PassLine {
+  button: boolean;
+  news: boolean;
 }
 
 function accentFrom(hex: string | undefined | null): number {
@@ -224,15 +249,20 @@ export class PlayerPanelService {
   public async render(queue: GuildQueue): Promise<ContainerBuilder> {
     const locale = await localeForGuild(queue.guild);
     let accent = DEFAULT_ACCENT;
+    // Names stay off the card where the server turned level-ups off.
+    let news = true;
     try {
-      accent = accentFrom((await GuildSettingsService.getInstance().getSettings(queue.guild.id)).embedColor);
+      const settings = await GuildSettingsService.getInstance().getSettings(queue.guild.id);
+      accent = accentFrom(settings.embedColor);
+      news = settings.levelUps !== false;
     } catch {
       /* default accent */
     }
-    return runWithLocale(locale, () => this.buildContainer(queue, accent));
+    const pass = { button: await passOffered(queue.guild.id), news };
+    return runWithLocale(locale, () => this.buildContainer(queue, accent, pass));
   }
 
-  private buildContainer(queue: GuildQueue, accent: number): ContainerBuilder {
+  private buildContainer(queue: GuildQueue, accent: number, pass: PassLine = { button: false, news: false }): ContainerBuilder {
     const track = currentTrackOf(queue);
     const metadata = (queue.metadata || {}) as QueueMetadata;
     const container = new ContainerBuilder().setAccentColor(accent);
@@ -364,6 +394,16 @@ export class PlayerPanelService {
       );
     }
     container.addActionRowComponents((row) => row.setComponents(...extras));
+
+    const news = pass.news ? listenerNews()?.latest(queue.guild.id) : null;
+    const line = `-# ${news ?? `🎟️ ${i18n.__("player.tasksLine")}`}`;
+    if (pass.button) {
+      container.addSectionComponents((section) =>
+        section.addTextDisplayComponents((t) => t.setContent(line)).setButtonAccessory(tasksButton("panel"))
+      );
+    } else if (news) {
+      container.addTextDisplayComponents((t) => t.setContent(line));
+    }
 
     return container;
   }
@@ -546,6 +586,7 @@ export class PlayerPanelService {
     // before the next song can start a new one. The song still playing (a 24/7
     // stop) counts for the time it really played.
     const session = takeSession(guildId, DiscordPlayerService.getInstance().openTrackPlayedMs(queue));
+    const recap = listenerNews()?.takeRecap(guildId) ?? null;
     // A guess game never set a status; don't touch the channel's.
     if (!isGuessGameQueue(queue)) {
       void clearVoiceStatus(queue.player.client, queue.channel?.id ?? queue.connection?.joinConfig.channelId);
@@ -562,23 +603,23 @@ export class PlayerPanelService {
       // Queue ran out with people still around: offer a game, unless the server turned /guess off.
       const offerGame =
         reason === "ended" && commands.has("guess") && !(await withTimeout(isCommandDisabled(guildId, "guess"), SETTINGS_TIMEOUT_MS, true));
-      // The Pass answers on the main bot only, and a server can turn it off.
-      const offerPass =
-        (reason === "ended" || reason === "stopped") &&
-        commands.has("pass") &&
-        !(await withTimeout(Promise.all([isCommandDisabled(guildId, "pass"), isModuleDisabled(guildId, "rewards")]), SETTINGS_TIMEOUT_MS, [true])).some(Boolean);
+      const over = reason === "ended" || reason === "stopped";
+      const offerPass = over && (await passOffered(guildId));
+      const sayEarned = Boolean(over && recap && (await withTimeout(levelUpsOn(guildId), SETTINGS_TIMEOUT_MS, false)));
       // With autoplay off the music stopped for lack of songs: one tap keeps it going.
       const autoplayOn = Boolean(((queue.metadata || {}) as QueueMetadata).autoplay);
       // The music ended or someone stopped it: "how did it sound?" and "save as server playlist".
-      const sessionOffer = reason === "ended" || reason === "stopped" ? await prepareSessionOffer(guildId, session) : null;
+      const sessionOffer = over ? await prepareSessionOffer(guildId, session) : null;
       const container = runWithLocale(locale, () => {
+        const earned = sayEarned ? recap!() : null;
         if (reason === "restarting") return this.finalContainer(`🔄 ${i18n.__("player.restarting")}`);
-        if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { pass: offerPass, session: sessionOffer, feedback: true });
+        if (reason === "stopped") return buildEndedPanel(`⏹️ ${i18n.__("player.stopped")}`, { pass: offerPass, earned, session: sessionOffer, feedback: true });
         if (reason === "disconnected") return this.finalContainer(`👋 ${i18n.__("player.disconnected")}`);
         return buildEndedPanel(endedSummary(autoplayOn), {
           keepPlaying: !autoplayOn,
           game: offerGame,
           pass: offerPass,
+          earned,
           session: sessionOffer,
           feedback: true
         });

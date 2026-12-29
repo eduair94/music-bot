@@ -1,5 +1,7 @@
 import { type ChatInputCommandInteraction, GuildMember, MessageFlags, SlashCommandBuilder } from "discord.js";
 import { DatabaseService } from "../../../services/database";
+import { TelemetryService } from "../../../services/telemetry";
+import { passEvent } from "../../../services/telemetry/events";
 import { descriptionLocalizations, i18n } from "../../../utils/i18n";
 import { grantBadges } from "../services/progress";
 import { buildTab, NO_MENTIONS, V2_FLAGS } from "../services/views";
@@ -21,6 +23,7 @@ export default {
     try {
       const { user, guildId, member } = interaction;
       const name = (member instanceof GuildMember ? member.displayName : null) ?? user.globalName ?? user.username;
+      TelemetryService.getInstance().record(passEvent({ event: "open", guildId, userId: user.id, source: "command" }));
       await grantBadges(user.id);
       return await interaction.editReply({ ...(await buildTab("tasks", { user, name, guildId })), flags: V2_FLAGS, allowedMentions: NO_MENTIONS });
     } catch (error) {

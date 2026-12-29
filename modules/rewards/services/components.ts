@@ -1,5 +1,7 @@
 import { MessageFlags } from "discord.js";
 import { DatabaseService } from "../../../services/database";
+import { TelemetryService } from "../../../services/telemetry";
+import { passEvent } from "../../../services/telemetry/events";
 import { rewardDb } from "../../../services/levels/awards";
 import { getRedis } from "../../../shared/services/redis";
 import { isSkinId } from "../../../shared/rewards";
@@ -14,6 +16,14 @@ import { buildTab, isTab, NO_MENTIONS, publicSheet, type Tab, USUAL_ART, V2_FLAG
  * Pass itself is private, so only its owner can press its tabs; `open` sits on
  * public posts and gives whoever presses it their own.
  */
+
+/** Counts what people use of the Pass. `source`: see PassBotEvent. */
+function noteUse(interaction: ComponentInteraction, event: "open" | "tab" | "skin" | "show", source?: string): void {
+  TelemetryService.getInstance().record(passEvent({ event, guildId: interaction.guildId, userId: interaction.user.id, source }));
+}
+
+/** Where an "open" button sits (the end of its custom id). Buttons posted before the id said it were on the last card or a post. */
+const OPEN_FROM: readonly string[] = ["panel", "card", "post", "sheet"];
 
 /** One public badge sheet per person in this time: showing off, not flooding. */
 const SHOW_GAP_S = 120;
@@ -30,6 +40,7 @@ async function showOff(interaction: ComponentInteraction): Promise<unknown> {
   const free = await getRedis().set(`rewards:show:${interaction.user.id}`, "1", "EX", SHOW_GAP_S, "NX").catch(() => "OK");
   if (free !== "OK") return refuse(`⏳ ${i18n.__("rewards.badges.showWait")}`);
   await interaction.deferReply();
+  noteUse(interaction, "show");
   return interaction.editReply({ ...(await publicSheet(interaction.user, nameOf(interaction))), flags: V2_FLAGS, allowedMentions: NO_MENTIONS });
 }
 
@@ -55,6 +66,7 @@ async function answer(interaction: ComponentInteraction, args: string[]): Promis
   try {
     if (action === "open" && isButton(interaction)) {
       await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+      noteUse(interaction, "open", OPEN_FROM.includes(value) ? value : undefined);
       await grantBadges(interaction.user.id);
       return await interaction.editReply({ ...(await buildTab("tasks", who(interaction))), flags: V2_FLAGS, allowedMentions: NO_MENTIONS });
     }
@@ -67,8 +79,10 @@ async function answer(interaction: ComponentInteraction, args: string[]): Promis
     await interaction.deferUpdate();
     if (isStringSelect(interaction)) {
       const picked = interaction.values[0];
-      await chooseSkin(rewardDb, interaction.user.id, picked !== USUAL_ART && isSkinId(picked) ? picked : null);
-    }
+      const skin = picked !== USUAL_ART && isSkinId(picked) ? picked : null;
+      await chooseSkin(rewardDb, interaction.user.id, skin);
+      noteUse(interaction, "skin", skin ?? USUAL_ART);
+    } else noteUse(interaction, "tab", tab);
     // `attachments: []` drops the picture of the tab they come from.
     return await interaction.editReply({ ...(await buildTab(tab, who(interaction))), attachments: [], allowedMentions: NO_MENTIONS });
   } catch (error) {

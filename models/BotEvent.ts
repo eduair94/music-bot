@@ -13,7 +13,7 @@ const TTL_DAYS = Math.max(1, Number(process.env.BOT_EVENTS_TTL_DAYS) || 90);
 
 const botEventSchema = new Schema<IBotEventRecord>(
   {
-    kind: { type: String, required: true, enum: ["command", "track", "guild", "error", "game", "feedback"] },
+    kind: { type: String, required: true, enum: ["command", "track", "guild", "error", "game", "feedback", "pass"] },
     ts: { type: Date, required: true, default: Date.now },
     guildId: String,
     // command

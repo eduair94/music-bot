@@ -1,6 +1,8 @@
 import type { GuildQueue } from "discord-player";
 import { AttachmentBuilder, ContainerBuilder } from "discord.js";
 import { announceLevelUps, type LevelUp, levelsOffButton, levelUpLine, postListenerNews } from "../../../services/levels/announce";
+import { TelemetryService } from "../../../services/telemetry";
+import { passEvent } from "../../../services/telemetry/events";
 import { skinOfBadge } from "../../../shared/rewards";
 import { commands } from "../../../structs/commandRegistry";
 import { i18n } from "../../../utils/i18n";
@@ -11,8 +13,8 @@ import { badgeName, NO_MENTIONS, openButton, skinName, V2_FLAGS } from "./views"
 /**
  * New badges are said in the music channel by the same rules as level-ups
  * (services/levels/announce.ts: one short-lived post per server every so
- * often, no pings, off with the level-ups setting). A finished task is not
- * announced: it shows on the Pass.
+ * often, no pings, off with the level-ups setting). A finished task gets no
+ * post: it shows on the player card (services/news.ts) and on the Pass.
  */
 
 const MAX_PEOPLE = 5;
@@ -35,7 +37,7 @@ export async function buildBadgePost(earned: Array<Pick<Earned, "userId" | "badg
   const file = `${art}.png`;
   const lines = [...earned.slice(0, MAX_PEOPLE).map(badgeLine), ...ups.slice(0, MAX_PEOPLE).map(levelUpLine)];
   // The Pass answers on the main bot only; a fleet bot's post must not carry a dead button.
-  const buttons = [...(commands.has("pass") ? [openButton()] : []), levelsOffButton()];
+  const buttons = [...(commands.has("pass") ? [openButton("post")] : []), levelsOffButton()];
   const container = new ContainerBuilder()
     .setAccentColor(0xe8402a)
     .addSectionComponents((section) =>
@@ -60,6 +62,11 @@ export async function announceEarned(queue: GuildQueue, earned: Earned[]): Promi
       ? [{ userId, name: queue.guild.members.cache.get(userId)?.displayName ?? "", from: levels.from, to: levels.to }]
       : []
   );
-  if (withBadges.length) await postListenerNews(queue, () => buildBadgePost(withBadges, ups));
-  else await announceLevelUps(queue, ups);
+  if (!withBadges.length) {
+    await announceLevelUps(queue, ups);
+    return;
+  }
+  if (await postListenerNews(queue, () => buildBadgePost(withBadges, ups))) {
+    TelemetryService.getInstance().record(passEvent({ event: "posted", guildId: queue.guild.id }));
+  }
 }

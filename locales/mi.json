@@ -1306,7 +1306,8 @@
     "keepPlaying": "Haere tonu te purei",
     "keepPlayingNothing": "Kare i kitea he waiata e rite ana i tenei wa. Tāpirihia tētahi mā /play, ā, ka haere tonu te autoplay mai i reira.",
     "pinnedIn": "Kua whakapiritia te kaiwhakatangi ora ki {channel}. Ka mahi ngā pātene o tēnei kape motuhake hoki.",
-    "todaysTasks": "Ngā mahi o te rā"
+    "todaysTasks": "Ngā mahi o te rā",
+    "tasksLine": "Ka whai wāhi te whakarongo: whakaotihia ngā mahi o te rā, whiwhi tohu"
   },
   "queueView": {
     "title": "Rārangi",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "Kua whiwhi a {who} i {badges}",
       "badgesMore": "Kua whiwhi a {who} i {badges} me ētahi atu e {more}",
-      "skins": "Kiri kāri hou: {skins}"
+      "skins": "Kiri kāri hou: {skins}",
+      "session": "I whiwhi i tēnei wā whakarongo"
     },
     "board": {
       "name": "Tēnei wiki",

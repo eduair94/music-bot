@@ -1313,7 +1313,8 @@
     "keepPlaying": "Graj dalej",
     "keepPlayingNothing": "Tym razem nie udało się znaleźć podobnego utworu. Dodaj jakiś przez /play, a autoodtwarzanie będzie kontynuowane od tego miejsca.",
     "pinnedIn": "Odtwarzacz na żywo jest przypięty w {channel}. Przyciski tej prywatnej kopii również działają.",
-    "todaysTasks": "Dzisiejsze zadania"
+    "todaysTasks": "Dzisiejsze zadania",
+    "tasksLine": "Słuchanie się liczy: wykonaj dzisiejsze zadania i zdobywaj odznaki"
   },
   "queueView": {
     "title": "Kolejka",
@@ -4716,7 +4717,8 @@
     "news": {
       "badges": "{who} zdobywa {badges}",
       "badgesMore": "{who} zdobywa {badges} i jeszcze {more}",
-      "skins": "Nowa skórka karty: {skins}"
+      "skins": "Nowa skórka karty: {skins}",
+      "session": "Zdobyte w tej sesji"
     },
     "board": {
       "name": "Ten tydzień",

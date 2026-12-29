@@ -1306,7 +1306,8 @@
     "keepPlaying": "再生を続ける",
     "keepPlayingNothing": "今回は関連する曲が見つかりませんでした。/play で曲を追加すると、そこから自動再生が続きます。",
     "pinnedIn": "ライブプレイヤーは {channel} にピン留めされています。この非公開コピーのボタンも使えます。",
-    "todaysTasks": "今日のタスク"
+    "todaysTasks": "今日のタスク",
+    "tasksLine": "聴くだけでカウント：今日のタスクを達成してバッジを集めよう"
   },
   "queueView": {
     "title": "キュー",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who}が{badges}を獲得したよ",
       "badgesMore": "{who}が{badges}と他{more}個を獲得したよ",
-      "skins": "新しいカードスキン：{skins}"
+      "skins": "新しいカードスキン：{skins}",
+      "session": "このセッションの成果"
     },
     "board": {
       "name": "今週",

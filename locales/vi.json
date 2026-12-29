@@ -1306,7 +1306,8 @@
     "keepPlaying": "Tiếp tục phát",
     "keepPlayingNothing": "Lần này không tìm thấy bài hát liên quan. Thêm một bài bằng /play và tính năng tự động phát sẽ tiếp tục từ đó.",
     "pinnedIn": "Trình phát trực tiếp được ghim trong {channel}. Các nút của bản sao riêng này cũng hoạt động.",
-    "todaysTasks": "Nhiệm vụ hôm nay"
+    "todaysTasks": "Nhiệm vụ hôm nay",
+    "tasksLine": "Nghe nhạc cũng được tính: hoàn thành nhiệm vụ hôm nay và nhận huy hiệu"
   },
   "queueView": {
     "title": "Hàng chờ",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} đã nhận được {badges}",
       "badgesMore": "{who} đã nhận được {badges} và {more} huy hiệu khác",
-      "skins": "Giao diện thẻ mới: {skins}"
+      "skins": "Giao diện thẻ mới: {skins}",
+      "session": "Đạt được trong phiên này"
     },
     "board": {
       "name": "Tuần này",

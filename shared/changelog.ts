@@ -135,5 +135,14 @@ export const CHANGELOG: ChangelogEntry[] = [
       "**Report a problem or suggest an idea** right from the player card when the music ends, from a song that failed, or from your pass. If we ship it, you earn the Soundcheck badge.",
       "Your pass is on the website too: bypassmusicbot.com/pass"
     ]
+  },
+  {
+    version: "4.2.1",
+    date: "2026-12-29",
+    title: "Your tasks on the player card",
+    items: [
+      "**Today's tasks** has a button on the player card while the music plays. It opens your own pass, only for you.",
+      "The player card also says who just finished a task or earned a badge, and the card at the end lists what the room earned. `/settings behavior levelups:false` hides the names."
+    ]
   }
 ];

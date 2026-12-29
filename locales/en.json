@@ -1500,7 +1500,8 @@
     "guessRunning": "A guess-the-song game is running here. The player comes back when it ends.",
     "followButton": "Follow artist",
     "pinnedIn": "The live player is pinned in {channel}. This private copy's buttons work too.",
-    "todaysTasks": "Today's tasks"
+    "todaysTasks": "Today's tasks",
+    "tasksLine": "Listening counts: finish today's tasks and earn badges"
   },
   "queueView": {
     "title": "Queue",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} earned {badges}",
       "badgesMore": "{who} earned {badges} and {more} more",
-      "skins": "New card skin: {skins}"
+      "skins": "New card skin: {skins}",
+      "session": "Earned this session"
     },
     "board": {
       "name": "This week",

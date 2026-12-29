@@ -1306,7 +1306,8 @@
     "keepPlaying": "Fortsätt spela",
     "keepPlayingNothing": "Hittade ingen relaterad låt den här gången. Lägg till en med /play så fortsätter autoplay därifrån.",
     "pinnedIn": "Livespelaren är fäst i {channel}. Knapparna i den här privata kopian fungerar också.",
-    "todaysTasks": "Dagens uppdrag"
+    "todaysTasks": "Dagens uppdrag",
+    "tasksLine": "Lyssnandet räknas: klara dagens uppdrag och få märken"
   },
   "queueView": {
     "title": "Kö",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} fick {badges}",
       "badgesMore": "{who} fick {badges} och {more} till",
-      "skins": "Nytt kortskin: {skins}"
+      "skins": "Nytt kortskin: {skins}",
+      "session": "Intjänat under den här sessionen"
     },
     "board": {
       "name": "Den här veckan",

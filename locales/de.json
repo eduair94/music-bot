@@ -1306,7 +1306,8 @@
     "keepPlaying": "Weiterspielen",
     "keepPlayingNothing": "Diesmal konnte ich keinen passenden Song finden. Füg einen mit /play hinzu, dann macht die Autoplay-Funktion von dort aus weiter.",
     "pinnedIn": "Der Live-Player ist in {channel} angepinnt. Die Buttons dieser privaten Kopie funktionieren ebenfalls.",
-    "todaysTasks": "Heutige Aufgaben"
+    "todaysTasks": "Heutige Aufgaben",
+    "tasksLine": "Zuhören zählt: Erledige die heutigen Aufgaben und verdiene Abzeichen"
   },
   "queueView": {
     "title": "Warteschlange",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} hat {badges} erhalten",
       "badgesMore": "{who} hat {badges} und {more} weitere erhalten",
-      "skins": "Neuer Karten-Skin: {skins}"
+      "skins": "Neuer Karten-Skin: {skins}",
+      "session": "In dieser Session verdient"
     },
     "board": {
       "name": "Diese Woche",

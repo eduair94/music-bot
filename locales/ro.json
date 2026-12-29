@@ -1307,7 +1307,8 @@
     "keepPlaying": "Continuă să redai",
     "keepPlayingNothing": "Nu am găsit o melodie similară de data asta. Adaugă una cu /play și redarea automată continuă de acolo.",
     "pinnedIn": "Player-ul live este fixat în {channel}. Butoanele acestei copii private funcționează și ele.",
-    "todaysTasks": "Sarcinile de azi"
+    "todaysTasks": "Sarcinile de azi",
+    "tasksLine": "Ascultatul contează: termină sarcinile de azi și câștigă insigne"
   },
   "queueView": {
     "title": "Coadă",
@@ -4710,7 +4711,8 @@
     "news": {
       "badges": "{who} a obținut {badges}",
       "badgesMore": "{who} a obținut {badges} și încă {more}",
-      "skins": "Skin nou de card: {skins}"
+      "skins": "Skin nou de card: {skins}",
+      "session": "Câștigat în această sesiune"
     },
     "board": {
       "name": "Săptămâna asta",

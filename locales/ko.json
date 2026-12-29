@@ -1306,7 +1306,8 @@
     "keepPlaying": "계속 재생",
     "keepPlayingNothing": "이번에는 관련된 곡을 찾지 못했어요. /play로 곡을 추가하면 그 곡을 바탕으로 자동 재생이 이어져요.",
     "pinnedIn": "라이브 플레이어가 {channel}에 고정되어 있어요. 이 개인 복사본의 버튼도 작동해요.",
-    "todaysTasks": "오늘의 과제"
+    "todaysTasks": "오늘의 과제",
+    "tasksLine": "듣기만 해도 쌓여요: 오늘의 과제를 끝내고 배지를 받으세요"
   },
   "queueView": {
     "title": "대기열",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} 님이 {badges} 획득",
       "badgesMore": "{who} 님이 {badges} 외 {more}개 획득",
-      "skins": "새 카드 스킨: {skins}"
+      "skins": "새 카드 스킨: {skins}",
+      "session": "이번 세션에서 획득"
     },
     "board": {
       "name": "이번 주",

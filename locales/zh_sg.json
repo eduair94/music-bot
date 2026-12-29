@@ -1306,7 +1306,8 @@
     "keepPlaying": "继续播放",
     "keepPlayingNothing": "这次没有找到相关的歌曲。用 /play 添加一首，自动播放会从那里接着继续。",
     "pinnedIn": "实时播放器已固定在 {channel}。这个私人副本的按钮同样可用。",
-    "todaysTasks": "今日任务"
+    "todaysTasks": "今日任务",
+    "tasksLine": "听歌就算数：完成今日任务，赢取徽章"
   },
   "queueView": {
     "title": "播放队列",
@@ -4709,7 +4710,8 @@
     "news": {
       "badges": "{who} 获得了 {badges}",
       "badgesMore": "{who} 获得了 {badges}，还有另外 {more} 个",
-      "skins": "新卡片皮肤：{skins}"
+      "skins": "新卡片皮肤：{skins}",
+      "session": "本次收听的收获"
     },
     "board": {
       "name": "本周",

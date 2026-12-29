@@ -1308,7 +1308,8 @@
     "keepPlaying": "Continuer la lecture",
     "keepPlayingNothing": "Impossible de trouver un titre similaire cette fois. Ajoute-en un avec /play et la lecture automatique reprendra à partir de là.",
     "pinnedIn": "Le lecteur en direct est épinglé dans {channel}. Les boutons de cette copie privée fonctionnent aussi.",
-    "todaysTasks": "Missions du jour"
+    "todaysTasks": "Missions du jour",
+    "tasksLine": "Écouter compte : termine les missions du jour et gagne des badges"
   },
   "queueView": {
     "title": "File d'attente",
@@ -4711,7 +4712,8 @@
     "news": {
       "badges": "{who} a obtenu {badges}",
       "badgesMore": "{who} a obtenu {badges} et {more} de plus",
-      "skins": "Nouveau style de carte : {skins}"
+      "skins": "Nouveau style de carte : {skins}",
+      "session": "Gagné pendant cette session"
     },
     "board": {
       "name": "Cette semaine",
