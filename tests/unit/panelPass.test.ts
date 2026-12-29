@@ -82,6 +82,14 @@ describe("the Pass on the playing card", () => {
     expect(section.components[0].content).not.toContain("<@1>");
   });
 
+  it("names nobody when the server's settings cannot be read", async () => {
+    latest.mockReturnValue("🏅 **Doors Open** · <@1>");
+    takeRecap.mockReturnValue(() => "RECAP <@1>");
+    settings.mockRejectedValue(new Error("down"));
+    expect(JSON.stringify(await foot())).not.toContain("<@1>");
+    expect(await ended("ended")).not.toContain("RECAP");
+  });
+
   it.each([{ disabledModules: ["rewards"] }, { disabledCommands: ["pass"] }])("has no button where the server turned it off: %o", async (off) => {
     settings.mockResolvedValue(off);
     expect(JSON.stringify(await foot())).not.toContain("rewards:open");

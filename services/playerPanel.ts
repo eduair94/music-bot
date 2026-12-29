@@ -121,10 +121,14 @@ async function passOffered(guildId: string): Promise<boolean> {
   return !off.some(Boolean);
 }
 
-/** Whether the server lets the bot say who earned what (/settings behavior levelups). */
+/** Whether the server lets the bot say who earned what (/settings behavior levelups). Unknown counts as no. */
 async function levelUpsOn(guildId: string): Promise<boolean> {
-  const settings = await GuildSettingsService.getInstance().getSettings(guildId).catch(() => null);
-  return settings?.levelUps !== false;
+  try {
+    return (await GuildSettingsService.getInstance().getSettings(guildId)).levelUps !== false;
+  } catch (error) {
+    console.warn(`[Panel] Settings of ${guildId} not read:`, (error as Error)?.message ?? error);
+    return false;
+  }
 }
 
 /** The playing card's line about the Pass: the button, and what somebody just earned. */
@@ -249,8 +253,8 @@ export class PlayerPanelService {
   public async render(queue: GuildQueue): Promise<ContainerBuilder> {
     const locale = await localeForGuild(queue.guild);
     let accent = DEFAULT_ACCENT;
-    // Names stay off the card where the server turned level-ups off.
-    let news = true;
+    // Names stay off the card where the server turned level-ups off, or when that is not known.
+    let news = false;
     try {
       const settings = await GuildSettingsService.getInstance().getSettings(queue.guild.id);
       accent = accentFrom(settings.embedColor);
