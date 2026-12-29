@@ -21,8 +21,19 @@ import { voiceBarriers } from "./voiceAccess";
 /** How long after the member sent the command it may go unanswered; the rest of the 3 s is for the answer to arrive. */
 export const ACK_AFTER_MS = 1500;
 
-/** The commands guarded: those that ask for music. */
-export const GUARDED_COMMANDS = new Set(["play", "playnext", "playnow", "play_file", "play_spotify", "radio", "station", "podcast", "ai"]);
+/** Commands that ask for music: guarded, in private when the member is not where the bot can play. */
+const MUSIC_COMMANDS = new Set(["play", "playnext", "playnow", "play_file", "play_spotify", "radio", "station", "podcast", "ai"]);
+
+/**
+ * The commands guarded. /playlists answers everyone in the channel, wherever
+ * the member is: 2026-12-29, the first two commands of a new server (copy and
+ * import) got no answer for 9 s and Discord told the member both had failed.
+ *
+ * Every other command is only timed (`takeAck`). Answering for one of those
+ * needs a look at it first: a public "thinking…" would show an answer it
+ * means to keep private, and a private one would hide a /duel from the rival.
+ */
+export const GUARDED_COMMANDS = new Set([...MUSIC_COMMANDS, "playlists"]);
 
 interface AckState {
   /** The guard answered before the command did. */
@@ -38,6 +49,11 @@ const states = new WeakMap<object, AckState>();
 /** The guard answered this command, and nothing has been said in that answer yet but "thinking…". */
 export function wasAutoAcked(interaction: object): boolean {
   return Boolean(states.get(interaction)?.auto);
+}
+
+/** Whether the command still has its first words to say: `reply` then keeps a private answer private, `editReply` would not. */
+export function isUnanswered(interaction: { deferred: boolean; replied: boolean }): boolean {
+  return !interaction.replied && (!interaction.deferred || wasAutoAcked(interaction));
 }
 
 /** How long the member waited for a first sign of life, and whether it was the guard's. For the command's event. */
@@ -64,7 +80,7 @@ function startsPrivately(interaction: ChatInputCommandInteraction<"cached">): bo
 
 /** Call as soon as the command arrives. */
 export function guardAck(interaction: ChatInputCommandInteraction): void {
-  if (!GUARDED_COMMANDS.has(interaction.commandName) || !interaction.inCachedGuild()) return;
+  if (!interaction.inCachedGuild()) return;
 
   const state: AckState = { auto: false };
   states.set(interaction, state);
@@ -80,11 +96,18 @@ export function guardAck(interaction: ChatInputCommandInteraction): void {
     return result;
   };
 
+  if (!GUARDED_COMMANDS.has(interaction.commandName)) {
+    const watched = interaction as unknown as Record<"deferReply" | "reply", (options?: any) => Promise<unknown>>;
+    watched.deferReply = (options) => timed(() => deferReply(options));
+    watched.reply = (options) => timed(() => reply(options));
+    return;
+  }
+
   let pending: Promise<void> | null = null;
   let privately = false;
   const timer = setTimeout(
     () => {
-      privately = startsPrivately(interaction);
+      privately = MUSIC_COMMANDS.has(interaction.commandName) && startsPrivately(interaction);
       pending = timed(() => deferReply(privately ? { flags: MessageFlags.Ephemeral } : {})).then(
         () => void (state.auto = true),
         (error) => console.warn(`[Bot] /${interaction.commandName}: could not answer in time:`, (error as Error)?.message ?? error)

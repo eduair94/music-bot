@@ -51,7 +51,7 @@ export function commandEvent(p: {
   waitedMs?: number;
   /** What it waited for, when not for the member to join voice (see noteWait). */
   waitedFor?: WaitReason;
-  /** Time until Discord took the first answer, and whether utils/ackGuard gave it (guarded commands only). */
+  /** Time until Discord took the first answer, and whether utils/ackGuard gave it. */
   ackMs?: number;
   ackSentMs?: number;
   autoAck?: boolean;

@@ -135,9 +135,46 @@ describe("a command that asks for music", () => {
   });
 });
 
-it("leaves every other command alone", async () => {
-  const { interaction, sent } = command({ name: "settings" });
-  await vi.advanceTimersByTimeAsync(10_000);
-  expect(sent).toEqual([]);
-  expect(takeAck(interaction)).toEqual({ ackMs: undefined, autoAck: undefined });
+describe("/playlists", () => {
+  it("is answered for in public, also for a member outside voice", async () => {
+    const { interaction, sent } = command({ name: "playlists", inVoice: false });
+
+    // 2026-12-29: the database took 9 s, and Discord had given up on the command at 3 s.
+    await vi.advanceTimersByTimeAsync(9_000);
+    void interaction.deferReply().then(() => interaction.editReply({ content: "Imported 20 songs" }));
+    await vi.advanceTimersByTimeAsync(1_000);
+
+    expect(sent).toEqual(["defer", "edit: Imported 20 songs"]);
+  });
+
+  it("says a refusal in private when it comes late", async () => {
+    const { interaction, sent } = command({ name: "playlists" });
+    await vi.advanceTimersByTimeAsync(9_000);
+    void interaction.reply({ content: "No playlist called x", flags: EPHEMERAL });
+    await vi.advanceTimersByTimeAsync(1_000);
+    expect(sent).toEqual(["defer", "delete", "followUp (private): No playlist called x"]);
+  });
+});
+
+describe("every other command", () => {
+  it("is never answered for", async () => {
+    const { interaction, sent } = command({ name: "settings" });
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(sent).toEqual([]);
+    expect(takeAck(interaction)).toEqual({ ackMs: undefined, ackSentMs: undefined, autoAck: undefined });
+  });
+
+  it.each(["reply", "deferReply"] as const)("is timed to its first answer (%s), which goes out as it was", async (method) => {
+    const { interaction, sent } = command({ name: "settings" });
+    await vi.advanceTimersByTimeAsync(2_400);
+    void interaction[method]({ content: "Settings", flags: EPHEMERAL });
+    await vi.advanceTimersByTimeAsync(LATENCY);
+    expect(sent).toEqual([method === "reply" ? "reply (private): Settings" : "defer (private): Settings"]);
+    expect(takeAck(interaction)).toEqual({ ackMs: 2_400 + LATENCY, ackSentMs: 2_400, autoAck: undefined });
+  });
+
+  it("still tells the command that its answer failed", async () => {
+    const { interaction } = command({ name: "settings", firstDeferFails: true });
+    await expect(interaction.deferReply()).rejects.toThrow("socket hang up");
+  });
 });

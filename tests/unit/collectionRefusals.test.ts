@@ -1,3 +1,4 @@
+import { MessageFlags } from "discord.js";
 import { describe, expect, it, vi } from "vitest";
 
 // A saved collection (or an AI playlist) the bot refuses before loading
@@ -27,6 +28,7 @@ vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn(async () =
 
 import { loadCollection } from "../../services/collectionPlayback";
 import { takeRefusal } from "../../services/telemetry/events";
+import { ACK_AFTER_MS, guardAck } from "../../utils/ackGuard";
 import { runPlay } from "../../utils/playFlow";
 
 const song = (title: string, duration = 200) => ({ title, author: "Artist", url: `https://www.youtube.com/watch?v=${title}`, duration });
@@ -66,5 +68,50 @@ describe("a collection refused before anything is loaded", () => {
     expect(takeRefusal(i)).toBe("notInVoice");
     expect(runPlay).not.toHaveBeenCalled();
     expect(i.editReply).toHaveBeenCalledOnce();
+  });
+});
+
+describe("a /playlists play refused", () => {
+  const said: string[] = [];
+  const isPrivate = (options: any) => Boolean(Number(options?.flags ?? 0) & MessageFlags.Ephemeral);
+
+  /** The command as Discord hands it over, with the guard on it; what the channel and the member get goes to `said`. */
+  function slash() {
+    said.length = 0;
+    const say = (what: string, done: "deferred" | "replied") =>
+      vi.fn(async (options?: any) => {
+        said.push(`${what} ${isPrivate(options) ? "private" : "public"}`);
+        i[done] = true;
+      });
+    const i: any = {
+      ...interaction(false),
+      commandName: "playlists",
+      createdTimestamp: Date.now(),
+      inCachedGuild: () => true,
+      deferred: false,
+      deferReply: say("defer", "deferred"),
+      reply: say("reply", "replied"),
+      editReply: say("edit", "replied"),
+      followUp: say("followUp", "replied"),
+      deleteReply: vi.fn(async () => void said.push("delete"))
+    };
+    guardAck(i);
+    return i;
+  }
+
+  it("is told only to the member, in time or late", async () => {
+    vi.useFakeTimers();
+    try {
+      const inTime = slash();
+      await load(inTime, [song("a")]);
+      expect(said).toEqual(["reply private"]);
+
+      const late = slash();
+      await vi.advanceTimersByTimeAsync(ACK_AFTER_MS);
+      await load(late, [song("a")]);
+      expect(said).toEqual(["defer public", "delete", "followUp private"]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

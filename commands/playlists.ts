@@ -15,6 +15,7 @@ import { buildCollectionList, buildCollectionView } from "../services/collection
 import { DatabaseService } from "../services/database";
 import { DiscordPlayerService } from "../services/discordPlayer";
 import { canManageServerPlaylists, saveServerPlaylist, serverOwnerKey } from "../services/serverPlaylists";
+import { isUnanswered } from "../utils/ackGuard";
 import { logAction } from "../utils/actionLog";
 import { isHttpUrl, safeText, truncate } from "../utils/format";
 import { descriptionLocalizations, i18n } from "../utils/i18n";
@@ -152,8 +153,8 @@ export default {
       }
     } catch (error) {
       console.error(`[playlists] ${sub} failed:`, error);
-      if (interaction.deferred || interaction.replied) return interaction.editReply({ content: `⚠️ ${i18n.__("collections.error")}`, components: [] });
-      return interaction.reply(failed());
+      if (isUnanswered(interaction)) return interaction.reply(failed());
+      return interaction.editReply({ content: `⚠️ ${i18n.__("collections.error")}`, components: [] });
     }
   }
 };

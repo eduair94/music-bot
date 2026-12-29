@@ -914,7 +914,7 @@ export interface CommandBotEvent {
   waitedMs?: number;
   /** What the wait was for, when not for joining voice. */
   waitedFor?: WaitReason;
-  /** Commands that ask for music: ms from the member sending it to Discord taking the first answer (3000 = too late). */
+  /** Ms from the member sending it to Discord taking the first answer (3000 = too late). */
   ackMs?: number;
   /** The part of `ackMs` until the answer left the bot; the rest is Discord taking it. */
   ackSentMs?: number;

@@ -8,6 +8,7 @@ import {
 } from "discord.js";
 import type { ICollection } from "../models/Collection";
 import type { BusCollectionTrack } from "../shared/types";
+import { isUnanswered } from "../utils/ackGuard";
 import { formatDuration, safeText } from "../utils/format";
 import { i18n } from "../utils/i18n";
 import {
@@ -153,8 +154,8 @@ export const COLLECTION_FIRST_ATTEMPTS = 3;
 
 async function respond(interaction: RepliableInteraction, content: string): Promise<void> {
   try {
-    if (interaction.deferred || interaction.replied) await interaction.editReply({ content, components: [] });
-    else await interaction.reply({ content, flags: MessageFlags.Ephemeral });
+    if (isUnanswered(interaction)) await interaction.reply({ content, flags: MessageFlags.Ephemeral });
+    else await interaction.editReply({ content, components: [] });
   } catch (error) {
     console.error("[collections] Could not reply:", (error as Error)?.message ?? error);
   }
