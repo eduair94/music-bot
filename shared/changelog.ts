@@ -2,7 +2,8 @@
  * Release notes. The bot posts each entry once to the support server's
  * #changelog (newest last) and publishes it to servers that follow the channel.
  * Add a new entry at the end for every user-visible release; keep it short
- * and only about what users can see.
+ * and only about what users can see. Smaller improvements get one line in
+ * dashboard/src/data/updates.ts instead, which restarts nothing.
  */
 export interface ChangelogEntry {
   version: string;

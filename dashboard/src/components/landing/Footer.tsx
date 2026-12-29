@@ -101,6 +101,7 @@ export default function Footer() {
                 </a>
               </li>
               <li><Link href="/status" prefetch={false} className={linkClass}>{t("status")}</Link></li>
+              <li><Link href="/changelog" prefetch={false} className={linkClass}>{t("changelog")}</Link></li>
               <li><FeedbackTrigger skin="studio" className={linkClass}>{t("sendFeedback")}</FeedbackTrigger></li>
               <li>
                 <a href={GITHUB_ISSUES_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>

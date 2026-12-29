@@ -178,3 +178,86 @@ export function topArtists(rows: ReadonlyArray<{ author: string; plays: number; 
     .slice(0, max)
     .map((a) => a.name);
 }
+
+// ── Live counters ─────────────────────────────────────────────────────────────
+
+/** What the counters read from /api/public/stats. */
+export interface CounterStats {
+  servers?: number | null;
+  members?: number | null;
+  listeningHours?: number | null;
+  songsPlayed?: number | null;
+}
+
+export interface Counter {
+  /** The channel's name up to the colon: how the bot finds it. */
+  label: string;
+  key: keyof CounterStats;
+  /** "104.9K" from ten thousand on, for a number whose units say nothing. */
+  compact?: boolean;
+}
+
+export const COUNTERS: readonly Counter[] = [
+  { label: "🌍 Servers", key: "servers" },
+  { label: "👥 Members reached", key: "members", compact: true },
+  { label: "🎧 Hours played", key: "listeningHours" },
+  { label: "🎵 Songs played", key: "songsPlayed" }
+];
+
+/** Whether a channel name is one of the counters. */
+export const isCounter = (channelName: string): boolean => COUNTERS.some((c) => channelName.startsWith(`${c.label}:`));
+
+const EXACT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const COMPACT = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+/** The channel name for a counter; null when its number is missing or zero, which only happens while something is down. */
+export function counterName(counter: Counter, stats: CounterStats): string | null {
+  const value = stats[counter.key];
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return null;
+  return `${counter.label}: ${(counter.compact && value >= 10_000 ? COMPACT : EXACT).format(value)}`;
+}
+
+// ── Changelog ─────────────────────────────────────────────────────────────────
+
+/** An entry of dashboard/src/data/updates.ts, as /api/public/updates gives it. */
+export interface SiteUpdate {
+  id: string;
+  date: string;
+  kind: string;
+  text: string;
+}
+
+const DAY_MS = 86_400_000;
+/** An improvement older than this is history: the first run and a lost Redis post no backlog. */
+const UPDATE_FRESH_DAYS = 3;
+/** Same for a release, which pings. */
+const RELEASE_FRESH_DAYS = 14;
+/** Lines per message: 12 of 240 characters fit in one. */
+const UPDATES_PER_POST = 12;
+
+const isFresh = (date: string, days: number, now: number) => Date.parse(`${date}T00:00:00Z`) >= now - days * DAY_MS;
+
+/** Improvements the channel does not show yet, oldest first. `texts`: the channel's recent posts as JSON, when `posted` is lost. */
+export function updatesToPost(list: readonly SiteUpdate[], posted: readonly string[], texts: readonly string[], now: number): SiteUpdate[] {
+  return list
+    .filter((u) => typeof u?.id === "string" && typeof u.text === "string" && isFresh(u.date, UPDATE_FRESH_DAYS, now))
+    .filter((u) => !posted.includes(u.id) && !texts.some((text) => text.includes(JSON.stringify(u.text).slice(1, -1))))
+    .reverse()
+    .slice(0, UPDATES_PER_POST);
+}
+
+const UPDATE_KINDS: Record<string, string> = { new: "✨ **New:**", fix: "🔧 **Fixed:**", better: "⚡ **Better:**" };
+
+export function updateLine(update: SiteUpdate): string {
+  return `${UPDATE_KINDS[update.kind] ?? UPDATE_KINDS.better} ${update.text}`;
+}
+
+/** Versions whose announcement is among the channel's posts. */
+export function releasesIn(releases: ReadonlyArray<{ version: string }>, texts: readonly string[]): string[] {
+  return releases.map((r) => r.version).filter((version) => texts.some((text) => text.includes(`🆕 v${version} ·`)));
+}
+
+/** Releases to announce: recent and not in `posted` (versions). */
+export function releasesToPost<T extends { version: string; date: string }>(releases: readonly T[], posted: readonly string[], now: number): T[] {
+  return releases.filter((r) => isFresh(r.date, RELEASE_FRESH_DAYS, now) && !posted.includes(r.version));
+}

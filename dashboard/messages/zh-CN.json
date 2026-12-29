@@ -2613,6 +2613,7 @@
       "discordServer": "Discord 服务器",
       "email": "邮箱：",
       "status": "状态",
+      "changelog": "更新日志",
       "sendFeedback": "发送反馈",
       "reportBug": "报告问题",
       "sourceCode": "源代码（MIT）",
@@ -3232,6 +3233,21 @@
       "reportBody": "播放器可能在线，却仍无法播放某首曲目。请在支持服务器告诉我们，或在 GitHub 上提交问题，并附上歌曲名称和出现问题的时间。",
       "reportBug": "报告问题",
       "reportBugSr": "在 GitHub 上（在新标签页中打开）"
+    },
+    "changelog": {
+      "meta": {
+        "title": "更新日志",
+        "description": "Discord 音乐机器人 Bypass 的新功能、修复和改进，按日期列出。",
+        "ogTitle": "Bypass 有哪些变化"
+      },
+      "title": "Bypass 有哪些变化",
+      "lede": "每项新功能、修复和改进都会在上线当天列出，并同步发布到<link>我们的 Discord 服务器</link>。",
+      "inEnglish": "条目为英文。",
+      "kinds": {
+        "new": "新增",
+        "fix": "修复",
+        "better": "改进"
+      }
     },
     "compare": {
       "meta": {

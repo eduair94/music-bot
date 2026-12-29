@@ -20,6 +20,7 @@ import {
 import { Vote } from "../models/Vote";
 import { CHANGELOG } from "../shared/changelog";
 import { SUPPORT_INVITE_URL } from "../shared/links";
+import { getRedis } from "../shared/services/redis";
 import { TICKET_TOPICS, TicketTopic } from "../shared/tickets";
 import { ComponentInteraction, isButton, isStringSelect, registerComponentHandler } from "../structs/componentRouter";
 import { formatDuration, truncate } from "../utils/format";
@@ -27,6 +28,7 @@ import { SUPPORT_GUILD_ID, setBoosterClient } from "./boosters";
 import { DatabaseService } from "./database";
 import { startHq } from "./hq";
 import { answerHelpPost, askButton } from "./hq/ask";
+import { releasesIn, releasesToPost } from "./hq/logic";
 import { TelemetryService } from "./telemetry";
 import { JOIN_PASS_SITE } from "./votes";
 
@@ -34,6 +36,7 @@ import { JOIN_PASS_SITE } from "./votes";
  * Ties the official support server to the bot:
  *  - #status: one message, edited every few minutes with live numbers
  *  - #changelog: each release from shared/changelog.ts, posted once and published
+ *    (the improvements between releases: services/hq/updates.ts)
  *  - #votes: a thank-you per vote, plus the Voter role for the 12 h perk window
  *  - Founders role for active patrons, Server Owners role for owners of servers using the bot
  *  - staff #guild-join / #guild-leave / #bot-errors logs
@@ -44,11 +47,12 @@ import { JOIN_PASS_SITE } from "./votes";
  *    then styles it and opens the private booster lounge (Bypass perks for
  *    boosters live in services/boosters.ts)
  *  - everything that keeps the server moving on its own (arrival cards, videos,
- *    weekly numbers, daily poll, AI answers, lounge music): services/hq
+ *    weekly numbers, live counters, daily poll, AI answers, lounge music): services/hq
  * Channels and roles are found by name, so the server layout can change
  * without a deploy. Every action is best-effort and never throws.
  */
 const STATUS_MARKER = "Bypass status";
+const RELEASES_KEY = "hq:releases:posted";
 /** The logo's violet. */
 const ACCENT = 0x8b5cf6;
 
@@ -174,15 +178,16 @@ export class SupportServerService {
   private async postChangelog(): Promise<void> {
     const channel = this.channel("changelog");
     if (!channel) return;
-    const recent = await channel.messages.fetch({ limit: 50 });
-    const posted = new Set<string>();
-    for (const m of recent.values()) {
-      const text = JSON.stringify(m.components.map((c) => c.toJSON()));
-      for (const entry of CHANGELOG) if (text.includes(`v${entry.version}`)) posted.add(entry.version);
-    }
+    // Smaller improvements share the channel (services/hq/updates.ts) and push releases out of its recent
+    // messages, so what was announced is kept in Redis too. Without Redis, the channel and the date decide.
+    const recent = await channel.messages.fetch({ limit: 100 });
+    const texts = [...recent.values()].map((m) => JSON.stringify(m.components.map((c) => c.toJSON())));
+    const inChannel = releasesIn(CHANGELOG, texts);
+    if (inChannel.length) await getRedis().sadd(RELEASES_KEY, ...inChannel).catch(() => undefined);
+    const posted = [...inChannel, ...(await getRedis().smembers(RELEASES_KEY).catch(() => [] as string[]))];
     const updatesRole = this.role("Updates");
 
-    for (const entry of CHANGELOG.filter((e) => !posted.has(e.version))) {
+    for (const entry of releasesToPost(CHANGELOG, posted, Date.now())) {
       const container = new ContainerBuilder()
         .setAccentColor(ACCENT)
         .addTextDisplayComponents((t) => t.setContent(`## 🆕 v${entry.version} · ${entry.title}`))
@@ -196,6 +201,7 @@ export class SupportServerService {
         flags: MessageFlags.IsComponentsV2,
         allowedMentions: { roles: updatesRole ? [updatesRole.id] : [] }
       } as any);
+      await getRedis().sadd(RELEASES_KEY, entry.version).catch(() => undefined);
       if (channel.type === ChannelType.GuildAnnouncement) await message.crosspost().catch(() => undefined);
       console.log(`[Support] Posted changelog v${entry.version}`);
     }

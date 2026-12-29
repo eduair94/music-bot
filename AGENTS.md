@@ -35,7 +35,8 @@ Do not run `npm run format`: it rewrites every TypeScript file.
 ## Shipping
 
 - A push to `music` runs `.github/workflows/deploy.yml`, which deploys to production. Never build, copy or restart anything on the server by hand.
-- CI runs **only the two test suites**: no typecheck, lint or build, and nothing on PRs. Run typecheck and build yourself first.
+- CI runs **only the changelog check and the two test suites**: no typecheck, lint or build, and nothing on PRs. Run typecheck and build yourself first.
+- **Every improvement is told.** A `feat`, `fix` or `perf` commit that touches the product adds one plain-English line at the top of `dashboard/src/data/updates.ts` (what a person using Bypass gets, never internals, numbers of ours or security details). The site shows it at `/changelog` and the bot posts it in the Discord #changelog within about 10 minutes. Nobody can notice the change: write `Changelog: none` in the commit message. Without either, the deploy stops (`scripts/check-changelog.mjs`; try it with `node scripts/check-changelog.mjs origin/music`). A big release also gets an entry in `shared/changelog.ts`, which pings.
 - The server then builds the images and runs `scripts/deploy/remote-deploy.sh`, which rebuilds only services whose inputs changed. A change under bot folders or `shared/` restarts the bots and cuts live music, so batch bot changes; `dashboard/`-only changes leave the bots running.
 - Pushes touching only `*.md` or `docs/` do not deploy.
 - `scripts/deploy/music-bot-deploy` is installed on the server by hand: a change to it needs the owner.
@@ -57,4 +58,4 @@ Do not run `npm run format`: it rewrites every TypeScript file.
 
 ## Done
 
-Based on current `origin/music`; a test for the change; bot and site typecheck, tests and builds green for what you touched; pushed, the deploy run green and the change checked live, or a clear statement that it is not deployed.
+Based on current `origin/music`; a test for the change; its changelog line; bot and site typecheck, tests and builds green for what you touched; pushed, the deploy run green and the change checked live, or a clear statement that it is not deployed.

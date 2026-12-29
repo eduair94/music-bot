@@ -1,5 +1,6 @@
 import { alternatives, alternativesCheckedOn } from "@/data/alternatives";
 import { commandDocs } from "@/data/commandDocs";
+import { UPDATES } from "@/data/updates";
 import { LOCALES } from "@/i18n/locales";
 import { languageAlternates, localizedPath } from "@/i18n/seo";
 import { SITE_URL } from "@/lib/site";
@@ -44,6 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     })),
     { url: `${SITE_URL}/status`, lastModified, changeFrequency: "always", priority: 0.5 },
+    { url: `${SITE_URL}/changelog`, lastModified: new Date(`${UPDATES[0].date}T00:00:00Z`), changeFrequency: "daily", priority: 0.5 },
     { url: `${SITE_URL}/assistant`, lastModified, changeFrequency: "monthly", priority: 0.5 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified, changeFrequency: "yearly", priority: 0.3 },

@@ -21,7 +21,7 @@ const LOCALE_SEGMENT = LOCALES.map((l) => l.replace("-", "\-")).join("|");
 
 /** Prerendered marketing pages (in any language) never read a session; they only need the locale routing. */
 const PUBLIC_PAGE = new RegExp(
-  `^(?:/(?:${LOCALE_SEGMENT}))?(?:/|/(?:login|commands|install|privacy|terms|invite|support|status|assistant|alternatives)(?:/.*)?)?$`,
+  `^(?:/(?:${LOCALE_SEGMENT}))?(?:/|/(?:login|commands|install|privacy|terms|invite|support|status|changelog|assistant|alternatives)(?:/.*)?)?$`,
 );
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {

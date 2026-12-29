@@ -2613,6 +2613,7 @@
       "discordServer": "Server Discord",
       "email": "Email:",
       "status": "Status",
+      "changelog": "Catatan perubahan",
       "sendFeedback": "Kirim masukan",
       "reportBug": "Laporkan bug",
       "sourceCode": "Kode sumber (MIT)",
@@ -3232,6 +3233,21 @@
       "reportBody": "Pemutar bisa daring tetapi tetap gagal memutar lagu. Beri tahu kami di server dukungan, atau laporkan bug di GitHub dengan lagu dan waktu kejadiannya.",
       "reportBug": "Laporkan bug",
       "reportBugSr": "di GitHub (dibuka di tab baru)"
+    },
+    "changelog": {
+      "meta": {
+        "title": "Catatan perubahan",
+        "description": "Semua yang baru, diperbaiki, dan ditingkatkan di Bypass, bot musik Discord, hari demi hari.",
+        "ogTitle": "Apa yang berubah di Bypass"
+      },
+      "title": "Apa yang berubah di Bypass.",
+      "lede": "Setiap fitur baru, perbaikan, dan peningkatan, dicatat pada hari dirilis. Catatan yang sama diposting di <link>server Discord kami</link>.",
+      "inEnglish": "Catatan ditulis dalam bahasa Inggris.",
+      "kinds": {
+        "new": "Baru",
+        "fix": "Diperbaiki",
+        "better": "Ditingkatkan"
+      }
     },
     "compare": {
       "meta": {

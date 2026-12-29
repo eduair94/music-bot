@@ -2613,6 +2613,7 @@
       "discordServer": "Discord-Server",
       "email": "E-Mail:",
       "status": "Status",
+      "changelog": "Änderungen",
       "sendFeedback": "Feedback senden",
       "reportBug": "Fehler melden",
       "sourceCode": "Quellcode (MIT)",
@@ -3232,6 +3233,21 @@
       "reportBody": "Ein Player kann online sein und trotzdem einen Titel nicht abspielen. Sag uns Bescheid auf dem Support-Server oder melde einen Fehler auf GitHub mit dem Song und der Uhrzeit, zu der es passiert ist.",
       "reportBug": "Fehler melden",
       "reportBugSr": "auf GitHub (öffnet sich in einem neuen Tab)"
+    },
+    "changelog": {
+      "meta": {
+        "title": "Änderungen",
+        "description": "Alles Neue, Behobene und Verbesserte beim Discord-Musikbot Bypass, Tag für Tag.",
+        "ogTitle": "Was sich bei Bypass geändert hat"
+      },
+      "title": "Was sich bei Bypass geändert hat.",
+      "lede": "Jede neue Funktion, Korrektur und Verbesserung am Tag der Veröffentlichung. Dieselben Zeilen stehen auch auf <link>unserem Discord-Server</link>.",
+      "inEnglish": "Die Einträge sind auf Englisch.",
+      "kinds": {
+        "new": "Neu",
+        "fix": "Behoben",
+        "better": "Verbessert"
+      }
     },
     "compare": {
       "meta": {

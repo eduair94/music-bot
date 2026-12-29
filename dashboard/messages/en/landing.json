@@ -135,6 +135,7 @@
     "discordServer": "Discord server",
     "email": "Email:",
     "status": "Status",
+    "changelog": "Changelog",
     "sendFeedback": "Send feedback",
     "reportBug": "Report a bug",
     "sourceCode": "Source code (MIT)",
@@ -754,6 +755,21 @@
     "reportBody": "A player can be online and still fail to play a track. Tell us in the support server, or file a bug on GitHub with the song and the time it happened.",
     "reportBug": "Report a bug",
     "reportBugSr": "on GitHub (opens in a new tab)"
+  },
+  "changelog": {
+    "meta": {
+      "title": "Changelog",
+      "description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+      "ogTitle": "What changed in Bypass"
+    },
+    "title": "What changed in Bypass.",
+    "lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "inEnglish": "Entries are in English.",
+    "kinds": {
+      "new": "New",
+      "fix": "Fixed",
+      "better": "Better"
+    }
   },
   "compare": {
     "meta": {

@@ -3406,7 +3406,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "pt-BR": {
     "account.signOut": "Sign out",
@@ -6815,7 +6825,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "fr": {
     "account.signOut": "Sign out",
@@ -10224,7 +10244,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "de": {
     "account.signOut": "Sign out",
@@ -13633,7 +13663,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "ru": {
     "account.signOut": "Sign out",
@@ -17042,7 +17082,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "zh-CN": {
     "account.signOut": "Sign out",
@@ -20451,7 +20501,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "ja": {
     "account.signOut": "Sign out",
@@ -23860,7 +23920,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "ar": {
     "account.signOut": "Sign out",
@@ -27269,7 +27339,17 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   },
   "id": {
     "account.signOut": "Sign out",
@@ -30678,6 +30758,16 @@
     "pass.skin.campground": "Campground",
     "settings.modules.rewards.name": "Pass",
     "settings.modules.rewards.description": "Daily and weekly music tasks, badges, card skins and the week's ranking, with short posts when someone earns a badge.",
-    "landing.inviteAdded.openServer": "Open your server in Discord"
+    "landing.inviteAdded.openServer": "Open your server in Discord",
+    "landing.changelog.meta.title": "Changelog",
+    "landing.changelog.meta.description": "Everything new, fixed and improved in the Bypass Discord music bot, day by day.",
+    "landing.changelog.meta.ogTitle": "What changed in Bypass",
+    "landing.changelog.title": "What changed in Bypass.",
+    "landing.changelog.lede": "Every new feature, fix and improvement, listed the day it ships. The same lines are posted in <link>our Discord server</link>.",
+    "landing.changelog.inEnglish": "Entries are in English.",
+    "landing.changelog.kinds.new": "New",
+    "landing.changelog.kinds.fix": "Fixed",
+    "landing.changelog.kinds.better": "Better",
+    "landing.footer.changelog": "Changelog"
   }
 }

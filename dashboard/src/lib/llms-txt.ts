@@ -134,6 +134,7 @@ const LINKS: [string, string, string?][] = [
   ["Commands", url("/commands"), "every slash command with usage"],
   ["Install guide", url("/install"), "the three steps and what each permission is for"],
   ["Status", url("/status"), "live bot status"],
+  ["Changelog", url("/changelog"), "releases and every smaller improvement, by day"],
   ["Comparison", url("/compare"), "Bypass, Jockie Music, Uzox and Green-bot side by side, every claim linked to its source"],
   [
     "Alternatives",

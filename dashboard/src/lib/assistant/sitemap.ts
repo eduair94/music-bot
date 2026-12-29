@@ -18,6 +18,7 @@ const PUBLIC_PAGES: Readonly<Record<string, string>> = {
   "/invite": "opens Discord to add Bypass to a server",
   "/compare": "Bypass next to other music bots",
   "/status": "live bot status",
+  "/changelog": "what changed in Bypass, day by day",
   "/support": "help and the support server",
   "/privacy": "privacy policy",
   "/terms": "terms of service",

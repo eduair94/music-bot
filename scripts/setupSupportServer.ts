@@ -38,7 +38,7 @@ import {
 } from "discord.js";
 import { configuredInstances } from "../shared/fleet";
 import { askButton } from "../services/hq/ask";
-import { CREW_ROLE, TIER_ROLES } from "../services/hq/logic";
+import { COUNTERS, CREW_ROLE, TIER_ROLES } from "../services/hq/logic";
 import { JOIN_PASS_HOURS, JOIN_XP } from "../shared/crew";
 import { botInviteUrl, PATREON_URL, SITE_URL, SUPPORT_INVITE_URL, TOPGG_VOTE_URL } from "../shared/links";
 import { TICKET_TOPICS } from "../shared/tickets";
@@ -334,12 +334,24 @@ async function main() {
   };
   const mention = (id: string) => `<#${id}>`;
 
+  // ======================================================== BYPASS LIVE
+  // The bot writes the numbers in the names of these voice channels and sends out whoever enters
+  // (services/hq/counters.ts), so an existing one keeps the name it has. Connect stays allowed:
+  // onboarding refuses a default channel @everyone cannot enter.
+  const counterBoard: Overwrite[] = ow(everyone, [V.ViewChannel, V.Connect], [V.Speak, V.Stream, V.UseSoundboard, V.UseEmbeddedActivities, V.SendMessages, V.AddReactions, ...NO_APPS]);
+  const catLive = await ensureChannel({ name: "📊 BYPASS LIVE", type: ChannelType.GuildCategory, permission_overwrites: counterBoard }, "category BYPASS LIVE");
+  const counters: string[] = [];
+  for (const { label } of COUNTERS) {
+    const name = (channels.find((c) => c.type === ChannelType.GuildVoice && c.name.startsWith(`${label}:`))?.name as string) ?? `${label}: …`;
+    counters.push(await ensureChannel({ name, type: ChannelType.GuildVoice, parent_id: catLive, permission_overwrites: counterBoard }, `counter ${label}`));
+  }
+
   // ========================================================= START HERE
   await editChannel(ID.catStart, { name: "📌 START HERE", permission_overwrites: readOnly() }, "category START HERE");
   await editChannel(ID.welcome, { name: "👋・welcome", parent_id: ID.catStart, permission_overwrites: readOnly(), topic: "Start here: what Bypass is, how to add it, the roles, and where everything is." }, "#welcome");
   await editChannel(ID.rules, { name: "📜・rules", parent_id: ID.catStart, permission_overwrites: readOnly(), topic: "Server rules. By chatting here you accept them and Discord's Terms of Service." }, "#rules");
   await editChannel(ID.announcements, { name: "📣・announcements", parent_id: ID.catStart, permission_overwrites: readOnly(true), topic: "Releases, outages and big news. Press Follow to get these posts in your own server." }, "#announcements");
-  await editChannel(ID.changelog, { name: "🆕・changelog", parent_id: ID.catStart, permission_overwrites: readOnly(true), topic: "Every Bypass update, posted automatically. Press Follow to get it in your server." }, "#changelog");
+  await editChannel(ID.changelog, { name: "🆕・changelog", parent_id: ID.catStart, permission_overwrites: readOnly(true), topic: "Every Bypass release and improvement, posted automatically. Press Follow to get the releases in your server." }, "#changelog");
   await editChannel(ID.status, { name: "📡・status", parent_id: ID.catStart, permission_overwrites: readOnly(), topic: "Live bot status, refreshed every 5 minutes. Pick 📡 Status Alerts in Channels & Roles to get pinged during outages." }, "#status");
   await editChannel(ID.votes, { name: "🗳️・votes", parent_id: ID.catStart, permission_overwrites: readOnly(), topic: "Thanks for every top.gg vote. /vote unlocks 24/7 and studio quality for 12 hours." }, "#votes");
   await editChannel(ID.github, { name: "📦・github", parent_id: ID.catStart, permission_overwrites: readOnly(), topic: "Commits and releases from github.com/eduair94/music-bot." }, "#github");
@@ -437,6 +449,7 @@ async function main() {
 
   // =========================================================== ordering
   const order = [
+    catLive, ...counters,
     ID.catStart, ID.welcome, ID.rules, ID.announcements, ID.changelog, ID.status, ID.votes, ID.github,
     ID.catCommunity, arrivals, ID.general, videos, stats, askChannel, ID.suggestions,
     ID.catSupport, ID.faq, ID.help, ID.tickets,
@@ -534,6 +547,7 @@ async function main() {
     mode: 0,
     // Every public channel: with onboarding on, channels left out are hidden from new members.
     default_channel_ids: [
+      ...counters,
       ID.welcome, ID.rules, ID.announcements, ID.changelog, ID.status, ID.votes, ID.github,
       ID.faq, ID.help, ID.tickets, arrivals, ID.general, videos, stats, askChannel, ID.suggestions, ID.botCommands, ID.musicLounge, ID.hangout
     ],

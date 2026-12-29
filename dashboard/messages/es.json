@@ -2613,6 +2613,7 @@
       "discordServer": "Servidor de Discord",
       "email": "Correo:",
       "status": "Estado",
+      "changelog": "Novedades",
       "sendFeedback": "Enviar comentarios",
       "reportBug": "Reportar un error",
       "sourceCode": "Código fuente (MIT)",
@@ -3232,6 +3233,21 @@
       "reportBody": "Un reproductor puede estar en línea y aun así no reproducir una canción. Cuéntanoslo en el servidor de soporte o abre un error en GitHub con la canción y la hora en que ocurrió.",
       "reportBug": "Reportar un error",
       "reportBugSr": "en GitHub (se abre en una pestaña nueva)"
+    },
+    "changelog": {
+      "meta": {
+        "title": "Novedades",
+        "description": "Todo lo nuevo, corregido y mejorado en Bypass, el bot de música para Discord, día por día.",
+        "ogTitle": "Qué cambió en Bypass"
+      },
+      "title": "Qué cambió en Bypass.",
+      "lede": "Cada función nueva, corrección y mejora, el mismo día en que sale. Las mismas líneas se publican en <link>nuestro servidor de Discord</link>.",
+      "inEnglish": "Las entradas están en inglés.",
+      "kinds": {
+        "new": "Nuevo",
+        "fix": "Corregido",
+        "better": "Mejorado"
+      }
     },
     "compare": {
       "meta": {

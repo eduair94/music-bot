@@ -33,11 +33,16 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # All commits of the push, for the changelog check.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -46,6 +51,18 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             dashboard/package-lock.json
+
+      # Every improvement gets its line in /changelog and in the Discord server.
+      # From the last good deploy, so a commit stopped here is not let in by the next push.
+      # A run started by hand skips it: the way out for a pushed commit that tells nothing.
+      - name: Changelog line
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base="$(gh run list --workflow deploy.yml --branch music --status success --limit 1 --json headSha --jq '.[0].headSha' || true)"
+          node scripts/check-changelog.mjs "${base:-$BEFORE}" "$GITHUB_SHA"
 
       - name: Install
         run: |
