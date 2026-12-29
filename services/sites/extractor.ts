@@ -3,12 +3,14 @@ import type { spawn as nodeSpawn } from "child_process";
 import type { Readable } from "stream";
 import { formatDuration } from "../../utils/format";
 import { TtlCache } from "../../utils/ttlCache";
+import { openHttpAudioStream } from "../httpAudioStream";
 import { ytdlpJson, type YtDlpJsonOptions } from "../ytdlpJson";
 import { openYtDlpStream } from "../ytdlpStream";
+import { bandcampAudio, describeBandcamp } from "./bandcamp";
 import { parseSiteInfo, type SiteEntry, type SiteListing } from "./info";
 import { classifySiteUrl, SITE_EXTRACTOR_ID, SITE_QUERY_TYPE, siteRefusalOf, type SiteId, type SiteLink, type SiteRefusal } from "./sites";
 
-/** What describes a link: yt-dlp's JSON (services/ytdlpJson.ts), or a stand-in in tests. */
+/** What describes a link: yt-dlp's JSON (services/ytdlpJson.ts), Bandcamp's page in the same form, or a stand-in in tests. */
 export type DescribeFn = (url: string, options: Pick<YtDlpJsonOptions, "flat" | "limit">) => Promise<unknown>;
 
 export interface SiteExtractorOptions {
@@ -17,6 +19,8 @@ export interface SiteExtractorOptions {
   describe?: DescribeFn;
   /** For tests: what starts yt-dlp for the audio. */
   spawn?: typeof nodeSpawn;
+  /** For tests: what reads Bandcamp. */
+  fetch?: typeof fetch;
 }
 
 /**
@@ -49,7 +53,8 @@ interface SiteRaw {
  * list is read flat, so an album is one request) and streams them through
  * the same buffered pipe as YouTube songs (services/ytdlpStream.ts), with
  * the site's own audio format. A live Twitch channel is a live track: no
- * length, nothing to seek to (services/stations/liveReplay.ts).
+ * length, nothing to seek to (services/stations/liveReplay.ts). Bandcamp
+ * alone is read and streamed from its own page (services/sites/bandcamp.ts).
  *
  * A list entry yt-dlp names without opening (a Bandcamp album's tracks have
  * no length in the flat listing, a Mixcloud list's mixes not even a title)
@@ -65,7 +70,7 @@ export class SiteExtractor extends BaseExtractor<SiteExtractorOptions> {
   private readonly filling = new WeakSet<Track>();
 
   private get describe(): DescribeFn {
-    return this.options.describe ?? ((url, options) => ytdlpJson(url, options));
+    return this.options.describe ?? ((url, options) => (isBandcamp(url) ? describeBandcamp(url, this.options.fetch) : ytdlpJson(url, options)));
   }
 
   public async validate(query: string): Promise<boolean> {
@@ -112,6 +117,14 @@ export class SiteExtractor extends BaseExtractor<SiteExtractorOptions> {
     // A track brought back by a restart or a saved collection only has its link and length.
     const live = raw.live ?? classifySiteUrl(track.url)?.kind === "live";
     if (raw.partial) void this.fillIn(track);
+    if (isBandcamp(track.url)) {
+      return openHttpAudioStream(() => bandcampAudio(track.url, this.options.fetch), {
+        live: false,
+        highWaterMark: this.options.highWaterMark ?? DEFAULT_BUFFER_BYTES,
+        label: track.title,
+        fetch: this.options.fetch
+      }) as unknown as Readable;
+    }
     return openYtDlpStream(
       track.url,
       {
@@ -206,6 +219,10 @@ export class SiteExtractor extends BaseExtractor<SiteExtractorOptions> {
     track.extractor = this;
     return track;
   }
+}
+
+function isBandcamp(url: string): boolean {
+  return classifySiteUrl(url)?.site === "bandcamp";
 }
 
 function isPartial(entry: SiteEntry | undefined): boolean {

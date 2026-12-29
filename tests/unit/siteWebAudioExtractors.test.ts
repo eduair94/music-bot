@@ -18,11 +18,15 @@ import { isLiveStream, isLiveTrack, sourceSearchEngine } from "../../services/so
 const ALBUM = "https://blazo.bandcamp.com/album/jazz-format-mixtape-vol-1";
 const SONG = "https://youtube-dl.bandcamp.com/track/youtube-dl-test-song";
 const CHANNEL = "https://www.twitch.tv/sarahmahoneymusic";
+const MIXES = "https://www.mixcloud.com/dj/playlists/mixes/";
+const MIX = "https://www.mixcloud.com/dj/mix-two/";
 
 const describeLink = vi.fn(async (url: string): Promise<unknown> => {
   if (url === ALBUM) return bandcampAlbum;
   if (url === SONG || url.startsWith("https://blazo.bandcamp.com/track/")) return { ...bandcampTrack, webpage_url: url, title: `Described ${url.split("/").pop()}` };
   if (url === CHANNEL) return twitchLive;
+  if (url === MIXES) return { _type: "playlist", title: "Mixes", entries: [{ url: "https://www.mixcloud.com/dj/mix-one/" }, { url: MIX }] };
+  if (url.startsWith("https://www.mixcloud.com/dj/mix-")) return { title: `Described ${url.split("/").at(-2)}`, uploader: "DJ", duration: 3600, webpage_url: url };
   if (url === "https://www.twitch.tv/monstercat") throw new Error("ERROR: [twitch:stream] monstercat: The channel is not currently live");
   if (url === "https://player.vimeo.com/video/1") throw new Error("ERROR: [vimeo] 1: This video is DRM protected");
   throw new Error("ERROR: Unsupported URL");
@@ -153,7 +157,7 @@ describe("yt-dlp site links on the player", () => {
   });
 
   it("stream a song with the site's audio format, and describe a listed song as it starts", async () => {
-    const later = (await find(ALBUM)).tracks[1];
+    const later = (await find(MIXES)).tracks[1];
     const listedTitle = later.title;
     const stream = await site().stream(later);
     expect(spawn).toHaveBeenCalledTimes(1);
