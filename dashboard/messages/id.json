@@ -3412,7 +3412,7 @@
       },
       "feedback": {
         "heading": "10. Masukan",
-        "body": "Saat Anda mengirim masukan melalui formulir masukan situs web, survei kepuasan (NPS), atau <code>/feedback</code> di Discord, kami menyimpan pesan tersebut, detail kontak yang Anda pilih untuk ditambahkan (opsional), apakah kami boleh mengutipnya secara publik, ID dan nama pengguna Discord Anda saat Anda masuk atau mengirim dari Discord, halaman atau perintah tempat masukan dikirim, serta negara Anda. Masukan diteruskan ke kanal staf pribadi di server dukungan Discord kami, disimpan hingga ditangani, dan dihapus atas permintaan. Jika Anda mengizinkan kutipan, kami dapat menampilkan pesan tersebut di situs web Bypass tanpa nama pengguna atau nama server Anda; kami akan menurunkannya jika Anda memintanya."
+        "body": "Saat Anda mengirim masukan melalui formulir masukan situs web, survei kepuasan (NPS), atau <code>/feedback</code> di Discord, kami menyimpan pesan tersebut, detail kontak di formulir (opsional: jika Anda sudah masuk, formulir situs web diawali dengan email akun Anda, yang dapat Anda ubah atau hapus), apakah kami boleh mengutipnya secara publik, ID dan nama pengguna Discord Anda saat Anda masuk atau mengirim dari Discord, halaman atau perintah tempat masukan dikirim, serta negara Anda. Masukan diteruskan ke kanal staf pribadi di server dukungan Discord kami, disimpan hingga ditangani, dan dihapus atas permintaan. Jika Anda mengizinkan kutipan, kami dapat menampilkan pesan tersebut di situs web Bypass tanpa nama pengguna atau nama server Anda; kami akan menurunkannya jika Anda memintanya."
       },
       "assistant": {
         "heading": "11. Asisten Situs",

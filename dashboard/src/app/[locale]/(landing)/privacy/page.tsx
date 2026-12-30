@@ -18,7 +18,7 @@ import { social } from "@/lib/seo";
 type Props = { params: Promise<{ locale: string }> };
 
 /** Day the policy text below was last changed (UTC). */
-const UPDATED = "2026-12-28";
+const UPDATED = "2026-12-30";
 
 const linkClass = "text-amber underline underline-offset-2 transition-colors hover:text-amber-hot";
 

@@ -3412,7 +3412,7 @@
       },
       "feedback": {
         "heading": "10. Comentarios",
-        "body": "Cuando envías comentarios mediante el formulario del sitio web, la encuesta de satisfacción (NPS) o <code>/feedback</code> en Discord, guardamos el mensaje, los datos de contacto que decidas añadir (opcional), si podemos citarlo públicamente, tu ID y nombre de usuario de Discord cuando has iniciado sesión o lo envías desde Discord, la página o comando desde el que se envió y tu país. Los comentarios se reenvían a un canal privado del equipo en nuestro servidor de soporte de Discord, se conservan hasta que se atienden y se eliminan si lo solicitas. Si permites citarlo, podemos mostrar el mensaje en el sitio web de Bypass sin tu nombre de usuario ni el nombre del servidor; lo retiramos cuando lo pidas."
+        "body": "Cuando envías comentarios mediante el formulario del sitio web, la encuesta de satisfacción (NPS) o <code>/feedback</code> en Discord, guardamos el mensaje, los datos de contacto del formulario (opcional: si has iniciado sesión, el formulario del sitio web empieza con el correo de tu cuenta, que puedes cambiar o quitar), si podemos citarlo públicamente, tu ID y nombre de usuario de Discord cuando has iniciado sesión o lo envías desde Discord, la página o comando desde el que se envió y tu país. Los comentarios se reenvían a un canal privado del equipo en nuestro servidor de soporte de Discord, se conservan hasta que se atienden y se eliminan si lo solicitas. Si permites citarlo, podemos mostrar el mensaje en el sitio web de Bypass sin tu nombre de usuario ni el nombre del servidor; lo retiramos cuando lo pidas."
       },
       "assistant": {
         "heading": "11. Asistente del sitio",

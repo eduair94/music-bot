@@ -106,7 +106,7 @@
     },
     "feedback": {
       "heading": "10. Feedback",
-      "body": "When you send feedback through the website’s feedback form, the satisfaction survey (NPS) or <code>/feedback</code> in Discord, we store the message, the contact details you choose to add (optional), whether we may quote it publicly, your Discord ID and username when you are signed in or send it from Discord, the page or command it was sent from, and your country. Feedback is forwarded to a private staff channel in our Discord support server, kept until it is handled, and deleted on request. If you allow quoting, we may show the message on the Bypass website without your username or server name; we take it down when you ask."
+      "body": "When you send feedback through the website’s feedback form, the satisfaction survey (NPS) or <code>/feedback</code> in Discord, we store the message, the contact details in the form (optional: if you are signed in, the website’s form starts with your account’s email, which you can change or remove), whether we may quote it publicly, your Discord ID and username when you are signed in or send it from Discord, the page or command it was sent from, and your country. Feedback is forwarded to a private staff channel in our Discord support server, kept until it is handled, and deleted on request. If you allow quoting, we may show the message on the Bypass website without your username or server name; we take it down when you ask."
     },
     "assistant": {
       "heading": "11. Site Assistant",

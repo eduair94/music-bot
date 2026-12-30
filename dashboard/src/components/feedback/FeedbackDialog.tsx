@@ -7,6 +7,7 @@
  * is inert, Esc closes, focus returns to the trigger on close.
  */
 import { track } from "@/lib/analytics/track";
+import { EMPTY_CONTACT, withAccountEmail } from "@/lib/feedback/contact-field";
 import {
   DIALOG_KINDS,
   FEEDBACK_CONTACT_MAX,
@@ -14,6 +15,7 @@ import {
   FEEDBACK_MESSAGE_MIN,
   type DialogKind,
 } from "@/lib/feedback/validate";
+import { getSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { SUPPORT_INVITE_URL } from "../../../../shared/links";
@@ -89,7 +91,7 @@ export default function FeedbackDialog({
 
   const [kind, setKind] = useState<DialogKind>(requestedKind ?? "idea");
   const [message, setMessage] = useState("");
-  const [contact, setContact] = useState("");
+  const [contact, setContact] = useState(EMPTY_CONTACT);
   const [quoteOk, setQuoteOk] = useState(false);
   const [website, setWebsite] = useState("");
   const [phase, setPhase] = useState<Phase>("form");
@@ -109,11 +111,23 @@ export default function FeedbackDialog({
     }
   }, [open, seq, requestedKind, source]);
 
+  // Signed in: the answer goes to the account's email unless the person changes it.
+  useEffect(() => {
+    if (!open) return;
+    let current = true;
+    void getSession().then((session) => {
+      if (current) setContact((field) => withAccountEmail(field, session?.user?.email));
+    });
+    return () => {
+      current = false;
+    };
+  }, [open]);
+
   const handleClosed = () => {
     // Keep a draft for the next open; start fresh after a successful send.
     if (phase === "done") {
       setMessage("");
-      setContact("");
+      setContact(EMPTY_CONTACT);
       setQuoteOk(false);
       setPhase("form");
     }
@@ -140,7 +154,7 @@ export default function FeedbackDialog({
         body: JSON.stringify({
           kind,
           message: text,
-          contact: contact.trim() || undefined,
+          contact: contact.value.trim() || undefined,
           quoteOk: kind === "praise" ? quoteOk : undefined,
           context: context ?? window.location.pathname,
           source,
@@ -272,8 +286,11 @@ export default function FeedbackDialog({
                 type="text"
                 autoComplete="off"
                 maxLength={FEEDBACK_CONTACT_MAX}
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
+                value={contact.value}
+                onChange={(e) => {
+                  const { value } = e.target;
+                  setContact((field) => ({ ...field, value }));
+                }}
                 aria-describedby={`${id}-contact-hint`}
                 className={`${s.field} h-10`}
               />

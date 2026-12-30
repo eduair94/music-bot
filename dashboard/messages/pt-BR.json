@@ -3412,7 +3412,7 @@
       },
       "feedback": {
         "heading": "10. Feedback",
-        "body": "Quando você envia feedback pelo formulário do site, pela pesquisa de satisfação (NPS) ou pelo <code>/feedback</code> no Discord, armazenamos a mensagem, os dados de contato que você optar por incluir (opcional), se podemos citá-la publicamente, seu ID e nome de usuário do Discord quando estiver conectado ou enviar pelo Discord, a página ou comando de onde foi enviada e seu país. O feedback é encaminhado a um canal privado da equipe no nosso servidor de suporte no Discord, mantido até ser tratado e excluído mediante solicitação. Se você permitir citações, podemos exibir a mensagem no site do Bypass sem seu nome de usuário ou nome do servidor; a removeremos quando você pedir."
+        "body": "Quando você envia feedback pelo formulário do site, pela pesquisa de satisfação (NPS) ou pelo <code>/feedback</code> no Discord, armazenamos a mensagem, os dados de contato do formulário (opcional: se você estiver conectado, o formulário do site começa com o e-mail da sua conta, que você pode alterar ou remover), se podemos citá-la publicamente, seu ID e nome de usuário do Discord quando estiver conectado ou enviar pelo Discord, a página ou comando de onde foi enviada e seu país. O feedback é encaminhado a um canal privado da equipe no nosso servidor de suporte no Discord, mantido até ser tratado e excluído mediante solicitação. Se você permitir citações, podemos exibir a mensagem no site do Bypass sem seu nome de usuário ou nome do servidor; a removeremos quando você pedir."
       },
       "assistant": {
         "heading": "11. Assistente do site",

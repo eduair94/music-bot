@@ -22,6 +22,7 @@ export interface Update {
 }
 
 export const UPDATES: readonly Update[] = [
+  { id: "feedback-reply-email", date: "2026-12-30", kind: "better", text: "Signed in on the website, the feedback form already has your email in the reply field. You can change it or remove it." },
   { id: "live-stats-changelog", date: "2026-12-29", kind: "new", text: "This changelog: every improvement is listed at bypassmusicbot.com/changelog and in our Discord server, where live counters now show servers, hours and songs played." },
   { id: "helper-slow-song", date: "2026-12-29", kind: "better", text: "When Bypass 2, 3 or 4 takes your song and it is slow to load, the reply says so instead of showing it as playing." },
   { id: "command-search-words", date: "2026-12-29", kind: "better", text: "The command search on the website understands several words, missing accents and full-width letters." },

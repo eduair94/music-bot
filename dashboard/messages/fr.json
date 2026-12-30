@@ -3412,7 +3412,7 @@
       },
       "feedback": {
         "heading": "10. Retours",
-        "body": "Lorsque tu envoies un retour via le formulaire du site, le sondage de satisfaction (NPS) ou <code>/feedback</code> sur Discord, nous stockons le message, les coordonnées que tu choisis d’ajouter (facultatif), si nous pouvons le citer publiquement, ton identifiant et ton nom d’utilisateur Discord lorsque tu es connecté ou que tu l’envoies depuis Discord, la page ou la commande d’envoi, ainsi que ton pays. Les retours sont transmis à un salon privé de l’équipe sur notre serveur de support Discord, conservés jusqu’à leur traitement et supprimés sur demande. Si tu autorises la citation, nous pouvons afficher le message sur le site de Bypass sans ton nom d’utilisateur ni le nom de ton serveur ; nous le retirons si tu le demandes."
+        "body": "Lorsque tu envoies un retour via le formulaire du site, le sondage de satisfaction (NPS) ou <code>/feedback</code> sur Discord, nous stockons le message, les coordonnées du formulaire (facultatif : si tu es connecté, le formulaire du site commence avec l’e-mail de ton compte, que tu peux modifier ou retirer), si nous pouvons le citer publiquement, ton identifiant et ton nom d’utilisateur Discord lorsque tu es connecté ou que tu l’envoies depuis Discord, la page ou la commande d’envoi, ainsi que ton pays. Les retours sont transmis à un salon privé de l’équipe sur notre serveur de support Discord, conservés jusqu’à leur traitement et supprimés sur demande. Si tu autorises la citation, nous pouvons afficher le message sur le site de Bypass sans ton nom d’utilisateur ni le nom de ton serveur ; nous le retirons si tu le demandes."
       },
       "assistant": {
         "heading": "11. Assistant du site",
