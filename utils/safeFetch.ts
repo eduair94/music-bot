@@ -15,6 +15,12 @@ import { Readable } from "stream";
  *    connection's own DNS lookup, so a name that answers differently the
  *    second time (DNS rebinding) cannot slip through;
  *  - addresses written as such are checked before connecting.
+ * A server whose answer breaks the letter of HTTP is asked once more with
+ * Node's lenient parser: every station of one big German radio network ends
+ * its status line without the carriage return (2026-12-30: 5 of 330 listed
+ * stations, and the first one a new server heard fail). Each connection here
+ * carries a single request and is never shared, so there is no second answer
+ * a loosely read one could be confused with.
  * It answers with a standard `Response`, so callers use it like fetch.
  * No compression is asked for, so bodies arrive as the server stored them.
  */
@@ -87,6 +93,11 @@ function guardedLookup(allow: (address: string) => boolean) {
   };
 }
 
+/** Whether a request failed because the server's answer is not strict HTTP (Node's `HPE_…` parser errors), and not for its size. */
+function isMalformedAnswer(error: NodeJS.ErrnoException): boolean {
+  return Boolean(error.code?.startsWith("HPE_")) && error.code !== "HPE_HEADER_OVERFLOW";
+}
+
 function toResponse(res: http.IncomingMessage, method: string): Response {
   const status = res.statusCode ?? 0;
   if (status < 200 || status > 599) {
@@ -117,10 +128,11 @@ export function createSafeFetch(options: SafeFetchOptions = {}): typeof fetch {
   // Own agents: never a pooled connection opened by code that did not check the address.
   const agents = { "http:": new http.Agent({ keepAlive: false }), "https:": new https.Agent({ keepAlive: false }) };
 
-  const once = (url: URL, method: string, headers: Record<string, string>, signal?: AbortSignal | null): Promise<http.IncomingMessage> =>
+  const once = (url: URL, method: string, headers: Record<string, string>, signal?: AbortSignal | null, lenient = false): Promise<http.IncomingMessage> =>
     new Promise((resolve, reject) => {
       const client = url.protocol === "https:" ? https : http;
-      const req = client.request(url, { method, headers, agent: agents[url.protocol as "http:" | "https:"], lookup, signal: signal ?? undefined }, resolve);
+      const agent = agents[url.protocol as "http:" | "https:"];
+      const req = client.request(url, { method, headers, agent, lookup, signal: signal ?? undefined, insecureHTTPParser: lenient }, resolve);
       req.on("error", reject);
       req.end();
     });
@@ -133,7 +145,11 @@ export function createSafeFetch(options: SafeFetchOptions = {}): typeof fetch {
       if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error(`refused a ${url.protocol} address`);
       const host = url.hostname.replace(/^\[|\]$/g, "");
       if (net.isIP(host) && !allow(host)) throw new RefusedAddressError(`refused a private address (${host})`);
-      const res = await once(url, method, headers, init.signal);
+      const target = url;
+      const res = await once(target, method, headers, init.signal).catch((error: NodeJS.ErrnoException) => {
+        if (method !== "GET" || !isMalformedAnswer(error)) throw error;
+        return once(target, method, headers, init.signal, true);
+      });
       const location = res.headers.location;
       if ((res.statusCode ?? 0) >= 300 && (res.statusCode ?? 0) < 400 && location) {
         res.resume();
@@ -142,7 +158,13 @@ export function createSafeFetch(options: SafeFetchOptions = {}): typeof fetch {
         url = new URL(location, url);
         continue;
       }
-      return toResponse(res, method);
+      try {
+        return toResponse(res, method);
+      } catch (error) {
+        // A header no Response can hold: let go of the connection too.
+        res.destroy();
+        throw error;
+      }
     }
   }) as typeof fetch;
 }

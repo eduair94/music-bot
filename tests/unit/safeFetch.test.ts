@@ -1,5 +1,5 @@
 import { createServer, type Server } from "http";
-import { AddressInfo } from "net";
+import { AddressInfo, createServer as createTcpServer } from "net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { createSafeFetch, isPublicAddress, safeFetch } from "../../utils/safeFetch";
 
@@ -88,5 +88,53 @@ describe("safeFetch", () => {
     const controller = new AbortController();
     controller.abort(new Error("hung up"));
     await expect(anyAddress(`${base}/hops?hop=3`, { signal: controller.signal })).rejects.toThrow();
+  });
+});
+
+// 2026-12-30: every station of streamabc.net (bigFM, RADIO BOB, 90s90s, Klassik Radio…) ends its
+// status line with a bare line feed. A new server's first song was one of them, and it failed.
+describe("a server whose answer is not strict HTTP", () => {
+  /** Answers every connection with these bytes; `connections` counts them. */
+  async function answering(raw: string, run: (base: string, seen: { connections: number }) => Promise<void>) {
+    const seen = { connections: 0 };
+    const server = createTcpServer((socket) => {
+      seen.connections++;
+      socket.on("error", () => undefined);
+      socket.once("data", () => socket.end(raw));
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+      await run(`http://127.0.0.1:${(server.address() as AddressInfo).port}/live`, seen);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  }
+  const anyAddress = createSafeFetch({ allowAddress: () => true });
+  const BARE_LF = "HTTP/1.1 200 OK\nContent-Type: audio/mpeg\r\nicy-metaint: 8192\r\n\r\naudio";
+
+  it("is read all the same", () =>
+    answering(BARE_LF, async (base) => {
+      const response = await anyAddress(base);
+      expect(response.status).toBe(200);
+      expect(response.headers.get("content-type")).toBe("audio/mpeg");
+      expect(response.headers.get("icy-metaint")).toBe("8192");
+      expect(await response.text()).toBe("audio");
+    }));
+
+  it("still has its address checked", () =>
+    answering(BARE_LF, async (base, seen) => {
+      await expect(safeFetch(base)).rejects.toThrow(/private address/);
+      expect(seen.connections).toBe(0);
+    }));
+
+  it("is asked once when the answer is fine, and fails after the second try when it is not HTTP at all", async () => {
+    await answering(BARE_LF.replace("OK\n", "OK\r\n"), async (base, seen) => {
+      expect(await (await anyAddress(base)).text()).toBe("audio");
+      expect(seen.connections).toBe(1);
+    });
+    await answering("not a web server\r\n", async (base, seen) => {
+      await expect(anyAddress(base)).rejects.toThrow(/Parse Error/);
+      expect(seen.connections).toBe(2);
+    });
   });
 });
