@@ -7,6 +7,7 @@ import { DiscordPlayerService } from "../services/discordPlayer";
 import { PlayerPanelService } from "../services/playerPanel";
 import { noteRefusal } from "../services/telemetry/events";
 import { isStationId, RADIO_STATIONS, RadioRequest, shuffledSeeds, startRadio, STATION_IDS } from "../services/radio";
+import { joinedReply } from "../services/stationMenu";
 import { registerComponentHandler } from "../structs/componentRouter";
 import { aiFailureMessage, aiQuotaMessage, aiTrialNote, publicReply } from "../utils/aiReplies";
 import { currentLocale, i18n } from "../utils/i18n";
@@ -106,7 +107,8 @@ async function startFromCurrent(interaction: ChatInputCommandInteraction<"cached
   const track = queue && !queue.deleted ? queue.currentTrack : null;
   if (!queue || !track) {
     noteRefusal(interaction, "noQueue");
-    return interaction.reply({ content: `📻 ${i18n.__("radio.noQueue")}`, flags: MessageFlags.Ephemeral });
+    // Nothing to base a radio on: the stations, one pick away from music.
+    return interaction.reply({ ...joinedReply(`📻 ${i18n.__("radio.noQueue")}`, null, "radio"), flags: MessageFlags.Ephemeral });
   }
   const member = interaction.member as GuildMember;
   if (member.voice.channelId !== queue.channel?.id) {

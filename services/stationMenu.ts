@@ -11,7 +11,7 @@ import { RADIO_STATIONS, STATION_IDS } from "./radioLogic";
  * component handler of commands/radio.ts), and `place` says in the
  * telemetry which message the music came from (`/radio menu:<place>`).
  */
-export type StationMenuPlace = "welcome" | "nudge" | "return" | "join" | "247";
+export type StationMenuPlace = "welcome" | "nudge" | "return" | "join" | "247" | "radio";
 
 export function stationMenuRow(place: StationMenuPlace): ActionRowBuilder<StringSelectMenuBuilder> {
   return new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
@@ -26,7 +26,7 @@ export function stationMenuRow(place: StationMenuPlace): ActionRowBuilder<String
 
 /**
  * The reply of a command that brought the bot into a voice channel (/join,
- * /247). With nothing to play there, it says how the music starts and
+ * /247), or that needed a song playing (/radio on its own). With nothing to play there, it says how the music starts and
  * offers the stations; else it is `line` alone.
  */
 export function joinedReply(line: string, queue: GuildQueue | null | undefined, place: StationMenuPlace) {
