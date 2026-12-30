@@ -170,6 +170,15 @@ Ownership checks on these sites read a code from the app's Description (About Me
 | DEL, radarcord API, discordforge, SaaSHub, botlist.me API, justdiscord, thediscordlist | 200, 200, 200, 200, 200, 404, 404 | — | No new lists (0 joins from lists in 6 weeks) |
 
 
+### Check of 2026-12-30
+
+| Site | Seen | Done | Next |
+|---|---|---|---|
+| Discord App Directory | 162 servers (147 on 12-29) | Detailed description saved: The Pass is in, Vimeo is out (its links do not play today); the public API answers with the new text | - |
+| SaaSHub, botlist.me API, radarcord API, thediscordlist /bypass, DEL API | 200 | - | - |
+| top.gg, justdiscord | 403 to a plain request | - | - |
+| discordbotlist.com | Text not opened again | - | Owner: captcha on save, as on 12-22 |
+
 ### Check of 2026-12-29
 
 | Site | Seen | Done | Next |
