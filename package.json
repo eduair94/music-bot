@@ -65,7 +65,7 @@
     "nodemon": "^2.0.22",
     "prettier": "^3.3.1",
     "ts-node": "^10.9.2",
-    "vitest": "^2.1.9",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "optionalDependencies": {
