@@ -143,7 +143,7 @@
     "contextNextName": "Jouer ensuite",
     "contextNoQuery": "Ce message ne contient aucun lien, fichier audio ou texte que je peux jouer.",
     "joinToPlay": "Tu n'es pas encore dans un salon vocal. Rejoins-en un dans les {minutes} prochaines minutes et je commencerai la lecture.",
-    "cantJoinHint": "Pour régler ça : ouvre les paramètres du salon vocal → Permissions, ajoute Bypass (ou son rôle) et autorise Voir le salon, Se connecter et Parler. Ou rejoins un autre salon vocal et relance la commande.",
+    "cantJoinHint": "Pour régler ça : ouvre les paramètres du salon vocal → Permissions, ajoute {bot} (ou son rôle) et autorise Voir le salon, Se connecter et Parler. Ou rejoins un autre salon vocal et relance la commande.",
     "queueFullRaise": "Les admins peuvent augmenter la limite (jusqu'à {max} titres) avec {command}.",
     "queueFullFounder": "Les Founders peuvent la remplir jusqu'à {max} titres.",
     "queueFullPartial": "{added} titres sur {total} ajoutés : la file est pleine ({max} titres).",

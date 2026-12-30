@@ -194,7 +194,7 @@
       "connect": "Connect",
       "speak": "Speak"
     },
-    "cantJoinHint": "To fix it: open the voice channel's settings → Permissions, add Bypass (or its role) and allow View Channel, Connect and Speak. Or join another voice channel and ask again.",
+    "cantJoinHint": "To fix it: open the voice channel's settings → Permissions, add {bot} (or its role) and allow View Channel, Connect and Speak. Or join another voice channel and ask again.",
     "contextName": "Play in voice channel",
     "contextNextName": "Play next",
     "contextNoQuery": "That message has no link, audio file or text I can play."

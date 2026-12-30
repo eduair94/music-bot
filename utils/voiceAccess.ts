@@ -55,7 +55,22 @@ export function cantJoinMessage(channel: string, missing: readonly string[]): st
  * that met it (12-13, 12-14) were new and got their first song only after
  * finding the fix themselves. For answers in Discord only. Starts on a line
  * of its own; empty for a full channel, whose message already says it.
+ * `bot` is who to let in: another bot of the fleet needs its own permission.
  */
-export function cantJoinHint(missing: readonly string[]): string {
-  return missing.includes(CHANNEL_FULL) ? "" : `\n-# 💡 ${i18n.__("play.cantJoinHint")}`;
+export function cantJoinHint(missing: readonly string[], bot = "Bypass"): string {
+  const fix = cantJoinFix(missing, bot);
+  return fix && `\n-# 💡 ${fix}`;
+}
+
+/** The words of `cantJoinHint`, for the dashboard's plain text. */
+export function cantJoinFix(missing: readonly string[], bot: string): string {
+  return missing.includes(CHANNEL_FULL) ? "" : i18n.__mf("play.cantJoinHint", { bot });
+}
+
+/** What Discord sends as the name of a channel the bot may not view. */
+const HIDDEN_CHANNEL_NAME = "___hidden___";
+
+/** A channel by name, for text outside Discord (where a mention shows as digits). */
+export function plainChannelName(name: string): string {
+  return name === HIDDEN_CHANNEL_NAME ? i18n.__("common.voiceChannel") : `#${name}`;
 }

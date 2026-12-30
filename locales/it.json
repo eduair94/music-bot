@@ -143,7 +143,7 @@
     "contextNextName": "Riproduci dopo",
     "contextNoQuery": "Questo messaggio non contiene link, file audio o testo che io possa riprodurre.",
     "joinToPlay": "Non sei ancora in un canale vocale. Entra in uno nei prossimi {minutes} minuti e inizierò a riprodurre.",
-    "cantJoinHint": "Per risolvere: apri le impostazioni del canale vocale → Permessi, aggiungi Bypass (o il suo ruolo) e consenti Visualizza canale, Connetti e Parla. Oppure entra in un altro canale vocale e riprova.",
+    "cantJoinHint": "Per risolvere: apri le impostazioni del canale vocale → Permessi, aggiungi {bot} (o il suo ruolo) e consenti Visualizza canale, Connetti e Parla. Oppure entra in un altro canale vocale e riprova.",
     "queueFullRaise": "Gli admin possono aumentare il limite (fino a {max} brani) con {command}.",
     "queueFullFounder": "I Founder possono riempirla fino a {max} brani.",
     "queueFullPartial": "Aggiunti {added} brani su {total}: la coda è piena ({max} brani).",

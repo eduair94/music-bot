@@ -143,7 +143,7 @@
     "contextNextName": "Spill neste",
     "contextNoQuery": "Den meldingen har ingen lenke, lydfil eller tekst jeg kan spille.",
     "joinToPlay": "Du er ikke i en talekanal ennå. Bli med i en innen {minutes} minutter, så starter jeg avspillingen.",
-    "cantJoinHint": "For å fikse det: åpne innstillingene for talekanalen → Tillatelser, legg til Bypass (eller rollen dens) og tillat Se kanal, Koble til og Snakk. Eller bli med i en annen talekanal og prøv igjen.",
+    "cantJoinHint": "For å fikse det: åpne innstillingene for talekanalen → Tillatelser, legg til {bot} (eller rollen dens) og tillat Se kanal, Koble til og Snakk. Eller bli med i en annen talekanal og prøv igjen.",
     "queueFullRaise": "Admins kan øke grensen (opptil {max} sanger) med {command}.",
     "queueFullFounder": "Founders kan fylle køen til {max} sanger.",
     "queueFullPartial": "La til {added} av {total} sanger: køen er full ({max} sanger).",

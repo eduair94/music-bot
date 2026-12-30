@@ -143,7 +143,7 @@
     "contextNextName": "Sıradaki olarak çal",
     "contextNoQuery": "Bu mesajda çalabileceğim bir link, ses dosyası veya metin yok.",
     "joinToPlay": "Henüz bir ses kanalında değilsin. Önümüzdeki {minutes} dakika içinde birine katıl, ben de çalmaya başlayayım.",
-    "cantJoinHint": "Çözmek için: ses kanalının ayarlarını aç → İzinler, Bypass'ı (veya rolünü) ekle ve Kanalı Görüntüle, Bağlan ve Konuş iznlerini ver. Ya da başka bir ses kanalına katıl ve tekrar dene.",
+    "cantJoinHint": "Çözmek için: ses kanalının ayarlarını aç → İzinler, {bot}'ı (veya rolünü) ekle ve Kanalı Görüntüle, Bağlan ve Konuş iznlerini ver. Ya da başka bir ses kanalına katıl ve tekrar dene.",
     "queueFullRaise": "Yöneticiler {command} ile limiti artırabilir (en fazla {max} şarkıya kadar).",
     "queueFullFounder": "Founder'lar kuyruğu {max} şarkıya kadar doldurabilir.",
     "queueFullPartial": "{total} şarkıdan {added} tanesi eklendi: kuyruk dolu ({max} şarkı).",

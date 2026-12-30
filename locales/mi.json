@@ -143,7 +143,7 @@
     "contextNextName": "Tākaro ā muri",
     "contextNoQuery": "Kāore he hono, kōnae ororongo, kupu rānei i taua karere e taea ana e au te tākaro.",
     "joinToPlay": "Kāore anō koe i tētahi reo-rōnaki. Uru ki tētahi i roto i ngā meneti {minutes} e heke mai nei, ka tīmata au ki te purei.",
-    "cantJoinHint": "Hei whakatika: whakatuwhera i ngā tautuhinga o te hongere reo → Whakaaetanga, tāpiri a Bypass (me tōna tūranga rānei), ka whakaae ki te Tirohia te Hongere, te Hono me te Kōrero. Me te hono rānei ki tētahi atu hongere reo, ka tono anō.",
+    "cantJoinHint": "Hei whakatika: whakatuwhera i ngā tautuhinga o te hongere reo → Whakaaetanga, tāpiri a {bot} (me tōna tūranga rānei), ka whakaae ki te Tirohia te Hongere, te Hono me te Kōrero. Me te hono rānei ki tētahi atu hongere reo, ka tono anō.",
     "queueFullRaise": "Ka taea e ngā kaiwhakahaere te whakanui i te tepu (ki te {max} waiata) mā te {command}.",
     "queueFullFounder": "Ka taea e ngā Kaihanga te whakakī ki te {max} waiata.",
     "queueFullPartial": "Kua tāpirihia {added} o {total} waiata: kua ki te rārangi ({max} waiata).",

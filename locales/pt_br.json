@@ -143,7 +143,7 @@
     "contextNextName": "Tocar em seguida",
     "contextNoQuery": "Essa mensagem não tem link, arquivo de áudio ou texto que eu possa tocar.",
     "joinToPlay": "Você ainda não está em um canal de voz. Entre em um nos próximos {minutes} minutos e eu começo a tocar.",
-    "cantJoinHint": "Para resolver: abra as configurações do canal de voz → Permissões, adicione o Bypass (ou o cargo dele) e permita Ver Canal, Conectar e Falar. Ou entre em outro canal de voz e peça de novo.",
+    "cantJoinHint": "Para resolver: abra as configurações do canal de voz → Permissões, adicione o {bot} (ou o cargo dele) e permita Ver Canal, Conectar e Falar. Ou entre em outro canal de voz e peça de novo.",
     "queueFullRaise": "Admins podem aumentar o limite (até {max} músicas) com {command}.",
     "queueFullFounder": "Founders podem deixar a fila com {max} músicas.",
     "queueFullPartial": "Foram adicionadas {added} de {total} músicas: a fila está cheia ({max} músicas).",

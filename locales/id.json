@@ -143,7 +143,7 @@
     "contextNextName": "Putar berikutnya",
     "contextNoQuery": "Pesan itu tidak berisi link, file audio, atau teks yang bisa kuputar.",
     "joinToPlay": "Kamu belum berada di voice channel. Masuk ke salah satu dalam {minutes} menit ke depan dan aku akan mulai memutar musiknya.",
-    "cantJoinHint": "Untuk memperbaikinya: buka pengaturan voice channel → Permissions, tambahkan Bypass (atau rolenya) dan izinkan View Channel, Connect, dan Speak. Atau gabung ke voice channel lain lalu coba lagi.",
+    "cantJoinHint": "Untuk memperbaikinya: buka pengaturan voice channel → Permissions, tambahkan {bot} (atau rolenya) dan izinkan View Channel, Connect, dan Speak. Atau gabung ke voice channel lain lalu coba lagi.",
     "queueFullRaise": "Admin bisa menaikkan batas (hingga {max} lagu) dengan {command}.",
     "queueFullFounder": "Founder bisa mengisi antrean hingga {max} lagu.",
     "queueFullPartial": "Menambahkan {added} dari {total} lagu: antrean sudah penuh ({max} lagu).",

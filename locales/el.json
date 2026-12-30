@@ -143,7 +143,7 @@
     "contextNextName": "Αναπαραγωγή επόμενο",
     "contextNoQuery": "Αυτό το μήνυμα δεν έχει σύνδεσμο, αρχείο ήχου ή κείμενο που μπορώ να παίξω.",
     "joinToPlay": "Δεν βρίσκεσαι ακόμα σε κανάλι φωνής. Μπες σε ένα μέσα στα επόμενα {minutes} λεπτά και θα ξεκινήσω την αναπαραγωγή.",
-    "cantJoinHint": "Για να το διορθώσεις: άνοιξε τις ρυθμίσεις του voice channel → Permissions, πρόσθεσε το Bypass (ή τον ρόλο του) και επίτρεψε τα View Channel, Connect και Speak. Ή μπες σε άλλο voice channel και ξαναδοκίμασε.",
+    "cantJoinHint": "Για να το διορθώσεις: άνοιξε τις ρυθμίσεις του voice channel → Permissions, πρόσθεσε το {bot} (ή τον ρόλο του) και επίτρεψε τα View Channel, Connect και Speak. Ή μπες σε άλλο voice channel και ξαναδοκίμασε.",
     "queueFullRaise": "Οι διαχειριστές μπορούν να αυξήσουν το όριο (έως {max} τραγούδια) με {command}.",
     "queueFullFounder": "Οι Founders μπορούν να τη γεμίσουν μέχρι {max} τραγούδια.",
     "queueFullPartial": "Προστέθηκαν {added} από {total} τραγούδια: η ουρά είναι γεμάτη ({max} τραγούδια).",

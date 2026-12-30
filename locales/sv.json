@@ -143,7 +143,7 @@
     "contextNextName": "Spela härnäst",
     "contextNoQuery": "Meddelandet har ingen länk, ljudfil eller text som jag kan spela.",
     "joinToPlay": "Du är inte i en röstkanal än. Gå med i en inom de närmaste {minutes} minuterna så börjar jag spela.",
-    "cantJoinHint": "Så här åtgärdar du det: öppna röstkanalens inställningar → Behörigheter, lägg till Bypass (eller dess roll) och tillåt Visa kanal, Anslut och Tala. Eller anslut till en annan röstkanal och försök igen.",
+    "cantJoinHint": "Så här åtgärdar du det: öppna röstkanalens inställningar → Behörigheter, lägg till {bot} (eller dess roll) och tillåt Visa kanal, Anslut och Tala. Eller anslut till en annan röstkanal och försök igen.",
     "queueFullRaise": "Admins kan höja gränsen (upp till {max} låtar) med {command}.",
     "queueFullFounder": "Founders kan fylla den till {max} låtar.",
     "queueFullPartial": "Lade till {added} av {total} låtar: kön är full ({max} låtar).",

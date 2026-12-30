@@ -143,7 +143,7 @@
     "contextNextName": "Přehrát jako další",
     "contextNoQuery": "Ta zpráva neobsahuje odkaz, zvukový soubor ani text, který bych mohl přehrát.",
     "joinToPlay": "Ještě nejsi v hlasovém kanálu. Připoj se do {minutes} minut a já začnu přehrávat.",
-    "cantJoinHint": "Jak to opravit: otevři nastavení hlasového kanálu → Oprávnění, přidej Bypass (nebo jeho roli) a povol Zobrazit kanál, Připojit se a Mluvit. Nebo se připoj do jiného hlasového kanálu a zkus to znovu.",
+    "cantJoinHint": "Jak to opravit: otevři nastavení hlasového kanálu → Oprávnění, přidej {bot} (nebo jeho roli) a povol Zobrazit kanál, Připojit se a Mluvit. Nebo se připoj do jiného hlasového kanálu a zkus to znovu.",
     "queueFullRaise": "Správci můžou limit zvýšit (až na {max} songů) pomocí {command}.",
     "queueFullFounder": "Founder ji může naplnit až na {max} songů.",
     "queueFullPartial": "Přidáno {added} z {total} songů: fronta je plná ({max} songů).",

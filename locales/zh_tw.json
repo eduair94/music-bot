@@ -143,7 +143,7 @@
     "contextNextName": "下一首播放",
     "contextNoQuery": "這則訊息沒有我能播放的連結、音訊檔或文字。",
     "joinToPlay": "你還沒有加入語音頻道。請在接下來的 {minutes} 分鐘內加入，我就會開始播放。",
-    "cantJoinHint": "解決方法：打開語音頻道的設定 → 權限，新增 Bypass（或它的身分組），並允許「檢視頻道」、「連線」和「說話」。或者加入其他語音頻道後再試一次。",
+    "cantJoinHint": "解決方法：打開語音頻道的設定 → 權限，新增 {bot}（或它的身分組），並允許「檢視頻道」、「連線」和「說話」。或者加入其他語音頻道後再試一次。",
     "queueFullRaise": "管理員可以用 {command} 將上限提高（最多 {max} 首歌）。",
     "queueFullFounder": "Founder 可以把佇列填到 {max} 首歌。",
     "queueFullPartial": "已加入 {total} 首中的 {added} 首：佇列已滿（{max} 首歌）。",

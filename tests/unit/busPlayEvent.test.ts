@@ -50,6 +50,11 @@ describe("busPlayEvent", () => {
     expect(event.query).toBeUndefined();
   });
 
+  it("keeps the permissions the bot lacked when it can't enter the channel, as /play does", () => {
+    const outcome = { ok: false, message: "locked", refused: "cantJoin", data: { missing: ["View Channel", "Connect"] } };
+    expect(busPlayEvent(command(), outcome, "locked", NOW)).toMatchObject({ ok: true, refused: "cantJoin", query: "View Channel,Connect" });
+  });
+
   it("takes the requester from requestedBy when the command has no userId", () => {
     const event = busPlayEvent(command({ userId: undefined, requestedBy: { id: "42", username: "x" } }), { ok: true, message: "" }, "", NOW);
     expect(event.userId).toBe("42");

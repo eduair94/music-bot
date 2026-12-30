@@ -25,7 +25,7 @@ import {
     playRejectionMessage,
     queueFullNote
 } from "../utils/playFlow";
-import { cantJoinMessage, voiceBarriers } from "../utils/voiceAccess";
+import { cantJoinFix, cantJoinMessage, plainChannelName, voiceBarriers } from "../utils/voiceAccess";
 import { ensureAutoplayNext, isAutoplayTrack, markChosen, playPrevious } from "./autoplay";
 import { collectionFullNote, COLLECTION_FIRST_ATTEMPTS, playQueryFor, queueCollectionRest } from "./collectionPlayback";
 import { RadioRequest, startRadio } from "./radio";
@@ -45,7 +45,7 @@ import { playOverAutoplay } from "../utils/playOverAutoplay";
 export interface BusOutcome {
   ok: boolean;
   message: string;
-  /** Structured result written to the command's `data` (search results, play position). */
+  /** Structured result written to the command's `data` (search results, play position, the permissions a refused join lacked). */
   data?: unknown;
   /** Queue to republish afterwards. */
   queue?: GuildQueue | null;
@@ -68,7 +68,17 @@ function plainText(text: string): string {
 }
 
 /** Channels are named, not mentioned, outside Discord. */
-const channelName: ChannelLabel = (_id, name) => `#${name}`;
+const channelName: ChannelLabel = (_id, name) => plainChannelName(name);
+
+/**
+ * This bot can't enter a channel. The words are for the dashboard; `missing`
+ * lets the primary word it for Discord, where it can mention the channel
+ * (this bot may not even know its name) and the bot to let in.
+ */
+function cantJoinOutcome(channel: { id: string; name: string }, missing: string[]): BusOutcome {
+  const message = [cantJoinMessage(channelName(channel.id, channel.name), missing), cantJoinFix(missing, INSTANCE_NAME)].filter(Boolean).join(" ");
+  return { ok: false, message, refused: "cantJoin", data: { missing } };
+}
 
 /** Command name of a "play" that arrived on the bus (web panel, or a song the primary handed over). */
 export const BUS_PLAY_EVENT = "bus:play";
@@ -82,6 +92,7 @@ export const BUS_PLAY_EVENT = "bus:play";
  * already counted there as the /play that asked for it.
  */
 export function busPlayEvent(command: IBotCommand, outcome: BusOutcome, message: string, now = new Date()) {
+  const missing = outcome.refused === "cantJoin" ? (outcome.data as { missing?: string[] } | undefined)?.missing : undefined;
   return commandEvent({
     guildId: command.guildId ?? "",
     userId: command.userId ?? command.requestedBy?.id ?? "",
@@ -90,7 +101,7 @@ export function busPlayEvent(command: IBotCommand, outcome: BusOutcome, message:
     durationMs: now.getTime() - new Date(command.createdAt ?? now).getTime(),
     error: outcome.ok || outcome.refused ? undefined : message,
     refused: outcome.ok ? undefined : outcome.refused,
-    query: command.params?.query,
+    query: missing?.join(",") ?? command.params?.query,
     now
   });
 }
@@ -456,7 +467,7 @@ export class DashboardSyncService {
       { _id },
       outcome.ok
         ? { status: "completed", result: message, data: outcome.data, processedAt: new Date() }
-        : { status: "failed", error: message, processedAt: new Date() }
+        : { status: "failed", error: message, data: outcome.data, processedAt: new Date() }
     );
 
     if (outcome.ok) console.log(`[DashboardSync] ✅ Command completed: ${cmd} - ${message}`);
@@ -677,7 +688,7 @@ export class DashboardSyncService {
     if (typeof target === "string") return fail(target);
 
     const missing = voiceBarriers(target, guild.members.me);
-    if (missing.length) return fail(cantJoinMessage(channelName(target.id, target.name), missing));
+    if (missing.length) return cantJoinOutcome(target, missing);
 
     const playerService = this.playerService!;
     const existing = playerService.getQueue(guild.id);
@@ -718,7 +729,7 @@ export class DashboardSyncService {
     const voice = params.voiceChannelId ? guild.channels.cache.get(params.voiceChannelId) : null;
     if (!voice || !voice.isVoiceBased()) return { ok: false, message: i18n.__("dashboardPlay.channelGone") };
     const missing = voiceBarriers(voice, guild.members.me);
-    if (missing.length) return { ok: false, message: cantJoinMessage(channelName(voice.id, voice.name), missing) };
+    if (missing.length) return cantJoinOutcome(voice, missing);
     const textRaw = params.textChannelId ? guild.channels.cache.get(params.textChannelId) : null;
     const text = textRaw?.isTextBased() ? (textRaw as TextChannel) : null;
     await service.enable(guild, voice, text, member.id);
@@ -817,6 +828,10 @@ export class DashboardSyncService {
       }
       return { ok: true, message: this.describePlay(result), queue: result.queue, data: { track: result.track.id, position: result.position, added: result.added } };
     } catch (error) {
+      if (error instanceof PlayRejection && error.code === "cantJoin") {
+        const { channelId, channelName: name, missing } = error.detail;
+        return cantJoinOutcome({ id: channelId, name }, missing.split(","));
+      }
       if (error instanceof PlayRejection) return fail(playRejectionMessage(error, query, channelName), error.code);
       if (error instanceof PlayError) return fail(playErrorMessage(error, query), error.code);
       console.error("[DashboardSync] ❌ Dashboard play failed:", error);

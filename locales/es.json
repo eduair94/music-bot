@@ -143,7 +143,7 @@
     "contextNextName": "Reproducir a continuación",
     "contextNoQuery": "Ese mensaje no tiene ningún enlace, archivo de audio ni texto que pueda reproducir.",
     "joinToPlay": "Todavía no estás en un canal de voz. Únete a uno en los próximos {minutes} minutos y empezaré a reproducir.",
-    "cantJoinHint": "Para solucionarlo: abre los ajustes del canal de voz → Permisos, añade a Bypass (o su rol) y permite Ver canal, Conectar y Hablar. O únete a otro canal de voz y vuelve a intentarlo.",
+    "cantJoinHint": "Para solucionarlo: abre los ajustes del canal de voz → Permisos, añade a {bot} (o su rol) y permite Ver canal, Conectar y Hablar. O únete a otro canal de voz y vuelve a intentarlo.",
     "queueFullRaise": "Los admins pueden subir el límite (hasta {max} canciones) con {command}.",
     "queueFullFounder": "Los Founders pueden llenarla hasta {max} canciones.",
     "queueFullPartial": "Añadidas {added} de {total} canciones: la cola está llena ({max} canciones).",

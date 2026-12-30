@@ -143,7 +143,7 @@
     "contextNextName": "Redă următoarea",
     "contextNoQuery": "Mesajul nu are niciun link, fișier audio sau text pe care să-l pot reda.",
     "joinToPlay": "Nu ești încă într-un canal vocal. Intră într-unul în următoarele {minutes} minute și voi începe să redau muzica.",
-    "cantJoinHint": "Pentru a rezolva: deschide setările canalului vocal → Permisiuni, adaugă Bypass (sau rolul său) și permite Vizualizare canal, Conectare și Vorbire. Sau intră într-un alt canal vocal și încearcă din nou.",
+    "cantJoinHint": "Pentru a rezolva: deschide setările canalului vocal → Permisiuni, adaugă {bot} (sau rolul său) și permite Vizualizare canal, Conectare și Vorbire. Sau intră într-un alt canal vocal și încearcă din nou.",
     "queueFullRaise": "Adminii pot mări limita (până la {max} melodii) cu {command}.",
     "queueFullFounder": "Fondatorii o pot umple până la {max} melodii.",
     "queueFullPartial": "Am adăugat {added} din {total} melodii: coada este plină ({max} melodii).",

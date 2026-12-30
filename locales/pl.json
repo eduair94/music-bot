@@ -146,7 +146,7 @@
     "contextNextName": "Odtwórz jako następny",
     "contextNoQuery": "Ta wiadomość nie zawiera linku, pliku audio ani tekstu, który mogę odtworzyć.",
     "joinToPlay": "Nie jesteś jeszcze na kanale głosowym. Dołącz do któregoś w ciągu {minutes} minut, a zacznę odtwarzać.",
-    "cantJoinHint": "Aby to naprawić: otwórz ustawienia kanału głosowego → Uprawnienia, dodaj Bypass (lub jego rolę) i zezwól na Wyświetlanie kanału, Łączenie oraz Mówienie. Możesz też dołączyć do innego kanału głosowego i spróbować ponownie.",
+    "cantJoinHint": "Aby to naprawić: otwórz ustawienia kanału głosowego → Uprawnienia, dodaj {bot} (lub jego rolę) i zezwól na Wyświetlanie kanału, Łączenie oraz Mówienie. Możesz też dołączyć do innego kanału głosowego i spróbować ponownie.",
     "queueFullRaise": "Admini mogą zwiększyć limit (do {max} utworów) komendą {command}.",
     "queueFullFounder": "Founderzy mogą zapełnić kolejkę do {max} utworów.",
     "queueFullPartial": "Dodano {added} z {total} utworów: kolejka jest pełna ({max} utworów).",

@@ -143,7 +143,7 @@
     "contextNextName": "Als Nächstes abspielen",
     "contextNoQuery": "Diese Nachricht enthält keinen Link, keine Audiodatei und keinen Text, den ich abspielen kann.",
     "joinToPlay": "Du bist noch nicht in einem Sprachkanal. Tritt innerhalb der nächsten {minutes} Minuten einem bei, dann starte ich die Wiedergabe.",
-    "cantJoinHint": "So behebst du es: Öffne die Einstellungen des Sprachkanals → Berechtigungen, füge Bypass (oder dessen Rolle) hinzu und erlaube Kanal anzeigen, Verbinden und Sprechen. Oder tritt einem anderen Sprachkanal bei und versuche es erneut.",
+    "cantJoinHint": "So behebst du es: Öffne die Einstellungen des Sprachkanals → Berechtigungen, füge {bot} (oder dessen Rolle) hinzu und erlaube Kanal anzeigen, Verbinden und Sprechen. Oder tritt einem anderen Sprachkanal bei und versuche es erneut.",
     "queueFullRaise": "Admins können das Limit (bis zu {max} Songs) mit {command} erhöhen.",
     "queueFullFounder": "Founder können die Warteschlange auf {max} Songs auffüllen.",
     "queueFullPartial": "{added} von {total} Songs hinzugefügt: Die Warteschlange ist voll ({max} Songs).",

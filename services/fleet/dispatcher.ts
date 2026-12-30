@@ -42,6 +42,7 @@ import { currentLocale, i18n } from "../../utils/i18n";
 import { isPrimary } from "../../utils/instance";
 import { noteAnswer, noteSlowStart } from "../../utils/slowStart";
 import { listenersIn } from "../../utils/queue";
+import { cantJoinHint, cantJoinMessage } from "../../utils/voiceAccess";
 import { DatabaseService } from "../database";
 import { DiscordPlayerService, isGuessGameQueue } from "../discordPlayer";
 import { EFFECT_FILTERS } from "../effects";
@@ -297,6 +298,33 @@ function resultLine(name: string, result: BusResult, okEmoji: string): string {
   }
 }
 
+/** The voice permissions a refused bot said it lacks (services/dashboardSync `cantJoinOutcome`), or null for another failure. */
+function missingIn(result: BusResult): string[] | null {
+  const missing = result.status === "failed" ? (result.data as { missing?: unknown } | undefined)?.missing : null;
+  return Array.isArray(missing) && missing.length ? missing.map(String) : null;
+}
+
+/**
+ * `resultLine`, except when the bot could not enter the channel: worded here,
+ * for Discord. A bot that may not view a channel is not told its name either,
+ * so its own words said "#___hidden___" (2026-12-30), and it is that bot, not
+ * the main one, that has to be let in.
+ */
+function answerLine(instance: number, result: BusResult, okEmoji: string, channelId: string | undefined): string {
+  const name = instanceName(instance);
+  const missing = missingIn(result);
+  if (!missing || !channelId) return resultLine(name, result, okEmoji);
+  const applicationId = configuredInstances().find((i) => i.instance === instance)?.applicationId;
+  const bot = applicationId ? `<@${applicationId}>` : `**${name}**`;
+  return `⚠️ **${name}** · ${cantJoinMessage(`<#${channelId}>`, missing)}${cantJoinHint(missing, bot)}`;
+}
+
+/** Records that the bot could not enter the channel, with what it lacks, as the main bot does for itself. */
+function noteCantJoin(interaction: RepliableInteraction, result: BusResult): void {
+  const missing = missingIn(result);
+  if (missing) noteRefusal(interaction, "cantJoin", missing.join(","));
+}
+
 // -------------------------------------------------------------- dispatch
 
 export interface DispatchRequest {
@@ -399,7 +427,8 @@ async function handOff(request: DispatchRequest, instance: number, voice: VoiceB
   });
 
   if (request.outcome) request.outcome.handedOff = result.status === "completed";
-  let content = resultLine(name, result, "🎶");
+  noteCantJoin(interaction, result);
+  let content = answerLine(instance, result, "🎶", voice.id);
   if (result.status === "completed" && request.radio) content += `\n-# 📻 ${i18n.__("player.autoplayEnabled")}`;
   // A private follow-up is a message of its own: its first text stays.
   if (followUp) return void (await privately(interaction, content));
@@ -423,6 +452,7 @@ export async function handStay247(
   enabled: boolean
 ): Promise<void> {
   const channel = interaction.channel;
+  const voiceChannelId = (interaction.member as GuildMember).voice.channelId ?? undefined;
   await interaction.deferReply().catch(console.error);
   const result = await safeSend({
     guildId: interaction.guildId,
@@ -430,13 +460,14 @@ export async function handStay247(
     command: "stay247",
     params: {
       enabled,
-      voiceChannelId: (interaction.member as GuildMember).voice.channelId ?? undefined,
+      voiceChannelId,
       textChannelId: channel && !channel.isThread() ? channel.id : undefined,
       locale: currentLocale()
     },
     user: { id: interaction.user.id, username: interaction.user.username }
   });
-  await reply(interaction, { content: resultLine(instanceName(instance), result, "🌙") }, false);
+  noteCantJoin(interaction, result);
+  await reply(interaction, { content: answerLine(instance, result, "🌙", voiceChannelId) }, false);
 }
 
 /**

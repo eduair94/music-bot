@@ -143,7 +143,7 @@
     "contextNextName": "Phát tiếp theo",
     "contextNoQuery": "Tin nhắn này không có link, file âm thanh hay nội dung nào để phát.",
     "joinToPlay": "Bạn chưa vào kênh thoại. Hãy tham gia trong vòng {minutes} phút tới và mình sẽ bắt đầu phát nhạc.",
-    "cantJoinHint": "Cách khắc phục: mở cài đặt kênh thoại → Quyền (Permissions), thêm Bypass (hoặc vai trò của bot) rồi cho phép Xem kênh (View Channel), Kết nối (Connect) và Nói (Speak). Hoặc bạn có thể vào kênh thoại khác và thử lại.",
+    "cantJoinHint": "Cách khắc phục: mở cài đặt kênh thoại → Quyền (Permissions), thêm {bot} (hoặc vai trò của bot) rồi cho phép Xem kênh (View Channel), Kết nối (Connect) và Nói (Speak). Hoặc bạn có thể vào kênh thoại khác và thử lại.",
     "queueFullRaise": "Quản trị viên có thể nâng giới hạn (tối đa {max} bài) bằng {command}.",
     "queueFullFounder": "Founder có thể lấp đầy hàng chờ đến {max} bài.",
     "queueFullPartial": "Đã thêm {added} trên tổng {total} bài: hàng chờ đã đầy ({max} bài).",

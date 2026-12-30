@@ -3,7 +3,7 @@ import type { BotCommandParams, BusCommand } from "../../shared/types";
 
 export type BusResult =
   | { status: "completed"; message: string; data?: unknown }
-  | { status: "failed"; message: string }
+  | { status: "failed"; message: string; data?: unknown }
   /** Claimed but still running when we stopped waiting (a slow play). */
   | { status: "processing" }
   /** Nobody claimed it in time: the instance is down; the command was withdrawn. */
@@ -42,7 +42,7 @@ export async function sendToInstance(options: {
     const row = (await BotCommand.findById(created._id).lean()) as IBotCommand | null;
     if (!row) break;
     if (row.status === "completed") return { status: "completed", message: row.result ?? "", data: row.data };
-    if (row.status === "failed") return { status: "failed", message: row.error ?? "" };
+    if (row.status === "failed") return { status: "failed", message: row.error ?? "", data: row.data };
     if (row.status === "processing") claimed = true;
   }
   if (claimed) return { status: "processing" };
