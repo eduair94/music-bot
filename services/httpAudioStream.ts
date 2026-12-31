@@ -132,6 +132,27 @@ function titleThrottle(onTitle: ((title: string) => void) | undefined, intervalM
   };
 }
 
+/** Whether the server behind `url` sends the first bytes of something that may be audio within `timeoutMs`. Hangs up then. */
+export async function answersWithAudio(url: string, timeoutMs: number, fetchImpl: typeof fetch = safeFetch): Promise<boolean> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new Error("no answer")), timeoutMs);
+  try {
+    const response = await fetchImpl(url, { headers: { "User-Agent": HTTP_AUDIO_USER_AGENT, Accept: "*/*" }, signal: controller.signal });
+    const reader = response.body?.getReader();
+    if (!reader || !response.ok || audioContentProblem(response.headers.get("content-type"))) return false;
+    // A station off the air can still answer, and then send nothing.
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done || value.length > 0) return !done;
+    }
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+    controller.abort();
+  }
+}
+
 /**
  * Start fetching `source` (a URL, or a lookup that gives one) and return its
  * audio as a stream at once. See HttpAudioOptions.

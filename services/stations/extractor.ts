@@ -1,10 +1,14 @@
 import { BaseExtractor, type ExtractorInfo, type ExtractorSearchContext, type ExtractorStreamable, type SearchQueryType, Track } from "discord-player";
 import type { Readable } from "stream";
 import { i18n } from "../../utils/i18n";
-import { LIVE_BUFFER_BYTES, liveRateCap, openHttpAudioStream } from "../httpAudioStream";
-import { isStationTrack, parseStationQuery, STATION_EXTRACTOR_ID, STATION_QUERY_TYPE, stationQuery } from "../sourceQueries";
+import { answersWithAudio, LIVE_BUFFER_BYTES, liveRateCap, openHttpAudioStream } from "../httpAudioStream";
+import { isStationTrack, parseStationQuery, STATION_EXTRACTOR_ID, STATION_QUERY_TYPE, stationQuery, type StationQuery } from "../sourceQueries";
 import { setOnAir } from "./onAir";
 import { radioBrowser, type RadioBrowser, type Station } from "./radioBrowser";
+
+/** Stations tried when the member named none, and how long each has to answer. */
+const PICK_FROM = 3;
+const PICK_WAIT_MS = 2500;
 
 export interface StationExtractorOptions {
   /**
@@ -48,9 +52,23 @@ export class StationExtractor extends BaseExtractor<StationExtractorOptions> {
   public async handle(query: string, context: ExtractorSearchContext): Promise<ExtractorInfo> {
     const wanted = parseStationQuery(query);
     if (!wanted) return this.createResponse();
-    const station = wanted.id ? await this.directory.byId(wanted.id) : (await this.directory.search(wanted, 1))[0] ?? null;
+    const station = wanted.id ? await this.directory.byId(wanted.id) : wanted.name ? (await this.directory.search(wanted, 1))[0] : await this.pick(wanted);
     if (!station) return this.createResponse();
     return this.createResponse(null, [this.trackFor(station, context.requestedBy ?? null)]);
+  }
+
+  /**
+   * A station for a member who named none (any, or one of a country or genre):
+   * the first of a few that answers. Listed stations fail now and then, and
+   * one picked for them must not be one of those. None answers: the first,
+   * whose failure the player explains.
+   */
+  private async pick(wanted: StationQuery): Promise<Station | null> {
+    const found = await this.directory.search(wanted, PICK_FROM);
+    if (found.length < 2) return found[0] ?? null;
+    const answers = found.map((station) => answersWithAudio(station.streamUrl, PICK_WAIT_MS, this.options.fetch));
+    for (const [i, station] of found.entries()) if (await answers[i]) return station;
+    return found[0];
   }
 
   public async getRelatedTracks(): Promise<ExtractorInfo> {

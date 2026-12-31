@@ -4,7 +4,7 @@ import { Player, Track } from "discord-player";
 import { AttachmentExtractor, SoundCloudExtractor } from "@discord-player/extractor";
 import { Client, GatewayIntentBits } from "discord.js";
 import { PassThrough } from "stream";
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import search from "../fixtures/stations/search.json";
 import { createPodcastDirectory } from "../../services/podcasts/directory";
 import { PodcastExtractor } from "../../services/podcasts/extractor";
@@ -121,6 +121,46 @@ describe("station queries on the player", () => {
     const result = await find("bypass-station:name=smooth&country=BR&tag=jazz");
     expect(result.tracks[0]?.title).toBe("Smooth Jazz Lounge");
     expect(stations.search).toHaveBeenCalledWith({ name: "smooth", country: "BR", tag: "jazz" }, 1);
+  });
+
+  // 2026-12-30: 12 of 330 listed stations refuse the bot or never answer; a new server got one from its second command and left.
+  describe("with no station named", () => {
+    const other = (n: number) => ({ ...STATION, id: `0000000${n}-0000-0000-0000-000000000000`, name: `Station ${n}`, streamUrl: `https://radio.example/${n}` });
+    const answer = (byStation: Record<number, () => Response | Promise<Response>>) =>
+      audioFetch.mockImplementation(async (input) => byStation[Number(String(input).at(-1))]());
+    const audio = () => new Response("audio", { headers: { "content-type": "audio/mpeg" } });
+    const usual = audioFetch.getMockImplementation()!;
+    beforeEach(() => vi.mocked(stations.search).mockResolvedValueOnce([other(1), other(2), other(3)]));
+    afterEach(() => void audioFetch.mockImplementation(usual));
+
+    it("take the first of three that answers with audio", async () => {
+      answer({ 1: () => new Response("", { status: 403 }), 2: () => new Response("<html>", { headers: { "content-type": "text/html" } }), 3: audio });
+      expect((await find("bypass-station:random=1")).tracks.map((t) => t.title)).toEqual(["Station 3"]);
+      expect(stations.search).toHaveBeenLastCalledWith(expect.objectContaining({ random: true }), 3);
+    });
+
+    it("pass over one that answers and sends no sound", async () => {
+      answer({ 1: () => new Response(null, { status: 204 }), 2: () => new Response(new ReadableStream({ start: (c) => c.close() }), { headers: { "content-type": "audio/mpeg" } }), 3: audio });
+      expect((await find("bypass-station:random=1")).tracks[0].title).toBe("Station 3");
+    });
+
+    it("keep the most listened one of a genre when it answers", async () => {
+      answer({ 1: audio, 2: audio, 3: audio });
+      expect((await find("bypass-station:tag=jazz")).tracks[0].title).toBe("Station 1");
+    });
+
+    it("give the first when none answers: its failure is what the member is told", async () => {
+      answer({ 1: () => Promise.reject(new Error("refused")), 2: () => new Response("", { status: 401 }), 3: () => new Response("", { status: 404 }) });
+      expect((await find("bypass-station:random=1")).tracks[0].title).toBe("Station 1");
+    });
+
+    it("never swap a station asked for by name", async () => {
+      vi.mocked(stations.search).mockReset().mockResolvedValue([STATION]);
+      audioFetch.mockClear();
+      expect((await find("bypass-station:name=jazz")).tracks[0].title).toBe(STATION.name);
+      expect(stations.search).toHaveBeenLastCalledWith(expect.objectContaining({ name: "jazz" }), 1);
+      expect(audioFetch).not.toHaveBeenCalled();
+    });
   });
 
   it("find nothing for an unknown station (the pipeline then says so)", async () => {
