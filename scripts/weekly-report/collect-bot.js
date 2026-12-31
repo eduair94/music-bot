@@ -246,6 +246,19 @@ function songFetches(starts) {
   return { songs: starts.length, by, why };
 }
 
+/**
+ * Songs whose sound was cut (`cutMs` of their end, recorded since 2026-12-31):
+ * how many had 5 s or more without sound, in how many servers, and the median
+ * and worst tenth of all, in seconds. About 0.1 s closes every song.
+ */
+const CUT_MS = 5000;
+function songCuts(ends) {
+  const cuts = ends.map((e) => e.cutMs).sort((a, b) => a - b);
+  const cut = ends.filter((e) => e.cutMs >= CUT_MS);
+  const seconds = (share) => (cuts.length ? Math.round(cuts[Math.floor(share * (cuts.length - 1))] / 100) / 10 : null);
+  return { songs: ends.length, cut: cut.length, servers: new Set(cut.map((e) => e.guildId)).size, p50s: seconds(0.5), p90s: seconds(0.9) };
+}
+
 async function main() {
   const now = new Date();
   const end = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -389,6 +402,9 @@ async function main() {
     out.events.songFetches = songFetches(
       await ev.find({ kind: "track", event: "start", fetchedBy: { $exists: true }, ts: range(start, end) }, { projection: { _id: 0, fetchMs: 1, fetchedBy: 1, fetchWhy: 1 } }).toArray()
     );
+    out.events.songCuts = songCuts(
+      await ev.find({ kind: "track", cutMs: { $exists: true }, ts: range(start, end) }, { projection: { _id: 0, guildId: 1, cutMs: 1 } }).toArray()
+    );
     out.events.trackEnds = { current: await endsBy(start, end), previous: await endsBy(prevStart, start) };
   } catch (e) { out.errors.push("events: " + e.message); }
 
@@ -436,4 +452,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches };
+module.exports = { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches, songCuts };

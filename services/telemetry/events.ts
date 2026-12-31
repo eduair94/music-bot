@@ -157,6 +157,8 @@ export function trackEvent(p: {
   reason?: string;
   error?: unknown;
   playedMs?: number;
+  /** Ends only: how much of the time the song was on gave no sound (cuts the listener hears). */
+  cutMs?: number;
   /** "start" only: how the song's audio was got (services/ytdlpStream). */
   fetched?: SongFetch;
   /** "stop" only: people in the voice channel when the music was stopped. */
@@ -179,6 +181,7 @@ export function trackEvent(p: {
   const msg = truncate(errorMessage(p.error), MAX_MESSAGE);
   if (msg) ev.error = msg;
   if (p.playedMs !== undefined) ev.playedMs = Math.max(0, Math.round(p.playedMs));
+  if (p.cutMs !== undefined) ev.cutMs = Math.max(0, Math.round(p.cutMs));
   if (p.fetched) {
     ev.fetchMs = Math.max(0, Math.round(p.fetched.ms));
     ev.fetchedBy = p.fetched.by;

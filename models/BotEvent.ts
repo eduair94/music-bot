@@ -46,6 +46,9 @@ const botEventSchema = new Schema<IBotEventRecord>(
     // track "stop", "skip" and "error": how long it played before it was cut short;
     // "finish" of a song that came back after a restart: the part played after it
     playedMs: Number,
+    // track ends: ms of the time it was on that gave no sound, the cuts the listener hears
+    // (absent after a seek or an effect; about 100 ms of silence closes every song)
+    cutMs: Number,
     // track "start": ms to its first audio, which way it came (fast | remote | slow | alternate) and why the fast way failed
     fetchMs: Number,
     fetchedBy: String,

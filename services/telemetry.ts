@@ -1,4 +1,5 @@
 import { Client, version as discordJsVersion } from "discord.js";
+import { performance } from "perf_hooks";
 import { BotEvent as BotEventModel } from "../models/BotEvent";
 import { GuildData, isRedisAvailable, setBotStatus, syncBotGuildsWithData, syncInstanceGuilds } from "../shared/services/redis";
 import type { BotEvent, ErrorScope, IBotHeartbeat } from "../shared/types";
@@ -66,6 +67,7 @@ export class TelemetryService {
   private lastCpu = process.cpuUsage();
   private lastTick = Date.now();
   private lastMemoryLog = 0;
+  private loopAtLastLog = performance.eventLoopUtilization();
   private lastError: IBotHeartbeat["lastError"];
   private lastRecordFailureLog = 0;
   private readonly botVersion = readVersion(["../package.json", "../../package.json"]);
@@ -199,7 +201,9 @@ export class TelemetryService {
       });
       if (now - this.lastMemoryLog >= MEMORY_LOG_MS) {
         this.lastMemoryLog = now;
-        console.log(memoryLine(mem, hb.uptimeSec, hb.queues));
+        const loop = performance.eventLoopUtilization();
+        console.log(memoryLine(mem, hb.uptimeSec, hb.queues, performance.eventLoopUtilization(loop, this.loopAtLastLog).utilization));
+        this.loopAtLastLog = loop;
       }
       await setBotStatus(hb, INSTANCE);
     } catch (error) {

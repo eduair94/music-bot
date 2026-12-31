@@ -62,8 +62,8 @@ describe("memoryLine", () => {
   const queues = { total: 3, playing: 2, paused: 1, voiceConnections: 3, listeners: 4 };
 
   it("tells the heap, the buffers and the rest of the process apart", () => {
-    const line = memoryLine({ rss: 1300 * MB, heapUsed: 200 * MB, heapTotal: 250 * MB, external: 50 * MB, arrayBuffers: 40 * MB }, 5400, queues);
-    expect(line).toBe("[Memory] up=1.5h rss=1300 heap=200/250 external=50 arrayBuffers=40 native=1000 MB queues=3 playing=2 paused=1");
+    const line = memoryLine({ rss: 1300 * MB, heapUsed: 200 * MB, heapTotal: 250 * MB, external: 50 * MB, arrayBuffers: 40 * MB }, 5400, queues, 0.234);
+    expect(line).toBe("[Memory] up=1.5h rss=1300 heap=200/250 external=50 arrayBuffers=40 native=1000 MB queues=3 playing=2 paused=1 loop=23%");
   });
 
   it("never reports less than nothing outside the heap", () => {

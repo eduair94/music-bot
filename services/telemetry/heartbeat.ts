@@ -57,12 +57,13 @@ export function buildHeartbeat(i: HeartbeatInput): IBotHeartbeat {
 /**
  * One log line of the process's memory, to read its growth between restarts:
  * `native` is what neither V8's heap nor Node's buffers account for (the
- * allocator, audio codecs). Pure.
+ * allocator, audio codecs). `loop` is the share of the hour the main thread was
+ * busy: every song is mixed and encoded on it, so near 100 % the music cuts. Pure.
  */
-export function memoryLine(m: HeartbeatInput["memory"], uptimeSec: number, queues: IBotHeartbeat["queues"]): string {
+export function memoryLine(m: HeartbeatInput["memory"], uptimeSec: number, queues: IBotHeartbeat["queues"], busy = 0): string {
   const mb = (bytes: number) => Math.round(bytes / 1024 / 1024);
   const native = Math.max(0, m.rss - m.heapTotal - m.external);
-  return `[Memory] up=${(uptimeSec / 3600).toFixed(1)}h rss=${mb(m.rss)} heap=${mb(m.heapUsed)}/${mb(m.heapTotal)} external=${mb(m.external)} arrayBuffers=${mb(m.arrayBuffers)} native=${mb(native)} MB queues=${queues.total} playing=${queues.playing} paused=${queues.paused}`;
+  return `[Memory] up=${(uptimeSec / 3600).toFixed(1)}h rss=${mb(m.rss)} heap=${mb(m.heapUsed)}/${mb(m.heapTotal)} external=${mb(m.external)} arrayBuffers=${mb(m.arrayBuffers)} native=${mb(native)} MB queues=${queues.total} playing=${queues.playing} paused=${queues.paused} loop=${Math.round(busy * 100)}%`;
 }
 
 /** CPU usage as percent of one core between two `process.cpuUsage()` samples (microseconds). */

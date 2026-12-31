@@ -48,6 +48,10 @@ Inputs (paths are given in the first lines of the user message):
   zero until that bot is deployed.
   `events.songFetches` = how songs' audio was got (since 2026-12-29): `fast` is
   normal (~2 s); `remote` with `why.botCheck` is YouTube refusing the server.
+  `events.songCuts` = songs that lost 5 s of sound or more while they played (since
+  2026-12-31): `cut` of `songs`, in `servers`. Normal is 0. Above 1 % the bot has more
+  songs than its main thread can encode (compare `loop=` in the hourly `[Memory]` log),
+  or its voice connections drop (`voice_slow` and `voice_lost` events).
   `events.silentPlays` = play requests the bot accepted (/play, /playnow,
   /playnext, /play_spotify, /play_file, /radio, /ai) after which their
   server heard nothing: no song started, resumed or failed within 90 s

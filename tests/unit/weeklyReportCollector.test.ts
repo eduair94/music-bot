@@ -9,7 +9,7 @@ vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn() }));
 
 // The collector is a plain script the runner pipes into the prod container;
 // required here, it only hands over its pure parts.
-const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches, songCuts } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
   returningServers: (
     rows: { _id: string; plays: { t: Date | string; a?: boolean }[] }[],
     start: Date,
@@ -33,6 +33,7 @@ const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWait
     tracks: { ts: Date | string; guildId: string; event: string }[]
   ) => { accepted: number; silent: number; servers: number; byCommand: Record<string, number>; examples: { ts: string; command: string; server: string }[] };
   SILENT_PLAY_MS: number;
+  songCuts: (ends: { guildId: string; cutMs: number }[]) => { songs: number; cut: number; servers: number; p50s: number | null; p90s: number | null };
   songFetches: (starts: { fetchMs: number; fetchedBy: string; fetchWhy?: string }[]) => {
     songs: number;
     by: Record<string, { n: number; p50s: number; p90s: number }>;
@@ -71,6 +72,12 @@ describe("how songs were fetched, in the weekly report", () => {
 
   it("has nothing to say of a week without songs", () => {
     expect(songFetches([])).toEqual({ songs: 0, by: {}, why: {} });
+  });
+
+  it("counts the songs that lost 5 s of sound or more", () => {
+    const clean = Array.from({ length: 8 }, () => ({ guildId: "a", cutMs: 120 }));
+    expect(songCuts([...clean, { guildId: "b", cutMs: 5000 }, { guildId: "b", cutMs: 31_000 }])).toEqual({ songs: 10, cut: 2, servers: 1, p50s: 0.1, p90s: 5 });
+    expect(songCuts([])).toEqual({ songs: 0, cut: 0, servers: 0, p50s: null, p90s: null });
   });
 });
 

@@ -195,13 +195,34 @@ interface OpenTrack {
   pausedAt?: number;
   /** The time it has sat paused, without the pause it is in. */
   pausedMs?: number;
+  /**
+   * The audio it plays from, which counts the sound it gave. Gone once the
+   * player prepares other audio (a seek, an effect, "previous"): this one stops
+   * counting while the song is still open.
+   */
+  resource?: { playbackDuration: number };
 }
 
-/** How long the open song has played: the time since it started, without its pauses. */
+/** The time since the open song started, without its pauses. */
+function timeOn(open: OpenTrack): number {
+  const now = Date.now();
+  return now - open.startedAt - (open.pausedMs ?? 0) - (open.pausedAt ? now - open.pausedAt : 0);
+}
+
+/** How long the open song has played: the time it has been on, up to its length. */
 function playedSoFar(open: OpenTrack): number {
   const now = Date.now();
-  const paused = (open.pausedMs ?? 0) + (open.pausedAt ? now - open.pausedAt : 0);
-  return playedMs(open.startedAt + paused, new Date(now), open.track.durationMS);
+  return playedMs(now - timeOn(open), new Date(now), open.track.durationMS);
+}
+
+/**
+ * How much of the time the song was on gave no sound: the player sends silence
+ * when the next piece of audio is late, and the listener hears a cut
+ * (undefined: the song did not play from one piece of audio throughout).
+ */
+function cutSoFar(open: OpenTrack | undefined): number | undefined {
+  if (!open?.resource) return undefined;
+  return Math.max(0, timeOn(open) - open.resource.playbackDuration);
 }
 
 /** Streams to look through for the one a channel has live: it is listed first, after any still to come. */
@@ -495,6 +516,8 @@ export class DiscordPlayerService {
   private readonly remote = new RemoteAhead();
   /** The stream failure last reported for a queue (see the "error" listener). */
   private readonly reportedFailures = new WeakMap<GuildQueue, string>();
+  /** A song that got an effect while it loaded: its first audio is replaced soon after it starts. */
+  private readonly replayedEarly = new WeakMap<GuildQueue, Track>();
   /** When a queue was last told of a song without sound (see noteSilentSong). */
   private readonly silentNotices = new WeakMap<GuildQueue, number>();
   /** Who hears of every song's start and end (see onTrackEvent). */
@@ -708,7 +731,13 @@ export class DiscordPlayerService {
     // FiltersChain then adds reverb and compression to every sample. Supply
     // neutral presets so the dispatcher passes both flags through. Keep the
     // volume stage and FFmpeg effects, but skip the 15-band EQ when flat.
-    this.player.events.on("willPlayTrack", (_queue, _track, { dispatcherConfig: audio }, done) => {
+    this.player.events.on("willPlayTrack", (queue, track, { dispatcherConfig: audio, playerConfig }, done) => {
+      // The audio of the song that is on stops before its end is reported: it
+      // starts again from new audio (a seek, an effect), or "previous" loads another song.
+      const open = (queue.metadata as QueueMetadata | null | undefined)?.openTrack;
+      if (open) open.resource = undefined;
+      // An effect chosen while the song still loads changes its audio just after it starts.
+      if (playerConfig?.transitionMode && open?.track !== track) this.replayedEarly.set(queue, track);
       if (audio.disableCompressor) {
         audio.compressor ??= { threshold: 0, ratio: 1, attack: 20, release: 100, makeupGain: 0, kneeWidth: 0 };
       }
@@ -736,7 +765,9 @@ export class DiscordPlayerService {
       if (cut) this.recordCutShort(queue, cut.track, "skip", { reason: "replaced" });
 
       metadata.currentTrack = track;
-      metadata.openTrack = { track, startedAt: Date.now(), channel: queue.channel };
+      const resource = this.replayedEarly.get(queue) === track ? undefined : (queue.dispatcher?.audioResource ?? undefined);
+      this.replayedEarly.delete(queue);
+      metadata.openTrack = { track, startedAt: Date.now(), channel: queue.channel, resource };
       // Its place in the line is used up: a looped queue re-adds it as a plain song.
       clearPlacement(track);
       metadata.endedEarly = undefined;
@@ -786,15 +817,16 @@ export class DiscordPlayerService {
       // What really played: a stream that died early also reports a finish.
       const open = metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
       const listenedMs = open ? Math.min(played, playedSoFar(open)) : undefined;
+      const cutMs = cutSoFar(open);
       this.closeTrack(queue);
       if (listenedMs !== undefined && endedInSilence(listenedMs, played)) {
         console.error(`[DiscordPlayer] 🔇 Ended after ${listenedMs} ms without sound: ${track.title} (${track.source})`);
-        this.recordTrack(queue, track, "error", { error: new Error(`no sound: ended after ${listenedMs} ms`), playedMs: listenedMs });
+        this.recordTrack(queue, track, "error", { error: new Error(`no sound: ended after ${listenedMs} ms`), playedMs: listenedMs, cutMs });
         this.noteSilentSong(queue, track);
         return;
       }
       // A "finish" stands for the whole song unless it says how much played.
-      this.recordTrack(queue, track, "finish", { ...(resumedFromMs ? { playedMs: played } : {}), listenedMs });
+      this.recordTrack(queue, track, "finish", { ...(resumedFromMs ? { playedMs: played } : {}), listenedMs, cutMs });
       if (queue.guild?.id && played > 0) {
         void GuildSettingsService.getInstance().addPlaytime(queue.guild.id, Math.round(played / 1000));
       }
@@ -947,6 +979,9 @@ export class DiscordPlayerService {
     // change and seek), each with a fresh Opus encoder: configure it.
     this.player.events.on("playerTrigger", (queue: GuildQueue, track: Track, reason: string) => {
       debug(`trigger: ${track.title} (${reason}, ${queue.tracks.size} remaining)`);
+      // The replay of a seek or an effect took over, maybe from the song that came after a skip.
+      const open = (queue.metadata as QueueMetadata | null | undefined)?.openTrack;
+      if (open && reason === "filters") open.resource = undefined;
       this.applyAudio(queue);
     });
   }
@@ -1032,6 +1067,7 @@ export class DiscordPlayerService {
     this.recordTrack(queue, open.track, "stop", {
       reason: metadata.restarting ? "restart" : reason,
       playedMs: played,
+      cutMs: cutSoFar(open),
       heardBy: open.channel ? listenersIn(open.channel) : undefined
     });
     this.creditPlayed(queue, played);
@@ -1144,8 +1180,9 @@ export class DiscordPlayerService {
     const metadata = queue.metadata as QueueMetadata | null | undefined;
     const open = track && metadata?.openTrack?.track === track ? metadata.openTrack : undefined;
     const played = open ? playedSoFar(open) : undefined;
+    const cutMs = cutSoFar(open);
     this.closeTrack(queue);
-    this.recordTrack(queue, track, event, { ...cause, playedMs: played });
+    this.recordTrack(queue, track, event, { ...cause, playedMs: played, cutMs });
     if (metadata) metadata.endedEarly = track;
     if (played !== undefined) this.creditPlayed(queue, played);
   }
@@ -1174,7 +1211,7 @@ export class DiscordPlayerService {
     queue: GuildQueue,
     track: Track | undefined,
     event: TrackEventType,
-    extra?: { reason?: string; error?: unknown; playedMs?: number; listenedMs?: number; heardBy?: number }
+    extra?: { reason?: string; error?: unknown; playedMs?: number; listenedMs?: number; cutMs?: number; heardBy?: number }
   ): void {
     const guildId = queue.guild?.id;
     if (!guildId || !track) return;
@@ -1196,6 +1233,7 @@ export class DiscordPlayerService {
         reason: extra?.reason,
         error: extra?.error,
         playedMs: extra?.playedMs,
+        cutMs: extra?.cutMs,
         fetched: event === "start" ? this.fetched.get(track) : undefined,
         heardBy: extra?.heardBy
       })

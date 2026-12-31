@@ -943,6 +943,8 @@ export interface TrackBotEvent {
    * that came back after a restart, the part that played after it.
    */
   playedMs?: number;
+  /** Ends: ms of the time the song was on that gave no sound (cuts). Unknown after a seek or an effect. */
+  cutMs?: number;
   /** "start" of a song fetched by services/ytdlpStream: ms from asking for its audio to the first of it. */
   fetchMs?: number;
   /** Which way that audio came: "fast" (normal), "remote", "slow" or "alternate". */
@@ -1069,6 +1071,7 @@ export interface IBotEventRecord {
   source?: string;
   trackDurationMs?: number;
   playedMs?: number;
+  cutMs?: number;
   fetchMs?: number;
   fetchedBy?: string;
   fetchWhy?: string;

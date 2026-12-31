@@ -216,6 +216,116 @@ describe("a song coming back after a restart", () => {
   });
 });
 
+// 2026-12-31: with several servers listening, the player had no audio ready and sent silence instead.
+// Songs ended up to a minute late and no event said so.
+describe("the sound missing from a song", () => {
+  beforeEach(() => {
+    record.mockClear();
+    vi.useFakeTimers({ toFake: ["Date"] });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const playing = (track = song()) => {
+    const queue = fakeQueue();
+    const audio = { playbackDuration: 0 };
+    queue.dispatcher.audioResource = audio;
+    events.emit("playerStart", queue, track);
+    return { queue, track, audio };
+  };
+  const end = () => recorded().at(-1);
+
+  it("is the time the song was on and gave none", () => {
+    const { queue, track, audio } = playing();
+    vi.advanceTimersByTime(270_000);
+    audio.playbackDuration = 240_000;
+    // The dispatcher has let go of the audio by the time it reports the end.
+    queue.dispatcher.audioResource = null;
+    events.emit("playerFinish", queue, track);
+    expect([end().event, end().cutMs]).toEqual(["finish", 30_000]);
+  });
+
+  it("leaves the pauses out", () => {
+    const { queue, track, audio } = playing();
+    vi.advanceTimersByTime(10_000);
+    events.emit("playerPause", queue);
+    vi.advanceTimersByTime(60_000);
+    events.emit("playerResume", queue);
+    vi.advanceTimersByTime(12_000);
+    audio.playbackDuration = 20_000;
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    expect([end().event, end().playedMs, end().cutMs]).toEqual(["skip", 22_000, 2_000]);
+  });
+
+  it("is never less than none: the player catches up after a short wait", () => {
+    const { queue, track, audio } = playing();
+    vi.advanceTimersByTime(240_000);
+    audio.playbackDuration = 240_300;
+    events.emit("playerFinish", queue, track);
+    expect(end().cutMs).toBe(0);
+  });
+
+  it("is not known after a seek or an effect, which play the song from new audio", () => {
+    const { queue, track, audio } = playing();
+    vi.advanceTimersByTime(30_000);
+    audio.playbackDuration = 30_000;
+    events.emit("willPlayTrack", queue, track, { dispatcherConfig: {} }, vi.fn());
+    vi.advanceTimersByTime(210_000);
+    events.emit("playerFinish", queue, track);
+    expect(end().event).toBe("finish");
+    expect(end()).not.toHaveProperty("cutMs");
+  });
+
+  it("does not count the wait for an older song that \"previous\" puts over this one", () => {
+    const { queue, audio } = playing();
+    vi.advanceTimersByTime(30_000);
+    audio.playbackDuration = 30_000;
+    const older = song();
+    events.emit("willPlayTrack", queue, older, { dispatcherConfig: {}, playerConfig: {} }, vi.fn());
+    vi.advanceTimersByTime(7_000);
+    events.emit("playerStart", queue, older);
+    const replaced = recorded().find((e) => e.event === "skip");
+    expect(replaced.reason).toBe("replaced");
+    expect(replaced).not.toHaveProperty("cutMs");
+  });
+
+  it("is not known when an effect was chosen while the song was loading", () => {
+    const queue = fakeQueue();
+    const track = song();
+    events.emit("willPlayTrack", queue, track, { dispatcherConfig: {}, playerConfig: { transitionMode: true } }, vi.fn());
+    queue.dispatcher.audioResource = { playbackDuration: 0 };
+    events.emit("playerStart", queue, track);
+    vi.advanceTimersByTime(60_000);
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    expect(end().event).toBe("skip");
+    expect(end()).not.toHaveProperty("cutMs");
+
+    // The next song is measured again.
+    const next = song();
+    queue.dispatcher.audioResource = { playbackDuration: 5_000 };
+    events.emit("playerStart", queue, next);
+    vi.advanceTimersByTime(6_000);
+    events.emit("playerSkip", queue, next, "MANUAL", "");
+    expect(end().cutMs).toBe(1_000);
+  });
+
+  it("is not known when the replay of a skipped song takes over the next one", () => {
+    const { queue, track } = playing();
+    events.emit("playerTrigger", queue, track, "normal");
+    events.emit("playerTrigger", queue, song(), "filters");
+    vi.advanceTimersByTime(60_000);
+    events.emit("playerSkip", queue, track, "MANUAL", "");
+    expect(end().event).toBe("skip");
+    expect(end()).not.toHaveProperty("cutMs");
+  });
+
+  it("is said of a song that ended without sound", () => {
+    const { queue, track } = playing();
+    vi.advanceTimersByTime(300);
+    events.emit("playerFinish", queue, track);
+    expect([end().event, end().cutMs]).toEqual(["error", 300]);
+  });
+});
+
 describe("the last song played", () => {
   beforeEach(() => record.mockClear());
 
