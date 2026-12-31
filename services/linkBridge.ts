@@ -18,7 +18,8 @@ const SPOTIFY_SITE_HOST = new URL(SPOTIFY_DATA_SITE).hostname;
  *
  * - Apple Music: discord-player's extractor reads titles from the URL slug
  *   ("bohemian-rhapsody — Apple Music, 0:00"); the iTunes lookup API has the
- *   real data.
+ *   real data for songs and albums. Public playlists list their tracks
+ *   in the Apple Music page instead.
  * - Deezer: api.deezer.com.
  * - Spotify: discord-player's extractor needs an anonymous web token that
  *   Spotify now refuses (403), and our app's client-credentials token gets
@@ -80,6 +81,43 @@ export function appleArt(url: string | undefined | null): string | null {
   return url ? url.replace(/\/\d+x\d+bb\./, "/600x600bb.") : null;
 }
 
+function playlistArt(template: unknown): string | null {
+  if (typeof template !== "string" || !/^https:\/\/[\w.-]+\.mzstatic\.com\//i.test(template)) return null;
+  return template.replace("{w}", "600").replace("{h}", "600").replace("{f}", "jpg");
+}
+
+/** Apple now puts the playlist in page sections, not seoData.ogSongs. */
+async function applePlaylist(country: string, id: string, limit: number): Promise<BridgeResult | null> {
+  const url = `https://music.apple.com/${country}/playlist/${id}`;
+  const { data: html } = await http.get<string>(url, { maxContentLength: 6_000_000 });
+  const raw = html.match(/<script\b[^>]*\bid="serialized-server-data"[^>]*>([\s\S]*?)<\/script>/i)?.[1];
+  if (!raw) return null;
+  const sections = JSON.parse(raw)?.data?.[0]?.data?.sections;
+  if (!Array.isArray(sections)) return null;
+  const header = sections.find(s => s?.itemKind === "containerDetailHeaderLockup")?.items?.[0];
+  if (header?.contentDescriptor?.kind !== "playlist" || header.contentDescriptor.identifiers?.storeAdamID !== id) return null;
+  const tracks = sections.find(s => s?.itemKind === "trackLockup")?.items;
+  if (!Array.isArray(tracks)) return null;
+  const songs: BridgedSong[] = [];
+  for (const track of tracks) {
+    if (songs.length >= limit) break;
+    if (track?.isDisabled || track?.contentDescriptor?.kind !== "song") continue;
+    if (typeof track.title !== "string" || !track.title.trim() || typeof track.artistName !== "string" || !track.artistName.trim()) continue;
+    songs.push({
+      title: track.title,
+      artist: track.artistName,
+      durationSec: Number.isFinite(track.duration) && track.duration > 0 ? Math.round(track.duration / 1000) : null,
+      thumbnail: playlistArt(track.artwork?.dictionary?.url)
+    });
+  }
+  if (!songs.length) return null;
+  return {
+    kind: "collection", type: "playlist", url, songs,
+    title: typeof header.title === "string" && header.title ? header.title : "Apple Music playlist",
+    thumbnail: playlistArt(header.artwork?.dictionary?.url)
+  };
+}
+
 async function appleMusic(url: URL, limit: number): Promise<BridgeResult | null> {
   const country = url.pathname.split("/")[1]?.length === 2 ? url.pathname.split("/")[1] : "us";
   const songId = url.searchParams.get("i") ?? (url.pathname.includes("/song/") ? url.pathname.split("/").pop() : null);
@@ -96,6 +134,9 @@ async function appleMusic(url: URL, limit: number): Promise<BridgeResult | null>
     };
     return { kind: "song", song, query: searchQueryFor(song) };
   }
+
+  const playlist = url.pathname.match(/^\/(?:([a-z]{2})\/)?playlist\/(?:[^/]+\/)?(pl\.[\w-]+)\/?$/i);
+  if (playlist) return applePlaylist(playlist[1] ?? "us", playlist[2], limit);
 
   const albumId = url.pathname.includes("/album/") ? url.pathname.split("/").pop() : null;
   if (albumId && /^\d+$/.test(albumId)) {
@@ -123,7 +164,7 @@ async function appleMusic(url: URL, limit: number): Promise<BridgeResult | null>
     const name = data?.results?.[0]?.artistName;
     return typeof name === "string" && name ? deezerArtistTopByName(name, url.toString(), limit) : null;
   }
-  return null; // playlists etc.: let the extractor try
+  return null;
 }
 
 async function deezer(url: URL, limit: number): Promise<BridgeResult | null> {

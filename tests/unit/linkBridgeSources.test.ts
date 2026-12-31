@@ -34,6 +34,51 @@ beforeEach(() => {
   get.mockClear();
 });
 
+describe("public Apple Music playlists", () => {
+  const id = "pl.u-Example123";
+  const url = `https://music.apple.com/jp/playlist/${id}`;
+  const link = `https://music.apple.com/jp/playlist/%E9%9F%B3/${id}?l=ja`;
+  const track = {
+    title: "First", artistName: "Artist", duration: 227640, contentDescriptor: { kind: "song" },
+    artwork: { dictionary: { url: "https://is1-ssl.mzstatic.com/image/{w}x{h}bb.{f}" } }
+  };
+  const page = (items: unknown[], playlistId = id) => {
+    const header = { title: "My list", contentDescriptor: { kind: "playlist", identifiers: { storeAdamID: playlistId } } };
+    const sections = [
+      { itemKind: "containerDetailHeaderLockup", items: [header] },
+      { itemKind: "trackLockup", items },
+      { itemKind: "bubbleLockup", items: [track] }
+    ];
+    return `<script type="application/json" id="serialized-server-data">${JSON.stringify({ data: [{ data: { sections } }] })}</script>`;
+  };
+
+  it("keeps the storefront, order, durations and queue limit for a shared playlist", async () => {
+    routes.set(url, page([
+      { ...track, isDisabled: true }, { ...track, title: "" }, track,
+      { ...track, title: "Second", duration: null, artwork: null }, { ...track, title: "Third" }
+    ]));
+    expect(await bridgeLink(link, 2)).toMatchObject({
+      kind: "collection", type: "playlist", title: "My list", url,
+      songs: [
+        { title: "First", artist: "Artist", durationSec: 228, thumbnail: "https://is1-ssl.mzstatic.com/image/600x600bb.jpg" },
+        { title: "Second", artist: "Artist", durationSec: null, thumbnail: null }
+      ]
+    });
+  });
+
+  it("reads an editorial playlist without a title in its address", async () => {
+    const editorial = "pl.abc0123";
+    const address = `https://music.apple.com/us/playlist/${editorial}`;
+    routes.set(address, page([track], editorial));
+    expect(await bridgeLink(address)).toMatchObject({ kind: "collection", songs: [{ title: "First" }] });
+  });
+
+  it.each([page([]), page([track], "pl.other"), "<html>Unavailable</html>"])("never substitutes recommendations or another playlist", async html => {
+    routes.set(url, html);
+    expect(await bridgeLink(link)).toBeNull();
+  });
+});
+
 describe("Tidal links", () => {
   it("belong to the bridge", () => {
     expect(bridgeServiceOf("https://listen.tidal.com/album/1")).toBe("tidal");
