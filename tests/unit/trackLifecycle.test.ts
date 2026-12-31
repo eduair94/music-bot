@@ -1,5 +1,6 @@
 import { EventEmitter } from "events";
-import { QueueRepeatMode } from "discord-player";
+import { Readable } from "stream";
+import { QueueRepeatMode, StreamDispatcher, StreamType, type CreateStreamOps } from "discord-player";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 // What a song start touches besides the counters under test.
@@ -34,6 +35,47 @@ const playtime = vi.spyOn(GuildSettingsService.getInstance(), "addPlaytime").moc
 
 const song = () =>
   ({ title: "Song", author: "Artist", url: "https://www.youtube.com/watch?v=aaaaaaaaaaa", source: "youtube", durationMS: 240_000, duration: "4:00", requestedBy: { id: "user-1" } }) as any;
+
+describe("the PCM filters before Opus encoding", () => {
+  it.each([100, 50])("keeps plain audio unchanged apart from volume at %i%%", async (volume) => {
+    // discord-player 7.2 starts with empty EQ bands and no compressor or reverb presets.
+    const dispatcherConfig: CreateStreamOps = {
+      data: song(), eq: [], volume, sampleRate: 48_000,
+      disableCompressor: true, disableReverb: true, disableSeeker: true,
+      seeker: { seekTarget: null, totalDuration: 240_000 }
+    };
+    const ready = vi.fn();
+    const connection = Object.assign(new EventEmitter(), { subscribe: vi.fn() });
+    // Sustain the signal long enough for a stray compressor to change the gain.
+    const samples = Array.from({ length: 120 }, () => [24000, -18000, 16000, -8000]).flat();
+    const input = Buffer.from(new Int16Array(samples).buffer);
+    const output: Buffer[] = [];
+    const queue = {
+      canIntercept: () => false,
+      // Inspect the real DSP output. No audio goes to Discord.
+      onAfterCreateStream: async (stream: Readable) => {
+        for await (const chunk of stream) output.push(chunk);
+        return { stream: Readable.from([]), type: StreamType.Opus };
+      }
+    };
+    const dispatcher = new StreamDispatcher(connection as never, {} as never, queue as never);
+    events.emit("willPlayTrack", queue, dispatcherConfig.data, { dispatcherConfig }, ready);
+    await dispatcher.createStream(Readable.from([input]), dispatcherConfig);
+
+    const expected = new Int16Array(samples.map(n => n * volume / 100));
+    expect(Buffer.concat(output)).toEqual(Buffer.from(expected.buffer));
+    expect(dispatcherConfig.disableEqualizer).toBe(true);
+    expect(ready).toHaveBeenCalledOnce();
+  });
+
+  it("keeps an explicit EQ and enabled effects", () => {
+    const dispatcherConfig = { eq: [{ band: 1, gain: 0.2 }], disableCompressor: false, disableReverb: false };
+    const ready = vi.fn();
+    events.emit("willPlayTrack", {}, song(), { dispatcherConfig }, ready);
+    expect(dispatcherConfig).toEqual({ eq: [{ band: 1, gain: 0.2 }], disableCompressor: false, disableReverb: false });
+    expect(ready).toHaveBeenCalledOnce();
+  });
+});
 
 type PlayerState = "playing" | "paused" | "loading" | "idle";
 

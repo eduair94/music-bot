@@ -704,6 +704,21 @@ export class DiscordPlayerService {
     // A seek or an effect replays a live station from the live edge (services/stations/liveReplay.ts).
     this.player.events.on("queueCreate", (queue: GuildQueue) => replayStationsLive(queue));
 
+    // discord-player 7.2 drops the disable flags when a preset is missing.
+    // FiltersChain then adds reverb and compression to every sample. Supply
+    // neutral presets so the dispatcher passes both flags through. Keep the
+    // volume stage and FFmpeg effects, but skip the 15-band EQ when flat.
+    this.player.events.on("willPlayTrack", (_queue, _track, { dispatcherConfig: audio }, done) => {
+      if (audio.disableCompressor) {
+        audio.compressor ??= { threshold: 0, ratio: 1, attack: 20, release: 100, makeupGain: 0, kneeWidth: 0 };
+      }
+      if (audio.disableReverb) {
+        audio.reverb ??= { roomSize: 0, damping: 0, wetLevel: 0, dryLevel: 1 };
+      }
+      if (!audio.eq?.some(band => band.gain !== 0)) audio.disableEqualizer = true;
+      done();
+    });
+
     // Track start event
     this.player.events.on("playerStart", async (queue: GuildQueue, track: Track) => {
       const metadata = (queue.metadata || {}) as QueueMetadata;

@@ -22,6 +22,7 @@ export interface Update {
 }
 
 export const UPDATES: readonly Update[] = [
+  { id: "smoother-playback", date: "2026-12-31", kind: "fix", text: "Music plays more smoothly when several servers listen at once. With effects off, Bypass no longer adds reverb or compression." },
   { id: "helper-cant-enter", date: "2026-12-30", kind: "fix", text: "When Bypass 2, 3 or 4 can't enter your voice channel, the reply names the channel and says which bot to let in and how." },
   { id: "radio-offers-stations", date: "2026-12-30", kind: "better", text: "`/radio` with nothing playing now offers its stations: pick one and the music starts." },
   { id: "german-stations", date: "2026-12-30", kind: "fix", text: "More radio stations play with `/station`, among them bigFM, RADIO BOB, 90s90s, 80s80s and Klassik Radio." },
