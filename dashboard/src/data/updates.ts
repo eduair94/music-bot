@@ -22,6 +22,7 @@ export interface Update {
 }
 
 export const UPDATES: readonly Update[] = [
+  { id: "artist-first-uploads", date: "2027-01-01", kind: "better", text: "Bypass finds the right upload on YouTube for more songs, and picks the studio recording over a live one of the same length." },
   { id: "refused-video-sooner", date: "2027-01-01", kind: "better", text: "When YouTube won't play a video (age limit, removed, blocked), Bypass finds the same song in another upload in a few seconds." },
   { id: "no-karaoke-covers", date: "2027-01-01", kind: "fix", text: "Songs from Spotify, Apple Music and Deezer links no longer turn into a karaoke or tribute version." },
   { id: "playlist-help-shortcuts", date: "2027-01-01", kind: "better", text: "Open Playlists in `/help` to save your queue, import songs or play a saved list. DJs can also create shared playlists there." },

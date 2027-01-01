@@ -75,12 +75,25 @@ export function titleSimilarity(a: string, b: string): number {
   return Math.min(inB, inA * 0.5 + 0.5);
 }
 
-/** 1 when one of the song's artists appears among the candidate's artists (or its title). */
-export function artistSimilarity(artist: string, candidate: Candidate): number {
-  const wanted = artist
+/** Each artist of a credit like "Rihanna, JAY-Z" or "Queen & David Bowie", normalized. */
+function artistNames(credit: string): string[] {
+  return credit
     .split(/,|&| x | and |\bfeat\.?\b|\bft\.?\b/i)
     .map(normalize)
     .filter(Boolean);
+}
+
+/** "TLC - No Scrubs (Official Video)" without its artist: how most YouTube uploads are named. Any other title stays as it is. */
+function titleAfterArtist(artist: string, title: string): string {
+  const [, head, tail] = title.match(/^(.+?)\s+[-‒–—―]\s+(.+)$/) ?? [];
+  if (!head) return title;
+  const named = artistNames(head);
+  return artistNames(artist).some((name) => named.includes(name)) ? tail : title;
+}
+
+/** 1 when one of the song's artists appears among the candidate's artists (or its title). */
+export function artistSimilarity(artist: string, candidate: Candidate): number {
+  const wanted = artistNames(artist);
   if (wanted.length === 0) return 0.5;
   const haystack = normalize([...candidate.artists, candidate.title].join(" "));
   return wanted.some((a) => haystack.includes(a)) ? 1 : 0;
@@ -149,7 +162,7 @@ function variantPenalty(song: SongQuery, candidate: Candidate): number {
  */
 export function scoreCandidate(song: SongQuery, candidate: Candidate): number | null {
   if (isCoverOf(song, candidate)) return null;
-  const title = titleSimilarity(song.title, candidate.title);
+  const title = Math.max(...[candidate.title, titleAfterArtist(song.artist, candidate.title)].map((name) => titleSimilarity(song.title, name)));
   if (title < 0.6) return null;
   const duration = durationSimilarity(song.durationSec, candidate.durationSec);
   if (duration === 0) return null;
@@ -338,7 +351,7 @@ export function isSameRecording(song: SongQuery, candidate: Candidate): boolean 
     (durationSimilarity(song.durationSec, candidate.durationSec) ?? 0) >= 0.8 &&
     // The artist's own upload: in the title alone, the name may be there because somebody else sings it.
     artistSimilarity(song.artist, { ...candidate, title: "" }) === 1 &&
-    nameOneRecording(song.title, candidate.title)
+    nameOneRecording(song.title, titleAfterArtist(song.artist, candidate.title))
   );
 }
 

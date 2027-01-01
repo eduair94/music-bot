@@ -80,6 +80,22 @@ describe("pickBest", () => {
     expect(find("Sorry", "ProSound Karaoke Band", cand("d", "Sorry (Karaoke)", ["ProSound Karaoke Band"], 200))).toBe("d");
   });
 
+  it("reads the usual name of a YouTube upload, the artist first", () => {
+    // What YouTube's search gave for each song, 2027-01-01: none of these could match.
+    const found = (title: string, artist: string, durationSec: number, name: string, channel: string, seconds: number) => pickBest({ title, artist, durationSec }, [cand("x", name, [channel], seconds)])?.id;
+    expect(found("Sorry", "Justin Bieber", 200, "Justin Bieber - Sorry (Lyric Video)", "Justin Bieber", 199)).toBe("x");
+    expect(found("Rather Be (feat. Jess Glynne)", "Clean Bandit", 227, "Clean Bandit, Jess Glynne - Rather Be (Lyrics)", "Sunrise Sounds", 228)).toBe("x");
+    expect(found("Irreplaceable", "Beyoncé", 227, "Beyonce – Irreplaceable", "BeyonceSasha1", 230)).toBe("x");
+    expect(found("No Diggity", "Blackstreet", 304, "Blackstreet - No Diggity - Uncensored", "Drums and Junk", 305)).toBe("x");
+    // Another song of the artist, or a song named like the artist, is still not it.
+    expect(found("Sorry", "Justin Bieber", 200, "Justin Bieber - Baby", "Justin Bieber", 200)).toBeUndefined();
+    expect(found("Sorry", "Justin Bieber", 200, "Halsey - Sorry", "Halsey", 200)).toBeUndefined();
+    // A song named like its artist keeps its name.
+    expect(found("Bad Company - 2015 Remaster", "Bad Company", 290, "Bad Company - 2015 Remaster", "Bad Company", 290)).toBe("x");
+    const numb: SongQuery = { title: "Numb", artist: "Linkin Park", durationSec: 187 };
+    expect(pickBest(numb, [cand("live", "Numb (Live) - Linkin Park", ["Linkin Park"], 193), cand("studio", "Linkin Park - Numb", ["LatinHype"], 186)])?.id).toBe("studio");
+  });
+
   it("accepts a match without a known duration on title + artist", () => {
     const song: SongQuery = { title: "DtMF", artist: "Bad Bunny", durationSec: null };
     expect(pickBest(song, [cand("a", "DtMF", ["Bad Bunny"], 238)])?.id).toBe("a");
@@ -120,6 +136,8 @@ describe("another upload of a song", () => {
     expect(isSameRecording(song, cand("b", "No Scrubs", ["Somebody Else"], 214))).toBe(false);
     expect(isSameRecording(song, cand("b2", "TLC - No Scrubs", ["Somebody Else"], 214))).toBe(false);
     expect(isSameRecording(song, cand("b3", "No Scrubs (Official HD Video)", ["TLCVEVO"], 214))).toBe(true);
+    expect(isSameRecording(song, cand("b4", "TLC - No Scrubs (Official HD Video)", ["TLCVEVO"], 214))).toBe(true);
+    expect(isSameRecording(song, cand("b5", "TLC - No Scrubs (Live)", ["TLCVEVO"], 214))).toBe(false);
     expect(isSameRecording(song, cand("c", "No Scrubs (Live)", ["TLC"], 214))).toBe(false);
     expect(isSameRecording(song, cand("d", "No Scrubs", ["TLC"], 228))).toBe(false);
     expect(isSameRecording(song, cand("e", "No Scrubs", ["TLC"], null))).toBe(false);
