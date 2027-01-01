@@ -235,6 +235,35 @@ function silentPlays(commands, tracks) {
   return out;
 }
 
+// Report causes, never the raw error text. It can contain a member's query,
+// a URL or a different video ID for each occurrence of the same failure.
+const ERROR_CAUSES = [
+  [/confirm you.{1,3}re not a bot/i, "YouTube bot check"],
+  [/confirm your age|age[- ]restricted/i, "YouTube age restriction"],
+  [/private video|video unavailable/i, "Video unavailable"],
+  [/incomplete YouTube ID/i, "Invalid YouTube link"],
+  [/unknown interaction/i, "Unknown interaction"],
+  [/^panel:/i, "Player panel failed"],
+  [/unexpected server response: 5\d\d/i, "Upstream server error"],
+  [/^the station stopped sending audio/i, "Station stopped"],
+  [/^parse error:/i, "Invalid response"],
+  [/the operation was aborted/i, "Operation aborted"],
+];
+
+async function topErrors(events) {
+  const groups = new Map();
+  for await (const event of events) {
+    const message = event.message ?? event.error ?? event.name ?? event.event ?? "";
+    const cause = ERROR_CAUSES.find(([pattern]) => pattern.test(message))?.[1];
+    const label = cause ?? (event.scope ? `Other ${event.scope} error` : "unknown");
+    const group = groups.get(label) ?? { _id: label, n: 0, last: event.ts };
+    group.n++;
+    if (event.ts > group.last) group.last = event.ts;
+    groups.set(label, group);
+  }
+  return [...groups.values()].sort((a, b) => b.n - a.n || b.last - a.last).slice(0, 10);
+}
+
 /**
  * How songs' audio was got (`fetchMs`, `fetchedBy`, `fetchWhy` of their
  * "start", recorded since 2026-12-29): per way, how many and the wait in
@@ -383,11 +412,10 @@ async function main() {
         { projection: { _id: 0, ts: 1, guildId: 1, event: 1 } }
       ).toArray()
     );
-    out.events.topErrors = await ev.aggregate([
-      { $match: { kind: "error", ts: range(start, end) } },
-      { $group: { _id: { $substrCP: [{ $ifNull: ["$error", { $ifNull: ["$name", { $ifNull: ["$event", "unknown"] }] }] }, 0, 160] }, n: { $sum: 1 }, last: { $max: "$ts" } } },
-      { $sort: { n: -1 } }, { $limit: 10 }
-    ]).toArray();
+    out.events.topErrors = await topErrors(ev.find(
+      { kind: "error", ts: range(start, end) },
+      { projection: { _id: 0, ts: 1, scope: 1, message: 1, error: 1, name: 1, event: 1 } }
+    ));
     out.events.guildChanges = await ev.find(
       { kind: "guild", ts: range(start, end) },
       { projection: { _id: 0, ts: 1, event: 1, name: 1, memberCount: 1, reason: 1 } }
@@ -462,4 +490,4 @@ if (require.main === module || module.id === "[stdin]") {
     });
 }
 
-module.exports = { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches, songCuts };
+module.exports = { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches, songCuts, topErrors };

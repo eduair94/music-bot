@@ -1,5 +1,6 @@
 import { createRequire } from "module";
 import { describe, expect, it, vi } from "vitest";
+import { errorEvent } from "../../services/telemetry/events";
 
 // Only for reading the bot's JOIN_WAIT_MS: with the real fleet, settings and
 // premium modules, loading the play flow took over a minute.
@@ -9,7 +10,8 @@ vi.mock("../../utils/premiumCheck", () => ({ hasPremiumFeature: vi.fn() }));
 
 // The collector is a plain script the runner pipes into the prod container;
 // required here, it only hands over its pure parts.
-const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches, songCuts } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWaits, JOIN_WAIT_MS, silentPlays, SILENT_PLAY_MS, songFetches, songCuts, topErrors } = createRequire(import.meta.url)("../../scripts/weekly-report/collect-bot.js") as {
+  topErrors: (events: ReturnType<typeof errorEvent>[]) => Promise<{ _id: string; n: number; last: Date }[]>;
   returningServers: (
     rows: { _id: string; plays: { t: Date | string; a?: boolean }[] }[],
     start: Date,
@@ -58,6 +60,25 @@ function everyHours(hours: number, from: string, to: string, byAutoplay: boolean
   return plays;
 }
 const NOBODY = { visitedThisWeek: 0, visitedLastWeek: 0, both: 0, firstSeen: 0, cameBack: 0, visits: { "1": 0, "2": 0, "3+": 0 } };
+
+describe("bot errors in the weekly report", () => {
+  it("groups the same error on different videos and keeps the latest time", async () => {
+    const check = (video: string, now: Date) =>
+      errorEvent({ scope: "player", error: `ERROR: [youtube] ${video}: Sign in to confirm you’re not a bot`, now });
+    const expired = errorEvent({ scope: "command", error: new Error("Unknown interaction"), now: start });
+
+    expect(await topErrors([check("one", start), expired, check("two", prevStart)])).toEqual([
+      { _id: "YouTube bot check", n: 2, last: start },
+      { _id: "Unknown interaction", n: 1, last: start },
+    ]);
+  });
+
+  it("keeps unrecognized messages and stacks inside the container", async () => {
+    const event = errorEvent({ scope: "player", error: new Error("Failed to play a private request"), now: start });
+    expect(await topErrors([event])).toEqual([{ _id: "Other player error", n: 1, last: start }]);
+    expect(await topErrors([])).toEqual([]);
+  });
+});
 
 describe("how songs were fetched, in the weekly report", () => {
   it("gives the wait of each way, and why the normal one failed", () => {
