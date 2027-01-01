@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Candidate, coreTitle, normalize, pickAlternative, pickBest, scoreCandidate, searchTextFor, songFromVideoTitle, SongQuery, videoIdOf } from "../../services/songMatch";
+import { Candidate, coreTitle, isSameRecording, normalize, pickAlternative, pickBest, scoreCandidate, searchTextFor, songFromVideoTitle, SongQuery, videoIdOf } from "../../services/songMatch";
 
 const cand = (id: string, title: string, artists: string[], durationSec: number | null): Candidate => ({ id, title, artists, durationSec, thumbnail: null });
 
@@ -112,6 +112,53 @@ describe("another upload of a song", () => {
     expect(videoIdOf("https://www.youtube.com/watch?v=Tq92D6wQ1mg&list=x")).toBe("Tq92D6wQ1mg");
     expect(videoIdOf("https://youtu.be/6kLq3WMV1nU")).toBe("6kLq3WMV1nU");
     expect(videoIdOf("ytsearch1:Artist - Song")).toBeNull();
+  });
+
+  it("calls an upload the same recording only when title, artist and length agree and it is no other version", () => {
+    const song: SongQuery = { title: "No Scrubs", artist: "TLC", durationSec: 214 };
+    expect(isSameRecording(song, cand("a", "No Scrubs", ["TLC"], 215))).toBe(true);
+    expect(isSameRecording(song, cand("b", "No Scrubs", ["Somebody Else"], 214))).toBe(false);
+    expect(isSameRecording(song, cand("b2", "TLC - No Scrubs", ["Somebody Else"], 214))).toBe(false);
+    expect(isSameRecording(song, cand("b3", "No Scrubs (Official HD Video)", ["TLCVEVO"], 214))).toBe(true);
+    expect(isSameRecording(song, cand("c", "No Scrubs (Live)", ["TLC"], 214))).toBe(false);
+    expect(isSameRecording(song, cand("d", "No Scrubs", ["TLC"], 228))).toBe(false);
+    expect(isSameRecording(song, cand("e", "No Scrubs", ["TLC"], null))).toBe(false);
+    expect(isSameRecording({ ...song, durationSec: null }, cand("f", "No Scrubs", ["TLC"], 214))).toBe(false);
+    expect(isSameRecording({ ...song, artist: "" }, cand("g", "No Scrubs", ["Somebody Else"], 214))).toBe(false);
+    const same = (asked: string, found: string) => isSameRecording({ ...song, title: asked }, cand("v", found, ["TLC"], 214));
+    for (const [asked, found] of [
+      ["Bailando (English Version)", "Bailando (Spanish Version)"],
+      ["Idol (Japanese Ver.)", "Idol"],
+      ["Idol", "Idol (English)"],
+      ["Song (Skrillex Remix)", "Song (Tiesto Remix)"],
+      ["Song (Live at Wembley)", "Song (Live in Paris)"],
+      ["Song (Live 1999)", "Song (Live 2003)"],
+      ["Song feat. Ana (Live)", "Song (feat. Ana)"],
+      ["Song", "Song Live"],
+      ["Song ft. Zed - Instrumental", "Song"],
+      ["Song ft. Zed - Live", "Song"],
+      ["Song", "Song ft. Zed - Live"],
+      ["Song ft. Zed - English Version", "Song"],
+      ["Song feat. Zed Remix", "Song"],
+      ["Song (feat. Zed - Remix)", "Song"],
+      ["Song (feat. Zed) [Remix]", "Song"],
+      ["Song (feat. Zed)", "Song (feat. Yan)"],
+    ])
+      expect(same(asked, found), `${asked} / ${found}`).toBe(false);
+    for (const [asked, found] of [
+      ["Song (Official Music Video) [HD]", "Song"],
+      ["Song (Remastered 2011)", "Song - 2011 Remaster"],
+      ["Song (Album Version)", "Song (feat. Ana & Joe)"],
+      ["Song ft. Zed (Official Video)", "Song"],
+      ["Song (feat. Ana & Joe)", "Song ft. Ana and Joe"],
+      ["Song ft. Ana (Live in Paris)", "Song (Live in Paris) [Official Audio]"],
+    ])
+      expect(same(asked, found), `${asked} / ${found}`).toBe(true);
+    for (const version of ["Instrumental", "Karaoke Version", "Live", "Remix", "Acoustic Cover by Joe", "In the Style of TLC"]) {
+      const asked = { ...song, title: `No Scrubs (${version})` };
+      expect(isSameRecording(asked, cand("h", "No Scrubs", ["TLC"], 214)), version).toBe(false);
+      expect(isSameRecording(asked, cand("i", `No Scrubs (${version})`, ["TLC"], 214)), version).toBe(true);
+    }
   });
 
   it("never returns the failed upload, and lets the artist vouch for a longer music video", () => {

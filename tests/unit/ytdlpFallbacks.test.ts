@@ -1,7 +1,7 @@
 import { EventEmitter } from "events";
 import { PassThrough, Readable } from "stream";
 import { describe, expect, it, vi } from "vitest";
-import { FAST_PLAYER_CLIENTS, isVideoUnplayable, openYtDlpStream, planAttempts, YOUTUBE_AUDIO_FORMAT } from "../../services/ytdlpStream";
+import { FAST_PLAYER_CLIENTS, isVideoUnplayable, openYtDlpStream, planAttempts, REMOTE_HEAD_START_MS, YOUTUBE_AUDIO_FORMAT } from "../../services/ytdlpStream";
 import { downloadUrlOf, remoteFailure, remoteQuery } from "../../services/youtubeRemote";
 
 const URL = "https://www.youtube.com/watch?v=aaaaaaaaaaa";
@@ -68,6 +68,8 @@ describe("isVideoUnplayable", () => {
     expect(isVideoUnplayable("ERROR: [youtube] x: Private video. Sign in if you've been granted access")).toBe(true);
     expect(isVideoUnplayable("ERROR: [youtube] x: Video unavailable")).toBe(true);
     expect(isVideoUnplayable("remote download failed — AGE_RESTRICTED: needs sign-in")).toBe(true);
+    expect(isVideoUnplayable("ERROR: [youtube] x: This video is only available to Music Premium members")).toBe(true);
+    expect(isVideoUnplayable("ERROR: [youtube] x: The uploader has not made this video available in your country")).toBe(true);
     expect(isVideoUnplayable("ERROR: [youtube] x: Sign in to confirm you're not a bot")).toBe(false);
     expect(isVideoUnplayable("ERROR: unable to download video data: HTTP Error 403: Forbidden")).toBe(false);
   });
@@ -169,6 +171,38 @@ describe("openYtDlpStream fallbacks", () => {
     expect(await result).toEqual({ data: "other-upload", error: null });
   });
 
+  it("still tries yt-dlp's defaults when only the data API calls the video unavailable", async () => {
+    const { procs, calls, spawn } = setup();
+    const remote = async () => {
+      throw new Error("remote download failed — VIDEO_UNAVAILABLE: The YouTube video matched for this track is unavailable");
+    };
+    const result = collect(openYtDlpStream("ytsearch1:Artist - Song audio", { ...base, remote }, spawn));
+    finish(procs[0], 1, "ERROR: unable to download video data: HTTP Error 403: Forbidden");
+    await tick();
+    expect(calls).toHaveLength(2);
+    procs[1].stdout.write("defaults");
+    finish(procs[1], 0);
+    expect(await result).toEqual({ data: "defaults", error: null });
+  });
+
+  it("runs yt-dlp once for a refused video, whatever the data API's failure is called", async () => {
+    for (const failure of ["VIDEO_UNAVAILABLE: The YouTube video matched for this track is unavailable", "HTTP 502", "timeout of 30000ms exceeded"]) {
+      const { procs, calls, spawn } = setup();
+      const remote = async (source: string) => {
+        if (source === URL) throw new Error(`remote download failed — ${failure}`);
+        return "https://files.example/other.m4a";
+      };
+      const out = openYtDlpStream(URL, { ...base, remote, alternate: async () => OTHER }, spawn);
+      const result = collect(out);
+      finish(procs[0], 1, AGE);
+      await tick();
+      expect(calls.map((args) => args.at(-1))).toEqual([URL, OTHER]);
+      procs[1].stdout.write("other-upload");
+      finish(procs[1], 0);
+      expect((await result).data).toBe("other-upload");
+    }
+  });
+
   it("asks YouTube's formats of the other upload, not those of the service the song came from", async () => {
     const { procs, calls, spawn } = setup();
     const song = "https://soundcloud.com/edsheeran/shape-of-you";
@@ -232,6 +266,110 @@ describe("openYtDlpStream fallbacks", () => {
     await tick();
     expect(signal!.aborted).toBe(true);
     expect(body.destroyed).toBe(true);
+  });
+});
+
+describe("the same recording in another upload, while the data API downloads a refused video", () => {
+  const never = () => new Promise<string>(() => undefined);
+  const later = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const pastHeadStart = () => later(REMOTE_HEAD_START_MS + 60);
+  /** The other upload's download began: waited for, since a busy machine runs timers late. */
+  const secondRun = (calls: unknown[]) => vi.waitFor(() => expect(calls).toHaveLength(2), { timeout: 4_000, interval: 5 });
+
+  it("plays it after the head start instead of waiting for the download", async () => {
+    const { procs, calls, spawn } = setup();
+    const use = vi.fn();
+    const alternate = vi.fn(async () => null);
+    const onFirstAudio = vi.fn();
+    const result = collect(openYtDlpStream(URL, { ...base, remote: never, twin: async () => ({ url: OTHER, use }), alternate, onFirstAudio }, spawn));
+    finish(procs[0], 1, AGE);
+    const refusedAt = performance.now();
+    await secondRun(calls);
+    expect(performance.now() - refusedAt).toBeGreaterThan(REMOTE_HEAD_START_MS - 20);
+    expect(calls.map((args) => args.at(-1))).toEqual([URL, OTHER]);
+    expect(use).not.toHaveBeenCalled();
+    procs[1].stdout.write("same-song");
+    finish(procs[1], 0);
+    expect(await result).toEqual({ data: "same-song", error: null });
+    expect(onFirstAudio.mock.calls).toEqual([[{ ms: expect.any(Number), by: "alternate", why: "refused" }]]);
+    expect(use).toHaveBeenCalledTimes(1);
+    expect(alternate).not.toHaveBeenCalled();
+  });
+
+  it("keeps the asked upload when the data API has it, and then does not touch the song", async () => {
+    for (const answersIn of [0, 500]) {
+      const { procs, calls, spawn } = setup();
+      const use = vi.fn();
+      const body = new PassThrough();
+      const remote = () => later(answersIn).then(() => "https://files.example/a.m4a");
+      const result = collect(openYtDlpStream(URL, { ...base, remote, twin: async () => ({ url: OTHER, use }) }, spawn, async () => body));
+      finish(procs[0], 1, AGE);
+      await pastHeadStart();
+      // The address came in time, its first bytes did not: still the better copy.
+      body.end("asked-upload");
+      expect(await result).toEqual({ data: "asked-upload", error: null });
+      expect(use).not.toHaveBeenCalled();
+      expect(calls).toHaveLength(1);
+    }
+  });
+
+  it("waits for the data API when there is no such upload, or the search fails", async () => {
+    for (const twin of [async () => null, async () => Promise.reject(new Error("search down"))]) {
+      const { procs, spawn } = setup();
+      const remote = () => later(REMOTE_HEAD_START_MS + 300).then(() => "https://files.example/a.m4a");
+      const result = collect(openYtDlpStream(URL, { ...base, remote, twin }, spawn, async () => Readable.from([Buffer.from("downloaded")])));
+      finish(procs[0], 1, AGE);
+      expect(await result).toEqual({ data: "downloaded", error: null });
+    }
+  });
+
+  it("does not mix in the download that answers after the change", async () => {
+    const { procs, calls, spawn } = setup();
+    const fetchAudio = vi.fn(async () => Readable.from([Buffer.from("LATE")]));
+    const remote = (source: string) => (source === URL ? later(REMOTE_HEAD_START_MS + 200).then(() => "https://files.example/a.m4a") : never());
+    const result = collect(openYtDlpStream(URL, { ...base, remote, twin: async () => ({ url: OTHER, use: () => undefined }) }, spawn, fetchAudio));
+    finish(procs[0], 1, AGE);
+    await secondRun(calls);
+    procs[1].stdout.write("one ");
+    await later(300);
+    procs[1].stdout.write("two");
+    finish(procs[1], 0);
+    expect(await result).toEqual({ data: "one two", error: null });
+    expect(fetchAudio).not.toHaveBeenCalled();
+  });
+
+  it("goes back to the data API's copy of the first upload when the other one is refused too", async () => {
+    const { procs, calls, spawn } = setup();
+    const use = vi.fn();
+    const onFirstAudio = vi.fn();
+    const asked: string[] = [];
+    const remote = async (source: string) => (asked.push(source) === 1 ? never() : "https://files.example/a.m4a");
+    const result = collect(openYtDlpStream(URL, { ...base, remote, onFirstAudio, twin: async () => ({ url: OTHER, use }) }, spawn, async () => Readable.from([Buffer.from("first-upload")])));
+    finish(procs[0], 1, AGE);
+    await secondRun(calls);
+    finish(procs[1], 1, "ERROR: [youtube] bbbbbbbbbbb: Video unavailable");
+    expect(await result).toEqual({ data: "first-upload", error: null });
+    expect(asked).toEqual([URL, URL]);
+    // The song is still the upload asked for, in the records too.
+    expect(use).not.toHaveBeenCalled();
+    expect(onFirstAudio.mock.calls[0][0].by).toBe("remote");
+  });
+
+  it("looks for none on a bot check, nor after the listener left", async () => {
+    const twin = vi.fn(async () => ({ url: OTHER, use: () => undefined }));
+    const bot = setup();
+    const first = openYtDlpStream(URL, { ...base, remote: never, twin }, bot.spawn);
+    first.on("error", () => undefined);
+    finish(bot.procs[0], 1, "ERROR: [youtube] aaaaaaaaaaa: Sign in to confirm you're not a bot");
+    const gone = setup();
+    const second = openYtDlpStream(URL, { ...base, remote: never, twin }, gone.spawn);
+    finish(gone.procs[0], 1, AGE);
+    await tick();
+    second.destroy();
+    await pastHeadStart();
+    expect(twin).not.toHaveBeenCalled();
+    expect(gone.calls).toHaveLength(1);
+    first.destroy();
   });
 });
 

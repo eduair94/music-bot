@@ -22,8 +22,8 @@ import { endSession } from "./growth/nudge";
 import { noteSessionListen, noteSessionStart } from "./session/log";
 import { maybeTip } from "./tips/tips";
 import { TelemetryService } from "./telemetry";
-import { fastPlayerClients, openYtDlpStream, ytdlpAttempts, type SongFetch } from "./ytdlpStream";
-import { resolveAlternative, resolveSong, songForWords, songFromVideoTitle, songsByArtist, SongQuery, videoIdOf } from "./songMatch";
+import { fastPlayerClients, openYtDlpStream, ytdlpAttempts, type SongFetch, type Twin } from "./ytdlpStream";
+import { isSameRecording, resolveAlternative, resolveSong, songForWords, songFromVideoTitle, songsByArtist, SongMatch, SongQuery, videoIdOf } from "./songMatch";
 import { RemoteAhead, remoteEnabled } from "./youtubeRemote";
 import { CHANNEL_SONGS, listingEntries, topicArtist, youTubePageOf, type YouTubePage } from "./youtubeChannel";
 import { listMix } from "./youtubeMix";
@@ -594,6 +594,7 @@ export class DiscordPlayerService {
         onBotCheck: () => this.remote.noteBotCheck(),
         onFirstAudio: (fetched) => this.fetched.set(track, fetched),
         alternate: (failedUrl) => this.alternateFor(track, failedUrl),
+        twin: (failedUrl) => this.twinFor(track, failedUrl),
       }) as unknown as Readable;
     };
 
@@ -1669,19 +1670,38 @@ export class DiscordPlayerService {
    * keeps its title and cover; its URL becomes the upload that plays.
    */
   public async alternateFor(track: Track, failedUrl: string): Promise<string | null> {
+    const { song, match } = await DiscordPlayerService.otherUploadOf(track, failedUrl);
+    if (!match) {
+      console.log(`[SongMatch] ❔ No other upload of "${song.artist} - ${song.title}"`);
+      return null;
+    }
+    return DiscordPlayerService.switchUpload(track, failedUrl, match);
+  }
+
+  /**
+   * The same recording in another upload, for a video YouTube refuses while
+   * the data API still works on it: null unless title, artist and length all
+   * agree. The track changes only once that upload's audio plays.
+   */
+  public async twinFor(track: Track, failedUrl: string): Promise<Twin | null> {
+    const { song, match } = await DiscordPlayerService.otherUploadOf(track, failedUrl);
+    if (!match || !isSameRecording(song, match)) return null;
+    return { url: match.url, use: () => DiscordPlayerService.switchUpload(track, failedUrl, match) };
+  }
+
+  private static async otherUploadOf(track: Track, failedUrl: string): Promise<{ song: SongQuery; match: SongMatch | null }> {
     const raw = (track.raw ?? {}) as Partial<BridgedSong>;
     const durationSec = track.durationMS ? Math.round(track.durationMS / 1000) : null;
     // Songs from Spotify & co. carry their real artist; a YouTube upload only has its title and channel.
     const song = raw.artist ? DiscordPlayerService.songQueryOf(track) : songFromVideoTitle(track.title, track.author ?? "", durationSec);
     const exclude = new Set([failedUrl, track.url].map(videoIdOf).filter((id): id is string => Boolean(id)));
-    const match = await resolveAlternative(song, exclude).catch(() => null);
-    if (!match) {
-      console.log(`[SongMatch] ❔ No other upload of "${song.artist} - ${song.title}"`);
-      return null;
-    }
+    return { song, match: await resolveAlternative(song, exclude).catch(() => null) };
+  }
+
+  private static switchUpload(track: Track, failedUrl: string, match: SongMatch): string {
     track.raw = { ...(track.raw ?? {}), replacedFrom: failedUrl, replacedVia: match.via };
     track.url = match.url;
-    console.log(`[SongMatch] 🔁 "${song.artist} - ${song.title}": ${failedUrl} → ${match.id} via ${match.via}`);
+    console.log(`[SongMatch] 🔁 "${track.author} - ${track.title}": ${failedUrl} → ${match.id} via ${match.via}`);
     return match.url;
   }
 

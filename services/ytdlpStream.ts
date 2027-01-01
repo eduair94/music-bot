@@ -54,7 +54,28 @@ export interface YtDlpStreamOptions {
    * when there is none. Its URL goes through the same attempts, once.
    */
   alternate?: (failedSource: string) => Promise<string | null>;
+  /**
+   * The same recording in another upload, looked for while `remote` works on
+   * a video YouTube refuses; null when there is none.
+   */
+  twin?: (failedSource: string) => Promise<Twin | null>;
 }
+
+/** Another upload of the recording asked for; `use` is called once its audio is what plays. */
+export interface Twin {
+  url: string;
+  use: () => void;
+}
+
+/**
+ * How long the data API may take, on a video YouTube refuses, before the same
+ * recording in another upload plays instead. What it has stored it answers in
+ * 0.3-1 s; what it has to download takes 13-19 s (production, 2027-01-01).
+ */
+export const REMOTE_HEAD_START_MS = 1_000;
+/** A refusal the data API answers at once (a stored copy, a service it does not know) costs no search. */
+const TWIN_SEARCH_AFTER_MS = 250;
+const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 /** YouTube's audio-only formats, Opus first; anything with sound as a last resort. */
 export const YOUTUBE_AUDIO_FORMAT = "bestaudio[ext=webm]/bestaudio[ext=m4a]/bestaudio[ext=opus]/bestaudio*/bestaudio/best";
@@ -126,13 +147,14 @@ export function planAttempts(source: string, opts: Pick<YtDlpStreamOptions, "coo
 
 /**
  * A failure no other local run can fix: YouTube refuses the video itself
- * (age gate, removed, private, blocked by its owner), or SoundCloud only has
+ * (age gate, removed, private, blocked by its owner or in this country, for
+ * paying YouTube Music members only), or SoundCloud only has
  * the song copy-protected. The remaining local
  * yt-dlp runs are skipped; the data API (signed-in accounts) and another
  * upload still get their turn.
  */
 export function isVideoUnplayable(message: string): boolean {
-  return /confirm your age|age[- ]restricted|AGE_RESTRICTED|inappropriate for some users|private video|video unavailable|has been removed|no longer available|account associated with this video has been terminated|copyright claim|members-only|join this channel|DRM protected/i.test(
+  return /confirm your age|age[- ]restricted|AGE_RESTRICTED|inappropriate for some users|private video|video[ _]unavailable|has been removed|no longer available|account associated with this video has been terminated|copyright claim|members-only|join this channel|Music Premium members|available in your country|DRM protected/i.test(
     message
   );
 }
@@ -267,7 +289,14 @@ export function openYtDlpStream(
   let gotBytes = false;
   let closed = false;
   let alternated = false;
+  let twin: Twin | null = null;
+  /** The attempt whose audio counts; one left behind for another upload is not listened to any more. */
+  let current = 0;
   let firstError: Error | null = null;
+  /** Videos YouTube refuses to this server: every local run of theirs fails. */
+  const refusedVideos = new Set<string>();
+  /** The data API gave the song's address: its audio is on the way. */
+  let remoteAnswered = false;
 
   // The buffer is gone (its reader left, or the download failed): stop downloading too.
   buffered.on("close", () => {
@@ -277,7 +306,7 @@ export function openYtDlpStream(
 
   /** Move on from attempt `index` after `err`: the next useful attempt, or the end. */
   const next = (index: number, err: Error): void => {
-    if (closed) return;
+    if (closed || index !== current) return;
     firstError ??= err;
     if (gotBytes) {
       console.error(`[DiscordPlayer] ❌ Audio broke off for: ${label} — ${err.message}`);
@@ -289,12 +318,16 @@ export function openYtDlpStream(
     // This box cannot play the video itself (age gate, removed, private): another
     // local run won't either. The data API still gets its turn, since its
     // signed-in accounts pass an age gate; then another upload.
-    if (isVideoUnplayable(err.message)) {
-      while (to < attempts.length && attempts[to].kind === "ytdlp") to++;
-    }
+    // The data API's own "unavailable" says nothing about a local run: for a
+    // searched song it may be about another video. Only its age gate does.
+    const failed = attempts[index];
+    if (failed.kind === "ytdlp" ? isVideoUnplayable(err.message) : /AGE_RESTRICTED/.test(err.message)) refusedVideos.add(failed.source);
+    while (attempts[to]?.kind === "ytdlp" && refusedVideos.has(attempts[to].source)) to++;
     if (to < attempts.length) {
       console.warn(`[DiscordPlayer] ↪️ ${describe(attempts[index])} failed for: ${label} — ${err.message}; trying ${describe(attempts[to])}`);
+      const attempt = attempts[to];
       run(to);
+      if (attempt.kind === "remote" && !alternated && refusedVideos.has(attempt.source)) void lookForTwin(to, attempt.source);
       return;
     }
     console.error(`[DiscordPlayer] ❌ yt-dlp failed for: ${label} — ${err.message}`);
@@ -305,10 +338,13 @@ export function openYtDlpStream(
   const take = (chunk: Buffer, index: number): boolean => {
     if (!gotBytes) {
       gotBytes = true;
-      const how = index === 0 && !alternated ? "" : ` (${alternated ? "alternate, " : ""}${describe(attempts[index])})`;
+      // A song that looked at another upload may still play the first one, from the data API.
+      const elsewhere = attempts[index].source !== attempts[0].source;
+      if (elsewhere) twin?.use();
+      const how = index === 0 ? "" : ` (${elsewhere ? "alternate, " : ""}${describe(attempts[index])})`;
       const ms = Date.now() - started;
       console.log(`[DiscordPlayer] ⏱️ First audio bytes in ${ms}ms${how}: ${label}`);
-      const by = alternated ? "alternate" : attempts[index].kind === "remote" ? "remote" : index === 0 ? "fast" : "slow";
+      const by = elsewhere ? "alternate" : attempts[index].kind === "remote" ? "remote" : index === 0 ? "fast" : "slow";
       opts.onFirstAudio?.({ ms, by, ...whyFailed(firstError) });
     }
     return closed || buffered.write(chunk);
@@ -405,6 +441,7 @@ export function openYtDlpStream(
   };
 
   const runRemote = (index: number, from: string): void => {
+    remoteAnswered = false;
     const controller = new AbortController();
     stop = () => controller.abort();
     let failed = false;
@@ -414,7 +451,11 @@ export function openYtDlpStream(
       next(index, err);
     };
     opts.remote!(from)
-      .then((url) => (closed ? null : fetchAudio(url, controller.signal)))
+      .then((url) => {
+        if (closed || index !== current) return null;
+        remoteAnswered = true;
+        return fetchAudio(url, controller.signal);
+      })
       .then((body) => {
         if (!body) return;
         stop = () => {
@@ -435,6 +476,24 @@ export function openYtDlpStream(
         });
       })
       .catch((err: Error) => fail(err));
+  };
+
+  /** While the data API downloads a refused video: play the same recording from another upload as soon as one is known. */
+  const lookForTwin = async (index: number, from: string): Promise<void> => {
+    const overtaken = (): boolean => closed || remoteAnswered || index !== current;
+    await wait(TWIN_SEARCH_AFTER_MS);
+    if (!opts.twin || overtaken()) return;
+    const [found] = await Promise.all([opts.twin(from).catch(() => null), wait(REMOTE_HEAD_START_MS - TWIN_SEARCH_AFTER_MS)]);
+    if (!found || overtaken()) return;
+    const leaveRemote = stop;
+    console.log(`[DiscordPlayer] 🔁 Same recording in another upload: ${label} → ${found.url}`);
+    alternated = true;
+    twin = found;
+    // Should that upload fail as well, the data API has had time to fetch the first one.
+    const [fast, ...rest] = planAttempts(found.url, { ...opts, format: undefined, alternate: undefined });
+    attempts = [...attempts.slice(0, index + 1), fast, { kind: "remote", source: from }, ...rest];
+    run(index + 1);
+    leaveRemote?.();
   };
 
   const runAlternate = (index: number, from: string): void => {
@@ -459,6 +518,7 @@ export function openYtDlpStream(
 
   const run = (index: number): void => {
     if (closed) return;
+    current = index;
     const attempt = attempts[index];
     if (attempt.kind === "ytdlp") runYtDlp(index, attempt.args);
     else if (attempt.kind === "remote") runRemote(index, attempt.source);

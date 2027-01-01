@@ -109,6 +109,34 @@ export function isCoverOf(song: SongQuery, candidate: Candidate): boolean {
   return COVER_WORDS.test(normalize([candidate.title, ...candidate.artists].join(" "))) && !COVER_WORDS.test(normalize(`${song.title} ${song.artist}`));
 }
 
+/** What a title may say without naming another recording. */
+const NEUTRAL_WORDS =
+  /(?<= |^)(?:album version|(?:\d{4} )?remaster(?:ed)?(?: \d{4})?|(?:official|oficial|officiel|music|lyrics?|hd|hq|4k|explicit|video|videoclip|audio|visuali[sz]er|mv|clip))(?= |$)/gu;
+
+/** "feat. X", up to the end of its brackets, the next ones or a " - ". */
+const GUESTS = /(?<=[\s([])(?:feat|ft|featuring)\b\.?((?:(?! - )[^()[\]])*)/i;
+
+/** The words of a title, NEUTRAL_WORDS aside, in an order of their own. */
+function namingWords(text: string): string {
+  return [...new Set(tokens(normalize(text).replace(NEUTRAL_WORDS, " ")))].sort().join(" ");
+}
+
+/**
+ * Whether two titles name one recording. Guests may be left out of one of
+ * them; any other word only one has ("English", "Ver.", a remixer, a city)
+ * makes it another recording: that costs a wait, never the wrong song.
+ */
+function nameOneRecording(a: string, b: string): boolean {
+  const [one, other] = [a, b].map((title) => {
+    const guests = title.match(GUESTS)?.[1] ?? "";
+    const text = normalize(guests);
+    // "ft. Zed Remix": the version is in there too, so nothing is set aside.
+    const version = COVER_WORDS.test(text) || tokens(text).some((word) => word === "ver" || VARIANT_WORDS.includes(word));
+    return version ? { words: namingWords(title), guests: "" } : { words: namingWords(title.replace(GUESTS, " ")), guests: namingWords(guests) };
+  });
+  return one.words === other.words && (!one.guests || !other.guests || one.guests === other.guests);
+}
+
 function variantPenalty(song: SongQuery, candidate: Candidate): number {
   const own = ` ${normalize(song.title)} `;
   const theirs = ` ${normalize(candidate.title)} `;
@@ -301,6 +329,17 @@ export function pickAlternative(song: SongQuery, candidates: Candidate[], exclud
     (c) => artistSimilarity(song.artist, c) === 1 && (!song.durationSec || !c.durationSec || Math.abs(song.durationSec - c.durationSec) <= 90)
   );
   return pickBest({ ...song, durationSec: null }, sameArtist);
+}
+
+/** The same recording in another upload: same title, artist and length, and both the plain song or the same version of it. */
+export function isSameRecording(song: SongQuery, candidate: Candidate): boolean {
+  return (
+    scoreCandidate(song, candidate) !== null &&
+    (durationSimilarity(song.durationSec, candidate.durationSec) ?? 0) >= 0.8 &&
+    // The artist's own upload: in the title alone, the name may be there because somebody else sings it.
+    artistSimilarity(song.artist, { ...candidate, title: "" }) === 1 &&
+    nameOneRecording(song.title, candidate.title)
+  );
 }
 
 /**
