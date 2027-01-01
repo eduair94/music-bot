@@ -48,6 +48,38 @@ describe("pickBest", () => {
     expect(best?.id).toBe("studio");
   });
 
+  it("never takes a cover for the song, however exact its length", () => {
+    const song: SongQuery = { title: "Hotline Bling", artist: "Drake", durationSec: 267 };
+    const covers = [
+      cand("performed", "Hotline Bling (Originally Performed by Drake)", ["Release"], 267),
+      cand("typo", "Hotline Bling (Originally Perfomed By Drake)", ["Release"], 267),
+      cand("karaoke", "Hotline Bling (Karaoke with Background Vocals) [In the Style of Drake]", ["ProSound Karaoke Band"], 267),
+      cand("tribute", "Hotline Bling (A Tribute To Drake)", ["Future Hitmakers"], 267),
+      cand("popular", "Hotline Bling (Made Popular By Drake)", ["Party Tyme"], 267),
+      cand("beat", "Hotline Bling (Instrumental)", ["Drake"], 267),
+      cand("ru", "Hotline Bling (Караоке) Drake", ["x"], 267),
+      cand("ja", "Hotline Bling (カラオケバージョン)", ["Drake"], 267),
+      cand("es", "Hotline Bling (Al Estilo de Drake)", ["Ameritz"], 267),
+      cand("es2", "Hotline Bling (Tributo a Drake)", ["x"], 267),
+      cand("as", "Hotline Bling (As Performed by Drake)", ["x"], 267),
+      cand("recorded", "Hotline Bling (Originally Recorded by Drake)", ["x"], 267),
+      cand("beats", "Hotline Bling (Instrumentals)", ["Drake"], 267),
+    ];
+    for (const cover of covers) expect(pickBest(song, [cover]), cover.id).toBeNull();
+    expect(pickBest(song, [...covers, cand("real", "Hotline Bling", ["Drake"], 271)])?.id).toBe("real");
+    expect(pickAlternative(song, covers, new Set())).toBeNull();
+    const concert = cand("concert", "Under Pressure (Live at the Freddie Mercury Tribute Concert)", ["Queen"], 200);
+    expect(pickBest({ title: "Under Pressure", artist: "Queen", durationSec: 200 }, [concert])?.id).toBe("concert");
+  });
+
+  it("still finds a karaoke, instrumental or tribute recording somebody asked for", () => {
+    const find = (title: string, artist: string, candidate: Candidate) => pickBest({ title, artist, durationSec: 200 }, [candidate])?.id;
+    expect(find("Hotline Bling (Karaoke Version)", "Drake", cand("a", "Hotline Bling (Karaoke Version)", ["Drake"], 200))).toBe("a");
+    expect(find("Jump - Instrumental", "Kris Kross", cand("b", "Jump (Instrumental)", ["Kris Kross"], 200))).toBe("b");
+    expect(find("Tribute", "Tenacious D", cand("c", "Tribute", ["Tenacious D"], 200))).toBe("c");
+    expect(find("Sorry", "ProSound Karaoke Band", cand("d", "Sorry (Karaoke)", ["ProSound Karaoke Band"], 200))).toBe("d");
+  });
+
   it("accepts a match without a known duration on title + artist", () => {
     const song: SongQuery = { title: "DtMF", artist: "Bad Bunny", durationSec: null };
     expect(pickBest(song, [cand("a", "DtMF", ["Bad Bunny"], 238)])?.id).toBe("a");

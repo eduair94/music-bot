@@ -96,6 +96,19 @@ export function durationSimilarity(a: number | null, b: number | null): number |
   return 0;
 }
 
+/**
+ * Words of a recording by somebody else, or without the singer. Catalogues
+ * are full of them, often with the real artist in the title ("Hotline Bling
+ * (Originally Performed by Drake)") and the song's exact length.
+ */
+const COVER_WORDS =
+  /カラオケ|(?<= |^)(?:karaoke|караоке|instrumentals?|tribute(?! concert)|tributo a|backing track|(?:originally|as) (?:perf\p{L}*|recorded) by|in the style of|al estilo de|made (?:famous|popular) by)(?= |$)/u;
+
+/** A karaoke, instrumental or tribute recording of a song that is none of those. */
+export function isCoverOf(song: SongQuery, candidate: Candidate): boolean {
+  return COVER_WORDS.test(normalize([candidate.title, ...candidate.artists].join(" "))) && !COVER_WORDS.test(normalize(`${song.title} ${song.artist}`));
+}
+
 function variantPenalty(song: SongQuery, candidate: Candidate): number {
   const own = ` ${normalize(song.title)} `;
   const theirs = ` ${normalize(candidate.title)} `;
@@ -104,9 +117,10 @@ function variantPenalty(song: SongQuery, candidate: Candidate): number {
 
 /**
  * How well a candidate fits, or null when it is not the same song: the title
- * must match, and a known duration must be within 15 s.
+ * must match, a known duration must be within 15 s, and a cover never counts.
  */
 export function scoreCandidate(song: SongQuery, candidate: Candidate): number | null {
+  if (isCoverOf(song, candidate)) return null;
   const title = titleSimilarity(song.title, candidate.title);
   if (title < 0.6) return null;
   const duration = durationSimilarity(song.durationSec, candidate.durationSec);
@@ -168,7 +182,8 @@ const cache = new Map<string, { at: number; match: SongMatch | null }>();
 const inflight = new Map<string, Promise<SongMatch | null>>();
 
 function cacheKey(song: SongQuery): string {
-  return `${normalize(song.artist)}|${coreTitle(song.title)}|${song.durationSec ?? ""}`;
+  // The whole title: "Song" and "Song (Instrumental)" are often of one length.
+  return `${normalize(song.artist)}|${normalize(song.title)}|${song.durationSec ?? ""}`;
 }
 
 /**
