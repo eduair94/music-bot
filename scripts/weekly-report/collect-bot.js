@@ -176,12 +176,22 @@ function joinWaits(events) {
 
 /** Commands whose accepted request should start a song (the AI ones only by default: `play:False` looks the same here). */
 const SILENT_PLAY_COMMANDS = ["play", "playnow", "playnext", "play_spotify", "play_file", "radio", "ai", "bus:play"];
-/** A `bus:play` this soon after a play command in the same server is that command handed to another bot of the fleet. */
+/** Maximum time between a fleet play and its slash command. */
 const HANDOVER_MS = 15_000;
 /** How long an accepted request may take to start its song before it counts as silent. */
 const SILENT_PLAY_MS = 90_000;
 /** A song that started less than this long before a request, with no end since, is still playing. */
 const STILL_PLAYING_MS = 6 * 3_600_000;
+
+// Both timestamps mark completion. The primary normally finishes after the
+// helper, once it has relayed the result to Discord. Only match overlapping
+// requests. Older bus events without a duration keep the original window.
+function isHandOver(bus, slash) {
+  if (slash.command === "bus:play" || !SILENT_PLAY_COMMANDS.includes(slash.command) || slash.refused || slash.ok === false) return false;
+  if (slash.guildId !== bus.guildId || slash.userId !== bus.userId) return false;
+  const gap = +new Date(slash.ts) - +new Date(bus.ts);
+  return Math.abs(gap) <= HANDOVER_MS && gap <= (slash.durationMs ?? 0) && -gap <= (bus.durationMs ?? HANDOVER_MS);
+}
 
 /**
  * Requests the bot accepted that never made a sound: an accepted play
@@ -208,7 +218,7 @@ function silentPlays(commands, tracks) {
   for (const c of commands) {
     if (!SILENT_PLAY_COMMANDS.includes(c.command) || c.refused || c.ok === false) continue;
     const at = +new Date(c.ts);
-    if (c.command === "bus:play" && commands.some((o) => o !== c && o.command !== "bus:play" && SILENT_PLAY_COMMANDS.includes(o.command) && o.guildId === c.guildId && at - +new Date(o.ts) >= 0 && at - +new Date(o.ts) <= HANDOVER_MS)) continue;
+    if (c.command === "bus:play" && commands.some((other) => isHandOver(c, other))) continue;
     out.accepted++;
     const list = byGuild.get(c.guildId) || [];
     const before = list.filter((t) => t.at <= at && t.at >= at - STILL_PLAYING_MS).pop();
@@ -366,7 +376,7 @@ async function main() {
     out.events.silentPlays = silentPlays(
       await ev.find(
         { kind: "command", command: { $in: SILENT_PLAY_COMMANDS }, ts: range(start, end) },
-        { projection: { _id: 0, ts: 1, guildId: 1, command: 1, subcommand: 1, ok: 1, refused: 1 } }
+        { projection: { _id: 0, ts: 1, guildId: 1, userId: 1, durationMs: 1, command: 1, subcommand: 1, ok: 1, refused: 1 } }
       ).toArray(),
       await ev.find(
         { kind: "track", ts: range(new Date(start.getTime() - STILL_PLAYING_MS), new Date(end.getTime() + SILENT_PLAY_MS)) },

@@ -29,7 +29,7 @@ const { returningServers, refusedCommands, gameStarts, feedbackAnswers, joinWait
   ) => { played: number; joinedNotPlayed: number; timedOut: number; askedAgain: number; servers: number; avgJoinS: number | null };
   JOIN_WAIT_MS: number;
   silentPlays: (
-    commands: { ts: Date | string; guildId: string; command: string; subcommand?: string; ok?: boolean; refused?: string }[],
+    commands: { ts: Date | string; guildId: string; userId?: string; durationMs?: number; command: string; subcommand?: string; ok?: boolean; refused?: string }[],
     tracks: { ts: Date | string; guildId: string; event: string }[]
   ) => { accepted: number; silent: number; servers: number; byCommand: Record<string, number>; examples: { ts: string; command: string; server: string }[] };
   SILENT_PLAY_MS: number;
@@ -375,6 +375,31 @@ describe("accepted requests that never made a sound, in the weekly report", () =
     // g1 picked a song in the web player and heard nothing; g2's /play went to
     // another bot of the fleet (one request, counted once as play).
     expect(week).toMatchObject({ accepted: 2, silent: 2, byCommand: { "bus:play": 1, play: 1 } });
+  });
+
+  it("counts a fleet request once when the helper finishes before the slash command", () => {
+    const week = silentPlays([
+      cmd(1, "g1", "bus:play", { userId: "a", durationMs: 1743 }),
+      cmd(1.005, "g1", "play", { userId: "a", durationMs: 3277 }),
+    ], []);
+
+    expect(week).toMatchObject({ accepted: 1, silent: 1, byCommand: { play: 1 } });
+    expect(week.examples.map((e) => e.command)).toEqual(["play"]);
+  });
+
+  it("keeps separate web plays near another member's request or a refused command", () => {
+    const week = silentPlays([
+      cmd(1, "g1", "play", { userId: "a" }),
+      cmd(1.005, "g1", "bus:play", { userId: "b" }),
+      cmd(2, "g2", "play", { userId: "a", refused: "notInVoice" }),
+      cmd(2.005, "g2", "bus:play", { userId: "a" }),
+      cmd(3, "g3", "bus:play", { userId: "a" }),
+      cmd(3.1, "g3", "play", { userId: "a", durationMs: 1000 }),
+      cmd(4, "g4", "play", { userId: "a", durationMs: 1000 }),
+      cmd(4.1, "g4", "bus:play", { userId: "a", durationMs: 1000 }),
+    ], []);
+
+    expect(week).toMatchObject({ accepted: 7, silent: 7, byCommand: { play: 3, "bus:play": 4 } });
   });
 
   it("does not count a song queued while another one plays", () => {
