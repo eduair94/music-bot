@@ -68,6 +68,9 @@ function describe(name: string, fallback: string): string {
   return ownTranslation(currentLocale(), key) ?? ownTranslation("en", key) ?? fallback;
 }
 
+/** Shortcuts for saving and playing music in the two long playlist menus. */
+const PLAYLIST_SHORTCUTS = new Set(["create", "save", "import", "add", "addcurrent", "load", "play"]);
+
 /** Each subcommand as its own clickable mention; plain commands as one line. */
 function linesFor(category: CommandCategory): string[] {
   const lines: string[] = [];
@@ -77,10 +80,13 @@ function linesFor(category: CommandCategory): string[] {
     if (command.isAvailable && !command.isAvailable()) continue;
     const json = command.data.toJSON() as any;
     const subs = (json.options || []).filter((o: any) => o.type === 1);
-    if (subs.length > 0 && subs.length <= 6) {
-      for (const sub of subs) lines.push(`${mention(json.name, sub.name)} — ${truncate(describe(`${json.name}.${sub.name}`, sub.description), 70)}`);
-    } else {
+    if (!subs.length || subs.length > 6) {
       lines.push(`${mention(json.name)} — ${truncate(describe(json.name, json.description), 70)}`);
+      if (json.name !== "collections" && json.name !== "playlists") continue;
+    }
+    for (const sub of subs) {
+      if (subs.length > 6 && !PLAYLIST_SHORTCUTS.has(sub.name)) continue;
+      lines.push(`${mention(json.name, sub.name)} — ${truncate(describe(`${json.name}.${sub.name}`, sub.description), 70)}`);
     }
   }
   return lines.sort();
